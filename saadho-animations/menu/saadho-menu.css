@@ -1,0 +1,175 @@
+/* Saadho mobile menu: pairs with saadho-menu.js.
+   The page's own header sits above the sheet (higher z-index) and can react to .is-menu-open. */
+:root {
+  --menu-ink: #823D34;                 /* logo maroon */
+  --menu-text: #75665F;                /* links not on the current page */
+  --menu-sheet: #F7EFE4;
+  --menu-rim: rgba(130, 61, 52, .16);  /* the ripple's edge as it crosses the page */
+  --menu-top: 64px;                    /* header height */
+  --menu-bottom: 0px;                  /* bottom bar height, when there is one */
+  --tab-idle: #8A7B73;                 /* bottom-bar tabs that aren't selected */
+  --menu-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --menu-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --menu-slow: 1;                      /* 1 = normal speed; bigger is slower */
+}
+
+/* ── Button ───────────────────────────────────────────────────────────────── */
+.menu-btn { position:relative; display:grid; place-items:center; width:48px; height:48px; margin:0 -10px 0 0; padding:0;
+            border:0; border-radius:50%; background:none; color:var(--menu-ink); cursor:pointer;
+            -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.menu-btn::before { content:""; position:absolute; inset:2px; border-radius:50%; background:currentColor;
+            opacity:0; transform:scale(.5); transition:opacity .35s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.menu-btn:active::before { opacity:.09; transform:none; transition-duration:.06s; }
+.menu-btn:focus-visible { outline:2px solid currentColor; outline-offset:-1px; }
+.menu-icon { display:block; width:28px; height:28px; overflow:visible; fill:currentColor;
+            transition:transform .25s cubic-bezier(.2,.7,.2,1); }
+.menu-btn:active .menu-icon { transform:scale(.9); transition-duration:.08s; }
+
+/* ── Sheet ────────────────────────────────────────────────────────────────── */
+html.menu-open { overflow:hidden; }
+.menu-sheet { position:fixed; inset:0; z-index:40; overflow:hidden; visibility:hidden;
+            transition:visibility 0s linear calc(.62s * var(--menu-slow)); }
+.menu-sheet.is-open { visibility:visible; transition-delay:0s; }
+
+/* The ripple: a circle centred on the button, scaled from the button's size to past the far corner.
+   Transform only, so it stays smooth on phones. Its soft darker rim reads as the edge of a wave. */
+.menu-ripple { position:absolute; left:var(--rx, 100%); top:var(--ry, 0); width:calc(var(--rr, 100vmax) * 2); height:calc(var(--rr, 100vmax) * 2);
+            margin:calc(var(--rr, 100vmax) * -1) 0 0 calc(var(--rr, 100vmax) * -1); border-radius:50%; pointer-events:none;
+            background:radial-gradient(closest-side, var(--menu-sheet) 96.6%, var(--menu-rim) 99%, transparent 100%);
+            transform:scale(var(--r0, .03)); will-change:transform;
+            transition:transform calc(.52s * var(--menu-slow)) cubic-bezier(.6,0,.75,.2) calc(.1s * var(--menu-slow)); }
+.is-open .menu-ripple { transform:scale(1); transition:transform calc(.74s * var(--menu-slow)) cubic-bezier(.62,0,.2,1); }
+
+.menu-body { position:absolute; inset:0; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain;
+            padding:calc(var(--menu-top) + 12px) 28px calc(var(--menu-bottom) + max(30px, env(safe-area-inset-bottom))); }
+
+.menu-links { margin:auto 0; padding:20px 0 32px; }
+.menu-links ul { list-style:none; margin:0; padding:0; text-align:center; }
+.menu-links a { position:relative; display:inline-block; padding:10px 6px 13px; color:var(--menu-text); text-decoration:none;
+            font:400 clamp(30px, 8.8vw, 38px)/1.12 var(--menu-serif); letter-spacing:-.005em; transition:color .2s; }
+.menu-links a:active, .menu-links a[aria-current="page"] { color:var(--menu-ink); }
+/* The current page is marked with the lower wave from the logo. */
+.menu-links a[aria-current="page"]::after { content:""; position:absolute; left:50%; bottom:2px; width:30px; height:8px; margin-left:-15px;
+            background:currentColor; opacity:.75; transform:scaleX(0); transform-origin:15% 50%;
+            -webkit-mask:var(--menu-wave) center/contain no-repeat; mask:var(--menu-wave) center/contain no-repeat;
+            transition:transform .2s; }
+.is-open .menu-links a[aria-current="page"]::after { transform:none;
+            transition:transform calc(.7s * var(--menu-slow)) cubic-bezier(.2,.8,.2,1) calc(.62s * var(--menu-slow)); }
+
+.menu-foot { display:flex; align-items:center; justify-content:center; gap:30px; padding-top:8px; font:600 13px/1 var(--menu-sans); letter-spacing:.2em; text-transform:uppercase; }
+.menu-donate { display:inline-flex; align-items:center; height:48px; padding:0 30px 0 calc(30px + .2em); border-radius:999px; color:var(--menu-ink);
+            text-decoration:none; background:rgba(130,61,52,.06); border:1px solid rgba(130,61,52,.3); transition:background-color .2s; }
+.menu-donate:active { background:rgba(130,61,52,.12); }
+.menu-signin { padding:16px 4px; color:#4c3c36; text-decoration:none; }
+.menu-sheet :focus-visible { outline:2px solid var(--menu-ink); outline-offset:3px; border-radius:6px; }
+.menu-sheet .menu-donate:focus-visible { border-radius:999px; }
+
+/* Links rise in after the ripple has passed them; on close they fade first, then the ripple drains. */
+.menu-links li, .menu-foot { --o:var(--i, 0); }
+html[data-menu-from="bottom"] :is(.menu-links li, .menu-foot) { --o:calc(7 - var(--i, 0)); }   /* ripple from the bar: bottom first */
+.menu-links li, .menu-foot { opacity:0; transform:translateY(14px);
+            transition:opacity calc(.16s * var(--menu-slow)) ease, transform calc(.3s * var(--menu-slow)) ease-in; }
+.is-open .menu-links li, .is-open .menu-foot { opacity:1; transform:none;
+            transition:opacity calc(.5s * var(--menu-slow)) ease calc((.27s + var(--o) * .05s) * var(--menu-slow)),
+                       transform calc(.85s * var(--menu-slow)) cubic-bezier(.16,1,.3,1) calc((.27s + var(--o) * .05s) * var(--menu-slow)); }
+
+:root { --menu-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='139 46 76 21'%3E%3Cpath d='M171.75 63.44C165.88 60.89 156.81 58.07 150.15 56.72C142.99 55.27 142.61 55.12 140.8 52.97C139.15 51.01 139.17 50.7 140.98 49.76C142.66 48.89 146 48.78 149.12 49.48C150.29 49.75 153.04 50.35 155.22 50.81C157.73 51.35 161.33 52.71 164.97 54.5C176.9 60.37 177.6 60.36 189.65 54.35C194.38 51.99 199.49 49.8 201 49.49C202.51 49.17 204.56 48.71 205.56 48.46C211.64 46.92 214.25 48.97 210.98 52.7C209.38 54.52 207.09 55.47 201.75 56.53C197.27 57.42 193.22 58.9 189.8 60.91C182.06 65.46 177.78 66.06 171.75 63.44Z'/%3E%3C/svg%3E"); }
+
+/* ── Bottom bar ───────────────────────────────────────────────────────────── */
+.tabbar { position:fixed; inset:auto 0 0; z-index:50; display:flex;
+            padding:4px max(4px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)); }
+.tabbar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(251,246,238,.88);
+            -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);
+            box-shadow:0 -1px 0 rgba(130,61,52,.08), 0 -10px 28px -18px rgba(60,30,20,.28); }
+.tab { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:5px; margin:0; padding:8px 0 6px;
+            border:0; border-radius:14px; background:none; color:var(--tab-idle); text-decoration:none; cursor:pointer;
+            font:600 10.5px/1 var(--menu-sans); letter-spacing:.13em; text-transform:uppercase;
+            -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:color .25s; }
+.tab span { margin-right:-.13em; white-space:nowrap; }
+.tab-icon { display:block; width:26px; height:26px; overflow:visible; fill:currentColor; transition:transform .25s cubic-bezier(.2,.7,.2,1); }
+.tab[aria-current="page"], .tab[aria-expanded="true"] { color:var(--menu-ink); }
+.tab[aria-current="page"] .tab-icon { stroke:currentColor; stroke-width:.35; stroke-linejoin:round; }   /* a touch heavier */
+.tabbar.is-menu-open .tab[aria-current="page"] { color:var(--tab-idle); }
+.tabbar.is-menu-open .tab[aria-current="page"] .tab-icon { stroke:none; }
+.tab:focus-visible { outline:2px solid var(--menu-ink); outline-offset:-2px; }
+
+/* Each icon plays once when its tab becomes the current one (or when .is-playing is added).
+   --play-at delays the whole play, e.g. for the large copy in a section panel. */
+.tab-icon g { transform-box:fill-box; }
+.tab-icon .i-sun { transform-origin:50% 100%; }
+.tab-icon .i-rays path, .tab-icon .i-head { transform-box:fill-box; transform-origin:50% 50%; }
+.tab-icon .i-flame { transform-origin:50% 100%; }
+.tab-icon .i-book { transform-origin:50% 60%; }
+.tab-icon .i-petal-c { transform-origin:50% 100%; }
+.tab-icon .i-petal-l { transform-origin:100% 100%; }
+.tab-icon .i-petal-r { transform-origin:0 100%; }
+.tab-icon .i-body { transform-origin:50% 100%; }
+:is(.tab[aria-current="page"], .is-playing) .tab-icon, .tab-icon.is-playing { --play:calc(.85s * var(--menu-slow)); }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-sun { animation:tab-rise var(--play) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-rays path { animation:tab-pop calc(var(--play) * .7) cubic-bezier(.3,.7,.3,1.2) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-rays path:nth-child(1) { animation-delay:calc(var(--play-at, 0s) + var(--play) * .32); }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-rays path:nth-child(2) { animation-delay:calc(var(--play-at, 0s) + var(--play) * .22); }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-rays path:nth-child(3) { animation-delay:calc(var(--play-at, 0s) + var(--play) * .42); }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-flame { animation:tab-flame var(--play) cubic-bezier(.3,.7,.3,1) calc(var(--play-at, 0s) + var(--play) * .18) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-book { animation:tab-book var(--play) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-petal-c { animation:tab-grow var(--play) cubic-bezier(.2,.8,.2,1.15) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-petal-l { animation:tab-open-l var(--play) cubic-bezier(.2,.8,.2,1.2) calc(var(--play-at, 0s) + var(--play) * .12) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-petal-r { animation:tab-open-r var(--play) cubic-bezier(.2,.8,.2,1.2) calc(var(--play-at, 0s) + var(--play) * .12) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-head { animation:tab-nod var(--play) ease-out var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-body { animation:tab-book calc(var(--play) * .8) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+@keyframes tab-rise { from { transform:translateY(3.5px) scale(.9); opacity:.25; } }
+@keyframes tab-pop { from { transform:scale(0); opacity:0; } }
+@keyframes tab-flame { 0% { transform:translateY(3px) scale(.2); opacity:0; } 55% { transform:translateY(-.5px) scale(1.15, 1.2); opacity:1; } 100% { transform:none; } }
+@keyframes tab-book { from { transform:scaleX(.82); } }
+@keyframes tab-grow { from { transform:scaleY(.55); } }
+@keyframes tab-open-l { from { transform:rotate(22deg); } }
+@keyframes tab-open-r { from { transform:rotate(-22deg); } }
+@keyframes tab-nod { 0% { transform:translateY(-3px); } 45% { transform:translateY(.7px); } 72% { transform:translateY(-.3px); } 100% { transform:none; } }
+
+/* ── Pressing ─────────────────────────────────────────────────────────────
+   Hover leaves a trace of ink in the icon. Pressing squashes it and the ink starts to soak in.
+   On release it springs back, plays, a ring spreads from it, and it fills: the line icon becomes
+   the filled one, and the label gets the logo's lower wave, as the menu marks the current page.
+   Filled: .tab[aria-expanded="true"] (its panel is open), .tab[aria-pressed="true"], or .is-filled.
+   Add .is-pressed to a tab on release for the spring and the ring. */
+.tab { position:relative; }
+.tab-icon .i-fill { opacity:0; transition:opacity calc(.3s * var(--menu-slow)) ease; }
+.tab-icon .i-book path:last-child { transition:fill calc(.3s * var(--menu-slow)); }
+@media (hover:hover) {
+  .tab:hover > .tab-icon .i-fill { opacity:.14; }
+  .tab:hover > .tab-icon { transform:translateY(-1px); }
+}
+.tab:active > .tab-icon .i-fill { opacity:.5; transition-duration:.12s; }
+.tab:active > .tab-icon { transform:scale(.86); transition-duration:.1s; }
+:is(.tab[aria-expanded="true"], .tab[aria-pressed="true"]) > .tab-icon .i-fill, .tab-icon.is-filled .i-fill {
+            opacity:1; transition:opacity calc(.45s * var(--menu-slow)) ease calc(.1s * var(--menu-slow)); }
+/* In the filled book the spine shows as a cut. --fill-cut is the colour behind the icon. */
+:is(.tab[aria-expanded="true"], .tab[aria-pressed="true"]) > .tab-icon .i-book path:last-child, .tab-icon.is-filled .i-book path:last-child {
+            fill:var(--fill-cut, #FBF6EE); transition-delay:calc(.1s * var(--menu-slow)); }
+
+.is-pressed > .tab-icon { animation:tab-release calc(.6s * var(--menu-slow)) cubic-bezier(.3,.7,.3,1); }
+@keyframes tab-release { 0% { transform:scale(.86); } 42% { transform:scale(1.1); } 70% { transform:scale(.97); } 100% { transform:none; } }
+.tab::after { content:""; position:absolute; left:50%; top:var(--ring-y, 21px); width:var(--ring, 46px); height:var(--ring, 46px);
+            margin:calc(var(--ring, 46px) / -2) 0 0 calc(var(--ring, 46px) / -2); border-radius:50%;
+            border:1.5px solid currentColor; opacity:0; pointer-events:none; }
+.tab.is-pressed::after { animation:tab-ring calc(.65s * var(--menu-slow)) cubic-bezier(.2,.7,.3,1); }
+@keyframes tab-ring { from { opacity:.5; transform:scale(.42); } to { opacity:0; transform:scale(1.32); } }
+
+.tab > span { position:relative; }
+.tab > span::after { content:""; position:absolute; left:50%; top:calc(100% + 3.5px); width:30px; height:4.5px; margin-left:-15px;
+            background:currentColor; opacity:.8; transform:scaleX(0); transform-origin:12% 50%;   /* stretched flatter so it reads as water, not a chevron */
+            -webkit-mask:var(--menu-wave) center/100% 100% no-repeat; mask:var(--menu-wave) center/100% 100% no-repeat;
+            transition:transform calc(.22s * var(--menu-slow)) ease-in; }
+:is(.tab[aria-expanded="true"]:not([data-menu-button]), .tab[aria-pressed="true"]) > span::after {
+            transform:none; transition:transform calc(.7s * var(--menu-slow)) cubic-bezier(.2,.8,.2,1) calc(.22s * var(--menu-slow)); }
+
+/* For scrubbing: changes apply at once. */
+html.menu-still *, html.menu-still *::before, html.menu-still *::after { transition:none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-ripple, .is-open .menu-ripple { transform:none; transition:none; }
+  .menu-sheet { opacity:0; transition:opacity .2s, visibility 0s linear .2s; }
+  .menu-sheet.is-open { opacity:1; transition:opacity .2s; }
+  .menu-links li, .menu-foot, .is-open .menu-links li, .is-open .menu-foot { transform:none; transition:opacity .2s; }
+  .tab-icon g, .tab-icon g path, .is-pressed > .tab-icon, .tab.is-pressed::after, .tab > span::after { animation:none !important; transition:none; }
+}

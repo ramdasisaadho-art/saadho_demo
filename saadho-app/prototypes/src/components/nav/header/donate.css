@@ -1,0 +1,117 @@
+/* =========================================================
+   Donate (DonateMenu.jsx): the tint pill (Button) and its clay fill; it opens a
+   section panel like the links.
+   ========================================================= */
+
+/* The faint glow behind cream text over a photo, as on the links */
+.nav--light .nav__donate {
+  text-shadow: var(--glow-on-photo);
+}
+
+/* ---------- Donate + you: a matched pair ----------
+   Same height, same surface, sitting close: a faint clay wash inside a fine clay
+   outline on the cream page, frosted glass over a photo. Signed out, a quiet
+   "Sign in" label sits in your place. Hover (or tap) opens a small card under
+   either: a quick sign-in, or your Sadhana Space. */
+.nav__donate {
+  transition:
+    color var(--tone-t),
+    border-color var(--tone-t),
+    background-color var(--tone-t),
+    text-shadow var(--tone-t),
+    backdrop-filter var(--tone-t),
+    -webkit-backdrop-filter var(--tone-t);
+}
+
+/* The pill itself: Button, variant tint, size sm (button.css) */
+.nav__donate {
+  position: relative;
+  flex: none;
+}
+
+.nav--light .nav__donate {
+  color: var(--on-dark);
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  backdrop-filter: var(--frost-filter);
+  -webkit-backdrop-filter: var(--frost-filter);
+}
+
+/* Donate: hover firms its outline. As its panel opens, the outline firms and the pill
+   fills with clay from the top, on the same curve and at the same moment as the sheet
+   unfolding below it, as if one movement pours down through both. The fill is a clay
+   layer with the word in cream, so where the clay has reached, the word is cream, and
+   where it hasn't, still clay. Letting go, it draws back up with the sheet. */
+.nav--light .nav__donate:hover {
+  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
+}
+
+.nav__item--donate.is-open .nav__donate {
+  border-color: var(--clay-600);
+  text-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Donate's clay fill */
+.nav__fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  background: var(--clay-600);
+  color: var(--on-clay);
+  text-shadow: none;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  /* Same as the sheet (or card) folding back up */
+  transition: clip-path var(--sheet-fold);
+}
+
+/* Its word trims the trailing letterspace like the label's, so the two sit exactly
+   one over the other */
+.nav__fill > span {
+  margin-right: calc(-1 * var(--track-label));
+}
+
+/* Same as the sheet unfolding (.nav--panel .nav__fold) */
+.nav__item--donate.is-open .nav__fill {
+  clip-path: inset(0);
+  transition: clip-path var(--sheet-unfold);
+}
+
+/* Donate's panel spans the whole header, so its item stays unpositioned;
+   the small cards under Sign in / your initial anchor to their own item */
+.nav__item--donate {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Small laptops: a little tighter, so everything stays on one line */
+@media (max-width: 1180px) {
+  .nav__donate {
+    --track-label: 0.12em;
+    padding-inline: 16px;
+  }
+}
+
+/* Reduced motion: the clay fades in, in step with the sheet, instead of pouring */
+@media (prefers-reduced-motion: reduce) {
+  .nav__fill {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity var(--sheet-fold);
+  }
+  .nav__item--donate.is-open .nav__fill {
+    opacity: 1;
+    transition: opacity var(--sheet-unfold);
+  }
+}
+
+/* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
+:root[data-nav-layout='compact'] .nav__item--donate {
+  display: none;
+}

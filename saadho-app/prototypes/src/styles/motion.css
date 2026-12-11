@@ -1,0 +1,12 @@
+/*
+  Motion shared across components. Registered custom properties live here, once,
+  so any component can animate them no matter which stylesheets a page loads.
+*/
+
+/* The colour bloom's radius (nav panel photos and links, menu photos): registered so
+   it animates smoothly instead of jumping */
+@property --bloom {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}

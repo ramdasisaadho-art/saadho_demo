@@ -1,0 +1,125 @@
+import { useEffect, useMemo, useRef } from 'react';
+import { Logo } from '../../Logo.jsx';
+import { cx } from '../../../lib/cx.js';
+import { useNavContent } from '../navContent.js';
+import { useNavMenus } from './useNavMenus.js';
+import { useNavSheet } from './useNavSheet.js';
+import { useAccountSwap } from './useAccountSwap.js';
+import { NavSections } from './NavSections.jsx';
+import { DonateMenu } from './DonateMenu.jsx';
+import { AccountMenu } from './AccountMenu.jsx';
+import { SignInMenu } from './SignInMenu.jsx';
+import { MenuButton } from './MenuButton.jsx';
+import './navbar.css';
+
+/**
+ * A still header. Nothing moves; only light changes.
+ *
+ * Laptop: logo · six links · Donate · Sign in (or, once signed in, your circle), always in place.
+ * Phone:  logo · ☰, always (after scrolling, the bottom bar rises as well).
+ *
+ * At the top it is clear, with a soft shade behind it over photos. Once you scroll,
+ * a pane of glass fades in: smoky over dark surfaces, milky over the cream page.
+ * Hovering a link turns the header into one solid cream sheet: the bar fades to cream
+ * as its text turns to ink, then the sheet unfolds below it, the section's pages
+ * settling in one quiet list under the logo, its photo resting on the right, printed
+ * onto the paper. Moving between links keeps the sheet open; its height follows each
+ * list. Letting go folds it back up into the bar.
+ *
+ * Sign in and the account open a small card under themselves on hover (or tap): a quick
+ * sign-in (number → one-time code), or your Sadhana Space pages and Sign out. The card
+ * unfolds like the sheet; signing in or out, it folds away first, then your circle (or
+ * "Sign in") eases into place while the items beside it drift over to make room.
+ *
+ * What it shows comes from the navigation content (useNavContent: navData.js now, the
+ * CMS later); the same content drives the phone menu and bottom bar.
+ * The parts: NavSections, DonateMenu, AccountMenu / SignInMenu, MenuButton; their state
+ * lives in useNavMenus (what's open), useNavSheet (how the sheet moves) and
+ * useAccountSwap (signing in and out).
+ *
+ * surface: what lies beneath the header right now ('dark' | 'light').
+ * glassTone: 'auto' (adapts as above) | 'light' (always milky once scrolled).
+ * burgerRef: attached to the ☰ button, so the app can drain the menu's ripple back into it.
+ * rowRef: attached to the row, so the app can tell whether the full header fits (useNavLayout).
+ * compact: the logo · ☰ layout is showing (its CSS follows <html data-nav-layout>).
+ */
+export function Navbar({
+  active,
+  user,
+  onSignIn,
+  onSignOut,
+  surface = 'light',
+  glassTone = 'auto',
+  scrolled,
+  menuOpen,
+  menuDelay,
+  onToggleMenu,
+  burgerRef,
+  rowRef,
+  compact,
+}) {
+  const header = useRef(null);
+  const nav = useNavContent();
+  const panelKeys = useMemo(() => nav.panels.map((s) => s.key), [nav]);
+  const menus = useNavMenus(header, { panelKeys });
+  const { close } = menus;
+
+  // Any open panel or card lets go when the page scrolls past the top, the phone menu
+  // opens, or the header hands over to the compact layout (where its sheet has no links)
+  useEffect(() => {
+    close();
+  }, [scrolled, menuOpen, compact, close]);
+
+  const openSection = nav.panels.find((s) => s.key === menus.openKey);
+  const panelOpen = Boolean(openSection);
+  const sheet = useNavSheet({ rootRef: header, sectionKey: openSection?.key ?? null, menuOpen });
+  const swap = useAccountSwap(Boolean(user), close);
+
+  // The open sheet is cream, so the header turns to ink with it.
+  const overDark = surface === 'dark' && !panelOpen && !menuOpen && !(glassTone === 'light' && scrolled);
+  // The glass stays (in its own tone) while a panel's sheet covers it, so the page under
+  // the bar is blurred at every moment of the sheet fading in or out. The phone menu's
+  // ripple is its own paper, spreading under the bar: there the glass clears once the
+  // ripple has passed beneath it (navbar.css, .nav--menu)
+  const glass = scrolled && !menuOpen;
+  const glassDark = surface === 'dark' && glassTone !== 'light';
+
+  return (
+    <header
+      ref={header}
+      className={cx(
+        'nav',
+        overDark && 'nav--light',
+        glass && 'nav--glass',
+        glass && glassDark && 'nav--glass-dark',
+        panelOpen && 'nav--panel',
+        scrolled && 'nav--scrolled',
+        menuOpen && 'nav--menu',
+        sheet.folding && 'nav--folding',
+        sheet.switching && 'nav--switching',
+      )}
+      style={{
+        ...(sheet.height ? { '--panel-h': `${sheet.height}px` } : null),
+        // When the phone menu's ripple has spread under the bar (App.jsx, ripple.js)
+        ...(menuDelay != null ? { '--menu-delay': `${menuDelay}ms` } : null),
+      }}
+    >
+      <div className="nav__scrim" aria-hidden="true" />
+      <div className="nav__sheet" aria-hidden="true" />
+      <div className="nav__fold" aria-hidden="true" />
+      <div ref={rowRef} className="container nav__inner">
+        <a className="nav__logo" href="#/" aria-label="Saadho home">
+          <Logo />
+        </a>
+        <NavSections active={active} menus={menus} />
+        {nav.donate && <DonateMenu donate={nav.donate} menus={menus} />}
+        {user ? (
+          <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} />
+        ) : (
+          <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} />
+        )}
+        <MenuButton open={menuOpen} onClick={onToggleMenu} buttonRef={burgerRef} />
+      </div>
+    </header>
+  );
+}

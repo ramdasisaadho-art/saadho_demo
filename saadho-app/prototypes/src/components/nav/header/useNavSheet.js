@@ -1,0 +1,57 @@
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { afterTransitions } from '../../../lib/motion.js';
+
+/**
+ * How the header's cream sheet moves as panels open, switch and close (navbar.css):
+ *   folding    just let go (of a panel or the phone menu): for a moment the bar keeps its
+ *              paper while the sheet folds up into it (.nav--folding delays the tone)
+ *   switching  moved from one panel straight to another: the new list needn't wait for
+ *              the fold, so it arrives as soon as the last one has faded (.nav--switching)
+ *   height     the open panel's own height, measured, so any number of pages (or a long
+ *              label that wraps) fits; kept from the last panel while the sheet folds away
+ * Folding and switching are set during render, so each lands in the same style change
+ * as the open or close itself; the height is measured before the browser paints.
+ *
+ * rootRef: the header; sectionKey: the open panel's key (or null); menuOpen: the phone menu.
+ */
+export function useNavSheet({ rootRef, sectionKey, menuOpen }) {
+  const [height, setHeight] = useState(null);
+  useLayoutEffect(() => {
+    if (sectionKey === null) return;
+    const panel = rootRef.current?.querySelector(`.nav__panel[data-panel="${CSS.escape(sectionKey)}"]`);
+    if (!panel) return;
+    const measure = () => setHeight(panel.offsetHeight);
+    measure();
+    if (!('ResizeObserver' in window)) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(panel);
+    return () => ro.disconnect();
+  }, [sectionKey, rootRef]);
+
+  const sheetOpen = sectionKey !== null || menuOpen;
+  const [wasOpen, setWasOpen] = useState(sheetOpen);
+  const [folding, setFolding] = useState(false);
+  if (sheetOpen !== wasOpen) {
+    setWasOpen(sheetOpen);
+    setFolding(!sheetOpen);
+  }
+  useEffect(() => {
+    if (!folding) return;
+    // The bar's tone waits for the fold, then clears (navbar.css, .nav--folding): once
+    // everything letting go set moving in the header has settled, back to the quick tone
+    let live = true;
+    afterTransitions(rootRef.current).then(() => live && setFolding(false));
+    return () => {
+      live = false;
+    };
+  }, [folding, rootRef]);
+
+  const [shownKey, setShownKey] = useState(sectionKey);
+  const [switching, setSwitching] = useState(false);
+  if (sectionKey !== shownKey) {
+    setShownKey(sectionKey);
+    setSwitching(sectionKey !== null && shownKey !== null);
+  }
+
+  return { folding, switching, height };
+}

@@ -1,0 +1,491 @@
+/* =========================================================
+   Phone bottom bar: rises once you scroll
+   ========================================================= */
+
+/* Only in the compact layout (logo · ☰), which useNavLayout sets on <html> */
+.tabbar {
+  display: none;
+}
+
+:root[data-nav-layout='compact'] .tabbar {
+  display: grid;
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-tabbar);
+  grid-template-columns: repeat(5, 1fr);
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  /* Hidden once it has slid away, so its shadow doesn't linger at the screen's foot */
+  visibility: hidden;
+  transition:
+    transform 480ms var(--ease-tone),
+    visibility 0s linear 480ms;
+}
+
+/* Rises with a soft start and a long settle (after the menu, as it folds away) */
+.tabbar.is-shown {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 720ms var(--ease-unfold) 240ms,
+    visibility 0s;
+}
+
+/* Glass panes, cross-faded like the header's */
+.tabbar::before,
+.tabbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Quick, like the header's: sections pass under the bar fast while scrolling */
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.tabbar::before {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--glass-milky) 78%, transparent) 0%, color-mix(in srgb, var(--paper) 56%, transparent) 100%);
+  backdrop-filter: var(--glass-milky-filter);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 -1px 0 var(--edge-soft),
+    0 -14px 34px -22px rgba(45, 30, 20, 0.25);
+}
+
+.tabbar::after {
+  opacity: 0;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--glass-smoky) 56%, transparent) 0%, color-mix(in srgb, var(--glass-smoky) 34%, transparent) 100%);
+  backdrop-filter: var(--glass-smoky-filter);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.14);
+}
+
+/* What a filled icon's cut-outs show (the book's spine): the glass behind the bar */
+.tabbar {
+  --fill-cut: var(--glass-milky);
+}
+
+.tabbar--dark {
+  --fill-cut: var(--glass-smoky);
+}
+
+.tabbar--dark::before {
+  opacity: 0;
+}
+
+.tabbar--dark::after {
+  opacity: 1;
+}
+
+/* As designed in saadho-animations/menu: brush icons over small capitals */
+.tabbar__item {
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: 600 10.5px/1 var(--font-sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  position: relative;
+  color: var(--ink-3);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: color var(--dur-quick) var(--ease-tone);
+}
+
+/* Letterspacing leaves air after the last letter; take it back so words sit centred */
+.tabbar__item > span {
+  margin-right: -0.13em;
+  white-space: nowrap;
+}
+
+/* The icons: filled brush strokes, drawn with the logo's hand (tabIcons.js, and the
+   mark's two waves for Menu) */
+.tabbar__item .tab-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  fill: currentColor;
+  transition: transform 250ms var(--ease);
+}
+
+/* =========================================================
+   Pressing, as designed in saadho-animations/menu.
+   Hover leaves a trace of ink in the icon (and lifts it a hair). Pressing squashes it
+   and the ink starts to soak in. On release it springs back, plays, and a fine ring
+   spreads from it (TabBar.jsx sets data-press on the tab, data-play on its icon).
+   Selected (the page you're on), the ink fills the icon and the label rests on the
+   logo's lower wave, as the menu marks the current section. Moving to another page,
+   the new tab fills and its wave draws out as the old one's empties and draws back.
+   ========================================================= */
+.tab-icon .i-fill {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-tone);
+}
+
+.tab-icon .i-book path:last-child {
+  transition: fill 300ms var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .tabbar__item:hover > .tab-icon .i-fill {
+    opacity: 0.14;
+  }
+  .tabbar__item:hover > .tab-icon {
+    transform: translateY(calc(-1px * var(--motion)));
+  }
+}
+
+.tabbar__item:active > .tab-icon .i-fill {
+  opacity: 0.5;
+  transition-duration: 120ms;
+}
+
+.tabbar__item:active > .tab-icon {
+  transform: scale(calc(1 - 0.14 * var(--motion)));
+  transition-duration: 100ms;
+}
+
+.tabbar__item[aria-current='page'] > .tab-icon .i-fill {
+  opacity: 1;
+  transition: opacity 450ms var(--ease-tone) 100ms;
+}
+
+/* In the filled book the spine shows as a cut through to the glass */
+.tabbar__item[aria-current='page'] > .tab-icon .i-book path:last-child {
+  fill: var(--fill-cut);
+  transition-delay: 100ms;
+}
+
+/* Released: springs back past its size and settles */
+.tabbar__item[data-press] > .tab-icon {
+  animation: tab-release 600ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+/* …and a fine ring spreads from the icon's centre (just above the label) */
+.tabbar:not(.tabbar--text) .tabbar__item::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 7.75px);
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabbar:not(.tabbar--text) .tabbar__item[data-press]::after {
+  animation: tab-ring 650ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Selected (the page you're on): the label rests on the logo's lower wave, drawn out
+   from the left */
+.tabbar:not(.tabbar--text) .tabbar__item > span {
+  position: relative;
+}
+
+.tabbar:not(.tabbar--text) .tabbar__item > span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3.5px);
+  width: 30px;
+  height: 4.5px;
+  margin-left: -15px;
+  background: currentColor;
+  opacity: 0.8;
+  transform: scaleX(0);
+  /* stretched flatter so it reads as water, not a chevron */
+  transform-origin: 12% 50%;
+  -webkit-mask: var(--logo-wave) center / 100% 100% no-repeat;
+  mask: var(--logo-wave) center / 100% 100% no-repeat;
+  transition: transform 220ms ease-in;
+}
+
+.tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
+  transform: none;
+  transition: transform 700ms var(--ease-icon) 220ms;
+}
+
+/* The current page: the logo's clay, and its icon a touch heavier */
+.tabbar__item[aria-current='page'] {
+  color: var(--clay-600);
+}
+
+.tabbar__item[aria-current='page'] .tab-icon {
+  stroke: currentColor;
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.tabbar--dark .tabbar__item {
+  color: color-mix(in srgb, var(--on-dark) 72%, transparent);
+}
+
+.tabbar--dark .tabbar__item[aria-current='page'] {
+  color: var(--on-dark);
+}
+
+/* An icon's play: the sun rises and its rays appear, the flame lifts over the opening
+   book, the lotus opens, the head settles onto the shoulders. The current page's icon
+   plays once as the bar first rises on a page; any icon plays when its tab is released
+   (data-play) */
+.tab-icon g {
+  transform-box: fill-box;
+}
+
+.tab-icon .i-sun {
+  transform-origin: 50% 100%;
+}
+
+.tab-icon .i-rays path,
+.tab-icon .i-head {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.tab-icon .i-flame {
+  transform-origin: 50% 100%;
+}
+
+.tab-icon .i-book {
+  transform-origin: 50% 60%;
+}
+
+.tab-icon .i-petal-c {
+  transform-origin: 50% 100%;
+}
+
+.tab-icon .i-petal-l {
+  transform-origin: 100% 100%;
+}
+
+.tab-icon .i-petal-r {
+  transform-origin: 0 100%;
+}
+
+.tab-icon .i-body {
+  transform-origin: 50% 100%;
+}
+
+/* The pace of each icon's motion; rising with the bar, it waits until the bar has risen
+   most of the way */
+.tabbar.is-greeting .tabbar__item[aria-current='page'] .tab-icon {
+  --play: 850ms;
+  --after: 360ms;
+}
+
+.tabbar .tabbar__item .tab-icon[data-play] {
+  --play: 850ms;
+  --after: 0ms;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-sun {
+  animation: tab-rise var(--play) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path {
+  animation: tab-pop calc(var(--play) * 0.7) cubic-bezier(0.3, 0.7, 0.3, 1.2) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path:nth-child(1) {
+  animation-delay: calc(var(--after) + var(--play) * 0.32);
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path:nth-child(2) {
+  animation-delay: calc(var(--after) + var(--play) * 0.22);
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-rays path:nth-child(3) {
+  animation-delay: calc(var(--after) + var(--play) * 0.42);
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-flame {
+  animation: tab-flame var(--play) cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--after) + var(--play) * 0.18) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-book {
+  animation: tab-book var(--play) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-petal-c {
+  animation: tab-grow var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.15) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-petal-l {
+  animation: tab-open-l var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.2) calc(var(--after) + var(--play) * 0.12) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-petal-r {
+  animation: tab-open-r var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.2) calc(var(--after) + var(--play) * 0.12) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-head {
+  animation: tab-nod var(--play) ease-out var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-body {
+  animation: tab-book calc(var(--play) * 0.8) var(--ease-icon) var(--after) both;
+}
+
+/* Live: Satsang turns clay on Sunday morning, whichever page you're on */
+.tabbar__item.is-live {
+  color: var(--clay-600);
+}
+
+.tabbar--dark .tabbar__item.is-live {
+  color: var(--clay-300);
+}
+
+/* Words only (?bar=text): the current one in clay, resting on a fine line as in the header */
+.tabbar--text .tabbar__item {
+  height: 52px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.tabbar--text .tabbar__item span {
+  position: relative;
+}
+
+.tabbar--text .tabbar__item span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0.12em;
+  top: calc(100% + 7px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.tabbar--text .tabbar__item[aria-current='page'] span::after {
+  opacity: 0.6;
+}
+
+/* The bar icons' motions (from saadho-animations/menu/saadho-menu.css) */
+@keyframes tab-release {
+  0% {
+    transform: scale(0.86);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tab-ring {
+  from {
+    opacity: 0.5;
+    transform: scale(0.42);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes tab-rise {
+  from {
+    transform: translateY(3.5px) scale(0.9);
+    opacity: 0.25;
+  }
+}
+
+@keyframes tab-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes tab-flame {
+  0% {
+    transform: translateY(3px) scale(0.2);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(-0.5px) scale(1.15, 1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tab-book {
+  from {
+    transform: scaleX(0.82);
+  }
+}
+
+@keyframes tab-grow {
+  from {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes tab-open-l {
+  from {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes tab-open-r {
+  from {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes tab-nod {
+  0% {
+    transform: translateY(-3px);
+  }
+  45% {
+    transform: translateY(0.7px);
+  }
+  72% {
+    transform: translateY(-0.3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Reduced motion: the bar is simply there once you scroll, instead of rising (its
+   glass still changes tone gently); a selected tab's wave fades in instead of drawing
+   out. The press's spring, ring and play are keyframes, which end at once (base.css) */
+@media (prefers-reduced-motion: reduce) {
+  .tabbar,
+  .tabbar.is-shown {
+    transform: none;
+    transition: none;
+  }
+  .tabbar:not(.tabbar--text) .tabbar__item > span::after {
+    transform: none;
+    opacity: 0;
+    transition: opacity 220ms var(--ease-tone);
+  }
+  .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
+    opacity: 0.8;
+    transition: opacity 450ms var(--ease-tone) 100ms;
+  }
+}

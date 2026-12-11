@@ -1,0 +1,529 @@
+/* =========================================================
+   Full-screen menu (phones & tablets). Sits under the header (50) and bottom bar (60).
+
+   One quiet, centred list at a time, like a book's contents page. Air instead of
+   lines, no chevrons. The first level rests in the middle of the page with Donate
+   and the account at the foot; a section's level centres its pages above its photo,
+   which runs edge to edge along the bottom, printed onto the paper.
+   Levels cross-fade in place; nothing slides.
+
+   Opening (from the design in saadho-animations/menu): a ripple spreads from the
+   button you pressed, like the drop in the logo's mark falling onto its waves. It is
+   solid paper from the first moment (only its soft rim is a shade darker), so the page
+   never shows through. The header's glass clears and its logo turns to clay as the
+   ripple passes beneath them. Lines rise in once the ripple has passed them.
+   Closing: the lines fade and sink a little first, then the ripple drains back into
+   the button.
+   ========================================================= */
+
+/* The ripple: the menu (its paper and everything on it) shows through a circle centred
+   on the button (--rx, --ry; set in MenuOverlay.jsx) that widens to past the farthest
+   corner (--rr). Nothing of the menu exists outside that circle, so its lines can never
+   appear over the page, and the edge stays crisp at every size. (A scaled-up circle
+   blurs: phones can't draw one that large sharply.) */
+/* Only the circle's size moves (--rip); its centre is wherever you pressed, at once */
+@property --rip {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The ripple's pace, shared by the paper and its rim. ripple.js reads --ripple-open
+   (its curve tells the header when the ripple has spread beneath it) */
+.menu,
+.menu-rim {
+  --ripple-open: 740ms cubic-bezier(0.62, 0, 0.2, 1);
+  --ripple-drain: 520ms cubic-bezier(0.6, 0, 0.75, 0.2) 100ms;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  overflow: hidden;
+  background: var(--paper);
+  --rip: 0px;
+  clip-path: circle(var(--rip) at var(--rx, 100%) var(--ry, 0));
+  visibility: hidden;
+  /* Draining back: after the lines have gone, gathering speed into the button */
+  transition:
+    --rip var(--ripple-drain),
+    visibility 0s linear 620ms;
+}
+
+.menu.is-open {
+  --rip: var(--rr, 150vmax);
+  visibility: visible;
+  transition:
+    --rip var(--ripple-open),
+    visibility 0s;
+}
+
+/* The ripple's edge: a fine clay line travelling just outside the paper, on the same
+   curve, so the wave reads even where the page beneath is cream too */
+.menu-rim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-menu) - 1);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--clay-600) 26%, transparent);
+  --rip: 2px;
+  clip-path: circle(var(--rip) at var(--rx, 100%) var(--ry, 0));
+  visibility: hidden;
+  transition:
+    --rip var(--ripple-drain),
+    visibility 0s linear 620ms;
+}
+
+.menu-rim.is-open {
+  --rip: calc(var(--rr, 150vmax) + 2px);
+  visibility: visible;
+  transition:
+    --rip var(--ripple-open),
+    visibility 0s;
+}
+
+/* The levels scroll over the ripple (on short screens, or a long list) */
+.menu__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* No scrollbar: it would narrow the menu against the header above it */
+  scrollbar-width: none;
+}
+
+.menu__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* All levels share one place on the page. The level on show sets the height (so the
+   page scrolls only as far as it needs); the others lie over it, out of the flow, at
+   the same size they had, so nothing shifts while they fade. */
+.menu__inner {
+  position: relative;
+  overflow: clip;
+}
+
+.menu__level {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* Below the header, with a little air */
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 0;
+  visibility: hidden;
+  transition: visibility 0s linear 320ms;
+}
+
+.menu__level:not(.is-shown) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.menu__level.is-shown {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ---------- Arrival: each line rises in once the ripple has passed it ----------
+   Leaving, lines fade and sink a little before the ripple drains. */
+
+.menu__rise {
+  opacity: 0;
+  transform: translateY(calc(14px * var(--motion)));
+  transition:
+    opacity 160ms ease,
+    transform 300ms ease-in;
+}
+
+.menu.is-open .menu__level.is-shown .menu__rise {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms ease calc(270ms + var(--i, 0) * 50ms),
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1) calc(270ms + var(--i, 0) * 50ms);
+}
+
+/* ---------- First level: the six sections, in the middle of the page ---------- */
+
+/* The bottom bar steps away while the menu is open, so the foot sits near the edge */
+.menu__root {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+.menu__sections {
+  /* Centred in the room between header and foot; a touch above true centre reads as centred */
+  margin-block: auto;
+  padding-bottom: 4vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu__section {
+  /* A button (opens its level) or, for a section without pages, a link: the same either way */
+  display: inline-block;
+  padding-block: 0.36em;
+  font: 300 clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem) / 1.15 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  /* As in the header: the current section is simply the brightest */
+  opacity: 0.62;
+  transition: opacity 400ms var(--ease);
+}
+
+/* The current section takes the logo's clay, as in the header and the bottom bar,
+   and rests on the logo's lower wave, which draws out once the ripple has settled */
+.menu__section.is-current {
+  opacity: 1;
+  color: var(--clay-600);
+}
+
+.menu__section.is-current::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.02em;
+  width: 30px;
+  height: 8px;
+  margin-left: -15px;
+  background: currentColor;
+  opacity: 0.75;
+  transform: scaleX(calc(1 - var(--motion)));
+  transform-origin: 15% 50%;
+  -webkit-mask: var(--logo-wave) center / contain no-repeat;
+  mask: var(--logo-wave) center / contain no-repeat;
+  transition: transform 200ms ease;
+}
+
+.menu.is-open .menu__level.is-shown .menu__section.is-current::after {
+  transform: none;
+  transition: transform 700ms var(--ease-icon) 620ms;
+}
+
+.menu__section:active {
+  opacity: 1;
+}
+
+/* Sunday morning: a small clay word beside Satsang */
+.menu__section {
+  position: relative;
+}
+
+.menu__live {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 0.55em;
+  font-size: 10px;
+  color: var(--clay-600);
+}
+
+/* ---------- The next Satsang, above the foot (preview: ?menu=next) ----------
+   One quiet doorway, the way brand menus feature a single campaign: a small label,
+   the day in light Fraunces, its time and language, and the way in. */
+
+.menu__next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 320px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.menu__next-label {
+  color: var(--clay-600);
+}
+
+.menu__next-day {
+  margin-top: 6px;
+  font: 300 var(--fs-statement-m) / 1.25 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  color: var(--ink);
+}
+
+.menu__next-meta {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.menu__next-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--clay-600);
+}
+
+.menu__next-cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur) var(--ease);
+}
+
+.menu__next:active .menu__next-cta svg {
+  transform: translateX(calc(3px * var(--motion)));
+}
+
+@media (hover: hover) {
+  .menu__section:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------- The foot: Donate + account, as at the header's right end ---------- */
+
+.menu__foot {
+  padding-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* The header's tint pill (Button), a touch larger for thumbs; a press (or, with a
+   mouse, hover) fills it with clay */
+.menu__donate {
+  --h: 44px;
+  padding-inline: 24px;
+}
+
+.menu__donate:active {
+  background: var(--clay-600);
+  border-color: var(--clay-600);
+  color: var(--on-clay);
+}
+
+@media (hover: hover) {
+  .menu__donate:hover {
+    background: var(--clay-600);
+    border-color: var(--clay-600);
+    color: var(--on-clay);
+  }
+}
+
+.menu__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+/* ---------- Your space: who you are, then your pages ----------
+   Your photo (or initial) above your name, centred like everything in the menu;
+   if there's no name yet, the number or email you signed in with. */
+
+.menu__who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.menu__who-name {
+  max-width: min(100%, 320px);
+  font: 300 var(--fs-statement-m) / 1.25 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.menu__who-name--contact {
+  font: 400 var(--fs-md) / 1.35 var(--font-sans);
+  color: var(--ink-2);
+}
+
+/* ---------- A section: name and pages centred above the photo ---------- */
+
+.menu__group {
+  margin-block: auto;
+  padding-block: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The section's name, as the header shows it; tap to return.
+   The chevron hangs outside so the word itself sits on the centre line. */
+.menu__back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: 14px;
+  padding-inline: 12px;
+  color: var(--ink);
+}
+
+.menu__back svg {
+  position: absolute;
+  right: 100%;
+  width: 16px;
+  height: 16px;
+  margin-right: -6px;
+  stroke-width: 1.5;
+  color: var(--ink-3);
+  transition: transform var(--dur) var(--ease);
+}
+
+.menu__back:active svg {
+  transform: translateX(calc(-3px * var(--motion)));
+}
+
+.menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu__links a {
+  display: block;
+  padding-block: 0.55em;
+  font: 300 clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem) / 1.2 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.menu__links a:active,
+.menu__links a:focus-visible {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .menu__links a:hover {
+    color: var(--ink);
+  }
+}
+
+.menu__more {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 22px;
+  padding: 6px 0;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.menu__more span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--clay-600);
+}
+
+.menu__more svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Sign in / My Sadhana Space levels: no photo, so the group sits in the middle ---------- */
+
+.menu__pages--plain {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+
+.menu__lede {
+  max-width: 22ch;
+  margin-bottom: 28px;
+  font: 300 var(--fs-statement-m) / 1.35 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  color: var(--ink);
+}
+
+.menu__form {
+  width: min(100%, 340px);
+}
+
+/* Signed in: the drawn check and its words sit on the menu's centre line */
+.menu__form .signin--done {
+  justify-content: center;
+}
+
+.menu__signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 28px;
+  color: var(--ink-3);
+}
+
+.menu__signout svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.5;
+}
+
+/* ---------- The photo, edge to edge along the bottom (BloomPhoto.jsx) ----------
+   Printed onto the paper, as in the header: only a short feather where it meets the
+   page; the photo itself stays crisp. */
+
+.menu__photo {
+  position: relative;
+  align-self: stretch;
+  /* About a third of the screen; gives way (down to 150px) when a long list needs the room */
+  flex: 1 1 0;
+  min-height: 150px;
+  max-height: min(34vh, 440px);
+  margin-inline: calc(-1 * var(--gutter));
+  /* Its pace: once the level has settled in, and slower than the header's */
+  --photo-in: 900ms var(--ease-tone) 320ms;
+  --photo-out: 200ms var(--ease-tone);
+  --photo-reset: 320ms;
+  --settle: 2.4s var(--ease-settle);
+  --settle-delay: 200ms;
+  --bloom-pace: 1.8s var(--ease-bloom);
+  --bloom-delay: 520ms;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
+}
+
+/* The menu belongs to the compact layout: with the full header it never shows, even for
+   the moment before App.jsx closes it (useNavLayout sets data-nav-layout on <html>) */
+:root:not([data-nav-layout='compact']) .menu,
+:root:not([data-nav-layout='compact']) .menu-rim {
+  display: none;
+}
+
+/* Reduced motion: no ripple; the paper simply fades in and out, and its lines fade
+   in where they rest (--motion). The ripple's opening takes no time, so the header
+   (which waits for it, ripple.js) changes along with the fade. */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu-rim {
+    --ripple-open: 0ms linear;
+  }
+  .menu,
+  .menu.is-open {
+    clip-path: none;
+  }
+  .menu-rim {
+    display: none;
+  }
+  .menu {
+    opacity: 0;
+    transition:
+      opacity 200ms var(--ease-tone),
+      visibility 0s linear 200ms;
+  }
+  .menu.is-open {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-tone);
+  }
+}

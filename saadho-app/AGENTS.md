@@ -1,0 +1,163 @@
+# AGENTS.md
+
+How to work in this repository. Read it before changing code. These rules apply to people
+and AI agents alike.
+
+## What this is
+
+The new saadho.org, prototyped as a React + Vite app in `prototypes/` (plain CSS with design
+tokens, no UI framework). The components here move into the real site, where **content comes
+from a CMS**: editors will add, rename and reorder sections, pages and photos without touching
+code. So prototype code is not throwaway. Write it as if it ships, because it will.
+
+```
+prototypes/                React app (npm run dev → http://localhost:5180, npm run build)
+  src/styles/              tokens.css (every design value), base.css (reset, type roles,
+                           the site-wide reduced-motion policy), motion.css (registered properties)
+  src/components/          shared building blocks: Button, Avatar, BloomPhoto, ArrowList, …
+  src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
+                           navContent.js (checks content), useNavLayout.js (full vs compact)
+  src/lib/                 hooks, motion.js, breakpoints.js, cx.js
+  src/pages/               pages, each with its copy in a content.js
+  scripts/                 sync-tab-icons.mjs (icons from ../saadho-animations)
+assests/                   original photos (served as-is)
+ref/                       site plan and copy documents
+```
+
+The design direction is earthy, calm, meditative and minimal. Motion is slow and soft.
+
+## The rules
+
+### 1. Keep it clean, every time
+
+Each change leaves the code at least as clean as it found it. When a prototyping round
+ends, clean up before moving on:
+
+- Remove dead code, unused files, unused CSS rules and leftover experiments.
+- Remove duplication: if the same markup or styles appear twice, make one shared piece.
+- Remove raw values that should be tokens (see §3).
+- Keep comments and docs true. When structure changes, update `prototypes/README.md` and
+  the comments that point at moved or renamed files.
+- `npm run build` passes, with no console errors in the browser.
+
+Prototype-only behaviour stays at the edges and is labelled, so it's easy to strip:
+preview URL params live in `App.jsx`, and fake data lives in data files. For example,
+`SignInForm` accepting any 6 digits is marked `Prototype:`. Never bury prototype shortcuts
+inside reusable components.
+
+### 2. Content comes from data, never from components
+
+Components must not know what the content is. They render whatever the content gives them.
+
+- **One source of truth for content.** The navigation's content is one object (`nav/navData.js`)
+  in the shape the CMS will send. `NavContentProvider` (in `App.jsx`) shares it, and every
+  part reads it with `useNavContent()`: header, phone menu, bottom bar, footer. Components
+  never import content files directly. New content-driven features follow the same pattern.
+- **Check content once, defensively.** A `normalize…()` function, like `normalizeNav` in
+  `navContent.js`, turns editor input into one dependable shape. It drops incomplete
+  entries, makes keys safe as ids and unique, avoids reserved keys, and warns in
+  development only. It never throws. Document the shape with a JSDoc typedef.
+- **No hardcoded content keys or labels in components.** `s.key === 'satsang'` is a bug.
+  Express it in the content instead, for example `live: { section: 'satsang' }`.
+- **Assets travel with their content.** A section's photo (`src`, `alt`, `position`,
+  `focus`) is part of the section, not a separate map joined by key.
+- **One edit reaches every screen.** A change to a section, page or photo must show up on
+  desktop and mobile alike. If a feature exists in one layout, its content reaches the
+  other too.
+
+### 3. Design values live in tokens
+
+- **Raw values.** Component CSS uses tokens from `src/styles/tokens.css`, never raw hex or
+  `rgba()` palette colours. For a one-off transparency, use
+  `color-mix(in srgb, var(--token) N%, transparent)`. Neutral white highlights and shadow
+  tints inside a local recipe, like the glass or the button glaze, may stay literal.
+- **Global or local.** A value goes in `tokens.css` if two or more components use it, or if
+  it's a brand decision someone might change site-wide: colour, glass, depth, z-index,
+  durations, curves. Choreography and geometry only one component needs are custom
+  properties on that component's root, such as `--tone` or `--panel-h` on `.nav`.
+- **Type.** Use the role classes in JSX (`t-label`, `t-statement`, `t-body`, `t-meta`).
+  Component CSS sets colour and layout only. Never copy the label recipe into a component.
+- **Layers.** z-index comes from the `--z-*` scale.
+
+### 4. Components: small, separate, reusable
+
+- **One component, one file, one stylesheet it imports itself.** A file never styles
+  another component. Import shared components before your own CSS, so the cascade order
+  is guaranteed.
+- **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar,
+  BloomPhoto, ArrowList, and the navigation's DropCard, SectionPanel and MenuLevel. Extend
+  them with a prop or variant rather than copying their markup or CSS.
+- **Keep components to rendering.** Stateful behaviour lives in named hooks, such as
+  `useNavMenus`, `useNavSheet`, `useAccountSwap` and `useNavLayout`, documented at the top.
+- **Never reach into another component's internals.** No `querySelector('.other__class')`
+  across components. Pass refs (`burgerRef`, `rowRef`) and callbacks (`onStepChange`).
+- **Class names.** `block__element`, `block--variant`, and `is-*` or `data-*` for runtime
+  state. Keep selectors flat. When states can't happen together, use one enum attribute
+  rather than several booleans.
+- **Join classes with `cx()`** from `lib/cx.js`.
+
+### 5. Layout must survive any content
+
+Editors will add sections, write long labels and swap photos. Nothing may break.
+
+- **Measure, don't compute.** Never derive sizes from item counts or magic numbers. The
+  header sheet measures its open panel; the drop card measures its contents.
+- **Text may wrap.** Rows use `min-height` plus padding, never a fixed `height`.
+- **Never overflow.** The header switches to logo · ☰ whenever its row doesn't fit
+  (`useNavLayout` sets `data-nav-layout` on `<html>`). Every part's CSS follows that
+  attribute, not its own copy of a media query. The narrow breakpoint is defined only in
+  `lib/breakpoints.js`.
+- **Empty is valid.** A section with no pages is a plain link; a section with no photo
+  renders without one.
+- **Test with awkward content** before calling layout work done: more items, very long
+  labels, missing photos, a renamed section, both layouts, and the 1024–1240px range.
+
+### 6. Motion
+
+- **Timings come from tokens** (`--dur-*`, `--ease-*`, `--fold`/`--unfold`). A
+  component's own choreography is named custom properties anchored to start points
+  (e.g. `--enter`). No anonymous `cubic-bezier()` values in components, except one-off
+  icon keyframes.
+- **Enter and exit get their own transitions**, declared on the state selector. Reset
+  things invisibly once faded, with `transition: x 0s linear <after>`.
+- **Animate `transform` and `opacity`.** `clip-path`, masks and filters are fine on small
+  or short-lived layers. Use `will-change` sparingly.
+- **Never mirror a CSS duration in a JS timer.** Wait for the real motion with
+  `afterTransitions()` / `afterAnimations()` from `lib/motion.js`, narrowed with a filter
+  when unrelated motion may be running. `setTimeout` is only for deliberate pauses, like
+  hover intent or reading time, and those are named constants.
+- **Reduced motion is one policy:** nothing travels, while fades and changes of light stay.
+  - Every slide, rise and zoom multiplies its distance by `--motion`, which is 0 under
+    reduced motion.
+  - Wipes that can't simply stop declare a still alternative in their own CSS, under a
+    `Reduced motion:` comment.
+  - Keyframe plays end at once (`base.css`).
+  - No blanket `!important` blocks in components. Motion run from script checks
+    `prefersReducedMotion()`.
+
+### 7. Accessibility is part of done
+
+- **Keyboard.** Everything works by keyboard: focus opens panels, Esc closes them, and
+  focus follows you into menu levels and back.
+- **States and semantics.** Use `aria-current`, `aria-expanded` and `aria-controls`.
+  Hidden levels and cards are `inert`.
+- **Images.** Meaningful images have alt text from the content; decorative ones use
+  `alt=""` and `aria-hidden`.
+- **Reduced motion** is respected (§6).
+
+### 8. Verify, don't assume
+
+- **Build and console.** Run `npm run build` and check the browser console.
+- **Refactors.** For changes meant to look the same, compare before and after: screenshots
+  of the key states, or computed styles, for the header at the top, both glass tones, every
+  panel and card, the phone menu and its levels, and the bottom bar.
+- **Interaction changes.** Test hover, press, release, keyboard, and resizing across the
+  layout switch, with normal and reduced motion.
+- **Report outcomes plainly**, including anything that changed visibly on purpose and
+  anything not yet verified.
+
+## Writing style
+
+Comments explain *why* in plain words, briefly: the intent, and the design reason behind a
+value. Don't narrate what the code obviously does. User-facing copy follows the content
+documents in `ref/` and lives in data or `content.js` files, not inside components.

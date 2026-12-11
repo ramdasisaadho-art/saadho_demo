@@ -1,0 +1,176 @@
+/*
+  Saadho design tokens
+  Earth palette: cream paper, sand, clay (from the logo), ochre, moss, bark.
+  Everything else in the prototype reads from these variables.
+
+  Two tiers live here:
+    palette  the raw colours (--clay-600, --paper, --ink…)
+    roles    what a colour or recipe is for (--on-clay, --clay-outline, --frost-*,
+             --glass-*…), built from the palette and shared by more than one component
+  Values only one component needs (its choreography, its geometry) stay in that
+  component's CSS, defined on its root.
+
+  In component CSS, colours come from here. A one-off transparency is fine as
+  color-mix(in srgb, var(--token) N%, transparent).
+*/
+:root {
+  /* Surfaces */
+  --paper: #f7f1e7;        /* page background, warm cream */
+  --paper-2: #f0e6d6;      /* alternate section, sand */
+  --paper-3: #e8dbc6;      /* deeper sand, placeholders */
+  --paper-sheet: #faf6ef;  /* a sheet laid over the page: the header's open sheet, drop cards */
+  --surface: #fffcf7;      /* cards, form fields */
+  --bark: #2d221c;         /* dark, cozy evening section */
+  --bark-2: #3b2d25;
+
+  /* Clay: the logo colour, used for actions and emphasis */
+  --clay-50: #fbede5;
+  --clay-100: #f4dacd;
+  --clay-300: #d99a82;
+  --clay-500: #a8492e;
+  --clay-600: #8e3b2a;
+  --clay-700: #74301f;
+  --clay-tint: color-mix(in srgb, var(--clay-600) 4%, transparent);     /* faint wash inside a clay outline */
+  --clay-outline: color-mix(in srgb, var(--clay-600) 34%, transparent); /* fine clay outline: Donate, avatar circles */
+
+  /* Accents, used sparingly */
+  --ochre: #c48a3a;
+  --ochre-soft: #f1e0bf;
+  --moss: #5e6a48;
+  --moss-soft: #e1e3d1;
+
+  /* Text */
+  --ink: #2a2019;
+  --ink-2: #5c4b40;
+  --ink-3: #87756a;
+  --on-dark: #f6ede1;
+  --on-dark-2: #cdbba9;
+  --cream-light: #fff8f0;         /* the brightest cream */
+  --on-clay: var(--cream-light);  /* text on a clay fill */
+
+  /* Lines */
+  --line: #e7dccc;
+  --line-strong: #d2c1aa;
+  --line-dark: rgba(246, 237, 225, 0.16);
+  --edge-soft: rgba(120, 90, 60, 0.08);  /* a faint warm edge where glass or a card meets the page */
+
+  /* Over photos */
+  --shade: #140e0a;  /* deep warm shade: scrims and glows that lift cream text off a photo */
+  --glow-on-photo: 0 1px 12px color-mix(in srgb, var(--shade) 40%, transparent);
+  /* Frost: a small pane of frosted glass on a photo (light buttons, the header's pills) */
+  --frost-edge: color-mix(in srgb, var(--cream-light) 40%, transparent);
+  --frost-fill: color-mix(in srgb, var(--cream-light) 10%, transparent);
+  --frost-filter: blur(12px) saturate(1.2);
+
+  /* Brand: the lower wave of the logo's mark, as a mask (the phone menu's current section,
+     a selected bottom-bar tab) */
+  --logo-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='139 46 76 21'%3E%3Cpath d='M171.75 63.44C165.88 60.89 156.81 58.07 150.15 56.72C142.99 55.27 142.61 55.12 140.8 52.97C139.15 51.01 139.17 50.7 140.98 49.76C142.66 48.89 146 48.78 149.12 49.48C150.29 49.75 153.04 50.35 155.22 50.81C157.73 51.35 161.33 52.71 164.97 54.5C176.9 60.37 177.6 60.36 189.65 54.35C194.38 51.99 199.49 49.8 201 49.49C202.51 49.17 204.56 48.71 205.56 48.46C211.64 46.92 214.25 48.97 210.98 52.7C209.38 54.52 207.09 55.47 201.75 56.53C197.27 57.42 193.22 58.9 189.8 60.91C182.06 65.46 177.78 66.06 171.75 63.44Z'/%3E%3C/svg%3E");
+
+  /* Glass: bars floating over the page (header, phone bottom bar);
+     milky over the cream page, smoky over photos and dark sections */
+  --glass-milky: #fdf9f2;
+  --glass-smoky: #1a120c;
+  --glass-milky-filter: blur(24px) saturate(1.5) brightness(1.04);
+  --glass-smoky-filter: blur(24px) saturate(1.4);
+
+  /* Type */
+  --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 0.9375rem;   /* 15 */
+  --fs-md: 1.0625rem;   /* 17 */
+  --fs-lg: 1.25rem;     /* 20 */
+  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --fs-3xl: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+
+  /* Type roles (see base.css) */
+  --fs-display: clamp(2.6rem, 1.4rem + 4.2vw, 5rem);
+  --fs-title: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+  --fs-statement-s: 1.1875rem;                            /* 19 */
+  --fs-statement-m: clamp(1.3rem, 1.15rem + 0.55vw, 1.625rem);
+  --fs-statement-l: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+  --fs-label: 0.75rem;                                    /* 12 */
+  --track-label: 0.16em;
+
+  /* Shape */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Depth: warm, soft shadows */
+  --shadow-sm: 0 1px 2px rgba(64, 38, 22, 0.06), 0 2px 8px rgba(64, 38, 22, 0.05);
+  --shadow-md: 0 2px 4px rgba(64, 38, 22, 0.05), 0 12px 32px rgba(64, 38, 22, 0.1);
+  --shadow-lg: 0 4px 8px rgba(64, 38, 22, 0.06), 0 24px 64px rgba(64, 38, 22, 0.16);
+  /* A sheet unfolding from under the header */
+  --shadow-sheet: 0 30px 60px -30px rgba(30, 20, 12, 0.35);
+  /* A small card popping over the page (the header's drop cards) */
+  --shadow-pop:
+    0 0 0 1px var(--edge-soft),
+    0 2px 6px rgba(40, 26, 16, 0.05),
+    0 28px 56px -24px rgba(30, 20, 12, 0.4);
+
+  /* Layers: everything that floats, in one order */
+  --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
+  --z-header: 50;
+  --z-tabbar: 60;
+  --z-drawer: 100;
+  --z-skip: 200;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-y: clamp(80px, 10vw, 144px);
+  --nav-h: 84px;      /* the header bar; 64px on phones & tablets (below) */
+  --tabbar-h: 64px;   /* the phone bottom bar, before the safe area */
+
+  /* Motion: slow and soft.
+     How far things travel: every slide, rise and zoom multiplies its distance by this.
+     1, or 0 when someone asks for reduced motion (below): then nothing travels, while
+     fades and changes of light stay. Wipes that can't simply stop (a sheet unfolding,
+     the menu's ripple) have their own still alternative in their component's CSS. */
+  --motion: 1;
+  /* Durations */
+  --dur-press: 80ms;     /* a press sinking in */
+  --dur-quick: 180ms;    /* quick fades; the header's light at rest */
+  --dur: 240ms;          /* hover colour */
+  --dur-fold: 440ms;     /* a sheet folding away */
+  --dur-unfold: 620ms;   /* a sheet unfolding */
+  --dur-slow: 900ms;     /* reveals */
+  --dur-bloom: 1.6s;     /* colour blooming into a photo */
+  --dur-settle: 2.2s;    /* a photo settling back from slightly close */
+  --stagger: 45ms;       /* between lines arriving one after another */
+  /* Curves */
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  /* Light and colour changing (glass, shade, text): even, unhurried, no jump at the start */
+  --ease-tone: cubic-bezier(0.4, 0, 0.2, 1);
+  /* A sheet opening: a soft start, then a long settle, so it glides rather than drops */
+  --ease-unfold: cubic-bezier(0.5, 0, 0.15, 1);
+  /* …and folding away again */
+  --ease-fold: cubic-bezier(0.55, 0, 0.35, 1);
+  /* Colour spreading: a gentle start, a long soft finish */
+  --ease-bloom: cubic-bezier(0.33, 0.1, 0.25, 1);
+  /* A slow zoom coming to rest */
+  --ease-settle: cubic-bezier(0.16, 0.6, 0.2, 1);
+  /* Small drawn marks and icons appearing */
+  --ease-icon: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
+  --unfold: var(--dur-unfold) var(--ease-unfold);
+  --fold: var(--dur-fold) var(--ease-fold);
+}
+
+/* Reduced motion: nothing travels (see --motion); keyframe plays end at once (base.css) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0;
+  }
+}
+
+/* The compact layout (logo · ☰; phones and tablets, or whenever the full header doesn't
+   fit): a lower bar. useNavLayout decides it and sets data-nav-layout on <html>. */
+:root[data-nav-layout='compact'] {
+  --nav-h: 64px;
+}

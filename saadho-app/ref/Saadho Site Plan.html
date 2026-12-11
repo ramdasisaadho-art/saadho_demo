@@ -1,0 +1,325 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Saadho Site Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: one working sheet. Phases first (what to open next), then the site map, the page shapes, and the one list. */
+:root{
+  --bg:#FAF6F0; --surface:#FFFFFF; --fill:#F5EFE6; --fill-strong:#EDE4D6;
+  --text:#241D17; --muted:#56423D; --line:#E4D9CA; --line-strong:#8A726C;
+  --primary:#9E3D24; --tint:#F9E7E1;
+  --ok:#2F6B3F; --part:#8A5A00; --no:#6B5F5A;
+  --serif:"Noto Serif",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1B1613; --surface:#241D19; --fill:#2C2420; --fill-strong:#3A302A;
+  --text:#F3EBE2; --muted:#C9B8AE; --line:#3F342D; --line-strong:#9C877E;
+  --primary:#E58D73; --tint:#3A241D; --ok:#8FCB9D; --part:#E3B45C; --no:#B5A69E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1613; --surface:#241D19; --fill:#2C2420; --fill-strong:#3A302A;
+  --text:#F3EBE2; --muted:#C9B8AE; --line:#3F342D; --line-strong:#9C877E;
+  --primary:#E58D73; --tint:#3A241D; --ok:#8FCB9D; --part:#E3B45C; --no:#B5A69E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:400 15px/1.55 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+main{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:30px;line-height:1.25} h2{font-size:22px} h3{font-size:16px;font-weight:600}
+p{margin:0} .muted{color:var(--muted)} .small{font-size:13px}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:16px}
+.head{display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;vertical-align:-1px;margin-right:6px}
+.s-yes{color:var(--ok)} .s-yes .dot,.dot.s-yes{background:currentColor}
+.s-part{color:var(--part)} .s-part .dot,.dot.s-part{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.s-no{color:var(--no)}
+.counts{display:flex;flex-wrap:wrap;gap:10px}
+.count{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.count b{display:block;font:500 24px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.note{background:var(--tint);border-radius:12px;padding:14px 16px;max-width:76ch}
+.note b{color:var(--primary)}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.phase .tag{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.phase ul,.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.phase li,.col li{font-size:13.5px;display:flex;gap:2px;align-items:baseline}
+.phase li span.n,.col li span.n{color:var(--text)}
+.kind{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.done{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+/* site map */
+.frame{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 14px;background:var(--fill);border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.bar .btn{border:1.5px solid var(--primary);color:var(--primary);border-radius:999px;padding:2px 12px}
+.bar .push{margin-left:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:0}
+.col{padding:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{font-size:14px}
+.ph{font:700 10.5px/1 var(--sans);color:var(--primary);background:var(--tint);border-radius:999px;padding:3px 6px;margin-left:6px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.phone{border:1px solid var(--line-strong);border-radius:24px;background:var(--surface);overflow:hidden;max-width:230px}
+.phone .top{display:flex;justify-content:space-between;padding:10px 12px;background:var(--fill);font-size:12px;font-weight:600}
+.phone .body{padding:26px 12px;color:var(--muted);font-size:12px;text-align:center}
+.phone .bottom{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);font-size:10.5px;text-align:center;font-weight:600}
+.phone .bottom span{padding:9px 2px}
+/* page shapes */
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.shape{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wf{border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);padding:6px;display:flex;flex-direction:column;gap:4px}
+.wf div{background:var(--fill);border-radius:6px;font-size:11.5px;padding:5px 8px;color:var(--muted)}
+.wf div.k{background:var(--fill-strong);color:var(--text);font-weight:600}
+.wf div.a{background:var(--tint);color:var(--primary);font-weight:600}
+.wf.side{flex-direction:row}.wf.side>.rail{flex:0 0 34%;display:flex;flex-direction:column;gap:4px;background:none;padding:0}
+.wf.side>.main{flex:1;display:flex;flex-direction:column;gap:4px;background:none;padding:0;min-width:0}
+/* list */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 13px/1 var(--sans);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+.filters button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11.5px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--fill)}
+td.num{font-variant-numeric:tabular-nums;color:var(--muted)}
+td code{font-size:12.5px;color:var(--muted)}
+tr.grp td{background:var(--fill);font-weight:700;font-size:12.5px}
+</style>
+
+<main>
+  <header class="head">
+    <p class="eyebrow">Public site and My Sadhana Space · 29 Nov 2026</p>
+    <h1>Saadho Site Plan</h1>
+    <p class="muted">Every page, drawer and pop-up in one list, grouped into phases. "In the app" means a page exists at that address today; every page is still redesigned.</p>
+    <div class="legend">
+      <span class="s-yes"><i class="dot"></i>In the app</span>
+      <span class="s-part"><i class="dot"></i>Partly (template or old content)</span>
+      <span class="s-no"><i class="dot"></i>Not in the app yet</span>
+    </div>
+  </header>
+
+  <div class="counts" id="counts"></div>
+
+  <section>
+    <div class="head">
+      <h2>Phases</h2>
+      <p class="muted">One session per phase. Inside a phase, pages are built one at a time: plan, your yes, build, check on the live site.</p>
+    </div>
+    <p class="note"><b>Why not a session per page:</b> pages in a phase share one template and the same parts. Nine program pages are one design. A session per page would re-learn that template each time and drift apart.</p>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Public site map</h2>
+      <p class="muted">The finalized menu of 27 Nov, with the pages the app has beyond it. The small tag is the phase.</p>
+    </div>
+    <div class="two">
+      <div class="shape">
+        <div class="phone">
+          <div class="top"><span>Logo</span><span>Donate</span></div>
+          <div class="body">Page</div>
+          <div class="bottom"><span>Home</span><span>Satsang</span><span>Wisdom</span><span>Sadhana</span><span>☰ Menu</span></div>
+        </div>
+        <p class="small muted">Phone: bottom bar on every page. ☰ Menu opens a full-height drawer.</p>
+      </div>
+      <div class="frame">
+        <div class="bar"><span>Logo</span><span>Satsang</span><span>Wisdom</span><span>Sadhana</span><span>Meet Gurudev</span><span>Sangha</span><span>About</span><span class="btn push">Donate</span><span>Sign in</span></div>
+        <div class="cols" id="map-public"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>My Sadhana Space map</h2>
+      <p class="muted">Side menu on a laptop, a menu drawer on a phone. Some items show only to the people who hold that seva.</p>
+    </div>
+    <div class="frame"><div class="cols" id="map-mss"></div></div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Page shapes</h2>
+      <p class="muted">Seven shapes cover almost every page. Design the shape once, then fill each page.</p>
+    </div>
+    <div class="shapes" id="shapes"></div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>The one list</h2>
+      <p class="muted">In build order.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>Name</th><th>Type</th><th>Address</th><th>Today</th><th>Note</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+const PH = [
+  {id:0, name:'Shared parts', done:'Header, phone menu and footer are live on every public page.'},
+  {id:1, name:'Home', done:'Home is live with its nine sections.'},
+  {id:2, name:'Sadhana and Meet Gurudev', done:'One program page design is live for all nine programs, with the list and Register.'},
+  {id:3, name:'Satsang', done:'Live Satsang, Ask Gurudev and Saadho Community are live.'},
+  {id:4, name:'Wisdom', done:'Talks, Articles, Podcasts, Books and Saadho Naad are live.'},
+  {id:5, name:'About, Sangha and Donate', done:'The remaining public pages are live, with Contact and Privacy.'},
+  {id:6, name:'My Sadhana Space', done:'Every page a sadhak sees after sign-in is in the new look.'},
+  {id:7, name:'My Sadhana Space for sevaks', done:'Maitri and City Sangha pages are in the new look.'},
+  {id:8, name:'Later', done:'Outside this redesign for now.'},
+];
+// [phase, area, group, name, type, address, status, note]
+const P='Public', M='MSS';
+const D = [
+ [0,P,'Shared','Header and desktop menu','Part','every page','part','Live header shows only "Join Community"'],
+ [0,P,'Shared','Phone bottom bar','Part','every page','no','Home · Satsang · Wisdom · Sadhana · Menu'],
+ [0,P,'Shared','Phone menu','Drawer','☰ Menu','no','Full height'],
+ [0,P,'Shared','Footer','Part','every page','no','None saved on the live site'],
+ [0,P,'Shared','Page drawer frame','Drawer','/drawer/{page}','yes','Any page set to open as a drawer'],
+ [0,P,'Shared','Sign in','Pop-up','header','yes',''],
+ [0,P,'Shared','Review your details','Drawer','on forms','yes','For a recognised sadhak'],
+ [0,P,'Shared','Welcome back','Pop-up','/welcome-back','yes',''],
+ [1,P,'Home','Home','Page','/','part','Old content; some links lead nowhere'],
+ [2,P,'Sadhana','Programs and events list','Page','/programs · /events','yes',''],
+ [2,P,'Sadhana','Program Finder','Page','/program-finder','yes',''],
+ [2,P,'Sadhana','Foundational Sadhana Program','Page','/programs/{program}','part','Template exists; page not seen live'],
+ [2,P,'Sadhana','Saadho Well-being','Page','/programs/{program}','part','Template exists; page not seen live'],
+ [2,P,'Sadhana','Panchakshari Naad Sadhana','Page','/programs/{program}','part','A test page is live'],
+ [2,P,'Sadhana','Navratri Naad Meditation','Page','/programs/{program}','part','Template exists; page not seen live'],
+ [2,P,'Sadhana','Svabodh Sadhana Retreat','Page','/programs/svabodh','yes','Also under Meet Gurudev'],
+ [2,P,'Sadhana','Monsoon Sadhana','Page','/programs/{program}','part','Template exists; page not seen live'],
+ [2,P,'Meet Gurudev','Guru Darshan','Page','/programs/{program}','part','Name still to decide'],
+ [2,P,'Meet Gurudev','Ashram Darshan','Page','/programs/{program}','part','Template exists; page not seen live'],
+ [2,P,'Meet Gurudev','Mahashivratri','Page','/programs/{program}','part','Template exists; page not seen live'],
+ [2,P,'Sadhana','Program Session','Page','/programs/{program}/{session}','yes','One date of a program'],
+ [2,P,'Sadhana','Register','Pop-up','on a program page','yes',''],
+ [3,P,'Satsang','Live Satsang','Page','to be set','no','YouTube player'],
+ [3,P,'Satsang','Guidelines','Drawer','on Live Satsang','no','Suggested as a drawer'],
+ [3,P,'Satsang','Take Sutras','Drawer','on Live Satsang','no','Sutras exist in My Sadhana Space'],
+ [3,P,'Satsang','Ask Gurudev','Page','/ask','yes',''],
+ [3,P,'Satsang','What you can ask','Drawer','on Ask Gurudev','no','Suggested as a drawer'],
+ [3,P,'Satsang','Saadho Community','Page','/join','yes',''],
+ [3,P,'Satsang','Satsang registration','Page','/satsangs/{session}/register','yes','With its thanks page'],
+ [4,P,'Wisdom','Talks','Page','/library','part','Library exists; split from Articles not checked'],
+ [4,P,'Wisdom','Articles','Page','/library','part','Library exists; split from Talks not checked'],
+ [4,P,'Wisdom','Topic','Page','/library/topic/{topic}','yes',''],
+ [4,P,'Wisdom','One talk or article','Page','/library/{item}','yes',''],
+ [4,P,'Wisdom','Podcasts','Page','/podcasts','yes',''],
+ [4,P,'Wisdom','One podcast show','Page','/podcasts/{show}','yes','English and Hindi are live'],
+ [4,P,'Wisdom','Books','Page','to be set','no',''],
+ [4,P,'Wisdom','Saadho Naad','Page','to be set','no',''],
+ [5,P,'About','Gurudev','Page','/gurudev','yes',''],
+ [5,P,'About','Five Fires','Page','to be set','no',''],
+ [5,P,'About','Shiva Temple','Page','to be set','no',''],
+ [5,P,'About','Diksha','Page','/diksha','yes','Low-key; drawer suggested'],
+ [5,P,'About','Diksha application','Pop-up','on Diksha','yes',''],
+ [5,P,'Sangha','City Sangha','Page','/local-chapters','yes',''],
+ [5,P,'Sangha','Find your Sangha','Drawer','on City Sangha','no','Suggested as a drawer'],
+ [5,P,'Sangha','Volunteer / Seva','Page','/seva','yes',''],
+ [5,P,'Donate','Donate','Page','/donate','yes',''],
+ [5,P,'Donate','Donation campaign','Page','/donate/{campaign}','yes',''],
+ [5,P,'Donate','Offering','Pop-up','on Donate','yes',''],
+ [5,P,'Footer','Contact','Page','to be set','no',''],
+ [5,P,'Footer','Privacy','Page','to be set','no',''],
+ [5,P,'Footer','Certificate check','Page','/certificate/{code}','yes','Opened from a shared link'],
+ [5,P,'Footer','Unsubscribe','Page','/unsubscribe/{link}','yes','Opened from an email'],
+ [6,M,'Everyone','Sign in','Page','/mss/login','yes','Also as a pop-up over any MSS address'],
+ [6,M,'Everyone','Menu','Drawer','phone only','yes','The side menu on a laptop'],
+ [6,M,'Everyone','Today','Page','/mss','yes','The team\'s own design, with live parts'],
+ [6,M,'Everyone','Satsang','Page','/mss/satsangs','yes',''],
+ [6,M,'Everyone','Programs','Page','/mss/programs','yes',''],
+ [6,M,'Everyone','Program workspace','Page','/mss/programs/{registration}','yes','One per registration'],
+ [6,M,'Everyone','Program space','Page','/mss/{space}','yes','Zoom, dates, venue, recordings, guidelines'],
+ [6,M,'Everyone','Certificates','Page','/mss/certificates','yes',''],
+ [6,M,'Everyone','My Sutras','Page','/mss/sutras','yes',''],
+ [6,M,'Everyone','My Questions','Page','/mss/questions','yes',''],
+ [6,M,'Everyone','Giving','Page','/mss/giving','yes',''],
+ [6,M,'Everyone','Receipt','Page','/mss/giving/receipt/{id}','yes',''],
+ [6,M,'Everyone','Profile','Page','/mss/profile','yes',''],
+ [7,M,'Maitri Sevaks','Maitri Calling','Page','/mss/maitri','yes','Callers only'],
+ [7,M,'Maitri Sevaks','One sadhak and call form','Page','/mss/maitri/{sadhak}','yes',''],
+ [7,M,'Maitri Sevaks','After the call','Page','/mss/maitri/{sadhak}/done','yes',''],
+ [7,M,'Maitri Sevaks','Daily invocation','Page','/mss/maitri/invocation','yes',''],
+ [7,M,'Coordinators and leads','My Maitri Sevaks','Page','/mss/maitri-team','yes','Coordinators only'],
+ [7,M,'Coordinators and leads','My City Sangha','Page','/mss/my-chapter','yes','City Sangha leads only'],
+ [8,P,'Later','Consciousness Academy','Page','/consciousness-academy/…','yes','9 public pages'],
+ [8,M,'Later','Academy learning','Page','/mss/consciousness-academy/…','yes','5 learner pages'],
+ [8,P,'Later','Embedded forms','Part','/embed/…','yes','7 forms; stay as they are'],
+];
+const ST = {yes:'In the app', part:'Partly', no:'Not yet'};
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => s.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const dot = s => `<span class="s-${s}" title="${ST[s]}"><i class="dot"></i></span>`;
+const kind = t => t === 'Page' ? '' : `<span class="kind">${t}</span>`;
+
+// counts
+const n = f => D.filter(f).length;
+[['Items in the list', D.length], ['Public', n(r => r[1] === P)], ['My Sadhana Space', n(r => r[1] === M)],
+ ['Not in the app yet', n(r => r[6] === 'no')], ['Drawers and pop-ups', n(r => r[4] === 'Drawer' || r[4] === 'Pop-up')]]
+ .forEach(([l, v]) => document.getElementById('counts').append(el('div', 'count', `<b>${v}</b><span class="small muted">${l}</span>`)));
+
+// phases
+PH.forEach(p => {
+  const c = el('div', 'phase');
+  c.append(el('span', 'tag', p.id === 8 ? 'Later' : 'Phase ' + p.id), el('h3', '', p.name));
+  const ul = el('ul');
+  D.filter(r => r[0] === p.id).forEach(r => ul.append(el('li', '', `${dot(r[6])}<span class="n">${esc(r[3])}</span>${kind(r[4])}`)));
+  c.append(ul, el('p', 'done', '<b>Done when:</b> ' + p.done));
+  document.getElementById('phases').append(c);
+});
+
+// maps
+function map(id, area, groups) {
+  groups.forEach(g => {
+    const rows = D.filter(r => r[1] === area && r[2] === g && r[0] !== 8);
+    if (!rows.length) return;
+    const c = el('div', 'col'); c.append(el('h3', '', g));
+    const ul = el('ul');
+    rows.forEach(r => ul.append(el('li', '', `${dot(r[6])}<span class="n">${esc(r[3])}</span>${kind(r[4])}<span class="ph">P${r[0]}</span>`)));
+    c.append(ul); document.getElementById(id).append(c);
+  });
+}
+map('map-public', P, ['Home', 'Satsang', 'Wisdom', 'Sadhana', 'Meet Gurudev', 'Sangha', 'About', 'Donate', 'Footer', 'Shared']);
+map('map-mss', M, ['Everyone', 'Maitri Sevaks', 'Coordinators and leads']);
+
+// shapes: [name, used by, rows] — row prefix k = fixed part, a = main action
+const SH = [
+ ['Site frame', 'Every public page', ['k:Header and menu', 'Page', 'Page', 'k:Footer', 'k:Phone bottom bar']],
+ ['Home', 'Home', ['a:Hero, one main step', 'Upcoming programs', 'Live Satsang', 'Ask Gurudev', 'Sadhana paths', 'Meet Gurudev', 'Wisdom', 'City Sangha, Community', 'a:Donate']],
+ ['Program', '9 sadhana and darshan pages', ['Hero: name, who it is for', 'What it is', 'Eligibility', 'Dates and venue', 'a:Register']],
+ ['List', 'Talks, Articles, Podcasts, Books, Naad, Programs', ['Heading', 'k:Topic and tag filters', 'Cards', 'Cards', 'Cards']],
+ ['Reading', 'Gurudev, Five Fires, Shiva Temple, one article, Privacy', ['Hero', 'Text column', 'Text column', 'Links to related pages']],
+ ['Form', 'Ask, Community, Seva, Donate, Diksha, Contact', ['Heading and short intro', 'What to know (drawer)', 'k:Form', 'a:Send', 'After sending']],
+ ['My Sadhana Space', 'Every signed-in page', null],
+];
+SH.forEach(([name, used, rows]) => {
+  const s = el('div', 'shape');
+  let wf;
+  if (rows) { wf = el('div', 'wf'); rows.forEach(r => { const [k, t] = r.includes(':') ? r.split(':') : ['', r]; wf.append(el('div', k, esc(t))); }); }
+  else wf = el('div', 'wf side', '<div class="rail"><div class="k">Menu</div><div>Today</div><div>Satsang</div><div>Programs</div><div>…</div></div><div class="main"><div class="k">Saadho Pranam {name} ji</div><div>Next step</div><div>Page content</div><div>Page content</div></div>');
+  s.append(wf, el('h3', '', name), el('p', 'small muted', used));
+  document.getElementById('shapes').append(s);
+});
+
+// list
+let filter = 'All';
+const F = ['All', 'Public', 'MSS', 'Not in the app yet', 'Drawers and pop-ups'];
+const pass = r => filter === 'All' || r[1] === filter || (filter === 'Not in the app yet' && r[6] === 'no') || (filter === 'Drawers and pop-ups' && (r[4] === 'Drawer' || r[4] === 'Pop-up'));
+function draw() {
+  const tb = document.getElementById('rows'); tb.innerHTML = ''; let i = 0;
+  PH.forEach(p => {
+    const rows = D.filter(r => r[0] === p.id && pass(r)); if (!rows.length) return;
+    tb.append(el('tr', 'grp', `<td colspan="6">${p.id === 8 ? 'Later' : 'Phase ' + p.id} · ${p.name}</td>`));
+    rows.forEach(r => tb.append(el('tr', '', `<td class="num">${++i}</td><td>${esc(r[3])}<div class="small muted">${r[1] === M ? 'My Sadhana Space' : 'Public'} · ${esc(r[2])}</div></td><td>${r[4]}</td><td><code>${esc(r[5])}</code></td><td class="s-${r[6]}" style="white-space:nowrap"><i class="dot"></i>${ST[r[6]]}</td><td class="muted">${esc(r[7])}</td>`)));
+  });
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.textContent === filter));
+}
+F.forEach(f => { const b = el('button', '', f); b.type = 'button'; b.id = 'f-' + f.toLowerCase().replace(/\W+/g, '-'); b.onclick = () => { filter = f; draw(); }; document.getElementById('filters').append(b); });
+draw();
+</script>
+
+</body></html>

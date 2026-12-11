@@ -1,0 +1,190 @@
+/* Saadho section panels: pairs with saadho-panels.js, after saadho-menu.css.
+   Tapping a bottom-bar tab plays its icon, drops a small ring from it, and opens that section's
+   panel as a ripple rising out of the tab. Tapping another tab slides the content across and
+   reshapes the panel; the same tab, the scrim, Escape or a drag down closes it. */
+:root {
+  --panel-surface: #FBF6EE;            /* the bar and the panel are one surface while open */
+  --panel-card: #F3E9DC;
+  --panel-line: rgba(130, 61, 52, .13);
+  --panel-text: #5a4a44;
+  --panel-head: #3f302b;
+  --panel-mute: #8A7B73;
+  --panel-scrim: rgba(36, 20, 14, .38);
+  --panel-radius: 26px;
+  --menu-drop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='172 27.6 11.6 12.2'%3E%3Cpath d='M176.35 37.99C173.04 35.39 172.07 31.38 174.23 29.23C176.62 26.83 180.57 28.77 182.25 33.17C184 37.76 180.11 40.94 176.35 37.99Z'/%3E%3C/svg%3E");
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────────────────
+   Pressing, filling and the wave under the label are in saadho-menu.css. While a panel is open
+   the bar turns into the panel's surface: solid, with no shadow between them. */
+.tabbar { z-index:70; }                /* above the panel layer, which never overlaps it anyway */
+.tabbar::before { transition:background-color calc(.3s * var(--menu-slow)), box-shadow calc(.3s * var(--menu-slow)); }
+.tabbar.is-panel-open::before { background-color:var(--panel-surface); -webkit-backdrop-filter:none; backdrop-filter:none;
+            box-shadow:0 -1px 0 transparent, 0 -10px 28px -18px transparent; }
+
+/* Only the open tab is in ink while a panel shows. */
+.tabbar.is-panel-open .tab:not([aria-expanded="true"]) { color:var(--tab-idle); }
+.tabbar.is-panel-open .tab[aria-current="page"]:not([aria-expanded="true"]) .tab-icon { stroke:none; }
+
+/* ── Sheet ────────────────────────────────────────────────────────────────── */
+html.panel-open { overflow:hidden; }
+.tabsheet { position:fixed; inset:0; z-index:60; pointer-events:none; visibility:hidden;
+            transition:visibility 0s linear calc(.6s * var(--menu-slow)); }
+.tabsheet.is-open { visibility:visible; transition-delay:0s; }
+.tabsheet-scrim { position:absolute; inset:0 0 var(--panel-bottom, 66px); background:var(--panel-scrim); opacity:0;
+            transition:opacity calc(.32s * var(--menu-slow)) ease calc(.1s * var(--menu-slow)); }
+.tabsheet.is-open > .tabsheet-scrim { opacity:1; pointer-events:auto; transition:opacity calc(.42s * var(--menu-slow)) ease; }
+
+/* The panel area runs from below the header to the top of the bar. A circle centred on the tab's icon
+   reveals it: from the icon's size to past the far corner, like the menu's ripple but held in the panel. */
+.tabsheet-clip { position:absolute; left:0; right:0; top:max(56px, calc(env(safe-area-inset-top) + 12px)); bottom:var(--panel-bottom, 66px);
+            clip-path:circle(var(--pr, 22px) at var(--px, 50%) calc(100% + var(--py, 40px)));
+            transition:clip-path calc(.44s * var(--menu-slow)) cubic-bezier(.6,0,.75,.2) calc(.08s * var(--menu-slow)),
+                       transform calc(.34s * var(--menu-slow)) cubic-bezier(.2,.8,.2,1); }
+.tabsheet.is-open > .tabsheet-clip { transition:clip-path calc(.6s * var(--menu-slow)) cubic-bezier(.62,0,.2,1),
+                       transform calc(.34s * var(--menu-slow)) cubic-bezier(.2,.8,.2,1); }
+.tabsheet.is-sliding > .tabsheet-clip { transition:clip-path 0s linear calc(.3s * var(--menu-slow)), transform calc(.3s * var(--menu-slow)) cubic-bezier(.5,0,.9,.4); }
+.tabsheet.is-dragging > .tabsheet-clip, .tabsheet.is-dragging > .tabsheet-scrim { transition:none; }
+
+/* The surface: its top edge moves to fit each section's content. */
+.tabsheet-bg { position:absolute; inset:0; background:var(--panel-surface);
+            clip-path:inset(calc(100% - var(--h, 0px)) 0 0 0 round var(--panel-radius) var(--panel-radius) 0 0);
+            transition:clip-path calc(.5s * var(--menu-slow)) cubic-bezier(.3,.9,.25,1); }
+.tabsheet-grab { position:absolute; left:0; right:0; bottom:0; z-index:2; height:26px; transform:translateY(calc(26px - var(--h, 0px)));
+            touch-action:none; cursor:grab; transition:transform calc(.5s * var(--menu-slow)) cubic-bezier(.3,.9,.25,1); }
+.tabsheet-grab::before { content:""; position:absolute; left:50%; top:9px; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:rgba(130, 61, 52, .2); }
+.tabsheet.is-open .tabsheet-grab { pointer-events:auto; }
+
+.tabpage { position:absolute; left:0; right:0; bottom:0; max-height:100%; overflow:hidden auto; overscroll-behavior:contain; scrollbar-width:none;
+            visibility:hidden; transition:visibility 0s linear calc(.26s * var(--menu-slow));
+            color:var(--panel-text); font:400 14px/1.45 var(--menu-sans); -webkit-font-smoothing:antialiased; }
+.tabpage::-webkit-scrollbar { display:none; }
+.tabpage.is-active { visibility:visible; transition-delay:0s; }
+.tabsheet.is-open .tabpage.is-active { pointer-events:auto; }
+.tp-inner { padding:24px 20px 18px; }
+
+/* Content rises in behind the ripple, bottom first; switching tabs slides it across instead.
+   On close it fades first and drops a little, then the ripple drains back into the tab. */
+.tp-item { --d:calc(.12s + (var(--n, 6) - var(--i, 0)) * .04s); opacity:0; transform:translate(var(--ex, 0px), var(--ey, 16px));
+            transition:opacity calc(.16s * var(--menu-slow)) ease, transform calc(.26s * var(--menu-slow)) ease-in; }
+.tabsheet.is-switching .tp-item { --d:calc(.06s + var(--i, 0) * .03s); }
+.tabsheet.is-open .tabpage.is-active .tp-item { opacity:1; transform:none;
+            transition:opacity calc(.42s * var(--menu-slow)) ease calc(var(--d) * var(--menu-slow)),
+                       transform calc(.75s * var(--menu-slow)) cubic-bezier(.16,1,.3,1) calc(var(--d) * var(--menu-slow)); }
+
+/* For scrubbing and for setting up a move: changes apply at once. */
+.panel-still, .panel-still *, .panel-still *::before, .panel-still *::after { transition:none !important; }
+
+/* ── Panel content ────────────────────────────────────────────────────────── */
+:where(.tabpage) :where(h2, h3, p, ul, ol, figure, blockquote) { margin:0; padding:0; }
+:where(.tabpage) :where(ul, ol) { list-style:none; }
+:where(.tabpage) a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.tabpage :focus-visible { outline:2px solid var(--menu-ink); outline-offset:2px; border-radius:10px; }
+
+.tp-head { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:14px; margin-bottom:18px; touch-action:none; }   /* drag it down to close */
+.tp-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:17px; background:var(--panel-card); color:var(--menu-ink); }
+.tp-icon .tab-icon { width:34px; height:34px; --fill-cut:var(--panel-card); }
+/* It fills as it finishes playing, like the open tab. */
+.tabsheet.is-open .tabpage.is-active .tp-icon .i-fill { opacity:1; transition:opacity calc(.5s * var(--menu-slow)) ease calc(var(--play-at) + .3s * var(--menu-slow)); }
+.tabsheet.is-open .tabpage.is-active .tp-icon .i-book path:last-child { fill:var(--fill-cut); transition-delay:calc(var(--play-at) + .3s * var(--menu-slow)); }
+/* The header's icon plays as the ripple reaches it. */
+.tp-icon .tab-icon { --play-at:calc(var(--d) * var(--menu-slow)); }
+.tp-head h2 { color:var(--menu-ink); font:400 29px/1.05 var(--menu-serif); letter-spacing:-.005em; }
+.tp-head p { margin-top:4px; color:var(--panel-mute); font-size:13px; line-height:1.3; }
+.tp-go { display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 12px 0 15px; border-radius:999px; border:1px solid rgba(130, 61, 52, .28);
+            color:var(--menu-ink); font:600 11.5px/1 var(--menu-sans); letter-spacing:.1em; text-transform:uppercase; }
+.tp-go svg { width:15px; height:15px; }
+.tp-go:active { background:rgba(130, 61, 52, .07); }
+
+.tp-kicker { display:flex; align-items:center; gap:8px; color:var(--menu-ink); font:600 10.5px/1.2 var(--menu-sans); letter-spacing:.16em; text-transform:uppercase; }
+.tp-kicker small { margin-left:auto; color:var(--panel-mute); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:none; }
+.tp-card { position:relative; display:block; padding:16px; border-radius:20px; background:var(--panel-card); }
+.tp-title { margin-top:8px; color:var(--panel-head); font:400 24px/1.15 var(--menu-serif); }
+.tp-meta { margin-top:4px; color:var(--panel-mute); font-size:13px; }
+.tp-chip { display:inline-flex; align-items:center; height:24px; margin-left:auto; padding:0 10px; border-radius:999px; background:rgba(130, 61, 52, .1);
+            color:var(--menu-ink); font:600 11.5px/1 var(--menu-sans); letter-spacing:.02em; text-transform:none; }
+.tp-actions { display:flex; align-items:center; gap:18px; margin-top:14px; }
+.tp-btn { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 18px; border:0; border-radius:999px; background:var(--menu-ink); color:#FBF6EE;
+            font:600 13px/1 var(--menu-sans); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .2s, color .2s, box-shadow .2s; }
+.tp-btn[aria-pressed="true"] { background:transparent; color:var(--menu-ink); box-shadow:inset 0 0 0 1px rgba(130, 61, 52, .35); }
+.tp-link { color:var(--menu-ink); font:600 13px/1 var(--menu-sans); padding:10px 0; }
+
+/* Rows with a thumbnail. */
+.tp-section { margin-top:20px; }
+.tp-section > .tp-kicker { margin-bottom:6px; }
+.tp-row { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:12px; margin:0 -6px; padding:7px 6px; border-radius:14px; }
+.tp-row:active, .tp-menu a:active, .tp-tile:active { background:rgba(130, 61, 52, .06); }
+.tp-row b, .tp-resume b { display:block; overflow:hidden; color:var(--panel-head); font-weight:600; font-size:14px; line-height:1.3; white-space:nowrap; text-overflow:ellipsis; }
+.tp-row small, .tp-resume small { color:var(--panel-mute); font-size:12px; }
+.tp-thumb { position:relative; flex:none; width:58px; height:44px; border-radius:11px; background:#3b3330 url(hero.jpg) var(--bp, 50% 40%) / 260% auto no-repeat; }
+.tp-thumb::before { content:""; position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; border-radius:50%; background:rgba(251, 246, 238, .9); }
+.tp-thumb::after { content:""; position:absolute; left:50%; top:50%; width:8px; height:9px; margin:-4.5px 0 0 -3px; background:var(--menu-ink); clip-path:polygon(0 0, 100% 50%, 0 100%); }
+
+.tp-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.tp-chips a { display:inline-flex; align-items:center; height:36px; padding:0 15px; border-radius:999px; border:1px solid var(--panel-line);
+            background:rgba(255, 255, 255, .45); color:var(--menu-ink); font:500 13px/1 var(--menu-sans); }
+.tp-chips a:active { background:rgba(130, 61, 52, .07); }
+
+/* Wisdom */
+.tp-quote { padding:18px 18px 16px; }
+.tp-quote blockquote { margin:12px 0 12px; color:var(--panel-head); font:400 23px/1.28 var(--menu-serif); }
+.tp-quote figcaption { display:flex; align-items:center; gap:10px; color:var(--panel-mute); font-size:12.5px; }
+.tp-quote figcaption::before { content:""; width:26px; height:8px; background:var(--menu-ink); opacity:.7;
+            -webkit-mask:var(--menu-wave) center/contain no-repeat; mask:var(--menu-wave) center/contain no-repeat; }
+.tp-tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.tp-tile { display:flex; flex-direction:column; gap:3px; min-height:74px; padding:13px 14px 12px; border-radius:16px; border:1px solid var(--panel-line); }
+.tp-tile b { color:var(--menu-ink); font:400 18px/1.15 var(--menu-serif); }
+.tp-tile small { color:var(--panel-mute); font-size:12px; line-height:1.35; }
+.tp-continue { display:block; margin:14px -6px 0; padding:8px 6px; border-radius:14px; }
+.tp-continue:active { background:rgba(130, 61, 52, .06); }
+.tp-line { margin-top:6px; color:var(--panel-head); font-size:14px; font-weight:600; }
+.tp-progress { height:3px; margin-top:8px; border-radius:2px; overflow:hidden; background:rgba(130, 61, 52, .14); }
+.tp-progress i { display:block; width:var(--p, 0%); height:100%; border-radius:inherit; background:var(--menu-ink); transform-origin:0 50%; }
+.tabsheet.is-open .is-active .tp-progress i { animation:tp-fill calc(1s * var(--menu-slow)) cubic-bezier(.2,.8,.2,1) calc((var(--d) + .2s) * var(--menu-slow)) both; }
+@keyframes tp-fill { from { transform:scaleX(0); } }
+
+/* Sadhana */
+.tp-practice { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:14px; }
+.tp-play { position:relative; display:grid; place-items:center; width:54px; height:54px; padding:0; border:0; border-radius:50%; background:var(--menu-ink); color:#FBF6EE;
+            cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.tp-play svg { width:18px; height:18px; margin-left:2px; fill:currentColor; }
+.tp-play.sm { width:40px; height:40px; }
+.tp-play.sm svg { width:14px; height:14px; }
+/* A slow breath around the practice's play button. */
+.tp-practice .tp-play::before { content:""; position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(130, 61, 52, .35); opacity:0; }
+.tabsheet.is-open .is-active .tp-practice .tp-play::before { animation:tp-breath calc(4.8s * var(--menu-slow)) ease-in-out calc(1s * var(--menu-slow)) infinite; }
+@keyframes tp-breath { 0%, 100% { opacity:0; transform:scale(.9); } 45% { opacity:1; transform:scale(1.12); } 70% { opacity:.6; transform:scale(1.12); } }
+
+.tp-week { margin-top:20px; }
+.tp-days { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-top:12px; text-align:center; }
+.tp-days li { display:flex; flex-direction:column; align-items:center; gap:7px; color:var(--panel-mute); font:600 11px/1 var(--menu-sans); letter-spacing:.06em; }
+.tp-days i { position:relative; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:rgba(130, 61, 52, .06); }
+.tp-days i::before { content:""; width:12px; height:13px; background:var(--menu-ink); opacity:0;
+            -webkit-mask:var(--menu-drop) center/contain no-repeat; mask:var(--menu-drop) center/contain no-repeat; }
+.tp-days .done i::before { opacity:.9; }
+.tp-days .today { color:var(--menu-ink); }
+.tp-days .today i { background:none; box-shadow:inset 0 0 0 1.5px var(--menu-ink); }
+.tabsheet.is-open .is-active .tp-days .done i::before { animation:tp-drop calc(.55s * var(--menu-slow)) cubic-bezier(.3,.7,.3,1.4) calc((var(--d) + .12s + var(--k, 0) * .07s) * var(--menu-slow)) both; }
+@keyframes tp-drop { from { opacity:0; transform:translateY(-7px) scale(.3); } }
+
+.tp-menu { margin-top:14px; }
+.tp-menu a { display:flex; align-items:center; gap:10px; min-height:50px; margin:0 -6px; padding:0 6px; border-radius:12px; border-bottom:1px solid var(--panel-line);
+            color:var(--panel-head); font-size:15px; }
+.tp-menu li:last-child a { border-bottom:0; }
+.tp-menu a::after { content:""; width:7px; height:7px; margin:0 4px 0 auto; border:solid var(--panel-mute); border-width:1.5px 1.5px 0 0; transform:rotate(45deg); opacity:.7; }
+.tp-count { min-width:22px; height:22px; margin-left:auto; padding:0 7px; border-radius:999px; background:rgba(130, 61, 52, .1); color:var(--menu-ink);
+            font:600 12px/22px var(--menu-sans); text-align:center; }
+.tp-menu a:has(.tp-count)::after { margin-left:4px; }
+
+/* You */
+.tp-resume { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:12px; padding:12px; }
+.tp-resume .tp-kicker { margin-bottom:5px; font-size:10px; }
+.tp-resume .tp-progress { margin:7px 0 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tabsheet-clip, .tabsheet.is-open > .tabsheet-clip { clip-path:none; opacity:0; transition:opacity .2s; }
+  .tabsheet.is-open > .tabsheet-clip { opacity:1; }
+  .tabsheet-bg, .tabsheet-grab { transition:none; }
+  .tp-item, .tabsheet.is-open .tabpage.is-active .tp-item { transform:none; transition:opacity .2s; }
+  .tabsheet.is-open .is-active :is(.tp-progress i, .tp-days .done i::before, .tp-practice .tp-play::before) { animation:none; }
+}

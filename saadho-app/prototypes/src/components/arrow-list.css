@@ -1,0 +1,57 @@
+/* Rows of pages in the light serif voice (ArrowList.jsx). A small clay arrow slides in
+   beside the row you're on; the row's words firm from soft ink to ink. */
+
+.arrow-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* At least a row's height; a long page name wraps onto a second line and the row
+     grows with it (the header's sheet measures its panel, so it follows) */
+  min-height: 44px;
+  padding-block: 10px;
+  border-radius: 4px;
+  font: 300 var(--fs-statement-s) / 1.2 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.arrow-list svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--clay-600);
+  opacity: 0;
+  transform: translateX(calc(-6px * var(--motion)));
+  transition:
+    opacity 300ms var(--ease),
+    transform 400ms var(--ease);
+}
+
+.arrow-list a:hover,
+.arrow-list a:focus-visible {
+  color: var(--ink);
+}
+
+.arrow-list a:hover svg,
+.arrow-list a:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+.arrow-list--divided li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* Small: a touch tighter, for cards */
+.arrow-list--sm a {
+  gap: 12px;
+  min-height: 42px;
+  font-size: var(--fs-md);
+}
+
+.arrow-list--sm svg {
+  width: 15px;
+  height: 15px;
+}

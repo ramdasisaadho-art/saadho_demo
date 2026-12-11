@@ -1,0 +1,45 @@
+# Saadho: saadho-app (the site's prototypes) and saadho-animations (design studies)
+
+# Original photos: only the ones the code actually loads are committed; the rest stay
+# on your machine. When the code starts using another one, add a "!" line for it here.
+/saadho-app/assests/*
+!/saadho-app/assests/6-1949-cad0a6b3.jpg
+!/saadho-app/assests/saadho-logo-white.png
+/saadho-animations/assests/*
+!/saadho-animations/assests/6-1949-cad0a6b3.jpg
+
+# Dependencies
+node_modules/
+
+# Builds and caches
+dist/
+build/
+.vite/
+*.local
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Personal tool settings
+.claude/settings.local.json
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

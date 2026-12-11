@@ -1,0 +1,129 @@
+/* =========================================================
+   Sign in (SignInMenu.jsx): the label, and the card holding the quick sign-in.
+   ========================================================= */
+
+/* The right end of the bar */
+.nav__item--signin {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Hugs the right edge while its width glides (see account-menu.css) */
+.nav__item--signin {
+  justify-content: flex-end;
+}
+
+/* Signing in: the label fades where it is while the card folds away (see account-menu.css) */
+.nav__item--signin.is-leaving .nav__signin {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-tone) 100ms;
+}
+
+.nav__item--signin.is-arriving .nav__signin {
+  animation: nav-arrive-fade 640ms var(--ease-tone) 60ms both;
+}
+
+@keyframes nav-arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.nav__item--signin {
+  position: relative;
+}
+
+.nav__item--signin {
+  margin-left: -4px;
+}
+
+/* Sign in speaks like the section links: brighter on hover, resting on the same fine
+   line; as its card unfolds it fills with clay from the word's centre (on the cream
+   header; over a photo it stays cream, where clay wouldn't read) */
+.nav__signin {
+  position: relative;
+  height: 40px;
+  padding-inline: 4px;
+  white-space: nowrap;
+  opacity: 0.74;
+  transition:
+    opacity var(--tone-t),
+    text-shadow var(--tone-t);
+}
+
+.nav__signin:hover,
+.nav__item--signin.is-open .nav__signin {
+  opacity: 1;
+}
+
+.nav--light .nav__signin {
+  text-shadow: var(--glow-on-photo);
+}
+
+.nav__signin::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: calc(4px + var(--track-label));
+  top: calc(50% + 13px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition:
+    opacity var(--tone-t),
+    background-color var(--tone-t);
+}
+
+.nav__signin:hover::after,
+.nav__item--signin.is-open .nav__signin::after {
+  opacity: 0.9;
+}
+
+.nav--light .nav__signin::after {
+  box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent);
+}
+
+.nav__signin .nav__link-bloom {
+  padding-inline: 4px;
+}
+
+.nav:not(.nav--light) .nav__item--signin.is-open .nav__link-bloom {
+  opacity: 1;
+  --bloom: 150%;
+  transition:
+    opacity 200ms var(--ease-tone),
+    --bloom 900ms var(--ease-unfold) 80ms;
+}
+
+.nav:not(.nav--light) .nav__item--signin.is-open .nav__signin::after {
+  opacity: 0.7;
+  background-color: var(--clay-600);
+  transition:
+    opacity var(--tone-t),
+    background-color 900ms var(--ease-unfold) 80ms;
+}
+
+.nav__drop-lede {
+  --d: 170ms;
+}
+
+.nav__drop--signin .signin {
+  --d: 260ms;
+}
+
+.nav__drop--signin {
+  width: 344px;
+}
+
+.nav__drop-lede {
+  margin: 12px 0 20px;
+  font: 300 var(--fs-statement-s) / 1.35 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  color: var(--ink);
+}
+
+/* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
+:root[data-nav-layout='compact'] .nav__item--signin {
+  display: none;
+}

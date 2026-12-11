@@ -1,0 +1,615 @@
+/* Saadho header, laptop: hovering a link. Pairs with ../buttons/saadho-buttons.css for
+   Donate and You. Every hover effect here is CSS. The only script (saadho-header.js, or
+   the app's Navbar.jsx) opens and closes the sheet: it waits a moment before opening, so
+   passing over opens nothing, and gives a short grace after leaving.
+
+   The header stays still; light and colour change, and ink is drawn.
+
+     The line     Where you are rests on a fine line. Hover another link and ink is drawn
+                  under it from the left; move on and it lifts away to the right as the
+                  next is drawn, so the ink seems to pass along the bar. While you're
+                  elsewhere, where you are steps back and its line lifts away.
+     The sheet    After a moment's pause (so passing over doesn't open anything) the bar
+                  turns to cream and a sheet unfolds below it. The other links step back;
+                  the one you're on fills with clay from its centre, and its line warms
+                  with it, in step with the photo's colour.
+     The list     Rows settle in one after another just behind the sheet's edge, each
+                  hairline drawn in from the left as its row arrives. Hover a row: the
+                  other rows step back, yours firms and leans in toward its arrow, and
+                  clay ink runs along its line and ends in the arrow, drawn on.
+     The photo    Opens in black and white, slightly close, and settles back as colour
+                  blooms outward from the face.
+     Moving on    Straight to another link: the ink passes over, the list swaps without
+                  waiting for the sheet, the sheet's height glides to the new list.
+     Donate       Clay pours into the pill from the top, behind the logo's wave. As it
+                  fills, the sheet spreads out from the pill like a ripple from a drop
+                  (as the phone menu opens from its button), its soft clay rim crossing
+                  the page; the rows rise as it passes them. Letting go, the ripple
+                  drains back into the pill, then the clay drains out of it. Moving over
+                  from another sheet, the sheet is already there, so the pill just fills.
+     Letting go   A short grace first. Then the rows fade, the sheet folds back up into
+                  the bar, the bar clears, and where you are takes its line back.
+
+   States: .hdr--light (over a photo: cream text), .hdr--panel (a sheet is open),
+   .hdr--switching (moving between open sheets), .hdr--folding (the sheet folding away),
+   .is-open on the item whose sheet is open. The script sets them all. */
+
+:root {
+  --paper: #f7f1e7;
+  --paper-sheet: #faf6ef;
+  --line: #e7dccc;
+  --ink-3: #87756a;
+  --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --fs-statement-s: 1.1875rem;
+  --shadow-sheet: 0 30px 60px -30px rgba(30, 20, 12, 0.35);
+  --ease-bloom: cubic-bezier(0.33, 0.1, 0.25, 1);
+  --ease-settle: cubic-bezier(0.16, 0.6, 0.2, 1);
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h: 84px;
+}
+
+/* The colour bloom's radius (the word, the photo), and Donate's ripple: registered so
+   they widen smoothly */
+@property --bloom { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --rip { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+.hdr {
+  --h: var(--nav-h);
+  --s: var(--btn-slow, 1);
+  /* Tone: how the header's light changes. Everything tonal shares it, so nothing
+     changes colour ahead of the rest. Quick at rest, gentler while a sheet opens. */
+  --tone: calc(180ms * var(--s));
+  --tone-delay: 0ms;
+  --tone-t: var(--tone) var(--ease-tone) var(--tone-delay);
+  --unfold: calc(720ms * var(--s)) var(--ease-unfold) calc(90ms * var(--s));
+  --fold: calc(440ms * var(--s)) var(--ease-fold) calc(40ms * var(--s));
+  --stagger: calc(60ms * var(--s));
+  /* When the rows and photo begin to arrive: just behind the fold's edge; moving
+     between links, as soon as the last list has faded */
+  --enter: calc(320ms * var(--s));
+  --bloom-delay: calc(var(--enter) + 60ms * var(--s));
+  --bloom-t: calc(1.6s * var(--s)) var(--ease-bloom);
+  --panel-h: 280px;
+  --list-w: 400px;
+  --fg: var(--ink);
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--h);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  transition: color var(--tone-t);
+}
+.hdr--light { --fg: var(--on-dark); }
+.hdr--panel { --tone: calc(340ms * var(--s)); }
+.hdr--switching { --enter: calc(170ms * var(--s)); }
+.hdr--ripple { --enter: calc(680ms * var(--s)); }   /* the rows wait for the ripple to reach them */
+/* Letting go, the bar keeps its paper until the sheet has folded up into it */
+.hdr--folding, .hdr--clearing { --tone: calc(340ms * var(--s)); }
+
+/* Over a photo at rest: a soft shade so cream text reads */
+.hdr-scrim {
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: -3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 14, 10, 0.4), rgba(20, 14, 10, 0));
+  opacity: 0;
+  transition: opacity var(--tone-t);
+}
+.hdr--light .hdr-scrim { opacity: 1; }
+
+/* ── The sheet: the bar turns to cream, and a panel unfolds below it ───────── */
+.hdr-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper-sheet);
+  opacity: 0;
+  transition: opacity var(--tone-t);
+}
+.hdr--panel .hdr-sheet, .hdr--folding .hdr-sheet { opacity: 1; }
+.hdr--panel .hdr-sheet { transition-delay: 0s; }
+
+.hdr-fold {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--panel-h);
+  pointer-events: none;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sheet);
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transition: clip-path var(--fold), height calc(560ms * var(--s)) var(--ease-unfold), opacity var(--tone-t);
+}
+.hdr--panel .hdr-fold {
+  clip-path: inset(0 0 -90px 0);   /* -90px: room for the shadow */
+  opacity: 1;
+  transition: clip-path var(--unfold), height calc(560ms * var(--s)) var(--ease-unfold), opacity calc(260ms * var(--s)) var(--ease-tone);
+}
+.hdr--folding .hdr-fold { opacity: 1; }
+
+.hdr-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* ── Logo ─────────────────────────────────────────────────────────────────── */
+.hdr-logo { flex: none; width: 108px; margin-right: auto; color: var(--clay-600); border-radius: 6px; transition: color var(--tone-t); }
+.hdr-logo svg { display: block; width: 100%; height: auto; fill: currentColor; filter: drop-shadow(0 1px 10px transparent); transition: filter var(--tone-t); }
+.hdr--light .hdr-logo { color: var(--on-dark); }
+.hdr--light .hdr-logo svg { filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--shade) 30%, transparent)); }
+
+/* ── Links ────────────────────────────────────────────────────────────────── */
+.hdr-links, .hdr-links > ul, .hdr-item { height: 100%; }
+.hdr-links > ul { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.hdr-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  color: var(--fg);
+  font: 600 var(--fs-label) / 1 var(--font-sans);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.74;
+  transition: opacity var(--hover-out) var(--ease-calm), color var(--tone-t), text-shadow var(--tone-t), transform calc(420ms * var(--s)) var(--ease);
+}
+.hdr--light .hdr-link { text-shadow: var(--glow-on-photo); }
+.hdr-link:hover, .hdr-link.is-hover { opacity: 1; transition-duration: var(--hover-in), var(--tone), var(--tone), calc(420ms * var(--s)); }
+.hdr-link[aria-current="page"] { opacity: 1; }
+/* A press sinks the word at once, as on the pills */
+.hdr-link:active { opacity: 1; transform: translateY(0.5px) scale(0.96); transition: opacity var(--dur-press), transform var(--dur-press) ease-out; }
+.hdr-link:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 4px; height: auto; }
+/* On the cream bar, where you are takes the logo's clay */
+.hdr:not(.hdr--light) .hdr-link[aria-current="page"] { color: var(--clay-600); }
+/* While a sheet is open, the other links step back, where you are among them */
+.hdr--panel .hdr-link { opacity: 0.5; }
+.hdr.hdr--panel .hdr-link[aria-current="page"] { color: var(--ink); }
+.hdr--panel .hdr-item.is-open .hdr-link { opacity: 1; }
+
+/* The line: each link has its own, the width of its word (the trailing letterspace
+   trimmed). Drawn in from the left; leaving, it lifts away to the right. */
+.hdr-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: var(--track-label);
+  top: calc(50% + 13px);
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.9;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--hover-out) var(--ease-calm), background-color var(--tone-t), opacity var(--tone-t), box-shadow var(--tone-t);
+}
+.hdr--light .hdr-link::after { box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent); }
+/* Where you are rests on it (clay, a little softer, on the cream bar) */
+.hdr-link[aria-current="page"]::after { transform: none; }
+.hdr:not(.hdr--light) .hdr-link[aria-current="page"]::after { opacity: 0.55; }
+/* The link you're on, and the open one */
+.hdr-link:is(:hover, .is-hover)::after, .hdr-item.is-open .hdr-link::after {
+  transform: none;
+  transform-origin: 0 50%;
+  transition: transform calc(900ms * var(--s)) var(--ease-calm), background-color var(--tone-t), opacity var(--tone-t), box-shadow var(--tone-t);
+}
+/* While you're on another link, or a sheet is open, where you are lets its line go */
+.hdr:has(.hdr-link:hover) .hdr-link[aria-current="page"]:not(:hover)::after,
+.hdr--panel .hdr-item:not(.is-open) .hdr-link[aria-current="page"]::after { transform: scaleX(0); transform-origin: 100% 50%; }
+/* Under the open link it warms to clay, in step with the word */
+.hdr--panel .hdr-item.is-open .hdr-link::after {
+  background-color: var(--clay-600);
+  opacity: 0.7;
+  transition: transform calc(900ms * var(--s)) var(--ease-calm), background-color var(--bloom-t) var(--bloom-delay), opacity var(--tone-t), box-shadow var(--tone-t);
+}
+
+/* The word you're on fills with clay, from its centre, in step with the photo's colour */
+.hdr-link-bloom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--clay-600);
+  text-shadow: none;
+  pointer-events: none;
+  opacity: 0;
+  --bloom: 0%;
+  -webkit-mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  transition: opacity var(--tone-t), --bloom 0s linear calc(900ms * var(--s));
+}
+.hdr--panel .hdr-item.is-open .hdr-link-bloom {
+  opacity: 1;
+  --bloom: 150%;
+  transition: opacity calc(200ms * var(--s)) var(--ease-tone), --bloom var(--bloom-t) var(--bloom-delay);
+}
+
+/* ── Panels ───────────────────────────────────────────────────────────────── */
+/* Each link owns its panel; all sit in the same place under the bar. The panel never
+   fades as a whole (that would break the photo's blend); its photo and rows do. */
+.hdr-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--own-h, 280px);
+  color: var(--ink);
+  text-shadow: none;
+  visibility: hidden;
+  transition: visibility 0s linear calc(480ms * var(--s));
+}
+.hdr-item.is-open .hdr-panel { visibility: visible; transition-delay: 0s; }
+.hdr-panel-inner { position: relative; width: min(var(--container), 100% - 2 * var(--gutter)); height: 100%; margin: 0 auto; padding: 28px 0; box-sizing: border-box; }
+
+/* The photo: printed onto the sheet (multiply turns its whites to the paper's cream),
+   feathered where it meets the list. Its box begins where the list ends. */
+.hdr-photo {
+  --content-left: max(var(--gutter), (100% - var(--container)) / 2);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: calc(var(--content-left) + var(--list-w));
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity calc(220ms * var(--s)) var(--ease-tone);
+  will-change: opacity;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 6%, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.88) 19%, #000 24%, #000 94%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 5%, #000 12%, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 6%, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.88) 19%, #000 24%, #000 94%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 5%, #000 12%, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent 100%);
+  mask-composite: intersect;
+}
+.hdr-item.is-open .hdr-photo { opacity: 1; transition: opacity calc(900ms * var(--s)) var(--ease-tone) calc(var(--enter) + 40ms * var(--s)); }
+.hdr-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 40%);
+  transform: scale(1.08);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0s linear calc(300ms * var(--s));   /* resets unseen, once faded */
+}
+.hdr-photo .mono { filter: grayscale(1); }
+.hdr-photo .color {
+  --bloom: 0%;
+  -webkit-mask-image: radial-gradient(circle at var(--focus, 50% 40%), #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  mask-image: radial-gradient(circle at var(--focus, 50% 40%), #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  transition: transform 0s linear calc(300ms * var(--s)), --bloom 0s linear calc(300ms * var(--s));
+}
+.hdr-item.is-open .hdr-photo img { transform: none; transition: transform calc(2.2s * var(--s)) var(--ease-settle) calc(var(--enter) - 60ms * var(--s)); }
+.hdr-item.is-open .hdr-photo .color {
+  --bloom: 150%;
+  transition: transform calc(2.2s * var(--s)) var(--ease-settle) calc(var(--enter) - 60ms * var(--s)), --bloom var(--bloom-t) var(--bloom-delay);
+}
+
+/* ── The list ─────────────────────────────────────────────────────────────── */
+.hdr-list { position: relative; width: var(--list-w); max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.hdr-list li, .hdr-more {
+  position: relative;
+  opacity: 0;
+  transform: translateY(8px);
+  /* Leaving, they fade where they are, then reset unseen */
+  transition: opacity calc(180ms * var(--s)) var(--ease-tone), transform 0s linear calc(200ms * var(--s));
+}
+.hdr-item.is-open :is(.hdr-list li, .hdr-more) {
+  opacity: 1;
+  transform: none;
+  transition: opacity calc(700ms * var(--s)) var(--ease-tone) calc(var(--enter) + var(--i, 0) * var(--stagger)),
+              transform calc(1000ms * var(--s)) var(--ease-calm) calc(var(--enter) + var(--i, 0) * var(--stagger));
+}
+/* Each hairline is drawn in from the left as its row arrives */
+.hdr-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0s linear calc(200ms * var(--s));
+}
+.hdr-item.is-open .hdr-list li:not(:last-child)::after {
+  transform: none;
+  transition: transform calc(900ms * var(--s)) var(--ease) calc(var(--enter) + (var(--i, 0) + 0.5) * var(--stagger));
+}
+.hdr-list a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 45px;
+  padding-right: 4px;
+  border-radius: 4px;
+  color: var(--ink-2);
+  font: 300 var(--fs-statement-s) / 1.2 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  text-decoration: none;
+  transition: color var(--hover-out) var(--ease-calm);
+}
+.hdr-list a:focus-visible { outline: 2px solid var(--clay-600); outline-offset: 2px; }
+
+/* Hovering a row, in one slow movement: the other rows step back; yours leans in a
+   little and its words turn clay as the arrow is drawn on, its shaft reaching out and
+   its head landing as the colour arrives. Leaving, it all lets go together. */
+.hdr-list .btn-arrow { width: 18px; height: 12px; margin: 0; color: var(--clay-600); }
+.hdr-list .btn-arrow .a-shaft { transform-origin: 1.3px 5.75px; transform: scaleX(0.001); transition: transform calc(380ms * var(--s)) var(--ease-calm), scale calc(420ms * var(--s)) var(--ease); }
+.hdr-list .btn-arrow .a-head { opacity: 0; transform: translateX(-4px); transition: opacity calc(240ms * var(--s)) var(--ease-tone), transform calc(380ms * var(--s)) var(--ease-calm), translate calc(420ms * var(--s)) var(--ease); }
+.hdr-list a > span { transform-origin: 0 50%; transition: translate var(--hover-out) var(--ease-calm), scale calc(420ms * var(--s)) var(--ease); }
+
+.hdr-list:has(a:is(:hover, :focus-visible, .is-hover)) a:not(:hover, :focus-visible, .is-hover) { color: var(--ink-3); }
+.hdr-list a:is(:hover, :focus-visible, .is-hover) { color: var(--clay-600); transition: color var(--hover-in) var(--ease-calm); }
+.hdr-list a:is(:hover, :focus-visible, .is-hover) > span { translate: 4px 0; transition: translate var(--hover-in) var(--ease-calm), scale calc(420ms * var(--s)) var(--ease); }
+.hdr-list a:is(:hover, :focus-visible, .is-hover) .a-shaft { transform: none; transition: transform calc(560ms * var(--s)) var(--ease-calm), scale calc(420ms * var(--s)) var(--ease); }
+.hdr-list a:is(:hover, :focus-visible, .is-hover) .a-head {
+  opacity: 1;
+  transform: none;
+  transition: opacity calc(320ms * var(--s)) var(--ease-tone) calc(240ms * var(--s)), transform calc(560ms * var(--s)) var(--ease-calm) calc(240ms * var(--s)), translate calc(420ms * var(--s)) var(--ease);
+}
+/* Pressing a row: its words sink and deepen and the arrow steps on, at once; letting go,
+   they come back quickly, as a pill does (while the hover's lean stays where it is) */
+.hdr-list a:is(:active, .is-active) { color: var(--clay-700); transition: color var(--dur-press); }
+.hdr-list a:is(:active, .is-active) > span { scale: 0.975; transition: translate var(--hover-in) var(--ease-calm), scale var(--dur-press) ease-out; }
+.hdr-list a:is(:active, .is-active) .a-shaft { scale: 1.18 1; transition: transform calc(560ms * var(--s)) var(--ease-calm), scale var(--dur-press) ease-out; }
+.hdr-list a:is(:active, .is-active) .a-head {
+  translate: 2.5px 0;
+  transition: opacity calc(320ms * var(--s)) var(--ease-tone) calc(240ms * var(--s)), transform calc(560ms * var(--s)) var(--ease-calm) calc(240ms * var(--s)), translate var(--dur-press) ease-out;
+}
+
+/* The line under the list ("Not sure where to begin? Program Finder"): its look and its
+   hover are .link-more, in saadho-buttons.css; here, only where it sits */
+.hdr-more { margin-top: 14px; }
+
+/* ── Donate and You, in the bar ───────────────────────────────────────────── */
+/* Donate opens a sheet too. Over a photo both are frosted glass. */
+.hdr-item--donate { display: flex; align-items: center; flex: none; }
+
+/* The clay pours in quickly (saadho-buttons.css draws it); letting go, it drains out
+   after the sheet has gone back into the pill */
+.hdr-item--donate .btn-pour > span, .hdr-item--donate .btn-pour > span > span {
+  transition: transform calc(540ms * var(--s)) var(--ease-fold) calc(520ms * var(--s));
+}
+.hdr-item--donate.is-open .btn-pour > span, .hdr-item--donate.is-open .btn-pour > span > span {
+  transition: transform calc(680ms * var(--s)) cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* The ripple: a circle of the sheet's cream with a soft clay rim, spreading from the
+   bottom of the pill across the sheet's area. Its centre comes from the layout (the
+   bar's right edge, less You, the gap and half of Donate), so no script measures it;
+   adjust --donate-x if the right end of the bar changes. */
+.hdr-ripple {
+  --donate-x: calc(50% + min(var(--container) / 2, 50% - var(--gutter)) - 102px);
+  --rip: 0px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--panel-h);
+  pointer-events: none;
+  visibility: hidden;   /* drawn only while it spreads or drains */
+  background: radial-gradient(circle at var(--donate-x) -22px,
+    var(--paper-sheet) calc(var(--rip) - 26px),
+    color-mix(in srgb, var(--clay-600) 13%, var(--paper-sheet)) calc(var(--rip) - 5px),
+    color-mix(in srgb, var(--clay-600) 0%, transparent) var(--rip));
+}
+.hdr--ripple .hdr-ripple { visibility: visible; }
+/* Spreading: it starts as the clay reaches the pill's lower half; the sheet's shadow
+   comes up beneath it as it finishes */
+.hdr--ripple.hdr--panel .hdr-ripple {
+  --rip: max(125vw, 1500px);
+  box-shadow: var(--shadow-sheet);
+  transition: --rip calc(1500ms * var(--s)) var(--ease-unfold) calc(360ms * var(--s)), box-shadow calc(500ms * var(--s)) var(--ease-tone) calc(1300ms * var(--s));
+}
+/* Draining back into the pill, once the rows have faded */
+.hdr--ripple:not(.hdr--panel) .hdr-ripple {
+  transition: --rip calc(720ms * var(--s)) var(--ease-fold) calc(120ms * var(--s)), box-shadow calc(240ms * var(--s)) var(--ease-tone);
+}
+/* While Donate's sheet is open, the ripple is the sheet: the usual one waits beneath,
+   open but unseen (it would show through the ripple's soft rim). Moving over to
+   another sheet, they swap at once; both are the same cream. */
+.hdr.hdr--ripple .hdr-fold { clip-path: inset(0 0 -90px 0); opacity: 0; transition: none; }
+.hdr--switching .hdr-fold { transition: height calc(560ms * var(--s)) var(--ease-unfold); }
+
+.hdr--light .btn--tint {
+  color: var(--on-dark);
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  -webkit-backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-filter);
+  text-shadow: var(--glow-on-photo);
+}
+@media (hover: hover) {
+  .hdr--light .btn--tint:hover { border-color: color-mix(in srgb, var(--cream-light) 75%, transparent); background-color: color-mix(in srgb, var(--cream-light) 16%, transparent); }
+  .hdr--light .btn-you:hover { border-color: color-mix(in srgb, var(--cream-light) 75%, transparent); color: var(--on-dark); }
+}
+.hdr--light .btn-you {
+  color: var(--on-dark);
+  border-color: var(--frost-edge);
+  background-color: var(--frost-fill);
+  -webkit-backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-filter);
+}
+.hdr--light .btn-you .you-icon { filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent)); }
+.hdr-item--you { margin-left: -18px; }   /* the pair sits close: 10px apart */
+
+/* ── You: your card ───────────────────────────────────────────────────────── */
+/* As ink soaks up into the figure, your card unfolds downward from under the button,
+   the header's sheet in miniature: a soft start and a long settle, its shadow coming
+   with it. Your photo opens in black and white and the colour blooms out from your face,
+   as in the menus' photos; your name, your pages and Sign out settle in just behind the
+   paper's edge, top to bottom, and the hairlines are drawn in from the left. Letting go,
+   they fade where they are and the paper folds back up. The bar stays as it is (clear
+   over a photo). Donate's pour and ripple stay Donate's own. */
+.hdr .hdr-item--you.is-open .you-icon { filter: none; }
+/* Its contents wait for the paper's edge: the head first, then the rows one by one */
+.hdr-item--you { position: relative; display: flex; align-items: center; flex: none; --enter: calc(200ms * var(--s)); }
+.hdr-card {
+  position: absolute;
+  top: calc(50% + 32px);
+  right: -16px;
+  width: 300px;
+  padding: 22px 24px 16px;
+  color: var(--ink);
+  text-align: left;
+  isolation: isolate;
+  visibility: hidden;
+  transition: visibility 0s linear calc(500ms * var(--s));
+}
+.hdr-item--you.is-open .hdr-card { visibility: visible; transition-delay: 0s; }
+/* The paper: folded up under the button; room at the sides and below for its shadow */
+.hdr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 18px;
+  background: var(--paper-sheet);
+  box-shadow: 0 22px 44px -18px rgba(30, 20, 12, 0.32), 0 1px 3px rgba(30, 20, 12, 0.06);
+  clip-path: inset(-2px -80px calc(100% + 2px) -80px);
+  transition: clip-path calc(400ms * var(--s)) var(--ease-fold) calc(60ms * var(--s));
+}
+.hdr-item--you.is-open .hdr-card::before {
+  clip-path: inset(-2px -80px -80px -80px);
+  transition: clip-path calc(720ms * var(--s)) var(--ease-unfold) calc(40ms * var(--s));
+}
+
+/* Who you are */
+.hdr-card-head { display: flex; align-items: center; gap: 15px; padding-bottom: 18px; --d: calc(110ms * var(--s)); }
+.hdr-card-face { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; }
+.hdr-card-face img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.hdr-card-face .mono { filter: grayscale(1); }
+.hdr-card-face .color {
+  --bloom: 0%;
+  -webkit-mask: radial-gradient(circle at 50% 42%, #000 var(--bloom), transparent calc(var(--bloom) + 30%));
+  mask: radial-gradient(circle at 50% 42%, #000 var(--bloom), transparent calc(var(--bloom) + 30%));
+  transition: --bloom 0s linear calc(500ms * var(--s));   /* back to grey only once the card has gone */
+}
+.hdr-item--you.is-open .hdr-card-face .color { --bloom: 110%; transition: --bloom calc(1.5s * var(--s)) var(--ease-bloom) calc(320ms * var(--s)); }
+/* A hairline edge, so the photo sits on the paper rather than in a frame */
+.hdr-card-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(60, 40, 25, 0.14); }
+.hdr-card-head > div { min-width: 0; }
+.hdr-card-name {
+  margin: 0;
+  color: var(--ink);
+  font: 300 1.3125rem / 1.25 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  overflow-wrap: anywhere;
+}
+.hdr-card-title { margin: 6px 0 0; color: var(--ink-3); font: 600 0.6875rem / 1.2 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* Your pages: the panels' rows, smaller, without hairlines between them (they hover
+   the same way: the others step back, yours leans in and its arrow is drawn on) */
+.hdr-list--card { width: auto; padding-top: 8px; }
+.hdr-list--card li:not(:last-child)::after { content: none; }
+.hdr-list--card a { height: 42px; font-size: 1.125rem; }
+
+/* Sign out: small capitals; hovering, it turns clay as the arrow steps out of the door,
+   on the arrow's timing */
+.hdr-card-out {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 600 0.75rem / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  --d: calc(var(--enter) + 5.4 * var(--stagger));
+}
+.hdr-card-out:focus-visible { outline: 2px solid var(--clay-600); outline-offset: 2px; border-radius: 4px; }
+.so-icon { flex: none; width: 21px; height: 21px; margin: -3px -2px -3px -3px; overflow: visible; fill: currentColor; }
+.so-icon g { transform-box: view-box; transition: transform var(--hover-out) var(--ease-calm), translate calc(420ms * var(--s)) var(--ease), scale calc(420ms * var(--s)) var(--ease); }
+.hdr-card-out:is(:hover, .is-hover) .so-icon g { transition-duration: var(--hover-in), calc(420ms * var(--s)), calc(420ms * var(--s)); }
+.so-icon .a-shaft { transform-origin: 8.4px 17px; }   /* the shaft's tail, inside the door */
+.hdr-card-out:is(:hover, :focus-visible, .is-hover) { color: var(--clay-600); }
+.hdr-item--you.is-open .hdr-card-out:is(:hover, :focus-visible, .is-hover) { transition-duration: var(--hover-in), calc(520ms * var(--s)), calc(760ms * var(--s)); }
+.hdr-card-out:is(:hover, .is-hover) .a-head { transform: translateX(2.4px); }
+.hdr-card-out:is(:hover, .is-hover) .a-shaft { transform: scaleX(1.16); }
+.hdr-card-out > span, .hdr-card-out .so-icon { transform-origin: 0 50%; transition: transform calc(420ms * var(--s)) var(--ease); }
+.hdr-card-out:active > span, .hdr-card-out:active .so-icon { transform: translateY(0.5px) scale(0.96); transition: transform var(--dur-press) ease-out; }
+.hdr-card-out:active .so-icon g { transition-duration: var(--hover-in), var(--dur-press), var(--dur-press); }
+.hdr-card-out:active .a-head { translate: 1.4px 0; }
+.hdr-card-out:active .a-shaft { scale: 1.08 1; }
+
+/* Settling in behind the paper's edge; leaving, they fade where they are */
+.hdr-card-head, .hdr-card-out {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: color var(--hover-out) var(--ease-calm), opacity calc(160ms * var(--s)) var(--ease-tone), transform 0s linear calc(200ms * var(--s));
+}
+.hdr-item--you.is-open :is(.hdr-card-head, .hdr-card-out) {
+  opacity: 1;
+  transform: none;
+  transition: color var(--hover-out) var(--ease-calm), opacity calc(520ms * var(--s)) var(--ease-tone) var(--d), transform calc(760ms * var(--s)) var(--ease) var(--d);
+}
+/* The hairlines over your pages and over Sign out, drawn in from the left */
+.hdr-list--card::before, .hdr-card-out::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0s linear calc(220ms * var(--s));
+}
+.hdr-list--card { --line-d: calc(170ms * var(--s)); }
+.hdr-card-out { --line-d: 0s; }   /* it arrives with Sign out */
+.hdr-item--you.is-open :is(.hdr-list--card, .hdr-card-out)::before { transform: none; transition: transform calc(900ms * var(--s)) var(--ease) var(--line-d); }
+
+/* For scrubbing: changes apply at once */
+html.hdr-still .hdr *, html.hdr-still .hdr *::before, html.hdr-still .hdr *::after, html.hdr-still .hdr { transition: none !important; }
+
+/* ── Less motion ──────────────────────────────────────────────────────────── */
+/* Colour and light still change. Lines simply appear, the sheet fades in rather than
+   unfolding, rows appear without rising or leaning, the photo arrives in colour. */
+@media (prefers-reduced-motion: reduce) {
+  .hdr-link::after { transition-property: background-color, opacity !important; }
+  .hdr-list a > span, .hdr-list .btn-arrow g { transform: none !important; translate: none !important; scale: none !important; }
+  .hdr-fold, .hdr--panel .hdr-fold { clip-path: inset(0 0 -90px 0); transition: opacity calc(260ms * var(--s)) var(--ease-tone), height 0s; }
+  .hdr-list li, .hdr-more, .hdr-item.is-open :is(.hdr-list li, .hdr-more) { transform: none; }
+  .hdr-list li:not(:last-child)::after { transform: none !important; }
+  .hdr-list .btn-arrow { transform: none !important; }
+  .hdr-photo img { transform: none !important; }
+  .hdr-photo .color { --bloom: 150% !important; }
+  .hdr-ripple { display: none; }
+  .hdr.hdr--ripple .hdr-fold { opacity: 1; transition: opacity calc(260ms * var(--s)) var(--ease-tone); }
+  .hdr-link-bloom { --bloom: 150% !important; }
+  .hdr-card::before { clip-path: inset(-2px -80px -80px -80px); opacity: 0; transition: opacity calc(380ms * var(--s)) var(--ease-fold) calc(60ms * var(--s)) !important; }
+  .hdr-item--you.is-open .hdr-card::before { opacity: 1; transition: opacity calc(420ms * var(--s)) var(--ease-tone) !important; }
+  .hdr-card-face .color { --bloom: 110% !important; }
+  .hdr-card-head, .hdr-card-out, .hdr-list--card::before, .hdr-card-out::before { transform: none !important; }
+  .so-icon g { transform: none !important; }
+}

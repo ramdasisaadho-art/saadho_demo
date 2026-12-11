@@ -1,0 +1,56 @@
+/* A person in a fine clay circle (Avatar.jsx): a faint clay wash inside a clay outline,
+   their initial in light Fraunces, or a photo filling the circle. Contexts add their own
+   states (hover, the header's frost over photos) on top. */
+
+.avatar {
+  --size: 40px;
+  --icon: 18px;
+  --icon-stroke: 1.5;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--clay-outline);
+  background-color: var(--clay-tint);
+  color: var(--clay-600);
+  font: 300 1.25rem / 1 var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+}
+
+.avatar--md {
+  --size: 46px;
+  --icon: 20px;
+}
+
+.avatar--lg {
+  --size: 64px;
+  --icon: 26px;
+  --icon-stroke: 1.25;
+  font-size: 1.75rem;
+}
+
+/* The quiet figure, the same for everyone: in soft ink rather than clay */
+.avatar--figure {
+  color: var(--ink-2);
+}
+
+.avatar-figure {
+  width: var(--icon);
+  height: var(--icon);
+  stroke-width: var(--icon-stroke);
+}
+
+/* A photo: a neutral hairline and sand behind it while it loads */
+.avatar--photo {
+  border-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  background-color: var(--paper-3);
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}

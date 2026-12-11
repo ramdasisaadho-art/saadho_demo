@@ -1,0 +1,277 @@
+/* =========================================================
+   Header shell (Navbar.jsx): still. Nothing moves; only light changes.
+
+   .nav--light       over a dark surface (photo, dark sections): cream text
+   .nav--glass       scrolled: a pane of glass behind the bar
+   .nav--glass-dark  …and that glass is smoky (over the photo / dark sections)
+   .nav--panel       a section card is open: the sheet unfolds, other links step back
+   .nav--menu        phone menu open: the bar clears over the menu's ripple, the waves cross
+   .nav--folding     just let go: the bar keeps its paper while the sheet folds up
+   .nav--switching   moved straight from one panel to the next
+
+   The parts each style themselves: nav-links.css, section-panel.css, donate.css,
+   account-menu.css, signin-menu.css, drop-card.css, menu-button.css.
+   (--bloom, the colour bloom's radius, is registered in styles/motion.css)
+   ========================================================= */
+
+/* =========================================================
+   Header: still. Nothing moves; only light changes.
+
+   .nav--light       over a dark surface (photo, dark sections): cream text
+   .nav--glass       scrolled: a pane of glass behind the bar
+   .nav--glass-dark  …and that glass is smoky (over the photo / dark sections)
+   .nav--panel       a section card is open: the sheet unfolds, other links step back
+   .nav--menu        phone menu open: the bar clears over the menu's ripple, the waves cross
+   ========================================================= */
+/* (--bloom, the colour bloom's radius, is registered in styles/motion.css) */
+.nav {
+  --h: var(--nav-h);
+  /* Tone: how the header's light changes (glass, shade, text, the sheet's bar).
+     Everything tonal shares it, so nothing changes colour ahead of the rest.
+     At rest it is quick: scrolling carries dark and light sections under the bar fast,
+     and the text has to keep up. Opening a sheet is gentler (.nav--panel / .nav--menu);
+     letting go is gentlest and waits for the sheet to fold up first (.nav--folding). */
+  --tone: var(--dur-quick);
+  --tone-delay: 0ms;
+  --tone-t: var(--tone) var(--ease-tone) var(--tone-delay);
+  --panel-h: 280px;   /* the open panel's height, measured (useNavSheet) */
+  --list-w: 400px;
+  /* When a panel's list and photo begin to arrive: on first opening, just behind the
+     fold's edge; moving between links (.nav--switching), as soon as the last list
+     has faded, so there is no empty pause */
+  --enter: 280ms;
+  /* The colour bloom (--dur-bloom, --ease-bloom) begins just after the list */
+  --bloom-delay: calc(var(--enter) + 60ms);
+  /* The sheet's unfold and fold, shared by everything that moves with it (Donate's fill) */
+  --sheet-unfold: var(--unfold) 90ms;
+  --sheet-fold: var(--fold) 40ms;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  height: var(--h);
+  /* The header's text colour, as a variable: anything with its own colour transition
+     takes var(--fg) rather than inheriting. (Inheriting from a parent that is itself
+     transitioning makes the browser restart the child's transition every frame, so
+     the links lag far behind the rest; that was the slow change while scrolling.) */
+  --fg: var(--ink);
+  color: var(--fg);
+  transition: color var(--tone-t);
+}
+
+.nav--panel,
+.nav--menu {
+  --tone: 340ms;
+}
+
+/* The phone menu's ripple spreads under the bar: the glass clears and the logo turns to
+   clay once it has (--menu-delay: quick from the ☰, later from the bottom bar) */
+.nav--menu {
+  --tone-delay: var(--menu-delay, 160ms);
+}
+
+/* Just let go: the bar keeps its paper while the sheet below folds up into it,
+   then clears with the text */
+.nav--folding {
+  --tone: 520ms;
+  --tone-delay: 300ms;
+}
+
+.nav--switching {
+  --enter: 160ms;
+}
+
+.nav--light {
+  --fg: var(--on-dark);
+}
+
+/* ---------- A soft shade under the header while it floats over a photo,
+   so cream text reads even over bright sky and leaves ---------- */
+.nav__scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 170%;
+  z-index: -3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--shade) 46%, transparent) 0%,
+    color-mix(in srgb, var(--shade) 26%, transparent) 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity var(--tone-t);
+}
+
+.nav--light:not(.nav--glass) .nav__scrim {
+  opacity: 1;
+}
+
+.nav__logo svg {
+  filter: drop-shadow(0 1px 10px transparent);
+  transition: filter var(--tone-t);
+}
+
+.nav--light .nav__logo svg {
+  filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--shade) 30%, transparent));
+}
+
+/* ---------- Glass ----------
+   Two panes cross-fade (gradients can't animate between each other):
+   ::before  milky glass, for the cream page
+   ::after   smoky glass, for the photo and dark sections */
+.nav::before,
+.nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--tone-t),
+    box-shadow var(--tone-t);
+}
+
+.nav::before {
+  background:
+    radial-gradient(70% 160% at 12% -60%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--glass-milky) 72%, transparent) 0%, color-mix(in srgb, var(--paper) 50%, transparent) 100%);
+  backdrop-filter: var(--glass-milky-filter);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 0 var(--edge-soft),
+    0 14px 34px -22px rgba(45, 30, 20, 0.3);
+}
+
+.nav::after {
+  background:
+    radial-gradient(70% 160% at 12% -60%, rgba(255, 240, 215, 0.14), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--glass-smoky) 50%, transparent) 0%, color-mix(in srgb, var(--glass-smoky) 28%, transparent) 100%);
+  backdrop-filter: var(--glass-smoky-filter);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 245, 230, 0.14);
+}
+
+.nav--glass:not(.nav--glass-dark)::before,
+.nav--glass-dark::after {
+  opacity: 1;
+}
+
+/* ---------- The sheet ----------
+   Hovering a section turns the header into one solid cream surface, in two parts
+   that meet without a seam:
+     .nav__sheet  the bar itself. It fades in over the glass (which stays, so the page
+                  under the bar is always blurred), at the same pace as the text turns
+                  to ink: the two change together, no cream flash under cream text.
+     .nav__fold   the panel below. It unfolds downward from the bar's edge with a soft
+                  start and a long settle. It fades in with the bar, so their meeting
+                  edge never shows; by the time it has opened any real height it is solid.
+   Letting go reverses it: the list fades, the fold glides back up into the bar while
+   the bar keeps its paper (staying solid, so nothing shows through), then the bar
+   clears with the text. */
+.nav__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper-sheet);
+  opacity: 0;
+  transition: opacity var(--tone-t);
+}
+
+.nav--panel .nav__sheet {
+  opacity: 1;
+}
+
+.nav__fold {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--panel-h);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sheet);
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  /* Whatever is left of it when the bar starts to clear, clears with the bar */
+  transition:
+    clip-path var(--sheet-fold),
+    height 560ms var(--ease-unfold),
+    opacity var(--tone-t);
+}
+
+.nav--panel .nav__fold {
+  clip-path: inset(0 0 -90px 0);
+  opacity: 1;
+  transition:
+    clip-path var(--sheet-unfold),
+    height 560ms var(--ease-unfold),
+    opacity 260ms var(--ease-tone);
+}
+
+.nav__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ---------- Logo: always left ---------- */
+.nav__logo {
+  flex: none;
+  width: 108px;
+  margin-right: auto;
+  color: var(--clay-600);
+  border-radius: 6px;
+  transition: color var(--tone-t);
+}
+
+.nav__logo svg {
+  width: 100%;
+  height: auto;
+}
+
+.nav--light .nav__logo {
+  color: var(--on-dark);
+}
+
+/* Every item fills the bar's height, so its panel or card hangs from the bar's edge */
+.nav__item {
+  height: 100%;
+}
+
+/* Small laptops: a little tighter so everything stays on one line */
+@media (max-width: 1180px) {
+  .nav__inner {
+    gap: 20px;
+  }
+}
+
+/* =========================================================
+   The compact layout: logo · ☰ (phones and tablets, or whenever the full row doesn't
+   fit; useNavLayout sets data-nav-layout on <html>). After scrolling, the bottom bar
+   rises too (TabBar.jsx, tabbar.css); ☰ above and Menu below balance each other.
+   The bar's height drops to 64px with --nav-h.
+   ========================================================= */
+:root[data-nav-layout='compact'] .nav__logo {
+  width: 92px;
+}
+
+/* Reduced motion: the sheet fades in and out with the bar instead of unfolding
+   (the header's light still changes at its own pace) */
+@media (prefers-reduced-motion: reduce) {
+  .nav__fold {
+    clip-path: inset(0 0 -90px 0);
+  }
+}

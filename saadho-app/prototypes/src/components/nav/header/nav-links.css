@@ -1,0 +1,162 @@
+/* =========================================================
+   The six section links (NavSections.jsx), in the small-caps voice (.t-label).
+   ========================================================= */
+
+/* A faint glow behind cream text: lifts it off busy photos without a visible box.
+   It fades with the text rather than switching off. */
+.nav--light .nav__link {
+  text-shadow: var(--glow-on-photo);
+}
+
+/* ---------- Links ---------- */
+.nav__links,
+.nav__links > ul {
+  height: 100%;
+}
+
+.nav__links > ul {
+  display: flex;
+  gap: 32px;
+}
+
+.nav__link {
+  position: relative;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0.74;
+  transition:
+    opacity var(--tone-t),
+    color var(--tone-t),
+    text-shadow var(--tone-t);
+}
+
+.nav__link:hover,
+.nav__link[aria-current='page'] {
+  opacity: 1;
+}
+
+/* Where you are: the brightest link, resting on a fine line the width of its word
+   (the trailing letterspace trimmed so the line ends with the last letter) */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: var(--track-label);
+  top: calc(50% + 13px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition:
+    opacity var(--tone-t),
+    background-color var(--tone-t);
+}
+
+.nav__link[aria-current='page']::after {
+  opacity: 0.9;
+}
+
+/* On the cream header, the current page takes the logo's clay */
+.nav:not(.nav--light) .nav__link[aria-current='page'] {
+  color: var(--clay-600);
+}
+
+.nav:not(.nav--light) .nav__link[aria-current='page']::after {
+  opacity: 0.55;
+}
+
+/* Hover: the line comes to the link you're on */
+.nav__link:hover::after,
+.nav__item.is-open .nav__link::after {
+  opacity: 0.9;
+}
+
+/* While a panel is open, only the open link is marked. The current page steps back
+   with the rest: it loses its clay and its line, so nothing competes with your hover. */
+.nav.nav--panel .nav__link[aria-current='page'] {
+  color: var(--ink);
+}
+
+.nav.nav--panel .nav__item:not(.is-open) .nav__link::after {
+  opacity: 0;
+}
+
+.nav--light .nav__link::after {
+  box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent);
+}
+
+/* While a card is open, only its link stays bright; the rest step back */
+.nav--panel .nav__item .nav__link {
+  opacity: 0.5;
+}
+
+.nav--panel .nav__item.is-open .nav__link {
+  opacity: 1;
+}
+
+/* The link you're on fills with the logo's clay in step with the photo gaining its
+   colour: a clay copy of the word lies over it, revealed by the same widening soft
+   circle (--bloom), at the same pace and from the same moment, spreading from the
+   word's centre as the photo's colour spreads from the face. The word beneath turns
+   to ink with the rest of the header first, so it never starts from an unreadable
+   cream. Its line warms at the same pace. Leaving, the clay fades with the header. */
+.nav__link-bloom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: var(--clay-600);
+  text-shadow: none;
+  pointer-events: none;
+  opacity: 0;
+  --bloom: 0%;
+  -webkit-mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
+  /* Reset only once it has faded out */
+  transition:
+    opacity var(--tone-t),
+    --bloom 0s linear 900ms;
+}
+
+/* Reduced motion: the clay word fades in whole instead of spreading from its centre */
+@media (prefers-reduced-motion: reduce) {
+  .nav__link-bloom {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.nav--panel .nav__item.is-open .nav__link-bloom {
+  opacity: 1;
+  --bloom: 150%;
+  transition:
+    opacity 200ms var(--ease-tone),
+    --bloom var(--dur-bloom) var(--ease-bloom) var(--bloom-delay);
+}
+
+.nav.nav--panel .nav__item.is-open .nav__link::after {
+  opacity: 0.7;
+  background-color: var(--clay-600);
+  transition:
+    opacity var(--tone-t),
+    background-color var(--dur-bloom) var(--ease-bloom) var(--bloom-delay);
+}
+
+/* Small laptops: a little tighter, so everything stays on one line (setting the token
+   keeps the letterspacing and the trimmed line in step) */
+@media (max-width: 1180px) {
+  .nav__links > ul {
+    gap: 20px;
+  }
+
+  .nav__link {
+    --track-label: 0.12em;
+  }
+}
+
+/* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
+:root[data-nav-layout='compact'] .nav__links {
+  display: none;
+}
