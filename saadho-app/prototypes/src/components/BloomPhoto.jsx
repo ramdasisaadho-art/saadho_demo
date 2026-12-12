@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { cx } from '../lib/cx.js';
 import './bloom-photo.css';
 
@@ -9,10 +10,16 @@ import './bloom-photo.css';
  * photo:   { src, alt, position (framing), focus (where the colour starts) }
  * shown:   plays the arrival; when false it fades out, then resets unseen.
  * decorative: the photo only illustrates nearby words (no alt; hidden from readers).
+ * load:    fetch the photo. Until then it asks for nothing, so photos waiting in a panel
+ *          or a menu level nobody has opened cost nothing; once asked for it stays, so
+ *          showing it again is instant. The parent asks a little ahead of showing it
+ *          (when you first reach for the header, or open the phone menu).
  * The parent places and feathers it (className) and may set its pace (see the CSS).
  */
-export function BloomPhoto({ photo, shown, decorative = false, className, fetchPriority }) {
-  const img = { src: photo.src, decoding: 'async', fetchPriority };
+export function BloomPhoto({ photo, shown, load = true, decorative = false, className, fetchPriority }) {
+  const [loaded, setLoaded] = useState(load);
+  if (load && !loaded) setLoaded(true);
+  const img = { src: loaded ? photo.src : undefined, decoding: 'async', fetchPriority };
   return (
     <div
       className={cx('bloom-photo', shown && 'is-shown', className)}

@@ -7,13 +7,25 @@ import './avatar.css';
  *   With `user`: their photo, else their initial, else a quiet figure (AvatarFace).
  *   Without:     the quiet brush figure, the same for everyone (the "you" mark in the
  *                header and the phone menu; who you are waits inside).
- * size: 'sm' 40px | 'md' 46px | 'lg' 64px.
- * as:   the element to render ('span' by default; the header's trigger is an 'a').
+ * size:      'sm' 40px | 'md' 46px | 'lg' 64px.
+ * as:        the element to render ('span' by default; the header's trigger is an 'a').
+ * pressable: it opens your space, so it answers hover and press, the same wherever it is
+ *            (the header, the phone menu): avatar.css. Inside a larger control (the
+ *            circle beside its words), mark that control .avatar-host so all of it answers.
+ * open:      what it opens is open: ink soaks up into the figure.
  */
-export function Avatar({ user, size = 'sm', as: Tag = 'span', className, children, ...rest }) {
+export function Avatar({ user, size = 'sm', as: Tag = 'span', pressable = false, open = false, className, children, ...rest }) {
   return (
     <Tag
-      className={cx('avatar', `avatar--${size}`, !user && 'avatar--figure', user?.photo && 'avatar--photo', className)}
+      className={cx(
+        'avatar',
+        `avatar--${size}`,
+        !user && 'avatar--figure',
+        user?.photo && 'avatar--photo',
+        pressable && 'avatar--pressable',
+        pressable && open && 'is-open',
+        className,
+      )}
       {...rest}
     >
       {user ? <AvatarFace user={user} /> : <YouIcon className="avatar-figure" />}

@@ -3,7 +3,7 @@ import { useNavContent } from './nav/navContent.js';
 import './footer.css';
 
 /** Placeholder footer: the sections the navigation content lists for it (navData.js
- *  footer), with their pages. Final content to be decided. */
+ *  footer), each heading its own page, with all its pages. Final content to be decided. */
 export function Footer() {
   const { footer: groups } = useNavContent();
   return (
@@ -16,9 +16,11 @@ export function Footer() {
         <nav className="footer__cols" aria-label="Footer">
           {groups.map((g) => (
             <div key={g.key}>
-              <p className="footer__title">{g.label}</p>
+              <p className="footer__title">
+                <a href={g.href}>{g.label}</a>
+              </p>
               <ul>
-                {g.items.slice(0, 5).map((l) => (
+                {g.items.map((l) => (
                   <li key={l.href + l.label}>
                     <a href={l.href}>{l.label}</a>
                   </li>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { afterTransitions } from '../../../lib/motion.js';
 
 /**
@@ -7,30 +7,21 @@ import { afterTransitions } from '../../../lib/motion.js';
  *              paper while the sheet folds up into it (.nav--folding delays the tone)
  *   switching  moved from one panel straight to another: the new list needn't wait for
  *              the fold, so it arrives as soon as the last one has faded (.nav--switching)
- *   height     the open panel's own height, measured, so any number of pages (or a long
- *              label that wraps) fits; kept from the last panel while the sheet folds away
+ *   height     the open panel's own height, which the panel reports (onPanelHeight, from
+ *              SectionPanel), so any number of pages (or a long label that wraps) fits;
+ *              kept from the last panel while the sheet folds away
  *   ripple     Donate opened from closed: its sheet spreads from the pill instead of
  *              unfolding (.nav--ripple), and drains back into it as it closes; moving over
  *              to another panel, the usual sheet takes over at once
  * Folding and switching are set during render, so each lands in the same style change
  * as the open or close itself; the height is measured before the browser paints.
  *
+ * Returns { folding, switching, ripple, height, onPanelHeight }.
  * rootRef: the header; sectionKey: the open panel's key (or null); menuOpen: the phone menu;
  * rippleKey: the panel whose sheet ripples out (Donate's).
  */
 export function useNavSheet({ rootRef, sectionKey, menuOpen, rippleKey }) {
   const [height, setHeight] = useState(null);
-  useLayoutEffect(() => {
-    if (sectionKey === null) return;
-    const panel = rootRef.current?.querySelector(`.nav__panel[data-panel="${CSS.escape(sectionKey)}"]`);
-    if (!panel) return;
-    const measure = () => setHeight(panel.offsetHeight);
-    measure();
-    if (!('ResizeObserver' in window)) return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(panel);
-    return () => ro.disconnect();
-  }, [sectionKey, rootRef]);
 
   const [ripple, setRipple] = useState(false);
   const sheetOpen = sectionKey !== null || menuOpen;
@@ -64,5 +55,5 @@ export function useNavSheet({ rootRef, sectionKey, menuOpen, rippleKey }) {
     if (sectionKey !== null) setRipple(sectionKey === rippleKey && shownKey === null);
   }
 
-  return { folding, switching, ripple, height };
+  return { folding, switching, ripple, height, onPanelHeight: setHeight };
 }

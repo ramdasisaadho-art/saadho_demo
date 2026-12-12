@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useScrollLock } from '../../../lib/hooks.js';
 import { cx } from '../../../lib/cx.js';
 import { afterTransitions } from '../../../lib/motion.js';
 import { useNavContent } from '../navContent.js';
 import { rippleGeometry } from './ripple.js';
+import { useMenuSteps } from './useMenuSteps.js';
 import { MenuRoot } from './MenuRoot.jsx';
+import { MenuPulse } from './MenuPulse.jsx';
 import { AccountLevel, SectionLevel, SignInLevel } from './MenuLevels.jsx';
 import './menu.css';
 
@@ -14,29 +16,44 @@ import './menu.css';
  * One quiet, centred list at a time, like a book's contents page:
  *   first   the six sections in light Fraunces, with air between them (no lines, no
  *           chevrons), resting in the middle of the page; Donate and the account at the foot.
- *   then    tap one and the list gives way to its pages: the section's name as a small
- *           letterspaced label (tap to go back) above its pages, and its photo printed onto
- *           the paper along the bottom edge, opening in black and white as colour blooms
- *           from the face (the header's panel, stacked)
- * Sign in and My Sadhana Space at the foot open their own level the same way:
+ *   then    tap one and the word stays: everything else fades as it travels up to head
+ *           its level; the logo's wave opens beneath it, pointing down, as its pages
+ *           unfold (tap the word again to fold it all away), then its photo
+ *           prints onto the paper along the bottom edge, opening in black and white as
+ *           colour blooms from the face (the header's panel, stacked). Back plays it all
+ *           in reverse (useMenuSteps).
+ *   Donate  tap the pill and its clay spills out: a ripple of clay spreads from it over
+ *           the menu, as the menu spread from ☰, and a ripple of the paper follows it
+ *           out; on the fresh page its name fades in, its wave opens, its pages unfold,
+ *           then its photo (useMenuSteps, pulse).
+ * Sign in and My Sadhana Space at the foot open their own level at the same pace:
  * the quick sign-in (number → one-time code), or who you are, your pages and Sign out.
- * Levels cross-fade in place; nothing slides. The bottom bar steps away while it is open.
+ * The bottom bar steps away while the menu is open.
  *
  * The menu opens as a ripple from the button you pressed, like the drop in the logo's
  * mark falling onto its waves, and drains back into it on close (from the design in
- * saadho-animations/menu). The lines rise in once the ripple has passed them; the
- * current section rests on the logo's lower wave.
+ * saadho-animations/menu). The lines rise in once the ripple has passed them.
  *
  * What it shows comes from the navigation content (useNavContent), the same that drives
  * the header. The levels: MenuRoot, then a SectionLevel for each section with pages and
  * for Donate, AccountLevel and SignInLevel (MenuLevels.jsx),
- * each inside a MenuLevel. This shell holds the ripple, the scroll lock, Esc, and focus.
+ * each inside a MenuLevel. This shell holds the ripple, the scroll lock, Esc, focus, and
+ * the steps between levels.
  *
  * origin: { x, y, size } of the button pressed (default: the header's ☰).
  * view / onViewChange: the level on show (null: the sections; a section's key or Donate's;
  *   'signin'; 'account'), held by the app so the bar's You can open the menu there.
  * live: Sunday's doors are open; a small clay "Live" sits beside Satsang.
  * feature: { session, status } puts the next Satsang above the foot (preview: ?menu=next).
+ * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰).
+ * onPulse(pulse | null): Donate's pulse began (useMenuSteps' pulse: where, how far, at
+ *   what pace) or ended, so the header can turn its marks cream as the clay passes them.
+ * pulseStyle: 'wave' for the softer pulse, a band of clay rolling out (preview: ?donate=wave);
+ *   otherwise the clay floods the menu before the paper follows (menu.css).
+ *
+ * Focus: opening moves it onto the menu (then Tab walks its lines); moving between
+ * levels it follows you in (to the level's name) and back out (to what opened it);
+ * closing returns it to the ☰. The page behind is inert meanwhile (App.jsx).
  */
 export function MenuOverlay({
   open,
@@ -50,11 +67,25 @@ export function MenuOverlay({
   user,
   onSignIn,
   onSignOut,
+  returnFocusRef,
+  onPulse,
+  pulseStyle,
 }) {
   const nav = useNavContent();
   const root = useRef(null);
   const scroller = useRef(null);
+  // What takes focus between levels: each level's name (head:key) and, among the
+  // sections, what opens it (open:key), handed over by MenuLevel and MenuRoot as refs
+  const focusables = useRef(new Map());
+  const focusRef = useCallback(
+    (id) => (el) => {
+      if (el) focusables.current.set(id, el);
+      else focusables.current.delete(id);
+    },
+    [],
+  );
   useScrollLock(open);
+  const steps = useMenuSteps({ open, view, scroller });
 
   const mounted = useRef(true);
   useEffect(() => {
@@ -86,16 +117,29 @@ export function MenuOverlay({
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
-  // Keyboard: focus follows you in and back out
+  // Opening, focus moves onto the menu; closing from inside, back to the ☰ (before the
+  // menu turns inert, which would drop it)
+  useEffect(() => {
+    if (!open) return;
+    const id = requestAnimationFrame(() => root.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
+  }, [open]);
+  useLayoutEffect(() => {
+    if (!open && root.current?.contains(document.activeElement)) returnFocusRef?.current?.focus({ preventScroll: true });
+  }, [open, returnFocusRef]);
+
+  // Donate's pulse, for the header (before the paint, so the two start together)
+  const pulse = steps.step?.pulse ?? null;
+  useLayoutEffect(() => {
+    onPulse?.(pulse);
+  }, [pulse, onPulse]);
+
+  // Focus follows you in and back out
   const go = (key) => {
     const from = view;
+    steps.plan(from, key, key && focusables.current.get(`open:${key}`));
     onViewChange(key);
-    requestAnimationFrame(() => {
-      const target = key
-        ? root.current?.querySelector(`#menu-${key} .menu__back`)
-        : root.current?.querySelector(`[aria-controls="menu-${from}"]`);
-      target?.focus({ preventScroll: true });
-    });
+    requestAnimationFrame(() => focusables.current.get(key ? `head:${key}` : `open:${from}`)?.focus({ preventScroll: true }));
     scroller.current?.scrollTo({ top: 0 });
   };
   const back = () => go(null);
@@ -112,7 +156,8 @@ export function MenuOverlay({
     const swap = swapAfterBack.current;
     if (!swap || view !== null) return;
     swapAfterBack.current = null;
-    afterTransitions(root.current?.querySelector(`#menu-${swap.from}`)).then(() => mounted.current && swap.fn());
+    // (the level by its id: menu-<key>, the menu's own naming)
+    afterTransitions(document.getElementById(`menu-${swap.from}`)).then(() => mounted.current && swap.fn());
   }, [view]);
 
   return (
@@ -123,24 +168,52 @@ export function MenuOverlay({
         id="site-menu"
         ref={root}
         className={cx('menu', open && 'is-open')}
-        style={rippleStyle}
+        style={pulse ? { ...rippleStyle, '--head-at': `${pulse.headAt}ms` } : rippleStyle}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
         aria-hidden={!open}
         inert={!open}
+        tabIndex={-1}
+        data-step={steps.step?.dir}
+        data-pulse={pulse ? '' : undefined}
+        data-donate={pulseStyle}
       >
         <div className="menu__scroll" ref={scroller}>
           <div className="menu__inner">
-            <MenuRoot view={view} active={active} live={live} feature={feature} user={user} go={go} onNavigate={onClose} />
-            {/* Every section with pages, and Donate: the same content as the header's panels */}
+            <MenuRoot
+              view={view}
+              active={active}
+              live={live}
+              feature={feature}
+              user={user}
+              go={go}
+              openerRef={focusRef}
+              word={steps.word}
+              onNavigate={onClose}
+            />
+            {/* Donate's pulse: between the sections and the levels, so it passes over the first */}
+            <MenuPulse pulse={pulse} wave={pulseStyle === 'wave'} />
+            {/* Every section with pages, and Donate: the same content as the header's panels.
+                A section's name travels up from the sections; Donate's fades in after its pulse. */}
             {nav.panels.map((s) => (
-              <SectionLevel key={s.key} section={s} shown={view === s.key} open={open} onBack={back} onNavigate={onClose} />
+              <SectionLevel
+                key={s.key}
+                section={s}
+                shown={view === s.key}
+                open={open}
+                word={steps.word(s.key, 'level', { pulse: s.key === nav.donate?.key })}
+                clay={active === s.key || s.key === nav.donate?.key}
+                headRef={focusRef(`head:${s.key}`)}
+                onBack={back}
+                onNavigate={onClose}
+              />
             ))}
             {user ? (
               <AccountLevel
                 user={user}
                 shown={view === 'account'}
+                headRef={focusRef('head:account')}
                 onBack={back}
                 onNavigate={onClose}
                 onSignOut={() => backThen(() => onSignOut?.())}
@@ -148,6 +221,7 @@ export function MenuOverlay({
             ) : (
               <SignInLevel
                 shown={view === 'signin'}
+                headRef={focusRef('head:signin')}
                 onBack={back}
                 onSignedIn={(contact) => backThen(() => onSignIn?.(contact))}
               />

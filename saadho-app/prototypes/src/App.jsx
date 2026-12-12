@@ -21,6 +21,7 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?name=0                           …and hasn't given their name yet (their card shows how they signed in)
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
     ?menu=next                        phone menu: feature the next Satsang above Donate / You
+    ?donate=wave                      phone menu: Donate's softer pulse (a band of clay rolling out)
     ?bar=text                         phone bottom bar: words only, no icons
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
@@ -107,6 +108,8 @@ export default function App() {
     setMenuDelay(Math.max(0, Math.round(headerCoveredAt(origin) - 30)));
   };
   const drainToClose = () => setMenuOrigin(originOf(burgerRef.current));
+  // Donate's pulse in the menu, while it plays: the header times its marks by it
+  const [menuPulse, setMenuPulse] = useState(null);
   const closeMenu = useCallback(() => {
     drainToClose();
     setMenuOpen(false);
@@ -160,9 +163,13 @@ export default function App() {
         burgerRef={burgerRef}
         rowRef={navRow}
         compact={compact}
+        pulse={menuOpen ? menuPulse : null}
       />
-      <SatsangPage now={now} />
-      <Footer />
+      {/* The page rests behind the open menu: out of reach of focus and readers */}
+      <div inert={menuOpen}>
+        <SatsangPage now={now} />
+        <Footer />
+      </div>
       <MenuOverlay
         open={menuOpen}
         origin={menuOrigin}
@@ -175,6 +182,9 @@ export default function App() {
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
+        returnFocusRef={burgerRef}
+        onPulse={setMenuPulse}
+        pulseStyle={params.get('donate') === 'wave' ? 'wave' : undefined}
       />
       {/* The bar steps away while the menu is open: the header's × closes it */}
       <TabBar

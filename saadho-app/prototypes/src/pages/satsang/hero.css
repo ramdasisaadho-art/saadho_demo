@@ -46,7 +46,7 @@
 .hero__img {
   position: absolute;
   inset: 0;
-  animation: hero-settle 9s cubic-bezier(0.16, 0.6, 0.2, 1) both;
+  animation: hero-settle 9s var(--ease-settle) both;
 }
 
 /* Like breath slowing down */

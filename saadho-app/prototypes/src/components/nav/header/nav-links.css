@@ -31,7 +31,7 @@
     opacity var(--tone-t),
     color var(--tone-t),
     text-shadow var(--tone-t),
-    transform 420ms var(--ease);
+    transform var(--dur-release) var(--ease);
 }
 
 .nav__link:hover,
@@ -105,7 +105,6 @@
 .nav.nav--panel .nav__link[aria-current='page'] {
   color: var(--ink);
 }
-
 
 .nav--light .nav__link::after {
   box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent);
@@ -201,6 +200,6 @@
 }
 
 /* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
-:root[data-nav-layout='compact'] .nav__links {
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__links {
   display: none;
 }

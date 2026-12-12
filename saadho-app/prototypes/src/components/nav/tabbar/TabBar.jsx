@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { afterAnimations } from '../../../lib/motion.js';
+import { replay } from '../../../lib/replay.js';
 import { WaveIcon } from '../WaveIcon.jsx';
 import { TAB_ICONS } from './tabIcons.js';
 import { useNavContent } from '../navContent.js';
 import './tabbar.css';
 
-/** One of the bar's icons, drawn with the logo's brush (tabIcons.js). */
+/** One of the bar's icons, drawn with the logo's brush (tabIcons.js). Without a drawing
+ *  (an unknown name in the content), an empty place of the same size keeps the labels in line. */
 function TabIcon({ name }) {
-  if (!TAB_ICONS[name]) return null;
+  if (!TAB_ICONS[name]) return <span className="tab-icon" aria-hidden="true" />;
   return (
     <svg
       className="tab-icon"
@@ -21,37 +23,28 @@ function TabIcon({ name }) {
   );
 }
 
-/* Restarts a data-* flag so its CSS animation plays again from the start */
-function restart(el, key) {
-  delete el.dataset[key];
-  el.getBoundingClientRect();
-  el.dataset[key] = '';
-}
-/** Each tab's latest release, so an earlier one tidying up never cuts a newer one short */
-const releases = new WeakMap();
+/** A tab's words (ending in "…" if they're too long for their place: tabbar.css) */
+const TabLabel = ({ children }) => (
+  <span>
+    <span className="tabbar__label">{children}</span>
+  </span>
+);
 
 /**
  * Releasing a tab (tap, click, Enter): it springs back past its size, a fine ring spreads
  * from its icon, and the icon plays its motion (tabbar.css, as designed in
- * saadho-animations/menu). Hover and press are CSS only; this starts the release and
- * tidies the flags away once it has played, so the next release plays again.
+ * saadho-animations/menu). Hover and press are CSS only; this plays the release (replay
+ * tidies the flags away once played, so the next release plays again).
  */
 function release(e) {
   const tab = e.currentTarget;
-  const icon = tab.querySelector('.tab-icon:not(.wave-icon)'); // Menu's waves have their own motion
-  const id = (releases.get(tab) ?? 0) + 1;
-  releases.set(tab, id);
-  restart(tab, 'press');
-  if (icon) restart(icon, 'play');
-  afterAnimations(tab).then(() => {
-    if (releases.get(tab) !== id) return;
-    delete tab.dataset.press;
-    if (icon) delete icon.dataset.play;
-  });
+  replay(tab, 'press');
+  replay(tab.querySelector('.tab-icon:not(.wave-icon)'), 'play'); // Menu's waves have their own motion
 }
 
 /**
- * Phone bottom bar: Satsang · Wisdom · Sadhana · You · Menu.
+ * Phone bottom bar: the content's shortcuts (up to three: Satsang · Wisdom · Sadhana), then
+ * You and Menu, sharing the width equally.
  * Hidden at the top of the page; rises once you scroll. Glass like the header:
  * smoky over dark sections, milky over the cream page.
  * It steps away while the menu is open (the header's × closes the menu), and keeps
@@ -125,7 +118,7 @@ export function TabBar({
             onClick={release}
           >
             {!textOnly && <TabIcon name={t.icon} />}
-            <span>{isLive ? nav.live.label : t.label}</span>
+            <TabLabel>{isLive ? nav.live.label : t.label}</TabLabel>
           </a>
         );
       })}
@@ -134,14 +127,14 @@ export function TabBar({
         className="tabbar__item"
         aria-expanded={youOpen}
         aria-controls="site-menu"
-        aria-label={user ? 'My Sadhana Space' : 'Sign in'}
+        aria-label={user ? nav.account.label : nav.signIn.label}
         onClick={(e) => {
           release(e);
           onOpenYou(e);
         }}
       >
         {!textOnly && <TabIcon name="you" />}
-        <span>{user ? 'You' : 'Sign in'}</span>
+        <TabLabel>{user ? nav.account.short : nav.signIn.label}</TabLabel>
       </button>
 
       <button
@@ -154,7 +147,7 @@ export function TabBar({
         }}
       >
         {!textOnly && <WaveIcon className="tab-icon" />}
-        <span>Menu</span>
+        <TabLabel>Menu</TabLabel>
       </button>
     </nav>
   );

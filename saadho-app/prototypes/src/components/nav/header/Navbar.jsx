@@ -5,11 +5,13 @@ import { useNavContent } from '../navContent.js';
 import { useNavMenus } from './useNavMenus.js';
 import { useNavSheet } from './useNavSheet.js';
 import { useAccountSwap } from './useAccountSwap.js';
+import { usePulseMarks } from './usePulseMarks.js';
 import { NavSections } from './NavSections.jsx';
 import { DonateMenu } from './DonateMenu.jsx';
 import { AccountMenu } from './AccountMenu.jsx';
 import { SignInMenu } from './SignInMenu.jsx';
 import { MenuButton } from './MenuButton.jsx';
+import { PulseEcho } from './PulseEcho.jsx';
 import './navbar.css';
 
 /**
@@ -42,6 +44,8 @@ import './navbar.css';
  * burgerRef: attached to the ☰ button, so the app can drain the menu's ripple back into it.
  * rowRef: attached to the row, so the app can tell whether the full header fits (useNavLayout).
  * compact: the logo · ☰ layout is showing (its CSS follows <html data-nav-layout>).
+ * pulse: Donate's pulse while it plays in the phone menu (useMenuSteps), so the logo and
+ *   ☰ turn cream exactly where its clay passes beneath them (usePulseMarks, PulseEcho).
  */
 export function Navbar({
   active,
@@ -57,6 +61,7 @@ export function Navbar({
   burgerRef,
   rowRef,
   compact,
+  pulse,
 }) {
   const header = useRef(null);
   const nav = useNavContent();
@@ -89,6 +94,14 @@ export function Navbar({
     setDonateX(pill.left + pill.width / 2 - header.current.getBoundingClientRect().left);
   }, [sheet.ripple]);
   const swap = useAccountSwap(Boolean(user), close);
+  const logo = useRef(null);
+  const echoes = usePulseMarks(pulse, { logo, burger: burgerRef });
+
+  // The panels' photos are fetched only once you first reach for the header (a pointer
+  // over it, or focus in it), a moment before a panel can open; never in the compact
+  // layout, where the panels don't show.
+  const [reached, setReached] = useState(false);
+  const reach = () => !compact && !reached && setReached(true);
 
   // The open sheet is cream, so the header turns to ink with it.
   const overDark = surface === 'dark' && !panelOpen && !menuOpen && !(glassTone === 'light' && scrolled);
@@ -120,23 +133,38 @@ export function Navbar({
         // When the phone menu's ripple has spread under the bar (App.jsx, ripple.js)
         ...(menuDelay != null ? { '--menu-delay': `${menuDelay}ms` } : null),
       }}
+      onPointerEnter={reach}
+      onFocus={reach}
     >
       <div className="nav__scrim" aria-hidden="true" />
       <div className="nav__sheet" aria-hidden="true" />
       <div className="nav__fold" aria-hidden="true" />
       <div className="nav__ripple" aria-hidden="true" />
       <div ref={rowRef} className="container nav__inner">
-        <a className="nav__logo" href="#/" aria-label="Saadho home">
+        <a ref={logo} className="nav__logo" href="#/" aria-label="Saadho home">
           <Logo />
+          {echoes?.logo && (
+            <PulseEcho style={echoes.logo}>
+              <Logo />
+            </PulseEcho>
+          )}
         </a>
-        <NavSections active={active} menus={menus} />
-        {nav.donate && <DonateMenu donate={nav.donate} menus={menus} pillRef={donatePill} />}
+        <NavSections active={active} menus={menus} loadPhotos={reached} onPanelHeight={sheet.onPanelHeight} />
+        {nav.donate && (
+          <DonateMenu
+            donate={nav.donate}
+            menus={menus}
+            pillRef={donatePill}
+            loadPhoto={reached}
+            onPanelHeight={sheet.onPanelHeight}
+          />
+        )}
         {user ? (
           <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} />
         ) : (
           <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} />
         )}
-        <MenuButton open={menuOpen} onClick={onToggleMenu} buttonRef={burgerRef} />
+        <MenuButton open={menuOpen} onClick={onToggleMenu} buttonRef={burgerRef} echo={echoes?.burger} />
       </div>
     </header>
   );

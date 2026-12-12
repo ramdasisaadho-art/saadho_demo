@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
 import { ArrowList } from '../../ArrowList.jsx';
 import { MoreLink } from '../../MoreLink.jsx';
@@ -10,16 +11,29 @@ import './section-panel.css';
  * The photo opens in black and white and colour blooms from the face (BloomPhoto).
  *
  * Each item owns its panel (so Tab moves from a link into its pages); all panels sit
- * in the same place inside the sheet. Its height follows its contents (the sheet
- * measures it: useNavSheet), never below the photo's minimum.
+ * in the same place inside the sheet. Its height follows its contents, never below the
+ * photo's minimum: while open, it reports its height (onHeight) so the sheet fits it.
  *
  * section: a NavSection (navContent.js); open: this panel is the one on show.
+ * loadPhoto: fetch its photo now (the header asks once you first reach for it).
+ * onHeight(px): told its height while it's open, measured before the paint (useNavSheet).
  */
-export function SectionPanel({ section, open, onNavigate }) {
+export function SectionPanel({ section, open, loadPhoto, onHeight, onNavigate }) {
   const { items, footer, photo } = section;
+  const box = useRef(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!open || !onHeight || !el) return;
+    const measure = () => onHeight(el.offsetHeight);
+    measure();
+    if (!('ResizeObserver' in window)) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open, onHeight]);
   return (
-    <div className="nav__panel" data-panel={section.key}>
-      {photo && <BloomPhoto photo={photo} shown={open} className="nav__panel-media" fetchPriority="low" />}
+    <div ref={box} className="nav__panel">
+      {photo && <BloomPhoto photo={photo} shown={open} load={loadPhoto || open} className="nav__panel-media" fetchPriority="low" />}
       <div className="container nav__panel-inner">
         <ArrowList items={items} divided className="nav__panel-links" onNavigate={onNavigate} />
         {footer && (

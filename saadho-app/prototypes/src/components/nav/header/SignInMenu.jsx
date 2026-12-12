@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
+import { useNavContent } from '../navContent.js';
 import { SignInForm } from '../../SignInForm.jsx';
 import { DropCard } from './DropCard.jsx';
 import './signin-menu.css';
@@ -13,6 +14,7 @@ import './signin-menu.css';
  * menus: useNavMenus(); swap: useAccountSwap() (signing in folds the card first).
  */
 export function SignInMenu({ menus, swap, onSignIn }) {
+  const { signIn } = useNavContent();
   const done = useRef(false);
   const open = menus.openKey === 'signin';
   return (
@@ -25,15 +27,15 @@ export function SignInMenu({ menus, swap, onSignIn }) {
       })}
     >
       <button className="nav__signin t-label" aria-expanded={open} aria-controls="drop-signin" onClick={menus.toggle('signin')}>
-        Sign in
+        {signIn.label}
         {/* Clay copy that blooms as the card unfolds, like the section links (nav-links.css) */}
         <span className="nav__link-bloom" aria-hidden="true">
-          Sign in
+          {signIn.label}
         </span>
       </button>
       <DropCard id="drop-signin" className="nav__drop--signin" inert={!open}>
-        <p className="nav__drop-title t-label">Sign in</p>
-        <p className="nav__drop-lede">Welcome back to your Sadhana Space.</p>
+        <p className="nav__drop-title t-label">{signIn.label}</p>
+        {signIn.lede && <p className="nav__drop-lede">{signIn.lede}</p>}
         <SignInForm
           idPrefix="nav-si"
           onStepChange={(step) => (done.current = step === 'done')}

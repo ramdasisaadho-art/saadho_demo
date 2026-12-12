@@ -17,7 +17,9 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-tabbar);
-  grid-template-columns: repeat(5, 1fr);
+  /* As many places as it has: the shortcuts the content gives, then You and Menu */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
   transform: translateY(100%);
   /* Hidden once it has slid away, so its shadow doesn't linger at the screen's foot */
@@ -101,10 +103,19 @@
   transition: color var(--dur-quick) var(--ease-tone);
 }
 
-/* Letterspacing leaves air after the last letter; take it back so words sit centred */
+/* Letterspacing leaves air after the last letter; take it back so words sit centred.
+   A long label (the content may name a shortcut anything) ends softly in "…" rather
+   than running into its neighbours; the outer span keeps the wave beneath it. */
 .tabbar__item > span {
+  max-width: 100%;
   margin-right: -0.13em;
   white-space: nowrap;
+}
+
+.tabbar__label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* The icons: filled brush strokes, drawn with the logo's hand (tabIcons.js, and the
@@ -138,7 +149,7 @@
 
 @media (hover: hover) {
   .tabbar__item:hover > .tab-icon .i-fill {
-    opacity: 0.14;
+    opacity: var(--ink-trace);
   }
   .tabbar__item:hover > .tab-icon {
     transform: translateY(calc(-1px * var(--motion)));
@@ -146,7 +157,7 @@
 }
 
 .tabbar__item:active > .tab-icon .i-fill {
-  opacity: 0.5;
+  opacity: var(--ink-soak);
   transition-duration: 120ms;
 }
 
@@ -356,11 +367,11 @@
   letter-spacing: 0.12em;
 }
 
-.tabbar--text .tabbar__item span {
+.tabbar--text .tabbar__item > span {
   position: relative;
 }
 
-.tabbar--text .tabbar__item span::after {
+.tabbar--text .tabbar__item > span::after {
   content: '';
   position: absolute;
   left: 0;
@@ -372,7 +383,7 @@
   transition: opacity var(--dur) var(--ease);
 }
 
-.tabbar--text .tabbar__item[aria-current='page'] span::after {
+.tabbar--text .tabbar__item[aria-current='page'] > span::after {
   opacity: 0.6;
 }
 

@@ -1,7 +1,6 @@
 /* A quiet line with a link in it (MoreLink.jsx), as designed in saadho-animations/buttons.
-   Hover, in one movement: the arrow leans on (its head steps forward, the shaft reaches
-   after it) and the link's clay deepens. Pressing, the link sinks as the pills do and the
-   arrow steps a little further. */
+   Hover, in one movement: the arrow leans on and the link's clay deepens. Pressing, the
+   link sinks as the pills do and the arrow steps a little further (brush-icons.css). */
 
 .more-link {
   display: inline-flex;
@@ -23,31 +22,20 @@
   transform-origin: 0 50%;
   transition:
     color var(--dur) var(--ease),
-    transform 420ms var(--ease);
-}
-
-.more-link .icon-arrow {
-  width: 15px;
-  height: 10px;
-}
-
-.more-link .icon-arrow g {
-  transition:
-    transform 400ms var(--ease),
-    translate 420ms var(--ease),
-    scale 420ms var(--ease);
+    transform var(--dur-release) var(--ease);
 }
 
 @media (hover: hover) {
+  .more-link:hover {
+    --lean: 1;
+  }
   .more-link:hover > span {
     color: var(--clay-700);
   }
-  .more-link:hover .a-head {
-    transform: translateX(calc(2px * var(--motion)));
-  }
-  .more-link:hover .a-shaft {
-    transform: scaleX(calc(1 + 0.16 * var(--motion)));
-  }
+}
+
+.more-link:active {
+  --push: 1;
 }
 
 .more-link:active > span {
@@ -55,16 +43,4 @@
   transition:
     color var(--dur-press),
     transform var(--dur-press) ease-out;
-}
-
-.more-link:active .icon-arrow g {
-  transition-duration: 400ms, var(--dur-press), var(--dur-press);
-}
-
-.more-link:active .a-head {
-  translate: calc(1.5px * var(--motion)) 0;
-}
-
-.more-link:active .a-shaft {
-  scale: calc(1 + 0.1 * var(--motion)) 1;
 }

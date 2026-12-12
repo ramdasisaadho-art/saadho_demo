@@ -1,5 +1,6 @@
-/* The brush-drawn icons (BrushIcons.jsx): their size and the points their groups move
-   around. How they move belongs to where they're used (a button, a list row, the card). */
+/* The brush-drawn icons (BrushIcons.jsx): their size, the points their groups move
+   around, and the one movement every arrow shares (leaning on). Anything else they do
+   belongs to where they're used (a list row draws its arrow on, the You figure bows). */
 
 .icon-arrow {
   flex: none;
@@ -7,6 +8,13 @@
   height: 12px;
   overflow: visible;
   fill: currentColor;
+  --lean-x: 2px;
+}
+
+/* Small, beside small text (a line under a list, a call to action in a card) */
+.icon-arrow--sm {
+  width: 15px;
+  height: 10px;
 }
 
 .icon-arrow g {
@@ -25,6 +33,7 @@
   margin: -3px -2px -3px -3px;
   overflow: visible;
   fill: currentColor;
+  --lean-x: 2.4px;
 }
 
 .icon-signout g {
@@ -34,6 +43,31 @@
 /* The shaft's tail sits inside the door */
 .icon-signout .a-shaft {
   transform-origin: 8.4px 17px;
+}
+
+/* ---------- Leaning on: the arrows (ArrowIcon, and Sign out's) ----------
+   The control around an arrow says when, so every arrow moves alike:
+     --lean: 1   (hover or focus; a press on touch screens) the arrow leans forward,
+                 its head stepping on as the shaft reaches after it
+     --push: 1   (a press) it steps a little further, at once; letting go, it eases back
+   A push comes in at the speed of a press and goes back at the speed of a release: a
+   transition takes the duration of the state it's heading for, which --push sets. */
+:is(.icon-arrow, .icon-signout) .a-head {
+  transform: translateX(calc(var(--lean, 0) * var(--lean-x) * var(--motion)));
+  translate: calc(var(--push, 0) * 1.5px * var(--motion)) 0;
+}
+
+:is(.icon-arrow, .icon-signout) .a-shaft {
+  transform: scaleX(calc(1 + var(--lean, 0) * 0.16 * var(--motion)));
+  scale: calc(1 + var(--push, 0) * 0.1 * var(--motion)) 1;
+}
+
+:is(.icon-arrow, .icon-signout) g {
+  --push-t: calc(var(--dur-release) - var(--push, 0) * (var(--dur-release) - var(--dur-press)));
+  transition:
+    transform var(--dur-release) var(--ease),
+    translate var(--push-t) var(--ease),
+    scale var(--push-t) var(--ease);
 }
 
 .icon-you {

@@ -32,7 +32,7 @@
   font: 600 var(--fs-xs) / 1 var(--font-sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(246, 237, 225, 0.5);
+  color: color-mix(in srgb, var(--on-dark) 50%, transparent);
 }
 
 .footer__cols li + li {

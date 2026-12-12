@@ -152,7 +152,7 @@
 
 .signin__tel:focus-within {
   border-color: var(--clay-500);
-  box-shadow: 0 0 0 4px rgba(168, 73, 46, 0.12);
+  box-shadow: var(--ring-focus);
 }
 
 .signin__prefix {

@@ -94,8 +94,5 @@
 
 .nav__drop-title {
   --d: 100ms;
-}
-
-.nav__drop-title {
   color: var(--ink-3);
 }

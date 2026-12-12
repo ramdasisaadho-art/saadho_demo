@@ -84,15 +84,20 @@ Components must not know what the content is. They render whatever the content g
 - **One component, one file, one stylesheet it imports itself.** A file never styles
   another component. Import shared components before your own CSS, so the cascade order
   is guaranteed.
-- **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar,
-  BloomPhoto, ArrowList, MoreLink, and the navigation's DropCard, SectionPanel and
-  MenuLevel. Extend them with a prop or variant rather than copying their markup or CSS.
+- **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
+  (incl. `pressable`), BloomPhoto, ArrowList, MoreLink, SignOutButton, and the
+  navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
+  rather than copying their markup or CSS. The same thing looks and behaves the same on
+  every screen: the phone menu's Donate and circle are the header's, not lookalikes.
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
   Sign out, You) and the tab bar's icons. They come from `../saadho-animations` through
   the `scripts/sync-*-icons.mjs` scripts; never edit the generated files by hand. Reach
-  for a generic icon set only where no brush version exists yet.
+  for a generic icon set only where no brush version exists yet. An arrow's lean is
+  the icon's own (brush-icons.css): its control only sets `--lean: 1` (hover, focus)
+  and `--push: 1` (a press).
 - **Keep components to rendering.** Stateful behaviour lives in named hooks, such as
-  `useNavMenus`, `useNavSheet`, `useAccountSwap` and `useNavLayout`, documented at the top.
+  `useNavMenus`, `useNavSheet`, `useAccountSwap`, `useNavLayout`, `useMenuSteps` and `usePulseMarks`, documented
+  at the top.
 - **Never reach into another component's internals.** No `querySelector('.other__class')`
   across components. Pass refs (`burgerRef`, `rowRef`) and callbacks (`onStepChange`).
 - **Class names.** `block__element`, `block--variant`, and `is-*` or `data-*` for runtime

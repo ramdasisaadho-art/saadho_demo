@@ -2,16 +2,15 @@
    Sign in (SignInMenu.jsx): the label, and the card holding the quick sign-in.
    ========================================================= */
 
-/* The right end of the bar */
+/* The right end of the bar, hugging the right edge while its width glides (see
+   account-menu.css) */
 .nav__item--signin {
+  position: relative;
   flex: none;
   display: flex;
   align-items: center;
-}
-
-/* Hugs the right edge while its width glides (see account-menu.css) */
-.nav__item--signin {
   justify-content: flex-end;
+  margin-left: -4px;
 }
 
 /* Signing in: the label fades where it is while the card folds away (see account-menu.css) */
@@ -30,14 +29,6 @@
   }
 }
 
-.nav__item--signin {
-  position: relative;
-}
-
-.nav__item--signin {
-  margin-left: -4px;
-}
-
 /* Sign in speaks like the section links: brighter on hover, resting on the same fine
    line; as its card unfolds it fills with clay from the word's centre (on the cream
    header; over a photo it stays cream, where clay wouldn't read) */
@@ -50,7 +41,7 @@
   transition:
     opacity var(--tone-t),
     text-shadow var(--tone-t),
-    transform 420ms var(--ease);
+    transform var(--dur-release) var(--ease);
 }
 
 /* A press sinks the word at once, as on the links */
@@ -144,7 +135,7 @@
 }
 
 /* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
-:root[data-nav-layout='compact'] .nav__item--signin {
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin {
   display: none;
 }
 

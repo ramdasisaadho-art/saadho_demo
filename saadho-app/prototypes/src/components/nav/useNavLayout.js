@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useMediaQuery } from '../../lib/hooks.js';
 import { NAV_COMPACT } from '../../lib/breakpoints.js';
 
@@ -17,6 +18,13 @@ import { NAV_COMPACT } from '../../lib/breakpoints.js';
  * follows (header, phone menu, bottom bar, --nav-h, the page's padding for the bar). It
  * is set and checked before the browser paints, so the wrong layout is never seen.
  *
+ * Checking: while compact, the row is laid out full for a moment by marking the row
+ * itself (data-measuring), whose compact rules let go of it (the header's parts' CSS).
+ * Only the header's row changes, never <html>, so the menu and the bottom bar (and their
+ * running motion) are untouched. It checks only when the answer could change: the
+ * layout itself, the window's or the row's size, the fonts arriving, and what the row
+ * holds (new content, signing in or out), not on every render.
+ *
  * rowRef: the header's row (.nav__inner). Returns true when compact.
  */
 export function useNavLayout(rowRef) {
@@ -27,35 +35,39 @@ export function useNavLayout(rowRef) {
   const narrowNow = useRef(narrow);
   narrowNow.current = narrow;
 
-  // Does the full row fit right now? Lay it out for a moment and look (no paint happens
-  // in between, so the try is never seen), then put back what was showing.
+  // Does the full row fit right now? (No paint happens in between, so the try is never seen.)
   const measure = useCallback(() => {
     const row = rowRef.current;
     if (!row || narrowNow.current) return;
-    const html = document.documentElement;
-    const showing = html.dataset.navLayout;
-    html.dataset.navLayout = 'full';
+    const trying = document.documentElement.dataset.navLayout !== 'full';
+    if (trying) row.dataset.measuring = '';
     const fits = row.scrollWidth <= row.clientWidth;
-    html.dataset.navLayout = showing;
+    if (trying) delete row.dataset.measuring;
     setTooTight(!fits);
   }, [rowRef]);
 
-  // Every render (new content, signing in, …): apply the layout, then check the row
+  // Apply the layout, then check the row in it
   useLayoutEffect(() => {
     document.documentElement.dataset.navLayout = compact ? 'compact' : 'full';
     measure();
-  });
+  }, [compact, measure]);
 
-  // …and when the window resizes or the fonts arrive (they change the labels' widths)
+  // …and again when the window or row resizes, the fonts arrive (they change the labels'
+  // widths), or the row's contents change. Settled at once, so it lands before the paint.
   useEffect(() => {
     const row = rowRef.current;
-    const ro = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
-    if (row && ro) ro.observe(row);
-    window.addEventListener('resize', measure);
-    document.fonts?.ready.then(measure);
+    if (!row) return;
+    const check = () => flushSync(measure);
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(check) : null;
+    ro?.observe(row);
+    const mo = new MutationObserver(check);
+    mo.observe(row, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('resize', check);
+    document.fonts?.ready.then(check);
     return () => {
       ro?.disconnect();
-      window.removeEventListener('resize', measure);
+      mo.disconnect();
+      window.removeEventListener('resize', check);
     };
   }, [rowRef, measure]);
 

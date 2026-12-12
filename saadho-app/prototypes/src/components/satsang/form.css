@@ -106,7 +106,7 @@
 .field select:focus {
   outline: none;
   border-color: var(--clay-500);
-  box-shadow: 0 0 0 4px rgba(168, 73, 46, 0.12);
+  box-shadow: var(--ring-focus);
 }
 
 .field__help {

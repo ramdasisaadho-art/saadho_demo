@@ -12,9 +12,32 @@
 }
 
 /* A ripple's radius (the phone menu opening from its button, Donate's sheet spreading
-   from the pill): registered so it widens smoothly */
+   from the pill, Donate's pulse in the phone menu): registered so it widens smoothly */
 @property --rip {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
+}
+
+/* A second ripple following the first (Donate's paper behind its clay, where one
+   element needs both: the header marks' cream twins, PulseEcho) */
+@property --rip-trail {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* A ripple widening to its reach (--pr), and one following it. Donate's pulse in the
+   phone menu (MenuPulse) and the header marks' cream twins (PulseEcho) play these same
+   ripples at the same pace, so they stay in step. */
+@keyframes ripple-out {
+  to {
+    --rip: var(--pr);
+  }
+}
+
+@keyframes ripple-trail {
+  to {
+    --rip-trail: var(--pr);
+  }
 }

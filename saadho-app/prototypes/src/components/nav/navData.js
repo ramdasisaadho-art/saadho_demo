@@ -9,7 +9,8 @@ import { NAV_PHOTOS } from '../../assets.js';
     donate    the highlighted pill: its own panel (laptops) and level (phones)
     live      which section turns "Live" on Sunday morning (phone menu, bottom bar)
     tabBar    the phone bottom bar's shortcuts, pointing at sections
-    account   the pages of My Sadhana Space (header card, phone menu)
+    account   My Sadhana Space: its name, home and pages (header card, phone menu, bar)
+    signIn    the way in, until someone signs in (header card, phone menu, bar)
     footer    which sections the footer lists
 
   Change a label, a page or a photo here (or, later, in the CMS) and the header, the
@@ -126,14 +127,23 @@ export const DEFAULT_NAV = {
     { section: 'sadhana', icon: 'sadhana' },
   ],
 
-  // My Sadhana Space
-  account: [
-    { label: 'Today', href: '#/mss' },
-    { label: 'My Satsangs', href: '#/mss/satsangs' },
-    { label: 'My Sutras', href: '#/mss/sutras' },
-    { label: 'My Questions', href: '#/mss/questions' },
-    { label: 'Profile', href: '#/mss/profile' },
-  ],
+  // My Sadhana Space. short: its name in the bottom bar; signOut: the way out
+  account: {
+    label: 'My Sadhana Space',
+    short: 'You',
+    href: '#/mss',
+    items: [
+      { label: 'Today', href: '#/mss' },
+      { label: 'My Satsangs', href: '#/mss/satsangs' },
+      { label: 'My Sutras', href: '#/mss/sutras' },
+      { label: 'My Questions', href: '#/mss/questions' },
+      { label: 'Profile', href: '#/mss/profile' },
+    ],
+    signOut: 'Sign out',
+  },
+
+  // Until someone signs in: the way in, and the line above the quick sign-in
+  signIn: { label: 'Sign in', lede: 'Welcome back to your Sadhana Space.' },
 
   footer: ['satsang', 'sadhana', 'wisdom', 'about'],
 };

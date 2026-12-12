@@ -8,36 +8,42 @@ import './menu.css';
 
 /**
  * The menu's first level: the sections in light Fraunces, with air between them,
- * resting in the middle of the page (the current one in clay, on the logo's lower
- * wave); the next Satsang above the foot when featured; Donate and the account at the
- * foot, as at the header's right end.
+ * resting in the middle of the page (the current one in clay); the next Satsang above
+ * the foot when featured; Donate and the account at the foot, the same pair as at the
+ * header's right end (the tint pill, and your circle, which answers as it does there).
+ * Tapping Donate fills the pill with clay, which spills out over the menu as a ripple,
+ * followed by a ripple of the paper (useMenuSteps, pulse; menu.css).
  *
  * A section (or Donate) with pages opens its own level, as it opens a panel on laptops;
  * one without pages is simply a link. All of it comes from the navigation content.
  *
  * view: the level on show (null here); go(key): opens a level; onNavigate: closes the
- * menu as a link is followed. live / feature: see MenuOverlay.
+ * menu as a link is followed; word(key, 'root'): a section name's travel props
+ * (useMenuSteps); openerRef('open:' + key): a ref for what opens each level, so focus
+ * can come back to it. live / feature: see MenuOverlay.
  */
-export function MenuRoot({ view, active, live, feature, user, go, onNavigate }) {
+export function MenuRoot({ view, active, live, feature, user, go, word, openerRef, onNavigate }) {
   const nav = useNavContent();
   const liveKey = live ? nav.live?.section : null;
-  const { donate } = nav;
+  const { donate, account, signIn } = nav;
 
   return (
     <div className={cx('menu__level', 'menu__root', view === null && 'is-shown')} inert={view !== null}>
       <ul className="menu__sections">
         {nav.sections.map((s, i) => {
-          const className = cx('menu__section', active === s.key && 'is-current');
+          const className = cx('menu__section', 'menu__word', active === s.key && 'is-current');
           const label = (
             <>
               {s.label}
               {liveKey === s.key && <span className="menu__live t-label">{nav.live.label}</span>}
             </>
           );
+          // A section with pages carries its name to the head of its level
+          const w = s.items.length > 0 ? word(s.key, 'root') : null;
           return (
-            <li key={s.key} className="menu__rise" style={{ '--i': i }}>
+            <li key={s.key} className="menu__rise" ref={w?.ref} data-flight={w?.['data-flight']} style={{ '--i': i, ...w?.style }}>
               {s.items.length > 0 ? (
-                <button className={className} aria-controls={`menu-${s.key}`} aria-expanded={view === s.key} onClick={() => go(s.key)}>
+                <button ref={openerRef(`open:${s.key}`)} className={className} aria-controls={`menu-${s.key}`} aria-expanded={view === s.key} onClick={() => go(s.key)}>
                   {label}
                 </button>
               ) : (
@@ -56,7 +62,11 @@ export function MenuRoot({ view, active, live, feature, user, go, onNavigate }) 
         {donate &&
           (donate.items.length > 0 ? (
             <Button
+              ref={openerRef(`open:${donate.key}`)}
               variant="tint"
+              size="sm"
+              pour
+              poured={view === donate.key}
               className="menu__donate"
               aria-controls={`menu-${donate.key}`}
               aria-expanded={view === donate.key}
@@ -65,19 +75,31 @@ export function MenuRoot({ view, active, live, feature, user, go, onNavigate }) 
               {donate.label}
             </Button>
           ) : (
-            <Button variant="tint" href={donate.href} onClick={onNavigate} className="menu__donate">
+            <Button variant="tint" size="sm" href={donate.href} onClick={onNavigate}>
               {donate.label}
             </Button>
           ))}
         {user ? (
-          <button className="menu__account t-label" aria-controls="menu-account" aria-expanded={view === 'account'} onClick={() => go('account')}>
+          <button
+            ref={openerRef('open:account')}
+            className="menu__account t-label avatar-host"
+            aria-controls="menu-account"
+            aria-expanded={view === 'account'}
+            onClick={() => go('account')}
+          >
             {/* The header's figure in its fine circle; who you are waits inside */}
-            <Avatar aria-hidden="true" />
-            My Sadhana Space
+            <Avatar pressable open={view === 'account'} aria-hidden="true" />
+            {account.label}
           </button>
         ) : (
-          <button className="menu__account t-label" aria-controls="menu-signin" aria-expanded={view === 'signin'} onClick={() => go('signin')}>
-            Sign in
+          <button
+            ref={openerRef('open:signin')}
+            className="menu__account menu__account--label t-label"
+            aria-controls="menu-signin"
+            aria-expanded={view === 'signin'}
+            onClick={() => go('signin')}
+          >
+            {signIn.label}
           </button>
         )}
       </div>
@@ -108,7 +130,7 @@ function NextSatsang({ feature, onNavigate }) {
         8:00 – 9:00 AM IST{session.language ? ` · ${session.language}` : ''}
       </span>
       <span className="menu__next-cta t-label">
-        {status === 'upcoming' ? 'Join on Sunday' : 'Join now'} <ArrowIcon />
+        {status === 'upcoming' ? 'Join on Sunday' : 'Join now'} <ArrowIcon className="icon-arrow--sm" />
       </span>
     </a>
   );

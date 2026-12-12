@@ -2,8 +2,8 @@ import { cx } from '../../../lib/cx.js';
 import { Avatar, whoLabel } from '../../Avatar.jsx';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
 import { MoreLink } from '../../MoreLink.jsx';
-import { SignOutIcon } from '../../icons/BrushIcons.jsx';
 import { SignInForm } from '../../SignInForm.jsx';
+import { SignOutButton } from '../../SignOutButton.jsx';
 import { useNavContent } from '../navContent.js';
 import { MenuLevel } from './MenuLevel.jsx';
 import './menu.css';
@@ -28,17 +28,22 @@ function MenuLinks({ items, from, onNavigate }) {
  * and its photo printed onto the paper along the bottom, opening in black and white as
  * colour blooms from the face (the header's panel, stacked). The same NavSection the
  * header's panel shows (navContent.js).
- * open: the menu itself is open (the photo plays only then).
+ * open: the menu itself is open (the photo is fetched once it first opens, and plays only
+ *       while it is).
+ * word / clay / headRef: see MenuLevel.
  */
-export function SectionLevel({ section, shown, open, onBack, onNavigate }) {
+export function SectionLevel({ section, shown, open, word, clay, headRef, onBack, onNavigate }) {
   const { photo } = section;
   return (
     <MenuLevel
       id={`menu-${section.key}`}
       title={section.label}
       shown={shown}
+      word={word}
+      clay={clay}
+      headRef={headRef}
       onBack={onBack}
-      media={photo && <BloomPhoto photo={photo} shown={open && shown} decorative className="menu__photo" />}
+      media={photo && <BloomPhoto photo={photo} shown={open && shown} load={open} decorative className="menu__photo" />}
     >
       <MenuLinks items={section.items} from={1} onNavigate={onNavigate} />
       {section.footer && (
@@ -56,30 +61,32 @@ export function SectionLevel({ section, shown, open, onBack, onNavigate }) {
 }
 
 /** Your Sadhana Space: who you are (as in the header's card), your pages, Sign out. */
-export function AccountLevel({ user, shown, onBack, onNavigate, onSignOut }) {
+export function AccountLevel({ user, shown, headRef, onBack, onNavigate, onSignOut }) {
   const { account } = useNavContent();
   return (
-    <MenuLevel id="menu-account" title="My Sadhana Space" shown={shown} plain onBack={onBack}>
+    <MenuLevel id="menu-account" title={account.label} shown={shown} plain headRef={headRef} onBack={onBack}>
       <div className="menu__who menu__rise" style={{ '--i': 1 }}>
         <Avatar user={user} size="lg" aria-hidden="true" />
         <p className={cx('menu__who-name', !user.name?.trim() && 'menu__who-name--contact')}>{whoLabel(user)}</p>
       </div>
-      <MenuLinks items={account} from={2} onNavigate={onNavigate} />
-      <button className="menu__signout t-label menu__rise" style={{ '--i': account.length + 2 }} onClick={onSignOut}>
-        <SignOutIcon />
-        <span>Sign out</span>
-      </button>
+      <MenuLinks items={account.items} from={2} onNavigate={onNavigate} />
+      <SignOutButton className="menu__signout menu__rise" style={{ '--i': account.items.length + 2 }} onClick={onSignOut}>
+        {account.signOut}
+      </SignOutButton>
     </MenuLevel>
   );
 }
 
 /** The quick sign-in (number → one-time code), centred. */
-export function SignInLevel({ shown, onBack, onSignedIn }) {
+export function SignInLevel({ shown, headRef, onBack, onSignedIn }) {
+  const { signIn } = useNavContent();
   return (
-    <MenuLevel id="menu-signin" title="Sign in" shown={shown} plain onBack={onBack}>
-      <p className="menu__lede menu__rise" style={{ '--i': 1 }}>
-        Welcome back to your Sadhana Space.
-      </p>
+    <MenuLevel id="menu-signin" title={signIn.label} shown={shown} plain headRef={headRef} onBack={onBack}>
+      {signIn.lede && (
+        <p className="menu__lede menu__rise" style={{ '--i': 1 }}>
+          {signIn.lede}
+        </p>
+      )}
       <div className="menu__form menu__rise" style={{ '--i': 2 }}>
         <SignInForm idPrefix="menu-si" onSignedIn={onSignedIn} />
       </div>

@@ -12,7 +12,7 @@ export function MoreLink({ hint, label, href, onClick, className, style }) {
     <a className={cx('more-link', className)} href={href} onClick={onClick} style={style}>
       {hint}
       <span>
-        {label} <ArrowIcon />
+        {label} <ArrowIcon className="icon-arrow--sm" />
       </span>
     </a>
   );

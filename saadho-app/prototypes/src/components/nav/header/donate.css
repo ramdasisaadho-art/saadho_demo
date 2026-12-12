@@ -3,45 +3,38 @@
    section panel like the links.
    ========================================================= */
 
-/* The faint glow behind cream text over a photo, as on the links */
-.nav--light .nav__donate {
-  text-shadow: var(--glow-on-photo);
-}
-
 /* ---------- Donate + you: a matched pair ----------
    Same height, same surface, sitting close: a faint clay wash inside a fine clay
    outline on the cream page, frosted glass over a photo. Signed out, a quiet
    "Sign in" label sits in your place. Hover (or tap) opens a small card under
-   either: a quick sign-in, or your Sadhana Space. */
+   either: a quick sign-in, or your Sadhana Space. (The phone menu's foot holds the same
+   pair.) The pill itself is Button, variant tint, size sm (button.css), at the header's
+   pace. */
 .nav__donate {
+  position: relative;
+  flex: none;
   transition:
     color var(--tone-t),
     border-color var(--tone-t),
     background-color var(--tone-t),
     text-shadow var(--tone-t),
     backdrop-filter var(--tone-t),
-    -webkit-backdrop-filter var(--tone-t);
+    -webkit-backdrop-filter var(--tone-t),
+    transform var(--dur-release) var(--ease);
 }
 
-/* The pill itself: Button, variant tint, size sm (button.css) */
-.nav__donate {
-  position: relative;
-  flex: none;
-}
-
+/* Over a photo: frosted glass, with the faint glow behind cream text, as on the links */
 .nav--light .nav__donate {
   color: var(--on-dark);
+  text-shadow: var(--glow-on-photo);
   border-color: var(--frost-edge);
   background-color: var(--frost-fill);
   backdrop-filter: var(--frost-filter);
   -webkit-backdrop-filter: var(--frost-filter);
 }
 
-/* Donate: hover firms its outline. As its panel opens, the outline firms and the pill
-   fills with clay from the top, on the same curve and at the same moment as the sheet
-   unfolding below it, as if one movement pours down through both. The fill is a clay
-   layer with the word in cream, so where the clay has reached, the word is cream, and
-   where it hasn't, still clay. Letting go, it draws back up with the sheet. */
+/* Hover firms its outline. As its panel opens, the outline firms and clay pours into
+   the pill (below), as if one movement pours down through the pill and the sheet. */
 .nav--light .nav__donate:hover {
   border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
 }
@@ -53,66 +46,18 @@
   -webkit-backdrop-filter: none;
 }
 
-/* Donate's clay pour (saadho-animations/buttons): a clay layer carrying its own cream word,
-   which is held still while the layer moves, so where the clay has reached, the word is
-   cream. Its leading edge is the logo's wave: the middle runs a little ahead, like poured
-   clay. It pours in step with the sheet unfolding below, and draws back up with it. */
-.nav__fill {
-  --lip: 7px;
-  --pour-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V.4C96 .5 92 .9 88 1.6C80 3 72 5.6 62 6.5C56 7 44 7 38 6.5C28 5.6 20 3 12 1.6C8 .9 4 .5 0 .4Z'/%3E%3C/svg%3E");
-  position: absolute;
-  inset: -1px;
-  border-radius: var(--r-pill);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.nav__fill > span {
-  position: absolute;
-  inset: 0 0 calc(var(--lip) * -1);
-  background: var(--clay-600);
-  color: var(--on-clay);
-  text-shadow: none;
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
-    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
-    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
-  transform: translateY(-100%);
-}
-
-/* The cream word, moving the other way so it stays exactly over the clay one (the left
-   padding stands in for the trimmed trailing letterspace) */
-.nav__fill > span > span {
-  position: absolute;
-  inset: 0 0 var(--lip);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: var(--track-label);
-  transform: translateY(calc(100% + var(--lip)));
-}
-
-.nav__fill > span,
-.nav__fill > span > span {
-  /* Same as the sheet folding back up */
-  transition: transform var(--sheet-fold);
-}
-
-.nav__item--donate.is-open .nav__fill > span,
-.nav__item--donate.is-open .nav__fill > span > span {
-  transform: none;
-  /* Same as the sheet unfolding (.nav--panel .nav__fold) */
-  transition: transform var(--sheet-unfold);
+/* The clay pour is Button's (button.css, pour): here it pours in step with the sheet
+   unfolding below, and draws back up with it */
+.nav__donate {
+  --pour-in: var(--sheet-unfold);
+  --pour-out: var(--sheet-fold);
 }
 
 /* After Donate's ripple (navbar.css), the clay drains out of the pill once the ripple has
    gone back into it */
 @media (prefers-reduced-motion: no-preference) {
-  .nav--ripple .nav__item--donate:not(.is-open) .nav__fill > span,
-  .nav--ripple .nav__item--donate:not(.is-open) .nav__fill > span > span {
-    transition: transform var(--fold) 520ms;
+  .nav--ripple .nav__item--donate:not(.is-open) .nav__donate {
+    --pour-out: var(--fold) 520ms;
   }
 }
 
@@ -132,23 +77,7 @@
   }
 }
 
-/* Reduced motion: the clay fades in, in step with the sheet, instead of pouring */
-@media (prefers-reduced-motion: reduce) {
-  .nav__fill {
-    opacity: 0;
-    transition: opacity var(--sheet-fold);
-  }
-  .nav__item--donate.is-open .nav__fill {
-    opacity: 1;
-    transition: opacity var(--sheet-unfold);
-  }
-  .nav__fill > span,
-  .nav__fill > span > span {
-    transform: none;
-  }
-}
-
 /* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
-:root[data-nav-layout='compact'] .nav__item--donate {
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--donate {
   display: none;
 }

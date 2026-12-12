@@ -25,7 +25,7 @@
   transform-origin: 0 50%;
   transition:
     translate var(--dur) var(--ease-calm),
-    scale 420ms var(--ease);
+    scale var(--dur-release) var(--ease);
 }
 
 .arrow-list .icon-arrow {
@@ -36,7 +36,7 @@
   transform: scaleX(0.001);
   transition:
     transform 300ms var(--ease-calm),
-    scale 420ms var(--ease);
+    scale var(--dur-release) var(--ease);
 }
 
 .arrow-list .icon-arrow .a-head {
@@ -45,7 +45,7 @@
   transition:
     opacity 200ms var(--ease-tone),
     transform 300ms var(--ease-calm),
-    translate 420ms var(--ease);
+    translate var(--dur-release) var(--ease);
 }
 
 /* The other rows step back… */
@@ -62,14 +62,14 @@
   translate: calc(4px * var(--motion)) 0;
   transition:
     translate var(--dur-draw) var(--ease-calm),
-    scale 420ms var(--ease);
+    scale var(--dur-release) var(--ease);
 }
 
 .arrow-list a:is(:hover, :focus-visible) .a-shaft {
   transform: none;
   transition:
     transform var(--dur-draw) var(--ease-calm),
-    scale 420ms var(--ease);
+    scale var(--dur-release) var(--ease);
 }
 
 .arrow-list a:is(:hover, :focus-visible) .a-head {
@@ -78,7 +78,7 @@
   transition:
     opacity 280ms var(--ease-tone) 180ms,
     transform var(--dur-draw) var(--ease-calm) 180ms,
-    translate 420ms var(--ease);
+    translate var(--dur-release) var(--ease);
 }
 
 /* Pressing: the words sink and deepen and the arrow steps on, at once; letting go, they

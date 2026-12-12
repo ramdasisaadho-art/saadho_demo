@@ -12,7 +12,7 @@
 .drawer__scrim {
   position: absolute;
   inset: 0;
-  background: rgba(45, 34, 28, 0.42);
+  background: color-mix(in srgb, var(--bark) 42%, transparent);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   opacity: 0;

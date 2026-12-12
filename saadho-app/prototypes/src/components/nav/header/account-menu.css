@@ -1,12 +1,14 @@
 /* =========================================================
-   You (AccountMenu.jsx): the quiet figure in its circle, the ring that draws around
-   it, and your card: who you are, your pages, Sign out.
+   You (AccountMenu.jsx): the quiet figure in its circle, and your card: who you are,
+   your pages, Sign out.
    ========================================================= */
 
-/* The faint glow behind cream marks over a photo, as on the links */
-.nav--light .nav__avatar {
-  text-shadow: var(--glow-on-photo);
-}
+/* ---------- You: a quiet figure in a fine circle ----------
+   The same brush figure for everyone (the bottom bar's You), so it reads at a glance as
+   "your space"; your photo (or initial) waits inside the card. How it answers hover, a
+   press and your card opening is the Avatar's own (avatar.css, pressable), the same as
+   in the phone menu. Here it adds the header's light: Donate's pace, and frosted glass
+   over a photo. (Donate pours; You soaks: the two open differently.) */
 
 /* The same pace as Donate (donate.css): the two read as a pair */
 .nav__avatar {
@@ -17,109 +19,31 @@
     text-shadow var(--tone-t),
     backdrop-filter var(--tone-t),
     -webkit-backdrop-filter var(--tone-t),
-    transform 420ms var(--ease);
+    transform var(--dur-release) var(--ease);
 }
 
-/* Over a photo: frosted glass, as on Donate */
+/* Over a photo: frosted glass, as on Donate, with the faint glow behind cream marks */
 .nav--light .nav__avatar {
   color: var(--on-dark);
   border-color: var(--frost-edge);
   background-color: var(--frost-fill);
   backdrop-filter: var(--frost-filter);
   -webkit-backdrop-filter: var(--frost-filter);
-}
-
-/* ---------- You: a quiet figure in a fine circle ----------
-   The same brush figure for everyone (the bottom bar's You), so it reads at a glance as
-   "your space"; your photo (or initial) waits inside the card. Hover firms the circle,
-   warms the figure to clay (cream over a photo) and it bows; pressing squashes it and
-   soaks ink into it; while your card is open, ink soaks up into it from its feet. As
-   designed in saadho-animations/buttons, at the site's own pace. */
-/* The circle and figure: Avatar (avatar.css) */
-.nav__avatar {
-  position: relative;
+  text-shadow: var(--glow-on-photo);
 }
 
 .nav--light .nav__avatar .avatar-figure {
   filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent));
 }
 
-.nav__avatar:hover,
-.nav__item--account.is-open .nav__avatar {
-  border-color: var(--clay-600);
-  color: var(--clay-600);
-}
-
-.nav--light .nav__avatar:hover,
-.nav--light .nav__item--account.is-open .nav__avatar {
+/* …where hover and the open card firm its edge in cream rather than clay */
+.nav--light .nav__avatar:is(:hover, .is-open) {
   border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
   color: var(--on-dark);
 }
 
-/* Hover: it bows, the head dipping and coming back up as the shoulders give a little,
-   leaving a trace of ink in the figure */
-@media (hover: hover) {
-  .nav__avatar:hover .i-head {
-    animation: you-bow 1.2s var(--ease-calm) both;
-  }
-  .nav__avatar:hover .i-body {
-    animation: you-settle 1.2s var(--ease-calm) both;
-  }
-  .nav__avatar:hover .i-fill {
-    opacity: 0.14;
-  }
-}
-
-/* Pressing squashes it and ink starts to soak in; letting go, it springs back, a touch
-   past, and settles */
-.nav__avatar .icon-you {
-  transition: transform 700ms cubic-bezier(0.3, 1.7, 0.5, 1);
-}
-
-.nav__avatar:active {
-  transform: scale(calc(1 - 0.06 * var(--motion)));
-  transition-duration: var(--dur-press);
-}
-
-.nav__avatar:active .icon-you {
-  transform: scale(calc(1 - 0.12 * var(--motion)));
-  transition: transform var(--dur-press) ease-out;
-}
-
-.nav__avatar:active .i-fill {
-  opacity: 0.5;
-  transition-duration: 120ms;
-}
-
-/* While your card is open, ink soaks up into the figure from its feet, as ink rises
-   through paper: the shoulders as the paper starts down, the head as it settles, so the
-   figure is full just as the card is. Letting go, it drains the other way. (Donate
-   pours; You soaks: the two open differently.) */
-.nav__avatar .i-head .i-soak {
-  transition: clip-path 200ms cubic-bezier(0.4, 0, 1, 1);
-}
-
-.nav__avatar .i-body .i-soak {
-  transition: clip-path 240ms var(--ease-calm) 160ms;
-}
-
-.nav__item--account.is-open .nav__avatar .i-fill {
-  opacity: 0.14;
-}
-
-.nav__item--account.is-open .nav__avatar .i-soak {
-  clip-path: inset(0);
-}
-
-.nav__item--account.is-open .nav__avatar .i-body .i-soak {
-  transition: clip-path 260ms cubic-bezier(0.45, 0, 0.8, 0.7) 30ms;
-}
-
-.nav__item--account.is-open .nav__avatar .i-head .i-soak {
-  transition: clip-path 300ms cubic-bezier(0.15, 0.45, 0.3, 1) 300ms;
-}
-
-/* Just signed in: once it has eased into place, it bows, a quiet greeting */
+/* Just signed in: once it has eased into place, it bows, a quiet greeting (the bow:
+   avatar.css) */
 .nav__item--account.is-arriving:not(.is-open) .nav__avatar .i-head {
   animation: you-bow 1.2s var(--ease-calm) 700ms both;
 }
@@ -128,43 +52,16 @@
   animation: you-settle 1.2s var(--ease-calm) 700ms both;
 }
 
-@keyframes you-bow {
-  0%,
-  100% {
-    transform: none;
-  }
-  40% {
-    transform: translateY(1.1px);
-  }
-  72% {
-    transform: translateY(-0.2px);
-  }
-}
-
-@keyframes you-settle {
-  0%,
-  100% {
-    transform: none;
-  }
-  40% {
-    transform: scaleY(0.965);
-  }
-  72% {
-    transform: scaleY(1.005);
-  }
-}
-
-/* The right end of the bar */
+/* The right end of the bar, close beside Donate so the two read as a pair. It hugs the
+   right edge, so while its width glides after signing in or out, your circle (or the
+   label) stays put at the end and the rest drifts over. */
 .nav__item--account {
+  position: relative;
   flex: none;
   display: flex;
   align-items: center;
-}
-
-/* Hug the right edge, so while the item's width glides after signing in or out, your
-   initial (or the label) stays put at the end and the rest drifts over */
-.nav__item--account {
   justify-content: flex-end;
+  margin-left: calc(var(--pair-gap) - var(--row-gap));
 }
 
 /* Signing in or out, the two cross-fade: while the card folds away, the label (or your
@@ -186,21 +83,8 @@
   }
 }
 
-.nav__item--account {
-  position: relative;
-}
-
-/* Close beside Donate, so the two read as one group */
-.nav__item--account {
-  margin-left: -14px;
-}
-
 .nav__drop-links li {
   --d: calc(170ms + var(--i, 0) * var(--stagger));
-}
-
-.nav__drop-signout {
-  --d: 420ms;
 }
 
 .nav__drop--account {
@@ -302,76 +186,21 @@
   margin-top: 8px;
 }
 
-/* Sign out: small capitals beside a door. Hovering, it turns clay as the arrow steps out
-   of the door; a press sinks it, and the arrow steps a little further */
+/* Sign out (SignOutButton, sign-out.css), across the foot of the card under its hairline,
+   arriving last */
 .nav__drop-signout {
+  --d: 420ms;
   position: relative;
   width: 100%;
   display: flex;
-  align-items: center;
-  gap: 10px;
   margin-top: 12px;
   padding-top: 16px;
   border-top: 1px solid transparent;
-  color: var(--ink-3);
-  transition: color var(--dur) var(--ease);
 }
 
-.nav__drop-signout:is(:hover, :focus-visible) {
-  color: var(--clay-600);
-}
-
-.nav__drop-signout .icon-signout g {
-  transition:
-    transform 400ms var(--ease),
-    translate 420ms var(--ease),
-    scale 420ms var(--ease);
-}
-
-.nav__drop-signout:is(:hover, :focus-visible) .a-head {
-  transform: translateX(calc(2.4px * var(--motion)));
-}
-
-.nav__drop-signout:is(:hover, :focus-visible) .a-shaft {
-  transform: scaleX(calc(1 + 0.16 * var(--motion)));
-}
-
-.nav__drop-signout > span,
-.nav__drop-signout .icon-signout {
-  transform-origin: 0 50%;
-  transition: transform 420ms var(--ease);
-}
-
-.nav__drop-signout:active > span,
-.nav__drop-signout:active .icon-signout {
-  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.04 * var(--motion)));
-  transition: transform var(--dur-press) ease-out;
-}
-
-.nav__drop-signout:active .icon-signout g {
-  transition-duration: 400ms, var(--dur-press), var(--dur-press);
-}
-
-.nav__drop-signout:active .a-head {
-  translate: calc(1.4px * var(--motion)) 0;
-}
-
-.nav__drop-signout:active .a-shaft {
-  scale: calc(1 + 0.08 * var(--motion)) 1;
-}
-
-/* Reduced motion: nothing squashes or steps (--motion), the bow ends at once (base.css),
-   the ink fades into the figure instead of rising, and the card's hairlines are simply
-   there, arriving with what they divide */
+/* Reduced motion: the card's hairlines are simply there, arriving with what they divide
+   (the figure's own: avatar.css) */
 @media (prefers-reduced-motion: reduce) {
-  .nav__avatar .i-soak {
-    clip-path: none;
-    opacity: 0;
-    transition: opacity 300ms var(--ease-tone);
-  }
-  .nav__item--account.is-open .nav__avatar .i-soak {
-    opacity: 1;
-  }
   .nav__drop-head + .nav__drop-links::before,
   .nav__drop-signout::before {
     transform: none;
@@ -379,6 +208,6 @@
 }
 
 /* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
-:root[data-nav-layout='compact'] .nav__item--account {
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--account {
   display: none;
 }

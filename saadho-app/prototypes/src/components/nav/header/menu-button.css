@@ -69,6 +69,6 @@
 }
 
 /* The compact layout: logo · ☰ (useNavLayout sets data-nav-layout on <html>) */
-:root[data-nav-layout='compact'] .nav__burger {
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__burger {
   display: grid;
 }

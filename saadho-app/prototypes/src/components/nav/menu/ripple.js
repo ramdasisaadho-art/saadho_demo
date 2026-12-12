@@ -1,21 +1,22 @@
 /*
   The phone menu's ripple (menu.css): the menu shows through a circle centred on the
   button that opened it, widening from nothing to past the farthest corner of the
-  screen. Its pace (--ripple-open) lives in menu.css; this reads it, so the header's
-  timing can't drift from it (and under reduced motion, where it takes no time, the
+  screen. Its pace (--ripple-open) is a token; this reads it, so the header's timing
+  can't drift from the menu's (and under reduced motion, where it takes no time, the
   header simply doesn't wait).
 */
 
-/** The ripple's opening: { ms, curve: [x1, y1, x2, y2] }, read from menu.css. */
-function rippleOpen() {
-  const menu = document.querySelector('.menu');
-  const value = menu ? getComputedStyle(menu).getPropertyValue('--ripple-open') : '';
+/** A pace written in the CSS ('740ms cubic-bezier(…)', or just '60ms'): { ms, curve }. */
+export function readPace(value = '') {
   const dur = value.match(/(-?[\d.]+)(ms|s)\b/);
   const ms = dur ? parseFloat(dur[1]) * (dur[2] === 's' ? 1000 : 1) : 0;
   const bez = value.match(/cubic-bezier\(([^)]+)\)/);
   const curve = bez ? bez[1].split(',').map(Number) : [0, 0, 1, 1];
   return { ms, curve };
 }
+
+/** The ripple's opening, read from the tokens. */
+const rippleOpen = () => readPace(getComputedStyle(document.documentElement).getPropertyValue('--ripple-open'));
 
 /** Centre (the button) and the radius that reaches past the farthest corner. */
 export function rippleGeometry(origin) {
@@ -47,15 +48,27 @@ function timeAt(p, [x1, y1, x2, y2]) {
 }
 
 /**
+ * How long after it starts a ripple centred on o, widening to r at pace { ms, curve },
+ * takes to reach point (ms). Donate's pulse uses it to know when it passes the page's
+ * name and the header's marks.
+ */
+export function reachAt(o, r, point, pace) {
+  return reachDistance(Math.hypot(point.x - o.x, point.y - o.y), r, pace);
+}
+
+// The same, for a distance from the centre (px)
+function reachDistance(distance, r, { ms, curve }) {
+  return ms ? timeAt(Math.min(1, distance / r), curve) * ms : 0;
+}
+
+/**
  * How long after opening the ripple has spread under the whole header bar (ms).
  * Opened from the ☰ it's quick; from the bottom bar it takes most of the ripple's
  * time. The header waits for it before clearing its glass, so the page under the
  * bar is never seen sharp.
  */
 export function headerCoveredAt(origin, barH = 64) {
-  const { ms, curve } = rippleOpen();
-  if (!ms) return 0;
   const { o, R, W } = rippleGeometry(origin);
   const far = Math.max(...[[0, 0], [W, 0], [0, barH], [W, barH]].map(([x, y]) => Math.hypot(x - o.x, y - o.y)));
-  return timeAt(Math.min(1, far / R), curve) * ms;
+  return reachDistance(far, R, rippleOpen());
 }

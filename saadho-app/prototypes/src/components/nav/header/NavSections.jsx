@@ -5,9 +5,11 @@ import './nav-links.css';
 /**
  * The section links (as many as the content has). Hovering (or focusing) one opens its
  * panel in the sheet; the link you're on fills with clay in step with the panel photo
- * gaining its colour. active: the current page's section key; menus: useNavMenus().
+ * gaining its colour. active: the current page's section key; menus: useNavMenus();
+ * loadPhotos: the panels may fetch their photos (see Navbar); onPanelHeight: the open
+ * panel reports its height (useNavSheet).
  */
-export function NavSections({ active, menus }) {
+export function NavSections({ active, menus, loadPhotos, onPanelHeight }) {
   const { sections } = useNavContent();
   return (
     <nav className="nav__links" aria-label="Main">
@@ -24,7 +26,15 @@ export function NavSections({ active, menus }) {
                   {s.label}
                 </span>
               </a>
-              {hasPanel && <SectionPanel section={s} open={menus.openKey === s.key} onNavigate={menus.close} />}
+              {hasPanel && (
+                <SectionPanel
+                  section={s}
+                  open={menus.openKey === s.key}
+                  loadPhoto={loadPhotos}
+                  onHeight={onPanelHeight}
+                  onNavigate={menus.close}
+                />
+              )}
             </li>
           );
         })}
