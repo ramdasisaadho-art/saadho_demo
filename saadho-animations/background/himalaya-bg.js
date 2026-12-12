@@ -493,10 +493,12 @@
     // back ridge: the ashram stands on a gentle knoll, levelled just where the hall sits
     var bp = ridge({ peaks: [{ x: 120, y: 152, l: .36, r: .42 }, { x: 560, y: 172, l: .4, r: .36 }, { x: ASH_X, y: 146, l: .24, r: .28 }, { x: 1460, y: 160, l: .4, r: .4 }],
       noise: n1, amp: 7, freq: .02, oct: 5, gain: .5, calm: 25 });
-    var ay = yAt(bp, ASH_X);
+    // The levelled top runs a little above the corners of the hall's curved base (at ay - .85),
+    // so the hall sits in the ground there instead of the sky showing under it.
+    var ay = yAt(bp, ASH_X), flat = ay - 3;
     for (var i = 0; i < bp.length; i++) {
       var dx = Math.abs(bp[i][0] - ASH_X), w = dx < 56 ? 1 : dx < 130 ? 1 - smoothstep((dx - 56) / 74) : 0;
-      bp[i][1] += (ay + 1 - bp[i][1]) * w;
+      bp[i][1] += (flat - bp[i][1]) * w;
     }
     var gy = ay - 22 * ASH_S;
     var nearAsh = function (x) { return Math.abs(x - ASH_X) < 105; };
@@ -512,7 +514,7 @@
     };
     // young cedars against the wall, leaving the door clear
     var shrubs = '';
-    [[-70, 30], [-56, 21], [62, 27], [76, 19]].forEach(function (g) { shrubs += deodar(ASH_X + g[0], ay + 3, g[1], tr); });
+    [[-70, 30], [-56, 21], [62, 27], [76, 19]].forEach(function (g) { shrubs += deodar(ASH_X + g[0], flat + 2, g[1], tr); });
     var backSvg = svg('<path fill="' + css(back) + '" d="' + closedDown(bp, 400) + bTrees + grove + '"/>' + ashram(ASH_X, gy, ASH_S, faces) +
       '<path fill="' + css(back) + '" d="' + shrubs + '"/>');
     var lampSvg = svg(ashramLamp(ASH_X, gy, ASH_S));
