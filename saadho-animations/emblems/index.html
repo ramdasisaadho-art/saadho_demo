@@ -19,9 +19,9 @@
   h1 { margin:0; color:var(--title); font:400 clamp(28px, 4vw, 40px)/1.15 var(--serif); }
   .top p { margin:8px 0 0; max-width:560px; }
   .controls { display:flex; gap:10px; flex-wrap:wrap; }
-  .controls button, .seg label { font:13px/1 system-ui,sans-serif; color:var(--ink); background:none; border:1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-          border-radius:999px; padding:9px 16px; cursor:pointer; }
-  .controls button:hover, .seg label:hover { border-color:var(--ink); }
+  .controls button, .controls a, .seg label { font:13px/1 system-ui,sans-serif; color:var(--ink); background:none; border:1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+          border-radius:999px; padding:9px 16px; cursor:pointer; text-decoration:none; }
+  .controls button:hover, .controls a:hover, .seg label:hover { border-color:var(--ink); }
   .seg { display:flex; gap:6px; }
   .seg input { position:absolute; opacity:0; pointer-events:none; }
   .seg input:checked + label { background:var(--ink); color:var(--bg); border-color:var(--ink); }
@@ -65,6 +65,49 @@
     .js .emblem .k { stroke-dasharray:none; animation:none !important; }
     .js .emblem .e-gold { opacity:1; animation:none !important; }
   }
+
+  /* ── Other concepts ───────────────────────────────────────────────────────
+     Concept sheets for other directions, shown as they are (on their own maroon), to compare
+     with the drawn emblems. Each opens full size in the viewer. */
+  .concepts-intro { max-width:600px; margin:-8px auto 30px; text-align:center; text-wrap:pretty; }
+  .sheets { display:grid; gap:34px 26px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 360px), 1fr)); margin:0; padding:0; list-style:none; }
+  .sheet a { display:block; border-radius:4px; overflow:hidden; background:#581E06; color:inherit; text-decoration:none;
+          box-shadow:0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); transition:box-shadow .3s, filter .3s; }
+  html[data-theme="light"] .sheet a { box-shadow:0 1px 0 rgba(130,61,52,.06), 0 14px 34px -22px rgba(90,40,20,.45); }
+  .sheet a:hover { filter:brightness(1.1); box-shadow:0 0 0 1px color-mix(in srgb, var(--gold) 80%, transparent); }
+  .sheet img { display:block; width:100%; height:auto; aspect-ratio:3 / 2; }
+  .sheet h3 { margin:14px 0 0; color:var(--title); font:400 19px/1.3 var(--sans); }
+  .sheet p { margin:4px 0 0; font-size:14px; text-wrap:pretty; }
+  .count { margin:0 0 0 8px; color:var(--gold); font:700 10.5px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; vertical-align:2px; }
+
+  /* The viewer: one sheet at a time, full size, over a dark veil whatever the theme */
+  .viewer { --title:#FBF4EC; --ink:#F3E6D8; --text:rgba(243,230,216,.78);
+          /* as wide as the sheet can be shown (the sheets are 3:2), so the caption lines up with it */
+          width:min(1536px, 100vw - 32px, (100dvh - 150px) * 1.5); max-width:none; max-height:none; padding:0; border:0; background:none; color:var(--text);
+          overflow:visible; outline:none; }
+  .viewer::backdrop { background:rgba(30,11,4,.93); }
+  .viewer figure { margin:0; }
+  .viewer img { display:block; width:100%; height:auto; border-radius:4px; background:#581E06; }
+  .viewer figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; padding:16px 2px 0; }
+  .viewer h3 { margin:0; color:var(--title); font:400 19px/1.3 var(--sans); }
+  .viewer p { margin:3px 0 0; font-size:14px; }
+  .viewer-nav { display:flex; align-items:center; gap:8px; }
+  .viewer-nav button { font:13px/1 system-ui,sans-serif; color:var(--ink); background:none; border:1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+          border-radius:999px; padding:9px 16px; cursor:pointer; }
+  .viewer-nav button:hover { border-color:var(--ink); }
+  .viewer-pos { min-width:4.5em; text-align:center; font:13px/1 system-ui,sans-serif; font-variant-numeric:tabular-nums; color:var(--text); }
+  .viewer[open] { animation:view-in .32s cubic-bezier(.2,.7,.2,1); }
+  .viewer[open]::backdrop { animation:fade-in .32s ease; }
+  .viewer.is-closing { animation:view-out .2s ease forwards; }
+  .viewer.is-closing::backdrop { animation:fade-out .2s ease forwards; }
+  @keyframes view-in { from { opacity:0; transform:scale(.975); } }
+  @keyframes view-out { to { opacity:0; transform:scale(.985); } }
+  @keyframes fade-in { from { opacity:0; } }
+  @keyframes fade-out { to { opacity:0; } }
+  @media (prefers-reduced-motion:reduce) {   /* nothing grows or shrinks; the fades stay */
+    .viewer[open] { animation-name:fade-in; }
+    .viewer.is-closing { animation-name:fade-out; }
+  }
 </style>
 </head>
 <body>
@@ -80,6 +123,7 @@
       </div>
       <button id="replay" type="button">Replay</button>
       <button id="slow" type="button" aria-pressed="false">Slow motion</button>
+      <a href="#concepts">Other concepts</a>
     </div>
   </div>
 
@@ -158,6 +202,77 @@
     </div>
   </section>
 
+  <section class="concepts" id="concepts" aria-labelledby="h-concepts">
+    <h2 id="h-concepts">Other concepts</h2>
+    <p class="concepts-intro">Concept sheets for other directions, to compare with the emblems above. Open one to see it full size; the arrow keys move between them.</p>
+    <ul class="sheets">
+      <li class="sheet">
+        <a href="concepts/light-and-renewal.jpg" data-sheet="0">
+          <img src="concepts/light-and-renewal-768.jpg" srcset="concepts/light-and-renewal-768.jpg 768w, concepts/light-and-renewal.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Symbols of light and renewal: a sheet of 25 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Symbols of light and renewal<span class="count">25 icons</span></h3>
+        <p>Heart and diya, a lotus at sunrise, a lantern on a path, roots, three lamps, a constellation, the tree of sangha.</p>
+      </li>
+      <li class="sheet">
+        <a href="concepts/gold-and-ivory.jpg" data-sheet="1">
+          <img src="concepts/gold-and-ivory-768.jpg" srcset="concepts/gold-and-ivory-768.jpg 768w, concepts/gold-and-ivory.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Meditative icons in gold and ivory: a sheet of 20 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Meditative icons in gold and ivory<span class="count">20 icons</span></h3>
+        <p>An eye, an open book, a temple arch, footprints, a tree, folded hands, infinity, a star.</p>
+      </li>
+      <li class="sheet">
+        <a href="concepts/minimal-brushstroke.jpg" data-sheet="2">
+          <img src="concepts/minimal-brushstroke-768.jpg" srcset="concepts/minimal-brushstroke-768.jpg 768w, concepts/minimal-brushstroke.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Minimal brushstrokes: a sheet of 25 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Minimal brushstrokes<span class="count">25 icons</span></h3>
+        <p>Flames in enso circles, a diya, a heart, a lotus, a tree, a winding path, a seated figure, a sprout.</p>
+      </li>
+      <li class="sheet">
+        <a href="concepts/brushstroke-collection.jpg" data-sheet="3">
+          <img src="concepts/brushstroke-collection-768.jpg" srcset="concepts/brushstroke-collection-768.jpg 768w, concepts/brushstroke-collection.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Brushstroke collection: a sheet of 15 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Brushstroke collection<span class="count">15 icons</span></h3>
+        <p>Heart, diya, Shiva lingam, trishul, crescent moon, lotus, Om and tilak lines, each with a flame.</p>
+      </li>
+      <li class="sheet">
+        <a href="concepts/fire-glyphs.jpg" data-sheet="4">
+          <img src="concepts/fire-glyphs-768.jpg" srcset="concepts/fire-glyphs-768.jpg 768w, concepts/fire-glyphs.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Fire glyphs: a sheet of 25 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Fire glyphs<span class="count">25 icons</span></h3>
+        <p>One flame in many settings: on a diya, in an eye, in a lotus, in an enso, over water.</p>
+      </li>
+      <li class="sheet">
+        <a href="concepts/zen-meditation.jpg" data-sheet="5">
+          <img src="concepts/zen-meditation-768.jpg" srcset="concepts/zen-meditation-768.jpg 768w, concepts/zen-meditation.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Zen brushstroke meditation: a sheet of 20 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Zen brushstroke meditation<span class="count">20 icons</span></h3>
+        <p>A flame in a lotus, a seated figure, stacked stones, a rising sun, an enso, a mountain.</p>
+      </li>
+      <li class="sheet">
+        <a href="concepts/zen-iconography.jpg" data-sheet="6">
+          <img src="concepts/zen-iconography-768.jpg" srcset="concepts/zen-iconography-768.jpg 768w, concepts/zen-iconography.jpg 1536w" sizes="(min-width: 1240px) 400px, (min-width: 800px) 45vw, 92vw" width="1536" height="1024" alt="Zen iconography: a sheet of 20 brush-drawn icons in gold and ivory on maroon" loading="lazy" decoding="async">
+        </a>
+        <h3>Zen iconography<span class="count">20 icons</span></h3>
+        <p>Sun over hills, an enso, stacked stones, a sprout, infinity, waves and leaves, with fewer flames.</p>
+      </li>
+    </ul>
+  </section>
+
+  <dialog class="viewer" aria-labelledby="viewer-title" tabindex="-1">
+    <figure>
+      <img alt="" width="1536" height="1024">
+      <figcaption>
+        <div><h3 id="viewer-title"></h3><p></p></div>
+        <div class="viewer-nav">
+          <button type="button" data-step="-1" aria-label="Previous sheet">←</button>
+          <span class="viewer-pos" aria-live="polite"></span>
+          <button type="button" data-step="1" aria-label="Next sheet">→</button>
+          <button type="button" data-close>Close</button>
+        </div>
+      </figcaption>
+    </figure>
+  </dialog>
+
 <script>
   const cards = document.querySelectorAll(".card"), root = document.documentElement;
 
@@ -181,6 +296,44 @@
     document.getElementById("replay").click();
   });
   document.querySelectorAll('input[name="theme"]').forEach(r => r.addEventListener("change", () => { root.dataset.theme = r.value; }));
+
+  // Other concepts: each sheet opens in the viewer (without script the link opens the image itself)
+  const sheets = [...document.querySelectorAll(".sheet")], viewer = document.querySelector(".viewer");
+  const vImg = viewer.querySelector("img"), vTitle = viewer.querySelector("h3"), vNote = viewer.querySelector("figcaption p"), vPos = viewer.querySelector(".viewer-pos");
+  let current = 0, opener = null;
+  function show(i) {
+    current = (i + sheets.length) % sheets.length;
+    const li = sheets[current], a = li.querySelector("a");
+    vImg.src = a.getAttribute("href");
+    vImg.alt = li.querySelector("img").alt;
+    vTitle.textContent = li.querySelector("h3").firstChild.textContent;
+    vNote.textContent = li.querySelector("h3 .count").textContent + " · " + li.querySelector("p").textContent;
+    vPos.textContent = (current + 1) + " / " + sheets.length;
+  }
+  function openSheet(i, from) {
+    show(i);
+    if (!viewer.open) { opener = from || document.activeElement; viewer.showModal(); viewer.focus(); }   // focus the viewer, not its first button
+  }
+  async function closeViewer() {
+    if (!viewer.open || viewer.classList.contains("is-closing")) return;
+    viewer.classList.add("is-closing");
+    await Promise.all(viewer.getAnimations().map(a => a.finished.catch(() => {})));
+    viewer.classList.remove("is-closing");
+    viewer.close();
+    if (opener) opener.focus();
+  }
+  sheets.forEach((li, i) => li.querySelector("a").addEventListener("click", e => { e.preventDefault(); openSheet(i, e.currentTarget); }));
+  viewer.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => show(current + +b.dataset.step)));
+  viewer.querySelector("[data-close]").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });   // the veil around the sheet
+  viewer.addEventListener("cancel", e => { e.preventDefault(); closeViewer(); });       // Esc
+  viewer.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+  });
+  // Review hook: ?sheet=3 opens the viewer on the third sheet.
+  const sheetParam = new URLSearchParams(location.search).get("sheet");
+  if (sheetParam) openSheet(+sheetParam - 1);
 
   // Review hook: ?at=900 freezes every card 900 ms into its animation (for stills).
   const at = new URLSearchParams(location.search).get("at");

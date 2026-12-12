@@ -92,7 +92,11 @@ Emblems drawn with the logo's brush:
 - **The four yogas** (Gyan, Bhakti, Dhyan, Karma): each is the logo's drop and waves in a new arrangement.
 - **The five fires** (Isht, Guru, Sadhana, Sangha, Seva): each holds the same flame.
 
-The page has dark and light themes, Replay and slow motion. `?at=900` freezes every card 900 ms into its animation.
+Below them, **Other concepts** shows seven concept sheets for other directions, from 15 to 25 brush-drawn icons each, to compare with the drawn emblems. Open a sheet to see it full size; the arrow keys move between sheets. The originals are in `saadho-animations/assests/emblems/` (not committed); the page uses web copies in `emblems/concepts/`.
+
+The page has dark and light themes, Replay and slow motion.
+- `?at=900` freezes every card 900 ms into its animation.
+- `?sheet=3` opens the viewer on the third concept sheet.
 
 ### Header: `make header`
 
