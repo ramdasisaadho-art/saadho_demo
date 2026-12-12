@@ -197,25 +197,17 @@
   --travel-wait: var(--gather);
 }
 
-/* Donate (a pulse, useMenuSteps): its clay spills out of the pill as a ripple and the
-   paper follows it out; then its level arrives on the fresh page, one thing after
-   another: the name (as the paper passes over it: --head-at, set by MenuOverlay), its
-   wave, the pages, the photo. The pulse's pace (read by useMenuSteps too):
+/* Donate (a pulse, useMenuSteps): its clay spills out of the pill as a wave and the
+   paper follows close behind it, so the clay is one band rolling out and thinning, like
+   a ring on water: a quick burst from the tap that slows as it spreads. Then its level
+   arrives on the fresh page, one thing after another: the name (as the paper passes
+   over it: --head-at, set by MenuOverlay), its wave, the pages, the photo.
+   The pulse's pace (read by useMenuSteps too):
      --pulse-pace       each ripple, from the pill to past the farthest corner
      --pulse-clay-at    when the clay sets off after the tap
      --pulse-paper-at   when the paper follows
-   By default the clay floods the menu, at the menu's own ripple pace, before the paper
-   follows. The wave (data-donate="wave", preview ?donate=wave) is lighter: a quick burst
-   from the tap that slows as it spreads, the paper close behind, so the clay is one
-   band rolling out and thinning, like a ring on water. */
+     --pulse-edge       how soft the ripples' edges are */
 .menu {
-  --pulse-pace: var(--ripple-open);
-  --pulse-clay-at: 120ms; /* as the pill has filled */
-  --pulse-paper-at: 480ms; /* the clay most of the way across */
-  --pulse-edge: 0px; /* how soft the ripples' edges are */
-}
-
-.menu[data-donate='wave'] {
   --pulse-pace: 950ms cubic-bezier(0.3, 0.45, 0.35, 1);
   --pulse-clay-at: 60ms;
   --pulse-paper-at: 300ms;
@@ -223,14 +215,6 @@
 }
 
 .menu[data-step='in'][data-pulse] {
-  --wave-at: calc(var(--head-at) + 260ms);
-  --unveil: calc(var(--wave-at) + 120ms);
-  --unveil-gap: 90ms;
-  --photo-at: calc(var(--unveil) + 480ms);
-}
-
-/* (the wave's level follows its lighter pulse a little closer) */
-.menu[data-donate='wave'][data-step='in'][data-pulse] {
   --wave-at: calc(var(--head-at) + 200ms);
   --unveil: calc(var(--wave-at) + 80ms);
   --unveil-gap: 70ms;

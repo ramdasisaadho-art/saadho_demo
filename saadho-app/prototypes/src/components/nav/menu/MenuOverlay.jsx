@@ -22,10 +22,9 @@ import './menu.css';
  *           prints onto the paper along the bottom edge, opening in black and white as
  *           colour blooms from the face (the header's panel, stacked). Back plays it all
  *           in reverse (useMenuSteps).
- *   Donate  tap the pill and its clay spills out: a ripple of clay spreads from it over
- *           the menu, as the menu spread from ☰, and a ripple of the paper follows it
- *           out; on the fresh page its name fades in, its wave opens, its pages unfold,
- *           then its photo (useMenuSteps, pulse).
+ *   Donate  tap the pill and its clay spills out as a wave over the menu, as the menu
+ *           spread from ☰, the paper close behind it; on the fresh page its name fades
+ *           in, its wave opens, its pages unfold, then its photo (useMenuSteps, pulse).
  * Sign in and My Sadhana Space at the foot open their own level at the same pace:
  * the quick sign-in (number → one-time code), or who you are, your pages and Sign out.
  * The bottom bar steps away while the menu is open.
@@ -48,8 +47,6 @@ import './menu.css';
  * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰).
  * onPulse(pulse | null): Donate's pulse began (useMenuSteps' pulse: where, how far, at
  *   what pace) or ended, so the header can turn its marks cream as the clay passes them.
- * pulseStyle: 'wave' for the softer pulse, a band of clay rolling out (preview: ?donate=wave);
- *   otherwise the clay floods the menu before the paper follows (menu.css).
  *
  * Focus: opening moves it onto the menu (then Tab walks its lines); moving between
  * levels it follows you in (to the level's name) and back out (to what opened it);
@@ -69,7 +66,6 @@ export function MenuOverlay({
   onSignOut,
   returnFocusRef,
   onPulse,
-  pulseStyle,
 }) {
   const nav = useNavContent();
   const root = useRef(null);
@@ -177,7 +173,6 @@ export function MenuOverlay({
         tabIndex={-1}
         data-step={steps.step?.dir}
         data-pulse={pulse ? '' : undefined}
-        data-donate={pulseStyle}
       >
         <div className="menu__scroll" ref={scroller}>
           <div className="menu__inner">
@@ -193,7 +188,7 @@ export function MenuOverlay({
               onNavigate={onClose}
             />
             {/* Donate's pulse: between the sections and the levels, so it passes over the first */}
-            <MenuPulse pulse={pulse} wave={pulseStyle === 'wave'} />
+            <MenuPulse pulse={pulse} />
             {/* Every section with pages, and Donate: the same content as the header's panels.
                 A section's name travels up from the sections; Donate's fades in after its pulse. */}
             {nav.panels.map((s) => (
