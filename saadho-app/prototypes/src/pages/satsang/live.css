@@ -1,0 +1,50 @@
+/* =========================================================
+   Live Satsangs (LiveSatsangs.jsx): the photo in a temple-door arch, the words beside it
+   ========================================================= */
+
+.live__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 7vw, 112px);
+  align-items: center;
+}
+
+.live__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.live__photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% var(--r-lg) var(--r-lg) / 36% 36% var(--r-lg) var(--r-lg);
+}
+
+.live__statement {
+  margin-top: 28px;
+}
+
+.live__wish-intro {
+  margin-top: 44px;
+}
+
+.live__wishes {
+  margin-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.live__wishes li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+@media (max-width: 860px) {
+  .live__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live__media {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+}

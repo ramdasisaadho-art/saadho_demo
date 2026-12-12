@@ -1,4 +1,6 @@
-/* Copy for the Satsang page (non-live), from ref/Satsang 1.1.docx. */
+/* Copy for the Satsang page (non-live), from ref/Satsang 1.1.docx.
+   Each section carries its own photo (and the steps their emblems), as the CMS will send them. */
+import { PHOTOS } from '../../assets.js';
 
 /*
   Minimal pass (11 Dec): eyebrows removed where they repeated the heading
@@ -7,6 +9,7 @@
 */
 
 export const hero = {
+  photo: PHOTOS.satsangHero,
   title: 'Satsang with Gurudev',
   lede: 'For those with a question or a longing for presence—ready to leave borrowed noise and come home to their own truth.',
   // Date, time, language and format are shown by SatsangStrip along the bottom of the photo.
@@ -27,23 +30,30 @@ export const intro = {
 };
 
 export const transmission = {
+  photo: PHOTOS.transmission,
   title: 'Satsang is an energy transmission',
   quote:
-    'Satsang is not about content alone. If the vessel in you is ready, you receive the words that I speak. You receive the gaze through which I look at you. These are not just words. If your antennas can catch it, something is being transmitted from here. That is my whole objective.',
+    '“Satsang is not about content alone. If the vessel in you is ready, you receive the words that I speak. You receive the gaze through which I look at you. These are not just words. If your antennas can catch it, something is being transmitted from here. That is my whole objective.”',
   by: 'Gurudev Sri Anish',
   steps: [
     {
       n: '01',
+      // The mind understanding: the drop shining over the waves, as understanding dawns
+      emblem: 'gyan',
       title: 'Listening',
       text: 'Your mind listens to the words and understands them.',
     },
     {
       n: '02',
+      // The open heart, and the drop rising out of it
+      emblem: 'bhakti',
       title: 'Receiving the transmission',
       text: 'If your heart is open, filled with reverence and devotion, receiving happens. A silent transmission of consciousness energy (Chaitanya) reaches you, even across thousands of kilometres, even through a screen.',
     },
     {
       n: '03',
+      // The fire of transformation: the lotus from the mud, a flame at its heart
+      emblem: 'sadhana',
       title: 'Transformation',
       text: 'What you only listen to, you may forget. What you receive becomes part of you. It goes into your cellular system, and that is how transformation happens.',
     },
@@ -51,6 +61,7 @@ export const transmission = {
 };
 
 export const live = {
+  photo: PHOTOS.liveSatsang,
   title: 'Live Satsangs',
   statement: 'Live Satsang is a high-intensity transmission process. The recording carries it too, more softly.',
   wishIntro: 'Through Satsang, it is Gurudev’s wish:',
@@ -62,14 +73,15 @@ export const live = {
 };
 
 export const everyone = {
+  photo: PHOTOS.everyone,
   title: 'Satsang is for everyone',
   text: 'No prior spiritual background, special preparation, or age limit is required.',
   people: [
-    { icon: 'student', text: 'A student searching for direction' },
-    { icon: 'parent', text: 'A parent navigating the demands of life' },
-    { icon: 'professional', text: 'A professional seeking balance and fulfilment' },
-    { icon: 'relationships', text: 'Someone working through relationships or life’s uncertainties' },
-    { icon: 'sadhak', text: 'A sadhak deepening their spiritual journey' },
+    'A student searching for direction',
+    'A parent navigating the demands of life',
+    'A professional seeking balance and fulfilment',
+    'Someone working through relationships or life’s uncertainties',
+    'A sadhak deepening their spiritual journey',
   ],
 };
 
@@ -83,6 +95,8 @@ export const testimonials = {
     },
     {
       name: 'Payal Madan',
+      // Set large, above the others (if none is featured, the first is)
+      featured: true,
       quote:
         'There’s never been a question that you haven’t offered a new perspective to. It’s extremely humbling to hear you speak, like I literally feel you turn our souls inside out and give it a good shake.',
     },
@@ -124,11 +138,15 @@ export const testimonials = {
 };
 
 export const join = {
+  photo: PHOTOS.join,
   title: 'Join the Live Satsang with Gurudev',
   line: 'Every Sunday, 8:00 to 9:00 AM IST · Live · Online · Free',
   join: 'Join on Sunday',
+  joinLive: 'Join now',
   ask: 'Ask Gurudev',
   note: 'The live link opens after 7:30 AM on Satsang Sundays.',
+  // Beside a coming Sunday whose language isn't set yet (a 5th Sunday)
+  noLanguage: 'Language to be shared',
 };
 
 export const register = {

@@ -50,6 +50,35 @@ export function useReveal() {
   return ref;
 }
 
+/**
+ * Whether the element in `ref` has come into view. Once it has, it stays true: things
+ * that arrive (an emblem painting itself on, a photo's colour blooming) arrive once.
+ * `amount`: how much of it must be showing, 0–1.
+ */
+export function useInView(ref, amount = 0.3) {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || inView) return;
+    if (!('IntersectionObserver' in window)) {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: amount },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, inView, amount]);
+  return inView;
+}
+
 /** Closes something on Escape and on a click outside `ref`. */
 export function useDismiss(ref, open, onClose) {
   useEffect(() => {

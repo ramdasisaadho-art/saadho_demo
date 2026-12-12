@@ -122,8 +122,9 @@ ol {
 /* =========================================================
    Type: four roles, one calm voice.
      Title      h1–h3, Fraunces light
-     Statement  .t-statement (s / m / l): Fraunces light, for the lines
-                that should be felt: quotes, key sentences, list items, facts
+     Statement  .t-statement (s / m / l / xl): Fraunces light, for the lines
+                that should be felt: quotes, key sentences, list items, facts;
+                xl for the one line a section rests on
      Body       Plus Jakarta, regular, soft ink (default for p)
      Label      .t-label: small letterspaced capitals, for things you act on
    No italics, no coloured highlights inside text.
@@ -153,6 +154,11 @@ ol {
 .t-statement--l {
   font-size: var(--fs-statement-l);
   line-height: 1.45;
+}
+.t-statement--xl {
+  font-size: var(--fs-statement-xl);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .t-body {

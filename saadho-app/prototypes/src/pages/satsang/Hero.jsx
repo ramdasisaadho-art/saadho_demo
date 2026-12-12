@@ -2,7 +2,6 @@ import { Button } from '../../components/Button.jsx';
 import { ArrowIcon } from '../../components/icons/BrushIcons.jsx';
 import { Photo } from '../../components/Photo.jsx';
 import { SatsangStrip } from '../../components/satsang/SatsangStrip.jsx';
-import { PHOTOS } from '../../assets.js';
 import { hero } from './content.js';
 import './hero.css';
 
@@ -15,7 +14,7 @@ export function Hero({ next, following, status, now, onJoin }) {
     <section className="hero" aria-labelledby="hero-title" data-nav="dark">
       {/* The wrapper drifts with scroll (CSS); the photo inside does its slow settle on load */}
       <div className="hero__media">
-        <Photo photo={PHOTOS.satsangHero} className="hero__img" eager />
+        <Photo photo={hero.photo} className="hero__img" eager />
       </div>
       <div className="hero__shade" aria-hidden="true" />
 

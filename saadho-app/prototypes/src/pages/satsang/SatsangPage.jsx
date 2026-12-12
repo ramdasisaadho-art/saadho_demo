@@ -11,7 +11,6 @@ import { LiveSatsangs } from './LiveSatsangs.jsx';
 import { ForEveryone } from './ForEveryone.jsx';
 import { Testimonials } from './Testimonials.jsx';
 import { JoinSection } from './JoinSection.jsx';
-import './satsang.css';
 
 /** Satsang page, the state outside Sunday 7:30–10:00 AM IST. */
 export function SatsangPage({ now }) {

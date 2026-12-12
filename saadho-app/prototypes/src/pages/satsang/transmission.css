@@ -1,0 +1,145 @@
+/* =========================================================
+   Transmission (Transmission.jsx): the dark, lamp-lit section.
+   Gurudev at the microphone fills the right, reaching to the section's top and the
+   screen's edge, and dissolves into the dark towards his words and the steps below.
+   Its height follows the words beside it.
+   ========================================================= */
+
+.tx {
+  /* From the content's edge out to the screen's */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  overflow: clip;
+  background:
+    /* lamp light, falling on the words */
+    radial-gradient(55% 50% at 18% 0%, color-mix(in srgb, var(--ochre) 13%, transparent), transparent 70%),
+    var(--bark);
+  color: var(--on-dark);
+}
+
+.tx__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+}
+
+.tx__words {
+  grid-area: 1 / 1;
+  position: relative;
+  max-width: 40rem;
+}
+
+.tx__media {
+  grid-area: 1 / 2;
+  align-self: stretch;
+  position: relative;
+  min-height: clamp(420px, 44vw, 640px);
+  margin-top: calc(var(--section-y) * -1);
+  margin-right: calc(var(--bleed) * -1);
+  /* Reaches a little towards the words, where it has already faded to dark */
+  margin-left: -14%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5) 22%, #000 46%),
+    linear-gradient(to bottom, #000 58%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5) 22%, #000 46%),
+    linear-gradient(to bottom, #000 58%, transparent);
+  mask-composite: intersect;
+}
+
+.tx__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.tx__quote {
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+/* ---------- The three steps ---------- */
+
+.tx__steps {
+  position: relative;
+  margin-top: clamp(64px, 8vw, 112px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.tx__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tx__emblem {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 18px;
+  color: var(--on-dark);
+}
+
+.tx__n {
+  color: var(--on-dark-2);
+  opacity: 0.7;
+}
+
+.tx__step-title {
+  margin-top: 12px;
+  color: var(--on-dark);
+}
+
+.tx__step-text {
+  margin-top: 10px;
+  color: var(--on-dark-2);
+}
+
+/* ---------- Tablets and phones: the photo first, edge to edge; steps in a column ---------- */
+
+@media (max-width: 860px) {
+  .tx__lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tx__media {
+    grid-area: 1 / 1;
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+    margin: calc(var(--section-y) * -1) calc(var(--gutter) * -1) 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  /* The words begin where the photo has faded */
+  .tx__words {
+    grid-area: 2 / 1;
+    margin-top: -12%;
+  }
+
+  .tx__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .tx__step {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .tx__emblem {
+    grid-row: 1 / span 3;
+    width: 64px;
+    height: 64px;
+    margin: 0;
+  }
+
+  .tx__n {
+    padding-top: 6px;
+  }
+
+  .tx__step-title {
+    margin-top: 8px;
+  }
+}

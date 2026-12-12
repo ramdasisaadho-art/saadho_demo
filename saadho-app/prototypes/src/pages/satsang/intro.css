@@ -1,0 +1,60 @@
+/* =========================================================
+   Intro (Intro.jsx): one centred column, a page to read.
+   ========================================================= */
+
+.intro__inner {
+  max-width: calc(46rem + var(--gutter) * 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.intro__lede {
+  margin-top: 20px;
+  color: var(--ink-2);
+}
+
+.intro__body {
+  margin-top: 28px;
+  max-width: 56ch;
+}
+
+/* The logo's lower wave in clay, drawn on from its left end as it arrives. The drawing is
+   its ::before, so the box itself stays whole for the reveal to notice it arriving. */
+.intro__wave {
+  display: block;
+  margin-top: clamp(44px, 6vw, 64px);
+  width: 64px;
+  height: 18px;
+}
+
+.intro__wave::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--clay-500);
+  -webkit-mask: var(--logo-wave) center / contain no-repeat;
+  mask: var(--logo-wave) center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path calc(var(--dur-draw) * 3) var(--ease-calm) 200ms;
+}
+
+.intro__wave.reveal {
+  transform: none;
+}
+
+.intro__wave.is-in::before {
+  clip-path: inset(0);
+}
+
+.intro__emphasis {
+  margin-top: 22px;
+}
+
+/* Reduced motion: the wave fades in whole instead of being drawn */
+@media (prefers-reduced-motion: reduce) {
+  .intro__wave::before {
+    clip-path: none;
+  }
+}

@@ -1,0 +1,47 @@
+/* =========================================================
+   Testimonials (Testimonials.jsx): one voice set large, the others on hairlines
+   ========================================================= */
+
+.voices__title {
+  max-width: 640px;
+}
+
+.voices__featured {
+  margin-top: clamp(40px, 5vw, 64px);
+  max-width: 50rem;
+}
+
+.voices__grid {
+  margin-top: clamp(56px, 7vw, 96px);
+  columns: 3 280px;
+  column-gap: 48px;
+}
+
+.voices__grid .quote {
+  margin-bottom: 44px;
+}
+
+/* Phones: a row to slide through, each voice most of the screen wide */
+@media (max-width: 720px) {
+  .voices__grid {
+    columns: auto;
+    display: flex;
+    gap: 24px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .voices__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .voices__grid .quote {
+    flex: 0 0 84%;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+}

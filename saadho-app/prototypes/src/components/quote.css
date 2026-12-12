@@ -1,0 +1,50 @@
+/* Someone's words (Quote.jsx): no card, no quote glyph, no avatar.
+   The words take the colour around them; the name is a softer shade of it. */
+
+.quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  break-inside: avoid;
+}
+
+.quote blockquote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote .t-statement {
+  color: inherit;
+}
+
+.quote figcaption {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+/* Among others: on a hairline */
+.quote--s {
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Set large, on its own: the name after a short line */
+.quote--l {
+  gap: 32px;
+}
+
+.quote--l figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.quote--l figcaption::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}

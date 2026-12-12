@@ -4,8 +4,10 @@
   src/photos and are imported, so Vite fingerprints and serves them efficiently.
   When `src` is null, a labelled placeholder shows where the photo goes.
 */
-import liveSatsang from './photos/live-satsang.jpg';
-import gurudevFace from './photos/gurudev-face.jpg';
+import gurudevMic from './photos/gurudev-mic.jpg';
+import gardenNamaste from './photos/garden-namaste.jpg';
+import seekersField from './photos/seekers-field.jpg';
+import foldedHands from './photos/folded-hands.jpg';
 import navSatsang from './photos/nav-satsang.jpg';
 import navSadhana from './photos/nav-sadhana.jpg';
 import navGurudev from './photos/nav-gurudev.jpg';
@@ -28,16 +30,32 @@ export const PHOTOS = {
     alt: 'Gurudev Sri Anish speaking in an outdoor Satsang, seekers listening',
     position: '50% 32%',
   },
-  // From assests/6-2184-235d4f7d.jpg, cropped to head and shoulders
-  gurudevFace: {
-    src: gurudevFace,
-    alt: 'Gurudev Sri Anish',
+  // From assests/6-4495-d6100073.jpg (the transmission: dissolves into the dark section)
+  transmission: {
+    src: gurudevMic,
+    alt: 'Gurudev Sri Anish speaking into the microphone in a live Satsang, eyes closed, window light',
+    position: '70% 34%',
   },
-  // From assests/6-4495-d6100073.jpg
+  // From assests/6-9481-8ca2c548.jpg (Live Satsangs, framed in an arch)
   liveSatsang: {
-    src: liveSatsang,
-    alt: 'Gurudev speaking into the microphone in a live Satsang, window light',
-    position: '74% 40%',
+    src: gardenNamaste,
+    alt: 'Gurudev greeting seekers with folded hands in the ashram garden',
+    position: '44% 40%',
+    focus: '44% 30%',
+  },
+  // From assests/33e1a54f… (Satsang is for everyone: printed onto the page, wide)
+  everyone: {
+    src: seekersField,
+    alt: 'Three seekers smiling together in a green field',
+    position: '50% 42%',
+    focus: '52% 36%',
+  },
+  // From assests/6-7489-71decf61.jpg (the invitation to join: a welcome)
+  join: {
+    src: foldedHands,
+    alt: 'Gurudev with folded hands and eyes closed, in greeting',
+    position: '62% 40%',
+    focus: '56% 34%',
   },
 };
 

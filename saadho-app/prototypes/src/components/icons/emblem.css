@@ -1,0 +1,74 @@
+/* =========================================================
+   Emblem (Emblem.jsx): painted on with the logo's brush, then lit.
+   The ink shows through a mask of its own centre lines (k), each drawn along its length
+   at its own moment (--t, --d: seconds, from the drawing); then the gold parts light,
+   swelling a little as a flame catches. Then it rests: nothing flickers or floats.
+   ========================================================= */
+
+.emblem {
+  /* How slowly it paints: 1 is the pace of the design in saadho-animations */
+  --emblem-pace: 1.3;
+  --emblem-gold: var(--ochre);
+  display: block;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.emblem .e-ink {
+  fill: currentColor;
+}
+
+/* The traces the ink shows through (a mask: white is seen) */
+.emblem .k {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.0001;
+}
+
+.emblem .e-gold {
+  fill: var(--emblem-gold);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* A flame swells from its base */
+.emblem .e-flame {
+  transform-origin: 50% 96%;
+}
+
+.emblem.is-drawn .k {
+  animation: emblem-paint calc(var(--d) * 1s * var(--emblem-pace)) var(--ease-calm)
+    calc(var(--delay, 0ms) + var(--t) * 1s * var(--emblem-pace)) forwards;
+}
+
+.emblem.is-drawn .e-gold {
+  animation: emblem-light calc(0.9s * var(--emblem-pace)) var(--ease-icon)
+    calc(var(--delay, 0ms) + var(--t) * 1s * var(--emblem-pace)) forwards;
+}
+
+@keyframes emblem-paint {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Reduced motion: keyframe plays end at once (base.css), so it simply appears drawn */
+@keyframes emblem-light {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.1, 1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

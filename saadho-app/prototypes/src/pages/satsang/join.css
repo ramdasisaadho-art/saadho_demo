@@ -1,0 +1,96 @@
+/* =========================================================
+   Join (JoinSection.jsx): the invitation that closes the page.
+   Gurudev's folded hands are printed onto the sand at the right, reaching the section's
+   edges and the screen's, feathered where they meet the words and the sections around.
+   The photo's height follows the words.
+   ========================================================= */
+
+.join {
+  /* From the content's edge out to the screen's */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* The sand the photo is printed onto (BloomPhoto multiplies onto it) */
+  isolation: isolate;
+  overflow: clip;
+  background: var(--paper-2);
+}
+
+.join__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: center;
+}
+
+.join__main {
+  grid-area: 1 / 1;
+  position: relative;
+  max-width: 34rem;
+}
+
+.join__photo {
+  grid-area: 1 / 2;
+  align-self: stretch;
+  position: relative;
+  margin-block: calc(var(--section-y) * -1);
+  margin-right: calc(var(--bleed) * -1);
+  /* Reaches a little towards the words, where it has already faded into the sand */
+  margin-left: -12%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, rgba(0, 0, 0, 0.35) 12%, rgba(0, 0, 0, 0.8) 24%, #000 32%),
+    linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, rgba(0, 0, 0, 0.35) 12%, rgba(0, 0, 0, 0.8) 24%, #000 32%),
+    linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.join__line {
+  margin-top: 20px;
+}
+
+.join__ctas {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+}
+
+.join__note {
+  margin-top: 20px;
+}
+
+.join__sundays {
+  margin-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.join__sundays li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* ---------- Tablets and phones: the photo first, edge to edge ---------- */
+
+@media (max-width: 860px) {
+  .join__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .join__photo {
+    grid-area: 1 / 1;
+    aspect-ratio: 4 / 3;
+    margin: calc(var(--section-y) * -1) calc(var(--gutter) * -1) 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 66%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 66%, transparent);
+  }
+
+  .join__main {
+    grid-area: 2 / 1;
+    max-width: none;
+  }
+}

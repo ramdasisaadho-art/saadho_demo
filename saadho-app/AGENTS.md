@@ -19,7 +19,8 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
                            navContent.js (checks content), useNavLayout.js (full vs compact)
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js
   src/pages/               pages, each with its copy in a content.js
-  scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs (icons from ../saadho-animations)
+  scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs (icons and
+                           emblems from ../saadho-animations)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
@@ -85,13 +86,14 @@ Components must not know what the content is. They render whatever the content g
   another component. Import shared components before your own CSS, so the cascade order
   is guaranteed.
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
-  (incl. `pressable`), BloomPhoto, ArrowList, MoreLink, SignOutButton, and the
+  (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, and the
   navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
   rather than copying their markup or CSS. The same thing looks and behaves the same on
   every screen: the phone menu's Donate and circle are the header's, not lookalikes.
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
-  Sign out, You) and the tab bar's icons. They come from `../saadho-animations` through
-  the `scripts/sync-*-icons.mjs` scripts; never edit the generated files by hand. Reach
+  Sign out, You), the tab bar's icons, and `icons/Emblem` (the four yogas and five fires,
+  painted on as they arrive). They come from `../saadho-animations` through the
+  `scripts/sync-*.mjs` scripts; never edit the generated files by hand. Reach
   for a generic icon set only where no brush version exists yet. An arrow's lean is
   the icon's own (brush-icons.css): its control only sets `--lean: 1` (hover, focus)
   and `--push: 1` (a press).

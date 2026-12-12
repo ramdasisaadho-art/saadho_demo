@@ -1,0 +1,60 @@
+/* =========================================================
+   For everyone (ForEveryone.jsx): a field of seekers printed onto the sand, edge to edge,
+   with short feathered edges top and bottom; the people listed beneath it.
+   ========================================================= */
+
+.everyone {
+  /* The sand the photo is printed onto (BloomPhoto multiplies onto it) */
+  isolation: isolate;
+  background: var(--paper-2);
+}
+
+.everyone__head {
+  max-width: 560px;
+}
+
+.everyone__head p {
+  margin-top: 16px;
+}
+
+.everyone__photo {
+  position: relative;
+  height: clamp(300px, 38vw, 540px);
+  margin-top: clamp(32px, 4vw, 56px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent);
+}
+
+.everyone__list {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.everyone__list li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (max-width: 1100px) {
+  .everyone__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+}
+
+@media (max-width: 720px) {
+  .everyone__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .everyone__list li {
+    padding: 18px 0;
+  }
+
+  .everyone__list li:last-child {
+    border-bottom: 1px solid var(--line-strong);
+  }
+}
