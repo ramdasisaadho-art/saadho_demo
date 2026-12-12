@@ -183,7 +183,7 @@
     <section>
       <div class="note">Sample content</div>
       <h2>Evening, at the end</h2>
-      <p>As the footer comes into view, the light turns to dusk: the snow takes on a rose-gold glow and the ridges deepen. The footer rises as the nearest hill, and on it, among the cedars, stands the ashram with its lamp coming on.</p>
+      <p>As the footer comes into view, the light turns to dusk: the sky pales to aqua over a band of rose, the snow is lit peach and pink, and the ridges deepen to mauve and umber. The footer rises as the nearest hill, and on it, among the cedars, stands the ashram with its lamp coming on.</p>
     </section>
 
     <section>
@@ -223,7 +223,7 @@
   <script src="himalaya-bg.js" data-manual></script>
   <script>
     const q = new URLSearchParams(location.search);
-    const bg = window.bg = HimalayaBg.mount(document.body, { seed: q.has('seed') ? +q.get('seed') : 7 });
+    const bg = window.bg = HimalayaBg.mount(document.body, { seed: q.has('seed') ? +q.get('seed') : 7, dusk: q.get('dusk') });   // ?dusk=warm: the amber evening
     // ?scroll=0.5 jumps to that fraction of the page on load (handy for screenshots)
     if (q.has('scroll')) addEventListener('load', () => { scrollTo({ top: +q.get('scroll') * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); bg.refresh(); });
     if (q.has('bare')) { document.body.classList.add('bare'); document.getElementById('text').checked = false; }

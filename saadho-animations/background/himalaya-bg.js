@@ -17,13 +17,20 @@
  *            footer       selector, element or false   (default: [data-hbg-footer] or last <footer>)
  *            footerColor  '#2D221C'  only if the footer's background can't be read from CSS
  *            veil         0 to 1     mid-page softening of the scene for reading (default .3)
- *            smooth       0 to 1     how quickly the scene catches up with the scroll (default .12)
+ *            dusk         'alpenglow' | 'warm'   the evening light the page ends in (default 'alpenglow')
+ *            smooth       0 to 1     how quickly the scene catches up with the scroll, where the browser
+ *                                    has no scroll timelines (default .12)
+ *            timeline     false      always use the frame loop, even where scroll timelines exist
  *            seed         integer    varies the small ridge, tree and cloud details (default 7)
  *
  * Page needs: keep the page colour on <html>/<body> (the scene sits at z-index -1), and leave
  * about max(140px, 16vw) of space above the footer: its ridge, trees and the ashram are drawn there.
  * With prefers-reduced-motion (or intensity 0) nothing moves: the scene holds a middle view of the
  * descent, and the dusk colour change still follows the scroll.
+ *
+ * Motion: where the browser has scroll timelines (ScrollTimeline), the whole descent runs on the
+ * browser's own scroll, on the compositor: no script per frame, and the far ranges stay locked to
+ * the footer's ridge as it arrives. Elsewhere a frame loop eases the descent towards the scroll.
  */
 (function () {
   'use strict';
@@ -44,7 +51,10 @@
     forestBack: '#C8D1C5', forest: '#BBC7BA', forest2: '#D2D9CE',
     cloudLight: '#FDF9F1', cloudShade: '#F5E9D6', cloudWarm: '#F7EAD5', cloudSky: '#FAF0E1', wisp: '#FFFBF3'
   };
-  var DUSK = {
+  // Two evenings. 'alpenglow' (the default): the Himalayan sunset as it really looks: a pale aqua
+  // sky warming to cream, a band of rose above the earth's blue-grey shadow, the snow lit peach and
+  // pink with lavender shade, and the near hills an earthy taupe and umber. 'warm': an amber haze over everything.
+  var WARM = {
     snow: '#F8E0CF', snowCap: '#FBE4D4', snowShade: '#CDB9B9', rockStreak: '#C9B3AD', rock: '#D2BEB3', rockLow: '#DBC4B5',
     haze: '#D9C0B2', hazeLow: '#E2C7B4', mist: '#E9CDB6',
     ridgeMid: '#AB988E', ridgeMid2: '#BAA599', ridgeMidL: '#B6A297', ridgeMidL2: '#CFB5A4',
@@ -52,8 +62,24 @@
     forestBack: '#7C6C63', forest: '#6A5C55', forest2: '#988474',
     cloudLight: '#F3D8C4', cloudShade: '#DFBEA8', cloudWarm: '#ECCFBA', cloudSky: '#F1D9C7', wisp: '#F6DFCD'
   };
+  var ALPENGLOW = {
+    snow: '#FADBCF', snowCap: '#FDE7DE', snowShade: '#B3B2C6', rockStreak: '#C3A9AE', rock: '#D9BEBB', rockLow: '#D4BFC0',
+    haze: '#D6C3C7', hazeLow: '#CFC1C7', mist: '#CEC3C9',
+    ridgeMid: '#A69CA6', ridgeMid2: '#B4AAB2', ridgeMidL: '#AB9FA7', ridgeMidL2: '#BFB4BA',
+    ridgeNear: '#8B7D79', ridgeNear2: '#A09290', ridgeNearL: '#928480', ridgeNearL2: '#AFA29E',
+    forestBack: '#7A6B65', forest: '#62524A', forest2: '#8C7D77',
+    cloudLight: '#F6DED6', cloudShade: '#C9BFC8', cloudWarm: '#EFD3CA', cloudSky: '#EBDBD7', wisp: '#F3E5DF'
+  };
+  // sky: the evening sky behind everything; tone: its colour where it meets the footer's ridge
+  var DUSKS = {
+    warm: { C: WARM, tone: '#F0D0B7',
+      sky: 'radial-gradient(60% 45% at 70% 40%,rgba(255,212,172,.8),rgba(255,212,172,0) 72%),' +
+           'linear-gradient(180deg,#F7EBDF 0%,#F5E0CD 38%,#F0D0B7 62%,#E9C6AC 100%)' },
+    alpenglow: { C: ALPENGLOW, tone: '#E9C4BE',
+      sky: 'radial-gradient(70% 38% at 32% 44%,rgba(255,238,218,.6),rgba(255,238,218,0) 72%),' +
+           'linear-gradient(180deg,#CFE4E5 0%,#E6F0EC 16%,#F6F3E8 28%,#FBE9DA 38%,#F5D3C6 50%,#E8BFBE 62%,#C9B3BA 76%,#9FA9B3 100%)' }
+  };
   var SKY = { top: '#FAF5EC', mid: '#FAF2E3', low: '#FAF0DD', mist: '#FAF1DF' };
-  var DUSK_SKY = '#F0D0B7';          // the evening sky behind the footer's ridge
   var LAMP = '#EFB877';              // the ashram's light at dusk
   var FOOTER_FALLBACK = '#2D221C';
 
@@ -456,9 +482,9 @@
   // Three ridges in the footer's own colour family sitting on its top edge; the back one carries the
   // ashram among cedars. The back ridges rise into place as the footer arrives, the same parallax the scene uses.
   var CROWN_W = 1600, CROWN_H = 260, ASH_X = 960, ASH_S = .85;
-  function crownSvgs(seed, fc) {
+  function crownSvgs(seed, fc, dusk) {
     var n1 = makeNoise(rng(seed * 17 + 3)), n2 = makeNoise(rng(seed * 19 + 11)), n3 = makeNoise(rng(seed * 23 + 7));
-    var tr = rng(seed * 29 + 13), ridgeC = hexRGB(DUSK.ridgeNear), sky = hexRGB(DUSK_SKY);
+    var tr = rng(seed * 29 + 13), ridgeC = hexRGB(dusk.C.ridgeNear), sky = hexRGB(dusk.tone);
     var back = mixA(fc, ridgeC, .5), mid = mixA(fc, ridgeC, .24);
     var svg = function (body) {
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + CROWN_W + ' ' + CROWN_H + '" preserveAspectRatio="xMidYMax slice" focusable="false">' + body + '</svg>';
@@ -519,9 +545,7 @@
     '.hbg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;' +
     'background:radial-gradient(60% 45% at 70% 52%,rgba(255,251,243,.85),rgba(255,251,243,0) 70%),' +
     'linear-gradient(180deg,' + SKY.top + ' 0%,' + SKY.mid + ' 45%,' + SKY.low + ' 75%,' + SKY.mist + ' 100%)}' +
-    '.hbg__dusksky{position:absolute;inset:0;opacity:0;will-change:opacity;' +
-    'background:radial-gradient(60% 45% at 70% 40%,rgba(255,212,172,.8),rgba(255,212,172,0) 72%),' +
-    'linear-gradient(180deg,#F7EBDF 0%,#F5E0CD 38%,#F0D0B7 62%,#E9C6AC 100%)}' +
+    '.hbg__dusksky{position:absolute;inset:0;opacity:0;will-change:opacity}' +
     '.hbg__scene{position:absolute;bottom:0;--w:max(100%,150vh);width:var(--w);aspect-ratio:16/9;' +
     'left:clamp(calc(100% - var(--w)),calc(50% - .66 * var(--w)),0px)}' +
     '.hbg__layer{position:absolute;will-change:transform}' +
@@ -553,6 +577,7 @@
     target = target || document.body;
     injectCSS();
     var seed = opts.seed == null ? 7 : opts.seed;
+    var dusk = DUSKS[opts.dusk] || DUSKS.alpenglow;
     var u = 'hbg' + (++uidCounter) + '-';
 
     // Both passes replay the same random sequence, so day and dusk share identical geometry.
@@ -569,7 +594,7 @@
         foreClouds(C, v + 'f', rand)
       ];
     }
-    var day = paint(DAY, 'a'), dusk = paint(DUSK, 'b');
+    var day = paint(DAY, 'a'), eve = paint(dusk.C, 'b');
 
     // The descent. Each layer is drawn once and only slides:
     //   y0..y1  the band of artwork the layer holds (its own coordinates), so the GPU keeps small textures
@@ -597,11 +622,11 @@
     var root = document.createElement('div');
     root.className = 'hbg';
     root.setAttribute('aria-hidden', 'true');
-    var html = '<div class="hbg__dusksky"></div><div class="hbg__scene">';
+    var html = '<div class="hbg__dusksky" style="background:' + dusk.sky + '"></div><div class="hbg__scene">';
     spec.forEach(function (L, i) {
       var MX = L.mx || 60, h = L.y1 - L.y0, open = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-MX) + ' ' + L.y0 + ' ' + (VW + 2 * MX) + ' ' + h + '" preserveAspectRatio="xMidYMin meet" focusable="false">';
       html += '<div class="hbg__layer" style="left:' + (-MX / VW * 100) + '%;width:' + ((VW + 2 * MX) / VW * 100) + '%;top:' + ((L.y0 + L.oy) / VH * 100) + '%;height:' + (h / VH * 100) + '%">' +
-        open + day[i] + '</svg>' + (L.dusk ? open + dusk[i] + '</svg>' : '') + '</div>';
+        open + day[i] + '</svg>' + (L.dusk ? open + eve[i] + '</svg>' : '') + '</div>';
     });
     html += '</div><div class="hbg__veil"></div><div class="hbg__grain"></div>';
     root.innerHTML = html;
@@ -626,26 +651,32 @@
       crown = document.createElement('div');
       crown.className = 'hbg-crown';
       crown.setAttribute('aria-hidden', 'true');
-      crown.innerHTML = crownSvgs(seed, fc).join('');
+      crown.innerHTML = crownSvgs(seed, fc, dusk).join('');
       footer.insertBefore(crown, footer.firstChild);
       crownEls = [].slice.call(crown.children, 0, 3);   // back ridge, its lamp, middle ridge
       lampEl = crown.children[1];
     }
 
-    /* scroll engine */
+    /* scroll engine
+       Everything below is a function of the scroll position alone. With scroll timelines the browser
+       runs it: each piece becomes keyframes along the page's own scroll, played on the compositor.
+       Without them a frame loop eases the descent towards the scroll, while the footer's part (the
+       lift behind its ridge, the dusk) follows the raw scroll, so scene and footer never drift apart. */
     var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     var smooth = opts.smooth || 0.12;
     var intensity = Math.min(1.5, opts.intensity == null ? 1 : opts.intensity);
     var veil = opts.veil == null ? 0.3 : opts.veil;
     var LEAD = 0.3;                         // dusk starts this many viewports before the footer edge shows
+    var se = document.scrollingElement || document.documentElement;
+    var useTimeline = opts.timeline !== false && typeof window.ScrollTimeline === 'function' && typeof root.animate === 'function';
     var vh = 0, vw = 0, smax = 0, fTop = 0, crownH = 0, qEnd = 0;
-    var s = 0, sm = 0, raf = 0, last = 0;
+    var s = 0, sm = 0, raf = 0, last = 0, anims = [], built = '';
 
     function measure() {
-      var se = document.scrollingElement || document.documentElement;
       vh = window.innerHeight;
       vw = se.clientWidth || window.innerWidth;
-      smax = Math.max(0, se.scrollHeight - vh);
+      // a scroll timeline spans the scroller's own range
+      smax = Math.max(0, se.scrollHeight - (useTimeline ? se.clientHeight : vh));
       qEnd = smax;
       if (footer) {
         fTop = footer.getBoundingClientRect().top + (window.scrollY || se.scrollTop);
@@ -654,31 +685,36 @@
       }
     }
     function readScroll() {
-      var y = window.scrollY || (document.scrollingElement || document.documentElement).scrollTop;
+      var y = window.scrollY || se.scrollTop;
       return y < 0 ? 0 : y > smax ? smax : y;   // ignore rubber-band overscroll
     }
-    function apply(pos) {
-      var p = smax > 0 ? clamp01(pos / smax) : 0;
-      var still = reduce.matches || intensity <= 0;
-      var k = still ? 0 : intensity;
-      // descent progress; on a page too short for a descent, follow the whole scroll instead
-      var q = qEnd > vh * 0.5 ? clamp01(pos / qEnd) : p;
-      // how much of the viewport the footer (with its ridge) covers right now
-      var cover = footer && !still ? Math.min(vh, Math.max(0, vh - (fTop - crownH - pos))) : 0;
-      for (var i = 0; i < layerEls.length; i++) {
-        var L = spec[i];
-        layerEls[i].style.transform = 'translate3d(' + ((L.dx || 0) * vw / 100 * q * k).toFixed(2) + 'px,' +
-          (L.T * vh / 100 * k * (1 - 2 * q) - L.lift * cover).toFixed(2) + 'px,0)';
-      }
-      var d = 0;
+
+    var still = function () { return reduce.matches || intensity <= 0; };
+    // descent progress; on a page too short for a descent, follow the whole scroll instead
+    function descent(pos) { return qEnd > vh * 0.5 ? clamp01(pos / qEnd) : smax > 0 ? clamp01(pos / smax) : 0; }
+    // how much of the viewport the footer (with its ridge) covers
+    function coverAt(pos) { return footer && !still() ? Math.min(vh, Math.max(0, vh - (fTop - crownH - pos))) : 0; }
+    function duskAt(pos) {
+      if (!footer) return 0;
+      var s1 = Math.min(smax, fTop), s0 = fTop - crownH - vh * (1 + LEAD);
+      return smoothstep(clamp01((pos - s0) / Math.max(1, s1 - s0)));
+    }
+    function layerT(i, pos, raw) {
+      var L = spec[i], k = still() ? 0 : intensity, q = descent(pos);
+      return 'translate3d(' + ((L.dx || 0) * vw / 100 * q * k).toFixed(2) + 'px,' +
+        (L.T * vh / 100 * k * (1 - 2 * q) - L.lift * coverAt(raw)).toFixed(2) + 'px,0)';
+    }
+    function crownT(c, d) { return 'translate3d(0,' + (still() ? 0 : (1 - d) * crownH * (c < 2 ? 0.3 : 0.14)).toFixed(2) + 'px,0)'; }
+    function lampO(d) { return smoothstep(clamp01(d * 1.25 - 0.25)); }   // the lamp comes on as the light fades
+    function veilO(pos, d) { return (smax > 0 ? clamp01(pos / smax) : 0) * veil * (1 - d); }
+
+    // Frame loop: set everything for this moment (pos eased, raw the page's own scroll)
+    function apply(pos, raw) {
+      var d = duskAt(raw);
+      for (var i = 0; i < layerEls.length; i++) layerEls[i].style.transform = layerT(i, pos, raw);
       if (footer) {
-        var s1 = Math.min(smax, fTop), s0 = fTop - crownH - vh * (1 + LEAD);
-        d = smoothstep(clamp01((pos - s0) / Math.max(1, s1 - s0)));
-        for (var c = 0; c < crownEls.length; c++) {
-          var off = still ? 0 : (1 - d) * crownH * (c < 2 ? 0.3 : 0.14);
-          crownEls[c].style.transform = 'translate3d(0,' + off.toFixed(2) + 'px,0)';
-        }
-        lampEl.style.opacity = smoothstep(clamp01(d * 1.25 - 0.25)).toFixed(3);   // the lamp comes on as the light fades
+        for (var c = 0; c < crownEls.length; c++) crownEls[c].style.transform = crownT(c, d);
+        lampEl.style.opacity = lampO(d).toFixed(3);
       }
       var o = d.toFixed(3);
       for (var j = 0; j < duskEls.length; j++) duskEls[j].style.opacity = o;
@@ -686,14 +722,14 @@
         dayHidden = !dayHidden;
         for (var h = 0; h < dayEls.length; h++) dayEls[h].style.visibility = dayHidden ? 'hidden' : '';
       }
-      veilEl.style.opacity = (p * veil * (1 - d)).toFixed(3);
+      veilEl.style.opacity = veilO(raw, d).toFixed(3);
     }
     function frame(now) {
       var dt = last ? Math.min(50, now - last) : 16.67;
       last = now;
       sm += (s - sm) * (1 - Math.pow(1 - smooth, dt / 16.67));
       if (Math.abs(s - sm) < 0.25) sm = s;
-      apply(sm);
+      apply(sm, s);
       if (sm !== s) raf = requestAnimationFrame(frame);
       else { raf = 0; last = 0; }
     }
@@ -701,11 +737,63 @@
       s = readScroll();
       if (!raf) raf = requestAnimationFrame(frame);
     }
-    function onResize() { measure(); onScroll(); }
-    function snap() { measure(); s = sm = readScroll(); apply(sm); }   // jump straight to the current scroll
 
-    snap();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    // Scroll timeline: the same functions, as keyframes at the scroll positions where they bend
+    function build() {
+      for (var a = 0; a < anims.length; a++) anims[a].cancel();
+      anims = [];
+      if (!(smax > 0)) return;
+      var tl = new window.ScrollTimeline({ source: se, axis: 'block' });
+      // the layers move in straight lines between these…
+      var bends = [qEnd > vh * 0.5 ? qEnd : smax];
+      if (footer) bends.push(fTop - crownH - vh, fTop - crownH);
+      // …and the dusk follows a smooth curve, sampled finely
+      var curve = [];
+      if (footer) {
+        var s1 = Math.min(smax, fTop), s0 = fTop - crownH - vh * (1 + LEAD);
+        for (var n = 0; n <= 24; n++) curve.push(s0 + (s1 - s0) * n / 24);
+      }
+      // keyframes from 0 to the end of the scroll, in order, at least half a pixel apart
+      function at(list) {
+        var v = [0, smax].concat(list).filter(function (x) { return x >= 0 && x <= smax; }).sort(function (x, y) { return x - y; });
+        var out = [0];
+        for (var i = 1; i < v.length; i++) if (v[i] - out[out.length - 1] > 0.5) out.push(v[i]);
+        out[out.length - 1] = smax;
+        return out;
+      }
+      function run(el, list, frameAt) {
+        var kf = at(list).map(function (pos) { var f = frameAt(pos); f.offset = pos / smax; return f; });
+        anims.push(el.animate(kf, { timeline: tl, fill: 'both' }));
+      }
+      layerEls.forEach(function (el, i) { run(el, bends, function (pos) { return { transform: layerT(i, pos, pos) }; }); });
+      if (footer) crownEls.forEach(function (el, c) {
+        run(el, curve, function (pos) {
+          var d = duskAt(pos), f = { transform: crownT(c, d) };
+          if (el === lampEl) f.opacity = lampO(d);
+          return f;
+        });
+      });
+      duskEls.forEach(function (el) { run(el, curve, function (pos) { return { opacity: duskAt(pos) }; }); });
+      // the daytime copies step out once dusk is complete, so no light edge shows through
+      dayEls.forEach(function (el) { run(el, curve, function (pos) { return { opacity: duskAt(pos) > 0.995 ? 0 : 1 }; }); });
+      run(veilEl, curve, function (pos) { return { opacity: veilO(pos, duskAt(pos)) }; });
+    }
+
+    // Measure, then bring everything to the current scroll (force: rebuild the timeline keyframes regardless)
+    function sync(force) {
+      measure();
+      if (useTimeline) {
+        var key = [vh, vw, smax, fTop, crownH, intensity, still()].join();
+        if (force || key !== built) { built = key; build(); }
+      } else {
+        s = readScroll();
+        if (force) { sm = s; apply(sm, s); } else if (!raf) raf = requestAnimationFrame(frame);
+      }
+    }
+    function onResize() { sync(false); }
+
+    sync(true);
+    if (!useTimeline) window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
     var ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;   // page or footer changed size
     if (ro) { ro.observe(document.documentElement); if (footer) ro.observe(footer); }
@@ -713,10 +801,11 @@
 
     return {
       el: root,
-      setIntensity: function (v) { intensity = Math.min(1.5, Math.max(0, v)); apply(sm); },
-      refresh: snap,
+      setIntensity: function (v) { intensity = Math.min(1.5, Math.max(0, v)); sync(true); },
+      refresh: function () { sync(true); },   // jump straight to the current scroll
       destroy: function () {
         window.removeEventListener('scroll', onScroll);
+        for (var a = 0; a < anims.length; a++) anims[a].cancel();
         window.removeEventListener('resize', onResize);
         if (ro) ro.disconnect();
         if (reduce.removeEventListener) reduce.removeEventListener('change', onResize);
