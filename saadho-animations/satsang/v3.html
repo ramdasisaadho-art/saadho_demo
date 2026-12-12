@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Saadho · Satsang with Gurudev · v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../buttons/saadho-buttons.css">
+<link rel="preload" as="image" href="photos/garden-satsang-2400.jpg" imagesrcset="photos/garden-satsang-1200.jpg 1200w, photos/garden-satsang-2400.jpg 2400w" imagesizes="125vw">
+<!--
+  Satsang page, version 3: the app's page, set in the valley.
+
+  A bridge between the Satsang page in saadho-app/prototypes (localhost:5180) and the
+  photo-led v2 over the Himalaya background. Same copy as the app (its content.js).
+
+  From the app: the order and shape of every section; the four type roles (title, statement,
+    body, label) with no eyebrows; structure from space and hairlines; the full-screen opening
+    with its four facts resting along the bottom; the dark, lamp-lit transmission with its
+    ripples on a thread; the temple-door arch; the side drawer that registers you in three steps;
+    the opening's slow settle and its words arriving one after another.
+  From v2: the mountains behind everything, so the paper and sand bands become open air;
+    large photos that dissolve into the valley where they meet it; photos for the three steps;
+    a wide photo of the seekers; one voice set large; the Satsang hall above Join, with the
+    drawn ashram just below it.
+
+  The opening keeps the app's composition, but mist rises from its foot instead of the dark
+  shade, so the garden in the photo opens into the drawn valley. The lamp-light of the
+  transmission now comes from a photo: Gurudev at the microphone by the window.
+
+  Preview params: ?now=2026-12-13T08:10:00%2B05:30 (live), …T07:40… (doors open);
+                  ?register opens the drawer (&step=otp|details|done for its later steps);
+                  ?k=0 holds everything still; ?all shows every section as arrived;
+                  ?dusk=warm ends in the amber evening instead of the alpenglow.
+-->
+<style>
+  /* From saadho-app tokens.css (a subset), so this study stands on its own */
+  :root {
+    --paper: #f7f1e7; --paper-2: #f0e6d6; --paper-3: #e8dbc6; --paper-sheet: #faf6ef; --surface: #fffcf7;
+    --bark: #2d221c; --bark-2: #3b2d25;
+    --clay-50: #fbede5; --clay-100: #f4dacd; --clay-300: #d99a82; --clay-500: #a8492e; --clay-600: #8e3b2a; --clay-700: #74301f;
+    --ochre: #c48a3a; --moss: #5e6a48; --moss-soft: #e1e3d1;
+    --ink: #2a2019; --ink-2: #5c4b40; --ink-3: #87756a; --on-dark: #f6ede1; --on-dark-2: #cdbba9; --cream-light: #fff8f0;
+    --line: #e7dccc; --line-strong: #d2c1aa; --line-dark: rgba(246, 237, 225, 0.16); --edge-soft: rgba(120, 90, 60, 0.08);
+    --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-md: 1.0625rem; --fs-lg: 1.25rem;
+    --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    --fs-display: clamp(2.6rem, 1.4rem + 4.2vw, 5rem);
+    --fs-title: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+    --fs-statement-s: 1.1875rem;
+    --fs-statement-m: clamp(1.3rem, 1.15rem + 0.55vw, 1.625rem);
+    --fs-statement-l: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+    --fs-label: 0.75rem; --track-label: 0.16em;
+    --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px; --r-pill: 999px;
+    --shadow-md: 0 2px 4px rgba(64, 38, 22, 0.05), 0 12px 32px rgba(64, 38, 22, 0.1);
+    --shadow-lg: 0 4px 8px rgba(64, 38, 22, 0.06), 0 24px 64px rgba(64, 38, 22, 0.16);
+    --container: 1200px; --gutter: clamp(16px, 4vw, 40px); --section-y: clamp(80px, 10vw, 144px);
+    --nav-h: 84px;
+    --motion: 1;
+    --dur: 240ms; --dur-slow: 900ms; --dur-bloom: 1.6s; --dur-settle: 2.2s;
+    --ease: cubic-bezier(0.22, 0.7, 0.2, 1); --ease-tone: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-settle: cubic-bezier(0.16, 0.6, 0.2, 1);
+
+    /* This page: the morning air the sections sit in, where the app has paper */
+    --mist: #FAF5EC;
+    --logo-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='139 46 76 21'%3E%3Cpath d='M171.75 63.44C165.88 60.89 156.81 58.07 150.15 56.72C142.99 55.27 142.61 55.12 140.8 52.97C139.15 51.01 139.17 50.7 140.98 49.76C142.66 48.89 146 48.78 149.12 49.48C150.29 49.75 153.04 50.35 155.22 50.81C157.73 51.35 161.33 52.71 164.97 54.5C176.9 60.37 177.6 60.36 189.65 54.35C194.38 51.99 199.49 49.8 201 49.49C202.51 49.17 204.56 48.71 205.56 48.46C211.64 46.92 214.25 48.97 210.98 52.7C209.38 54.52 207.09 55.47 201.75 56.53C197.27 57.42 193.22 58.9 189.8 60.91C182.06 65.46 177.78 66.06 171.75 63.44Z'/%3E%3C/svg%3E");
+  }
+  @media (max-width: 980px) { :root { --nav-h: 64px; } }
+  @media (prefers-reduced-motion: reduce) { :root { --motion: 0; } }
+
+  * { box-sizing: border-box; }
+  html { background: var(--mist); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
+  body { margin: 0; color: var(--ink); font: 400 var(--fs-md) / 1.65 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+  h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 300; line-height: 1.12; letter-spacing: -0.015em;
+               text-wrap: balance; font-optical-sizing: auto; font-variation-settings: 'SOFT' 100; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--clay-500); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--clay-100); color: var(--clay-700); }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Type: the app's four roles, one calm voice */
+  .title { font-size: var(--fs-title); }
+  .t-statement { font-family: var(--font-serif); font-weight: 300; font-variation-settings: 'SOFT' 100; letter-spacing: -0.005em; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+  .t-statement--s { font-size: var(--fs-statement-s); }
+  .t-statement--m { font-size: var(--fs-statement-m); line-height: 1.4; }
+  .t-statement--l { font-size: var(--fs-statement-l); line-height: 1.45; }
+  .t-body { font-size: var(--fs-md); line-height: 1.75; color: var(--ink-2); }
+  .t-label { font: 600 var(--fs-label) / 1 var(--font-sans); letter-spacing: var(--track-label); text-transform: uppercase; }
+  .t-meta { font-size: var(--fs-xs); line-height: 1.5; color: var(--ink-3); }
+
+  .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+  .section { padding-block: var(--section-y); }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
+
+  /* ── Arriving (the app's gentle reveal) ───────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(calc(18px * var(--motion)));
+            transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); transition-delay: var(--delay, 0ms); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+
+  /* ── Photos ───────────────────────────────────────────────────────────────
+     A photo arrives a little pale and close and settles, as the app's opening does.
+     Inside its frame it drifts a little slower than the page, for depth. */
+  .media { position: relative; overflow: hidden; isolation: isolate; background: var(--paper-3); }
+  .media__px { position: absolute; left: 0; right: 0; top: -6%; bottom: -6%; will-change: transform; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .media.reveal { transform: none; }
+  .media.reveal img { filter: saturate(.55) brightness(1.05); transform: scale(calc(1 + .06 * var(--motion)));
+                      transition: filter var(--dur-bloom) var(--ease-tone), transform var(--dur-settle) var(--ease-settle); }
+  .media.reveal.is-in img { filter: none; transform: none; }
+  .no-js .media img { filter: none !important; transform: none !important; }
+
+  /* ── 1 · The opening: the app's full screen, opening into the valley ─────────
+     The photo settles slowly and drifts down as the screen scrolls away (the app's
+     choreography). Where the app lays a dark shade for cream words, mist rises from the
+     foot of the photo, and the garden opens into the drawn mountains behind the page. */
+  .hero { position: relative; isolation: isolate; min-height: max(100vh, 640px); min-height: max(100svh, 640px);
+          display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero__frame { position: absolute; inset: 0; z-index: -2; overflow: hidden;
+                 -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0, 0, 0, .55) 74%, transparent 96%);
+                 mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0, 0, 0, .55) 74%, transparent 96%); }
+  .hero__media { position: absolute; inset: 0; transform-origin: 50% 40%; }
+  /* A little closer than the app's framing, with Gurudev right of centre, so the words have the left */
+  .hero__img { position: absolute; top: 0; left: 0; width: 125%; height: 100%; max-width: none; object-fit: cover; object-position: 0% 30%;
+               animation: hero-settle 9s var(--ease-settle) both; }
+  @keyframes hero-settle { from { transform: scale(calc(1 + .07 * var(--motion))); opacity: .55; } 30% { opacity: 1; } }
+  @supports (animation-timeline: scroll()) {
+    .hero__media { animation: hero-drift auto linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+  }
+  @keyframes hero-drift { to { transform: translate3d(0, 32vh, 0) scale(1.06); } }
+  .hero__mist { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+                background:
+                  radial-gradient(58% 52% at 20% 70%, color-mix(in srgb, var(--mist) 88%, transparent) 0%, color-mix(in srgb, var(--mist) 62%, transparent) 46%, transparent 78%),
+                  linear-gradient(90deg, color-mix(in srgb, var(--mist) 58%, transparent) 0%, color-mix(in srgb, var(--mist) 22%, transparent) 36%, transparent 54%); }
+  .hero__content { padding-top: calc(var(--nav-h) + 48px); }
+  .hero__copy { max-width: 600px; margin-bottom: clamp(36px, 6vh, 72px); }
+  .hero__copy > *, .hero .strip { animation: hero-arrive 1.6s var(--ease) both; }
+  .hero h1 { animation-delay: .4s; font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.02em;
+             font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+  .hero__lede { animation-delay: .7s; margin-top: 24px; max-width: 36ch; font-size: 1.1875rem; line-height: 1.65; color: var(--ink-2); }
+  .hero .ctas { animation-delay: 1s; margin-top: 36px; }
+  .hero .strip { animation-delay: 1.3s; }
+  @keyframes hero-arrive { from { opacity: 0; transform: translateY(calc(14px * var(--motion))); } }
+
+  /* The next Satsang as four facts, each the same shape: a value and one quiet line (the app's strip) */
+  .strip { display: flex; justify-content: space-between; gap: 32px; padding: 28px 0 36px; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+  .strip > div { min-width: 0; }
+  .strip dd { white-space: nowrap; }
+  .strip__value { font: 300 var(--fs-statement-s) / 1.3 var(--font-serif); font-variation-settings: 'SOFT' 100; color: var(--ink); }
+  .strip__sub { margin-top: 6px; font-size: var(--fs-xs); line-height: 1.4; color: var(--ink-3); }
+
+  /* ── 2 · Bring back who you really are: over the peaks ─────────────────────── */
+  .intro__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .intro__title { position: sticky; top: calc(var(--nav-h) + 36px); }
+  .intro__body { display: flex; flex-direction: column; gap: 24px; }
+
+  /* ── 3 · Satsang is an energy transmission: the dark, lamp-lit section ──────
+     The app's bark and lamp glow, lit now by a photo: Gurudev at the microphone,
+     window light on the right, the room falling into shadow where the words are. */
+  .tx { position: relative; background: var(--bark); color: var(--on-dark); }
+  .tx__hero { position: relative; isolation: isolate; min-height: min(100vh, 980px); display: flex; align-items: center; padding-block: var(--section-y); }
+  .tx__media { position: absolute; inset: 0; z-index: -2; background: var(--bark); }
+  /* Wider than the screen and anchored left, so Gurudev sits well right of the words */
+  .tx__media img { width: 112%; max-width: none; object-position: 0% 38%; }
+  .tx__shade { position: absolute; inset: 0; z-index: -1;
+               background:
+                 radial-gradient(46% 50% at 74% 34%, color-mix(in srgb, var(--ochre) 12%, transparent), transparent 70%),
+                 linear-gradient(90deg, color-mix(in srgb, var(--bark) 94%, transparent) 0%, color-mix(in srgb, var(--bark) 84%, transparent) 34%, color-mix(in srgb, var(--bark) 22%, transparent) 62%, transparent 82%),
+                 linear-gradient(0deg, var(--bark) 0%, transparent 32%),
+                 linear-gradient(180deg, color-mix(in srgb, var(--bark) 70%, transparent) 0%, transparent 22%); }
+  .tx__head { width: 100%; }
+  .tx__head > * { max-width: 580px; }
+  .tx__quote { margin-top: clamp(32px, 4vw, 52px); }
+  .tx__quote .t-statement { color: var(--on-dark); }
+  .tx__quote figcaption { margin-top: 32px; display: flex; align-items: center; gap: 14px; color: var(--on-dark-2); }
+  .tx__quote figcaption::before { content: ""; width: 32px; height: 1px; background: currentColor; opacity: .6; }
+
+  /* The three steps, each with its photo; the ripples deepen along one thread */
+  .tx__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); padding-bottom: var(--section-y); --gap: clamp(24px, 4vw, 56px); }
+  .tx__step { display: flex; flex-direction: column; gap: 12px; }
+  .tx__photo { aspect-ratio: 4 / 4.4; border-radius: var(--r-lg); margin-bottom: 24px; background: var(--bark-2); }
+  .tx__mark { position: relative; height: 64px; margin-bottom: 12px; }
+  .tx__mark::after { content: ""; position: absolute; top: 32px; left: 82px; right: calc(-1 * var(--gap)); height: 1px; background: var(--line-dark); }
+  .tx__step:last-child .tx__mark::after { right: 0; }
+  .ripples { width: 64px; height: 64px; color: var(--on-dark-2); }
+  .ripples circle[fill='none'] { animation: ripple-breathe 6s ease-in-out infinite; }
+  @keyframes ripple-breathe { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  .tx__n { color: var(--on-dark-2); opacity: .7; }
+  .tx__step h3 { font-size: 1.5rem; }
+  .tx__step p { color: var(--on-dark-2); line-height: 1.75; }
+
+  /* ── 4 · Live Satsangs: the temple-door arch, larger, standing in the valley ─ */
+  .live__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .live__arch { aspect-ratio: 4 / 5; border-radius: 50% 50% var(--r-lg) var(--r-lg) / 40% 40% var(--r-lg) var(--r-lg); }
+  .live__arch img { object-position: 52% 30%; }
+  .live__statement { margin-top: 28px; }
+  .live__wish-intro { margin-top: 40px; }
+  .live__wishes { margin-top: 16px; border-top: 1px solid var(--line-strong); }
+  .live__wishes li { padding: 18px 0; border-bottom: 1px solid var(--line-strong); }
+
+  /* ── 5 · Satsang is for everyone: the seekers, across the whole screen ────── */
+  .everyone { padding-bottom: var(--section-y); }
+  .band { height: min(82vh, 820px); min-height: 420px; background: transparent;
+          -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 76%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 14%, #000 76%, transparent); }
+  .band img { object-position: 50% 44%; }
+  .everyone__body { position: relative; margin-top: clamp(-56px, -3.5vw, -24px); }
+  .everyone__head { max-width: 560px; }
+  .everyone__head p { margin-top: 16px; }
+  .everyone__list { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+  .everyone__list li { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+
+  /* ── 6 · What people have felt: one voice large, the rest on hairlines ───── */
+  .voices__lead { max-width: 920px; margin-top: clamp(32px, 4vw, 56px); }
+  .voices__lead .t-statement { font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.5rem); line-height: 1.32; }
+  .voices__lead figcaption { margin-top: 22px; }
+  .voices__grid { margin-top: clamp(48px, 6vw, 88px); columns: 3 300px; column-gap: 48px; }
+  .tcard { margin: 0 0 44px; display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line-strong); break-inside: avoid; }
+  .tcard blockquote { display: flex; flex-direction: column; gap: 12px; }
+
+  /* ── 7 · Join: the Satsang hall, then the drawn ashram below ──────────────── */
+  /* Room below for the dusk: the forest and the drawn ashram rise above the footer, and the words stay clear of them */
+  .join { padding-bottom: clamp(120px, 14vw, 220px); }
+  .join__photo { aspect-ratio: 21 / 8; border-radius: var(--r-xl); margin-bottom: clamp(44px, 5vw, 72px); }
+  .join__photo img { object-position: 50% 52%; }
+  .join__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 112px); align-items: start; }
+  .join__main h2 { max-width: 16ch; }
+  .join__line { margin-top: 20px; }
+  .join .ctas { margin-top: 32px; }
+  .join__note { margin-top: 20px; }
+  .join__sundays { border-top: 1px solid var(--line-strong); }
+  .join__sundays li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-strong); }
+
+  /* ── Footer: a stand-in, so the background has its footer to land on ──────── */
+  .site-footer { margin-top: max(140px, 16vw); background: var(--bark); color: var(--on-dark); font: 15px/1.5 var(--font-sans); padding: 64px var(--gutter) 30px; }
+  .site-footer .ft { max-width: var(--container); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+  .site-footer img { width: 112px; height: auto; }
+  .site-footer p { color: var(--on-dark-2); }
+
+  /* ── Registration: the app's side drawer (a bottom sheet on phones), with the garden at its top ── */
+  .drawer { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(480px, calc(100vw - 24px)); height: auto; max-width: none; max-height: none;
+            padding: 0; border: 0; border-radius: var(--r-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-lg);
+            overflow-y: auto; overscroll-behavior: contain; outline: none; }
+  .drawer[open] { animation: drawer-in 520ms var(--ease) both; }
+  .drawer.is-closing { animation: drawer-out 360ms var(--ease-tone) both; }
+  @keyframes drawer-in { from { opacity: 0; transform: translateX(calc((100% + 24px) * var(--motion))); } 40% { opacity: 1; } }
+  @keyframes drawer-out { to { opacity: 0; transform: translateX(calc((100% + 24px) * var(--motion))); } }
+  .drawer::backdrop { background: rgba(45, 34, 28, 0.42); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade-in 400ms var(--ease) both; }
+  .drawer.is-closing::backdrop { animation: fade-out 360ms var(--ease-tone) both; }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  .drawer__photo { height: 148px; margin: 10px 10px 0; border-radius: calc(var(--r-lg) - 8px); }
+  .drawer__photo img { object-position: 46% 36%; }
+  .drawer__close { position: absolute; top: 20px; right: 20px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+                   background: color-mix(in srgb, var(--paper) 86%, transparent); color: var(--ink-2); transition: background var(--dur) var(--ease); }
+  .drawer__close:hover { background: var(--paper); }
+  .drawer__inner { padding: 28px 36px 32px; }
+  .drawer__title { font-size: var(--fs-xl); outline: none; }
+
+  .rform { display: flex; flex-direction: column; gap: 22px; margin-top: 16px; }
+  .rform__head { display: flex; flex-direction: column; gap: 22px; }
+  .rform__head[hidden] { display: none; }
+  .rform__intro { color: var(--ink-2); font-size: var(--fs-sm); }
+  .rform__progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .rform__progress li { height: 3px; border-radius: 3px; background: var(--line); transition: background-color 500ms var(--ease); }
+  .rform__progress li.is-on { background: var(--clay-500); }
+  .rform__step { display: flex; flex-direction: column; gap: 18px; animation: rform-in 500ms var(--ease); }
+  .rform__step[hidden] { display: none; }
+  @keyframes rform-in { from { opacity: 0; transform: translateY(calc(8px * var(--motion))); } }
+  .rform__submit { width: 100%; margin-top: 6px; }
+  .rform__submit:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .rform__links { display: flex; justify-content: space-between; }
+  .rform__link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--clay-600); border-radius: 4px; }
+  .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .field label { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); }
+  .field input, .field select { width: 100%; height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface);
+                                color: var(--ink); font: 400 var(--fs-md) / 1 var(--font-sans); transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--clay-500); box-shadow: 0 0 0 4px color-mix(in srgb, var(--clay-500) 12%, transparent); }
+  .field__help { font-size: var(--fs-xs); color: var(--ink-3); }
+  .field__phone { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+  .field__phone select { padding: 0 10px; }
+  .field__otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .field__otp input { height: 56px; padding: 0; text-align: center; font: 500 1.375rem/1 var(--font-serif); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field-row--3 { grid-template-columns: repeat(3, 1fr); }
+  .rform__done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 8px; animation: rform-in 600ms var(--ease); }
+  .rform__done[hidden] { display: none; }
+  .rform__check { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--moss-soft); color: var(--moss); }
+  .rform__done h3 { font-size: var(--fs-xl); }
+  .rform__done strong { color: var(--ink); font-weight: 600; }
+  .rform__channels { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .rform__channels li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-sm); }
+  .rform__channels svg { flex: none; color: var(--clay-500); }
+  .wave { width: 56px; height: 16px; margin-top: 10px; background: var(--clay-300);
+          -webkit-mask: var(--logo-wave) center / contain no-repeat; mask: var(--logo-wave) center / contain no-repeat; }
+
+  /* Still: ?k=0 or reduced motion. Nothing travels; light still changes (the app's policy) */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__media, .hero__img, .hero__copy > *, .hero .strip { animation: none !important; }
+    .ripples circle { animation: none !important; }
+  }
+  .is-still .hero__media, .is-still .hero__img, .is-still .hero__copy > *, .is-still .hero .strip { animation: none; }
+
+  /* ── Tablets: the app's breakpoint ───────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .hero__img { width: 100%; object-position: 40% 30%; }
+    .hero__frame { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, .5) 58%, transparent 84%);
+                   mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, .5) 58%, transparent 84%); }
+    .hero__mist { background: linear-gradient(0deg, color-mix(in srgb, var(--mist) 70%, transparent) 0%, color-mix(in srgb, var(--mist) 70%, transparent) 30%, transparent 64%); }
+    .hero__content { padding-top: calc(var(--nav-h) + 32px); }
+    .hero__copy { margin-bottom: 24px; }
+    .hero__lede { margin-top: 14px; font-size: var(--fs-md); line-height: 1.6; }
+    .hero .ctas { margin-top: 24px; gap: 12px 24px; }
+    .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; padding: 20px 0 24px; }
+    .strip dd { white-space: normal; }
+    .strip__value { font-size: 1.0625rem; }
+    .strip__sub { margin-top: 3px; font-size: 12px; }
+
+    .intro__grid { grid-template-columns: minmax(0, 1fr); }
+    .intro__title { position: static; }
+
+    .tx__hero { display: block; min-height: 0; padding: 0; }
+    .tx__media { position: relative; inset: auto; z-index: auto; height: min(70svh, 640px); min-height: 380px;
+                 -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+    .tx__media img { width: 100%; object-position: 66% 40%; }
+    .tx__shade { background: linear-gradient(180deg, color-mix(in srgb, var(--bark) 60%, transparent) 0%, transparent 24%); bottom: auto; height: min(70svh, 640px); }
+    .tx__head { position: relative; margin-top: -64px; padding-bottom: 64px; }
+    .tx__steps { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .tx__photo { aspect-ratio: 4 / 3; margin-bottom: 12px; }
+    .tx__mark { height: 48px; margin-bottom: 4px; }
+    .tx__mark .ripples { width: 48px; height: 48px; }
+    .tx__mark::after { display: none; }
+
+    .live__grid { grid-template-columns: minmax(0, 1fr); }
+    .live__arch { max-width: 460px; width: 100%; margin-inline: auto; }
+
+    .band { height: 64svh; min-height: 340px; }
+    .everyone__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+
+    .join__photo { aspect-ratio: 16 / 9; }
+    .join__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ── Phones ─────────────────────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .everyone__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .everyone__list li { padding: 18px 0; }
+    .everyone__list li:last-child { border-bottom: 1px solid var(--line-strong); }
+    .band { height: 52svh; }
+    .band img { object-position: 54% 44%; }
+
+    .voices__grid { columns: auto; display: flex; gap: 24px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+                    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .voices__grid::-webkit-scrollbar { display: none; }
+    .voices__grid .tcard { flex: 0 0 84%; margin: 0; scroll-snap-align: start; }
+
+    .join__photo { aspect-ratio: 4 / 3; border-radius: var(--r-lg); }
+
+    .drawer { inset: auto 0 0 0; width: 100%; max-height: 92dvh; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+    .drawer__inner { padding: 24px 22px 28px; }
+    @keyframes drawer-in { from { opacity: 0; transform: translateY(calc(100% * var(--motion))); } 40% { opacity: 1; } }
+    @keyframes drawer-out { to { opacity: 0; transform: translateY(calc(100% * var(--motion))); } }
+    .field-row--3 { grid-template-columns: 1fr 1fr; }
+    .field-row--3 > :first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body class="no-js" ontouchstart="">
+<main id="main">
+
+  <!-- 1 · Satsang with Gurudev -->
+  <section class="hero" aria-labelledby="hero-title" data-satsang>
+    <div class="hero__frame" aria-hidden="true">
+      <div class="hero__media">
+        <img class="hero__img" src="photos/garden-satsang-2400.jpg" srcset="photos/garden-satsang-1200.jpg 1200w, photos/garden-satsang-2400.jpg 2400w" sizes="(max-width: 860px) 100vw, 125vw" alt="" fetchpriority="high">
+      </div>
+    </div>
+    <div class="hero__mist" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__copy">
+        <h1 id="hero-title">Satsang with Gurudev</h1>
+        <p class="hero__lede">For those with a question or a longing for presence—ready to leave borrowed noise and come home to their own truth.</p>
+        <div class="ctas">
+          <a class="btn btn--primary" href="#join" data-join><span data-join-label>Join on Sunday</span><i data-icon="arrow"></i></a>
+          <a class="btn btn--text" href="#/ask"><span>Ask Gurudev</span><i data-icon="line"></i></a>
+        </div>
+      </div>
+
+      <dl class="strip" aria-label="Next Satsang">
+        <div><dt class="visually-hidden">Next Satsang</dt><dd class="strip__value" data-next-day>Sunday</dd><dd class="strip__sub" data-next-sub></dd></div>
+        <div><dt class="visually-hidden">Time</dt><dd class="strip__value">8:00 – 9:00 AM IST</dd><dd class="strip__sub" data-local>Every Sunday</dd></div>
+        <div><dt class="visually-hidden">Language</dt><dd class="strip__value" data-next-lang>To be shared</dd><dd class="strip__sub" data-following>Hindi and English alternate</dd></div>
+        <div><dt class="visually-hidden">Format</dt><dd class="strip__value">Live · Online · Free</dd><dd class="strip__sub">Link opens 7:30 AM IST</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2 · Bring back who you really are -->
+  <section class="section intro" aria-labelledby="intro-title">
+    <div class="container intro__grid">
+      <h2 id="intro-title" class="title intro__title reveal">Bring back who you really are</h2>
+      <div class="intro__body">
+        <p class="t-statement t-statement--m reveal">Feeling stuck somewhere in life? You are in the right place.</p>
+        <p class="t-body reveal">What you call yourself is mostly impressions gathered since childhood: borrowed beliefs, borrowed dreams, borrowed ideas of what success should look like. They are not you.</p>
+        <p class="t-statement t-statement--m reveal">Underneath, you are very pure.</p>
+        <p class="t-body reveal">In Satsang, even a small glimpse of your own truth dissolves many of these layers. Slowly, you come back to your real self.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Satsang is an energy transmission -->
+  <section class="tx" aria-labelledby="tx-title" data-nav="dark">
+    <div class="tx__hero">
+      <figure class="tx__media media" aria-hidden="true">
+        <span class="media__px" data-px><img src="photos/words-1800.jpg" srcset="photos/words-1000.jpg 1000w, photos/words-1800.jpg 1800w" sizes="100vw" alt="" loading="lazy"></span>
+      </figure>
+      <div class="tx__shade" aria-hidden="true"></div>
+      <div class="container tx__head">
+        <h2 id="tx-title" class="title reveal">Satsang is an energy transmission</h2>
+        <figure class="tx__quote reveal">
+          <blockquote><p class="t-statement t-statement--l">“Satsang is not about content alone. If the vessel in you is ready, you receive the words that I speak. You receive the gaze through which I look at you. These are not just words. If your antennas can catch it, something is being transmitted from here. That is my whole objective.”</p></blockquote>
+          <figcaption class="t-label">Gurudev Sri Anish</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="container">
+      <ol class="tx__steps">
+        <li class="tx__step reveal">
+          <figure class="tx__photo media reveal"><span class="media__px" data-px><img src="photos/portrait-900.jpg" alt="Gurudev speaking into the microphone, wrapped in a shawl, eyes closed" loading="lazy" style="object-position:50% 24%"></span></figure>
+          <div class="tx__mark"><svg viewBox="0 0 64 64" class="ripples" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".85"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></div>
+          <span class="t-label tx__n">01</span>
+          <h3>Listening</h3>
+          <p>Your mind listens to the words and understands them.</p>
+        </li>
+        <li class="tx__step reveal" style="--delay:160ms">
+          <figure class="tx__photo media reveal" style="--delay:160ms"><span class="media__px" data-px><img src="photos/receiving-1000.jpg" alt="Gurudev with hands folded, eyes closed, in reverence" loading="lazy" style="object-position:62% 40%"></span></figure>
+          <div class="tx__mark"><svg viewBox="0 0 64 64" class="ripples" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".85"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".6" style="animation-delay:.8s"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></div>
+          <span class="t-label tx__n">02</span>
+          <h3>Receiving the transmission</h3>
+          <p>If your heart is open, filled with reverence and devotion, receiving happens. A silent transmission of consciousness energy (Chaitanya) reaches you, even across thousands of kilometres, even through a screen.</p>
+        </li>
+        <li class="tx__step reveal" style="--delay:320ms">
+          <figure class="tx__photo media reveal" style="--delay:320ms"><span class="media__px" data-px><img src="photos/garden-walk-1000.jpg" alt="Gurudev walking among seekers in the green of the ashram garden" loading="lazy" style="object-position:34% 30%"></span></figure>
+          <div class="tx__mark"><svg viewBox="0 0 64 64" class="ripples" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".85"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".6" style="animation-delay:.8s"/><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".35" style="animation-delay:1.6s"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></div>
+          <span class="t-label tx__n">03</span>
+          <h3>Transformation</h3>
+          <p>What you only listen to, you may forget. What you receive becomes part of you. It goes into your cellular system, and that is how transformation happens.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · Live Satsangs -->
+  <section class="section live" aria-labelledby="live-title">
+    <div class="container live__grid">
+      <figure class="live__arch media reveal">
+        <span class="media__px" data-px><img src="photos/presence-1200.jpg" srcset="photos/presence-1200.jpg 1200w, photos/presence-2400.jpg 2400w" sizes="(max-width: 860px) 460px, 50vw"
+          alt="Gurudev greeting with folded hands in the ashram garden, seekers around him, marigold garlands" loading="lazy"></span>
+      </figure>
+      <div class="live__copy">
+        <h2 id="live-title" class="title reveal">Live Satsangs</h2>
+        <p class="t-statement t-statement--m live__statement reveal">Live Satsang is a high-intensity transmission process. The recording carries it too, more softly.</p>
+        <p class="t-body live__wish-intro reveal">Through Satsang, it is Gurudev’s wish:</p>
+        <ol class="live__wishes">
+          <li class="t-statement t-statement--s reveal">To simplify life and make it more joyful.</li>
+          <li class="t-statement t-statement--s reveal" style="--delay:120ms">To demystify spirituality, and make it real, accessible and experiential in everyday life.</li>
+          <li class="t-statement t-statement--s reveal" style="--delay:240ms">To help each of us live our utmost potential.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Satsang is for everyone -->
+  <section class="everyone" aria-labelledby="everyone-title">
+    <figure class="band media reveal">
+      <span class="media__px" data-px><img src="photos/seekers-1800.jpg" srcset="photos/seekers-1000.jpg 1000w, photos/seekers-1800.jpg 1800w" sizes="100vw" alt="Three seekers smiling together in a green field" loading="lazy"></span>
+    </figure>
+    <div class="container everyone__body">
+      <header class="everyone__head reveal">
+        <h2 id="everyone-title" class="title">Satsang is for everyone</h2>
+        <p class="t-body">No prior spiritual background, special preparation, or age limit is required.</p>
+      </header>
+      <ul class="everyone__list">
+        <li class="t-statement t-statement--s reveal">A student searching for direction</li>
+        <li class="t-statement t-statement--s reveal" style="--delay:90ms">A parent navigating the demands of life</li>
+        <li class="t-statement t-statement--s reveal" style="--delay:180ms">A professional seeking balance and fulfilment</li>
+        <li class="t-statement t-statement--s reveal" style="--delay:270ms">Someone working through relationships or life’s uncertainties</li>
+        <li class="t-statement t-statement--s reveal" style="--delay:360ms">A sadhak deepening their spiritual journey</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · What people have felt -->
+  <section class="section voices" aria-labelledby="voices-title">
+    <div class="container">
+      <h2 id="voices-title" class="title reveal">What people have felt, in Satsang</h2>
+      <figure class="voices__lead reveal" data-voice-lead></figure>
+      <div class="voices__grid" data-voices></div>
+    </div>
+  </section>
+
+  <!-- 7 · Join -->
+  <section class="section join" id="join" aria-labelledby="join-title" data-satsang>
+    <div class="container">
+      <figure class="join__photo media reveal">
+        <span class="media__px" data-px><img src="photos/ashram-hall-1400.jpg" srcset="photos/ashram-hall-1000.jpg 1000w, photos/ashram-hall-1400.jpg 1400w" sizes="(max-width: 1280px) 100vw, 1200px"
+          alt="The Satsang hall at the ashram, its slate roof hung with marigold garlands, a lamp lit at the shrine" loading="lazy"></span>
+      </figure>
+      <div class="join__grid">
+        <div class="join__main reveal">
+          <h2 id="join-title" class="title">Join the Live Satsang with Gurudev</h2>
+          <p class="t-body join__line">Every Sunday, 8:00 to 9:00 AM IST · Live · Online · Free</p>
+          <div class="ctas">
+            <a class="btn btn--primary" href="#join" data-join><span data-join-label>Join on Sunday</span><i data-icon="arrow"></i></a>
+            <a class="btn btn--text" href="#/ask"><span>Ask Gurudev</span><i data-icon="line"></i></a>
+          </div>
+          <p class="t-meta join__note">The live link opens after 7:30 AM on Satsang Sundays.</p>
+        </div>
+        <ol class="join__sundays reveal" style="--delay:120ms" aria-label="Coming Sundays" data-sundays></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-hbg-footer>
+  <div class="ft">
+    <img src="../logo/saadho-logo-white.svg" alt="Saadho">
+    <p>Sunday Satsang with Gurudev, every week at 8:00 AM IST.</p>
+  </div>
+</footer>
+
+<!-- Registration (the app's RegisterForm): mobile → one-time code → details → done -->
+<dialog class="drawer" aria-labelledby="reg-title">
+  <figure class="drawer__photo media"><img src="photos/garden-satsang-1200.jpg" alt="" loading="lazy"></figure>
+  <button class="drawer__close" type="button" aria-label="Close" data-close>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="drawer__inner">
+    <h2 id="reg-title" class="drawer__title" tabindex="-1">Satsang with Gurudev</h2>
+    <div class="rform">
+      <div class="rform__head">
+        <p class="rform__intro">Weekly Satsang live links are shared on email and in the Saadho Satsang WhatsApp Community.</p>
+        <ol class="rform__progress" aria-label="Step 1 of 3"><li class="is-on"></li><li></li><li></li></ol>
+      </div>
+
+      <form class="rform__step" data-step="phone" novalidate>
+        <div class="field">
+          <label for="rf-phone">Mobile number</label>
+          <div class="field__phone">
+            <select aria-label="Country code" data-code>
+              <option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option>
+              <option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option><option value="+65">🇸🇬 +65</option>
+            </select>
+            <input id="rf-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" data-phone>
+          </div>
+          <p class="field__help">We’ll send a one-time code to confirm it’s you.</p>
+        </div>
+        <button class="btn btn--primary rform__submit" type="submit" disabled><span>Send code</span><i data-icon="arrow"></i></button>
+      </form>
+
+      <form class="rform__step" data-step="otp" novalidate hidden>
+        <div class="field">
+          <label for="rf-otp-0" data-otp-label>Enter the 6-digit code</label>
+          <div class="field__otp" data-otp>
+            <input id="rf-otp-0" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1">
+            <input inputmode="numeric" autocomplete="off" aria-label="Digit 2"><input inputmode="numeric" autocomplete="off" aria-label="Digit 3">
+            <input inputmode="numeric" autocomplete="off" aria-label="Digit 4"><input inputmode="numeric" autocomplete="off" aria-label="Digit 5">
+            <input inputmode="numeric" autocomplete="off" aria-label="Digit 6">
+          </div>
+          <p class="field__help">Prototype: any 6 digits will do.</p>
+        </div>
+        <button class="btn btn--primary rform__submit" type="submit" disabled><span>Verify</span><i data-icon="arrow"></i></button>
+        <div class="rform__links">
+          <button type="button" class="rform__link" data-go="phone"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Change number</button>
+          <button type="button" class="rform__link">Resend code</button>
+        </div>
+      </form>
+
+      <form class="rform__step" data-step="details" hidden>
+        <div class="field-row">
+          <div class="field"><label for="rf-first">First name</label><input id="rf-first" autocomplete="given-name" required></div>
+          <div class="field"><label for="rf-last">Last name</label><input id="rf-last" autocomplete="family-name" required></div>
+        </div>
+        <div class="field"><label for="rf-email">Email</label><input id="rf-email" type="email" autocomplete="email" required></div>
+        <div class="field-row field-row--3">
+          <div class="field"><label for="rf-country">Country</label><input id="rf-country" autocomplete="country-name" value="India" required></div>
+          <div class="field"><label for="rf-state">State</label><input id="rf-state" autocomplete="address-level1" required></div>
+          <div class="field"><label for="rf-city">City</label><input id="rf-city" autocomplete="address-level2" required></div>
+        </div>
+        <div class="field"><label for="rf-dob">Date of birth</label><input id="rf-dob" type="date" autocomplete="bday" required></div>
+        <button class="btn btn--primary rform__submit" type="submit"><span>Join Satsang</span></button>
+      </form>
+
+      <div class="rform__done" data-step="done" hidden>
+        <span class="rform__check"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <h3>You are registered</h3>
+        <p class="t-body">Your live link for <strong data-reg-when>Sunday</strong> will reach you here:</p>
+        <ul class="rform__channels">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>By email</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>In the Saadho Satsang WhatsApp Community</li>
+        </ul>
+        <p class="t-meta">The live link opens after 7:30 AM IST on Satsang Sundays.</p>
+        <span class="wave" aria-hidden="true"></span>
+        <button class="btn btn--tint rform__submit" type="button" data-close><span>Close</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- The brush icons, from ../buttons (drawn with the logo's brush) -->
+<template id="icon-arrow"><svg class="btn-arrow" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><g class="a-shaft"><path d="M1.31 5.33L1.68 5.17L2.07 5.13L2.45 5.12L2.83 5.14L3.2 5.17L3.57 5.21L3.93 5.26L4.3 5.32L4.65 5.37L5.01 5.43L5.36 5.49L5.7 5.55L6.05 5.6L6.39 5.65L6.73 5.7L7.06 5.74L7.4 5.77L7.73 5.79L8.07 5.81L8.4 5.83L8.73 5.83L9.07 5.83L9.41 5.82L9.74 5.8L10.08 5.78L10.43 5.75L10.77 5.71L11.12 5.67L11.47 5.63L11.82 5.58L12.18 5.54L12.54 5.49L12.9 5.44L13.27 5.4L13.63 5.37L14 5.34L14.38 5.33L14.75 5.33L15.13 5.36L15.49 5.47A0.28 0.28 0 0 1 15.51 6.03L15.16 6.16L14.83 6.24L14.49 6.31L14.16 6.39L13.82 6.48L13.47 6.57L13.13 6.66L12.78 6.75L12.43 6.84L12.08 6.93L11.72 7.02L11.36 7.1L11 7.17L10.63 7.24L10.27 7.31L9.9 7.36L9.52 7.4L9.15 7.44L8.78 7.46L8.4 7.48L8.02 7.48L7.65 7.47L7.27 7.45L6.9 7.42L6.52 7.39L6.15 7.34L5.78 7.28L5.42 7.22L5.05 7.15L4.69 7.08L4.34 7L3.98 6.92L3.64 6.84L3.29 6.76L2.95 6.67L2.61 6.59L2.28 6.51L1.95 6.43L1.63 6.35L1.29 6.17A0.42 0.42 0 0 1 1.31 5.33Z"/></g><g class="a-head"><path d="M11.56 1.6L11.78 1.55L11.95 1.59L12.1 1.64L12.25 1.71L12.4 1.78L12.54 1.86L12.67 1.94L12.81 2.03L12.94 2.12L13.08 2.22L13.21 2.31L13.34 2.41L13.46 2.52L13.59 2.62L13.71 2.73L13.83 2.83L13.95 2.94L14.07 3.06L14.19 3.17L14.31 3.28L14.43 3.4L14.54 3.51L14.65 3.63L14.77 3.75L14.88 3.87L14.99 3.99L15.1 4.12L15.21 4.24L15.32 4.36L15.42 4.49L15.53 4.61L15.63 4.74L15.74 4.87L15.84 5L15.94 5.13L16.04 5.26L16.14 5.39L16.23 5.53L16.32 5.67L16.37 5.86A0.26 0.26 0 0 1 16.03 6.24L15.84 6.21L15.69 6.13L15.54 6.05L15.4 5.97L15.26 5.88L15.12 5.79L14.98 5.7L14.84 5.61L14.71 5.52L14.57 5.43L14.44 5.34L14.31 5.25L14.17 5.16L14.04 5.06L13.91 4.97L13.78 4.88L13.65 4.78L13.52 4.69L13.39 4.6L13.27 4.51L13.14 4.41L13.01 4.32L12.89 4.23L12.76 4.13L12.64 4.04L12.52 3.95L12.4 3.85L12.28 3.76L12.16 3.66L12.04 3.57L11.92 3.47L11.81 3.38L11.69 3.28L11.58 3.18L11.47 3.08L11.36 2.98L11.26 2.87L11.16 2.75L11.07 2.62L11.04 2.4A0.48 0.48 0 0 1 11.56 1.6Z"/><path d="M10.86 9.88L10.91 9.67L11.01 9.54L11.11 9.43L11.22 9.33L11.33 9.23L11.44 9.13L11.55 9.04L11.67 8.94L11.79 8.85L11.9 8.75L12.02 8.66L12.14 8.56L12.27 8.47L12.39 8.37L12.51 8.27L12.64 8.17L12.77 8.08L12.89 7.98L13.02 7.88L13.15 7.78L13.28 7.68L13.41 7.58L13.55 7.48L13.68 7.37L13.81 7.27L13.95 7.17L14.09 7.07L14.22 6.97L14.36 6.86L14.5 6.76L14.64 6.66L14.78 6.56L14.93 6.46L15.07 6.36L15.22 6.26L15.36 6.17L15.51 6.07L15.67 5.98L15.83 5.9L16.03 5.86A0.26 0.26 0 0 1 16.37 6.24L16.32 6.43L16.22 6.58L16.12 6.73L16.02 6.87L15.92 7.01L15.81 7.15L15.7 7.29L15.6 7.42L15.49 7.56L15.38 7.69L15.27 7.83L15.15 7.96L15.04 8.09L14.93 8.22L14.81 8.35L14.7 8.48L14.58 8.61L14.46 8.74L14.34 8.86L14.22 8.98L14.1 9.11L13.98 9.23L13.85 9.35L13.73 9.46L13.6 9.58L13.47 9.69L13.34 9.8L13.2 9.91L13.07 10.01L12.93 10.11L12.79 10.21L12.65 10.3L12.5 10.39L12.36 10.48L12.2 10.56L12.05 10.63L11.89 10.69L11.73 10.75L11.56 10.78L11.34 10.72A0.48 0.48 0 0 1 10.86 9.88Z"/></g></svg></template>
+<template id="icon-line"><svg class="btn-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><path class="l-base" d="M0 1.5L3.12 1.55L6.25 1.69L9.38 1.9L12.5 2.17L15.62 2.47L18.75 2.8L21.88 3.14L25 3.47L28.12 3.79L31.25 4.08L34.38 4.35L37.5 4.58L40.62 4.76L43.75 4.89L46.88 4.97L50 5L53.12 4.97L56.25 4.89L59.38 4.76L62.5 4.58L65.62 4.35L68.75 4.08L71.88 3.79L75 3.47L78.12 3.14L81.25 2.8L84.38 2.47L87.5 2.17L90.62 1.9L93.75 1.69L96.88 1.55L100 1.5"/><path class="l-ink" d="M0 1.5L3.12 1.55L6.25 1.69L9.38 1.9L12.5 2.17L15.62 2.47L18.75 2.8L21.88 3.14L25 3.47L28.12 3.79L31.25 4.08L34.38 4.35L37.5 4.58L40.62 4.76L43.75 4.89L46.88 4.97L50 5L53.12 4.97L56.25 4.89L59.38 4.76L62.5 4.58L65.62 4.35L68.75 4.08L71.88 3.79L75 3.47L78.12 3.14L81.25 2.8L84.38 2.47L87.5 2.17L90.62 1.9L93.75 1.69L96.88 1.55L100 1.5"/></g></svg></template>
+
+<script src="../background/himalaya-bg.js" data-manual></script>
+<script>
+(function () {
+  'use strict';
+  document.body.classList.remove('no-js');
+  var q = new URLSearchParams(location.search);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var still = function () { return reduce.matches || q.get('k') === '0'; };
+  if (q.get('k') === '0') document.documentElement.classList.add('is-still');
+  var all = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
+
+  /* Content: the voices, as in the app's content.js. Paragraph breaks are \n. The first is set large. */
+  var VOICES = [
+    ['Payal Madan', 'There’s never been a question that you haven’t offered a new perspective to. It’s extremely humbling to hear you speak, like I literally feel you turn our souls inside out and give it a good shake.'],
+    ['Swati Khullar', 'Every word touched something deep inside. I am beginning to see how much of what we say and do comes from the ego. Please keep guiding us to move beyond it and know our real self. Deep gratitude.'],
+    ['Vivek', 'With folded hands, I offer my gratitude. A quiet shift is happening within me, like your grace unfolding. Less seeking, less restlessness, a little more allowing of what is.\nIt is your kripa working silently within me. I bow in thankfulness, and pray to remain receptive and available to your guidance.'],
+    ['Aparna', 'Tears of joy and gratitude flowed with every word. We are so blessed to be in your presence and guidance.'],
+    ['Manisha', 'It felt like you spoke straight to my heart, bringing clarity and calm together. Grateful for the way you light our path so effortlessly.'],
+    ['Anjali Sachdeva', 'The Satsang felt so close to my own life that it made me look at my journey so far. I have picked up the sutras to weave into my life.'],
+    ['Harsha', 'Each time, Gurudev touches a chord. Only a realized Guru can share such deep truth so simply.\nPlease bless us to become ready. I bow at your lotus feet.'],
+    ['Sw Anand Vivek', 'Through these Satsangs, being compassionate and non-judgemental is slowly becoming natural, and my sadhana is deepening. Om Gurave Namah.'],
+    ['Parul', 'Thank you for helping me see beyond my limitations. Your tools and insights have changed how I see things. I feel blessed to be in your guidance.']
+  ];
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var paras = function (t, cls) { return t.split('\n').map(function (p) { return '<p class="' + cls + '">' + esc(p) + '</p>'; }).join(''); };
+  document.querySelector('[data-voice-lead]').innerHTML =
+    '<blockquote>' + paras('“' + VOICES[0][1] + '”', 't-statement') + '</blockquote><figcaption class="t-meta">' + esc(VOICES[0][0]) + '</figcaption>';
+  document.querySelector('[data-voices]').innerHTML = VOICES.slice(1).map(function (v, i) {
+    return '<figure class="tcard reveal" style="--delay:' + (i % 3) * 120 + 'ms"><blockquote>' + paras(v[1], 't-statement t-statement--s') +
+      '</blockquote><figcaption class="t-meta">' + esc(v[0]) + '</figcaption></figure>';
+  }).join('');
+
+  /* Icons */
+  all('i[data-icon]', function (i) {
+    var t = document.getElementById('icon-' + i.getAttribute('data-icon'));
+    if (t) i.replaceWith(t.content.cloneNode(true));
+  });
+
+  /* ── Schedule (as saadho-app/src/lib/satsang.js): every Sunday 8–9 AM IST; the doors open at 7:30.
+     Language by Sunday of the month: 1st & 3rd Hindi, 2nd & 4th English. */
+  var IST = 330 * 60 * 1000, LANG = { 1: 'Hindi', 2: 'English', 3: 'Hindi', 4: 'English' };
+  function ist(d) { var x = new Date(d.getTime() + IST); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), dow: x.getUTCDay() }; }
+  function istDate(y, m, d, h, min) { return new Date(Date.UTC(y, m, d, h, min || 0) - IST); }
+  function session(y, m, d) {
+    var start = istDate(y, m, d, 8);
+    return { start: start, end: istDate(y, m, d, 9), opens: istDate(y, m, d, 7, 30), language: LANG[Math.ceil(ist(start).d / 7)] || null };
+  }
+  function upcoming(now, count) {
+    var p = ist(now), to = (7 - p.dow) % 7, out = [];
+    for (var k = 0; out.length < count && k < count + 2; k++) {
+      var s = session(p.y, p.m, p.d + to + 7 * k);
+      if (s.end > now) out.push(s);
+    }
+    return out;
+  }
+  function status(s, now) { return now >= s.start && now < s.end ? 'live' : now >= s.opens && now < s.start ? 'open' : 'upcoming'; }
+  var fmt = function (o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Kolkata' }, o)); };
+  var dayFmt = fmt({ weekday: 'long', day: 'numeric', month: 'long' }), shortFmt = fmt({ day: 'numeric', month: 'short' });
+  // A calm countdown: days and hours, minutes only near the end
+  function countdown(ms) {
+    var min = Math.floor(ms / 60000), d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+    if (d > 0) return h > 0 ? pl(d, 'day') + ', ' + pl(h, 'hour') : pl(d, 'day');
+    if (h > 0) return m > 0 ? pl(h, 'hour') + ', ' + m + ' min' : pl(h, 'hour');
+    return Math.max(m, 1) + ' min';
+  }
+  // Outside India, the start in the viewer's own time
+  var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta') zone = null;
+  var localFmt = zone && new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+
+  // Prototype: ?now=… previews another moment (the doors open, live); the clock runs on from there.
+  var offset = q.has('now') && !isNaN(Date.parse(q.get('now'))) ? Date.parse(q.get('now')) - Date.now() : 0;
+  var clock = function () { return new Date(Date.now() + offset); };
+  var current, nextSession;
+
+  function render() {
+    var now = clock(), list = upcoming(now, 4), next = list[0], following = list[1], st = status(next, now);
+    nextSession = next;
+    all('[data-satsang]', function (el) { el.setAttribute('data-status', st); });
+    all('[data-next-day]', function (el) { el.textContent = dayFmt.format(next.start); });
+    all('[data-next-sub]', function (el) { el.textContent = st === 'live' ? 'Live now' : st === 'open' ? 'The doors are open' : 'In ' + countdown(next.start - now); });
+    all('[data-local]', function (el) { el.textContent = localFmt ? localFmt.format(next.start) + ', your time' : 'Every Sunday'; });
+    all('[data-next-lang]', function (el) { el.textContent = next.language || 'To be shared'; });
+    all('[data-following]', function (el) { el.textContent = following && following.language ? following.language + ' on ' + shortFmt.format(following.start) : 'Hindi and English alternate'; });
+    all('[data-join-label]', function (el) { el.textContent = st === 'upcoming' ? 'Join on Sunday' : 'Join now'; });
+    all('[data-reg-when]', function (el) { el.textContent = dayFmt.format(next.start) + (next.language ? ' (' + next.language + ')' : ''); });
+    all('[data-sundays]', function (el) {
+      el.innerHTML = list.map(function (s) {
+        return '<li><span class="t-statement t-statement--s">' + dayFmt.format(s.start) + '</span><span class="t-meta">' + (s.language || 'Language to be shared') + '</span></li>';
+      }).join('');
+    });
+    return st;
+  }
+  current = render();
+  setInterval(function () { current = render(); }, 30000);
+
+  /* ── Registration: the app's drawer. Before the doors open, Join registers you for the link;
+     from 7:30 on Sunday it goes straight to the Live Satsang page. */
+  var drawer = document.querySelector('.drawer');
+  var ORDER = ['phone', 'otp', 'details', 'done'];
+  var stepEls = drawer.querySelectorAll('[data-step]'), bars = drawer.querySelectorAll('.rform__progress li');
+  var head = drawer.querySelector('.rform__head'), progress = drawer.querySelector('.rform__progress');
+  var phone = drawer.querySelector('[data-phone]'), code = drawer.querySelector('[data-code]');
+  var otp = [].slice.call(drawer.querySelectorAll('[data-otp] input'));
+  var phoneBtn = drawer.querySelector('[data-step="phone"] [type="submit"]'), otpBtn = drawer.querySelector('[data-step="otp"] [type="submit"]');
+
+  function go(step) {
+    var n = ORDER.indexOf(step);
+    stepEls.forEach(function (el) { el.hidden = el.getAttribute('data-step') !== step; });
+    bars.forEach(function (b, i) { b.classList.toggle('is-on', i <= n); });
+    progress.setAttribute('aria-label', 'Step ' + Math.min(n + 1, 3) + ' of 3');
+    head.hidden = step === 'done';
+    if (step === 'otp') drawer.querySelector('[data-otp-label]').textContent = 'Enter the 6-digit code sent to ' + code.value + ' ' + phone.value;
+    var first = drawer.querySelector('[data-step="' + step + '"] input');
+    if (first && drawer.open) first.focus();
+  }
+  function openDrawer(step) {
+    drawer.querySelectorAll('form').forEach(function (f) { f.reset(); });
+    phoneBtn.disabled = true; otpBtn.disabled = true;
+    drawer.classList.remove('is-closing');
+    if (drawer.showModal) drawer.showModal(); else drawer.setAttribute('open', '');
+    drawer.querySelector('#reg-title').focus();
+    go(step || 'phone');
+  }
+  function closeDrawer() {
+    if (!drawer.open || drawer.classList.contains('is-closing')) return;
+    drawer.classList.add('is-closing');
+    var anims = drawer.getAnimations ? drawer.getAnimations() : [];
+    if (!anims.length) { drawer.classList.remove('is-closing'); drawer.close(); return; }
+    // Wait for the real motion to finish, rather than mirroring its duration in a timer
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+      drawer.classList.remove('is-closing'); drawer.close();
+    }, function () {});
+  }
+  all('[data-join]', function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (current === 'upcoming') openDrawer();
+      else location.hash = '#/satsang/live';   // Prototype: the Live Satsang page is built separately
+    });
+  });
+  drawer.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  drawer.addEventListener('cancel', function (e) { e.preventDefault(); closeDrawer(); });   // Esc
+  drawer.addEventListener('click', function (e) {   // a click on the backdrop
+    var r = drawer.getBoundingClientRect();
+    if (e.target === drawer && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeDrawer();
+  });
+  drawer.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go')); }); });
+
+  phone.addEventListener('input', function () { phoneBtn.disabled = phone.value.replace(/\D/g, '').length < 7; });
+  drawer.querySelector('[data-step="phone"]').addEventListener('submit', function (e) { e.preventDefault(); if (!phoneBtn.disabled) go('otp'); });
+  function otpState() { otpBtn.disabled = !otp.every(function (i) { return i.value !== ''; }); }
+  otp.forEach(function (input, i) {
+    input.addEventListener('input', function () {
+      var digits = input.value.replace(/\D/g, '');
+      if (digits.length > 1) {   // the whole code, pasted
+        digits.slice(0, 6 - i).split('').forEach(function (d, k) { otp[i + k].value = d; });
+        otp[Math.min(i + digits.length, 5)].focus();
+      } else {
+        input.value = digits;
+        if (digits && i < 5) otp[i + 1].focus();
+      }
+      otpState();
+    });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !input.value && i > 0) otp[i - 1].focus(); });
+  });
+  drawer.querySelector('[data-step="otp"]').addEventListener('submit', function (e) { e.preventDefault(); if (!otpBtn.disabled) go('details'); });   // Prototype: any 6 digits
+  drawer.querySelector('[data-step="details"]').addEventListener('submit', function (e) { e.preventDefault(); go('done'); });   // Prototype: nothing is sent
+  if (q.has('register')) openDrawer(ORDER.indexOf(q.get('step')) > 0 ? q.get('step') : 'phone');
+
+  /* Arrivals (the app's useReveal) */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !q.has('all')) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add('is-in'); });   // ?all: every section arrived, for screenshots
+
+  /* Depth: each photo drifts a little slower than the page inside its frame */
+  var drifting = document.querySelectorAll('[data-px]'), ticking = false;
+  function drift() {
+    ticking = false;
+    var vh = innerHeight, k = still() ? 0 : 1;
+    drifting.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // -1 above … 1 below
+      el.style.transform = 'translate3d(0,' + (t * 0.05 * r.height * k).toFixed(1) + 'px,0)';
+    });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  addEventListener('resize', drift);
+  drift();
+
+  /* The mountains: the air the page sits in, veiled a little through the middle for reading,
+     ending in the alpenglow of a Himalayan sunset (?dusk=warm: the amber evening) */
+  var bgOpts = { veil: .4, dusk: q.get('dusk') };
+  if (q.has('k')) bgOpts.intensity = +q.get('k');
+  if (q.get('tl') === '0') bgOpts.timeline = false;   // Prototype: preview the frame-loop fallback (as in browsers without scroll timelines)
+  window.bg = HimalayaBg.mount(document.body, bgOpts);
+  window.pageRefresh = drift;   // Prototype: the screenshot harness calls this after scrolling
+})();
+</script>
+</body>
+</html>
