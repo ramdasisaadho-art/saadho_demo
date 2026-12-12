@@ -1,6 +1,8 @@
 /*!
- * Himalaya background: a quiet, layered mountain backdrop that drifts as the page scrolls
- * and turns to dusk as the footer arrives, so the page ends on the footer as the nearest range.
+ * Himalaya background: a quiet, layered Himalayan backdrop. Scrolling the page is a slow descent.
+ * At the top you are up among the snow peaks and clouds. Going down, the peaks settle behind the
+ * forested foothills and the deodar forest rises from below. The page ends at dusk on the footer,
+ * whose ridge carries the outline of the ashram among the cedars, its lamp lit.
  * Saadho. Vanilla JS, no dependencies.
  *
  * Drop-in:   <script src="himalaya-bg.js" defer></script>
@@ -8,34 +10,38 @@
  *            data-hbg-footer, otherwise the last <footer> on the page.
  *
  * Manual:    <script src="himalaya-bg.js" data-manual defer></script>
- *            const bg = HimalayaBg.mount(document.body, { intensity: 0.6 });
- *            bg.setIntensity(1);  bg.refresh();  bg.destroy();
+ *            const bg = HimalayaBg.mount(document.body, { intensity: 1 });
+ *            bg.setIntensity(.6);  bg.refresh();  bg.destroy();
  *
- * Options:   intensity    0 to 2     scroll movement (default .6 = subtle, 0 = still)
+ * Options:   intensity    0 to 1.5   how far the layers travel (default 1 = the full descent, 0 = still)
  *            footer       selector, element or false   (default: [data-hbg-footer] or last <footer>)
  *            footerColor  '#2D221C'  only if the footer's background can't be read from CSS
- *            veil         0 to 1     mid-page softening of the scene for reading (default .35)
+ *            veil         0 to 1     mid-page softening of the scene for reading (default .3)
  *            smooth       0 to 1     how quickly the scene catches up with the scroll (default .12)
- *            seed         integer    varies the small ridge and cloud details (default 7)
+ *            seed         integer    varies the small ridge, tree and cloud details (default 7)
  *
  * Page needs: keep the page colour on <html>/<body> (the scene sits at z-index -1), and leave
- * about max(70px, 10vw) of space above the footer: its ridge edge is drawn there.
- * With prefers-reduced-motion (or intensity 0) nothing moves; the dusk colour change still follows the scroll.
+ * about max(140px, 16vw) of space above the footer: its ridge, trees and the ashram are drawn there.
+ * With prefers-reduced-motion (or intensity 0) nothing moves: the scene holds a middle view of the
+ * descent, and the dusk colour change still follows the scroll.
  */
 (function () {
   'use strict';
 
   var VW = 1600, VH = 900;           // artwork coordinate space (16:9)
+  var DEEP = 3200;                   // ridges are filled down to here, so a risen layer never shows its bottom
   var uidCounter = 0;
 
   /* ----------------------------------------------------------------- palettes */
   // Day is the resting look. Dusk is the same geometry in evening light; it fades in as the
   // footer approaches so the page ends on a dark foreground range (the footer itself).
+  // Nearer layers carry a little more of the deodar green, and every layer dissolves into mist.
   var DAY = {
     snow: '#FFFDF8', snowCap: '#FFFEFA', snowShade: '#DFE2E1', rockStreak: '#DCDCD7', rock: '#E7E5E0', rockLow: '#EFEBE3',
     haze: '#F0ECE4', hazeLow: '#F6F1E7', mist: '#FAF1DF',
-    ridgeMid: '#DADDD8', ridgeMid2: '#E2E3DC', ridgeMidL: '#DFE0DA', ridgeMidL2: '#EBE9E0',
-    ridgeNear: '#D3D8D4', ridgeNear2: '#DDDFD8', ridgeNearL: '#D8DBD4', ridgeNearL2: '#E6E5DC',
+    ridgeMid: '#D8DDD5', ridgeMid2: '#E2E4DB', ridgeMidL: '#DDE1D8', ridgeMidL2: '#EAE9DF',
+    ridgeNear: '#CED6CC', ridgeNear2: '#DCE0D6', ridgeNearL: '#D2D9CF', ridgeNearL2: '#E3E4DA',
+    forestBack: '#C8D1C5', forest: '#BBC7BA', forest2: '#D2D9CE',
     cloudLight: '#FDF9F1', cloudShade: '#F5E9D6', cloudWarm: '#F7EAD5', cloudSky: '#FAF0E1', wisp: '#FFFBF3'
   };
   var DUSK = {
@@ -43,9 +49,12 @@
     haze: '#D9C0B2', hazeLow: '#E2C7B4', mist: '#E9CDB6',
     ridgeMid: '#AB988E', ridgeMid2: '#BAA599', ridgeMidL: '#B6A297', ridgeMidL2: '#CFB5A4',
     ridgeNear: '#87736A', ridgeNear2: '#A08A7E', ridgeNearL: '#907B71', ridgeNearL2: '#B39A8B',
+    forestBack: '#7C6C63', forest: '#6A5C55', forest2: '#988474',
     cloudLight: '#F3D8C4', cloudShade: '#DFBEA8', cloudWarm: '#ECCFBA', cloudSky: '#F1D9C7', wisp: '#F6DFCD'
   };
   var SKY = { top: '#FAF5EC', mid: '#FAF2E3', low: '#FAF0DD', mist: '#FAF1DF' };
+  var DUSK_SKY = '#F0D0B7';          // the evening sky behind the footer's ridge
+  var LAMP = '#EFB877';              // the ashram's light at dusk
   var FOOTER_FALLBACK = '#2D221C';
 
   /* --------------------------------------------------------- seeded randomness */
@@ -82,14 +91,15 @@
     return s;
   }
   function closedDown(pts, bottom) {
-    var b = bottom == null ? VH + 400 : bottom;
+    var b = bottom == null ? DEEP : bottom;
     return 'M' + f1(pts[0][0]) + ',' + b + 'L' + pts2d(pts).slice(1) + 'L' + f1(pts[pts.length - 1][0]) + ',' + b + 'Z';
   }
 
   // A mountain silhouette: the lowest envelope of concave "cones", roughened with fractal noise.
+  // Sampled every 3 units from x = -160 (yAt relies on that spacing).
   function ridge(o) {
-    var pts = [], step = o.step || 3;
-    for (var x = -160; x <= VW + 160; x += step) {
+    var pts = [];
+    for (var x = -160; x <= VW + 160; x += 3) {
       var y = Infinity, near = Infinity;
       for (var i = 0; i < o.peaks.length; i++) {
         var p = o.peaks[i], d = x - p.x, ad = Math.abs(d), s = d < 0 ? p.l : p.r, k = p.k || 900;
@@ -102,6 +112,10 @@
       pts.push([x, y]);
     }
     return pts;
+  }
+  function yAt(pts, x) {
+    var i = (x + 160) / 3, i0 = Math.max(0, Math.min(pts.length - 2, Math.floor(i))), f = i - i0;
+    return pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * f;
   }
   function apexIndex(pts, x, win) {
     var best = -1, by = Infinity;
@@ -121,6 +135,43 @@
       cx += lean * (len / n) + noise(ph + i * 0.35) * 1.3;
     }
     return pts2d(spur.concat(edge.reverse())) + 'Z';
+  }
+
+  /* -------------------------------------------------------------------- trees */
+  // A deodar cedar, the tree of the Dharamshala hills: a narrow spire with drooping tiers.
+  // Distant ones are plain spikes with slightly hollow sides.
+  function deodar(x, y, h, rand) {
+    var w = h * (0.34 + rand() * 0.14), n = h < 15 ? 0 : Math.min(7, Math.round(h / 12));
+    var tip = [x + (rand() - 0.5) * h * 0.04, y - h], R = [], L = [];
+    if (h < 9) {                       // far away: a plain spike is all the eye can resolve
+      R.push([x + w * 0.5, y]);
+      L.push([x - w * 0.5, y]);
+    } else if (!n) {
+      R.push([x + w * 0.13, y - h * 0.5], [x + w * 0.5, y]);
+      L.push([x - w * 0.13, y - h * 0.5], [x - w * 0.5, y]);
+    } else {
+      var span = h * 0.94, dh = span / n;
+      for (var i = 1; i <= n; i++) {
+        var t = i / n, yb = y - h + span * t, wt = w / 2 * Math.pow(t, 0.8);
+        var hr = wt * (0.85 + 0.3 * rand()), hl = wt * (0.85 + 0.3 * rand());
+        R.push([x + hr, yb + dh * 0.14]);
+        L.push([x - hl, yb + dh * 0.14]);
+        if (i < n) { R.push([x + hr * 0.5, yb - dh * 0.06]); L.push([x - hl * 0.5, yb - dh * 0.06]); }
+      }
+    }
+    var rx = R[R.length - 1][0], lx = L[L.length - 1][0];
+    return pts2d([tip].concat(R, [[rx, y + 12], [lx, y + 12]], L.reverse())) + 'Z';
+  }
+  // A line of trees standing on a ridge. Slow noise opens clearings; skip(x) keeps a stretch bare.
+  function treeline(pts, o, rand, noise) {
+    var d = '', x = o.x0 == null ? -150 : o.x0, x1 = o.x1 == null ? VW + 150 : o.x1;
+    while (x < x1) {
+      var h = o.h0 + (o.h1 - o.h0) * Math.pow(rand(), o.pow || 1.5);
+      var open = noise(x * (o.cf || 0.008) + (o.ph || 0));
+      if (open < (o.clear == null ? 0.35 : o.clear) && !(o.skip && o.skip(x))) d += deodar(x, yAt(pts, x) + h * (o.sink || 0.08), h, rand);
+      x += h * (o.gap || 0.4) * (0.6 + rand() * 0.8);
+    }
+    return d;
   }
 
   /* --------------------------------------------------------------- the layers */
@@ -275,7 +326,21 @@
       '</g>';
   }
 
-  function midRidges(C, u, noise, noise2) {
+  // Clouds caught on the flanks of the range, the way they sit below the Dhauladhar, over a soft
+  // sea of cloud that the foothills rise out of as you descend.
+  function peakClouds(C, u, rand) {
+    return '<defs>' + softFilter(u, 1.8) + '</defs>' +
+      cloudBank(C, u, 'sl', rand, { x0: -160, x1: 600, base: 790, h: 74, opacity: .8, fade: 90, shape: .5 }) +
+      cloudBank(C, u, 'sc', rand, { x0: 470, x1: 1180, base: 812, h: 62, opacity: .75, fade: 90, shape: .5 }) +
+      cloudBank(C, u, 'sr', rand, { x0: 1060, x1: 1760, base: 780, h: 84, opacity: .8, fade: 90, shape: .5 }) +
+      cloudBank(C, u, 'pl', rand, { x0: 150, x1: 650, base: 655, h: 86, opacity: .85, fade: 60 }) +
+      cloudBank(C, u, 'pc', rand, { x0: 770, x1: 1010, base: 640, h: 52, opacity: .75, fade: 50 }) +
+      cloudBank(C, u, 'pr', rand, { x0: 1160, x1: 1650, base: 628, h: 96, opacity: .85, fade: 70, shape: .6 });
+  }
+
+  // The forested foothills: the far ridge carries a fine fringe of cedars along its crest.
+  function midRidges(C, u, noise, noise2, seed) {
+    var tr = rng(seed * 41 + 3);
     var center = ridge({
       peaks: [{ x: 896, y: 538, l: .46, r: .44, k: 1100 }, { x: 640, y: 655, l: .5, r: .4 }, { x: 1180, y: 640, l: .4, r: .5 }],
       noise: noise, amp: 7, freq: .016, oct: 5, gain: .5, calm: 40
@@ -284,21 +349,25 @@
       peaks: [{ x: -30, y: 640, l: .1, r: .3 }, { x: 170, y: 652, l: .2, r: .4, k: 1400 }],
       noise: noise2, amp: 6, freq: .022, oct: 5, gain: .5
     });
+    var cTrees = treeline(center, { h0: 5, h1: 10, gap: .42, clear: .3, ph: 3 }, tr, noise2);
+    var lTrees = treeline(left, { h0: 5, h1: 10, gap: .45, clear: .2, ph: 9, x1: 620 }, tr, noise);
     return '<defs>' +
-      '<linearGradient id="' + u + 'mg" gradientUnits="userSpaceOnUse" x1="0" y1="535" x2="0" y2="760">' +
+      '<linearGradient id="' + u + 'mg" gradientUnits="userSpaceOnUse" x1="0" y1="535" x2="0" y2="780">' +
       '<stop offset="0" stop-color="' + C.ridgeMid + '"/><stop offset=".4" stop-color="' + C.ridgeMid2 + '"/><stop offset="1" stop-color="' + C.mist + '"/></linearGradient>' +
       '<linearGradient id="' + u + 'lg" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="860">' +
       '<stop offset="0" stop-color="' + C.ridgeMidL + '"/><stop offset=".55" stop-color="' + C.ridgeMidL2 + '"/><stop offset="1" stop-color="' + C.mist + '"/></linearGradient>' +
       '</defs>' +
-      '<path d="' + closedDown(left) + '" fill="url(#' + u + 'lg)"/>' +
-      '<path d="' + closedDown(center) + '" fill="url(#' + u + 'mg)"/>';
+      '<path d="' + closedDown(left) + lTrees + '" fill="url(#' + u + 'lg)"/>' +
+      '<path d="' + closedDown(center) + cTrees + '" fill="url(#' + u + 'mg)"/>';
   }
   function valleyClouds(C, u, rand) {
     return '<defs>' + softFilter(u, 1.2) + '</defs>' +
       cloudBank(C, u, 'cv', rand, { x0: 540, x1: 1330, base: 790, h: 120, opacity: .95, fade: 80 });
   }
 
-  function nearRidges(C, u, noise, noise2) {
+  // Nearer ridges framing the sides, their crests wooded with taller cedars.
+  function nearRidges(C, u, noise, noise2, seed) {
+    var tr = rng(seed * 47 + 5);
     var left = ridge({
       peaks: [{ x: -60, y: 640, l: .1, r: .42, k: 1600 }, { x: 118, y: 630, l: .15, r: .42, k: 1600 }, { x: 420, y: 742, l: .35, r: .42 }],
       noise: noise, amp: 6, freq: .03, oct: 5, gain: .5
@@ -307,40 +376,130 @@
       peaks: [{ x: 1660, y: 548, l: .38, r: .2, k: 1500 }, { x: 1430, y: 650, l: .46, r: .3 }],
       noise: noise2, amp: 7, freq: .026, oct: 5, gain: .5, calm: 30
     });
+    var lTrees = treeline(left, { h0: 10, h1: 22, gap: .42, clear: .3, ph: 21, x1: 760 }, tr, noise2);
+    var rTrees = treeline(right, { h0: 10, h1: 22, gap: .42, clear: .3, ph: 27, x0: 1080 }, tr, noise);
     return '<defs>' +
       '<linearGradient id="' + u + 'ng" gradientUnits="userSpaceOnUse" x1="0" y1="550" x2="0" y2="830">' +
       '<stop offset="0" stop-color="' + C.ridgeNear + '"/><stop offset=".45" stop-color="' + C.ridgeNear2 + '"/><stop offset="1" stop-color="' + C.mist + '"/></linearGradient>' +
       '<linearGradient id="' + u + 'nl" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="870">' +
       '<stop offset="0" stop-color="' + C.ridgeNearL + '"/><stop offset=".5" stop-color="' + C.ridgeNearL2 + '"/><stop offset="1" stop-color="' + C.mist + '"/></linearGradient>' +
       '</defs>' +
-      '<path d="' + closedDown(right) + '" fill="url(#' + u + 'ng)"/>' +
-      '<path d="' + closedDown(left) + '" fill="url(#' + u + 'nl)"/>';
+      '<path d="' + closedDown(right) + rTrees + '" fill="url(#' + u + 'ng)"/>' +
+      '<path d="' + closedDown(left) + lTrees + '" fill="url(#' + u + 'nl)"/>';
+  }
+
+  // The forest close by: two rows of deodars, the back row paler, rising from below as you descend.
+  function forest(C, u, noise, noise2, seed) {
+    var tr = rng(seed * 43 + 9);
+    var back = ridge({
+      peaks: [{ x: -80, y: 610, l: .1, r: .3, k: 1500 }, { x: 760, y: 735, l: .3, r: .3 }, { x: 1250, y: 705, l: .3, r: .3 }, { x: 1720, y: 620, l: .35, r: .1, k: 1500 }],
+      noise: noise2, amp: 9, freq: .011, oct: 4, gain: .5
+    });
+    var front = ridge({
+      peaks: [{ x: -120, y: 660, l: .1, r: .42, k: 1400 }, { x: 450, y: 800, l: .4, r: .3 }, { x: 1060, y: 780, l: .3, r: .3 }, { x: 1720, y: 700, l: .32, r: .1, k: 1400 }],
+      noise: noise, amp: 7, freq: .016, oct: 4, gain: .5
+    });
+    var bTrees = treeline(back, { h0: 16, h1: 38, gap: .45, clear: .25, ph: 31 }, tr, noise);
+    var fTrees = treeline(front, { h0: 28, h1: 96, gap: .5, clear: .15, ph: 37, pow: 2.2 }, tr, noise2);
+    return '<defs>' +
+      '<linearGradient id="' + u + 'fb" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="0" y2="880">' +
+      '<stop offset="0" stop-color="' + C.forestBack + '"/><stop offset=".5" stop-color="' + C.forest2 + '"/><stop offset="1" stop-color="' + C.mist + '"/></linearGradient>' +
+      '<linearGradient id="' + u + 'ff" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="960">' +
+      '<stop offset="0" stop-color="' + C.forest + '"/><stop offset=".5" stop-color="' + C.forest2 + '"/><stop offset="1" stop-color="' + C.mist + '"/></linearGradient>' +
+      '</defs>' +
+      '<path d="' + closedDown(back) + bTrees + '" fill="url(#' + u + 'fb)"/>' +
+      '<path d="' + closedDown(front) + fTrees + '" fill="url(#' + u + 'ff)"/>';
   }
 
   function foreClouds(C, u, rand) {
     return '<defs>' + softFilter(u, 1.3) + '</defs>' +
-      cloudBank(C, u, 'fl', rand, { x0: -140, x1: 520, base: 920, h: 150, opacity: .85, fade: 0 }) +
-      cloudBank(C, u, 'fr', rand, { x0: 1330, x1: 1760, base: 860, h: 190, opacity: .85, fade: 0, shape: .6 }) +
-      cloudBank(C, u, 'fc', rand, { x0: 760, x1: 1300, base: 945, h: 95, opacity: .8, fade: 0 });
+      cloudBank(C, u, 'fl', rand, { x0: -160, x1: 640, base: 960, h: 80, opacity: .55, fade: 0, shape: .5 }) +
+      cloudBank(C, u, 'fr', rand, { x0: 1120, x1: 1780, base: 950, h: 90, opacity: .55, fade: 0, shape: .5 });
   }
 
-  /* ------------------------------------------------- footer crown (near range) */
-  // Three ridges drawn in the footer's own colour family, sitting on the footer's top edge.
-  // The back ridges rise into place as the footer arrives, the same parallax the scene uses.
-  function crownSvgs(seed, back, mid, front) {
-    var n1 = makeNoise(rng(seed * 17 + 3)), n2 = makeNoise(rng(seed * 19 + 11)), n3 = makeNoise(rng(seed * 23 + 7));
-    var svg = function (pts, fill) {
-      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice" focusable="false">' +
-        '<path d="' + closedDown(pts, 400) + '" fill="' + fill + '"/></svg>';
+  /* ---------------------------------------- footer crown: near range and ashram */
+  // The Saadho ashram, drawn as it stands: a round hall under a wide octagonal slate roof,
+  // a band of clerestory windows, and a small octagonal cap with a finial. Seen from a little
+  // above, so the front corners of each roof sit lower than the side ones. Three faces of each
+  // roof show, lit from the upper right like the rest of the scene. (cx, gy): centre of the eave line.
+  function ashram(cx, gy, s, c) {
+    var P = function (pts) {
+      var o = [];
+      for (var i = 0; i < pts.length; i++) o.push([cx + pts[i][0] * s, gy + pts[i][1] * s]);
+      return pts2d(o) + 'Z';
     };
-    return [
-      svg(ridge({ peaks: [{ x: 160, y: 46, l: .36, r: .42 }, { x: 610, y: 66, l: .4, r: .36 }, { x: 1060, y: 34, l: .42, r: .4 }, { x: 1470, y: 58, l: .4, r: .4 }],
-        noise: n1, amp: 7, freq: .02, oct: 5, gain: .5, calm: 25 }), back),
-      svg(ridge({ peaks: [{ x: -20, y: 82, l: .2, r: .26 }, { x: 400, y: 74, l: .3, r: .3 }, { x: 860, y: 94, l: .3, r: .3 }, { x: 1290, y: 70, l: .3, r: .26 }, { x: 1720, y: 84, l: .3, r: .3 }],
-        noise: n2, amp: 5, freq: .03, oct: 5, gain: .5 }), mid),
-      svg(ridge({ peaks: [{ x: 190, y: 114, l: .15, r: .18 }, { x: 740, y: 120, l: .17, r: .16 }, { x: 1150, y: 106, l: .17, r: .18 }, { x: 1580, y: 116, l: .16, r: .16 }],
-        noise: n3, amp: 3.5, freq: .045, oct: 5, gain: .5 }), front)
-    ];
+    var seg = function (a, b) { return 'M' + f1(cx + a[0] * s) + ',' + f1(gy + a[1] * s) + 'L' + f1(cx + b[0] * s) + ',' + f1(gy + b[1] * s); };
+    var path = function (fill, d) { return '<path fill="' + fill + '" d="' + d + '"/>'; };
+    return path(c.wall, P([[-62, 2], [62, 2], [62, 21], [38, 25], [0, 27], [-38, 25], [-62, 21]])) +
+      path(c.drum, P([[-22, -35], [-9, -33], [9, -33], [22, -35], [22, -48], [9, -46], [-9, -46], [-22, -48]])) +
+      path(c.left, P([[-80, 0], [-33, 7], [-9, -33], [-22, -35]])) +
+      path(c.front, P([[-33, 7], [33, 7], [9, -33], [-9, -33]])) +
+      path(c.right, P([[33, 7], [80, 0], [22, -35], [9, -33]])) +
+      path(c.left, P([[-36, -44], [-15, -41], [0, -81]])) +
+      path(c.front, P([[-15, -41], [15, -41], [0, -81]])) +
+      path(c.right, P([[15, -41], [36, -44], [0, -81]])) +
+      path(c.front, P([[-1.5, -80], [0, -92], [1.5, -80]])) +
+      '<path fill="none" stroke="' + c.line + '" stroke-width="1.2" stroke-linecap="round" d="' +
+      seg([-33, 7], [-9, -33]) + seg([33, 7], [9, -33]) + seg([-15, -41], [0, -81]) + seg([15, -41], [0, -81]) + '"/>';
+  }
+  // Its light at dusk: the clerestory band and the open door.
+  function ashramLamp(cx, gy, s) {
+    var P = function (pts) {
+      var o = [];
+      for (var i = 0; i < pts.length; i++) o.push([cx + pts[i][0] * s, gy + pts[i][1] * s]);
+      return pts2d(o) + 'Z';
+    };
+    return '<path fill="' + LAMP + '" opacity=".6" d="' + P([[-20, -36], [-9, -34], [9, -34], [20, -36], [20, -42], [9, -40], [-9, -40], [-20, -42]]) + '"/>' +
+      '<path fill="' + LAMP + '" opacity=".7" d="' + P([[-6, 10], [6, 10], [6, 27], [-6, 27]]) + '"/>';
+  }
+
+  // Three ridges in the footer's own colour family sitting on its top edge; the back one carries the
+  // ashram among cedars. The back ridges rise into place as the footer arrives, the same parallax the scene uses.
+  var CROWN_W = 1600, CROWN_H = 260, ASH_X = 960, ASH_S = .85;
+  function crownSvgs(seed, fc) {
+    var n1 = makeNoise(rng(seed * 17 + 3)), n2 = makeNoise(rng(seed * 19 + 11)), n3 = makeNoise(rng(seed * 23 + 7));
+    var tr = rng(seed * 29 + 13), ridgeC = hexRGB(DUSK.ridgeNear), sky = hexRGB(DUSK_SKY);
+    var back = mixA(fc, ridgeC, .5), mid = mixA(fc, ridgeC, .24);
+    var svg = function (body) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + CROWN_W + ' ' + CROWN_H + '" preserveAspectRatio="xMidYMax slice" focusable="false">' + body + '</svg>';
+    };
+
+    // back ridge: the ashram stands on a gentle knoll, levelled just where the hall sits
+    var bp = ridge({ peaks: [{ x: 120, y: 152, l: .36, r: .42 }, { x: 560, y: 172, l: .4, r: .36 }, { x: ASH_X, y: 146, l: .24, r: .28 }, { x: 1460, y: 160, l: .4, r: .4 }],
+      noise: n1, amp: 7, freq: .02, oct: 5, gain: .5, calm: 25 });
+    var ay = yAt(bp, ASH_X);
+    for (var i = 0; i < bp.length; i++) {
+      var dx = Math.abs(bp[i][0] - ASH_X), w = dx < 56 ? 1 : dx < 130 ? 1 - smoothstep((dx - 56) / 74) : 0;
+      bp[i][1] += (ay + 1 - bp[i][1]) * w;
+    }
+    var gy = ay - 22 * ASH_S;
+    var nearAsh = function (x) { return Math.abs(x - ASH_X) < 105; };
+    var bTrees = treeline(bp, { h0: 9, h1: 24, gap: .45, clear: .3, ph: 41, skip: nearAsh }, tr, n2);
+    // the cedars that stand around the hall
+    var grove = '';
+    [[-146, 70], [-114, 98], [-88, 52], [108, 86], [140, 60]].forEach(function (g) {
+      grove += deodar(ASH_X + g[0], yAt(bp, ASH_X + g[0]) + 6, g[1], tr);
+    });
+    var faces = {
+      left: css(mixA(back, fc, .3)), front: css(back), right: css(mixA(back, sky, .13)),
+      line: css(mixA(back, sky, .28)), wall: css(mixA(back, fc, .45)), drum: css(mixA(back, fc, .15))
+    };
+    // young cedars against the wall, leaving the door clear
+    var shrubs = '';
+    [[-70, 30], [-56, 21], [62, 27], [76, 19]].forEach(function (g) { shrubs += deodar(ASH_X + g[0], ay + 3, g[1], tr); });
+    var backSvg = svg('<path fill="' + css(back) + '" d="' + closedDown(bp, 400) + bTrees + grove + '"/>' + ashram(ASH_X, gy, ASH_S, faces) +
+      '<path fill="' + css(back) + '" d="' + shrubs + '"/>');
+    var lampSvg = svg(ashramLamp(ASH_X, gy, ASH_S));
+
+    var mp = ridge({ peaks: [{ x: -20, y: 184, l: .2, r: .26 }, { x: 400, y: 176, l: .3, r: .3 }, { x: 860, y: 200, l: .3, r: .3 }, { x: 1290, y: 172, l: .3, r: .26 }, { x: 1720, y: 186, l: .3, r: .3 }],
+      noise: n2, amp: 5, freq: .03, oct: 5, gain: .5 });
+    var mTrees = treeline(mp, { h0: 14, h1: 40, gap: .5, clear: -.05, ph: 51, pow: 2, skip: function (x) { return Math.abs(x - ASH_X) < 80; } }, tr, n3);
+    var midSvg = svg('<path fill="' + css(mid) + '" d="' + closedDown(mp, 400) + mTrees + '"/>');
+
+    var fp = ridge({ peaks: [{ x: 190, y: 216, l: .15, r: .18 }, { x: 740, y: 222, l: .17, r: .16 }, { x: 1150, y: 208, l: .17, r: .18 }, { x: 1580, y: 218, l: .16, r: .16 }],
+      noise: n3, amp: 3.5, freq: .045, oct: 5, gain: .5 });
+    var frontSvg = svg('<path fill="' + css(fc) + '" d="' + closedDown(fp, 400) + '"/>');
+    return [backSvg, lampSvg, midSvg, frontSvg];
   }
   function parseRGB(c) {
     var m = /rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/.exec(c || '');
@@ -348,9 +507,8 @@
     return [+m[1], +m[2], +m[3]];
   }
   function hexRGB(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
-  function mix(a, b, t) {
-    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
-  }
+  function mixA(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function css(a) { return 'rgb(' + Math.round(a[0]) + ',' + Math.round(a[1]) + ',' + Math.round(a[2]) + ')'; }
 
   /* ------------------------------------------------------------------- styles */
   var GRAIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -372,9 +530,11 @@
     '.hbg__veil{position:absolute;inset:0;opacity:0;will-change:opacity;' +
     'background:linear-gradient(180deg,rgba(250,245,236,.35),rgba(250,243,230,.9))}' +
     '.hbg__grain{position:absolute;inset:0;background-image:' + GRAIN + ';opacity:.28}' +
-    '.hbg-crown{position:absolute;left:0;right:0;bottom:calc(100% - 1px);aspect-ratio:10/1;min-height:70px;overflow:hidden;pointer-events:none}' +
+    // height follows the width (not aspect-ratio, which would widen the box past the footer once min-height applies)
+    '.hbg-crown{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:max(140px,' + (100 * CROWN_H / CROWN_W) + 'vw);overflow:hidden;pointer-events:none}' +
     '.hbg-crown>svg{position:absolute;left:0;top:0;width:100%;height:100%}' +
-    '.hbg-crown>svg:not(:last-child){will-change:transform}';
+    '.hbg-crown>svg:not(:last-child){will-change:transform}' +
+    '.hbg-crown>svg:nth-child(2){opacity:0;will-change:transform,opacity}';
 
   function injectCSS() {
     if (document.getElementById('hbg-style')) return;
@@ -401,28 +561,38 @@
       return [
         skyClouds(C, v + 's', rand),
         snowRange(C, v + 'r', rand, noise, noise2, seed),
-        midRidges(C, v + 'm', noise2, noise),
+        peakClouds(C, v + 'p', rand),
+        midRidges(C, v + 'm', noise2, noise, seed),
         valleyClouds(C, v + 'v', rand),
-        nearRidges(C, v + 'n', noise, noise2),
+        nearRidges(C, v + 'n', noise, noise2, seed),
+        forest(C, v + 'w', noise, noise2, seed),
         foreClouds(C, v + 'f', rand)
       ];
     }
     var day = paint(DAY, 'a'), dusk = paint(DUSK, 'b');
 
-    // Each layer is cropped to the band it occupies (y0..y1, plus a small side margin for the
-    // cloud drift), so the GPU holds small textures instead of the artwork's full overspill.
-    // dx/dy: how far the layer travels over the whole page, in vw/vh (before intensity).
-    // lift: share of the footer's travel the layer follows once the footer is on screen, so
-    // the peaks rise behind the footer's ridge like a far range behind a near one.
-    // mx: side margin (artwork units) the layer keeps for its horizontal drift.
+    // The descent. Each layer is drawn once and only slides:
+    //   y0..y1  the band of artwork the layer holds (its own coordinates), so the GPU keeps small textures
+    //   oy      where that band sits in the scene at rest (artwork units)
+    //   T       how far the layer sits from rest at the top of the page, in vh. It glides through rest
+    //           to the mirror offset (-T) by the time the footer arrives: the peaks start high and settle
+    //           (negative T), the nearer ranges start low and rise (positive T), the nearer the further.
+    //   lift    share of the footer's travel the layer follows once the footer is on screen, so the
+    //           whole view rises behind the footer's ridge like far ranges behind a near one
+    //   dx      sideways drift over the descent, in vw (clouds only);  mx: side margin for that drift
+    //   deep    a solid ridge: its band is extended downwards so it never shows a bottom edge
     var spec = [
-      { y0: 170, y1: 660, dx: 6, dy: 1.2, lift: .32, mx: 300 },            // sky clouds
-      { y0: 370, y1: 1000, dx: 0, dy: 2.2, lift: .48, dusk: 1 },           // snow range
-      { y0: 500, y1: 1000, dx: 0, dy: 5.5, lift: .52, dusk: 1 },           // middle ridges
-      { y0: 640, y1: 900, dx: -5, dy: 7, lift: .54, dusk: 1, mx: 300 },    // valley clouds
-      { y0: 520, y1: 1000, dx: 0, dy: 10, lift: .56, dusk: 1 },            // near ridges
-      { y0: 600, y1: 1010, dx: -9, dy: 15, lift: .6, dusk: 1, mx: 300 }    // foreground clouds
+      { y0: 150, y1: 700, oy: -118, T: -7, lift: .44, dx: 6, mx: 300 },                // sky clouds
+      { y0: 370, y1: 0, oy: -118, T: -5.5, lift: .46, dusk: 1, deep: 1 },              // snow range
+      { y0: 470, y1: 900, oy: -118, T: -3.5, lift: .47, dx: -4, dusk: 1, mx: 300 },    // clouds on the flanks, cloud sea
+      { y0: 480, y1: 0, oy: 100, T: 13, lift: .49, dusk: 1, deep: 1 },                 // forested foothills
+      { y0: 640, y1: 900, oy: 100, T: 18, lift: .5, dx: -5, dusk: 1, mx: 300 },        // valley clouds
+      { y0: 480, y1: 0, oy: 150, T: 23, lift: .52, dusk: 1, deep: 1 },                 // near wooded ridges
+      { y0: 480, y1: 0, oy: 205, T: 27, lift: .58, dusk: 1, deep: 1 },                 // deodar forest
+      { y0: 820, y1: 1060, oy: 150, T: 29, lift: .6, dx: -9, dusk: 1, mx: 300 }        // drifting mist below
     ];
+    // 1vh is at most 1600/150 = 10.7 artwork units (the scene is at least 150vh wide)
+    spec.forEach(function (L) { if (L.deep) L.y1 = Math.ceil(VH - L.oy + (1.5 * Math.abs(L.T) + 100 * L.lift) * 10.7 + 40); });
 
     var root = document.createElement('div');
     root.className = 'hbg';
@@ -430,7 +600,7 @@
     var html = '<div class="hbg__dusksky"></div><div class="hbg__scene">';
     spec.forEach(function (L, i) {
       var MX = L.mx || 60, h = L.y1 - L.y0, open = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-MX) + ' ' + L.y0 + ' ' + (VW + 2 * MX) + ' ' + h + '" preserveAspectRatio="xMidYMin meet" focusable="false">';
-      html += '<div class="hbg__layer" style="left:' + (-MX / VW * 100) + '%;width:' + ((VW + 2 * MX) / VW * 100) + '%;top:' + (L.y0 / VH * 100) + '%;height:' + (h / VH * 100) + '%">' +
+      html += '<div class="hbg__layer" style="left:' + (-MX / VW * 100) + '%;width:' + ((VW + 2 * MX) / VW * 100) + '%;top:' + ((L.y0 + L.oy) / VH * 100) + '%;height:' + (h / VH * 100) + '%">' +
         open + day[i] + '</svg>' + (L.dusk ? open + dusk[i] + '</svg>' : '') + '</div>';
     });
     html += '</div><div class="hbg__veil"></div><div class="hbg__grain"></div>';
@@ -439,33 +609,36 @@
 
     var layerEls = root.querySelectorAll('.hbg__layer');
     var duskEls = [root.querySelector('.hbg__dusksky')].concat([].slice.call(root.querySelectorAll('.hbg__layer>svg+svg')));
+    // the daytime copies under the dusk ones; hidden once dusk is complete, so no light edge shows through
+    var dayEls = [].slice.call(root.querySelectorAll('.hbg__layer>svg:first-child')).filter(function (el) { return el.nextElementSibling; });
+    var dayHidden = false;
     var veilEl = root.querySelector('.hbg__veil');
 
-    /* footer: give it a ridge edge in its own colour and let dusk build as it arrives */
+    /* footer: give it a ridge edge in its own colour, with the ashram, and let dusk build as it arrives */
     var footer = opts.footer === false ? null :
       (typeof opts.footer === 'string' ? document.querySelector(opts.footer) : opts.footer) ||
       document.querySelector('[data-hbg-footer]') || [].slice.call(document.querySelectorAll('footer')).pop() || null;
-    var crown = null, crownEls = [], footerPosSet = false;
+    var crown = null, crownEls = [], lampEl = null, footerPosSet = false;
     if (footer) {
       var cs = getComputedStyle(footer);
       var fc = parseRGB(opts.footerColor ? '' : cs.backgroundColor) || hexRGB(opts.footerColor || FOOTER_FALLBACK);
-      var duskRidge = hexRGB(DUSK.ridgeNear);
       if (cs.position === 'static') { footer.style.position = 'relative'; footerPosSet = true; }
       crown = document.createElement('div');
       crown.className = 'hbg-crown';
       crown.setAttribute('aria-hidden', 'true');
-      crown.innerHTML = crownSvgs(seed, mix(fc, duskRidge, .5), mix(fc, duskRidge, .24), mix(fc, fc, 0)).join('');
+      crown.innerHTML = crownSvgs(seed, fc).join('');
       footer.insertBefore(crown, footer.firstChild);
-      crownEls = [].slice.call(crown.children, 0, 2);
+      crownEls = [].slice.call(crown.children, 0, 3);   // back ridge, its lamp, middle ridge
+      lampEl = crown.children[1];
     }
 
     /* scroll engine */
     var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     var smooth = opts.smooth || 0.12;
-    var intensity = opts.intensity == null ? 0.6 : opts.intensity;
-    var veil = opts.veil == null ? 0.35 : opts.veil;
+    var intensity = Math.min(1.5, opts.intensity == null ? 1 : opts.intensity);
+    var veil = opts.veil == null ? 0.3 : opts.veil;
     var LEAD = 0.3;                         // dusk starts this many viewports before the footer edge shows
-    var vh = 0, vw = 0, smax = 0, fTop = 0, crownH = 0;
+    var vh = 0, vw = 0, smax = 0, fTop = 0, crownH = 0, qEnd = 0;
     var s = 0, sm = 0, raf = 0, last = 0;
 
     function measure() {
@@ -473,9 +646,11 @@
       vh = window.innerHeight;
       vw = se.clientWidth || window.innerWidth;
       smax = Math.max(0, se.scrollHeight - vh);
+      qEnd = smax;
       if (footer) {
         fTop = footer.getBoundingClientRect().top + (window.scrollY || se.scrollTop);
         crownH = crown.offsetHeight;
+        qEnd = Math.min(smax, fTop - crownH - vh);   // the descent completes as the footer's ridge comes into view
       }
     }
     function readScroll() {
@@ -484,26 +659,33 @@
     }
     function apply(pos) {
       var p = smax > 0 ? clamp01(pos / smax) : 0;
-      var still = reduce.matches || intensity === 0;
-      var move = still ? 0 : p * intensity;
+      var still = reduce.matches || intensity <= 0;
+      var k = still ? 0 : intensity;
+      // descent progress; on a page too short for a descent, follow the whole scroll instead
+      var q = qEnd > vh * 0.5 ? clamp01(pos / qEnd) : p;
       // how much of the viewport the footer (with its ridge) covers right now
       var cover = footer && !still ? Math.min(vh, Math.max(0, vh - (fTop - crownH - pos))) : 0;
       for (var i = 0; i < layerEls.length; i++) {
         var L = spec[i];
-        layerEls[i].style.transform = 'translate3d(' + (L.dx * vw / 100 * move).toFixed(2) + 'px,' +
-          (L.dy * vh / 100 * move - L.lift * cover).toFixed(2) + 'px,0)';
+        layerEls[i].style.transform = 'translate3d(' + ((L.dx || 0) * vw / 100 * q * k).toFixed(2) + 'px,' +
+          (L.T * vh / 100 * k * (1 - 2 * q) - L.lift * cover).toFixed(2) + 'px,0)';
       }
       var d = 0;
       if (footer) {
         var s1 = Math.min(smax, fTop), s0 = fTop - crownH - vh * (1 + LEAD);
         d = smoothstep(clamp01((pos - s0) / Math.max(1, s1 - s0)));
         for (var c = 0; c < crownEls.length; c++) {
-          var off = still ? 0 : (1 - d) * crownH * (c ? 0.14 : 0.3);
+          var off = still ? 0 : (1 - d) * crownH * (c < 2 ? 0.3 : 0.14);
           crownEls[c].style.transform = 'translate3d(0,' + off.toFixed(2) + 'px,0)';
         }
+        lampEl.style.opacity = smoothstep(clamp01(d * 1.25 - 0.25)).toFixed(3);   // the lamp comes on as the light fades
       }
       var o = d.toFixed(3);
       for (var j = 0; j < duskEls.length; j++) duskEls[j].style.opacity = o;
+      if ((d > 0.995) !== dayHidden) {
+        dayHidden = !dayHidden;
+        for (var h = 0; h < dayEls.length; h++) dayEls[h].style.visibility = dayHidden ? 'hidden' : '';
+      }
       veilEl.style.opacity = (p * veil * (1 - d)).toFixed(3);
     }
     function frame(now) {
@@ -531,7 +713,7 @@
 
     return {
       el: root,
-      setIntensity: function (k) { intensity = k; apply(sm); },
+      setIntensity: function (v) { intensity = Math.min(1.5, Math.max(0, v)); apply(sm); },
       refresh: snap,
       destroy: function () {
         window.removeEventListener('scroll', onScroll);

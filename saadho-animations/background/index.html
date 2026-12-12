@@ -19,8 +19,8 @@
   h2 { color:var(--ink); font-weight:normal; font-size:clamp(28px, 4vw, 38px); line-height:1.2; margin:0 0 18px; }
   .note { font:12px/1.4 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--ink); opacity:.55; margin-bottom:10px; }
 
-  /* Footer, rebuilt from the site screenshot. The margin leaves room for its ridge edge. */
-  .site-footer { margin-top:max(70px, 10vw); background:var(--footer); color:var(--footer-ink); font:16px/1.5 var(--sans); padding:72px 37px 30px; }
+  /* Footer, rebuilt from the site screenshot. The margin leaves room for its ridge, cedars and the ashram. */
+  .site-footer { margin-top:max(140px, 16vw); background:var(--footer); color:var(--footer-ink); font:16px/1.5 var(--sans); padding:72px 37px 30px; }
   .ft-top { display:grid; grid-template-columns:minmax(0,2.2fr) repeat(4, minmax(0,1fr)); gap:32px 24px; }
   .ft-brand img { width:120px; height:auto; display:block; }
   .ft-brand p { margin:24px 0 0; max-width:270px; opacity:.85; }
@@ -170,26 +170,26 @@
     <section>
       <div class="note">Sample content</div>
       <h2>A quiet place to begin</h2>
-      <p>This text is only here so you can judge the background against real reading. As you move down, the foothills sink a little while the snow peaks barely shift, like rising gently out of a valley.</p>
+      <p>This text is only here so you can judge the background against real reading. At the top you are up among the snow peaks, above a sea of cloud. Scrolling down is a slow descent: the peaks settle and the wooded foothills rise out of the clouds.</p>
       <p>Nothing loops or moves by itself. When you stop scrolling, the scene is still.</p>
     </section>
 
     <section>
       <div class="note">Sample content</div>
       <h2>Readable first</h2>
-      <p>The artwork stays in the lower part of the screen and keeps very low contrast, so body text and headings sit on plain warm sky most of the time. Through the middle of the page a light veil softens the scene further.</p>
+      <p>Everything stays pale and misty, so body text and headings read easily on top of it. Lower down, the deodar forest comes up from below, and through the middle of the page a light veil softens the scene further.</p>
     </section>
 
     <section>
       <div class="note">Sample content</div>
       <h2>Evening, at the end</h2>
-      <p>As the footer comes into view, the light turns to dusk: the snow takes on a rose-gold glow and the ridges deepen. The footer rises as the nearest, darkest range, so the page closes the way a day in the mountains does.</p>
+      <p>As the footer comes into view, the light turns to dusk: the snow takes on a rose-gold glow and the ridges deepen. The footer rises as the nearest hill, and on it, among the cedars, stands the ashram with its lamp coming on.</p>
     </section>
 
     <section>
       <div class="note">Sample content</div>
       <h2>Fits any page</h2>
-      <p>On wide screens the whole range is visible. On a phone the view crops in around the tallest peak, so the composition still feels balanced in portrait.</p>
+      <p>The descent is paced to the page, so it always finishes just as the footer arrives, however long the page is. On a phone the view crops in around the tallest peak.</p>
     </section>
   </main>
 
@@ -214,9 +214,8 @@
   <div class="panel" role="group" aria-label="Background preview controls">
     <div class="seg" role="radiogroup" aria-label="Scroll movement">
       <input type="radio" name="k" id="k0" value="0"><label for="k0">Still</label>
-      <input type="radio" name="k" id="k1" value="0.6" checked><label for="k1">Subtle</label>
-      <input type="radio" name="k" id="k2" value="1"><label for="k2">Medium</label>
-      <input type="radio" name="k" id="k3" value="1.6"><label for="k3">More</label>
+      <input type="radio" name="k" id="k1" value="0.6"><label for="k1">Gentle</label>
+      <input type="radio" name="k" id="k2" value="1" checked><label for="k2">Full descent</label>
     </div>
     <label class="check"><input type="checkbox" id="text" checked> Text</label>
   </div>
@@ -224,11 +223,13 @@
   <script src="himalaya-bg.js" data-manual></script>
   <script>
     const q = new URLSearchParams(location.search);
-    const bg = HimalayaBg.mount(document.body, { seed: q.has('seed') ? +q.get('seed') : 7 });
+    const bg = window.bg = HimalayaBg.mount(document.body, { seed: q.has('seed') ? +q.get('seed') : 7 });
     // ?scroll=0.5 jumps to that fraction of the page on load (handy for screenshots)
     if (q.has('scroll')) addEventListener('load', () => { scrollTo({ top: +q.get('scroll') * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' }); bg.refresh(); });
     if (q.has('bare')) { document.body.classList.add('bare'); document.getElementById('text').checked = false; }
     if (q.has('nopanel')) document.querySelector('.panel').hidden = true;
+    // ?k=0 previews the still (reduced-motion) view, ?k=0.6 the gentle one
+    if (q.has('k')) { bg.setIntensity(+q.get('k')); const r = document.querySelector('input[name=k][value="' + q.get('k') + '"]'); if (r) r.checked = true; }
     document.querySelectorAll('input[name=k]').forEach(r => r.addEventListener('change', () => bg.setIntensity(+r.value)));
     document.getElementById('text').addEventListener('change', e => document.body.classList.toggle('bare', !e.target.checked));
   </script>
