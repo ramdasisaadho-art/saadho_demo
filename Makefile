@@ -21,7 +21,7 @@ STATE := $(shell printf '%s' "$${TMPDIR:-/tmp}" | sed 's:/*$$::')/saadho-demos
 SITE  := http://127.0.0.1:$(PORT)
 
 DEMOS := background buttons emblems header logo menu menu-demo \
-         satsang satsang-v1 satsang-v2 satsang-v3 site-plan
+         satsang satsang-v1 satsang-v2 satsang-v3 satsang-v4
 
 background_path := background/index.html
 background_info := Himalaya background: the descent, ending in the alpenglow (amber evening: Q=?dusk=warm)
@@ -45,16 +45,17 @@ satsang-v2_path := satsang/v2.html
 satsang-v2_info := Satsang v2: larger photographs, the background as atmosphere
 satsang-v3_path := satsang/v3.html
 satsang-v3_info := Satsang v3: the app's Satsang page with the background and photographs
-site-plan_path  := ref/Saadho%20Site%20Plan.html
-site-plan_info  := The site plan (reference)
+satsang-v4_path := satsang/v4.html
+satsang-v4_info := Satsang v4: each section its own scene, with photographs and emblems
 
 .DEFAULT_GOAL := help
-.PHONY: help $(DEMOS) app serve stop
+.PHONY: help $(DEMOS) site-plan app serve stop
 
 help:
 	@echo "Saadho demos: make <name>"
 	@echo
 	@$(foreach d,$(DEMOS),printf '  %-12s %s\n' '$(d)' "$($(d)_info)";)
+	@printf '  %-12s %s\n' site-plan 'The site plan (reference)'
 	@printf '  %-12s %s\n' app 'React site prototype (localhost:$(APP_PORT); reuses a running dev server)'
 	@echo
 	@printf '  %-12s %s\n' stop 'Stop the servers this Makefile started'
@@ -64,6 +65,10 @@ help:
 # Every demo: make sure the page server is up, then open the page
 $(DEMOS): serve
 	@url='$(SITE)/$($@_path)$(Q)'; echo "Opening $$url"; $(OPEN) "$$url"
+
+# The site plan: a document in saadho-app/ref, opened straight from disk (no server needed)
+site-plan:
+	@f='$(ROOT)saadho-app/ref/Saadho Site Plan.html'; echo "Opening $$f"; $(OPEN) "$$f"
 
 # The page server for saadho-animations, started once and left running
 serve:

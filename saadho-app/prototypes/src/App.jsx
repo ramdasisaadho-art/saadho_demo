@@ -57,7 +57,8 @@ function rememberUser(signedIn) {
 
 export default function App() {
   const offset = useMemo(() => {
-    const t = params.get('now');
+    // A '+' typed in an address arrives as a space (…T07:45:00+05:30): put it back
+    const t = params.get('now')?.replace(' ', '+');
     const d = t ? new Date(t) : null;
     return d && !Number.isNaN(d.getTime()) ? d.getTime() - Date.now() : 0;
   }, []);

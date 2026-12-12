@@ -5,20 +5,53 @@ This repository has two parts:
 - **`saadho-animations/`**: studies for the Saadho site. Each is a plain HTML, CSS and JavaScript page with no build step. They cover the background, buttons, header, menus, logo, emblems and the Satsang page.
 - **`saadho-app/prototypes/`**: the React prototype of the site (Vite). It has the real navigation and pages. See its own [README](saadho-app/prototypes/README.md).
 
-## Running the demos
+## Running everything
 
-A Makefile at the top of the repository opens every demo in your browser:
+There are two things to run, on any computer:
+
+- **The React prototype** (`saadho-app/prototypes/`): the site itself. It needs **Node.js**.
+- **The studies** (`saadho-animations/`): plain pages. They need a small local web server, which **Python** provides.
+
+On a Mac, the Makefile does all of it with one command per demo. On Windows, you type two commands in PowerShell instead (see below).
+
+### 1. Install the tools (once)
+
+| Tool | macOS | Windows |
+| --- | --- | --- |
+| **Git**, **make**, **Python 3** | In Terminal: `xcode-select --install` (installs all three) | Git: [git-scm.com](https://git-scm.com/download/win), or `winget install Git.Git`. Python: [python.org](https://www.python.org/downloads/) (tick **Add python.exe to PATH**), or `winget install Python.Python.3.12`. make isn't needed. |
+| **Node.js** (the LTS version) | [nodejs.org](https://nodejs.org/), or `brew install node` | [nodejs.org](https://nodejs.org/), or `winget install OpenJS.NodeJS.LTS` |
+
+After installing, close the terminal and open a new one. Then check that everything is found:
 
 ```sh
-make              # list the demos
-make satsang      # open one (here, the latest Satsang page)
-make app          # open the React prototype
-make stop         # stop the servers this Makefile started
+node --version
+python3 --version    # on Windows: python --version
 ```
 
-**Requirements:** macOS (the Makefile uses `open`), `python3` and `curl`. The React prototype also needs Node.
+### 2. Get the code (once)
 
-### How it works
+```sh
+git clone https://github.com/vadimgg/saadho_demo.git
+cd saadho_demo
+```
+
+If GitHub asks you to sign in, use an account that has access to the repository. Later, `git pull` (inside the folder) brings you the latest changes.
+
+### 3a. On a Mac: use make
+
+Open **Terminal**: press ⌘ Space, type `Terminal`, press Enter. Go to the repository folder, for example `cd ~/saadho_demo`. (Tip: type `cd `, then drag the folder from Finder into the Terminal window, and press Enter.)
+
+```sh
+make                          # list everything you can open
+make satsang-v4               # open a study, here the Satsang page v4
+make app                      # open the React prototype (the first time, it installs its packages: about a minute)
+make app Q='?bg=mountains'    # the prototype's Satsang page set in the Himalayas
+make stop                     # stop the servers make started
+```
+
+Each command opens the page in your browser. The servers keep running in the background until you run `make stop` or restart the Mac.
+
+How it works:
 
 - **The studies** are served from `saadho-animations/` at `http://127.0.0.1:5190`. A small Python server starts the first time you open a demo and keeps running, so later demos open at once.
 - **The React prototype** uses the Vite dev server on `http://localhost:5180`. If one is already running, for example in another terminal or session, `make app` opens it. Otherwise it starts one in the background and runs `npm install` first if needed.
@@ -26,25 +59,71 @@ make stop         # stop the servers this Makefile started
 - **`make stop`** stops only the servers the Makefile started itself. It never stops a dev server someone else is running.
 - **Logs** for both servers are in `$TMPDIR/saadho-demos/`.
 
-### Options
+Options:
 
 | Option | What it does | Example |
 | --- | --- | --- |
-| `Q` | Adds a query string, for the preview parameters each page offers (listed below) | `make satsang Q='?dusk=warm'` |
+| `Q` | Adds a query string, for the preview parameters each page offers (listed below) | `make satsang-v4 Q='?dusk=warm'` |
 | `WITH` | Opens the page in a particular browser instead of the default | `make satsang WITH=Safari` |
 | `PORT` | Port for the studies server (default 5190) | `make menu PORT=5191` |
 | `APP_PORT` | Port for the React prototype (default 5180) | `make app APP_PORT=5181` |
 
-### Without make
+### 3b. On Windows: two PowerShell windows
 
-- **The studies** also work opened straight from disk: open any `saadho-animations/*/index.html` in a browser. Or serve them with `python3 -m http.server 5190 --directory saadho-animations`.
-- **The prototype:**
+Open **PowerShell**: press the Windows key, type `PowerShell`, press Enter. (Windows Terminal works the same.) Tip: in File Explorer, open the repository folder, click the address bar, type `powershell` and press Enter: PowerShell opens already in that folder.
 
-```sh
-cd saadho-app/prototypes
-npm install
-npm run dev        # http://localhost:5180
+**Window 1, the React prototype:**
+
+```powershell
+cd C:\path\to\saadho_demo\saadho-app\prototypes
+npm install        # the first time only; takes about a minute
+npm run dev
 ```
+
+Leave this window open, and visit **http://localhost:5180** in your browser. For the Satsang page in the Himalayas, visit **http://localhost:5180/?bg=mountains**.
+
+**Window 2, the studies:**
+
+```powershell
+cd C:\path\to\saadho_demo
+python -m http.server 5190 --bind 127.0.0.1 --directory saadho-animations
+```
+
+Leave this window open too, and visit the addresses in the table below, for example **http://127.0.0.1:5190/satsang/v4.html**.
+
+To stop either one, click into its window and press **Ctrl+C**. To start again later, open PowerShell and run only `npm run dev` (window 1) or the `python` line (window 2); the install is needed only once.
+
+If something goes wrong on Windows:
+- **`npm` says "running scripts is disabled on this system":** type `npm.cmd install` and `npm.cmd run dev` instead. Or allow it once for your account: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **`python` opens the Microsoft Store or isn't found:** use `py` in its place: `py -m http.server 5190 --bind 127.0.0.1 --directory saadho-animations`.
+- **"command not found" right after installing:** close PowerShell and open a new window, so it picks up the new tools.
+
+### 3c. On Linux
+
+The Makefile works as on a Mac. Add `OPEN=xdg-open` so it can open your browser, for example `make satsang-v4 OPEN=xdg-open`. Or run the two commands from the Windows section, with `python3`.
+
+### Every demo and its address
+
+With the servers running, these are the addresses to open. On a Mac, the `make` command opens them for you.
+
+| Demo | make | Address |
+| --- | --- | --- |
+| Satsang page, v4 | `make satsang-v4` | http://127.0.0.1:5190/satsang/v4.html |
+| Satsang page, v3 | `make satsang-v3` or `make satsang` | http://127.0.0.1:5190/satsang/v3.html |
+| Satsang page, v2 | `make satsang-v2` | http://127.0.0.1:5190/satsang/v2.html |
+| Satsang page, v1 | `make satsang-v1` | http://127.0.0.1:5190/satsang/v1.html |
+| Himalaya background | `make background` | http://127.0.0.1:5190/background/index.html |
+| Buttons | `make buttons` | http://127.0.0.1:5190/buttons/index.html |
+| Emblems | `make emblems` | http://127.0.0.1:5190/emblems/index.html |
+| Header | `make header` | http://127.0.0.1:5190/header/index.html |
+| Logo | `make logo` | http://127.0.0.1:5190/logo/index.html |
+| Mobile menu and bottom bar | `make menu` | http://127.0.0.1:5190/menu/index.html |
+| Mobile menu demo | `make menu-demo` | http://127.0.0.1:5190/menu/demo.html |
+| React prototype | `make app` | http://localhost:5180 |
+| React prototype, in the Himalayas | `make app Q='?bg=mountains'` | http://localhost:5180/?bg=mountains |
+| Site plan | `make site-plan` | No server: open `saadho-app/ref/Saadho Site Plan.html` from disk (double-click it) |
+
+**Preview parameters** change what a page shows (another time of day, a drawer open, a different evening). Add them to the end of the address, like `http://127.0.0.1:5190/satsang/v4.html?dusk=warm`, or with make: `make satsang-v4 Q='?dusk=warm'`. Each demo's parameters are listed below.
 
 ## The demos
 
@@ -140,7 +219,7 @@ Preview parameters:
 
 ### Satsang page
 
-Three versions of the Satsang with Gurudev page, all over the Himalaya background. Each has the full content: what Satsang is, how the transmission works, the live satsangs, voices of seekers, and joining.
+Four versions of the Satsang with Gurudev page, all over the Himalaya background. Each has the full content: what Satsang is, how the transmission works, the live satsangs, voices of seekers, and joining.
 
 **v1: `make satsang-v1`.** The content laid over the mountains, with a card for joining.
 
@@ -150,7 +229,7 @@ Three versions of the Satsang with Gurudev page, all over the Himalaya backgroun
 
 ![Satsang v2: Gurudev's photograph beside the title](docs/screenshots/satsang-v2.jpg)
 
-**v3: `make satsang-v3`, or `make satsang`.** The latest. It brings together:
+**v3: `make satsang-v3`, or `make satsang`.** It brings together:
 - **From the app:** the Satsang page's type, buttons, schedule strip, testimonials and registration drawer.
 - **From v2:** the background and the photographs.
 
@@ -167,6 +246,18 @@ Preview parameters for v3:
 - `?all` shows every section as already arrived.
 - `?dusk=warm` ends in the amber evening.
 
+**v4: `make satsang-v4`.** The newest: one walk through the valley, each section its own scene. Each photo and each emblem appears once, where it means something:
+- **The opening:** Gurudev in prayer, dissolving into the painted sky.
+- **Bring back who you really are:** the borrowed layers thin into mist over the peaks.
+- **Transmission:** the lamp-lit hall, with the three steps (Gyan, Bhakti, Sadhana).
+- **Live Satsangs:** the temple-door arch, and Gurudev's three wishes lit in turn.
+- **For everyone, Voices:** the seekers and the Sangha, with the voices coming to light as you reach them.
+- **Join:** the hall turns to evening and its lamp comes on, then the drawn ashram at dusk.
+
+![Satsang v4: Gurudev in prayer beside the title, dissolving into the painted sky](docs/screenshots/satsang-v4.jpg)
+
+Preview parameters for v4: the same as v3 (`?now=`, `?register`, `?k=0`, `?all`, `?dusk=warm`).
+
 ### Site plan: `make site-plan`
 
 ![The site plan: every page grouped into phases](docs/screenshots/site-plan.jpg)
@@ -177,10 +268,18 @@ Reference: every page, drawer and pop-up of the public site and My Sadhana Space
 
 ![The React prototype: the site's navigation over the Satsang page](docs/screenshots/app.jpg)
 
-The site in React, in `saadho-app/prototypes/`, with the real header, navigation and pages. Its photos come from `saadho-app/assests/`. See its [README](saadho-app/prototypes/README.md) for the structure.
+The site in React, in `saadho-app/prototypes/`, with the real header, navigation and pages. Its photos come from `saadho-app/assests/`. See its [README](saadho-app/prototypes/README.md) for the structure and all its preview parameters.
+
+**In the Himalayas: `make app Q='?bg=mountains'`** (or http://localhost:5180/?bg=mountains). The same Satsang page set in the Himalaya background. The scene descends as you scroll and ends at dusk above the drawn ashram. Add `&dusk=alpenglow` for the rose evening instead of the warm one.
+
+![The React prototype in the Himalayas: the hero photo dissolving into the peaks](docs/screenshots/app-mountains.jpg)
+
+A few of its preview parameters:
+- `?now=2026-12-13T08:10:00+05:30` shows the page during the live satsang (`…T07:45…` once the doors open).
+- `?user=1` starts signed in, `?user=0` signed out.
 
 ## Other files
 
 - **`saadho-animations/tools/brush.py`:** the brush engine behind the icons and emblems. A stroke is a centre line plus a weight profile, so the shapes read as the same hand as the logo.
-- **`saadho-animations/ref/`:** reference material, including the site plan above.
+- **`saadho-app/ref/`:** the content documents the pages follow (`Satsang 1.1.docx`, `Live Satsang 1.1.docx`) and the site plan above.
 - **`docs/screenshots/`:** the pictures in this README.
