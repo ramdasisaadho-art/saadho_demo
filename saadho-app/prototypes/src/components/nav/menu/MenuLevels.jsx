@@ -1,7 +1,8 @@
-import { ArrowRight, LogOut } from 'lucide-react';
 import { cx } from '../../../lib/cx.js';
 import { Avatar, whoLabel } from '../../Avatar.jsx';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
+import { MoreLink } from '../../MoreLink.jsx';
+import { SignOutIcon } from '../../icons/BrushIcons.jsx';
 import { SignInForm } from '../../SignInForm.jsx';
 import { useNavContent } from '../navContent.js';
 import { MenuLevel } from './MenuLevel.jsx';
@@ -41,17 +42,14 @@ export function SectionLevel({ section, shown, open, onBack, onNavigate }) {
     >
       <MenuLinks items={section.items} from={1} onNavigate={onNavigate} />
       {section.footer && (
-        <a
-          className="menu__more menu__rise"
+        <MoreLink
+          hint={section.footer.hint}
+          label={section.footer.label}
           href={section.footer.href}
           onClick={onNavigate}
+          className="menu__more menu__rise"
           style={{ '--i': section.items.length + 1 }}
-        >
-          {section.footer.hint}
-          <span>
-            {section.footer.label} <ArrowRight aria-hidden="true" />
-          </span>
-        </a>
+        />
       )}
     </MenuLevel>
   );
@@ -68,7 +66,8 @@ export function AccountLevel({ user, shown, onBack, onNavigate, onSignOut }) {
       </div>
       <MenuLinks items={account} from={2} onNavigate={onNavigate} />
       <button className="menu__signout t-label menu__rise" style={{ '--i': account.length + 2 }} onClick={onSignOut}>
-        <LogOut aria-hidden="true" /> Sign out
+        <SignOutIcon />
+        <span>Sign out</span>
       </button>
     </MenuLevel>
   );

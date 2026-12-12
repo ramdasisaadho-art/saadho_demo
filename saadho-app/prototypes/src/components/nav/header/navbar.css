@@ -220,6 +220,79 @@
     opacity 260ms var(--ease-tone);
 }
 
+/* Moving straight from one panel to another: the sheet is already there, so it only
+   glides to the new height (and takes over at once from Donate's ripple: the same cream) */
+.nav--switching .nav__fold {
+  transition: height 560ms var(--ease-unfold);
+}
+
+/* ---------- Donate's sheet: spreading from the pill ----------
+   Opening Donate from closed (not moving over from another panel, where the sheet is
+   already there), the sheet spreads out from the pill like a ripple from a drop, as the
+   phone menu opens from its button: a circle of the sheet's cream with a soft clay rim
+   crossing the page, the rows rising as it passes them. Letting go, it drains back into
+   the pill, then the clay drains out of the pill (donate.css), then the bar clears.
+   Navbar measures the pill's centre (--donate-x). As designed in saadho-animations/header,
+   at the site's own pace. Reduced motion: no ripple; the sheet fades as for the others. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav--ripple {
+    /* The rows and the photo wait for the ripple to reach them */
+    --enter: 520ms;
+  }
+
+  .nav--ripple.nav--folding {
+    /* …and the bar keeps its paper until the ripple has drained */
+    --tone-delay: 600ms;
+  }
+
+  .nav__ripple {
+    --rip: 0px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: var(--panel-h);
+    z-index: -1;
+    pointer-events: none;
+    visibility: hidden;
+    /* Centred on the pill's lower edge, just above the sheet */
+    background: radial-gradient(
+      circle at var(--donate-x, 85%) -22px,
+      var(--paper-sheet) calc(var(--rip) - 26px),
+      color-mix(in srgb, var(--clay-600) 13%, var(--paper-sheet)) calc(var(--rip) - 5px),
+      transparent var(--rip)
+    );
+  }
+
+  .nav--ripple .nav__ripple {
+    visibility: visible;
+  }
+
+  /* Spreading: it starts as the clay reaches the pill's lower half; the sheet's shadow
+     comes up beneath it as it finishes */
+  .nav--ripple.nav--panel .nav__ripple {
+    --rip: max(125vw, 1500px);
+    box-shadow: var(--shadow-sheet);
+    transition:
+      --rip 1100ms var(--ease-unfold) 260ms,
+      box-shadow 400ms var(--ease-tone) 1000ms;
+  }
+
+  /* Draining back into the pill, once the rows have faded */
+  .nav--ripple:not(.nav--panel) .nav__ripple {
+    transition:
+      --rip 560ms var(--ease-fold) 100ms,
+      box-shadow 200ms var(--ease-tone);
+  }
+
+  /* While the ripple is the sheet, the usual one waits beneath it, open but unseen */
+  .nav.nav--ripple .nav__fold {
+    clip-path: inset(0 0 -90px 0);
+    opacity: 0;
+    transition: none;
+  }
+}
+
 .nav__inner {
   height: 100%;
   display: flex;

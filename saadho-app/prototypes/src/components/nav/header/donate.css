@@ -53,33 +53,67 @@
   -webkit-backdrop-filter: none;
 }
 
-/* Donate's clay fill */
+/* Donate's clay pour (saadho-animations/buttons): a clay layer carrying its own cream word,
+   which is held still while the layer moves, so where the clay has reached, the word is
+   cream. Its leading edge is the logo's wave: the middle runs a little ahead, like poured
+   clay. It pours in step with the sheet unfolding below, and draws back up with it. */
 .nav__fill {
+  --lip: 7px;
+  --pour-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V.4C96 .5 92 .9 88 1.6C80 3 72 5.6 62 6.5C56 7 44 7 38 6.5C28 5.6 20 3 12 1.6C8 .9 4 .5 0 .4Z'/%3E%3C/svg%3E");
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: -1px;
   border-radius: var(--r-pill);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nav__fill > span {
+  position: absolute;
+  inset: 0 0 calc(var(--lip) * -1);
   background: var(--clay-600);
   color: var(--on-clay);
   text-shadow: none;
-  pointer-events: none;
-  clip-path: inset(0 0 100% 0);
-  /* Same as the sheet (or card) folding back up */
-  transition: clip-path var(--sheet-fold);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
+    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
+    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
+  transform: translateY(-100%);
 }
 
-/* Its word trims the trailing letterspace like the label's, so the two sit exactly
-   one over the other */
-.nav__fill > span {
-  margin-right: calc(-1 * var(--track-label));
+/* The cream word, moving the other way so it stays exactly over the clay one (the left
+   padding stands in for the trimmed trailing letterspace) */
+.nav__fill > span > span {
+  position: absolute;
+  inset: 0 0 var(--lip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: var(--track-label);
+  transform: translateY(calc(100% + var(--lip)));
 }
 
-/* Same as the sheet unfolding (.nav--panel .nav__fold) */
-.nav__item--donate.is-open .nav__fill {
-  clip-path: inset(0);
-  transition: clip-path var(--sheet-unfold);
+.nav__fill > span,
+.nav__fill > span > span {
+  /* Same as the sheet folding back up */
+  transition: transform var(--sheet-fold);
+}
+
+.nav__item--donate.is-open .nav__fill > span,
+.nav__item--donate.is-open .nav__fill > span > span {
+  transform: none;
+  /* Same as the sheet unfolding (.nav--panel .nav__fold) */
+  transition: transform var(--sheet-unfold);
+}
+
+/* After Donate's ripple (navbar.css), the clay drains out of the pill once the ripple has
+   gone back into it */
+@media (prefers-reduced-motion: no-preference) {
+  .nav--ripple .nav__item--donate:not(.is-open) .nav__fill > span,
+  .nav--ripple .nav__item--donate:not(.is-open) .nav__fill > span > span {
+    transition: transform var(--fold) 520ms;
+  }
 }
 
 /* Donate's panel spans the whole header, so its item stays unpositioned;
@@ -101,13 +135,16 @@
 /* Reduced motion: the clay fades in, in step with the sheet, instead of pouring */
 @media (prefers-reduced-motion: reduce) {
   .nav__fill {
-    clip-path: none;
     opacity: 0;
     transition: opacity var(--sheet-fold);
   }
   .nav__item--donate.is-open .nav__fill {
     opacity: 1;
     transition: opacity var(--sheet-unfold);
+  }
+  .nav__fill > span,
+  .nav__fill > span > span {
+    transform: none;
   }
 }
 

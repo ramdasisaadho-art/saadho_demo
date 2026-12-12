@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react';
 import { Button } from '../../components/Button.jsx';
+import { ArrowIcon } from '../../components/icons/BrushIcons.jsx';
 import { Photo } from '../../components/Photo.jsx';
 import { SatsangStrip } from '../../components/satsang/SatsangStrip.jsx';
 import { PHOTOS } from '../../assets.js';
@@ -24,7 +24,7 @@ export function Hero({ next, following, status, now, onJoin }) {
           <h1 id="hero-title">{hero.title}</h1>
           <p className="hero__lede">{hero.lede}</p>
           <div className="hero__ctas">
-            <Button onClick={onJoin} iconAfter={<ArrowRight aria-hidden="true" />}>
+            <Button onClick={onJoin} iconAfter={<ArrowIcon />}>
               {status === 'upcoming' ? hero.join : hero.joinLive}
             </Button>
             <Button variant="text" href="#/ask">

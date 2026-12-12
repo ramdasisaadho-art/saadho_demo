@@ -4,8 +4,7 @@
 
 .avatar {
   --size: 40px;
-  --icon: 18px;
-  --icon-stroke: 1.5;
+  --icon: 22px;
   flex: none;
   width: var(--size);
   height: var(--size);
@@ -21,17 +20,17 @@
 
 .avatar--md {
   --size: 46px;
-  --icon: 20px;
+  --icon: 24px;
 }
 
 .avatar--lg {
   --size: 64px;
-  --icon: 26px;
-  --icon-stroke: 1.25;
+  --icon: 32px;
   font-size: 1.75rem;
 }
 
-/* The quiet figure, the same for everyone: in soft ink rather than clay */
+/* The quiet figure (the brush-drawn You), the same for everyone: in soft ink rather
+   than clay */
 .avatar--figure {
   color: var(--ink-2);
 }
@@ -39,7 +38,6 @@
 .avatar-figure {
   width: var(--icon);
   height: var(--icon);
-  stroke-width: var(--icon-stroke);
 }
 
 /* A photo: a neutral hairline and sand behind it while it loads */

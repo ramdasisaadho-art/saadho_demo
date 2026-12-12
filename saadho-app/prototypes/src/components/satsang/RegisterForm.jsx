@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Mail, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Check, Mail, MessageCircle } from 'lucide-react';
 import { Button } from '../Button.jsx';
+import { ArrowIcon } from '../icons/BrushIcons.jsx';
 import { Mark } from '../Logo.jsx';
 import { formatDay } from '../../lib/satsang.js';
 import './form.css';
@@ -89,7 +90,7 @@ export function RegisterForm({ intro, session, onDone }) {
             </div>
             <p className="field__help">We’ll send a one-time code to confirm it’s you.</p>
           </div>
-          <Button type="submit" className="rform__submit" disabled={!phoneOk} iconAfter={<ArrowRight aria-hidden="true" />}>
+          <Button type="submit" className="rform__submit" disabled={!phoneOk} iconAfter={<ArrowIcon />}>
             Send code
           </Button>
         </form>
@@ -124,7 +125,7 @@ export function RegisterForm({ intro, session, onDone }) {
             </div>
             <p className="field__help">Prototype: any 6 digits will do.</p>
           </div>
-          <Button type="submit" className="rform__submit" disabled={!otpOk} iconAfter={<ArrowRight aria-hidden="true" />}>
+          <Button type="submit" className="rform__submit" disabled={!otpOk} iconAfter={<ArrowIcon />}>
             Verify
           </Button>
           <div className="rform__links">

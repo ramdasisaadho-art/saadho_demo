@@ -30,7 +30,8 @@
   transition:
     opacity var(--tone-t),
     color var(--tone-t),
-    text-shadow var(--tone-t);
+    text-shadow var(--tone-t),
+    transform 420ms var(--ease);
 }
 
 .nav__link:hover,
@@ -38,8 +39,19 @@
   opacity: 1;
 }
 
-/* Where you are: the brightest link, resting on a fine line the width of its word
-   (the trailing letterspace trimmed so the line ends with the last letter) */
+/* A press sinks the word at once, as on the pills */
+.nav__link:active {
+  opacity: 1;
+  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.04 * var(--motion)));
+  transition:
+    opacity var(--dur-press),
+    transform var(--dur-press) ease-out;
+}
+
+/* The line: each link has its own, the width of its word (the trailing letterspace
+   trimmed so it ends with the last letter). Hover another link and ink is drawn under it
+   from the left; move on and it lifts away to the right as the next is drawn, so the ink
+   seems to pass along the bar (saadho-animations/header). Where you are rests on it. */
 .nav__link::after {
   content: '';
   position: absolute;
@@ -48,14 +60,17 @@
   top: calc(50% + 13px);
   height: 1px;
   background: currentColor;
-  opacity: 0;
+  opacity: 0.9;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
   transition:
+    transform 320ms var(--ease-calm),
     opacity var(--tone-t),
     background-color var(--tone-t);
 }
 
 .nav__link[aria-current='page']::after {
-  opacity: 0.9;
+  transform: none;
 }
 
 /* On the cream header, the current page takes the logo's clay */
@@ -67,10 +82,22 @@
   opacity: 0.55;
 }
 
-/* Hover: the line comes to the link you're on */
+/* The link you're on, and the open one: ink drawn in from the left */
 .nav__link:hover::after,
 .nav__item.is-open .nav__link::after {
-  opacity: 0.9;
+  transform: none;
+  transform-origin: 0 50%;
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity var(--tone-t),
+    background-color var(--tone-t);
+}
+
+/* While you're on another link, or a panel is open, where you are lets its line go */
+.nav__links:has(.nav__link:hover) .nav__link[aria-current='page']:not(:hover)::after,
+.nav.nav--panel .nav__item:not(.is-open) .nav__link[aria-current='page']::after {
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
 }
 
 /* While a panel is open, only the open link is marked. The current page steps back
@@ -79,9 +106,6 @@
   color: var(--ink);
 }
 
-.nav.nav--panel .nav__item:not(.is-open) .nav__link::after {
-  opacity: 0;
-}
 
 .nav--light .nav__link::after {
   box-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 45%, transparent);
@@ -120,11 +144,30 @@
     --bloom 0s linear 900ms;
 }
 
-/* Reduced motion: the clay word fades in whole instead of spreading from its centre */
+/* Reduced motion: the clay word fades in whole instead of spreading from its centre, and
+   the line fades in and out where it is instead of being drawn */
 @media (prefers-reduced-motion: reduce) {
   .nav__link-bloom {
     -webkit-mask-image: none;
     mask-image: none;
+  }
+  .nav__link::after,
+  .nav__link:hover::after,
+  .nav__item.is-open .nav__link::after {
+    transform: none;
+  }
+  .nav__link::after {
+    opacity: 0;
+  }
+  .nav__link[aria-current='page']::after,
+  .nav__link:hover::after,
+  .nav__item.is-open .nav__link::after {
+    opacity: 0.9;
+  }
+  .nav__links:has(.nav__link:hover) .nav__link[aria-current='page']:not(:hover)::after,
+  .nav.nav--panel .nav__item:not(.is-open) .nav__link[aria-current='page']::after {
+    transform: none;
+    opacity: 0;
   }
 }
 
@@ -140,6 +183,7 @@
   opacity: 0.7;
   background-color: var(--clay-600);
   transition:
+    transform var(--dur-draw) var(--ease-calm),
     opacity var(--tone-t),
     background-color var(--dur-bloom) var(--ease-bloom) var(--bloom-delay);
 }

@@ -1,8 +1,8 @@
-import { ArrowRight } from 'lucide-react';
 import { cx } from '../../../lib/cx.js';
 import { formatDay } from '../../../lib/satsang.js';
 import { Avatar } from '../../Avatar.jsx';
 import { Button } from '../../Button.jsx';
+import { ArrowIcon } from '../../icons/BrushIcons.jsx';
 import { useNavContent } from '../navContent.js';
 import './menu.css';
 
@@ -108,7 +108,7 @@ function NextSatsang({ feature, onNavigate }) {
         8:00 – 9:00 AM IST{session.language ? ` · ${session.language}` : ''}
       </span>
       <span className="menu__next-cta t-label">
-        {status === 'upcoming' ? 'Join on Sunday' : 'Join now'} <ArrowRight aria-hidden="true" />
+        {status === 'upcoming' ? 'Join on Sunday' : 'Join now'} <ArrowIcon />
       </span>
     </a>
   );

@@ -93,31 +93,28 @@
   padding-right: 4px;
 }
 
+/* Each hairline is drawn in from the left as its row arrives (the line above a row, half
+   a step ahead of it); leaving, it resets unseen once the rows have faded */
+.nav__panel-links li + li::before {
+  transform: scaleX(0);
+  transition: transform 0s linear 200ms;
+}
+
+.nav__item.is-open .nav__panel-links li + li::before {
+  transform: none;
+  transition: transform var(--dur-draw) var(--ease) calc(var(--enter) + (var(--i, 0) - 0.5) * var(--stagger));
+}
+
+/* The line under the list ("Not sure where to begin? Program Finder"): its look and its
+   hover are MoreLink's (more-link.css); here, only where it sits */
 .nav__panel-more {
   position: relative;
   margin-top: 14px;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  width: fit-content;
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
 }
 
-.nav__panel-more span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--clay-600);
-}
-
-.nav__panel-more svg {
-  width: 14px;
-  height: 14px;
-  transition: transform var(--dur) var(--ease);
-}
-
-.nav__panel-more:hover svg {
-  transform: translateX(calc(3px * var(--motion)));
+/* Reduced motion: the hairlines are simply there, arriving with their rows' fade */
+@media (prefers-reduced-motion: reduce) {
+  .nav__panel-links li + li::before {
+    transform: none;
+  }
 }

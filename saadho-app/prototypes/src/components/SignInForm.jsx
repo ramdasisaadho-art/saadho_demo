@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from './Button.jsx';
+import { ArrowIcon } from './icons/BrushIcons.jsx';
 import { afterTransitions } from '../lib/motion.js';
 import './satsang/form.css';
 import './signin.css';
@@ -226,7 +227,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
             Prototype: any 6 digits will do.
           </p>
         </div>
-        <Button type="submit" className="signin__submit" disabled={!otpOk} iconAfter={<ArrowRight aria-hidden="true" />}>
+        <Button type="submit" className="signin__submit" disabled={!otpOk} iconAfter={<ArrowIcon />}>
           Sign in
         </Button>
         <div className="signin__links">
@@ -334,7 +335,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
         )}
       </div>
 
-      <Button type="submit" className="signin__submit" disabled={!contactOk} iconAfter={<ArrowRight aria-hidden="true" />}>
+      <Button type="submit" className="signin__submit" disabled={!contactOk} iconAfter={<ArrowIcon />}>
         Send code
       </Button>
     </form>

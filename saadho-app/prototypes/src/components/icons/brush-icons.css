@@ -1,0 +1,77 @@
+/* The brush-drawn icons (BrushIcons.jsx): their size and the points their groups move
+   around. How they move belongs to where they're used (a button, a list row, the card). */
+
+.icon-arrow {
+  flex: none;
+  width: 18px;
+  height: 12px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.icon-arrow g {
+  transform-box: view-box;
+}
+
+/* The shaft reaches out from its tail, the start of the wave */
+.icon-arrow .a-shaft {
+  transform-origin: 1.3px 5.75px;
+}
+
+.icon-signout {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: -3px -2px -3px -3px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.icon-signout g {
+  transform-box: view-box;
+}
+
+/* The shaft's tail sits inside the door */
+.icon-signout .a-shaft {
+  transform-origin: 8.4px 17px;
+}
+
+.icon-you {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.icon-you g {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* The ink a press or a hover leaves in the figure, and the ink that rises into it */
+.icon-you .i-fill {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.icon-you .i-soak {
+  clip-path: inset(100% 0 0 0);
+}
+
+.ink-line {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 2px);
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.ink-line path {
+  vector-effect: non-scaling-stroke;
+}

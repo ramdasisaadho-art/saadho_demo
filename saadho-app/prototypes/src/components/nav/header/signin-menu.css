@@ -49,7 +49,17 @@
   opacity: 0.74;
   transition:
     opacity var(--tone-t),
-    text-shadow var(--tone-t);
+    text-shadow var(--tone-t),
+    transform 420ms var(--ease);
+}
+
+/* A press sinks the word at once, as on the links */
+.nav__signin:active {
+  opacity: 1;
+  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.04 * var(--motion)));
+  transition:
+    opacity var(--dur-press),
+    transform var(--dur-press) ease-out;
 }
 
 .nav__signin:hover,
@@ -69,15 +79,24 @@
   top: calc(50% + 13px);
   height: 1px;
   background: currentColor;
-  opacity: 0;
+  opacity: 0.9;
+  /* Ink drawn in from the left as you come to it; leaving, it lifts away to the right */
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
   transition:
+    transform 320ms var(--ease-calm),
     opacity var(--tone-t),
     background-color var(--tone-t);
 }
 
 .nav__signin:hover::after,
 .nav__item--signin.is-open .nav__signin::after {
-  opacity: 0.9;
+  transform: none;
+  transform-origin: 0 50%;
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity var(--tone-t),
+    background-color var(--tone-t);
 }
 
 .nav--light .nav__signin::after {
@@ -100,6 +119,7 @@
   opacity: 0.7;
   background-color: var(--clay-600);
   transition:
+    transform var(--dur-draw) var(--ease-calm),
     opacity var(--tone-t),
     background-color 900ms var(--ease-unfold) 80ms;
 }
@@ -126,4 +146,20 @@
 /* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
 :root[data-nav-layout='compact'] .nav__item--signin {
   display: none;
+}
+
+/* Reduced motion: its line fades in and out where it is instead of being drawn */
+@media (prefers-reduced-motion: reduce) {
+  .nav__signin::after,
+  .nav__signin:hover::after,
+  .nav__item--signin.is-open .nav__signin::after {
+    transform: none;
+  }
+  .nav__signin::after {
+    opacity: 0;
+  }
+  .nav__signin:hover::after,
+  .nav__item--signin.is-open .nav__signin::after {
+    opacity: 0.9;
+  }
 }

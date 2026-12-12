@@ -1,7 +1,10 @@
+import { InkLine } from './icons/BrushIcons.jsx';
 import './button.css';
 
 /**
  * variant: primary | secondary | tint (clay wash in a clay outline: Donate) | light (on photos) | cream (on dark) | text
+ *          (text draws its own hairline, InkLine)
+ * iconAfter: usually <ArrowIcon />, which leans forward on hover
  * size: md | sm
  * Renders an <a> when `href` is given, otherwise a <button>.
  */
@@ -12,6 +15,7 @@ export function Button({ variant = 'primary', size = 'md', href, icon, iconAfter
       {icon}
       <span>{children}</span>
       {iconAfter}
+      {variant === 'text' && <InkLine />}
     </>
   );
   return href ? (

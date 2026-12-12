@@ -19,7 +19,7 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
                            navContent.js (checks content), useNavLayout.js (full vs compact)
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js
   src/pages/               pages, each with its copy in a content.js
-  scripts/                 sync-tab-icons.mjs (icons from ../saadho-animations)
+  scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs (icons from ../saadho-animations)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
@@ -85,8 +85,12 @@ Components must not know what the content is. They render whatever the content g
   another component. Import shared components before your own CSS, so the cascade order
   is guaranteed.
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar,
-  BloomPhoto, ArrowList, and the navigation's DropCard, SectionPanel and MenuLevel. Extend
-  them with a prop or variant rather than copying their markup or CSS.
+  BloomPhoto, ArrowList, MoreLink, and the navigation's DropCard, SectionPanel and
+  MenuLevel. Extend them with a prop or variant rather than copying their markup or CSS.
+- **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
+  Sign out, You) and the tab bar's icons. They come from `../saadho-animations` through
+  the `scripts/sync-*-icons.mjs` scripts; never edit the generated files by hand. Reach
+  for a generic icon set only where no brush version exists yet.
 - **Keep components to rendering.** Stateful behaviour lives in named hooks, such as
   `useNavMenus`, `useNavSheet`, `useAccountSwap` and `useNavLayout`, documented at the top.
 - **Never reach into another component's internals.** No `querySelector('.other__class')`

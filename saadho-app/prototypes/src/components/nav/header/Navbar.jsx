@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Logo } from '../../Logo.jsx';
 import { cx } from '../../../lib/cx.js';
 import { useNavContent } from '../navContent.js';
@@ -72,7 +72,22 @@ export function Navbar({
 
   const openSection = nav.panels.find((s) => s.key === menus.openKey);
   const panelOpen = Boolean(openSection);
-  const sheet = useNavSheet({ rootRef: header, sectionKey: openSection?.key ?? null, menuOpen });
+  const sheet = useNavSheet({
+    rootRef: header,
+    sectionKey: openSection?.key ?? null,
+    menuOpen,
+    rippleKey: nav.donate?.key,
+  });
+
+  // Donate's ripple spreads from the pill's centre (navbar.css, --donate-x), measured
+  // as it opens
+  const donatePill = useRef(null);
+  const [donateX, setDonateX] = useState(null);
+  useLayoutEffect(() => {
+    if (!sheet.ripple || !donatePill.current || !header.current) return;
+    const pill = donatePill.current.getBoundingClientRect();
+    setDonateX(pill.left + pill.width / 2 - header.current.getBoundingClientRect().left);
+  }, [sheet.ripple]);
   const swap = useAccountSwap(Boolean(user), close);
 
   // The open sheet is cream, so the header turns to ink with it.
@@ -97,9 +112,11 @@ export function Navbar({
         menuOpen && 'nav--menu',
         sheet.folding && 'nav--folding',
         sheet.switching && 'nav--switching',
+        sheet.ripple && 'nav--ripple',
       )}
       style={{
         ...(sheet.height ? { '--panel-h': `${sheet.height}px` } : null),
+        ...(donateX != null ? { '--donate-x': `${donateX}px` } : null),
         // When the phone menu's ripple has spread under the bar (App.jsx, ripple.js)
         ...(menuDelay != null ? { '--menu-delay': `${menuDelay}ms` } : null),
       }}
@@ -107,12 +124,13 @@ export function Navbar({
       <div className="nav__scrim" aria-hidden="true" />
       <div className="nav__sheet" aria-hidden="true" />
       <div className="nav__fold" aria-hidden="true" />
+      <div className="nav__ripple" aria-hidden="true" />
       <div ref={rowRef} className="container nav__inner">
         <a className="nav__logo" href="#/" aria-label="Saadho home">
           <Logo />
         </a>
         <NavSections active={active} menus={menus} />
-        {nav.donate && <DonateMenu donate={nav.donate} menus={menus} />}
+        {nav.donate && <DonateMenu donate={nav.donate} menus={menus} pillRef={donatePill} />}
         {user ? (
           <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} />
         ) : (

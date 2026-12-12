@@ -1,15 +1,14 @@
-import { UserRound } from 'lucide-react';
 import { cx } from '../lib/cx.js';
+import { YouIcon } from './icons/BrushIcons.jsx';
 import './avatar.css';
 
 /**
  * A person in a fine clay circle.
  *   With `user`: their photo, else their initial, else a quiet figure (AvatarFace).
- *   Without:     the quiet figure, the same for everyone (the "you" mark in the header
- *                and the phone menu; who you are waits inside).
+ *   Without:     the quiet brush figure, the same for everyone (the "you" mark in the
+ *                header and the phone menu; who you are waits inside).
  * size: 'sm' 40px | 'md' 46px | 'lg' 64px.
  * as:   the element to render ('span' by default; the header's trigger is an 'a').
- * children are laid over the circle (the header's drawn ring).
  */
 export function Avatar({ user, size = 'sm', as: Tag = 'span', className, children, ...rest }) {
   return (
@@ -17,7 +16,7 @@ export function Avatar({ user, size = 'sm', as: Tag = 'span', className, childre
       className={cx('avatar', `avatar--${size}`, !user && 'avatar--figure', user?.photo && 'avatar--photo', className)}
       {...rest}
     >
-      {user ? <AvatarFace user={user} /> : <UserRound className="avatar-figure" aria-hidden="true" />}
+      {user ? <AvatarFace user={user} /> : <YouIcon className="avatar-figure" />}
       {children}
     </Tag>
   );
@@ -32,7 +31,7 @@ export function AvatarFace({ user }) {
   if (user.photo) return <img className="avatar-photo" src={user.photo} alt="" decoding="async" />;
   const from = user.name?.trim() || (user.contact?.includes('@') ? user.contact.trim() : '');
   const letter = from.charAt(0).toUpperCase();
-  return letter || <UserRound className="avatar-figure" aria-hidden="true" />;
+  return letter || <YouIcon className="avatar-figure" />;
 }
 
 /**

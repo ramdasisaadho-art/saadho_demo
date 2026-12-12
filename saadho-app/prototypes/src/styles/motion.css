@@ -10,3 +10,11 @@
   inherits: false;
   initial-value: 0%;
 }
+
+/* A ripple's radius (the phone menu opening from its button, Donate's sheet spreading
+   from the pill): registered so it widens smoothly */
+@property --rip {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}

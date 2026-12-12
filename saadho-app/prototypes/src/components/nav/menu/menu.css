@@ -21,12 +21,8 @@
    corner (--rr). Nothing of the menu exists outside that circle, so its lines can never
    appear over the page, and the edge stays crisp at every size. (A scaled-up circle
    blurs: phones can't draw one that large sharply.) */
-/* Only the circle's size moves (--rip); its centre is wherever you pressed, at once */
-@property --rip {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
+/* Only the circle's size moves (--rip, registered in styles/motion.css); its centre is
+   wherever you pressed, at once */
 
 /* The ripple's pace, shared by the paper and its rim. ripple.js reads --ripple-open
    (its curve tells the header when the ripple has spread beneath it) */
@@ -262,14 +258,22 @@
   color: var(--clay-600);
 }
 
-.menu__next-cta svg {
-  width: 14px;
-  height: 14px;
-  transition: transform var(--dur) var(--ease);
+/* Its brush arrow leans on as you press, as on the buttons */
+.menu__next-cta .icon-arrow {
+  width: 15px;
+  height: 10px;
 }
 
-.menu__next:active .menu__next-cta svg {
-  transform: translateX(calc(3px * var(--motion)));
+.menu__next-cta .icon-arrow g {
+  transition: transform 400ms var(--ease);
+}
+
+.menu__next:active .menu__next-cta .a-head {
+  transform: translateX(calc(2px * var(--motion)));
+}
+
+.menu__next:active .menu__next-cta .a-shaft {
+  transform: scaleX(calc(1 + 0.16 * var(--motion)));
 }
 
 @media (hover: hover) {
@@ -407,29 +411,11 @@
   }
 }
 
+/* The line under a section's pages: MoreLink (more-link.css), centred here */
 .menu__more {
-  display: flex;
-  align-items: baseline;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px 12px;
   margin-top: 22px;
   padding: 6px 0;
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-}
-
-.menu__more span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--clay-600);
-}
-
-.menu__more svg {
-  width: 14px;
-  height: 14px;
 }
 
 /* ---------- Sign in / My Sadhana Space levels: no photo, so the group sits in the middle ---------- */
@@ -464,10 +450,17 @@
   color: var(--ink-3);
 }
 
-.menu__signout svg {
-  width: 15px;
-  height: 15px;
-  stroke-width: 1.5;
+/* Its door: a press steps the arrow out, as in the header's card */
+.menu__signout .icon-signout g {
+  transition: transform 400ms var(--ease);
+}
+
+.menu__signout:active .a-head {
+  transform: translateX(calc(2.4px * var(--motion)));
+}
+
+.menu__signout:active .a-shaft {
+  transform: scaleX(calc(1 + 0.16 * var(--motion)));
 }
 
 /* ---------- The photo, edge to edge along the bottom (BloomPhoto.jsx) ----------

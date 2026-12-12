@@ -140,6 +140,7 @@
   --dur-fold: 440ms;     /* a sheet folding away */
   --dur-unfold: 620ms;   /* a sheet unfolding */
   --dur-slow: 900ms;     /* reveals */
+  --dur-draw: 480ms;     /* ink being drawn: a line under a link, an arrow, a hairline */
   --dur-bloom: 1.6s;     /* colour blooming into a photo */
   --dur-settle: 2.2s;    /* a photo settling back from slightly close */
   --stagger: 45ms;       /* between lines arriving one after another */
@@ -157,6 +158,8 @@
   --ease-settle: cubic-bezier(0.16, 0.6, 0.2, 1);
   /* Small drawn marks and icons appearing */
   --ease-icon: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Ink being drawn, at the pace of a breath: a soft start, no snap (with --dur-draw) */
+  --ease-calm: cubic-bezier(0.37, 0.1, 0.22, 1);
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
   --unfold: var(--dur-unfold) var(--ease-unfold);
   --fold: var(--dur-fold) var(--ease-fold);

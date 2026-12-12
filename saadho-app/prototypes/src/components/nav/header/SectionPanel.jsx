@@ -1,6 +1,6 @@
-import { ArrowRight } from 'lucide-react';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
 import { ArrowList } from '../../ArrowList.jsx';
+import { MoreLink } from '../../MoreLink.jsx';
 import './section-panel.css';
 
 /**
@@ -23,12 +23,14 @@ export function SectionPanel({ section, open, onNavigate }) {
       <div className="container nav__panel-inner">
         <ArrowList items={items} divided className="nav__panel-links" onNavigate={onNavigate} />
         {footer && (
-          <a className="nav__panel-more" href={footer.href} onClick={onNavigate} style={{ '--i': items.length }}>
-            {footer.hint}
-            <span>
-              {footer.label} <ArrowRight aria-hidden="true" />
-            </span>
-          </a>
+          <MoreLink
+            hint={footer.hint}
+            label={footer.label}
+            href={footer.href}
+            onClick={onNavigate}
+            className="nav__panel-more"
+            style={{ '--i': items.length }}
+          />
         )}
       </div>
     </div>

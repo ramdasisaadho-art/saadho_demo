@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react';
 import { Button } from '../../components/Button.jsx';
+import { ArrowIcon } from '../../components/icons/BrushIcons.jsx';
 import { formatDay } from '../../lib/satsang.js';
 import { join } from './content.js';
 
@@ -13,7 +13,7 @@ export function JoinSection({ sessions, status, onJoin }) {
           </h2>
           <p className="t-body join__line">{join.line}</p>
           <div className="join__ctas">
-            <Button onClick={onJoin} iconAfter={<ArrowRight aria-hidden="true" />}>
+            <Button onClick={onJoin} iconAfter={<ArrowIcon />}>
               {status === 'upcoming' ? join.join : 'Join now'}
             </Button>
             <Button variant="text" href="#/ask">
