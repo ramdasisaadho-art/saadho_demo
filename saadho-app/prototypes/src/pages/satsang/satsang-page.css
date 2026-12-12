@@ -1,0 +1,8 @@
+/* The Satsang page as a whole (SatsangPage.jsx); each section styles itself. */
+
+/* In the mountains: room above the footer for the backdrop's last ridges, the ashram
+   among its cedars, which it draws on the footer's top edge (its height, from
+   himalayaBg.js: 260 / 1600 of the width, at least 140px) */
+.satsang-page[data-backdrop='mountains'] {
+  padding-bottom: max(140px, 16.25vw);
+}

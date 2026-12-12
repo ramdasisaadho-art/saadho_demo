@@ -9,6 +9,12 @@
   background: var(--paper-2);
 }
 
+/* In the mountains: open air instead of sand; the photo's feathered edges meet the scene */
+[data-backdrop='mountains'] .everyone {
+  isolation: auto;
+  background: none;
+}
+
 .everyone__head {
   max-width: 560px;
 }

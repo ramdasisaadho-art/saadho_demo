@@ -188,6 +188,58 @@
   }
 }
 
+/* ---------- In the mountains (tone 'mist') ----------
+   No shade: mist rises from the photo's foot and drifts in from the left, so the garden
+   opens into the drawn valley behind the page (useHimalayaBackdrop), and the words are
+   ink on the mist. The mist belongs to the photo's layer, so it drifts with it. */
+.hero--mist {
+  --mist: var(--paper-sheet);   /* the backdrop's sky, where it begins */
+  background: none;
+  color: var(--ink);
+}
+
+.hero--mist .hero__media {
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 68%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 40%, rgba(0, 0, 0, 0.55) 68%, transparent 94%);
+}
+
+.hero--mist .hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* so the header reads at the top */
+    linear-gradient(180deg, color-mix(in srgb, var(--mist) 50%, transparent), transparent 18%),
+    /* ground for the words */
+    linear-gradient(90deg, color-mix(in srgb, var(--mist) 90%, transparent), color-mix(in srgb, var(--mist) 58%, transparent) 30%, transparent 56%);
+}
+
+/* On two lines at every width, so the title rests on the mist beside Gurudev, not over him */
+.hero--mist h1 {
+  max-width: 10ch;
+}
+
+.hero--mist .hero__lede {
+  color: var(--ink-2);
+}
+
+.hero--mist .hero__ctas .btn--text {
+  color: var(--ink);
+}
+
+/* Phones: the words fill the lower half, so the photo dissolves sooner, over the face's
+   shoulders, and the mist comes up from below rather than from the side */
+@media (max-width: 860px) {
+  .hero--mist .hero__media {
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.5) 50%, transparent 74%);
+    mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, 0.5) 50%, transparent 74%);
+  }
+
+  .hero--mist .hero__media::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--mist) 50%, transparent), transparent 16%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__media,
   .hero__img,

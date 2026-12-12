@@ -22,6 +22,9 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
     ?menu=next                        phone menu: feature the next Satsang above Donate / You
     ?bar=text                         phone bottom bar: words only, no icons
+    ?bg=mountains                     the Satsang page set in the Himalayas: the scene descends as you
+                                      scroll and ends at dusk above the ashram (warm evening;
+                                      &dusk=alpenglow for the rose one)
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
 const params = new URLSearchParams(window.location.search);
@@ -166,7 +169,11 @@ export default function App() {
       />
       {/* The page rests behind the open menu: out of reach of focus and readers */}
       <div inert={menuOpen}>
-        <SatsangPage now={now} />
+        <SatsangPage
+          now={now}
+          backdrop={params.get('bg') === 'mountains' ? 'mountains' : 'paper'}
+          dusk={params.get('dusk') === 'alpenglow' ? 'alpenglow' : 'warm'}
+        />
         <Footer />
       </div>
       <MenuOverlay

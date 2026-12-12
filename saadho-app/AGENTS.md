@@ -19,8 +19,9 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
                            navContent.js (checks content), useNavLayout.js (full vs compact)
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js
   src/pages/               pages, each with its copy in a content.js
-  scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs (icons and
-                           emblems from ../saadho-animations)
+  scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs,
+                           sync-himalaya.mjs (icons, emblems and the Himalaya backdrop from
+                           ../saadho-animations)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
