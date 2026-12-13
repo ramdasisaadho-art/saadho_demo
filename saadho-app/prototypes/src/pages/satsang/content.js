@@ -1,5 +1,7 @@
 /* Copy for the Satsang page (non-live), from ref/Satsang 1.1.docx.
-   Each section carries its own photo (and the steps their emblems), as the CMS will send them. */
+   Each section carries its own photos and emblems, as the CMS will send them. Where a
+   section lights its words one at a time, the copy is given in those pieces (phrases,
+   sentences, lines), in reading order. */
 import { PHOTOS } from '../../assets.js';
 
 /*
@@ -20,13 +22,18 @@ export const hero = {
 
 export const intro = {
   title: 'Bring back who you really are',
-  lede: 'Feeling stuck somewhere in life? You are in the right place.',
-  body: [
-    'What you call yourself is mostly impressions gathered since childhood: borrowed beliefs, borrowed dreams, borrowed ideas of what success should look like. They are not you.',
-    'In Satsang, even a small glimpse of your own truth dissolves many of these layers. Slowly, you come back to your real self.',
-  ],
-  // Set apart from the body as the line that stays with you
+  // Each phrase lights in turn as the section is read
+  lede: ['Feeling stuck somewhere in life?', 'You are in the right place.'],
+  // The layers: what you call yourself, the borrowed layers (which thin into mist), and what they are not
+  layers: {
+    lead: 'What you call yourself is mostly impressions gathered since childhood:',
+    borrowed: ['borrowed beliefs,', 'borrowed dreams,', 'borrowed ideas of what success should look like.'],
+    not: 'They are not you.',
+  },
+  // Painted in beneath the layers as they lift: the drop at rest in its ripples (Dhyan)
+  emblem: 'dhyan',
   emphasis: 'Underneath, you are very pure.',
+  after: 'In Satsang, even a small glimpse of your own truth dissolves many of these layers. Slowly, you come back to your real self.',
 };
 
 export const transmission = {
@@ -40,6 +47,7 @@ export const transmission = {
       n: '01',
       // The mind understanding: the drop shining over the waves, as understanding dawns
       emblem: 'gyan',
+      photo: PHOTOS.listening,
       title: 'Listening',
       text: 'Your mind listens to the words and understands them.',
     },
@@ -47,6 +55,7 @@ export const transmission = {
       n: '02',
       // The open heart, and the drop rising out of it
       emblem: 'bhakti',
+      photo: PHOTOS.receiving,
       title: 'Receiving the transmission',
       text: 'If your heart is open, filled with reverence and devotion, receiving happens. A silent transmission of consciousness energy (Chaitanya) reaches you, even across thousands of kilometres, even through a screen.',
     },
@@ -54,6 +63,7 @@ export const transmission = {
       n: '03',
       // The fire of transformation: the lotus from the mud, a flame at its heart
       emblem: 'sadhana',
+      photo: PHOTOS.transformation,
       title: 'Transformation',
       text: 'What you only listen to, you may forget. What you receive becomes part of you. It goes into your cellular system, and that is how transformation happens.',
     },
@@ -63,30 +73,43 @@ export const transmission = {
 export const live = {
   photo: PHOTOS.liveSatsang,
   title: 'Live Satsangs',
-  statement: 'Live Satsang is a high-intensity transmission process. The recording carries it too, more softly.',
+  // The live sentence lights to full ink as it is read; its echo only to a softer tone
+  statement: {
+    live: 'Live Satsang is a high-intensity transmission process.',
+    echo: 'The recording carries it too, more softly.',
+  },
   wishIntro: 'Through Satsang, it is Gurudev’s wish:',
+  // Each wish with its emblem, painted on as it is reached
   wishes: [
-    'To simplify life and make it more joyful.',
-    'To demystify spirituality, and make it real, accessible and experiential in everyday life.',
-    'To help each of us live our utmost potential.',
+    // Action: what was understood flows on as moving water
+    { emblem: 'karma', text: 'To simplify life and make it more joyful.' },
+    // Seeing: the Guru's fire, past ready-made answers
+    { emblem: 'guru', text: 'To demystify spirituality, and make it real, accessible and experiential in everyday life.' },
+    // Selfless action: an open hand giving the flame away
+    { emblem: 'seva', text: 'To help each of us live our utmost potential.' },
   ],
 };
 
 export const everyone = {
+  // "Satsang is for…", finished in turn by each person it is for, each with a photo,
+  // and at last by "everyone", over the seekers in their field
+  lead: 'Satsang is for',
+  every: 'everyone',
   photo: PHOTOS.everyone,
-  title: 'Satsang is for everyone',
   text: 'No prior spiritual background, special preparation, or age limit is required.',
   people: [
-    'A student searching for direction',
-    'A parent navigating the demands of life',
-    'A professional seeking balance and fulfilment',
-    'Someone working through relationships or life’s uncertainties',
-    'A sadhak deepening their spiritual journey',
+    { text: 'a student searching for direction', photo: PHOTOS.student },
+    { text: 'a parent navigating the demands of life', photo: PHOTOS.parent },
+    { text: 'a professional seeking balance and fulfilment', photo: PHOTOS.professional },
+    { text: 'someone working through relationships or life’s uncertainties', photo: PHOTOS.uncertain },
+    { text: 'a sadhak deepening their spiritual journey', photo: PHOTOS.sadhak },
   ],
 };
 
 export const testimonials = {
   title: 'What people have felt, in Satsang',
+  // The featured voice comes first and is set large, then every third after it. A voice with a
+  // photo turns the scene beside the voices to that moment of the ashram's life as it is read.
   items: [
     {
       name: 'Swati Khullar',
@@ -95,8 +118,9 @@ export const testimonials = {
     },
     {
       name: 'Payal Madan',
-      // Set large, above the others (if none is featured, the first is)
+      // First, and set large (if none is featured, the first voice is)
       featured: true,
+      photo: PHOTOS.sangha,
       quote:
         'There’s never been a question that you haven’t offered a new perspective to. It’s extremely humbling to hear you speak, like I literally feel you turn our souls inside out and give it a good shake.',
     },
@@ -107,6 +131,7 @@ export const testimonials = {
     },
     {
       name: 'Aparna',
+      photo: PHOTOS.seva,
       quote: 'Tears of joy and gratitude flowed with every word. We are so blessed to be in your presence and guidance.',
     },
     {
@@ -121,6 +146,7 @@ export const testimonials = {
     },
     {
       name: 'Harsha',
+      photo: PHOTOS.ashram,
       quote:
         'Each time, Gurudev touches a chord. Only a realized Guru can share such deep truth so simply.\nPlease bless us to become ready. I bow at your lotus feet.',
     },
@@ -140,16 +166,54 @@ export const testimonials = {
 export const join = {
   photo: PHOTOS.join,
   title: 'Join the Live Satsang with Gurudev',
-  line: 'Every Sunday, 8:00 to 9:00 AM IST · Live · Online · Free',
+  // The facts of every Satsang, shown in a row with dots between
+  line: ['Every Sunday, 8:00 to 9:00 AM IST', 'Live', 'Online', 'Free'],
   join: 'Join on Sunday',
   joinLive: 'Join now',
   ask: 'Ask Gurudev',
   note: 'The live link opens after 7:30 AM on Satsang Sundays.',
-  // Beside a coming Sunday whose language isn't set yet (a 5th Sunday)
-  noLanguage: 'Language to be shared',
+  // Above the next Satsang's date (only the next is shown: the schedule can change)
+  next: 'Next Satsang',
+  // …and once its doors are open (Sunday from 7:30 AM IST)
+  today: 'Today',
 };
 
-export const register = {
-  title: 'Satsang with Gurudev',
-  intro: 'Weekly Satsang live links are shared on email and in the Saadho Satsang WhatsApp Community.',
+// Prototype: the hero panel study's draft copy, pending editorial approval.
+export const satsangPanelCopy = {
+  close: 'Close',
+  sending: 'Sending',
+  failure: 'We couldn’t send that just now. Please try again.',
+  person: {
+    name: { label: 'Name', missing: 'Please add your name' },
+    email: { label: 'Email', missing: 'Please add your email', invalid: 'Please check your email' },
+    phone: { label: 'WhatsApp number', missing: 'Please add your number', invalid: 'Please check your number' },
+    city: { label: 'City', missing: 'Please add' },
+    country: { label: 'Country', missing: 'Please choose' },
+    dial: 'Country code',
+  },
+  join: {
+    title: 'Join the Sunday Satsang',
+    intro: 'Leave your details and you’ll receive the link to our WhatsApp group, where the live link is shared every Sunday.',
+    done: {
+      emblem: 'sangha',
+      title: 'You are registered',
+      text: 'One last step: join the Saadho Satsang WhatsApp group. Every Sunday, the link to the live Satsang is shared there.',
+      note: 'Next Satsang: {when}. The live link opens after 7:30 AM.',
+      action: 'Join the WhatsApp group',
+      copy: 'Copy link',
+      copied: 'Copied',
+    },
+  },
+  ask: {
+    question: 'What would you like to ask?',
+    missing: 'Write your question here first',
+    continue: 'Continue',
+    edit: 'Edit',
+    send: 'Send my question',
+    done: {
+      emblem: 'bhakti',
+      title: 'Your question is on its way to Gurudev',
+      text: 'Thank you for asking from the heart.',
+    },
+  },
 };

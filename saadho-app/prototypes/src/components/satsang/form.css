@@ -1,79 +1,4 @@
-.rform {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  flex: 1;
-}
-
-.rform__intro {
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-
-.rform__progress {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.rform__progress li {
-  height: 3px;
-  border-radius: 3px;
-  background: var(--line);
-  transition: background-color 500ms var(--ease);
-}
-
-.rform__progress li.is-on {
-  background: var(--clay-500);
-}
-
-.rform__step {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  animation: rform-in 500ms var(--ease);
-}
-
-@keyframes rform-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-.rform__submit {
-  width: 100%;
-  margin-top: 6px;
-}
-
-.rform__submit:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-.rform__links {
-  display: flex;
-  justify-content: space-between;
-}
-
-.rform__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--clay-600);
-  border-radius: 4px;
-}
-
-.rform__link svg {
-  width: 15px;
-  height: 15px;
-}
-
-/* ---------- Fields ---------- */
-
+/* The sign-in form and its code entry use these fields. */
 .field {
   display: flex;
   flex-direction: column;
@@ -87,8 +12,7 @@
   color: var(--ink-2);
 }
 
-.field input,
-.field select {
+.field input {
   width: 100%;
   height: 50px;
   padding: 0 16px;
@@ -102,8 +26,7 @@
     box-shadow var(--dur) var(--ease);
 }
 
-.field input:focus,
-.field select:focus {
+.field input:focus {
   outline: none;
   border-color: var(--clay-500);
   box-shadow: var(--ring-focus);
@@ -112,16 +35,6 @@
 .field__help {
   font-size: var(--fs-xs);
   color: var(--ink-3);
-}
-
-.field__phone {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 8px;
-}
-
-.field__phone select {
-  padding: 0 10px;
 }
 
 .field__otp {
@@ -135,94 +48,4 @@
   padding: 0;
   text-align: center;
   font: 500 1.375rem/1 var(--font-serif);
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.field-row--3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-@media (max-width: 480px) {
-  .field-row--3 {
-    grid-template-columns: 1fr 1fr;
-  }
-  .field-row--3 > :first-child {
-    grid-column: 1 / -1;
-  }
-}
-
-/* ---------- Done ---------- */
-
-.rform__done {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding-top: 8px;
-  animation: rform-in 600ms var(--ease);
-}
-
-.rform__check {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--moss-soft);
-  color: var(--moss);
-}
-
-.rform__check svg {
-  width: 24px;
-  height: 24px;
-}
-
-.rform__done h3 {
-  font-size: var(--fs-xl);
-}
-
-.rform__done strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.rform__channels {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
-.rform__channels li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: var(--fs-sm);
-}
-
-.rform__channels svg {
-  width: 18px;
-  height: 18px;
-  color: var(--clay-500);
-  flex: none;
-}
-
-.rform__note {
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-}
-
-.rform__mark {
-  width: 48px;
-  margin: 12px 0 0;
-  color: var(--clay-300);
 }

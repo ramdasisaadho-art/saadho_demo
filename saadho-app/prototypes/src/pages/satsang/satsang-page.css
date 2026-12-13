@@ -4,5 +4,7 @@
    among its cedars, which it draws on the footer's top edge (its height, from
    himalayaBg.js: 260 / 1600 of the width, at least 140px) */
 .satsang-page[data-backdrop='mountains'] {
+  /* The sky at the top of the backdrop, which photos dissolve into and words rest on */
+  --mist: var(--paper-sheet);
   padding-bottom: max(140px, 16.25vw);
 }

@@ -109,3 +109,16 @@ export function formatCountdown(ms) {
   if (h > 0) return m > 0 ? `${plural(h, 'hour')}, ${m} min` : plural(h, 'hour');
   return `${Math.max(m, 1)} min`;
 }
+
+/** When a session is, in a few calm words: "In 17 hours, 39 min", "The doors are open" or "Live now". */
+export function formatWhen(session, status, now) {
+  if (status === 'live') return 'Live now';
+  if (status === 'open') return 'The doors are open';
+  return `In ${formatCountdown(session.start - now)}`;
+}
+
+/** The start time in India, for the registration sheet. */
+export function formatSatsangTime(date) {
+  const time = fmt({ hour: 'numeric', minute: '2-digit', hour12: true }).format(date);
+  return `${time.toUpperCase()} IST`;
+}

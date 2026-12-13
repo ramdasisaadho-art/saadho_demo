@@ -79,6 +79,60 @@ export function useInView(ref, amount = 0.3) {
   return inView;
 }
 
+// How far above the screen a focus region reaches: further than any page, so an item that
+// has scrolled off the top (however fast) still counts as passed
+const ABOVE_ANY_PAGE = 1000000;
+
+/**
+ * How far the reader has come through a list: how many of its items have crossed a focus
+ * line across the screen (their top at or above it). A held scene beside the list follows
+ * it: the step, the person or the voice being read.
+ *
+ * itemsRef: a ref holding the items' elements, in order (as they are when it starts).
+ * line():   the line's distance from the top of the screen, in px. Measured when it starts
+ *           and whenever the window changes size (keep it stable, with useCallback).
+ * Returns the count (0 until the first item crosses).
+ *
+ * Nothing is measured while scrolling: an IntersectionObserver watches the region above the
+ * line, and an item has crossed exactly while it is in that region.
+ */
+export function useFocusCount(itemsRef, line) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const items = itemsRef.current.filter(Boolean);
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window)) {
+      setCount(items.length);
+      return;
+    }
+    const crossed = new Set();
+    let io = null;
+    const watch = () => {
+      io?.disconnect();
+      crossed.clear();
+      const below = Math.max(0, window.innerHeight - line());
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) crossed.add(e.target);
+            else crossed.delete(e.target);
+          }
+          setCount(crossed.size);
+        },
+        { rootMargin: `${ABOVE_ANY_PAGE}px 0px ${-below}px 0px` },
+      );
+      items.forEach((el) => io.observe(el));
+    };
+    watch();
+    window.addEventListener('resize', watch);
+    return () => {
+      window.removeEventListener('resize', watch);
+      io.disconnect();
+    };
+  }, [itemsRef, line]);
+  return count;
+}
+
 /** Closes something on Escape and on a click outside `ref`. */
 export function useDismiss(ref, open, onClose) {
   useEffect(() => {
@@ -108,36 +162,51 @@ export function useScrollLock(locked) {
 
 /**
  * What a floating bar sits over: 'dark' when a section marked data-nav="dark"
- * (photo hero, dark sections, footer) is under the probe line, else 'light'.
+ * (dark sections, the footer) is under the probe line, else 'light'.
  * The probe is `offset` px from the top edge, or from the bottom edge.
+ *
+ * Nothing is measured while scrolling: an IntersectionObserver watches a 1px line across the
+ * screen at the probe (marks that move with the page's scroll-driven light included). Marked
+ * sections that come or go later are picked up as they do.
  */
 export function useSurfaceUnder(offset = 40, edge = 'top') {
   const [surface, setSurface] = useState('light');
   useEffect(() => {
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      const probeY = edge === 'top' ? offset : window.innerHeight - offset;
-      let dark = false;
-      for (const el of document.querySelectorAll('[data-nav="dark"]')) {
-        const r = el.getBoundingClientRect();
-        if (r.top <= probeY && r.bottom > probeY) {
-          dark = true;
-          break;
-        }
-      }
-      setSurface(dark ? 'dark' : 'light');
+    if (!('IntersectionObserver' in window)) return;
+    const under = new Set();
+    let io = null;
+    let marked = [];
+    const watch = () => {
+      io?.disconnect();
+      under.clear();
+      const vh = window.innerHeight;
+      const y = edge === 'top' ? offset : vh - offset;
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) under.add(e.target);
+            else under.delete(e.target);
+          }
+          setSurface(under.size ? 'dark' : 'light');
+        },
+        { rootMargin: `${-y}px 0px ${-(vh - y - 1)}px 0px` },
+      );
+      marked = [...document.querySelectorAll('[data-nav="dark"]')];
+      marked.forEach((el) => io.observe(el));
+      if (!marked.length) setSurface('light');
     };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(check);
-    };
-    check();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    // Watch again only when the set of marked sections changes
+    const mo = new MutationObserver(() => {
+      const now = document.querySelectorAll('[data-nav="dark"]');
+      if (now.length !== marked.length || [...now].some((el, i) => el !== marked[i])) watch();
+    });
+    watch();
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-nav'] });
+    window.addEventListener('resize', watch);
     return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', watch);
+      mo.disconnect();
+      io.disconnect();
     };
   }, [offset, edge]);
   return surface;
@@ -146,6 +215,7 @@ export function useSurfaceUnder(offset = 40, edge = 'top') {
 /**
  * True once the page scrolls past `enter` px; false again only above `leave` px.
  * The gap (hysteresis) keeps the header from flickering at the threshold.
+ * It reads only the scroll offset, which costs nothing (no layout), so it simply listens.
  */
 export function useScrollState(enter = 80, leave = 32) {
   const [on, setOn] = useState(false);

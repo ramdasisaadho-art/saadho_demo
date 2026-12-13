@@ -11,6 +11,14 @@
   initial-value: 0%;
 }
 
+/* How far a held scene's light reaches across it (the transmission's steps): registered so
+   it eases as each step deepens the light */
+@property --reach {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 54%;
+}
+
 /* A ripple's radius (the phone menu opening from its button, Donate's sheet spreading
    from the pill, Donate's pulse in the phone menu): registered so it widens smoothly */
 @property --rip {

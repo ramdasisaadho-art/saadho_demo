@@ -10,7 +10,10 @@ import { useEffect } from 'react';
  * options: null (no backdrop), or { dusk: 'warm' | 'alpenglow', veil: 0–1 (how much the
  *   scene softens mid-page, for reading) }
  * Its code is fetched only when a page asks for it. The page keeps its sections clear
- * where the mountains should show, and leaves room above the footer for the ridge.
+ * where the mountains should show, and leaves room above the footer for the ridge. A dark
+ * section marked data-hbg-night brings night over the scene as it passes (the land turns to
+ * its evening and darkens into silhouette, then lifts again); it must be on the page when the
+ * scene mounts.
  */
 export function useHimalayaBackdrop(options) {
   const on = Boolean(options);

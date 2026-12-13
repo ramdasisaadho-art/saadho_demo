@@ -45,7 +45,7 @@ Open **Terminal**: press ⌘ Space, type `Terminal`, press Enter. Go to the repo
 make                          # list everything you can open
 make satsang-v4               # open a study, here the Satsang page v4
 make app                      # open the React prototype (the first time, it installs its packages: about a minute)
-make app Q='?bg=mountains'    # the prototype's Satsang page set in the Himalayas
+make app Q='?bg=paper'        # preview the prototype's Satsang page on plain paper
 make stop                     # stop the servers make started
 ```
 
@@ -80,7 +80,7 @@ npm install        # the first time only; takes about a minute
 npm run dev
 ```
 
-Leave this window open, and visit **http://localhost:5180** in your browser. For the Satsang page in the Himalayas, visit **http://localhost:5180/?bg=mountains**.
+Leave this window open and visit **http://localhost:5180** in your browser. Add `?bg=paper` to preview the Satsang page on plain paper.
 
 **Window 2, the studies:**
 
@@ -120,7 +120,7 @@ With the servers running, these are the addresses to open. On a Mac, the `make` 
 | Mobile menu and bottom bar | `make menu` | http://127.0.0.1:5190/menu/index.html |
 | Mobile menu demo | `make menu-demo` | http://127.0.0.1:5190/menu/demo.html |
 | React prototype | `make app` | http://localhost:5180 |
-| React prototype, in the Himalayas | `make app Q='?bg=mountains'` | http://localhost:5180/?bg=mountains |
+| React prototype, on plain paper | `make app Q='?bg=paper'` | http://localhost:5180/?bg=paper |
 | Site plan | `make site-plan` | No server: open `saadho-app/ref/Saadho Site Plan.html` from disk (double-click it) |
 
 **Preview parameters** change what a page shows (another time of day, a drawer open, a different evening). Add them to the end of the address, like `http://127.0.0.1:5190/satsang/v4.html?dusk=warm`, or with make: `make satsang-v4 Q='?dusk=warm'`. Each demo's parameters are listed below.
@@ -270,7 +270,7 @@ Reference: every page, drawer and pop-up of the public site and My Sadhana Space
 
 The site in React, in `saadho-app/prototypes/`, with the real header, navigation and pages. Its photos come from `saadho-app/assests/`. See its [README](saadho-app/prototypes/README.md) for the structure and all its preview parameters.
 
-**In the Himalayas: `make app Q='?bg=mountains'`** (or http://localhost:5180/?bg=mountains). The same Satsang page set in the Himalaya background. The scene descends as you scroll and ends at dusk above the drawn ashram. Add `&dusk=alpenglow` for the rose evening instead of the warm one.
+The Satsang page opens in the Himalayas. The scene descends as you scroll and ends at dusk above the drawn ashram. Use `?dusk=alpenglow` for the rose evening or `?bg=paper` for plain paper.
 
 ![The React prototype in the Himalayas: the hero photo dissolving into the peaks](docs/screenshots/app-mountains.jpg)
 

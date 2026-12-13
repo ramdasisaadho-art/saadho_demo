@@ -37,6 +37,18 @@ const HimalayaBg = {};
  * With prefers-reduced-motion (or intensity 0) nothing moves: the scene holds a middle view of the
  * descent, and the dusk colour change still follows the scroll.
  *
+ * Night:     a dark section marked data-hbg-night brings a night over the scene as it passes. While
+ *            its top edge climbs the screen the scene turns to its evening light, then night falls on
+ *            it from the valleys up: the land darkens into silhouette (it is shaded, not painted
+ *            over) until its brightest sky meets the footer's colour. While the section's bottom edge
+ *            climbs the screen the night lifts the same way, upwards, and the morning returns. The
+ *            page lays its own dark over the deepest part. Two custom properties on the section move
+ *            the night relative to its edges, in screens of scroll (default 0: the night falls as the
+ *            top edge crosses the screen, lifts as the bottom edge does):
+ *            --hbg-night-fall: .2;  --hbg-night-lift: -.25;   (sections are found when the scene mounts)
+ *            Under reduced motion the night fades in and out in place, late in the fall and early
+ *            in the lift, so the page's words are never read through it.
+ *
  * Motion: where the browser has scroll timelines (ScrollTimeline), the whole descent runs on the
  * browser's own scroll, on the compositor: no script per frame, and the far ranges stay locked to
  * the footer's ridge as it arrives. Elsewhere a frame loop eases the descent towards the scroll.
@@ -79,12 +91,13 @@ const HimalayaBg = {};
     forestBack: '#7A6B65', forest: '#62524A', forest2: '#8C7D77',
     cloudLight: '#F6DED6', cloudShade: '#C9BFC8', cloudWarm: '#EFD3CA', cloudSky: '#EBDBD7', wisp: '#F3E5DF'
   };
-  // sky: the evening sky behind everything; tone: its colour where it meets the footer's ridge
+  // sky: the evening sky behind everything; tone: its colour where it meets the footer's ridge;
+  // glow: the afterglow on the edge of a night's shadow, as it climbs the land and as it lifts
   var DUSKS = {
-    warm: { C: WARM, tone: '#F0D0B7',
+    warm: { C: WARM, tone: '#F0D0B7', glow: '#E6A88C',
       sky: 'radial-gradient(60% 45% at 70% 40%,rgba(255,212,172,.8),rgba(255,212,172,0) 72%),' +
            'linear-gradient(180deg,#F7EBDF 0%,#F5E0CD 38%,#F0D0B7 62%,#E9C6AC 100%)' },
-    alpenglow: { C: ALPENGLOW, tone: '#E9C4BE',
+    alpenglow: { C: ALPENGLOW, tone: '#E9C4BE', glow: '#D99CA4',
       sky: 'radial-gradient(70% 38% at 32% 44%,rgba(255,238,218,.6),rgba(255,238,218,0) 72%),' +
            'linear-gradient(180deg,#CFE4E5 0%,#E6F0EC 16%,#F6F3E8 28%,#FBE9DA 38%,#F5D3C6 50%,#E8BFBE 62%,#C9B3BA 76%,#9FA9B3 100%)' }
   };
@@ -565,6 +578,8 @@ const HimalayaBg = {};
     '.hbg__veil{position:absolute;inset:0;opacity:0;will-change:opacity;' +
     'background:linear-gradient(180deg,rgba(250,245,236,.35),rgba(250,243,230,.9))}' +
     '.hbg__grain{position:absolute;inset:0;background-image:' + GRAIN + ';opacity:.28}' +
+    // the night: a tall shade (dusk, night, dawn) multiplied into everything under it
+    '.hbg__night{position:absolute;left:0;top:0;width:100%;mix-blend-mode:multiply;will-change:transform,opacity}' +
     // height follows the width (not aspect-ratio, which would widen the box past the footer once min-height applies)
     '.hbg-crown{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:max(140px,' + (100 * CROWN_H / CROWN_W) + 'vw);overflow:hidden;pointer-events:none}' +
     '.hbg-crown>svg{position:absolute;left:0;top:0;width:100%;height:100%}' +
@@ -668,6 +683,36 @@ const HimalayaBg = {};
       lampEl = crown.children[1];
     }
 
+    /* nights: dark sections that bring night over the scene as they pass. One shade serves them all:
+       light multiplied into the scene, so the land darkens into silhouette instead of being covered.
+       Its colour takes the evening sky down to the footer's own dark, where the page's dark begins. */
+    var nightEls = [].slice.call(document.querySelectorAll('[data-hbg-night]'));
+    var nights = [], nightEl = null;
+    // The shade's height in screens: its dusk (long, so the night comes on slowly), the night, its dawn
+    var DUSK_H = 1.5, DAWN_H = 1, NIGHT_H = DUSK_H + 1 + DAWN_H;
+    // Reduced motion, where the shade fades in place: it deepens only from this far into the fall
+    // (as the moving shade nears the top of the screen), and is gone this far into the lift (as
+    // the moving one clears the foot), so words still on screen are never read through it
+    var STILL_FALL = 0.4, STILL_LIFT = 0.6;
+    if (nightEls.length) {
+      var ground = (footer && fc) || hexRGB(opts.footerColor || FOOTER_FALLBACK), tone = hexRGB(dusk.tone), glow = hexRGB(dusk.glow);
+      var night = [0, 1, 2].map(function (c) { return Math.min(255, 255 * ground[c] / tone[c]); });
+      // Each edge, from the clear sky in: the afterglow warms the land, then it deepens into night
+      // (eased, so neither the dusk nor the dawn shows where it starts)
+      var edge = [[glow, 0], [glow, 0.45], [mixA(glow, night, 0.5), 0.75], [night, 0.92], [night, 1]];
+      var stops = function (from, h, up) {
+        return edge.map(function (e, i) {
+          var c = up ? e : edge[4 - i];
+          return 'rgba(' + c[0].map(Math.round).join(',') + ',' + c[1] + ') ' + ((from + h * i / 4) / NIGHT_H * 100).toFixed(3) + '%';
+        });
+      };
+      nightEl = document.createElement('div');
+      nightEl.className = 'hbg__night';
+      nightEl.style.height = NIGHT_H * 100 + '%';
+      nightEl.style.background = 'linear-gradient(180deg,' + stops(0, DUSK_H, true).concat(stops(DUSK_H + 1, DAWN_H, false)).join(',') + ')';
+      root.appendChild(nightEl);
+    }
+
     /* scroll engine
        Everything below is a function of the scroll position alone. With scroll timelines the browser
        runs it: each piece becomes keyframes along the page's own scroll, played on the compositor.
@@ -678,6 +723,9 @@ const HimalayaBg = {};
     var intensity = Math.min(1.5, opts.intensity == null ? 1 : opts.intensity);
     var veil = opts.veil == null ? 0.3 : opts.veil;
     var LEAD = 0.3;                         // dusk starts this many viewports before the footer edge shows
+    // A night's evening light (in screens of scroll): it begins this far before the shade climbs, and
+    // returns to day this far after the shade starts to lift, each change taking EVE_SPAN
+    var EVE_LEAD = 0.4, EVE_LAG = 0.5, EVE_SPAN = 0.8;
     var se = document.scrollingElement || document.documentElement;
     var useTimeline = opts.timeline !== false && typeof window.ScrollTimeline === 'function' && typeof root.animate === 'function';
     var vh = 0, vw = 0, smax = 0, fTop = 0, crownH = 0, qEnd = 0;
@@ -694,6 +742,15 @@ const HimalayaBg = {};
         crownH = crown.offsetHeight;
         qEnd = Math.min(smax, fTop - crownH - vh);   // the descent completes as the footer's ridge comes into view
       }
+      // each night as two scroll positions: a, where its shade starts to climb the screen; b, where it starts to lift
+      var y0 = window.scrollY || se.scrollTop;
+      nights = nightEls.map(function (el) {
+        var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        return {
+          a: r.top + y0 - vh * (1 - (parseFloat(cs.getPropertyValue('--hbg-night-fall')) || 0)),
+          b: r.bottom + y0 - vh * (1 - (parseFloat(cs.getPropertyValue('--hbg-night-lift')) || 0))
+        };
+      });
     }
     function readScroll() {
       var y = window.scrollY || se.scrollTop;
@@ -719,6 +776,31 @@ const HimalayaBg = {};
     function lampO(d) { return smoothstep(clamp01(d * 1.25 - 0.25)); }   // the lamp comes on as the light fades
     function veilO(pos, d) { return (smax > 0 ? clamp01(pos / smax) : 0) * veil * (1 - d); }
 
+    // The night whose time it is: the last to have begun (its evening light included), else the first
+    function nightFor(pos) {
+      var w = nights[0];
+      for (var i = 1; i < nights.length; i++) if (pos >= nights[i].a - EVE_LEAD * vh) w = nights[i];
+      return w;
+    }
+    // A night's shade at this moment, as keyframe values. It climbs two screens for each screen of
+    // scroll, so it reads as light rather than a band: from just below the screen to covering it as
+    // the night falls, then on up and away as it lifts. Reduced motion: it covers the screen and fades.
+    function shadeOf(w, pos) {
+      var f = clamp01((pos - w.a) / ((1 + DUSK_H) * vh / 2)), l = clamp01((pos - w.b) / ((1 + DAWN_H) * vh / 2));
+      var y = still() ? -DUSK_H : 1 - f * (1 + DUSK_H) - l * (1 + DAWN_H);   // its top, in screens from the screen's top
+      var o = smoothstep(clamp01((f - STILL_FALL) / (1 - STILL_FALL))) * (1 - smoothstep(clamp01(l / STILL_LIFT)));
+      return { transform: 'translate3d(0,' + (y / NIGHT_H * 100).toFixed(3) + '%,0)', opacity: still() ? o : 1 };
+    }
+    function shadeAt(pos) { return shadeOf(nightFor(pos), pos); }
+    // The evening light around a night: the scene's dusk colours, before its shade climbs and after it lifts
+    function eveAt(pos) {
+      var w = nightFor(pos);
+      return w ? smoothstep(clamp01((pos - w.a + EVE_LEAD * vh) / (EVE_SPAN * vh))) *
+        (1 - smoothstep(clamp01((pos - w.b - EVE_LAG * vh) / (EVE_SPAN * vh)))) : 0;
+    }
+    // The scene's colours: the footer's dusk or a night's evening, whichever is deeper
+    function sceneDusk(pos) { return Math.max(duskAt(pos), eveAt(pos)); }
+
     // Frame loop: set everything for this moment (pos eased, raw the page's own scroll)
     function apply(pos, raw) {
       var d = duskAt(raw);
@@ -727,13 +809,18 @@ const HimalayaBg = {};
         for (var c = 0; c < crownEls.length; c++) crownEls[c].style.transform = crownT(c, d);
         lampEl.style.opacity = lampO(d).toFixed(3);
       }
-      var o = d.toFixed(3);
+      var e = sceneDusk(raw), o = e.toFixed(3);
       for (var j = 0; j < duskEls.length; j++) duskEls[j].style.opacity = o;
-      if ((d > 0.995) !== dayHidden) {
+      if ((e > 0.995) !== dayHidden) {
         dayHidden = !dayHidden;
         for (var h = 0; h < dayEls.length; h++) dayEls[h].style.visibility = dayHidden ? 'hidden' : '';
       }
       veilEl.style.opacity = veilO(raw, d).toFixed(3);
+      if (nightEl) {
+        var sh = shadeAt(raw);
+        nightEl.style.transform = sh.transform;
+        nightEl.style.opacity = sh.opacity.toFixed(3);
+      }
     }
     function frame(now) {
       var dt = last ? Math.min(50, now - last) : 16.67;
@@ -764,6 +851,14 @@ const HimalayaBg = {};
         var s1 = Math.min(smax, fTop), s0 = fTop - crownH - vh * (1 + LEAD);
         for (var n = 0; n <= 24; n++) curve.push(s0 + (s1 - s0) * n / 24);
       }
+      // …as do the nights' evening light, and their shade (whose fade, under reduced motion, is a curve too)
+      var shadePts = [];
+      nights.forEach(function (w) {
+        for (var n = 0; n <= 12; n++) {
+          curve.push(w.a - EVE_LEAD * vh + EVE_SPAN * vh * n / 12, w.b + EVE_LAG * vh + EVE_SPAN * vh * n / 12);
+          shadePts.push(w.a + (1 + DUSK_H) * vh / 2 * n / 12, w.b + (1 + DAWN_H) * vh / 2 * n / 12);
+        }
+      });
       // keyframes from 0 to the end of the scroll, in order, at least half a pixel apart
       function at(list) {
         var v = [0, smax].concat(list).filter(function (x) { return x >= 0 && x <= smax; }).sort(function (x, y) { return x - y; });
@@ -784,17 +879,29 @@ const HimalayaBg = {};
           return f;
         });
       });
-      duskEls.forEach(function (el) { run(el, curve, function (pos) { return { opacity: duskAt(pos) }; }); });
+      duskEls.forEach(function (el) { run(el, curve, function (pos) { return { opacity: sceneDusk(pos) }; }); });
       // the daytime copies step out once dusk is complete, so no light edge shows through
-      dayEls.forEach(function (el) { run(el, curve, function (pos) { return { opacity: duskAt(pos) > 0.995 ? 0 : 1 }; }); });
+      dayEls.forEach(function (el) { run(el, curve, function (pos) { return { opacity: sceneDusk(pos) > 0.995 ? 0 : 1 }; }); });
       run(veilEl, curve, function (pos) { return { opacity: veilO(pos, duskAt(pos)) }; });
+      if (nightEl) {
+        // between two nights the shade jumps from above the screen back to below it, unseen
+        var cuts = nights.slice(1).map(function (w) { return w.a - EVE_LEAD * vh; });
+        var kf = [];
+        at(shadePts.concat(cuts)).forEach(function (pos) {
+          var cut = cuts.findIndex(function (c) { return Math.abs(c - pos) <= 0.5; });
+          // at a cut, the night before as it ended, then the next about to begin, at the same moment
+          var frames = cut >= 0 ? [shadeOf(nights[cut], pos), shadeAt(pos)] : [shadeAt(pos)];
+          frames.forEach(function (f) { f.offset = pos / smax; kf.push(f); });
+        });
+        anims.push(nightEl.animate(kf, { timeline: tl, fill: 'both' }));
+      }
     }
 
     // Measure, then bring everything to the current scroll (force: rebuild the timeline keyframes regardless)
     function sync(force) {
       measure();
       if (useTimeline) {
-        var key = [vh, vw, smax, fTop, crownH, intensity, still()].join();
+        var key = [vh, vw, smax, fTop, crownH, intensity, still()].concat(nights.map(function (w) { return w.a + ':' + w.b; })).join();
         if (force || key !== built) { built = key; build(); }
       } else {
         s = readScroll();

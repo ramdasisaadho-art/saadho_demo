@@ -1,60 +1,283 @@
 /* =========================================================
-   Intro (Intro.jsx): one centred column, a page to read.
+   Intro (Intro.jsx): a prologue, told on a card held over the scene.
+   As in the opening lines of a game or a film, nothing waits greyed out: each line comes
+   into focus when it is reached (out of a soft blur, rising a little, as the hero's title
+   does), and until then it simply isn't there, though its place is kept, so nothing shifts.
+   Where scroll timelines exist and the screen is tall enough, the card holds at the centre
+   for --hold of scroll while the story plays, at these points of the hold (contain %):
+     the lede arrives with the card, just before the hold;
+     the layers come into focus line by line (--read-at to --read-to), then a pause;
+     the borrowed layers thin into mist and lift away (--lift-at to --lift-to), and
+       "They are not you." surfaces in the place they leave (--not-at);
+     the drop (Dhyan) is painted in beneath them and lit (--paint-at);
+     "Underneath, you are very pure." comes to light in the drop's warmth (--pure-at);
+     then the card rests a moment, and moves on with the page, every word still clear.
+   Everywhere else it is the same card, every line lit and still, the drop drawn.
    ========================================================= */
 
-.intro__inner {
-  max-width: calc(46rem + var(--gutter) * 2);
+.intro {
+  position: relative;
+  text-align: center;
+  /* The drop's warmth reaches past the words, never past the screen (a phone would zoom out) */
+  overflow-x: clip;
+}
+
+.intro__stage {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  /* Safe: should the copy ever outgrow the screen, the title stays clear of the header */
+  justify-content: safe center;
+  padding: var(--section-y) var(--gutter) 0;
+}
+
+/* A little cloud for the words to rest in, so the scene behind never crosses them */
+.intro__stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4% 0;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--mist) 78%, transparent),
+    color-mix(in srgb, var(--mist) 52%, transparent) 55%,
+    transparent
+  );
+}
+
+.intro__title {
+  max-width: 18ch;
 }
 
 .intro__lede {
-  margin-top: 20px;
-  color: var(--ink-2);
+  margin-top: clamp(14px, 2.2vh, 24px);
+  max-width: 28ch;
 }
 
-.intro__body {
-  margin-top: 28px;
-  max-width: 56ch;
-}
-
-/* The logo's lower wave in clay, drawn on from its left end as it arrives. The drawing is
-   its ::before, so the box itself stays whole for the reveal to notice it arriving. */
-.intro__wave {
+.intro__phrase,
+.intro__line,
+.intro__read,
+.intro__swap,
+.intro__borrowed {
   display: block;
-  margin-top: clamp(44px, 6vw, 64px);
-  width: 64px;
-  height: 18px;
 }
 
-.intro__wave::before {
+.intro__line {
+  text-wrap: balance;
+}
+
+/* Body voice, a little larger (as the hero's lede), so it holds its own beside the statements */
+.intro__layers,
+.intro__coda {
+  font-size: var(--fs-statement-s);
+  line-height: 1.7;
+}
+
+.intro__layers {
+  margin-top: clamp(28px, 5vh, 52px);
+  max-width: 40em;
+}
+
+.intro__not {
+  margin-top: 0.4em;
+}
+
+/* The drop and the words beneath it, which share its light */
+.intro__under {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(22px, 3.6vh, 40px);
+}
+
+/* The lamp-light the drop gives once it is lit, reaching the words beneath */
+.intro__under::before {
   content: '';
-  display: block;
+  position: absolute;
+  inset: -34% -14%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side at 50% 42%,
+    color-mix(in srgb, var(--ochre) 18%, transparent),
+    color-mix(in srgb, var(--ochre) 7%, transparent) 52%,
+    transparent
+  );
+}
+
+.intro__drop {
+  width: clamp(88px, 13vh, 128px);
+  aspect-ratio: 1;
+  color: var(--clay-600);
+}
+
+.intro__emblem {
+  width: 100%;
   height: 100%;
-  background: var(--clay-500);
-  -webkit-mask: var(--logo-wave) center / contain no-repeat;
-  mask: var(--logo-wave) center / contain no-repeat;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path calc(var(--dur-draw) * 3) var(--ease-calm) 200ms;
 }
 
-.intro__wave.reveal {
-  transform: none;
+.intro__pure {
+  margin-top: clamp(12px, 2vh, 20px);
+  max-width: 24ch;
 }
 
-.intro__wave.is-in::before {
-  clip-path: inset(0);
+.intro__after {
+  max-width: calc(44ch + var(--gutter) * 2);
+  margin-top: clamp(28px, 5vh, 48px);
+  padding-bottom: var(--section-y);
 }
 
-.intro__emphasis {
-  margin-top: 22px;
+@media (max-width: 640px) {
+  .intro__layers,
+  .intro__coda {
+    font-size: var(--fs-md);
+  }
 }
 
-/* Reduced motion: the wave fades in whole instead of being drawn */
-@media (prefers-reduced-motion: reduce) {
-  .intro__wave::before {
-    clip-path: none;
+/* ---------- The held scene ---------- */
+@supports (animation-timeline: view()) {
+  @media (min-height: 700px) {
+    .intro {
+      --hold: 130vh;
+      /* The story's moments, as points of the hold */
+      --read-at: 2%;   /* the layers' first line comes into focus… */
+      --read-to: 34%;  /* …and the last has by here; then a pause to take them in */
+      --line: 12%;     /* how long one line takes to come into focus, or to lift */
+      --lift-at: 40%;  /* the borrowed layers begin to thin… */
+      --lift-to: 57%;  /* …and the last is gone by here */
+      --not-at: 47%;   /* "They are not you." surfaces as the last of them lifts */
+      --paint-at: 60%; /* the brush starts on the drop (its gold lights about 11% later) */
+      --pure-at: 76%;  /* the words beneath come to light; after them, the card rests */
+    }
+
+    /* Measured against the whole screen (not the page's scroll padding), so contain 0–100%
+       is exactly the hold */
+    .intro__scene {
+      height: calc(100svh + var(--hold));
+      view-timeline: --intro block;
+      view-timeline-inset: 0px;
+    }
+
+    .intro__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding: calc(var(--nav-h) + 8px) var(--gutter) 16px;
+    }
+
+    .intro__after {
+      margin-top: 0;
+    }
+
+    /* The borrowed layers and the words that replace them share one place, as tall as the
+       layers, so whatever the copy, "They are not you." rests at its middle */
+    .intro__swap {
+      display: grid;
+    }
+
+    .intro__borrowed,
+    .intro__not {
+      grid-area: 1 / 1;
+    }
+
+    .intro__not {
+      align-self: center;
+      margin-top: 0;
+    }
+
+    /* Each line comes into focus over its own stretch. The component numbers the lines of
+       a group (--i of --n); each group spreads them over its stretch, one after another. */
+    .intro__phrase,
+    .intro__read,
+    .intro__not,
+    .intro__pure {
+      animation: intro-focus var(--ease-tone) both;
+      animation-timeline: --intro;
+    }
+
+    /* 1 · Arriving: the lede, as the card rises and settles */
+    .intro__phrase {
+      --at: calc(46% + var(--i) * 26% / max(var(--n) - 1, 1));
+      animation-range: entry var(--at) entry calc(var(--at) + 28%);
+    }
+
+    /* 2 · Reading: the layers, line by line */
+    .intro__read {
+      --at: calc(var(--read-at) + var(--i) * (var(--read-to) - var(--line) - var(--read-at)) / max(var(--n) - 1, 1));
+      animation-range: contain var(--at) contain calc(var(--at) + var(--line));
+    }
+
+    /* 3 · Letting go: the borrowed layers thin into mist and lift, one after another… */
+    .intro__layer {
+      --at: calc(var(--lift-at) + var(--i) * (var(--lift-to) - var(--line) - var(--lift-at)) / max(var(--n) - 1, 1));
+      animation: intro-mist linear both;
+      animation-timeline: --intro;
+      animation-range: contain var(--at) contain calc(var(--at) + var(--line));
+    }
+
+    /* …and where they were, the truth surfaces */
+    .intro__not {
+      animation-range: contain var(--not-at) contain calc(var(--not-at) + var(--line));
+    }
+
+    /* 4 · Underneath: the brush paints the ripples and the drop lights (emblem.css); its
+       warmth spreads as the words beneath come to light */
+    .intro__emblem {
+      --emblem-timeline: --intro;
+      --emblem-at: var(--paint-at);
+      --emblem-span: 10%;
+    }
+
+    .intro__pure {
+      animation-range: contain var(--pure-at) contain calc(var(--pure-at) + var(--line));
+    }
+
+    .intro__under::before {
+      animation: intro-glow var(--ease-tone) both;
+      animation-timeline: --intro;
+      animation-range: contain calc(var(--pure-at) - 6%) contain calc(var(--pure-at) + 14%);
+    }
+
+    /* The compact layout: the bottom bar covers the foot of the screen, so the card ends above it */
+    :root[data-nav-layout='compact'] .intro__stage {
+      padding-bottom: calc(var(--tabbar-room) + 12px);
+    }
+  }
+
+  /* Phones: a little less hold. Heights use svh, so the address bar never shifts the card */
+  @media (min-height: 700px) and (max-width: 640px) {
+    .intro {
+      --hold: 112svh;
+    }
+  }
+}
+
+/* A line comes into focus: out of a soft blur, rising a little */
+@keyframes intro-focus {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(calc(0.45em * var(--motion)));
+  }
+}
+
+/* A borrowed layer thins into mist: it softens, spreads a little and lifts away */
+@keyframes intro-mist {
+  to {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(calc(-0.9em * var(--motion))) scale(calc(1 + 0.04 * var(--motion)));
+  }
+}
+
+/* The drop's warmth: brightening, and reaching a little further as it does */
+@keyframes intro-glow {
+  from {
+    opacity: 0;
+    transform: scale(calc(1 - 0.2 * var(--motion)));
   }
 }

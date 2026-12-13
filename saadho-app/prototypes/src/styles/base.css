@@ -20,12 +20,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* The compact layout (useNavLayout): room for the bottom bar (TabBar), so the page's end
-   isn't hidden under it */
-:root[data-nav-layout='compact'] body {
-  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
-}
-
 /* A faint paper grain, so flat cream feels like handmade paper */
 body::before {
   content: '';
@@ -38,9 +32,11 @@ body::before {
   background-image: var(--paper-grain);
 }
 
+/* Positioned, so the app paints above the grain (it comes after it), but with no z-index of its
+   own: a stacking context here would cut the header's and bottom bar's glass off from the page
+   behind them, so they would tint it instead of frosting it */
 #root {
   position: relative;
-  z-index: 1;
 }
 
 img,
@@ -122,15 +118,18 @@ ol {
 /* =========================================================
    Type: four roles, one calm voice.
      Title      h1–h3, Fraunces light
-     Statement  .t-statement (s / m / l / xl): Fraunces light, for the lines
-                that should be felt: quotes, key sentences, list items, facts;
-                xl for the one line a section rests on
+     Statement  .t-statement (s / m / l): Fraunces light, for the lines
+                that should be felt: quotes, key sentences, list items, facts
      Body       Plus Jakarta, regular, soft ink (default for p)
      Label      .t-label: small letterspaced capitals, for things you act on
    No italics, no coloured highlights inside text.
    ========================================================= */
 
+/* A section title: the headings' face, whatever element carries it */
 .title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.015em;
   font-size: var(--fs-title);
 }
 
@@ -154,11 +153,6 @@ ol {
 .t-statement--l {
   font-size: var(--fs-statement-l);
   line-height: 1.45;
-}
-.t-statement--xl {
-  font-size: var(--fs-statement-xl);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
 }
 
 .t-body {

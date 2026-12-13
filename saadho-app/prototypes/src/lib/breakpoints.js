@@ -9,3 +9,6 @@
  * media query of its own.
  */
 export const NAV_COMPACT = '(max-width: 1023px)';
+
+/** Matches the stacked Satsang hero and its bottom-aligned sheets. */
+export const SATSANG_STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';

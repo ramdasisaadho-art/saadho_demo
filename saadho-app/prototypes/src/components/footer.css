@@ -1,8 +1,15 @@
 .footer {
+  --foot: 32px;
   background: var(--bark);
   color: var(--on-dark-2);
-  padding-block: 72px 32px;
+  padding-block: 72px var(--foot);
   font-size: var(--fs-sm);
+}
+
+/* The page ends here, so the room the bottom bar takes (TabBar, --tabbar-room) is the footer's
+   own, in its dark, rather than a strip of the page beneath it */
+:root[data-nav-layout='compact'] .footer {
+  padding-bottom: calc(var(--foot) + var(--tabbar-room));
 }
 
 .footer__top {
@@ -42,6 +49,16 @@
 .footer__cols a,
 .footer__base a {
   transition: color var(--dur) var(--ease);
+}
+
+/* Taller targets for a finger, reaching halfway into the space between the rows, so they meet
+   without overlapping (the rows don't move) */
+.footer__title a,
+.footer__cols li a,
+.footer__base a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
 }
 
 .footer__cols a:hover,

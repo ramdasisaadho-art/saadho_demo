@@ -1,47 +1,287 @@
 /* =========================================================
-   Testimonials (Testimonials.jsx): one voice set large, the others on hairlines
+   Testimonials (Testimonials.jsx): the voices, and the life of the ashram beside them.
+   Beside the voices, a held scene: a photo open to the left edge of the screen, dissolving
+   into the air toward the words, with the title beneath it. It crosses to another moment
+   of the ashram's life as the voices that carry one are read, and each moment moves a
+   little, in its own way, as you read on. The voices, in threes, each opened by one set
+   large and followed by two that step in along a path, come to light as they are reached
+   (Quote, arrive).
    ========================================================= */
 
+.voices {
+  /* From the content's edge out to the screen's */
+  --bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+  --cross-t: 1.6s;
+  /* How far toward the clear side each moment sits, as a share of the room it has to move
+     in: the scene dissolves toward the words, so its people sit a little toward the edge */
+  --frame-lean: 0.2;
+  /* How far each moment travels (its move's --pan), scaled again on phones, where a
+     picture has little room to spare */
+  --travel: 1;
+  overflow-x: clip;
+}
+
+.voices__wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+
+.voices__aside {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(28px, 7vh, 72px);
+}
+
+/* ---------- The scene ---------- */
+
+.voices__scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 clamp(-72px, -4vw, -24px) 0 calc(var(--bleed) * -1);
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 52%, transparent),
+    linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 52%, transparent),
+    linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+  mask-composite: intersect;
+}
+
+/* The photos' layer; its size is what they measure their travel by */
+.voices__view {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/* One photo at a time, crossing (a change of light: nothing travels), each settling.
+   Each keeps the picture's whole width at the scene's height, so what the frame crops is
+   still there to move across. --x and --y place it in that spare room, from 0 to 1 as
+   object-position would: at its framing (--fx, --fy), leaning toward the clear side. */
+.voices__photo {
+  --x: calc(var(--fx) + var(--frame-lean));
+  --y: var(--fy);
+  --pan: 0;
+  --zoom-from: 1;
+  --zoom-to: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0;
+  transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+  translate: calc((100cqw - 100%) * clamp(0, var(--x), 1)) calc((100cqh - 100%) * clamp(0, var(--y), 1));
+  transform: scale(calc(1 + 0.06 * var(--motion)));
+  transition:
+    opacity var(--cross-t) var(--ease-tone),
+    transform var(--dur-settle) var(--ease-settle);
+}
+
+.voices__photo.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* A scene wider than a photo usually is (3:2; tablets, short windows): each keeps the
+   picture's whole height at the scene's width instead, and so moves up and down */
+@container (aspect-ratio > 3 / 2) {
+  .voices__photo {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 100%;
+  }
+}
+
 .voices__title {
-  max-width: 640px;
+  position: relative;
+  margin-top: clamp(-56px, -5vh, -20px);
 }
 
-.voices__featured {
-  margin-top: clamp(40px, 5vw, 64px);
-  max-width: 50rem;
+/* ---------- The voices ---------- */
+
+/* The first voice waits until the scene and the title are in view, then comes up beside them */
+.voices__list {
+  padding-top: calc((100svh - var(--nav-h)) * 0.42);
 }
 
-.voices__grid {
-  margin-top: clamp(56px, 7vw, 96px);
-  columns: 3 280px;
-  column-gap: 48px;
+.voices__item + .voices__item {
+  margin-top: clamp(48px, 5vw, 72px);
 }
 
-.voices__grid .quote {
-  margin-bottom: 44px;
+.voices__item--lead:not(:first-child) {
+  margin-top: clamp(88px, 9vw, 132px);
 }
 
-/* Phones: a row to slide through, each voice most of the screen wide */
-@media (max-width: 720px) {
-  .voices__grid {
-    columns: auto;
-    display: flex;
-    gap: 24px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+.voices__item:not(.voices__item--lead) {
+  margin-left: 16%;
+}
+
+.voices__quote {
+  max-width: 34rem;
+}
+
+.voices__item--lead .voices__quote {
+  max-width: 46rem;
+}
+
+/* ---------- The moments move while their voices are read ----------
+   Each photo follows the voice that brings it (its view timeline, shared up to the wrap),
+   from as that voice comes up the screen until it leaves at the top: the eye travels along
+   the picture (pan), comes nearer to the people in it (near), or opens out (open). Each
+   moves --pan either side of where it sits, toward the clear side, so what the mist held
+   comes into view. In a wide scene it sinks instead, from where it is framed and half as
+   far: the scene is shallow and the header lies over its top, so its people only ever
+   settle lower, clear of the header. Its place stays within its spare room (0 to 1) and
+   zoom never goes below 1, so the frame never finds an edge. Where scroll timelines can't
+   be shared, each moment stands still, as framed. */
+
+.voices__photo--pan {
+  --pan: 0.2;
+  --zoom-from: 1.02;
+  --zoom-to: 1.06;
+}
+
+.voices__photo--near {
+  --pan: 0.14;
+  --zoom-from: 1;
+  --zoom-to: 1.12;
+}
+
+.voices__photo--open {
+  --pan: 0.1;
+  --zoom-from: 1.12;
+  --zoom-to: 1;
+}
+
+/* The scene comes out of the air as the section arrives */
+@supports (animation-timeline: view()) {
+  .voices {
+    view-timeline: --voices block;
   }
 
-  .voices__grid::-webkit-scrollbar {
-    display: none;
+  .voices__scene {
+    animation: voices-come linear both;
+    animation-timeline: --voices;
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@supports (timeline-scope: --voices) {
+  .voices__wrap {
+    timeline-scope: var(--moments, none);
   }
 
-  .voices__grid .quote {
-    flex: 0 0 84%;
-    margin: 0;
-    scroll-snap-align: start;
+  .voices__item--moment {
+    view-timeline: var(--moment) block;
+  }
+
+  .voices__photo {
+    /* How far it moves either side of where it sits */
+    --d: calc(var(--pan) * var(--travel) * var(--motion));
+    /* Even all the way, as slow at the end as at the start: an eased path would hurry
+       through its middle, and the start of each is mostly spent crossing in */
+    animation: voices-move linear both;
+    animation-timeline: var(--moment);
+    animation-range: cover 25% cover 100%;
+  }
+}
+
+@keyframes voices-come {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* Reduced motion: the photo stays where it is framed, at its own size */
+@keyframes voices-move {
+  from {
+    translate:
+      calc((100cqw - 100%) * clamp(0, var(--x) - var(--d), 1))
+      calc((100cqh - 100%) * clamp(0, var(--y), 1));
+    scale: calc(1 + (var(--zoom-from) - 1) * var(--motion));
+  }
+  to {
+    translate:
+      calc((100cqw - 100%) * clamp(0, var(--x) + var(--d), 1))
+      calc((100cqh - 100%) * clamp(0, var(--y) - var(--d) / 2, 1));
+    scale: calc(1 + (var(--zoom-to) - 1) * var(--motion));
+  }
+}
+
+/* ---------- Tablets and phones: one column. The scene stays at the top of the screen,
+   fading into the air at its foot, while the title and the voices pass beneath it ---------- */
+
+@media (max-width: 960px) {
+  /* Nothing dissolves at the sides here, so each moment sits as framed */
+  .voices {
+    --frame-lean: 0;
+    --travel: 2;
+  }
+
+  .voices__wrap {
+    display: block;
+  }
+
+  .voices__aside {
+    display: contents;
+  }
+
+  .voices__scene {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex: none;
+    height: calc(var(--nav-h) + min(30svh, 300px));
+    margin: 0 calc(var(--gutter) * -1);
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: linear-gradient(180deg, var(--mist) 76%, transparent);
+  }
+
+  .voices__view {
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 92%);
+    mask-image: linear-gradient(180deg, #000 58%, transparent 92%);
+  }
+
+  .voices__title {
+    margin-top: 4px;
+  }
+
+  .voices__list {
+    margin-top: clamp(36px, 8vw, 56px);
+    padding-top: 0;
+  }
+
+  .voices__item:not(.voices__item--lead) {
+    margin-left: 0;
+  }
+
+  .voices__item + .voices__item {
+    margin-top: 48px;
+  }
+
+  .voices__item--lead:not(:first-child) {
+    margin-top: 80px;
+  }
+}
+
+/* A phone on its side: the held scene is the screen, however short */
+@media (max-height: 520px) {
+  .voices__aside {
+    min-height: 0;
   }
 }

@@ -1,50 +1,271 @@
 /* =========================================================
-   Live Satsangs (LiveSatsangs.jsx): the photo in a temple-door arch, the words beside it
+   Live Satsangs (LiveSatsangs.jsx): the live moment.
+   On wide screens Gurudev among seekers is a held scene, as tall as the screen, staying
+   beside the words while the wishes are read; it runs off the right edge and feathers into
+   the air toward the words. As the section comes up he emerges from the morning mist and
+   settles; as it leaves he returns to it. The statement lights word by word as it is read
+   (each word's --a/--b), the live sentence to full ink, its echo only to a softer tone.
+   Then the three wishes, each with its emblem painted on as it is reached and warm light
+   running along its hairline. Under reduced motion nothing travels: the light still changes.
    ========================================================= */
+
+.live {
+  --soft: color-mix(in srgb, var(--ink-2) 55%, var(--ink-3));
+  /* From the content's edge out to the screen's */
+  --bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+  overflow-x: clip;
+}
 
 .live__grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(40px, 7vw, 112px);
-  align-items: center;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
 }
 
-.live__media {
-  position: relative;
-  aspect-ratio: 4 / 5;
+/* ---------- The held scene ---------- */
+
+.live__scene {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  min-height: 560px;
 }
 
-.live__photo {
+.live__frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(-56px, -3vw, -24px);
+  right: calc(var(--bleed) * -1);
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(270deg, #000 52%, transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(270deg, #000 52%, transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+/* A little taller than its frame, so it can drift within it */
+.live__img {
+  position: absolute;
+  inset: -6% 0;
+  height: 112%;
+}
+
+/* The morning air over the photo: thick while it comes up the screen, clear at its
+   middle, returning as it leaves */
+.live__mist {
   position: absolute;
   inset: 0;
-  border-radius: 50% 50% var(--r-lg) var(--r-lg) / 36% 36% var(--r-lg) var(--r-lg);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--mist);
+}
+
+/* ---------- The words ---------- */
+
+.live__copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: clamp(24px, 6vh, 72px);
 }
 
 .live__statement {
-  margin-top: 28px;
+  margin-top: clamp(24px, 3vw, 40px);
+  max-width: 30ch;
 }
 
-.live__wish-intro {
-  margin-top: 44px;
+.live__live,
+.live__echo {
+  display: block;
+}
+
+.live__echo {
+  margin-top: 0.55em;
+  color: var(--soft);
+}
+
+/* The wishes come a little after the statement, so it has the screen to itself first */
+.live__wishes-block {
+  margin-top: clamp(88px, 20vh, 200px);
 }
 
 .live__wishes {
-  margin-top: 16px;
+  margin-top: 20px;
   border-top: 1px solid var(--line-strong);
 }
 
-.live__wishes li {
-  padding: 20px 0;
+.live__wish {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: clamp(20px, 2.4vw, 32px);
+  align-items: center;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line-strong);
 }
 
-@media (max-width: 860px) {
-  .live__grid {
-    grid-template-columns: minmax(0, 1fr);
+.live__wish .t-statement {
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+/* Once its emblem is lit, warm light runs along the wish's hairline */
+.live__wish::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ochre), color-mix(in srgb, var(--ochre) 55%, transparent) 45%, transparent 92%);
+  transform: scaleX(calc(1 - var(--motion)));
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition:
+    transform 1.8s var(--ease-settle),
+    opacity 1.2s var(--ease-tone);
+  transition-delay: calc(1.45s + var(--n) * 0.6s);
+}
+
+.live__wish.is-in::after {
+  transform: none;
+  opacity: 1;
+}
+
+/* Each emblem paints a little after the one before it */
+.live__emblem {
+  --delay: calc(350ms + var(--n) * 600ms);
+  width: 68px;
+  height: 68px;
+  color: var(--clay-600);
+}
+
+/* ---------- Scroll: the mist lifts and returns; the photo settles and drifts; the
+   statement lights word by word ---------- */
+@supports (animation-timeline: view()) {
+  .live {
+    view-timeline: --live block;
   }
 
-  .live__media {
-    width: min(100%, 420px);
-    margin-inline: auto;
+  .live__mist {
+    animation: live-air linear both;
+    animation-timeline: --live;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .live__img {
+    animation: live-settle linear both;
+    animation-timeline: --live;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .live__statement {
+    view-timeline: --live-words block;
+  }
+
+  .live__word {
+    animation: live-word linear both;
+    animation-timeline: --live-words;
+    animation-range: cover var(--a) cover var(--b);
+  }
+}
+
+@keyframes live-air {
+  0% {
+    opacity: 0.78;
+  }
+  30%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes live-settle {
+  from {
+    transform: translate3d(0, calc(-3% * var(--motion)), 0) scale(calc(1 + 0.08 * var(--motion)));
+  }
+  50% {
+    transform: none;
+  }
+  to {
+    transform: translate3d(0, calc(3% * var(--motion)), 0);
+  }
+}
+
+@keyframes live-word {
+  from {
+    opacity: 0.14;
+  }
+}
+
+/* ---------- Tablets and phones held upright: the photo first, then the words; nothing stays
+   put. A phone on its side keeps them side by side, as on a laptop ---------- */
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .live__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(8px, 3vw, 24px);
+  }
+
+  .live__scene {
+    position: relative;
+    top: auto;
+    grid-column: 1;
+    grid-row: 1;
+    height: min(72svh, 620px);
+    min-height: 380px;
+    margin-inline: calc(var(--gutter) * -1);
+    margin-top: calc(var(--section-y) * -0.5);
+  }
+
+  .live__frame {
+    left: 0;
+    right: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 70%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 16%, #000 70%, transparent);
+  }
+
+  .live__copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: 0;
+  }
+
+  .live__wishes-block {
+    margin-top: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .live__wish {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 18px;
+    padding: 24px 0;
+    align-items: start;
+  }
+
+  .live__emblem {
+    width: 50px;
+    height: 50px;
+    margin-top: -2px;
+  }
+}
+
+/* A phone on its side: the held scene is the screen, however short */
+@media (max-height: 520px) {
+  .live__scene {
+    min-height: 0;
   }
 }

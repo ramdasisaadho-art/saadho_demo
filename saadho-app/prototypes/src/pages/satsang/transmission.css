@@ -1,145 +1,659 @@
 /* =========================================================
-   Transmission (Transmission.jsx): the dark, lamp-lit section.
-   Gurudev at the microphone fills the right, reaching to the section's top and the
-   screen's edge, and dissolves into the dark towards his words and the steps below.
-   Its height follows the words beside it.
+   Transmission (Transmission.jsx): night falls, and the hall is lit in the dark.
+   The light changes the way it does in the mountains: the valleys fill with shadow first
+   while the peaks still hold the sun. A sky fixed over the whole screen (above the sections
+   around, below this one's words) climbs from below as the empty air above the hall
+   scrolls by, faster than the page, so it reads as light rather than a band: each part of
+   the screen passes from day through gold, rose and ember into night. It starts only once
+   the previous section's last words are high on the screen, and they leave ahead of it, so
+   nothing is ever read through the dusk; the hall comes up into a night already complete.
+   Leaving, dawn climbs the same way: ember, rose, gold, a moment brighter than the page,
+   then morning, under the words of the next section. Gurudev is at the microphone by the
+   window; his words light one sentence at a time as they are read (Quote, read). Then one
+   scene, held while the steps pass beside it: the photo of the step being read, open to the
+   edge of the screen and dissolving into the dark, whose light deepens and reaches further
+   with each step (--depth, 0 to 1); each step's emblem is painted on where the thread
+   arrives. Without scroll timelines, and under reduced motion, the sky stays in the page:
+   the section is simply dark, with the same dusk and dawn as its soft edges (and without
+   scroll timelines every reached step stands lit). Set in the mountains, the land itself goes
+   into the night (data-hbg-night) and this sky only brings the hall's dark, within it.
    ========================================================= */
 
 .tx {
-  /* From the content's edge out to the screen's */
-  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
-  overflow: clip;
-  background:
-    /* lamp light, falling on the words */
-    radial-gradient(55% 50% at 18% 0%, color-mix(in srgb, var(--ochre) 13%, transparent), transparent 70%),
-    var(--bark);
+  /* How long the light takes to deepen, and the photos to cross */
+  --light-t: 2.4s;
+  --cross-t: 1.3s;
+  --gold: color-mix(in srgb, var(--ochre) 82%, var(--cream-light));
+  --em: 80px;
+  /* The soft edges where the page meets the dark, where the sky stays in the page (below) */
+  --edge: clamp(220px, 46vh, 480px);
+  /* How deep the dusk and the dawn run: the height of sky between day and night */
+  --dusk-h: var(--edge);
+  --dawn-h: var(--edge);
+  /* Where in them the sky is dark enough for the header to turn smoky (.tx__dark): this far
+     into the dusk, and until this far from the end of the dawn */
+  --dark-from: 0.66;
+  --dark-to: 0.7;
+  /* The last red before night (and the first after it): smoky rather than brick */
+  --ember: color-mix(in srgb, var(--clay-700) 68%, var(--bark));
+  /* Where the sun is: the light lingers on one side of the sky */
+  --sun: radial-gradient(64% 42% at 72% 52%, color-mix(in srgb, var(--ochre) 20%, transparent), transparent);
+  /* Day into night: the low sun's gold, then rose, ember, and the dark of the hall. The light
+     falls evenly, with no step where the eye would see a horizon */
+  --dusk-sky: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--ochre) 9%, transparent) 10%,
+    color-mix(in srgb, color-mix(in srgb, var(--ochre), var(--clay-300)) 22%, transparent) 22%,
+    color-mix(in srgb, var(--clay-300) 36%, transparent) 34%,
+    color-mix(in srgb, color-mix(in srgb, var(--clay-300), var(--clay-500)) 52%, transparent) 46%,
+    color-mix(in srgb, color-mix(in srgb, var(--clay-500) 84%, var(--bark)) 68%, transparent) 58%,
+    color-mix(in srgb, var(--ember) 88%, transparent) 70%,
+    color-mix(in srgb, var(--ember) 35%, var(--bark)) 82%,
+    var(--bark) 93%
+  );
+  /* Night into day: ember, rose, a pale gold, a moment brighter than the page, then morning */
+  --dawn-sky: linear-gradient(
+    180deg,
+    var(--bark) 7%,
+    color-mix(in srgb, var(--ember) 35%, var(--bark)) 18%,
+    color-mix(in srgb, var(--ember) 88%, transparent) 30%,
+    color-mix(in srgb, color-mix(in srgb, var(--clay-500) 84%, var(--bark)) 66%, transparent) 42%,
+    color-mix(in srgb, color-mix(in srgb, var(--clay-500), var(--clay-300)) 50%, transparent) 54%,
+    color-mix(in srgb, var(--clay-300) 34%, transparent) 66%,
+    color-mix(in srgb, var(--ochre-soft) 40%, transparent) 78%,
+    color-mix(in srgb, var(--cream-light) 30%, transparent) 89%,
+    transparent
+  );
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: var(--edge);
   color: var(--on-dark);
 }
 
-.tx__lead {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+.tx .t-body {
+  color: var(--on-dark-2);
+}
+
+/* ---------- The sky: day, dusk, night, dawn ---------- */
+
+/* In the page (without scroll timelines, or under reduced motion), the section's own ground:
+   dark, the dusk and the dawn its edges */
+.tx__night {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.tx__sky {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tx__dusk {
+  height: var(--dusk-h);
+  background: var(--sun), var(--dusk-sky);
+}
+
+.tx__deep {
+  flex: 1;
+  background: var(--bark);
+}
+
+.tx__dawn {
+  height: var(--dawn-h);
+  background: var(--sun), var(--dawn-sky);
+}
+
+/* In the mountains the land takes the light itself: the backdrop (himalaya-bg.js, through
+   data-hbg-night) turns the scene to its evening, then lets night fall on it from the valleys
+   up, a little ahead of this sky, and lifts it again just behind the dawn. A painted dusk over
+   the scene would only cover it, so here this sky brings nothing but the hall's own dark, over
+   land already in shadow: no colours of its own, and short edges. */
+[data-backdrop='mountains'] .tx {
+  --sun: none;
+  --dusk-sky: linear-gradient(
+    180deg,
+    transparent 60%,
+    color-mix(in srgb, var(--bark) 30%, transparent) 75%,
+    color-mix(in srgb, var(--bark) 80%, transparent) 88%,
+    var(--bark) 97%
+  );
+  --dawn-sky: linear-gradient(
+    180deg,
+    var(--bark) 6%,
+    color-mix(in srgb, var(--bark) 78%, transparent) 20%,
+    color-mix(in srgb, var(--bark) 30%, transparent) 38%,
+    transparent 60%
+  );
+  /* The backdrop's night falls as this section's top edge crosses the screen (its default),
+     well ahead of this sky; it lifts a little after this sky's dawn (in screens of scroll), so
+     this sky's edges always pass within the land's own dark and never show */
+  --hbg-night-lift: -0.24;
+  /* The land is dark before this sky is, and after: the header turns with the land */
+  --dark-from: 0.21;
+  --dark-to: 0;
+}
+
+/* From where the dusk is nearly night to where the dawn first pales */
+.tx__dark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--dusk-h) * var(--dark-from));
+  bottom: calc(var(--dawn-h) * var(--dark-to));
+}
+
+/* Reduced motion: the sky doesn't climb on its own. The dusk and the dawn stay in the page, as
+   the soft edges of the dark, and scroll with it (as where scroll timelines are missing). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The empty air above the hall, for the night to fall over (the dusk starts once the last
+       words above are about halfway up the screen, and is complete at the bottom edge as the
+       hall's photo arrives there), and below it, for the morning to rise in before the next
+       words */
+    .tx {
+      --dusk-h: 100lvh;
+      --dawn-h: 100lvh;
+      z-index: 1;
+      view-timeline: --tx block;
+      padding-top: 80vh;
+      padding-bottom: 50vh;
+    }
+
+    .tx__night {
+      position: fixed;
+      overflow: hidden;
+    }
+
+    /* The sky climbs twice as fast as the page: its whole depth, and one screen, over one
+       screen of scroll each way */
+    .tx__sky {
+      bottom: auto;
+      animation:
+        tx-nightfall linear both,
+        tx-daybreak linear both;
+      animation-timeline: --tx, --tx;
+      animation-range:
+        entry 32% entry 132%,
+        exit -28% exit 72%;
+    }
+
+    .tx__deep {
+      flex: none;
+      height: 100lvh;
+    }
+
+    /* In the mountains the dark leaves sooner, while the land is still in its night (above) */
+    [data-backdrop='mountains'] .tx__sky {
+      animation-range:
+        entry 32% entry 132%,
+        exit -45% exit 55%;
+    }
+  }
+}
+
+@keyframes tx-nightfall {
+  from {
+    translate: 0 100lvh;
+  }
+  to {
+    translate: 0 calc(var(--dusk-h) * -1);
+  }
+}
+
+@keyframes tx-daybreak {
+  to {
+    transform: translateY(calc(-100lvh - var(--dawn-h)));
+  }
+}
+
+/* ---------- The opening: the words, beside the one who speaks them ---------- */
+
+.tx__open {
+  position: relative;
+  isolation: isolate;
+  min-height: min(100vh, 1000px);
+  display: flex;
   align-items: center;
 }
 
-.tx__words {
-  grid-area: 1 / 1;
-  position: relative;
-  max-width: 40rem;
-}
-
-.tx__media {
-  grid-area: 1 / 2;
-  align-self: stretch;
-  position: relative;
-  min-height: clamp(420px, 44vw, 640px);
-  margin-top: calc(var(--section-y) * -1);
-  margin-right: calc(var(--bleed) * -1);
-  /* Reaches a little towards the words, where it has already faded to dark */
-  margin-left: -14%;
+/* Feathered toward the words and the sky above, so the room never shows as a box, whatever
+   the light behind it at the moment it arrives */
+.tx__open-media,
+.tx__open-shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: max(62%, 100% - 600px);
   -webkit-mask-image:
-    linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5) 22%, #000 46%),
-    linear-gradient(to bottom, #000 58%, transparent);
+    linear-gradient(180deg, transparent, #000 18%),
+    linear-gradient(90deg, transparent, #000 16%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5) 22%, #000 46%),
-    linear-gradient(to bottom, #000 58%, transparent);
+    linear-gradient(180deg, transparent, #000 18%),
+    linear-gradient(90deg, transparent, #000 16%);
   mask-composite: intersect;
 }
 
-.tx__photo {
-  position: absolute;
-  inset: 0;
+.tx__open-media {
+  z-index: -2;
+  overflow: hidden;
+  background: var(--bark);
+}
+
+.tx__open-img {
+  transform-origin: 70% 40%;
+}
+
+/* The room falls into shadow where the words are; a lamp's warmth by the microphone */
+.tx__open-shade {
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 46% at 66% 44%, color-mix(in srgb, var(--ochre) 14%, transparent), transparent 72%),
+    linear-gradient(90deg, var(--bark), color-mix(in srgb, var(--bark) 86%, transparent) 18%, color-mix(in srgb, var(--bark) 30%, transparent) 46%, transparent 70%),
+    linear-gradient(0deg, var(--bark), transparent 26%),
+    linear-gradient(180deg, var(--bark), transparent 22%);
+}
+
+.tx__copy {
+  position: relative;
+}
+
+.tx__copy > * {
+  max-width: 590px;
 }
 
 .tx__quote {
-  margin-top: clamp(28px, 3.5vw, 44px);
+  margin-top: clamp(28px, 4vw, 48px);
 }
 
-/* ---------- The three steps ---------- */
+/* ---------- The steps: one scene held while they pass beside it ---------- */
 
-.tx__steps {
-  position: relative;
-  margin-top: clamp(64px, 8vw, 112px);
+.tx__track {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  margin-top: clamp(-120px, -8vh, -40px);
+}
+
+.tx__stage {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  min-height: 520px;
+}
+
+.tx__scene {
+  position: relative;
+  height: 100%;
+  /* From the content's edge out to the screen's */
+  --bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+}
+
+/* Open to the left edge of the screen, dissolving into the dark on its other sides. With
+   each step the light deepens, from a low lamp to full warmth, and reaches further into the
+   room: a change of light, nothing moves */
+.tx__frame {
+  --reach: calc(54% + var(--depth, 0) * 28%);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--bleed) * -1);
+  right: 0;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 var(--reach), transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 var(--reach), transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+  mask-composite: intersect;
+  filter: brightness(calc(0.6 + var(--depth, 0) * 0.4)) saturate(calc(0.7 + var(--depth, 0) * 0.3));
+  transition:
+    --reach var(--light-t) var(--ease-tone),
+    filter var(--light-t) var(--ease-tone);
+}
+
+/* The lamp in the room: a warm light that gathers with each step */
+.tx__lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: var(--depth, 0);
+  background: radial-gradient(70% 62% at 40% 60%, color-mix(in srgb, var(--ochre) 72%, transparent), transparent 76%);
+  transition: opacity var(--light-t) var(--ease-tone);
+}
+
+/* The photos cross as the steps change, each settling as it comes */
+.tx__photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(calc(1 + 0.06 * var(--motion)));
+  transition:
+    opacity var(--cross-t) var(--ease-tone),
+    transform var(--dur-settle) var(--ease-settle);
+}
+
+.tx__photo.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Each step a station on one thread */
+.tx__steps {
+  grid-column: 2;
+  grid-row: 1;
+  padding-block: 16vh;
 }
 
 .tx__step {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  /* Its emblem waits for the thread to reach it; the first, only a moment */
+  --delay: 1.3s;
+  min-height: 58vh;
+  display: grid;
+  grid-template-columns: var(--em) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: clamp(20px, 2.2vw, 32px);
+}
+
+.tx__step:first-child {
+  --delay: 0.2s;
+}
+
+.tx__line {
+  grid-column: 1;
+  justify-self: center;
+  position: relative;
+  width: 1px;
+  background: var(--line-dark);
+}
+
+.tx__line--in {
+  grid-row: 1;
+  margin-bottom: 12px;
+}
+
+.tx__line--out {
+  grid-row: 3 / 5;
+  margin-top: 12px;
+}
+
+.tx__step:first-child .tx__line--in,
+.tx__step:last-child .tx__line--out {
+  visibility: hidden;
+}
+
+/* The thread is drawn in gold from one station to the next */
+.tx__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: 50% 0;
+  opacity: 0;
+  transform: scaleY(calc(1 - var(--motion)));
+  transition:
+    transform 0.8s var(--ease-tone),
+    opacity 0.5s var(--ease-tone);
+}
+
+.tx__step.is-passed .tx__line--out::after,
+.tx__step.is-lit .tx__line--in::after {
+  opacity: 1;
+  transform: none;
+}
+
+.tx__step.is-lit .tx__line--in::after {
+  transition-delay: 0.7s;
+}
+
+.tx__station {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  width: var(--em);
+  height: var(--em);
 }
 
 .tx__emblem {
-  width: 88px;
-  height: 88px;
-  margin-bottom: 18px;
+  width: 100%;
+  height: 100%;
+  color: var(--on-dark);
+  --emblem-gold: var(--gold);
+}
+
+.tx__head {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tx__step-title {
   color: var(--on-dark);
 }
 
 .tx__n {
   color: var(--on-dark-2);
-  opacity: 0.7;
+  opacity: 0.75;
+  transition:
+    color 1s var(--ease-tone),
+    opacity 1s var(--ease-tone);
 }
 
-.tx__step-title {
-  margin-top: 12px;
-  color: var(--on-dark);
+.tx__step.is-active .tx__n {
+  color: var(--gold);
+  opacity: 1;
 }
 
 .tx__step-text {
-  margin-top: 10px;
-  color: var(--on-dark-2);
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: 16px;
+  max-width: 36ch;
 }
 
-/* ---------- Tablets and phones: the photo first, edge to edge; steps in a column ---------- */
+/* The step being read is lit; the others rest in the dark (a change of light, never a move) */
+.tx__head,
+.tx__step-text {
+  opacity: 0.32;
+  transition: opacity 1s var(--ease-tone);
+}
 
-@media (max-width: 860px) {
-  .tx__lead {
-    grid-template-columns: minmax(0, 1fr);
+.tx__step.is-active .tx__head,
+.tx__step.is-active .tx__step-text {
+  opacity: 1;
+}
+
+/* The photo brightens as the hall is entered */
+@supports (animation-timeline: view()) {
+  .tx__open-img {
+    animation: tx-lamp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+@keyframes tx-lamp {
+  from {
+    opacity: 0.4;
+    transform: scale(calc(1 + 0.08 * var(--motion)));
+  }
+}
+
+/* ---------- Tablets and phones held upright: the photo above the words; the scene held at
+   the top while the steps pass under it. A phone on its side keeps the scene beside the
+   steps, as on a laptop: there is no height for one above the other ---------- */
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .tx {
+    --em: 56px;
+    --edge: clamp(220px, 38vh, 360px);
   }
 
-  .tx__media {
-    grid-area: 1 / 1;
+  .tx__open {
+    flex-direction: column;
+    align-items: stretch;
     min-height: 0;
-    aspect-ratio: 5 / 4;
-    margin: calc(var(--section-y) * -1) calc(var(--gutter) * -1) 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
-  /* The words begin where the photo has faded */
-  .tx__words {
-    grid-area: 2 / 1;
-    margin-top: -12%;
+  .tx__open-media,
+  .tx__open-shade {
+    left: 0;
+    width: auto;
+    height: min(64svh, 560px);
+    min-height: 360px;
+    bottom: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%);
+    mask-image: linear-gradient(180deg, transparent, #000 18%);
+  }
+
+  .tx__open-media {
+    position: relative;
+    order: -1;
+  }
+
+  .tx__open-img {
+    object-position: 74% 32% !important;
+  }
+
+  .tx__open-shade {
+    background:
+      linear-gradient(0deg, var(--bark), color-mix(in srgb, var(--bark) 70%, transparent) 16%, transparent 46%),
+      linear-gradient(180deg, var(--bark), transparent 20%);
+  }
+
+  .tx__copy {
+    margin-top: -56px;
+  }
+
+  .tx__track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-block: clamp(40px, 7vh, 72px) 4svh;
+  }
+
+  /* Held at the very top, its own dark under the header, so nothing shows between them */
+  .tx__stage {
+    z-index: 2;
+    top: 0;
+    height: calc(36svh + var(--nav-h));
+    min-height: 330px;
+    padding-top: var(--nav-h);
+    margin-inline: calc(var(--gutter) * -1);
+    background: var(--bark);
+  }
+
+  /* The words slip under the scene and fade there */
+  .tx__stage::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 56px;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--bark), transparent);
+  }
+
+  .tx__scene {
+    overflow: clip;
+  }
+
+  .tx__frame {
+    left: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
   }
 
   .tx__steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    grid-column: 1;
+    grid-row: 2;
+    padding-block: 16px 0;
   }
 
   .tx__step {
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    column-gap: 20px;
-    align-items: start;
+    min-height: 0;
+    grid-template-rows: 9svh auto auto 9svh;
+    column-gap: 18px;
   }
 
-  .tx__emblem {
-    grid-row: 1 / span 3;
-    width: 64px;
-    height: 64px;
-    margin: 0;
+  .tx__step:last-child {
+    grid-template-rows: 9svh auto auto 4svh;
   }
 
-  .tx__n {
-    padding-top: 6px;
+  .tx__head {
+    gap: 8px;
   }
 
-  .tx__step-title {
-    margin-top: 8px;
+  .tx__step-text {
+    margin-top: 12px;
+  }
+
+  /* The held scene keeps its own dark under the header until it has gone up, and the next
+     section's photo follows soon after: the morning rises in more room, a little quicker and
+     shallower, so the scene leaves in the night and the photo comes up in the light */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tx {
+        --dawn-h: 80lvh;
+        padding-bottom: 70vh;
+      }
+
+      .tx__sky {
+        animation-range:
+          entry 32% entry 132%,
+          exit -22% exit 59%;
+      }
+
+      /* In the mountains the land's own dawn is what shows (its night lifting over one screen),
+         so it lifts sooner here, as the scene goes up, and this sky's dark leaves within it */
+      [data-backdrop='mountains'] .tx {
+        --dawn-h: 100lvh;
+        --hbg-night-lift: -0.3;
+      }
+
+      [data-backdrop='mountains'] .tx__sky {
+        animation-range:
+          entry 32% entry 132%,
+          exit -52% exit 48%;
+      }
+    }
+  }
+}
+
+/* A phone on its side: the held scene is the screen, however short */
+@media (max-height: 520px) {
+  .tx__stage {
+    min-height: 0;
+  }
+}
+
+/* …and the steps beside it take half the width, with a smaller emblem, so a long title still
+   fits on a small phone */
+@media (max-height: 520px) and (min-width: 601px) {
+  .tx {
+    --em: 56px;
+  }
+
+  .tx__track {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }

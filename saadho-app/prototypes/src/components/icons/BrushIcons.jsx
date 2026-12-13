@@ -33,6 +33,6 @@ export const SignOutIcon = ({ className }) => <BrushIcon name="signOut" classNam
 export const YouIcon = ({ className }) => <BrushIcon name="you" className={cx('icon-you', className)} />;
 
 /** The line under a text button: the logo's lower wave pressed flat (l-base, l-ink). */
-export const InkLine = ({ className }) => (
-  <BrushIcon name="line" className={cx('ink-line', className)} preserveAspectRatio="none" />
+export const InkLine = ({ className, ref }) => (
+  <BrushIcon ref={ref} name="line" className={cx('ink-line', className)} preserveAspectRatio="none" />
 );

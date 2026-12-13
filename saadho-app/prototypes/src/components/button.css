@@ -241,6 +241,13 @@
   border-radius: 2px;
 }
 
+/* A finger-sized target (44px tall), wider than the words and their line, which stay as drawn */
+.btn--text::after {
+  content: '';
+  position: absolute;
+  inset: -7px -6px;
+}
+
 .btn--text .ink-line g {
   transform-box: view-box;
   transform-origin: 0 1.5px;
@@ -307,4 +314,36 @@
   .btn--text:hover .ink-line .l-ink {
     opacity: 1;
   }
+}
+
+/* Alternate faces share a cell so changing the label keeps the pill's footprint. */
+.btn--faces {
+  display: grid;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.btn__face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(7px * var(--motion)));
+  transition:
+    opacity 200ms var(--ease-tone),
+    transform 200ms var(--ease-tone),
+    visibility 0s linear 200ms;
+}
+
+.btn__face.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 420ms var(--ease-tone) 160ms,
+    transform 520ms var(--ease) 160ms,
+    visibility 0s;
 }

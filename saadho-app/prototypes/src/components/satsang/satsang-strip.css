@@ -5,16 +5,56 @@
 */
 
 .strip {
-  --line-c: rgba(246, 237, 225, 0.22);
+  --line-c: color-mix(in srgb, var(--on-dark) 22%, transparent);
   --value-c: var(--on-dark);
-  --sub-c: rgba(246, 237, 225, 0.62);
+  --sub-c: color-mix(in srgb, var(--on-dark) 62%, transparent);
 
+  position: relative;
   margin: 0;
   display: flex;
   justify-content: space-between;
   gap: 32px;
   padding: 28px 0 36px;
-  border-top: 1px solid var(--line-c);
+}
+
+/* The hairline, as its own layer so it can be drawn */
+.strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-c);
+  transform-origin: 0 50%;
+}
+
+/* Arriving (arrive): the hairline is drawn from the left, then the facts come one after
+   another. The parent says when it begins (--arrive), and may hold it at its first frame
+   until its scene is ready (--arrive-play: paused). */
+.strip--arrive::before {
+  animation: strip-draw var(--dur-bloom) var(--ease-calm) var(--arrive, 0s) both;
+  animation-play-state: var(--arrive-play, running);
+}
+
+.strip--arrive > div {
+  animation: strip-arrive var(--dur-bloom) var(--ease-bloom) both;
+  animation-delay: calc(var(--arrive, 0s) + 200ms + var(--i) * 120ms);
+  animation-play-state: var(--arrive-play, running);
+}
+
+@keyframes strip-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(calc(1 - var(--motion)));
+  }
+}
+
+@keyframes strip-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--motion)));
+  }
 }
 
 .strip--dark {
@@ -45,11 +85,13 @@
   color: var(--sub-c);
 }
 
-/* Phones: two even rows of two */
+/* Phones: two rows of two, spread edge to edge. Each column is as wide as its longest fact,
+   so a fact that fits on one line keeps to it; a longer one still wraps */
 @media (max-width: 860px) {
   .strip {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, auto));
+    justify-content: space-between;
     gap: 18px 20px;
     padding: 20px 0 24px;
   }

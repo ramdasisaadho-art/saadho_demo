@@ -2,13 +2,29 @@
    Phone bottom bar: rises once you scroll
    ========================================================= */
 
-/* Only in the compact layout (logo · ☰), which useNavLayout sets on <html> */
+/* Only in the compact layout (logo · ☰), which useNavLayout sets on <html>. --tabbar-room is
+   the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar) */
 .tabbar {
   display: none;
 }
 
+:root[data-nav-layout='compact'] {
+  --tabbar-room: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+}
+
 :root[data-nav-layout='compact'] .tabbar {
   display: grid;
+}
+
+/* A phone on its side: too short a screen to give up its foot (the menu holds every shortcut) */
+@media (max-height: 520px) {
+  :root[data-nav-layout='compact'] {
+    --tabbar-room: 0px;
+  }
+
+  :root[data-nav-layout='compact'] .tabbar {
+    display: none;
+  }
 }
 
 .tabbar {
