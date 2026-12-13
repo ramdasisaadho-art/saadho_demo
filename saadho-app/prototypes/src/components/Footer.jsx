@@ -32,7 +32,7 @@ export function Footer() {
   const sceneRef = useRef(null);
   const arrived = useInView(sceneRef, 0.05);
   return (
-    <footer className="footer" data-nav="dark">
+    <footer className="footer t-body-s" data-nav="dark">
       {/* Decorative: the picture says nothing the footer's words don't */}
       <img
         ref={sceneRef}
@@ -52,7 +52,7 @@ export function Footer() {
           {plain.length > 0 && <LinkList items={plain} />}
           {columns.map((s) => (
             <div key={s.key}>
-              <p className="footer__title">
+              <p className="footer__title t-label">
                 <a href={s.href}>{s.label}</a>
               </p>
               <LinkGroups groups={s.groups} className="footer__groups">
@@ -62,7 +62,7 @@ export function Footer() {
           ))}
         </nav>
       </div>
-      <div className="container footer__base">
+      <div className="container footer__base t-meta">
         <span>
           © {new Date().getFullYear()} {footer.copyright}
         </span>

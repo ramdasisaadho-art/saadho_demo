@@ -177,7 +177,8 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
     if (e.key === 'Backspace' && !otp[i] && i > 0) otpRefs.current[i - 1]?.focus();
   };
 
-  const cls = ['signin', moved && 'signin--enter', leaving && 'is-leaving'].filter(Boolean).join(' ');
+  // The form reads in the smaller body (.t-body-s); its parts wear their own roles
+  const cls = ['signin', 't-body-s', moved && 'signin--enter', leaving && 'is-leaving'].filter(Boolean).join(' ');
 
   if (step === 'done') {
     return (
@@ -186,7 +187,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
           <circle cx="24" cy="24" r="22.5" pathLength="1" />
           <path d="M15.5 24.5l6 6 11-12" pathLength="1" />
         </svg>
-        <p className="signin__done-text">You’re signed in.</p>
+        <p className="signin__done-text t-statement-s">You’re signed in.</p>
       </div>
     );
   }
@@ -203,7 +204,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
         }}
       >
         <div className="field">
-          <label htmlFor={`${idPrefix}-otp-0`}>
+          <label className="t-meta t-strong" htmlFor={`${idPrefix}-otp-0`}>
             Enter the 6-digit code sent to <span className="signin__to">{sentTo}</span>
           </label>
           <div className="field__otp">
@@ -222,7 +223,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
               />
             ))}
           </div>
-          <p className="field__help">
+          <p className="field__help t-meta">
             {via === 'email' && 'Not in your inbox? Look in spam, or resend. '}
             Prototype: any 6 digits will do.
           </p>
@@ -231,10 +232,10 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
           Sign in
         </Button>
         <div className="signin__links">
-          <button type="button" className="signin__link" onClick={() => goStep('start')}>
+          <button type="button" className="signin__link t-meta t-strong" onClick={() => goStep('start')}>
             <ArrowLeft aria-hidden="true" /> {via === 'mobile' ? 'Change number' : 'Change email'}
           </button>
-          <button type="button" className="signin__link">
+          <button type="button" className="signin__link t-meta t-strong">
             Resend code
           </button>
         </div>
@@ -263,7 +264,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
             checked={via === 'mobile'}
             onChange={() => choose('mobile')}
           />
-          <span>Indian mobile</span>
+          <span className="t-label">Indian mobile</span>
         </label>
         <label>
           <input
@@ -273,7 +274,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
             checked={via === 'email'}
             onChange={() => choose('email')}
           />
-          <span>Email</span>
+          <span className="t-label">Email</span>
         </label>
       </fieldset>
 
@@ -299,11 +300,11 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
                 onChange={(e) => setMobile(e.target.value)}
               />
             </div>
-            <p key={foreign ? 'foreign' : 'ok'} id={`${idPrefix}-help`} className={`field__help ${foreign ? 'signin__hint' : ''}`} aria-live="polite">
+            <p key={foreign ? 'foreign' : 'ok'} id={`${idPrefix}-help`} className={`field__help t-meta ${foreign ? 'signin__hint' : ''}`} aria-live="polite">
               {foreign ? (
                 <>
                   We can text Indian numbers only.{' '}
-                  <button type="button" className="signin__link" onClick={() => choose('email', { focus: true })}>
+                  <button type="button" className="signin__link t-meta t-strong" onClick={() => choose('email', { focus: true })}>
                     Use email instead <ArrowRight aria-hidden="true" />
                   </button>
                 </>
@@ -328,7 +329,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            <p id={`${idPrefix}-help`} className="field__help">
+            <p id={`${idPrefix}-help`} className="field__help t-meta">
               We’ll email you a one-time code.
             </p>
           </>

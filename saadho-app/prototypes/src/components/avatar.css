@@ -1,11 +1,14 @@
 /* A person in a fine clay circle (Avatar.jsx): a faint clay wash inside a clay outline,
-   their initial in light Fraunces, or a photo filling the circle. A pressable one answers
+   their initial in the light serif, or a photo filling the circle. A pressable one answers
    hover and press (below); contexts add their own looks on top (the header's frost over
    photos). */
 
+/* The initial is sized to its circle (--initial): geometry, not a role; its face and
+   weight are the name's (.t-statement-s) */
 .avatar {
   --size: 40px;
   --icon: 22px;
+  --initial: 1.25rem;
   flex: none;
   width: var(--size);
   height: var(--size);
@@ -15,8 +18,8 @@
   border: 1px solid var(--clay-outline);
   background-color: var(--clay-tint);
   color: var(--clay-600);
-  font: 300 1.25rem / 1 var(--font-serif);
-  font-variation-settings: 'SOFT' 100;
+  font: var(--type-statement-s-weight) var(--initial) / 1 var(--font-serif);
+  font-variation-settings: var(--serif-axes);
 }
 
 .avatar--md {
@@ -27,7 +30,7 @@
 .avatar--lg {
   --size: 64px;
   --icon: 32px;
-  font-size: 1.75rem;
+  --initial: 1.75rem;
 }
 
 /* The quiet figure (the brush-drawn You), the same for everyone: in soft ink rather

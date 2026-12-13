@@ -78,7 +78,7 @@ export function JoinPanel({
       }
     >
       <div hidden={done}>
-        <p className="join-panel__intro t-body" data-rise>{content.intro}</p>
+        <p className="join-panel__intro t-body-s" data-rise>{content.intro}</p>
         <PersonFields id={id} content={labels.person} {...details} first />
       </div>
       <PanelResult id={doneId} titleRef={doneTitle} hidden={!done} content={content.done} inviteUrl={inviteUrl} when={when} />

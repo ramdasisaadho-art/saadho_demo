@@ -1,5 +1,6 @@
 /*
-  Four facts on one hairline, each the same shape (value + one quiet line).
+  Four facts on one hairline, each the same shape (value + one quiet line: .t-statement-s
+  over .t-meta).
   Spread edge to edge with equal gaps, so the row reads evenly
   whatever the length of each fact.
 */
@@ -73,15 +74,11 @@
 }
 
 .strip__value {
-  font: 300 var(--fs-statement-s) / 1.3 var(--font-serif);
-  font-variation-settings: 'SOFT' 100;
   color: var(--value-c);
 }
 
 .strip__sub {
   margin-top: 6px !important;
-  font-size: var(--fs-xs);
-  line-height: 1.4;
   color: var(--sub-c);
 }
 
@@ -100,12 +97,15 @@
     white-space: normal;
   }
 
+  /* Two to a row, the values step down a size (.t-statement-xs) */
   .strip__value {
-    font-size: 1.0625rem;
+    font-size: var(--type-statement-xs-size);
+    font-weight: var(--type-statement-xs-weight);
+    line-height: var(--type-statement-xs-lh);
+    letter-spacing: var(--type-statement-xs-track);
   }
 
   .strip__sub {
     margin-top: 3px !important;
-    font-size: 12px;
   }
 }

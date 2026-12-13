@@ -1,5 +1,5 @@
-/* Rows of pages in the light serif voice (ArrowList.jsx), as designed in
-   saadho-animations/header, at the site's own pace.
+/* Rows of pages in the light serif voice (.t-statement-s, or -xs when small: ArrowList.jsx),
+   as designed in saadho-animations/header, at the site's own pace.
    Hovering a row, in one movement: the other rows step back; yours leans in a little and
    turns clay as its arrow is drawn on, the shaft reaching out and the head landing as the
    colour arrives. Leaving, it all lets go together. Pressing sinks the words and deepens
@@ -13,10 +13,8 @@
   /* At least a row's height; a long page name wraps onto a second line and the row
      grows with it (the header's sheet measures its panel, so it follows) */
   min-height: 44px;
-  padding-block: 10px;
+  padding-block: 9px;
   border-radius: 4px;
-  font: 300 var(--fs-statement-s) / 1.2 var(--font-serif);
-  font-variation-settings: 'SOFT' 100;
   color: var(--ink-2);
   transition: color var(--dur) var(--ease);
 }
@@ -133,7 +131,6 @@
 .arrow-list--sm a {
   gap: 12px;
   min-height: 42px;
-  font-size: var(--fs-md);
 }
 
 /* Reduced motion: nothing leans or steps (--motion); the arrow fades in whole beside the

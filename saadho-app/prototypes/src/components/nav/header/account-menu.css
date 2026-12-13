@@ -106,7 +106,7 @@
 }
 
 /* ---------- Your card's head: who you are ----------
-   The same two lines for everyone: your name in light Fraunces (a long one wraps to a
+   The same two lines for everyone: your name in the light serif (a long one wraps to a
    second line, balanced), and "My Sadhana Space" in small capitals beneath, beside
    your photo or initial. The photo opens in black and white and warms into colour once
    the card has unfolded, as the section photos do. */
@@ -168,9 +168,8 @@
   min-width: 0;
 }
 
+/* Your name (.t-statement-s) */
 .nav__drop-name {
-  font: 300 var(--fs-statement-s) / 1.25 var(--font-serif);
-  font-variation-settings: 'SOFT' 100;
   color: var(--ink);
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -182,11 +181,10 @@
   overflow: hidden;
 }
 
-/* No name yet: the number or email you signed in with, in the quieter sans, on one line
-   (a long email ends in "…"; the full one is in its tooltip) */
+/* No name yet: the number or email you signed in with, in the quieter sans (.t-body-s), on
+   one line (a long email ends in "…"; the full one is in its tooltip) */
 .nav__drop-name--contact {
   display: block;
-  font: 400 var(--fs-sm) / 1.3 var(--font-sans);
   color: var(--ink-2);
   white-space: nowrap;
   text-overflow: ellipsis;

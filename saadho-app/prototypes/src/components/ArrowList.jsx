@@ -3,13 +3,16 @@ import { ArrowIcon } from './icons/BrushIcons.jsx';
 import { LinkGroups } from './LinkGroups.jsx';
 import './arrow-list.css';
 
+// A row's voice at each size: the light serif, a step smaller in the small card
+const ROW_TYPE = { md: 't-statement-s', sm: 't-statement-xs' };
+
 /** The rows themselves; `from` is the position of the first, for the arrival stagger. */
-function Rows({ items, from, onNavigate }) {
+function Rows({ items, from, type, onNavigate }) {
   return (
     <ul>
       {items.map((l, i) => (
         <li key={l.href + l.label} style={{ '--i': from + i }}>
-          <a href={l.href} onClick={onNavigate}>
+          <a className={type} href={l.href} onClick={onNavigate}>
             <span>{l.label}</span>
             <ArrowIcon />
           </a>
@@ -20,7 +23,7 @@ function Rows({ items, from, onNavigate }) {
 }
 
 /**
- * Rows of pages in the light serif voice (arrow-list.css). Hovering a row, the others
+ * Rows of pages in the light serif voice (ROW_TYPE, arrow-list.css). Hovering a row, the others
  * step back; yours leans in and turns clay as a small brush arrow is drawn on beside it.
  *
  * items:    [{ label, href }]
@@ -34,16 +37,17 @@ function Rows({ items, from, onNavigate }) {
  */
 export function ArrowList({ items, groups, size = 'md', divided = false, className, labelClassName, onNavigate }) {
   const cls = cx('arrow-list', `arrow-list--${size}`, divided && 'arrow-list--divided', className);
+  const type = ROW_TYPE[size];
   if (!groups) {
     return (
       <div className={cls}>
-        <Rows items={items} from={0} onNavigate={onNavigate} />
+        <Rows items={items} from={0} type={type} onNavigate={onNavigate} />
       </div>
     );
   }
   return (
     <LinkGroups groups={groups} className={cls} labelClassName={labelClassName}>
-      {(rows, from) => <Rows items={rows} from={from} onNavigate={onNavigate} />}
+      {(rows, from) => <Rows items={rows} from={from} type={type} onNavigate={onNavigate} />}
     </LinkGroups>
   );
 }

@@ -15,7 +15,7 @@ import './menu.css';
  * Full-screen menu for phones and tablets, opened by ☰ or the bottom bar's Menu.
  *
  * One quiet, centred list at a time, like a book's contents page:
- *   first   the sections in light Fraunces, with air between them (no lines, no
+ *   first   the sections in the light serif, with air between them (no lines, no
  *           chevrons), resting in the middle of the page; Donate and the account at the foot.
  *   then    tap one and the word stays: everything else fades as it travels up to head
  *           its level; the logo's wave opens beneath it, pointing down, as its pages

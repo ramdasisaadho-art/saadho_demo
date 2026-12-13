@@ -4,7 +4,7 @@
 
 /* ---------- The small card under Sign in / your initial ----------
    The sheet's cream, a hairline edge and a soft shadow. Same voice as the
-   section panels: a small label, then light Fraunces rows, arrow on hover.
+   section panels: a small label, then light serif rows, arrow on hover.
 
    It moves like the header's sheet, in miniature: its paper (::before) unfolds
    downward from under the label with a soft start and a long settle, the contents

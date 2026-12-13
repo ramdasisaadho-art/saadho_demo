@@ -1,0 +1,84 @@
+/* Prototype: the type specimen (TypeSpecimen.jsx). Every word here wears a role class;
+   this sets only colour and layout. */
+
+.specimen {
+  padding-block: calc(var(--nav-h) + 56px) var(--section-y);
+}
+
+.specimen__head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 44rem;
+}
+
+.specimen__eyebrow {
+  color: var(--clay-600);
+}
+
+.specimen__intro {
+  color: var(--ink-2);
+}
+
+.specimen__now {
+  color: var(--ink-3);
+}
+
+/* The serifs to try, as a quiet row of links; the one on show in clay */
+.specimen__serifs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-3);
+}
+
+.specimen__serifs a {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur) var(--ease);
+}
+
+.specimen__serifs a:hover,
+.specimen__serifs a[aria-current='page'] {
+  color: var(--clay-600);
+}
+
+.specimen__roles {
+  margin-top: 56px;
+}
+
+/* A role: what it is beside how it looks, side by side while there's room, then stacked */
+.specimen__role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  padding-block: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.specimen__about {
+  flex: 1 1 13rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.specimen__name {
+  color: var(--clay-600);
+}
+
+.specimen__values {
+  color: var(--ink-3);
+}
+
+.specimen__samples {
+  flex: 4 1 20rem;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.specimen__iast {
+  margin-top: 14px;
+  color: var(--ink-2);
+}

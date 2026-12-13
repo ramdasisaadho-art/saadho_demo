@@ -7,7 +7,7 @@ import { useNavContent } from '../navContent.js';
 import './menu.css';
 
 /**
- * The menu's first level: the sections in light Fraunces, with air between them,
+ * The menu's first level: the sections in the light serif (.t-title), with air between them,
  * resting in the middle of the page (the current one in clay); the next Satsang above
  * the foot when featured; Donate and the account at the foot, the same pair as at the
  * header's right end (the tint pill, and your circle, which answers as it does there).
@@ -33,7 +33,7 @@ export function MenuRoot({ view, active, live, feature, user, go, word, openerRe
     <div className={cx('menu__level', 'menu__root', view === null && 'is-shown')} inert={view !== null}>
       <ul className="menu__sections">
         {nav.sections.map((s, i) => {
-          const className = cx('menu__section', 'menu__word', active === s.key && 'is-current');
+          const className = cx('menu__section', 'menu__word', 't-title', active === s.key && 'is-current');
           const label = (
             <>
               {s.label}
@@ -127,8 +127,8 @@ function NextSatsang({ feature, onNavigate }) {
       style={{ '--i': nav.sections.length }}
     >
       <span className="menu__next-label t-label">{label}</span>
-      <span className="menu__next-day">{formatDay(session.start)}</span>
-      <span className="menu__next-meta">
+      <span className="menu__next-day t-statement-m">{formatDay(session.start)}</span>
+      <span className="menu__next-meta t-meta">
         8:00 – 9:00 AM IST{session.language ? ` · ${session.language}` : ''}
       </span>
       <span className="menu__next-cta t-label">

@@ -31,7 +31,7 @@ export function MenuLevel({ id, title, shown, word, clay = false, plain = false,
         >
           <button
             ref={headRef}
-            className={cx('menu__back', word ? 'menu__word' : 't-label', word && clay && 'menu__word--clay')}
+            className={cx('menu__back', word ? 'menu__word t-title' : 't-label', word && clay && 'menu__word--clay')}
             aria-expanded="true"
             onClick={onBack}
           >

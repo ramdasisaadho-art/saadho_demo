@@ -9,7 +9,6 @@
   background: var(--bark);
   color: var(--on-dark-2);
   padding-block: 72px var(--foot);
-  font-size: var(--fs-sm);
 }
 
 /* The scene sits on the footer's top edge, and its sky dissolves into the paper above, with no
@@ -69,11 +68,9 @@
   --group-label: color-mix(in srgb, var(--on-dark) 40%, transparent);
 }
 
+/* A column's section (.t-label), a step brighter than its groups' titles */
 .footer__title {
   margin-bottom: 14px;
-  font: 600 var(--fs-xs) / 1 var(--font-sans);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: color-mix(in srgb, var(--on-dark) 50%, transparent);
 }
 
@@ -108,7 +105,6 @@
   background: linear-gradient(var(--line-dark), var(--line-dark)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
   display: flex;
   gap: 24px;
-  font-size: var(--fs-xs);
 }
 
 .footer__base span {

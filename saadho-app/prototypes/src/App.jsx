@@ -6,10 +6,12 @@ import { Footer } from './components/Footer.jsx';
 import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
 import { SatsangPage } from './pages/satsang/SatsangPage.jsx';
+import { TypeSpecimen } from './pages/specimen/TypeSpecimen.jsx';
 import { useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
 import { useNavLayout } from './components/nav/useNavLayout.js';
 import { sessionStatus, upcomingSatsangs } from './lib/satsang.js';
 import { SAMPLE_AVATAR } from './assets.js';
+import { applySerifPreview } from './fontPreview.js';
 import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
 
 /*
@@ -23,9 +25,16 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
     ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons
+    ?serif=newsreader                 try another serif in place of Fraunces (ids in fontPreview.js)
+    ?specimen=type                    the type specimen in place of the Satsang page: every role, its
+                                      values read live (with ?serif=… to judge a face across them all)
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
 const params = new URLSearchParams(window.location.search);
+// Prototype: the serif candidate, set before first paint (stripped with fontPreview.js)
+applySerifPreview(params.get('serif'));
+// Prototype: the type specimen page (pages/specimen) in place of the Satsang page
+const SPECIMEN = params.get('specimen') === 'type';
 
 // Prototype sign-in: remembered in this browser only (storage may be unavailable)
 // The sample person's profile: their name (asked when they register; their card shows it,
@@ -157,7 +166,7 @@ export default function App() {
       />
       {/* The page rests behind the open menu: out of reach of focus and readers */}
       <div inert={menuOpen}>
-        <SatsangPage now={now} />
+        {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <SatsangPage now={now} />}
         <Footer />
       </div>
       <MenuOverlay

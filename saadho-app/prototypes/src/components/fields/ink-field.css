@@ -8,17 +8,15 @@
   grid-column: span 1;
 }
 
-/* The label, and on the same line what is still missing: nothing moves to make room */
+/* The label (.t-meta, its name .t-strong), and on the same line what is still missing:
+   nothing moves to make room */
 .hp-field__top {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: var(--fs-xs);
-  line-height: 1.4;
 }
 
 .hp-field label {
-  font-weight: 600;
   color: var(--ink-2);
 }
 
@@ -46,10 +44,12 @@
   opacity: 1;
 }
 
+/* The narrowest phones: a half-width field's name and its message must still share one
+   line, so the row steps down to the label's size (fitting, not a role of its own) */
 @media (max-width: 360px) {
   .hp-field__top {
     gap: 6px;
-    font-size: var(--fs-label);
+    font-size: var(--type-label-size);
   }
 }
 
@@ -68,8 +68,8 @@
   border: 0;
   border-radius: 0;
   background: none;
+  /* The words typed read in the body's voice, inherited (base.css) */
   color: var(--ink);
-  font: 400 var(--fs-md) / 1.4 var(--font-sans);
   outline: none;
   -webkit-appearance: none;
   appearance: none;

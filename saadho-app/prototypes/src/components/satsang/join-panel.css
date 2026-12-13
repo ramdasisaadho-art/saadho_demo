@@ -1,7 +1,6 @@
 .join-panel__intro {
   margin-bottom: 22px;
-  font-size: var(--fs-sm);
-  line-height: 1.65;
+  color: var(--ink-2);
 }
 
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {

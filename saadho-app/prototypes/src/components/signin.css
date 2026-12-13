@@ -46,7 +46,6 @@
   height: 46px;
   border-radius: 12px;
   border-width: 1px;
-  font-size: var(--fs-sm);
 }
 
 /* ---------- How the code reaches you: Indian mobile | Email ----------
@@ -106,12 +105,10 @@
   cursor: pointer;
 }
 
+/* .t-label */
 .signin__via span {
-  font: 600 var(--fs-label) / 1 var(--font-sans);
-  letter-spacing: var(--track-label);
   /* Letterspacing leaves air after the last letter; take it back so words sit centred */
-  margin-right: calc(-1 * var(--track-label));
-  text-transform: uppercase;
+  margin-right: calc(-1 * var(--type-label-track));
   white-space: nowrap;
   color: var(--ink-3);
   border-radius: 4px;
@@ -160,9 +157,7 @@
   align-items: center;
   padding: 0 12px 0 16px;
   border-right: 1px solid var(--line);
-  font-size: var(--fs-sm);
   color: var(--ink-2);
-  letter-spacing: 0.02em;
 }
 
 .signin .signin__tel input,
@@ -201,6 +196,7 @@
   gap: 6px;
 }
 
+/* Smaller boxes, a smaller digit (geometry: satsang/form.css) */
 .signin .field__otp input {
   height: 50px;
   font-size: 1.25rem;
@@ -225,12 +221,11 @@
   justify-content: space-between;
 }
 
+/* .t-meta .t-strong */
 .signin__link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--fs-xs);
-  font-weight: 600;
   color: var(--clay-600);
   border-radius: 4px;
 }
@@ -287,9 +282,8 @@
   }
 }
 
+/* .t-statement-s */
 .signin__done-text {
-  font: 300 var(--fs-statement-s) / 1.3 var(--font-serif);
-  font-variation-settings: 'SOFT' 100;
   color: var(--ink);
 }
 

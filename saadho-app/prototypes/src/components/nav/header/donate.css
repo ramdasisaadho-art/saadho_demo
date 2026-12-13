@@ -72,7 +72,7 @@
 /* Small laptops: a little tighter, so everything stays on one line */
 @media (max-width: 1180px) {
   .nav__donate {
-    --track-label: 0.12em;
+    --type-label-track: var(--type-label-track-tight);
     padding-inline: 16px;
   }
 }

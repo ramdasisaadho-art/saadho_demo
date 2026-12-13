@@ -100,14 +100,9 @@
   margin-bottom: clamp(36px, 6vh, 72px);
 }
 
-/* Title: Fraunces light, the same voice as every heading, on two or three lines */
+/* Title (.t-display), on two or three lines */
 .hero__title {
   max-width: 7.2em;
-  font-size: var(--fs-display);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  /* Cap optical size so the hairlines stay sturdy at display size */
-  font-variation-settings: 'SOFT' 100, 'opsz' 72;
 }
 
 /* The dissolve (opening a panel) has its own layer so the arrivals keep their styles */
@@ -131,12 +126,10 @@
   animation-play-state: var(--arrive-play);
 }
 
-/* Body voice, a little larger */
+/* The lede (.t-lede): the body's voice, a little larger */
 .hero__lede {
   margin-top: 24px;
   max-width: 38ch;
-  font-size: var(--fs-statement-s);
-  line-height: 1.65;
   color: color-mix(in srgb, var(--on-dark) 82%, transparent);
 }
 
@@ -230,8 +223,6 @@
 
   .hero__lede {
     margin-top: 14px;
-    font-size: var(--fs-md);
-    line-height: 1.6;
   }
 
   .hero__ctas {

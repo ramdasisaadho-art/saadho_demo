@@ -39,7 +39,7 @@ export function SignInMenu({ menus, swap, onSignIn, away = false }) {
       </button>
       <DropCard id="drop-signin" className="nav__drop--signin" inert={!open}>
         <p className="nav__drop-title t-label">{signIn.label}</p>
-        {signIn.lede && <p className="nav__drop-lede">{signIn.lede}</p>}
+        {signIn.lede && <p className="nav__drop-lede t-statement-s">{signIn.lede}</p>}
         <SignInForm
           idPrefix="nav-si"
           onStepChange={(step) => (done.current = step === 'done')}

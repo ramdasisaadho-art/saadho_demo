@@ -9,9 +9,9 @@ import './more-link.css';
  */
 export function MoreLink({ hint, label, href, onClick, className, style }) {
   return (
-    <a className={cx('more-link', className)} href={href} onClick={onClick} style={style}>
+    <a className={cx('more-link', 't-meta', className)} href={href} onClick={onClick} style={style}>
       {hint}
-      <span>
+      <span className="t-strong">
         {label} <ArrowIcon className="icon-arrow--sm" />
       </span>
     </a>

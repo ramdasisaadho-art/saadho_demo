@@ -20,7 +20,7 @@ export function Photo({ photo, className = '', style, eager = false }) {
   }
   return (
     <div className={`photo photo--placeholder ${className}`} style={style} role="img" aria-label={photo?.alt}>
-      <div className="photo__hint">
+      <div className="photo__hint t-meta">
         <ImagePlus aria-hidden="true" />
         <span>{photo?.label ?? 'Photo'}</span>
       </div>

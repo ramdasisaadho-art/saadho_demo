@@ -28,13 +28,13 @@ export function PanelResult({ id, titleRef, content, hidden, inviteUrl, when }) 
       <div data-rise>
         <Emblem className="hp-done__emblem" name={content.emblem} drawn={!hidden} />
       </div>
-      <h2 className="hp-done__title" id={id} ref={titleRef} tabIndex={-1} data-rise>{content.title}</h2>
+      <h2 className="hp-done__title t-heading" id={id} ref={titleRef} tabIndex={-1} data-rise>{content.title}</h2>
       <p className="hp-done__text t-body" data-rise>{content.text}</p>
       {inviteUrl && (
         <>
-          <div className="hp-link" data-rise>
+          <div className="hp-link t-body-s" data-rise>
             <span ref={address}>{inviteUrl.replace(/^https:\/\//, '')}</span>
-            <button type="button" onClick={copy} aria-live="polite">
+            <button type="button" className="t-meta t-strong" onClick={copy} aria-live="polite">
               {copiedUrl === inviteUrl ? content.copied : content.copy}
             </button>
           </div>

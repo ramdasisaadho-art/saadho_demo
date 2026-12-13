@@ -33,7 +33,7 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
         <div className="hero__copy" ref={panels.column}>
           {/* Each word fades on its own as it passes under the header, so a second line
               stays whole while it can still be read */}
-          <h1 id="hero-title" ref={titleRef} className="hero__title">
+          <h1 id="hero-title" ref={titleRef} className="hero__title t-display">
             {words.map((w, i) => (
               <Fragment key={i}>
                 {i > 0 && ' '}
@@ -47,7 +47,7 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
               </Fragment>
             ))}
           </h1>
-          <p className="hero__lede">
+          <p className="hero__lede t-lede">
             <span className="hero__dissolve" data-unfold-fade>
               <span className="hero__arrive">{lede}</span>
             </span>

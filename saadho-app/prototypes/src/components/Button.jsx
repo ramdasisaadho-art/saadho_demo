@@ -30,7 +30,8 @@ export function Button({
   children,
   ...rest
 }) {
-  const cls = cx('btn', `btn--${variant}`, `btn--${size}`, faces && 'btn--faces', pour && poured && 'is-poured', className);
+  // The label role's small capitals (.t-label), as the header's links
+  const cls = cx('btn', 't-label', `btn--${variant}`, `btn--${size}`, faces && 'btn--faces', pour && poured && 'is-poured', className);
   const inner = (
     <>
       {faces ? Object.entries(faces).map(([key, entry]) => (

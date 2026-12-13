@@ -28,13 +28,12 @@
   gap: 12px;
 }
 
+/* Its words wear roles in the JSX (the label .t-label, the day .t-heading, the rest
+   .t-body-s and .t-meta); here, their colour and place */
 .nsc__label {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: 600 var(--fs-xs) / 1 var(--font-sans);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-2);
 }
 
@@ -86,19 +85,12 @@
   border-radius: var(--r-pill);
   background: var(--moss-soft);
   color: var(--moss);
-  font: 600 var(--fs-xs) / 1 var(--font-sans);
-}
-
-.nsc__date {
-  font: 350 clamp(1.625rem, 1.3rem + 1vw, 2.125rem) / 1.1 var(--font-serif);
-  letter-spacing: -0.015em;
 }
 
 .nsc__meta {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
@@ -118,7 +110,6 @@
 .nsc__status {
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
@@ -127,7 +118,6 @@
 }
 
 .nsc__status strong {
-  font-weight: 600;
   color: var(--clay-600);
 }
 
@@ -148,12 +138,7 @@
   background: rgba(240, 230, 214, 0.6);
 }
 
-.nsc__langs dt {
-  font: 600 var(--fs-sm) / 1.2 var(--font-sans);
-}
-
 .nsc__langs dd {
   margin: 2px 0 0;
-  font-size: var(--fs-xs);
   color: var(--ink-2);
 }

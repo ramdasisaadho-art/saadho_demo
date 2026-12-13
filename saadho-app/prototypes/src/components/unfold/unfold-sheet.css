@@ -145,23 +145,15 @@
 
 /* ---------- Head: title, close, the grip ---------- */
 
+/* .t-heading, or .t-label (heading.variant) */
 .hp__title {
-  font-size: var(--fs-xl);
-  line-height: 1.2;
   outline: none;
-}
-
-.hp__title.t-label {
-  font-size: var(--fs-label);
-  line-height: 1;
 }
 
 .hp__when {
   margin-top: 8px;
   /* Below the close button's row, so it may use the whole width */
   margin-right: -40px;
-  font-size: var(--fs-sm);
-  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -210,6 +202,7 @@
 
 .hp__error {
   margin-top: 14px;
+  color: var(--ink-3);
 }
 
 .hp__grip {

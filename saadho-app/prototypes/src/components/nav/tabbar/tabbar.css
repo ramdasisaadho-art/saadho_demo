@@ -33,12 +33,14 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-tabbar);
-  /* Its labels, in every place: one size and tracking for all of them, each whole on one
-     line in a fifth of a 360px phone and up (the longest today: Namo Abhyas). So they are
-     tracked less than t-label, and grow with the screen to their full size; the side
-     padding is slight, to give the places all the width there is */
-  --tab-label: clamp(8.5px, 2.43vw - 0.25px, 10.5px);
-  --tab-track: 0.06em;
+  /* Its labels (.t-label), in every place: one size and tracking for all of them, each
+     whole on one line in a fifth of a 360px phone and up (the longest today: Namo Abhyas).
+     So they are tracked less than other labels, and grow with the screen to their full
+     size. Geometry, not a role of its own: the bar points the label role's size and track
+     at these, for itself. The side padding is slight, to give the places all the width
+     there is */
+  --type-label-size: clamp(8.5px, 2.43vw - 0.25px, 10.5px);
+  --type-label-track: 0.06em;
   --tab-side: 4px;
   /* As many places as it has, sharing the width equally */
   grid-auto-flow: column;
@@ -117,9 +119,6 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font: 600 var(--tab-label) / 1 var(--font-sans);
-  letter-spacing: var(--tab-track);
-  text-transform: uppercase;
   position: relative;
   color: var(--ink-3);
   -webkit-tap-highlight-color: transparent;
@@ -132,7 +131,7 @@
    in "…" rather than running into its neighbours; the outer span keeps the wave beneath it. */
 .tabbar__item > span {
   max-width: 100%;
-  margin-right: calc(-1 * var(--tab-track));
+  margin-right: calc(-1 * var(--type-label-track));
   white-space: nowrap;
 }
 
@@ -420,7 +419,7 @@
   content: '';
   position: absolute;
   left: 0;
-  right: var(--tab-track);
+  right: var(--type-label-track);
   top: calc(100% + 7px);
   height: 1px;
   background: currentColor;

@@ -45,7 +45,7 @@ export function AccountMenu({ user, menus, swap, onSignOut, away = false }) {
           <Avatar user={user} size="md" className="nav__drop-face" aria-hidden="true" />
           <div>
             {/* Who you are signed in as: your name, or (none yet) what you signed in with */}
-            <p className={cx('nav__drop-name', !user.name?.trim() && 'nav__drop-name--contact')} title={who}>
+            <p className={cx('nav__drop-name', user.name?.trim() ? 't-statement-s' : 'nav__drop-name--contact t-body-s')} title={who}>
               {who}
             </p>
             <p className="nav__drop-title t-label">{account.label}</p>

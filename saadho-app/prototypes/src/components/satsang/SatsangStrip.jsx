@@ -45,8 +45,8 @@ export function SatsangStrip({ session, following, status, now, tone = 'light', 
       {facts.map((f, i) => (
         <div key={f.label} style={{ '--i': i }}>
           <dt className="visually-hidden">{f.label}</dt>
-          <dd className="strip__value">{f.value}</dd>
-          <dd className="strip__sub">{f.sub}</dd>
+          <dd className="strip__value t-statement-s">{f.value}</dd>
+          <dd className="strip__sub t-meta">{f.sub}</dd>
         </div>
       ))}
     </dl>

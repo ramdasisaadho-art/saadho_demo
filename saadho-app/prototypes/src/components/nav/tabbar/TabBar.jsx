@@ -103,7 +103,7 @@ export function TabBar({ active, shown, surface = 'light', user, live, textOnly,
         return (
           <a
             key={entry.key}
-            className={cx('tabbar__item', isLive && 'is-live')}
+            className={cx('tabbar__item', 't-label', isLive && 'is-live')}
             href={isLive ? nav.live.href : t.href}
             aria-current={active === t.key ? 'page' : undefined}
             aria-label={isLive ? `${t.label}: live now` : undefined}
@@ -116,7 +116,7 @@ export function TabBar({ active, shown, surface = 'light', user, live, textOnly,
       })}
 
       <button
-        className="tabbar__item"
+        className="tabbar__item t-label"
         aria-expanded={menuOpen}
         aria-controls="site-menu"
         onClick={(e) => {

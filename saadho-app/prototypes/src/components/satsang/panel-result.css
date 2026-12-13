@@ -10,16 +10,12 @@
 
 .hp-done__title {
   margin-top: 16px;
-  font-size: var(--fs-xl);
-  line-height: 1.2;
   outline: none;
 }
 
 .hp-done__text {
   margin-top: 12px;
   color: var(--ink-2);
-  font-size: var(--fs-md);
-  line-height: 1.65;
 }
 
 /* The group's address, to open on another device */
@@ -31,7 +27,6 @@
   margin-top: 22px;
   padding: 12px 0;
   border-block: 1px solid var(--line);
-  font-size: var(--fs-sm);
 }
 
 .hp-link span {
@@ -45,8 +40,6 @@
 .hp-link button {
   flex: none;
   min-height: 32px;
-  font-size: var(--fs-xs);
-  font-weight: 600;
   color: var(--clay-600);
   border-radius: 4px;
 }
@@ -59,4 +52,5 @@
 
 .hp-done__note {
   margin-top: 14px;
+  color: var(--ink-3);
 }

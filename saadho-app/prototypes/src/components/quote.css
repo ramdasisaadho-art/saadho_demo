@@ -15,14 +15,6 @@
   gap: 0.7em;
 }
 
-.quote .t-statement {
-  color: inherit;
-}
-
-.quote--s .t-statement {
-  line-height: 1.55;
-}
-
 .quote figcaption {
   display: flex;
   align-items: center;

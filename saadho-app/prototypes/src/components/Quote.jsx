@@ -9,7 +9,7 @@ const SENTENCE_END = /(?<=[.!?][”’"]?)\s+/;
  * Someone's words and their name (after a short line): a seeker's, or Gurudev's. Line
  * breaks in `quote` become paragraphs. It takes the text colour of where it's placed.
  *
- * size:   's' | 'l'
+ * size:   's' | 'l' (.t-statement-s / -l)
  * marks:  wraps the words in quotation marks (the opening one hangs in the margin)
  * read:   each sentence comes to full light as it is read, rising from a quarter lit
  * arrive: the whole voice comes up out of the page's dusk as you reach it, its name's line
@@ -25,7 +25,7 @@ export function Quote({ quote, name, size = 's', marks = false, read = false, ar
           const text = marks ? `${i === 0 ? '“' : ''}${p}${i === paras.length - 1 ? '”' : ''}` : p;
           const sentences = read ? text.split(SENTENCE_END) : [text];
           return (
-            <p key={i} className={`t-statement t-statement--${size}`}>
+            <p key={i} className={`t-statement-${size}`}>
               {sentences.map((s, k) => (
                 <Fragment key={k}>
                   {k > 0 && ' '}

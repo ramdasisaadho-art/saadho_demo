@@ -9,8 +9,8 @@ export function FieldChevron() {
 export function InkField({ id, label, messages, error, half, children }) {
   return (
     <div className={cx('hp-field', half && 'hp-field--half', error && 'is-wrong')} data-sheet-field data-rise>
-      <div className="hp-field__top">
-        <label htmlFor={id}>{label}</label>
+      <div className="hp-field__top t-meta">
+        <label className="t-strong" htmlFor={id}>{label}</label>
         <span className="hp-field__messages">
           {Object.values(messages).map((message) => (
             <span key={message} className="hp-field__space" aria-hidden="true">{message}</span>

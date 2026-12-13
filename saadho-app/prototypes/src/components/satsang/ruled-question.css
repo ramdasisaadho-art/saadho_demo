@@ -7,6 +7,8 @@
      .is-turning   on the way between the two: both are there
      .is-flying    its words are travelling (.hp-write__words), so neither shows its own */
 
+/* The writing is the light serif (.t-statement-s), sized to its ruled rows: geometry, so
+   its size and line-height are the page's own */
 .hp-write {
   --hp-writing-size: 1.3125rem;
   --row: 38px;
@@ -94,9 +96,6 @@
 
 .hp-asked__edit {
   flex: none;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1;
   color: var(--clay-600);
   transition: color var(--dur) var(--ease);
 }
@@ -187,8 +186,6 @@
   right: 0;
   /* On the last rule: it only shows while the page is empty */
   bottom: 12px;
-  font-size: var(--fs-xs);
-  line-height: 1.4;
   color: var(--clay-500);
   pointer-events: none;
   opacity: 0;

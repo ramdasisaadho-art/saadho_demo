@@ -76,7 +76,7 @@
   content: '';
   position: absolute;
   left: 4px;
-  right: calc(4px + var(--track-label));
+  right: calc(4px + var(--type-label-track));
   top: calc(50% + 13px);
   height: 1px;
   background: currentColor;
@@ -137,10 +137,9 @@
   width: 344px;
 }
 
+/* .t-statement-s */
 .nav__drop-lede {
   margin: 12px 0 20px;
-  font: 300 var(--fs-statement-s) / 1.35 var(--font-serif);
-  font-variation-settings: 'SOFT' 100;
   color: var(--ink);
 }
 
@@ -166,6 +165,8 @@
 
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__link-bloom {
   display: block;
+  /* Geometry, not type: the clay copy's line is the word's 48px tap height, so it lies
+     exactly over the word */
   line-height: 48px;
   overflow: clip;
   text-overflow: ellipsis;

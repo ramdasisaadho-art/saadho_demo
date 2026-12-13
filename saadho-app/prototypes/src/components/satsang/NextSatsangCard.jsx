@@ -16,16 +16,16 @@ export function NextSatsangCard({ session, status, now, tone = 'paper', language
   return (
     <aside className={`nsc nsc--${tone} ${className}`} aria-label="Next Satsang">
       <div className="nsc__top">
-        <span className="nsc__label">
+        <span className="nsc__label t-label">
           <span className="nsc__dot" data-status={status} aria-hidden="true" />
           {LABEL[status]}
         </span>
-        {session.language && <span className="nsc__lang">{session.language}</span>}
+        {session.language && <span className="nsc__lang t-meta t-strong">{session.language}</span>}
       </div>
 
-      <p className="nsc__date">{formatDay(session.start)}</p>
+      <p className="nsc__date t-heading">{formatDay(session.start)}</p>
 
-      <ul className="nsc__meta">
+      <ul className="nsc__meta t-body-s">
         <li>
           <Clock aria-hidden="true" />
           8:00 to 9:00 AM IST
@@ -38,7 +38,7 @@ export function NextSatsangCard({ session, status, now, tone = 'paper', language
         )}
       </ul>
 
-      <p className="nsc__status">
+      <p className="nsc__status t-body-s">
         {status === 'upcoming' && countdown && (
           <>
             Begins in <strong>{countdown}</strong>
@@ -52,8 +52,8 @@ export function NextSatsangCard({ session, status, now, tone = 'paper', language
         <dl className="nsc__langs">
           {languages.map((l) => (
             <div key={l.lang}>
-              <dt>{l.lang}</dt>
-              <dd>{l.when}</dd>
+              <dt className="t-body-s t-strong">{l.lang}</dt>
+              <dd className="t-meta">{l.when}</dd>
             </div>
           ))}
         </dl>

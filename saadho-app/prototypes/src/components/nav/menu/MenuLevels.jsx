@@ -9,13 +9,13 @@ import { useNavContent } from '../navContent.js';
 import { MenuLevel } from './MenuLevel.jsx';
 import './menu.css';
 
-/** Pages as centred lines in light Fraunces, rising in from --i = `from`. */
+/** Pages as centred lines in the light serif (.t-statement-l), rising in from --i = `from`. */
 function MenuLinks({ items, from, onNavigate }) {
   return (
     <ul className="menu__links">
       {items.map((l, j) => (
         <li key={l.href + l.label} className="menu__rise" style={{ '--i': from + j }}>
-          <a href={l.href} onClick={onNavigate}>
+          <a className="t-statement-l" href={l.href} onClick={onNavigate}>
             {l.label}
           </a>
         </li>
@@ -71,7 +71,7 @@ export function AccountLevel({ user, shown, headRef, onBack, onNavigate, onSignO
     <MenuLevel id="menu-account" title={account.label} shown={shown} plain headRef={headRef} onBack={onBack}>
       <div className="menu__who menu__rise" style={{ '--i': 1 }}>
         <Avatar user={user} size="lg" aria-hidden="true" />
-        <p className={cx('menu__who-name', !user.name?.trim() && 'menu__who-name--contact')}>{whoLabel(user)}</p>
+        <p className={cx('menu__who-name', user.name?.trim() ? 't-statement-m' : 'menu__who-name--contact t-body')}>{whoLabel(user)}</p>
       </div>
       <MenuLinks items={account.items} from={2} onNavigate={onNavigate} />
       <SignOutButton className="menu__signout menu__rise" style={{ '--i': account.items.length + 2 }} onClick={onSignOut}>
@@ -87,7 +87,7 @@ export function SignInLevel({ shown, headRef, onBack, onSignedIn }) {
   return (
     <MenuLevel id="menu-signin" title={signIn.label} shown={shown} plain headRef={headRef} onBack={onBack}>
       {signIn.lede && (
-        <p className="menu__lede menu__rise" style={{ '--i': 1 }}>
+        <p className="menu__lede menu__rise t-statement-m" style={{ '--i': 1 }}>
           {signIn.lede}
         </p>
       )}

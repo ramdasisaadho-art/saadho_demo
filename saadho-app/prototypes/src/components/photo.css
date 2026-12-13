@@ -22,8 +22,6 @@
   gap: 10px;
   max-width: 26ch;
   text-align: center;
-  font-size: var(--fs-xs);
-  line-height: 1.45;
 }
 
 .photo__hint svg {

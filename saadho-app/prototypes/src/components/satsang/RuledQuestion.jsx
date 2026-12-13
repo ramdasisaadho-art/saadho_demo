@@ -14,7 +14,7 @@ export function RuledQuestion({ id, refs, question, content, error, step, onInpu
       <textarea
         id={id}
         ref={refs.text}
-        className="t-statement"
+        className="t-statement-s"
         name="question"
         value={question}
         onChange={onInput}
@@ -29,13 +29,13 @@ export function RuledQuestion({ id, refs, question, content, error, step, onInpu
       />
       <InkLine className="ink-line--writing" ref={refs.line} />
       <span ref={refs.rules} aria-hidden="true" />
-      <div ref={refs.mirror} className="hp-write__mirror t-statement" aria-hidden="true" />
-      <div ref={refs.words} className="hp-write__words t-statement" aria-hidden="true" />
+      <div ref={refs.mirror} className="hp-write__mirror t-statement-s" aria-hidden="true" />
+      <div ref={refs.words} className="hp-write__words t-statement-s" aria-hidden="true" />
       <button className="hp-asked" type="button" ref={refs.asked} onClick={onEdit} data-first>
-        <span className="hp-asked__text t-statement" ref={refs.quote} />
-        <span className="hp-asked__edit">{content.edit}</span>
+        <span className="hp-asked__text t-statement-s" ref={refs.quote} />
+        <span className="hp-asked__edit t-meta t-strong">{content.edit}</span>
       </button>
-      <span className="hp-write__error" id={`${id}-error`} aria-live="polite">{error ? content.missing : ''}</span>
+      <span className="hp-write__error t-meta" id={`${id}-error`} aria-live="polite">{error ? content.missing : ''}</span>
     </div>
   );
 }

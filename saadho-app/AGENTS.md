@@ -77,8 +77,25 @@ Components must not know what the content is. They render whatever the content g
   it's a brand decision someone might change site-wide: colour, glass, depth, z-index,
   durations, curves. Choreography and geometry only one component needs are custom
   properties on that component's root, such as `--tone` or `--panel-h` on `.nav`.
-- **Type.** Use the role classes in JSX (`t-label`, `t-statement`, `t-body`, `t-meta`).
-  Component CSS sets colour and layout only. Never copy the label recipe into a component.
+- **Type.** One system of roles, defined once. `tokens.css` (Type) holds the scale and each
+  role's whole recipe (`--type-<role>-size`, `-lh`, `-track`, `-weight`; large roles are
+  fluid from a 360px phone to a 1440px laptop); `base.css` has one class per role:
+  `t-display`, `t-title`, `t-heading`, `t-statement-l` / `-m` / `-s` / `-xs`, `t-lede`,
+  `t-body`, `t-body-s`, `t-meta`, `t-label`, plus `t-strong` (the sans's strong weight).
+  - Put the role's class in the JSX. Roles carry no colour.
+  - Component CSS sets colour and layout only: no raw font sizes, weights, line-heights
+    or letter-spacing, and never a copy of a role's recipe.
+  - Where a class can't reach (a pseudo-element, a state that switches roles), use the
+    role's tokens, or its shorthand: `font: var(--font-heading)` plus
+    `letter-spacing: var(--type-heading-track)` and, for serif roles,
+    `font-variation-settings: var(--serif-axes)`.
+  - Exceptions are geometry, kept local and commented: text sized to a drawing or a box
+    (an avatar's initial, the one-time code's digits, the ruled question's writing and
+    its rows), the bottom bar pointing `--type-label-size` / `--type-label-track` at its
+    own so five labels fit, a crowded row pointing `--type-label-track` at
+    `--type-label-track-tight`, and the fields' label row on the narrowest phones.
+  - A new typeface is retuned in `tokens.css` (`--font-serif`, its axes, the roles'
+    weights). Review the whole hierarchy with `?specimen=type` (and `&serif=<id>`).
 - **Layers.** z-index comes from the `--z-*` scale.
 
 ### 4. Components: small, separate, reusable

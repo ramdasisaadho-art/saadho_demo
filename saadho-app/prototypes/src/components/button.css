@@ -1,4 +1,4 @@
-/* Buttons speak the same small-capitals voice as the header.
+/* Buttons speak the same small-capitals voice as the header (.t-label, set by Button.jsx).
    Quiet objects: a slim pill, a faint glaze on the clay, a soft shadow that settles it
    onto the page. Hover changes only light and colour (and the arrow leans on); a press
    sinks it at once and it comes back softly, so a tap is always answered. As designed
@@ -15,9 +15,6 @@
   height: var(--h);
   padding-inline: 30px;
   border-radius: var(--r-pill);
-  font: 600 var(--fs-label) / 1 var(--font-sans);
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
   white-space: nowrap;
   border: 1px solid transparent;
   isolation: isolate;
@@ -34,7 +31,7 @@
 
 /* Letterspacing leaves air after the last letter; take it back so words sit centred */
 .btn__label {
-  margin-right: calc(-1 * var(--track-label));
+  margin-right: calc(-1 * var(--type-label-track));
 }
 
 /* The arrow (ArrowIcon) leans forward on hover (brush-icons.css) */
@@ -211,7 +208,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: var(--track-label);
+  padding-left: var(--type-label-track);
   transform: translateY(calc(100% + var(--lip)));
 }
 

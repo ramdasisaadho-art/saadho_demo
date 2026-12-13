@@ -37,13 +37,13 @@ export function UnfoldSheet({
                 id={heading.id}
                 ref={heading.ref}
                 hidden={heading.hidden}
-                className={cx('hp__title', heading.variant === 'label' && 't-label')}
+                className={cx('hp__title', heading.variant === 'label' ? 't-label' : 't-heading')}
                 data-rise
                 data-stay
               >
                 {heading.text}
               </h2>
-              {when && <p className="hp__when t-body" data-rise>{when}</p>}
+              {when && <p className="hp__when t-body-s" data-rise>{when}</p>}
             </div>
             <div className="hp__scroll" ref={parts.scroll}>
               <div ref={parts.bodyContent}>
