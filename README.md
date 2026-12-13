@@ -116,6 +116,7 @@ With the servers running, these are the addresses to open. On a Mac, the `make` 
 | Buttons | `make buttons` | http://127.0.0.1:5190/buttons/index.html |
 | Emblems | `make emblems` | http://127.0.0.1:5190/emblems/index.html |
 | Header | `make header` | http://127.0.0.1:5190/header/index.html |
+| Hero panels | `make hero-panels` | http://127.0.0.1:5190/hero-panels/index.html |
 | Logo | `make logo` | http://127.0.0.1:5190/logo/index.html |
 | Mobile menu and bottom bar | `make menu` | http://127.0.0.1:5190/menu/index.html |
 | Mobile menu demo | `make menu-demo` | http://127.0.0.1:5190/menu/demo.html |
@@ -137,6 +138,7 @@ A painted mountain scene that sits behind a page.
 
 - **The descent:** scrolling down is a slow descent. At the top you are among the snow peaks above a sea of cloud. Lower down, the deodar forest rises from below, and a light veil keeps text readable through the middle of the page.
 - **The evening:** as the footer arrives, the light turns to an alpenglow. The sky pales to aqua over a band of rose, and the snow is lit peach and pink. The footer rises as the nearest hill, with the ashram on it and its lamp coming on.
+- **Night:** a dark section of the page marked `data-hbg-night` brings a night over the scene as it passes. The land turns to its evening, then darkens into silhouette from the valleys up, with an afterglow on the shadow's edge; leaving, the night lifts the same way and the morning returns.
 - **Motion:** nothing moves by itself. The scene follows the scroll and is still when you stop. Where the browser supports scroll-driven animations, the browser runs the motion itself.
 - **Reduced motion:** the scene holds still, and only the colour changes with the scroll.
 
@@ -147,7 +149,7 @@ Preview parameters:
 - `?scroll=0.5` opens halfway down the page.
 - `?bare` hides the sample text; `?nopanel` hides the control panel.
 
-To use it on a page, load `background/himalaya-bg.js` and mark the footer with `data-hbg-footer`. The options are documented at the top of the script.
+To use it on a page, load `background/himalaya-bg.js` and mark the footer with `data-hbg-footer` (and any section that should bring night with `data-hbg-night`). The options are documented at the top of the script.
 
 ### Buttons: `make buttons`
 
@@ -186,6 +188,25 @@ The site header and what happens when you hover the links, the rows in the drop-
 Preview parameters:
 - `?bg=cream` puts it on the cream page instead of over a photograph.
 - `?cur=sangha` marks a different current page (`?cur=` for none).
+
+### Hero panels: `make hero-panels`
+
+![The hero's Join on Sunday panel open beside Gurudev](docs/screenshots/hero-panels.jpg)
+
+What happens when you press **Join on Sunday** or **Ask Gurudev** in the Satsang hero. The hero's words dissolve into the mist, Gurudev stays in view, and a sheet of paper unfolds from the button:
+- **Join on Sunday:** the clay pill glides to the foot of the sheet and becomes its button. It asks for name, email, WhatsApp number, city and country, then gives the link to the WhatsApp group.
+- **Ask Gurudev:** the line under the words becomes the first line you write on. It asks for the question first. Then the question folds to a line or two, with the same details below it, and **Edit** opens it again.
+- **Closing:** ×, Esc, a tap outside, or on a phone pulling the sheet down. The paper folds back into its button. Pressing the other way halfway through turns it around.
+- **The bench** (bottom right): see it on a phone, or slowed down.
+
+It is a prototype: nothing is sent. The group's link (`GROUP_LINK`) and the sending (`send`) are at the top of `saadho-hero-forms.js`.
+
+To bring it into the React app, start from [`HANDOFF.md`](saadho-animations/hero-panels/HANDOFF.md).
+
+Preview parameters:
+- `?panel=join` or `?panel=ask` opens a panel. Add `&step=done`, or `&step=details` for Ask, for its later steps.
+- `?at=300` (with `?panel=`) freezes the opening 300 ms after the tap; add `&closing` for the closing.
+- `?slow=4` slows everything down; `?bare` hides the bench.
 
 ### Logo: `make logo`
 

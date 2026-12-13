@@ -73,6 +73,15 @@ What changed in the saadho.org prototypes, newest first. Design studies live in
 - **Donate's pulse as a way out.** In the phone menu, Donate pours its clay wave, then opens
   the Donate page (`usePulseExit`); at once under reduced motion.
 
+### Studies and references
+- **Hero panels study** (`saadho-animations/hero-panels/`, `make hero-panels`): Join on
+  Sunday and Ask Gurudev opening into their forms, the design the site's panels come from,
+  with its handoff notes (`HANDOFF.md`) and a screenshot in the top-level README.
+- **Satsang v4 study** updated, with its photos in `saadho-animations/satsang/photos/`.
+- **Reference documents**: the Satsang and Live Satsang copy and the site plan
+  (`saadho-animations/ref/`), the PNS 1.1 document, and two Stitch designs for the Donate page
+  and the Winter Seva campaign (`saadho-app/ref/`).
+
 ### Removed
 - The full-page Himalaya backdrop, its hook and the `?bg` / `?dusk` previews.
 - The You tab in the bottom bar, the old About / Sangha / Wisdom sections, the Program

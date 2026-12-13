@@ -20,7 +20,7 @@ APP   := $(ROOT)saadho-app/prototypes
 STATE := $(shell printf '%s' "$${TMPDIR:-/tmp}" | sed 's:/*$$::')/saadho-demos
 SITE  := http://127.0.0.1:$(PORT)
 
-DEMOS := background buttons emblems header logo menu menu-demo \
+DEMOS := background buttons emblems header hero-panels logo menu menu-demo \
          satsang satsang-v1 satsang-v2 satsang-v3 satsang-v4
 
 background_path := background/index.html
@@ -31,6 +31,8 @@ emblems_path    := emblems/index.html
 emblems_info    := Emblems: the four yogas and the five fires
 header_path     := header/index.html
 header_info     := Header: hovering a link
+hero-panels_path := hero-panels/index.html
+hero-panels_info := Hero panels: Join on Sunday and Ask Gurudev opening into their forms
 logo_path       := logo/index.html
 logo_info       := Logo animations
 menu_path       := menu/index.html

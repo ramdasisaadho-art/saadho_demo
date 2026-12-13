@@ -1,0 +1,927 @@
+/* =========================================================
+   Hero panels (saadho-hero-panels.js): the two calls of the Satsang hero open into paper.
+
+   Join on Sunday   the clay pill stays itself: a sheet of paper unfolds from behind it and
+                    the pill glides to the sheet's foot, widening into its button. You press
+                    the same pill again to send, and it becomes the link to the group.
+   Ask Gurudev      the ink line under the words becomes the first line you write on, and
+                    the words travel up to head the sheet.
+
+   Around them the hero's words dissolve into the mist and Gurudev stays in the light.
+   Closing folds the paper back into the button it came from.
+
+   Built on the app's tokens (src/styles/tokens.css) and its Button. What moves between two
+   places (paper, pill, line, words) is played from script, which reads its paces from here;
+   everything else is CSS.
+   ========================================================= */
+
+.hp {
+  /* The paper, and all that travels with it */
+  --hp-open: 780ms cubic-bezier(0.5, 0, 0.15, 1);   /* --ease-unfold: a soft start, a long settle */
+  --hp-close: 560ms cubic-bezier(0.55, 0, 0.3, 1);  /* folding home, once the lines have gone */
+  --hp-glide: 520ms cubic-bezier(0.5, 0, 0.15, 1);  /* growing or shrinking to new contents */
+  --hp-nudge: 280ms cubic-bezier(0.22, 0.7, 0.2, 1); /* one more line, or the keyboard arriving */
+  /* Its lines: the first once the paper has opened over it, then one after another */
+  --hp-rise: 580ms cubic-bezier(0.22, 0.7, 0.2, 1);
+  --hp-rise-at: 450ms;
+  --hp-rise-gap: 42ms;
+  --hp-leave: 170ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* How far the paper's edges bow as it moves, like a sheet catching air (0: straight) */
+  --hp-bow: 1;
+
+  --hp-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-lg);
+  --hp-width: 500px;
+  --hp-pad: 40px;
+  --hp-radius: 28px;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  /* The sheet's distance from the screen's edges (read by place() in the script) */
+  padding: 16px 16px 24px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.hp::backdrop {
+  background: none;
+}
+
+/* The mist: it gathers where the words were, and leaves Gurudev and the header clear */
+.hp__air {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(64% 76% at 18% 56%, color-mix(in srgb, var(--mist) 62%, transparent), transparent),
+    linear-gradient(0deg, color-mix(in srgb, var(--mist) 60%, transparent), transparent 40%);
+  opacity: 0;
+  transition: opacity 620ms var(--ease-tone);
+}
+
+.hp.is-on .hp__air {
+  opacity: 1;
+}
+
+/* Carries the sheet while a finger pulls it down */
+.hp__lift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hp__shadow {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--hp-radius);
+  box-shadow: var(--hp-shadow);
+  transform-origin: 0 0;
+}
+
+/* The paper: the whole screen of it, seen through an outline the script draws and moves.
+   So it is never scaled, and whatever lies on it stays crisp. */
+.hp__window {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: var(--paper-sheet);
+}
+
+.hp__card {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  max-height: var(--max-h);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  outline: none;
+}
+
+.hp__head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: 34px calc(var(--hp-pad) + 40px) 0 var(--hp-pad);
+}
+
+/* Scrolls only when the screen is short; its lines fade out as they pass its edges */
+.hp__scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 10px var(--hp-pad) 18px;
+  -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 18px), transparent);
+}
+
+.hp__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* While the sheet moves, its travellers (the line) cross from one part to another */
+.hp:is(.is-moving, .is-gliding) .hp__scroll {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.hp__foot {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: 6px var(--hp-pad) 34px;
+}
+
+/* ---------- Head: title, close, the grip ---------- */
+
+.hp__title {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  outline: none;
+}
+
+.hp__title.t-label {
+  font: 600 var(--fs-label) / 1 var(--font-sans);
+  letter-spacing: var(--track-label);
+  white-space: nowrap;
+  width: max-content;
+}
+
+.hp__when {
+  margin-top: 8px;
+  /* Below the close button's row, so it may use the whole width */
+  margin-right: -40px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.hp__intro {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.hp__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hp__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: transform var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  .hp__close:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+}
+
+.hp__close:active svg {
+  transform: scale(calc(1 - 0.12 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.hp__close:focus-visible {
+  border-radius: 50%;
+  outline-offset: -2px;
+}
+
+.hp__grip {
+  display: none;
+}
+
+/* ---------- Fields: each one a line to write on ----------
+   The same line as under Ask Gurudev: resting in quiet ink, and clay ink is drawn along it
+   from the left when you begin. Touching it sends one small wave down the line. */
+
+.hp__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.hp__intro + .hp__fields {
+  margin-top: 22px;
+}
+
+.hp-field {
+  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.hp-field--half {
+  grid-column: span 1;
+}
+
+/* The label, and on the same line what is still missing: nothing moves to make room */
+.hp-field__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+.hp-field label {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.hp-field__error {
+  text-align: right;
+  color: var(--clay-500);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.hp-field.is-wrong .hp-field__error {
+  opacity: 1;
+}
+
+.hp-field__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hp-field input,
+.hp-field select,
+.hp-write textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 var(--fs-md) / 1.4 var(--font-sans);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.hp-field input,
+.hp-field select {
+  height: 42px;
+}
+
+.hp-field select {
+  padding-right: 20px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.hp-field input::placeholder {
+  color: color-mix(in srgb, var(--ink-3) 70%, transparent);
+}
+
+/* A browser's filled-in fields keep the paper's colour */
+.hp-field input:autofill,
+.hp-field select:autofill {
+  box-shadow: inset 0 0 0 60px var(--paper-sheet);
+  -webkit-text-fill-color: var(--ink);
+}
+
+.hp-field__chevron {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 11px;
+  height: 7px;
+  margin-top: -3px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* The country's code: only "+91" shows, while its list names the countries */
+.hp-dial {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin-right: 14px;
+  padding-right: 14px;
+  color: var(--ink-2);
+}
+
+.hp-dial::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.hp-dial .hp-field__chevron {
+  position: static;
+  margin: 0;
+}
+
+.hp-dial select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.hp-dial:focus-within {
+  color: var(--clay-600);
+}
+
+/* The line itself */
+.hp-line {
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+  /* Room for the wave, none past the ends: nearly flat, Chrome draws it up to 17px too long */
+  clip-path: inset(-12px 0);
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.hp-line path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Flat (not 0: a flat-to-nothing transform would hide the line) */
+.hp-line g {
+  transform-box: view-box;
+  transform-origin: 0 1.5px;
+  transform: scaleY(0.001);
+}
+
+.hp-line .l-base {
+  opacity: 0.46;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.hp-line .l-ink {
+  stroke: var(--clay-500);
+  stroke-width: 1.5;
+  transform-box: view-box;
+  transform-origin: 100% 0;
+  transform: scaleX(0.001);
+  opacity: 0;
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity 0s linear var(--dur-draw);
+}
+
+:is(.hp-field__row, .hp-write):focus-within .hp-line .l-ink {
+  transform-origin: 0 0;
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 620ms var(--ease-calm),
+    opacity 0s;
+}
+
+:is(.hp-field__row, .hp-write):focus-within .hp-line g {
+  animation: hp-wave 900ms var(--ease-tone);
+}
+
+@keyframes hp-wave {
+  22% {
+    transform: scaleY(0.6);
+  }
+  48% {
+    transform: scaleY(-0.22);
+  }
+  72% {
+    transform: scaleY(0.08);
+  }
+}
+
+.hp-field.is-wrong .l-base {
+  stroke: var(--clay-500);
+  opacity: 0.9;
+}
+
+/* ---------- The question: ruled paper ----------
+   The first rule is the line that lay under Ask Gurudev; more are drawn in as you write.
+
+   Once asked, it folds: its words draw together into a line or two, on that one line, and
+   the details have the rest of the sheet. Pressing it opens the page again.
+     .is-folded    it reads as a quote (.hp-asked) instead of a page to write on
+     .is-turning   on the way between the two: both are there
+     .is-flying    its words are travelling (.hp-write__words), so neither shows its own */
+
+.hp-write {
+  --row: 38px;
+  --row-asked: 32px;
+  position: relative;
+}
+
+/* One hand everywhere, so a word can leave one and land on the other */
+.hp-write textarea,
+.hp-write__mirror,
+.hp-write__words,
+.hp-asked__text {
+  font: 300 1.3125rem / var(--row) var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.005em;
+}
+
+.hp-write textarea {
+  display: block;
+  height: calc(var(--rows, 4) * var(--row));
+  overflow: hidden;
+  resize: none;
+}
+
+/* Longer than the page: no scrollbar across the rules, the words fade where there are more */
+.hp-write textarea.is-long {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+}
+
+.hp-write textarea.is-long::-webkit-scrollbar {
+  display: none;
+}
+
+/* Its first line lies exactly where the page's first line was */
+.hp-asked {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: flex-end;
+  align-items: last baseline;
+  gap: 20px;
+  width: 100%;
+  padding: calc((var(--row) - var(--row-asked)) / 2) 0;
+  text-align: left;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hp-asked:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Room for a finger */
+.hp-asked::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.hp-asked__text {
+  flex: 1;
+  min-width: 0;
+  max-height: calc(2 * var(--row-asked));
+  overflow: hidden;
+  line-height: var(--row-asked);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.hp-asked__text.is-cut::after {
+  content: '…';
+}
+
+.hp-asked__edit {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .hp-asked:hover .hp-asked__edit {
+    color: var(--clay-700);
+  }
+}
+
+.hp-write.is-folded textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hp-write.is-folded :is(textarea, .hp-rule) {
+  visibility: hidden;
+}
+
+.hp-write.is-folded .hp-asked {
+  position: relative;
+}
+
+.hp-write.is-folded .hp-asked,
+.hp-write.is-turning :is(textarea, .hp-asked) {
+  visibility: visible;
+}
+
+.hp-write.is-flying :is(textarea, .hp-asked__text) {
+  -webkit-text-fill-color: transparent;
+}
+
+.hp-write.is-flying .hp-asked__text::after {
+  -webkit-text-fill-color: var(--ink);
+}
+
+/* The page's words as the browser lays them out, to find where each one is */
+.hp-write__mirror {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.hp-write__words {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.hp-write__words span {
+  position: absolute;
+  white-space: pre;
+}
+
+.hp-write textarea::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.hp-write .hp-line,
+.hp-rule {
+  bottom: auto;
+  top: calc(var(--row) * (var(--i, 0) + 1) - 3px);
+}
+
+.hp-write.is-folded .hp-line {
+  top: calc(100% - 3px);
+}
+
+.hp-rule {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.16;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.hp-write__error {
+  position: absolute;
+  right: 0;
+  /* On the last rule: it only shows while the page is empty */
+  bottom: 12px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--clay-500);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.hp-write.is-wrong .hp-write__error {
+  opacity: 1;
+}
+
+/* The question fits its own height before the rest of the details; they follow it */
+.hp-write + .hp__fields {
+  margin-top: 24px;
+}
+
+.hp [hidden] {
+  display: none !important;
+}
+
+/* ---------- The pill ----------
+   One object from the hero to the last word. Its faces (words and arrow) take turns. */
+
+.hp .hp-pill {
+  --h: 48px;
+  display: grid;
+  width: 100%;
+  padding-inline: 0;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.hp-face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(7px * var(--motion)));
+  transition:
+    opacity 200ms var(--ease-tone),
+    transform 200ms var(--ease-tone),
+    visibility 0s linear 200ms;
+}
+
+.hp-face.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 420ms var(--ease-tone) 160ms,
+    transform 520ms var(--ease) 160ms,
+    visibility 0s;
+}
+
+/* Sending: water moving through the clay */
+.hp-face--wave svg {
+  width: 84px;
+  height: 14px;
+  overflow: hidden;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+
+.hp-face--wave.is-on path {
+  animation: hp-flow 1.5s linear infinite;
+}
+
+@keyframes hp-flow {
+  to {
+    transform: translateX(-28px);
+  }
+}
+
+/* ---------- Done ---------- */
+
+/* The emblem stands at the sheet's head (its drawing has air of its own around it) */
+.hp-done .emblem {
+  width: 88px;
+  height: 88px;
+  margin: -14px 0 -8px -12px;
+  color: var(--clay-600);
+}
+
+.hp-done__title {
+  margin-top: 16px;
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  outline: none;
+}
+
+.hp-done__text {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+}
+
+/* The group's address, to open on another device */
+.hp-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.hp-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.hp-link button {
+  flex: none;
+  min-height: 32px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--clay-600);
+  border-radius: 4px;
+}
+
+@media (hover: hover) {
+  .hp-link button:hover {
+    color: var(--clay-700);
+  }
+}
+
+.hp-done__note {
+  margin-top: 14px;
+}
+
+/* ---------- The hero behind ----------
+   data-hp-words   its words: they dissolve into the mist, and come back into focus as the
+                   paper leaves (the way they first arrived)
+   data-hp-scene   the photo: Gurudev leans a little closer
+   data-hp-from    the part holding the button that opened: hidden behind the panel's own
+                   pill (or line) until that lands back on it */
+
+[data-hp-words] {
+  transition:
+    opacity 620ms var(--ease-tone) 240ms,
+    filter 620ms var(--ease-tone) 240ms,
+    transform 760ms var(--ease) 240ms;
+}
+
+:root[data-panel] [data-hp-words]:not([data-hp-from]) {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(calc(-8px * var(--motion)));
+  transition:
+    opacity 340ms var(--ease-tone),
+    filter 340ms var(--ease-tone),
+    transform 340ms var(--ease-tone);
+}
+
+[data-hp-scene] {
+  transition: transform 1100ms var(--ease-tone);
+}
+
+:root[data-panel] [data-hp-scene] {
+  transform: scale(calc(1 + 0.03 * var(--motion)));
+  transition: transform 1.8s var(--ease-settle);
+}
+
+[data-hp-from] > * {
+  visibility: hidden;
+}
+
+/* Home again: the pill settles under its own weight, the line like water */
+.hp-landed.btn--primary {
+  animation: hp-land 460ms var(--ease);
+}
+
+.hp-landed .ink-line g {
+  animation: hp-wave 900ms var(--ease-tone);
+}
+
+@keyframes hp-land {
+  30% {
+    transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.02 * var(--motion)));
+  }
+}
+
+/* ---------- Tablets and phones: a sheet at the foot, Gurudev's face above it ---------- */
+
+@media (max-width: 860px) {
+  .hp {
+    --hp-width: 520px;
+    --hp-pad: 24px;
+    padding: 60px 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .hp__air {
+    background: linear-gradient(0deg, color-mix(in srgb, var(--mist) 88%, transparent), color-mix(in srgb, var(--mist) 70%, transparent) 42%, transparent 72%);
+  }
+
+  .hp__head {
+    padding-top: 30px;
+    padding-right: calc(var(--hp-pad) + 32px);
+    /* A finger here pulls the sheet, not the page */
+    touch-action: none;
+  }
+
+  .hp__grip {
+    display: block;
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 4px;
+    background: var(--line-strong);
+  }
+
+  .hp__close {
+    top: 14px;
+    right: 10px;
+  }
+
+  .hp__foot {
+    padding-bottom: 24px;
+  }
+
+  .hp__fields {
+    gap: 16px 20px;
+  }
+
+  .hp__intro + .hp__fields {
+    margin-top: 18px;
+  }
+
+  .hp .hp-pill {
+    --h: 50px;
+  }
+}
+
+/* Short screens: a little less air */
+@media (max-height: 700px) {
+  .hp__head {
+    padding-top: 26px;
+  }
+
+  .hp__foot {
+    padding-bottom: 20px;
+  }
+
+  .hp__fields {
+    row-gap: 12px;
+  }
+}
+
+/* Phones lying down, and the smallest standing: the whole screen for the fields */
+@media (max-width: 860px) and (max-height: 600px) {
+  .hp {
+    padding-top: 8px;
+  }
+
+  .hp__intro {
+    display: none;
+  }
+
+  .hp__intro + .hp__fields {
+    margin-top: 0;
+  }
+
+  .hp__foot {
+    padding-bottom: 14px;
+  }
+}
+
+/* Reduced motion: nothing unfolds or travels; the sheet and the mist fade in where they
+   rest (saadho-hero-panels.js), and a line's ink appears instead of being drawn */
+@media (prefers-reduced-motion: reduce) {
+  .hp-line .l-ink,
+  :is(.hp-field__row, .hp-write):focus-within .hp-line .l-ink {
+    transform: none;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

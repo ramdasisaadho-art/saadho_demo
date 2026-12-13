@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fff8f5;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'on-primary-container': '#110200', 'sienna-deep': '#6B2D1F', 'surface-container': '#f2ede4', 'surface': '#fef9f0', 'inverse-on-surface': '#f5f0e7', 'gold-glow': '#F7E6C8', 'inverse-primary': '#ffb59d', 'tertiary-fixed': '#d1e9d2', 'gold-light': '#E6B05C', 'on-secondary-container': '#794f00', 'on-primary-fixed': '#390b00', 'surface-bright': '#fef9f0', 'sandalwood-surface': '#FBF8F3', 'surface-container-lowest': '#ffffff', 'surface-container-low': '#f8f3ea', 'outline': '#88726c', 'outline-variant': '#dbc1b9', 'on-primary-fixed-variant': '#7a2f14', 'on-tertiary-fixed-variant': '#374c3b', 'secondary': '#805607', 'surface-tint': '#994528', 'primary-fixed-dim': '#ffb59d', 'surface-container-highest': '#e7e2d9', 'secondary-fixed-dim': '#f5bc69', 'surface-variant': '#e7e2d9', 'primary-container': '#b85d3e', 'error': '#ba1a1a', 'linen-border': '#E8DED1', 'on-surface': '#1d1c16', 'on-error': '#ffffff', 'background': '#fef9f0', 'primary-fixed': '#ffdbd0', 'on-background': '#1d1c16', 'on-error-container': '#93000a', 'on-secondary-fixed-variant': '#624000', 'on-primary': '#ffffff', 'surface-container-high': '#ece8df', 'on-surface-variant': '#55433d', 'on-secondary': '#ffffff', 'surface-dim': '#dedad1', 'on-tertiary-container': '#ffffff', 'on-tertiary': '#ffffff', 'tertiary-fixed-dim': '#b5cdb6', 'secondary-fixed': '#ffddb2', 'sandalwood-subtle': '#F5EFEB', 'inverse-surface': '#32302b', 'charcoal-muted': '#5C5248', 'error-container': '#ffdad6', 'tertiary-container': '#667c69', 'tertiary': '#4e6351', 'on-tertiary-fixed': '#0c1f11', 'primary': '#994528', 'secondary-container': '#ffc570', 'on-secondary-fixed': '#291800' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'gutter-mobile': '0.75rem', 'space-sm': '0.5rem', 'space-md': '1rem', 'margin-mobile': '1.25rem', 'space-2xl': '4rem', 'gutter': '1rem', 'space-xl': '2.5rem', 'margin': '2rem', 'space-lg': '1.5rem', 'space-xs': '0.25rem' }, 'fontFamily': { 'label-sm': ['Plus Jakarta Sans'], 'headline-md': ['Playfair Display'], 'display-lg-mobile': ['Playfair Display'], 'quote-editorial': ['Playfair Display'], 'body-lg': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'amount-display': ['Plus Jakarta Sans'], 'label-lg': ['Plus Jakarta Sans'], 'display-lg': ['Playfair Display'], 'headline-sm': ['Playfair Display'], 'body-sm': ['Plus Jakarta Sans'], 'headline-lg': ['Playfair Display'], 'body-md': ['Plus Jakarta Sans'] }, 'fontSize': { 'label-sm': ['11px', { 'lineHeight': '14px', 'letterSpacing': '0.06em', 'fontWeight': '600' }], 'headline-md': ['22px', { 'lineHeight': '30px', 'fontWeight': '500' }], 'display-lg-mobile': ['34px', { 'lineHeight': '42px', 'letterSpacing': '-0.015em', 'fontWeight': '600' }], 'quote-editorial': ['22px', { 'lineHeight': '34px', 'fontWeight': '400' }], 'body-lg': ['17px', { 'lineHeight': '26px', 'fontWeight': '400' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.04em', 'fontWeight': '500' }], 'amount-display': ['28px', { 'lineHeight': '32px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'label-lg': ['14px', { 'lineHeight': '18px', 'letterSpacing': '0.02em', 'fontWeight': '600' }], 'display-lg': ['44px', { 'lineHeight': '52px', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'headline-sm': ['19px', { 'lineHeight': '26px', 'fontWeight': '600' }], 'body-sm': ['13px', { 'lineHeight': '19px', 'fontWeight': '400' }], 'headline-lg': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.01em', 'fontWeight': '500' }], 'body-md': ['15px', { 'lineHeight': '23px', 'fontWeight': '400' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-gold-glow selection:text-primary"><header class="fixed top-0 inset-x-0 z-50 bg-[#FEF9F0]/90 backdrop-blur-xl border-b border-[rgba(184,93,62,0.12)] pt-safe"><div class="h-16 px-5 flex items-center justify-between"><div class="flex items-center gap-2.5"><img alt="Saadho Sacred Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBS_SP_BDgvAj1RHbQqUZDvYVgu09gNxMtvOGDycBYW3l0isBu6A8I6F4kTUzRLk4MoADLVi4TuHQKg1cYLFY1nxNXfR_w2A4oez6PlNktjyXtG6VVKW73xt-5fEsteIYdhDcYp7DNC08kCYKdskWHhZpN9fSMjsh_46yzcxwvB0QEpG-NPYhqXX2HfwaajgDU3ceffLod6br5koSk2OHWYRPnsU_fUJ1k2tLNmzuaHew"/><div class="flex flex-col"><span class="font-['Playfair_Display'] text-[20px] font-semibold text-[#994528] tracking-tight leading-none">Saadho</span><span class="font-['Plus_Jakarta_Sans'] text-[10px] text-[#55433D] font-medium tracking-[0.18em] uppercase leading-none mt-1">साधो • Dāna / Giving</span></div></div><div class="flex items-center gap-2.5"><button class="h-10 px-4 rounded-full bg-[#994528] text-white hover:bg-[#7b2f13] transition-all duration-200 flex items-center gap-1.5 shadow-[0_4px_16px_-2px_rgba(153,69,40,0.25)]" onclick="document.getElementById('sangha-stay-connected').scrollIntoView({behavior: 'smooth'})"><span class="material-symbols-outlined text-[16px] text-[#FFDBB2]">favorite</span><span class="font-['Plus_Jakarta_Sans'] text-[12px] font-semibold tracking-wider">Join Sangha</span></button><div class="w-8 h-8 rounded-full border border-[rgba(184,93,62,0.18)] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[#994528] text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-32 bg-surface"><div class="flex flex-col w-full">
+<!-- 1. Hero Section: Saadho Seva Interactive Carousel -->
+<section class="relative w-full overflow-hidden bg-[#994528] text-white select-none" id="hero-carousel-container"><div class="flex w-[300%] transition-transform duration-700 ease-out will-change-transform" id="hero-slides-wrapper" style="transform: translateX(-66.6667%);">
+<!-- Slide 1: Winter Drive & Warmth distribution -->
+<div class="relative w-1/3 min-h-[500px] flex flex-col justify-end p-5 pb-9 shrink-0"><div class="absolute inset-0 bg-cover bg-center" data-alt="Spiritual Himalayan seva volunteers distributing warm blankets and woollen kits to elderly villagers and sadhus in misty winter morning, cinematic, compassionate, warm sunrise lighting, authentic North Indian ashram outreach, photorealistic" style='background-image: url("https://lh3.googleusercontent.com/aida/ALJJyrAOe6Aszdj3IblEvH3QEUXFhcq4EAf-ReFG4f_YDsvf1bkj2xrt_Vokbk4o1OGzA4DHzZ-MjRVZ-jGMGDhXRoyxHLbmE_u7mAO7DL2QbylEZ1iHF72o4YqZu2XH3OnPYOnPEGj5DhACnAngwHiWl8apH8KJoF3ydX5n08iXmRcjwUpFYeksGGM-zlSEGwr2dZU7PdRh1dbyX-Nn9s5mR_kF0Hj27aFgMwPwhfOcLLsH");'></div><div class="absolute inset-0 bg-gradient-to-t from-[#390B00] via-[#994528]/80 to-black/25"></div><div class="relative z-10 flex flex-col items-start gap-2 max-w-lg"><h1 class="font-['Playfair_Display'] text-[34px] font-medium text-[#FEF9F0] tracking-tight leading-[1.18] mt-1">Saadho Seva <br/><span class="italic font-normal text-[#FFDBB2]">Winter Drive</span></h1><p class="font-['Playfair_Display'] italic text-[#FFDBB2] text-[18px] leading-relaxed">An offering of warmth, presence &amp; reverence.</p><div class="flex flex-wrap items-center gap-2 mt-2"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-[#FEF9F0] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/10"><span class="material-symbols-outlined text-[13px] text-[#D19C4C]">calendar_month</span>Nov 2026 – Feb 2027</span><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-[#FEF9F0] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/10"><span class="material-symbols-outlined text-[13px] text-[#D19C4C]">favorite</span>30,000+ Warmth Kits</span></div><div class="flex items-center gap-3 w-full mt-3"></div></div></div>
+<!-- Slide 2: Sacred Annadanam & Food Seva -->
+<div class="relative w-1/3 min-h-[500px] flex flex-col justify-end p-5 pb-9 shrink-0"><div class="absolute inset-0 bg-cover bg-center" data-alt="Sacred Annadanam food seva at Himalayan ashram, volunteers serving warm sanctified meals with deep reverence and warmth, golden ambient dawn light" style='background-image: url("https://lh3.googleusercontent.com/aida/ALJJyrC-dVgqvmTfGkpyWcVjqRSZTHhAnStKZxs1X0OwRLm8nxHSBOan0RjeD5GXYeZh1daV-gOC5OjGECa40L7Zx1dXxthTkXsB2JVtON5-g7MhFkPSfbHeDsBwO3HJqNE6Ln-SdN32M7iacvCAKfwGdfpyfTlT_tLnd5qEUKRjIgxRcIV9yHKZy7Qd6EzLh8b92WrG0wQNSkz_ssHme8tPjYANLHS3ECTA6DXcEkUHZUFsNw");'></div><div class="absolute inset-0 bg-gradient-to-t from-[#390B00] via-[#994528]/80 to-black/25"></div><div class="relative z-10 flex flex-col items-start gap-2 max-w-lg"><h1 class="font-['Playfair_Display'] text-[34px] font-medium text-[#FEF9F0] tracking-tight leading-[1.18] mt-1">Sacred <br/><span class="italic font-normal text-[#FFDBB2]">Annadanam</span></h1><p class="font-['Playfair_Display'] italic text-[#FFDBB2] text-[18px] leading-relaxed">Nourishing bodies and souls with prasāda prepared in prayer.</p><div class="flex flex-wrap items-center gap-2 mt-2"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-[#FEF9F0] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/10"><span class="material-symbols-outlined text-[13px] text-[#D19C4C]">restaurant</span>Every Day of the Year</span><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-[#FEF9F0] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/10"><span class="material-symbols-outlined text-[13px] text-[#D19C4C]">self_improvement</span>Pure Satvik Offering</span></div><div class="flex items-center gap-3 w-full mt-3"></div></div></div>
+<!-- Slide 3: Ashram Development & Consecrated Spaces -->
+<div class="relative w-1/3 min-h-[500px] flex flex-col justify-end p-5 pb-9 shrink-0"><div class="absolute inset-0 bg-cover bg-center" data-alt="Atmospheric spiritual Himalayan ashram sanctuary, traditional stone and cedar wood architecture, consecrated meditation hall courtyard surrounded by misty mountain pine trees, warm golden morning light, serene sacred space for inner sadhana" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCm4z13gG1wDuxv2K0eO1aR1fKk-W1e5Lz_v3aO7C4pPn2q5_Uwhp7kYlE_cQkO_v9R1b-eY3_n_1c_4gV6_L1m_2n-8x4m-w=s0");'></div><div class="absolute inset-0 bg-gradient-to-t from-[#390B00] via-[#994528]/80 to-black/25"></div><div class="relative z-10 flex flex-col items-start gap-2 max-w-lg"><h1 class="font-['Playfair_Display'] text-[34px] font-medium text-[#FEF9F0] tracking-tight leading-[1.18] mt-1">SConsecrated Spaces — <br/><span class="italic font-normal text-[#FFDBB2]">Ashram Expansion</span></h1><p class="font-['Playfair_Display'] italic text-[#FFDBB2] text-[18px] leading-relaxed">Consecrated sanctuaries — a living field of energy where seekers commune with their higher self.</p><div class="flex flex-wrap items-center gap-2 mt-2"><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-[#FEF9F0] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/10"><span class="material-symbols-outlined text-[13px] text-[#D19C4C]">temple_hindu</span>Consecrated Energy Field</span><span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-[#FEF9F0] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/10"><span class="material-symbols-outlined text-[13px] text-[#D19C4C]">handyman</span>Sanctuary Upkeep</span></div><div class="flex items-center gap-3 w-full mt-3"></div></div></div>
+</div>
+<!-- Carousel Arrow Navigation Controls -->
+<button aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-[#FEF9F0] backdrop-blur-md border border-white/20 flex items-center justify-center transition-all active:scale-95 shadow-sm" onclick="prevHeroSlide()"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button><button aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-[#FEF9F0] backdrop-blur-md border border-white/20 flex items-center justify-center transition-all active:scale-95 shadow-sm" onclick="nextHeroSlide()"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+<!-- Interactive Pagination Indicators/Dots -->
+<div class="absolute bottom-3 inset-x-0 z-20 flex items-center justify-center gap-1.5"><button aria-label="Go to slide 1" class="hero-dot h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/70" onclick="goToHeroSlide(0)"></button><button aria-label="Go to slide 2" class="hero-dot h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/70" onclick="goToHeroSlide(1)"></button><button aria-label="Go to slide 3" class="hero-dot h-2 rounded-full transition-all duration-300 w-7 bg-[#D19C4C] shadow-sm" onclick="goToHeroSlide(2)"></button></div></section>
+<!-- 2. Sacred Offering Invitation -->
+<section class="px-5 py-10 flex flex-col gap-6" id="sacred-dana-box"><div class="flex flex-col items-center text-center"><span class="text-[#805607] font-['Playfair_Display'] text-[13px] tracking-[0.2em] uppercase font-semibold">॥ दानं परम् धर्मम् ॥</span><h2 class="font-['Playfair_Display'] text-[28px] font-medium text-[#994528] mt-1.5">Dāna — Sacred Offering</h2><div class="flex items-center justify-center gap-2.5 mt-2 mb-3"><span class="w-10 h-px bg-[rgba(184,93,62,0.25)]"></span><span class="material-symbols-outlined text-[#805607] text-[18px]">spa</span><span class="w-10 h-px bg-[rgba(184,93,62,0.25)]"></span></div><blockquote class="font-['Playfair_Display'] text-[19px] italic text-[#55433D] max-w-sm leading-[1.6]">“Dāna is a sacred opportunity to transcend one’s limited self and experience oneness with all.”</blockquote><span class="font-['Plus_Jakarta_Sans'] text-[12px] text-[#805607] font-medium tracking-wide mt-2">— Gurudev Sri Anish</span></div></section><section class="px-5 py-10 flex flex-col gap-6 bg-[#FEF9F0] border-t border-[rgba(184,93,62,0.12)]" id="true-power-dana-section"><div class="flex flex-col items-center text-center"><div class="inline-flex items-center gap-2 mb-1.5"><span class="w-2 h-2 rounded-full bg-[#805607]"></span><span class="text-[#805607] font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-[0.2em]">INNER TRANSFORMATIONS</span></div><h2 class="font-['Playfair_Display'] text-[28px] font-medium text-[#994528] leading-tight">True Power of Dāna</h2><div class="flex items-center justify-center gap-2.5 mt-2.5 mb-1"><span class="w-10 h-px bg-[rgba(184,93,62,0.25)]"></span><span class="material-symbols-outlined text-[#805607] text-[18px]">spa</span><span class="w-10 h-px bg-[rgba(184,93,62,0.25)]"></span></div><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] max-w-sm mt-1 leading-relaxed">The sacred offering is not merely an external act of charity, but a profound inner alchemy.</p></div><div class="flex flex-col gap-3.5"><div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm hover:border-[rgba(184,93,62,0.25)] transition-all"><div class="w-11 h-11 rounded-full bg-[#994528]/10 flex items-center justify-center text-[#994528] shrink-0"><span class="material-symbols-outlined text-[22px]">water_drop</span></div><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><h3 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Purifies Wealth</h3><span class="px-2 py-0.5 rounded-full bg-[#F8F3EA] border border-[rgba(184,93,62,0.15)] font-['Playfair_Display'] text-[12px] font-semibold text-[#805607]">शुद्धि</span></div><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">Money touched by pure devotional intention ceases to be mundane and becomes prasāda.</p></div></div><div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm hover:border-[rgba(184,93,62,0.25)] transition-all"><div class="w-11 h-11 rounded-full bg-[#994528]/10 flex items-center justify-center text-[#994528] shrink-0"><span class="material-symbols-outlined text-[22px]">local_fire_department</span></div><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><h3 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Dissolves Karmic Layers</h3><span class="px-2 py-0.5 rounded-full bg-[#F8F3EA] border border-[rgba(184,93,62,0.15)] font-['Playfair_Display'] text-[12px] font-semibold text-[#805607]">कर्म-क्षय</span></div><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">What you release outwardly, releases you inwardly.</p></div></div><div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm hover:border-[rgba(184,93,62,0.25)] transition-all"><div class="w-11 h-11 rounded-full bg-[#994528]/10 flex items-center justify-center text-[#994528] shrink-0"><span class="material-symbols-outlined text-[22px]">wb_sunny</span></div><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center justify-between gap-2"><h3 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Dissolves the Ego</h3><span class="px-2 py-0.5 rounded-full bg-[#F8F3EA] border border-[rgba(184,93,62,0.15)] font-['Playfair_Display'] text-[12px] font-semibold text-[#805607]">अहं-विलय</span></div><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">The rigid “I” and “Mine” grows quieter and lighter with every selfless offering.</p></div></div></div><div class="text-center flex flex-col items-center pt-2"><span class="font-['Playfair_Display'] italic text-[#994528] text-[19px] font-medium leading-relaxed">“Let Your Offering Become a Prayer.”</span></div></section>
+<!-- 3. Spiritual Pillars: Glimpses of Saadho Sangha (Clean Image Carousel with Lightbox) -->
+<!-- 4. Your Donation Supports (The Path & Ashram Seva) -->
+<section class="px-5 py-10 flex flex-col gap-6 bg-surface-container border-t border-[rgba(184,93,62,0.12)]"><div class="flex flex-col items-center text-center"><span class="text-[#805607] font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-[0.2em]">The Path of Service</span><h2 class="font-['Playfair_Display'] text-[28px] font-medium text-[#994528] mt-1">Your Donation Supports</h2><div class="flex items-center gap-2 mt-2 justify-center"><span class="w-8 h-px bg-[rgba(184,93,62,0.25)]"></span><span class="material-symbols-outlined text-[#805607] text-[18px]">temple_hindu</span><span class="w-8 h-px bg-[rgba(184,93,62,0.25)]"></span></div></div><div class="flex flex-col gap-3"><div class="flex items-center gap-2 px-1"><span class="w-2 h-2 rounded-full bg-[#994528]"></span><h3 class="font-['Plus_Jakarta_Sans'] text-[13px] font-bold text-[#994528] tracking-widest uppercase">Timeless Wisdom</h3></div><div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm"><img class="w-16 h-16 object-cover shrink-0 rounded-full overflow-hidden" data-alt="Gurudev Sri Anish peacefully delivering a spiritual discourse or satsang under sacred banyan trees, listening disciples seated cross-legged in silent reverence with morning sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoxowgw0d3_rXMyT6D6RyeUiaqcfD03JePmo8aJp75olG5RAu8aPou_BVTheGVNaQDv4c_WkFjBkkl75svgA2VeUA3P6NrUQU8h5ucb-jGI82AmF697q3qNbnA9SVf68Zk6splHvFSJfzTVHjqbbU8-o4WnIC37C0FxI9P91pFxkmAduLLKUlFHog04xUYSXINUQc7E_WPQRC6zVZxZrxoi_0nfdNMi1RzQt3RwLn-"/><div class="flex flex-col min-w-0"><h4 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Satsangs</h4><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">Both online and offline, where sadhaks gather to receive the sacred presence and timeless guidance.</p></div></div><div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm"><img class="w-16 h-16 object-cover shrink-0 rounded-full overflow-hidden" data-alt="Handcrafted Vedic wisdom books, illuminated manuscripts, and quiet sacred recording studio for publishing spiritual teachings, warm candlelight and sandalwood aesthetic." src="https://lh3.googleusercontent.com/aida/ALJJyrC-dVgqvmTfGkpyWcVjqRSZTHhAnStKZxs1X0OwRLm8nxHSBOan0RjeD5GXYeZh1daV-gOC5OjGECa40L7Zx1dXxthTkXsB2JVtON5-g7MhFkPSfbHeDsBwO3HJqNE6Ln-SdN32M7iacvCAKfwGdfpyfTlT_tLnd5qEUKRjIgxRcIV9yHKZy7Qd6EzLh8b92WrG0wQNSkz_ssHme8tPjYANLHS3ECTA6DXcEkUHZUFsNw"/><div class="flex flex-col min-w-0"><h4 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Media &amp; Publishing</h4><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">Books, sacred films, and digital wisdom carrying Gurudev’s voice and teachings across boundaries.</p></div></div><div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm"><img class="w-16 h-16 object-cover shrink-0 rounded-full overflow-hidden" data-alt="Warm ashram tech station with wooden desk, soft glowing screen streaming sacred chants, warm brass oil lamp nearby, serene contemplative work atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqWD6J3_MppDT0Am6zSXzFFMCuAeir_Lzz3vEHrgdk2ote97zO7Wz_rS05sVbVRRki3nlMRRoxZXWyH9-NwLQzCeOAKqSC7dFsbq5rRnMQ9v5SNF8y67NZ2RYGfP8E3vJvSRAqwcAzwGszAB3wdKcqwO7WufRAIs3GFqNWYZsh8_oXO8yiIyeIDvmTe95bfE9AmlcLdJIrxOj18rj6gGK-zQUMYbahgyVC6um_vjK8"/><div class="flex flex-col min-w-0"><h4 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Technology Backbone</h4><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">Systems that carry the sacred work quietly, faithfully to every seeker around the globe.</p></div></div></div><div class="flex flex-col gap-3 mt-2"><div class="flex items-center gap-2 px-1"><span class="w-2 h-2 rounded-full bg-[#805607]"></span><h3 class="font-['Plus_Jakarta_Sans'] text-[13px] font-bold text-[#805607] tracking-widest uppercase">Ashram Seva</h3></div><div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm"><img class="w-16 h-16 object-cover shrink-0 rounded-full overflow-hidden" data-alt="Serene consecrated Himalayan ashram meditation sanctuary framed by tranquil nature, warm sunlight" src="https://lh3.googleusercontent.com/aida/ALJJyrDfQjuFiPSPa0U_eBn60dKllkldr91yqwAHyaoxWIjPTDKUnMFfino5pL13Gfr0BeL2qM02mY6ChpyccCVMur7MrrNdUUhQ2Odw9iP0Gv3EpTg4G4JhaXGyK7h5rYlsFtWIx8zR3uytBYhwA9PA9QuTB-y_D2OTmX8RQPmVhWmiW-rIXOoPrX_kPK3uieynXHmP5LBSGkDPbqWxb-S7L7jIrEnmHIQ48CeYPEIx2KuJ"/><div class="flex flex-col min-w-0"><h4 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Sustain the Ashram</h4><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">Expansion and upkeep of the Ashram’s infrastructure — a consecrated, living field of energy where seekers commune with their higher self.</p></div></div><div class="flex items-center gap-4 p-4 rounded-xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm"><img class="w-16 h-16 object-cover shrink-0 rounded-full overflow-hidden" data-alt="Ashram satvik Annadanam prasada being served with reverence and devotion" src="https://lh3.googleusercontent.com/aida/ALJJyrC-dVgqvmTfGkpyWcVjqRSZTHhAnStKZxs1X0OwRLm8nxHSBOan0RjeD5GXYeZh1daV-gOC5OjGECa40L7Zx1dXxthTkXsB2JVtON5-g7MhFkPSfbHeDsBwO3HJqNE6Ln-SdN32M7iacvCAKfwGdfpyfTlT_tLnd5qEUKRjIgxRcIV9yHKZy7Qd6EzLh8b92WrG0wQNSkz_ssHme8tPjYANLHS3ECTA6DXcEkUHZUFsNw"/><div class="flex flex-col min-w-0"><h4 class="font-['Playfair_Display'] text-[18px] font-semibold text-[#994528]">Food Seva (Annadanam)</h4><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed mt-1">Daily nutritious meals prepared with sacred prayer, received not merely as food, but as consecrated prasāda.</p></div></div></div><div class="text-center flex flex-col items-center py-2.5"></div></section>
+<!-- 5. Editorial Reflection: Offering in Service of Divine -->
+<!-- Saadho Winter Seva Distribution Section -->
+<section class="px-5 py-10 bg-[#F8F3EA] border-t border-[rgba(184,93,62,0.12)] flex flex-col gap-6" id="winter-seva-distribution-section">
+<div class="flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#994528]/10 border border-[rgba(184,93,62,0.18)] text-[#994528] mb-2">
+<span class="material-symbols-outlined text-[13px] text-[#994528]">ac_unit</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-[0.2em]">SAADHO WINTER SEVA 2026–27</span>
+</div>
+<h2 class="font-['Playfair_Display'] text-[28px] font-medium text-[#994528] leading-tight">
+      This Year, Distributing<br/><span class="italic font-normal text-[#805607] text-[22px]">Woollen Caps &amp; Woollen Socks</span>
+</h2>
+<p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] max-w-sm mt-2 leading-relaxed">
+      Handed over one person at a time, on cold northern mornings and chilly evenings across towns and shelters.
+    </p>
+</div>
+<!-- Two Visual Feature Cards (2-Column Grid) -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Card 1: Woollen Cap -->
+<div class="relative rounded-2xl overflow-hidden bg-[#201a16] border border-[rgba(184,93,62,0.18)] shadow-md group h-[220px] flex flex-col justify-end p-3.5 select-none">
+<img alt="Woollen Cap Distribution" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrDmTUK6C1C6klLY_0G4EhI8r1U3U9BauV-ROXOW_21drC5bU8oRLMGbg8BR4rP3KZ4dVN6wLN9nC9nn7JQpCtMOl31Opy4ZzbuDpWUGriuUsxvBChlK9yUwCfxvGObXoB0qUyjWl8CyNeIHkbpCUvTEdQlEpzLlgVhMCtXq5aRAoJexLFraCkX2Kyv0NgIyUwO2Mx7BD4reTJT2lL9GyQ138ZG6YHPs9utj70O4zJL1JA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+<div class="relative z-10 flex flex-col">
+<h3 class="font-['Playfair_Display'] text-[17px] font-semibold text-white leading-tight">A Woollen Cap</h3>
+</div>
+</div>
+<!-- Card 2: Woollen Socks -->
+<div class="relative rounded-2xl overflow-hidden bg-[#201a16] border border-[rgba(184,93,62,0.18)] shadow-md group h-[220px] flex flex-col justify-end p-3.5 select-none">
+<img alt="Woollen Socks Distribution" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrBaw3yJewFjv7YRHxOCJRSpH232Ofe0VG6fGvGt2mtMBpOyU9VfbqwFEKqpNqXKeWQQtAqMBPx7y1DBoN9_EGkT0SNm67lTduSdqjJL3yYJtUV1h-zzoBGNxxdlYm-B_z-Vim-Dq1570-f7-WInoev7wcSyxJ7kerpT0SHpD--1s6ql2x5Hdmh3sxC7uV-_3aZUFjj1UsYcDFQ6cJK3csIZC_-3CdFP6DJuwi6sjMxJJw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+<div class="relative z-10 flex flex-col">
+<h3 class="font-['Playfair_Display'] text-[17px] font-semibold text-white leading-tight">Woollen Socks</h3>
+</div>
+</div>
+</div>
+<!-- Compassionate Mission Note & Progress Card -->
+<div class="p-4 rounded-2xl bg-white border border-[rgba(184,93,62,0.12)] shadow-sm flex flex-col gap-3.5">
+<p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] leading-relaxed italic text-center">“Under the spiritual guidance of Gurudev Sri Anish, Saadho Seva volunteers go out through the coldest months: <strong class="font-bold text-[#994528]">to reach as many lives as possible with warmth, dignity and unconditional love.</strong>”</p>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 px-2 rounded-2xl bg-[#FEF9F0] border border-[rgba(184,93,62,0.15)] shadow-sm text-center"><div class="flex flex-col items-center justify-center p-1.5"><span class="material-symbols-outlined text-[20px] text-[#994528] mb-1">calendar_month</span><span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-wider text-[#805607] font-semibold">Duration</span><span class="font-['Plus_Jakarta_Sans'] text-[12px] font-bold text-[#1D1C16] mt-0.5 leading-tight">Nov 2026 – Feb 2027</span></div><div class="flex flex-col items-center justify-center p-1.5 border-x border-[rgba(184,93,62,0.12)]"><span class="material-symbols-outlined text-[20px] text-[#994528] mb-1">favorite</span><span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-wider text-[#805607] font-semibold">Goal</span><span class="font-['Plus_Jakarta_Sans'] text-[12px] font-bold text-[#1D1C16] mt-0.5 leading-tight">30,000+ Lives to Reach</span></div><div class="flex flex-col items-center justify-center p-1.5"><span class="material-symbols-outlined text-[20px] text-[#994528] mb-1">location_on</span><span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-wider text-[#805607] font-semibold">Region</span><span class="font-['Plus_Jakarta_Sans'] text-[12px] font-bold text-[#1D1C16] mt-0.5 leading-tight">North India &amp; beyond</span></div></div><div class="flex items-center gap-3 w-full"><button class="flex-1 h-11 py-2.5 px-4 rounded-full bg-[#994528] hover:bg-[#7b2f13] text-white font-['Plus_Jakarta_Sans'] font-semibold text-[13px] tracking-wide flex items-center justify-center gap-1.5 shadow-[0_4px_16px_rgba(153,69,40,0.25)] active:scale-95 transition-all" onclick="openOfferingModal()" type="button"><span class="material-symbols-outlined text-[17px] text-[#FFDBB2]">volunteer_activism</span><span>Donate Warmth</span></button><button class="flex-1 h-11 py-2.5 px-4 rounded-full bg-[#FEF9F0] border border-[rgba(184,93,62,0.2)] hover:bg-[#ece8df] text-[#1D1C16] font-['Plus_Jakarta_Sans'] font-semibold text-[13px] tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-all shadow-sm" onclick="document.getElementById('sacred-dana-box').scrollIntoView({behavior: 'smooth'})" type="button"><span class="material-symbols-outlined text-[17px] text-[#805607]">info</span><span>Know More</span></button></div></section><section class="bg-primary text-on-primary px-margin-mobile py-space-xl flex flex-col items-center text-center"><span class="text-gold-light font-label-sm text-[11px] uppercase tracking-widest">Dāna — Devotion</span>
+<h2 class="font-headline-md text-headline-md text-on-primary mt-1">
+      Offering in the Service of Divine
+    </h2>
+<div class="flex items-center justify-center gap-2.5 my-2.5">
+<span class="w-10 h-px bg-gold-light/40"></span>
+<span class="material-symbols-outlined text-gold-light text-[18px]">favorite</span>
+<span class="w-10 h-px bg-gold-light/40"></span>
+</div>
+<p class="font-body-md text-body-md text-surface-container-high max-w-sm leading-relaxed mb-3">
+      Our rishis placed Dāna among the highest spiritual disciplines — alongside meditation, svadhyay, and sadhana — because they knew its true transforming power was inward.
+    </p>
+<p class="font-headline-sm italic text-gold-glow text-[19px] leading-relaxed max-w-xs">
+      “The heart that gives freely is the heart that finally meets itself.”
+    </p></section>
+<!-- 6. Stay Connected: Saadho Community -->
+<section class="px-5 py-10 flex flex-col gap-6 bg-[#FEF9F0] border-t border-[rgba(184,93,62,0.12)]" id="glimpses-saadho-sangha"><div class="flex flex-col items-center text-center"><div class="inline-flex items-center gap-2 mb-1.5"><span class="w-2 h-2 rounded-full bg-[#805607]"></span><span class="text-[#805607] font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-[0.2em]">SEEKERS LIVING THE FIVE FIRES</span></div><h2 class="font-['Playfair_Display'] text-[28px] font-medium text-[#994528] leading-tight">Glimpses of Saadho Sangha</h2><div class="flex items-center justify-center gap-2.5 mt-2.5 mb-1"><span class="w-10 h-px bg-[rgba(184,93,62,0.25)]"></span><span class="material-symbols-outlined text-[#805607] text-[18px]">spa</span><span class="w-10 h-px bg-[rgba(184,93,62,0.25)]"></span></div><p class="font-['Plus_Jakarta_Sans'] text-[13px] text-[#55433D] max-w-sm mt-1 leading-relaxed">Living the sacred five pillars: Isht, Guru, Sadhana, Sangha, and Seva across ashrams and remote Himalayan foothills.</p></div><div class="relative w-full"><div class="flex items-stretch gap-3.5 overflow-x-auto pb-4 snap-x snap-mandatory" id="sangha-gallery-scroll"><div class="group relative snap-start shrink-0 w-[270px] h-[210px] rounded-2xl overflow-hidden bg-black/10 border border-[rgba(184,93,62,0.14)] shadow-sm cursor-pointer select-none active:scale-[0.98] transition-all" onclick="openLightbox(0)"><img alt="Sacred Chanting" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrDfQjuFiPSPa0U_eBn60dKllkldr91yqwAHyaoxWIjPTDKUnMFfino5pL13Gfr0BeL2qM02mY6ChpyccCVMur7MrrNdUUhQ2Odw9iP0Gv3EpTg4G4JhaXGyK7h5rYlsFtWIx8zR3uytBYhwA9PA9QuTB-y_D2OTmX8RQPmVhWmiW-rIXOoPrX_kPK3uieynXHmP5LBSGkDPbqWxb-S7L7jIrEnmHIQ48CeYPEIx2KuJ"/><div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-80 group-hover:opacity-90 transition-opacity"></div><button aria-label="Enlarge Photo" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-[#FEF9F0] border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm"><span class="material-symbols-outlined text-[17px]">zoom_in</span></button><div class="absolute bottom-3 left-3 pointer-events-none"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[#FFDBB2] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/15"><span class="material-symbols-outlined text-[13px] text-[#E6B05C]">music_note</span>Sangha Kirtan</span></div></div><div class="group relative snap-start shrink-0 w-[270px] h-[210px] rounded-2xl overflow-hidden bg-black/10 border border-[rgba(184,93,62,0.14)] shadow-sm cursor-pointer select-none active:scale-[0.98] transition-all" onclick="openLightbox(1)"><img alt="Deep Stillness" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrDEryiAOSkXnNyUu43qpD-Ot3QLm85hNcNgyPQFoxqgtf8ndgZJ_b1RhqBJwIIgKRBzhUYiwswvv3ssgFm_BCOmfXfoqAo5x0aXBY65kd2d45b4x0E_xk6dPa9W8plWS68cD4nEbmEeAf00GgFeIcso1x2Rthie5YY6GDpC7Ywdt0tyH9jeM8vtpYtr589yt28b5UuGOo4sFJtaoJhr_K7zpIQuxBCyNfQ-XAGhBjCP"/><div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-80 group-hover:opacity-90 transition-opacity"></div><button aria-label="Enlarge Photo" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-[#FEF9F0] border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm"><span class="material-symbols-outlined text-[17px]">zoom_in</span></button><div class="absolute bottom-3 left-3 pointer-events-none"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[#FFDBB2] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/15"><span class="material-symbols-outlined text-[13px] text-[#E6B05C]">self_improvement</span>Silent Dhyana</span></div></div><div class="group relative snap-start shrink-0 w-[270px] h-[210px] rounded-2xl overflow-hidden bg-black/10 border border-[rgba(184,93,62,0.14)] shadow-sm cursor-pointer select-none active:scale-[0.98] transition-all" onclick="openLightbox(2)"><img alt="Sacred Seva" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrAOe6Aszdj3IblEvH3QEUXFhcq4EAf-ReFG4f_YDsvf1bkj2xrt_Vokbk4o1OGzA4DHzZ-MjRVZ-jGMGDhXRoyxHLbmE_u7mAO7DL2QbylEZ1iHF72o4YqZu2XH3OnPYOnPEGj5DhACnAngwHiWl8apH8KJoF3ydX5n08iXmRcjwUpFYeksGGM-zlSEGwr2dZU7PdRh1dbyX-Nn9s5mR_kF0Hj27aFgMwPwhfOcLLsH"/><div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-80 group-hover:opacity-90 transition-opacity"></div><button aria-label="Enlarge Photo" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-[#FEF9F0] border border-white/20 flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm"><span class="material-symbols-outlined text-[17px]">zoom_in</span></button><div class="absolute bottom-3 left-3 pointer-events-none"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[#FFDBB2] font-['Plus_Jakarta_Sans'] text-[11px] font-medium border border-white/15"><span class="material-symbols-outlined text-[13px] text-[#E6B05C]">volunteer_activism</span>Hands in Service</span></div></div></div><div class="flex items-center justify-center gap-2 mt-2"><button aria-label="Go to image 1" class="gallery-dot h-1.5 rounded-full transition-all duration-300 w-6 bg-[#994528]" onclick="scrollGalleryTo(0)"></button><button aria-label="Go to image 2" class="gallery-dot h-1.5 rounded-full transition-all duration-300 w-1.5 bg-[#dbc1b9] hover:bg-[#994528]/50" onclick="scrollGalleryTo(1)"></button><button aria-label="Go to image 3" class="gallery-dot h-1.5 rounded-full transition-all duration-300 w-1.5 bg-[#dbc1b9] hover:bg-[#994528]/50" onclick="scrollGalleryTo(2)"></button></div></div></section><section class="px-margin-mobile py-space-xl flex flex-col items-center text-center gap-space-sm bg-[#F8F3EA] border-t border-[rgba(184,93,62,0.12)]" id="sangha-stay-connected">
+<div class="w-14 h-14 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-1">
+<span class="material-symbols-outlined text-[28px]">groups_2</span>
+</div>
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-widest">Stay Connected</span>
+<h2 class="font-headline-md text-headline-md text-primary">
+      Be a Part of the Saadho Community
+    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+      A space to stay connected with Gurudev, the Sangha, and the journey within. Receive notifications on upcoming Satsangs, silent retreats, and seva initiatives.
+    </p>
+<a class="w-full max-w-sm mt-3 h-13 py-3 rounded-full bg-primary hover:bg-sienna-deep text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md shadow-primary/20 active:scale-95 transition-all" href="https://chat.whatsapp.com" target="_blank">
+<span class="material-symbols-outlined text-[20px] text-gold-light">forum</span>
+      Join Saadho Community
+    </a>
+</section>
+<!-- 7. Sole Fixed Donation Section at the Bottom (Sticky Giving Bar above Tab Bar) -->
+<aside class="fixed bottom-16 inset-x-0 z-40 bg-[#FEF9F0]/95 backdrop-blur-md px-5 py-3 border-t shadow-[0_-8px_24px_rgba(153,69,40,0.12)]"><div class="max-w-md mx-auto flex items-center justify-between gap-3"><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5"><span class="font-['Plus_Jakarta_Sans'] text-[10px] text-[#805607] uppercase tracking-[0.18em] font-bold">Dāna</span><span class="inline-flex items-center text-[10px] text-[#4E6351] font-semibold"><span class="material-symbols-outlined text-[12px] mr-0.5">verified</span>80G</span></div><span class="font-['Playfair_Display'] text-[16px] text-[#994528] font-bold leading-tight truncate">Sacred Offering</span></div><button class="h-11 px-5 rounded-full bg-[#994528] hover:bg-[#7b2f13] text-white font-['Plus_Jakarta_Sans'] font-semibold text-[13px] tracking-wide flex items-center gap-1.5 shadow-[0_4px_16px_rgba(153,69,40,0.25)] active:scale-95 transition-all shrink-0" onclick="openOfferingModal()"><span class="material-symbols-outlined text-[#FFDBB2] text-[18px]">volunteer_activism</span><span>Offer Donation</span></button></div></aside>
+</div>
+<!-- Sangha Lightbox / Fullscreen Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md transition-opacity duration-300 opacity-0 pointer-events-none select-none" id="lightbox-modal">
+<!-- Modal backdrop click target to close -->
+<div class="absolute inset-0 z-40 cursor-pointer" onclick="closeLightbox()"></div>
+<!-- Close Button -->
+<button aria-label="Close Lightbox" class="absolute top-4 right-4 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/20 active:scale-95 transition-all" onclick="closeLightbox()"><span class="material-symbols-outlined text-[24px]">close</span></button>
+<!-- Counter badge -->
+<div class="absolute top-5 left-5 z-50 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[#FFDBB2] font-['Plus_Jakarta_Sans'] text-[12px] font-semibold tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-[#E6B05C]">photo_library</span>
+<span id="lightbox-counter">1 / 3</span>
+</div>
+<!-- Left / Right Navigation -->
+<button aria-label="Previous Lightbox Image" class="absolute left-3 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center border border-white/20 active:scale-95 transition-all" onclick="prevLightboxSlide()"><span class="material-symbols-outlined text-[24px]">chevron_left</span></button>
+<button aria-label="Next Lightbox Image" class="absolute right-3 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center border border-white/20 active:scale-95 transition-all" onclick="nextLightboxSlide()"><span class="material-symbols-outlined text-[24px]">chevron_right</span></button>
+<!-- Image and Caption Container -->
+<div class="relative z-50 w-full max-w-lg px-4 flex flex-col items-center gap-3">
+<div class="w-full max-h-[72vh] rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black flex items-center justify-center">
+<img alt="Enlarged Sangha Photo" class="w-full h-full max-h-[72vh] object-contain transition-opacity duration-300" id="lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDfQjuFiPSPa0U_eBn60dKllkldr91yqwAHyaoxWIjPTDKUnMFfino5pL13Gfr0BeL2qM02mY6ChpyccCVMur7MrrNdUUhQ2Odw9iP0Gv3EpTg4G4JhaXGyK7h5rYlsFtWIx8zR3uytBYhwA9PA9QuTB-y_D2OTmX8RQPmVhWmiW-rIXOoPrX_kPK3uieynXHmP5LBSGkDPbqWxb-S7L7jIrEnmHIQ48CeYPEIx2KuJ"/>
+</div>
+<div class="flex items-center justify-between w-full px-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-[#FFDBB2] font-['Plus_Jakarta_Sans'] text-[12px] font-medium border border-white/15" id="lightbox-tag">
+<span class="material-symbols-outlined text-[14px] text-[#E6B05C]" id="lightbox-icon">music_note</span>
+<span id="lightbox-title">SANGHA KIRTAN</span>
+</span>
+<span class="font-['Playfair_Display'] italic text-white/80 text-[13px]" id="lightbox-sub">Devotion &amp; Stillness</span>
+</div>
+</div>
+</div>
+<!-- Sacred Offering Form Modal (Slide-up Bottom Sheet) -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end transition-opacity duration-300 opacity-0 pointer-events-none" id="offering-modal"><div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="closeOfferingModal()"></div><div class="relative w-full max-h-[90vh] overflow-y-auto bg-[#FEF9F0] border-t border-[rgba(184,93,62,0.2)] rounded-t-3xl shadow-[0_-16px_40px_rgba(0,0,0,0.25)] p-5 pb-8 flex flex-col gap-4 transform transition-transform duration-300 translate-y-full" id="offering-modal-card"><div class="flex items-center justify-between pb-1 border-b border-[rgba(184,93,62,0.1)]"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[#994528] text-[22px]">spa</span><div><h3 class="font-['Playfair_Display'] text-[20px] font-semibold text-[#994528] leading-tight">Sacred Offering Form</h3><span class="font-['Plus_Jakarta_Sans'] text-[11px] text-[#805607] font-medium">॥ दानं परम् धर्मम् ॥</span></div></div><button aria-label="Close form" class="w-8 h-8 rounded-full hover:bg-[#ece8df] text-[#55433D] flex items-center justify-center transition-colors" onclick="closeOfferingModal()"><span class="material-symbols-outlined text-[18px]">close</span></button></div><!-- Frequency Switch --><div class="p-1 rounded-full bg-[#F8F3EA] border border-[rgba(184,93,62,0.12)] flex items-center text-center"><button class="flex-1 py-2.5 rounded-full bg-[#994528] text-white font-['Plus_Jakarta_Sans'] font-semibold text-[13px] tracking-wide shadow-sm transition-all duration-200" id="freq-onetime" onclick="setFrequency('onetime')">One-Time Offering</button><button class="flex-1 py-2.5 rounded-full text-[#55433D] hover:text-[#1D1C16] font-['Plus_Jakarta_Sans'] font-medium text-[13px] transition-all duration-200" id="freq-monthly" onclick="setFrequency('monthly')">Monthly Seva</button></div><!-- Presets Grid inside Form --><div class="grid grid-cols-2 gap-2.5" id="preset-grid"><button class="tier-btn active flex flex-col items-start p-3 rounded-xl bg-[#F8F3EA] border border-[#994528] text-[#1D1C16] transition-all text-left shadow-[0_2px_8px_rgba(153,69,40,0.08)]" onclick="selectTier(1100, this)" type="button"><div class="flex items-center justify-between w-full"><span class="font-['Playfair_Display'] text-[20px] text-[#994528] font-semibold">₹1,100</span><span class="material-symbols-outlined text-[#805607] text-[18px] tier-check">check_circle</span></div><span class="font-['Plus_Jakarta_Sans'] text-[12px] text-[#55433D] mt-0.5">Warmth for 5 lives</span></button><button class="tier-btn flex flex-col items-start p-3 rounded-xl bg-[#FFFFFF] text-[#1D1C16] hover:bg-[#F8F3EA]/60 transition-all text-left" onclick="selectTier(2500, this)" type="button"><div class="flex items-center justify-between w-full"><span class="font-['Playfair_Display'] text-[20px] text-[#994528] font-semibold">₹2,500</span><span class="material-symbols-outlined text-transparent text-[18px] tier-check">check_circle</span></div><span class="font-['Plus_Jakarta_Sans'] text-[12px] text-[#55433D] mt-0.5">Winter Kit for 10</span></button><button class="tier-btn flex flex-col items-start p-3 rounded-xl bg-[#FFFFFF] text-[#1D1C16] hover:bg-[#F8F3EA]/60 transition-all text-left" onclick="selectTier(5100, this)" type="button"><div class="flex items-center justify-between w-full"><span class="font-['Playfair_Display'] text-[20px] text-[#994528] font-semibold">₹5,100</span><span class="material-symbols-outlined text-transparent text-[18px] tier-check">check_circle</span></div><span class="font-['Plus_Jakarta_Sans'] text-[12px] text-[#55433D] mt-0.5">Ashram &amp; Seva Care</span></button><button class="tier-btn flex flex-col items-start p-3 rounded-xl bg-[#FFFFFF] text-[#1D1C16] hover:bg-[#F8F3EA]/60 transition-all text-left" onclick="selectTier(11000, this)" type="button"><div class="flex items-center justify-between w-full"><span class="font-['Playfair_Display'] text-[20px] text-[#994528] font-semibold">₹11,000</span><span class="material-symbols-outlined text-transparent text-[18px] tier-check">check_circle</span></div><span class="font-['Plus_Jakarta_Sans'] text-[12px] text-[#55433D] mt-0.5">Sacred Patron Seva</span></button></div><!-- Custom Amount Input inside Form --><div class="flex items-center rounded-xl bg-[#F8F3EA] border border-[rgba(184,93,62,0.15)] px-3.5 py-2.5"><span class="font-['Playfair_Display'] text-[22px] font-semibold text-[#805607] mr-2.5">₹</span><input class="bg-transparent w-full text-[#994528] font-['Playfair_Display'] text-[19px] font-semibold focus:outline-none placeholder:text-[#55433D]/40" id="custom-amount" oninput="handleCustomAmount(this.value)" placeholder="Enter custom offering" type="number"/></div><!-- Devotee Details --><div class="flex flex-col gap-2"><input class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[rgba(184,93,62,0.15)] text-[14px] font-['Plus_Jakarta_Sans'] text-[#1D1C16] placeholder:text-[#55433D]/50 focus:outline-none focus:border-[#994528]" id="devotee-name" placeholder="Full Name (for 80G receipt)" type="text"/><input class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[rgba(184,93,62,0.15)] text-[14px] font-['Plus_Jakarta_Sans'] text-[#1D1C16] placeholder:text-[#55433D]/50 focus:outline-none focus:border-[#994528]" id="devotee-pan" placeholder="PAN / Email (Optional)" type="text"/></div><!-- Devotee Action Button Inside Modal --><button class="w-full py-3.5 rounded-full bg-[#994528] hover:bg-[#7b2f13] text-white font-['Plus_Jakarta_Sans'] font-semibold text-[15px] tracking-wide flex items-center justify-center gap-2 shadow-[0_10px_25px_-5px_rgba(153,69,40,0.35)] active:scale-[0.98] transition-all" id="main-offer-btn" onclick="confirmOffering()"><span class="material-symbols-outlined text-[20px] text-[#FFDBB2]">local_florist</span><span id="btn-amount-label">Offer ₹1,100 with Reverence</span></button><div class="flex flex-col items-center gap-1 text-center pt-1"><span class="inline-flex items-center gap-1 text-[#4E6351] font-['Plus_Jakarta_Sans'] text-[11px] font-semibold"><span class="material-symbols-outlined text-[13px]">verified</span>80G Tax Exemption Certificate Issued Immediately</span><span class="text-[#55433D]/70 text-[11px] font-['Plus_Jakarta_Sans']">Secure payment via UPI, Debit/Credit Card, NetBanking</span></div></div></div>
+<script>
+  let selectedAmount = 1100;
+  let frequency = 'onetime';
+
+  // Hero Carousel Logic
+  let currentHeroSlide = 0;
+  const totalHeroSlides = 3;
+  let heroTimer = null;
+  const slideIntervalTime = 6000;
+
+  function updateHeroSlider() {
+    const wrapper = document.getElementById('hero-slides-wrapper');
+    if (wrapper) {
+      wrapper.style.transform = `translateX(-${currentHeroSlide * (100 / totalHeroSlides)}%)`;
+    }
+    const dots = document.querySelectorAll('.hero-dot');
+    dots.forEach((dot, idx) => {
+      if (idx === currentHeroSlide) {
+        dot.className = 'hero-dot h-2 rounded-full transition-all duration-300 w-7 bg-[#D19C4C] shadow-sm';
+      } else {
+        dot.className = 'hero-dot h-2 rounded-full transition-all duration-300 w-2 bg-white/40 hover:bg-white/70';
+      }
+    });
+  }
+
+  function nextHeroSlide() {
+    currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
+    updateHeroSlider();
+    resetHeroTimer();
+  }
+
+  function prevHeroSlide() {
+    currentHeroSlide = (currentHeroSlide - 1 + totalHeroSlides) % totalHeroSlides;
+    updateHeroSlider();
+    resetHeroTimer();
+  }
+
+  function goToHeroSlide(idx) {
+    currentHeroSlide = idx;
+    updateHeroSlider();
+    resetHeroTimer();
+  }
+
+  function startHeroTimer() {
+    heroTimer = setInterval(() => {
+      nextHeroSlide();
+    }, slideIntervalTime);
+  }
+
+  function resetHeroTimer() {
+    if (heroTimer) clearInterval(heroTimer);
+    startHeroTimer();
+  }
+
+  // Sangha Gallery Carousel and Lightbox Logic
+  const sanghaItems = [
+    {
+      src: "https://lh3.googleusercontent.com/aida/ALJJyrDfQjuFiPSPa0U_eBn60dKllkldr91yqwAHyaoxWIjPTDKUnMFfino5pL13Gfr0BeL2qM02mY6ChpyccCVMur7MrrNdUUhQ2Odw9iP0Gv3EpTg4G4JhaXGyK7h5rYlsFtWIx8zR3uytBYhwA9PA9QuTB-y_D2OTmX8RQPmVhWmiW-rIXOoPrX_kPK3uieynXHmP5LBSGkDPbqWxb-S7L7jIrEnmHIQ48CeYPEIx2KuJ",
+      badge: "SANGHA KIRTAN",
+      icon: "music_note",
+      sub: "Sacred Devotional Chanting"
+    },
+    {
+      src: "https://lh3.googleusercontent.com/aida/ALJJyrDEryiAOSkXnNyUu43qpD-Ot3QLm85hNcNgyPQFoxqgtf8ndgZJ_b1RhqBJwIIgKRBzhUYiwswvv3ssgFm_BCOmfXfoqAo5x0aXBY65kd2d45b4x0E_xk6dPa9W8plWS68cD4nEbmEeAf00GgFeIcso1x2Rthie5YY6GDpC7Ywdt0tyH9jeM8vtpYtr589yt28b5UuGOo4sFJtaoJhr_K7zpIQuxBCyNfQ-XAGhBjCP",
+      badge: "SILENT DHYANA",
+      icon: "self_improvement",
+      sub: "Dawn Stillness & Meditation"
+    },
+    {
+      src: "https://lh3.googleusercontent.com/aida/ALJJyrAOe6Aszdj3IblEvH3QEUXFhcq4EAf-ReFG4f_YDsvf1bkj2xrt_Vokbk4o1OGzA4DHzZ-MjRVZ-jGMGDhXRoyxHLbmE_u7mAO7DL2QbylEZ1iHF72o4YqZu2XH3OnPYOnPEGj5DhACnAngwHiWl8apH8KJoF3ydX5n08iXmRcjwUpFYeksGGM-zlSEGwr2dZU7PdRh1dbyX-Nn9s5mR_kF0Hj27aFgMwPwhfOcLLsH",
+      badge: "SACRED SEVA",
+      icon: "volunteer_activism",
+      sub: "Himalayan Warmth Outreach"
+    }
+  ];
+
+  let currentGalleryIndex = 0;
+  let lightboxIndex = 0;
+
+  function scrollGallery(direction) {
+    const container = document.getElementById('sangha-gallery-scroll');
+    if (!container) return;
+    const cardWidth = container.querySelector('.snap-start')?.offsetWidth || 280;
+    container.scrollBy({ left: direction * (cardWidth + 14), behavior: 'smooth' });
+  }
+
+  function scrollGalleryTo(index) {
+    const container = document.getElementById('sangha-gallery-scroll');
+    if (!container) return;
+    const cards = container.querySelectorAll('.snap-start');
+    if (cards[index]) {
+      cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    }
+  }
+
+  function updateGalleryDots(activeIdx) {
+    const dots = document.querySelectorAll('.gallery-dot');
+    dots.forEach((dot, idx) => {
+      if (idx === activeIdx) {
+        dot.className = 'gallery-dot h-1.5 rounded-full transition-all duration-300 w-6 bg-[#994528]';
+      } else {
+        dot.className = 'gallery-dot h-1.5 rounded-full transition-all duration-300 w-1.5 bg-[#dbc1b9] hover:bg-[#994528]/50';
+      }
+    });
+  }
+
+  function setupGalleryObserver() {
+    const container = document.getElementById('sangha-gallery-scroll');
+    if (!container) return;
+    container.addEventListener('scroll', () => {
+      const scrollLeft = container.scrollLeft;
+      const cardWidth = container.querySelector('.snap-start')?.offsetWidth || 280;
+      const activeIdx = Math.min(sanghaItems.length - 1, Math.max(0, Math.round(scrollLeft / (cardWidth + 14))));
+      updateGalleryDots(activeIdx);
+    }, { passive: true });
+  }
+
+  // Lightbox functions
+  function openLightbox(index) {
+    lightboxIndex = index;
+    renderLightboxContent();
+    const modal = document.getElementById('lightbox-modal');
+    if (modal) {
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+    }
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById('lightbox-modal');
+    if (modal) {
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+  }
+
+  function renderLightboxContent() {
+    const item = sanghaItems[lightboxIndex];
+    if (!item) return;
+    const imgEl = document.getElementById('lightbox-img');
+    const counterEl = document.getElementById('lightbox-counter');
+    const titleEl = document.getElementById('lightbox-title');
+    const iconEl = document.getElementById('lightbox-icon');
+    const subEl = document.getElementById('lightbox-sub');
+
+    if (imgEl) {
+      imgEl.style.opacity = '0.4';
+      imgEl.src = item.src;
+      setTimeout(() => { imgEl.style.opacity = '1'; }, 100);
+    }
+    if (counterEl) counterEl.innerText = `${lightboxIndex + 1} of ${sanghaItems.length} • ${item.badge}`;
+    if (titleEl) titleEl.innerText = item.badge;
+    if (iconEl) iconEl.innerText = item.icon;
+    if (subEl) subEl.innerText = item.sub;
+  }
+
+  function nextLightboxSlide() {
+    lightboxIndex = (lightboxIndex + 1) % sanghaItems.length;
+    renderLightboxContent();
+  }
+
+  function prevLightboxSlide() {
+    lightboxIndex = (lightboxIndex - 1 + sanghaItems.length) % sanghaItems.length;
+    renderLightboxContent();
+  }
+
+  // Modal Open/Close Controls for Giving
+  function openOfferingModal() {
+    const modal = document.getElementById('offering-modal');
+    const card = document.getElementById('offering-modal-card');
+    if (modal && card) {
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      card.classList.remove('translate-y-full');
+      card.classList.add('translate-y-0');
+    }
+  }
+
+  function closeOfferingModal() {
+    const modal = document.getElementById('offering-modal');
+    const card = document.getElementById('offering-modal-card');
+    if (modal && card) {
+      card.classList.remove('translate-y-0');
+      card.classList.add('translate-y-full');
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+  }
+
+  // Setup Touch gestures & hover pause on hero carousel
+  document.addEventListener('DOMContentLoaded', () => {
+    startHeroTimer();
+    setupGalleryObserver();
+
+    const heroContainer = document.getElementById('hero-carousel-container');
+    if (heroContainer) {
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      heroContainer.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        if (heroTimer) clearInterval(heroTimer);
+      }, { passive: true });
+
+      heroContainer.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diffX = touchEndX - touchStartX;
+        if (diffX > 45) {
+          prevHeroSlide();
+        } else if (diffX < -45) {
+          nextHeroSlide();
+        }
+        resetHeroTimer();
+      }, { passive: true });
+
+      heroContainer.addEventListener('mouseenter', () => {
+        if (heroTimer) clearInterval(heroTimer);
+      });
+      heroContainer.addEventListener('mouseleave', () => {
+        resetHeroTimer();
+      });
+    }
+
+    // Keydown for lightbox navigation
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal && modal.classList.contains('opacity-100')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextLightboxSlide();
+        if (e.key === 'ArrowLeft') prevLightboxSlide();
+      }
+    });
+  });
+
+  function setFrequency(type) {
+    frequency = type;
+    const btnOne = document.getElementById('freq-onetime');
+    const btnMon = document.getElementById('freq-monthly');
+    
+    if (type === 'onetime') {
+      btnOne.className = 'flex-1 py-2.5 rounded-full bg-[#994528] text-white font-[\'Plus_Jakarta_Sans\'] font-semibold text-[13px] tracking-wide shadow-sm transition-all duration-200';
+      btnMon.className = 'flex-1 py-2.5 rounded-full text-[#55433D] hover:text-[#1D1C16] font-[\'Plus_Jakarta_Sans\'] font-medium text-[13px] transition-all duration-200';
+    } else {
+      btnMon.className = 'flex-1 py-2.5 rounded-full bg-[#994528] text-white font-[\'Plus_Jakarta_Sans\'] font-semibold text-[13px] tracking-wide shadow-sm transition-all duration-200';
+      btnOne.className = 'flex-1 py-2.5 rounded-full text-[#55433D] hover:text-[#1D1C16] font-[\'Plus_Jakarta_Sans\'] font-medium text-[13px] transition-all duration-200';
+    }
+    updateDisplays();
+  }
+
+  function selectTier(amount, buttonElement) {
+    selectedAmount = amount;
+    const customInput = document.getElementById('custom-amount');
+    if (customInput) customInput.value = '';
+
+    const allButtons = document.querySelectorAll('.tier-btn');
+    allButtons.forEach(btn => {
+      btn.classList.remove('active', 'bg-[#F8F3EA]', 'border-[#994528]');
+      btn.classList.add('bg-[#FFFFFF]', 'border-[rgba(184,93,62,0.14)]');
+      const icon = btn.querySelector('.tier-check');
+      if (icon) {
+        icon.classList.remove('text-[#805607]');
+        icon.classList.add('text-transparent');
+      }
+    });
+
+    buttonElement.classList.add('active', 'bg-[#F8F3EA]', 'border-[#994528]');
+    buttonElement.classList.remove('bg-[#FFFFFF]', 'border-[rgba(184,93,62,0.14)]');
+    const activeIcon = buttonElement.querySelector('.tier-check');
+    if (activeIcon) {
+      activeIcon.classList.remove('text-transparent');
+      activeIcon.classList.add('text-[#805607]');
+    }
+
+    updateDisplays();
+  }
+
+  function handleCustomAmount(val) {
+    const num = parseInt(val, 10);
+    if (!isNaN(num) && num > 0) {
+      selectedAmount = num;
+      const allButtons = document.querySelectorAll('.tier-btn');
+      allButtons.forEach(btn => {
+        btn.classList.remove('active', 'bg-[#F8F3EA]', 'border-[#994528]');
+        btn.classList.add('bg-[#FFFFFF]', 'border-[rgba(184,93,62,0.14)]');
+        const icon = btn.querySelector('.tier-check');
+        if (icon) {
+          icon.classList.remove('text-[#805607]');
+          icon.classList.add('text-transparent');
+        }
+      });
+      updateDisplays();
+    }
+  }
+
+  function updateDisplays() {
+    const labelFormatted = '₹' + Number(selectedAmount).toLocaleString('en-IN');
+    const freqSuffix = frequency === 'monthly' ? '/month' : '';
+    
+    const btnLabel = document.getElementById('btn-amount-label');
+    if (btnLabel) {
+      btnLabel.innerText = `Offer ${labelFormatted}${freqSuffix} with Reverence`;
+    }
+  }
+
+  function confirmOffering() {
+    const freqText = frequency === 'monthly' ? 'monthly recurring' : 'one-time';
+    const msg = `Om Namah Shivaya. Proceeding with sacred ${freqText} offering of ₹${Number(selectedAmount).toLocaleString('en-IN')}.`;
+    
+    const btn = document.getElementById('main-offer-btn');
+    if (btn) {
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<span class="material-symbols-outlined text-[20px] animate-spin text-[#FFDBB2]">autorenew</span><span>Connecting to Sacred Gateway...</span>`;
+      setTimeout(() => {
+        alert(msg);
+        btn.innerHTML = originalText;
+        closeOfferingModal();
+      }, 700);
+    } else {
+      alert(msg);
+      closeOfferingModal();
+    }
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#FEF9F0]/95 backdrop-blur-xl border-t border-[rgba(184,93,62,0.12)] shadow-[0_-4px_24px_rgba(153,69,40,0.06)]" data-active-classes="text-[#994528] font-bold"><div class="flex items-center justify-around h-16 px-1"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-[#55433D] hover:text-[#994528] transition-colors" data-path="seva-drive" href="#"><span class="material-symbols-outlined text-[22px]">volunteer_activism</span><span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-normal">Seva Drive</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-[#994528] font-semibold transition-colors" data-path="dana-donate" href="#"><span class="material-symbols-outlined text-[22px]">local_florist</span><span class="font-['Plus_Jakarta_Sans'] text-[11px] font-semibold tracking-normal">Dāna</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-[#55433D] hover:text-[#994528] transition-colors" data-path="ashram" href="#"><span class="material-symbols-outlined text-[22px]">temple_hindu</span><span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-normal">Ashram</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-[#55433D] hover:text-[#994528] transition-colors" data-path="sangha" href="#"><span class="material-symbols-outlined text-[22px]">groups_2</span><span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-normal">Sangha</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-[#55433D] hover:text-[#994528] transition-colors" data-path="my-offerings" href="#"><span class="material-symbols-outlined text-[22px]">spa</span><span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-normal">Offerings</span></a></div></nav>
+</body></html>

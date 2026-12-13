@@ -23,14 +23,16 @@
                           one after another and lift away as the layers part.
     2  Bring back …       a prologue card held over the peaks: the borrowed layers thin into mist,
                           and the drop at rest (Dhyan) is painted beneath them.
-    3  Transmission       the lamp-lit hall: Gurudev at the microphone, then a vessel held while
-                          three steps pass (Gyan, Bhakti, Sadhana), its light deepening.
-    4  Live Satsangs      the temple-door arch with light passing outward through its frames;
-                          Gurudev's three wishes lit in turn (Karma, Guru, Seva).
-    5  For everyone       the seekers in their field; the Sangha's wave paints along and lights a
-                          flame over each person it is for.
-    6  Voices             the Sangha together beside the title, held while nine voices come to
-                          light as they are reached.
+    3  Transmission       night falls over the valley as the page scrolls; in the lamp-lit hall,
+                          Gurudev at the microphone, then three steps (Gyan, Bhakti, Sadhana)
+                          beside one photo whose light deepens and reaches further with each.
+    4  Live Satsangs      Gurudev among seekers, the warmth behind him rising as it is read;
+                          his three wishes lit in turn (Karma, Guru, Seva).
+    5  For everyone       one held screen: "Satsang is for…" finished in turn by the five it is
+                          for, while the view of the seekers widens to the whole field; then
+                          "everyone", and no preparation needed.
+    6  Voices             nine voices come to light as they are reached; beside them a held photo
+                          of the ashram's life that changes, slowly, with the voice being read.
     7  Join               the hall turns to evening and its lamp comes on; the call; then the
                           drawn ashram at dusk.
 
@@ -367,12 +369,13 @@
   @keyframes intro-fade { from { opacity: 0; } }
 
   /* ── 3 · Satsang is an energy transmission ────────────────────────────────
-     The page steps out of the morning into the lamp-lit hall: the mist darkens into bark,
-     and Gurudev is at the microphone by the window. His words light one sentence at a
-     time as they reach the middle of the screen. Then one scene, held while three steps
-     pass beside it: a round vessel (the photo) whose light deepens from mind to heart to
-     the whole being. Each step adds a ring and warms the lamp; its emblem is painted on
-     where the thread arrives (Gyan, Bhakti, Sadhana). Bark ground, fading in and out.
+     Night falls: the light over the whole valley goes down as the page scrolls on, through a
+     warm dusk, and the hall is lit in the dark. Gurudev is at the microphone by the window;
+     his words light one sentence at a time as they reach the middle of the screen. Then one
+     scene, held while three steps pass beside it: a photo open to the edge of the screen,
+     dissolving into the dark of the hall, whose light deepens and reaches further with each
+     step (mind, heart, the whole being); each step's emblem is painted on where the thread
+     arrives (Gyan, Bhakti, Sadhana). Leaving, the morning returns the same way.
      Reading order: heading and quote before their photo, the steps before the held scene;
      the grid places them. Without JS every step stands lit beside the first photo. */
   .tx { position: relative; isolation: isolate; overflow-x: clip; color: var(--on-dark);
@@ -395,6 +398,25 @@
                             linear-gradient(var(--bark), var(--bark)) center / 100% calc(100% - var(--tx-fade) * 2 + 2px) no-repeat; }
   .tx .t-body { color: var(--on-dark-2); }
 
+  /* Nightfall. Where scroll timelines exist the dark doesn't arrive as a band sliding up the page:
+     the light itself goes down. A layer fixed over the whole screen (above the sections around this
+     one, below its own content) darkens through a warm dusk while the empty sky above the hall
+     scrolls by, and lifts again below it, so the next section comes up into the morning. */
+  .tx-night { display: none; }
+  @supports (animation-timeline: view()) {
+    .tx { z-index: 1; view-timeline: --tx-sec block;
+          padding-top: clamp(220px, 44vh, 480px); padding-bottom: clamp(160px, 30vh, 340px); }
+    .tx::before { display: none; }
+    .tx-night { display: block; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+                animation: tx-nightfall linear both; animation-timeline: --tx-sec; animation-range: entry 6% entry 52%; }
+    .tx-night i { position: absolute; inset: 0; background: var(--bark);
+                  animation: tx-dusk linear both, tx-daybreak linear both; animation-timeline: --tx-sec, --tx-sec;
+                  animation-range: entry 6% entry 52%, exit 8% exit 80%; }
+  }
+  @keyframes tx-nightfall { 0% { opacity: 0; } 35% { opacity: .42; } 70% { opacity: .84; } 100% { opacity: 1; } }
+  @keyframes tx-dusk { from { background-color: color-mix(in srgb, var(--clay-700) 58%, var(--bark)); } to { background-color: var(--bark); } }
+  @keyframes tx-daybreak { 0% { opacity: 1; } 40% { opacity: .62; } 100% { opacity: 0; } }
+
   /* ── The opening: the words, beside the one who speaks them ── */
   .tx-open { position: relative; isolation: isolate; min-height: min(100vh, 1000px); display: flex; align-items: center; }
   .tx-open__media { position: absolute; top: 0; bottom: 0; right: 0; width: max(62%, 100% - 600px); z-index: -2; overflow: hidden; background: var(--bark); }
@@ -416,50 +438,36 @@
   /* ── The three steps: one scene held while the steps pass beside it ── */
   .tx-track { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(-120px, -8vh, -40px); }
   .tx-stage { grid-column: 1; grid-row: 1; position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: 520px; }
-  .tx-scene { position: relative; height: 100%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
-              --tx-d: min(52vh, 34vw, 480px); --tx-d: min(52svh, 34vw, 480px); }
-  .tx-scene > * { grid-area: 1 / 1; }
+  /* The scene: the photo of each step, open to the left edge of the screen and dissolving into the dark
+     of the hall on its other sides. With each step the light deepens, from a low lamp to full warmth,
+     and reaches further into the room (a change of light: nothing moves). */
+  @property --tx-reach { syntax: '<percentage>'; inherits: false; initial-value: 54%; }
+  .tx-scene { position: relative; height: 100%;
+              --tx-bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter)); }
+  .tx-frame { position: absolute; top: 0; bottom: 0; left: calc(var(--tx-bleed) * -1); right: 0; overflow: hidden; isolation: isolate;
+              --tx-reach: 54%;
+              -webkit-mask-image: linear-gradient(90deg, #000 var(--tx-reach), transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+              -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(90deg, #000 var(--tx-reach), transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+              mask-composite: intersect;
+              filter: brightness(.6) saturate(.7);
+              transition: --tx-reach 2.4s var(--ease-tone), filter 2.4s var(--ease-tone); }
+  .tx[data-tx-step="2"] .tx-frame { --tx-reach: 68%; filter: brightness(.8) saturate(.86); }
+  .tx[data-tx-step="3"] .tx-frame { --tx-reach: 82%; filter: none; }
+  /* The lamp in the room: a warm light that gathers with each step */
+  .tx-lamp { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
+             background: radial-gradient(70% 62% at 40% 60%, color-mix(in srgb, var(--ochre) 72%, transparent), transparent 76%);
+             transition: opacity 2.4s var(--ease-tone); }
+  .tx[data-tx-step="2"] .tx-lamp { opacity: .5; }
+  .tx[data-tx-step="3"] .tx-lamp { opacity: 1; }
 
-  /* The lamp: it warms with each step, and at the third the warmth spreads past the vessel */
-  .tx-glow, .tx-wash { width: calc(var(--tx-d) * 2.3); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
-                       transition: opacity var(--dur-settle) var(--ease-tone); }
-  .tx-glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre) 42%, transparent), color-mix(in srgb, var(--ochre) 13%, transparent) 50%, transparent); opacity: .22; }
-  .tx-wash { width: calc(var(--tx-d) * 4.2); background: radial-gradient(closest-side, color-mix(in srgb, var(--clay-300) 20%, transparent), color-mix(in srgb, var(--ochre) 8%, transparent) 55%, transparent); opacity: 0; }
-  .tx[data-tx-step="2"] .tx-glow { opacity: .66; }
-  .tx[data-tx-step="2"] .tx-wash { opacity: .3; }
-  .tx[data-tx-step="3"] .tx-glow { opacity: 1; }
-  .tx[data-tx-step="3"] .tx-wash { opacity: 1; }
-
-  /* Rings around the vessel, one for each step reached; the transmission spreading */
-  .tx-ring, .tx-pulse { width: calc(var(--tx-d) * var(--f)); aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
-  .tx-ring { border: 1px solid color-mix(in srgb, var(--on-dark) 28%, transparent); opacity: 0; transform: scale(calc(1 - .07 * var(--motion)));
-             transition: opacity 1.4s var(--ease-tone), transform var(--dur-settle) var(--ease-settle), border-color 1.4s var(--ease-tone); }
-  .tx-ring--1 { --f: 1.17; }
-  .tx-ring--2 { --f: 1.36; }
-  .tx-ring--3 { --f: 1.58; }
-  .tx[data-tx-step] .tx-ring--1, .tx[data-tx-step="2"] .tx-ring--2, .tx[data-tx-step="3"] .tx-ring--2, .tx[data-tx-step="3"] .tx-ring--3 { opacity: 1; transform: none; }
-  .tx[data-tx-step="3"] .tx-ring { border-color: color-mix(in srgb, var(--tx-gold) 48%, transparent); }
-  /* From the heart on, a slow ripple leaves the vessel every few seconds */
-  .tx-pulse { --f: 1; border: 1px solid color-mix(in srgb, var(--on-dark) 36%, transparent); opacity: 0; }
-  .tx[data-tx-step="2"] .tx-pulse, .tx[data-tx-step="3"] .tx-pulse { animation: tx-pulse 8s cubic-bezier(.2, .6, .3, 1) infinite; animation-delay: var(--pd); }
-  .tx[data-tx-step="3"] .tx-pulse { border-color: color-mix(in srgb, var(--tx-gold) 66%, transparent); }
-  .tx-pulse--2 { --pd: 2.67s; }
-  .tx-pulse--3 { --pd: 5.33s; }
-  .tx[data-tx-step="2"] .tx-pulse--3 { animation: none; }
-  .tx.is-away .tx-pulse { animation-play-state: paused; }
-  @keyframes tx-pulse { 0% { opacity: 0; transform: scale(1); } 10% { opacity: .7; } 100% { opacity: 0; transform: scale(1.75); } }
-
-  /* The vessel: the photo of each step, crossfading as the steps change */
-  .tx-vessel { position: relative; width: var(--tx-d); aspect-ratio: 1; border-radius: 50%; overflow: hidden; isolation: isolate; background: var(--bark-2);
-               box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
-  .tx-vessel::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-                      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-dark) 14%, transparent), inset 0 0 70px rgba(30, 20, 14, .45); }
+  /* The photos crossfade as the steps change, each settling as it comes */
   .tx-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(calc(1 + .06 * var(--motion)));
               transition: opacity 1.3s var(--ease-tone), transform var(--dur-settle) var(--ease-settle); }
   .tx-photo.is-active { opacity: 1; transform: none; }
-  .tx-photo--1 { object-position: 50% 9%; }
-  .tx-photo--2 { object-position: 50% 50%; }
-  .tx-photo--3 { object-position: 22% 50%; }
+  .tx-photo--1 { object-position: 50% 18%; }
+  .tx-photo--2 { object-position: 40% 50%; }
+  .tx-photo--3 { object-position: 40% 40%; }
 
   /* The steps, each a station on one thread */
   .tx-steps { grid-column: 2; grid-row: 1; padding-block: 16vh; }
@@ -509,18 +517,17 @@
      quote lights as it reaches the reading line (from a quarter lit to full). Without
      scroll timelines everything simply stands lit. */
   @supports (animation-timeline: view()) {
-    .tx-open__media img { animation: tx-lamp linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    .tx-open__media img { animation: tx-lamp linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     /* (A sentence is an inline box, which can't be a view timeline's subject: each takes a window of the
        paragraph's timeline instead, placed by --f, its position down the paragraph.) */
     .tx-said { view-timeline: --tx-said block; }
     .tx-s { animation: tx-read linear both; animation-timeline: --tx-said; animation-range: cover calc(3% + 30% * var(--f)) cover calc(22% + 30% * var(--f)); }
   }
-  @keyframes tx-lamp { from { opacity: .18; transform: scale(calc(1 + .08 * var(--motion))); } }
+  @keyframes tx-lamp { from { opacity: .4; transform: scale(calc(1 + .08 * var(--motion))); } }
   @keyframes tx-read { from { opacity: .26; } }
 
   /* Still: nothing travels or zooms; the light still changes */
   @media (prefers-reduced-motion: reduce) {
-    .tx-pulse { animation: none !important; }
     .tx-js .tx-emblem .tx-k { stroke-dasharray: none; animation: none !important; }
     .tx-js .tx-emblem .tx-ink, .tx-js .tx-emblem .tx-gold { opacity: 0; animation: none !important; transition: opacity 1.2s var(--ease-tone) var(--tx-delay); }
     .tx-js .is-lit .tx-emblem .tx-ink, .tx-js .is-lit .tx-emblem .tx-gold { opacity: 1; }
@@ -543,61 +550,50 @@
     .tx-stage { z-index: 2; top: 0; height: calc(36svh + var(--nav-h)); min-height: 330px; padding-top: var(--nav-h); margin-inline: calc(var(--gutter) * -1); background: var(--bark); }
     /* Words slip under the scene and fade there */
     .tx-stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 56px; pointer-events: none; background: linear-gradient(180deg, var(--bark), transparent); }
-    .tx-scene { overflow: clip; --tx-d: min(26svh, 58vw); }
+    .tx-scene { overflow: clip; }
+    .tx-frame { left: 0;
+                -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-over;
+                mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); mask-composite: add; }
     /* Everything in the scene softens into the bark at its top and foot, so it has no edge */
     .tx-scene::before, .tx-scene::after { content: ""; position: absolute; left: 0; right: 0; height: 20%; z-index: 1; pointer-events: none; }
     .tx-scene::before { top: 0; background: linear-gradient(180deg, var(--bark), transparent); }
     .tx-scene::after { bottom: 0; background: linear-gradient(0deg, var(--bark), transparent); }
-    .tx-vessel { z-index: 2; }
-    .tx-glow { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
-    .tx-wash { display: none; }
     .tx-steps { grid-column: 1; grid-row: 2; padding-block: 16px 0; }
     .tx-step { min-height: 0; grid-template-rows: 9svh auto auto 9svh; column-gap: 18px; }
     .tx-step:last-child { grid-template-rows: 9svh auto auto 4svh; }
     .tx-step__head { gap: 8px; }
     .tx-step > p { margin-top: 12px; }
+    /* The morning returns once the held scene (and its own dark under the bar) has gone up */
+    @supports (animation-timeline: view()) {
+      .tx-night i { animation-range: entry 6% entry 52%, exit 62% exit 98%; }
+    }
   }
 
   /* ── 4 · Live Satsangs: the lamp and its light ──────────────────────────────
-     The temple-door arch is the live moment: Gurudev among seekers, a warm lamp-light behind
-     him and three door frames of light around him. Light passes outward through the frames,
-     strongest at the door and softest at the outermost: the live transmission, and the
-     recording that carries it more softly. The statement lights word by word as it is read,
+     The live moment: Gurudev among seekers, large and open to the right edge of the screen,
+     dissolving into the morning air on its other sides. As the section comes up the screen he
+     emerges from the mist and settles; as it leaves he returns to it. The statement lights
+     word by word as it is read,
      the live sentence to full ink, the recording's sentence only to a softer tone. Then
-     Gurudev's three wishes, each a lamp lit in turn beside the door, which stays while they are
-     read. Under reduced motion nothing travels: the light still changes. */
-  .live { --live-arch-w: min(29rem, 34vw, calc((100svh - var(--nav-h) - 200px) * .8));
-          --live-soft: color-mix(in srgb, var(--ink-2) 55%, var(--ink-3));
+     Gurudev's three wishes, each lit in turn beside the photo, which stays while they are read. Under reduced motion nothing travels: the light still changes. */
+  .live { --live-soft: color-mix(in srgb, var(--ink-2) 55%, var(--ink-3));
+          --live-bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
           overflow-x: clip; }
-  .live-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 7vw, 112px); align-items: start; }
+  .live-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
 
-  /* The door: the photo in its arch, the warmth behind it and the frames of light around it.
-     On wide screens it stays beside the words while the wishes are read. */
-  .live-door { grid-column: 1; grid-row: 1; position: sticky; z-index: 0; isolation: isolate;
-               top: max(calc(var(--nav-h) + 72px), calc(50vh - var(--live-arch-w) * .625 + var(--nav-h) / 2));
-               width: var(--live-arch-w); aspect-ratio: 4 / 5; margin: 40px auto 0; }
-  .live-arch { position: absolute; inset: 0; border-radius: 50% 50% var(--r-lg) var(--r-lg) / 40% 40% var(--r-lg) var(--r-lg);
-               box-shadow: 0 30px 70px -40px rgba(116, 48, 31, .45); }
-  .live-arch img { object-position: 34% 40%; }
+  /* The photo: on wide screens a held scene, as tall as the screen, that stays beside the words while
+     the wishes are read. It runs off the right edge and feathers into the air toward the words. */
+  .live-scene { grid-column: 2; grid-row: 1; position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); min-height: 560px; margin: 0; }
+  .live-frame { position: absolute; top: 0; bottom: 0; left: clamp(-56px, -3vw, -24px); right: calc(var(--live-bleed) * -1); background: none;
+                -webkit-mask-image: linear-gradient(270deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(270deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+                mask-composite: intersect; }
+  .live-frame img { object-position: 42% 34%; }
+  /* The morning air over the photo: thick while it comes up the screen, clear at its middle, returning as it leaves */
+  .live-mist { position: absolute; inset: 0; z-index: 1; background: var(--mist); opacity: 0; pointer-events: none; }
 
-  .live-warm { position: absolute; inset: -34% -46% -12%; z-index: -2; pointer-events: none; }
-  .live-glow { position: absolute; inset: 0;
-               background: radial-gradient(closest-side at 50% 42%, color-mix(in srgb, var(--ochre) 44%, transparent),
-                                           color-mix(in srgb, var(--ochre) 16%, transparent) 52%, transparent);
-               opacity: .8; animation: live-breathe 8s ease-in-out infinite; }
-  @keyframes live-breathe { 50% { opacity: 1; } }
-
-  .live-rings { position: absolute; left: -15%; right: -15%; top: -12%; bottom: 0; z-index: -1; pointer-events: none;
-                opacity: 0; transition: opacity var(--dur-bloom) var(--ease-tone) .5s; }
-  .live-arch.is-in ~ .live-rings, .no-js .live-rings { opacity: 1; }
-  .live-ring { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; opacity: var(--lo); }
-  .live-ring path { fill: none; vector-effect: non-scaling-stroke; }
-  .live-ring stop { stop-color: var(--ochre); }
-  /* A slow pulse of light, from the inner frame outward; each frame peaks fainter than the last */
-  .live-arch.is-in ~ .live-rings .live-ring { animation: live-wave 7s ease-in-out calc(1.2s + var(--i) * .9s) infinite; }
-  @keyframes live-wave { 0%, 60%, 100% { opacity: var(--lo); } 24% { opacity: var(--hi); } }
-
-  .live-copy { grid-column: 2; grid-row: 1; }
+  .live-copy { grid-column: 1; grid-row: 1; padding-top: clamp(24px, 6vh, 72px); }
   .live-statement { margin-top: clamp(24px, 3vw, 40px); max-width: 30ch; }
   .live-now, .live-echo { display: block; }
   .live-echo { margin-top: .55em; color: var(--live-soft); }
@@ -642,13 +638,15 @@
   @keyframes live-float { 50% { transform: translateY(calc(-1.4px * var(--motion))); } }
 
   /* Scroll: the warmth rises as the door comes to the middle of the screen and softens as it leaves;
-     the photo drifts a little inside its arch; the statement lights word by word as it is read. */
+     the photo settles as it comes and drifts as it goes; the statement lights word by word as it is read. */
   @supports (animation-timeline: view()) {
     .live { view-timeline: --live-sec block; }
-    .live-warm { animation: live-warmth linear both; animation-timeline: --live-sec; animation-range: cover 0% cover 100%; }
-    @keyframes live-warmth { 0% { opacity: .15; } 34%, 64% { opacity: 1; } 100% { opacity: .35; } }
-    .live-arch .media__px { animation: live-drift linear both; animation-timeline: --live-sec; animation-range: cover 0% cover 100%; }
-    @keyframes live-drift { from { transform: translate3d(0, calc(-3.5% * var(--motion)), 0); } to { transform: translate3d(0, calc(3.5% * var(--motion)), 0); } }
+    .live-mist { animation: live-air linear both; animation-timeline: --live-sec; animation-range: cover 0% cover 100%; }
+    @keyframes live-air { 0% { opacity: .78; } 30%, 70% { opacity: 0; } 100% { opacity: .7; } }
+    .live-frame .media__px { animation: live-settle linear both; animation-timeline: --live-sec; animation-range: cover 0% cover 100%; }
+    @keyframes live-settle { from { transform: translate3d(0, calc(-3% * var(--motion)), 0) scale(calc(1 + .08 * var(--motion))); }
+                             50% { transform: none; }
+                             to { transform: translate3d(0, calc(3% * var(--motion)), 0); } }
 
     .live-statement { view-timeline: --live-stmt block; }
     .live-statement.is-split .live-w { animation: live-word linear both; animation-timeline: --live-stmt;
@@ -663,10 +661,14 @@
 
   /* Tablets and phones: the door first, then the words; nothing stays put */
   @media (max-width: 860px) {
-    .live { --live-arch-w: min(72vw, 340px); }
-    .live-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(56px, 12vw, 80px); }
-    .live-door { position: relative; top: auto; grid-column: 1; grid-row: 1; margin: 48px auto 0; }
-    .live-copy { grid-column: 1; grid-row: 2; width: 100%; max-width: 640px; margin-inline: auto; }
+    .live-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 3vw, 24px); }
+    .live-scene { position: relative; top: auto; grid-column: 1; grid-row: 1; height: min(72svh, 620px); min-height: 380px;
+                  margin-inline: calc(var(--gutter) * -1); margin-top: calc(var(--section-y) * -.5); }
+    .live-frame { left: 0; right: 0;
+                  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 70%, transparent); -webkit-mask-composite: source-over;
+                  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 70%, transparent); mask-composite: add; }
+    .live-frame img { object-position: 44% 30%; }
+    .live-copy { grid-column: 1; grid-row: 2; width: 100%; max-width: 640px; margin-inline: auto; padding-top: 0; }
     .live-wishes-block { margin-top: 56px; }
     .live-wish { --live-em-delay: calc(.3s + var(--n) * .25s); }
   }
@@ -676,128 +678,101 @@
   }
 
   /* ── 5 · Satsang is for everyone ─────────────────────────────────────────────
-     The welcome, then the seekers in their field, then the Sangha emblem opened out to hold
-     five people: one long brush wave, and over it the same flame five times, one for each.
-     As the row rises into view the ink paints along the wave and each flame is lit in turn,
-     and the person beneath it brightens: light passed from one lamp to the next.
-     Everything is readable and lit where scroll timelines are missing. */
-  .all { --all-flame-h: 54px; --all-wave-h: 48px; position: relative; padding-block: var(--section-y); }
+     One screen, held while the page scrolls on: the seekers in their field, and above them
+     "Satsang is for…", finished in turn by each of the five it is for (a student, a parent, a
+     professional, someone in uncertainty, a sadhak). With each, the view of the field widens a
+     little, from the three faces toward the whole field; at the last step the sentence closes on
+     "everyone", with no preparation needed, over the widest view. Five ticks keep the place.
+     Which step holds is chosen by the same one-pixel focus line as the transmission's steps (JS
+     sets data-all); the widening is scroll-driven. Without JS the five are simply listed. */
+  .all { --all-h: calc(100svh - var(--nav-h)); --all-step: 34svh; --all-hold: 46svh;
+         position: relative; padding-top: calc(var(--section-y) * .4); }
+  .all-track { position: relative; view-timeline: --all-track block; }
+  .all-js .all-track { height: calc(var(--all-h) + 5 * var(--all-step) + var(--all-hold)); }
+  .all-stage { position: relative; min-height: var(--all-h); overflow: hidden; }
+  .all-js .all-stage { position: sticky; top: var(--nav-h); height: var(--all-h); min-height: 520px; }
+  .all-mark { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none;
+              top: calc(var(--all-h) / 2 + var(--k) * var(--all-step)); }
 
-  /* The welcome, in open air above the field */
-  .all-head { position: relative; z-index: 1; text-align: center; }
-  .all-lede { margin: 18px auto 0; max-width: 46em; text-wrap: balance; }
+  /* The field: the lower part of the screen, rising out of the air behind the words */
+  .all-scene { position: absolute; left: 0; right: 0; top: 20%; bottom: 0; margin: 0; overflow: hidden;
+               -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%, #000 82%, transparent);
+               mask-image: linear-gradient(180deg, transparent, #000 34%, #000 82%, transparent); }
+  .all-px { position: absolute; inset: 0; transform-origin: 56% 58%; }
+  .all-px img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%; }
 
-  /* The seekers: across the whole screen, rising out of the mist and dissolving back into it.
-     As it comes up the screen the view opens from the three faces to the whole field,
-     and the field drifts a little slower than the page, so it sits further off. */
-  .all-photo { height: clamp(440px, 78vh, 820px); margin-top: clamp(-64px, -3.4vw, -20px); background: transparent;
-               view-timeline: --all-photo block;
-               -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 64%, transparent 100%);
-               mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 64%, transparent 100%); }
-  .all-photo__drift { position: absolute; left: 0; right: 0; top: -7%; bottom: -7%; }
-  .all-photo__zoom { position: absolute; inset: 0; transform-origin: 56% 42%; }
-  .all-photo img { object-position: 56% 40%; }
+  /* The sentence */
+  .all-copy { position: relative; z-index: 1; max-width: 42rem; margin-inline: auto; padding: clamp(24px, 6vh, 64px) var(--gutter) 0; text-align: center; }
+  .all-slot { display: grid; margin-top: clamp(6px, 1.2vh, 14px); }
+  .all-item { color: var(--ink-2); text-wrap: balance; }
+  .all-item--every .title { display: block; line-height: 1.1; color: var(--ink); }
+  .all-lede { max-width: 30em; margin: clamp(12px, 2vh, 20px) auto 0; text-wrap: balance; }
+  .all-ticks { display: flex; justify-content: center; gap: 10px; margin-top: clamp(18px, 3vh, 32px); }
+  .all-ticks li { width: 36px; height: 1px; background: var(--line-strong); transform: scaleX(.5); transform-origin: 50% 50%;
+                  transition: transform .9s var(--ease-settle), background-color .9s var(--ease-tone); }
+  .all-ticks li.is-past { background: var(--ink-3); }
+  .all-ticks li.is-active { background: var(--ink-2); transform: none; }
 
-  /* The path: one brush wave under five flames, the people beneath */
-  .all-path { position: relative; z-index: 1; margin-top: clamp(-112px, -6vw, -48px); }
-  .all-path__inner { position: relative; view-timeline: --all-path block; }
-  .all-wave { position: absolute; left: 0; right: 0; top: var(--all-flame-h); height: var(--all-wave-h); overflow: hidden;
-              color: color-mix(in srgb, var(--clay-600) 82%, transparent); }
-  .all-wave__in { display: block; height: 100%; }
-  .all-wave svg { width: 100%; height: 100%; overflow: visible; }
-  .all-wave path { fill: currentColor; }
+  /* Held: one line at a time. The one leaving rises away, then the next rises into its place */
+  .all-js .all-item { grid-area: 1 / 1; opacity: 0; transform: translateY(calc(16px * var(--motion)));
+                      transition: opacity .7s var(--ease-tone), transform 1.1s var(--ease-settle); }
+  .all-js .all-item.is-past { transform: translateY(calc(-16px * var(--motion))); }
+  .all-js .all-item.is-active { opacity: 1; transform: none; transition-delay: .28s; }
+  .all-js .all-lede, .all-js .all-ticks { transition: opacity .8s var(--ease-tone); }
+  .all-js .all-lede { opacity: 0; }
+  .all-js[data-all="5"] .all-lede { opacity: 1; transition-delay: .7s; }
+  .all-js[data-all="5"] .all-ticks { opacity: 0; }
+  .all:not(.all-js) .all-ticks { display: none; }
+  .all:not(.all-js) .all-item + .all-item { margin-top: 6px; }
 
-  .all-people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .all-person { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0;
-                padding-inline: clamp(6px, 1.2vw, 18px); }
-  .all-lamp { position: relative; flex: none; width: 100%; height: calc(var(--all-flame-h) + var(--all-wave-h)); }
-  /* Each flame stands just above the wave where it passes (--all-y: the wave's top there, in px) */
-  .all-flame { position: absolute; top: 0; left: 50%; width: calc(var(--all-flame-h) * .438); height: var(--all-flame-h); overflow: visible;
-               translate: -50% calc((var(--all-y) - 7) * 1px); transform-origin: 50% 100%; color: var(--ochre); }
-  .all-flame path { fill: currentColor; transform-box: fill-box; transform-origin: 50% 96%; }
-  .all-glow { position: absolute; top: 0; left: 50%; width: 120px; height: 120px; translate: -50% calc((var(--all-y) - 44) * 1px); border-radius: 50%;
-              background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre) 34%, transparent), color-mix(in srgb, var(--ochre) 12%, transparent) 50%, transparent);
-              opacity: .9; pointer-events: none; }
-  .all-ripple { display: none; }
-  .all-words { display: block; margin-top: 18px; max-width: 15em; text-wrap: balance; }
-
-  /* The flame flickers gently once lit (the emblems' flicker), each in its own time */
-  .all-flame path { animation: all-flicker 3.4s ease-in-out calc(var(--all-i) * -.68s) infinite; }
-  @keyframes all-flicker { 0%, 100% { transform: none; } 28% { transform: rotate(-2.4deg) scale(.97, 1.05); } 62% { transform: rotate(1.8deg) scale(1.02, .96); } }
-
+  /* The view widens from the three faces to the whole field as the five pass; the field comes out of the air as it arrives */
   @supports (animation-timeline: view()) {
-    .all-photo__zoom { animation: all-open linear both; animation-timeline: --all-photo; animation-range: entry 0% cover 50%; }
-    .all-photo__drift { animation: all-drift linear both; animation-timeline: --all-photo; animation-range: cover 0% cover 100%; }
-
-    /* The ink paints along the wave, left to right, as the row rises from the foot of the screen;
-       each flame is lit as the ink reaches it, and its person brightens */
-    .all-wave, .all-wave__in { animation: all-paint linear both; animation-timeline: --all-path; animation-range: contain 0% contain 30%; }
-    .all-wave__in { animation-name: all-paint-in; }
-    .all-flame, .all-glow, .all-words { animation-timeline: --all-path; animation-fill-mode: both; animation-duration: auto;
-                                       animation-range: contain calc(var(--all-i) * 6% + 1%) contain calc(var(--all-i) * 6% + 11%); }
-    .all-flame { animation-name: all-light; animation-timing-function: linear; }
-    .all-glow { animation-name: all-glow; animation-timing-function: ease-in; }
-    .all-words { animation-name: all-brighten; animation-timing-function: ease-out; }
+    .all-px { animation: all-open linear both; animation-timeline: --all-track; animation-range: contain 0% contain 82%; }
+    .all-scene { animation: all-come linear both; animation-timeline: --all-track; animation-range: entry 0% entry 40%; }
   }
-  @keyframes all-open { from { transform: scale(calc(1 + .16 * var(--motion))); } to { transform: none; } }
-  @keyframes all-drift { from { transform: translateY(calc(-5% * var(--motion))); } to { transform: translateY(calc(5% * var(--motion))); } }
-  /* A wipe made of two opposite slides, so nothing is clipped by a mask; still, it fades in instead */
-  @keyframes all-paint { from { transform: translateX(calc(-100% * var(--motion))); opacity: var(--motion); } to { transform: none; opacity: 1; } }
-  @keyframes all-paint-in { from { transform: translateX(calc(100% * var(--motion))); } to { transform: none; } }
-  @keyframes all-light { 0% { opacity: .12; transform: scale(calc(1 - .55 * var(--motion))); }
-                         55% { opacity: 1; transform: scale(calc(1 + .1 * var(--motion)), calc(1 + .16 * var(--motion))); }
-                         100% { opacity: 1; transform: none; } }
-  @keyframes all-glow { from { opacity: 0; } to { opacity: .9; } }
-  @keyframes all-brighten { from { opacity: .42; } to { opacity: 1; } }
+  @keyframes all-open { from { transform: scale(calc(1 + .22 * var(--motion))); } to { transform: none; } }
+  @keyframes all-come { from { opacity: .3; } }
 
-  /* Pointing at a person (as at a figure on a game's select screen): their lamp burns a little higher */
-  @media (hover: hover) and (pointer: fine) {
-    .all-flame, .all-glow { transition: scale var(--dur-slow) var(--ease); }
-    .all-person:hover .all-flame { scale: calc(1 + .14 * var(--motion)); }
-    .all-person:hover .all-glow { scale: calc(1 + .35 * var(--motion)); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .all-flame path { animation: none; }
-  }
-
-  /* ── Tablets and phones: the five go down the page, each flame on its own short wave,
-     like lamps set on the water one after another; each is lit as it comes up the screen ── */
+  @media (min-width: 961px) and (max-height: 800px) { .all-scene { top: 32%; } }   /* short screens: keep the words in open air */
   @media (max-width: 960px) {
-    .all { --all-flame-h: 30px; }
-    .all-words { text-wrap: pretty; }
-    .all-photo { height: max(320px, 52svh); }
-    .all-photo img { object-position: 57% 40%; }
-    .all-path { margin-top: clamp(-96px, -14vw, -48px); }
-    .all-wave { display: none; }
-    .all-people { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
-    .all-person { flex-direction: row; align-items: center; gap: 18px; padding: 14px 0; text-align: left; view-timeline: --all-item block; }
-    .all-lamp { width: 52px; height: 44px; }
-    .all-flame { translate: -50% 0; }
-    .all-glow { width: 80px; height: 80px; translate: -50% -26px; }
-    .all-ripple { display: block; position: absolute; left: 50%; top: 35px; width: 50px; height: 8px; translate: -50% 0; overflow: visible;
-                  color: color-mix(in srgb, var(--clay-600) 82%, transparent); }
-    .all-ripple path { fill: currentColor; }
-    .all-words { margin-top: 0; max-width: none; }
-    @supports (animation-timeline: view()) {
-      .all-flame, .all-glow, .all-words { animation-timeline: --all-item; animation-range: entry 50% contain 30%; }
-    }
+    .all-scene { top: 28%; }
+    .all-px img { object-position: 57% 40%; }
+  }
+  @media (max-width: 640px) {
+    .all { --all-step: 30svh; --all-hold: 40svh; }
+    .all-scene { top: 34%; }
   }
 
-  /* ── 6 · What people have felt, in Satsang: the Sangha, and nine voices ──────
-     Beside the voices, the Sangha together (seekers absorbed in their work side by side) and the
-     title, held while the voices pass. The photo drifts slowly inside its frame as they are read.
-     The voices come to light one by one as you reach them. On phones, the photo leads, then the
-     title and the voices. Each voice is its own named view timeline (--voices-1 … 9, set inline),
-     which its name's hairline and its warm light follow. */
-  .voices { overflow-x: clip; view-timeline: --voices-sec block; }
-  .voices-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
-  .voices-aside { position: sticky; top: calc(var(--nav-h) + 32px); }
+  /* ── 6 · What people have felt, in Satsang: nine voices, and the life of the ashram beside them ──
+     Beside the voices, a held scene: a photograph open to the left edge of the screen, dissolving
+     into the morning air toward the words, with the title beneath it. As each voice comes to be
+     read the photograph changes, slowly, to another moment of the ashram's life (the Sangha at
+     work, an offering, a gift, a lamp-lit room, the hall among the trees), so the page turns with
+     the reading. The voices come to light one by one as you reach them. On phones the photograph
+     stays at the top of the screen while the voices pass beneath it. Each voice is its own named
+     view timeline (--voices-1 … 9, set inline), which its name's hairline and its warm light follow. */
+  .voices { overflow-x: clip; view-timeline: --voices-sec block;
+            --voices-bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter)); }
+  .voices-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
+  .voices-aside { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); min-height: 520px;
+                  display: flex; flex-direction: column; padding-bottom: clamp(28px, 7vh, 72px); }
 
-  /* The photo: a tall frame that gives way to a shorter one on short screens, so the title stays in view */
-  .voices-photo { aspect-ratio: 4 / 5; max-height: calc(100svh - var(--nav-h) - 290px); min-height: 220px; margin-bottom: clamp(28px, 3vw, 40px);
-                  border-radius: var(--r-lg); }
-  .voices-photo img { object-position: 52% 38%; }
+  /* The scene: one photograph at a time, crossfading (a change of light: nothing travels), each
+     settling as it comes; the whole drifts a little while the voices are read */
+  .voices-scene { position: relative; flex: 1; min-height: 0; overflow: hidden;
+                  margin: 0 clamp(-72px, -4vw, -24px) 0 calc(var(--voices-bleed) * -1);
+                  -webkit-mask-image: linear-gradient(90deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+                  -webkit-mask-composite: source-in;
+                  mask-image: linear-gradient(90deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+                  mask-composite: intersect; }
+  .voices-px { position: absolute; inset: -4% 0; }
+  .voices-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+                 transform: scale(calc(1 + .06 * var(--motion)));
+                 transition: opacity 1.6s var(--ease-tone), transform var(--dur-settle) var(--ease-settle); }
+  .voices-shot.is-active { opacity: 1; transform: none; }
+  .voices-aside .title { position: relative; margin-top: clamp(-56px, -5vh, -20px); }
+  /* The first voice waits until the photograph and the title are in view, then comes up beside them */
+  .voices-list { padding-top: calc((100svh - var(--nav-h)) * .42); }
 
   /* The voices: in threes, each opened by one set large (as a magazine sets a pull quote);
      the two that follow step in a little, along a path */
@@ -828,18 +803,25 @@
   @keyframes voices-arrive { from { opacity: .14; transform: translateY(calc(32px * var(--motion))); } to { opacity: 1; transform: none; } }
   @keyframes voices-draw { from { transform: scaleX(0); } }
   @keyframes voices-warm { 0%, 100% { opacity: 0; } 38%, 62% { opacity: 1; } }
-  /* The photo drifts a little inside its frame while the voices are read */
+  /* The scene comes out of the air as the section arrives, and drifts a little while the voices are read */
   @supports (animation-timeline: view()) {
-    .voices-photo .media__px { animation: voices-drift auto linear both; animation-timeline: --voices-sec; animation-range: cover 0% cover 100%; }
+    .voices-scene { animation: voices-come linear both; animation-timeline: --voices-sec; animation-range: entry 0% entry 70%; }
+    .voices-px { animation: voices-drift auto linear both; animation-timeline: --voices-sec; animation-range: cover 0% cover 100%; }
   }
-  @keyframes voices-drift { from { transform: translateY(calc(5% * var(--motion))); } to { transform: translateY(calc(-5% * var(--motion))); } }
+  @keyframes voices-come { from { opacity: .25; } }
+  @keyframes voices-drift { from { transform: translateY(calc(3% * var(--motion))); } to { transform: translateY(calc(-3% * var(--motion))); } }
 
-  /* Tablets and phones: one column; the photo leads, then the title and the voices */
+  /* Tablets and phones: one column. The photograph stays at the top of the screen, fading into the
+     air at its foot, while the title and the voices pass beneath it */
   @media (max-width: 960px) {
     .voices-wrap { display: block; }
-    .voices-aside { position: static; }
-    .voices-photo { aspect-ratio: 4 / 3; max-height: none; min-height: 0; margin-bottom: clamp(28px, 6vw, 40px); }
-    .voices-list { margin-top: clamp(36px, 8vw, 56px); }
+    .voices-aside { display: contents; }
+    /* The words pass under the photograph into the morning air behind it, so they fade as they go up */
+    .voices-scene { position: sticky; top: 0; z-index: 2; flex: none; height: calc(var(--nav-h) + min(30svh, 300px)); margin: 0 calc(var(--gutter) * -1);
+                    -webkit-mask-image: none; mask-image: none; background: linear-gradient(180deg, var(--mist) 76%, color-mix(in srgb, var(--mist) 0%, transparent)); }
+    .voices-px { -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 92%); mask-image: linear-gradient(180deg, #000 58%, transparent 92%); }
+    .voices-aside .title { margin-top: 4px; }
+    .voices-list { margin-top: clamp(36px, 8vw, 56px); padding-top: 0; }
     .voices-item:not(.voices-item--lead) { margin-left: 0; }
     .voices-item + .voices-item { margin-top: 48px; }
     .voices-item--lead:not(:first-child) { margin-top: 80px; }
@@ -1040,6 +1022,7 @@
 
   <!-- 3 · Satsang is an energy transmission -->
   <section class="tx" aria-labelledby="tx-title" data-nav="dark">
+    <div class="tx-night" aria-hidden="true"><i></i></div>
     <div class="tx-open">
       <div class="container"><div class="tx-open__copy">
         <h2 id="tx-title" class="title reveal">Satsang is an energy transmission</h2>
@@ -1091,21 +1074,14 @@
 
       <div class="tx-stage">
         <div class="tx-scene">
-          <div class="tx-wash" aria-hidden="true"></div>
-          <div class="tx-glow" aria-hidden="true"></div>
-          <i class="tx-pulse tx-pulse--1" aria-hidden="true"></i>
-          <i class="tx-pulse tx-pulse--2" aria-hidden="true"></i>
-          <i class="tx-pulse tx-pulse--3" aria-hidden="true"></i>
-          <i class="tx-ring tx-ring--1" aria-hidden="true"></i>
-          <i class="tx-ring tx-ring--2" aria-hidden="true"></i>
-          <i class="tx-ring tx-ring--3" aria-hidden="true"></i>
-          <div class="tx-vessel">
+          <div class="tx-frame">
             <img class="tx-photo tx-photo--1 is-active" data-tx-photo="1" src="photos/portrait-900.jpg" srcset="photos/portrait-900.jpg 900w, photos/portrait-1400.jpg 1400w"
-                 sizes="(max-width: 860px) 60vw, 36vw" alt="Gurudev speaking into a microphone, eyes closed, wrapped in a shawl against a warm ochre wall" loading="lazy">
+                 sizes="(max-width: 860px) 100vw, 60vw" alt="Gurudev speaking into a microphone, eyes closed, wrapped in a shawl against a warm ochre wall" loading="lazy">
             <img class="tx-photo tx-photo--2" data-tx-photo="2" src="photos/garden-satsang-1200.jpg" srcset="photos/garden-satsang-1200.jpg 1200w, photos/garden-satsang-2400.jpg 2400w"
-                 sizes="(max-width: 860px) 90vw, 54vw" alt="Seekers sitting close before Gurudev in the ashram garden, listening" loading="lazy">
+                 sizes="(max-width: 860px) 100vw, 60vw" alt="Seekers sitting close before Gurudev in the ashram garden, listening" loading="lazy">
             <img class="tx-photo tx-photo--3" data-tx-photo="3" src="photos/garden-walk-1000.jpg" srcset="photos/garden-walk-1000.jpg 1000w, photos/garden-walk-1800.jpg 1800w"
-                 sizes="(max-width: 860px) 90vw, 54vw" alt="Gurudev walking among seekers in the green of the ashram garden" loading="lazy">
+                 sizes="(max-width: 860px) 100vw, 60vw" alt="Gurudev walking among seekers in the green of the ashram garden" loading="lazy">
+            <span class="tx-lamp" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -1140,58 +1116,44 @@
         </div>
       </div>
 
-      <figure class="live-door">
-        <div class="live-arch media reveal">
+      <figure class="live-scene">
+        <div class="live-frame media reveal">
           <span class="media__px"><img src="photos/presence-1200.jpg" srcset="photos/presence-1200.jpg 1200w, photos/presence-2400.jpg 2400w"
-            sizes="(max-width: 860px) 640px, 1000px" alt="Gurudev greeting with folded hands in the ashram garden, seekers around him, marigold garlands" loading="lazy"></span>
+            sizes="(max-width: 860px) 100vw, 60vw" alt="Gurudev greeting with folded hands in the ashram garden, seekers around him, marigold garlands" loading="lazy"></span>
+          <span class="live-mist" aria-hidden="true"></span>
         </div>
-        <span class="live-warm" aria-hidden="true"><span class="live-glow"></span></span>
-        <span class="live-rings" aria-hidden="true"><svg class="live-ring" viewBox="-60 -60 520 560" style="--i:0;--lo:0.4;--hi:0.95" focusable="false"><defs><linearGradient id="live-ring-g0" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="500"><stop offset="0"/><stop offset=".55" stop-opacity=".6"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path d="M-16 500V200A216 216 0 0 1 416 200V500" stroke="url(#live-ring-g0)" stroke-width="1.5"/></svg><svg class="live-ring" viewBox="-60 -60 520 560" style="--i:1;--lo:0.26;--hi:0.62" focusable="false"><defs><linearGradient id="live-ring-g1" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="500"><stop offset="0"/><stop offset=".55" stop-opacity=".6"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path d="M-36 500V200A236 236 0 0 1 436 200V500" stroke="url(#live-ring-g1)" stroke-width="1.25"/></svg><svg class="live-ring" viewBox="-60 -60 520 560" style="--i:2;--lo:0.14;--hi:0.36" focusable="false"><defs><linearGradient id="live-ring-g2" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="500"><stop offset="0"/><stop offset=".55" stop-opacity=".6"/><stop offset="1" stop-opacity="0"/></linearGradient></defs><path d="M-58 500V200A258 258 0 0 1 458 200V500" stroke="url(#live-ring-g2)" stroke-width="1"/></svg></span>
       </figure>
     </div>
   </section>
 
   <!-- 5 · Satsang is for everyone -->
   <section class="all" aria-labelledby="all-title">
-    <header class="container all-head reveal">
-      <h2 id="all-title" class="title">Satsang is for everyone</h2>
-      <p class="t-body all-lede">No prior spiritual background, special preparation, or age limit is required.</p>
-    </header>
-
-    <figure class="all-photo media reveal">
-      <span class="all-photo__drift"><span class="all-photo__zoom">
-        <img src="photos/seekers-1800.jpg" srcset="photos/seekers-1000.jpg 1000w, photos/seekers-1800.jpg 1800w" sizes="100vw"
-          alt="Three seekers smiling together, sitting in a tall green field" loading="lazy">
-      </span></span>
-    </figure>
-
-    <!-- The Sangha emblem (the fire that sustains), opened out: one wave, the same flame for each person -->
-    <div class="container all-path reveal">
-      <div class="all-path__inner">
-        <span class="all-wave" aria-hidden="true"><span class="all-wave__in"><svg viewBox="0 0 1200 48" preserveAspectRatio="none" focusable="false"><path d="M3.0 9.39L13.0 9.87L23.0 10.52L32.9 11.19L42.9 11.88L52.9 12.57L62.8 13.27L72.8 13.98L82.7 14.68L92.7 15.39L102.6 16.09L112.6 16.79L122.5 17.49L132.5 18.19L142.4 18.88L152.4 19.56L162.3 20.25L172.3 20.92L182.2 21.59L192.2 22.25L202.1 22.91L212.1 23.55L222.0 24.19L232.0 24.82L241.9 25.43L251.9 26.04L261.8 26.64L271.8 27.22L281.7 27.80L291.7 28.36L301.6 28.91L311.6 29.44L321.5 29.96L331.5 30.47L341.4 30.96L351.4 31.44L361.3 31.90L371.3 32.35L381.2 32.78L391.1 33.19L401.1 33.59L411.0 33.97L421.0 34.33L430.9 34.67L440.9 35.00L450.8 35.31L460.8 35.60L470.7 35.86L480.7 36.12L490.6 36.35L500.5 36.56L510.5 36.75L520.4 36.92L530.4 37.07L540.3 37.20L550.3 37.31L560.2 37.40L570.2 37.47L580.1 37.52L590.1 37.55L600.0 37.56L609.9 37.55L619.9 37.52L629.8 37.46L639.8 37.39L649.7 37.30L659.7 37.18L669.6 37.05L679.6 36.90L689.5 36.73L699.5 36.53L709.4 36.32L719.3 36.09L729.3 35.84L739.2 35.58L749.2 35.29L759.1 34.99L769.1 34.66L779.0 34.32L789.0 33.97L798.9 33.59L808.9 33.20L818.8 32.80L828.7 32.38L838.7 31.94L848.6 31.48L858.6 31.02L868.5 30.53L878.5 30.04L888.4 29.53L898.4 29.00L908.3 28.46L918.3 27.91L928.2 27.35L938.2 26.78L948.1 26.19L958.1 25.60L968.0 24.99L978.0 24.37L987.9 23.74L997.9 23.11L1007.8 22.46L1017.8 21.81L1027.7 21.15L1037.7 20.48L1047.6 19.80L1057.6 19.12L1067.5 18.43L1077.5 17.74L1087.4 17.04L1097.4 16.34L1107.3 15.64L1117.3 14.93L1127.3 14.22L1137.2 13.51L1147.2 12.80L1157.1 12.10L1167.1 11.40L1177.0 10.71L1187.0 10.04L1197.0 9.50A0.50 0.50 0 0 1 1197.0 10.50L1187.1 11.53L1177.2 12.43L1167.2 13.31L1157.3 14.17L1147.3 15.03L1137.4 15.87L1127.4 16.71L1117.5 17.54L1107.6 18.37L1097.6 19.19L1087.7 20.00L1077.7 20.80L1067.8 21.59L1057.8 22.38L1047.9 23.16L1037.9 23.93L1028.0 24.68L1018.0 25.43L1008.1 26.17L998.1 26.89L988.2 27.61L978.2 28.31L968.3 29.00L958.3 29.67L948.4 30.33L938.4 30.98L928.5 31.61L918.5 32.23L908.6 32.84L898.6 33.42L888.7 34.00L878.7 34.55L868.8 35.09L858.8 35.61L848.9 36.12L838.9 36.60L829.0 37.07L819.0 37.52L809.0 37.95L799.1 38.37L789.1 38.76L779.2 39.14L769.2 39.49L759.3 39.83L749.3 40.14L739.4 40.44L729.4 40.72L719.5 40.97L709.5 41.21L699.5 41.42L689.6 41.62L679.6 41.79L669.7 41.94L659.7 42.08L649.8 42.19L639.8 42.28L629.9 42.35L619.9 42.40L610.0 42.43L600.0 42.44L590.0 42.43L580.1 42.40L570.1 42.34L560.2 42.27L550.2 42.17L540.3 42.06L530.3 41.92L520.4 41.77L510.4 41.59L500.5 41.40L490.5 41.18L480.5 40.95L470.6 40.69L460.6 40.42L450.7 40.13L440.7 39.81L430.8 39.48L420.8 39.13L410.9 38.76L400.9 38.37L391.0 37.97L381.0 37.54L371.0 37.10L361.1 36.64L351.1 36.16L341.2 35.67L331.2 35.15L321.3 34.63L311.3 34.08L301.4 33.52L291.4 32.94L281.5 32.35L271.5 31.74L261.6 31.12L251.6 30.48L241.7 29.83L231.7 29.17L221.8 28.49L211.8 27.80L201.9 27.09L191.9 26.38L182.0 25.65L172.0 24.91L162.1 24.16L152.1 23.40L142.2 22.62L132.2 21.84L122.3 21.05L112.3 20.25L102.4 19.44L92.4 18.62L82.5 17.79L72.5 16.96L62.6 16.11L52.6 15.26L42.7 14.39L32.8 13.52L22.8 12.62L12.9 11.70L3.0 10.61A0.61 0.61 0 0 1 3.0 9.39Z"/></svg></span></span>
-        <ul class="all-people">
-          <li class="all-person" style="--all-i:0;--all-y:17.4">
-            <span class="all-lamp" aria-hidden="true"><span class="all-glow"></span><svg class="all-flame" viewBox="27.4 22.2 9.2 21" focusable="false"><path d="M32.6 22.2C33.4 28.5 36.6 32.62 36.6 38.6A4.6 4.6 0 0 1 27.4 38.6C27.4 31.7 29.78 31.02 32.6 22.2ZM32.25 32.54C31.01 36.24 29.97 36.29 29.97 39.33A2.03 2.03 0 0 0 34.03 39.33C34.03 36.69 32.61 35.19 32.25 32.54Z"/></svg><svg class="all-ripple" viewBox="10.4 44.6 43.2 6.6" preserveAspectRatio="none" focusable="false"><path d="M11.02 45.29L12.1 45.16L13.19 45.18L14.28 45.25L15.37 45.36L16.44 45.5L17.51 45.66L18.58 45.83L19.64 46.02L20.69 46.2L21.74 46.39L22.78 46.57L23.81 46.75L24.85 46.91L25.88 47.05L26.9 47.18L27.92 47.29L28.94 47.38L29.96 47.44L30.98 47.48L32 47.5L33.02 47.49L34.04 47.46L35.06 47.41L36.08 47.33L37.11 47.24L38.13 47.12L39.17 46.99L40.2 46.83L41.24 46.67L42.28 46.5L43.33 46.32L44.39 46.14L45.45 45.97L46.51 45.8L47.58 45.65L48.66 45.52L49.74 45.41L50.82 45.35L51.91 45.33L52.98 45.44A0.76 0.76 0 0 1 53.02 46.96L51.99 47.12L50.98 47.24L49.96 47.39L48.94 47.56L47.92 47.75L46.89 47.95L45.85 48.17L44.81 48.39L43.77 48.61L42.72 48.82L41.66 49.03L40.6 49.23L39.53 49.42L38.47 49.59L37.39 49.73L36.32 49.86L35.24 49.96L34.16 50.03L33.08 50.08L32 50.1L30.92 50.09L29.84 50.06L28.76 49.99L27.68 49.9L26.6 49.79L25.52 49.65L24.45 49.5L23.39 49.32L22.32 49.13L21.26 48.93L20.21 48.73L19.16 48.51L18.12 48.3L17.09 48.1L16.06 47.9L15.03 47.72L14.02 47.55L13.01 47.41L12 47.28L10.98 47.11A0.91 0.91 0 0 1 11.02 45.29Z"/></svg></span>
-            <span class="all-words t-statement t-statement--s">A student searching for direction</span>
-          </li>
-          <li class="all-person" style="--all-i:1;--all-y:31.7">
-            <span class="all-lamp" aria-hidden="true"><span class="all-glow"></span><svg class="all-flame" viewBox="27.4 22.2 9.2 21" focusable="false"><path d="M32.6 22.2C33.4 28.5 36.6 32.62 36.6 38.6A4.6 4.6 0 0 1 27.4 38.6C27.4 31.7 29.78 31.02 32.6 22.2ZM32.25 32.54C31.01 36.24 29.97 36.29 29.97 39.33A2.03 2.03 0 0 0 34.03 39.33C34.03 36.69 32.61 35.19 32.25 32.54Z"/></svg><svg class="all-ripple" viewBox="10.4 44.6 43.2 6.6" preserveAspectRatio="none" focusable="false"><path d="M11.02 45.29L12.1 45.16L13.19 45.18L14.28 45.25L15.37 45.36L16.44 45.5L17.51 45.66L18.58 45.83L19.64 46.02L20.69 46.2L21.74 46.39L22.78 46.57L23.81 46.75L24.85 46.91L25.88 47.05L26.9 47.18L27.92 47.29L28.94 47.38L29.96 47.44L30.98 47.48L32 47.5L33.02 47.49L34.04 47.46L35.06 47.41L36.08 47.33L37.11 47.24L38.13 47.12L39.17 46.99L40.2 46.83L41.24 46.67L42.28 46.5L43.33 46.32L44.39 46.14L45.45 45.97L46.51 45.8L47.58 45.65L48.66 45.52L49.74 45.41L50.82 45.35L51.91 45.33L52.98 45.44A0.76 0.76 0 0 1 53.02 46.96L51.99 47.12L50.98 47.24L49.96 47.39L48.94 47.56L47.92 47.75L46.89 47.95L45.85 48.17L44.81 48.39L43.77 48.61L42.72 48.82L41.66 49.03L40.6 49.23L39.53 49.42L38.47 49.59L37.39 49.73L36.32 49.86L35.24 49.96L34.16 50.03L33.08 50.08L32 50.1L30.92 50.09L29.84 50.06L28.76 49.99L27.68 49.9L26.6 49.79L25.52 49.65L24.45 49.5L23.39 49.32L22.32 49.13L21.26 48.93L20.21 48.73L19.16 48.51L18.12 48.3L17.09 48.1L16.06 47.9L15.03 47.72L14.02 47.55L13.01 47.41L12 47.28L10.98 47.11A0.91 0.91 0 0 1 11.02 45.29Z"/></svg></span>
-            <span class="all-words t-statement t-statement--s">A parent navigating the demands of life</span>
-          </li>
-          <li class="all-person" style="--all-i:2;--all-y:37.6">
-            <span class="all-lamp" aria-hidden="true"><span class="all-glow"></span><svg class="all-flame" viewBox="27.4 22.2 9.2 21" focusable="false"><path d="M32.6 22.2C33.4 28.5 36.6 32.62 36.6 38.6A4.6 4.6 0 0 1 27.4 38.6C27.4 31.7 29.78 31.02 32.6 22.2ZM32.25 32.54C31.01 36.24 29.97 36.29 29.97 39.33A2.03 2.03 0 0 0 34.03 39.33C34.03 36.69 32.61 35.19 32.25 32.54Z"/></svg><svg class="all-ripple" viewBox="10.4 44.6 43.2 6.6" preserveAspectRatio="none" focusable="false"><path d="M11.02 45.29L12.1 45.16L13.19 45.18L14.28 45.25L15.37 45.36L16.44 45.5L17.51 45.66L18.58 45.83L19.64 46.02L20.69 46.2L21.74 46.39L22.78 46.57L23.81 46.75L24.85 46.91L25.88 47.05L26.9 47.18L27.92 47.29L28.94 47.38L29.96 47.44L30.98 47.48L32 47.5L33.02 47.49L34.04 47.46L35.06 47.41L36.08 47.33L37.11 47.24L38.13 47.12L39.17 46.99L40.2 46.83L41.24 46.67L42.28 46.5L43.33 46.32L44.39 46.14L45.45 45.97L46.51 45.8L47.58 45.65L48.66 45.52L49.74 45.41L50.82 45.35L51.91 45.33L52.98 45.44A0.76 0.76 0 0 1 53.02 46.96L51.99 47.12L50.98 47.24L49.96 47.39L48.94 47.56L47.92 47.75L46.89 47.95L45.85 48.17L44.81 48.39L43.77 48.61L42.72 48.82L41.66 49.03L40.6 49.23L39.53 49.42L38.47 49.59L37.39 49.73L36.32 49.86L35.24 49.96L34.16 50.03L33.08 50.08L32 50.1L30.92 50.09L29.84 50.06L28.76 49.99L27.68 49.9L26.6 49.79L25.52 49.65L24.45 49.5L23.39 49.32L22.32 49.13L21.26 48.93L20.21 48.73L19.16 48.51L18.12 48.3L17.09 48.1L16.06 47.9L15.03 47.72L14.02 47.55L13.01 47.41L12 47.28L10.98 47.11A0.91 0.91 0 0 1 11.02 45.29Z"/></svg></span>
-            <span class="all-words t-statement t-statement--s">A professional seeking balance and fulfilment</span>
-          </li>
-          <li class="all-person" style="--all-i:3;--all-y:31.7">
-            <span class="all-lamp" aria-hidden="true"><span class="all-glow"></span><svg class="all-flame" viewBox="27.4 22.2 9.2 21" focusable="false"><path d="M32.6 22.2C33.4 28.5 36.6 32.62 36.6 38.6A4.6 4.6 0 0 1 27.4 38.6C27.4 31.7 29.78 31.02 32.6 22.2ZM32.25 32.54C31.01 36.24 29.97 36.29 29.97 39.33A2.03 2.03 0 0 0 34.03 39.33C34.03 36.69 32.61 35.19 32.25 32.54Z"/></svg><svg class="all-ripple" viewBox="10.4 44.6 43.2 6.6" preserveAspectRatio="none" focusable="false"><path d="M11.02 45.29L12.1 45.16L13.19 45.18L14.28 45.25L15.37 45.36L16.44 45.5L17.51 45.66L18.58 45.83L19.64 46.02L20.69 46.2L21.74 46.39L22.78 46.57L23.81 46.75L24.85 46.91L25.88 47.05L26.9 47.18L27.92 47.29L28.94 47.38L29.96 47.44L30.98 47.48L32 47.5L33.02 47.49L34.04 47.46L35.06 47.41L36.08 47.33L37.11 47.24L38.13 47.12L39.17 46.99L40.2 46.83L41.24 46.67L42.28 46.5L43.33 46.32L44.39 46.14L45.45 45.97L46.51 45.8L47.58 45.65L48.66 45.52L49.74 45.41L50.82 45.35L51.91 45.33L52.98 45.44A0.76 0.76 0 0 1 53.02 46.96L51.99 47.12L50.98 47.24L49.96 47.39L48.94 47.56L47.92 47.75L46.89 47.95L45.85 48.17L44.81 48.39L43.77 48.61L42.72 48.82L41.66 49.03L40.6 49.23L39.53 49.42L38.47 49.59L37.39 49.73L36.32 49.86L35.24 49.96L34.16 50.03L33.08 50.08L32 50.1L30.92 50.09L29.84 50.06L28.76 49.99L27.68 49.9L26.6 49.79L25.52 49.65L24.45 49.5L23.39 49.32L22.32 49.13L21.26 48.93L20.21 48.73L19.16 48.51L18.12 48.3L17.09 48.1L16.06 47.9L15.03 47.72L14.02 47.55L13.01 47.41L12 47.28L10.98 47.11A0.91 0.91 0 0 1 11.02 45.29Z"/></svg></span>
-            <span class="all-words t-statement t-statement--s">Someone working through relationships or life’s uncertainties</span>
-          </li>
-          <li class="all-person" style="--all-i:4;--all-y:17.4">
-            <span class="all-lamp" aria-hidden="true"><span class="all-glow"></span><svg class="all-flame" viewBox="27.4 22.2 9.2 21" focusable="false"><path d="M32.6 22.2C33.4 28.5 36.6 32.62 36.6 38.6A4.6 4.6 0 0 1 27.4 38.6C27.4 31.7 29.78 31.02 32.6 22.2ZM32.25 32.54C31.01 36.24 29.97 36.29 29.97 39.33A2.03 2.03 0 0 0 34.03 39.33C34.03 36.69 32.61 35.19 32.25 32.54Z"/></svg><svg class="all-ripple" viewBox="10.4 44.6 43.2 6.6" preserveAspectRatio="none" focusable="false"><path d="M11.02 45.29L12.1 45.16L13.19 45.18L14.28 45.25L15.37 45.36L16.44 45.5L17.51 45.66L18.58 45.83L19.64 46.02L20.69 46.2L21.74 46.39L22.78 46.57L23.81 46.75L24.85 46.91L25.88 47.05L26.9 47.18L27.92 47.29L28.94 47.38L29.96 47.44L30.98 47.48L32 47.5L33.02 47.49L34.04 47.46L35.06 47.41L36.08 47.33L37.11 47.24L38.13 47.12L39.17 46.99L40.2 46.83L41.24 46.67L42.28 46.5L43.33 46.32L44.39 46.14L45.45 45.97L46.51 45.8L47.58 45.65L48.66 45.52L49.74 45.41L50.82 45.35L51.91 45.33L52.98 45.44A0.76 0.76 0 0 1 53.02 46.96L51.99 47.12L50.98 47.24L49.96 47.39L48.94 47.56L47.92 47.75L46.89 47.95L45.85 48.17L44.81 48.39L43.77 48.61L42.72 48.82L41.66 49.03L40.6 49.23L39.53 49.42L38.47 49.59L37.39 49.73L36.32 49.86L35.24 49.96L34.16 50.03L33.08 50.08L32 50.1L30.92 50.09L29.84 50.06L28.76 49.99L27.68 49.9L26.6 49.79L25.52 49.65L24.45 49.5L23.39 49.32L22.32 49.13L21.26 48.93L20.21 48.73L19.16 48.51L18.12 48.3L17.09 48.1L16.06 47.9L15.03 47.72L14.02 47.55L13.01 47.41L12 47.28L10.98 47.11A0.91 0.91 0 0 1 11.02 45.29Z"/></svg></span>
-            <span class="all-words t-statement t-statement--s">A sadhak deepening their spiritual journey</span>
-          </li>
-        </ul>
+    <div class="all-track">
+      <div class="all-stage">
+        <figure class="all-scene">
+          <span class="all-px">
+            <img src="photos/seekers-1800.jpg" srcset="photos/seekers-1000.jpg 1000w, photos/seekers-1800.jpg 1800w" sizes="100vw"
+              alt="Three seekers smiling together, sitting in a tall green field" loading="lazy">
+          </span>
+        </figure>
+        <div class="all-copy">
+          <h2 id="all-title" class="title">Satsang is for<span class="visually-hidden"> everyone:</span></h2>
+          <ul class="all-slot">
+            <li class="all-item t-statement t-statement--l is-active" data-all-step="0">a student searching for direction</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="1">a parent navigating the demands of life</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="2">a professional seeking balance and fulfilment</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="3">someone working through relationships or life’s uncertainties</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="4">a sadhak deepening their spiritual journey</li>
+            <li class="all-item all-item--every" data-all-step="5">
+              <span class="t-statement title" aria-hidden="true">everyone</span>
+              <p class="t-body all-lede">No prior spiritual background, special preparation, or age limit is required.</p>
+            </li>
+          </ul>
+          <ol class="all-ticks" aria-hidden="true"><li class="is-active"></li><li></li><li></li><li></li><li></li></ol>
+        </div>
       </div>
+      <i class="all-mark" style="--k:0" aria-hidden="true"></i><i class="all-mark" style="--k:1" aria-hidden="true"></i><i class="all-mark" style="--k:2" aria-hidden="true"></i>
+      <i class="all-mark" style="--k:3" aria-hidden="true"></i><i class="all-mark" style="--k:4" aria-hidden="true"></i><i class="all-mark" style="--k:5" aria-hidden="true"></i>
     </div>
   </section>
 
@@ -1199,63 +1161,81 @@
   <section class="section voices" aria-labelledby="voices-title">
     <div class="container voices-wrap">
       <div class="voices-aside">
-        <figure class="voices-photo media reveal">
-          <span class="media__px"><img src="photos/sangha-1500.jpg" srcset="photos/sangha-1000.jpg 1000w, photos/sangha-1500.jpg 1500w"
-            sizes="(max-width: 960px) 100vw, 60vw" alt="Seekers at the ashram, side by side on a bright rug, painting long white cloths together" loading="lazy"></span>
+        <figure class="voices-scene" aria-label="Moments of the ashram's life, changing with the voices">
+          <span class="voices-px">
+            <img class="voices-shot is-active" data-voices-shot="0" src="photos/sangha-1500.jpg" srcset="photos/sangha-1000.jpg 1000w, photos/sangha-1500.jpg 1500w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 32% 50%" alt="Seekers at the ashram, side by side on a bright rug, painting long white cloths together" loading="lazy">
+            <img class="voices-shot" data-voices-shot="1" src="photos/garden-satsang-1200.jpg" srcset="photos/garden-satsang-1200.jpg 1200w, photos/garden-satsang-2400.jpg 2400w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 42% 50%" alt="Seekers sitting close before Gurudev in the ashram garden, listening" loading="lazy">
+            <img class="voices-shot" data-voices-shot="2" src="photos/offering-1000.jpg" srcset="photos/offering-1000.jpg 1000w, photos/offering-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 60% 40%" alt="A seeker tying offerings of red thread, bells and coconuts to a tree at the ashram" loading="lazy">
+            <img class="voices-shot" data-voices-shot="3" src="photos/gift-1000.jpg" srcset="photos/gift-1000.jpg 1000w, photos/gift-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 42% 38%" alt="A girl from the village, smiling, holding a gift from the Sangha" loading="lazy">
+            <img class="voices-shot" data-voices-shot="4" src="photos/lamp-desk-1000.jpg" srcset="photos/lamp-desk-1000.jpg 1000w, photos/lamp-desk-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 42% 50%" alt="A lamp-lit desk at the ashram, with photographs of Gurudev and his books" loading="lazy">
+            <img class="voices-shot" data-voices-shot="5" src="photos/reading-1000.jpg" srcset="photos/reading-1000.jpg 1000w, photos/reading-1600.jpg 1546w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 48% 62%" alt="A quiet reading room: an open book on a stand, lit by a lamp" loading="lazy">
+            <img class="voices-shot" data-voices-shot="6" src="photos/garden-walk-1000.jpg" srcset="photos/garden-walk-1000.jpg 1000w, photos/garden-walk-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 36% 40%" alt="Gurudev walking among seekers in the green of the ashram garden" loading="lazy">
+            <img class="voices-shot" data-voices-shot="7" src="photos/gift-moment-1000.jpg" srcset="photos/gift-moment-1000.jpg 1000w, photos/gift-moment-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 58% 40%" alt="A girl looking up as a seeker hands her a gift" loading="lazy">
+            <img class="voices-shot" data-voices-shot="8" src="photos/ashram-above-1000.jpg" srcset="photos/ashram-above-1000.jpg 1000w, photos/ashram-above-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 62% 55%" alt="The Satsang hall of the ashram, seen from above among the trees" loading="lazy">
+          </span>
         </figure>
         <h2 id="voices-title" class="title reveal">What people have felt, in Satsang</h2>
       </div>
       <ol class="voices-list">
         <li class="voices-item voices-item--lead">
-          <figure class="voices-voice reveal" style="--tl:--voices-1;view-timeline-name:--voices-1">
+          <figure class="voices-voice reveal" style="--tl:--voices-1;view-timeline-name:--voices-1" data-voice="0">
             <blockquote><p class="t-statement">“There’s never been a question that you haven’t offered a new perspective to. It’s extremely humbling to hear you speak, like I literally feel you turn our souls inside out and give it a good shake.”</p></blockquote>
             <figcaption class="t-label">Payal Madan</figcaption>
           </figure>
         </li>
         <li class="voices-item">
-          <figure class="voices-voice reveal" style="--tl:--voices-2;view-timeline-name:--voices-2">
+          <figure class="voices-voice reveal" style="--tl:--voices-2;view-timeline-name:--voices-2" data-voice="1">
             <blockquote><p class="t-statement t-statement--s">“Every word touched something deep inside. I am beginning to see how much of what we say and do comes from the ego. Please keep guiding us to move beyond it and know our real self. Deep gratitude.”</p></blockquote>
             <figcaption class="t-label">Swati Khullar</figcaption>
           </figure>
         </li>
         <li class="voices-item">
-          <figure class="voices-voice reveal" style="--tl:--voices-3;view-timeline-name:--voices-3">
+          <figure class="voices-voice reveal" style="--tl:--voices-3;view-timeline-name:--voices-3" data-voice="2">
             <blockquote><p class="t-statement t-statement--s">“With folded hands, I offer my gratitude. A quiet shift is happening within me, like your grace unfolding. Less seeking, less restlessness, a little more allowing of what is.</p><p class="t-statement t-statement--s">It is your kripa working silently within me. I bow in thankfulness, and pray to remain receptive and available to your guidance.”</p></blockquote>
             <figcaption class="t-label">Vivek</figcaption>
           </figure>
         </li>
         <li class="voices-item voices-item--lead">
-          <figure class="voices-voice reveal" style="--tl:--voices-4;view-timeline-name:--voices-4">
+          <figure class="voices-voice reveal" style="--tl:--voices-4;view-timeline-name:--voices-4" data-voice="3">
             <blockquote><p class="t-statement">“Tears of joy and gratitude flowed with every word. We are so blessed to be in your presence and guidance.”</p></blockquote>
             <figcaption class="t-label">Aparna</figcaption>
           </figure>
         </li>
         <li class="voices-item">
-          <figure class="voices-voice reveal" style="--tl:--voices-5;view-timeline-name:--voices-5">
+          <figure class="voices-voice reveal" style="--tl:--voices-5;view-timeline-name:--voices-5" data-voice="4">
             <blockquote><p class="t-statement t-statement--s">“It felt like you spoke straight to my heart, bringing clarity and calm together. Grateful for the way you light our path so effortlessly.”</p></blockquote>
             <figcaption class="t-label">Manisha</figcaption>
           </figure>
         </li>
         <li class="voices-item">
-          <figure class="voices-voice reveal" style="--tl:--voices-6;view-timeline-name:--voices-6">
+          <figure class="voices-voice reveal" style="--tl:--voices-6;view-timeline-name:--voices-6" data-voice="5">
             <blockquote><p class="t-statement t-statement--s">“The Satsang felt so close to my own life that it made me look at my journey so far. I have picked up the sutras to weave into my life.”</p></blockquote>
             <figcaption class="t-label">Anjali Sachdeva</figcaption>
           </figure>
         </li>
         <li class="voices-item voices-item--lead">
-          <figure class="voices-voice reveal" style="--tl:--voices-7;view-timeline-name:--voices-7">
+          <figure class="voices-voice reveal" style="--tl:--voices-7;view-timeline-name:--voices-7" data-voice="6">
             <blockquote><p class="t-statement">“Each time, Gurudev touches a chord. Only a realized Guru can share such deep truth so simply.</p><p class="t-statement">Please bless us to become ready. I bow at your lotus feet.”</p></blockquote>
             <figcaption class="t-label">Harsha</figcaption>
           </figure>
         </li>
         <li class="voices-item">
-          <figure class="voices-voice reveal" style="--tl:--voices-8;view-timeline-name:--voices-8">
+          <figure class="voices-voice reveal" style="--tl:--voices-8;view-timeline-name:--voices-8" data-voice="7">
             <blockquote><p class="t-statement t-statement--s">“Through these Satsangs, being compassionate and non-judgemental is slowly becoming natural, and my sadhana is deepening. Om Gurave Namah.”</p></blockquote>
             <figcaption class="t-label">Sw Anand Vivek</figcaption>
           </figure>
         </li>
         <li class="voices-item">
-          <figure class="voices-voice reveal" style="--tl:--voices-9;view-timeline-name:--voices-9">
+          <figure class="voices-voice reveal" style="--tl:--voices-9;view-timeline-name:--voices-9" data-voice="8">
             <blockquote><p class="t-statement t-statement--s">“Thank you for helping me see beyond my limitations. Your tools and insights have changed how I see things. I feel blessed to be in your guidance.”</p></blockquote>
             <figcaption class="t-label">Parul</figcaption>
           </figure>
@@ -1538,9 +1518,8 @@
 
 
   /* ── 3 · Satsang is an energy transmission: which step holds the scene ──────
-     The step whose block crosses the focus line (the vessel's centre beside it; on phones, the
-     middle of the room left under the held scene) holds the scene: its photo, its rings, its
-     lamp. Steps reached stay lit (their emblem painted, the thread drawn to them).
+     The step whose block crosses the focus line (the middle of the scene beside it; on phones, the
+     middle of the room left under the held scene) holds the scene: its photo and its light. Steps reached stay lit (their emblem painted, the thread drawn to them).
      No per-frame work: an IntersectionObserver on a one-pixel line wakes txRefresh, which is
      synchronous, so a harness without frames can call it after scrolling. */
   (function () {
@@ -1582,10 +1561,6 @@
       io = new IntersectionObserver(txRefresh, { rootMargin: -f + 'px 0px ' + -(innerHeight - f - 1) + 'px 0px' });
       steps.forEach(function (s) { io.observe(s); });
     }
-    // The ripples rest while the scene is off screen
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-      tx.classList.toggle('is-away', !es[0].isIntersecting);
-    }).observe(track);
     addEventListener('resize', txRefresh);
     txRefresh();
     window.txRefresh = txRefresh;   // for the lead's harness (requestAnimationFrame and observers may not run there)
@@ -1626,7 +1601,85 @@
   if (q.has('k')) bgOpts.intensity = +q.get('k');
   if (q.get('tl') === '0') bgOpts.timeline = false;   // Prototype: preview the frame-loop fallback (as in browsers without scroll timelines)
   window.bg = HimalayaBg.mount(document.body, bgOpts);
-  window.pageRefresh = function () { if (window.txRefresh) txRefresh(); };   // Prototype: the screenshot harness calls this after scrolling
+  /* ── 5 · Satsang is for everyone: which line finishes the sentence ──
+     Six marks down the held track, one per line; the latest to pass the middle of the held screen
+     chooses the line (and, at the last, "everyone" and the note beneath it). Same one-pixel focus
+     line as the transmission's steps, so a harness without frames can call allRefresh. */
+  (function () {
+    var sec = document.querySelector('.all');
+    if (!sec) return;
+    sec.classList.add('all-js');
+    var marks = [].slice.call(sec.querySelectorAll('.all-mark'));
+    var items = [].slice.call(sec.querySelectorAll('[data-all-step]'));
+    var ticks = [].slice.call(sec.querySelectorAll('.all-ticks li'));
+    var stage = sec.querySelector('.all-stage');
+    var cur = -1, io = null, line = -1;
+    function focusY() { return Math.round((parseFloat(getComputedStyle(stage).top) || 0) + stage.offsetHeight / 2); }
+    function allRefresh() {
+      var f = focusY(), n = 0;
+      marks.forEach(function (m) { if (m.getBoundingClientRect().top <= f) n++; });
+      n = Math.max(n - 1, 0);
+      if (n !== cur) {
+        cur = n;
+        sec.setAttribute('data-all', n);
+        items.forEach(function (it) {
+          var k = +it.getAttribute('data-all-step');
+          it.classList.toggle('is-active', k === n);
+          it.classList.toggle('is-past', k < n);
+        });
+        ticks.forEach(function (t, i) { t.classList.toggle('is-active', i === n); t.classList.toggle('is-past', i < n); });
+      }
+      if (f !== line) watch(f);
+    }
+    function watch(f) {
+      line = f;
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(allRefresh, { rootMargin: -f + 'px 0px ' + -(innerHeight - f - 1) + 'px 0px' });
+      marks.forEach(function (m) { io.observe(m); });
+    }
+    addEventListener('resize', allRefresh);
+    allRefresh();
+    window.allRefresh = allRefresh;
+  })();
+
+  /* ── 6 · What people have felt: the photograph changes with the voice being read ──
+     The latest voice to cross the focus line (on wide screens a little below the middle; on phones
+     the middle of what is left under the photograph) chooses the photograph. Same shape as the
+     transmission's steps: an IntersectionObserver on a one-pixel line wakes voicesRefresh. */
+  (function () {
+    var sec = document.querySelector('.voices');
+    if (!sec) return;
+    var voices = [].slice.call(sec.querySelectorAll('[data-voice]'));
+    var shots = [].slice.call(sec.querySelectorAll('[data-voices-shot]'));
+    var aside = sec.querySelector('.voices-aside'), scene = sec.querySelector('.voices-scene');
+    var cur = 0, io = null, line = -1;
+    function focusY() {
+      var vh = innerHeight;
+      return Math.round(getComputedStyle(aside).display === 'contents' ? (scene.offsetHeight + vh) / 2 : vh * .56);
+    }
+    function voicesRefresh() {
+      var f = focusY(), n = 0;
+      voices.forEach(function (v) { if (v.getBoundingClientRect().top <= f) n = +v.getAttribute('data-voice'); });
+      if (n !== cur) {
+        cur = n;
+        shots.forEach(function (p) { p.classList.toggle('is-active', +p.getAttribute('data-voices-shot') === n); });
+      }
+      if (f !== line) watch(f);
+    }
+    function watch(f) {
+      line = f;
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(voicesRefresh, { rootMargin: -f + 'px 0px ' + -(innerHeight - f - 1) + 'px 0px' });
+      voices.forEach(function (v) { io.observe(v); });
+    }
+    addEventListener('resize', voicesRefresh);
+    voicesRefresh();
+    window.voicesRefresh = voicesRefresh;
+  })();
+
+  window.pageRefresh = function () { if (window.txRefresh) txRefresh(); if (window.allRefresh) allRefresh(); if (window.voicesRefresh) voicesRefresh(); };   // Prototype: the screenshot harness calls this after scrolling
 })();
 </script>
 </body>
