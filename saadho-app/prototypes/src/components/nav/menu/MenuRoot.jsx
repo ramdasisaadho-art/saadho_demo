@@ -12,7 +12,8 @@ import './menu.css';
  * the foot when featured; Donate and the account at the foot, the same pair as at the
  * header's right end (the tint pill, and your circle, which answers as it does there).
  * Tapping Donate fills the pill with clay, which spills out over the menu as a ripple,
- * followed by a ripple of the paper (useMenuSteps, pulse; menu.css).
+ * followed by a ripple of the paper (menu.css), and then opens Donate's level, or, without
+ * pages of its own, its page.
  *
  * A section (or Donate) with pages opens its own level, as it opens a panel on laptops;
  * one without pages is simply a link. All of it comes from the navigation content.
@@ -20,9 +21,10 @@ import './menu.css';
  * view: the level on show (null here); go(key): opens a level; onNavigate: closes the
  * menu as a link is followed; word(key, 'root'): a section name's travel props
  * (useMenuSteps); openerRef('open:' + key): a ref for what opens each level, so focus
- * can come back to it. live / feature: see MenuOverlay.
+ * can come back to it; exitLink(href): props for a link that leaves with the pulse
+ * (usePulseExit). live / feature: see MenuOverlay.
  */
-export function MenuRoot({ view, active, live, feature, user, go, word, openerRef, onNavigate }) {
+export function MenuRoot({ view, active, live, feature, user, go, word, openerRef, exitLink, onNavigate }) {
   const nav = useNavContent();
   const liveKey = live ? nav.live?.section : null;
   const { donate, account, signIn } = nav;
@@ -75,7 +77,7 @@ export function MenuRoot({ view, active, live, feature, user, go, word, openerRe
               {donate.label}
             </Button>
           ) : (
-            <Button variant="tint" size="sm" href={donate.href} onClick={onNavigate}>
+            <Button variant="tint" size="sm" className="menu__donate" {...exitLink(donate.href)}>
               {donate.label}
             </Button>
           ))}

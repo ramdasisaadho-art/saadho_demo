@@ -6,8 +6,15 @@
    Their edges are soft, like water (--pulse-edge), and a fine clay line runs just ahead
    of the clay, as the menu's own ripple has (.menu-rim). The clay is the paper's grain
    over clay that deepens behind its crest, so it reads as clay soaking through handmade
-   paper rather than a flat fill. The paper stays flat: it must become the page. */
+   paper rather than a flat fill. The paper stays flat: it must become the page.
+   The wave itself only holds the two (and their centre and reach), laying them out as if
+   it weren't there, so they pass between the menu's levels just as they would alone. */
 .menu-pulse {
+  display: contents;
+}
+
+.menu-pulse__clay,
+.menu-pulse__paper {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -17,7 +24,7 @@
   animation: ripple-out var(--pulse-pace) var(--pulse-at) both;
 }
 
-.menu-pulse--clay {
+.menu-pulse__clay {
   --pulse-at: var(--pulse-clay-at);
   background:
     var(--paper-grain),
@@ -43,7 +50,7 @@
   );
 }
 
-.menu-pulse--paper {
+.menu-pulse__paper {
   --pulse-at: var(--pulse-paper-at);
   background: var(--paper);
 }

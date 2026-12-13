@@ -86,7 +86,7 @@ html.panel-open { overflow:hidden; }
 .tp-icon .tab-icon { width:34px; height:34px; --fill-cut:var(--panel-card); }
 /* It fills as it finishes playing, like the open tab. */
 .tabsheet.is-open .tabpage.is-active .tp-icon .i-fill { opacity:1; transition:opacity calc(.5s * var(--menu-slow)) ease calc(var(--play-at) + .3s * var(--menu-slow)); }
-.tabsheet.is-open .tabpage.is-active .tp-icon .i-book path:last-child { fill:var(--fill-cut); transition-delay:calc(var(--play-at) + .3s * var(--menu-slow)); }
+.tabsheet.is-open .tabpage.is-active .tp-icon .i-cut { fill:var(--fill-cut); transition-delay:calc(var(--play-at) + .3s * var(--menu-slow)); }
 /* The header's icon plays as the ripple reaches it. */
 .tp-icon .tab-icon { --play-at:calc(var(--d) * var(--menu-slow)); }
 .tp-head h2 { color:var(--menu-ink); font:400 29px/1.05 var(--menu-serif); letter-spacing:-.005em; }

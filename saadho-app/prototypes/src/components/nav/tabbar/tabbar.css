@@ -2,7 +2,7 @@
    Phone bottom bar: rises once you scroll
    ========================================================= */
 
-/* Only in the compact layout (logo · ☰), which useNavLayout sets on <html>. --tabbar-room is
+/* Only in the compact layout (logo · Sign in · ☰), which useNavLayout sets on <html>. --tabbar-room is
    the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar) */
 .tabbar {
   display: none;
@@ -33,10 +33,17 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-tabbar);
-  /* As many places as it has: the shortcuts the content gives, then You and Menu */
+  /* Its labels, in every place: one size and tracking for all of them, each whole on one
+     line in a fifth of a 360px phone and up (the longest today: Namo Abhyas). So they are
+     tracked less than t-label, and grow with the screen to their full size; the side
+     padding is slight, to give the places all the width there is */
+  --tab-label: clamp(8.5px, 2.43vw - 0.25px, 10.5px);
+  --tab-track: 0.06em;
+  --tab-side: 4px;
+  /* As many places as it has, sharing the width equally */
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  padding: 4px var(--tab-side) calc(4px + env(safe-area-inset-bottom));
   transform: translateY(100%);
   /* Hidden once it has slid away, so its shadow doesn't linger at the screen's foot */
   visibility: hidden;
@@ -84,7 +91,8 @@
   box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.14);
 }
 
-/* What a filled icon's cut-outs show (the book's spine): the glass behind the bar */
+/* What a filled icon's cuts show (the book's spine, the hall's lamp, the seam between
+   the palms): the glass behind the bar */
 .tabbar {
   --fill-cut: var(--glass-milky);
 }
@@ -109,8 +117,8 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font: 600 10.5px/1 var(--font-sans);
-  letter-spacing: 0.13em;
+  font: 600 var(--tab-label) / 1 var(--font-sans);
+  letter-spacing: var(--tab-track);
   text-transform: uppercase;
   position: relative;
   color: var(--ink-3);
@@ -120,11 +128,11 @@
 }
 
 /* Letterspacing leaves air after the last letter; take it back so words sit centred.
-   A long label (the content may name a shortcut anything) ends softly in "…" rather
-   than running into its neighbours; the outer span keeps the wave beneath it. */
+   A label longer than its place (the content may name a shortcut anything) ends softly
+   in "…" rather than running into its neighbours; the outer span keeps the wave beneath it. */
 .tabbar__item > span {
   max-width: 100%;
-  margin-right: -0.13em;
+  margin-right: calc(-1 * var(--tab-track));
   white-space: nowrap;
 }
 
@@ -159,7 +167,7 @@
   transition: opacity 300ms var(--ease-tone);
 }
 
-.tab-icon .i-book path:last-child {
+.tab-icon .i-cut {
   transition: fill 300ms var(--ease-tone);
 }
 
@@ -187,8 +195,8 @@
   transition: opacity 450ms var(--ease-tone) 100ms;
 }
 
-/* In the filled book the spine shows as a cut through to the glass */
-.tabbar__item[aria-current='page'] > .tab-icon .i-book path:last-child {
+/* In a filled icon its cuts turn to light: the glass shows through them */
+.tabbar__item[aria-current='page'] > .tab-icon .i-cut {
   fill: var(--fill-cut);
   transition-delay: 100ms;
 }
@@ -266,9 +274,9 @@
 }
 
 /* An icon's play: the sun rises and its rays appear, the flame lifts over the opening
-   book, the lotus opens, the head settles onto the shoulders. The current page's icon
-   plays once as the bar first rises on a page; any icon plays when its tab is released
-   (data-play) */
+   book, the lotus opens, the hall rises under its roof as the cap settles on it and the
+   lamp lights, the palms draw together and bow. The current page's icon plays once as the
+   bar first rises on a page; any icon plays when its tab is released (data-play) */
 .tab-icon g {
   transform-box: fill-box;
 }
@@ -277,8 +285,7 @@
   transform-origin: 50% 100%;
 }
 
-.tab-icon .i-rays path,
-.tab-icon .i-head {
+.tab-icon .i-rays path {
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
@@ -303,8 +310,14 @@
   transform-origin: 0 100%;
 }
 
-.tab-icon .i-body {
+.tab-icon :is(.i-hall, .i-cap, .i-lamp) {
   transform-origin: 50% 100%;
+}
+
+/* The palms (and the seam between them) turn about the wrists, where they meet */
+.tab-icon :is(.i-palm-l, .i-palm-r, .i-seam) {
+  transform-box: view-box;
+  transform-origin: 13.3px 17.6px;
 }
 
 /* The pace of each icon's motion; rising with the bar, it waits until the bar has risen
@@ -359,12 +372,30 @@
   animation: tab-open-r var(--play) cubic-bezier(0.2, 0.8, 0.2, 1.2) calc(var(--after) + var(--play) * 0.12) both;
 }
 
-:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-head {
-  animation: tab-nod var(--play) ease-out var(--after) both;
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-hall {
+  animation: tab-hall var(--play) var(--ease-icon) var(--after) both;
 }
 
-:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-body {
-  animation: tab-book calc(var(--play) * 0.8) var(--ease-icon) var(--after) both;
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-cap {
+  animation: tab-settle var(--play) ease-out calc(var(--after) + var(--play) * 0.14) both;
+}
+
+/* The lamp lights as the book's flame does */
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-lamp {
+  animation: tab-flame var(--play) cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--after) + var(--play) * 0.4) both;
+}
+
+/* Two beats, joining and bowing, so a little longer than the others */
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-palm-l {
+  animation: tab-join-l calc(var(--play) * 1.3) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-palm-r {
+  animation: tab-join-r calc(var(--play) * 1.3) var(--ease-icon) var(--after) both;
+}
+
+:is(.tabbar.is-greeting [aria-current='page'] .tab-icon, .tab-icon[data-play]) .i-seam {
+  animation: tab-seam calc(var(--play) * 1.3) var(--ease-icon) var(--after) both;
 }
 
 /* Live: Satsang turns clay on Sunday morning, whichever page you're on */
@@ -379,8 +410,6 @@
 /* Words only (?bar=text): the current one in clay, resting on a fine line as in the header */
 .tabbar--text .tabbar__item {
   height: 52px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
 }
 
 .tabbar--text .tabbar__item > span {
@@ -391,7 +420,7 @@
   content: '';
   position: absolute;
   left: 0;
-  right: 0.12em;
+  right: var(--tab-track);
   top: calc(100% + 7px);
   height: 1px;
   background: currentColor;
@@ -482,15 +511,72 @@
   }
 }
 
-@keyframes tab-nod {
+/* The hall rises from its base as its eaves spread */
+@keyframes tab-hall {
+  from {
+    transform: scale(0.9, 0.84);
+  }
+}
+
+/* The cap comes down onto the roof and settles */
+@keyframes tab-settle {
   0% {
     transform: translateY(-3px);
+    opacity: 0;
   }
   45% {
-    transform: translateY(0.7px);
+    transform: translateY(0.6px);
+    opacity: 1;
   }
   72% {
-    transform: translateY(-0.3px);
+    transform: translateY(-0.25px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The palms come together from apart, then bow a little deeper into their lean and rise */
+@keyframes tab-join-l {
+  0% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: none;
+  }
+  72% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tab-join-r {
+  0% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: none;
+  }
+  72% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The seam shows once the palms meet, and bows with them */
+@keyframes tab-seam {
+  0%,
+  45% {
+    transform: none;
+    opacity: 0;
+  }
+  72% {
+    transform: rotate(-4deg);
+    opacity: 1;
   }
   100% {
     transform: none;

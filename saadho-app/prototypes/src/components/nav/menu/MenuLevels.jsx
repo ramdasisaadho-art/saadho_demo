@@ -1,6 +1,7 @@
 import { cx } from '../../../lib/cx.js';
 import { Avatar, whoLabel } from '../../Avatar.jsx';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
+import { LinkGroups } from '../../LinkGroups.jsx';
 import { MoreLink } from '../../MoreLink.jsx';
 import { SignInForm } from '../../SignInForm.jsx';
 import { SignOutButton } from '../../SignOutButton.jsx';
@@ -24,7 +25,8 @@ function MenuLinks({ items, from, onNavigate }) {
 }
 
 /**
- * A section (or Donate): its name (tap to go back), its pages, a helpful link under them,
+ * A section (or Donate): its name (tap to go back), its pages (in their groups, each with
+ * its small title), a helpful link under them,
  * and its photo printed onto the paper along the bottom, opening in black and white as
  * colour blooms from the face (the header's panel, stacked). The same NavSection the
  * header's panel shows (navContent.js).
@@ -45,7 +47,9 @@ export function SectionLevel({ section, shown, open, word, clay, headRef, onBack
       onBack={onBack}
       media={photo && <BloomPhoto photo={photo} shown={open && shown} load={open} decorative className="menu__photo" />}
     >
-      <MenuLinks items={section.items} from={1} onNavigate={onNavigate} />
+      <LinkGroups groups={section.groups} from={1} labelClassName="menu__group-label menu__rise">
+        {(items, from) => <MenuLinks items={items} from={from} onNavigate={onNavigate} />}
+      </LinkGroups>
       {section.footer && (
         <MoreLink
           hint={section.footer.hint}

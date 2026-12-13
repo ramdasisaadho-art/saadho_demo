@@ -56,6 +56,14 @@
     opacity var(--dur-quick) var(--ease-tone);
 }
 
+/* The compact layout: the card hangs from the row's right end instead (the row is its
+   anchor there: navbar.css), under its button and ☰, and is never wider than the screen
+   between its gutters, so the form and long words wrap inside it */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) .nav__drop {
+  right: var(--gutter);
+  max-width: calc(100% - 2 * var(--gutter));
+}
+
 .nav__drop-body {
   padding: 22px 24px 20px;
 }

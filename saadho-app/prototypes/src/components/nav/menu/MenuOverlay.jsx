@@ -5,6 +5,7 @@ import { afterTransitions } from '../../../lib/motion.js';
 import { useNavContent } from '../navContent.js';
 import { rippleGeometry } from './ripple.js';
 import { useMenuSteps } from './useMenuSteps.js';
+import { usePulseExit } from './usePulseExit.js';
 import { MenuRoot } from './MenuRoot.jsx';
 import { MenuPulse } from './MenuPulse.jsx';
 import { AccountLevel, SectionLevel, SignInLevel } from './MenuLevels.jsx';
@@ -14,7 +15,7 @@ import './menu.css';
  * Full-screen menu for phones and tablets, opened by ☰ or the bottom bar's Menu.
  *
  * One quiet, centred list at a time, like a book's contents page:
- *   first   the six sections in light Fraunces, with air between them (no lines, no
+ *   first   the sections in light Fraunces, with air between them (no lines, no
  *           chevrons), resting in the middle of the page; Donate and the account at the foot.
  *   then    tap one and the word stays: everything else fades as it travels up to head
  *           its level; the logo's wave opens beneath it, pointing down, as its pages
@@ -25,6 +26,8 @@ import './menu.css';
  *   Donate  tap the pill and its clay spills out as a wave over the menu, as the menu
  *           spread from ☰, the paper close behind it; on the fresh page its name fades
  *           in, its wave opens, its pages unfold, then its photo (useMenuSteps, pulse).
+ *           Without pages of its own, Donate is a link: the same wave leaves a fresh page,
+ *           and then its page opens as the menu closes (usePulseExit).
  * Sign in and My Sadhana Space at the foot open their own level at the same pace:
  * the quick sign-in (number → one-time code), or who you are, your pages and Sign out.
  * The bottom bar steps away while the menu is open.
@@ -41,11 +44,11 @@ import './menu.css';
  *
  * origin: { x, y, size } of the button pressed (default: the header's ☰).
  * view / onViewChange: the level on show (null: the sections; a section's key or Donate's;
- *   'signin'; 'account'), held by the app so the bar's You can open the menu there.
+ *   'signin'; 'account'), held by the app (the menu's own foot opens 'signin' and 'account').
  * live: Sunday's doors are open; a small clay "Live" sits beside Satsang.
  * feature: { session, status } puts the next Satsang above the foot (preview: ?menu=next).
  * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰).
- * onPulse(pulse | null): Donate's pulse began (useMenuSteps' pulse: where, how far, at
+ * onPulse(pulse | null): Donate's pulse began (ripple.js, pulseFrom: where, how far, at
  *   what pace) or ended, so the header can turn its marks cream as the clay passes them.
  *
  * Focus: opening moves it onto the menu (then Tab walks its lines); moving between
@@ -82,6 +85,7 @@ export function MenuOverlay({
   );
   useScrollLock(open);
   const steps = useMenuSteps({ open, view, scroller });
+  const exit = usePulseExit({ open, scroller, onNavigate: onClose });
 
   const mounted = useRef(true);
   useEffect(() => {
@@ -124,8 +128,10 @@ export function MenuOverlay({
     if (!open && root.current?.contains(document.activeElement)) returnFocusRef?.current?.focus({ preventScroll: true });
   }, [open, returnFocusRef]);
 
-  // Donate's pulse, for the header (before the paint, so the two start together)
-  const pulse = steps.step?.pulse ?? null;
+  // Donate's pulse, opening its level or leaving for its page, for the header (before the
+  // paint, so the two start together)
+  const levelPulse = steps.step?.pulse ?? null;
+  const pulse = levelPulse ?? exit.pulse;
   useLayoutEffect(() => {
     onPulse?.(pulse);
   }, [pulse, onPulse]);
@@ -164,7 +170,7 @@ export function MenuOverlay({
         id="site-menu"
         ref={root}
         className={cx('menu', open && 'is-open')}
-        style={pulse ? { ...rippleStyle, '--head-at': `${pulse.headAt}ms` } : rippleStyle}
+        style={levelPulse ? { ...rippleStyle, '--head-at': `${levelPulse.headAt}ms` } : rippleStyle}
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
@@ -172,7 +178,7 @@ export function MenuOverlay({
         inert={!open}
         tabIndex={-1}
         data-step={steps.step?.dir}
-        data-pulse={pulse ? '' : undefined}
+        data-pulse={levelPulse ? '' : undefined}
       >
         <div className="menu__scroll" ref={scroller}>
           <div className="menu__inner">
@@ -185,10 +191,11 @@ export function MenuOverlay({
               go={go}
               openerRef={focusRef}
               word={steps.word}
+              exitLink={exit.link}
               onNavigate={onClose}
             />
             {/* Donate's pulse: between the sections and the levels, so it passes over the first */}
-            <MenuPulse pulse={pulse} />
+            <MenuPulse pulse={pulse} ref={exit.waveRef} />
             {/* Every section with pages, and Donate: the same content as the header's panels.
                 A section's name travels up from the sections; Donate's fades in after its pulse. */}
             {nav.panels.map((s) => (

@@ -5,13 +5,15 @@ import { NAV_PHOTOS } from '../../assets.js';
   the content. One object drives every place it appears, on every screen:
 
     sections  the header's links and their panels (laptops), the phone menu's list and
-              its levels, the footer's columns
-    donate    the highlighted pill: its own panel (laptops) and level (phones)
+              its levels, the footer's columns. A section's items are links, or groups
+              ({ label, items }) that head their links with a small title
+    donate    the highlighted pill (a plain link: campaigns are reached from its page)
     live      which section turns "Live" on Sunday morning (phone menu, bottom bar)
-    tabBar    the phone bottom bar's shortcuts, pointing at sections
-    account   My Sadhana Space: its name, home and pages (header card, phone menu, bar)
-    signIn    the way in, until someone signs in (header card, phone menu, bar)
-    footer    which sections the footer lists
+    tabBar    the phone bottom bar's shortcuts: sections or pages, some changing once
+              the person has done something (before)
+    account   My Sadhana Space: its name, home and pages (header card, phone menu)
+    signIn    the way in, until someone signs in (header card, phone menu)
+    footer    the footer's words, and which sections it lists
 
   Change a label, a page or a photo here (or, later, in the CMS) and the header, the
   phone menu, the bottom bar and the footer all follow. navContent.js checks and
@@ -19,118 +21,76 @@ import { NAV_PHOTOS } from '../../assets.js';
   Links use '#/…' placeholders until real addresses are set.
 */
 
-const programs = [
-  { label: 'Foundational Sadhana Program', href: '#/programs/foundational' },
-  { label: 'Saadho Well-being', href: '#/programs/well-being' },
-  { label: 'Panchakshari Naad Sadhana', href: '#/programs/panchakshari' },
-  { label: 'Navratri Naad Meditation', href: '#/programs/navratri' },
-  { label: 'Svabodh Sadhana Retreat', href: '#/programs/svabodh' },
-  { label: 'Monsoon Sadhana', href: '#/programs/monsoon' },
-];
-
 export const DEFAULT_NAV = {
-  // The six sections, in header order (finalized menu, site plan 27 Nov)
+  // The sections, in header order. Those without pages are plain links.
   sections: [
+    { key: 'gurudev', label: 'Gurudev', href: '#/gurudev' },
+    // Ask Gurudev is reached from the Satsang page
+    { key: 'satsang', label: 'Satsang', href: '#/satsang' },
     {
-      key: 'satsang',
-      label: 'Satsang',
-      href: '#/satsang',
-      items: [
-        { label: 'Sunday Satsang', href: '#/satsang' },
-        { label: 'Ask Gurudev', href: '#/ask' },
-        { label: 'Saadho Community', href: '#/join' },
-      ],
-      photo: NAV_PHOTOS.satsang,
-    },
-    {
-      key: 'sadhana',
-      label: 'Sadhana',
+      key: 'programs',
+      label: 'Programs',
       href: '#/programs',
-      items: programs,
-      footer: { hint: 'Not sure where to begin?', label: 'Program Finder', href: '#/program-finder' },
-      photo: NAV_PHOTOS.sadhana,
-    },
-    {
-      key: 'gurudev',
-      label: 'Meet Gurudev',
-      href: '#/meet-gurudev',
       items: [
-        { label: 'Guru Darshan', href: '#/programs/guru-darshan' },
-        { label: 'Ashram Darshan', href: '#/programs/ashram-darshan' },
-        { label: 'Svabodh Sadhana Retreat', href: '#/programs/svabodh' },
-        { label: 'Mahashivratri', href: '#/programs/mahashivratri' },
+        { label: 'Namo Abhyas', href: '#/programs/namo-abhyas' },
+        { label: 'Swasthayam', href: '#/programs/swasthayam' },
+        { label: 'Panchakshari Naad Meditation', href: '#/programs/panchakshari' },
+        { label: 'Navratri Naad Meditation', href: '#/programs/navratri' },
+        {
+          label: 'Advanced',
+          items: [
+            { label: 'Svabodh Sadhana Retreat', href: '#/programs/svabodh' },
+            { label: 'Monsoon Sadhana', href: '#/programs/monsoon' },
+          ],
+        },
       ],
-      photo: NAV_PHOTOS.gurudev,
+      photo: NAV_PHOTOS.programs,
     },
     {
-      key: 'wisdom',
-      label: 'Wisdom',
-      href: '#/wisdom',
+      key: 'teachings',
+      label: 'Teachings',
+      href: '#/teachings',
       items: [
         { label: 'Talks', href: '#/talks' },
+        { label: 'Books', href: '#/books' },
         { label: 'Articles', href: '#/articles' },
         { label: 'Podcasts', href: '#/podcasts' },
-        { label: 'Books', href: '#/books' },
-        { label: 'Saadho Naad', href: '#/naad' },
       ],
-      photo: NAV_PHOTOS.wisdom,
+      photo: NAV_PHOTOS.teachings,
     },
-    {
-      key: 'sangha',
-      label: 'Sangha',
-      href: '#/sangha',
-      items: [
-        { label: 'City Sangha', href: '#/local-chapters' },
-        { label: 'Saadho Community', href: '#/join' },
-        { label: 'Volunteer & Seva', href: '#/seva' },
-      ],
-      photo: NAV_PHOTOS.sangha,
-    },
-    {
-      key: 'about',
-      label: 'About',
-      href: '#/about',
-      items: [
-        { label: 'Gurudev', href: '#/gurudev' },
-        { label: 'Five Fires', href: '#/five-fires' },
-        { label: 'Shiva Temple', href: '#/shiva-temple' },
-        { label: 'Diksha', href: '#/diksha' },
-      ],
-      photo: NAV_PHOTOS.about,
-    },
+    // Gurudev's travel calendar across cities
+    { key: 'meet-gurudev', label: 'Meet Gurudev', href: '#/meet-gurudev' },
+    // Kirtans & Chants
+    { key: 'saadho-naad', label: 'Saadho Naad', href: '#/naad' },
+    // Volunteering: every position is shared and applied for on this page
+    { key: 'seva', label: 'Seva', href: '#/seva' },
   ],
 
-  // Pages from the site plan: Donate (/donate), Donation campaign (/donate/{campaign}),
-  // Offering (pop-up). Labels are placeholders to confirm.
-  donate: {
-    key: 'donate',
-    label: 'Donate',
-    href: '#/donate',
-    items: [
-      { label: 'Make a donation', href: '#/donate' },
-      { label: 'Current campaigns', href: '#/donate/campaigns' },
-      { label: 'Make an offering', href: '#/donate/offering' },
-    ],
-    footer: { hint: 'Give your time?', label: 'Volunteer & Seva', href: '#/seva' },
-    photo: NAV_PHOTOS.donate,
-  },
+  // Campaigns (Winter Seva…) are reached only through the Donate page
+  donate: { key: 'donate', label: 'Donate', href: '#/donate' },
 
   // The Live Satsang page: open Sundays from 7:30 AM IST
   live: { section: 'satsang', label: 'Live', href: '#/satsang/live' },
 
-  // Phone bottom bar: up to three shortcuts, then You and Menu (always there).
-  // No Home: the logo takes you home, as on every brand site.
+  // Phone bottom bar: four shortcuts, then Menu (always there).
+  // A shortcut is a section ({ section }) or a page ({ key, label, href }).
   // icon: one of the brush drawings in tabbar/tabIcons.js; label defaults to the section's.
+  // before: what the shortcut shows until the person has that milestone (user.milestones):
+  // Namo Abhyas leads the way in, and Teachings takes its place once it is done.
   tabBar: [
+    { key: 'home', label: 'Home', href: '#/', icon: 'home' },
     { section: 'satsang', icon: 'satsang' },
-    { section: 'wisdom', icon: 'wisdom' },
-    { section: 'sadhana', icon: 'sadhana' },
+    { section: 'programs', icon: 'sadhana' },
+    {
+      section: 'teachings',
+      icon: 'wisdom',
+      before: { milestone: 'namo-abhyas', key: 'namo-abhyas', label: 'Namo Abhyas', href: '#/programs/namo-abhyas', icon: 'namo' },
+    },
   ],
 
-  // My Sadhana Space. short: its name in the bottom bar; signOut: the way out
+  // My Sadhana Space. signOut: the way out
   account: {
     label: 'My Sadhana Space',
-    short: 'You',
     href: '#/mss',
     items: [
       { label: 'Today', href: '#/mss' },
@@ -145,5 +105,14 @@ export const DEFAULT_NAV = {
   // Until someone signs in: the way in, and the line above the quick sign-in
   signIn: { label: 'Sign in', lede: 'Welcome back to your Sadhana Space.' },
 
-  footer: ['satsang', 'sadhana', 'wisdom', 'about'],
+  // The footer's words. Its columns are the sections (all of them unless `sections` names
+  // some), and Donate: those without pages together in the first, each with pages in its own.
+  footer: {
+    note: 'Sunday Satsang with Gurudev, every week at 8:00 AM IST.',
+    copyright: 'Saadho',
+    links: [
+      { label: 'Privacy', href: '#/privacy' },
+      { label: 'Contact', href: '#/contact' },
+    ],
+  },
 };

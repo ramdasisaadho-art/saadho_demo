@@ -10,13 +10,16 @@ import { TAB_ICONS } from './tabbar/tabIcons.js';
 
   normalizeNav() takes the content as an editor (or the CMS) wrote it and returns one
   dependable shape: missing pieces dropped with a warning in development, keys made
-  safe to use as ids and kept unique, shortcuts pointing at real sections. References
-  between parts (live, tabBar, footer) may use a section's key as the editor wrote it
-  ("Meet Gurudev") or as it ends up ("meet-gurudev"); both find it.
+  safe to use as ids and kept unique, shortcuts pointing at real sections or pages,
+  pages gathered into their groups. References between parts (live, tabBar, footer) may
+  use a section's key as the editor wrote it ("Meet Gurudev") or as it ends up
+  ("meet-gurudev"); both find it.
 */
 
 /**
  * @typedef {{ label: string, href: string }} NavLink
+ * @typedef {{ label: string, items: NavLink[] }} NavGroup
+ *   label: a small title over its links; '' for links that stand without one
  * @typedef {{ src: string, alt: string, position?: string, focus?: string }} NavPhoto
  *   position: how the photo is framed (CSS object-position)
  *   focus:    where its colour starts to bloom (the person's face), e.g. '56% 45%'
@@ -25,41 +28,49 @@ import { TAB_ICONS } from './tabbar/tabIcons.js';
  *   key: string,              unique, safe as an id; also what the current page matches
  *   label: string,
  *   href: string,             the section's own page (the link itself)
- *   items: NavLink[],         its pages: a panel on laptops, a level on phones
+ *   items: NavLink[],         all its pages, in order: with any, a panel on laptops and a
+ *                             level on phones; with none, a plain link
+ *   groups: NavGroup[],       the same pages, in their groups, for showing them
  *   footer: { hint: string, label: string, href: string } | null,   a helpful line under them
  *   photo: NavPhoto | null,   beside the pages on laptops, under them on phones
  * }} NavSection
+ * @typedef {{ key: string, label: string, href: string, icon: string | null }} TabLink
+ *   icon: one of the bar's brush drawings (tabIcons.js), or null (an unknown name)
  * @typedef {{
  *   sections: NavSection[],   header order
  *   donate: NavSection | null,
  *   panels: NavSection[],     sections, then Donate, that have pages: what opens a panel
  *                             (laptops) or a level (phones); a section without pages is a plain link
  *   live: { section: string, label: string, href: string } | null,
- *   tabBar: { key: string, label: string, href: string, icon: string | null }[],
- *                             at most 3, each section once; icon is one of the bar's brush
- *                             drawings (tabIcons.js), or null (an unknown name)
- *   account: { label: string, short: string, href: string, items: NavLink[], signOut: string },
- *                             My Sadhana Space: its name, its short name (the bottom bar),
- *                             its home, its pages, and the words on its way out
+ *   tabBar: (TabLink & { before: (TabLink & { milestone: string }) | null })[],
+ *                             at most 4, each key once; before is what the shortcut shows
+ *                             until the person has that milestone (user.milestones)
+ *   account: { label: string, href: string, items: NavLink[], signOut: string },
+ *                             My Sadhana Space: its name, its home, its pages, and the
+ *                             words on its way out
  *   signIn: { label: string, lede: string },   the way in, and the line above the form
- *   footer: NavSection[],
+ *   footer: { note: string, copyright: string, sections: NavSection[], links: NavLink[] },
+ *                             its words, and the sections it lists (Donate may be among them)
  * }} NavContent
  *
- * The CMS sends the same shape, except that live.section, tabBar[].section and footer[]
- * name sections by key: { live: { section, label?, href? }, tabBar: [{ section, icon,
- * label? }], footer: [key…] }.
+ * The CMS sends the same shape, except that:
+ *   sections[].items     may hold groups among the links: { label, items: NavLink[] }
+ *   live.section, tabBar[].section and footer.sections name sections by key:
+ *     { live: { section, label?, href? }, footer: { sections?: [key…] } }
+ *   tabBar[]             is { section, icon, label? } for a section, or { key, label, href,
+ *                        icon } for a page, and may add before: { milestone, key, label,
+ *                        href, icon }
+ *   footer               may be a bare list of section keys (the older shape)
  */
 
 /** Keys the navigation itself uses for its own levels and cards. */
 const RESERVED = new Set(['account', 'signin']);
-/** The bottom bar has five places: three shortcuts, then You and Menu. */
-const TAB_SHORTCUTS = 3;
-/** The footer's columns when the content doesn't choose: the first few sections. */
-const FOOTER_DEFAULT = 4;
+/** The bottom bar has five places: four shortcuts, then Menu. */
+const TAB_SHORTCUTS = 4;
 /** Words the navigation can't do without, should the content leave them out. */
-const FALLBACK = { live: 'Live', account: 'My Sadhana Space', short: 'You', signIn: 'Sign in', signOut: 'Sign out' };
-/** Drawings a shortcut may use (You has its own place in the bar). */
-const SHORTCUT_ICONS = new Set(Object.keys(TAB_ICONS).filter((name) => name !== 'you'));
+const FALLBACK = { live: 'Live', account: 'My Sadhana Space', signIn: 'Sign in', signOut: 'Sign out' };
+/** Drawings a shortcut may use. */
+const SHORTCUT_ICONS = new Set(Object.keys(TAB_ICONS));
 
 const warn = (...args) => {
   if (import.meta.env?.DEV) console.warn('[nav content]', ...args);
@@ -77,6 +88,32 @@ function toLink(raw, where) {
   if (label && href) return { label, href };
   warn(`${where}: a link needs a label and an address, so it was left out`, raw);
   return null;
+}
+
+/**
+ * A section's pages: links, and groups of links ({ label, items }). Links before the first
+ * group stand in a group with no label; links after a group stand in a new one. Empty groups
+ * are dropped. Returns the groups, so that the flat list is all of their links in order.
+ */
+function toGroups(rawItems, where) {
+  const groups = [];
+  (Array.isArray(rawItems) ? rawItems : []).forEach((r, i) => {
+    const at = `${where} page ${i + 1}`;
+    if (Array.isArray(r?.items)) {
+      const label = text(r.label);
+      const items = r.items.map((l, j) => toLink(l, `${at} link ${j + 1}`)).filter(Boolean);
+      if (!label) warn(`${at}: a group needs a label; its links stand without one`);
+      if (items.length) groups.push({ label, items });
+      else warn(`${at}: the group "${label}" has no links, so it was left out`);
+      return;
+    }
+    const link = toLink(r, at);
+    if (!link) return;
+    const last = groups[groups.length - 1];
+    if (last && !last.label) last.items.push(link);
+    else groups.push({ label: '', items: [link] });
+  });
+  return groups;
 }
 
 function toPhoto(raw, where) {
@@ -103,13 +140,14 @@ function toSection(raw, used, where) {
   for (let n = 2; RESERVED.has(key) || used.has(key); n++) key = `${base}-${n}`;
   if (key !== raw.key) warn(`${where}: key "${raw.key ?? ''}" is used as "${key}"`);
   used.add(key);
-  const items = (Array.isArray(raw.items) ? raw.items : []).map((l, i) => toLink(l, `${key} page ${i + 1}`)).filter(Boolean);
+  const groups = toGroups(raw.items, key);
   const footer = raw.footer && toLink(raw.footer, `${key} footer`);
   return {
     key,
     label,
     href,
-    items,
+    items: groups.flatMap((g) => g.items),
+    groups,
     footer: footer ? { hint: text(raw.footer.hint), ...footer } : null,
     photo: toPhoto(raw.photo, key),
   };
@@ -131,6 +169,7 @@ export function normalizeNav(input) {
   });
   const find = (ref) => byRef.get(text(ref)) ?? byRef.get(slug(ref));
   const donate = raw.donate ? toSection({ key: 'donate', ...raw.donate }, used, 'donate') : null;
+  if (donate) for (const name of [donate.key, 'donate']) if (!byRef.has(name)) byRef.set(name, donate);
 
   const liveSection = raw.live && find(raw.live.section);
   if (raw.live && !liveSection) warn(`live: no section "${raw.live.section}"`);
@@ -138,27 +177,9 @@ export function normalizeNav(input) {
     ? { section: liveSection.key, label: text(raw.live.label) || FALLBACK.live, href: text(raw.live.href) || liveSection.href }
     : null;
 
-  const inBar = new Set();
-  let tabBar = (Array.isArray(raw.tabBar) ? raw.tabBar : [])
-    .map((t) => {
-      const s = find(t?.section);
-      if (!s) warn(`tabBar: no section "${t?.section}", so its shortcut was left out`);
-      else if (inBar.has(s.key)) warn(`tabBar: "${s.key}" is already in the bar`);
-      if (!s || inBar.has(s.key)) return null;
-      inBar.add(s.key);
-      const icon = text(t.icon) || s.key;
-      if (!SHORTCUT_ICONS.has(icon)) warn(`tabBar: no drawing "${icon}" for "${s.key}" (one of: ${[...SHORTCUT_ICONS].join(', ')})`);
-      return { key: s.key, label: text(t.label) || s.label, href: s.href, icon: SHORTCUT_ICONS.has(icon) ? icon : null };
-    })
-    .filter(Boolean);
-  if (tabBar.length > TAB_SHORTCUTS) {
-    warn(`tabBar: the bar holds ${TAB_SHORTCUTS} shortcuts; the rest were left out`);
-    tabBar = tabBar.slice(0, TAB_SHORTCUTS);
-  }
+  const tabBar = toTabBar(raw.tabBar, find, used);
 
-  const footer = Array.isArray(raw.footer)
-    ? raw.footer.map((ref) => find(ref) || warn(`footer: no section "${ref}"`)).filter(Boolean)
-    : sections.slice(0, FOOTER_DEFAULT);
+  const footer = toFooter(raw.footer, sections, donate, find);
 
   return Object.freeze({
     sections,
@@ -173,13 +194,93 @@ export function normalizeNav(input) {
   });
 }
 
+/** A bar shortcut's own words, address and drawing (the same for a page and for a variant). */
+function toTab(raw, fallback, key, where) {
+  const label = text(raw.label) || fallback?.label || '';
+  const href = text(raw.href) || fallback?.href || '';
+  const icon = text(raw.icon) || key;
+  if (!SHORTCUT_ICONS.has(icon)) warn(`${where}: no drawing "${icon}" (one of: ${[...SHORTCUT_ICONS].join(', ')})`);
+  return { key, label, href, icon: SHORTCUT_ICONS.has(icon) ? icon : null };
+}
+
+/**
+ * The bottom bar's shortcuts: each a section ({ section }) or a page ({ key, label, href }),
+ * optionally with `before`: what it shows until the person has a milestone. Every shortcut
+ * and variant gets its own safe, unique key, so the current page can mark the one on show.
+ */
+function toTabBar(rawTabs, find, sectionKeys) {
+  const taken = new Set(sectionKeys);
+  const inBar = new Set();
+  const unique = (base) => {
+    let key = base;
+    for (let n = 2; taken.has(key); n++) key = `${base}-${n}`;
+    taken.add(key);
+    return key;
+  };
+  let tabs = (Array.isArray(rawTabs) ? rawTabs : [])
+    .map((t, i) => {
+      const where = `tabBar ${i + 1}`;
+      let tab;
+      if (t?.section) {
+        const s = find(t.section);
+        if (!s) return void warn(`${where}: no section "${t.section}", so its shortcut was left out`);
+        if (inBar.has(s.key)) return void warn(`${where}: "${s.key}" is already in the bar`);
+        inBar.add(s.key);
+        tab = toTab(t, s, s.key, where);
+      } else {
+        const label = text(t?.label);
+        const href = text(t?.href);
+        if (!label || !href) return void warn(`${where}: a page shortcut needs a label and an address, so it was left out`, t);
+        const key = unique(slug(t.key) || slug(label) || 'tab');
+        inBar.add(key);
+        tab = toTab(t, null, key, where);
+      }
+      return { ...tab, before: toBefore(t.before, unique, where) };
+    })
+    .filter(Boolean);
+  if (tabs.length > TAB_SHORTCUTS) {
+    warn(`tabBar: the bar holds ${TAB_SHORTCUTS} shortcuts; the rest were left out`);
+    tabs = tabs.slice(0, TAB_SHORTCUTS);
+  }
+  return tabs;
+}
+
+/** What a shortcut shows until the person has `milestone`; left out unless it can be shown. */
+function toBefore(raw, unique, where) {
+  if (!raw) return null;
+  const milestone = text(raw.milestone);
+  const label = text(raw.label);
+  const href = text(raw.href);
+  if (!milestone || !label || !href) {
+    warn(`${where}: "before" needs a milestone, a label and an address, so it was left out`, raw);
+    return null;
+  }
+  return { milestone, ...toTab(raw, null, unique(slug(raw.key) || slug(label)), `${where} before`) };
+}
+
+/**
+ * The footer: its words, and the sections it lists (those the content names, else every
+ * section and Donate). Missing words are simply left out.
+ */
+function toFooter(raw, sections, donate, find) {
+  const r = Array.isArray(raw) ? { sections: raw } : raw && typeof raw === 'object' ? raw : {};
+  const listed = Array.isArray(r.sections)
+    ? r.sections.map((ref) => find(ref) || void warn(`footer: no section "${ref}"`)).filter(Boolean)
+    : [...sections, donate].filter(Boolean);
+  return {
+    note: text(r.note),
+    copyright: text(r.copyright),
+    sections: [...new Set(listed)],
+    links: (Array.isArray(r.links) ? r.links : []).map((l, i) => toLink(l, `footer link ${i + 1}`)).filter(Boolean),
+  };
+}
+
 /** My Sadhana Space: missing words fall back (FALLBACK), its home to its first page. */
 function toAccount(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};
   const items = (Array.isArray(r.items) ? r.items : []).map((l, i) => toLink(l, `account page ${i + 1}`)).filter(Boolean);
   return {
     label: text(r.label) || FALLBACK.account,
-    short: text(r.short) || FALLBACK.short,
     href: text(r.href) || items[0]?.href || '#',
     items,
     signOut: text(r.signOut) || FALLBACK.signOut,

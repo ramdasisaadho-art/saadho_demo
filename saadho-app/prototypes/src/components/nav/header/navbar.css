@@ -327,14 +327,23 @@
 }
 
 /* =========================================================
-   The compact layout: logo · ☰ (phones and tablets, or whenever the full row doesn't
-   fit; useNavLayout sets data-nav-layout on <html>). After scrolling, the bottom bar
-   rises too (TabBar.jsx, tabbar.css); ☰ above and Menu below balance each other.
+   The compact layout: logo · Sign in (or your circle) · ☰ (phones and tablets, or
+   whenever the full row doesn't fit; useNavLayout sets data-nav-layout on <html>). The
+   links and Donate live in the phone menu. After scrolling, the bottom bar rises too
+   (TabBar.jsx, tabbar.css); ☰ above and Menu below balance each other.
    The bar's height drops to 64px with --nav-h.
    Each part's compact rule is written for .nav__inner:not([data-measuring]) > part:
    while useNavLayout checks whether the full row fits, it marks the row, and the parts
    lay out full for that moment (unseen) without touching anything outside the header.
    ========================================================= */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) {
+  /* Sign in (or your circle) sits close beside ☰, whose round target brings its own air */
+  --row-gap: 8px;
+  /* Its card hangs from the row's right end, between the gutters (drop-card.css): a card
+     hung from the button itself, a little in from the edge, wouldn't fit a phone */
+  position: relative;
+}
+
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__logo {
   width: 92px;
 }

@@ -77,7 +77,7 @@
   }
 }
 
-/* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
+/* The compact layout: Donate lives in the phone menu's foot (MenuRoot) */
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--donate {
   display: none;
 }

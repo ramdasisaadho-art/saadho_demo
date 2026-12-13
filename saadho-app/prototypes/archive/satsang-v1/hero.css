@@ -1,0 +1,465 @@
+/* =========================================================
+   Hero (Hero.jsx): the first view of the page, a scene rather than a banner.
+   The Satsang in the garden sits on the right and dissolves into the air the page rests
+   in (--mist: the paper, or the mountains' sky behind it); the words sit on that air.
+   Arriving, as a morning in the hills: the first frame is pure air, nothing in it. The
+   mist settles down into the valley, so the sky and the peaks clear first; Gurudev
+   emerges out of it, pale at first, then in his own colour. In that clearing the title's
+   words come into focus one after another, then the lede, the calls one by one, the
+   facts' hairline drawn and the facts. One thing at a time, in reading order; everything
+   is readable by about 3s. If the photo or the title's font is late, the first frame
+   holds (briefly, Hero.jsx) so nothing arrives before the scene it belongs to.
+   Resting: the photo breathes, very slowly; a little mist drifts at its foot.
+   Scrolling away (where scroll timelines exist): the layers part. The words lift off a
+   little faster than the page, Gurudev recedes and is taken by the cloud, and each line
+   fades only as it passes under the header. Nothing is pinned.
+   Reduced motion: the arrivals are keyframe plays, which end at once (base.css), so the
+   opening is simply there and nothing waits; scrolling away, only the light changes.
+   An element never carries both an arrival and a scroll-away animation (one would
+   replace the other): arrivals sit on inner layers, scroll-aways on their wrappers.
+   ========================================================= */
+
+.hero {
+  /* Its choreography: when each part arrives, and how slowly the scene lives */
+  --veil: 2.8s;          /* the morning mist settling away */
+  --photo-at: 0.2s;      /* Gurudev emerging under it… */
+  --settle: 7s;          /* …settling from a little close… */
+  --haze: 3.2s;          /* …and the mist over him thinning */
+  --breathe: 30s;        /* then breathing, once he has settled */
+  --drift: 48s;          /* the mist at the scene's foot */
+  --words-at: 0.8s;      /* the title's first word… */
+  --word-step: 0.18s;    /* …and each next one */
+  --lede-at: 1.45s;
+  --calls-at: 1.8s;      /* Join; Ask a moment after */
+  --call-step: 0.14s;
+  --facts-at: 2.05s;     /* the hairline drawn, then the facts (SatsangStrip) */
+  /* Every arrival holds its first frame while the opening waits (is-waiting, Hero.jsx);
+     the facts read it too */
+  --arrive-play: running;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 640px);
+  min-height: max(100svh, 640px);
+}
+
+.hero.is-waiting {
+  --arrive-play: paused;
+}
+
+/* ---------- The scene ---------- */
+
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow-x: clip;
+}
+
+/* Below the header, so its bar sits on open air */
+.hero__frame {
+  position: absolute;
+  top: var(--nav-h);
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  transform-origin: 62% 46%;
+}
+
+/* It dissolves into the air on its left, under the header, and at its foot */
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.5) 15%, #000 34%),
+    linear-gradient(180deg, transparent, #000 11%, #000 58%, rgba(0, 0, 0, 0.45) 74%, transparent 92%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.5) 15%, #000 34%),
+    linear-gradient(180deg, transparent, #000 11%, #000 58%, rgba(0, 0, 0, 0.45) 74%, transparent 92%);
+  mask-composite: intersect;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  animation:
+    hero-settle var(--settle) var(--ease-settle) var(--photo-at) both,
+    hero-breathe var(--breathe) ease-in-out calc(var(--photo-at) + var(--settle)) infinite alternate;
+  animation-play-state: var(--arrive-play);
+}
+
+/* Out of the air: from nothing, a little close, settling. It is whole early, while the
+   mist still covers it, so the scene behind never shows through him */
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+  18% {
+    opacity: 1;
+  }
+}
+
+/* …then, very slowly, it breathes, so the scene is alive while you read */
+@keyframes hero-breathe {
+  to {
+    transform: scale(calc(1 + 0.025 * var(--motion)));
+  }
+}
+
+/* The mist he emerges from: it lies over him a little longer than over the scene, so he
+   comes pale out of the air and then into his own colour (a change of light) */
+.hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--mist);
+  animation: hero-haze var(--haze) var(--ease-tone) var(--photo-at) both;
+  animation-play-state: var(--arrive-play);
+}
+
+@keyframes hero-haze {
+  from {
+    opacity: 0.8;
+  }
+}
+
+/* The cloud he recedes into as you scroll away: thicker at his foot */
+.hero__fog {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(0deg, var(--mist), var(--mist) 30%, color-mix(in srgb, var(--mist) 82%, transparent));
+}
+
+/* A soft clearing of air behind the words */
+.hero__air {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 36% at 16% 44%, color-mix(in srgb, var(--mist) 30%, transparent), transparent 74%);
+}
+
+/* Mist along the foot of the scene, before the photo and behind the words; it drifts,
+   and thins out at the very bottom, so the opening has no lower edge */
+.hero__mist {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  height: 52%;
+  background:
+    radial-gradient(36% 34% at 22% 58%, color-mix(in srgb, var(--mist) 88%, transparent), transparent 72%),
+    radial-gradient(32% 30% at 62% 66%, color-mix(in srgb, var(--mist) 82%, transparent), transparent 70%),
+    radial-gradient(28% 28% at 92% 60%, color-mix(in srgb, var(--mist) 66%, transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(0deg, transparent, #000 34%);
+  mask-image: linear-gradient(0deg, transparent, #000 34%);
+  animation: hero-drift var(--drift) ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translateX(calc(-3% * var(--motion)));
+  }
+  to {
+    transform: translateX(calc(3% * var(--motion)));
+  }
+}
+
+/* The air the page opens in: at first it fills the whole scene, then it settles down
+   into the valley as it thins, so the top clears first (the sky, the peaks, his face)
+   and the foot last, where the drifting mist stays. Clipped to the scene, so it never
+   lies over the next section. At rest it is gone. */
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__veil::before {
+  content: '';
+  position: absolute;
+  inset: -60% 0 0;
+  opacity: 0;
+  /* Solid from the scene's top edge down; the soft edge above it sinks into view */
+  background: linear-gradient(180deg, transparent, var(--mist) 37.5%);
+  animation: hero-clear var(--veil) var(--ease-tone) both;
+  animation-play-state: var(--arrive-play);
+}
+
+@keyframes hero-clear {
+  from {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(25% * var(--motion)));
+  }
+}
+
+/* ---------- The words ---------- */
+
+.hero__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--nav-h) + clamp(24px, 5vh, 56px));
+}
+
+.hero__copy {
+  margin-block: auto;
+  padding-block: clamp(16px, 4vh, 48px);
+  max-width: 560px;
+}
+
+/* Title: Fraunces light, the same voice as every heading, on two or three lines */
+.hero__title {
+  max-width: 7.2em;
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  /* Cap optical size so the hairlines stay sturdy at display size */
+  font-variation-settings: 'SOFT' 100, 'opsz' 72;
+}
+
+.hero__word,
+.hero__focus {
+  display: inline-block;
+}
+
+.hero__focus {
+  animation: hero-focus var(--dur-bloom) var(--ease-bloom) both;
+  animation-delay: calc(var(--words-at) + var(--i) * var(--word-step));
+  animation-play-state: var(--arrive-play);
+}
+
+/* Body voice, a little larger */
+.hero__lede {
+  margin-top: clamp(20px, 3vh, 30px);
+  max-width: 33ch;
+  font-size: var(--fs-statement-s);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.hero__arrive {
+  display: block;
+  animation: hero-arrive var(--dur-bloom) var(--ease-bloom) var(--lede-at) both;
+  animation-play-state: var(--arrive-play);
+}
+
+.hero__ctas {
+  margin-top: clamp(28px, 4.4vh, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+}
+
+/* A flex box, so the button inside sits on no text line (no strut below it) */
+.hero__call {
+  display: flex;
+  animation: hero-arrive var(--dur-bloom) var(--ease-bloom) both;
+  animation-delay: calc(var(--calls-at) + var(--i) * var(--call-step));
+  animation-play-state: var(--arrive-play);
+}
+
+.hero__strip {
+  --arrive: var(--facts-at);
+}
+
+/* A word comes into focus: out of a soft blur, rising a little */
+@keyframes hero-focus {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(calc(0.16em * var(--motion)));
+  }
+  60% {
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--motion)));
+  }
+}
+
+/* ---------- Scrolling away: the layers part ----------
+   Ranges follow the hero's own view timeline: exit 0% is its foot at the bottom of the
+   screen, exit 100% its foot at the top. Elsewhere the opening simply scrolls. */
+@supports (animation-timeline: view()) {
+  .hero {
+    view-timeline: --hero block;
+  }
+
+  /* Gurudev recedes: rising at about half the page's speed, a tenth smaller… */
+  .hero__frame {
+    animation: hero-recede linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 100%;
+  }
+
+  /* …and is taken by the cloud: the mist thickens over him, then he thins into the air
+     (changes of light, which stay under reduced motion) */
+  .hero__fog {
+    animation: hero-fog linear both;
+    animation-timeline: --hero;
+    animation-range: exit 4% exit 42%;
+  }
+
+  .hero__photo {
+    animation: hero-dissolve linear both;
+    animation-timeline: --hero;
+    animation-range: exit 26% exit 64%;
+  }
+
+  /* The words are nearest: they lift off a little faster than the page… */
+  .hero__copy {
+    animation: hero-lift linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 60%;
+  }
+
+  /* …and each line fades only as it passes under the header, never while it can be read */
+  .hero__out {
+    animation: hero-out linear both;
+    animation-timeline: view(block calc(var(--nav-h) + 6vh) 0px);
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    transform: translate3d(calc(3vw * var(--motion)), calc(40svh * var(--motion)), 0) scale(calc(1 - 0.1 * var(--motion)));
+  }
+}
+
+@keyframes hero-fog {
+  to {
+    opacity: 0.92;
+  }
+}
+
+@keyframes hero-dissolve {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-lift {
+  to {
+    transform: translateY(calc(-7vh * var(--motion)));
+  }
+}
+
+@keyframes hero-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Tablets and phones held upright: Gurudev above, the words below on the air.
+   A phone on its side (wide and short) keeps him beside the words, as on a laptop:
+   stacked, the photo alone would fill its screen ---------- */
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .hero__frame {
+    top: 0;
+    left: 0;
+    bottom: auto;
+    width: auto;
+    height: 58svh;
+    min-height: 360px;
+    transform-origin: 50% 40%;
+  }
+
+  .hero__photo {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), #000 calc(var(--nav-h) + 4%), #000 54%, rgba(0, 0, 0, 0.5) 76%, transparent 98%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), #000 calc(var(--nav-h) + 4%), #000 54%, rgba(0, 0, 0, 0.5) 76%, transparent 98%);
+  }
+
+  .hero__img {
+    object-position: 40% 18% !important;
+  }
+
+  .hero__mist {
+    height: 64%;
+  }
+
+  .hero__air {
+    background: linear-gradient(0deg, color-mix(in srgb, var(--mist) 62%, transparent), color-mix(in srgb, var(--mist) 50%, transparent) 46%, transparent 66%);
+  }
+
+  .hero__content {
+    padding-top: max(46svh, 290px);
+  }
+
+  .hero__copy {
+    margin-block: auto 24px;
+    padding: 0;
+  }
+
+  .hero__lede {
+    margin-top: 14px;
+    font-size: var(--fs-md);
+    line-height: 1.6;
+  }
+
+  .hero__ctas {
+    margin-top: 24px;
+    gap: 12px 24px;
+  }
+
+  @keyframes hero-recede {
+    to {
+      transform: translate3d(0, calc(26svh * var(--motion)), 0) scale(calc(1 - 0.08 * var(--motion)));
+    }
+  }
+}
+
+/* Short phones held upright (e.g. iPhone SE): the essentials stay: title, Join, date, time,
+   language */
+@media (max-width: 600px) and (max-height: 700px) {
+  .hero__lede {
+    display: none;
+  }
+}
+
+/* A phone on its side: the words keep to their own side of Gurudev, however small the phone */
+@media (max-height: 520px) and (min-width: 601px) {
+  .hero__copy {
+    max-width: 44vw;
+  }
+}
+
+/* The dissolve has its own layer so the arrival and scroll timelines keep their styles. */
+.hero__word .hero__dissolve {
+  display: inline-block;
+}
+
+.hero__lede .hero__dissolve {
+  display: block;
+}
+
+.hero__ctas .hero__dissolve {
+  display: flex;
+}
+
+.hero__lean {
+  position: absolute;
+  inset: 0;
+  transform-origin: inherit;
+  transition: transform 1100ms var(--ease-tone);
+}
+
+.hero[data-unfold-scene] .hero__lean {
+  transform: scale(calc(1 + 0.03 * var(--motion)));
+  transition: transform 1.8s var(--ease-settle);
+}

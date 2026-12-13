@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../../../lib/motion.js';
-import { reachAt, readPace, rippleGeometry } from './ripple.js';
+import { pulseFrom, reachAt } from './ripple.js';
 
 /**
  * Moving between the phone menu's levels (menu.css, "Moving between levels").
@@ -18,7 +18,8 @@ import { reachAt, readPace, rippleGeometry } from './ripple.js';
  * look nothing alike, so the name surfaces on the new page as the paper passes over it.
  * plan() measures where the ripples start (the pill), how far they must reach, and,
  * from their pace in the CSS (--pulse-pace, --pulse-clay-at, --pulse-paper-at on the
- * menu), when the paper will pass the name.
+ * menu), when the paper will pass the name (ripple.js, pulseFrom). (Donate without pages
+ * leaves the menu with the same pulse instead: usePulseExit.)
  *
  * The name is two elements, one in each level: the section's line in MenuRoot and its
  * level's heading (MenuLevel). Before the view changes, plan() measures where the one
@@ -29,7 +30,7 @@ import { reachAt, readPace, rippleGeometry } from './ripple.js';
  *
  * Returns
  *   step: { dir: 'in' | 'out', pulse? } while the view is the one it was planned for;
- *         null as the menu opens, or after a change made from outside (the bar's You),
+ *         null as the menu opens, or after a change made from outside (the app, not a tap here),
  *         which keep the menu's plain arrival. pulse: { x, y, r } the ripples' centre
  *         and reach, in the menu's own coordinates once it is scrolled to the top (the
  *         screen's, then); pace { ms, curve }, clayAt, paperAt: when each starts (ms);
@@ -65,19 +66,7 @@ export function useMenuSteps({ open, view, scroller }) {
       // The ripples start from the pill and reach past the farthest corner of the screen
       let pulse = null;
       if (dir === 'in' && opener && box && !still) {
-        const pill = opener.getBoundingClientRect();
-        const x = pill.left + pill.width / 2;
-        const y = pill.top + pill.height / 2 + box.scrollTop;
-        const css = getComputedStyle(box);
-        pulse = {
-          x,
-          y,
-          r: rippleGeometry({ x, y }).R,
-          pace: readPace(css.getPropertyValue('--pulse-pace')),
-          clayAt: readPace(css.getPropertyValue('--pulse-clay-at')).ms,
-          paperAt: readPace(css.getPropertyValue('--pulse-paper-at')).ms,
-          edge: parseFloat(css.getPropertyValue('--pulse-edge')) || 0,
-        };
+        pulse = pulseFrom(opener, box);
         const name = arriving?.getBoundingClientRect();
         const at = name ? { x: name.left + name.width / 2, y: name.top + name.height / 2 + box.scrollTop } : pulse;
         pulse.headAt = Math.round(pulse.paperAt + reachAt(pulse, pulse.r, at, pulse.pace));

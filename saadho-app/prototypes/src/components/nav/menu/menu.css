@@ -290,7 +290,8 @@
 }
 
 /* Donate's pulse itself: MenuPulse (menu-pulse.css). It passes over the sections, which
-   wait beneath it, covered, and under the level arriving on top: */
+   wait beneath it, covered, and under the level arriving on top (leaving for Donate's
+   page instead, usePulseExit, nothing arrives: it simply covers them): */
 .menu[data-pulse] .menu__level.is-shown {
   position: relative;
   z-index: 1;
@@ -307,7 +308,7 @@
   transition-delay: var(--head-at);
 }
 
-/* ---------- First level: the six sections, in the middle of the page ---------- */
+/* ---------- First level: the sections, in the middle of the page ---------- */
 
 /* The bottom bar steps away while the menu is open, so the foot sits near the edge */
 .menu__root {
@@ -583,6 +584,12 @@
   .menu__links a:hover {
     color: var(--ink);
   }
+}
+
+/* A group's small title over its lines, centred like them (LinkGroups) */
+.menu__group-label {
+  margin-top: 10px;
+  text-align: center;
 }
 
 /* The line under a section's pages: MoreLink (more-link.css), centred here */

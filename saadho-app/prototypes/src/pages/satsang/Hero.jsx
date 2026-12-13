@@ -8,12 +8,11 @@ import { prefersReducedMotion } from '../../lib/motion.js';
 import './hero.css';
 
 /**
- * The opening: a scene, not a banner. It opens in pure air; the morning mist settles into
- * the valley, and the Satsang in the garden emerges on the right, out of the air the page
- * rests in (paper, or the mountains behind it). In that clearing the title comes into
- * focus word by word, then the lede, the calls, and the next Satsang's facts on their
- * hairline. Scrolling away, the layers part: the words lift off, Gurudev recedes into
- * the cloud.
+ * The opening: one full screen, the photo edge to edge under a dark fade at the top (so
+ * the header reads) and at the foot. The title comes into focus word by word on the left,
+ * then the lede, the calls, and the next Satsang's facts along the bottom. The section is
+ * `data-nav="dark"`, so the header and bottom bar turn light over it. Join and Ask open
+ * their panels from the buttons (`panels`); while one is open the words dissolve.
  */
 export function Hero({ content: hero, next, following, status, now, panels }) {
   const titleRef = useRef(null);
@@ -22,20 +21,13 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
   // A dash stays with the word before it, never starting a line
   const lede = hero.lede.replaceAll('—', '\u2060—');
   return (
-    <section className={cx('hero', waiting && 'is-waiting')} aria-labelledby="hero-title" data-unfold-scene={panels.active}>
-      <div className="hero__scene">
-        <div className="hero__frame">
-          <div className="hero__lean">
-            <div className="hero__photo">
-              <Photo photo={hero.photo} className="hero__img" eager />
-              <span className="hero__fog" aria-hidden="true" />
-            </div>
-          </div>
-        </div>
-        <div className="hero__air" aria-hidden="true" />
-        <div className="hero__mist" aria-hidden="true" />
-        <div className="hero__veil" aria-hidden="true" />
+    <section className={cx('hero', waiting && 'is-waiting')} aria-labelledby="hero-title" data-unfold-scene={panels.active} data-nav="dark">
+      {/* The wrapper drifts with scroll (CSS); the photo inside does its slow settle on load */}
+      <div className="hero__media" style={{ '--pos': hero.photo?.position, '--pos-narrow': hero.photo?.positionNarrow }}>
+        {/* Photo sets its position inline, so it reads the one hero.css picked for this layout */}
+        <Photo photo={hero.photo} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager />
       </div>
+      <div className="hero__shade" aria-hidden="true" />
 
       <div className="container hero__content">
         <div className="hero__copy" ref={panels.column}>
@@ -45,7 +37,7 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
             {words.map((w, i) => (
               <Fragment key={i}>
                 {i > 0 && ' '}
-                <span className="hero__word hero__out">
+                <span className="hero__word">
                   <span className="hero__dissolve" data-unfold-fade>
                     <span className="hero__focus" style={{ '--i': i }}>
                       {w}
@@ -55,14 +47,14 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
               </Fragment>
             ))}
           </h1>
-          <p className="hero__lede hero__out">
+          <p className="hero__lede">
             <span className="hero__dissolve" data-unfold-fade>
               <span className="hero__arrive">{lede}</span>
             </span>
           </p>
           {/* Arriving and scrolling away are separate layers: each call arrives on its own
               (.hero__call), the row fades under the header as a whole (.hero__out) */}
-          <div className="hero__ctas hero__out">
+          <div className="hero__ctas">
             <span className="hero__dissolve" data-unfold-fade>
               <span className="hero__call" style={{ '--i': 0 }}>
                 <Button
@@ -83,9 +75,9 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
           </div>
         </div>
 
-        <div className="hero__strip hero__out">
+        <div className="hero__strip">
           <div data-unfold-fade>
-            <SatsangStrip session={next} following={following} status={status} now={now} tone="dark" arrive />
+            <SatsangStrip session={next} following={following} status={status} now={now} arrive />
           </div>
         </div>
       </div>
@@ -93,7 +85,7 @@ export function Hero({ content: hero, next, following, status, now, panels }) {
   );
 }
 
-// The longest the opening holds its first frame (pure air) for its photo and the title's
+// The longest the opening holds its first frame (the bare photo) for its photo and the title's
 // face, so a slow connection still sees the words in good time
 const SCENE_WAIT_MS = 1000;
 

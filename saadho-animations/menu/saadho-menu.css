@@ -104,6 +104,8 @@ html[data-menu-from="bottom"] :is(.menu-links li, .menu-foot) { --o:calc(7 - var
 .tab-icon .i-petal-l { transform-origin:100% 100%; }
 .tab-icon .i-petal-r { transform-origin:0 100%; }
 .tab-icon .i-body { transform-origin:50% 100%; }
+.tab-icon :is(.i-hall, .i-cap, .i-lamp) { transform-origin:50% 100%; }
+.tab-icon :is(.i-palm-l, .i-palm-r, .i-seam) { transform-box:view-box; transform-origin:13.3px 17.6px; }   /* about the wrists, where the palms meet */
 :is(.tab[aria-current="page"], .is-playing) .tab-icon, .tab-icon.is-playing { --play:calc(.85s * var(--menu-slow)); }
 :is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-sun { animation:tab-rise var(--play) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
 :is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-rays path { animation:tab-pop calc(var(--play) * .7) cubic-bezier(.3,.7,.3,1.2) var(--play-at, 0s) both; }
@@ -117,6 +119,13 @@ html[data-menu-from="bottom"] :is(.menu-links li, .menu-foot) { --o:calc(7 - var
 :is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-petal-r { animation:tab-open-r var(--play) cubic-bezier(.2,.8,.2,1.2) calc(var(--play-at, 0s) + var(--play) * .12) both; }
 :is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-head { animation:tab-nod var(--play) ease-out var(--play-at, 0s) both; }
 :is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-body { animation:tab-book calc(var(--play) * .8) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+/* Home: the hall rises under its roof, the cap settles on it, the lamp lights. Namo: the palms draw together and bow. */
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-hall { animation:tab-hall var(--play) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-cap { animation:tab-settle var(--play) ease-out calc(var(--play-at, 0s) + var(--play) * .14) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-lamp { animation:tab-flame var(--play) cubic-bezier(.3,.7,.3,1) calc(var(--play-at, 0s) + var(--play) * .4) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-palm-l { animation:tab-join-l calc(var(--play) * 1.3) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-palm-r { animation:tab-join-r calc(var(--play) * 1.3) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
+:is(.tab[aria-current="page"] .tab-icon, .tab-icon.is-playing) .i-seam { animation:tab-seam calc(var(--play) * 1.3) cubic-bezier(.2,.8,.2,1) var(--play-at, 0s) both; }
 @keyframes tab-rise { from { transform:translateY(3.5px) scale(.9); opacity:.25; } }
 @keyframes tab-pop { from { transform:scale(0); opacity:0; } }
 @keyframes tab-flame { 0% { transform:translateY(3px) scale(.2); opacity:0; } 55% { transform:translateY(-.5px) scale(1.15, 1.2); opacity:1; } 100% { transform:none; } }
@@ -125,6 +134,11 @@ html[data-menu-from="bottom"] :is(.menu-links li, .menu-foot) { --o:calc(7 - var
 @keyframes tab-open-l { from { transform:rotate(22deg); } }
 @keyframes tab-open-r { from { transform:rotate(-22deg); } }
 @keyframes tab-nod { 0% { transform:translateY(-3px); } 45% { transform:translateY(.7px); } 72% { transform:translateY(-.3px); } 100% { transform:none; } }
+@keyframes tab-hall { from { transform:scale(.9, .84); } }
+@keyframes tab-settle { 0% { transform:translateY(-3px); opacity:0; } 45% { transform:translateY(.6px); opacity:1; } 72% { transform:translateY(-.25px); } 100% { transform:none; } }
+@keyframes tab-join-l { 0% { transform:rotate(-16deg); } 50% { transform:none; } 72% { transform:rotate(-4deg); } 100% { transform:none; } }
+@keyframes tab-join-r { 0% { transform:rotate(16deg); } 50% { transform:none; } 72% { transform:rotate(-4deg); } 100% { transform:none; } }
+@keyframes tab-seam { 0%, 45% { transform:none; opacity:0; } 72% { transform:rotate(-4deg); opacity:1; } 100% { transform:none; } }
 
 /* ── Pressing ─────────────────────────────────────────────────────────────
    Hover leaves a trace of ink in the icon. Pressing squashes it and the ink starts to soak in.
@@ -134,7 +148,7 @@ html[data-menu-from="bottom"] :is(.menu-links li, .menu-foot) { --o:calc(7 - var
    Add .is-pressed to a tab on release for the spring and the ring. */
 .tab { position:relative; }
 .tab-icon .i-fill { opacity:0; transition:opacity calc(.3s * var(--menu-slow)) ease; }
-.tab-icon .i-book path:last-child { transition:fill calc(.3s * var(--menu-slow)); }
+.tab-icon .i-cut { transition:fill calc(.3s * var(--menu-slow)); }
 @media (hover:hover) {
   .tab:hover > .tab-icon .i-fill { opacity:.14; }
   .tab:hover > .tab-icon { transform:translateY(-1px); }
@@ -143,8 +157,9 @@ html[data-menu-from="bottom"] :is(.menu-links li, .menu-foot) { --o:calc(7 - var
 .tab:active > .tab-icon { transform:scale(.86); transition-duration:.1s; }
 :is(.tab[aria-expanded="true"], .tab[aria-pressed="true"]) > .tab-icon .i-fill, .tab-icon.is-filled .i-fill {
             opacity:1; transition:opacity calc(.45s * var(--menu-slow)) ease calc(.1s * var(--menu-slow)); }
-/* In the filled book the spine shows as a cut. --fill-cut is the colour behind the icon. */
-:is(.tab[aria-expanded="true"], .tab[aria-pressed="true"]) > .tab-icon .i-book path:last-child, .tab-icon.is-filled .i-book path:last-child {
+/* A filled icon's cuts (the book's spine, the hall's lamp, the seam between the palms) turn to light.
+   --fill-cut is the colour behind the icon. */
+:is(.tab[aria-expanded="true"], .tab[aria-pressed="true"]) > .tab-icon .i-cut, .tab-icon.is-filled .i-cut {
             fill:var(--fill-cut, #FBF6EE); transition-delay:calc(.1s * var(--menu-slow)); }
 
 .is-pressed > .tab-icon { animation:tab-release calc(.6s * var(--menu-slow)) cubic-bezier(.3,.7,.3,1); }

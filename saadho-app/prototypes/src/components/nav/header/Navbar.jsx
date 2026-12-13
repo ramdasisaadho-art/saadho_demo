@@ -17,8 +17,10 @@ import './navbar.css';
 /**
  * A still header. Nothing moves; only light changes.
  *
- * Laptop: logo · six links · Donate · Sign in (or, once signed in, your circle), always in place.
- * Phone:  logo · ☰, always (after scrolling, the bottom bar rises as well).
+ * Laptop: logo · the section links · Donate · Sign in (or, once signed in, your circle), always in place.
+ * Phone:  logo · Sign in (or your circle) · ☰, always (after scrolling, the bottom bar rises
+ *         as well). Donate lives in the phone menu's foot. While the phone menu is open,
+ *         Sign in or your circle steps away: the menu's foot holds them.
  *
  * At the top it is clear, with a soft shade behind it over photos. Once you scroll,
  * a pane of glass fades in: smoky over dark surfaces, milky over the cream page.
@@ -28,10 +30,10 @@ import './navbar.css';
  * onto the paper. Moving between links keeps the sheet open; its height follows each
  * list. Letting go folds it back up into the bar.
  *
- * Sign in and the account open a small card under themselves on hover (or tap): a quick
- * sign-in (number → one-time code), or your Sadhana Space pages and Sign out. The card
- * unfolds like the sheet; signing in or out, it folds away first, then your circle (or
- * "Sign in") eases into place while the items beside it drift over to make room.
+ * Sign in and the account open a small card under themselves on hover (or tap; on phones,
+ * a tap): a quick sign-in (number → one-time code), or your Sadhana Space pages and Sign
+ * out. The card unfolds like the sheet; signing in or out, it folds away first, then your
+ * circle (or "Sign in") eases into place while the items beside it drift over to make room.
  *
  * What it shows comes from the navigation content (useNavContent: navData.js now, the
  * CMS later); the same content drives the phone menu and bottom bar.
@@ -43,7 +45,7 @@ import './navbar.css';
  * glassTone: 'auto' (adapts as above) | 'light' (always milky once scrolled).
  * burgerRef: attached to the ☰ button, so the app can drain the menu's ripple back into it.
  * rowRef: attached to the row, so the app can tell whether the full header fits (useNavLayout).
- * compact: the logo · ☰ layout is showing (its CSS follows <html data-nav-layout>).
+ * compact: the logo · Sign in · ☰ layout is showing (its CSS follows <html data-nav-layout>).
  * pulse: Donate's pulse while it plays in the phone menu (useMenuSteps), so the logo and
  *   ☰ turn cream exactly where its clay passes beneath them (usePulseMarks, PulseEcho).
  */
@@ -66,14 +68,14 @@ export function Navbar({
   const header = useRef(null);
   const nav = useNavContent();
   const panelKeys = useMemo(() => nav.panels.map((s) => s.key), [nav]);
-  const menus = useNavMenus(header, { panelKeys });
+  const menus = useNavMenus(header, { panelKeys, compact });
   const { close } = menus;
 
-  // Any open panel or card lets go when the page scrolls past the top, the phone menu
-  // opens, or the header hands over to the compact layout (where its sheet has no links)
+  // Any open panel or card lets go when the page scrolls past the top or the phone menu
+  // opens (and when the layout changes: useNavMenus)
   useEffect(() => {
     close();
-  }, [scrolled, menuOpen, compact, close]);
+  }, [scrolled, menuOpen, close]);
 
   const openSection = nav.panels.find((s) => s.key === menus.openKey);
   const panelOpen = Boolean(openSection);
@@ -160,9 +162,9 @@ export function Navbar({
           />
         )}
         {user ? (
-          <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} />
+          <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} away={menuOpen} />
         ) : (
-          <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} />
+          <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} away={menuOpen} />
         )}
         <MenuButton open={menuOpen} onClick={onToggleMenu} buttonRef={burgerRef} echo={echoes?.burger} />
       </div>

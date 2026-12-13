@@ -4,7 +4,7 @@ import { formatDay, formatSatsangTime } from '../../lib/satsang.js';
 
 const PANEL_IDS = { join: 'satsang-join-panel', ask: 'satsang-ask-panel' };
 
-/** Both launch sites open the same sheets and share a single contact draft. */
+/** The hero opens the Join and Ask sheets, which share a single contact draft. */
 export function useSatsangPanels(next, status) {
   const join = useRef(null);
   const ask = useRef(null);
@@ -13,13 +13,12 @@ export function useSatsangPanels(next, status) {
 
   const launch = { join, ask, visible, status };
   const hero = usePanelLaunchers('hero', launch);
-  const closing = usePanelLaunchers('closing', launch);
   const when = [`${formatDay(next.start)}, ${formatSatsangTime(next.start)}`, next.language].filter(Boolean).join(' · ');
   const shared = { person, setPerson };
   const onVisibilityChange = (panel) => (anchor) => setVisible(anchor && { panel, site: anchor.site });
 
   return {
-    hero, closing,
+    hero,
     join: { ...shared, id: PANEL_IDS.join, controllerRef: join, when, onVisibilityChange: onVisibilityChange('join') },
     ask: { ...shared, id: PANEL_IDS.ask, controllerRef: ask, onVisibilityChange: onVisibilityChange('ask') },
   };

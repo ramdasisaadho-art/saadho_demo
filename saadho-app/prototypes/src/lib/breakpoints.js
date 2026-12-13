@@ -3,7 +3,7 @@
 */
 
 /**
- * Narrow screens always use the navigation's compact layout (logo · ☰, the phone menu and
+ * Narrow screens always use the navigation's compact layout (logo · Sign in · ☰, the phone menu and
  * the bottom bar). This is its only definition: useNavLayout combines it with whether the
  * full header fits, and the CSS follows the result (data-nav-layout on <html>), not a
  * media query of its own.

@@ -20,8 +20,8 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js
   src/pages/               pages, each with its copy in a content.js
   scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs,
-                           sync-himalaya.mjs (icons, emblems and the Himalaya backdrop from
-                           ../saadho-animations)
+                           sync-himalaya.mjs (icons, emblems and the footer's Himalaya scene,
+                           drawn from ../saadho-animations)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
@@ -115,7 +115,7 @@ Editors will add sections, write long labels and swap photos. Nothing may break.
 - **Measure, don't compute.** Never derive sizes from item counts or magic numbers. The
   header sheet measures its open panel; the drop card measures its contents.
 - **Text may wrap.** Rows use `min-height` plus padding, never a fixed `height`.
-- **Never overflow.** The header switches to logo · ☰ whenever its row doesn't fit
+- **Never overflow.** The header switches to logo · Sign in · ☰ whenever its row doesn't fit
   (`useNavLayout` sets `data-nav-layout` on `<html>`). Every part's CSS follows that
   attribute, not its own copy of a media query. The narrow breakpoint is defined only in
   `lib/breakpoints.js`.

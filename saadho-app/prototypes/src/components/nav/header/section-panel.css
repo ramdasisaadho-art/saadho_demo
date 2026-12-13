@@ -71,6 +71,7 @@
 /* Rows settle in one after another, just behind the fold's edge as it passes them.
    Leaving, they simply fade where they are (no drift), then reset unseen. */
 .nav__panel-links li,
+.nav__panel-label,
 .nav__panel-more {
   opacity: 0;
   transform: translateY(calc(8px * var(--motion)));
@@ -80,6 +81,7 @@
 }
 
 .nav__item.is-open .nav__panel-links li,
+.nav__item.is-open .nav__panel-label,
 .nav__item.is-open .nav__panel-more {
   opacity: 1;
   transform: none;

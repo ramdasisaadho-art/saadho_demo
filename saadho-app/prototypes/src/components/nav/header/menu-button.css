@@ -7,6 +7,7 @@
    close mark as the menu opens (WaveIcon.jsx); a press shows as a soft round shade. */
 .nav__burger {
   position: relative;
+  flex: none;
   display: none;
   place-items: center;
   width: 48px;
@@ -68,7 +69,8 @@
   transition-duration: var(--dur-press);
 }
 
-/* The compact layout: logo · ☰ (useNavLayout sets data-nav-layout on <html>) */
+/* The compact layout: logo · Sign in (or your circle) · ☰ (useNavLayout sets
+   data-nav-layout on <html>) */
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__burger {
   display: grid;
 }

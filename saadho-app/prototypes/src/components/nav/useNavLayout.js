@@ -6,7 +6,7 @@ import { NAV_COMPACT } from '../../lib/breakpoints.js';
 /**
  * Which layout the navigation uses, decided in one place:
  *   'full'     the laptop header: logo · section links · Donate · Sign in / you
- *   'compact'  logo · ☰, with the phone menu and the bottom bar
+ *   'compact'  logo · Sign in / you · ☰, with the phone menu and the bottom bar
  *
  * Compact on narrow screens (NAV_COMPACT), and also whenever the full header's row
  * doesn't fit the window. So whatever the content (more sections, longer labels, edited

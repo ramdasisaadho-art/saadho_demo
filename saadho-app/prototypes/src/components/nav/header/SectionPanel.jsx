@@ -5,7 +5,8 @@ import { MoreLink } from '../../MoreLink.jsx';
 import './section-panel.css';
 
 /**
- * Inside the unfolded sheet: the section's pages as one quiet list under the logo,
+ * Inside the unfolded sheet: the section's pages (in their groups, each with its small
+ * title) as one quiet list under the logo,
  * and its photo resting on the right, printed onto the paper (section-panel.css).
  * No title: the bright link right above already says where you are.
  * The photo opens in black and white and colour blooms from the face (BloomPhoto).
@@ -19,7 +20,7 @@ import './section-panel.css';
  * onHeight(px): told its height while it's open, measured before the paint (useNavSheet).
  */
 export function SectionPanel({ section, open, loadPhoto, onHeight, onNavigate }) {
-  const { items, footer, photo } = section;
+  const { groups, items, footer, photo } = section;
   const box = useRef(null);
   useLayoutEffect(() => {
     const el = box.current;
@@ -35,7 +36,7 @@ export function SectionPanel({ section, open, loadPhoto, onHeight, onNavigate })
     <div ref={box} className="nav__panel">
       {photo && <BloomPhoto photo={photo} shown={open} load={loadPhoto || open} className="nav__panel-media" fetchPriority="low" />}
       <div className="container nav__panel-inner">
-        <ArrowList items={items} divided className="nav__panel-links" onNavigate={onNavigate} />
+        <ArrowList groups={groups} divided className="nav__panel-links" labelClassName="nav__panel-label" onNavigate={onNavigate} />
         {footer && (
           <MoreLink
             hint={footer.hint}

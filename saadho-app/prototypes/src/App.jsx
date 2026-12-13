@@ -19,11 +19,10 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
                                       sign in from the header with any number and any 6 digits)
     ?avatar=photo                     the signed-in person has a profile photo (default: their initial)
     ?name=0                           …and hasn't given their name yet (their card shows how they signed in)
+    ?namo=done                        …and has completed Namo Abhyas (the bar's fourth tab reads Teachings)
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
-    ?menu=next                        phone menu: feature the next Satsang above Donate / You
+    ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons
-    ?bg=paper                         use the plain paper backdrop (the default is the Himalayas)
-    ?dusk=alpenglow                   use the rose evening above the ashram
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
 const params = new URLSearchParams(window.location.search);
@@ -31,9 +30,15 @@ const params = new URLSearchParams(window.location.search);
 // Prototype sign-in: remembered in this browser only (storage may be unavailable)
 // The sample person's profile: their name (asked when they register; their card shows it,
 // and their initial comes from it), a profile photo if they've added one, and the number
-// or email they sign in with (their card falls back to it if there's no name yet)
+// or email they sign in with (their card falls back to it if there's no name yet), and
+// the milestones they've reached
 const BASE_USER = { name: params.get('name') === '0' ? '' : 'Vani Sharma', contact: '+91 98765 43210' };
-const SAMPLE_USER = params.get('avatar') === 'photo' ? { ...BASE_USER, photo: SAMPLE_AVATAR } : BASE_USER;
+const SAMPLE_USER = {
+  ...BASE_USER,
+  ...(params.get('avatar') === 'photo' ? { photo: SAMPLE_AVATAR } : null),
+  // What they have completed (the content's tabBar `before` is matched against it)
+  milestones: params.get('namo') === 'done' ? ['namo-abhyas'] : [],
+};
 const USER_KEY = 'saadho-proto-user';
 // The app holds only the sign-in itself ({ contact }); the person is always built from
 // the profile above, so it can never be missing a field (as a real site would fetch it)
@@ -90,7 +95,7 @@ export default function App() {
   const [menuView, setMenuView] = useState(null);
   // The navigation's content: navData.js for now; later the CMS's, passed in its place
   const navContent = DEFAULT_NAV;
-  // Full header, or logo · ☰ (narrow screens, or whenever the full row doesn't fit):
+  // Full header, or logo · Sign in · ☰ (narrow screens, or whenever the full row doesn't fit):
   // decided once here, for the header, the phone menu and the bottom bar alike
   const navRow = useRef(null);
   const compact = useNavLayout(navRow);
@@ -98,9 +103,8 @@ export default function App() {
   // window), the menu closes (freeing the page's scroll and the header's look). Adjusted
   // during render, so the full header never draws a frame in the menu's state.
   if (menuOpen && !compact) setMenuOpen(false);
-  // The menu's ripple spreads from the button you pressed (the ☰, or the bar's Menu or
-  // You) and always drains back into the header's ×, the button that closes it. The
-  // header waits to clear its glass until the ripple has spread under it.
+  // The menu's ripple spreads from the button you pressed (the ☰, or the bar's Menu) and
+  // always drains back into the header's ×, the button that closes it. The header waits to clear its glass until the ripple has spread under it.
   const [menuOrigin, setMenuOrigin] = useState(null);
   const [menuDelay, setMenuDelay] = useState(null);
   const burgerRef = useRef(null); // the header's ☰ / ×, where the ripple drains back to
@@ -130,22 +134,6 @@ export default function App() {
     },
     [menuOpen],
   );
-  // The bar's You: opens the menu straight at sign-in or your Sadhana Space; again closes it
-  const youView = menuView === 'signin' || menuView === 'account';
-  const openYou = useCallback(
-    (e) => {
-      if (menuOpen && youView) {
-        drainToClose();
-        setMenuOpen(false);
-        return;
-      }
-      openFrom(e);
-      setMenuView(user ? 'account' : 'signin');
-      setMenuOpen(true);
-    },
-    [menuOpen, youView, user],
-  );
-
   return (
     <NavContentProvider content={navContent}>
       <a className="skip-link" href="#main">
@@ -169,11 +157,7 @@ export default function App() {
       />
       {/* The page rests behind the open menu: out of reach of focus and readers */}
       <div inert={menuOpen}>
-        <SatsangPage
-          now={now}
-          backdrop={params.get('bg') === 'paper' ? 'paper' : undefined}
-          dusk={params.get('dusk') === 'alpenglow' ? 'alpenglow' : 'warm'}
-        />
+        <SatsangPage now={now} />
         <Footer />
       </div>
       <MenuOverlay
@@ -200,9 +184,7 @@ export default function App() {
         live={live}
         textOnly={params.get('bar') === 'text'}
         menuOpen={menuOpen}
-        menuView={menuView}
         onToggleMenu={toggleMenu}
-        onOpenYou={openYou}
       />
     </NavContentProvider>
   );

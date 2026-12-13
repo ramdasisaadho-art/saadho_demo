@@ -23,6 +23,13 @@
  *            timeline     false      always use the frame loop, even where scroll timelines exist
  *            seed         integer    varies the small ridge, tree and cloud details (default 7)
  *
+ * Still picture: HimalayaBg.footerSceneSvg({ footerColor, dusk, seed, tolerance }) returns the page's end state (the
+ *            evening sky, ranges, clouds, the ashram on its knoll, the footer's near ridge and the lit
+ *            lamp) as one SVG string, with no DOM, so it works in node too (require this file). Its paths are
+ *            trimmed to the frame and simplified to within `tolerance` units (default .7, under a pixel).
+ *            build-footer-scene.mjs writes it to footer-scene.svg. The live site serves that
+ *            still image on its footer instead of running this script.
+ *
  * Page needs: keep the page colour on <html>/<body> (the scene sits at z-index -1), and leave
  * about max(140px, 16vw) of space above the footer: its ridge, trees and the ashram are drawn there.
  * With prefers-reduced-motion (or intensity 0) nothing moves: the scene holds a middle view of the
@@ -86,6 +93,7 @@
   // glow: the afterglow on the edge of a night's shadow, as it climbs the land and as it lifts
   var DUSKS = {
     warm: { C: WARM, tone: '#F0D0B7', glow: '#E6A88C',
+      skyStops: '<stop offset="0" stop-color="#F7EBDF"/><stop offset=".38" stop-color="#F5E0CD"/><stop offset=".62" stop-color="#F0D0B7"/><stop offset="1" stop-color="#E9C6AC"/>',
       sky: 'radial-gradient(60% 45% at 70% 40%,rgba(255,212,172,.8),rgba(255,212,172,0) 72%),' +
            'linear-gradient(180deg,#F7EBDF 0%,#F5E0CD 38%,#F0D0B7 62%,#E9C6AC 100%)' },
     alpenglow: { C: ALPENGLOW, tone: '#E9C4BE', glow: '#D99CA4',
@@ -551,6 +559,110 @@
   function mixA(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   function css(a) { return 'rgb(' + Math.round(a[0]) + ',' + Math.round(a[1]) + ',' + Math.round(a[2]) + ')'; }
 
+  /* ------------------------------------------------------------------- layers */
+  // Both passes (day, dusk) replay the same random sequence, so they share identical geometry.
+  function paintScene(C, v, seed) {
+    var rand = rng(seed), noise = makeNoise(rng(seed * 7 + 1)), noise2 = makeNoise(rng(seed * 13 + 5));
+    return [
+      skyClouds(C, v + 's', rand),
+      snowRange(C, v + 'r', rand, noise, noise2, seed),
+      peakClouds(C, v + 'p', rand),
+      midRidges(C, v + 'm', noise2, noise, seed),
+      valleyClouds(C, v + 'v', rand),
+      nearRidges(C, v + 'n', noise, noise2, seed),
+      forest(C, v + 'w', noise, noise2, seed),
+      foreClouds(C, v + 'f', rand)
+    ];
+  }
+  // Where each layer sits (see mount, "The descent", for what the fields mean)
+  function layerSpec() {
+    var spec = [
+      { y0: 150, y1: 700, oy: -118, T: -7, lift: .44, dx: 6, mx: 300 },                // sky clouds
+      { y0: 370, y1: 0, oy: -118, T: -5.5, lift: .46, dusk: 1, deep: 1 },              // snow range
+      { y0: 470, y1: 900, oy: -118, T: -3.5, lift: .47, dx: -4, dusk: 1, mx: 300 },    // clouds on the flanks, cloud sea
+      { y0: 480, y1: 0, oy: 100, T: 13, lift: .49, dusk: 1, deep: 1 },                 // forested foothills
+      { y0: 640, y1: 900, oy: 100, T: 18, lift: .5, dx: -5, dusk: 1, mx: 300 },        // valley clouds
+      { y0: 480, y1: 0, oy: 150, T: 23, lift: .52, dusk: 1, deep: 1 },                 // near wooded ridges
+      { y0: 480, y1: 0, oy: 205, T: 27, lift: .58, dusk: 1, deep: 1 },                 // deodar forest
+      { y0: 820, y1: 1060, oy: 150, T: 29, lift: .6, dx: -9, dusk: 1, mx: 300 }        // drifting mist below
+    ];
+    // 1vh is at most 1600/150 = 10.7 artwork units (the scene is at least 150vh wide)
+    spec.forEach(function (L) { if (L.deep) L.y1 = Math.ceil(VH - L.oy + (1.5 * Math.abs(L.T) + 100 * L.lift) * 10.7 + 40); });
+    return spec;
+  }
+
+  /* ------------------------------------------------- the footer's scene, as one still picture */
+  // The page's end state (everything scrolled to the bottom, evening light, the footer's ridge and
+  // lamp) flattened into one SVG string, with no DOM and no script needed to show it. Layers sit
+  // where the descent leaves them for a 1600x900 screen whose footer starts at FOOT_TOP; only the
+  // band from FRAME_TOP down to the footer's top edge is kept. The sky is solid at the bottom and
+  // left to the page to dissolve at the top. The grain and the veil of the live scene are left out.
+  var FOOT_TOP = 380, FRAME_TOP = 40, MARGIN = 40;
+  // Shrinks the paths of a layer for a still picture (they hold only M, L and Z). `box` is the frame in
+  // the layer's own coordinates, with a margin: pieces wholly outside it are dropped, points far beyond it
+  // pulled in to it (the ridges are filled down to DEEP and run off the sides), straight runs reduced to
+  // their ends (within `tol`, below a pixel at the picture's size) and the numbers rounded to `places` decimals (whole units by default).
+  function compactPaths(svg, box, tol, places) {
+    var k = Math.pow(10, places || 0);
+    var rdp = function (p, a, b, out) {
+      var dx = p[b][0] - p[a][0], dy = p[b][1] - p[a][1], len = Math.sqrt(dx * dx + dy * dy), worst = -1, at = 0;
+      for (var i = a + 1; i < b; i++) {
+        var d = len ? Math.abs(dy * (p[i][0] - p[a][0]) - dx * (p[i][1] - p[a][1])) / len : Math.hypot(p[i][0] - p[a][0], p[i][1] - p[a][1]);
+        if (d > worst) { worst = d; at = i; }
+      }
+      if (worst > tol) { rdp(p, a, at, out); rdp(p, at, b, out); } else out.push(p[b]);
+    };
+    return svg.replace(/ d="([^"]*)"/g, function (m, d) {
+      var out = '';
+      d.split('M').slice(1).forEach(function (sub) {
+        var closed = sub.indexOf('Z') >= 0;
+        var pts = sub.replace('Z', '').split('L').map(function (q) { return q.split(',').map(Number); });
+        var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        pts.forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+        if (x1 < box[0] || x0 > box[2] || y1 < box[1] || y0 > box[3]) return;
+        pts = pts.map(function (q) { return [Math.min(box[2], Math.max(box[0], q[0])), Math.min(box[3], q[1])]; });
+        var keep = [pts[0]];
+        rdp(pts, 0, pts.length - 1, keep);
+        var last = null, str = '';
+        keep.forEach(function (q) {
+          var x = Math.round(q[0] * k) / k, y = Math.round(q[1] * k) / k;
+          if (last && last[0] === x && last[1] === y) return;
+          str += (last ? 'L' : 'M') + x + ',' + y;
+          last = [x, y];
+        });
+        out += str + (closed ? 'Z' : '');
+      });
+      return ' d="' + out + '"';
+    });
+  }
+
+  function footerSceneSvg(opts) {
+    opts = opts || {};
+    var seed = opts.seed == null ? 7 : opts.seed;
+    var dusk = DUSKS[opts.dusk] || DUSKS.warm;
+    var fc = hexRGB(opts.footerColor || FOOTER_FALLBACK);
+    var layers = paintScene(dusk.C, 'fs', seed);
+    var cover = VH - FOOT_TOP + CROWN_H;           // how much of the screen the footer and its ridge cover
+    var body = '';
+    layerSpec().forEach(function (L, i) {
+      var MX = L.mx || 60, h = L.y1 - L.y0;
+      var x = -MX + (L.dx || 0) * VW / 100;        // the sideways drift the descent ends on
+      var y = L.y0 + L.oy - L.T * VH / 100 - L.lift * cover;
+      // the frame (plus a margin) in the layer's own coordinates
+      var box = [-MX - x - MARGIN, L.y0 - y + FRAME_TOP - MARGIN, -MX - x + VW + MARGIN, L.y0 - y + FOOT_TOP + MARGIN];
+      body += '<svg x="' + f1(x) + '" y="' + f1(y) + '" width="' + (VW + 2 * MX) + '" height="' + h + '" viewBox="' + (-MX) + ' ' + L.y0 + ' ' + (VW + 2 * MX) + ' ' + h + '">' + compactPaths(layers[i], box, opts.tolerance == null ? .7 : opts.tolerance) + '</svg>';
+    });
+    var crown = crownSvgs(seed, fc, dusk).map(function (c) {
+      return compactPaths(c, [-MARGIN, -MARGIN, CROWN_W + MARGIN, CROWN_H + MARGIN], .3, 1).replace('<svg ', '<svg x="0" y="' + (FOOT_TOP - CROWN_H) + '" width="' + CROWN_W + '" height="' + CROWN_H + '" ').replace(' xmlns="http://www.w3.org/2000/svg"', '');
+    }).join('');
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ' + FRAME_TOP + ' ' + VW + ' ' + (FOOT_TOP - FRAME_TOP) + '" preserveAspectRatio="xMidYMax slice" focusable="false">' +
+      '<defs><linearGradient id="fs-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + VH + '">' + dusk.skyStops + '</linearGradient>' +
+      '<radialGradient id="fs-sun" gradientUnits="userSpaceOnUse" cx="1120" cy="360" r="1" gradientTransform="translate(1120 360) scale(960 405) translate(-1120 -360)">' +
+      '<stop offset="0" stop-color="rgb(255,212,172)" stop-opacity=".8"/><stop offset=".72" stop-color="rgb(255,212,172)" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect x="0" y="0" width="' + VW + '" height="' + VH + '" fill="url(#fs-sky)"/><rect x="0" y="0" width="' + VW + '" height="' + VH + '" fill="url(#fs-sun)"/>' +
+      body + crown + '</svg>';
+  }
+
   /* ------------------------------------------------------------------- styles */
   var GRAIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .26 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
@@ -597,20 +709,7 @@
     var dusk = DUSKS[opts.dusk] || DUSKS.alpenglow;
     var u = 'hbg' + (++uidCounter) + '-';
 
-    // Both passes replay the same random sequence, so day and dusk share identical geometry.
-    function paint(C, tag) {
-      var rand = rng(seed), noise = makeNoise(rng(seed * 7 + 1)), noise2 = makeNoise(rng(seed * 13 + 5)), v = u + tag;
-      return [
-        skyClouds(C, v + 's', rand),
-        snowRange(C, v + 'r', rand, noise, noise2, seed),
-        peakClouds(C, v + 'p', rand),
-        midRidges(C, v + 'm', noise2, noise, seed),
-        valleyClouds(C, v + 'v', rand),
-        nearRidges(C, v + 'n', noise, noise2, seed),
-        forest(C, v + 'w', noise, noise2, seed),
-        foreClouds(C, v + 'f', rand)
-      ];
-    }
+    var paint = function (C, tag) { return paintScene(C, u + tag, seed); };
     var day = paint(DAY, 'a'), eve = paint(dusk.C, 'b');
 
     // The descent. Each layer is drawn once and only slides:
@@ -623,18 +722,7 @@
     //           whole view rises behind the footer's ridge like far ranges behind a near one
     //   dx      sideways drift over the descent, in vw (clouds only);  mx: side margin for that drift
     //   deep    a solid ridge: its band is extended downwards so it never shows a bottom edge
-    var spec = [
-      { y0: 150, y1: 700, oy: -118, T: -7, lift: .44, dx: 6, mx: 300 },                // sky clouds
-      { y0: 370, y1: 0, oy: -118, T: -5.5, lift: .46, dusk: 1, deep: 1 },              // snow range
-      { y0: 470, y1: 900, oy: -118, T: -3.5, lift: .47, dx: -4, dusk: 1, mx: 300 },    // clouds on the flanks, cloud sea
-      { y0: 480, y1: 0, oy: 100, T: 13, lift: .49, dusk: 1, deep: 1 },                 // forested foothills
-      { y0: 640, y1: 900, oy: 100, T: 18, lift: .5, dx: -5, dusk: 1, mx: 300 },        // valley clouds
-      { y0: 480, y1: 0, oy: 150, T: 23, lift: .52, dusk: 1, deep: 1 },                 // near wooded ridges
-      { y0: 480, y1: 0, oy: 205, T: 27, lift: .58, dusk: 1, deep: 1 },                 // deodar forest
-      { y0: 820, y1: 1060, oy: 150, T: 29, lift: .6, dx: -9, dusk: 1, mx: 300 }        // drifting mist below
-    ];
-    // 1vh is at most 1600/150 = 10.7 artwork units (the scene is at least 150vh wide)
-    spec.forEach(function (L) { if (L.deep) L.y1 = Math.ceil(VH - L.oy + (1.5 * Math.abs(L.T) + 100 * L.lift) * 10.7 + 40); });
+    var spec = layerSpec();
 
     var root = document.createElement('div');
     root.className = 'hbg';
@@ -926,7 +1014,10 @@
     };
   }
 
-  window.HimalayaBg = { mount: mount };
+  var api = { mount: mount, footerSceneSvg: footerSceneSvg };
+  if (typeof module === 'object' && module.exports) module.exports = api;   // node: the pure part only
+  if (typeof window === 'undefined') return;
+  window.HimalayaBg = api;
 
   var script = document.currentScript;
   if (script && !script.hasAttribute('data-manual')) {

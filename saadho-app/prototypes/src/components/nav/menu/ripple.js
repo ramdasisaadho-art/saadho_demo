@@ -27,6 +27,29 @@ export function rippleGeometry(origin) {
   return { o, R, W, H };
 }
 
+/**
+ * Donate's pulse, spreading from `pill` over the menu (useMenuSteps, usePulseExit,
+ * MenuPulse): its centre, in the menu's own coordinates (`box`, the menu's scroller), the
+ * reach past the farthest corner, and its pace from the CSS (menu.css: --pulse-pace,
+ * --pulse-clay-at, --pulse-paper-at, --pulse-edge), so script and CSS never drift apart.
+ * Returns { x, y, r, pace: { ms, curve }, clayAt, paperAt, edge }.
+ */
+export function pulseFrom(pill, box) {
+  const at = pill.getBoundingClientRect();
+  const x = at.left + at.width / 2;
+  const y = at.top + at.height / 2 + box.scrollTop;
+  const css = getComputedStyle(box);
+  return {
+    x,
+    y,
+    r: rippleGeometry({ x, y }).R,
+    pace: readPace(css.getPropertyValue('--pulse-pace')),
+    clayAt: readPace(css.getPropertyValue('--pulse-clay-at')).ms,
+    paperAt: readPace(css.getPropertyValue('--pulse-paper-at')).ms,
+    edge: parseFloat(css.getPropertyValue('--pulse-edge')) || 0,
+  };
+}
+
 /** A button's ripple origin: its centre and size (a tap area is about 48px). */
 export const originOf = (el) => {
   const r = el?.getBoundingClientRect?.();

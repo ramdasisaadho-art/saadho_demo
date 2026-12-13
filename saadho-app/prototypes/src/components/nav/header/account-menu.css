@@ -62,6 +62,16 @@
   align-items: center;
   justify-content: flex-end;
   margin-left: calc(var(--pair-gap) - var(--row-gap));
+  /* Back from stepping away (below) with the header's light */
+  transition: opacity var(--tone-t);
+}
+
+/* While the phone menu is open, its foot holds your space, so your circle steps away (away
+   in AccountMenu, which also takes it out of reach): it fades at the header's pace as the
+   menu's ripple comes, and returns with the header's light as the ripple drains */
+.nav__item--account.is-away {
+  opacity: 0;
+  transition: opacity var(--tone) var(--ease-tone);
 }
 
 /* Signing in or out, the two cross-fade: while the card folds away, the label (or your
@@ -207,7 +217,10 @@
   }
 }
 
-/* The compact layout: the ☰ and the phone menu take over (menu-button.css) */
+/* The compact layout: just left of ☰ at the top right (menu-button.css), with no Donate
+   beside it. Its card hangs from the row's end there (navbar.css, drop-card.css), so the
+   item stays unpositioned */
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--account {
-  display: none;
+  position: static;
+  margin-left: 0;
 }

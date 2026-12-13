@@ -1,9 +1,37 @@
 .footer {
+  position: relative;
   --foot: 32px;
+  /* The scene's band above the footer's top edge (footer-scene.svg is 1600 wide by 340 tall):
+     its natural proportion, but never shorter than a phone needs to keep the ashram readable.
+     The page keeps this room clear, so nothing of it is ever covered. */
+  --scene-h: max(220px, 21.25vw);
+  margin-top: var(--scene-h);
   background: var(--bark);
   color: var(--on-dark-2);
   padding-block: 72px var(--foot);
   font-size: var(--fs-sm);
+}
+
+/* The scene sits on the footer's top edge, and its sky dissolves into the paper above, with no
+   line. On a narrow band it is cropped to the sides, keeping the ashram (at 60% across) in view.
+   Reduced motion: only a fade, which stays. */
+.footer__scene {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: var(--scene-h);
+  object-fit: cover;
+  object-position: 60% 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+.footer__scene.is-in {
+  opacity: 1;
 }
 
 /* The page ends here, so the room the bottom bar takes (TabBar, --tabbar-room) is the footer's
@@ -28,10 +56,17 @@
   max-width: 28ch;
 }
 
+/* However many columns the content makes (one for the plain links, one per section with
+   pages), they share the width and wrap beneath each other when they no longer fit */
 .footer__cols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 32px 24px;
+}
+
+/* A group's small title is the page's label, quieter here on the dark */
+.footer__groups {
+  --group-label: color-mix(in srgb, var(--on-dark) 40%, transparent);
 }
 
 .footer__title {
@@ -83,8 +118,5 @@
 @media (max-width: 860px) {
   .footer__top {
     grid-template-columns: 1fr;
-  }
-  .footer__cols {
-    grid-template-columns: 1fr 1fr;
   }
 }

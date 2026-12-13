@@ -43,43 +43,33 @@ function release(e) {
 }
 
 /**
- * Phone bottom bar: the content's shortcuts (up to three: Satsang · Wisdom · Sadhana), then
- * You and Menu, sharing the width equally.
+ * Phone bottom bar: the content's shortcuts (four: Home · Satsang · Programs · Teachings,
+ * or Namo Abhyas in its place), then Menu, sharing the width equally. A shortcut is a
+ * section or a page; one may change with the person: it shows its `before` (Namo Abhyas)
+ * until the signed-in person has that milestone (user.milestones), then its own words
+ * (Teachings). A signed-out visitor sees `before`. All of it is in the navigation content
+ * (navContent.js tabBar), which is also what the current page (active, a key) is matched against.
  * Hidden at the top of the page; rises once you scroll. Glass like the header:
  * smoky over dark sections, milky over the cream page.
  * It steps away while the menu is open (the header's × closes the menu), and keeps
  * its look as it goes, so nothing flips mid-slide.
  *
  * The icons are drawn with the logo's brush, as designed in saadho-animations/menu:
- * the sun rising over the water, the open book whose edge is the logo's wave with the
- * drop as its flame, the lotus, head and shoulders, and the mark's two waves for Menu.
- * The current page's icon is in clay, a touch heavier, and plays once (the sun rises,
+ * the home, the sun rising over the water, the lotus, the open book whose edge is the logo's
+ * wave with the drop as its flame, Namo Abhyas's own drawing, and the mark's two waves for
+ * Menu. The current page's icon is in clay, a touch heavier, and plays once (the sun rises,
  * the book opens, the lotus opens) the first time the bar rises on a page.
  * Pressing, as designed there too: hover leaves a trace of ink in the icon, a press
  * squashes it as the ink soaks in, and releasing springs it back, plays it and spreads a
  * ring from it. The tab of the page you're on is selected: its icon filled, its label
  * resting on the logo's wave (each tab simply opens its page).
  *
- * You: "Sign in" until you sign in, then "You" (your photo shows inside the menu).
- *      It opens the menu straight at the quick sign-in or your Sadhana Space.
- * Live: from 7:30 AM IST on Sunday, Satsang reads "Live" in clay and leads to the
- *      Live Satsang page. Colour and a word, nothing blinking.
+ * Live: from 7:30 AM IST on Sunday, the live section's tab (Satsang) reads "Live" in clay and
+ *      leads to the Live Satsang page. Colour and a word, nothing blinking.
  * textOnly: words only, the current one in clay on a fine line (as in the header).
  */
-export function TabBar({
-  active,
-  shown,
-  surface = 'light',
-  user,
-  live,
-  textOnly,
-  menuOpen,
-  menuView,
-  onToggleMenu,
-  onOpenYou,
-}) {
+export function TabBar({ active, shown, surface = 'light', user, live, textOnly, menuOpen, onToggleMenu }) {
   const nav = useNavContent();
-  const youOpen = menuOpen && (menuView === 'signin' || menuView === 'account');
 
   // The current page's icon plays once, as the bar first rises on this page; done once
   // its play has ended (tabbar.css), so it never replays
@@ -105,12 +95,14 @@ export function TabBar({
 
   return (
     <nav ref={bar} className={cls} aria-label="Quick links" inert={!shown}>
-      {/* Shortcuts to sections, from the navigation content (navContent.js tabBar) */}
-      {nav.tabBar.map((t) => {
+      {/* The shortcuts, from the navigation content (navContent.js tabBar) */}
+      {nav.tabBar.map((entry) => {
+        // Until the person has the milestone, the shortcut shows its `before`
+        const t = entry.before && !user?.milestones?.includes(entry.before.milestone) ? entry.before : entry;
         const isLive = live && nav.live?.section === t.key;
         return (
           <a
-            key={t.key}
+            key={entry.key}
             className={cx('tabbar__item', isLive && 'is-live')}
             href={isLive ? nav.live.href : t.href}
             aria-current={active === t.key ? 'page' : undefined}
@@ -122,20 +114,6 @@ export function TabBar({
           </a>
         );
       })}
-
-      <button
-        className="tabbar__item"
-        aria-expanded={youOpen}
-        aria-controls="site-menu"
-        aria-label={user ? nav.account.label : nav.signIn.label}
-        onClick={(e) => {
-          release(e);
-          onOpenYou(e);
-        }}
-      >
-        {!textOnly && <TabIcon name="you" />}
-        <TabLabel>{user ? nav.account.short : nav.signIn.label}</TabLabel>
-      </button>
 
       <button
         className="tabbar__item"

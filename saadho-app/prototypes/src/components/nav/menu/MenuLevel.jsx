@@ -2,7 +2,7 @@ import { cx } from '../../../lib/cx.js';
 import './menu.css';
 
 /**
- * One level of the phone menu below the six sections (a section's pages, Sign in, or
+ * One level of the phone menu below the sections (a section's pages, Sign in, or
  * your Sadhana Space): its name above its contents, all centred. The logo's wave opens
  * under the name, pointing down to what it holds; tap the name to fold the level away
  * again, as you tapped it to open (menu.css).

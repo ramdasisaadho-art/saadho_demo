@@ -1,22 +1,14 @@
 import { cx } from '../lib/cx.js';
 import { ArrowIcon } from './icons/BrushIcons.jsx';
+import { LinkGroups } from './LinkGroups.jsx';
 import './arrow-list.css';
 
-/**
- * Rows of pages in the light serif voice (arrow-list.css). Hovering a row, the others
- * step back; yours leans in and turns clay as a small brush arrow is drawn on beside it.
- *
- * items:    [{ label, href }]
- * size:     'md' (the header's section panels) | 'sm' (the small account card)
- * divided:  hairlines between rows, like the lists on the page (a parent can draw them in)
- * onNavigate: called when a row is followed (to close whatever holds the list)
- * Each row carries --i (its position), for parents that stagger the rows' arrival.
- */
-export function ArrowList({ items, size = 'md', divided = false, className, onNavigate }) {
+/** The rows themselves; `from` is the position of the first, for the arrival stagger. */
+function Rows({ items, from, onNavigate }) {
   return (
-    <ul className={cx('arrow-list', `arrow-list--${size}`, divided && 'arrow-list--divided', className)}>
+    <ul>
       {items.map((l, i) => (
-        <li key={l.href + l.label} style={{ '--i': i }}>
+        <li key={l.href + l.label} style={{ '--i': from + i }}>
           <a href={l.href} onClick={onNavigate}>
             <span>{l.label}</span>
             <ArrowIcon />
@@ -24,5 +16,34 @@ export function ArrowList({ items, size = 'md', divided = false, className, onNa
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Rows of pages in the light serif voice (arrow-list.css). Hovering a row, the others
+ * step back; yours leans in and turns clay as a small brush arrow is drawn on beside it.
+ *
+ * items:    [{ label, href }]
+ * groups:   [{ label, items }] instead of items: each group's title over its rows
+ *           (LinkGroups), the rows counting on through them
+ * size:     'md' (the header's section panels) | 'sm' (the small account card)
+ * divided:  hairlines between rows, like the lists on the page (a parent can draw them in)
+ * labelClassName: where the parent places the groups' titles
+ * onNavigate: called when a row is followed (to close whatever holds the list)
+ * Each row carries --i (its position), for parents that stagger the rows' arrival.
+ */
+export function ArrowList({ items, groups, size = 'md', divided = false, className, labelClassName, onNavigate }) {
+  const cls = cx('arrow-list', `arrow-list--${size}`, divided && 'arrow-list--divided', className);
+  if (!groups) {
+    return (
+      <div className={cls}>
+        <Rows items={items} from={0} onNavigate={onNavigate} />
+      </div>
+    );
+  }
+  return (
+    <LinkGroups groups={groups} className={cls} labelClassName={labelClassName}>
+      {(rows, from) => <Rows items={rows} from={from} onNavigate={onNavigate} />}
+    </LinkGroups>
   );
 }
