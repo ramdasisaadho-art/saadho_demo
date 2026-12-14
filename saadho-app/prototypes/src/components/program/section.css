@@ -1,0 +1,33 @@
+/* The shell of a program page's content section (Section.jsx): the padding, the surface and the
+   colours its parts read. The paper is the page's own, so it paints nothing. */
+
+.program-section {
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  /* The clay that passes contrast on cream (ochre does not) */
+  --section-accent: var(--clay-600);
+  --section-line: var(--line);
+  padding-block: var(--section-y);
+  color: var(--section-ink);
+  /* Anchors and "scroll to" land below the header */
+  scroll-margin-top: var(--nav-h);
+}
+
+.program-section--sand {
+  background: var(--paper-2);
+  --section-line: var(--line-strong);
+}
+
+.program-section--night {
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--clay-300);
+  --section-line: var(--line-dark);
+  background: var(--bark);
+}
+
+.program-section__body--column {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+

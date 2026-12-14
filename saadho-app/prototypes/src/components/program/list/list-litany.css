@@ -1,0 +1,80 @@
+/* A list as a litany (ListLitany.jsx): one narrow centred column of verses, each between
+   hairlines, each closed by its number in Devanagari. */
+
+.list-litany {
+  /* A chant is held narrower than reading text, like the letter above it */
+  --litany-w: 26em;
+  /* A verse's rule being drawn, and its words coming up to full ink: at a breath's pace */
+  --litany-read: var(--dur-slow) var(--ease-calm);
+}
+
+.list-litany__items {
+  max-width: var(--litany-w);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.list-litany__item {
+  position: relative;
+  padding-block: var(--section-item-gap);
+}
+
+/* The rules: one over each verse, and one closing the last. Each is drawn out from the axis
+   once its verse is read (a still fade under reduced motion: --motion) */
+.list-litany__item::before,
+.list-litany__items::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--section-line);
+  opacity: 0;
+  transform: scaleX(calc(1 - var(--motion)));
+}
+
+.list-litany__item::before {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.list-litany__item.is-read::before,
+.list-litany__items.is-read::after {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--litany-read),
+    opacity var(--litany-read);
+}
+
+/* Unread, a verse waits in the soft ink; read, it comes up to the full */
+.list-litany__text {
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+  transition: color var(--litany-read);
+}
+
+.list-litany__item.is-read .list-litany__text {
+  color: var(--section-ink);
+}
+
+/* The first verse leads: more room round it than the six that answer it */
+.list-litany__item--lead {
+  padding-block: calc(var(--section-item-gap) * 1.5);
+}
+
+/* ॥ ३ ॥ in the Devanagari face (Fraunces has no Devanagari digits), at the smallest felt
+   line's size: a number under the verse, not a heading over it */
+.list-litany__verse {
+  display: block;
+  margin-top: calc(var(--section-item-gap) / 2);
+  font-family: var(--font-devanagari);
+  color: var(--section-accent);
+}
+
+.list-litany__outro {
+  max-width: var(--litany-w);
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}

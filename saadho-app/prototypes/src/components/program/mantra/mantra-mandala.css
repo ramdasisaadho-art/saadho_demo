@@ -1,0 +1,255 @@
+/* The mantra as a yantra (MantraMandala.jsx): on a band of clay or pale gold (its tone), ॐ
+   at the centre, the syllables and the mala's beads on a ring around it, each syllable's
+   reading outside.
+
+   The figure is one drawing: its rings and its Devanagari are sized by its own width (cqi),
+   so it scales as a whole from a phone to a laptop, while the readings keep their roles. A
+   place on a ring is an angle (--a, a share of a turn from the top, clockwise) and a radius;
+   CSS works out where that falls (sin, cos), so any number of syllables sits evenly. */
+
+.mantra-mandala {
+  /* Room inside the band, above and below the figure */
+  --band-y: calc(var(--section-head-gap) * 1.25);
+  /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The name, word by word: under the title, as the head's mark */
+.mantra-mandala__terms {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The band ---------- */
+
+/* Clay from edge to edge, as the invitation's band: its parts read cream, the readings' small
+   words the soft ochre (ochre itself is too dark to read on clay), and ॐ and the beads the
+   soft gold. It holds the stacking context the light is laid in. The tone sets the colours
+   the figure reads (--mandala-*), so the gold below changes nothing else */
+.mantra-mandala__band {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--section-head-gap);
+  padding-block: var(--band-y);
+  text-align: center;
+  --section-ink: var(--on-clay);
+  --section-ink-2: color-mix(in srgb, var(--on-clay) 82%, transparent);
+  --section-accent: var(--ochre-soft);
+  --mandala-ground: var(--clay-600);
+  --mandala-script: var(--section-ink);
+  --mandala-om: var(--ochre-soft);
+  --mandala-bead: var(--ochre-soft);
+  color: var(--section-ink);
+}
+
+/* Pale gold, as MantraRow's Om band (the same ground, so the two golds are one band), for a
+   page whose clay band comes just before. Its words read as on the paper: the syllables and
+   ॐ in clay, the sounds in ink, the elements in clay (both AA for small type on the gold),
+   the bridge in the second ink; the beads in ochre, darker than the gold, as a mala's are */
+.mantra-mandala--gold .mantra-mandala__band {
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  --mandala-ground: var(--ochre-soft);
+  --mandala-script: var(--section-accent);
+  --mandala-om: var(--section-accent);
+  --mandala-bead: var(--ochre);
+}
+
+.mantra-mandala__band::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 -100vmax;
+  background: var(--paper-grain), var(--mandala-ground);
+}
+
+/* ---------- The figure ---------- */
+
+.mantra-mandala__figure {
+  container-type: inline-size;
+  position: relative;
+  /* As wide as a phone allows; on a laptop, wide enough to hold the band */
+  width: min(100%, 34rem);
+  /* A little less tall than wide, with its centre a little low: a reading stands above the
+     top syllable, while those at the foot lie beside theirs, so the drawing reaches further
+     up than down */
+  aspect-ratio: 1 / 0.92;
+  margin-inline: auto;
+  --cy: 53%;
+  /* The ring the syllables and beads stand on, and the one their readings start from */
+  --ring: 25cqi;
+  --outer: 35cqi;
+  /* The syllables, and ॐ, sized as parts of the drawing (geometry) */
+  --script: 13.5cqi;
+  --om: 19cqi;
+  /* Devanagari's letters hang in the upper part of their line: set this much lower, their
+     bodies, not their boxes, sit on the ring (geometry) */
+  --hang: 0.14;
+  /* Breaths before the round begins: none without an Om */
+  --om-beats: 0;
+}
+
+/* Om is said first: the round waits three breaths, while ॐ is written and its light comes up,
+   so Na follows a written ॐ rather than racing it (its write is --dur-settle) */
+.mantra-mandala__figure--om {
+  --om-beats: 3;
+}
+
+/* Each syllable is a layer over the whole figure, so its parts are placed on the rings */
+.mantra-mandala__syllable {
+  position: absolute;
+  inset: 0;
+  /* Its turn in the round, after Om: one syllable to a breath */
+  --at: calc((var(--i) + var(--om-beats)) * var(--dur-syllable));
+}
+
+/* On the ring: written on in its turn, cream on the clay */
+.mantra-mandala__script {
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--ring));
+  top: calc(var(--cy) - cos(var(--a)) * var(--ring));
+  translate: -50% calc(-50% + var(--script) * var(--hang));
+  white-space: nowrap;
+  --delay: var(--at);
+  --invocation-write: var(--dur-slow) var(--ease-calm);
+  --type-display-size: var(--script);
+  color: var(--mandala-script);
+}
+
+/* Outside the ring, read where a seal's inscription runs: its box set outward from its
+   place, so it leans away from the ring whichever side it is on */
+.mantra-mandala__reading {
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--outer));
+  top: calc(var(--cy) - cos(var(--a)) * var(--outer));
+  translate: calc(-50% + 50% * sin(var(--a))) calc(-50% - 50% * cos(var(--a)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  /* A long element wraps to a second line rather than reaching past a phone's edge */
+  max-width: 4.75em;
+}
+
+.mantra-mandala__sound {
+  color: var(--section-ink);
+}
+
+.mantra-mandala__element {
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* An element's emblem, once drawn, over its reading: the size of a letter or two (geometry) */
+.mantra-mandala__emblem {
+  --delay: var(--at);
+  width: 28px;
+  height: 28px;
+}
+
+/* The mala's beads on the ring between the syllables, in the tone's bead colour, each
+   touched in turn after the syllable before it */
+.mantra-mandala__bead {
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--ring));
+  top: calc(var(--cy) - cos(var(--a)) * var(--ring));
+  translate: -50% -50%;
+  --delay: calc((var(--i) + var(--om-beats)) * var(--dur-syllable));
+  color: var(--mandala-bead);
+}
+
+/* ॐ at the centre: written first, as the mantra begins, in the tone's colour for it */
+.mantra-mandala__om {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  translate: -50% calc(-50% + var(--om) * var(--hang));
+}
+
+.mantra-mandala__om-script {
+  --invocation-write: var(--dur-settle) var(--ease-calm);
+  --type-display-size: var(--om);
+  color: var(--mandala-om);
+}
+
+.mantra-mandala__om-sound {
+  color: var(--mandala-om);
+}
+
+/* The light at the centre, added to the clay so it warms toward amber (as the invitation's
+   diya does), coming up as ॐ is written and breathing after, while the round is said */
+.mantra-mandala__light {
+  --lamp-heart: color-mix(in srgb, var(--ochre-soft) 30%, var(--ochre));
+  --lamp-tone: var(--ochre);
+  --lamp-glow: 60%;
+  --lamp-glow-mid: 22%;
+  --lamp-mid-at: 40%;
+  --lamp-at: var(--cy);
+  --lamp-reach: 70cqi;
+  --lamp-shape: 1;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+/* On the gold, the light gilds the ground (Lamplight's 'gild'), as on MantraRow's band: full
+   ochre at its heart, so ॐ stands in saturated gold light, half as strong at its middle so it
+   fades smoothly to the plain gold, reaching a little less far than on the clay, so the
+   readings stay on the plain gold */
+.mantra-mandala--gold .mantra-mandala__light {
+  --lamp-heart: var(--ochre);
+  --lamp-glow: 100%;
+  --lamp-glow-mid: 50%;
+  --lamp-mid-at: 45%;
+  --lamp-reach: 62cqi;
+}
+
+/* The narrowest phones (a figure under 360px: the page's column at 390 and less): the
+   readings are type, not drawing, so they keep their size while the rings shrink with the
+   figure, and Ya / Space and Ma / Water reached within 7px of the column's edge at 360. On
+   the gold, the rings draw in a little, so the side readings keep a gutter's room inside the
+   page's own (geometry), and a long element wraps a little sooner, so it holds there too.
+   Asked of the figure, the syllables' and beads' container */
+@container (max-width: 22.5rem) {
+  .mantra-mandala--gold .mantra-mandala__syllable,
+  .mantra-mandala--gold .mantra-mandala__bead {
+    --ring: 23cqi;
+    --outer: 31.5cqi;
+  }
+
+  .mantra-mandala--gold .mantra-mandala__reading {
+    max-width: 4em;
+  }
+}
+
+.mantra-mandala__bridge {
+  max-width: 26em;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- After the band, on the paper ---------- */
+
+.mantra-mandala__om-text,
+.mantra-mandala__body {
+  margin: var(--band-y) auto 0;
+  text-align: center;
+}
+
+.mantra-mandala__om-text {
+  max-width: 24em;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.mantra-mandala__body {
+  color: var(--section-ink-2);
+}
+
+.mantra-mandala__om-text + .mantra-mandala__body {
+  margin-top: var(--section-head-gap);
+}
+
+.mantra-mandala__body > * + * {
+  margin-top: var(--section-para-gap);
+}

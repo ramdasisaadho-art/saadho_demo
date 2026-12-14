@@ -1,0 +1,39 @@
+import { useRef } from 'react';
+import { cx } from '../../../lib/cx.js';
+import { useInView } from '../../../lib/hooks.js';
+import { Emblem } from '../../icons/Emblem.jsx';
+import { Quote } from '../../Quote.jsx';
+import { Lamplight } from '../Lamplight.jsx';
+import './lamp-voice.css';
+
+/**
+ * Someone's words held in a lamp's light (ProseLamp on the paper, ProseNight in the dark,
+ * ProseBand on the clay): the passage's emblem (a diya) is painted on above them, and as it
+ * lights a pool of warm light comes up around the words, then breathes, very slowly, like a
+ * flame in still air. Without an emblem the light alone holds them.
+ *
+ * size:     the words' size (Quote). The parent tunes the light (Lamplight, --lamp-*) and the
+ *           diya on its root (lamp-voice.css).
+ * lit:      when to light it. Left out, it lights as it comes into view; true / false lets
+ *           the parent decide (when it lights something else with it).
+ * additive: the light adds to the colour beneath it (Lamplight's blend 'add'). The voice then
+ *           doesn't isolate, so its light reaches that ground: the parent holds the stacking
+ *           context.
+ * children: anything said after the words (a sacred line), held in the same light.
+ */
+export function LampVoice({ quote, emblem, size, lit, additive = false, className, children }) {
+  const ref = useRef(null);
+  const auto = lit === undefined;
+  const seen = useInView(ref, 0.5);
+  return (
+    <div
+      ref={auto ? ref : undefined}
+      className={cx('lamp-voice', additive && 'lamp-voice--additive', className)}
+    >
+      <Lamplight lit={auto ? seen : lit} blend={additive ? 'add' : 'lay'} />
+      {emblem && <Emblem className="lamp-voice__diya" name={emblem} drawn={auto ? seen : lit} />}
+      <Quote quote={quote.text} name={quote.name} size={size} align="center" marks />
+      {children}
+    </div>
+  );
+}

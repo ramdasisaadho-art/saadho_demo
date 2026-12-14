@@ -1,6 +1,10 @@
-/* Someone's words (Quote.jsx): no card, no quote glyph, no avatar.
+/* Someone's words (Quote.jsx): no card, no quote glyph, no avatar badge.
    The words take the colour around them; the name is a softer shade of it, after a short line. */
 
+/* A parent (or an element around the quote) may set:
+     --quote-line  the length of the short line by the name (32px)
+     --quote-name  the colour of the name and its lines (a softer shade of the words), an accent
+   They are read with their defaults where they are used, so a value set further out reaches in */
 .quote {
   position: relative;
   isolation: isolate;
@@ -20,17 +24,18 @@
   align-items: center;
   gap: 14px;
   margin-top: 22px;
-  color: color-mix(in srgb, currentColor 62%, transparent);
+  color: var(--quote-name, color-mix(in srgb, currentColor 62%, transparent));
 }
 
 .quote--l figcaption {
   margin-top: 30px;
 }
 
-.quote figcaption::before {
+.quote figcaption::before,
+.quote--center figcaption::after {
   content: '';
   flex: none;
-  width: 32px;
+  width: var(--quote-line, 32px);
   height: 1px;
   background: currentColor;
   opacity: 0.6;
@@ -40,6 +45,25 @@
 /* The opening mark hangs in the margin, so the words themselves line up (marks) */
 .quote--marks blockquote p:first-child {
   text-indent: -0.42em;
+}
+
+/* Centred (align="center"): the name between two lines keeps the row on the axis, and the
+   mark no longer hangs, since there is no edge for the words to line up on */
+.quote--center {
+  text-align: center;
+}
+
+/* Lines set on an axis wrap evenly, or a lone word hangs off the middle */
+.quote--center blockquote p {
+  text-wrap: balance;
+}
+
+.quote--center figcaption {
+  justify-content: center;
+}
+
+.quote--center.quote--marks blockquote p:first-child {
+  text-indent: 0;
 }
 
 /* A warm light that passes over a voice while it is read (arrive) */

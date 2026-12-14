@@ -1,0 +1,76 @@
+/* Prose as a letter, with Gurudev's words on a band of clay (ProseBand.jsx).
+
+   The band stays in the letter's column, so its words keep the letter's measure; only its
+   colour runs out to the screen's edges (a layer behind it, as wide as any screen, which the
+   section clips at its sides). It is set apart from the paper around it by more room than the
+   letter's own gaps, as a section is. */
+
+.prose-band {
+  /* Room inside the band, above and below its words: half again the gap under a section's
+     head, so the band is a held moment, not a section of its own */
+  --band-y: calc(var(--section-head-gap) * 1.5);
+  /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
+  overflow-x: clip;
+  --letter-voice-gap: var(--section-head-gap);
+}
+
+.prose-band__band {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--band-y);
+  color: var(--on-clay);
+  /* The diya's light stays on the clay: it ends at the band's edges, not on the paper */
+  overflow-y: clip;
+  /* The name and its lines in the soft ochre: ochre itself is too dark to read on clay */
+  --quote-name: var(--ochre-soft);
+  --quote-line: 40px;
+}
+
+/* The clay, edge to edge, with the paper's grain in it so it is the same handmade sheet, dyed */
+.prose-band__band::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  background: var(--paper-grain), var(--clay-600);
+}
+
+/* The diya's light on the clay. Ochre laid over terracotta only muddies it, so the light is
+   added (screen): pale cream-ochre at the flame, ochre around it, then nothing, which lifts
+   the clay toward amber the way a lamp warms a wall. It is gathered close: its heart is the
+   flame, and it only just reaches the first line, faint by then, so the cream words keep their
+   contrast. It comes up and breathes as night's does (lamp-voice.css). */
+.prose-band__voice {
+  --lamp-heart: color-mix(in srgb, var(--ochre-soft) 30%, var(--ochre));
+  --lamp-tone: var(--ochre);
+  --lamp-glow: 64%;
+  --lamp-glow-mid: 20%;
+  --lamp-mid-at: 38%;
+  /* Wider than tall, so on a phone, where the band's room above the diya is least, it fades
+     out before the band's top edge rather than being cut by it */
+  --lamp-reach: 17rem;
+  --lamp-shape: 2;
+  /* The flame sits a little under halfway down the drawing */
+  --lamp-at: calc(var(--diya-rise) + var(--diya) * 0.45);
+  /* Small, the size of a few letters, so the words stay first (geometry); in the words' cream */
+  --diya: clamp(44px, 44px + 12 * var(--type-grow), 56px);
+  --diya-ink: currentColor;
+  /* Its flame paler than the light it throws, so it stays the brightest point */
+  --diya-gold: color-mix(in srgb, var(--ochre-soft) 55%, var(--ochre));
+  --diya-rise: 0px;
+  --diya-gap: var(--section-item-gap);
+}
+
+/* The sacred line, after his name: written on once the emblem is painted */
+.prose-band__invocation {
+  --delay: var(--dur-settle);
+  margin-top: var(--section-item-gap);
+  color: var(--ochre-soft);
+}
+
+/* The sign-off under the closing line: a stroke of the brush, in the clay that passes
+   contrast on cream, at its real size */
+.prose-band__sign {
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-accent, var(--clay-600));
+}

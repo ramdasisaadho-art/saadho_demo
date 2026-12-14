@@ -1,0 +1,25 @@
+/* Prose as a letter in the dark (ProseNight.jsx).
+
+   On the bark the accents are ochre, the lamp's own colour, which reads on the dark where on
+   the paper it can't. The lamp is tuned up: in a dark room a small flame lights far more of
+   the space around it. */
+
+.prose-night {
+  --section-accent: var(--ochre);
+}
+
+.prose-night__voice {
+  --lamp-glow: 36%;
+  --lamp-glow-mid: 14%;
+  --lamp-reach: 34rem;
+  --lamp-at: 42%;
+  --diya: clamp(40px, 40px + 12 * var(--type-grow), 52px);
+  /* Lit by its own flame: the diya's ink is the cream of the words, not their softer shade */
+  --diya-ink: var(--on-dark);
+  --quote-name: var(--ochre);
+}
+
+.prose-night__invocation {
+  margin-top: var(--section-title-gap);
+  color: var(--ochre);
+}

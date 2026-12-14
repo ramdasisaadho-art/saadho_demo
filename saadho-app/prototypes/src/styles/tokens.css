@@ -83,6 +83,19 @@
   --glass-smoky: #1a120c;
   --glass-milky-filter: blur(24px) saturate(1.5) brightness(1.04);
   --glass-smoky-filter: blur(24px) saturate(1.4);
+  /* The pane's light: a soft sheen from the top left, and its edges (a highlight above and
+     below; the milky pane also a warm hairline and a soft shadow on the page). Shared by the
+     header's glass and the section navigator's, which carries it on while it shows */
+  --glass-milky-sheen: radial-gradient(70% 160% at 12% -60%, rgba(255, 255, 255, 0.55), transparent 60%);
+  --glass-smoky-sheen: radial-gradient(70% 160% at 12% -60%, rgba(255, 240, 215, 0.14), transparent 60%);
+  --glass-milky-edges:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 0 var(--edge-soft),
+    0 14px 34px -22px rgba(45, 30, 20, 0.3);
+  --glass-smoky-edges:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 245, 230, 0.14);
 
   /* ---------- Type ----------
      One calm voice in a few roles. A role is a whole recipe: family, weight, size,
@@ -115,6 +128,11 @@
      display size. A separate token, because a comma-joined var() breaks on `normal`. */
   --serif-axes-display: 'SOFT' 100, 'opsz' 72;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Sacred lines in Devanagari (a mantra, an invocation): the serif has none, so a serif made
+     for it, whose light weight sits with Fraunces 300. index.html loads weight 300 only, and
+     the browser fetches its files (about 65KB) only where such a line shows. It leads the
+     stack: after the serif, the generic `serif` would answer first with a system face */
+  --font-devanagari: 'Noto Serif Devanagari', var(--font-serif);
 
   /* The scale. Small steps sit a major second apart (×1.125, rounded to whole pixels)
      around the 17px body: close steps, because a quiet page tells things apart by voice
@@ -234,6 +252,8 @@
     0 28px 56px -24px rgba(30, 20, 12, 0.4);
 
   /* Layers: everything that floats, in one order */
+  --z-sectionnav: 40; /* a page's section navigator, the header's second line: under the
+                         header's sheets and the phone menu, which simply cover it */
   --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
   --z-header: 50;
   --z-tabbar: 60;
@@ -243,7 +263,16 @@
   /* Layout */
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
-  --section-y: clamp(80px, 10vw, 144px);
+  /* Trial: 64px on phones (was 80), so a section's core fits one phone screen */
+  --section-y: clamp(64px, 10vw, 144px);
+  /* Inside a page section (components/program): the same few gaps everywhere, so a variant
+     of a section keeps the rhythm of the others */
+  --section-eyebrow-gap: 12px;  /* the small label sits close to the title it names */
+  --section-title-gap: 16px;    /* the title and the line that opens under it read as one head */
+  --section-head-gap: clamp(2rem, 2rem + 16 * var(--type-grow), 3rem);  /* head to content: 32 on a phone, a little more on a laptop */
+  --section-item-gap: 20px;     /* between the items of a list: rows, steps, questions */
+  --section-para-gap: 1em;      /* between paragraphs, in step with the text around */
+  --measure: 34em;              /* a comfortable line of reading text, which a section's column keeps */
   --nav-h: 84px;      /* the header bar; 64px on phones & tablets (below) */
   --tabbar-h: 64px;   /* the phone bottom bar, before the safe area */
   --pair-gap: 14px;   /* Donate and you, side by side (header, phone menu): close, so they read as a pair */
@@ -266,6 +295,9 @@
   --dur-bloom: 1.6s;     /* colour blooming into a photo */
   --dur-settle: 2.2s;    /* a photo settling back from slightly close */
   --stagger: 45ms;       /* between lines arriving one after another */
+  /* From one syllable of a mantra to the next, as each is written on in turn: the pace of a
+     slow chant, one syllable to a breath out (the mantra section's designs) */
+  --dur-syllable: 640ms;
   /* Curves */
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   /* Light and colour changing (glass, shade, text): even, unhurried, no jump at the start */
@@ -285,6 +317,12 @@
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
   --unfold: var(--dur-unfold) var(--ease-unfold);
   --fold: var(--dur-fold) var(--ease-fold);
+  /* A bar's light (glass, paper, text) as a sheet unfolds beneath it: gentler than at rest;
+     and as it folds, waiting for the sheet to fold first, then clearing gentlest of all.
+     The header and the section navigator's sheet share it, so the two change as one */
+  --tone-sheet-open: 340ms;
+  --tone-sheet-fold: 520ms;
+  --tone-sheet-fold-delay: 300ms;
   /* The phone menu's ripple, spreading from the button pressed and draining back into
      it (menu.css). The header times itself by it too (ripple.js reads --ripple-open). */
   --ripple-open: 740ms cubic-bezier(0.62, 0, 0.2, 1);

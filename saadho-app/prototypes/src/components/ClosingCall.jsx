@@ -1,3 +1,4 @@
+import { cx } from '../lib/cx.js';
 import { Button } from './Button.jsx';
 import { ArrowIcon } from './icons/BrushIcons.jsx';
 import './closing-call.css';
@@ -7,11 +8,14 @@ import './closing-call.css';
  * room above and below. It sits between a dark section and the painted footer, so the
  * painting's sky always follows paper.
  * text, note?, cta?: { label, href }
+ * mark?: something small set over the line (a program's lit flame: ProgramClosing); it spaces
+ *        itself. Left out, the call is the words alone.
  */
-export function ClosingCall({ text, note, cta }) {
+export function ClosingCall({ text, note, cta, mark, className }) {
   return (
-    <section className="closing-call">
+    <section className={cx('closing-call', className)}>
       <div className="container closing-call__inner">
+        {mark}
         <p className="closing-call__text t-statement-m">{text}</p>
         {note && <p className="closing-call__note t-body">{note}</p>}
         {cta && (

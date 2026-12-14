@@ -55,10 +55,13 @@ def arclen(pts):
     for a, b in zip(pts, pts[1:]): d.append(d[-1] + math.dist(a, b))
     return [x / d[-1] for x in d]
 
-def stroke(pts, w, ends=.64, lean=.09):
-    """Open brush stroke with round ends. ends: weight at the tips; lean: extra weight at the start."""
+def stroke(pts, w, ends=.64, lean=.09, profile=None):
+    """Open brush stroke with round ends. ends: weight at the tips; lean: extra weight at the start.
+    profile: a weight along the stroke (t from 0 to 1 → share of w) in place of the usual
+    swell, for a stroke that lands heavy and lifts off thin (an ornament's divider)."""
     s, nm = arclen(pts), normals(pts)
     def half(t):
+        if profile: return w/2 * profile(t)
         u = 2*t - 1
         return w/2 * (ends + (1 - ends) * math.sqrt(max(0.0, 1 - u*u))) * (1 - lean*u)
     left, right = [], []

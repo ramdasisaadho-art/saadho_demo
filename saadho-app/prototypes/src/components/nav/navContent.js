@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { DEFAULT_NAV } from './navData.js';
 import { TAB_ICONS } from './tabbar/tabIcons.js';
+import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
 
 /*
   The navigation's content, checked once and shared with every part that shows it
@@ -72,15 +73,7 @@ const FALLBACK = { live: 'Live', account: 'My Sadhana Space', signIn: 'Sign in',
 /** Drawings a shortcut may use. */
 const SHORTCUT_ICONS = new Set(Object.keys(TAB_ICONS));
 
-const warn = (...args) => {
-  if (import.meta.env?.DEV) console.warn('[nav content]', ...args);
-};
-const text = (v) => (typeof v === 'string' ? v.trim() : '');
-const slug = (v) =>
-  text(v)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+const warn = warnIn('nav content');
 
 function toLink(raw, where) {
   const label = text(raw?.label);
@@ -136,8 +129,7 @@ function toSection(raw, used, where) {
   }
   // A key that is safe as an id and unique across everything that opens a panel
   const base = slug(raw.key) || slug(label) || 'section';
-  let key = base;
-  for (let n = 2; RESERVED.has(key) || used.has(key); n++) key = `${base}-${n}`;
+  const key = uniqueKey(base, (k) => RESERVED.has(k) || used.has(k));
   if (key !== raw.key) warn(`${where}: key "${raw.key ?? ''}" is used as "${key}"`);
   used.add(key);
   const groups = toGroups(raw.items, key);
@@ -212,8 +204,7 @@ function toTabBar(rawTabs, find, sectionKeys) {
   const taken = new Set(sectionKeys);
   const inBar = new Set();
   const unique = (base) => {
-    let key = base;
-    for (let n = 2; taken.has(key); n++) key = `${base}-${n}`;
+    const key = uniqueKey(base, (k) => taken.has(k));
     taken.add(key);
     return key;
   };

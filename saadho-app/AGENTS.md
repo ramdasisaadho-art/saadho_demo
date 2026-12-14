@@ -17,16 +17,18 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
   src/components/          shared building blocks: Button, Avatar, BloomPhoto, ArrowList, …
   src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
                            navContent.js (checks content), useNavLayout.js (full vs compact)
-  src/lib/                 hooks, motion.js, breakpoints.js, cx.js
+  src/lib/                 hooks, motion.js, breakpoints.js, cx.js, content.js
+  src/components/program/  a program page's content sections: registry (sections.js), the shell
+                           (Section, SectionHead) and one plain baseline per kind
   src/components/footer/   the footers: FooterLinks (the words, shared), PaintedFooter (main),
                            HimalayaFooter (Satsang's dark one); each page picks its own
   src/pages/               pages, each with its copy in a content file (program/ is one template,
                            ProgramPage, with a content file per program)
   src/routes.js            Prototype: which page and footer each #/ address shows
   scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs,
-                           sync-himalaya.mjs, sync-footer-painting.mjs (icons, emblems, the
-                           dark footer's Himalaya scene and the painted footer's valley, drawn
-                           from ../saadho-animations)
+                           sync-ornaments.mjs, sync-himalaya.mjs, sync-footer-painting.mjs
+                           (icons, emblems, ornaments, the dark footer's Himalaya scene and
+                           the painted footer's valley, drawn from ../saadho-animations)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
@@ -110,13 +112,15 @@ Components must not know what the content is. They render whatever the content g
   is guaranteed.
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
   (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, FactLine,
-  FactStrip, ClosingCall, `hero/PageHero` (the full-bleed photo hero: Satsang's and every
-  program's), `footer/FooterLinks`, and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
+  FactStrip, ClosingCall, RichText (inline text with links), Tabs (a choice between a few short options, the current one in clay), `program/Section` + `SectionHead` (every program section renders through them), `hero/PageHero` (the full-bleed photo hero: Satsang's and every
+  program's), `footer/FooterLinks`, `nav/section/SectionNav` (a long page's section navigator under the header), and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
   rather than copying their markup or CSS. The same thing looks and behaves the same on
   every screen: the phone menu's Donate and circle are the header's, not lookalikes.
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
-  Sign out, You), the tab bar's icons, and `icons/Emblem` (the four yogas and five fires,
-  painted on as they arrive). They come from `../saadho-animations` through the
+  Sign out, You), the tab bar's icons, `icons/Emblem` (the four yogas and five fires,
+  painted on as they arrive), and `icons/Ornament` (sign-off rules, a divider's two
+  halves either side of an emblem, and the dot, drop and flame markers). Ornamental marks
+  (sign-offs, dividers, markers) use `Ornament`, never a CSS or SVG hairline. They come from `../saadho-animations` through the
   `scripts/sync-*.mjs` scripts; never edit the generated files by hand. Reach
   for a generic icon set only where no brush version exists yet. An arrow's lean is
   the icon's own (brush-icons.css): its control only sets `--lean: 1` (hover, focus)

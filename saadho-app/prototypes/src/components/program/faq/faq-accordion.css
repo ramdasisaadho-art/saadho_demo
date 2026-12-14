@@ -1,0 +1,6 @@
+/* The questions as a centred accordion (FaqAccordion.jsx): one column of rows between
+   hairlines, the last closed off by one more. */
+
+.faq-accordion__items {
+  border-bottom: 1px solid var(--section-line);
+}

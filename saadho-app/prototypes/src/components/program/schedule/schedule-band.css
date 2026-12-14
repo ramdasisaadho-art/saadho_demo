@@ -1,0 +1,120 @@
+/* The schedule on a band of night (ScheduleBand.jsx). The band stays in the section's column,
+   so its words keep the page's measure; only its colour runs out to the screen's edges (a
+   layer behind it, as wide as any screen, which the section clips at its sides), as the
+   invitation's clay band does. */
+
+.schedule-band {
+  /* Room inside the band, above and below what it holds: half again the gap under a
+     section's head, so the band is a held moment within the section */
+  --band-y: calc(var(--section-head-gap) * 1.5);
+  /* The gold of the hour and the dabs: reads on the night, where the clay would sink */
+  --band-gold: var(--ochre);
+  /* Side by side, each batch's column */
+  --band-col: 24em;
+  overflow-x: clip;
+}
+
+.schedule-band__band {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--band-y);
+  /* The night's colours, for everything on the band (the tabs, the times) */
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--clay-300);
+  --section-line: var(--line-dark);
+  color: var(--section-ink);
+}
+
+/* The night, edge to edge */
+.schedule-band__band::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  background: var(--bark);
+}
+
+/* The toggle on the night: a hairline of the night's light round it, the current option
+   filled with clay, its words in cream (the clay the page marks "current" with; Stitch's
+   ochre segment, in our colour) */
+.schedule-band__tabs {
+  --tabs-current: var(--on-clay);
+  --tabs-current-fill: var(--clay-600);
+  --tabs-focus: var(--clay-300);
+  --tabs-gap: var(--section-head-gap);
+}
+
+/* ---------- The hour ---------- */
+.schedule-band__hour {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: var(--section-item-gap);
+  /* The lamp's light behind the word: a small warm pool, wider than tall, gathered close */
+  --lamp-reach: 12rem;
+  --lamp-shape: 2.2;
+  --lamp-glow: 20%;
+  --lamp-glow-mid: 7%;
+}
+
+/* A batch without a word: nothing, and no room for it (side by side, its line is shared) */
+.schedule-band__hour:empty {
+  margin: 0;
+}
+
+.schedule-band__tag {
+  color: var(--band-gold);
+}
+
+/* ---------- The sessions ---------- */
+.schedule-band__sessions {
+  text-align: center;
+}
+
+/* The brush's dab between two sessions, in gold, with the room of a breath either side */
+.schedule-band__dot {
+  margin: var(--section-item-gap) auto;
+  color: var(--band-gold);
+}
+
+.schedule-band__name {
+  margin: 0 0 calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.schedule-band__dates {
+  margin: 0 0 calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- Side by side ----------
+   The batches in one row of columns on the band (it is shown so only where a laptop has room
+   for them), a hairline of the night's light between them. Each column's hour, name and
+   sessions share the row's lines (subgrid), so the names align even where a batch has no hour */
+.schedule-band__batches {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--band-col));
+  grid-template-rows: repeat(3, auto);
+  justify-content: center;
+  column-gap: var(--section-head-gap);
+}
+
+.schedule-band__batch {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+.schedule-band__batch + .schedule-band__batch {
+  padding-left: var(--section-head-gap);
+  border-left: 1px solid var(--section-line);
+}
+
+.schedule-band__label {
+  margin: 0 0 var(--section-head-gap);
+  color: var(--section-ink-2);
+  text-align: center;
+}

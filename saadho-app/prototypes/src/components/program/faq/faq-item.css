@@ -1,0 +1,90 @@
+/* One question and its answer (FaqItem.jsx): a centred row between hairlines, the answer
+   unfolding beneath the question. */
+
+.faq-item {
+  /* The answer's measure: narrower than the column, so a centred answer of a few lines keeps
+     an even shape */
+  --faq-measure: 26em;
+  /* The answer comes up once the opening has begun to give it room, and the dab with it */
+  --faq-arrive: calc(var(--dur-unfold) * 0.3);
+  border-top: 1px solid var(--section-line);
+}
+
+.faq-item__q {
+  display: block;
+  width: 100%;
+  padding-block: var(--section-item-gap);
+  color: var(--section-ink);
+  text-align: center;
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Open, the question is clay: the page's one sign of the current or the open */
+.faq-item.is-open .faq-item__q {
+  color: var(--section-accent);
+}
+
+@media (hover: hover) {
+  .faq-item__q:hover {
+    color: var(--section-accent);
+  }
+}
+
+/* The opening: a grid row from nothing to the answer's own height, so any answer, however
+   long, unfolds at the sheet's pace without being measured. Folded, it is hidden once it has
+   closed, so nothing in it can be found or reached */
+.faq-item__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    visibility 0s linear var(--dur-fold);
+}
+
+.faq-item.is-open .faq-item__fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    visibility 0s;
+}
+
+.faq-item__answer {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The breath between the question and its answer, in clay; put down as the answer arrives */
+.faq-item__dab {
+  --delay: var(--faq-arrive);
+  margin: 0 auto var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.faq-item__a {
+  max-width: var(--faq-measure);
+  margin-inline: auto;
+  padding-bottom: calc(var(--section-item-gap) * 1.4);
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: pretty;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.faq-item.is-open .faq-item__a {
+  opacity: 1;
+  transition: opacity var(--dur-unfold) var(--ease-tone) var(--faq-arrive);
+}
+
+/* Reduced motion: the opening is a wipe, so the answer is simply there (or gone) at once,
+   and its words still fade in */
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__fold,
+  .faq-item.is-open .faq-item__fold {
+    transition: none;
+  }
+}

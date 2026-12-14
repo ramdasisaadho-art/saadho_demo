@@ -1,0 +1,26 @@
+/* The head of a content section (SectionHead.jsx). Colours come from the section around it
+   (section.css), so the same head reads on paper, sand and night. */
+
+.section-head {
+  margin-bottom: var(--section-head-gap);
+}
+
+.section-head--center {
+  text-align: center;
+}
+
+.section-head__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.section-head__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.section-head__intro {
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}

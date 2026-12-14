@@ -53,7 +53,7 @@
 
 .nav--panel,
 .nav--menu {
-  --tone: 340ms;
+  --tone: var(--tone-sheet-open);
 }
 
 /* The phone menu's ripple spreads under the bar: the glass clears and the logo turns to
@@ -65,8 +65,8 @@
 /* Just let go: the bar keeps its paper while the sheet below folds up into it,
    then clears with the text */
 .nav--folding {
-  --tone: 520ms;
-  --tone-delay: 300ms;
+  --tone: var(--tone-sheet-fold);
+  --tone-delay: var(--tone-sheet-fold-delay);
 }
 
 .nav--switching {
@@ -129,31 +129,44 @@
 
 .nav::before {
   background:
-    radial-gradient(70% 160% at 12% -60%, rgba(255, 255, 255, 0.55), transparent 60%),
+    var(--glass-milky-sheen),
     linear-gradient(180deg, color-mix(in srgb, var(--glass-milky) 72%, transparent) 0%, color-mix(in srgb, var(--paper) 50%, transparent) 100%);
   backdrop-filter: var(--glass-milky-filter);
   -webkit-backdrop-filter: var(--glass-milky-filter);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    0 1px 0 var(--edge-soft),
-    0 14px 34px -22px rgba(45, 30, 20, 0.3);
+  box-shadow: var(--glass-milky-edges);
 }
 
 .nav::after {
   background:
-    radial-gradient(70% 160% at 12% -60%, rgba(255, 240, 215, 0.14), transparent 60%),
+    var(--glass-smoky-sheen),
     linear-gradient(180deg, color-mix(in srgb, var(--glass-smoky) 50%, transparent) 0%, color-mix(in srgb, var(--glass-smoky) 28%, transparent) 100%);
   backdrop-filter: var(--glass-smoky-filter);
   -webkit-backdrop-filter: var(--glass-smoky-filter);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(255, 245, 230, 0.14);
+  box-shadow: var(--glass-smoky-edges);
 }
 
 .nav--glass:not(.nav--glass-dark)::before,
 .nav--glass-dark::after {
   opacity: 1;
+}
+
+/* While a page's section navigator shows (<html data-section-nav>), its pane carries the
+   glass on from the top of the header to the foot of its bar, one sheet with the shadow at
+   its foot (section-nav.css), and these panes step back in the header's tone time */
+:root[data-section-nav] .nav::before,
+:root[data-section-nav] .nav::after {
+  opacity: 0;
+}
+
+/* …and while its sheet unfolds (its paper reaching up under the header) and folds again, the
+   header's light changes at a sheet's pace, as with its own panels */
+:root[data-section-nav-sheet='open'] .nav {
+  --tone: var(--tone-sheet-open);
+}
+
+:root[data-section-nav-sheet='folding'] .nav {
+  --tone: var(--tone-sheet-fold);
+  --tone-delay: var(--tone-sheet-fold-delay);
 }
 
 /* ---------- The sheet ----------

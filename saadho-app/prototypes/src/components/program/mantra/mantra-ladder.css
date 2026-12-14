@@ -1,0 +1,153 @@
+/* The mantra as a ladder (MantraLadder.jsx): ॐ at its head, then a ruled row to each
+   syllable about one centred axis, chanted on in turn. */
+
+.mantra-ladder {
+  /* ॐ, large: a figure, sized as a drawing is (geometry) */
+  --om-size: clamp(4.5rem, 4.5rem + 24 * var(--type-grow), 6rem);
+  /* The ladder is held narrower than reading text, so its two sides stay close to the axis */
+  --ladder-w: 24rem;
+  /* Room between the axis and either side of it */
+  --axis-gap: 20px;
+}
+
+/* The name, word by word: under the title, as the head's mark */
+.mantra-ladder__terms {
+  margin-top: var(--section-title-gap);
+}
+
+.mantra-ladder__chant {
+  /* How many breaths the chant gives ॐ before the first syllable */
+  --om-beats: 0;
+  max-width: var(--ladder-w);
+  margin-inline: auto;
+}
+
+.mantra-ladder__chant--om {
+  --om-beats: 2;
+}
+
+/* ---------- ॐ at the head ---------- */
+
+/* In its light: gathered round it, warm at its heart (on the paper, as the lamp's voice) */
+.mantra-ladder__om {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: var(--section-item-gap);
+  text-align: center;
+  --lamp-at: 40%;
+  --lamp-reach: 17rem;
+  --lamp-shape: 1.3;
+  --lamp-glow: 30%;
+  --lamp-glow-mid: 12%;
+  --lamp-mid-at: 45%;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+.mantra-ladder__om-script {
+  --invocation-write: var(--dur-settle) var(--ease-calm);
+  --type-display-size: var(--om-size);
+  color: var(--section-accent);
+}
+
+.mantra-ladder__om-sound {
+  color: var(--section-ink);
+}
+
+/* ---------- The rows ---------- */
+
+/* Each row: the syllable, the bead on the axis, its reading. The two sides share the width
+   evenly, so every bead falls on one vertical line */
+.mantra-ladder__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  /* The syllable and its sound stand on one line: Devanagari hangs from its headline, but
+     rests on the same baseline as the Latin */
+  align-items: baseline;
+  column-gap: var(--axis-gap);
+  min-height: 72px;
+  padding-block: 10px;
+  border-top: 1px solid var(--section-line);
+  /* Its turn in the chant: one row to a breath, after ॐ */
+  --at: calc((var(--i) + var(--om-beats)) * var(--dur-syllable));
+  /* The display's size, as the page has it, for the syllable to keep below */
+  --display: var(--type-display-size);
+}
+
+.mantra-ladder__row:last-child {
+  border-bottom: 1px solid var(--section-line);
+}
+
+/* The syllable, reaching to the axis from the left: written on in its turn, after its bead,
+   in the clay. The display's size on a phone, held a little under it on a laptop, so five
+   rows stay one screen's figure there too (geometry) */
+.mantra-ladder__script {
+  --delay: calc(var(--at) + var(--dur-quick));
+  --invocation-write: var(--dur-slow) var(--ease-calm);
+  --type-display-size: min(var(--display), 4rem);
+  text-align: end;
+  color: var(--section-accent);
+}
+
+/* Its sound over its element, leaving the axis to the right */
+.mantra-ladder__reading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mantra-ladder__sound {
+  color: var(--section-ink);
+}
+
+/* The bead on the axis: a dab of the brush in gold, lifted off the line to the middle of the
+   sound's small letters, where a middle dot sits (geometry) */
+.mantra-ladder__bead {
+  --delay: var(--at);
+  margin-bottom: 0.3em;
+  color: var(--ochre);
+}
+
+/* An element's emblem, once drawn, on the axis in the bead's place: the size of a letter or
+   two, its foot a little under the line (geometry) */
+.mantra-ladder__emblem {
+  --delay: var(--at);
+  margin-bottom: -6px;
+  width: 32px;
+  height: 32px;
+  color: var(--section-ink-2);
+}
+
+.mantra-ladder__element {
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- After the ladder ---------- */
+
+.mantra-ladder__bridge,
+.mantra-ladder__om-text,
+.mantra-ladder__body {
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.mantra-ladder__bridge {
+  max-width: 26em;
+  color: var(--section-ink-2);
+}
+
+.mantra-ladder__om-text {
+  max-width: 24em;
+  color: var(--section-ink);
+}
+
+.mantra-ladder__body {
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.mantra-ladder__body > * + * {
+  margin-top: var(--section-para-gap);
+}

@@ -306,6 +306,21 @@ strong,
   transform: none;
 }
 
+/* ---------- Words arriving in place of others ----------
+   Words that change where they stand (a time when another batch is chosen) are keyed by
+   their text, so they are drawn anew, and fade in from nothing; words that stay the same
+   stay still. A change of light, so it stays under reduced motion. */
+
+.arrive {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .arrive {
+    opacity: 0;
+  }
+}
+
 /* =========================================================
    Reduced motion: one policy for the whole site.
      Nothing travels: every slide, rise and zoom scales its distance by --motion,

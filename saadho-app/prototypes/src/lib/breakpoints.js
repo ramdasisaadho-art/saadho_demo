@@ -12,3 +12,9 @@ export const NAV_COMPACT = '(max-width: 1023px)';
 
 /** Matches the stacked Satsang hero and its bottom-aligned sheets. */
 export const SATSANG_STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
+
+/**
+ * Wide enough for a schedule's batches to stand side by side (components/program/schedule),
+ * so none is hidden behind a choice; narrower, they are chosen with tabs.
+ */
+export const SCHEDULE_SPREAD = '(min-width: 880px)';

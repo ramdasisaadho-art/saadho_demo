@@ -1,0 +1,171 @@
+/* The mantra in one row, then Om in its own light (MantraRow.jsx). */
+
+.mantra-row {
+  /* Room inside the band, above and below its words: as the invitation's band has */
+  --band-y: calc(var(--section-head-gap) * 1.5);
+  /* ॐ, large: a figure, sized as a drawing is, well over the syllables (geometry) */
+  --om-size: clamp(4.5rem, 4.5rem + 24 * var(--type-grow), 6rem);
+  /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The name, word by word: under the title, as the head's mark */
+.mantra-row__terms {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The five ---------- */
+
+/* One column each, as many as there are, sharing the row evenly */
+.mantra-row__five {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  text-align: center;
+}
+
+.mantra-row__syllable {
+  /* Each column measures itself, so its type can fit it (below) */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Room above for the vowel signs that rise over the headline, so the rules either side
+     reach past the tallest syllable */
+  padding: 14px 2px 6px;
+  /* Its turn in the row: one syllable to a breath */
+  --at: calc(var(--i) * var(--dur-syllable));
+  /* The display's size, as the page has it, for the syllable to step down from */
+  --display: var(--type-display-size);
+}
+
+/* A fine rule between two columns, as between the name's words above: the five read as
+   one line of a spec sheet, set apart and together */
+.mantra-row__syllable + .mantra-row__syllable {
+  border-inline-start: 1px solid var(--section-line);
+}
+
+/* Too many to share one line (useOneRow, which lays the row out on one line again to check,
+   data-measuring): two rows, as even as they can be, the shorter one centred under the
+   longer; every column ruled both sides, so the two rows read as one ruled set */
+.mantra-row__five[data-split]:not([data-measuring]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: var(--section-item-gap);
+}
+
+.mantra-row__five[data-split]:not([data-measuring]) > .mantra-row__syllable {
+  flex: 0 0 calc(100% / var(--per-row));
+  margin-inline-start: -1px;
+  border-inline: 1px solid var(--section-line);
+}
+
+/* An element's emblem, once drawn, over its syllable: the size of a letter or two (geometry) */
+.mantra-row__emblem {
+  --delay: var(--at);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+  color: var(--section-ink-2);
+}
+
+/* The syllable: written on in its turn, a little quicker than a line, in the clay. Sized by
+   the display role, and never wider than its column, so a crowded row steps its type down
+   rather than spilling over (text sized to a box: geometry) */
+.mantra-row__script {
+  --delay: calc(var(--at) + var(--dur-quick));
+  --invocation-write: var(--dur-slow) var(--ease-calm);
+  --type-display-size: min(var(--display), 62cqi);
+  color: var(--section-accent);
+}
+
+.mantra-row__sound {
+  margin-top: 2px;
+  color: var(--section-ink);
+}
+
+.mantra-row__element {
+  margin-top: 8px;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* A crowded row (seven syllables on a phone): the elements' capitals close up so they fit */
+@container (max-width: 56px) {
+  .mantra-row__element {
+    --type-label-track: var(--type-label-track-tight);
+  }
+}
+
+/* The five's caption: close under them, so the first beat stays one screen at 360 */
+.mantra-row__bridge {
+  max-width: 26em;
+  margin: var(--section-item-gap) auto 0;
+  text-align: center;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- Om, on its band ---------- */
+
+/* Pale gold from edge to edge: the lamp's colour, after the night above and the paper of the
+   five. The band holds the stacking context the light is laid in */
+.mantra-row__band {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--band-y);
+  padding-block: var(--band-y);
+  text-align: center;
+}
+
+/* The gold, edge to edge, with the paper's grain in it */
+.mantra-row__band::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 -100vmax;
+  background: var(--paper-grain), var(--ochre-soft);
+}
+
+/* ॐ in its light: the light gathered round it, rounder than a voice's, gilding the band
+   (Lamplight's 'gild'): full ochre at its heart, so it reads as saturated gold, half at its
+   middle, so it fades smoothly to the plain gold (laid over, it read as a brown smudge) */
+.mantra-row__om {
+  position: relative;
+  --lamp-at: 42%;
+  --lamp-reach: 18rem;
+  --lamp-shape: 1.25;
+  --lamp-glow: 100%;
+  --lamp-glow-mid: 50%;
+  --lamp-mid-at: 45%;
+}
+
+.mantra-row__om-script {
+  --invocation-write: var(--dur-settle) var(--ease-calm);
+  --type-display-size: var(--om-size);
+  color: var(--section-accent);
+}
+
+.mantra-row__om-sound {
+  color: var(--section-ink);
+}
+
+.mantra-row__om-text {
+  max-width: 24em;
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* ---------- The paragraphs, on the paper ---------- */
+
+.mantra-row__body {
+  margin-top: var(--band-y);
+  text-align: center;
+  color: var(--section-ink-2);
+}
+
+.mantra-row__body > * + * {
+  margin-top: var(--section-para-gap);
+}

@@ -1,0 +1,67 @@
+/* A list as words (ListWords.jsx): on the night surface, one centred axis, each experience
+   led by its Devanagari word in gold. */
+
+.list-words {
+  /* Room between two experiences, with the brush dab in its middle */
+  --words-gap: calc(var(--section-item-gap) * 1.2);
+  /* The gold of the emblem and the lamp: reads on the night, where the clay would sink */
+  --words-gold: var(--ochre);
+  /* Held narrower than reading text, like the letter above it */
+  --words-w: 28em;
+}
+
+/* Stroke, emblem, stroke: the head's mark, under the title */
+.list-words__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink);
+}
+
+/* The brush's two strokes, in gold, drawn out from the emblem once it has begun to paint */
+.list-words__rule {
+  --delay: var(--dur-slow);
+  color: var(--words-gold);
+}
+
+/* The size of a word or two, so it marks the title and leaves the words below to speak (geometry) */
+.list-words__emblem {
+  width: 40px;
+  height: 40px;
+}
+
+.list-words__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--words-gap);
+  max-width: var(--words-w);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The brush's dab between two experiences, in gold */
+.list-words__dot {
+  margin: 0 auto var(--words-gap);
+  color: var(--words-gold);
+}
+
+.list-words__tag {
+  margin-bottom: calc(var(--section-item-gap) / 2);
+  color: var(--words-gold);
+}
+
+.list-words__text {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.list-words__outro {
+  max-width: var(--words-w);
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}

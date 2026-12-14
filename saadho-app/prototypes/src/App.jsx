@@ -7,6 +7,7 @@ import { DEFAULT_NAV } from './components/nav/navData.js';
 import { TypeSpecimen } from './pages/specimen/TypeSpecimen.jsx';
 import { useHashRoute, useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
 import { useNavLayout } from './components/nav/useNavLayout.js';
+import { useSectionNavTone } from './components/nav/section/sectionNavDock.js';
 import { sessionStatus, upcomingSatsangs } from './lib/satsang.js';
 import { SAMPLE_AVATAR } from './assets.js';
 import { applySerifPreview } from './fontPreview.js';
@@ -97,6 +98,9 @@ export default function App() {
   const Footer = SPECIMEN ? DEFAULT_ROUTE.Footer : route.Footer;
   const scrolled = useScrollState(80, 32);
   const surface = useSurfaceUnder(40, 'top');
+  // While a page's section navigator is docked under the header, the two are one pane with
+  // one tone, sampled at the bar's lower edge (sectionNavDock.js)
+  const dockedTone = useSectionNavTone();
   const surfaceBelow = useSurfaceUnder(36, 'bottom');
   // The next Satsang, and whether its doors are open (Sunday 7:30 AM IST until it ends)
   const next = upcomingSatsangs(now, 1)[0];
@@ -157,7 +161,7 @@ export default function App() {
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
-        surface={surface}
+        surface={dockedTone ?? surface}
         glassTone={params.get('glass') === 'light' ? 'light' : 'auto'}
         scrolled={scrolled}
         menuOpen={menuOpen}

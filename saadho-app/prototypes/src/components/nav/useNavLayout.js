@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { useMediaQuery } from '../../lib/hooks.js';
 import { NAV_COMPACT } from '../../lib/breakpoints.js';
@@ -72,4 +72,19 @@ export function useNavLayout(rowRef) {
   }, [rowRef, measure]);
 
   return compact;
+}
+
+const followLayout = (onChange) => {
+  const mo = new MutationObserver(onChange);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-nav-layout'] });
+  return () => mo.disconnect();
+};
+
+/**
+ * The layout useNavLayout decided ('full' | 'compact'), for a part outside the header whose
+ * script must follow it (the page's section navigator), as the CSS follows
+ * <html data-nav-layout>. Read from that attribute, so there is still one decision.
+ */
+export function useNavLayoutName() {
+  return useSyncExternalStore(followLayout, () => document.documentElement.dataset.navLayout ?? 'full');
 }

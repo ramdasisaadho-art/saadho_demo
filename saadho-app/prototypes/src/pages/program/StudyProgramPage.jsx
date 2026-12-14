@@ -1,0 +1,35 @@
+import { useCallback, useMemo, useState } from 'react';
+import { ViewerZoneContext } from '../../lib/viewerZone.js';
+import { ProgramPage } from './ProgramPage.jsx';
+import { StudySwitcher } from './StudySwitcher.jsx';
+import { studyKinds, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
+
+/**
+ * Prototype: the program page with each section kind drawn by the variant the address names
+ * (?mantra=row), and with ?study=1 a switcher to try them (StudySwitcher). The section
+ * navigator follows ?sectionnav= and ?navmark= over the content (withSectionNav, withNavMark), and
+ * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). The route uses this in
+ * place of ProgramPage (src/routes.js); ProgramPage knows nothing of it.
+ */
+export function StudyProgramPage({ content }) {
+  const [search, setSearch] = useState(() => window.location.search);
+  const params = useMemo(() => new URLSearchParams(search), [search]);
+  const kinds = useMemo(() => studyKinds(params), [params]);
+  const shown = useMemo(() => withNavMark(withSectionNav(content, params), params), [content, params]);
+
+  // Keep the address in step with the choice, without a new history entry and with the
+  // hash route (which page this is) left as it is
+  const choose = useCallback((kind, variant) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set(kind, variant);
+    window.history.replaceState(window.history.state, '', url);
+    setSearch(url.search);
+  }, []);
+
+  return (
+    <ViewerZoneContext.Provider value={viewerZoneOf(params)}>
+      <ProgramPage content={shown} sections={kinds} />
+      {params.get('study') === '1' && <StudySwitcher content={content} params={params} onChoose={choose} />}
+    </ViewerZoneContext.Provider>
+  );
+}

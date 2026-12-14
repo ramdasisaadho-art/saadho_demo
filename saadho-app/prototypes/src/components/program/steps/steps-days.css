@@ -1,0 +1,188 @@
+/* Steps over the days they fill (StepsDays.jsx): the calendar of brush dots, then its key.
+   On a laptop the two stand side by side.
+
+   The calendar is a grid of nine columns: the weeks' dates, the seven days, and an empty
+   column as wide as the dates, so the days themselves sit on the page's axis. */
+
+.steps-days {
+  /* One day of the calendar, and the dot in it: small, so six weeks read as one shape (geometry) */
+  --cell: clamp(30px, 30px + 14 * var(--type-grow), 44px);
+  --dot: 8px;
+  /* A step's own day, a touch larger than a plain one, so its clay can be told apart */
+  --dot-marked: 11px;
+  /* The flame, a little larger than a day: the lamp the days lead to */
+  --flame: 18px;
+  /* The column of the weeks' dates */
+  --week-w: 3.5rem;
+  /* From one day to the next as they fill in: forty-two in a little over two seconds, a calm
+     count rather than a flicker */
+  --day-pace: 55ms;
+  /* A plain day: the ink of the words, a little soft, so a step's days in clay stand out */
+  --day-ink: color-mix(in srgb, var(--section-ink-2) 62%, transparent);
+}
+
+.steps-days__body {
+  container-type: inline-size;
+}
+
+/* ---------- The calendar ---------- */
+
+.steps-days__calendar {
+  margin-bottom: var(--section-head-gap);
+}
+
+.steps-days__grid {
+  display: grid;
+  grid-template-columns: var(--week-w) repeat(7, var(--cell)) var(--week-w);
+  grid-auto-rows: var(--cell);
+  justify-content: center;
+  align-items: center;
+}
+
+/* The weekdays over the columns: quiet, close above the first week */
+.steps-days__weekday {
+  align-self: end;
+  padding-bottom: calc(var(--section-eyebrow-gap) / 2);
+  /* The capitals' tracking trails after the last letter: given back before the first, so
+     the pair sits on its column's centre (geometry) */
+  padding-left: var(--type-label-track);
+  text-align: center;
+  color: var(--day-ink);
+}
+
+.steps-days__weekday:first-child {
+  grid-column: 2;
+}
+
+.steps-days__week {
+  grid-column: 1;
+  padding-right: var(--section-eyebrow-gap);
+  text-align: end;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+
+.steps-days__day {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--day-ink);
+}
+
+.steps-days__day > * {
+  grid-area: 1 / 1;
+}
+
+/* A step's day: in clay, a touch larger */
+.steps-days__day--marked {
+  --dot: var(--dot-marked);
+  color: var(--section-accent);
+}
+
+/* Each day's dot, faintly there before it is filled in, so the six weeks show at once */
+.steps-days__ghost {
+  width: var(--dot);
+  opacity: 0.2;
+}
+
+/* Filled in, day by day from the first */
+.steps-days__mark {
+  --delay: calc(var(--d) * var(--day-pace));
+  width: var(--dot);
+}
+
+/* The lamp: lit at once, the goal the days fill toward */
+.steps-days__day--lamp .steps-days__mark {
+  --delay: 0ms;
+  width: var(--flame);
+}
+
+.steps-days__glow {
+  /* Where the lamp's light reaches: well past its own day, a pool on the paper around it.
+     Lamplight fills its parent, so this sizes it */
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 7rem;
+  aspect-ratio: 1.2;
+  translate: -50% -50%;
+  --lamp-shape: 1.2;
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 16%;
+}
+
+/* ---------- The key: the steps ---------- */
+
+.steps-days__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.steps-days__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* Each title led by the marker its days carry, as in the calendar, on its first line */
+.steps-days__key {
+  display: inline-block;
+  width: var(--dot);
+  margin-right: 0.45em;
+  vertical-align: 0.12em;
+  color: var(--day-ink);
+}
+
+.steps-days__key--marked {
+  width: var(--dot-marked);
+  color: var(--section-accent);
+}
+
+.steps-days__key--lamp {
+  width: var(--flame);
+  vertical-align: -0.05em;
+}
+
+.steps-days__text {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.steps-days__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- A laptop: the calendar and its key side by side ---------- */
+@container (min-width: 52rem) {
+  /* The calendar's days are larger here, so their dots grow with them */
+  .steps-days__layout {
+    --dot: 10px;
+    --dot-marked: 13px;
+    --flame: 22px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 28rem);
+    justify-content: center;
+    align-items: center;
+    column-gap: calc(var(--section-head-gap) * 2);
+  }
+
+  .steps-days__calendar {
+    margin-bottom: 0;
+  }
+
+  .steps-days__steps {
+    margin: 0;
+    text-align: start;
+  }
+}

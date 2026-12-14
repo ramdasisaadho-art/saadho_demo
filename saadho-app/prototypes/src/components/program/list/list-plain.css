@@ -1,0 +1,30 @@
+/* A list, plain (ListPlain.jsx): each item behind a small clay mark, wrapping under its text. */
+
+.list-plain__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+}
+
+.list-plain__item {
+  position: relative;
+  padding-left: 1.4em;
+  color: var(--section-ink);
+}
+
+/* The mark: a dot on the first line's middle. Geometry of the mark, not a design value */
+.list-plain__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--section-accent);
+}
+
+.list-plain__outro {
+  margin-top: var(--section-head-gap);
+  color: var(--section-ink-2);
+}

@@ -3,7 +3,7 @@
    A route: { id, match(hash), active (the nav section it marks), Page, props?, Footer }. */
 import { HimalayaFooter } from './components/footer/HimalayaFooter.jsx';
 import { PaintedFooter } from './components/footer/PaintedFooter.jsx';
-import { ProgramPage } from './pages/program/ProgramPage.jsx';
+import { StudyProgramPage } from './pages/program/StudyProgramPage.jsx';
 import { panchakshari } from './pages/program/panchakshari.js';
 import { SatsangPage } from './pages/satsang/SatsangPage.jsx';
 
@@ -12,7 +12,8 @@ export const DEFAULT_ROUTE = {
   id: 'panchakshari',
   match: () => true,
   active: 'programs',
-  Page: ProgramPage,
+  // Prototype: the program page with its section designs to try (?study=1); the real one is ProgramPage
+  Page: StudyProgramPage,
   props: { content: panchakshari },
   Footer: PaintedFooter,
 };

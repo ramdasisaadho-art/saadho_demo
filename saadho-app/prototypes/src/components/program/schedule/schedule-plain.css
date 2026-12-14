@@ -1,0 +1,52 @@
+/* The schedule, plain (SchedulePlain.jsx): batches stacked, each session a short block of
+   lines in the section's ink. */
+
+.schedule-plain__batches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-head-gap);
+}
+
+.schedule-plain__batch h3 {
+  color: var(--section-ink);
+}
+
+.schedule-plain__sessions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  margin-top: var(--section-title-gap);
+}
+
+.schedule-plain__session {
+  padding-top: var(--section-item-gap);
+  border-top: 1px solid var(--section-line);
+  color: var(--section-ink-2);
+}
+
+.schedule-plain__name {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-ink);
+}
+
+.schedule-plain__local {
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}
+
+.schedule-plain__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  margin-top: var(--section-head-gap);
+  color: var(--section-ink-2);
+}
+
+.schedule-plain__notes dt {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.schedule-plain__notes dd {
+  margin: 0;
+}

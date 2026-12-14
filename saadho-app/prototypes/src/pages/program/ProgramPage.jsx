@@ -1,16 +1,26 @@
+import { useMemo } from 'react';
 import { Button } from '../../components/Button.jsx';
 import { ArrowIcon } from '../../components/icons/BrushIcons.jsx';
 import { FactStrip } from '../../components/FactStrip.jsx';
 import { PageHero } from '../../components/hero/PageHero.jsx';
-import { ClosingCall } from '../../components/ClosingCall.jsx';
+import { SectionNav } from '../../components/nav/section/SectionNav.jsx';
+import { ProgramClosing } from '../../components/program/ProgramClosing.jsx';
+import { SECTION_KINDS } from '../../components/program/sections.js';
+import { normalizeProgram } from './programContent.js';
 
 /**
  * A program's page (content: ProgramContent, see panchakshari.js): the photo hero with its one
- * call and the program's facts, then the closing call on the plain paper, which lets the
- * page run on into the painted footer.
+ * call and the program's facts, then the content sections in the order the content gives
+ * them, then the closing call on the plain paper (ProgramClosing), which lets the page run on into the
+ * painted footer. A long page (or one whose content asks) has the section navigator under the
+ * header once the hero has gone (SectionNav; content.sectionNav).
+ *
+ * sections: the registry of section kinds (components/program/sections.js), kind → component.
+ *           A section of a kind it lacks draws nothing.
  */
-export function ProgramPage({ content }) {
-  const { hero, cta, facts, factsLabel, closing } = content;
+export function ProgramPage({ content: raw, sections: kinds = SECTION_KINDS }) {
+  const content = useMemo(() => normalizeProgram(raw, kinds), [raw, kinds]);
+  const { hero, cta, facts, factsLabel, closing, sectionNav } = content;
   return (
     <main id="main" className="program-page">
       <PageHero
@@ -26,7 +36,12 @@ export function ProgramPage({ content }) {
         }
         facts={facts?.length > 0 && <FactStrip facts={facts} aria-label={factsLabel} arrive />}
       />
-      {closing && <ClosingCall {...closing} />}
+      {sectionNav && <SectionNav {...sectionNav} />}
+      {content.sections.map(({ kind, ...props }) => {
+        const Kind = kinds[kind];
+        return <Kind key={props.id} {...props} />;
+      })}
+      {closing && <ProgramClosing {...closing} />}
     </main>
   );
 }

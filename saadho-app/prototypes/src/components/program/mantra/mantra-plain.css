@@ -1,0 +1,66 @@
+/* The mantra, plain (MantraPlain.jsx): terms in a quiet row, syllables in a row that wraps
+   when it must, and the paragraphs after them. */
+
+.mantra-plain__terms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--section-item-gap);
+  text-align: center;
+}
+
+.mantra-plain__term {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+.mantra-plain__term dt {
+  color: var(--section-accent);
+}
+
+.mantra-plain__term dd {
+  margin: 0;
+  color: var(--section-ink-2);
+}
+
+.mantra-plain__intro,
+.mantra-plain__bridge,
+.mantra-plain__om,
+.mantra-plain__body {
+  margin-top: var(--section-head-gap);
+  color: var(--section-ink-2);
+}
+
+.mantra-plain__syllables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+  gap: var(--section-item-gap) 8px;
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}
+
+.mantra-plain__syllable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-eyebrow-gap);
+}
+
+.mantra-plain__sound {
+  color: var(--section-ink);
+}
+
+.mantra-plain__element {
+  color: var(--section-accent);
+}
+
+.mantra-plain__om-sound {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-ink);
+  text-align: center;
+}
+
+.mantra-plain__body > * + * {
+  margin-top: var(--section-para-gap);
+}

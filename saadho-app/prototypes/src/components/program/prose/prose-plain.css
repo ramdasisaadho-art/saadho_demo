@@ -1,0 +1,22 @@
+/* Prose, plain (ProsePlain.jsx): the voice and the paragraphs follow the head one after
+   another, each with the room an item has. */
+
+.prose-plain__quote,
+.prose-plain__body,
+.prose-plain__coda {
+  margin-top: var(--section-item-gap);
+}
+
+/* The voice is the one thing felt in the column, so it has more room above than a paragraph */
+.prose-plain__quote {
+  margin-block: calc(var(--section-item-gap) * 1.5);
+}
+
+.prose-plain__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+.prose-plain__coda {
+  color: var(--section-ink);
+  text-align: center;
+}

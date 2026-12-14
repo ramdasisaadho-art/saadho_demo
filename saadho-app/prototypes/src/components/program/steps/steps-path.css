@@ -1,0 +1,156 @@
+/* Steps as a path to a lit lamp (StepsPath.jsx): one centred axis on a phone, a row on a laptop.
+
+   A step is its marker on the axis, its time, its title and its words. Between two steps a
+   few dabs of the brush are the path: down the axis on a phone, along the row on a laptop. The last step's flame is larger and holds the lamp's light. */
+
+.steps-path {
+  /* The path's dabs and the room between them (geometry) */
+  --dab: 6px;
+  --dab-gap: 7px;
+  /* From one dab to the next as they are put down: a slow walk */
+  --dab-pace: 240ms;
+  /* The flame at the end of the path, drawn larger than a step's marker: the size of a word
+     in the title, so it reads as the goal from afar (geometry) */
+  --goal: 26px;
+  /* A step's marker, a little larger than the brush drew it, to hold the axis (geometry) */
+  --marker: 12px;
+  /* From one step to the next as the path is walked: its dabs put down, then its marker */
+  --pace: calc(var(--dab-pace) * (var(--dabs) + 2));
+  /* Room between the steps on a laptop, where they stand in a row */
+  --path-gap: var(--section-head-gap);
+}
+
+.steps-path__way {
+  container-type: inline-size;
+}
+
+.steps-path__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.steps-path__step {
+  /* How long this step waits, when several are reached together, for those before it */
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The path down to this step from the one before: dabs of the brush, softer than the
+   markers so the stations lead, put down one after another */
+.steps-path__trail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dab-gap);
+  margin-block: var(--section-eyebrow-gap);
+  color: color-mix(in srgb, var(--section-ink-2) 70%, transparent);
+}
+
+.steps-path__dab {
+  --delay: calc(var(--wait) + var(--k) * var(--dab-pace));
+  display: block;
+}
+
+.steps-path__dab > svg {
+  width: var(--dab);
+}
+
+.steps-path__mark {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--section-eyebrow-gap);
+}
+
+/* Put down once the path has reached it; in clay where the step has days of its own */
+.steps-path__marker {
+  --delay: calc(var(--wait) + var(--dab-pace) * var(--dabs));
+  width: var(--marker);
+  color: var(--section-accent);
+}
+
+/* A step that runs through every day: in the ink of the words, as the days themselves */
+.steps-path__marker--span {
+  color: var(--section-ink-2);
+}
+
+.steps-path__step--goal .steps-path__marker {
+  --delay: 0ms;
+  width: var(--goal);
+}
+
+/* The goal's light: a pool round the flame that just reaches the title under it. Lamplight
+   fills its parent, so this sizes it */
+.steps-path__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 12rem;
+  aspect-ratio: 1.4;
+  translate: -50% -50%;
+  --lamp-shape: 1.4;
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 16%;
+}
+
+.steps-path__when {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.steps-path__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.steps-path__text {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.steps-path__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- A laptop: the path runs across ----------
+   The steps stand in a row, their markers on one line (a row as tall as the goal's flame),
+   and the dabs to each lie along that line, centred in the room between it and the one
+   before. */
+@container (min-width: 46rem) {
+  .steps-path__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    column-gap: var(--path-gap);
+    max-width: none;
+  }
+
+  .steps-path__mark {
+    height: calc(var(--goal) * 1.4);
+  }
+
+  .steps-path__trail {
+    position: absolute;
+    top: calc(var(--goal) * 0.7);
+    /* Centred on the room between this column and the one before */
+    left: calc(var(--path-gap) / -2);
+    flex-direction: row;
+    gap: calc(var(--dab-gap) * 2);
+    margin: 0;
+    translate: -50% -50%;
+  }
+}

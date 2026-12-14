@@ -1,0 +1,40 @@
+/* Questions, plain (FaqPlain.jsx): ruled rows; the question may wrap, and a plus or a minus
+   marks whether its answer is open. */
+
+.faq-plain__item {
+  border-top: 1px solid var(--section-line);
+}
+
+.faq-plain__item:last-child {
+  border-bottom: 1px solid var(--section-line);
+}
+
+.faq-plain__q {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--section-item-gap);
+  padding-block: var(--section-item-gap);
+  color: var(--section-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-plain__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plain__q::after {
+  content: '+';
+  flex: none;
+  color: var(--section-accent);
+}
+
+.faq-plain__item[open] > .faq-plain__q::after {
+  content: '−';
+}
+
+.faq-plain__a {
+  padding-bottom: var(--section-item-gap);
+  color: var(--section-ink-2);
+}

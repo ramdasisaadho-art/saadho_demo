@@ -1,0 +1,58 @@
+/* Prose as a sacred text (ProseSacred.jsx). */
+
+.prose-sacred {
+  /* The divider's hairlines, each side of the emblem; one line of twice the width without one */
+  --divider-line: 44px;
+}
+
+/* Over the eyebrow, in the clay that reads on cream, close to the head it crowns */
+.prose-sacred__invocation {
+  margin-bottom: var(--section-title-gap);
+  color: var(--section-accent);
+}
+
+/* Hairline, emblem, hairline: the lines in a faint ochre, the colour of the emblem's gold */
+.prose-sacred__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--section-title-gap);
+  color: var(--section-accent);
+}
+
+.prose-sacred__divider::before,
+.prose-sacred__divider::after {
+  content: '';
+  width: var(--divider-line);
+  height: 1px;
+  background: color-mix(in srgb, var(--ochre) 55%, transparent);
+}
+
+/* No emblem: the two lines meet as one */
+.prose-sacred__divider:empty {
+  gap: 0;
+}
+
+/* The size of a capital or two, so it marks the title rather than competes with it (geometry) */
+.prose-sacred__emblem {
+  width: 28px;
+  height: 28px;
+}
+
+/* Parchment: a sheet of sand laid on the page, with a fine sand rule printed just inside its
+   edge, as a card's border is; flat, no shadow, no outline of its own. Its inner room keeps
+   the words well off the rule */
+.prose-sacred__sheet {
+  --sheet-pad: clamp(28px, 28px + 16 * var(--type-grow), 44px);
+  padding: var(--sheet-pad) calc(var(--sheet-pad) * 0.8);
+  border-radius: var(--r-sm);
+  outline: 1px solid var(--line-strong);
+  outline-offset: -7px;
+  background: var(--paper-2);
+}
+
+/* His name between its lines in clay, as a signature is */
+.prose-sacred__quote {
+  --quote-name: var(--section-accent);
+}

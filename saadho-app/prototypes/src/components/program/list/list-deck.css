@@ -1,0 +1,180 @@
+/* A list as a deck (ListDeck.jsx): sheets of paper in a row that runs out to the screen's
+   edges and snaps a sheet to the page's margin; under it, the marks and the arrows. */
+
+.list-deck {
+  /* How much of the next sheet shows at the side, so it is plain there is more */
+  --deck-peek: 34px;
+  --deck-gap: clamp(12px, 12px + 12 * var(--type-grow), 24px);
+  /* A sheet: on a phone, as wide as it allows with the next one peeking; on a laptop, a
+     third of the page's width, so three sheets fill the column and the fourth lies in the
+     margin; in between, a hand's width */
+  --sheet-w: max(min(22rem, 100% - var(--deck-peek)), (100% - var(--deck-gap) * 2) / 3);
+  --sheet-pad: clamp(20px, 20px + 12 * var(--type-grow), 32px);
+  /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
+  overflow-x: clip;
+}
+
+.list-deck__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+  /* Closer than a head keeps from reading text: the sheets are a held object of their own,
+     and the whole deck should fit one phone screen */
+  margin-bottom: calc(var(--section-item-gap) * 1.25);
+}
+
+/* The row: as wide as the screen, its first sheet on the page's margin (the padding and
+   the snap both keep that margin). The margin is the page container's (.container), worked
+   out from the screen's width, since the snap's padding can't see the page's width */
+.list-deck__row {
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  display: flex;
+  gap: var(--deck-gap);
+  margin-inline: calc(var(--bleed) * -1);
+  padding: 4px var(--bleed);
+  scroll-padding-inline: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.list-deck__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focused, the row is outlined inside its edges: they lie off the screen */
+.list-deck__row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* A sheet of paper: the lighter sheet with the page's grain, a fine sand edge, flat */
+.list-deck__sheet,
+.list-deck__close {
+  flex: 0 0 var(--sheet-w);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Each sheet's parts start at its head, so the emblems and words of sheets side by side
+   line up, whatever their sentences' lengths. A sheet of paper, not a card: the lighter
+   sheet with the page's grain, a fine sand edge, a rule printed just inside it, barely
+   rounded corners, flat */
+.list-deck__sheet {
+  /* A leaf, even for a few words: never a strip */
+  min-height: 14rem;
+  padding: var(--sheet-pad) calc(var(--sheet-pad) * 0.8);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  outline: 1px solid var(--line);
+  outline-offset: -7px;
+  background: var(--paper-grain), var(--paper-sheet);
+}
+
+/* The size of a few letters, so the words stay first (geometry) */
+.list-deck__emblem {
+  --emblem: clamp(40px, 40px + 12 * var(--type-grow), 52px);
+  width: var(--emblem);
+  height: var(--emblem);
+  margin-bottom: calc(var(--section-item-gap) / 2);
+  color: var(--section-accent);
+}
+
+/* Written on once the emblem has painted */
+.list-deck__tag {
+  --delay: var(--dur-slow);
+  margin-bottom: calc(var(--section-item-gap) / 2);
+  color: var(--section-accent);
+}
+
+.list-deck__text {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* A sheet of words alone (no emblem, no word) holds them in its middle */
+.list-deck__text:only-child {
+  margin-block: auto;
+}
+
+/* The last leaf: no sheet, the sand itself, the closing words and the call, held in the middle */
+.list-deck__close {
+  justify-content: center;
+  padding-inline: calc(var(--sheet-pad) * 0.5);
+}
+
+.list-deck__outro {
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.list-deck__close .section-cta {
+  margin-top: var(--section-item-gap);
+}
+
+/* ---------- The marks and the arrows ---------- */
+
+.list-deck__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: calc(var(--section-item-gap) / 2);
+  color: var(--section-accent);
+}
+
+/* A comfortable target for a finger or a mouse around a small arrow (geometry) */
+.list-deck__step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.list-deck__step:hover,
+.list-deck__step:focus-visible {
+  --lean: 1;
+}
+
+.list-deck__step:active {
+  --push: 1;
+}
+
+.list-deck__step:disabled {
+  opacity: 0.3;
+  cursor: default;
+  --lean: 0;
+}
+
+.list-deck__step--back svg {
+  transform: scaleX(-1);
+}
+
+.list-deck__marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A brush dab in gold for each leaf: faint, then lit while its leaf is in view. A touch
+   smaller than its drawing, so eight or twelve sit quietly in a row (geometry) */
+.list-deck__mark {
+  width: 6px;
+  color: var(--ochre);
+  opacity: 0.3;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.list-deck__mark.is-shown {
+  opacity: 1;
+}
