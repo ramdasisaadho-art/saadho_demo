@@ -242,12 +242,12 @@ Preview parameters:
 
 ### Painted footer: `make footer`
 
-The page runs out into the ashram's valley: one still watercolour (`footer/footer-painting.svg`, about 290 KB gzipped, loaded only as the footer nears), and the field in front of the hall becomes the footer. Nothing moves.
+The page runs out into the ashram's valley: one still watercolour (`footer/footer-painting.svg`, 272 KB gzipped, loaded only as the footer nears), with the footer's links on the bare paper at its foot. Nothing moves.
 
-- **A passage, not a picture:** at the top the paper is transparent, so the page shows through. At the foot the field builds up in dry-brush strokes to one solid colour, and the footer carries on in it.
-- **Three grounds:** sand; with `?foot=meadow` the site's moss green, with cream words; with `?foot=paper` none, the painting as it was painted, running out into bare paper with no strokes added.
+- **No edge:** the painting is transparent wherever its paper is bare and runs out in dry-brush strokes, so the page shows through. The sheet behind it warms from the page's colour to the painting's own.
 - **Phone first:** on a phone it closes in on the hall, its trees and the peaks above it; it opens out as the screen widens, to the whole valley from about 1440px.
-- **Rebuilding it:** `uv run saadho-animations/footer/build.py` draws all three SVGs from the concept in `footer/concept/`. It needs [uv](https://docs.astral.sh/uv/) and runs on your machine.
+- **Rebuilding it:** `uv run saadho-animations/footer/build.py` draws the SVG from the concept in `footer/concept/`. It needs [uv](https://docs.astral.sh/uv/) and runs on your machine.
+- **Into the app:** `footer/HANDOFF.md` is the brief for bringing it into the React prototype.
 
 ### Satsang page
 

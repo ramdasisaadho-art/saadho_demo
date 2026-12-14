@@ -1,52 +1,31 @@
 /*
-  The painted footer: the page runs out into the ashram's valley, and the footer is the field in
-  front of it. One still picture (footer-painting.svg); nothing moves.
+  The painted footer: the page runs out into the ashram's valley, and the footer's words sit on the
+  bare paper at its foot. One still picture (footer-painting.svg); nothing moves.
 
-  The painting is the passage between the two, with no edge at either end. Its top is transparent
-  wherever the paper is bare, and the sheet behind it warms from the page's colour to the painting's
-  own before the first stroke begins. At its foot the field's sand wash builds up in dry strokes until
-  it is one solid colour, and the footer carries on in it.
-
-  Two grounds: sand (the default), or .foot--meadow, where grass grows over the sand and the footer is
-  the site's moss with cream words. The meadow has its own picture (footer-painting-meadow.svg) and
-  takes the white logo. Or no ground at all: .foot--paper, the painting as it was painted, running out
-  into bare paper, with the footer on the same sheet (footer-painting-paper.svg).
+  Seamless because there is no edge anywhere: the painting is transparent wherever its paper is bare,
+  it runs out in dry-brush strokes at the top and the foot, and the sheet behind it warms from the
+  page's colour to the painting's own before the first stroke begins.
 
   Use:   <footer class="foot">
-           <img class="foot__scene" src="footer-painting.svg" width="3600" height="1311" alt="" loading="lazy" decoding="async">
+           <img class="foot__scene" src="footer-painting.svg" width="3600" height="1049" alt="" loading="lazy" decoding="async">
            <div class="foot__sheet"> .foot__top (.foot__brand, .foot__cols), .foot__base </div>
          </footer>
   Set --foot-page to the colour of the page above it. Colours fall back to the site's tokens' values.
 */
 .foot {
   --foot-page: var(--paper, #f7f1e7);
-  --foot-paper: #fef2dc;                    /* the painting's sheet and its foot: PAPER and SAND in build.py */
-  --foot-ground: #f1d6a6;
+  --foot-paper: #fef2dc;                    /* the painting's sheet: PAPER in build.py */
   --foot-ink: var(--ink-2, #5c4b40);
   --foot-accent: var(--clay-600, #8e3b2a);  /* the columns' titles, and a link under the pointer */
   /* Phone first: a band tall enough to read, cropped at the sides to the hall, its trees and the peaks
      over it. It opens out as the screen widens, and from about 1440px it is the whole painting, edge to
-     edge. It is never cropped at the top or foot, where it meets the page and the footer. */
-  --scene-h: max(520px, 36.4vw);
+     edge. It is never cropped at the top or foot, where the strokes run out. */
+  --scene-h: max(420px, 29.2vw);
   position: relative;
-  background: linear-gradient(180deg, var(--foot-page), var(--foot-paper) calc(var(--scene-h) * .2)) top / 100% calc(var(--scene-h) - 8px) no-repeat
-              var(--foot-ground);
+  background: linear-gradient(180deg, var(--foot-page), var(--foot-paper) calc(var(--scene-h) * .24));
   color: var(--foot-ink);
   font: 400 0.9375rem / 1.6 var(--font-sans, 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif);
 }
-
-.foot--meadow {
-  --foot-ground: var(--moss, #5e6a48);
-  --foot-ink: var(--on-dark, #f6ede1);
-  --foot-accent: #fae6c0;                   /* the sand, lightened until small titles read on moss */
-}
-
-.foot--paper {
-  --scene-h: max(420px, 29.2vw);            /* a shorter picture: it has no field below the hall */
-  background: linear-gradient(180deg, var(--foot-page), var(--foot-paper) calc(var(--scene-h) * .24));
-}
-.foot--paper .foot__sheet { margin-top: 4px; }
-@media (min-width: 861px) { .foot--paper .foot__sheet { margin-top: clamp(16px, 2vw, 40px); } }
 
 .foot__scene {
   display: block; width: 100%; max-width: none; height: var(--scene-h);
@@ -58,7 +37,7 @@
   position: relative; width: 100%; max-width: calc(var(--container, 1200px) + var(--foot-gutter) * 2); margin: 0 auto;
   --foot-gutter: var(--gutter, clamp(16px, 4vw, 40px));
   padding: 0 var(--foot-gutter) max(28px, env(safe-area-inset-bottom));
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .foot__logo { display: block; width: 132px; height: auto; }
@@ -87,7 +66,7 @@
 }
 
 @media (min-width: 861px) {
-  .foot__sheet { margin-top: 16px; }
+  .foot__sheet { margin-top: clamp(16px, 2vw, 40px); }
   .foot__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
   .foot__logo { width: 168px; }
   .foot__cols { margin-top: 12px; }

@@ -14,7 +14,7 @@
 <!--
   Satsang page, version 5: version 4 with a painted footer. The layered mountains behind the page
   dissolve into plain paper as the call to join arrives, and the page ends in one still watercolour
-  (../footer/), whose field becomes the footer. Nothing else differs from v4:
+  (../footer/) with the footer's links on the bare paper at its foot. Nothing else differs from v4:
   one walk through the valley, each section its own scene.
 
   Same copy as the app (its content.js) and v3, the same tokens and type roles, the same drawer
@@ -45,9 +45,7 @@
 
   Preview params: ?now=2026-12-13T08:10:00%2B05:30 (live), …T07:40… (doors open);
                   ?register opens the drawer (&step=otp|details|done for its later steps);
-                  ?k=0 holds everything still; ?all shows every arrival as arrived;
-                  ?foot=meadow gives the footer a moss green ground instead of sand, and
-                  ?foot=paper none at all: the painting as painted, on bare paper.
+                  ?k=0 holds everything still; ?all shows every arrival as arrived.
 -->
 <style>
   /* From saadho-app tokens.css (a subset), so this study stands on its own */
@@ -1266,7 +1264,7 @@
 
 <footer class="foot">
   <!-- Decorative: the painting says nothing the words beneath it don't -->
-  <img class="foot__scene" src="../footer/footer-painting.svg" width="3600" height="1311" alt="" loading="lazy" decoding="async">
+  <img class="foot__scene" src="../footer/footer-painting.svg" width="3600" height="1049" alt="" loading="lazy" decoding="async">
   <div class="foot__sheet">
     <div class="foot__top">
       <div class="foot__brand">
@@ -1314,7 +1312,6 @@
     </div>
   </div>
 </footer>
-<script src="../footer/preview.js"></script>
 
 <!-- Registration (the app's RegisterForm): mobile → one-time code → details → done -->
 <dialog class="drawer" aria-labelledby="reg-title">
