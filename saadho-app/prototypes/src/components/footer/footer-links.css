@@ -1,0 +1,135 @@
+/* The footer's words, on whatever ground the outer footer gives them. The outer footer sets
+   these on itself; the defaults are the painted footer's:
+     --footer-ink            text and links
+     --footer-title          a column's section title
+     --footer-group          a group's small title inside a column
+     --footer-hover          a link under the pointer
+     --footer-line           the hairline over the base row
+     --footer-logo           the logo's colour
+     --footer-logo-w         the logo's width (--footer-logo-w-narrow on a narrow screen,
+                             which follows --footer-logo-w when only that is set)
+     --footer-top-gap        room above the brand and columns (--footer-top-gap-narrow likewise)
+     --footer-base-gap       room above the base row (--footer-base-gap-narrow likewise)
+     --footer-cols-top       room above the columns, beside the brand (none on a narrow screen) */
+.footer-links__top,
+.footer-links__base {
+  color: var(--footer-ink, var(--ink-2));
+}
+
+.footer-links__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 48px;
+  margin-top: var(--footer-top-gap, clamp(16px, 2vw, 40px));
+  /* A very long word in a label breaks rather than push the page wider */
+  overflow-wrap: anywhere;
+}
+
+.footer-links__logo {
+  width: var(--footer-logo-w, 168px);
+  color: var(--footer-logo, var(--clay-600));
+}
+
+.footer-links__brand p {
+  margin-top: 16px;
+  max-width: 30ch;
+}
+
+/* However many columns the content makes (one for the plain links, one per section with
+   pages), they share the width and wrap beneath each other when they no longer fit */
+.footer-links__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 36px 24px;
+  margin-top: var(--footer-cols-top, 12px);
+}
+
+/* A group's small title is the page's label: quieter than its section */
+.footer-links__groups {
+  --group-label: var(--footer-group, var(--ink-2));
+}
+
+/* A column's section, and the groups inside it (.t-label) */
+.footer-links__title,
+.footer-links__group {
+  margin-bottom: 14px;
+}
+
+.footer-links__title {
+  color: var(--footer-title, var(--clay-600));
+}
+
+.footer-links__cols li + li {
+  margin-top: 8px;
+}
+
+.footer-links__cols a,
+.footer-links__base a {
+  transition: color var(--dur) var(--ease);
+}
+
+/* Taller targets for a finger, reaching halfway into the space between the rows, so they meet
+   without overlapping (the rows don't move) */
+.footer-links__title a,
+.footer-links__cols li a,
+.footer-links__base a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.footer-links__cols a:hover,
+.footer-links__base a:hover {
+  color: var(--footer-hover, var(--clay-600));
+}
+
+.footer-links__base {
+  margin-top: var(--footer-base-gap, 64px);
+  padding-top: 22px;
+  /* Hairline that respects the container's side padding */
+  --hairline: var(--footer-line, color-mix(in srgb, var(--ink-2) 24%, transparent));
+  background: linear-gradient(var(--hairline), var(--hairline)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-links__base span {
+  margin-right: auto;
+}
+
+@media (max-width: 860px) {
+  .footer-links__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    margin-top: var(--footer-top-gap-narrow, var(--footer-top-gap, 4px));
+  }
+
+  .footer-links__logo {
+    width: var(--footer-logo-w-narrow, var(--footer-logo-w, 132px));
+  }
+
+  .footer-links__cols {
+    margin-top: 0;
+  }
+
+  .footer-links__base {
+    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 48px));
+  }
+}
+
+/* Two columns on a phone. With exactly three, the middle one (the longest today) runs beside the
+   other two, so there is no hole under the first; any other number simply wraps. */
+@media (max-width: 560px) {
+  .footer-links__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-links__cols:has(> :nth-child(3):last-child) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .footer-links__cols > :nth-child(2):nth-last-child(2) {
+    grid-row: span 2;
+  }
+}

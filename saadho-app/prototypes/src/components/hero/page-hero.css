@@ -1,10 +1,10 @@
 /* =========================================================
-   Hero (Hero.jsx): one full screen, the photo edge to edge, the words on its dark fades.
+   A page's opening (PageHero.jsx): one full screen, the photo edge to edge, the words on its dark fades.
    Arriving: the photo settles slowly out of a little closeness while the title's words
    come into focus one after another, then the lede, the calls one by one, the facts'
    hairline drawn and the facts. One thing at a time, in reading order; everything is
    readable by about 3s. If the photo or the title's font is late, the first frame holds
-   (briefly, Hero.jsx) so no word arrives before the scene it belongs to.
+   (briefly, PageHero.jsx) so no word arrives before the scene it belongs to.
    Scrolling away (where scroll timelines exist): the photo drifts down at about a third
    of the page's speed and eases in a little. Nothing is pinned.
    Reduced motion: the arrivals are keyframe plays, which end at once (base.css), and
@@ -17,10 +17,10 @@
   --words-at: 0.4s;      /* the title's first word… */
   --word-step: 0.16s;    /* …and each next one */
   --lede-at: 1.1s;
-  --calls-at: 1.4s;      /* Join; Ask a moment after */
+  --calls-at: 1.4s;      /* the first call; each next a moment after */
   --call-step: 0.14s;
-  --facts-at: 1.7s;      /* the hairline drawn, then the facts (SatsangStrip) */
-  /* Every arrival holds its first frame while the opening waits (is-waiting, Hero.jsx);
+  --facts-at: 1.7s;      /* the hairline drawn, then the facts (FactStrip); timed for two calls */
+  /* Every arrival holds its first frame while the opening waits (is-waiting, PageHero.jsx);
      the facts read it too */
   --arrive-play: running;
 

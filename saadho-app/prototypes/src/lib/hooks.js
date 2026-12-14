@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /** Whether a media query matches right now, kept up to date as the window changes. */
 export function useMediaQuery(query) {
@@ -11,6 +11,35 @@ export function useMediaQuery(query) {
     [query],
   );
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+}
+
+/**
+ * The route for the address's hash: the first in `routes` whose match(hash) is true (the last
+ * is the fallback). Follows hashchange, the browser's back button included. Only hashes that
+ * start with `#/` are pages; others (the skip link's #main) are places on the page and are
+ * left alone. The window returns to the top only when the page itself changes, not when a
+ * page moves within its own address (#/satsang → #/satsang/live).
+ */
+export function useHashRoute(routes) {
+  const pick = useCallback((hash) => routes.find((r) => r.match(hash)) ?? routes[routes.length - 1], [routes]);
+  const [route, setRoute] = useState(() => pick(window.location.hash));
+  useEffect(() => {
+    const onChange = () => {
+      const hash = window.location.hash;
+      if (hash && !hash.startsWith('#/')) return;
+      setRoute(pick(hash));
+    };
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, [pick]);
+  // Before paint, so the new page never shows a frame at the old page's scroll
+  const shown = useRef(route);
+  useLayoutEffect(() => {
+    if (shown.current === route) return;
+    shown.current = route;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [route]);
+  return route;
 }
 
 /** Current time, refreshed every `intervalMs`. Slow on purpose: no ticking seconds. */

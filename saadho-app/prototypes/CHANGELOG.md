@@ -3,6 +3,29 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-14: Program page, painted footer
+
+### Added
+- **Panchakshari program page**, now the page the prototype opens on (`src/pages/program/`):
+  the photo hero (Gurudev with folded hands), its call and four facts, then a closing call on
+  the plain paper. `ProgramPage` is a template; each program is a content file
+  (`panchakshari.js`). The facts' wording is a draft, pending editorial approval.
+- **Painted footer** (`footer/PaintedFooter`), the main footer: the page runs out into a
+  watercolour of the ashram's valley and the links sit on its bare paper. From the approved
+  study in saadho-animations/footer (`scripts/sync-footer-painting.mjs`, `--paper-painted`).
+- **Addresses** (prototype, `src/routes.js`): `#/satsang` shows the Satsang page; anything
+  else the program page. The header, phone menu and bottom bar mark the page you're on.
+- `ClosingCall`: a page's last word before the painted footer.
+
+### Changed
+- The footer is split in two: `FooterLinks` (the shared words) inside `PaintedFooter` or
+  `HimalayaFooter` (Satsang's dark one, as before). Each page picks its own.
+- The dark footer takes the painted footer's link layout: two columns on phones, where the
+  middle of three runs beside the other two (132px shorter at 390 wide), the base row wraps,
+  and group titles sit a little further from their links.
+- The Satsang hero is now `hero/PageHero` plus Satsang's calls and facts, and `SatsangStrip`
+  draws through `FactStrip`. No visible change (0 changed pixels at 390 and 1440).
+
 ## 2026-12-14: Typography system, serif candidates
 
 ### Added

@@ -19,6 +19,7 @@
   --paper-2: #f0e6d6;      /* alternate section, sand */
   --paper-3: #e8dbc6;      /* deeper sand, placeholders */
   --paper-sheet: #faf6ef;  /* a sheet laid over the page: the header's open sheet, drop cards */
+  --paper-painted: #fef2dc; /* the sheet the footer's valley is painted on (PAPER in saadho-animations/footer/build.py) */
   /* The air photos dissolve into and words rest on: the page itself */
   --mist: var(--paper);
   /* A faint grain, so flat colour feels like handmade paper (the page; Donate's clay wave) */

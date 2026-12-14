@@ -1,18 +1,15 @@
 import { formatDay, formatLocalStart, formatShortDay, formatWhen, viewerZone } from '../../lib/satsang.js';
-import { cx } from '../../lib/cx.js';
-import './satsang-strip.css';
+import { FactStrip } from '../FactStrip.jsx';
 
 /**
- * The next Satsang as four facts, each the same shape: a value and one quiet line.
+ * The next Satsang as four facts (FactStrip):
  *   date      · countdown (or "The doors are open" / "Live now")
  *   time      · "Every Sunday" (or the viewer's own time, outside India)
  *   language  · the following Sunday's language, so the alternation reads naturally
  *   format    · when the link opens
- * Labels stay for screen readers only. tone: 'light' over a photo, 'dark' on cream.
- * arrive: it arrives as the page opens: its hairline is drawn, then the facts come one after
- *   another (the parent sets when, --arrive, and may hold it, --arrive-play: paused).
+ * tone, arrive and className pass through to FactStrip.
  */
-export function SatsangStrip({ session, following, status, now, tone = 'light', arrive = false, className }) {
+export function SatsangStrip({ session, following, status, now, ...strip }) {
   const zone = viewerZone();
 
   const facts = [
@@ -40,15 +37,5 @@ export function SatsangStrip({ session, following, status, now, tone = 'light', 
     },
   ];
 
-  return (
-    <dl className={cx('strip', `strip--${tone}`, arrive && 'strip--arrive', className)} aria-label="Next Satsang">
-      {facts.map((f, i) => (
-        <div key={f.label} style={{ '--i': i }}>
-          <dt className="visually-hidden">{f.label}</dt>
-          <dd className="strip__value t-statement-s">{f.value}</dd>
-          <dd className="strip__sub t-meta">{f.sub}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <FactStrip facts={facts} aria-label="Next Satsang" {...strip} />;
 }

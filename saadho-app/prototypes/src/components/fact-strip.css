@@ -1,11 +1,11 @@
 /*
-  Four facts on one hairline, each the same shape (value + one quiet line: .t-statement-s
+  Facts on one hairline (FactStrip.jsx), each the same shape (value + one quiet line: .t-statement-s
   over .t-meta).
   Spread edge to edge with equal gaps, so the row reads evenly
   whatever the length of each fact.
 */
 
-.strip {
+.fact-strip {
   --line-c: color-mix(in srgb, var(--on-dark) 22%, transparent);
   --value-c: var(--on-dark);
   --sub-c: color-mix(in srgb, var(--on-dark) 62%, transparent);
@@ -19,7 +19,7 @@
 }
 
 /* The hairline, as its own layer so it can be drawn */
-.strip::before {
+.fact-strip::before {
   content: '';
   position: absolute;
   top: 0;
@@ -33,51 +33,51 @@
 /* Arriving (arrive): the hairline is drawn from the left, then the facts come one after
    another. The parent says when it begins (--arrive), and may hold it at its first frame
    until its scene is ready (--arrive-play: paused). */
-.strip--arrive::before {
-  animation: strip-draw var(--dur-bloom) var(--ease-calm) var(--arrive, 0s) both;
+.fact-strip--arrive::before {
+  animation: fact-strip-draw var(--dur-bloom) var(--ease-calm) var(--arrive, 0s) both;
   animation-play-state: var(--arrive-play, running);
 }
 
-.strip--arrive > div {
-  animation: strip-arrive var(--dur-bloom) var(--ease-bloom) both;
+.fact-strip--arrive > div {
+  animation: fact-strip-arrive var(--dur-bloom) var(--ease-bloom) both;
   animation-delay: calc(var(--arrive, 0s) + 200ms + var(--i) * 120ms);
   animation-play-state: var(--arrive-play, running);
 }
 
-@keyframes strip-draw {
+@keyframes fact-strip-draw {
   from {
     opacity: 0;
     transform: scaleX(calc(1 - var(--motion)));
   }
 }
 
-@keyframes strip-arrive {
+@keyframes fact-strip-arrive {
   from {
     opacity: 0;
     transform: translateY(calc(12px * var(--motion)));
   }
 }
 
-.strip--dark {
+.fact-strip--dark {
   --line-c: var(--line-strong);
   --value-c: var(--ink);
   --sub-c: var(--ink-3);
 }
 
-.strip > div {
+.fact-strip > div {
   min-width: 0;
 }
 
-.strip dd {
+.fact-strip dd {
   margin: 0;
   white-space: nowrap;
 }
 
-.strip__value {
+.fact-strip__value {
   color: var(--value-c);
 }
 
-.strip__sub {
+.fact-strip__sub {
   margin-top: 6px !important;
   color: var(--sub-c);
 }
@@ -85,7 +85,7 @@
 /* Phones: two rows of two, spread edge to edge. Each column is as wide as its longest fact,
    so a fact that fits on one line keeps to it; a longer one still wraps */
 @media (max-width: 860px) {
-  .strip {
+  .fact-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, auto));
     justify-content: space-between;
@@ -93,19 +93,19 @@
     padding: 20px 0 24px;
   }
 
-  .strip dd {
+  .fact-strip dd {
     white-space: normal;
   }
 
   /* Two to a row, the values step down a size (.t-statement-xs) */
-  .strip__value {
+  .fact-strip__value {
     font-size: var(--type-statement-xs-size);
     font-weight: var(--type-statement-xs-weight);
     line-height: var(--type-statement-xs-lh);
     letter-spacing: var(--type-statement-xs-track);
   }
 
-  .strip__sub {
+  .fact-strip__sub {
     margin-top: 3px !important;
   }
 }

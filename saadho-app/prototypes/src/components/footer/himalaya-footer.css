@@ -1,0 +1,52 @@
+.himalaya-footer {
+  position: relative;
+  --foot: 32px;
+  /* The scene's band above the footer's top edge (footer-scene.svg is 1600 wide by 340 tall):
+     its natural proportion, but never shorter than a phone needs to keep the ashram readable.
+     The page keeps this room clear, so nothing of it is ever covered. */
+  --scene-h: max(220px, 21.25vw);
+  margin-top: var(--scene-h);
+  background: var(--bark);
+  color: var(--on-dark-2);
+  padding-block: 72px var(--foot);
+
+  /* The words' colours on the dark (see footer-links.css) */
+  --footer-ink: var(--on-dark-2);
+  --footer-title: color-mix(in srgb, var(--on-dark) 50%, transparent);
+  --footer-group: color-mix(in srgb, var(--on-dark) 40%, transparent);
+  --footer-hover: var(--on-dark);
+  --footer-line: var(--line-dark);
+  --footer-logo: var(--on-dark);
+  --footer-logo-w: 120px;
+  --footer-top-gap: 0px;
+  --footer-base-gap: 56px;
+  --footer-cols-top: 0px;
+}
+
+/* The scene sits on the footer's top edge, and its sky dissolves into the paper above, with no
+   line. On a narrow band it is cropped to the sides, keeping the ashram (at 60% across) in view.
+   Reduced motion: only a fade, which stays. */
+.himalaya-footer__scene {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: var(--scene-h);
+  object-fit: cover;
+  object-position: 60% 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+.himalaya-footer__scene.is-in {
+  opacity: 1;
+}
+
+/* The page ends here, so the room the bottom bar takes (TabBar, --tabbar-room) is the footer's
+   own, in its dark, rather than a strip of the page beneath it */
+:root[data-nav-layout='compact'] .himalaya-footer {
+  padding-bottom: calc(var(--foot) + var(--tabbar-room));
+}

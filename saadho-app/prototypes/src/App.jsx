@@ -2,16 +2,15 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { Navbar } from './components/nav/header/Navbar.jsx';
 import { TabBar } from './components/nav/tabbar/TabBar.jsx';
 import { MenuOverlay } from './components/nav/menu/MenuOverlay.jsx';
-import { Footer } from './components/Footer.jsx';
 import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
-import { SatsangPage } from './pages/satsang/SatsangPage.jsx';
 import { TypeSpecimen } from './pages/specimen/TypeSpecimen.jsx';
-import { useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
+import { useHashRoute, useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
 import { useNavLayout } from './components/nav/useNavLayout.js';
 import { sessionStatus, upcomingSatsangs } from './lib/satsang.js';
 import { SAMPLE_AVATAR } from './assets.js';
 import { applySerifPreview } from './fontPreview.js';
+import { DEFAULT_ROUTE, ROUTES } from './routes.js';
 import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
 
 /*
@@ -26,14 +25,16 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons
     ?serif=newsreader                 try another serif in place of Fraunces (ids in fontPreview.js)
-    ?specimen=type                    the type specimen in place of the Satsang page: every role, its
+    ?specimen=type                    the type specimen in place of the page: every role, its
                                       values read live (with ?serif=… to judge a face across them all)
+    #/satsang                         the Satsang page (with its dark footer); any other address shows
+                                      the Panchakshari program page (routes.js)
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
 const params = new URLSearchParams(window.location.search);
 // Prototype: the serif candidate, set before first paint (stripped with fontPreview.js)
 applySerifPreview(params.get('serif'));
-// Prototype: the type specimen page (pages/specimen) in place of the Satsang page
+// Prototype: the type specimen page (pages/specimen) in place of the page, with the default footer
 const SPECIMEN = params.get('specimen') === 'type';
 
 // Prototype sign-in: remembered in this browser only (storage may be unavailable)
@@ -91,6 +92,9 @@ export default function App() {
     setSession(null);
     rememberUser(false);
   }, []);
+  // Prototype: the page for the address (routes.js)
+  const route = useHashRoute(ROUTES);
+  const Footer = SPECIMEN ? DEFAULT_ROUTE.Footer : route.Footer;
   const scrolled = useScrollState(80, 32);
   const surface = useSurfaceUnder(40, 'top');
   const surfaceBelow = useSurfaceUnder(36, 'bottom');
@@ -149,7 +153,7 @@ export default function App() {
         Skip to content
       </a>
       <Navbar
-        active="satsang"
+        active={route.active}
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
@@ -166,7 +170,8 @@ export default function App() {
       />
       {/* The page rests behind the open menu: out of reach of focus and readers */}
       <div inert={menuOpen}>
-        {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <SatsangPage now={now} />}
+        {/* Keyed by route, so a page arrives afresh (its hero plays again) as you go to it */}
+        {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
         <Footer />
       </div>
       <MenuOverlay
@@ -177,7 +182,7 @@ export default function App() {
         onViewChange={setMenuView}
         feature={params.get('menu') === 'next' ? { session: next, status } : null}
         live={live}
-        active="satsang"
+        active={route.active}
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
@@ -186,7 +191,7 @@ export default function App() {
       />
       {/* The bar steps away while the menu is open: the header's × closes it */}
       <TabBar
-        active="satsang"
+        active={route.active}
         shown={scrolled && !menuOpen}
         surface={surfaceBelow}
         user={user}

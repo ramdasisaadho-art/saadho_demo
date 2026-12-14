@@ -18,10 +18,15 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
   src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
                            navContent.js (checks content), useNavLayout.js (full vs compact)
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js
-  src/pages/               pages, each with its copy in a content.js
+  src/components/footer/   the footers: FooterLinks (the words, shared), PaintedFooter (main),
+                           HimalayaFooter (Satsang's dark one); each page picks its own
+  src/pages/               pages, each with its copy in a content file (program/ is one template,
+                           ProgramPage, with a content file per program)
+  src/routes.js            Prototype: which page and footer each #/ address shows
   scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs,
-                           sync-himalaya.mjs (icons, emblems and the footer's Himalaya scene,
-                           drawn from ../saadho-animations)
+                           sync-himalaya.mjs, sync-footer-painting.mjs (icons, emblems, the
+                           dark footer's Himalaya scene and the painted footer's valley, drawn
+                           from ../saadho-animations)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
@@ -104,8 +109,9 @@ Components must not know what the content is. They render whatever the content g
   another component. Import shared components before your own CSS, so the cascade order
   is guaranteed.
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
-  (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, and the
-  navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
+  (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, FactLine,
+  FactStrip, ClosingCall, `hero/PageHero` (the full-bleed photo hero: Satsang's and every
+  program's), `footer/FooterLinks`, and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
   rather than copying their markup or CSS. The same thing looks and behaves the same on
   every screen: the phone menu's Donate and circle are the header's, not lookalikes.
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
