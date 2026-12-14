@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Saadho · Painted footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="saadho-footer.css">
+<!-- The painted footer on its own, under a plain page (?foot=meadow: the green ground; ?foot=paper: bare paper, no strokes added). On the Satsang page: ../satsang/v5.html -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f1e7; color: #2a2019; font: 400 1.0625rem/1.75 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 38rem; margin: 0 auto; padding: clamp(96px, 20vh, 220px) 24px clamp(40px, 6vw, 88px); }
+  h1 { margin: 0 0 20px; font: 300 clamp(2rem, 1.45rem + 1.9vw, 3rem)/1.12 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100; letter-spacing: -.015em; text-wrap: balance; }
+  main p { margin: 0 0 16px; color: #5c4b40; text-wrap: pretty; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The page runs out into the valley</h1>
+  <p>One still watercolour, drawn as an SVG. Wherever its paper is bare the page shows through, so there is no edge to notice: the page’s own colour warms, the first dry strokes of sky appear, and the field in front of the hall becomes the footer.</p>
+  <p>On a phone it closes in on the hall, its marigold trees and the peaks above it. As the screen widens it opens out to the whole valley.</p>
+</main>
+
+<footer class="foot">
+  <!-- Decorative: the painting says nothing the words beneath it don't -->
+  <img class="foot__scene" src="footer-painting.svg" width="3600" height="1311" alt="" loading="lazy" decoding="async">
+  <div class="foot__sheet">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img class="foot__logo" src="../logo/saadho-logo.svg" width="416" height="155" alt="Saadho">
+        <p>Sunday Satsang with Gurudev, every week at 8:00 AM IST.</p>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="#/gurudev">Gurudev</a></li>
+          <li><a href="#/satsang">Satsang</a></li>
+          <li><a href="#/meet">Meet Gurudev</a></li>
+          <li><a href="#/naad">Saadho Naad</a></li>
+          <li><a href="#/seva">Seva</a></li>
+          <li><a href="#/donate">Donate</a></li>
+        </ul>
+        <div>
+          <p class="foot__title"><a href="#/programs">Programs</a></p>
+          <ul>
+            <li><a href="#/programs/namo-abhyas">Namo Abhyas</a></li>
+            <li><a href="#/programs/swasthayam">Swasthayam</a></li>
+            <li><a href="#/programs/panchakshari">Panchakshari Naad Meditation</a></li>
+            <li><a href="#/programs/navratri">Navratri Naad Meditation</a></li>
+          </ul>
+          <p class="foot__group">Advanced</p>
+          <ul>
+            <li><a href="#/programs/svabodh">Svabodh Sadhana Retreat</a></li>
+            <li><a href="#/programs/monsoon">Monsoon Sadhana</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot__title"><a href="#/teachings">Teachings</a></p>
+          <ul>
+            <li><a href="#/talks">Talks</a></li>
+            <li><a href="#/books">Books</a></li>
+            <li><a href="#/articles">Articles</a></li>
+            <li><a href="#/podcasts">Podcasts</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Saadho</span>
+      <a href="#/privacy">Privacy</a>
+      <a href="#/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="preview.js"></script>
+</body>
+</html>

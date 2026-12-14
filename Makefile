@@ -20,8 +20,8 @@ APP   := $(ROOT)saadho-app/prototypes
 STATE := $(shell printf '%s' "$${TMPDIR:-/tmp}" | sed 's:/*$$::')/saadho-demos
 SITE  := http://127.0.0.1:$(PORT)
 
-DEMOS := background buttons emblems header hero-panels logo menu menu-demo \
-         satsang satsang-v1 satsang-v2 satsang-v3 satsang-v4
+DEMOS := background buttons emblems footer header hero-panels logo menu menu-demo \
+         satsang satsang-v1 satsang-v2 satsang-v3 satsang-v4 satsang-v5
 
 background_path := background/index.html
 background_info := Himalaya background: the descent, ending in the alpenglow (amber evening: Q=?dusk=warm)
@@ -29,6 +29,8 @@ buttons_path    := buttons/index.html
 buttons_info    := Buttons
 emblems_path    := emblems/index.html
 emblems_info    := Emblems: the four yogas and the five fires
+footer_path     := footer/index.html
+footer_info     := Painted footer: one still watercolour the page runs out into
 header_path     := header/index.html
 header_info     := Header: hovering a link
 hero-panels_path := hero-panels/index.html
@@ -49,6 +51,8 @@ satsang-v3_path := satsang/v3.html
 satsang-v3_info := Satsang v3: the app's Satsang page with the background and photographs
 satsang-v4_path := satsang/v4.html
 satsang-v4_info := Satsang v4: each section its own scene, with photographs and emblems
+satsang-v5_path := satsang/v5.html
+satsang-v5_info := Satsang v5: v4, ending in the painted footer
 
 .DEFAULT_GOAL := help
 .PHONY: help $(DEMOS) site-plan app serve stop

@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Saadho · Satsang with Gurudev · v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../buttons/saadho-buttons.css">
+<link rel="stylesheet" href="../footer/saadho-footer.css">
+<link rel="preload" as="image" href="photos/receiving-1800.jpg" imagesrcset="photos/receiving-1000.jpg 1000w, photos/receiving-1800.jpg 1800w" imagesizes="(max-width: 860px) 90vh, 140vh">
+<!--
+  Satsang page, version 5: version 4 with a painted footer. The layered mountains behind the page
+  dissolve into plain paper as the call to join arrives, and the page ends in one still watercolour
+  (../footer/), whose field becomes the footer. Nothing else differs from v4:
+  one walk through the valley, each section its own scene.
+
+  Same copy as the app (its content.js) and v3, the same tokens and type roles, the same drawer
+  and schedule. Each section was designed on its own, drawing on well-made brand and game sites
+  (Journey, Sky, Firewatch and Alto's Odyssey for light and depth; Apple for held scenes and
+  words that brighten as they are read; Aesop and Kinfolk for space and quotation), then joined
+  here so that each photo and each emblem appears once, where it means something.
+
+    1  The opening        Gurudev in prayer, dissolving into the painted sky; the words settle
+                          one after another and lift away as the layers part.
+    2  Bring back …       a prologue card held over the peaks: the borrowed layers thin into mist,
+                          and the drop at rest (Dhyan) is painted beneath them.
+    3  Transmission       night falls over the valley as the page scrolls; in the lamp-lit hall,
+                          Gurudev at the microphone, then three steps (Gyan, Bhakti, Sadhana)
+                          beside one photo whose light deepens and reaches further with each.
+    4  Live Satsangs      Gurudev among seekers, the warmth behind him rising as it is read;
+                          his three wishes lit in turn (Karma, Guru, Seva).
+    5  For everyone       one held screen: "Satsang is for…" finished in turn by the five it is
+                          for, while the view of the seekers widens to the whole field; then
+                          "everyone", and no preparation needed.
+    6  Voices             nine voices come to light as they are reached; beside them a held photo
+                          of the ashram's life that changes, slowly, with the voice being read.
+    7  Join               the hall turns to evening and its lamp comes on; the call, on plain
+                          paper; then the painted valley, with the same hall in it.
+
+  Scroll-driven animation is CSS (animation-timeline), inside @supports, with still fallbacks.
+  Reduced motion: nothing travels; the light still changes (the app's policy).
+
+  Preview params: ?now=2026-12-13T08:10:00%2B05:30 (live), …T07:40… (doors open);
+                  ?register opens the drawer (&step=otp|details|done for its later steps);
+                  ?k=0 holds everything still; ?all shows every arrival as arrived;
+                  ?foot=meadow gives the footer a moss green ground instead of sand, and
+                  ?foot=paper none at all: the painting as painted, on bare paper.
+-->
+<style>
+  /* From saadho-app tokens.css (a subset), so this study stands on its own */
+  :root {
+    --paper: #f7f1e7; --paper-2: #f0e6d6; --paper-3: #e8dbc6; --paper-sheet: #faf6ef; --surface: #fffcf7;
+    --bark: #2d221c; --bark-2: #3b2d25;
+    --clay-50: #fbede5; --clay-100: #f4dacd; --clay-300: #d99a82; --clay-500: #a8492e; --clay-600: #8e3b2a; --clay-700: #74301f;
+    --ochre: #c48a3a; --moss: #5e6a48; --moss-soft: #e1e3d1;
+    --ink: #2a2019; --ink-2: #5c4b40; --ink-3: #87756a; --on-dark: #f6ede1; --on-dark-2: #cdbba9; --cream-light: #fff8f0;
+    --line: #e7dccc; --line-strong: #d2c1aa; --line-dark: rgba(246, 237, 225, 0.16); --edge-soft: rgba(120, 90, 60, 0.08);
+    --font-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-md: 1.0625rem; --fs-lg: 1.25rem;
+    --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    --fs-display: clamp(2.6rem, 1.4rem + 4.2vw, 5rem);
+    --fs-title: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+    --fs-statement-s: 1.1875rem;
+    --fs-statement-m: clamp(1.3rem, 1.15rem + 0.55vw, 1.625rem);
+    --fs-statement-l: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+    --fs-label: 0.75rem; --track-label: 0.16em;
+    --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px; --r-pill: 999px;
+    --shadow-md: 0 2px 4px rgba(64, 38, 22, 0.05), 0 12px 32px rgba(64, 38, 22, 0.1);
+    --shadow-lg: 0 4px 8px rgba(64, 38, 22, 0.06), 0 24px 64px rgba(64, 38, 22, 0.16);
+    --container: 1200px; --gutter: clamp(16px, 4vw, 40px); --section-y: clamp(80px, 10vw, 144px);
+    --nav-h: 84px;
+    --motion: 1;
+    --dur: 240ms; --dur-slow: 900ms; --dur-bloom: 1.6s; --dur-settle: 2.2s;
+    --ease: cubic-bezier(0.22, 0.7, 0.2, 1); --ease-tone: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-settle: cubic-bezier(0.16, 0.6, 0.2, 1);
+
+    /* This page: the morning air the sections sit in, where the app has paper */
+    --mist: #FAF5EC;
+    --logo-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='139 46 76 21'%3E%3Cpath d='M171.75 63.44C165.88 60.89 156.81 58.07 150.15 56.72C142.99 55.27 142.61 55.12 140.8 52.97C139.15 51.01 139.17 50.7 140.98 49.76C142.66 48.89 146 48.78 149.12 49.48C150.29 49.75 153.04 50.35 155.22 50.81C157.73 51.35 161.33 52.71 164.97 54.5C176.9 60.37 177.6 60.36 189.65 54.35C194.38 51.99 199.49 49.8 201 49.49C202.51 49.17 204.56 48.71 205.56 48.46C211.64 46.92 214.25 48.97 210.98 52.7C209.38 54.52 207.09 55.47 201.75 56.53C197.27 57.42 193.22 58.9 189.8 60.91C182.06 65.46 177.78 66.06 171.75 63.44Z'/%3E%3C/svg%3E");
+  }
+  @media (max-width: 980px) { :root { --nav-h: 64px; } }
+  @media (prefers-reduced-motion: reduce) { :root { --motion: 0; } }
+
+  * { box-sizing: border-box; }
+  html { background: var(--mist); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
+  body { margin: 0; color: var(--ink); font: 400 var(--fs-md) / 1.65 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+  h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 300; line-height: 1.12; letter-spacing: -0.015em;
+               text-wrap: balance; font-optical-sizing: auto; font-variation-settings: 'SOFT' 100; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--clay-500); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--clay-100); color: var(--clay-700); }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Type: the app's four roles, one calm voice */
+  .title { font-size: var(--fs-title); }
+  .t-statement { font-family: var(--font-serif); font-weight: 300; font-variation-settings: 'SOFT' 100; letter-spacing: -0.005em; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+  .t-statement--s { font-size: var(--fs-statement-s); }
+  .t-statement--m { font-size: var(--fs-statement-m); line-height: 1.4; }
+  .t-statement--l { font-size: var(--fs-statement-l); line-height: 1.45; }
+  .t-body { font-size: var(--fs-md); line-height: 1.75; color: var(--ink-2); }
+  .t-label { font: 600 var(--fs-label) / 1 var(--font-sans); letter-spacing: var(--track-label); text-transform: uppercase; }
+  .t-meta { font-size: var(--fs-xs); line-height: 1.5; color: var(--ink-3); }
+
+  .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+  .section { padding-block: var(--section-y); }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
+
+  /* ── Arriving (the app's gentle reveal) ───────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(calc(18px * var(--motion)));
+            transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); transition-delay: var(--delay, 0ms); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+
+  /* ── Photos ───────────────────────────────────────────────────────────────
+     A photo arrives a little pale and close and settles, as the app's opening does.
+     Inside its frame it drifts a little slower than the page, for depth. */
+  .media { position: relative; overflow: hidden; isolation: isolate; background: var(--paper-3); }
+  .media__px { position: absolute; left: 0; right: 0; top: -6%; bottom: -6%; will-change: transform; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .media.reveal { transform: none; }
+  .media.reveal img { filter: saturate(.55) brightness(1.05); transform: scale(calc(1 + .06 * var(--motion)));
+                      transition: filter var(--dur-bloom) var(--ease-tone), transform var(--dur-settle) var(--ease-settle); }
+  .media.reveal.is-in img { filter: none; transform: none; }
+  .no-js .media img { filter: none !important; transform: none !important; }
+
+  /* ── 1 · The opening: the first view of the descent ─────────────────────────
+     A key-art scene, not a banner. The painted Himalaya behind the page shows on the left: open
+     sky, the snow range, the cloud sea. Gurudev sits on the right in profile, eyes closed, hands
+     folded, facing the words; his photo dissolves into that same air. The title settles into the
+     sky, word by word. The four facts rest on the cloud sea along the bottom.
+     Scrolling away, the layers part: the words lift off a little faster than the page, Gurudev
+     recedes (slower than the page, a little smaller) and dissolves into the cloud, so the next
+     section arrives over the bare peaks and the descent begins. Nothing is pinned. */
+  .hero { position: relative; isolation: isolate; display: flex; flex-direction: column;
+          min-height: max(100vh, 640px); min-height: max(100svh, 640px); }
+
+  /* The scene: Gurudev's photo, then a little drifting mist; the painted mountains are behind the page */
+  .hero-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow-x: clip; }
+  /* Below the navbar, so its bar sits on open sky */
+  .hero-frame { position: absolute; top: var(--nav-h); right: 0; bottom: 0; width: 58%; transform-origin: 62% 46%; }
+  .hero-photo { position: absolute; inset: 0; margin: 0; overflow: hidden;
+                /* dissolves into the air on its left, under the navbar, and into the cloud sea at its foot */
+                -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) 15%, #000 34%),
+                                    linear-gradient(180deg, transparent 0%, #000 11%, #000 58%, rgba(0, 0, 0, .45) 74%, transparent 92%);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) 15%, #000 34%),
+                            linear-gradient(180deg, transparent 0%, #000 11%, #000 58%, rgba(0, 0, 0, .45) 74%, transparent 92%);
+                mask-composite: intersect; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%;
+              animation: hero-settle 7s var(--ease-settle) both, hero-breathe 30s ease-in-out 7s infinite alternate; }
+  /* He arrives out of the air: from nothing, a little close, and settles */
+  @keyframes hero-settle { from { opacity: 0; transform: scale(calc(1 + .06 * var(--motion))); } 40% { opacity: 1; } }
+  /* …and then, very slowly, breathes, so the scene is alive while you read */
+  @keyframes hero-breathe { to { transform: scale(calc(1 + .025 * var(--motion))); } }
+  /* The cloud he recedes into (scrolling away): the morning mist, thicker at his foot */
+  .hero-fog { position: absolute; inset: 0; opacity: 0;
+              background: linear-gradient(0deg, var(--mist) 0%, var(--mist) 30%, color-mix(in srgb, var(--mist) 82%, transparent) 100%); }
+
+  /* Mist over the cloud sea, in front of his photo's foot and behind the words: it drifts, slowly */
+  .hero-mist { position: absolute; left: -12%; right: -12%; bottom: 0; height: 52%;
+               background:
+                 radial-gradient(36% 34% at 22% 58%, color-mix(in srgb, var(--mist) 88%, transparent), transparent 72%),
+                 radial-gradient(32% 30% at 62% 66%, color-mix(in srgb, var(--mist) 82%, transparent), transparent 70%),
+                 radial-gradient(28% 28% at 92% 60%, color-mix(in srgb, var(--mist) 66%, transparent), transparent 70%);
+               /* and thins out at the hero's foot, so the opening has no lower edge */
+               -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 34%); mask-image: linear-gradient(0deg, transparent 0%, #000 34%);
+               animation: hero-drift 48s ease-in-out infinite alternate; }
+  @keyframes hero-drift { from { transform: translateX(calc(-3% * var(--motion))); } to { transform: translateX(calc(3% * var(--motion))); } }
+  /* A soft clearing of air behind the words, so the peaks stay quiet under the title */
+  .hero-air { position: absolute; inset: 0;
+              background: radial-gradient(40% 36% at 16% 44%, color-mix(in srgb, var(--mist) 30%, transparent), transparent 74%); }
+
+  /* The words */
+  .hero-content { flex: 1; display: flex; flex-direction: column; padding-top: calc(var(--nav-h) + clamp(24px, 5vh, 56px)); }
+  .hero-copy { margin-block: auto; padding-block: clamp(16px, 4vh, 48px); max-width: 560px; }
+  .hero-title { font-size: clamp(2.75rem, 1.5rem + 4.6vw, 6rem); line-height: 1.02; letter-spacing: -0.022em;
+                font-variation-settings: 'SOFT' 100, 'opsz' 96; max-width: 7.2em; }
+  .hero-w { display: inline-block; }
+  .hero-lede { margin-top: clamp(20px, 3vh, 30px); max-width: 33ch; font-size: 1.1875rem; line-height: 1.65; color: var(--ink-2); }
+  .hero-ctas { margin-top: clamp(28px, 4.4vh, 44px); }
+
+  /* The next Satsang as four facts, each the same shape: a value and one quiet line, on a hairline */
+  .hero-facts { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: space-between; gap: 32px;
+                padding: 26px 0 clamp(28px, 4.4vh, 40px); }
+  .hero-facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; transform-origin: 0 50%;
+                        background: color-mix(in srgb, var(--ink) 18%, transparent); }
+  .hero-facts > div { min-width: 0; }
+  .hero-facts dd { white-space: nowrap; }
+  .hero-value { font: 300 var(--fs-statement-s) / 1.3 var(--font-serif); font-variation-settings: 'SOFT' 100; color: var(--ink); }
+  .hero-sub { margin-top: 6px; font-size: var(--fs-xs); line-height: 1.4; color: var(--ink-3); }
+  [data-status="live"] .hero-facts [data-next-sub], [data-status="open"] .hero-facts [data-next-sub] { color: var(--clay-600); font-weight: 600; }
+
+  /* Arriving: the photo settles; the title's words come into focus one after another, then the
+     lede, the calls, the hairline drawn left to right, and the facts. All done by about 3.4 s. */
+  .hero-in { display: block; }
+  .hero-w, .hero-in, .hero-ctas > *, .hero-facts > div { animation: hero-arrive 1.5s var(--ease) both; }
+  .hero-w { animation-name: hero-focus; animation-duration: 1.7s; }
+  .hero-w:nth-child(1) { animation-delay: .5s; }
+  .hero-w:nth-child(2) { animation-delay: .72s; }
+  .hero-w:nth-child(3) { animation-delay: .94s; }
+  .hero-in { animation-delay: 1.45s; }
+  .hero-ctas > :nth-child(1) { animation-delay: 1.75s; }
+  .hero-ctas > :nth-child(2) { animation-delay: 1.9s; }
+  .hero-facts::before { animation: hero-hairline 1.4s var(--ease) 2s both; }
+  .hero-facts > div:nth-child(1) { animation-delay: 2.2s; }
+  .hero-facts > div:nth-child(2) { animation-delay: 2.32s; }
+  .hero-facts > div:nth-child(3) { animation-delay: 2.44s; }
+  .hero-facts > div:nth-child(4) { animation-delay: 2.56s; }
+  @keyframes hero-arrive { from { opacity: 0; transform: translateY(calc(14px * var(--motion))); } }
+  @keyframes hero-focus { from { opacity: 0; filter: blur(10px); transform: translateY(calc(.18em * var(--motion))); } 60% { filter: blur(0); } }
+  @keyframes hero-hairline { from { opacity: 0; transform: scaleX(calc(1 - var(--motion))); } }
+
+  /* Scrolling away: the layers part (only where the browser has scroll timelines; elsewhere the
+     opening simply scrolls, fully readable). The ranges follow the hero's own view timeline,
+     so they hold wherever it sits: exit 0% is its foot at the bottom of the screen (at once, as
+     it fills the screen), exit 100% its foot at the top. */
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline: --hero block; }
+    /* Gurudev recedes: he rises at about half the page's speed, a tenth smaller, a little to the right… */
+    .hero-frame { animation: hero-recede linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    @keyframes hero-recede { to { transform: translate3d(calc(3vw * var(--motion)), calc(40svh * var(--motion)), 0) scale(calc(1 - .1 * var(--motion))); } }
+    /* …and is taken by the cloud: first the mist thickens over him, then the cloud itself thins
+       into the painted air (changes of light: both stay with reduced motion) */
+    .hero-fog { animation: hero-fog linear both; animation-timeline: --hero; animation-range: exit 4% exit 42%; }
+    @keyframes hero-fog { to { opacity: .92; } }
+    .hero-photo { animation: hero-dissolve linear both; animation-timeline: --hero; animation-range: exit 26% exit 64%; }
+    @keyframes hero-dissolve { to { opacity: 0; } }
+    /* The words are nearest: they lift off a little faster than the page… */
+    .hero-copy { animation: hero-lift linear both; animation-timeline: --hero; animation-range: exit 0% exit 60%; }
+    @keyframes hero-lift { to { transform: translateY(calc(-7vh * var(--motion))); } }
+    /* …and each line fades only as it passes under the navbar, so nothing fades while it can still be read */
+    .hero-out { animation: hero-out linear both; animation-timeline: view(block calc(var(--nav-h) + 6vh) 0px); animation-range: exit 0% exit 100%; }
+    @keyframes hero-out { to { opacity: 0; } }
+  }
+
+  /* Still: ?k=0 or reduced motion. Nothing travels (every distance above is multiplied by --motion);
+     the light still changes: the photo and the words still fade in, and the photo still dissolves */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mist { animation: none !important; }
+    .hero-img { animation: hero-settle 7s var(--ease-settle) both !important; }
+  }
+  .is-still .hero-img, .is-still .hero-mist, .is-still .hero-w, .is-still .hero-in, .is-still .hero-ctas > *,
+  .is-still .hero-facts > div, .is-still .hero-facts::before, .is-still .hero-frame, .is-still .hero-copy { animation: none; }
+
+  /* ── Tablets and phones: Gurudev above, the words below on the cloud sea ── */
+  @media (max-width: 860px) {
+    .hero-frame { top: 0; left: 0; width: auto; bottom: auto; height: 58svh; min-height: 360px; transform-origin: 50% 40%; }
+    .hero-photo { -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, #000 calc(var(--nav-h) + 4%), #000 54%, rgba(0, 0, 0, .5) 76%, transparent 98%);
+                  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, #000 calc(var(--nav-h) + 4%), #000 54%, rgba(0, 0, 0, .5) 76%, transparent 98%); }
+    .hero-img { object-position: 66% 0%; }
+    .hero-mist { height: 64%; }
+    .hero-air { background: linear-gradient(0deg, color-mix(in srgb, var(--mist) 62%, transparent) 0%, color-mix(in srgb, var(--mist) 50%, transparent) 46%, transparent 66%); }
+    .hero-content { padding-top: max(46svh, 290px); }
+    .hero-copy { margin-block: auto 24px; padding: 0; }
+    .hero-title { font-size: clamp(2.6rem, 1.6rem + 4vw, 3.6rem); }
+    .hero-lede { margin-top: 14px; font-size: var(--fs-md); line-height: 1.6; }
+    .hero-ctas { margin-top: 24px; gap: 12px 26px; }
+    .hero-facts { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 16px 20px; padding: 20px 0 24px; }
+    .hero-facts dd { white-space: normal; }
+    .hero-value { font-size: 1.0625rem; }
+    .hero-sub { margin-top: 3px; font-size: 12px; }
+    @supports (animation-timeline: view()) {
+      @keyframes hero-recede { to { transform: translate3d(0, calc(26svh * var(--motion)), 0) scale(calc(1 - .08 * var(--motion))); } }
+    }
+  }
+
+  /* ── 2 · Bring back who you really are: the layers lift, a drop at rest ──────
+     A prologue card over the peaks. Where scroll timelines exist (and the screen is tall
+     enough), the card holds at the centre for one screen of scroll while the story plays
+     out in reading order: the words light one phrase at a time; then the three borrowed
+     layers thin into mist and lift, "They are not you." deepens, and beneath them the
+     logo's drop (Dhyan, at rest in its ripples) is painted in and lit, with "Underneath,
+     you are very pure." Then the card moves on and the last words follow.
+     Everywhere else it is the same card, fully lit and still, the drop already drawn. */
+  .intro { position: relative; text-align: center; --intro-gold: var(--ochre); }
+  .intro-stage { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                 padding: var(--section-y) var(--gutter) 0; }
+  /* A little cloud for the words to sit in, so the peaks behind never cross them */
+  .intro-stage::before { content: ""; position: absolute; z-index: -1; inset: 4% 0; pointer-events: none;
+                         background: radial-gradient(closest-side, color-mix(in srgb, var(--mist) 78%, transparent) 0%, color-mix(in srgb, var(--mist) 52%, transparent) 55%, transparent 100%); }
+  .intro-title { max-width: 18ch; }
+  .intro-lead { margin-top: clamp(18px, 2.6vh, 28px); max-width: 26ch; }
+  .intro-c, .intro-line { display: block; }
+  .intro-line { text-wrap: balance; }
+  .intro-layers { margin-top: clamp(26px, 4.4vh, 44px); max-width: 40em; font-size: 1.1875rem; line-height: 1.7; }
+  .intro-not { color: var(--ink); }
+  .intro-drop { position: relative; width: clamp(88px, 12.5vh, 124px); aspect-ratio: 1; margin-top: clamp(18px, 3vh, 30px); color: var(--clay-600); }
+  /* The lamp-light the drop gives once it is lit */
+  .intro-drop::before { content: ""; position: absolute; inset: -55%; z-index: -1; pointer-events: none;
+                        background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre) 20%, transparent), color-mix(in srgb, var(--ochre) 7%, transparent) 50%, transparent); }
+  .intro-emblem { width: 100%; height: 100%; overflow: visible; }
+  .intro-emblem .e-ink { fill: currentColor; }
+  /* Its under-drawing: faintly there all along, beneath the layers */
+  .intro-emblem .e-ghost { fill: currentColor; opacity: .14; }
+  .intro-emblem .k { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+  .intro-emblem .e-gold { fill: var(--intro-gold); transform-box: fill-box; transform-origin: 50% 50%; }
+  .intro-pure { margin-top: clamp(12px, 2vh, 20px); }
+  .intro-after { max-width: calc(44ch + var(--gutter) * 2); margin-top: clamp(28px, 5vh, 48px); padding-bottom: var(--section-y); }
+  .intro-after .t-body { font-size: 1.1875rem; line-height: 1.7; }
+
+  @media (max-width: 640px) {
+    .intro-layers, .intro-after .t-body { font-size: var(--fs-md); line-height: 1.7; }
+  }
+
+  /* ── The held scene ─────────────────────────────────────────────────────── */
+  @supports (animation-timeline: view()) {
+    @media (min-height: 700px) {
+      /* The card holds for --intro-pin of scroll (one screen; a little less on phones) */
+      .intro { --intro-pin: 100vh; }
+      .intro-scene { height: calc(100svh + var(--intro-pin)); view-timeline: --intro-scene block; }
+      .intro-stage { position: sticky; top: 0; height: 100svh; padding: calc(var(--nav-h) + 8px) var(--gutter) 16px; }
+      .intro-after { margin-top: 0; }
+
+      /* 1 · Reading: each phrase lights in turn (contain = the held part of the scroll) */
+      .intro-c, .intro-pure { animation: intro-light linear both; animation-timeline: --intro-scene; animation-range: var(--intro-r); }
+      .intro-lead .intro-c:nth-child(1) { --intro-r: entry 50% entry 80%; }
+      .intro-lead .intro-c:nth-child(2) { --intro-r: entry 68% contain 4%; }
+      .intro-line:nth-child(1) .intro-c { --intro-r: contain 3% contain 14%; }
+      .intro-line:nth-child(2) .intro-c { --intro-r: contain 11% contain 20%; }
+      .intro-line:nth-child(3) .intro-c { --intro-r: contain 17% contain 26%; }
+      .intro-line:nth-child(4) .intro-c { --intro-r: contain 23% contain 34%; }
+      .intro-line:nth-child(5) .intro-c { --intro-r: contain 31% contain 41%; }
+      .intro-pure { --intro-r: contain 78% contain 92%; }
+
+      /* 2 · Letting go: the borrowed layers thin into mist and lift, one after another */
+      .intro-layer { animation: intro-dissolve linear both; animation-timeline: --intro-scene; }
+      .intro-line:nth-child(2) { animation-range: contain 46% contain 62%; }
+      .intro-line:nth-child(3) { animation-range: contain 51% contain 67%; }
+      .intro-line:nth-child(4) { animation-range: contain 56% contain 72%; }
+      .intro-not { color: var(--ink-2); animation: intro-deepen linear both; animation-timeline: --intro-scene; animation-range: contain 46% contain 72%; }
+
+      /* 3 · Underneath: the brush paints the ripples along its centre lines, then the drop lights.
+         --t and --d are each stroke's start and length from the emblem (in seconds); 13% of the
+         scene per second places the three strokes between 60% and 74%, the drop at 74–85%. */
+      .intro-emblem .k { stroke-dasharray: 1 2; stroke-dashoffset: 1.0001;
+                         animation: intro-paint linear both; animation-timeline: --intro-scene;
+                         animation-range: contain calc(60% + var(--t) * 13%) contain calc(60% + (var(--t) + var(--d)) * 13%); }
+      .intro-emblem .e-gold { animation: intro-glow linear both; animation-timeline: --intro-scene; animation-range: contain 74% contain 85%; }
+      .intro-drop::before { animation: intro-fade linear both; animation-timeline: --intro-scene; animation-range: contain 76% contain 92%; }
+    }
+  }
+  /* Phones: a little less hold. Heights use svh, so the address bar never shifts the card */
+  @supports (animation-timeline: view()) {
+    @media (min-height: 700px) and (max-width: 640px) { .intro { --intro-pin: 88svh; } }
+  }
+
+  @keyframes intro-light { from { opacity: .34; } }
+  @keyframes intro-dissolve { to { opacity: .2; filter: blur(2.5px); transform: translateY(calc(-.55em * var(--motion))); } }
+  @keyframes intro-deepen { to { color: var(--ink); } }
+  @keyframes intro-paint { to { stroke-dashoffset: 0; } }
+  @keyframes intro-glow { 0% { opacity: 0; transform: scale(calc(1 - .85 * var(--motion))); }
+                          55% { opacity: 1; transform: scale(calc(1 + .12 * var(--motion)), calc(1 + .18 * var(--motion))); }
+                          100% { opacity: 1; transform: none; } }
+
+  /* Reduced motion: nothing travels or grows; the light still changes. The ripples
+     fade in where they would be painted, rather than being drawn. */
+  @media (prefers-reduced-motion: reduce) {
+    .intro-emblem .k { stroke-dasharray: none !important; animation: none !important; }
+    @supports (animation-timeline: view()) {
+      @media (min-height: 700px) {
+        .intro-emblem .e-ink { animation: intro-fade linear both; animation-timeline: --intro-scene; animation-range: contain 60% contain 74%; }
+      }
+    }
+  }
+  @keyframes intro-fade { from { opacity: 0; } }
+
+  /* ── 3 · Satsang is an energy transmission ────────────────────────────────
+     Night falls: the light over the whole valley goes down as the page scrolls on, through a
+     warm dusk, and the hall is lit in the dark. Gurudev is at the microphone by the window;
+     his words light one sentence at a time as they reach the middle of the screen. Then one
+     scene, held while three steps pass beside it: a photo open to the edge of the screen,
+     dissolving into the dark of the hall, whose light deepens and reaches further with each
+     step (mind, heart, the whole being); each step's emblem is painted on where the thread
+     arrives (Gyan, Bhakti, Sadhana). Leaving, the morning returns the same way.
+     Reading order: heading and quote before their photo, the steps before the held scene;
+     the grid places them. Without JS every step stands lit beside the first photo. */
+  .tx { position: relative; isolation: isolate; overflow-x: clip; color: var(--on-dark);
+        --tx-fade: clamp(150px, 28vh, 320px);
+        --tx-gold: color-mix(in srgb, var(--ochre) 82%, var(--cream-light));
+        --emblem-gold: var(--tx-gold);
+        --tx-em: 80px;
+        padding-block: var(--tx-fade); }
+  /* The ground: bark, with the valley dimming into it above and returning below */
+  /* The ground: bark. Above, the valley dims into it on an eased curve, through a warm dusk rather than
+     grey; below, the valley returns the same way. */
+  .tx::before { content: ""; position: absolute; inset: 0; z-index: -3; pointer-events: none;
+                --tx-dusk: color-mix(in srgb, var(--clay-700) 32%, var(--bark));
+                background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tx-dusk) 7%, transparent) 17%, color-mix(in srgb, var(--tx-dusk) 25%, transparent) 33%,
+                                    color-mix(in srgb, var(--tx-dusk) 50%, transparent) 50%, color-mix(in srgb, var(--tx-dusk) 75%, transparent) 67%,
+                                    color-mix(in srgb, var(--tx-dusk) 70%, var(--bark)) 83%, var(--bark)) top / 100% var(--tx-fade) no-repeat,
+                            linear-gradient(0deg, transparent, color-mix(in srgb, var(--tx-dusk) 7%, transparent) 17%, color-mix(in srgb, var(--tx-dusk) 25%, transparent) 33%,
+                                    color-mix(in srgb, var(--tx-dusk) 50%, transparent) 50%, color-mix(in srgb, var(--tx-dusk) 75%, transparent) 67%,
+                                    color-mix(in srgb, var(--tx-dusk) 70%, var(--bark)) 83%, var(--bark)) bottom / 100% var(--tx-fade) no-repeat,
+                            linear-gradient(var(--bark), var(--bark)) center / 100% calc(100% - var(--tx-fade) * 2 + 2px) no-repeat; }
+  .tx .t-body { color: var(--on-dark-2); }
+
+  /* Nightfall. Where scroll timelines exist the dark doesn't arrive as a band sliding up the page:
+     the light itself goes down. A layer fixed over the whole screen (above the sections around this
+     one, below its own content) darkens through a warm dusk while the empty sky above the hall
+     scrolls by, and lifts again below it, so the next section comes up into the morning. */
+  .tx-night { display: none; }
+  @supports (animation-timeline: view()) {
+    .tx { z-index: 1; view-timeline: --tx-sec block;
+          padding-top: clamp(220px, 44vh, 480px); padding-bottom: clamp(160px, 30vh, 340px); }
+    .tx::before { display: none; }
+    .tx-night { display: block; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+                animation: tx-nightfall linear both; animation-timeline: --tx-sec; animation-range: entry 6% entry 52%; }
+    .tx-night i { position: absolute; inset: 0; background: var(--bark);
+                  animation: tx-dusk linear both, tx-daybreak linear both; animation-timeline: --tx-sec, --tx-sec;
+                  animation-range: entry 6% entry 52%, exit 8% exit 80%; }
+  }
+  @keyframes tx-nightfall { 0% { opacity: 0; } 35% { opacity: .42; } 70% { opacity: .84; } 100% { opacity: 1; } }
+  @keyframes tx-dusk { from { background-color: color-mix(in srgb, var(--clay-700) 58%, var(--bark)); } to { background-color: var(--bark); } }
+  @keyframes tx-daybreak { 0% { opacity: 1; } 40% { opacity: .62; } 100% { opacity: 0; } }
+
+  /* ── The opening: the words, beside the one who speaks them ── */
+  .tx-open { position: relative; isolation: isolate; min-height: min(100vh, 1000px); display: flex; align-items: center; }
+  .tx-open__media { position: absolute; top: 0; bottom: 0; right: 0; width: max(62%, 100% - 600px); z-index: -2; overflow: hidden; background: var(--bark); }
+  .tx-open__media img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; transform-origin: 70% 40%; }
+  /* The room falls into shadow where the words are; a lamp's warmth by the microphone */
+  .tx-open__shade { position: absolute; top: 0; bottom: 0; right: 0; width: max(62%, 100% - 600px); z-index: -1; pointer-events: none;
+                    background:
+                      radial-gradient(40% 46% at 66% 44%, color-mix(in srgb, var(--ochre) 14%, transparent), transparent 72%),
+                      linear-gradient(90deg, var(--bark) 0%, color-mix(in srgb, var(--bark) 86%, transparent) 18%, color-mix(in srgb, var(--bark) 30%, transparent) 46%, transparent 70%),
+                      linear-gradient(0deg, var(--bark) 0%, transparent 26%),
+                      linear-gradient(180deg, var(--bark) 0%, transparent 22%); }
+  .tx-open__copy { position: relative; }
+  .tx-open__copy > * { max-width: 590px; }
+  .tx-quote { margin-top: clamp(28px, 4vw, 48px); }
+  .tx-quote .t-statement { color: var(--on-dark); }
+  .tx-quote figcaption { margin-top: 30px; display: flex; align-items: center; gap: 14px; color: var(--on-dark-2); }
+  .tx-quote figcaption::before { content: ""; width: 32px; height: 1px; background: currentColor; opacity: .6; }
+
+  /* ── The three steps: one scene held while the steps pass beside it ── */
+  .tx-track { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(-120px, -8vh, -40px); }
+  .tx-stage { grid-column: 1; grid-row: 1; position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: 520px; }
+  /* The scene: the photo of each step, open to the left edge of the screen and dissolving into the dark
+     of the hall on its other sides. With each step the light deepens, from a low lamp to full warmth,
+     and reaches further into the room (a change of light: nothing moves). */
+  @property --tx-reach { syntax: '<percentage>'; inherits: false; initial-value: 54%; }
+  .tx-scene { position: relative; height: 100%;
+              --tx-bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter)); }
+  .tx-frame { position: absolute; top: 0; bottom: 0; left: calc(var(--tx-bleed) * -1); right: 0; overflow: hidden; isolation: isolate;
+              --tx-reach: 54%;
+              -webkit-mask-image: linear-gradient(90deg, #000 var(--tx-reach), transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+              -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(90deg, #000 var(--tx-reach), transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+              mask-composite: intersect;
+              filter: brightness(.6) saturate(.7);
+              transition: --tx-reach 2.4s var(--ease-tone), filter 2.4s var(--ease-tone); }
+  .tx[data-tx-step="2"] .tx-frame { --tx-reach: 68%; filter: brightness(.8) saturate(.86); }
+  .tx[data-tx-step="3"] .tx-frame { --tx-reach: 82%; filter: none; }
+  /* The lamp in the room: a warm light that gathers with each step */
+  .tx-lamp { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: soft-light; opacity: 0;
+             background: radial-gradient(70% 62% at 40% 60%, color-mix(in srgb, var(--ochre) 72%, transparent), transparent 76%);
+             transition: opacity 2.4s var(--ease-tone); }
+  .tx[data-tx-step="2"] .tx-lamp { opacity: .5; }
+  .tx[data-tx-step="3"] .tx-lamp { opacity: 1; }
+
+  /* The photos crossfade as the steps change, each settling as it comes */
+  .tx-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(calc(1 + .06 * var(--motion)));
+              transition: opacity 1.3s var(--ease-tone), transform var(--dur-settle) var(--ease-settle); }
+  .tx-photo.is-active { opacity: 1; transform: none; }
+  .tx-photo--1 { object-position: 50% 18%; }
+  .tx-photo--2 { object-position: 40% 50%; }
+  .tx-photo--3 { object-position: 40% 40%; }
+
+  /* The steps, each a station on one thread */
+  .tx-steps { grid-column: 2; grid-row: 1; padding-block: 16vh; }
+  .tx-step { min-height: 58vh; display: grid; grid-template-columns: var(--tx-em) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(20px, 2.2vw, 32px); }
+  .tx-line { grid-column: 1; justify-self: center; position: relative; width: 1px; background: var(--line-dark); }
+  .tx-line--in { grid-row: 1; margin-bottom: 12px; }
+  .tx-line--out { grid-row: 3 / 5; margin-top: 12px; }
+  .tx-step:first-child .tx-line--in, .tx-step:last-child .tx-line--out { visibility: hidden; }
+  .tx-line::after { content: ""; position: absolute; inset: 0; background: var(--tx-gold); transform-origin: 50% 0; opacity: 0;
+                    transform: scaleY(calc(1 - var(--motion))); transition: transform .8s var(--ease-tone), opacity .5s var(--ease-tone); }
+  .tx-step.is-passed .tx-line--out::after { opacity: 1; transform: none; }
+  .tx-step.is-lit .tx-line--in::after { opacity: 1; transform: none; transition-delay: .7s; }
+  .tx-station { grid-column: 1; grid-row: 2; align-self: center; width: var(--tx-em); height: var(--tx-em); }
+  .tx-step__head { grid-column: 2; grid-row: 2; align-self: center; display: flex; flex-direction: column; gap: 12px; }
+  .tx-step__head h3 { font-size: clamp(1.625rem, 1.2rem + 1.15vw, 2.375rem); color: var(--on-dark); }
+  .tx-n { color: var(--on-dark-2); opacity: .75; transition: color 1s var(--ease-tone), opacity 1s var(--ease-tone); }
+  .tx-step.is-active .tx-n { color: var(--tx-gold); opacity: 1; }
+  .tx-step > p { grid-column: 2; grid-row: 3; margin-top: 16px; max-width: 36ch; }
+  /* The step being read is lit; the others rest in the dark (a change of light, never a move) */
+  .tx-js .tx-step__head, .tx-js .tx-step > p { opacity: .32; transition: opacity 1s var(--ease-tone); }
+  .tx-js .tx-step.is-active .tx-step__head, .tx-js .tx-step.is-active > p { opacity: 1; }
+
+  /* Emblems (from emblems/index.html): the ink is painted along the brush's centre line, then the
+     gold lights; the flame flickers, the drops float. A faint ghost holds the place until then. */
+  .tx-emblem { width: 100%; height: 100%; overflow: visible; color: var(--on-dark); }
+  .tx-emblem .tx-ink { fill: currentColor; }
+  .tx-emblem .tx-ghost { fill: currentColor; opacity: .16; }
+  .tx-emblem .tx-k { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+  .tx-emblem .tx-gold { fill: var(--emblem-gold); transform-box: fill-box; transform-origin: 50% 50%; }
+  .tx-emblem .tx-flame { transform-origin: 50% 96%; }
+  .tx-step { --tx-delay: 1.3s; }
+  .tx-step:first-child { --tx-delay: .2s; }
+  .tx-js .tx-emblem .tx-k { stroke-dasharray: 1 2; stroke-dashoffset: 1.0001; }
+  .tx-js .tx-emblem .tx-gold { opacity: 0; }
+  .tx-js .is-lit .tx-emblem .tx-k { animation: tx-paint calc(var(--d) * 1.25s) cubic-bezier(.45, .05, .35, 1) calc(var(--t) * 1.25s + var(--tx-delay)) forwards; }
+  .tx-js .is-lit .tx-emblem .tx-gold { animation: tx-light 1s cubic-bezier(.3, .7, .3, 1.25) calc(var(--t) * 1.25s + var(--tx-delay)) forwards; }
+  .tx-js .is-lit .tx-emblem .tx-flame { animation: tx-light 1s cubic-bezier(.3, .7, .3, 1.25) calc(var(--t) * 1.25s + var(--tx-delay)) forwards,
+                                                   tx-flicker 3.4s ease-in-out calc(var(--t) * 1.25s + var(--tx-delay) + 1s) infinite; }
+  .tx-js .is-lit .tx-emblem .tx-drop { animation: tx-light 1s cubic-bezier(.3, .7, .3, 1.25) calc(var(--t) * 1.25s + var(--tx-delay)) forwards,
+                                                  tx-float 4.6s ease-in-out calc(var(--t) * 1.25s + var(--tx-delay) + 1s) infinite; }
+  @keyframes tx-paint { to { stroke-dashoffset: 0; } }
+  @keyframes tx-light { 0% { opacity: 0; transform: scale(.15); } 55% { opacity: 1; transform: scale(1.12, 1.18); } 100% { opacity: 1; transform: none; } }
+  @keyframes tx-flicker { 0%, 100% { transform: none; } 28% { transform: rotate(-2.4deg) scale(.97, 1.05); } 62% { transform: rotate(1.8deg) scale(1.02, .96); } }
+  @keyframes tx-float { 0%, 100% { transform: none; } 50% { transform: translateY(-1.4px); } }
+
+  /* ── Scroll-driven light: the photo brightens as the hall is entered; each sentence of the
+     quote lights as it reaches the reading line (from a quarter lit to full). Without
+     scroll timelines everything simply stands lit. */
+  @supports (animation-timeline: view()) {
+    .tx-open__media img { animation: tx-lamp linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    /* (A sentence is an inline box, which can't be a view timeline's subject: each takes a window of the
+       paragraph's timeline instead, placed by --f, its position down the paragraph.) */
+    .tx-said { view-timeline: --tx-said block; }
+    .tx-s { animation: tx-read linear both; animation-timeline: --tx-said; animation-range: cover calc(3% + 30% * var(--f)) cover calc(22% + 30% * var(--f)); }
+  }
+  @keyframes tx-lamp { from { opacity: .4; transform: scale(calc(1 + .08 * var(--motion))); } }
+  @keyframes tx-read { from { opacity: .26; } }
+
+  /* Still: nothing travels or zooms; the light still changes */
+  @media (prefers-reduced-motion: reduce) {
+    .tx-js .tx-emblem .tx-k { stroke-dasharray: none; animation: none !important; }
+    .tx-js .tx-emblem .tx-ink, .tx-js .tx-emblem .tx-gold { opacity: 0; animation: none !important; transition: opacity 1.2s var(--ease-tone) var(--tx-delay); }
+    .tx-js .is-lit .tx-emblem .tx-ink, .tx-js .is-lit .tx-emblem .tx-gold { opacity: 1; }
+  }
+
+  /* ── Tablets and phones: the photo above the words; the scene held at the top while the steps pass under it ── */
+  @media (max-width: 860px) {
+    .tx { --tx-em: 56px; --tx-fade: clamp(110px, 18vh, 170px); }
+    .tx-open { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+    .tx-open__media { order: -1; }
+    .tx-open__media { position: relative; width: auto; height: min(64svh, 560px); min-height: 360px; margin-inline: calc(var(--gutter) * -1); }
+    .tx-open__media img { object-position: 74% 32%; }
+    .tx-open__shade { width: auto; left: 0; height: min(64svh, 560px); min-height: 360px; bottom: auto;
+                      background: linear-gradient(0deg, var(--bark) 0%, color-mix(in srgb, var(--bark) 70%, transparent) 16%, transparent 46%),
+                                  linear-gradient(180deg, var(--bark) 0%, transparent 20%); }
+    .tx-open__copy { margin-top: -56px; }
+
+    .tx-track { grid-template-columns: minmax(0, 1fr); gap: 0; margin-block: clamp(40px, 7vh, 72px) 4svh; }
+    /* Held at the very top, its own bark under the site's bar, so nothing shows between the two */
+    .tx-stage { z-index: 2; top: 0; height: calc(36svh + var(--nav-h)); min-height: 330px; padding-top: var(--nav-h); margin-inline: calc(var(--gutter) * -1); background: var(--bark); }
+    /* Words slip under the scene and fade there */
+    .tx-stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 56px; pointer-events: none; background: linear-gradient(180deg, var(--bark), transparent); }
+    .tx-scene { overflow: clip; }
+    .tx-frame { left: 0;
+                -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-over;
+                mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); mask-composite: add; }
+    /* Everything in the scene softens into the bark at its top and foot, so it has no edge */
+    .tx-scene::before, .tx-scene::after { content: ""; position: absolute; left: 0; right: 0; height: 20%; z-index: 1; pointer-events: none; }
+    .tx-scene::before { top: 0; background: linear-gradient(180deg, var(--bark), transparent); }
+    .tx-scene::after { bottom: 0; background: linear-gradient(0deg, var(--bark), transparent); }
+    .tx-steps { grid-column: 1; grid-row: 2; padding-block: 16px 0; }
+    .tx-step { min-height: 0; grid-template-rows: 9svh auto auto 9svh; column-gap: 18px; }
+    .tx-step:last-child { grid-template-rows: 9svh auto auto 4svh; }
+    .tx-step__head { gap: 8px; }
+    .tx-step > p { margin-top: 12px; }
+    /* The morning returns once the held scene (and its own dark under the bar) has gone up */
+    @supports (animation-timeline: view()) {
+      .tx-night i { animation-range: entry 6% entry 52%, exit 62% exit 98%; }
+    }
+  }
+
+  /* ── 4 · Live Satsangs: the lamp and its light ──────────────────────────────
+     The live moment: Gurudev among seekers, large and open to the right edge of the screen,
+     dissolving into the morning air on its other sides. As the section comes up the screen he
+     emerges from the mist and settles; as it leaves he returns to it. The statement lights
+     word by word as it is read,
+     the live sentence to full ink, the recording's sentence only to a softer tone. Then
+     Gurudev's three wishes, each lit in turn beside the photo, which stays while they are read. Under reduced motion nothing travels: the light still changes. */
+  .live { --live-soft: color-mix(in srgb, var(--ink-2) 55%, var(--ink-3));
+          --live-bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+          overflow-x: clip; }
+  .live-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 80px); align-items: start; }
+
+  /* The photo: on wide screens a held scene, as tall as the screen, that stays beside the words while
+     the wishes are read. It runs off the right edge and feathers into the air toward the words. */
+  .live-scene { grid-column: 2; grid-row: 1; position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); min-height: 560px; margin: 0; }
+  .live-frame { position: absolute; top: 0; bottom: 0; left: clamp(-56px, -3vw, -24px); right: calc(var(--live-bleed) * -1); background: none;
+                -webkit-mask-image: linear-gradient(270deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(270deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+                mask-composite: intersect; }
+  .live-frame img { object-position: 42% 34%; }
+  /* The morning air over the photo: thick while it comes up the screen, clear at its middle, returning as it leaves */
+  .live-mist { position: absolute; inset: 0; z-index: 1; background: var(--mist); opacity: 0; pointer-events: none; }
+
+  .live-copy { grid-column: 1; grid-row: 1; padding-top: clamp(24px, 6vh, 72px); }
+  .live-statement { margin-top: clamp(24px, 3vw, 40px); max-width: 30ch; }
+  .live-now, .live-echo { display: block; }
+  .live-echo { margin-top: .55em; color: var(--live-soft); }
+
+  /* The wishes come a little after the statement, so the statement has the door to itself first */
+  .live-wishes-block { margin-top: clamp(88px, 20vh, 200px); }
+  .live-wishes { margin-top: 20px; border-top: 1px solid var(--line-strong); }
+  .live-wish { position: relative; display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: clamp(20px, 2.4vw, 32px); align-items: center;
+               padding: 32px 0; border-bottom: 1px solid var(--line-strong);
+               --live-em-delay: calc(.35s + var(--n) * .6s); }
+  .live-wish .t-statement { max-width: 30ch; text-wrap: balance; }
+  /* Once its lamp is lit, warm light runs along the wish's hairline */
+  .live-wish::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+                      background: linear-gradient(90deg, var(--ochre), color-mix(in srgb, var(--ochre) 55%, transparent) 45%, transparent 92%);
+                      transform: scaleX(0); transform-origin: 0 50%; opacity: 0;
+                      transition: transform 1.8s var(--ease-settle), opacity 1.2s var(--ease-tone);
+                      transition-delay: calc(var(--live-em-delay) + 1.1s); }
+  .live-wish.is-in::after, .no-js .live-wish::after { transform: none; opacity: 1; }
+
+  /* The emblems (from ../emblems): the ink paints on along the brush's centre line, then the gold lights.
+     Under reduced motion the ink is simply there and the gold fades in. */
+  .live-em { width: 68px; height: 68px; color: var(--clay-600); overflow: visible; }
+  .live-em .live-ink { fill: currentColor; }
+  .live-em .live-k { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+  .live-em .live-gold { fill: var(--ochre); transform-box: fill-box; transform-origin: 50% 50%; }
+  .live-em .live-flame { transform-origin: 50% 96%; }
+  body:not(.no-js) .live-em .live-k { stroke-dasharray: 1 2; stroke-dashoffset: calc(1.0001 * var(--motion)); }
+  body:not(.no-js) .live-em .live-gold { opacity: 0; }
+  .live-wish.is-in .live-k { animation: live-paint calc(var(--d) * 1s) cubic-bezier(.45, .05, .35, 1) calc(var(--t) * 1s + var(--live-em-delay)) forwards; }
+  .live-wish.is-in .live-gold { animation: live-light .8s cubic-bezier(.3, .7, .3, 1.25) calc(var(--t) * 1s + var(--live-em-delay)) forwards; }
+  .live-wish.is-in .live-flame { animation: live-light .8s cubic-bezier(.3, .7, .3, 1.25) calc(var(--t) * 1s + var(--live-em-delay)) forwards,
+                                            live-flicker 3.4s ease-in-out calc(var(--t) * 1s + var(--live-em-delay) + .8s + var(--n) * .45s) infinite; }
+  .live-wish.is-in .live-drop { animation: live-light .8s cubic-bezier(.3, .7, .3, 1.25) calc(var(--t) * 1s + var(--live-em-delay)) forwards,
+                                           live-float 4.6s ease-in-out calc(var(--t) * 1s + var(--live-em-delay) + .8s) infinite; }
+  @keyframes live-paint { to { stroke-dashoffset: 0; } }
+  @keyframes live-light { 0% { opacity: 0; transform: scale(calc(1 - .85 * var(--motion))); }
+                          55% { opacity: 1; transform: scale(calc(1 + .12 * var(--motion)), calc(1 + .18 * var(--motion))); }
+                          100% { opacity: 1; transform: none; } }
+  @keyframes live-flicker { 0%, 100% { transform: none; }
+                            28% { transform: rotate(calc(-2.4deg * var(--motion))) scale(calc(1 - .03 * var(--motion)), calc(1 + .05 * var(--motion))); }
+                            62% { transform: rotate(calc(1.8deg * var(--motion))) scale(calc(1 + .02 * var(--motion)), calc(1 - .04 * var(--motion))); } }
+  @keyframes live-float { 50% { transform: translateY(calc(-1.4px * var(--motion))); } }
+
+  /* Scroll: the warmth rises as the door comes to the middle of the screen and softens as it leaves;
+     the photo settles as it comes and drifts as it goes; the statement lights word by word as it is read. */
+  @supports (animation-timeline: view()) {
+    .live { view-timeline: --live-sec block; }
+    .live-mist { animation: live-air linear both; animation-timeline: --live-sec; animation-range: cover 0% cover 100%; }
+    @keyframes live-air { 0% { opacity: .78; } 30%, 70% { opacity: 0; } 100% { opacity: .7; } }
+    .live-frame .media__px { animation: live-settle linear both; animation-timeline: --live-sec; animation-range: cover 0% cover 100%; }
+    @keyframes live-settle { from { transform: translate3d(0, calc(-3% * var(--motion)), 0) scale(calc(1 + .08 * var(--motion))); }
+                             50% { transform: none; }
+                             to { transform: translate3d(0, calc(3% * var(--motion)), 0); } }
+
+    .live-statement { view-timeline: --live-stmt block; }
+    .live-statement.is-split .live-w { animation: live-word linear both; animation-timeline: --live-stmt;
+                                       animation-range: cover calc(var(--a) * 1%) cover calc(var(--b) * 1%); }
+    @keyframes live-word { from { opacity: .14; } to { opacity: 1; } }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-wish::after { transform: none; transition-property: opacity; }
+    .live-wish.is-in .live-flame, .live-wish.is-in .live-drop { animation: live-light .8s ease calc(var(--t) * 1s + var(--live-em-delay)) forwards; }
+  }
+
+  /* Tablets and phones: the door first, then the words; nothing stays put */
+  @media (max-width: 860px) {
+    .live-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 3vw, 24px); }
+    .live-scene { position: relative; top: auto; grid-column: 1; grid-row: 1; height: min(72svh, 620px); min-height: 380px;
+                  margin-inline: calc(var(--gutter) * -1); margin-top: calc(var(--section-y) * -.5); }
+    .live-frame { left: 0; right: 0;
+                  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 70%, transparent); -webkit-mask-composite: source-over;
+                  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 70%, transparent); mask-composite: add; }
+    .live-frame img { object-position: 44% 30%; }
+    .live-copy { grid-column: 1; grid-row: 2; width: 100%; max-width: 640px; margin-inline: auto; padding-top: 0; }
+    .live-wishes-block { margin-top: 56px; }
+    .live-wish { --live-em-delay: calc(.3s + var(--n) * .25s); }
+  }
+  @media (max-width: 640px) {
+    .live-wish { grid-template-columns: 50px minmax(0, 1fr); gap: 18px; padding: 24px 0; align-items: start; }
+    .live-em { width: 50px; height: 50px; margin-top: -2px; }
+  }
+
+  /* ── 5 · Satsang is for everyone ─────────────────────────────────────────────
+     One screen, held while the page scrolls on: the seekers in their field, and above them
+     "Satsang is for…", finished in turn by each of the five it is for (a student, a parent, a
+     professional, someone in uncertainty, a sadhak). With each, the view of the field widens a
+     little, from the three faces toward the whole field; at the last step the sentence closes on
+     "everyone", with no preparation needed, over the widest view. Five ticks keep the place.
+     Which step holds is chosen by the same one-pixel focus line as the transmission's steps (JS
+     sets data-all); the widening is scroll-driven. Without JS the five are simply listed. */
+  .all { --all-h: calc(100svh - var(--nav-h)); --all-step: 34svh; --all-hold: 46svh;
+         position: relative; padding-top: calc(var(--section-y) * .4); }
+  .all-track { position: relative; view-timeline: --all-track block; }
+  .all-js .all-track { height: calc(var(--all-h) + 5 * var(--all-step) + var(--all-hold)); }
+  .all-stage { position: relative; min-height: var(--all-h); overflow: hidden; }
+  .all-js .all-stage { position: sticky; top: var(--nav-h); height: var(--all-h); min-height: 520px; }
+  .all-mark { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none;
+              top: calc(var(--all-h) / 2 + var(--k) * var(--all-step)); }
+
+  /* The field: the lower part of the screen, rising out of the air behind the words */
+  .all-scene { position: absolute; left: 0; right: 0; top: 20%; bottom: 0; margin: 0; overflow: hidden;
+               -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%, #000 82%, transparent);
+               mask-image: linear-gradient(180deg, transparent, #000 34%, #000 82%, transparent); }
+  .all-px { position: absolute; inset: 0; transform-origin: 56% 58%; }
+  .all-px img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%; }
+
+  /* The sentence */
+  .all-copy { position: relative; z-index: 1; max-width: 42rem; margin-inline: auto; padding: clamp(24px, 6vh, 64px) var(--gutter) 0; text-align: center; }
+  .all-slot { display: grid; margin-top: clamp(6px, 1.2vh, 14px); }
+  .all-item { color: var(--ink-2); text-wrap: balance; }
+  .all-item--every .title { display: block; line-height: 1.1; color: var(--ink); }
+  .all-lede { max-width: 30em; margin: clamp(12px, 2vh, 20px) auto 0; text-wrap: balance; }
+  .all-ticks { display: flex; justify-content: center; gap: 10px; margin-top: clamp(18px, 3vh, 32px); }
+  .all-ticks li { width: 36px; height: 1px; background: var(--line-strong); transform: scaleX(.5); transform-origin: 50% 50%;
+                  transition: transform .9s var(--ease-settle), background-color .9s var(--ease-tone); }
+  .all-ticks li.is-past { background: var(--ink-3); }
+  .all-ticks li.is-active { background: var(--ink-2); transform: none; }
+
+  /* Held: one line at a time. The one leaving rises away, then the next rises into its place */
+  .all-js .all-item { grid-area: 1 / 1; opacity: 0; transform: translateY(calc(16px * var(--motion)));
+                      transition: opacity .7s var(--ease-tone), transform 1.1s var(--ease-settle); }
+  .all-js .all-item.is-past { transform: translateY(calc(-16px * var(--motion))); }
+  .all-js .all-item.is-active { opacity: 1; transform: none; transition-delay: .28s; }
+  .all-js .all-lede, .all-js .all-ticks { transition: opacity .8s var(--ease-tone); }
+  .all-js .all-lede { opacity: 0; }
+  .all-js[data-all="5"] .all-lede { opacity: 1; transition-delay: .7s; }
+  .all-js[data-all="5"] .all-ticks { opacity: 0; }
+  .all:not(.all-js) .all-ticks { display: none; }
+  .all:not(.all-js) .all-item + .all-item { margin-top: 6px; }
+
+  /* The view widens from the three faces to the whole field as the five pass; the field comes out of the air as it arrives */
+  @supports (animation-timeline: view()) {
+    .all-px { animation: all-open linear both; animation-timeline: --all-track; animation-range: contain 0% contain 82%; }
+    .all-scene { animation: all-come linear both; animation-timeline: --all-track; animation-range: entry 0% entry 40%; }
+  }
+  @keyframes all-open { from { transform: scale(calc(1 + .22 * var(--motion))); } to { transform: none; } }
+  @keyframes all-come { from { opacity: .3; } }
+
+  @media (min-width: 961px) and (max-height: 800px) { .all-scene { top: 32%; } }   /* short screens: keep the words in open air */
+  @media (max-width: 960px) {
+    .all-scene { top: 28%; }
+    .all-px img { object-position: 57% 40%; }
+  }
+  @media (max-width: 640px) {
+    .all { --all-step: 30svh; --all-hold: 40svh; }
+    .all-scene { top: 34%; }
+  }
+
+  /* ── 6 · What people have felt, in Satsang: nine voices, and the life of the ashram beside them ──
+     Beside the voices, a held scene: a photograph open to the left edge of the screen, dissolving
+     into the morning air toward the words, with the title beneath it. As each voice comes to be
+     read the photograph changes, slowly, to another moment of the ashram's life (the Sangha at
+     work, an offering, a gift, a lamp-lit room, the hall among the trees), so the page turns with
+     the reading. The voices come to light one by one as you reach them. On phones the photograph
+     stays at the top of the screen while the voices pass beneath it. Each voice is its own named
+     view timeline (--voices-1 … 9, set inline), which its name's hairline and its warm light follow. */
+  .voices { overflow-x: clip; view-timeline: --voices-sec block;
+            --voices-bleed: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter)); }
+  .voices-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
+  .voices-aside { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); min-height: 520px;
+                  display: flex; flex-direction: column; padding-bottom: clamp(28px, 7vh, 72px); }
+
+  /* The scene: one photograph at a time, crossfading (a change of light: nothing travels), each
+     settling as it comes; the whole drifts a little while the voices are read */
+  .voices-scene { position: relative; flex: 1; min-height: 0; overflow: hidden;
+                  margin: 0 clamp(-72px, -4vw, -24px) 0 calc(var(--voices-bleed) * -1);
+                  -webkit-mask-image: linear-gradient(90deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+                  -webkit-mask-composite: source-in;
+                  mask-image: linear-gradient(90deg, #000 52%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+                  mask-composite: intersect; }
+  .voices-px { position: absolute; inset: -4% 0; }
+  .voices-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+                 transform: scale(calc(1 + .06 * var(--motion)));
+                 transition: opacity 1.6s var(--ease-tone), transform var(--dur-settle) var(--ease-settle); }
+  .voices-shot.is-active { opacity: 1; transform: none; }
+  .voices-aside .title { position: relative; margin-top: clamp(-56px, -5vh, -20px); }
+  /* The first voice waits until the photograph and the title are in view, then comes up beside them */
+  .voices-list { padding-top: calc((100svh - var(--nav-h)) * .42); }
+
+  /* The voices: in threes, each opened by one set large (as a magazine sets a pull quote);
+     the two that follow step in a little, along a path */
+  .voices-item + .voices-item { margin-top: clamp(48px, 5vw, 72px); }
+  .voices-item--lead:not(:first-child) { margin-top: clamp(88px, 9vw, 132px); }
+  .voices-item:not(.voices-item--lead) { margin-left: 16%; }
+  .voices-voice { position: relative; isolation: isolate; max-width: 34rem; }
+  .voices-item--lead .voices-voice { max-width: 46rem; }
+  .voices-voice blockquote { display: flex; flex-direction: column; gap: .7em; }
+  .voices-voice blockquote p:first-child { text-indent: -.42em; }   /* the opening quote hangs */
+  .voices-voice .t-statement--s { line-height: 1.55; }
+  .voices-item--lead .t-statement { font-size: clamp(1.45rem, 1.1rem + 1.15vw, 2.125rem); line-height: 1.36; letter-spacing: -.01em; }
+  .voices-voice figcaption { display: flex; align-items: center; gap: 14px; margin-top: 22px; color: var(--ink-3); }
+  .voices-item--lead figcaption { margin-top: 28px; }
+  .voices-voice figcaption::before { content: ""; flex: none; width: 32px; height: 1px; background: currentColor; opacity: .6; transform-origin: 0 50%; }
+  /* Warm light on the voice you are reading */
+  .voices-voice::before { content: ""; position: absolute; z-index: -1; inset: -22% -12% -26% -16%; border-radius: 50%; pointer-events: none; opacity: 0;
+                          background: radial-gradient(closest-side, color-mix(in srgb, var(--ochre) 16%, transparent), transparent); }
+
+  /* Scroll: each voice comes up from the dusk of the page into full light as it reaches the
+     lower third of the screen (it rises 32px as it does); its name's hairline draws; the warm
+     light passes over it while it is read. Where unsupported, the voices simply arrive (.reveal). */
+  @supports (animation-timeline: view()) {
+    .voices-voice { animation: voices-arrive auto linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
+    .voices-voice figcaption::before { animation: voices-draw auto linear both; animation-timeline: var(--tl); animation-range: cover 16% cover 40%; }
+    .voices-voice::before { animation: voices-warm auto linear both; animation-timeline: var(--tl); animation-range: cover 12% cover 88%; }
+  }
+  @keyframes voices-arrive { from { opacity: .14; transform: translateY(calc(32px * var(--motion))); } to { opacity: 1; transform: none; } }
+  @keyframes voices-draw { from { transform: scaleX(0); } }
+  @keyframes voices-warm { 0%, 100% { opacity: 0; } 38%, 62% { opacity: 1; } }
+  /* The scene comes out of the air as the section arrives, and drifts a little while the voices are read */
+  @supports (animation-timeline: view()) {
+    .voices-scene { animation: voices-come linear both; animation-timeline: --voices-sec; animation-range: entry 0% entry 70%; }
+    .voices-px { animation: voices-drift auto linear both; animation-timeline: --voices-sec; animation-range: cover 0% cover 100%; }
+  }
+  @keyframes voices-come { from { opacity: .25; } }
+  @keyframes voices-drift { from { transform: translateY(calc(3% * var(--motion))); } to { transform: translateY(calc(-3% * var(--motion))); } }
+
+  /* Tablets and phones: one column. The photograph stays at the top of the screen, fading into the
+     air at its foot, while the title and the voices pass beneath it */
+  @media (max-width: 960px) {
+    .voices-wrap { display: block; }
+    .voices-aside { display: contents; }
+    /* The words pass under the photograph into the morning air behind it, so they fade as they go up */
+    .voices-scene { position: sticky; top: 0; z-index: 2; flex: none; height: calc(var(--nav-h) + min(30svh, 300px)); margin: 0 calc(var(--gutter) * -1);
+                    -webkit-mask-image: none; mask-image: none; background: linear-gradient(180deg, var(--mist) 76%, color-mix(in srgb, var(--mist) 0%, transparent)); }
+    .voices-px { -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 92%); mask-image: linear-gradient(180deg, #000 58%, transparent 92%); }
+    .voices-aside .title { margin-top: 4px; }
+    .voices-list { margin-top: clamp(36px, 8vw, 56px); padding-top: 0; }
+    .voices-item:not(.voices-item--lead) { margin-left: 0; }
+    .voices-item + .voices-item { margin-top: 48px; }
+    .voices-item--lead:not(:first-child) { margin-top: 80px; }
+  }
+
+  /* ── 7 · Join: arriving at the hall at dusk ───────────────────────────────────
+     The real hall first: as it passes, its daylight turns to evening and the lamp at the shrine
+     comes on, while the mountains behind the page dissolve into plain paper. Then the call, on the
+     page's one axis, a threshold: what, when, and the single clear call. Below it the painted
+     valley (the footer), the real hall seen again from across the fields. */
+  .join { padding-top: var(--section-y); padding-bottom: clamp(28px, 5vw, 80px); overflow-x: clip;
+          background: linear-gradient(180deg, transparent, var(--mist) min(70svh, 600px)); }
+
+  /* The hall: one wide frame; the photo inside it is a 3:2 box that always covers the frame
+     (container units), so the lamp's glow can sit on the lamp at every size */
+  .join-photo { position: relative; aspect-ratio: 21 / 9; border-radius: var(--r-xl); overflow: hidden; isolation: isolate;
+                container-type: size; background: var(--bark-2); --shot-x: -50%; --shot-y: -58%; --drift: 4%; }
+  .join-shot { position: absolute; left: 50%; top: 50%; width: max(100cqw, 156cqh); aspect-ratio: 3 / 2;
+               transform: translate(var(--shot-x), var(--shot-y)); will-change: transform; }
+  .join-shot img { width: 100%; height: 100%; object-fit: cover; }
+  /* Evening: violet sky over the roof, the ground falling into shade */
+  .join-dusk { position: absolute; inset: 0; opacity: 0;
+               background: linear-gradient(180deg, rgba(70, 58, 96, .46) 0%, rgba(92, 60, 72, .3) 42%, rgba(52, 36, 30, .34) 72%, rgba(40, 28, 24, .5) 100%); }
+  /* The lamp at the shrine, centred on its flames (45.5%, 69.4% of the photo) */
+  .join-glow { position: absolute; left: 45.5%; top: 69.4%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+  .join-glow::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+                       background: radial-gradient(closest-side, rgba(255, 214, 150, .62), rgba(246, 190, 120, .36) 14%, rgba(239, 184, 119, .14) 42%, rgba(239, 184, 119, 0) 100%);
+                       animation: join-breathe 5.5s ease-in-out infinite; }
+  @keyframes join-breathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+
+  /* Without scroll timelines (and without script): evening is already falling, the lamp lit */
+  .join-dusk { opacity: .78; }
+  .join-glow { opacity: 1; }
+  @supports (animation-timeline: view()) {
+    .join-photo { view-timeline: --join-hall block; }
+    .join-shot { animation: join-drift linear both; animation-timeline: --join-hall; animation-range: cover 0% cover 100%; }
+    .join-dusk { animation: join-dusk linear both; animation-timeline: --join-hall; animation-range: cover 30% cover 75%; }
+    .join-glow { animation: join-on linear both; animation-timeline: --join-hall; animation-range: cover 40% cover 80%; }
+  }
+  @keyframes join-drift { from { transform: translate(var(--shot-x), calc(var(--shot-y) + var(--drift) * var(--motion))); }
+                          to   { transform: translate(var(--shot-x), calc(var(--shot-y) - var(--drift) * var(--motion))); } }
+  @keyframes join-dusk { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes join-on { from { opacity: 0; } to { opacity: 1; } }
+
+  /* The call, on one axis */
+  .join-call { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: clamp(64px, 9vw, 128px); }
+  .join-title { font-size: clamp(2rem, 1.35rem + 2.2vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 100, 'opsz' 72; }
+  .join-line { margin-top: 16px; color: var(--ink-2); }
+  .join-line > span { white-space: nowrap; }
+  .join-act { margin-top: clamp(32px, 3.4vw, 44px); }
+  .join-ctas { justify-content: center; }
+  .join-note { margin-top: 16px; color: var(--ink-2); }
+
+  @media (max-width: 860px) {
+    .join-photo { aspect-ratio: 16 / 10; border-radius: var(--r-lg); --shot-x: -47%; --shot-y: -56%; }
+  }
+  @media (max-width: 640px) {
+    .join-photo { aspect-ratio: 4 / 5; --shot-x: -44%; --shot-y: -52%; --drift: 3%; }
+    .join-shot { width: max(100cqw, 166cqh); }
+    .join-line { max-width: 30ch; }
+    .join-ctas { gap: 14px 24px; }
+    .join-act { margin-top: 32px; }
+  }
+
+  /* ── Footer: the painting and its sheet are ../footer/saadho-footer.css ───── */
+  .foot { --foot-page: var(--mist); }
+
+  /* ── Registration: the app's side drawer (a bottom sheet on phones), with the garden at its top ── */
+  .drawer { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(480px, calc(100vw - 24px)); height: auto; max-width: none; max-height: none;
+            padding: 0; border: 0; border-radius: var(--r-lg); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-lg);
+            overflow-y: auto; overscroll-behavior: contain; outline: none; }
+  .drawer[open] { animation: drawer-in 520ms var(--ease) both; }
+  .drawer.is-closing { animation: drawer-out 360ms var(--ease-tone) both; }
+  @keyframes drawer-in { from { opacity: 0; transform: translateX(calc((100% + 24px) * var(--motion))); } 40% { opacity: 1; } }
+  @keyframes drawer-out { to { opacity: 0; transform: translateX(calc((100% + 24px) * var(--motion))); } }
+  .drawer::backdrop { background: rgba(45, 34, 28, 0.42); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade-in 400ms var(--ease) both; }
+  .drawer.is-closing::backdrop { animation: fade-out 360ms var(--ease-tone) both; }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  .drawer__photo { height: 148px; margin: 10px 10px 0; border-radius: calc(var(--r-lg) - 8px); }
+  .drawer__photo img { object-position: 46% 36%; }
+  .drawer__close { position: absolute; top: 20px; right: 20px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+                   background: color-mix(in srgb, var(--paper) 86%, transparent); color: var(--ink-2); transition: background var(--dur) var(--ease); }
+  .drawer__close:hover { background: var(--paper); }
+  .drawer__inner { padding: 28px 36px 32px; }
+  .drawer__title { font-size: var(--fs-xl); outline: none; }
+
+  .rform { display: flex; flex-direction: column; gap: 22px; margin-top: 16px; }
+  .rform__head { display: flex; flex-direction: column; gap: 22px; }
+  .rform__head[hidden] { display: none; }
+  .rform__intro { color: var(--ink-2); font-size: var(--fs-sm); }
+  .rform__progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .rform__progress li { height: 3px; border-radius: 3px; background: var(--line); transition: background-color 500ms var(--ease); }
+  .rform__progress li.is-on { background: var(--clay-500); }
+  .rform__step { display: flex; flex-direction: column; gap: 18px; animation: rform-in 500ms var(--ease); }
+  .rform__step[hidden] { display: none; }
+  @keyframes rform-in { from { opacity: 0; transform: translateY(calc(8px * var(--motion))); } }
+  .rform__submit { width: 100%; margin-top: 6px; }
+  .rform__submit:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .rform__links { display: flex; justify-content: space-between; }
+  .rform__link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--clay-600); border-radius: 4px; }
+  .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .field label { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); }
+  .field input, .field select { width: 100%; height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface);
+                                color: var(--ink); font: 400 var(--fs-md) / 1 var(--font-sans); transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--clay-500); box-shadow: 0 0 0 4px color-mix(in srgb, var(--clay-500) 12%, transparent); }
+  .field__help { font-size: var(--fs-xs); color: var(--ink-3); }
+  .field__phone { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+  .field__phone select { padding: 0 10px; }
+  .field__otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .field__otp input { height: 56px; padding: 0; text-align: center; font: 500 1.375rem/1 var(--font-serif); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field-row--3 { grid-template-columns: repeat(3, 1fr); }
+  .rform__done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 8px; animation: rform-in 600ms var(--ease); }
+  .rform__done[hidden] { display: none; }
+  .rform__check { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--moss-soft); color: var(--moss); }
+  .rform__done h3 { font-size: var(--fs-xl); }
+  .rform__done strong { color: var(--ink); font-weight: 600; }
+  .rform__channels { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .rform__channels li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-sm); }
+  .rform__channels svg { flex: none; color: var(--clay-500); }
+  .wave { width: 56px; height: 16px; margin-top: 10px; background: var(--clay-300);
+          -webkit-mask: var(--logo-wave) center / contain no-repeat; mask: var(--logo-wave) center / contain no-repeat; }
+
+  @media (max-width: 640px) {
+    .drawer { inset: auto 0 0 0; width: 100%; max-height: 92dvh; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+    .drawer__inner { padding: 24px 22px 28px; }
+    @keyframes drawer-in { from { opacity: 0; transform: translateY(calc(100% * var(--motion))); } 40% { opacity: 1; } }
+    @keyframes drawer-out { to { opacity: 0; transform: translateY(calc(100% * var(--motion))); } }
+    .field-row--3 { grid-template-columns: 1fr 1fr; }
+    .field-row--3 > :first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body class="no-js">
+<main id="main">
+
+  <!-- 1 · Satsang with Gurudev -->
+  <section class="hero" aria-labelledby="hero-title" data-satsang>
+    <div class="hero-scene">
+      <div class="hero-frame">
+        <figure class="hero-photo">
+          <img class="hero-img" src="photos/receiving-1800.jpg" srcset="photos/receiving-1000.jpg 1000w, photos/receiving-1800.jpg 1800w"
+               sizes="(max-width: 860px) 90vh, 140vh" alt="Gurudev Sri Anish in the ashram garden, eyes closed, hands folded" fetchpriority="high">
+          <span class="hero-fog" aria-hidden="true"></span>
+        </figure>
+      </div>
+      <div class="hero-air" aria-hidden="true"></div>
+      <div class="hero-mist" aria-hidden="true"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title hero-out"><span class="hero-w">Satsang</span> <span class="hero-w">with</span> <span class="hero-w">Gurudev</span></h1>
+        <p class="hero-lede hero-out"><span class="hero-in">For those with a question or a longing for presence&#8288;—ready to leave borrowed noise and come home to their own truth.</span></p>
+        <div class="ctas hero-ctas hero-out">
+          <a class="btn btn--primary" href="#join" data-join><span data-join-label>Join on Sunday</span><i data-icon="arrow"></i></a>
+          <a class="btn btn--text" href="#/ask"><span>Ask Gurudev</span><i data-icon="line"></i></a>
+        </div>
+      </div>
+
+      <dl class="hero-facts hero-out" aria-label="Next Satsang">
+        <div><dt class="visually-hidden">Next Satsang</dt><dd class="hero-value" data-next-day>Sunday 13 December</dd><dd class="hero-sub" data-next-sub>In 18 hours, 56 min</dd></div>
+        <div><dt class="visually-hidden">Time</dt><dd class="hero-value">8:00 – 9:00 AM IST</dd><dd class="hero-sub" data-local>Every Sunday</dd></div>
+        <div><dt class="visually-hidden">Language</dt><dd class="hero-value" data-next-lang>English</dd><dd class="hero-sub" data-following>Hindi on 20 Dec</dd></div>
+        <div><dt class="visually-hidden">Format</dt><dd class="hero-value">Live · Online · Free</dd><dd class="hero-sub">Link opens 7:30 AM IST</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2 · Bring back who you really are -->
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-scene">
+      <div class="intro-stage">
+        <h2 id="intro-title" class="title intro-title reveal">Bring back who you really are</h2>
+        <p class="t-statement t-statement--l intro-lead"><span class="intro-c">Feeling stuck somewhere in life?</span> <span class="intro-c">You are in the right place.</span></p>
+        <p class="t-body intro-layers"><span class="intro-line"><span class="intro-c">What you call yourself is mostly impressions gathered since childhood:</span></span> <span class="intro-line intro-layer"><span class="intro-c">borrowed beliefs,</span></span> <span class="intro-line intro-layer"><span class="intro-c">borrowed dreams,</span></span> <span class="intro-line intro-layer"><span class="intro-c">borrowed ideas of what success should look like.</span></span> <span class="intro-line intro-not"><span class="intro-c">They are not you.</span></span></p>
+        <div class="intro-drop"><svg class="intro-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="intro-dhyan" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="k" pathLength="1" stroke-width="3.99" style="--t:0;--d:0.59" d="M45.5 17.91L46.7 19L47.81 20.18L48.83 21.44L49.74 22.77L50.56 24.17L51.26 25.63L51.85 27.13L52.32 28.68L52.66 30.26L52.89 31.87L52.99 33.48L52.97 35.1L52.82 36.71L52.55 38.31L52.16 39.88L51.65 41.41L51.02 42.9L50.28 44.34L49.43 45.72L48.47 47.02L47.42 48.25L46.28 49.4L45.05 50.45L43.74 51.41L42.37 52.26L40.93 53.01L39.44 53.64L37.91 54.15L36.34 54.55L34.74 54.82L33.13 54.97L31.51 54.99L29.9 54.89L28.29 54.67L26.71 54.32L25.16 53.86L23.65 53.27L22.2 52.57L20.79 51.76L19.46 50.84L18.2 49.83L17.02 48.72L15.93 47.52L14.94 46.24L14.05 44.89L13.26 43.48L12.59 42.01L12.03 40.49L11.59 38.93L11.27 37.35L11.07 35.74L11 34.12L11.05 32.5L11.23 30.9L11.53 29.31L11.95 27.74L12.49 26.22L13.15 24.74L13.92 23.32L14.8 21.95L15.78 20.67L16.85 19.46L18.02 18.33L19.26 17.3L20.59 16.37L21.98 15.54L23.43 14.83L24.93 14.23L26.48 13.74L28.05 13.37L29.65 13.13L31.27 13.01"/><path class="k" pathLength="1" stroke-width="4.56" style="--t:0.42;--d:0.45" d="M33.32 49.14L32.18 49.2L31.03 49.17L29.88 49.05L28.75 48.85L27.64 48.56L26.55 48.19L25.5 47.74L24.48 47.21L23.5 46.6L22.57 45.92L21.7 45.18L20.88 44.37L20.13 43.5L19.45 42.57L18.84 41.6L18.3 40.58L17.84 39.53L17.46 38.44L17.17 37.33L16.96 36.2L16.84 35.06L16.8 33.91L16.85 32.76L16.99 31.62L17.21 30.49L17.52 29.39L17.91 28.31L18.38 27.26L18.93 26.25L19.55 25.28L20.24 24.37L21 23.5L21.83 22.7L22.71 21.97L23.65 21.3L24.63 20.71L25.66 20.19L26.72 19.75L27.81 19.39L28.93 19.11L30.06 18.92L31.2 18.82L32.35 18.8L33.5 18.87L34.64 19.03L35.76 19.27L36.86 19.6L37.94 20.01L38.98 20.5L39.98 21.06L40.93 21.7L41.84 22.41L42.69 23.19L43.47 24.03L44.19 24.92L44.84 25.87L45.42 26.86L45.92 27.9L46.34 28.97L46.68 30.07L46.94 31.19L47.11 32.32L47.19 33.47L47.19 34.62L47.1 35.76L46.92 36.9L46.66 38.02L46.31 39.12L45.89 40.18L45.38 41.21L44.8 42.2L44.14 43.15"/><path class="k" pathLength="1" stroke-width="4.94" style="--t:0.75;--d:0.32" d="M23.69 29.2L24.06 28.61L24.47 28.05L24.92 27.51L25.41 27.02L25.94 26.56L26.49 26.14L27.08 25.76L27.69 25.42L28.33 25.13L28.98 24.89L29.65 24.69L30.33 24.55L31.02 24.45L31.72 24.4L32.42 24.41L33.11 24.46L33.8 24.57L34.48 24.73L35.15 24.93L35.8 25.19L36.43 25.48L37.04 25.83L37.62 26.22L38.17 26.65L38.69 27.11L39.17 27.62L39.62 28.16L40.02 28.72L40.38 29.32L40.7 29.94L40.97 30.59L41.2 31.25L41.37 31.92L41.5 32.61L41.57 33.3L41.6 34L41.57 34.7L41.5 35.39L41.37 36.08L41.2 36.75L40.97 37.41L40.7 38.06L40.38 38.68L40.02 39.28L39.62 39.84L39.17 40.38L38.69 40.89L38.17 41.35L37.62 41.78L37.04 42.17L36.43 42.52L35.8 42.81L35.15 43.07L34.48 43.27L33.8 43.43L33.11 43.54L32.42 43.59L31.72 43.6L31.02 43.55L30.33 43.45L29.65 43.31L28.98 43.11L28.33 42.87L27.69 42.58L27.08 42.24L26.49 41.86L25.94 41.44L25.41 40.98L24.92 40.49L24.47 39.95L24.06 39.39L23.69 38.8"/></mask><g id="intro-dhyan-ink"><path d="M45.81 17.57L47.13 18.56L48.32 19.73L49.41 21L50.39 22.36L51.26 23.79L52.02 25.3L52.65 26.86L53.16 28.46L53.54 30.1L53.8 31.77L53.92 33.46L53.91 35.15L53.77 36.83L53.5 38.51L53.1 40.15L52.58 41.76L51.93 43.33L51.16 44.84L50.27 46.29L49.28 47.66L48.18 48.95L46.98 50.16L45.7 51.27L44.33 52.28L42.88 53.17L41.38 53.96L39.81 54.62L38.2 55.16L36.55 55.58L34.88 55.87L33.19 56.03L31.49 56.05L29.79 55.94L28.11 55.71L26.45 55.34L24.82 54.85L23.24 54.23L21.71 53.49L20.24 52.64L18.84 51.68L17.52 50.61L16.29 49.44L15.15 48.18L14.12 46.84L13.19 45.42L12.37 43.93L11.67 42.39L11.09 40.79L10.64 39.16L10.32 37.5L10.12 35.82L10.06 34.13L10.12 32.44L10.32 30.76L10.64 29.1L11.1 27.48L11.68 25.89L12.37 24.36L13.19 22.88L14.11 21.48L15.14 20.15L16.27 18.9L17.5 17.75L18.8 16.7L20.19 15.75L21.64 14.92L23.15 14.2L24.71 13.61L26.31 13.14L27.95 12.81L29.6 12.62L31.24 12.63A0.38 0.38 0 0 1 31.3 13.39L29.71 13.65L28.16 13.94L26.64 14.33L25.15 14.84L23.71 15.45L22.32 16.17L20.99 16.99L19.72 17.91L18.54 18.91L17.43 20.01L16.41 21.19L15.48 22.43L14.66 23.75L13.93 25.12L13.31 26.55L12.81 28.01L12.42 29.51L12.14 31.03L11.98 32.57L11.95 34.12L12.02 35.66L12.22 37.19L12.53 38.7L12.96 40.19L13.5 41.63L14.15 43.03L14.91 44.37L15.76 45.65L16.71 46.87L17.75 48L18.88 49.05L20.08 50.01L21.35 50.88L22.68 51.65L24.07 52.31L25.5 52.86L26.98 53.3L28.48 53.63L30 53.84L31.54 53.94L33.07 53.91L34.6 53.77L36.12 53.51L37.61 53.14L39.07 52.65L40.48 52.06L41.85 51.35L43.16 50.54L44.4 49.64L45.57 48.64L46.66 47.56L47.67 46.39L48.58 45.15L49.4 43.84L50.11 42.48L50.72 41.06L51.22 39.6L51.61 38.11L51.88 36.59L52.03 35.05L52.07 33.5L51.98 31.96L51.79 30.42L51.47 28.9L51.04 27.41L50.5 25.96L49.85 24.54L49.1 23.18L48.24 21.87L47.3 20.62L46.27 19.44L45.19 18.25A0.46 0.46 0 0 1 45.81 17.57Z" opacity="0.5"/><path d="M33.35 49.73L32.19 49.95L30.98 49.99L29.76 49.91L28.56 49.74L27.37 49.47L26.2 49.1L25.07 48.64L23.97 48.1L22.92 47.47L21.91 46.76L20.97 45.97L20.08 45.11L19.27 44.19L18.52 43.21L17.86 42.17L17.27 41.08L16.77 39.95L16.35 38.78L16.03 37.59L15.8 36.37L15.66 35.14L15.61 33.9L15.66 32.67L15.8 31.43L16.04 30.22L16.37 29.02L16.79 27.85L17.3 26.72L17.89 25.63L18.56 24.59L19.31 23.6L20.13 22.67L21.02 21.81L21.98 21.01L22.99 20.3L24.05 19.66L25.16 19.1L26.3 18.63L27.48 18.25L28.69 17.95L29.91 17.76L31.14 17.65L32.38 17.64L33.62 17.72L34.84 17.9L36.05 18.16L37.23 18.52L38.38 18.97L39.49 19.5L40.56 20.12L41.58 20.82L42.54 21.59L43.44 22.43L44.27 23.33L45.03 24.3L45.72 25.32L46.32 26.39L46.84 27.5L47.27 28.64L47.62 29.81L47.87 31.01L48.03 32.22L48.1 33.44L48.07 34.65L47.95 35.86L47.74 37.06L47.44 38.23L47.04 39.38L46.56 40.48L45.99 41.54L45.33 42.55L44.54 43.43A0.49 0.49 0 0 1 43.74 42.87L44.26 41.86L44.77 40.89L45.21 39.88L45.58 38.85L45.88 37.81L46.1 36.74L46.24 35.66L46.3 34.58L46.28 33.5L46.18 32.43L46 31.36L45.75 30.32L45.41 29.29L45 28.3L44.52 27.34L43.97 26.42L43.35 25.55L42.67 24.72L41.93 23.95L41.14 23.24L40.29 22.59L39.4 22.01L38.47 21.49L37.5 21.05L36.5 20.68L35.48 20.38L34.44 20.17L33.39 20.03L32.33 19.97L31.27 19.99L30.21 20.09L29.17 20.27L28.14 20.53L27.13 20.87L26.16 21.27L25.21 21.76L24.31 22.31L23.45 22.92L22.64 23.6L21.88 24.34L21.18 25.13L20.54 25.97L19.96 26.86L19.46 27.79L19.02 28.76L18.66 29.75L18.38 30.77L18.17 31.81L18.04 32.86L17.99 33.92L18.02 34.98L18.12 36.03L18.31 37.08L18.58 38.1L18.92 39.11L19.33 40.09L19.82 41.03L20.37 41.94L21 42.8L21.68 43.62L22.43 44.38L23.23 45.09L24.08 45.74L24.98 46.32L25.92 46.84L26.9 47.28L27.91 47.66L28.95 47.96L30.01 48.19L31.08 48.35L32.17 48.44L33.3 48.55A0.59 0.59 0 0 1 33.35 49.73Z" opacity="0.78"/><path d="M23.09 28.82L23.34 28.12L23.73 27.46L24.2 26.85L24.71 26.27L25.27 25.74L25.87 25.25L26.51 24.8L27.18 24.41L27.89 24.07L28.61 23.78L29.36 23.54L30.12 23.36L30.9 23.24L31.69 23.18L32.47 23.17L33.26 23.22L34.04 23.33L34.81 23.5L35.57 23.73L36.31 24.01L37.03 24.34L37.72 24.73L38.38 25.17L39.01 25.65L39.6 26.18L40.15 26.75L40.65 27.36L41.11 28.01L41.53 28.68L41.89 29.39L42.2 30.12L42.45 30.87L42.65 31.64L42.79 32.42L42.87 33.21L42.9 34L42.87 34.79L42.78 35.58L42.63 36.36L42.43 37.12L42.17 37.87L41.85 38.59L41.49 39.3L41.07 39.97L40.61 40.61L40.1 41.21L39.55 41.77L38.96 42.29L38.33 42.77L37.67 43.2L36.98 43.57L36.27 43.9L35.54 44.17L34.78 44.39L34.02 44.55L33.25 44.66L32.47 44.71L31.69 44.7L30.91 44.63L30.15 44.5L29.39 44.32L28.66 44.09L27.94 43.8L27.25 43.46L26.59 43.07L25.96 42.63L25.37 42.14L24.81 41.62L24.31 41.05L23.85 40.44L23.45 39.8L23.18 39.11A0.59 0.59 0 0 1 24.19 38.49L24.66 38.98L25.09 39.46L25.54 39.92L26.01 40.35L26.51 40.74L27.03 41.1L27.57 41.42L28.13 41.7L28.71 41.94L29.3 42.14L29.91 42.29L30.52 42.4L31.13 42.47L31.75 42.5L32.37 42.48L32.98 42.41L33.59 42.3L34.18 42.15L34.77 41.96L35.33 41.73L35.88 41.46L36.41 41.15L36.91 40.8L37.38 40.42L37.83 40L38.24 39.56L38.62 39.08L38.97 38.58L39.28 38.06L39.55 37.52L39.78 36.96L39.97 36.39L40.11 35.8L40.22 35.2L40.28 34.6L40.3 34L40.28 33.4L40.21 32.8L40.1 32.21L39.94 31.62L39.75 31.05L39.51 30.5L39.24 29.96L38.93 29.44L38.58 28.95L38.2 28.49L37.78 28.05L37.33 27.64L36.86 27.27L36.36 26.93L35.84 26.63L35.29 26.36L34.73 26.14L34.16 25.95L33.57 25.81L32.97 25.71L32.36 25.65L31.76 25.63L31.15 25.66L30.54 25.73L29.94 25.84L29.35 26L28.77 26.2L28.2 26.43L27.65 26.71L27.12 27.02L26.6 27.38L26.11 27.76L25.65 28.18L25.2 28.63L24.78 29.1L24.29 29.58A0.71 0.71 0 0 1 23.09 28.82Z"/></g></defs><use class="e-ghost" href="#intro-dhyan-ink"/><use class="e-ink" href="#intro-dhyan-ink" mask="url(#intro-dhyan)"/><path class="e-gold e-drop" style="--t:1.08;--n:0" d="M30.87 36.1C29.24 34.52 28.95 32.32 30.23 31.29C31.64 30.14 33.65 31.4 34.3 33.85C34.98 36.41 32.72 37.89 30.87 36.1Z"/></svg></div>
+        <p class="t-statement t-statement--l intro-pure">Underneath, you are very pure.</p>
+      </div>
+    </div>
+    <div class="container intro-after">
+      <p class="t-body reveal">In Satsang, even a small glimpse of your own truth dissolves many of these layers. Slowly, you come back to your real self.</p>
+    </div>
+  </section>
+
+  <!-- 3 · Satsang is an energy transmission -->
+  <section class="tx" aria-labelledby="tx-title" data-nav="dark">
+    <div class="tx-night" aria-hidden="true"><i></i></div>
+    <div class="tx-open">
+      <div class="container"><div class="tx-open__copy">
+        <h2 id="tx-title" class="title reveal">Satsang is an energy transmission</h2>
+        <figure class="tx-quote">
+          <blockquote><p class="t-statement t-statement--l tx-said"><span class="tx-s" style="--f:0">“Satsang is not about content alone.</span> <span class="tx-s" style="--f:.1">If the vessel in you is ready, you receive the words that I speak.</span> <span class="tx-s" style="--f:.3">You receive the gaze through which I look at you.</span> <span class="tx-s" style="--f:.44">These are not just words.</span> <span class="tx-s" style="--f:.58">If your antennas can catch it, something is being transmitted from here.</span> <span class="tx-s" style="--f:.84">That is my whole objective.”</span></p></blockquote>
+          <figcaption class="t-label">Gurudev Sri Anish</figcaption>
+        </figure>
+      </div></div>
+      <figure class="tx-open__media">
+        <img src="photos/words-1800.jpg" srcset="photos/words-1000.jpg 1000w, photos/words-1800.jpg 1800w" sizes="(max-width: 860px) 100vw, 70vw"
+             alt="Gurudev speaking into a microphone by a window, eyes lowered" loading="lazy">
+      </figure>
+      <div class="tx-open__shade" aria-hidden="true"></div>
+    </div>
+
+    <div class="container tx-track">
+      <ol class="tx-steps">
+        <li class="tx-step">
+          <i class="tx-line tx-line--in" aria-hidden="true"></i>
+          <span class="tx-station"><svg class="tx-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="tx-mask-gyan" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="tx-k" pathLength="1" stroke-width="4.75" style="--t:0;--d:0.53" d="M19.5 42.3L20.12 42.33L20.75 42.41L21.38 42.53L22 42.69L22.62 42.87L23.25 43.08L23.88 43.3L24.5 43.53L25.12 43.76L25.75 43.99L26.38 44.21L27 44.42L27.62 44.61L28.25 44.78L28.88 44.94L29.5 45.06L30.12 45.17L30.75 45.24L31.38 45.29L32 45.3L32.62 45.29L33.25 45.24L33.88 45.17L34.5 45.06L35.12 44.94L35.75 44.78L36.38 44.61L37 44.42L37.62 44.21L38.25 43.99L38.88 43.76L39.5 43.53L40.12 43.3L40.75 43.08L41.38 42.87L42 42.69L42.62 42.53L43.25 42.41L43.88 42.33L44.5 42.3"/><path class="tx-k" pathLength="1" stroke-width="5.13" style="--t:0.38;--d:0.71" d="M14 48.8L14.9 48.83L15.8 48.93L16.7 49.08L17.6 49.27L18.5 49.49L19.4 49.74L20.3 50L21.2 50.27L22.1 50.55L23 50.83L23.9 51.09L24.8 51.34L25.7 51.57L26.6 51.78L27.5 51.96L28.4 52.12L29.3 52.24L30.2 52.33L31.1 52.38L32 52.4L32.9 52.38L33.8 52.33L34.7 52.24L35.6 52.12L36.5 51.96L37.4 51.78L38.3 51.57L39.2 51.34L40.1 51.09L41 50.83L41.9 50.55L42.8 50.27L43.7 50L44.6 49.74L45.5 49.49L46.4 49.27L47.3 49.08L48.2 48.93L49.1 48.83L50 48.8"/></mask><g id="tx-ink-gyan"><path d="M19.54 41.43L20.21 41.31L20.92 41.35L21.62 41.44L22.3 41.58L22.97 41.76L23.63 41.95L24.28 42.16L24.92 42.38L25.55 42.6L26.17 42.82L26.78 43.02L27.38 43.22L27.98 43.4L28.57 43.56L29.15 43.7L29.73 43.82L30.3 43.92L30.87 43.99L31.43 44.03L32 44.05L32.57 44.04L33.13 44.01L33.7 43.95L34.28 43.87L34.86 43.76L35.45 43.63L36.04 43.47L36.64 43.3L37.25 43.12L37.87 42.92L38.49 42.71L39.12 42.5L39.76 42.29L40.41 42.09L41.07 41.9L41.74 41.73L42.42 41.6L43.1 41.51L43.8 41.47L44.47 41.57A0.73 0.73 0 0 1 44.53 43.03L43.95 43.18L43.4 43.31L42.83 43.46L42.26 43.64L41.68 43.85L41.09 44.07L40.49 44.31L39.88 44.56L39.26 44.81L38.63 45.06L38 45.3L37.36 45.53L36.71 45.75L36.05 45.94L35.39 46.12L34.72 46.26L34.05 46.38L33.37 46.47L32.68 46.53L32 46.55L31.32 46.54L30.63 46.49L29.95 46.42L29.27 46.31L28.6 46.17L27.93 46.01L27.27 45.82L26.62 45.61L25.97 45.39L25.33 45.16L24.7 44.92L24.08 44.68L23.47 44.44L22.87 44.21L22.28 43.99L21.7 43.79L21.13 43.62L20.58 43.47L20.04 43.34L19.46 43.17A0.87 0.87 0 0 1 19.54 41.43Z"/><path d="M14.04 47.86L14.98 47.74L15.96 47.78L16.92 47.89L17.88 48.06L18.82 48.27L19.75 48.5L20.67 48.75L21.59 49.01L22.49 49.28L23.38 49.54L24.27 49.79L25.15 50.03L26.02 50.25L26.89 50.45L27.75 50.62L28.61 50.77L29.46 50.89L30.31 50.97L31.15 51.03L32 51.05L32.85 51.04L33.69 51L34.55 50.92L35.4 50.82L36.26 50.68L37.12 50.52L38 50.33L38.87 50.12L39.76 49.89L40.65 49.65L41.55 49.4L42.45 49.14L43.37 48.89L44.29 48.65L45.22 48.42L46.16 48.22L47.11 48.06L48.07 47.95L49.03 47.91L49.97 48.01A0.79 0.79 0 0 1 50.03 49.59L49.17 49.76L48.33 49.91L47.49 50.09L46.64 50.31L45.78 50.56L44.91 50.83L44.03 51.11L43.15 51.41L42.25 51.71L41.35 52L40.44 52.29L39.53 52.56L38.6 52.81L37.68 53.04L36.74 53.25L35.8 53.42L34.85 53.56L33.91 53.66L32.95 53.72L32 53.75L31.05 53.74L30.09 53.68L29.14 53.59L28.19 53.47L27.25 53.31L26.31 53.11L25.38 52.89L24.45 52.65L23.53 52.39L22.62 52.11L21.71 51.83L20.81 51.54L19.93 51.25L19.05 50.97L18.18 50.71L17.32 50.47L16.48 50.26L15.64 50.08L14.82 49.93L13.96 49.74A0.94 0.94 0 0 1 14.04 47.86Z"/></g></defs><use href="#tx-ink-gyan" class="tx-ghost"/><g class="tx-ink" mask="url(#tx-mask-gyan)"><use href="#tx-ink-gyan"/></g><path class="tx-gold tx-ray" style="--t:1.19;--n:0" d="M31.17 20.5L30.85 18.5L30.99 16.5A1.01 1.01 0 0 1 33.01 16.5L33.15 18.5L32.83 20.5A0.83 0.83 0 0 1 31.17 20.5Z"/><path class="tx-gold tx-ray" style="--t:1.26;--n:1" d="M38.49 22.29L39.37 20.46L40.64 18.9A1.01 1.01 0 0 1 42.29 20.06L41.26 21.78L39.85 23.24A0.83 0.83 0 0 1 38.49 22.29Z"/><path class="tx-gold tx-ray" style="--t:1.33;--n:2" d="M24.15 23.24L22.74 21.78L21.71 20.06A1.01 1.01 0 0 1 23.36 18.9L24.63 20.46L25.51 22.29A0.83 0.83 0 0 1 24.15 23.24Z"/><path class="tx-gold tx-ray" style="--t:1.4;--n:3" d="M43.28 27.55L44.55 26.69L45.99 26.26A1.01 1.01 0 0 1 46.75 28.13L45.41 28.82L43.9 29.09A0.83 0.83 0 0 1 43.28 27.55Z"/><path class="tx-gold tx-ray" style="--t:1.47;--n:4" d="M20.1 29.09L18.59 28.82L17.25 28.13A1.01 1.01 0 0 1 18.01 26.26L19.45 26.69L20.72 27.55A0.83 0.83 0 0 1 20.1 29.09Z"/><path class="tx-gold tx-drop" style="--t:0.99;--n:5" d="M30.29 35.58C27.83 33.19 27.38 29.86 29.32 28.3C31.46 26.56 34.5 28.47 35.48 32.18C36.51 36.05 33.09 38.29 30.29 35.58Z"/></svg></span>
+          <i class="tx-line tx-line--out" aria-hidden="true"></i>
+          <div class="tx-step__head">
+            <span class="t-label tx-n">01</span>
+            <h3>Listening</h3>
+          </div>
+          <p class="t-body">Your mind listens to the words and understands them.</p>
+        </li>
+        <li class="tx-step">
+          <i class="tx-line tx-line--in" aria-hidden="true"></i>
+          <span class="tx-station"><svg class="tx-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="tx-mask-bhakti" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="tx-k" pathLength="1" stroke-width="5.13" style="--t:0;--d:0.62" d="M32 51.5L30.99 50.66L29.92 49.79L28.79 48.89L27.63 47.97L26.45 47.01L25.25 46.03L24.04 45.02L22.86 43.99L21.69 42.93L20.56 41.85L19.48 40.74L18.46 39.61L17.52 38.46L16.66 37.28L15.9 36.09L15.25 34.87L14.72 33.63L14.33 32.37L14.08 31.1L14 29.8L14.07 28.75L14.27 27.77L14.6 26.86L15.03 26.03L15.57 25.28L16.2 24.61L16.9 24.02L17.68 23.53L18.52 23.14L19.41 22.85L20.34 22.66L21.3 22.59L22.28 22.62L23.27 22.77L24.25 23.05L25.23 23.45L26.18 23.98L27.1 24.65L27.98 25.45L28.8 26.4"/><path class="tx-k" pathLength="1" stroke-width="5.13" style="--t:0.45;--d:0.62" d="M32 51.5L33.01 50.66L34.08 49.79L35.21 48.89L36.37 47.97L37.55 47.01L38.75 46.03L39.96 45.02L41.14 43.99L42.31 42.93L43.44 41.85L44.52 40.74L45.54 39.61L46.48 38.46L47.34 37.28L48.1 36.09L48.75 34.87L49.28 33.63L49.67 32.37L49.92 31.1L50 29.8L49.93 28.75L49.73 27.77L49.4 26.86L48.97 26.03L48.43 25.28L47.8 24.61L47.1 24.02L46.32 23.53L45.48 23.14L44.59 22.85L43.66 22.66L42.7 22.59L41.72 22.62L40.73 22.77L39.75 23.05L38.77 23.45L37.82 23.98L36.9 24.65L36.02 25.45L35.2 26.4"/></mask><g id="tx-ink-bhakti"><path d="M31.53 52.07L30.38 51.41L29.25 50.62L28.09 49.77L26.89 48.89L25.67 47.96L24.44 47L23.21 46L21.99 44.97L20.78 43.9L19.62 42.8L18.5 41.67L17.43 40.5L16.44 39.29L15.54 38.05L14.73 36.77L14.03 35.45L13.46 34.1L13.03 32.7L12.77 31.26L12.68 29.81L12.78 28.58L13.02 27.42L13.42 26.35L13.95 25.37L14.6 24.48L15.35 23.7L16.19 23.03L17.11 22.47L18.09 22.04L19.12 21.72L20.18 21.53L21.28 21.46L22.38 21.53L23.49 21.73L24.59 22.07L25.66 22.56L26.69 23.18L27.66 23.96L28.56 24.89L29.26 26A0.61 0.61 0 0 1 28.34 26.8L27.39 26.02L26.53 25.34L25.67 24.78L24.79 24.34L23.92 24.03L23.04 23.82L22.17 23.71L21.32 23.71L20.5 23.8L19.71 23.98L18.96 24.25L18.26 24.59L17.62 25.02L17.04 25.51L16.54 26.07L16.11 26.69L15.77 27.37L15.52 28.12L15.36 28.93L15.32 29.79L15.4 30.93L15.63 32.05L15.98 33.17L16.47 34.28L17.07 35.4L17.78 36.52L18.59 37.63L19.49 38.73L20.47 39.82L21.51 40.9L22.6 41.96L23.73 43.01L24.88 44.05L26.05 45.06L27.22 46.06L28.37 47.04L29.5 48.01L30.58 48.96L31.6 49.91L32.47 50.93A0.74 0.74 0 0 1 31.53 52.07Z"/><path d="M31.59 51.01L32.47 50L33.5 49.06L34.58 48.11L35.7 47.14L36.86 46.15L38.02 45.14L39.18 44.12L40.33 43.08L41.46 42.02L42.54 40.95L43.58 39.86L44.54 38.76L45.44 37.65L46.24 36.53L46.94 35.41L47.54 34.29L48.01 33.16L48.36 32.04L48.57 30.92L48.65 29.79L48.59 28.93L48.43 28.13L48.18 27.4L47.83 26.72L47.41 26.11L46.91 25.57L46.33 25.08L45.7 24.67L45.01 24.33L44.27 24.07L43.48 23.9L42.67 23.81L41.84 23.82L40.98 23.93L40.12 24.14L39.26 24.45L38.4 24.88L37.54 25.43L36.69 26.1L35.73 26.87A0.71 0.71 0 0 1 34.67 25.93L35.36 24.8L36.26 23.86L37.25 23.08L38.29 22.45L39.37 21.96L40.48 21.62L41.61 21.42L42.73 21.36L43.83 21.43L44.91 21.63L45.95 21.95L46.94 22.4L47.86 22.96L48.7 23.64L49.46 24.44L50.11 25.33L50.63 26.33L51.02 27.41L51.27 28.57L51.35 29.81L51.26 31.27L50.98 32.7L50.55 34.1L49.97 35.45L49.26 36.76L48.44 38.04L47.53 39.27L46.53 40.47L45.46 41.63L44.33 42.75L43.16 43.84L41.95 44.9L40.73 45.93L39.49 46.92L38.25 47.87L37.03 48.8L35.83 49.68L34.67 50.52L33.55 51.32L32.41 51.99A0.64 0.64 0 0 1 31.59 51.01Z"/></g></defs><use href="#tx-ink-bhakti" class="tx-ghost"/><g class="tx-ink" mask="url(#tx-mask-bhakti)"><use href="#tx-ink-bhakti"/></g><path class="tx-gold tx-drop" style="--t:0.99;--n:0" d="M30.69 23.93C28.81 22.11 28.47 19.55 29.95 18.36C31.59 17.03 33.91 18.49 34.66 21.33C35.45 24.29 32.83 26.01 30.69 23.93Z"/></svg></span>
+          <i class="tx-line tx-line--out" aria-hidden="true"></i>
+          <div class="tx-step__head">
+            <span class="t-label tx-n">02</span>
+            <h3>Receiving the transmission</h3>
+          </div>
+          <p class="t-body">If your heart is open, filled with reverence and devotion, receiving happens. A silent transmission of consciousness energy (Chaitanya) reaches you, even across thousands of kilometres, even through a screen.</p>
+        </li>
+        <li class="tx-step">
+          <i class="tx-line tx-line--in" aria-hidden="true"></i>
+          <span class="tx-station"><svg class="tx-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="tx-mask-sadhana" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="tx-k" pathLength="1" stroke-width="4.94" style="--t:0;--d:0.35" d="M28.99 46.26L28.29 46.23L27.59 46.17L26.91 46.08L26.24 45.97L25.59 45.83L24.94 45.66L24.31 45.46L23.69 45.24L23.09 44.99L22.49 44.72L21.91 44.42L21.35 44.1L20.79 43.75L20.26 43.38L19.73 42.99L19.22 42.58L18.72 42.14L18.24 41.68L17.78 41.2L17.33 40.7L16.89 40.17L16.47 39.63L16.07 39.07L15.68 38.49L15.3 37.89L14.95 37.27L14.61 36.63L14.29 35.98L13.98 35.31L13.69 34.62L13.42 33.92L13.17 33.19L12.93 32.46L12.71 31.71L12.51 30.94L12.33 30.16L12.17 29.37L12.02 28.56L11.9 27.74L11.79 26.91"/><path class="tx-k" pathLength="1" stroke-width="4.94" style="--t:0.26;--d:0.35" d="M35.01 46.26L35.71 46.23L36.41 46.17L37.09 46.08L37.76 45.97L38.41 45.83L39.06 45.66L39.69 45.46L40.31 45.24L40.91 44.99L41.51 44.72L42.09 44.42L42.65 44.1L43.21 43.75L43.74 43.38L44.27 42.99L44.78 42.58L45.28 42.14L45.76 41.68L46.22 41.2L46.67 40.7L47.11 40.17L47.53 39.63L47.93 39.07L48.32 38.49L48.7 37.89L49.05 37.27L49.39 36.63L49.71 35.98L50.02 35.31L50.31 34.62L50.58 33.92L50.83 33.19L51.07 32.46L51.29 31.71L51.49 30.94L51.67 30.16L51.83 29.37L51.98 28.56L52.1 27.74L52.21 26.91"/><path class="tx-k" pathLength="1" stroke-width="4.18" style="--t:0.51;--d:0.26" d="M11.79 26.91L12.25 27.04L12.71 27.18L13.17 27.32L13.62 27.46L14.06 27.61L14.49 27.76L14.93 27.91L15.35 28.07L15.77 28.23L16.19 28.4L16.6 28.57L17 28.75L17.4 28.93L17.79 29.11L18.18 29.3L18.56 29.49L18.94 29.69L19.31 29.89L19.68 30.09L20.04 30.3L20.4 30.51L20.75 30.72L21.09 30.94L21.43 31.17L21.77 31.39L22.1 31.63L22.42 31.86L22.74 32.1L23.06 32.35L23.37 32.59L23.67 32.85L23.97 33.1L24.27 33.36L24.56 33.63L24.84 33.89L25.12 34.17L25.4 34.44L25.67 34.72L25.93 35.01L26.2 35.3"/><path class="tx-k" pathLength="1" stroke-width="4.18" style="--t:0.7;--d:0.26" d="M52.21 26.91L51.75 27.04L51.29 27.18L50.83 27.32L50.38 27.46L49.94 27.61L49.51 27.76L49.07 27.91L48.65 28.07L48.23 28.23L47.81 28.4L47.4 28.57L47 28.75L46.6 28.93L46.21 29.11L45.82 29.3L45.44 29.49L45.06 29.69L44.69 29.89L44.32 30.09L43.96 30.3L43.6 30.51L43.25 30.72L42.91 30.94L42.57 31.17L42.23 31.39L41.9 31.63L41.58 31.86L41.26 32.1L40.94 32.35L40.63 32.59L40.33 32.85L40.03 33.1L39.73 33.36L39.44 33.63L39.16 33.89L38.88 34.17L38.6 34.44L38.33 34.72L38.07 35.01L37.8 35.3"/><path class="tx-k" pathLength="1" stroke-width="4.56" style="--t:0.89;--d:0.37" d="M17 50.5L17.75 50.52L18.5 50.57L19.25 50.65L20 50.76L20.75 50.88L21.5 51.02L22.25 51.17L23 51.32L23.75 51.47L24.5 51.62L25.25 51.77L26 51.91L26.75 52.04L27.5 52.16L28.25 52.26L29 52.34L29.75 52.41L30.5 52.46L31.25 52.49L32 52.5L32.75 52.49L33.5 52.46L34.25 52.41L35 52.34L35.75 52.26L36.5 52.16L37.25 52.04L38 51.91L38.75 51.77L39.5 51.62L40.25 51.47L41 51.32L41.75 51.17L42.5 51.02L43.25 50.88L44 50.76L44.75 50.65L45.5 50.57L46.25 50.52L47 50.5"/></mask><g id="tx-ink-sadhana"><path d="M28.95 47.07L28.22 47.28L27.47 47.31L26.74 47.27L26.01 47.19L25.29 47.07L24.58 46.91L23.89 46.72L23.21 46.49L22.55 46.23L21.9 45.94L21.26 45.62L20.64 45.27L20.04 44.9L19.46 44.5L18.89 44.07L18.34 43.61L17.81 43.13L17.3 42.63L16.8 42.11L16.33 41.56L15.87 40.99L15.44 40.4L15.02 39.79L14.63 39.17L14.25 38.52L13.89 37.86L13.56 37.17L13.24 36.48L12.95 35.76L12.67 35.03L12.42 34.28L12.19 33.52L11.98 32.75L11.79 31.96L11.63 31.16L11.49 30.35L11.37 29.52L11.29 28.68L11.24 27.83L11.31 26.97A0.49 0.49 0 0 1 12.27 26.85L12.56 27.65L12.76 28.44L12.96 29.22L13.17 29.98L13.39 30.72L13.63 31.45L13.88 32.17L14.14 32.87L14.42 33.55L14.71 34.21L15.01 34.86L15.33 35.48L15.66 36.09L16 36.68L16.36 37.26L16.73 37.81L17.11 38.35L17.5 38.86L17.91 39.36L18.32 39.83L18.75 40.29L19.19 40.73L19.64 41.14L20.1 41.54L20.57 41.91L21.05 42.27L21.55 42.61L22.05 42.92L22.56 43.22L23.09 43.49L23.62 43.75L24.17 43.99L24.73 44.2L25.3 44.4L25.89 44.58L26.48 44.75L27.09 44.9L27.71 45.04L28.35 45.18L29.03 45.45A0.81 0.81 0 0 1 28.95 47.07Z"/><path d="M34.97 45.45L35.65 45.18L36.29 45.04L36.91 44.9L37.52 44.75L38.11 44.58L38.7 44.4L39.27 44.2L39.83 43.99L40.38 43.75L40.91 43.49L41.44 43.22L41.95 42.92L42.45 42.61L42.95 42.27L43.43 41.91L43.9 41.54L44.36 41.14L44.81 40.73L45.25 40.29L45.68 39.83L46.09 39.36L46.5 38.86L46.89 38.35L47.27 37.81L47.64 37.26L48 36.68L48.34 36.09L48.67 35.48L48.99 34.86L49.29 34.21L49.58 33.55L49.86 32.87L50.12 32.17L50.37 31.45L50.61 30.72L50.83 29.98L51.04 29.22L51.24 28.44L51.44 27.65L51.73 26.85A0.49 0.49 0 0 1 52.69 26.97L52.76 27.83L52.71 28.68L52.63 29.52L52.51 30.35L52.37 31.16L52.21 31.96L52.02 32.75L51.81 33.52L51.58 34.28L51.33 35.03L51.05 35.76L50.76 36.48L50.44 37.17L50.11 37.86L49.75 38.52L49.37 39.17L48.98 39.79L48.56 40.4L48.13 40.99L47.67 41.56L47.2 42.11L46.7 42.63L46.19 43.13L45.66 43.61L45.11 44.07L44.54 44.5L43.96 44.9L43.36 45.27L42.74 45.62L42.1 45.94L41.45 46.23L40.79 46.49L40.11 46.72L39.42 46.91L38.71 47.07L37.99 47.19L37.26 47.27L36.53 47.31L35.78 47.28L35.05 47.07A0.81 0.81 0 0 1 34.97 45.45Z"/><path d="M11.92 26.44L12.43 26.44L12.91 26.52L13.39 26.61L13.86 26.72L14.32 26.84L14.78 26.96L15.23 27.09L15.67 27.23L16.11 27.37L16.55 27.52L16.98 27.68L17.4 27.84L17.82 28.01L18.24 28.18L18.64 28.36L19.05 28.54L19.44 28.73L19.84 28.93L20.22 29.13L20.6 29.34L20.98 29.55L21.35 29.77L21.71 29.99L22.07 30.22L22.42 30.46L22.76 30.7L23.1 30.94L23.44 31.19L23.76 31.45L24.08 31.72L24.4 31.99L24.7 32.26L25 32.54L25.3 32.83L25.58 33.13L25.85 33.43L26.12 33.74L26.37 34.06L26.6 34.4L26.73 34.81A0.73 0.73 0 0 1 25.66 35.78L25.27 35.61L24.97 35.38L24.68 35.14L24.4 34.9L24.11 34.66L23.82 34.42L23.53 34.18L23.24 33.94L22.95 33.71L22.66 33.47L22.36 33.24L22.05 33.01L21.75 32.78L21.44 32.56L21.12 32.33L20.8 32.11L20.48 31.9L20.15 31.68L19.82 31.47L19.48 31.26L19.14 31.05L18.79 30.84L18.44 30.64L18.08 30.44L17.72 30.24L17.35 30.04L16.98 29.85L16.6 29.66L16.21 29.47L15.83 29.28L15.43 29.1L15.03 28.91L14.62 28.73L14.21 28.55L13.8 28.37L13.38 28.2L12.95 28.02L12.52 27.83L12.08 27.64L11.66 27.38A0.48 0.48 0 0 1 11.92 26.44Z"/><path d="M52.34 27.38L51.92 27.64L51.48 27.83L51.05 28.02L50.62 28.2L50.2 28.37L49.79 28.55L49.38 28.73L48.97 28.91L48.57 29.1L48.17 29.28L47.79 29.47L47.4 29.66L47.02 29.85L46.65 30.04L46.28 30.24L45.92 30.44L45.56 30.64L45.21 30.84L44.86 31.05L44.52 31.26L44.18 31.47L43.85 31.68L43.52 31.9L43.2 32.11L42.88 32.33L42.56 32.56L42.25 32.78L41.95 33.01L41.64 33.24L41.34 33.47L41.05 33.71L40.76 33.94L40.47 34.18L40.18 34.42L39.89 34.66L39.6 34.9L39.32 35.14L39.03 35.38L38.73 35.61L38.34 35.78A0.73 0.73 0 0 1 37.27 34.81L37.4 34.4L37.63 34.06L37.88 33.74L38.15 33.43L38.42 33.13L38.7 32.83L39 32.54L39.3 32.26L39.6 31.99L39.92 31.72L40.24 31.45L40.56 31.19L40.9 30.94L41.24 30.7L41.58 30.46L41.93 30.22L42.29 29.99L42.65 29.77L43.02 29.55L43.4 29.34L43.78 29.13L44.16 28.93L44.56 28.73L44.95 28.54L45.36 28.36L45.76 28.18L46.18 28.01L46.6 27.84L47.02 27.68L47.45 27.52L47.89 27.37L48.33 27.23L48.77 27.09L49.22 26.96L49.68 26.84L50.14 26.72L50.61 26.61L51.09 26.52L51.57 26.44L52.08 26.44A0.48 0.48 0 0 1 52.34 27.38Z"/><path d="M17.02 49.66L17.8 49.54L18.59 49.54L19.38 49.59L20.17 49.67L20.94 49.78L21.71 49.9L22.48 50.03L23.23 50.17L23.99 50.31L24.73 50.45L25.48 50.59L26.21 50.72L26.95 50.85L27.67 50.96L28.4 51.05L29.12 51.14L29.84 51.2L30.56 51.25L31.28 51.29L32 51.3L32.72 51.3L33.44 51.27L34.16 51.24L34.88 51.18L35.61 51.11L36.33 51.02L37.07 50.92L37.8 50.81L38.54 50.68L39.29 50.55L40.04 50.42L40.79 50.29L41.55 50.15L42.31 50.03L43.08 49.92L43.86 49.82L44.64 49.74L45.42 49.7L46.21 49.69L46.98 49.8A0.7 0.7 0 0 1 47.02 51.2L46.29 51.34L45.58 51.45L44.86 51.57L44.14 51.7L43.42 51.85L42.69 52.01L41.95 52.18L41.21 52.35L40.46 52.52L39.71 52.7L38.96 52.86L38.2 53.02L37.43 53.16L36.67 53.29L35.89 53.41L35.12 53.51L34.34 53.59L33.56 53.65L32.78 53.68L32 53.7L31.22 53.69L30.44 53.67L29.66 53.62L28.88 53.55L28.1 53.46L27.33 53.36L26.55 53.23L25.79 53.1L25.02 52.95L24.27 52.8L23.51 52.63L22.77 52.47L22.02 52.3L21.29 52.14L20.56 51.99L19.83 51.85L19.12 51.72L18.41 51.6L17.7 51.5L16.98 51.34A0.84 0.84 0 0 1 17.02 49.66Z"/></g></defs><use href="#tx-ink-sadhana" class="tx-ghost"/><g class="tx-ink" mask="url(#tx-mask-sadhana)"><use href="#tx-ink-sadhana"/></g><path class="tx-gold tx-flame" style="--t:1.25;--n:0" d="M32.6 21.5C33.53 28.7 37.25 33.42 37.25 40.25A5.25 5.25 0 0 1 26.75 40.25C26.75 32.38 29.39 31.58 32.6 21.5ZM32.27 32.6C30.75 37.14 29.52 37.2 29.52 40.92A2.48 2.48 0 0 0 34.48 40.92C34.48 37.69 32.71 35.84 32.27 32.6Z"/></svg></span>
+          <i class="tx-line tx-line--out" aria-hidden="true"></i>
+          <div class="tx-step__head">
+            <span class="t-label tx-n">03</span>
+            <h3>Transformation</h3>
+          </div>
+          <p class="t-body">What you only listen to, you may forget. What you receive becomes part of you. It goes into your cellular system, and that is how transformation happens.</p>
+        </li>
+      </ol>
+
+      <div class="tx-stage">
+        <div class="tx-scene">
+          <div class="tx-frame">
+            <img class="tx-photo tx-photo--1 is-active" data-tx-photo="1" src="photos/portrait-900.jpg" srcset="photos/portrait-900.jpg 900w, photos/portrait-1400.jpg 1400w"
+                 sizes="(max-width: 860px) 100vw, 60vw" alt="Gurudev speaking into a microphone, eyes closed, wrapped in a shawl against a warm ochre wall" loading="lazy">
+            <img class="tx-photo tx-photo--2" data-tx-photo="2" src="photos/garden-satsang-1200.jpg" srcset="photos/garden-satsang-1200.jpg 1200w, photos/garden-satsang-2400.jpg 2400w"
+                 sizes="(max-width: 860px) 100vw, 60vw" alt="Seekers sitting close before Gurudev in the ashram garden, listening" loading="lazy">
+            <img class="tx-photo tx-photo--3" data-tx-photo="3" src="photos/garden-walk-1000.jpg" srcset="photos/garden-walk-1000.jpg 1000w, photos/garden-walk-1800.jpg 1800w"
+                 sizes="(max-width: 860px) 100vw, 60vw" alt="Gurudev walking among seekers in the green of the ashram garden" loading="lazy">
+            <span class="tx-lamp" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Live Satsangs -->
+  <section class="section live" aria-labelledby="live-title">
+    <div class="container live-grid">
+      <div class="live-copy">
+        <h2 id="live-title" class="title reveal">Live Satsangs</h2>
+        <p class="t-statement t-statement--l live-statement reveal" data-live-light>
+          <span class="live-now">Live Satsang is a high-intensity transmission process.</span>
+          <span class="live-echo">The recording carries it too, more softly.</span>
+        </p>
+        <div class="live-wishes-block">
+          <p class="t-body reveal">Through Satsang, it is Gurudev’s wish:</p>
+          <ol class="live-wishes">
+            <li class="live-wish reveal" style="--n:0">
+              <svg class="live-em" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="live-em-karma" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="live-k" pathLength="1" stroke-width="4.75" style="--t:0;--d:0.47" d="M9 30.27L9.6 30.59L10.2 30.89L10.8 31.16L11.4 31.41L12 31.62L12.6 31.8L13.2 31.94L13.8 32.04L14.4 32.09L15 32.1L15.6 32.06L16.2 31.98L16.8 31.86L17.4 31.7L18 31.5L18.6 31.27L19.2 31L19.8 30.71L20.4 30.4L21 30.08L21.6 29.74L22.2 29.4L22.8 29.06L23.4 28.73L24 28.41L24.6 28.11L25.2 27.84L25.8 27.59L26.4 27.38L27 27.2L27.6 27.06L28.2 26.96L28.8 26.91L29.4 26.9L30 26.94L30.6 27.02L31.2 27.14L31.8 27.3L32.4 27.5L33 27.73L33.6 28L34.2 28.29L34.8 28.6L35.4 28.92L36 29.26L36.6 29.6L37.2 29.94L37.8 30.27L38.4 30.59L39 30.89L39.6 31.16L40.2 31.41L40.8 31.62L41.4 31.8L42 31.94L42.6 32.04L43.2 32.09L43.8 32.1L44.4 32.06L45 31.98"/><path class="live-k" pathLength="1" stroke-width="5.13" style="--t:0.34;--d:0.49" d="M15 36.98L15.63 37.33L16.27 37.69L16.9 38.04L17.53 38.38L18.17 38.7L18.8 39L19.43 39.28L20.07 39.52L20.7 39.72L21.33 39.89L21.97 40L22.6 40.08L23.23 40.1L23.87 40.08L24.5 40L25.13 39.89L25.77 39.73L26.4 39.52L27.03 39.28L27.67 39.01L28.3 38.71L28.93 38.38L29.57 38.04L30.2 37.69L30.83 37.34L31.47 36.99L32.1 36.65L32.73 36.32L33.37 36.02L34 35.74L34.63 35.5L35.27 35.29L35.9 35.13L36.53 35L37.17 34.93L37.8 34.9L38.43 34.92L39.07 34.99L39.7 35.1L40.33 35.26L40.97 35.46L41.6 35.7L42.23 35.97L42.87 36.27L43.5 36.59L44.13 36.93L44.77 37.28L45.4 37.63L46.03 37.98L46.67 38.33L47.3 38.65L47.93 38.96L48.57 39.24L49.2 39.48L49.83 39.69L50.47 39.86L51.1 39.99L51.73 40.07L52.37 40.1L53 40.08"/><path class="live-k" pathLength="1" stroke-width="4.37" style="--t:0.69;--d:0.41" d="M11 46.6L11.5 46.82L12 47.02L12.5 47.2L13 47.36L13.5 47.49L14 47.61L14.5 47.7L15 47.76L15.5 47.79L16 47.8L16.5 47.78L17 47.73L17.5 47.65L18 47.55L18.5 47.43L19 47.28L19.5 47.1L20 46.91L20.5 46.71L21 46.48L21.5 46.25L22 46.01L22.5 45.76L23 45.51L23.5 45.25L24 45L24.5 44.76L25 44.53L25.5 44.3L26 44.1L26.5 43.9L27 43.73L27.5 43.58L28 43.45L28.5 43.35L29 43.27L29.5 43.22L30 43.2L30.5 43.21L31 43.24L31.5 43.3L32 43.39L32.5 43.5L33 43.64L33.5 43.79L34 43.97L34.5 44.17L35 44.39L35.5 44.61L36 44.85L36.5 45.1L37 45.35L37.5 45.6L38 45.85L38.5 46.1L39 46.34L39.5 46.57L40 46.79L40.5 46.99L41 47.17"/></mask></defs><g class="live-ink" mask="url(#live-em-karma)"><path d="M9.32 29.67L9.99 29.82L10.6 30.05L11.19 30.27L11.76 30.46L12.33 30.63L12.87 30.76L13.41 30.86L13.94 30.92L14.46 30.95L14.98 30.94L15.49 30.9L16.01 30.82L16.53 30.7L17.05 30.55L17.59 30.36L18.13 30.14L18.68 29.88L19.25 29.6L19.82 29.3L20.4 28.98L20.98 28.65L21.58 28.31L22.19 27.96L22.8 27.62L23.42 27.29L24.06 26.98L24.7 26.69L25.35 26.42L26.01 26.19L26.68 25.99L27.36 25.84L28.05 25.73L28.74 25.68L29.43 25.67L30.12 25.72L30.8 25.82L31.48 25.96L32.15 26.15L32.8 26.38L33.45 26.64L34.09 26.94L34.72 27.25L35.34 27.59L35.95 27.93L36.55 28.29L37.14 28.64L37.73 29L38.3 29.34L38.88 29.66L39.44 29.97L40 30.25L40.55 30.5L41.09 30.72L41.63 30.91L42.17 31.07L42.71 31.19L43.24 31.27L43.78 31.33L44.33 31.35L44.93 31.42A0.57 0.57 0 0 1 45.07 32.55L44.47 32.77L43.82 32.87L43.16 32.9L42.49 32.88L41.83 32.81L41.17 32.69L40.51 32.52L39.85 32.31L39.2 32.07L38.56 31.8L37.92 31.51L37.3 31.2L36.67 30.88L36.06 30.55L35.45 30.23L34.85 29.91L34.26 29.61L33.68 29.32L33.11 29.06L32.55 28.82L32 28.62L31.45 28.45L30.92 28.31L30.4 28.22L29.88 28.15L29.37 28.13L28.86 28.14L28.35 28.2L27.84 28.28L27.32 28.41L26.79 28.57L26.25 28.76L25.7 28.99L25.14 29.25L24.58 29.53L24 29.84L23.41 30.16L22.82 30.49L22.22 30.83L21.6 31.17L20.98 31.5L20.35 31.82L19.72 32.12L19.07 32.4L18.41 32.64L17.75 32.85L17.07 33.03L16.39 33.15L15.71 33.23L15.02 33.25L14.34 33.23L13.66 33.15L12.99 33.02L12.33 32.84L11.67 32.62L11.04 32.35L10.41 32.05L9.8 31.72L9.21 31.35L8.68 30.87A0.68 0.68 0 0 1 9.32 29.67Z"/><path d="M15.36 36.34L16.08 36.52L16.75 36.81L17.41 37.11L18.04 37.4L18.67 37.68L19.28 37.94L19.88 38.17L20.47 38.37L21.04 38.54L21.6 38.66L22.16 38.75L22.7 38.8L23.23 38.8L23.77 38.77L24.31 38.7L24.85 38.59L25.4 38.45L25.96 38.26L26.53 38.04L27.11 37.78L27.7 37.49L28.3 37.18L28.92 36.85L29.54 36.5L30.17 36.15L30.81 35.8L31.47 35.45L32.13 35.11L32.8 34.79L33.49 34.49L34.18 34.23L34.89 34.01L35.6 33.83L36.33 33.69L37.06 33.61L37.79 33.59L38.52 33.62L39.25 33.71L39.97 33.85L40.68 34.04L41.38 34.27L42.07 34.54L42.74 34.84L43.4 35.17L44.06 35.52L44.7 35.89L45.33 36.26L45.96 36.63L46.57 37L47.18 37.35L47.78 37.69L48.37 38L48.96 38.29L49.54 38.55L50.11 38.77L50.68 38.96L51.24 39.12L51.81 39.24L52.38 39.33L52.98 39.47A0.61 0.61 0 0 1 53.02 40.7L52.36 40.87L51.66 40.9L50.96 40.86L50.26 40.76L49.56 40.61L48.86 40.42L48.17 40.18L47.49 39.91L46.82 39.62L46.15 39.3L45.49 38.97L44.84 38.64L44.2 38.3L43.57 37.97L42.94 37.66L42.33 37.36L41.73 37.1L41.13 36.86L40.55 36.65L39.99 36.49L39.43 36.36L38.88 36.27L38.34 36.22L37.81 36.21L37.27 36.24L36.74 36.31L36.2 36.43L35.64 36.58L35.08 36.76L34.51 36.99L33.93 37.25L33.34 37.54L32.73 37.85L32.12 38.18L31.49 38.53L30.86 38.88L30.22 39.24L29.56 39.59L28.9 39.92L28.22 40.24L27.54 40.53L26.84 40.79L26.14 41.01L25.42 41.18L24.69 41.31L23.96 41.38L23.23 41.4L22.5 41.35L21.78 41.26L21.06 41.11L20.36 40.91L19.66 40.67L18.98 40.38L18.32 40.07L17.66 39.72L17.02 39.35L16.39 38.97L15.78 38.56L15.18 38.14L14.64 37.63A0.74 0.74 0 0 1 15.36 36.34Z"/><path d="M11.25 46.03L11.8 46.09L12.3 46.22L12.79 46.35L13.27 46.47L13.73 46.56L14.19 46.64L14.65 46.7L15.1 46.74L15.54 46.75L15.98 46.74L16.43 46.71L16.87 46.65L17.31 46.57L17.75 46.47L18.2 46.35L18.66 46.2L19.11 46.04L19.58 45.86L20.05 45.66L20.52 45.44L21 45.21L21.49 44.97L21.98 44.72L22.48 44.47L22.98 44.22L23.49 43.96L24 43.72L24.52 43.48L25.04 43.24L25.57 43.03L26.11 42.83L26.65 42.65L27.2 42.49L27.75 42.35L28.3 42.24L28.86 42.16L29.42 42.12L29.98 42.1L30.54 42.11L31.1 42.16L31.66 42.23L32.21 42.34L32.76 42.47L33.3 42.63L33.83 42.82L34.36 43.02L34.88 43.25L35.4 43.48L35.91 43.74L36.41 44L36.91 44.27L37.41 44.54L37.9 44.81L38.38 45.09L38.86 45.36L39.34 45.62L39.81 45.88L40.28 46.13L40.74 46.37L41.18 46.68A0.52 0.52 0 0 1 40.82 47.66L40.26 47.6L39.72 47.45L39.19 47.27L38.66 47.06L38.14 46.85L37.62 46.62L37.1 46.39L36.59 46.16L36.09 45.93L35.59 45.71L35.09 45.49L34.6 45.29L34.12 45.1L33.64 44.93L33.17 44.77L32.7 44.64L32.24 44.52L31.79 44.43L31.34 44.37L30.9 44.32L30.46 44.3L30.02 44.31L29.58 44.33L29.14 44.38L28.7 44.46L28.25 44.56L27.8 44.68L27.35 44.82L26.89 44.98L26.43 45.16L25.96 45.36L25.48 45.58L25 45.81L24.51 46.04L24.02 46.29L23.52 46.54L23.02 46.79L22.51 47.04L22 47.29L21.48 47.53L20.95 47.76L20.42 47.97L19.89 48.17L19.34 48.35L18.8 48.5L18.25 48.63L17.69 48.73L17.13 48.81L16.57 48.85L16.02 48.86L15.46 48.84L14.9 48.78L14.35 48.69L13.81 48.57L13.27 48.43L12.73 48.25L12.21 48.04L11.7 47.81L11.2 47.54L10.75 47.18A0.63 0.63 0 0 1 11.25 46.03Z"/></g><path class="live-gold live-drop" style="--t:1.08;--n:0" d="M50.52 28.85C49.53 26.61 50.13 24.29 51.82 23.77C53.7 23.19 55.2 25.27 54.86 27.98C54.51 30.81 51.64 31.39 50.52 28.85Z"/></svg>
+              <p class="t-statement t-statement--m">To simplify life and make it more joyful.</p>
+            </li>
+            <li class="live-wish reveal" style="--n:1; --delay:120ms">
+              <svg class="live-em" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="live-em-guru" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="live-k" pathLength="1" stroke-width="5.13" style="--t:0;--d:0.59" d="M8.5 35L9.01 34.34L9.56 33.69L10.12 33.08L10.72 32.48L11.33 31.91L11.98 31.36L12.64 30.83L13.33 30.32L14.03 29.84L14.76 29.38L15.5 28.94L16.27 28.52L17.05 28.13L17.84 27.75L18.66 27.41L19.48 27.08L20.32 26.78L21.17 26.49L22.03 26.24L22.91 26L23.79 25.79L24.68 25.59L25.58 25.43L26.48 25.28L27.39 25.16L28.31 25.05L29.23 24.98L30.15 24.92L31.08 24.89L32 24.88L32.92 24.89L33.85 24.92L34.77 24.98L35.69 25.05L36.61 25.16L37.52 25.28L38.42 25.43L39.32 25.59L40.21 25.79L41.09 26L41.97 26.24L42.83 26.49L43.68 26.78L44.52 27.08L45.34 27.41L46.16 27.76L46.95 28.13L47.73 28.52L48.5 28.94L49.24 29.38L49.97 29.84L50.67 30.32L51.36 30.83L52.02 31.36L52.67 31.91L53.28 32.48L53.88 33.08L54.44 33.7L54.99 34.34L55.5 35"/><path class="live-k" pathLength="1" stroke-width="4.56" style="--t:0.42;--d:0.55" d="M10.5 34.2L10.99 34.8L11.5 35.39L12.03 35.95L12.58 36.5L13.16 37.02L13.76 37.52L14.37 38L15 38.46L15.66 38.9L16.32 39.32L17.01 39.72L17.71 40.1L18.42 40.46L19.15 40.8L19.89 41.12L20.64 41.42L21.41 41.69L22.18 41.95L22.97 42.18L23.76 42.4L24.56 42.59L25.37 42.77L26.18 42.92L27 43.06L27.83 43.17L28.66 43.26L29.49 43.33L30.33 43.38L31.16 43.41L32 43.42L32.84 43.41L33.67 43.38L34.51 43.33L35.34 43.26L36.17 43.17L37 43.06L37.82 42.92L38.63 42.77L39.44 42.59L40.24 42.4L41.03 42.18L41.82 41.95L42.59 41.69L43.36 41.42L44.11 41.12L44.85 40.8L45.58 40.46L46.29 40.1L46.99 39.72L47.68 39.33L48.34 38.9L49 38.46L49.63 38L50.24 37.52L50.84 37.02L51.42 36.5L51.97 35.95L52.5 35.39L53.01 34.8L53.5 34.2"/><path class="live-k" pathLength="1" stroke-width="4.18" style="--t:0.82;--d:0.16" d="M32 18L32 16L32 14"/><path class="live-k" pathLength="1" stroke-width="4.18" style="--t:0.93;--d:0.16" d="M41.01 20.58L42.07 18.89L43.13 17.19"/><path class="live-k" pathLength="1" stroke-width="4.18" style="--t:1.04;--d:0.16" d="M22.99 20.58L21.93 18.89L20.87 17.19"/></mask></defs><g class="live-ink" mask="url(#live-em-guru)"><path d="M7.98 34.59L8.34 33.79L8.85 33.07L9.4 32.39L9.99 31.73L10.61 31.1L11.26 30.49L11.94 29.91L12.64 29.36L13.37 28.83L14.12 28.33L14.89 27.86L15.68 27.41L16.49 26.98L17.32 26.58L18.16 26.2L19.02 25.85L19.89 25.53L20.77 25.23L21.67 24.95L22.57 24.7L23.49 24.47L24.41 24.27L25.35 24.09L26.28 23.94L27.23 23.81L28.18 23.7L29.13 23.62L30.09 23.56L31.04 23.53L32 23.52L32.96 23.54L33.91 23.58L34.87 23.65L35.82 23.74L36.77 23.85L37.71 23.99L38.64 24.15L39.57 24.33L40.49 24.54L41.41 24.78L42.31 25.03L43.2 25.32L44.08 25.62L44.94 25.95L45.8 26.31L46.63 26.69L47.45 27.09L48.26 27.52L49.04 27.98L49.8 28.45L50.55 28.95L51.27 29.48L51.97 30.03L52.64 30.61L53.29 31.21L53.9 31.84L54.49 32.49L55.04 33.17L55.55 33.88L55.94 34.66A0.55 0.55 0 0 1 55.06 35.34L54.42 34.79L53.85 34.22L53.26 33.66L52.66 33.12L52.04 32.6L51.41 32.1L50.75 31.62L50.08 31.16L49.39 30.72L48.68 30.3L47.95 29.9L47.21 29.52L46.45 29.16L45.68 28.82L44.89 28.5L44.09 28.21L43.28 27.93L42.46 27.67L41.62 27.44L40.78 27.22L39.93 27.03L39.07 26.86L38.2 26.71L37.32 26.57L36.44 26.46L35.56 26.37L34.67 26.31L33.78 26.26L32.89 26.23L32 26.23L31.11 26.24L30.22 26.28L29.33 26.33L28.44 26.41L27.56 26.51L26.68 26.62L25.81 26.76L24.95 26.92L24.09 27.1L23.24 27.3L22.4 27.52L21.57 27.76L20.75 28.03L19.95 28.31L19.15 28.61L18.37 28.93L17.6 29.27L16.85 29.63L16.12 30.02L15.4 30.42L14.69 30.84L14.01 31.28L13.34 31.74L12.69 32.22L12.06 32.72L11.44 33.23L10.85 33.77L10.26 34.32L9.68 34.88L9.02 35.41A0.66 0.66 0 0 1 7.98 34.59Z"/><path d="M10.88 33.9L11.48 34.4L12.02 34.92L12.56 35.43L13.13 35.92L13.7 36.4L14.29 36.86L14.9 37.3L15.53 37.72L16.17 38.12L16.82 38.51L17.49 38.87L18.17 39.22L18.86 39.55L19.57 39.86L20.29 40.15L21.02 40.42L21.76 40.67L22.51 40.91L23.27 41.12L24.04 41.32L24.81 41.49L25.59 41.65L26.38 41.79L27.18 41.91L27.97 42.01L28.77 42.09L29.58 42.15L30.38 42.2L31.19 42.22L32 42.22L32.81 42.21L33.61 42.18L34.42 42.13L35.22 42.06L36.02 41.97L36.82 41.86L37.61 41.73L38.39 41.59L39.17 41.42L39.94 41.24L40.71 41.04L41.46 40.82L42.21 40.58L42.94 40.32L43.67 40.04L44.38 39.75L45.08 39.44L45.77 39.1L46.45 38.76L47.11 38.39L47.76 38L48.39 37.6L49.01 37.18L49.61 36.74L50.2 36.29L50.77 35.81L51.33 35.32L51.88 34.82L52.42 34.31L53.04 33.83A0.59 0.59 0 0 1 53.96 34.57L53.61 35.3L53.13 35.96L52.61 36.58L52.06 37.18L51.48 37.75L50.88 38.3L50.25 38.83L49.6 39.33L48.93 39.81L48.24 40.26L47.54 40.69L46.81 41.1L46.07 41.49L45.32 41.85L44.55 42.19L43.77 42.51L42.98 42.81L42.18 43.08L41.36 43.33L40.54 43.56L39.71 43.77L38.87 43.95L38.03 44.11L37.17 44.25L36.32 44.37L35.46 44.47L34.6 44.54L33.73 44.59L32.87 44.62L32 44.62L31.13 44.61L30.27 44.57L29.4 44.51L28.54 44.43L27.69 44.33L26.83 44.2L25.98 44.06L25.14 43.89L24.31 43.7L23.48 43.48L22.66 43.25L21.85 42.99L21.05 42.71L20.27 42.41L19.49 42.09L18.73 41.74L17.98 41.38L17.25 40.99L16.53 40.58L15.83 40.14L15.15 39.69L14.48 39.21L13.84 38.71L13.22 38.18L12.62 37.64L12.04 37.07L11.5 36.48L10.98 35.86L10.5 35.21L10.12 34.5A0.49 0.49 0 0 1 10.88 33.9Z"/><path d="M31.21 18L30.9 16L31.03 14A0.97 0.97 0 0 1 32.97 14L33.1 16L32.79 18A0.79 0.79 0 0 1 31.21 18Z"/><path d="M40.34 20.16L41.14 18.3L42.31 16.68A0.97 0.97 0 0 1 43.95 17.7L43 19.47L41.68 21A0.79 0.79 0 0 1 40.34 20.16Z"/><path d="M22.32 21L21 19.47L20.05 17.7A0.97 0.97 0 0 1 21.69 16.68L22.86 18.3L23.66 20.16A0.79 0.79 0 0 1 22.32 21Z"/></g><path class="live-gold live-flame" style="--t:1.25;--n:0" d="M32.8 26.5C33.5 31.15 36.3 32.11 36.3 37.7A4.3 4.3 0 0 1 27.7 37.7C27.7 31.25 30.14 33.01 32.8 26.5ZM32.34 33.77C31.16 36.5 30.1 35.54 30.1 38.38A1.9 1.9 0 0 0 33.9 38.38C33.9 35.92 32.65 35.72 32.34 33.77Z"/></svg>
+              <p class="t-statement t-statement--m">To demystify spirituality, and make it real, accessible and experiential in everyday life.</p>
+            </li>
+            <li class="live-wish reveal" style="--n:2; --delay:240ms">
+              <svg class="live-em" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="live-em-seva" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path class="live-k" pathLength="1" stroke-width="5.32" style="--t:0;--d:0.59" d="M12.5 45.6L13.61 45.74L14.71 45.92L15.79 46.14L16.85 46.39L17.9 46.66L18.94 46.95L19.97 47.25L21 47.56L22.03 47.88L23.06 48.2L24.1 48.51L25.14 48.81L26.18 49.1L27.25 49.36L28.32 49.59L29.41 49.8L30.52 49.97L31.66 50.09L32.81 50.17L34 50.2L35.34 50.18L36.65 50.12L37.94 50.01L39.21 49.86L40.45 49.67L41.66 49.43L42.84 49.15L44 48.83L45.12 48.46L46.21 48.05L47.27 47.59L48.3 47.09L49.29 46.54L50.25 45.95L51.17 45.31L52.05 44.62L52.9 43.89L53.71 43.1L54.47 42.28L55.2 41.4"/><path class="live-k" pathLength="1" stroke-width="4.37" style="--t:0.43;--d:0.18" d="M55.2 41.4L55.4 40.99L55.56 40.59L55.7 40.2L55.81 39.83L55.89 39.48L55.94 39.16L55.97 38.85L55.97 38.56L55.95 38.31L55.9 38.08L55.83 37.87L55.73 37.7L55.61 37.56L55.47 37.45L55.31 37.38L55.13 37.34L54.93 37.35L54.7 37.39L54.46 37.47L54.2 37.6"/><path class="live-k" pathLength="1" stroke-width="4.18" style="--t:0.56;--d:0.25" d="M53.6 38.6L53.39 38.99L53.18 39.37L52.95 39.73L52.71 40.08L52.45 40.42L52.19 40.74L51.92 41.05L51.63 41.34L51.34 41.62L51.04 41.89L50.72 42.14L50.4 42.38L50.07 42.61L49.73 42.82L49.37 43.03L49.02 43.21L48.65 43.39L48.27 43.55L47.89 43.71L47.5 43.84L47.1 43.97L46.69 44.09L46.28 44.19L45.86 44.28L45.43 44.36L44.99 44.43L44.56 44.49L44.11 44.54L43.66 44.57L43.2 44.6"/><path class="live-k" pathLength="1" stroke-width="3.42" style="--t:0.74;--d:0.2" d="M51.6 45.4L51.3 45.62L50.99 45.82L50.69 46.02L50.37 46.2L50.06 46.36L49.74 46.52L49.41 46.67L49.08 46.8L48.74 46.92L48.4 47.04L48.05 47.14L47.7 47.24L47.34 47.32L46.97 47.4L46.59 47.47L46.21 47.53L45.82 47.58L45.42 47.63L45.02 47.67L44.6 47.7"/><path class="live-k" pathLength="1" stroke-width="4.56" style="--t:0.88;--d:0.28" d="M19.2 46.4L19.35 45.89L19.51 45.38L19.69 44.89L19.89 44.41L20.1 43.94L20.32 43.49L20.57 43.04L20.82 42.62L21.1 42.2L21.39 41.8L21.69 41.41L22.01 41.04L22.34 40.69L22.69 40.35L23.05 40.02L23.43 39.72L23.82 39.43L24.23 39.16L24.65 38.9L25.08 38.67L25.53 38.45L25.99 38.25L26.47 38.07L26.96 37.91L27.47 37.78L27.99 37.66L28.52 37.56L29.07 37.48L29.63 37.43L30.2 37.4"/><path class="live-k" pathLength="1" stroke-width="4.56" style="--t:1.08;--d:0.22" d="M11.4 37.2L11.28 37.58L11.17 37.95L11.07 38.33L10.97 38.72L10.89 39.1L10.82 39.49L10.75 39.88L10.69 40.27L10.64 40.67L10.6 41.07L10.57 41.47L10.55 41.88L10.54 42.28L10.53 42.69L10.53 43.11L10.54 43.53L10.56 43.95L10.58 44.37L10.62 44.8L10.66 45.23L10.71 45.67L10.76 46.11L10.83 46.55L10.9 47"/></mask></defs><g class="live-ink" mask="url(#live-em-seva)"><path d="M12.6 44.84L13.76 44.76L14.9 44.86L16.03 45.02L17.13 45.23L18.22 45.46L19.29 45.73L20.35 46.01L21.39 46.3L22.43 46.6L23.46 46.9L24.48 47.2L25.51 47.48L26.53 47.75L27.56 47.99L28.6 48.22L29.65 48.41L30.71 48.57L31.78 48.69L32.88 48.77L34 48.8L35.29 48.78L36.56 48.73L37.81 48.64L39.03 48.51L40.22 48.34L41.38 48.13L42.52 47.88L43.62 47.59L44.7 47.27L45.75 46.9L46.76 46.49L47.75 46.04L48.71 45.54L49.63 45.01L50.53 44.44L51.4 43.82L52.24 43.16L53.05 42.46L53.84 41.72L54.71 40.99A0.64 0.64 0 0 1 55.69 41.81L55.11 42.83L54.37 43.75L53.57 44.61L52.71 45.42L51.81 46.18L50.86 46.88L49.88 47.54L48.85 48.14L47.78 48.7L46.68 49.2L45.54 49.66L44.37 50.07L43.17 50.42L41.94 50.73L40.68 51L39.39 51.21L38.08 51.38L36.74 51.5L35.38 51.58L34 51.6L32.75 51.58L31.53 51.5L30.34 51.37L29.18 51.19L28.04 50.97L26.93 50.72L25.84 50.44L24.76 50.14L23.71 49.83L22.67 49.5L21.64 49.16L20.62 48.83L19.6 48.49L18.59 48.16L17.58 47.85L16.56 47.55L15.54 47.26L14.51 46.99L13.47 46.73L12.4 46.36A0.76 0.76 0 0 1 12.6 44.84Z"/><path d="M54.51 41.08L54.46 40.57L54.54 40.19L54.62 39.85L54.69 39.54L54.75 39.26L54.79 39.01L54.82 38.79L54.83 38.61L54.83 38.47L54.83 38.37L54.83 38.32L54.85 38.3L54.89 38.31L54.95 38.33L55.01 38.33L55.05 38.31L55.03 38.28L54.94 38.24L54.78 38.22L54.47 38.16A0.62 0.62 0 0 1 53.93 37.04L54.14 36.72L54.47 36.53L54.83 36.42L55.21 36.37L55.61 36.42L56 36.57L56.34 36.8L56.62 37.1L56.82 37.43L56.97 37.78L57.06 38.14L57.11 38.52L57.12 38.91L57.09 39.3L57.03 39.71L56.92 40.13L56.78 40.55L56.58 40.98L56.33 41.4L55.89 41.72A0.76 0.76 0 0 1 54.51 41.08Z"/><path d="M54.18 38.91L54.18 39.42L54.01 39.87L53.8 40.3L53.57 40.7L53.31 41.09L53.04 41.46L52.74 41.81L52.43 42.15L52.11 42.46L51.77 42.76L51.42 43.04L51.06 43.31L50.68 43.55L50.3 43.78L49.91 43.99L49.5 44.19L49.09 44.36L48.68 44.53L48.25 44.67L47.82 44.8L47.38 44.91L46.94 45.01L46.49 45.09L46.03 45.15L45.57 45.2L45.11 45.23L44.64 45.24L44.17 45.23L43.7 45.19L43.22 45.04A0.44 0.44 0 0 1 43.18 44.16L43.62 43.96L44.05 43.85L44.47 43.75L44.88 43.64L45.28 43.53L45.68 43.42L46.07 43.3L46.44 43.17L46.81 43.03L47.17 42.89L47.53 42.74L47.87 42.58L48.2 42.41L48.53 42.24L48.84 42.06L49.15 41.87L49.45 41.67L49.74 41.46L50.03 41.24L50.3 41.02L50.57 40.78L50.84 40.54L51.09 40.28L51.35 40.02L51.6 39.75L51.84 39.46L52.09 39.17L52.34 38.87L52.61 38.56L53.02 38.29A0.66 0.66 0 0 1 54.18 38.91Z"/><path d="M51.95 45.88L51.75 46.27L51.46 46.54L51.14 46.78L50.82 47L50.48 47.19L50.13 47.37L49.78 47.53L49.41 47.67L49.05 47.79L48.67 47.9L48.29 48L47.91 48.08L47.52 48.14L47.12 48.19L46.72 48.23L46.32 48.25L45.91 48.26L45.49 48.26L45.06 48.22L44.63 48.09A0.4 0.4 0 0 1 44.57 47.31L44.97 47.11L45.36 47L45.73 46.9L46.1 46.8L46.46 46.7L46.81 46.6L47.15 46.5L47.49 46.4L47.81 46.29L48.13 46.17L48.44 46.06L48.74 45.93L49.04 45.81L49.34 45.67L49.63 45.54L49.93 45.39L50.23 45.25L50.53 45.11L50.84 44.97L51.25 44.92A0.59 0.59 0 0 1 51.95 45.88Z"/><path d="M18.57 46.22L18.5 45.63L18.59 45.06L18.73 44.52L18.9 43.98L19.09 43.46L19.31 42.96L19.56 42.47L19.83 41.99L20.12 41.53L20.43 41.08L20.76 40.65L21.11 40.24L21.48 39.84L21.86 39.47L22.27 39.11L22.7 38.77L23.14 38.46L23.6 38.17L24.07 37.9L24.56 37.65L25.07 37.43L25.59 37.23L26.12 37.06L26.67 36.92L27.23 36.8L27.8 36.72L28.38 36.66L28.97 36.65L29.57 36.67L30.17 36.85A0.55 0.55 0 0 1 30.23 37.95L29.68 38.19L29.16 38.32L28.66 38.46L28.18 38.6L27.71 38.75L27.26 38.91L26.82 39.08L26.4 39.27L25.99 39.47L25.6 39.68L25.22 39.91L24.85 40.15L24.5 40.4L24.16 40.66L23.83 40.94L23.51 41.23L23.2 41.53L22.91 41.85L22.62 42.18L22.35 42.52L22.08 42.88L21.82 43.24L21.58 43.62L21.34 44.01L21.1 44.42L20.88 44.83L20.66 45.26L20.43 45.7L20.2 46.15L19.83 46.58A0.65 0.65 0 0 1 18.57 46.22Z"/><path d="M12.15 37.44L12.22 37.86L12.18 38.24L12.13 38.61L12.08 38.97L12.03 39.34L11.98 39.7L11.93 40.07L11.89 40.43L11.85 40.8L11.81 41.18L11.78 41.55L11.75 41.93L11.73 42.31L11.71 42.7L11.7 43.09L11.69 43.49L11.68 43.89L11.68 44.3L11.68 44.71L11.68 45.13L11.68 45.55L11.68 45.98L11.66 46.43L11.55 46.9A0.66 0.66 0 0 1 10.25 47.1L9.99 46.68L9.85 46.23L9.74 45.79L9.64 45.34L9.56 44.89L9.49 44.45L9.44 44.01L9.39 43.56L9.36 43.12L9.35 42.69L9.34 42.25L9.35 41.82L9.37 41.39L9.4 40.96L9.44 40.54L9.5 40.11L9.57 39.7L9.65 39.28L9.75 38.87L9.87 38.46L10 38.06L10.15 37.67L10.34 37.29L10.65 36.96A0.78 0.78 0 0 1 12.15 37.44Z"/></g><path class="live-gold live-flame" style="--t:1.34;--n:0" d="M37 26.2C38.02 32.2 42.1 35.85 42.1 41.7A4.5 4.5 0 0 1 33.1 41.7C33.1 34.95 34.36 34.6 37 26.2ZM37.35 36C36.18 39.53 35.62 39.44 35.62 42.42A1.98 1.98 0 0 0 39.58 42.42C39.58 39.84 37.8 38.52 37.35 36Z"/></svg>
+              <p class="t-statement t-statement--m">To help each of us live our utmost potential.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <figure class="live-scene">
+        <div class="live-frame media reveal">
+          <span class="media__px"><img src="photos/presence-1200.jpg" srcset="photos/presence-1200.jpg 1200w, photos/presence-2400.jpg 2400w"
+            sizes="(max-width: 860px) 100vw, 60vw" alt="Gurudev greeting with folded hands in the ashram garden, seekers around him, marigold garlands" loading="lazy"></span>
+          <span class="live-mist" aria-hidden="true"></span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 · Satsang is for everyone -->
+  <section class="all" aria-labelledby="all-title">
+    <div class="all-track">
+      <div class="all-stage">
+        <figure class="all-scene">
+          <span class="all-px">
+            <img src="photos/seekers-1800.jpg" srcset="photos/seekers-1000.jpg 1000w, photos/seekers-1800.jpg 1800w" sizes="100vw"
+              alt="Three seekers smiling together, sitting in a tall green field" loading="lazy">
+          </span>
+        </figure>
+        <div class="all-copy">
+          <h2 id="all-title" class="title">Satsang is for<span class="visually-hidden"> everyone:</span></h2>
+          <ul class="all-slot">
+            <li class="all-item t-statement t-statement--l is-active" data-all-step="0">a student searching for direction</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="1">a parent navigating the demands of life</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="2">a professional seeking balance and fulfilment</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="3">someone working through relationships or life’s uncertainties</li>
+            <li class="all-item t-statement t-statement--l" data-all-step="4">a sadhak deepening their spiritual journey</li>
+            <li class="all-item all-item--every" data-all-step="5">
+              <span class="t-statement title" aria-hidden="true">everyone</span>
+              <p class="t-body all-lede">No prior spiritual background, special preparation, or age limit is required.</p>
+            </li>
+          </ul>
+          <ol class="all-ticks" aria-hidden="true"><li class="is-active"></li><li></li><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+      <i class="all-mark" style="--k:0" aria-hidden="true"></i><i class="all-mark" style="--k:1" aria-hidden="true"></i><i class="all-mark" style="--k:2" aria-hidden="true"></i>
+      <i class="all-mark" style="--k:3" aria-hidden="true"></i><i class="all-mark" style="--k:4" aria-hidden="true"></i><i class="all-mark" style="--k:5" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <!-- 6 · What people have felt -->
+  <section class="section voices" aria-labelledby="voices-title">
+    <div class="container voices-wrap">
+      <div class="voices-aside">
+        <figure class="voices-scene" aria-label="Moments of the ashram's life, changing with the voices">
+          <span class="voices-px">
+            <img class="voices-shot is-active" data-voices-shot="0" src="photos/sangha-1500.jpg" srcset="photos/sangha-1000.jpg 1000w, photos/sangha-1500.jpg 1500w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 32% 50%" alt="Seekers at the ashram, side by side on a bright rug, painting long white cloths together" loading="lazy">
+            <img class="voices-shot" data-voices-shot="1" src="photos/garden-satsang-1200.jpg" srcset="photos/garden-satsang-1200.jpg 1200w, photos/garden-satsang-2400.jpg 2400w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 42% 50%" alt="Seekers sitting close before Gurudev in the ashram garden, listening" loading="lazy">
+            <img class="voices-shot" data-voices-shot="2" src="photos/offering-1000.jpg" srcset="photos/offering-1000.jpg 1000w, photos/offering-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 60% 40%" alt="A seeker tying offerings of red thread, bells and coconuts to a tree at the ashram" loading="lazy">
+            <img class="voices-shot" data-voices-shot="3" src="photos/gift-1000.jpg" srcset="photos/gift-1000.jpg 1000w, photos/gift-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 42% 38%" alt="A girl from the village, smiling, holding a gift from the Sangha" loading="lazy">
+            <img class="voices-shot" data-voices-shot="4" src="photos/lamp-desk-1000.jpg" srcset="photos/lamp-desk-1000.jpg 1000w, photos/lamp-desk-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 42% 50%" alt="A lamp-lit desk at the ashram, with photographs of Gurudev and his books" loading="lazy">
+            <img class="voices-shot" data-voices-shot="5" src="photos/reading-1000.jpg" srcset="photos/reading-1000.jpg 1000w, photos/reading-1600.jpg 1546w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 48% 62%" alt="A quiet reading room: an open book on a stand, lit by a lamp" loading="lazy">
+            <img class="voices-shot" data-voices-shot="6" src="photos/garden-walk-1000.jpg" srcset="photos/garden-walk-1000.jpg 1000w, photos/garden-walk-1800.jpg 1800w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 36% 40%" alt="Gurudev walking among seekers in the green of the ashram garden" loading="lazy">
+            <img class="voices-shot" data-voices-shot="7" src="photos/gift-moment-1000.jpg" srcset="photos/gift-moment-1000.jpg 1000w, photos/gift-moment-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 58% 40%" alt="A girl looking up as a seeker hands her a gift" loading="lazy">
+            <img class="voices-shot" data-voices-shot="8" src="photos/ashram-above-1000.jpg" srcset="photos/ashram-above-1000.jpg 1000w, photos/ashram-above-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw"
+                 style="object-position: 62% 55%" alt="The Satsang hall of the ashram, seen from above among the trees" loading="lazy">
+          </span>
+        </figure>
+        <h2 id="voices-title" class="title reveal">What people have felt, in Satsang</h2>
+      </div>
+      <ol class="voices-list">
+        <li class="voices-item voices-item--lead">
+          <figure class="voices-voice reveal" style="--tl:--voices-1;view-timeline-name:--voices-1" data-voice="0">
+            <blockquote><p class="t-statement">“There’s never been a question that you haven’t offered a new perspective to. It’s extremely humbling to hear you speak, like I literally feel you turn our souls inside out and give it a good shake.”</p></blockquote>
+            <figcaption class="t-label">Payal Madan</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item">
+          <figure class="voices-voice reveal" style="--tl:--voices-2;view-timeline-name:--voices-2" data-voice="1">
+            <blockquote><p class="t-statement t-statement--s">“Every word touched something deep inside. I am beginning to see how much of what we say and do comes from the ego. Please keep guiding us to move beyond it and know our real self. Deep gratitude.”</p></blockquote>
+            <figcaption class="t-label">Swati Khullar</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item">
+          <figure class="voices-voice reveal" style="--tl:--voices-3;view-timeline-name:--voices-3" data-voice="2">
+            <blockquote><p class="t-statement t-statement--s">“With folded hands, I offer my gratitude. A quiet shift is happening within me, like your grace unfolding. Less seeking, less restlessness, a little more allowing of what is.</p><p class="t-statement t-statement--s">It is your kripa working silently within me. I bow in thankfulness, and pray to remain receptive and available to your guidance.”</p></blockquote>
+            <figcaption class="t-label">Vivek</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item voices-item--lead">
+          <figure class="voices-voice reveal" style="--tl:--voices-4;view-timeline-name:--voices-4" data-voice="3">
+            <blockquote><p class="t-statement">“Tears of joy and gratitude flowed with every word. We are so blessed to be in your presence and guidance.”</p></blockquote>
+            <figcaption class="t-label">Aparna</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item">
+          <figure class="voices-voice reveal" style="--tl:--voices-5;view-timeline-name:--voices-5" data-voice="4">
+            <blockquote><p class="t-statement t-statement--s">“It felt like you spoke straight to my heart, bringing clarity and calm together. Grateful for the way you light our path so effortlessly.”</p></blockquote>
+            <figcaption class="t-label">Manisha</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item">
+          <figure class="voices-voice reveal" style="--tl:--voices-6;view-timeline-name:--voices-6" data-voice="5">
+            <blockquote><p class="t-statement t-statement--s">“The Satsang felt so close to my own life that it made me look at my journey so far. I have picked up the sutras to weave into my life.”</p></blockquote>
+            <figcaption class="t-label">Anjali Sachdeva</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item voices-item--lead">
+          <figure class="voices-voice reveal" style="--tl:--voices-7;view-timeline-name:--voices-7" data-voice="6">
+            <blockquote><p class="t-statement">“Each time, Gurudev touches a chord. Only a realized Guru can share such deep truth so simply.</p><p class="t-statement">Please bless us to become ready. I bow at your lotus feet.”</p></blockquote>
+            <figcaption class="t-label">Harsha</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item">
+          <figure class="voices-voice reveal" style="--tl:--voices-8;view-timeline-name:--voices-8" data-voice="7">
+            <blockquote><p class="t-statement t-statement--s">“Through these Satsangs, being compassionate and non-judgemental is slowly becoming natural, and my sadhana is deepening. Om Gurave Namah.”</p></blockquote>
+            <figcaption class="t-label">Sw Anand Vivek</figcaption>
+          </figure>
+        </li>
+        <li class="voices-item">
+          <figure class="voices-voice reveal" style="--tl:--voices-9;view-timeline-name:--voices-9" data-voice="8">
+            <blockquote><p class="t-statement t-statement--s">“Thank you for helping me see beyond my limitations. Your tools and insights have changed how I see things. I feel blessed to be in your guidance.”</p></blockquote>
+            <figcaption class="t-label">Parul</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7 · Join -->
+  <section class="join" id="join" aria-labelledby="join-title" data-satsang>
+    <div class="container">
+      <figure class="join-photo reveal">
+        <div class="join-shot">
+          <img src="photos/ashram-hall-1400.jpg" srcset="photos/ashram-hall-1000.jpg 1000w, photos/ashram-hall-1400.jpg 1400w" sizes="(max-width: 640px) 200vw, (max-width: 1280px) 100vw, 1200px"
+            alt="The Satsang hall at the ashram, its slate roof hung with marigold garlands, a lamp lit at the shrine" loading="lazy">
+          <span class="join-dusk" aria-hidden="true"></span>
+          <span class="join-glow" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <div class="join-call">
+        <h2 id="join-title" class="title join-title reveal">Join the Live Satsang with Gurudev</h2>
+        <p class="t-body join-line reveal" style="--delay:100ms"><span>Every Sunday, 8:00 to 9:00 AM IST</span> · <span>Live · Online · Free</span></p>
+        <div class="join-act">
+          <div class="ctas join-ctas reveal" style="--delay:300ms">
+            <a class="btn btn--primary" href="#join" data-join><span data-join-label>Join on Sunday</span><i data-icon="arrow"></i></a>
+            <a class="btn btn--text" href="#/ask"><span>Ask Gurudev</span><i data-icon="line"></i></a>
+          </div>
+          <p class="t-meta join-note reveal" style="--delay:360ms">The live link opens after 7:30 AM on Satsang Sundays.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <!-- Decorative: the painting says nothing the words beneath it don't -->
+  <img class="foot__scene" src="../footer/footer-painting.svg" width="3600" height="1311" alt="" loading="lazy" decoding="async">
+  <div class="foot__sheet">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img class="foot__logo" src="../logo/saadho-logo.svg" width="416" height="155" alt="Saadho">
+        <p>Sunday Satsang with Gurudev, every week at 8:00 AM IST.</p>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="#/gurudev">Gurudev</a></li>
+          <li><a href="#/satsang">Satsang</a></li>
+          <li><a href="#/meet">Meet Gurudev</a></li>
+          <li><a href="#/naad">Saadho Naad</a></li>
+          <li><a href="#/seva">Seva</a></li>
+          <li><a href="#/donate">Donate</a></li>
+        </ul>
+        <div>
+          <p class="foot__title"><a href="#/programs">Programs</a></p>
+          <ul>
+            <li><a href="#/programs/namo-abhyas">Namo Abhyas</a></li>
+            <li><a href="#/programs/swasthayam">Swasthayam</a></li>
+            <li><a href="#/programs/panchakshari">Panchakshari Naad Meditation</a></li>
+            <li><a href="#/programs/navratri">Navratri Naad Meditation</a></li>
+          </ul>
+          <p class="foot__group">Advanced</p>
+          <ul>
+            <li><a href="#/programs/svabodh">Svabodh Sadhana Retreat</a></li>
+            <li><a href="#/programs/monsoon">Monsoon Sadhana</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot__title"><a href="#/teachings">Teachings</a></p>
+          <ul>
+            <li><a href="#/talks">Talks</a></li>
+            <li><a href="#/books">Books</a></li>
+            <li><a href="#/articles">Articles</a></li>
+            <li><a href="#/podcasts">Podcasts</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Saadho</span>
+      <a href="#/privacy">Privacy</a>
+      <a href="#/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="../footer/preview.js"></script>
+
+<!-- Registration (the app's RegisterForm): mobile → one-time code → details → done -->
+<dialog class="drawer" aria-labelledby="reg-title">
+  <figure class="drawer__photo media"><img src="photos/garden-satsang-1200.jpg" alt="" loading="lazy"></figure>
+  <button class="drawer__close" type="button" aria-label="Close" data-close>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="drawer__inner">
+    <h2 id="reg-title" class="drawer__title" tabindex="-1">Satsang with Gurudev</h2>
+    <div class="rform">
+      <div class="rform__head">
+        <p class="rform__intro">Weekly Satsang live links are shared on email and in the Saadho Satsang WhatsApp Community.</p>
+        <ol class="rform__progress" aria-label="Step 1 of 3"><li class="is-on"></li><li></li><li></li></ol>
+      </div>
+
+      <form class="rform__step" data-step="phone" novalidate>
+        <div class="field">
+          <label for="rf-phone">Mobile number</label>
+          <div class="field__phone">
+            <select aria-label="Country code" data-code>
+              <option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option>
+              <option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option><option value="+65">🇸🇬 +65</option>
+            </select>
+            <input id="rf-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" data-phone>
+          </div>
+          <p class="field__help">We’ll send a one-time code to confirm it’s you.</p>
+        </div>
+        <button class="btn btn--primary rform__submit" type="submit" disabled><span>Send code</span><i data-icon="arrow"></i></button>
+      </form>
+
+      <form class="rform__step" data-step="otp" novalidate hidden>
+        <div class="field">
+          <label for="rf-otp-0" data-otp-label>Enter the 6-digit code</label>
+          <div class="field__otp" data-otp>
+            <input id="rf-otp-0" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1">
+            <input inputmode="numeric" autocomplete="off" aria-label="Digit 2"><input inputmode="numeric" autocomplete="off" aria-label="Digit 3">
+            <input inputmode="numeric" autocomplete="off" aria-label="Digit 4"><input inputmode="numeric" autocomplete="off" aria-label="Digit 5">
+            <input inputmode="numeric" autocomplete="off" aria-label="Digit 6">
+          </div>
+          <p class="field__help">Prototype: any 6 digits will do.</p>
+        </div>
+        <button class="btn btn--primary rform__submit" type="submit" disabled><span>Verify</span><i data-icon="arrow"></i></button>
+        <div class="rform__links">
+          <button type="button" class="rform__link" data-go="phone"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Change number</button>
+          <button type="button" class="rform__link">Resend code</button>
+        </div>
+      </form>
+
+      <form class="rform__step" data-step="details" hidden>
+        <div class="field-row">
+          <div class="field"><label for="rf-first">First name</label><input id="rf-first" autocomplete="given-name" required></div>
+          <div class="field"><label for="rf-last">Last name</label><input id="rf-last" autocomplete="family-name" required></div>
+        </div>
+        <div class="field"><label for="rf-email">Email</label><input id="rf-email" type="email" autocomplete="email" required></div>
+        <div class="field-row field-row--3">
+          <div class="field"><label for="rf-country">Country</label><input id="rf-country" autocomplete="country-name" value="India" required></div>
+          <div class="field"><label for="rf-state">State</label><input id="rf-state" autocomplete="address-level1" required></div>
+          <div class="field"><label for="rf-city">City</label><input id="rf-city" autocomplete="address-level2" required></div>
+        </div>
+        <div class="field"><label for="rf-dob">Date of birth</label><input id="rf-dob" type="date" autocomplete="bday" required></div>
+        <button class="btn btn--primary rform__submit" type="submit"><span>Join Satsang</span></button>
+      </form>
+
+      <div class="rform__done" data-step="done" hidden>
+        <span class="rform__check"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <h3>You are registered</h3>
+        <p class="t-body">Your live link for <strong data-reg-when>Sunday</strong> will reach you here:</p>
+        <ul class="rform__channels">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>By email</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>In the Saadho Satsang WhatsApp Community</li>
+        </ul>
+        <p class="t-meta">The live link opens after 7:30 AM IST on Satsang Sundays.</p>
+        <span class="wave" aria-hidden="true"></span>
+        <button class="btn btn--tint rform__submit" type="button" data-close><span>Close</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- The brush icons, from ../buttons (drawn with the logo's brush) -->
+<template id="icon-arrow"><svg class="btn-arrow" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><g class="a-shaft"><path d="M1.31 5.33L1.68 5.17L2.07 5.13L2.45 5.12L2.83 5.14L3.2 5.17L3.57 5.21L3.93 5.26L4.3 5.32L4.65 5.37L5.01 5.43L5.36 5.49L5.7 5.55L6.05 5.6L6.39 5.65L6.73 5.7L7.06 5.74L7.4 5.77L7.73 5.79L8.07 5.81L8.4 5.83L8.73 5.83L9.07 5.83L9.41 5.82L9.74 5.8L10.08 5.78L10.43 5.75L10.77 5.71L11.12 5.67L11.47 5.63L11.82 5.58L12.18 5.54L12.54 5.49L12.9 5.44L13.27 5.4L13.63 5.37L14 5.34L14.38 5.33L14.75 5.33L15.13 5.36L15.49 5.47A0.28 0.28 0 0 1 15.51 6.03L15.16 6.16L14.83 6.24L14.49 6.31L14.16 6.39L13.82 6.48L13.47 6.57L13.13 6.66L12.78 6.75L12.43 6.84L12.08 6.93L11.72 7.02L11.36 7.1L11 7.17L10.63 7.24L10.27 7.31L9.9 7.36L9.52 7.4L9.15 7.44L8.78 7.46L8.4 7.48L8.02 7.48L7.65 7.47L7.27 7.45L6.9 7.42L6.52 7.39L6.15 7.34L5.78 7.28L5.42 7.22L5.05 7.15L4.69 7.08L4.34 7L3.98 6.92L3.64 6.84L3.29 6.76L2.95 6.67L2.61 6.59L2.28 6.51L1.95 6.43L1.63 6.35L1.29 6.17A0.42 0.42 0 0 1 1.31 5.33Z"/></g><g class="a-head"><path d="M11.56 1.6L11.78 1.55L11.95 1.59L12.1 1.64L12.25 1.71L12.4 1.78L12.54 1.86L12.67 1.94L12.81 2.03L12.94 2.12L13.08 2.22L13.21 2.31L13.34 2.41L13.46 2.52L13.59 2.62L13.71 2.73L13.83 2.83L13.95 2.94L14.07 3.06L14.19 3.17L14.31 3.28L14.43 3.4L14.54 3.51L14.65 3.63L14.77 3.75L14.88 3.87L14.99 3.99L15.1 4.12L15.21 4.24L15.32 4.36L15.42 4.49L15.53 4.61L15.63 4.74L15.74 4.87L15.84 5L15.94 5.13L16.04 5.26L16.14 5.39L16.23 5.53L16.32 5.67L16.37 5.86A0.26 0.26 0 0 1 16.03 6.24L15.84 6.21L15.69 6.13L15.54 6.05L15.4 5.97L15.26 5.88L15.12 5.79L14.98 5.7L14.84 5.61L14.71 5.52L14.57 5.43L14.44 5.34L14.31 5.25L14.17 5.16L14.04 5.06L13.91 4.97L13.78 4.88L13.65 4.78L13.52 4.69L13.39 4.6L13.27 4.51L13.14 4.41L13.01 4.32L12.89 4.23L12.76 4.13L12.64 4.04L12.52 3.95L12.4 3.85L12.28 3.76L12.16 3.66L12.04 3.57L11.92 3.47L11.81 3.38L11.69 3.28L11.58 3.18L11.47 3.08L11.36 2.98L11.26 2.87L11.16 2.75L11.07 2.62L11.04 2.4A0.48 0.48 0 0 1 11.56 1.6Z"/><path d="M10.86 9.88L10.91 9.67L11.01 9.54L11.11 9.43L11.22 9.33L11.33 9.23L11.44 9.13L11.55 9.04L11.67 8.94L11.79 8.85L11.9 8.75L12.02 8.66L12.14 8.56L12.27 8.47L12.39 8.37L12.51 8.27L12.64 8.17L12.77 8.08L12.89 7.98L13.02 7.88L13.15 7.78L13.28 7.68L13.41 7.58L13.55 7.48L13.68 7.37L13.81 7.27L13.95 7.17L14.09 7.07L14.22 6.97L14.36 6.86L14.5 6.76L14.64 6.66L14.78 6.56L14.93 6.46L15.07 6.36L15.22 6.26L15.36 6.17L15.51 6.07L15.67 5.98L15.83 5.9L16.03 5.86A0.26 0.26 0 0 1 16.37 6.24L16.32 6.43L16.22 6.58L16.12 6.73L16.02 6.87L15.92 7.01L15.81 7.15L15.7 7.29L15.6 7.42L15.49 7.56L15.38 7.69L15.27 7.83L15.15 7.96L15.04 8.09L14.93 8.22L14.81 8.35L14.7 8.48L14.58 8.61L14.46 8.74L14.34 8.86L14.22 8.98L14.1 9.11L13.98 9.23L13.85 9.35L13.73 9.46L13.6 9.58L13.47 9.69L13.34 9.8L13.2 9.91L13.07 10.01L12.93 10.11L12.79 10.21L12.65 10.3L12.5 10.39L12.36 10.48L12.2 10.56L12.05 10.63L11.89 10.69L11.73 10.75L11.56 10.78L11.34 10.72A0.48 0.48 0 0 1 10.86 9.88Z"/></g></svg></template>
+<template id="icon-line"><svg class="btn-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g><path class="l-base" d="M0 1.5L3.12 1.55L6.25 1.69L9.38 1.9L12.5 2.17L15.62 2.47L18.75 2.8L21.88 3.14L25 3.47L28.12 3.79L31.25 4.08L34.38 4.35L37.5 4.58L40.62 4.76L43.75 4.89L46.88 4.97L50 5L53.12 4.97L56.25 4.89L59.38 4.76L62.5 4.58L65.62 4.35L68.75 4.08L71.88 3.79L75 3.47L78.12 3.14L81.25 2.8L84.38 2.47L87.5 2.17L90.62 1.9L93.75 1.69L96.88 1.55L100 1.5"/><path class="l-ink" d="M0 1.5L3.12 1.55L6.25 1.69L9.38 1.9L12.5 2.17L15.62 2.47L18.75 2.8L21.88 3.14L25 3.47L28.12 3.79L31.25 4.08L34.38 4.35L37.5 4.58L40.62 4.76L43.75 4.89L46.88 4.97L50 5L53.12 4.97L56.25 4.89L59.38 4.76L62.5 4.58L65.62 4.35L68.75 4.08L71.88 3.79L75 3.47L78.12 3.14L81.25 2.8L84.38 2.47L87.5 2.17L90.62 1.9L93.75 1.69L96.88 1.55L100 1.5"/></g></svg></template>
+
+<script src="../background/himalaya-bg.js" data-manual></script>
+<script>
+(function () {
+  'use strict';
+  document.body.classList.remove('no-js');
+  var q = new URLSearchParams(location.search);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var still = function () { return reduce.matches || q.get('k') === '0'; };
+  if (q.get('k') === '0') document.documentElement.classList.add('is-still');
+  var all = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
+
+  /* Icons */
+  all('i[data-icon]', function (i) {
+    var t = document.getElementById('icon-' + i.getAttribute('data-icon'));
+    if (t) i.replaceWith(t.content.cloneNode(true));
+  });
+
+
+  /* ── Schedule (as saadho-app/src/lib/satsang.js): every Sunday 8–9 AM IST; the doors open at 7:30.
+     Language by Sunday of the month: 1st & 3rd Hindi, 2nd & 4th English. */
+  var IST = 330 * 60 * 1000, LANG = { 1: 'Hindi', 2: 'English', 3: 'Hindi', 4: 'English' };
+  function ist(d) { var x = new Date(d.getTime() + IST); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), dow: x.getUTCDay() }; }
+  function istDate(y, m, d, h, min) { return new Date(Date.UTC(y, m, d, h, min || 0) - IST); }
+  function session(y, m, d) {
+    var start = istDate(y, m, d, 8);
+    return { start: start, end: istDate(y, m, d, 9), opens: istDate(y, m, d, 7, 30), language: LANG[Math.ceil(ist(start).d / 7)] || null };
+  }
+  function upcoming(now, count) {
+    var p = ist(now), to = (7 - p.dow) % 7, out = [];
+    for (var k = 0; out.length < count && k < count + 2; k++) {
+      var s = session(p.y, p.m, p.d + to + 7 * k);
+      if (s.end > now) out.push(s);
+    }
+    return out;
+  }
+  function status(s, now) { return now >= s.start && now < s.end ? 'live' : now >= s.opens && now < s.start ? 'open' : 'upcoming'; }
+  var fmt = function (o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Kolkata' }, o)); };
+  var dayFmt = fmt({ weekday: 'long', day: 'numeric', month: 'long' }), shortFmt = fmt({ day: 'numeric', month: 'short' });
+  // A calm countdown: days and hours, minutes only near the end
+  function countdown(ms) {
+    var min = Math.floor(ms / 60000), d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+    if (d > 0) return h > 0 ? pl(d, 'day') + ', ' + pl(h, 'hour') : pl(d, 'day');
+    if (h > 0) return m > 0 ? pl(h, 'hour') + ', ' + m + ' min' : pl(h, 'hour');
+    return Math.max(m, 1) + ' min';
+  }
+  // Outside India, the start in the viewer's own time
+  var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta') zone = null;
+  var localFmt = zone && new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+
+  // Prototype: ?now=… previews another moment (the doors open, live); the clock runs on from there.
+  var offset = q.has('now') && !isNaN(Date.parse(q.get('now'))) ? Date.parse(q.get('now')) - Date.now() : 0;
+  var clock = function () { return new Date(Date.now() + offset); };
+  var current, nextSession;
+
+  function render() {
+    var now = clock(), list = upcoming(now, 4), next = list[0], following = list[1], st = status(next, now);
+    nextSession = next;
+    all('[data-satsang]', function (el) { el.setAttribute('data-status', st); });
+    all('[data-next-day]', function (el) { el.textContent = dayFmt.format(next.start); });
+    all('[data-next-sub]', function (el) { el.textContent = st === 'live' ? 'Live now' : st === 'open' ? 'The doors are open' : 'In ' + countdown(next.start - now); });
+    all('[data-local]', function (el) { el.textContent = localFmt ? localFmt.format(next.start) + ', your time' : 'Every Sunday'; });
+    all('[data-next-lang]', function (el) { el.textContent = next.language || 'To be shared'; });
+    all('[data-following]', function (el) { el.textContent = following && following.language ? following.language + ' on ' + shortFmt.format(following.start) : 'Hindi and English alternate'; });
+    all('[data-join-label]', function (el) { el.textContent = st === 'upcoming' ? 'Join on Sunday' : 'Join now'; });
+    all('[data-reg-when]', function (el) { el.textContent = dayFmt.format(next.start) + (next.language ? ' (' + next.language + ')' : ''); });
+    return st;
+  }
+  current = render();
+  setInterval(function () { current = render(); }, 30000);
+
+
+  /* ── Registration: the app's drawer. Before the doors open, Join registers you for the link;
+     from 7:30 on Sunday it goes straight to the Live Satsang page. */
+  var drawer = document.querySelector('.drawer');
+  var ORDER = ['phone', 'otp', 'details', 'done'];
+  var stepEls = drawer.querySelectorAll('[data-step]'), bars = drawer.querySelectorAll('.rform__progress li');
+  var head = drawer.querySelector('.rform__head'), progress = drawer.querySelector('.rform__progress');
+  var phone = drawer.querySelector('[data-phone]'), code = drawer.querySelector('[data-code]');
+  var otp = [].slice.call(drawer.querySelectorAll('[data-otp] input'));
+  var phoneBtn = drawer.querySelector('[data-step="phone"] [type="submit"]'), otpBtn = drawer.querySelector('[data-step="otp"] [type="submit"]');
+
+  function go(step) {
+    var n = ORDER.indexOf(step);
+    stepEls.forEach(function (el) { el.hidden = el.getAttribute('data-step') !== step; });
+    bars.forEach(function (b, i) { b.classList.toggle('is-on', i <= n); });
+    progress.setAttribute('aria-label', 'Step ' + Math.min(n + 1, 3) + ' of 3');
+    head.hidden = step === 'done';
+    if (step === 'otp') drawer.querySelector('[data-otp-label]').textContent = 'Enter the 6-digit code sent to ' + code.value + ' ' + phone.value;
+    var first = drawer.querySelector('[data-step="' + step + '"] input');
+    if (first && drawer.open) first.focus();
+  }
+  function openDrawer(step) {
+    drawer.querySelectorAll('form').forEach(function (f) { f.reset(); });
+    phoneBtn.disabled = true; otpBtn.disabled = true;
+    drawer.classList.remove('is-closing');
+    if (drawer.showModal) drawer.showModal(); else drawer.setAttribute('open', '');
+    drawer.querySelector('#reg-title').focus();
+    go(step || 'phone');
+  }
+  function closeDrawer() {
+    if (!drawer.open || drawer.classList.contains('is-closing')) return;
+    drawer.classList.add('is-closing');
+    var anims = drawer.getAnimations ? drawer.getAnimations() : [];
+    if (!anims.length) { drawer.classList.remove('is-closing'); drawer.close(); return; }
+    // Wait for the real motion to finish, rather than mirroring its duration in a timer
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+      drawer.classList.remove('is-closing'); drawer.close();
+    }, function () {});
+  }
+  all('[data-join]', function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (current === 'upcoming') openDrawer();
+      else location.hash = '#/satsang/live';   // Prototype: the Live Satsang page is built separately
+    });
+  });
+  drawer.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  drawer.addEventListener('cancel', function (e) { e.preventDefault(); closeDrawer(); });   // Esc
+  drawer.addEventListener('click', function (e) {   // a click on the backdrop
+    var r = drawer.getBoundingClientRect();
+    if (e.target === drawer && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeDrawer();
+  });
+  drawer.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go')); }); });
+
+  phone.addEventListener('input', function () { phoneBtn.disabled = phone.value.replace(/\D/g, '').length < 7; });
+  drawer.querySelector('[data-step="phone"]').addEventListener('submit', function (e) { e.preventDefault(); if (!phoneBtn.disabled) go('otp'); });
+  function otpState() { otpBtn.disabled = !otp.every(function (i) { return i.value !== ''; }); }
+  otp.forEach(function (input, i) {
+    input.addEventListener('input', function () {
+      var digits = input.value.replace(/\D/g, '');
+      if (digits.length > 1) {   // the whole code, pasted
+        digits.slice(0, 6 - i).split('').forEach(function (d, k) { otp[i + k].value = d; });
+        otp[Math.min(i + digits.length, 5)].focus();
+      } else {
+        input.value = digits;
+        if (digits && i < 5) otp[i + 1].focus();
+      }
+      otpState();
+    });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !input.value && i > 0) otp[i - 1].focus(); });
+  });
+  drawer.querySelector('[data-step="otp"]').addEventListener('submit', function (e) { e.preventDefault(); if (!otpBtn.disabled) go('details'); });   // Prototype: any 6 digits
+  drawer.querySelector('[data-step="details"]').addEventListener('submit', function (e) { e.preventDefault(); go('done'); });   // Prototype: nothing is sent
+  if (q.has('register')) openDrawer(ORDER.indexOf(q.get('step')) > 0 ? q.get('step') : 'phone');
+
+  /* Arrivals (the app's useReveal) */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !q.has('all')) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add('is-in'); });   // ?all: every section arrived, for screenshots
+
+
+  /* ── 3 · Satsang is an energy transmission: which step holds the scene ──────
+     The step whose block crosses the focus line (the middle of the scene beside it; on phones, the
+     middle of the room left under the held scene) holds the scene: its photo and its light. Steps reached stay lit (their emblem painted, the thread drawn to them).
+     No per-frame work: an IntersectionObserver on a one-pixel line wakes txRefresh, which is
+     synchronous, so a harness without frames can call it after scrolling. */
+  (function () {
+    var tx = document.querySelector('.tx');
+    if (!tx) return;
+    tx.classList.add('tx-js');
+    var steps = [].slice.call(tx.querySelectorAll('.tx-step'));
+    var photos = [].slice.call(tx.querySelectorAll('[data-tx-photo]'));
+    var stage = tx.querySelector('.tx-stage'), track = tx.querySelector('.tx-track');
+    var cur = 0, seen = 0, io = null, line = -1;
+
+    function stacked() { return getComputedStyle(track).gridTemplateColumns.trim().split(/\s+/).length < 2; }
+    function focusY() {
+      var top = parseFloat(getComputedStyle(stage).top) || 0, h = stage.offsetHeight, vh = innerHeight;
+      return Math.round(stacked() ? (top + h + vh) / 2 : top + h / 2);
+    }
+    function show(n, reached) {
+      if (reached > seen) seen = reached;
+      steps.forEach(function (s, i) {
+        s.classList.toggle('is-active', i + 1 === n && seen > 0);
+        s.classList.toggle('is-lit', i < seen);
+        s.classList.toggle('is-passed', i + 1 < seen);
+      });
+      if (n === cur) return;
+      cur = n;
+      tx.setAttribute('data-tx-step', n);
+      photos.forEach(function (p) { p.classList.toggle('is-active', +p.getAttribute('data-tx-photo') === n); });
+    }
+    function txRefresh() {
+      var f = focusY(), reached = 0;
+      steps.forEach(function (s, i) { if (s.getBoundingClientRect().top <= f) reached = i + 1; });
+      show(Math.max(reached, 1), reached);
+      if (f !== line) watch(f);   // the line moves when the screen is resized
+    }
+    function watch(f) {
+      line = f;
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(txRefresh, { rootMargin: -f + 'px 0px ' + -(innerHeight - f - 1) + 'px 0px' });
+      steps.forEach(function (s) { io.observe(s); });
+    }
+    addEventListener('resize', txRefresh);
+    txRefresh();
+    window.txRefresh = txRefresh;   // for the lead's harness (requestAnimationFrame and observers may not run there)
+  })();
+
+  /* ── Live Satsangs: the statement lights word by word as it is read (scroll-driven, in CSS).
+     The words are wrapped only where scroll timelines exist; elsewhere the sentence stays whole and still. */
+  (function () {
+    var p = document.querySelector('[data-live-light]');
+    if (!p || !(window.CSS && CSS.supports('animation-timeline: view()'))) return;
+    var words = [];
+    p.querySelectorAll('.live-now, .live-echo').forEach(function (s) {
+      var echo = s.classList.contains('live-echo');
+      var parts = s.textContent.trim().split(/\s+/);
+      s.textContent = '';
+      parts.forEach(function (w, i) {
+        var el = document.createElement('span');
+        el.className = 'live-w'; el.textContent = w;
+        s.appendChild(el);
+        if (i < parts.length - 1) s.appendChild(document.createTextNode(' '));
+        words.push({ el: el, echo: echo });
+      });
+    });
+    // Across the statement's own passage through the screen, from just after it enters (6%) to a little below the middle (34%).
+    // The live sentence's words light crisply; the recording's words light more slowly, and only to a softer tone (CSS).
+    var from = 6, to = 34, n = words.length;
+    words.forEach(function (w, i) {
+      var a = from + (to - from) * i / n;
+      w.el.style.setProperty('--a', a.toFixed(1));
+      w.el.style.setProperty('--b', (a + (w.echo ? 13 : 7)).toFixed(1));
+    });
+    p.classList.add('is-split');
+  })();
+
+  /* The mountains: the air the page sits in, veiled a little through the middle for reading. They
+     end before the footer, which is a painting of its own (no ridge, no dusk) */
+  var bgOpts = { veil: .4, footer: false };
+  if (q.has('k')) bgOpts.intensity = +q.get('k');
+  if (q.get('tl') === '0') bgOpts.timeline = false;   // Prototype: preview the frame-loop fallback (as in browsers without scroll timelines)
+  window.bg = HimalayaBg.mount(document.body, bgOpts);
+  /* ── 5 · Satsang is for everyone: which line finishes the sentence ──
+     Six marks down the held track, one per line; the latest to pass the middle of the held screen
+     chooses the line (and, at the last, "everyone" and the note beneath it). Same one-pixel focus
+     line as the transmission's steps, so a harness without frames can call allRefresh. */
+  (function () {
+    var sec = document.querySelector('.all');
+    if (!sec) return;
+    sec.classList.add('all-js');
+    var marks = [].slice.call(sec.querySelectorAll('.all-mark'));
+    var items = [].slice.call(sec.querySelectorAll('[data-all-step]'));
+    var ticks = [].slice.call(sec.querySelectorAll('.all-ticks li'));
+    var stage = sec.querySelector('.all-stage');
+    var cur = -1, io = null, line = -1;
+    function focusY() { return Math.round((parseFloat(getComputedStyle(stage).top) || 0) + stage.offsetHeight / 2); }
+    function allRefresh() {
+      var f = focusY(), n = 0;
+      marks.forEach(function (m) { if (m.getBoundingClientRect().top <= f) n++; });
+      n = Math.max(n - 1, 0);
+      if (n !== cur) {
+        cur = n;
+        sec.setAttribute('data-all', n);
+        items.forEach(function (it) {
+          var k = +it.getAttribute('data-all-step');
+          it.classList.toggle('is-active', k === n);
+          it.classList.toggle('is-past', k < n);
+        });
+        ticks.forEach(function (t, i) { t.classList.toggle('is-active', i === n); t.classList.toggle('is-past', i < n); });
+      }
+      if (f !== line) watch(f);
+    }
+    function watch(f) {
+      line = f;
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(allRefresh, { rootMargin: -f + 'px 0px ' + -(innerHeight - f - 1) + 'px 0px' });
+      marks.forEach(function (m) { io.observe(m); });
+    }
+    addEventListener('resize', allRefresh);
+    allRefresh();
+    window.allRefresh = allRefresh;
+  })();
+
+  /* ── 6 · What people have felt: the photograph changes with the voice being read ──
+     The latest voice to cross the focus line (on wide screens a little below the middle; on phones
+     the middle of what is left under the photograph) chooses the photograph. Same shape as the
+     transmission's steps: an IntersectionObserver on a one-pixel line wakes voicesRefresh. */
+  (function () {
+    var sec = document.querySelector('.voices');
+    if (!sec) return;
+    var voices = [].slice.call(sec.querySelectorAll('[data-voice]'));
+    var shots = [].slice.call(sec.querySelectorAll('[data-voices-shot]'));
+    var aside = sec.querySelector('.voices-aside'), scene = sec.querySelector('.voices-scene');
+    var cur = 0, io = null, line = -1;
+    function focusY() {
+      var vh = innerHeight;
+      return Math.round(getComputedStyle(aside).display === 'contents' ? (scene.offsetHeight + vh) / 2 : vh * .56);
+    }
+    function voicesRefresh() {
+      var f = focusY(), n = 0;
+      voices.forEach(function (v) { if (v.getBoundingClientRect().top <= f) n = +v.getAttribute('data-voice'); });
+      if (n !== cur) {
+        cur = n;
+        shots.forEach(function (p) { p.classList.toggle('is-active', +p.getAttribute('data-voices-shot') === n); });
+      }
+      if (f !== line) watch(f);
+    }
+    function watch(f) {
+      line = f;
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) return;
+      io = new IntersectionObserver(voicesRefresh, { rootMargin: -f + 'px 0px ' + -(innerHeight - f - 1) + 'px 0px' });
+      voices.forEach(function (v) { io.observe(v); });
+    }
+    addEventListener('resize', voicesRefresh);
+    voicesRefresh();
+    window.voicesRefresh = voicesRefresh;
+  })();
+
+  window.pageRefresh = function () { if (window.txRefresh) txRefresh(); if (window.allRefresh) allRefresh(); if (window.voicesRefresh) voicesRefresh(); };   // Prototype: the screenshot harness calls this after scrolling
+})();
+</script>
+</body>
+</html>

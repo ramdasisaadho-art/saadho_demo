@@ -2,7 +2,7 @@
 
 This repository has two parts:
 
-- **`saadho-animations/`**: studies for the Saadho site. Each is a plain HTML, CSS and JavaScript page with no build step. They cover the background, buttons, header, menus, logo, emblems and the Satsang page.
+- **`saadho-animations/`**: studies for the Saadho site. Each is a plain HTML, CSS and JavaScript page with no build step. They cover the background, buttons, header, footer, menus, logo, emblems and the Satsang page.
 - **`saadho-app/prototypes/`**: the React prototype of the site (Vite). It has the real navigation and pages. See its own [README](saadho-app/prototypes/README.md).
 
 ## Running everything
@@ -108,6 +108,8 @@ With the servers running, these are the addresses to open. On a Mac, the `make` 
 
 | Demo | make | Address |
 | --- | --- | --- |
+| Satsang page, v5 | `make satsang-v5` | http://127.0.0.1:5190/satsang/v5.html |
+| Painted footer | `make footer` | http://127.0.0.1:5190/footer/index.html |
 | Satsang page, v4 | `make satsang-v4` | http://127.0.0.1:5190/satsang/v4.html |
 | Satsang page, v3 | `make satsang-v3` or `make satsang` | http://127.0.0.1:5190/satsang/v3.html |
 | Satsang page, v2 | `make satsang-v2` | http://127.0.0.1:5190/satsang/v2.html |
@@ -238,9 +240,18 @@ Preview parameters:
 - `?slow=4` slows everything down.
 - `?at=300` freezes the motion 300 ms after the tap.
 
+### Painted footer: `make footer`
+
+The page runs out into the ashram's valley: one still watercolour (`footer/footer-painting.svg`, about 290 KB gzipped, loaded only as the footer nears), and the field in front of the hall becomes the footer. Nothing moves.
+
+- **A passage, not a picture:** at the top the paper is transparent, so the page shows through. At the foot the field builds up in dry-brush strokes to one solid colour, and the footer carries on in it.
+- **Three grounds:** sand; with `?foot=meadow` the site's moss green, with cream words; with `?foot=paper` none, the painting as it was painted, running out into bare paper with no strokes added.
+- **Phone first:** on a phone it closes in on the hall, its trees and the peaks above it; it opens out as the screen widens, to the whole valley from about 1440px.
+- **Rebuilding it:** `uv run saadho-animations/footer/build.py` draws all three SVGs from the concept in `footer/concept/`. It needs [uv](https://docs.astral.sh/uv/) and runs on your machine.
+
 ### Satsang page
 
-Four versions of the Satsang with Gurudev page, all over the Himalaya background. Each has the full content: what Satsang is, how the transmission works, the live satsangs, voices of seekers, and joining.
+Five versions of the Satsang with Gurudev page, all over the Himalaya background. Each has the full content: what Satsang is, how the transmission works, the live satsangs, voices of seekers, and joining.
 
 **v1: `make satsang-v1`.** The content laid over the mountains, with a card for joining.
 
@@ -267,7 +278,7 @@ Preview parameters for v3:
 - `?all` shows every section as already arrived.
 - `?dusk=warm` ends in the amber evening.
 
-**v4: `make satsang-v4`.** The newest: one walk through the valley, each section its own scene. Each photo and each emblem appears once, where it means something:
+**v4: `make satsang-v4`.** One walk through the valley, each section its own scene. Each photo and each emblem appears once, where it means something:
 - **The opening:** Gurudev in prayer, dissolving into the painted sky.
 - **Bring back who you really are:** the borrowed layers thin into mist over the peaks.
 - **Transmission:** the lamp-lit hall, with the three steps (Gyan, Bhakti, Sadhana).
@@ -277,7 +288,9 @@ Preview parameters for v3:
 
 ![Satsang v4: Gurudev in prayer beside the title, dissolving into the painted sky](docs/screenshots/satsang-v4.jpg)
 
-Preview parameters for v4: the same as v3 (`?now=`, `?register`, `?k=0`, `?all`, `?dusk=warm`).
+**v5: `make satsang-v5`.** The newest: v4 ending in the painted footer. The mountains behind the page dissolve into plain paper as the call to join arrives, and the painted valley takes their place.
+
+Preview parameters for v4: the same as v3 (`?now=`, `?register`, `?k=0`, `?all`, `?dusk=warm`). v5 takes them too, except `?dusk=warm`: it has no dusk.
 
 ### Site plan: `make site-plan`
 

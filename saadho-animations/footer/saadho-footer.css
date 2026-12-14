@@ -1,0 +1,95 @@
+/*
+  The painted footer: the page runs out into the ashram's valley, and the footer is the field in
+  front of it. One still picture (footer-painting.svg); nothing moves.
+
+  The painting is the passage between the two, with no edge at either end. Its top is transparent
+  wherever the paper is bare, and the sheet behind it warms from the page's colour to the painting's
+  own before the first stroke begins. At its foot the field's sand wash builds up in dry strokes until
+  it is one solid colour, and the footer carries on in it.
+
+  Two grounds: sand (the default), or .foot--meadow, where grass grows over the sand and the footer is
+  the site's moss with cream words. The meadow has its own picture (footer-painting-meadow.svg) and
+  takes the white logo. Or no ground at all: .foot--paper, the painting as it was painted, running out
+  into bare paper, with the footer on the same sheet (footer-painting-paper.svg).
+
+  Use:   <footer class="foot">
+           <img class="foot__scene" src="footer-painting.svg" width="3600" height="1311" alt="" loading="lazy" decoding="async">
+           <div class="foot__sheet"> .foot__top (.foot__brand, .foot__cols), .foot__base </div>
+         </footer>
+  Set --foot-page to the colour of the page above it. Colours fall back to the site's tokens' values.
+*/
+.foot {
+  --foot-page: var(--paper, #f7f1e7);
+  --foot-paper: #fef2dc;                    /* the painting's sheet and its foot: PAPER and SAND in build.py */
+  --foot-ground: #f1d6a6;
+  --foot-ink: var(--ink-2, #5c4b40);
+  --foot-accent: var(--clay-600, #8e3b2a);  /* the columns' titles, and a link under the pointer */
+  /* Phone first: a band tall enough to read, cropped at the sides to the hall, its trees and the peaks
+     over it. It opens out as the screen widens, and from about 1440px it is the whole painting, edge to
+     edge. It is never cropped at the top or foot, where it meets the page and the footer. */
+  --scene-h: max(520px, 36.4vw);
+  position: relative;
+  background: linear-gradient(180deg, var(--foot-page), var(--foot-paper) calc(var(--scene-h) * .2)) top / 100% calc(var(--scene-h) - 8px) no-repeat
+              var(--foot-ground);
+  color: var(--foot-ink);
+  font: 400 0.9375rem / 1.6 var(--font-sans, 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif);
+}
+
+.foot--meadow {
+  --foot-ground: var(--moss, #5e6a48);
+  --foot-ink: var(--on-dark, #f6ede1);
+  --foot-accent: #fae6c0;                   /* the sand, lightened until small titles read on moss */
+}
+
+.foot--paper {
+  --scene-h: max(420px, 29.2vw);            /* a shorter picture: it has no field below the hall */
+  background: linear-gradient(180deg, var(--foot-page), var(--foot-paper) calc(var(--scene-h) * .24));
+}
+.foot--paper .foot__sheet { margin-top: 4px; }
+@media (min-width: 861px) { .foot--paper .foot__sheet { margin-top: clamp(16px, 2vw, 40px); } }
+
+.foot__scene {
+  display: block; width: 100%; max-width: none; height: var(--scene-h);
+  object-fit: cover; object-position: 71% 50%;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+
+.foot__sheet {
+  position: relative; width: 100%; max-width: calc(var(--container, 1200px) + var(--foot-gutter) * 2); margin: 0 auto;
+  --foot-gutter: var(--gutter, clamp(16px, 4vw, 40px));
+  padding: 0 var(--foot-gutter) max(28px, env(safe-area-inset-bottom));
+  margin-top: 8px;
+}
+
+.foot__logo { display: block; width: 132px; height: auto; }
+.foot__brand p { margin: 16px 0 0; max-width: 30ch; }
+
+.foot__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 36px 24px; margin-top: 44px; }
+.foot__cols ul { list-style: none; margin: 0; padding: 0; }
+.foot__cols li + li { margin-top: 8px; }
+.foot__title, .foot__group { margin: 0 0 12px; font-weight: 600; font-size: 0.75rem; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; }
+.foot__title { color: var(--foot-accent); }
+.foot__group { margin-top: 24px; }
+
+/* Taller targets for a finger, reaching into the space between the rows without moving them */
+.foot a { display: inline-block; padding-block: 4px; margin-block: -4px; color: inherit; text-decoration: none; transition: color 240ms ease; }
+.foot a:hover { color: var(--foot-accent); }
+.foot a:focus-visible { outline: 2px solid var(--foot-accent); outline-offset: 3px; border-radius: 6px; }
+
+.foot__base { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 48px; padding-top: 22px; font-size: 0.8125rem;
+              border-top: 1px solid color-mix(in srgb, var(--foot-ink) 24%, transparent); }
+.foot__base span { margin-right: auto; }
+
+/* Two columns on a phone; the second, the long one, runs beside the first and third */
+@media (max-width: 560px) {
+  .foot__cols { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .foot__cols > :nth-child(2) { grid-row: span 2; }
+}
+
+@media (min-width: 861px) {
+  .foot__sheet { margin-top: 16px; }
+  .foot__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+  .foot__logo { width: 168px; }
+  .foot__cols { margin-top: 12px; }
+  .foot__base { margin-top: 64px; }
+}
