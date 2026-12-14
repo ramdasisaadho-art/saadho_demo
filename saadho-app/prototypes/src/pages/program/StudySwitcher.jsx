@@ -3,13 +3,14 @@ import { cx } from '../../lib/cx.js';
 import { prefersReducedMotion } from '../../lib/motion.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { normalizeProgram } from './programContent.js';
-import { SECTION_NAV_MARKS, SECTION_NAV_STATES, STUDY, variantOf } from './study.js';
+import { CLOSINGS, SECTION_NAV_MARKS, SECTION_NAV_STATES, STUDY, closingNameOf, variantOf } from './study.js';
 import './study-switcher.css';
 
 /**
  * Prototype: a small pill that opens a sheet with one row per section kind on the page: its
  * name, which scrolls to the section, and its variants as chips, the one on show marked.
- * Shown with ?study=1 (StudyProgramPage). Esc closes it and returns to the pill. Its last row
+ * Shown with ?study=1 (StudyProgramPage). Esc closes it and returns to the pill. After the
+ * kinds, a row for the closing call (?closing=), whose name scrolls to the page's end. Its last row
  * turns the section navigator on, off, or on with a Join (?sectionnav=, withSectionNav), and
  * the one after picks the marks beside its name (?navmark=, withNavMark).
  */
@@ -49,8 +50,11 @@ export function StudySwitcher({ content, params, onChoose }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const scrollTo = (id) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  const behavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: behavior(), block: 'start' });
+  // The closing call has no id of its own: it is the end of the page's main, just before the footer
+  const scrollToClosing = () => document.getElementById('main')?.scrollIntoView({ behavior: behavior(), block: 'end' });
+  const closing = closingNameOf(params);
 
   return (
     <div className="study-switcher">
@@ -79,6 +83,26 @@ export function StudySwitcher({ content, params, onChoose }) {
               </div>
             </div>
           ))}
+          {content.closing && (
+            <div className="study-switcher__row">
+              <button type="button" className="study-switcher__kind t-body-s t-strong" onClick={scrollToClosing}>
+                Closing
+              </button>
+              <div className="study-switcher__chips">
+                {Object.keys(CLOSINGS).map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className={cx('study-switcher__chip', 't-meta', name === closing && 'is-current')}
+                    aria-pressed={name === closing}
+                    onClick={() => onChoose('closing', name)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="study-switcher__row">
             <span className="study-switcher__kind t-body-s t-strong">Section nav</span>
             <div className="study-switcher__chips">

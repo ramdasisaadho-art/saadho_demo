@@ -2,11 +2,12 @@ import { useCallback, useMemo, useState } from 'react';
 import { ViewerZoneContext } from '../../lib/viewerZone.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { studyKinds, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
+import { CLOSINGS, closingNameOf, studyKinds, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
 
 /**
  * Prototype: the program page with each section kind drawn by the variant the address names
- * (?mantra=row), and with ?study=1 a switcher to try them (StudySwitcher). The section
+ * (?mantra=row), the closing call by the design ?closing= names, and with ?study=1 a switcher to
+ * try them (StudySwitcher). The section
  * navigator follows ?sectionnav= and ?navmark= over the content (withSectionNav, withNavMark), and
  * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). The route uses this in
  * place of ProgramPage (src/routes.js); ProgramPage knows nothing of it.
@@ -28,7 +29,7 @@ export function StudyProgramPage({ content }) {
 
   return (
     <ViewerZoneContext.Provider value={viewerZoneOf(params)}>
-      <ProgramPage content={shown} sections={kinds} />
+      <ProgramPage content={shown} sections={kinds} Closing={CLOSINGS[closingNameOf(params)]} />
       {params.get('study') === '1' && <StudySwitcher content={content} params={params} onChoose={choose} />}
     </ViewerZoneContext.Provider>
   );

@@ -1,0 +1,153 @@
+/* A program page's closing call as an invitation held at night (ClosingMala.jsx).
+
+   The sheet is the dark evening laid on the paper, inset, with paper all round it, so the
+   painted footer's sky still begins on bare paper. Its figure is a mala of the practice's days:
+   a bead a day on one ring, placed by angle (--a, a share of a turn from the top, clockwise)
+   with CSS sin() / cos(), so any number of days sits evenly, and the marker at its centre.
+   The figure is sized by its own width (cqi), so it scales as one drawing. */
+
+.closing-mala {
+  padding-block: var(--section-y);
+  /* Counting the beads: quick, a round of 42 in under two breaths */
+  --bead-pace: 38ms;
+}
+
+/* The dark evening, with the paper's grain in it, as the clay band's is: the same handmade
+   sheet, dyed. It holds the stacking context the flame's light is added in, and keeps that
+   light on itself */
+.closing-mala__sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(48px, 7vw, 96px) clamp(24px, 6vw, 96px);
+  border-radius: var(--r-xl);
+  background: var(--paper-grain), var(--bark);
+  box-shadow: var(--shadow-lg);
+  color: var(--on-dark);
+}
+
+/* A phone: the figure over the words, all on one centred axis */
+.closing-mala__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  text-align: center;
+}
+
+.closing-mala__figure {
+  container-type: inline-size;
+  position: relative;
+  width: min(70%, 16rem);
+  aspect-ratio: 1;
+  /* The ring the beads are strung on, and their size, as parts of the drawing (geometry) */
+  --ring: 44cqi;
+  --bead: 2.6cqi;
+  /* The marker at the centre: the size of a few letters, so it is the drawing's heart */
+  --heart: 13cqi;
+  /* The round, counted: the beads one after another, then the flame once it is complete */
+  --round: calc(var(--n) * var(--bead-pace));
+}
+
+/* A bead of the mala: put down in its turn, soft gold, as the mandala's are on the clay */
+.closing-mala__bead {
+  --a: calc(var(--i) / var(--n) * 1turn);
+  --delay: calc(var(--i) * var(--bead-pace));
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--ring));
+  top: calc(50% - cos(var(--a)) * var(--ring));
+  width: var(--bead);
+  translate: -50% -50%;
+  color: var(--ochre-soft);
+}
+
+.closing-mala__bead .ornament {
+  width: 100%;
+}
+
+/* The marker at the centre, put down once the round is told; the flame in its own gold, paler
+   than the light it throws, so it stays the brightest point */
+.closing-mala__mark {
+  --delay: var(--round);
+  --ornament-gold: color-mix(in srgb, var(--ochre-soft) 55%, var(--ochre));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--heart);
+  translate: -50% -50%;
+  color: var(--ochre-soft);
+}
+
+/* The flame's light on the dark: added (screen), so the evening warms toward amber around it,
+   as a diya lights a room at night. Gathered inside the ring, faint by the beads, so they
+   read as lit by it. It comes up with the flame, after the round */
+.closing-mala__light {
+  --lamp-heart: color-mix(in srgb, var(--ochre-soft) 30%, var(--ochre));
+  --lamp-tone: var(--ochre);
+  --lamp-glow: 72%;
+  --lamp-glow-mid: 22%;
+  --lamp-mid-at: 34%;
+  --lamp-reach: 110cqi;
+  --lamp-shape: 1;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--round);
+}
+
+.closing-mala__words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The line (.t-statement-l), a few words a line so it reads as one breath */
+.closing-mala__text {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.closing-mala__note {
+  margin-top: var(--section-title-gap);
+  max-width: 32ch;
+  color: var(--on-dark-2);
+  text-wrap: balance;
+}
+
+.closing-mala__cta {
+  display: flex;
+  margin-top: var(--section-head-gap);
+}
+
+/* How long is left, under the call: quiet, in the soft gold, led by a bead of the mala */
+.closing-mala__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--section-item-gap);
+  color: var(--ochre-soft);
+}
+
+.closing-mala__left-mark {
+  width: 6px;
+}
+
+/* A laptop: the figure beside the words, which stand at its left edge */
+@container (min-width: 46rem) {
+  .closing-mala__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(40px, 7cqi, 88px);
+    text-align: start;
+  }
+
+  .closing-mala__figure {
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  .closing-mala__words {
+    align-items: flex-start;
+  }
+}

@@ -21,9 +21,13 @@ import { PHOTOS } from '../../assets.js';
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
- * @property {{ text: string, note?: string, cta?: ProgramCta, mark?: 'dot' | 'drop' | 'flame' }} closing
+ * @property {{ text: string, note?: string, cta?: ProgramCta, mark?: 'dot' | 'drop' | 'flame',
+ *              days?: number, deadline?: { on: string, label: string } }} closing
  *   the page's last word; mark: a brush marker (icons/Ornament) set over it, the flame lit in
- *   a lamp's light (components/program/ProgramClosing)
+ *   a lamp's light (components/program/ProgramClosing). days: how many days the practice runs,
+ *   which a design may string as a mala's beads around the mark; deadline: the last day to act
+ *   (ISO date) and what happens then ('Registration closes'), which a design may follow with the
+ *   days left ("in 37 days"). Prototype: both are drawn only by ClosingMala (?closing=mala)
  * @property {boolean | { join?: string, label?: string, showAll?: string, mark?: 'rules' | 'none' }} [sectionNav]
  *   the section navigator under the header once the hero has gone
  *   (components/nav/section/SectionNav): false turns it off, true or an object on; left out,
@@ -402,5 +406,9 @@ export const panchakshari = {
     cta,
     // Prototype: pending editorial approval. The flame, lit over the page's last word
     mark: 'flame',
+    // Prototype: pending editorial approval. The 42 days as the mala's beads, and the count of
+    // days left to register (ClosingMala, ?closing=mala)
+    days: 42,
+    deadline: { on: '2027-01-20', label: 'Registration closes' },
   },
 };

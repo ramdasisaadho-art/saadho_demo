@@ -28,6 +28,8 @@ import { ScheduleAgenda } from '../../components/program/schedule/ScheduleAgenda
 import { ScheduleBand } from '../../components/program/schedule/ScheduleBand.jsx';
 import { FaqAccordion } from '../../components/program/faq/FaqAccordion.jsx';
 import { FaqPlain } from '../../components/program/faq/FaqPlain.jsx';
+import { ProgramClosing } from '../../components/program/ProgramClosing.jsx';
+import { ClosingMala } from '../../components/program/closing/ClosingMala.jsx';
 
 // The first variant of a kind is its default
 export const STUDY = {
@@ -44,6 +46,16 @@ export function variantOf(kind, params) {
   const names = Object.keys(STUDY[kind] ?? {});
   const asked = params.get(kind);
   return names.includes(asked) ? asked : names[0];
+}
+
+/* Prototype: the designs of the page's closing call, which is not a section kind but is chosen
+   the same way (?closing=mala). The first is the default, ProgramPage's own. */
+export const CLOSINGS = { flame: ProgramClosing, mala: ClosingMala };
+
+/** The closing design `params` names; an unknown name falls back to the first. */
+export function closingNameOf(params) {
+  const asked = params.get('closing');
+  return Object.hasOwn(CLOSINGS, asked) ? asked : Object.keys(CLOSINGS)[0];
 }
 
 /** SECTION_KINDS with each kind drawn by the variant `params` names. */

@@ -3,6 +3,28 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-14: The page's last word, held at night (a study)
+
+### Added
+- **`ClosingMala`** (`components/program/closing/`), a second design of the closing call to
+  compare with `ProgramClosing`, which stays the default (`?closing=mala`, or the new
+  Closing row in the `?study=1` switcher). An inset sheet of the dark evening (bark, with the
+  paper's grain) laid on the paper, so the painted footer's sky still follows bare paper. On
+  it the practice's days are strung as a mala, one brush bead a day on a ring placed with CSS
+  `sin()` / `cos()`; as it comes into view the beads are told one by one from the top,
+  clockwise, then the flame at the centre is put down and lit, its light added to the dark.
+  Beside it on a laptop (a container query), under it on a phone: the line, the note, the
+  call, and how long is left before the deadline ("Registration closes in 37 days"), counted
+  from the viewer's own today in the browser's words (`closingDays.js`, Intl's relative
+  time) and gone once the day has passed. Reduced motion: the beads and flame fade in.
+- `ProgramPage` takes the closing's design as `Closing` (default `ProgramClosing`);
+  `study.js` lists the designs (`CLOSINGS`, `closingNameOf`).
+
+### Content
+- `closing.days: 42` and `closing.deadline: { on: '2027-01-20', label: 'Registration closes' }`
+  (Prototype, pending editorial approval), drawn only by `ClosingMala`; `toClosing` checks
+  them.
+
 ## 2026-12-14: Questions, and the page's last word
 
 ### Added

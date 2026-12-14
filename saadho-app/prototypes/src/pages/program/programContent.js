@@ -259,14 +259,32 @@ export function normalizeProgram(input, kinds) {
   return { ...content, sections, closing: toClosing(content.closing), sectionNav: toSectionNav(content, navItems) };
 }
 
+/** A closing's days, strung as beads (ClosingMala): a mala's 108 at most */
+const MAX_BEADS = 108;
+
 /** The page's last word (ProgramClosing), or undefined without its line. Its marker is one of
-    the steps' brush markers; another is left out. */
+    the steps' brush markers; another is left out. `days` (a whole number of beads) and
+    `deadline` ({ on: ISO date, label }) are for the designs that draw them; either is left
+    out when incomplete. */
 function toClosing(raw) {
   const line = text(raw?.text);
   if (!line) return void (raw && warn('closing: needs its line, so it was left out'));
   const mark = text(raw.mark);
   if (mark && !STEP_MARKS.has(mark)) warn(`closing: no marker "${mark}", so it was left out`);
-  return { text: line, note: text(raw.note) || undefined, cta: toCta(raw.cta), mark: STEP_MARKS.has(mark) ? mark : undefined };
+  const days = Number.isInteger(raw.days) && raw.days > 0 && raw.days <= MAX_BEADS ? raw.days : undefined;
+  if (raw.days !== undefined && !days) warn(`closing: days must be a whole number from 1 to ${MAX_BEADS}, so they were left out`);
+  const deadlineOn = text(raw.deadline?.on);
+  const deadlineLabel = text(raw.deadline?.label);
+  const deadline = isDay(deadlineOn) && deadlineLabel ? { on: deadlineOn, label: deadlineLabel } : undefined;
+  if (raw.deadline && !deadline) warn('closing: a deadline needs an ISO date and a label, so it was left out');
+  return {
+    text: line,
+    note: text(raw.note) || undefined,
+    cta: toCta(raw.cta),
+    mark: STEP_MARKS.has(mark) ? mark : undefined,
+    days,
+    deadline,
+  };
 }
 
 /** A page with this many sections or more gets the section navigator unless its content says otherwise */

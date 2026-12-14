@@ -17,8 +17,9 @@ import { normalizeProgram } from './programContent.js';
  *
  * sections: the registry of section kinds (components/program/sections.js), kind → component.
  *           A section of a kind it lacks draws nothing.
+ * Closing:  the design of the closing call (ProgramClosing; another takes the same props).
  */
-export function ProgramPage({ content: raw, sections: kinds = SECTION_KINDS }) {
+export function ProgramPage({ content: raw, sections: kinds = SECTION_KINDS, Closing = ProgramClosing }) {
   const content = useMemo(() => normalizeProgram(raw, kinds), [raw, kinds]);
   const { hero, cta, facts, factsLabel, closing, sectionNav } = content;
   return (
@@ -41,7 +42,7 @@ export function ProgramPage({ content: raw, sections: kinds = SECTION_KINDS }) {
         const Kind = kinds[kind];
         return <Kind key={props.id} {...props} />;
       })}
-      {closing && <ProgramClosing {...closing} />}
+      {closing && <Closing {...closing} />}
     </main>
   );
 }
