@@ -21,6 +21,15 @@
   margin-bottom: var(--letter-voice-gap);
 }
 
+/* A strong line in the opening is spoken in the voice's own type, the serif of Gurudev's
+   words below it, not the sans's bold, so the two read as one voice (a role's tokens, where a
+   class can't reach) */
+.prose-letter__head .lines__line strong {
+  font: var(--font-statement-m);
+  letter-spacing: var(--type-statement-m-track);
+  font-variation-settings: var(--serif-axes);
+}
+
 .prose-letter__voice {
   margin-bottom: var(--letter-voice-gap);
   color: var(--section-ink);

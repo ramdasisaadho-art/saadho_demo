@@ -1,0 +1,64 @@
+import { useMemo } from 'react';
+import { useViewerZone } from '../../../lib/viewerZone.js';
+import { Tabs } from '../../Tabs.jsx';
+import { Section } from '../Section.jsx';
+import { SectionHead } from '../SectionHead.jsx';
+import { ScheduleCall } from './ScheduleCall.jsx';
+import { ScheduleNotes } from './ScheduleNotes.jsx';
+import { ScheduleSpan } from './ScheduleSpan.jsx';
+import { ScheduleTime } from './ScheduleTime.jsx';
+import { datesOf, leadOf, showsLocal } from './scheduleFormat.js';
+import { useBatch } from './useBatch.js';
+import './schedule-days.css';
+
+/**
+ * A session's days as the schedule says them: "Saturday · 23 Jan" for a day of its own;
+ * "Sundays, 31 Jan, 7, 14, 21, 28 Feb" for days that share a weekday; else every date.
+ */
+function whenOf(on) {
+  if (on.length === 1) {
+    const { lead, weekday } = leadOf(on);
+    return `${weekday} · ${lead}`;
+  }
+  const { weekday, days } = datesOf(on);
+  return weekday ? `${weekday}, ${days}` : days;
+}
+
+/**
+ * The schedule on the night, led by its days: the whole span drawn as one stroke of the brush
+ * under the title, a marker on it for every day that holds a session (ScheduleSpan); under it
+ * the batches, chosen with tabs, and the chosen one's sessions in the order their days come,
+ * each three lines between hairlines: its days, its time (the viewer's own first where it
+ * differs, ScheduleTime) and what it is. Then the link to the batch's own time (or the
+ * section's), and the call and its note, which leave with the section when it is switched off.
+ * The batches' `tag` (their hour in Devanagari) is not drawn: the time says morning or
+ * evening. The default design of `schedule`. Same props as SchedulePlain, plus `cta`, `note`,
+ * and a batch's own `localTime` where it has one.
+ */
+export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batchesLabel, localTime, notes, cta, note }) {
+  const [batch, choose] = useBatch(id, batches);
+  const viewer = useViewerZone();
+  // In the order the days come; sessions on the same days keep the content's order
+  const sessions = useMemo(
+    () => [...batch.sessions].sort((a, b) => (a.on[0] ?? '').localeCompare(b.on[0] ?? '')),
+    [batch],
+  );
+  return (
+    <Section id={id} surface="night" className="schedule-days">
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<ScheduleSpan batches={batches} />} />
+      <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
+        <ol className="schedule-days__list">
+          {sessions.map((s, i) => (
+            <li key={i} className="schedule-days__row">
+              <p className="schedule-days__when t-statement-s">{whenOf(s.on)}</p>
+              <ScheduleTime className="schedule-days__time" session={s} zone={zone} size="body-s" />
+              <h3 className="schedule-days__name t-body">{s.name}</h3>
+            </li>
+          ))}
+        </ol>
+      </Tabs>
+      <ScheduleNotes localTime={batch.localTime ?? localTime} notes={notes} localShown={showsLocal(batches, zone.offset, viewer)} />
+      <ScheduleCall cta={cta} note={note} />
+    </Section>
+  );
+}

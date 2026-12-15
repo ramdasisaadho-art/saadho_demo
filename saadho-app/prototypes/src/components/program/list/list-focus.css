@@ -1,12 +1,12 @@
 /* A list held one experience at a time (ListFocus.jsx): on the night, the chosen one in a
-   lamp's light, and under it the mala of every experience's emblem. */
+   lamp's light, and under it a row of dots. */
 
 .list-focus {
   /* The emblem in the light: the size of a held flame, the figure of the section (geometry) */
   --focus-emblem: clamp(84px, 84px + 24 * var(--type-grow), 108px);
-  /* A bead: a finger's reach, with its emblem a few letters' size inside it (geometry) */
-  --bead: clamp(44px, 44px + 8 * var(--type-grow), 52px);
-  --bead-sign: clamp(28px, 28px + 6 * var(--type-grow), 34px);
+  /* A dot, and the length the chosen one is drawn out to (geometry) */
+  --dot: 8px;
+  --dot-long: 22px;
   /* The gold of the light and the names: reads on the night, where the clay would sink */
   --focus-gold: var(--ochre);
   /* One experience gives way to the next: the old one goes quickly, the new one comes slowly */
@@ -76,80 +76,62 @@
   text-wrap: balance;
 }
 
-/* ---------- The mala: every experience's emblem, strung on one stroke ---------- */
+/* ---------- The controls: the dots ---------- */
 
-/* As wide as its beads, so the thread runs just past the first and the last */
-.list-focus__mala {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  margin: calc(var(--section-item-gap) * 1.6) auto 0;
+.list-focus__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--section-item-gap) * 1.6);
 }
 
-/* The thread: the brush's long stroke, laid behind the beads at their middle, faint gold */
-.list-focus__thread {
-  position: absolute;
-  inset: 0 calc(var(--bead) / -3);
-  width: calc(100% + var(--bead) / 1.5);
-  height: 7px;
-  margin-block: auto;
-  color: color-mix(in srgb, var(--focus-gold) 45%, transparent);
-}
-
-/* One row, always: on a narrow phone every bead gives up a little of its room alike, rather
-   than one falling to a second row under the thread */
-.list-focus__beads {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, var(--bead));
-  gap: 4px;
-}
-
-/* A bead: the night's own colour round its emblem, so the thread passes behind it. At rest
-   the emblem is the soft ink; chosen, it is the full ink on a wash of gold */
-.list-focus__bead {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--bark);
-  color: var(--section-ink-2);
-  cursor: pointer;
-  transition:
-    color var(--dur) var(--ease-tone),
-    background-color var(--dur) var(--ease-tone);
-}
-
-.list-focus__bead:hover {
-  color: var(--section-ink);
-}
-
-.list-focus__bead.is-current {
-  background: color-mix(in srgb, var(--focus-gold) 24%, var(--bark));
-  color: var(--section-ink);
-  cursor: default;
-}
-
-.list-focus__sign {
-  width: min(var(--bead-sign), 68%);
-  height: auto;
-  aspect-ratio: 1;
-  /* Its gold quieter than the light's, until it is chosen */
-  opacity: 0.7;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.list-focus__bead:hover .list-focus__sign,
-.list-focus__bead.is-current .list-focus__sign {
-  opacity: 1;
+/* The dots: one row, and each as tall as a finger's reach though drawn small, so a few of
+   them lie close without a miss. The row gives up room evenly on a narrow phone */
+.list-focus__dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
 }
 
 .list-focus__dot {
-  color: var(--focus-gold);
+  position: relative;
+  width: calc(var(--dot) + 14px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The drawn dot: a ring of gold at rest, and only the chosen one solid, drawn out into a short
+   stroke. Width is geometry on a small shape, so it is the one that animates, quickly */
+.list-focus__dot::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(50% - var(--dot) / 2);
+  inset-inline: calc(50% - var(--dot) / 2);
+  border-radius: var(--dot);
+  border: 1.5px solid color-mix(in srgb, var(--focus-gold) 70%, transparent);
+  background: transparent;
+  transition:
+    inset-inline var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.list-focus__dot:hover::before {
+  border-color: var(--focus-gold);
+}
+
+.list-focus__dot.is-current {
+  cursor: default;
+}
+
+.list-focus__dot.is-current::before {
+  inset-inline: calc(50% - var(--dot-long) / 2);
+  border-color: var(--focus-gold);
+  background: var(--focus-gold);
 }
 
 /* ---------- The close ---------- */
@@ -158,6 +140,12 @@
   max-width: var(--measure);
   margin: var(--section-head-gap) auto 0;
   text-align: center;
-  color: var(--section-ink-2);
+  /* The same words as the experience above it: its serif, its size and its ink */
+  color: var(--section-ink);
   text-wrap: balance;
+}
+
+/* A strong line in it keeps the serif's own weight, as the experiences do */
+.list-focus__outro strong {
+  font-weight: inherit;
 }

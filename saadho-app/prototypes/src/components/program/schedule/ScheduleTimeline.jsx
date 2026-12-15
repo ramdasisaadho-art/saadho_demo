@@ -6,6 +6,7 @@ import { Ornament } from '../../icons/Ornament.jsx';
 import { Tabs } from '../../Tabs.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
+import { ScheduleCall } from './ScheduleCall.jsx';
 import { ScheduleNotes } from './ScheduleNotes.jsx';
 import { ScheduleTime } from './ScheduleTime.jsx';
 import { datesOf, leadOf, showsLocal } from './scheduleFormat.js';
@@ -43,9 +44,10 @@ function whenOf(on) {
  * The batches are chosen with plain-word tabs at every width: one line of days is clearer than
  * two side by side, and only the times differ. A time or name that changes fades in anew. The
  * batches' `tag` (their hour in Devanagari) is not drawn: the time says morning or evening.
- * Same props as SchedulePlain.
+ * Same props as SchedulePlain, plus `cta` and `note` (ScheduleCall), and a batch's own
+ * `localTime` where it has one.
  */
-export function ScheduleTimeline({ id, eyebrow, title, summary, zone, batches, batchesLabel, localTime, notes }) {
+export function ScheduleTimeline({ id, eyebrow, title, summary, zone, batches, batchesLabel, localTime, notes, cta, note }) {
   const [batch, choose] = useBatch(id, batches);
   const viewer = useViewerZone();
   // In the order the days come; sessions on the same days keep the content's order
@@ -62,7 +64,8 @@ export function ScheduleTimeline({ id, eyebrow, title, summary, zone, batches, b
           <Stations sessions={sessions} zone={zone} />
         </div>
       </Tabs>
-      <ScheduleNotes localTime={localTime} notes={notes} localShown={showsLocal(batches, zone.offset, viewer)} />
+      <ScheduleNotes localTime={batch.localTime ?? localTime} notes={notes} localShown={showsLocal(batches, zone.offset, viewer)} />
+      <ScheduleCall cta={cta} note={note} />
     </Section>
   );
 }

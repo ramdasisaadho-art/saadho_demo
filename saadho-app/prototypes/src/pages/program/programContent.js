@@ -180,10 +180,6 @@ const CHECKS = {
   },
 
   steps(raw, why) {
-    const batches = list(raw.batches)
-      .map((b) => ({ id: slug(b?.id), label: text(b?.label), lang: LANG.test(text(b?.lang)) ? text(b.lang) : undefined }))
-      .filter((b) => b.id && b.label);
-    const batchIds = new Set(batches.map((b) => b.id));
     const steps = list(raw.steps)
       .map((s, i) => {
         const at = `${why} step ${i + 1}`;
@@ -191,18 +187,12 @@ const CHECKS = {
         if (!title) return void warn(`${at}: needs a title, so it was left out`);
         const on = strings(s.on).filter((d) => isDay(d) || void warn(`${at}: "${d}" is not an ISO date, so it was left out`));
         const mark = text(s.mark);
-        const times = {};
-        for (const [batch, t] of Object.entries(s.times ?? {})) {
-          if (!batchIds.has(batch)) warn(`${at}: no batch "${batch}" for its time, so it was left out`);
-          else if (CLOCK.test(text(t?.from))) times[batch] = { from: text(t.from), to: CLOCK.test(text(t.to)) ? text(t.to) : undefined };
-          else warn(`${at}: the time for "${batch}" needs an HH:MM start, so it was left out`);
-        }
         if (mark && !STEP_MARKS.has(mark)) warn(`${at}: no marker "${mark}", so it is marked as plain`);
         return {
           title,
           text: text(s.text),
           on: on.length ? [...new Set(on)].sort() : undefined,
-          times: Object.keys(times).length ? times : undefined,
+          label: text(s.label) || undefined,
           duration: text(s.duration) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
         };
@@ -212,16 +202,9 @@ const CHECKS = {
     const days = raw.span?.days;
     const spanOk = isDay(text(raw.span?.start)) && Number.isInteger(days) && days > 0 && days <= MAX_SPAN;
     if (raw.span && !spanOk) warn(`${why}: a span needs an ISO start and 1 to ${MAX_SPAN} days, so it was left out`);
-    // Hours are told only with their batches and a zone's name
-    const offset = text(raw.zone?.offset);
-    if (raw.zone?.offset && !OFFSET.test(offset)) warn(`${why}: the zone's offset "${offset}" is not like "+05:30", so no local times are shown`);
     return {
       span: spanOk ? { start: text(raw.span.start), days } : undefined,
       steps,
-      batches: batches.length ? batches : undefined,
-      batchesLabel: text(raw.batchesLabel) || BATCHES_LABEL,
-      zone: { offset: OFFSET.test(offset) ? offset : '', label: text(raw.zone?.label), yours: text(raw.zone?.yours) || YOURS },
-      localTime: toCta(raw.localTime),
       cta: toCta(raw.cta),
       note: text(raw.note) || undefined,
     };
@@ -241,14 +224,14 @@ const CHECKS = {
             // An end is optional (a session that simply begins); one that isn't a time is dropped
             const to = CLOCK.test(text(s?.to)) ? text(s.to) : undefined;
             const ok = name && on.length && on.every(isDay) && CLOCK.test(from);
-            return ok ? { name, on: [...new Set(on)].sort(), from, to } : void warn(`${at} session ${j + 1}: needs a name, ISO dates and an HH:MM time, so it was left out`);
+            return ok ? { name, text: text(s?.text) || undefined, on: [...new Set(on)].sort(), from, to } : void warn(`${at} session ${j + 1}: needs a name, ISO dates and an HH:MM time, so it was left out`);
           })
           .filter(Boolean);
         if (!label || !sessions.length) return void warn(`${at}: needs a label and a session, so it was left out`);
         const id = uniqueKey(slug(b.id) || slug(label) || 'batch', (k) => batchIds.has(k));
         batchIds.add(id);
         const lang = text(b.lang);
-        return { id, label, lang: LANG.test(lang) ? lang : undefined, tag: text(b.tag) || undefined, sessions };
+        return { id, label, lang: LANG.test(lang) ? lang : undefined, tag: text(b.tag) || undefined, localTime: toCta(b.localTime), sessions };
       })
       .filter(Boolean);
     if (!batches.length) return null;
@@ -262,6 +245,8 @@ const CHECKS = {
       batches,
       batchesLabel: text(raw.batchesLabel) || BATCHES_LABEL,
       localTime,
+      cta: toCta(raw.cta),
+      note: text(raw.note) || undefined,
       notes: list(raw.notes)
         .map((n) => ({ label: text(n?.label), text: text(n?.text) }))
         .filter((n) => n.label && n.text),

@@ -37,8 +37,8 @@ import { StepsRibbons } from '../../components/program/steps/StepsRibbons.jsx';
 import { StepsDusk } from '../../components/program/steps/StepsDusk.jsx';
 import { SchedulePlain } from '../../components/program/schedule/SchedulePlain.jsx';
 import { ScheduleRows } from '../../components/program/schedule/ScheduleRows.jsx';
-import { ScheduleAgenda } from '../../components/program/schedule/ScheduleAgenda.jsx';
 import { ScheduleBand } from '../../components/program/schedule/ScheduleBand.jsx';
+import { ScheduleDays } from '../../components/program/schedule/ScheduleDays.jsx';
 import { ScheduleTimeline } from '../../components/program/schedule/ScheduleTimeline.jsx';
 import { FaqAccordion } from '../../components/program/faq/FaqAccordion.jsx';
 import { FaqPlain } from '../../components/program/faq/FaqPlain.jsx';
@@ -60,12 +60,12 @@ import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
 
 // The first variant of a kind is its default
 export const STUDY = {
-  prose: { band: ProseBand, plain: ProsePlain, night: ProseNight, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
-  list: { words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, focus: ListFocus, scene: ListScene, index: ListIndex },
-  mantra: { 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, mandala: MantraMandala, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
+  prose: { night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
+  list: { focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
+  mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
   steps: { path: StepsPath, plain: StepsPlain, days: StepsDays, verses: StepsVerses, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
-  schedule: { timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, agenda: ScheduleAgenda, band: ScheduleBand, sky: ScheduleSky },
-  faq: { accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex, ask: FaqAsk },
+  schedule: { days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
+  faq: { ask: FaqAsk, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
 };
 
 /** The variant of `kind` that `params` (URLSearchParams) names; an unknown name falls back to the first. */

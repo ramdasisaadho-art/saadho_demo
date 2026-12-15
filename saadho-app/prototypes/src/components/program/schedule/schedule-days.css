@@ -1,0 +1,60 @@
+/* The schedule on the night, led by its days (ScheduleDays.jsx): a row each between hairlines,
+   its days, its time and what it is, on the section's centred axis. A light rule lies between
+   one and the next, not edge to edge, drawn finer at its ends than in the middle. */
+
+.schedule-days {
+  /* The gold of the span, the times and the Join call's neighbours: reads on the night, where
+     the clay would sink (as the list on the night does) */
+  --schedule-gold: var(--ochre);
+  --span-ink: var(--schedule-gold);
+  --span-line: color-mix(in srgb, var(--schedule-gold) 45%, transparent);
+  /* The rows are a little wider than reading text, so the longest run of days keeps to a line
+     or two (geometry) */
+  --days-w: 36rem;
+  /* The rule between rows: as long as a line of words, in a fainter ink, as thick as it gets in
+     its middle (geometry) */
+  --days-rule-w: 20rem;
+  --days-rule-h: 2px;
+  --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
+}
+
+.schedule-days__list {
+  max-width: var(--days-w);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.schedule-days__row {
+  position: relative;
+  padding-block: var(--section-item-gap);
+}
+
+/* The rule: a long thin lens, a little under half as fine at each end as in its middle */
+.schedule-days__row + .schedule-days__row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, var(--days-rule-w));
+  height: var(--days-rule-h);
+  translate: -50% 0;
+  background: var(--days-rule);
+  clip-path: polygon(0 30%, 50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%);
+}
+
+.schedule-days__when {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* The time to act on, in the gold */
+.schedule-days__time {
+  --time-ink: var(--schedule-gold);
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+}
+
+.schedule-days__name {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}

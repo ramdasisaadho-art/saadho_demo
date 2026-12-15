@@ -116,11 +116,6 @@ import { PHOTOS } from '../../assets.js';
  * @property {{ start: string, days: number }} [span]  the days the steps run over: the first
  *   (ISO date) and how many; the designs that draw the days (a calendar, a path's dates) need
  *   it, the others leave it out
- * @property {{ offset: string, label: string, yours?: string }} [zone]  the zone the steps' hours
- *   are in ('+05:30', 'IST'), so a reader elsewhere is shown their own
- * @property {{ id: string, label: string, lang?: string }[]} [batches]  the choice the steps'
- *   `times` are keyed by (Hindi, English); drawn as tabs by the designs that show times
- * @property {{ label: string, href: string }} [localTime]  the line to the reader's own time
  * @property {ProgramCta} [cta]
  * @property {string} [note]
  *
@@ -129,15 +124,16 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} text
  * @property {string[]} [on]  the days it falls on (ISO dates), in the span or the week after
  *   it; a step without them runs through the whole span (a daily practice)
- * @property {Object<string, { from: string, to?: string }>} [times]  its hour in each batch
- *   (by batch id, HH:MM in the zone); a step without them has none to say
- * @property {string} [duration]  how long it takes, where it has no hour ("30 minutes a day")
+ * @property {string} [label]  what the designs that name its days say in their place ('Day 1'),
+ *   where the dates are told elsewhere (the schedule)
+ * @property {string} [duration]  how long it takes, where it has no days of its own ("30 minutes a day")
  * @property {'dot' | 'drop' | 'flame'} [mark]  the brush marker (icons/Ornament) that keys it
  *   to its days, wherever a design draws them: a step's days in clay, gold for the flame
  *   (a lamp: the designs light it)
  *
  * @typedef {object} ScheduleSession
  * @property {string} name
+ * @property {string} [text]  what happens that day, which a design may set under the name
  * @property {string[]} on   ISO dates (YYYY-MM-DD), calendar days in the program's zone
  * @property {string} from   24-hour time, HH:MM, in the program's zone
  * @property {string} [to]   left out, the session simply begins at `from`
@@ -148,6 +144,8 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} [lang]  the language it is held in ('hi'): a viewer whose browser speaks it
  *   is shown it first
  * @property {string} [tag]   a word in Devanagari for it, which a design may set as its ornament
+ * @property {{ label: string, href: string }} [localTime]  where to see this batch's times in the
+ *   reader's own zone, in place of the section's
  * @property {ScheduleSession[]} sessions
  *
  * @typedef {object} ScheduleSection  needs one batch with one session at least
@@ -162,6 +160,8 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} [batchesLabel]  what the choice between batches is called, for screen readers ('Batches')
  * @property {{ label: string, href: string }} [localTime]  where to see the times in the reader's own zone
  * @property {{ label: string, text: string }[]} [notes]
+ * @property {ProgramCta} [cta]  the call under the table, which goes with it when the section is off
+ * @property {string} [note]  a quiet line under the call
  *
  * @typedef {object} FaqSection  needs one question with its answer at least
  * @property {'faq'} kind
@@ -178,8 +178,10 @@ import { PHOTOS } from '../../assets.js';
 
 // Prototype: the registration flow comes later; this address has no page yet
 const cta = { label: 'Join the 42 Day Sankalp', href: '#/programs/panchakshari/register' };
-// Prototype: where the reader's own time is worked out has no page yet
-const LOCAL_TIME_HREF = '#/programs/panchakshari/local-time';
+// Where the reader's own time is worked out: the Hindi batch's first session on a world clock
+// (the English batch has none yet)
+const LOCAL_TIME = 'https://www.timeanddate.com/worldclock/fixedtime.html?p1=176&ah=1&am=30';
+const LOCAL_TIME_HREF_HINDI = `${LOCAL_TIME}&msg=Panchakshari+Naad+Sadhana+Hindi+Batch&iso=20270123T0630`;
 // The five Sundays of the sadhana, for both batches
 const SUNDAYS = ['2027-01-31', '2027-02-07', '2027-02-14', '2027-02-21', '2027-02-28'];
 const EMAIL = 'programs@saadho.org';
@@ -193,6 +195,9 @@ export const panchakshari = {
     lede: 'An invitation to Shiva. 30 minutes of Naad sadhana each day, preparing your inner self to receive Shiva’s grace on MahaShivRatri.',
   },
   cta,
+  // The section navigator under the header is off: the page is short enough to read through.
+  // (true brings it back, with the sections' own `navLabel`s)
+  sectionNav: false,
   factsLabel: 'The sadhana at a glance',
   // Prototype: draft copy, pending editorial approval. Short values, so each holds one line in
   // the phone's two columns
@@ -213,7 +218,7 @@ export const panchakshari = {
       title: 'This Sadhana is an Invitation to Shiva',
       lede: [
         'During the 42-day sadhana, we are not insisting on anything or asking anything from Shiva.',
-        { text: 'We are just inviting the grace of Shiva.', strong: true },
+        { text: 'We are inviting the grace of Shiva.', strong: true },
         'We are making ourselves ready and available with an open heart to receive his blessings on MahaShivRatri.',
       ],
       quote: {
@@ -228,44 +233,11 @@ export const panchakshari = {
       photo: { ...PHOTOS.listening },
     },
     {
-      kind: 'list',
-      id: 'what-opens',
-      navLabel: 'What you may notice',
-      eyebrow: 'Along the way',
-      title: 'Sadhana will bring in you…',
-      // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
-      // experience's word, name and emblem
-      emblem: 'sadhana',
-      items: [
-        {
-          text: 'A deep peace that stays within you long after the 30 minutes.',
-          tag: 'शान्ति',
-          name: 'Inner Peace',
-          emblem: 'dhyan',
-        },
-        { text: 'Scattered thoughts and energies gather into a calm focus.', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
-        {
-          text: 'A deep sense of harmony and oneness within, bringing your being into alignment.',
-          tag: 'समरसता',
-          name: 'Harmony & Alignment',
-          emblem: 'sangha',
-        },
-        { text: 'Old layers of karma and emotional weight begin to dissolve.', tag: 'कर्म-क्षय', name: 'Release Karmic Layers', emblem: 'karma' },
-        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
-        { text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.', tag: 'सात्विक', name: 'Sattvic Foods', emblem: 'seva' },
-        { text: 'Sleep that is deep and restful.', tag: 'विश्राम', name: 'Restful Sleep', emblem: 'gyan' },
-      ],
-      outro: [
-        { text: 'Its deepest gifts lie beyond words, unfolding within you as Shiva’s grace.', strong: true },
-      ],
-      cta,
-    },
-    {
       kind: 'mantra',
       id: 'mantra',
       navLabel: 'The mantra',
       eyebrow: 'The sadhana',
-      title: 'Panchakshari Naad, one sacred sound of Shiva',
+      title: 'Panchakshari Naad, the sacred sound of Shiva',
       terms: [
         { word: 'Panch', meaning: 'five' },
         { word: 'Akshar', meaning: 'syllable' },
@@ -295,61 +267,123 @@ export const panchakshari = {
       ],
     },
     {
+      kind: 'list',
+      id: 'what-opens',
+      navLabel: 'What you may notice',
+      eyebrow: 'Along the way',
+      title: 'You Begin to Experience during Sadhana',
+      // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
+      // experience's word, name and emblem
+      emblem: 'sadhana',
+      items: [
+        {
+          text: 'A deep peace that stays within you long after the 30 minutes.',
+          tag: 'शान्ति',
+          name: 'Inner Peace',
+          emblem: 'dhyan',
+        },
+        { text: 'Scattered thoughts and energies gather into a calm focus.', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
+        {
+          text: 'A deep sense of harmony and oneness within, bringing your being into alignment.',
+          tag: 'समरसता',
+          name: 'Harmony & Alignment',
+          emblem: 'sangha',
+        },
+        { text: 'Old layers of karma and emotional weight begin to dissolve.', tag: 'कर्म-क्षय', name: 'Release Karmic Layers', emblem: 'karma' },
+        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
+        { text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.', tag: 'सात्विक', name: 'Sattvic Foods', emblem: 'seva' },
+        { text: 'Sleep that is deep and restful.', tag: 'विश्राम', name: 'Restful Sleep', emblem: 'gyan' },
+      ],
+      outro: [
+        { text: 'Its deepest gifts lie beyond words, unfolding within you as Shiva’s grace.', strong: true },
+      ],
+      cta,
+    },
+    {
       kind: 'steps',
       id: 'rhythm',
-      navLabel: 'Dates & times',
+      navLabel: 'How it works',
       eyebrow: 'The rhythm',
-      title: 'Sadhana Schedule',
+      title: '42 Day Sadhana',
       // Prototype: pending editorial approval. The span and each step's days and mark. Day 1 is
       // Sat 23 January and Day 42 Fri 5 March, the completion with Gurudev in the schedule;
       // MahaShivRatri is the night after, Sat 6 March 2027, which is "42 days before
-      // MahaShivRatri" counted from 23 January, as the note says
+      // MahaShivRatri" counted from 23 January, as the schedule's note says
       span: { start: '2027-01-23', days: 42 },
-      // Each step's hour is in the program's zone (the reader's own is shown first where it
-      // differs); a batch is chosen with tabs, as the schedule's was
-      zone: { offset: '+05:30', label: 'IST', yours: 'your time' },
-      batches: [
-        { id: 'hindi', label: 'Hindi Batch', lang: 'hi' },
-        { id: 'english', label: 'English Batch', lang: 'en' },
-      ],
-      localTime: { label: 'Check the time where you are', href: LOCAL_TIME_HREF },
       steps: [
         {
+          label: 'Day 1',
           title: 'Receive the Sadhana',
           text: 'Gurudev initiates you into the Panchakshari Naad Sadhana, and you receive his guided sadhana audio.',
           on: ['2027-01-23'],
-          times: { hindi: { from: '06:30', to: '08:00' }, english: { from: '18:30', to: '20:00' } },
           mark: 'drop',
         },
         {
+          label: 'Days 1 – 42',
           title: 'Sit in Sadhana Daily',
           text: 'For 42 days, you meditate with the Panchakshari Naad of Shiva, using the guided audio.',
           duration: '30 minutes a day',
           mark: 'dot',
         },
         {
+          label: 'Five Sundays',
           title: 'Collective Sadhana with the Sangha',
           text: 'You join the sangha online for a collective naad sadhana.',
           on: SUNDAYS,
-          times: { hindi: { from: '06:30', to: '07:30' }, english: { from: '18:30', to: '19:30' } },
           mark: 'dot',
         },
         {
+          label: 'Day 42',
           title: 'Completion with Gurudev',
           text: 'The Sadhana culminates with meditation and satsang with Gurudev.',
           on: ['2027-03-05'],
-          times: { hindi: { from: '06:30', to: '08:00' }, english: { from: '18:30', to: '20:00' } },
           mark: 'drop',
         },
         {
+          label: 'MahaShivRatri',
           title: 'MahaShivRatri, the Night of Grace',
           text: 'You meet the Great Night silent, still and open. If you meditate deeply that night, you can feel a shift of energy, within you and around you, at each of its auspicious turning points.',
           on: ['2027-03-06'],
           mark: 'flame',
         },
       ],
+    },
+    {
+      kind: 'schedule',
+      id: 'schedule',
+      navLabel: 'Dates & times',
+      eyebrow: 'The schedule',
+      title: 'Sadhana Schedule',
+      zone: { offset: '+05:30', label: 'IST', yours: 'your time' },
+      // Prototype: each batch's tag is draft, pending editorial approval: the hour it sits in
+      // India, उषा (dawn: 6:30 AM is before sunrise through the 42 days) and सन्ध्या (dusk)
+      batches: [
+        {
+          id: 'hindi',
+          label: 'Hindi Batch',
+          lang: 'hi',
+          tag: 'उषा',
+          localTime: { label: 'Check the time where you are', href: LOCAL_TIME_HREF_HINDI },
+          sessions: [
+            { name: 'Receive the sadhana from Gurudev', on: ['2027-01-23'], from: '06:30', to: '08:00' },
+            { name: 'Collective Sadhana with the Sangha', on: SUNDAYS, from: '06:30', to: '07:30' },
+            { name: 'Completion with Gurudev', on: ['2027-03-05'], from: '06:30', to: '08:00' },
+          ],
+        },
+        {
+          id: 'english',
+          label: 'English Batch',
+          lang: 'en',
+          tag: 'सन्ध्या',
+          sessions: [
+            { name: 'Receive the sadhana from Gurudev', on: ['2027-01-23'], from: '18:30', to: '20:00' },
+            { name: 'Collective Sadhana with the Sangha', on: SUNDAYS, from: '18:30', to: '19:30' },
+            { name: 'Completion with Gurudev', on: ['2027-03-05'], from: '18:30', to: '20:00' },
+          ],
+        },
+      ],
       cta,
-      note: 'Registration is open until 20 January 2027. The sadhana begins on 23 January 2027, 42 days before MahaShivRatri.',
+      note: 'Registration is open until 20 January 2027. The sadhana begins on 23 January 2027.',
     },
     {
       kind: 'faq',
@@ -373,9 +407,9 @@ export const panchakshari = {
           q: 'Where do I take part?',
           a: [
             'Online, from wherever you are. All timings are in IST. ',
-            // Prototype: to the rhythm above, which shows each time in the reader's own zone,
+            // Prototype: to the schedule above, which shows each time in the reader's own zone,
             // until the page this link stands for exists
-            { text: 'Check the time where you are', section: 'rhythm' },
+            { text: 'Check the time where you are', section: 'schedule' },
             '.',
           ],
         },

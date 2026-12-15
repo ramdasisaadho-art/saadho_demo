@@ -8,9 +8,6 @@ import { SectionHead } from '../SectionHead.jsx';
 import { useAsk } from './useAsk.js';
 import './faq-ask.css';
 
-// A page's number on the card, as an index is numbered (04 / 15)
-const folio = (n) => String(n).padStart(2, '0');
-
 /**
  * The questions asked one at a time: a sheet of paper on the sand holds the question asked and
  * its answer, and under it every question waits as a chip, its words on a pill. Asking one
@@ -20,11 +17,10 @@ const folio = (n) => String(n).padStart(2, '0');
  * sees what they have covered, and can still ask any again. The first starts asked, so the
  * card is never empty. On a phone the card holds its place under the header while the chips
  * scroll beneath it; on a laptop the chips stand in a column beside it. The card is as tall as
- * its tallest answer, so nothing moves under the finger as the answers change. A quiet control
+ * the answer asked, gliding to the next one's height as the page turns. A quiet control
  * under the head lays every question and answer out on one sheet instead, for reading straight
  * through, and takes them back. (Suggested questions beside a program's helper, and a game's
- * dialogue choices and collected entries, reinterpreted; the app's cards; an index's
- * numbering.) Same props as FaqPlain, with the control's words (showAll, hideAll).
+ * dialogue choices and collected entries, reinterpreted; the app's cards.) Same props as FaqPlain, with the control's words (showAll, hideAll).
  */
 export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
   const baseId = useId();
@@ -62,8 +58,9 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
         </ul>
       ) : (
         <div className="faq-ask__stage arrive" data-hold={hold || undefined}>
-          {/* Every page lies in the card, one over another, so it is as tall as the tallest;
-              only the one asked shows, and is read out when it changes */}
+          {/* Every page lies in the card, one over another, so the old and new can cross; the
+              card is as tall as the one asked (useAsk), which alone shows, and is read out
+              when it changes */}
           <div
             ref={card}
             id={cardId}
@@ -85,11 +82,6 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
                 <p className="faq-ask__a t-body">
                   <RichText value={item.a} />
                 </p>
-                {several && (
-                  <p className="faq-ask__folio t-label" aria-hidden="true">
-                    <span className="faq-ask__folio-at">{folio(i + 1)}</span> / {folio(items.length)}
-                  </p>
-                )}
               </div>
             ))}
           </div>

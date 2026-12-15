@@ -53,10 +53,16 @@
 
 /* ---------- The card ---------- */
 
-/* Its pages share one cell, so it is as tall as the tallest */
+/* Its pages share one cell, so the old and new can cross; its height is the asked page's
+   (--ask-h, which useAsk measures), glided to as the page turns, and the cell is as tall as
+   the card, whatever the longest page is. Under reduced motion it changes at once */
 .faq-ask__card {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--ask-h, auto);
+  overflow: clip;
   scroll-margin-top: var(--ask-top);
+  transition: height calc(var(--dur-slow) * var(--motion)) var(--ease);
 }
 
 /* Holding its place, it lies over the questions as they scroll beneath it */
@@ -78,6 +84,8 @@
 
 .faq-ask__page {
   grid-area: 1 / 1;
+  /* Its own height, which the card takes */
+  align-self: start;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -127,7 +135,7 @@
 }
 
 /* The question at the head of the page, where the eye lands when it turns; the answer under
-   it, and the card's spare room below them, over its number */
+   it. */
 .faq-ask__q {
   color: var(--section-ink);
 }
@@ -135,19 +143,7 @@
 .faq-ask__a {
   max-width: var(--measure);
   margin-top: var(--section-eyebrow-gap);
-  margin-bottom: auto;
   color: var(--section-ink-2);
-}
-
-/* The page's number at its foot, as an index is numbered: the card's foot, whatever the
-   length of the answer above it */
-.faq-ask__folio {
-  padding-top: var(--section-item-gap);
-  color: var(--ink-3);
-}
-
-.faq-ask__folio-at {
-  color: var(--section-accent);
 }
 
 /* ---------- The questions ---------- */

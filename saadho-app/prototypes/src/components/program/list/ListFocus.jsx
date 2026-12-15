@@ -2,7 +2,6 @@ import { useId, useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useInView } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
-import { Ornament } from '../../icons/Ornament.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import { Section } from '../Section.jsx';
 import { Lines } from '../Lines.jsx';
@@ -14,12 +13,11 @@ import './list-focus.css';
 /**
  * A list held one experience at a time, on the night: the chosen one's emblem large in a
  * lamp's light, painted on afresh each time it is chosen, with its name and its sentence under
- * it; beneath them, every experience's emblem small, strung on one stroke of the brush like
- * the beads of a mala. The reader touches a bead to bring that experience into the light,
- * swipes the light sideways for the next, or, by keyboard, moves along the beads with the
- * arrow keys (a tablist). So the whole list is seen at once, as signs, and read one at a
- * time, and the section stays about one phone screen tall, however many there are. The
- * light holds the tallest experience's room, so nothing below it moves as the choice changes.
+ * it; beneath them, a row of dots, one for each experience, the chosen one's drawn out in gold,
+ * as any carousel's. The reader touches a dot to bring that experience into the light, swipes
+ * the light sideways, or, by keyboard, moves along the dots with the arrow keys (a tablist).
+ * So the section stays about one phone screen tall, however many there are. The light holds the
+ * tallest experience's room, so nothing below it moves as the choice changes.
  * Same props as ListPlain; an item's `name` heads it, and without one its sentence is alone.
  */
 export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
@@ -60,9 +58,8 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
         })}
       </div>
       {many && (
-        <div className="list-focus__mala">
-          <Ornament className="list-focus__thread" name="rule-l" stretch />
-          <div className="list-focus__beads" role="tablist" aria-label={title} onKeyDown={onTabKey}>
+        <div className="list-focus__controls">
+          <div className="list-focus__dots" role="tablist" aria-label={title} onKeyDown={onTabKey}>
             {items.map((item, i) => (
               <button
                 key={i}
@@ -70,25 +67,19 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
                 type="button"
                 role="tab"
                 id={tabId(i)}
-                className={cx('list-focus__bead', i === current && 'is-current')}
+                className={cx('list-focus__dot', i === current && 'is-current')}
                 aria-selected={i === current}
                 aria-controls={panelId(i)}
                 aria-label={item.name ?? item.text}
                 tabIndex={i === current ? 0 : -1}
                 onClick={() => choose(i)}
-              >
-                {item.emblem ? (
-                  <Emblem className="list-focus__sign" name={item.emblem} drawn={seen} />
-                ) : (
-                  <Ornament className="list-focus__dot" name="dot" />
-                )}
-              </button>
+              />
             ))}
           </div>
         </div>
       )}
+      {outro && <p className="list-focus__outro t-statement-m"><Lines value={outro} /></p>}
       {cta && <SectionCta cta={cta} />}
-      {outro && <p className="list-focus__outro t-body"><Lines value={outro} /></p>}
     </Section>
   );
 }
