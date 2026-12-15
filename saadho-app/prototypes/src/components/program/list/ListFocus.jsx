@@ -1,6 +1,7 @@
 import { useId, useRef } from 'react';
+import { SECTION_SPLIT } from '../../../lib/breakpoints.js';
 import { cx } from '../../../lib/cx.js';
-import { useInView } from '../../../lib/hooks.js';
+import { useInView, useMediaQuery } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import { Section } from '../Section.jsx';
@@ -8,6 +9,7 @@ import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { useChoice } from './useChoice.js';
+import { useRowScroll } from './useRowScroll.js';
 import './list-focus.css';
 
 /**
@@ -18,32 +20,52 @@ import './list-focus.css';
  * the light sideways, or, by keyboard, moves along the dots with the arrow keys (a tablist).
  * So the section stays about one phone screen tall, however many there are. The light holds the
  * tallest experience's room, so nothing below it moves as the choice changes.
+ * On a laptop (SECTION_SPLIT) the first three stand side by side, and the rest wait along the
+ * row, which scrolls sideways and snaps to each; the dots then mark where the row stands, and
+ * touching one brings that experience to the start of it.
  * Same props as ListPlain; an item's `name` heads it, and without one its sentence is alone.
  */
+
+// How many experiences stand in the row at once on a laptop
+const SHOWN = 3;
+
 export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
   const base = useId();
   const tabs = useRef([]);
   const stage = useRef(null);
   const seen = useInView(stage, 0.5);
+  const spread = useMediaQuery(SECTION_SPLIT) && items.length > SHOWN;
   const { current, choose, onTabKey, swipe } = useChoice(items.length, tabs);
+  const row = useRowScroll(stage, SHOWN);
+  // A row has as many places to stand as there are experiences past the first screenful
+  const places = spread ? items.length - SHOWN + 1 : items.length;
+  const at = spread ? Math.min(row.first, places - 1) : current;
+  const pick = spread ? row.scrollTo : choose;
   const tabId = (i) => `${base}-tab-${i}`;
   const panelId = (i) => `${base}-panel-${i}`;
   const many = items.length > 1;
+  // On the night's one-at-a-time stage, the chosen one is lit; in the row, all that have come into it
+  const litAt = (i) => (spread ? i < row.reach : i === current);
 
   return (
-    <Section id={id} surface="night" className="list-focus">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" />
-      <div ref={stage} className="list-focus__stage" {...(many ? swipe : null)}>
+    <Section id={id} surface="night" column={false} className="list-focus">
+      <SectionHead className="list-focus__head" id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" />
+      <div
+        ref={stage}
+        className={cx('list-focus__stage', spread && 'list-focus__stage--row')}
+        onScroll={spread ? row.onScroll : undefined}
+        {...(many && !spread ? swipe : null)}
+      >
         {items.map((item, i) => {
-          const on = i === current;
+          const on = litAt(i);
           return (
             <div
               key={i}
               id={panelId(i)}
               className={cx('list-focus__panel', on && 'is-current')}
-              role={many ? 'tabpanel' : undefined}
-              aria-labelledby={many ? tabId(i) : undefined}
-              inert={!on}
+              role={many && !spread ? 'tabpanel' : undefined}
+              aria-labelledby={many && !spread ? tabId(i) : undefined}
+              inert={spread ? undefined : !on}
             >
               {item.emblem && (
                 <span className="list-focus__light">
@@ -59,26 +81,27 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
       </div>
       {many && (
         <div className="list-focus__controls">
-          <div className="list-focus__dots" role="tablist" aria-label={title} onKeyDown={onTabKey}>
-            {items.map((item, i) => (
+          <div className="list-focus__dots" role={spread ? undefined : 'tablist'} aria-label={title} onKeyDown={spread ? undefined : onTabKey}>
+            {items.slice(0, places).map((item, i) => (
               <button
                 key={i}
                 ref={(el) => (tabs.current[i] = el)}
                 type="button"
-                role="tab"
+                role={spread ? undefined : 'tab'}
                 id={tabId(i)}
-                className={cx('list-focus__dot', i === current && 'is-current')}
-                aria-selected={i === current}
-                aria-controls={panelId(i)}
+                className={cx('list-focus__dot', i === at && 'is-current')}
+                aria-selected={spread ? undefined : i === at}
+                aria-current={spread && i === at ? 'true' : undefined}
+                aria-controls={spread ? undefined : panelId(i)}
                 aria-label={item.name ?? item.text}
-                tabIndex={i === current ? 0 : -1}
-                onClick={() => choose(i)}
+                tabIndex={spread || i === at ? 0 : -1}
+                onClick={() => pick(i)}
               />
             ))}
           </div>
         </div>
       )}
-      {outro && <p className="list-focus__outro t-statement-m"><Lines value={outro} /></p>}
+      {outro && <p className="list-focus__outro t-lede"><Lines value={outro} /></p>}
       {cta && <SectionCta cta={cta} />}
     </Section>
   );

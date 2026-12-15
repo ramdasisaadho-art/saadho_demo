@@ -5,14 +5,14 @@
   See the whole hierarchy in a candidate with ?specimen=type&serif=<id>.
 
   Each candidate: its Google Fonts stylesheet (the weights and axes it really has), the
-  --font-serif stack, --serif-axes (`normal`: none of Fraunces' SOFT axis; optical
+  --font-serif stack, --serif-axes (`normal`: none of the SOFT axis a variable serif may have; optical
   size, where a font has one, stays automatic through font-optical-sizing), and the roles'
   weights it needs (weights: { role: weight }, setting --type-<role>-weight).
 */
 const gf = (spec) => `https://fonts.googleapis.com/css2?family=${spec}&display=swap`;
 const FALLBACK = "'Iowan Old Style', Georgia, serif";
 
-// The roles that speak in the light serif (300 in Fraunces: tokens.css)
+// The roles that speak in the light serif (the default's lightest, tokens.css)
 const LIGHT_ROLES = ['display', 'title', 'heading', 'statement-l', 'statement-m', 'statement-s', 'statement-xs'];
 // A face whose lightest weight is `w`: the light roles take it, deliberately, rather than
 // the browser snapping to the nearest weight it has
@@ -24,14 +24,15 @@ export const SERIF_CANDIDATES = {
     url: gf('Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800'),
     stack: `'Newsreader', ${FALLBACK}`,
     axes: 'normal',
-    note: 'Calm editorial; the closest structural replacement for Fraunces.',
+    note: 'Calm editorial; a calm editorial serif.',
   },
-  literata: {
-    family: 'Literata',
-    url: gf('Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900'),
-    stack: `'Literata', ${FALLBACK}`,
+  playfair: {
+    family: 'Playfair Display',
+    url: gf('Playfair+Display:ital,wght@0,400..900;1,400..900'),
+    stack: `'Playfair Display', ${FALLBACK}`,
     axes: 'normal',
-    note: 'Bookish and soft; made for long reading.',
+    weights: lightest(400),
+    note: 'High-contrast display serif; the previous choice.',
   },
   cormorant: {
     family: 'Cormorant Garamond',
@@ -77,14 +78,6 @@ export const SERIF_CANDIDATES = {
     stack: `'Merriweather', ${FALLBACK}`,
     axes: 'normal',
     note: 'Sturdy and open; made for reading on screens.',
-  },
-  playfair: {
-    family: 'Playfair Display',
-    url: gf('Playfair+Display:ital,wght@0,400..900;1,400..900'),
-    stack: `'Playfair Display', ${FALLBACK}`,
-    axes: 'normal',
-    weights: lightest(400),
-    note: 'High-contrast display elegance (no dot-below letters: ṛ ṣ ṃ ḥ fall back).',
   },
 };
 

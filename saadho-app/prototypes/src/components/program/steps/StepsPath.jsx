@@ -70,9 +70,9 @@ export function StepsPath({ id, eyebrow, title, span, steps, cta, note }) {
                   />
                 </span>
                 {when && <p className="steps-path__when t-label">{when}</p>}
-                <h3 className="steps-path__title t-statement-s">{s.title}</h3>
-                {s.text && <p className="steps-path__text t-body-s">{s.text}</p>}
-                {s.duration && <p className="steps-path__time t-body-s">{s.duration}</p>}
+                <h3 className="steps-path__title t-statement-m">{s.title}</h3>
+                {s.text && <p className="steps-path__text t-body">{s.text}</p>}
+                {s.duration && <p className="steps-path__time t-body">{s.duration}</p>}
               </li>
             );
           })}

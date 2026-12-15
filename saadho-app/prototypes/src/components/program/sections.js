@@ -5,7 +5,7 @@
 import { ProseNight } from './prose/ProseNight.jsx';
 import { ListFocus } from './list/ListFocus.jsx';
 import { MantraMandala } from './mantra/MantraMandala.jsx';
-import { StepsPath } from './steps/StepsPath.jsx';
+import { StepsVerses } from './steps/StepsVerses.jsx';
 import { ScheduleDays } from './schedule/ScheduleDays.jsx';
 import { FaqAsk } from './faq/FaqAsk.jsx';
 
@@ -13,7 +13,7 @@ export const SECTION_KINDS = {
   prose: ProseNight,
   list: ListFocus,
   mantra: MantraMandala,
-  steps: StepsPath,
+  steps: StepsVerses,
   schedule: ScheduleDays,
   faq: FaqAsk,
 };

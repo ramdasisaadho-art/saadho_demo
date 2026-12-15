@@ -7,7 +7,7 @@
 
 .emblem {
   /* How slowly it paints: 1 is the pace of the design in saadho-animations */
-  --emblem-pace: 1.3;
+  --emblem-pace: 0.7;
   --emblem-gold: var(--ochre);
   display: block;
   width: 64px;

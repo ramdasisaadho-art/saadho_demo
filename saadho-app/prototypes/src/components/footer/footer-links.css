@@ -35,6 +35,17 @@
   max-width: 30ch;
 }
 
+/* The quote, in the serif and the brand's own colour, a step above the note */
+.footer-links__quote {
+  color: var(--footer-title, var(--clay-600));
+  text-wrap: balance;
+}
+
+/* The control that unfolds the columns (a phone), under the brand's words, from their edge */
+.footer-links__more {
+  margin-top: 20px;
+}
+
 /* However many columns the content makes (one for the plain links, one per section with
    pages), they share the width and wrap beneath each other when they no longer fit */
 .footer-links__cols {
@@ -101,7 +112,7 @@
 @media (max-width: 860px) {
   .footer-links__top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+    gap: 32px;
     margin-top: var(--footer-top-gap-narrow, var(--footer-top-gap, 4px));
   }
 

@@ -192,7 +192,7 @@ export const panchakshari = {
     // The face and folded hands on the right, clear of the words on the left and at the foot
     photo: { ...PHOTOS.receiving, position: '50% 30%', positionNarrow: '56% 30%' },
     title: '42 Day Panchakshari Naad Sadhana',
-    lede: 'An invitation to Shiva. 30 minutes of Naad sadhana each day, preparing your inner self to receive Shiva’s grace on MahaShivRatri.',
+    lede: 'An inner preparation to receive Shiva’s grace and blessings on the great night of MahaShivRatri.',
   },
   cta,
   // The section navigator under the header is off: the page is short enough to read through.
@@ -284,7 +284,7 @@ export const panchakshari = {
         },
         { text: 'Scattered thoughts and energies gather into a calm focus.', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
         {
-          text: 'A deep sense of harmony and oneness within, bringing your being into alignment.',
+          text: 'A deep sense of harmony and oneness within.',
           tag: 'समरसता',
           name: 'Harmony & Alignment',
           emblem: 'sangha',
@@ -321,8 +321,7 @@ export const panchakshari = {
         {
           label: 'Days 1 – 42',
           title: 'Sit in Sadhana Daily',
-          text: 'For 42 days, you meditate with the Panchakshari Naad of Shiva, using the guided audio.',
-          duration: '30 minutes a day',
+          text: 'For 42 days, 30 mins a day, you meditate with the Panchakshari Naad of Shiva, using the guided audio.',
           mark: 'dot',
         },
         {
@@ -383,7 +382,7 @@ export const panchakshari = {
         },
       ],
       cta,
-      note: 'Registration is open until 20 January 2027. The sadhana begins on 23 January 2027.',
+      note: 'Registration is open until 20\u00a0January\u00a02027. The sadhana begins on 23\u00a0January\u00a02027.',
     },
     {
       kind: 'faq',
@@ -446,7 +445,7 @@ export const panchakshari = {
     text: 'Make the sankalp.',
     note: '30 mins a day, for 42 days, and an open heart ready to receive Shiva’s grace & blessings on MahaShivRatri.',
     cta,
-    after: 'Registration is open until 20 January 2027. The sadhana begins on 23 January.',
+    after: 'Registration is open until 20\u00a0January\u00a02027. The sadhana begins on 23\u00a0January.',
     // The flame, lit over the page's last word
     mark: 'flame',
     // The 42 days as the mala's beads, and the count of days left to register (ClosingMala, ?closing=mala)

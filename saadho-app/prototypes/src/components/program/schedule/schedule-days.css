@@ -18,6 +18,11 @@
   --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
 }
 
+.schedule-days__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
 .schedule-days__list {
   max-width: var(--days-w);
   margin-inline: auto;
@@ -57,4 +62,32 @@
   margin-top: calc(var(--section-eyebrow-gap) / 2);
   color: var(--section-ink-2);
   text-wrap: balance;
+}
+
+/* ---------- A laptop: the sessions side by side ----------
+   One column each, between fine upright rules (the same lens, turned), in the order their days
+   come, so the whole of the schedule is read across at once. */
+@media (min-width: 64rem) {
+  .schedule-days__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+
+  .schedule-days__row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--section-item-gap) var(--section-head-gap);
+  }
+
+  .schedule-days__row + .schedule-days__row::before {
+    top: 50%;
+    left: 0;
+    width: var(--days-rule-h);
+    height: min(100%, var(--days-rule-w));
+    translate: 0 -50%;
+    clip-path: polygon(30% 0, 70% 0, 100% 50%, 70% 100%, 30% 100%, 0 50%);
+  }
 }

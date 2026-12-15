@@ -109,6 +109,9 @@ export const DEFAULT_NAV = {
   // some), and Donate: those without pages together in the first, each with pages in its own.
   footer: {
     note: 'Sunday Satsang with Gurudev, every week at 8:00 AM IST.',
+    quote: 'Raising the consciousness of humanity one seeker at a time',
+    moreLinks: 'More links',
+    fewerLinks: 'Fewer links',
     copyright: 'Saadho',
     links: [
       { label: 'Privacy', href: '#/privacy' },

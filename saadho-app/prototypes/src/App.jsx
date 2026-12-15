@@ -25,7 +25,7 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
     ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons
-    ?serif=newsreader                 try another serif in place of Fraunces (ids in fontPreview.js)
+    ?serif=newsreader                 try another serif in place of Literata (ids in fontPreview.js)
     ?specimen=type                    the type specimen in place of the page: every role, its
                                       values read live (with ?serif=… to judge a face across them all)
     #/satsang                         the Satsang page (with its dark footer); any other address shows

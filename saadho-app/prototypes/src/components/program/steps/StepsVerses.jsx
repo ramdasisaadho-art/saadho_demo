@@ -5,27 +5,24 @@ import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { Lamplight } from '../Lamplight.jsx';
-import { Invocation } from '../prose/Invocation.jsx';
+import { whenOf } from './stepDays.js';
 import { useWalk } from './useWalk.js';
 import './steps-verses.css';
 
-// Verse numbers in Devanagari digits (१ २ ३), as a scripture numbers its verses
-const devanagari = new Intl.NumberFormat('hi-IN-u-nu-deva');
-
 /**
- * Steps as numbered verses (the numbered rows of the Stitch pages, made ours): each led by its
- * number in Devanagari, large, in clay, written on by hand as the reader comes to it, then its
- * title in the serif and its words; between two verses, the brush's divider (rule-left · dot ·
- * rule-right) is drawn out from its dab. The last step is the night the others lead to: it
+ * Steps as verses (the numbered rows of the Stitch pages, made ours), but led by when each
+ * happens rather than by a number: "Day 1", "Days 1 – 42", "Five Sundays", large, in clay, and
+ * coming up as the reader comes to it, then its title in the serif and its words; between two
+ * verses, the brush's divider (rule-left · dot · rule-right) is drawn out from its dab. The last step is the night the others lead to: it
  * is set on a band of night from edge to edge (`data-nav="dark"`, so the header turns smoky
  * over it), and in place of a number it has a lamp: its marker (a flame by default), put down
  * as it is reached, whose light comes up around it and breathes.
  * Night is the section's own here, not a surface: MahaShivRatri is the Great Night, and it is
  * one held moment at the foot of the sand. On a laptop the verses before it stand in a row,
- * over the band. Same props as StepsPlain; it has no place for the span, and of the markers
- * only for the last step's.
+ * over the band. Same props as StepsPlain, plus `span` for the times; of the markers only the
+ * last step's is drawn.
  */
-export function StepsVerses({ id, eyebrow, title, steps, cta, note }) {
+export function StepsVerses({ id, eyebrow, title, span, steps, cta, note }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
@@ -52,20 +49,18 @@ export function StepsVerses({ id, eyebrow, title, steps, cta, note }) {
                     <Ornament className="steps-verses__rule" name="rule-right" drawn={read} />
                   </span>
                 )}
-                <div className="steps-verses__number" aria-hidden="true">
-                  {night ? (
-                    <>
-                      <span className="steps-verses__glow">
-                        <Lamplight lit={read} />
-                      </span>
-                      <Ornament className="steps-verses__flame" name={s.mark ?? 'flame'} drawn={read} />
-                    </>
-                  ) : (
-                    <Invocation className="steps-verses__numeral" text={devanagari.format(i + 1)} size="xxl" lang="hi" written={read} />
-                  )}
-                </div>
+                {night ? (
+                  <div className="steps-verses__lamp" aria-hidden="true">
+                    <span className="steps-verses__glow">
+                      <Lamplight lit={read} />
+                    </span>
+                    <Ornament className="steps-verses__flame" name={s.mark ?? 'flame'} drawn={read} />
+                  </div>
+                ) : (
+                  <p className={cx('steps-verses__when t-heading', read && 'is-read')}>{s.label ?? whenOf(s, span)}</p>
+                )}
                 <h3 className="steps-verses__title t-statement-m">{s.title}</h3>
-                {s.text && <p className="steps-verses__text t-body-s">{s.text}</p>}
+                {s.text && <p className="steps-verses__text t-body">{s.text}</p>}
               </li>
             );
           })}

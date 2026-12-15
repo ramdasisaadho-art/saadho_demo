@@ -44,14 +44,14 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
     [batch],
   );
   return (
-    <Section id={id} surface="night" className="schedule-days">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<ScheduleSpan batches={batches} />} />
+    <Section id={id} surface="night" column={false} className="schedule-days">
+      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<ScheduleSpan batches={batches} />} />
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (
             <li key={i} className="schedule-days__row">
-              <p className="schedule-days__when t-statement-s">{whenOf(s.on)}</p>
-              <ScheduleTime className="schedule-days__time" session={s} zone={zone} size="body-s" />
+              <p className="schedule-days__when t-statement-m">{whenOf(s.on)}</p>
+              <ScheduleTime className="schedule-days__time" session={s} zone={zone} size="body" />
               <h3 className="schedule-days__name t-body">{s.name}</h3>
             </li>
           ))}

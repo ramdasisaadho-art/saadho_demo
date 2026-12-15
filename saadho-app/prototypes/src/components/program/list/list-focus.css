@@ -14,6 +14,12 @@
   --focus-out: var(--dur-quick) var(--ease-tone);
 }
 
+/* The head keeps a reading column, though the row below it is wider on a laptop */
+.list-focus__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
 /* The light: every experience is laid in the same place, so it holds the tallest one's room
    and nothing below moves as the choice changes. A swipe sideways is read here; the page
    keeps its own scroll up and down */
@@ -140,12 +146,42 @@
   max-width: var(--measure);
   margin: var(--section-head-gap) auto 0;
   text-align: center;
-  /* The same words as the experience above it: its serif, its size and its ink */
-  color: var(--section-ink);
+  /* The sans, in the gold of the dots and the names: a quiet closing line after the serif's */
+  color: var(--focus-gold);
   text-wrap: balance;
 }
 
-/* A strong line in it keeps the serif's own weight, as the experiences do */
-.list-focus__outro strong {
+/* Its strong line keeps the closing's own weight and gold, not the strong's cream */
+.list-focus__outro .lines__line strong {
+  color: inherit;
   font-weight: inherit;
+}
+
+/* ---------- A laptop: three side by side, the rest along the row ----------
+   The experiences stand in one row that scrolls sideways and snaps to each, three in view,
+   each with its own light; one not yet come into the row waits unseen (the panel's own fade).
+   The row is as wide as three need, and keeps a little air above and below, which its
+   scrolling would otherwise cut the lamps' light at. */
+@media (min-width: 64rem) {
+  .list-focus__stage--row {
+    --row-gap: var(--section-head-gap);
+    display: flex;
+    gap: var(--row-gap);
+    max-width: 64rem;
+    margin-block: -3rem;
+    padding-block: 3rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+
+  .list-focus__stage--row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .list-focus__stage--row .list-focus__panel {
+    flex: 0 0 calc((100% - 2 * var(--row-gap)) / 3);
+    scroll-snap-align: start;
+  }
 }

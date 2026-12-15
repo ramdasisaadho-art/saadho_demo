@@ -1,6 +1,7 @@
 /* The letter (ProseLetter.jsx): one centred axis, a column a little narrower than reading
    text needs, and the room between the parts doing the work of rules. Its parts follow one
-   another by the same two gaps, so every design's voice slots in alike. */
+   another by the same two gaps, so every design's voice slots in alike. On a laptop it splits
+   in two: the head on the left, everything read on the right. */
 
 .prose-letter {
   /* An invitation is held in the hand: narrower than the page's reading column */
@@ -18,13 +19,26 @@
 }
 
 .prose-letter__head {
+  margin-bottom: 0;
+}
+
+/* The opening lines are the head's own: the gap that follows them is the letter's */
+.prose-letter__lede {
   margin-bottom: var(--letter-voice-gap);
+}
+
+.prose-letter__main {
+  margin-top: var(--letter-voice-gap);
+}
+
+.prose-letter__main:has(> .prose-letter__lede:first-child) {
+  margin-top: 0;
 }
 
 /* A strong line in the opening is spoken in the voice's own type, the serif of Gurudev's
    words below it, not the sans's bold, so the two read as one voice (a role's tokens, where a
    class can't reach) */
-.prose-letter__head .lines__line strong {
+.prose-letter__lede .lines__line strong {
   font: var(--font-statement-m);
   letter-spacing: var(--type-statement-m-track);
   font-variation-settings: var(--serif-axes);
@@ -67,4 +81,59 @@
 
 .prose-letter__coda {
   color: var(--section-ink);
+}
+
+/* ---------- A laptop: the head beside what is read ----------
+   The head stands on the left; the opening lines, the voice,
+   the paragraphs and the close are read down the right, set from the left, as a letter's
+   text is. The voice, the lamp's, stands under both on the page's own axis. */
+@media (min-width: 64rem) {
+  .prose-letter__sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(48px, 7vw, 120px);
+    align-items: start;
+    max-width: none;
+    text-align: start;
+  }
+
+  .prose-letter__sheet > :not(.prose-letter__head, .prose-letter__main) {
+    grid-column: 1 / -1;
+  }
+
+  .prose-letter__head {
+    text-align: start;
+  }
+
+  /* Its parts become the grid's own, so the voice can leave the right column */
+  .prose-letter__main {
+    display: contents;
+  }
+
+  .prose-letter__lede,
+  .prose-letter__body,
+  .prose-letter__close {
+    grid-column: 2;
+    max-width: var(--letter-w);
+  }
+
+  /* The opening lines read a size up from a phone's, beside a title this large: the small
+     serif's role, then the voice's own for the strong line (a role's tokens, as above) */
+  .prose-letter__lede {
+    font: var(--font-statement-s);
+    letter-spacing: var(--type-statement-s-track);
+    font-variation-settings: var(--serif-axes);
+  }
+
+  .prose-letter__lede .lines__line strong {
+    font: var(--font-statement-l);
+    letter-spacing: var(--type-statement-l-track);
+    font-variation-settings: var(--serif-axes);
+  }
+
+  /* The voice stands on the page's own axis, under both: centred */
+  .prose-letter__voice {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
 }

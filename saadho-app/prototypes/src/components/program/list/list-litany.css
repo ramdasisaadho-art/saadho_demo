@@ -62,7 +62,7 @@
   padding-block: calc(var(--section-item-gap) * 1.5);
 }
 
-/* ॥ ३ ॥ in the Devanagari face (Fraunces has no Devanagari digits), at the smallest felt
+/* ॥ ३ ॥ in the Devanagari face (the serif has no Devanagari digits), at the smallest felt
    line's size: a number under the verse, not a heading over it */
 .list-litany__verse {
   display: block;

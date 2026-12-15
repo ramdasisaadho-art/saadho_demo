@@ -79,10 +79,15 @@ export function useReveal() {
   return ref;
 }
 
+// The most of an element that must show before it counts as arrived
+const ARRIVE_AT_MOST = 0.2;
+
 /**
  * Whether the element in `ref` has come into view. Once it has, it stays true: things
  * that arrive (an emblem painting itself on, a photo's colour blooming) arrive once.
- * `amount`: how much of it must be showing, 0–1.
+ * `amount`: how much of it must be showing, 0–1, up to a fifth of it: things arrive as they
+ * come on screen, not once the reader has scrolled past most of them (a tall figure would
+ * otherwise wait for more of itself than the screen can show).
  */
 export function useInView(ref, amount = 0.3) {
   const [inView, setInView] = useState(false);
@@ -100,7 +105,7 @@ export function useInView(ref, amount = 0.3) {
           io.disconnect();
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: amount },
+      { rootMargin: '0px 0px -4% 0px', threshold: Math.min(amount, ARRIVE_AT_MOST) },
     );
     io.observe(el);
     return () => io.disconnect();

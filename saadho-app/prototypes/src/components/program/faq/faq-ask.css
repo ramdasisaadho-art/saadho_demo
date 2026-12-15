@@ -15,8 +15,10 @@
   --ask-bar: 0px;
   --ask-air: var(--section-eyebrow-gap);
   --ask-top: calc(var(--nav-h) + var(--ask-bar) + var(--ask-air));
-  /* The card's margin of paper round its words */
-  --ask-pad: clamp(24px, 24px + 16 * var(--type-grow), 40px);
+  /* The margin of paper round the card's words, which is also the room either side of a
+     question's words in its chip: the words of the card and of the questions start on the
+     same line from their edges */
+  --ask-pad: clamp(20px, 20px + 6 * var(--type-grow), 26px);
   /* A page turning: the old words lift away quickly; once they have mostly gone, the new
      question rises into place, slowly, and its answer a breath after it */
   --ask-rise: 10px;
@@ -38,7 +40,17 @@
 /* The control that lays every answer out, close under the head so it reads as the head's own */
 .faq-ask__all {
   display: flex;
-  margin: calc(var(--section-head-gap) * -0.5) 0 calc(var(--section-head-gap) * 0.5);
+  margin: calc(var(--section-head-gap) * -0.8) 0 calc(var(--section-head-gap) * 0.5);
+}
+
+/* Its words in sentence case, in the small body's voice, not the label's capitals (the
+   role's tokens, where the button's own role class can't be swapped) */
+.faq-ask__toggle {
+  font: var(--font-body-s);
+  letter-spacing: var(--type-body-s-track);
+  text-transform: none;
+  /* Flush with the head's left edge, as the card is */
+  padding-inline: 0;
 }
 
 /* A sheet of paper laid on the sand: the lighter sheet with the page's grain, lifted by a
@@ -164,12 +176,12 @@
    tall enough for a finger. Its state changes as light does, unhurried */
 .faq-ask__chip {
   /* The room either side of the words; a question's dab is put down in the room before them */
-  --chip-pad: 22px;
+  --chip-pad: var(--ask-pad);
   --dab: 8px;
   display: flex;
   align-items: flex-start;
   min-height: 44px;
-  padding: 10px var(--chip-pad);
+  padding: 12px var(--chip-pad);
   border: 1px solid var(--section-line);
   border-radius: var(--r-lg);
   background-color: var(--paper-sheet);
@@ -256,19 +268,49 @@
 }
 
 /* ---------- A laptop: the card on one side, holding its place; the chips in a column on
-   the other ---------- */
+   the other, from the top of the section ----------
+   The head, the control and the card are rows of the left column; the questions, taken out of
+   their stage (display: contents), run down the right beside all three, so the first stands
+   level with the label. An answer shown alone, or every one on a sheet, takes the left's width
+   or the whole of it. */
 
 @container (width >= 52rem) {
-  .faq-ask__stage {
+  .faq-ask__layout {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
     column-gap: clamp(32px, 5cqi, 72px);
     align-items: start;
   }
 
+  .faq-ask__head {
+    grid-area: 1 / 1;
+  }
+
+  .faq-ask__all {
+    grid-area: 2 / 1;
+  }
+
+  .faq-ask__stage {
+    display: contents;
+  }
+
+  /* The card stays in view beside the long column of questions, under the header */
+  .faq-ask__card {
+    grid-area: 3 / 1;
+    position: sticky;
+    top: var(--ask-top);
+    z-index: 1;
+  }
+
   .faq-ask__chips {
+    grid-area: 1 / 2 / 4 / 3;
     flex-direction: column;
     align-items: flex-start;
     margin-top: 0;
+  }
+
+  .faq-ask__list {
+    grid-area: 3 / 1 / 4 / 3;
   }
 }

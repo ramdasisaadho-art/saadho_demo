@@ -114,7 +114,7 @@
 }
 
 .steps-path__text {
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: var(--section-eyebrow-gap);
   color: var(--section-ink-2);
   text-wrap: pretty;
 }
@@ -160,9 +160,4 @@
 .steps-path__time {
   margin-top: calc(var(--section-eyebrow-gap) / 2);
   color: var(--section-ink);
-}
-
-/* A label that runs to two lines (the several days of a step) keeps room between them */
-.steps-path__when {
-  line-height: 1.5;
 }

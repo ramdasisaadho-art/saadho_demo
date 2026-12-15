@@ -14,6 +14,13 @@
   overflow-x: clip;
 }
 
+/* The head, the band and the paragraphs, in this order down a phone's one column; on a laptop
+   the band stands beside the other two (below) */
+.mantra-mandala__layout {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
 /* The name, word by word: under the title, as the head's mark */
 .mantra-mandala__terms {
   margin-top: var(--section-title-gap);
@@ -269,4 +276,63 @@
 /* What Om is, inside the band under the figure: the band's ink, a little room from the figure */
 .mantra-mandala__om-text--in {
   margin-top: var(--section-item-gap);
+}
+
+/* ---------- A laptop: the mantra beside the words about it ----------
+   The head and the paragraphs on the left, set from the left; the band on the right as a
+   card of its colour, as tall as the three, its figure centred in it. */
+@media (min-width: 64rem) {
+  .mantra-mandala__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(48px, 7vw, 120px);
+    max-width: none;
+  }
+
+  .mantra-mandala__head {
+    grid-area: 1 / 1;
+    margin-bottom: var(--section-item-gap);
+    text-align: start;
+  }
+
+  /* What Om is, under the lines that name the elements, in the ink of the paper */
+  .mantra-mandala__om-text--beside {
+    grid-area: 2 / 1;
+    align-self: start;
+    max-width: none;
+    margin: 0;
+    text-align: start;
+  }
+
+  .mantra-mandala__body {
+    grid-area: 3 / 1;
+    align-self: start;
+    margin: var(--section-head-gap) 0 0;
+    text-align: start;
+  }
+
+  .mantra-mandala__layout > .mantra-mandala__frame,
+  .mantra-mandala__layout > .mantra-mandala__band {
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  /* A card, not a band from edge to edge: its colour stops at its own edges */
+  .mantra-mandala__band {
+    padding-inline: var(--section-head-gap);
+    border-radius: var(--r-lg);
+  }
+
+  .mantra-mandala__band::before {
+    inset: 0;
+    border-radius: inherit;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .mantra-mandala__terms {
+    text-align: center;
+  }
 }

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
+import { SECTION_SPLIT } from '../../../lib/breakpoints.js';
 import { cx } from '../../../lib/cx.js';
-import { useInView } from '../../../lib/hooks.js';
+import { useInView, useMediaQuery } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { useWash } from '../../watercolor/useWatercolor.js';
@@ -28,7 +29,9 @@ const BEADS_BETWEEN = 2;
  * figure; what Om is and the paragraphs follow on the paper. A syllable's emblem, once drawn,
  * stands outside the ring over its reading. What Om is (`om.text`) closes the band, under the figure. With the page's wash on (useWash), the band comes
  * up out of the paper in a wash of its own colour and thins out into it again
- * (WatercolorFrame). Same props as MantraPlain.
+ * (WatercolorFrame). On a laptop the head and the paragraphs stand on the left and the band,
+ * as a card of its colour, on the right, so the mantra is read beside the words about it, not
+ * under them, and what Om is stands under the head's lines instead of in the band. Same props as MantraPlain.
  *
  * tone: the band's colour, a design choice rather than content (MantraMandalaGold sets it).
  *   'clay': cream words on clay, the light added to it (screen) as the invitation's diya's;
@@ -39,13 +42,17 @@ const BEADS_BETWEEN = 2;
 export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bridge, om, body, tone = 'clay' }) {
   const ref = useRef(null);
   const recited = useInView(ref, 0.5);
+  // On a laptop what Om is stands with the words about the mantra, not inside its band
+  const beside = useMediaQuery(SECTION_SPLIT);
   const n = syllables.length;
   // Where each syllable stands on the ring (a share of a turn, from the top, clockwise)
   const at = (i) => `${i / n}turn`;
   const wash = useWash(tone, id);
   return (
-    <Section id={id} className={cx('mantra-mandala', `mantra-mandala--${tone}`)}>
+    <Section id={id} column={false} className={cx('mantra-mandala', `mantra-mandala--${tone}`)}>
+      <div className="mantra-mandala__layout">
       <SectionHead
+        className="mantra-mandala__head"
         id={id}
         eyebrow={eyebrow}
         title={title}
@@ -104,18 +111,20 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
             </span>
           </div>
           {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
-          {om?.text && <p className="mantra-mandala__om-text mantra-mandala__om-text--in t-statement-s">{om.text}</p>}
+          {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in t-statement-s">{om.text}</p>}
         </div>
       </WatercolorFrame>
+      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside t-statement-s">{om.text}</p>}
       {body?.length > 0 && (
         <div className="mantra-mandala__body">
           {body.map((p, i) => (
-            <p key={i} className="t-body">
+            <p key={i} className="t-lede">
               {p}
             </p>
           ))}
         </div>
       )}
+      </div>
     </Section>
   );
 }

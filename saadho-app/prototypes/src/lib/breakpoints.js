@@ -14,6 +14,19 @@ export const NAV_COMPACT = '(max-width: 1023px)';
 export const SATSANG_STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
 
 /**
+ * A phone: the footer folds its columns of links behind a control (components/footer). The
+ * footer's CSS asks the same, as `(max-width: 560px)`.
+ */
+export const FOOTER_FOLDED = '(max-width: 560px)';
+
+/**
+ * Wide enough for a program page's sections to stand in two columns or rows (the head beside
+ * the text, three experiences side by side): a laptop. The sections' CSS asks the same, as
+ * `(min-width: 64rem)`; narrower, they are one column, as on a phone.
+ */
+export const SECTION_SPLIT = '(min-width: 64rem)';
+
+/**
  * Wide enough for a schedule's batches to stand side by side (components/program/schedule),
  * so none is hidden behind a choice; narrower, they are chosen with tabs.
  */

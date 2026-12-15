@@ -50,7 +50,8 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  *                             My Sadhana Space: its name, its home, its pages, and the
  *                             words on its way out
  *   signIn: { label: string, lede: string },   the way in, and the line above the form
- *   footer: { note: string, copyright: string, sections: NavSection[], links: NavLink[] },
+ *   footer: { note: string, quote: string, moreLinks: string, fewerLinks: string, copyright: string,
+ *             sections: NavSection[], links: NavLink[] },
  *                             its words, and the sections it lists (Donate may be among them)
  * }} NavContent
  *
@@ -260,6 +261,10 @@ function toFooter(raw, sections, donate, find) {
     : [...sections, donate].filter(Boolean);
   return {
     note: text(r.note),
+    quote: text(r.quote),
+    // The control that unfolds the columns on a phone, and folds them again
+    moreLinks: text(r.moreLinks) || 'More links',
+    fewerLinks: text(r.fewerLinks) || 'Fewer links',
     copyright: text(r.copyright),
     sections: [...new Set(listed)],
     links: (Array.isArray(r.links) ? r.links : []).map((l, i) => toLink(l, `footer link ${i + 1}`)).filter(Boolean),

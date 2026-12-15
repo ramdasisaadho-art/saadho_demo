@@ -1,15 +1,15 @@
-/* Steps as numbered verses (StepsVerses.jsx): on the sand, one centred axis on a phone and a
+/* Steps as verses, each led by its time (StepsVerses.jsx): on the sand, one centred axis on a phone and a
    row on a laptop, then the last verse on a band of night from edge to edge. */
 
 .steps-verses {
   /* From one verse to the next when several are reached together (a laptop's row) */
-  --pace: var(--dur-slow);
+  --pace: var(--dur);
   /* Room between two verses: the divider stands in its middle */
   --verse-gap: var(--section-item-gap);
   /* Room inside the night band, above and below its verse: a held moment, as the
      invitation's band is */
   --band-y: calc(var(--section-head-gap) * 1.25);
-  /* The lamp of the last verse: a flame the height of a number (geometry) */
+  /* The lamp of the last verse: a flame the height of a time (geometry) */
   --flame: 34px;
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
@@ -52,29 +52,32 @@
   color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
 }
 
-.steps-verses__number {
+.steps-verses__lamp {
   position: relative;
   isolation: isolate;
 }
 
-/* The number: written on after the divider, in clay. Devanagari digits are small for their
-   size (as low as a lowercase letter), so the number is drawn half again larger than the
-   display role (zoom: the role stays whole, and the room it takes grows with it), to stand as
-   the verse's figure (geometry) */
-.steps-verses__numeral {
-  --delay: calc(var(--wait) + var(--dur-draw));
-  zoom: 1.5;
+/* When it happens, where a verse's number would be: in clay, and coming up once the divider
+   before it has been drawn. A line of its own so a long one ("Five Sundays") wraps with grace */
+.steps-verses__when {
   color: var(--section-accent);
+  opacity: 0;
+  text-wrap: balance;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--wait) + var(--dur-draw));
+}
+
+.steps-verses__when.is-read {
+  opacity: 1;
 }
 
 .steps-verses__title {
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: var(--section-eyebrow-gap);
   color: var(--section-ink);
   text-wrap: balance;
 }
 
 .steps-verses__text {
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: var(--section-eyebrow-gap);
   color: var(--section-ink-2);
   text-wrap: pretty;
 }
@@ -89,7 +92,7 @@
 
 /* ---------- The last verse: the Great Night ----------
    Night from edge to edge (a layer behind it, as wide as any screen, which the section clips
-   at its sides), its parts in the night's colours; its number in the lamp's gold, lit. */
+   at its sides), its parts in the night's colours; its lamp in gold, lit. */
 .steps-verses__step--night {
   --section-ink: var(--on-dark);
   --section-ink-2: var(--on-dark-2);
@@ -108,7 +111,7 @@
   background: var(--paper-grain), var(--bark);
 }
 
-/* The lamp, where the number would be: as tall as a number, so the verse keeps its shape */
+/* The lamp, where the time would be: as tall as it, so the verse keeps its shape */
 .steps-verses__flame {
   width: var(--flame);
   margin-inline: auto;
@@ -130,7 +133,7 @@
 }
 
 /* ---------- A laptop: the verses before the night in a row ----------
-   Between two, only the dab, standing at the height of the numbers. */
+   Between two, only the dab, standing at the height of the times. */
 @container (min-width: 46rem) {
   .steps-verses__steps {
     flex-flow: row wrap;
@@ -148,21 +151,16 @@
     margin-top: 0;
   }
 
-  /* The numbers at the display role's own size: a laptop's is large enough */
-  .steps-verses__numeral {
-    zoom: 1;
-  }
-
   /* The night's words keep a reading measure across the band */
-  .steps-verses__step--night > :not(.steps-verses__number) {
+  .steps-verses__step--night > :not(.steps-verses__lamp) {
     max-width: var(--measure);
     margin-inline: auto;
   }
 
   .steps-verses__divider {
     position: absolute;
-    /* Level with the middle of the numbers (geometry) */
-    top: calc(var(--type-display-size) * 0.45);
+    /* Level with the middle of the times (geometry) */
+    top: calc(var(--type-heading-size) * 0.6);
     left: calc(var(--section-head-gap) * -0.75);
     translate: -50% 0;
     margin: 0;

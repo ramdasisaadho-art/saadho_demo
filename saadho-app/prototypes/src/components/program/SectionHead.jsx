@@ -13,9 +13,18 @@ export const headingId = (sectionId) => `${sectionId}-title`;
  * introRole: the opening line's voice: 'lede' (the sans) or a felt serif line
  *            ('statement-xs' | 'statement-s'), where the text after it is also sans
  * intro:     a string, or a list of lines, each a string or { text, strong: true } (Lines)
+ * Without `intro`, a design that sets the opening line apart draws it with SectionIntro.
  * mark:      what is drawn under the title, before the opening line: an ornament (a divider)
  *            or a small figure (a mantra's name glossed word by word); it spaces itself
  */
+export function SectionIntro({ intro, role = 'lede', className }) {
+  return (
+    <p className={cx('section-head__intro', `t-${role}`, className)}>
+      <Lines value={intro} />
+    </p>
+  );
+}
+
 export function SectionHead({ id, eyebrow, title, intro, align = 'start', introRole = 'lede', mark, className }) {
   return (
     <header className={cx('section-head', `section-head--${align}`, className)}>
@@ -24,7 +33,7 @@ export function SectionHead({ id, eyebrow, title, intro, align = 'start', introR
         {title}
       </h2>
       {mark}
-      {intro && <p className={`section-head__intro t-${introRole}`}><Lines value={intro} /></p>}
+      {intro && <SectionIntro intro={intro} role={introRole} />}
     </header>
   );
 }

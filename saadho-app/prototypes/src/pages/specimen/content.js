@@ -12,7 +12,7 @@ export const specimen = {
   now: '{width}px wide · serif: {serif}',
   serifs: 'Try another serif',
   // The default face, for the link back to it
-  defaultSerif: 'Fraunces',
+  defaultSerif: 'Literata',
   // The words around each role's readings
   values: { tracking: 'tracking', untracked: 'no tracking', capitals: 'capitals' },
   iast: 'Sādhanā · Śiva · Pañcākṣarī · Ṛṣi · Oṃ Namaḥ',

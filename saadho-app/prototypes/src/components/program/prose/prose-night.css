@@ -23,3 +23,18 @@
   margin-top: var(--section-title-gap);
   color: var(--ochre);
 }
+
+/* The stroke under the title, in the lamp's gold, centred, with the head's own gap above it (the
+   opening line keeps its gap below) */
+.prose-night__rule {
+  margin: var(--section-title-gap) auto 0;
+  color: var(--ochre);
+}
+
+/* A laptop: the head is set from the left (ProseLetter), and so is its stroke and the line
+   that closes the letter */
+@media (min-width: 64rem) {
+  .prose-night__rule {
+    margin-inline: 0;
+  }
+}
