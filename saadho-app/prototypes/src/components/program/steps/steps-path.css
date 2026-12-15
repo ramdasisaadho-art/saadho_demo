@@ -154,3 +154,15 @@
     translate: -50% -50%;
   }
 }
+
+/* A step's hour or how long it takes, under its words: the time to act on in the section's ink,
+   the program's own quieter (ScheduleTime) */
+.steps-path__time {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink);
+}
+
+/* A label that runs to two lines (the several days of a step) keeps room between them */
+.steps-path__when {
+  line-height: 1.5;
+}

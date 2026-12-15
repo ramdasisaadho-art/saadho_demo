@@ -1,4 +1,5 @@
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import './list-plain.css';
@@ -18,8 +19,8 @@ export function ListPlain({ id, eyebrow, title, intro, items, outro, cta }) {
           </li>
         ))}
       </ul>
-      {outro && <p className="list-plain__outro t-body">{outro}</p>}
       {cta && <SectionCta cta={cta} />}
+      {outro && <p className="list-plain__outro t-body"><Lines value={outro} /></p>}
     </Section>
   );
 }

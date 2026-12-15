@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { useInView } from '../../../lib/hooks.js';
+import { cx } from '../../../lib/cx.js';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { useMountains, useWash } from '../../watercolor/useWatercolor.js';
 import { WatercolorFrame } from '../../watercolor/WatercolorFrame.jsx';
@@ -21,7 +22,8 @@ import './prose-band.css';
  * ornament) in place of the logo's wave, which read as a smile. With the page's wash on
  * (useWash), the band comes up out of the paper in terracotta wisps and thins out into it again;
  * with its mountains (useMountains), it rises out of the paper as terracotta mountains and breaks
- * at its foot into warm foothills (WatercolorFrame). The default design of `prose`.
+ * at its foot into warm foothills (WatercolorFrame). With no words after the quote, the band ends
+ * the section, and runs straight into a coloured one below it. The default design of `prose`.
  * Same props as ProsePlain.
  */
 export function ProseBand({ quote, emblem, invocation, ...letter }) {
@@ -39,5 +41,7 @@ export function ProseBand({ quote, emblem, invocation, ...letter }) {
     </WatercolorFrame>
   );
   const signOff = letter.coda && <Ornament className="prose-band__sign" name="rule-m" />;
-  return <ProseLetter {...letter} className="prose-band" voice={voice} signOff={signOff} />;
+  // Between watercolour edges the band thins out into the paper, so it keeps the paper below it
+  const last = quote && !letter.body?.length && !letter.coda && !wash && !mountains;
+  return <ProseLetter {...letter} className={cx('prose-band', last && 'prose-band--last')} voice={voice} signOff={signOff} />;
 }

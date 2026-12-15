@@ -1,0 +1,15 @@
+/* A text of several lines (Lines.jsx): each stands apart from the next by a little more than a
+   line break, so they are read one at a time */
+.lines__line {
+  display: block;
+  text-wrap: balance;
+}
+
+.lines__line + .lines__line {
+  margin-top: 0.5em;
+}
+
+.lines__line strong {
+  color: var(--section-ink);
+  font-weight: 600;
+}

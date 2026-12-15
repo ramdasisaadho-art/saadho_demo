@@ -4,6 +4,7 @@ import { useFocusCount } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import './list-scene.css';
@@ -65,8 +66,8 @@ export function ListScene({ id, eyebrow, title, intro, items, outro, cta }) {
           ))}
         </div>
       </div>
-      {outro && <p className="list-scene__outro t-body">{outro}</p>}
       {cta && <SectionCta cta={cta} />}
+      {outro && <p className="list-scene__outro t-body"><Lines value={outro} /></p>}
     </Section>
   );
 }

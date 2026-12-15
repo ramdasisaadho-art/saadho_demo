@@ -4,7 +4,7 @@ import { ProseLetter } from './ProseLetter.jsx';
 import './prose-night.css';
 
 /**
- * Prose as a letter in the dark: Mahashivratri is the Great Night, so the invitation is read on
+ * Prose as a letter in the dark: MahaShivRatri is the Great Night, so the invitation is read on
  * the night surface, where the diya above Gurudev's words is the one light in the room
  * (LampVoice), warmer and wider than it can be on the paper. The header turns smoky over it.
  * The letter is signed off not with the wave but with the sacred line, written on as you reach

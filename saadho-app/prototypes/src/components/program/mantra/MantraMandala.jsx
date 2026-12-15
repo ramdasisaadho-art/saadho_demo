@@ -26,7 +26,7 @@ const BEADS_BETWEEN = 2;
  * the beads after it are touched. The
  * name is glossed under the title (MantraTerms), and the band closes on the bridge, under the
  * figure; what Om is and the paragraphs follow on the paper. A syllable's emblem, once drawn,
- * stands outside the ring over its reading. With the page's wash on (useWash), the band comes
+ * stands outside the ring over its reading. What Om is (`om.text`) closes the band, under the figure. With the page's wash on (useWash), the band comes
  * up out of the paper in a wash of its own colour and thins out into it again
  * (WatercolorFrame). Same props as MantraPlain.
  *
@@ -104,9 +104,9 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
             </span>
           </div>
           {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
+          {om?.text && <p className="mantra-mandala__om-text mantra-mandala__om-text--in t-statement-s">{om.text}</p>}
         </div>
       </WatercolorFrame>
-      {om?.text && <p className="mantra-mandala__om-text t-statement-s">{om.text}</p>}
       {body?.length > 0 && (
         <div className="mantra-mandala__body">
           {body.map((p, i) => (

@@ -265,3 +265,8 @@
 .mantra-mandala__body > * + * {
   margin-top: var(--section-para-gap);
 }
+
+/* What Om is, inside the band under the figure: the band's ink, a little room from the figure */
+.mantra-mandala__om-text--in {
+  margin-top: var(--section-item-gap);
+}

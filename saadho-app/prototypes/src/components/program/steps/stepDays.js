@@ -3,7 +3,7 @@
    figure to set large, the span as a ribbon of each step's days, and the whole of it as one
    sentence for screen readers. Dates are the program's calendar days, read
    as UTC days (scheduleFormat.js), so they never shift with the reader's zone. */
-import { dateOf, formatDates } from '../schedule/scheduleFormat.js';
+import { datesOf, dateOf, formatDates } from '../schedule/scheduleFormat.js';
 
 const DAY_MS = 86400000;
 // Marks this far past the span's end are still drawn (the night after the last day); later
@@ -13,6 +13,8 @@ const AFTER = 7;
 const SHORT = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 const LONG = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 const FULL = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+const DAY_SHORT = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+const COUNTS = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
 const WEEKDAY = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short' });
 const WEEKDAY_LONG = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' });
 
@@ -50,21 +52,27 @@ export function calendarOf(span, steps) {
 }
 
 /**
- * When a step happens, in a few words for a small label: "Day 1 · 23 Jan" (one day in the
- * span), "6 March" (one day outside it), "Sundays · 31 Jan – 28 Feb" (several, sharing a
- * weekday), "Days 1 – 42" (none: it runs through the span). Empty when there's nothing to say.
+ * When a step happens, in a few words for a small label: "Day 1 · Sat 23 Jan" (one day in the span),
+ * "Sat 6 Mar" (one day outside it), "Five Sundays · 31 Jan, 7, 14, 21, 28 Feb" (several, sharing a
+ * weekday), "Days 1 – 42 · 23 Jan – 5 Mar" (none: it runs through the span). Empty when there's nothing to say.
  */
 export function whenOf(step, span) {
   const on = step.on ?? [];
-  if (!on.length) return span ? `Days 1 – ${span.days}` : '';
+  if (!on.length) {
+    if (!span) return '';
+    return `Days 1 – ${span.days} · ${SHORT.format(dateOf(span.start))} – ${SHORT.format(dateAt(span, span.days - 1))}`;
+  }
   if (on.length === 1) {
     const day = span ? dayOf(span, on[0]) : -1;
-    return day >= 0 && day < span.days ? `Day ${day + 1} · ${SHORT.format(dateOf(on[0]))}` : LONG.format(dateOf(on[0]));
+    const date = DAY_SHORT.format(dateOf(on[0]));
+    return day >= 0 && day < span.days ? `Day ${day + 1} · ${date}` : date;
   }
   const dates = on.map(dateOf);
-  const range = `${SHORT.format(dates[0])} – ${SHORT.format(dates[dates.length - 1])}`;
+  // Every day is named, the month said once where they run on within it: "31 Jan, 7, 14, 21, 28 Feb"
+  const days = datesOf(on).days;
   const weekdays = new Set(dates.map((d) => WEEKDAY_LONG.format(d)));
-  return weekdays.size === 1 ? `${WEEKDAY_LONG.format(dates[0])}s · ${range}` : range;
+  const count = COUNTS[on.length] ?? String(on.length);
+  return weekdays.size === 1 ? `${count} ${WEEKDAY_LONG.format(dates[0])}s · ${days}` : days;
 }
 
 /**

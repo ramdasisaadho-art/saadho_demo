@@ -34,7 +34,7 @@ export const DEFAULT_NAV = {
       items: [
         { label: 'Namo Abhyas', href: '#/programs/namo-abhyas' },
         { label: 'Swasthayam', href: '#/programs/swasthayam' },
-        { label: 'Panchakshari Naad Meditation', href: '#/programs/panchakshari' },
+        { label: 'Panchakshari Naad Sadhana', href: '#/programs/panchakshari' },
         { label: 'Navratri Naad Meditation', href: '#/programs/navratri' },
         {
           label: 'Advanced',

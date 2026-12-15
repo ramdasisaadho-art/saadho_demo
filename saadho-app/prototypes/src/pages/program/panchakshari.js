@@ -1,4 +1,4 @@
-/* The 42 Day Panchakshari Naad Meditation, in the shape the CMS will send (ProgramContent).
+/* The 42 Day Panchakshari Naad Sadhana, in the shape the CMS will send (ProgramContent).
    Copy from ref/PNS_1.1 Updated.docx. */
 import { PHOTOS } from '../../assets.js';
 
@@ -21,10 +21,10 @@ import { PHOTOS } from '../../assets.js';
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
- * @property {{ text: string, note?: string, cta?: ProgramCta, mark?: 'dot' | 'drop' | 'flame',
+ * @property {{ text: string, note?: string, cta?: ProgramCta, after?: string, mark?: 'dot' | 'drop' | 'flame',
  *              days?: number, deadline?: { on: string, label: string },
  *              photo?: { src: string, alt: string, position?: string, focus?: string } }} closing
- *   the page's last word; mark: a brush marker (icons/Ornament) set over it, the flame lit in
+ *   the page's last word; after: a quiet line under the call (the deadline); mark: a brush marker (icons/Ornament) set over it, the flame lit in
  *   a lamp's light (components/program/ProgramClosing). days: how many days the practice runs,
  *   which a design may string as a mala's beads around the mark; deadline: the last day to act
  *   (ISO date) and what happens then ('Registration closes'), which a design may follow with the
@@ -55,7 +55,8 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} id
  * @property {string} [eyebrow]
  * @property {string} title
- * @property {string} [lede]                          the line that opens it
+ * @property {string | Array<string | { text: string, strong?: boolean }>} [lede]  the line that
+ *   opens it, or a few, each on a line of its own; strong sets one in bold
  * @property {{ text: string, name: string }} [quote]  someone's words
  * @property {string[]} [body]                         paragraphs
  * @property {string} [coda]                           the closing line
@@ -74,7 +75,8 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} title
  * @property {string} [intro]                          the line leading into the items
  * @property {Array<string | ListItem>} items          a plain string is { text }
- * @property {string} [outro]                          a paragraph after them
+ * @property {string | Array<string | { text: string, strong?: boolean }>} [outro]  a paragraph
+ *   after them, or a few lines, as a prose's lede
  * @property {ProgramCta} [cta]
  * @property {string} [emblem]  a brush emblem (icons/Emblem) the list may be drawn with;
  *   a variant that has no place for one leaves it out
@@ -93,7 +95,8 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} [eyebrow]
  * @property {string} title
  * @property {{ word: string, meaning: string }[]} [terms]  what its name means, word by word
- * @property {string} [intro]
+ * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  or a few
+ *   lines, as a prose's lede
  * @property {{ sound: string, element: string, script?: string, emblem?: string, form?: string }[]} syllables
  *   script is the syllable in Devanagari (शि), which the designs that have a place for it set
  *   as the figure, with the sound under it; emblem names a brush emblem (icons/Emblem) to
@@ -113,6 +116,11 @@ import { PHOTOS } from '../../assets.js';
  * @property {{ start: string, days: number }} [span]  the days the steps run over: the first
  *   (ISO date) and how many; the designs that draw the days (a calendar, a path's dates) need
  *   it, the others leave it out
+ * @property {{ offset: string, label: string, yours?: string }} [zone]  the zone the steps' hours
+ *   are in ('+05:30', 'IST'), so a reader elsewhere is shown their own
+ * @property {{ id: string, label: string, lang?: string }[]} [batches]  the choice the steps'
+ *   `times` are keyed by (Hindi, English); drawn as tabs by the designs that show times
+ * @property {{ label: string, href: string }} [localTime]  the line to the reader's own time
  * @property {ProgramCta} [cta]
  * @property {string} [note]
  *
@@ -121,6 +129,9 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} text
  * @property {string[]} [on]  the days it falls on (ISO dates), in the span or the week after
  *   it; a step without them runs through the whole span (a daily practice)
+ * @property {Object<string, { from: string, to?: string }>} [times]  its hour in each batch
+ *   (by batch id, HH:MM in the zone); a step without them has none to say
+ * @property {string} [duration]  how long it takes, where it has no hour ("30 minutes a day")
  * @property {'dot' | 'drop' | 'flame'} [mark]  the brush marker (icons/Ornament) that keys it
  *   to its days, wherever a design draws them: a step's days in clay, gold for the flame
  *   (a lamp: the designs light it)
@@ -178,17 +189,17 @@ export const panchakshari = {
   hero: {
     // The face and folded hands on the right, clear of the words on the left and at the foot
     photo: { ...PHOTOS.receiving, position: '50% 30%', positionNarrow: '56% 30%' },
-    title: '42 Day Panchakshari Naad Meditation',
-    lede: 'An invitation to Shiva. 30 minutes of Naad meditation each day, preparing your inner self to receive Shiva’s grace on Mahashivratri.',
+    title: '42 Day Panchakshari Naad Sadhana',
+    lede: 'An invitation to Shiva. 30 minutes of Naad sadhana each day, preparing your inner self to receive Shiva’s grace on MahaShivRatri.',
   },
   cta,
   factsLabel: 'The sadhana at a glance',
   // Prototype: draft copy, pending editorial approval. Short values, so each holds one line in
   // the phone's two columns
   facts: [
-    { label: 'Dates', value: '23 Jan – 5 Mar 2027', sub: '42 days before Mahashivratri' },
+    { label: 'Dates', value: '23 Jan – 5 Mar 2027', sub: '42 days before MahaShivRatri' },
     { label: 'Daily practice', value: '30 minutes a day', sub: 'Gurudev’s guided audio' },
-    { label: 'Where', value: 'Online, worldwide', sub: 'Hindi and English batches' },
+    { label: 'Where', value: 'Online, worldwide', sub: 'In Hindi and English' },
     { label: 'Registration', value: 'Until 20 January', sub: 'Registration open' },
   ],
   sections: [
@@ -199,21 +210,19 @@ export const panchakshari = {
       // in each section below
       navLabel: 'The invitation',
       eyebrow: 'The inner bhava',
-      title: 'This Meditation is an Invitation',
-      lede: 'Mahashivratri is the night of the union of Shiva and Shakti.',
+      title: 'This Sadhana is an Invitation to Shiva',
+      lede: [
+        'During the 42-day sadhana, we are not insisting on anything or asking anything from Shiva.',
+        { text: 'We are just inviting the grace of Shiva.', strong: true },
+        'We are making ourselves ready and available with an open heart to receive his blessings on MahaShivRatri.',
+      ],
       quote: {
-        text: 'This union of Shiva and Shakti is already there inside all of us.',
+        text: 'MahaShivRatri is the night of the union of Shiva and Shakti. This union of Shiva and Shakti is already there inside all of us.',
         name: 'Gurudev',
       },
-      body: [
-        'During the 42 days meditation, we are not insisting on anything or asking anything from Shiva. We are just inviting the grace of Shiva. We are making ourselves ready and available with an open heart to receive his blessings on MahaShivratri',
-      ],
-      coda: 'It is the mind’s constant chatter that makes us feel out of balance.',
       // Prototype: a stand-in until this sadhana's own emblem is drawn (the diya, an invitation
       // kept lit)
       emblem: 'isht',
-      // Prototype: pending editorial approval. The Panchakshari mantra itself
-      invocation: '॥ ॐ नमः शिवाय ॥',
       // Prototype: pending editorial approval. Gurudev speaking with his eyes closed, for the
       // designs that open the passage with a photograph (ProseFolio, ?prose=folio)
       photo: { ...PHOTOS.listening },
@@ -223,27 +232,32 @@ export const panchakshari = {
       id: 'what-opens',
       navLabel: 'What you may notice',
       eyebrow: 'Along the way',
-      title: 'What may open up in you',
-      intro: 'Day by day, as the naad of Shiva works within, many sadhaks notice:',
+      title: 'Sadhana will bring in you…',
       // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
       // experience's word, name and emblem
       emblem: 'sadhana',
       items: [
         {
-          text: 'A deep peace that stays within you long after the thirty minutes, in your words, your work and your relationships.',
+          text: 'A deep peace that stays within you long after the thirty minutes.',
           tag: 'शान्ति',
-          name: 'Peace',
+          name: 'Inner Peace',
           emblem: 'dhyan',
         },
         { text: 'Scattered thoughts and energies gather into a calm focus', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
-        { text: 'Harmony even at the level of the brain, as its many parts come together', tag: 'सामंजस्य', name: 'Harmony', emblem: 'sangha' },
-        { text: 'Old layers of karma and emotional weight begin to dissolve', tag: 'कर्म', name: 'Release', emblem: 'karma' },
+        {
+          text: 'A deep sense of harmony and oneness within, bringing your being into alignment',
+          tag: 'समरसता',
+          name: 'Harmony & Alignment',
+          emblem: 'sangha',
+        },
+        { text: 'Old layers of karma and emotional weight begin to dissolve', tag: 'कर्म-क्षय', name: 'Release Karmic Layers', emblem: 'karma' },
         { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
-        { text: 'A shift towards lighter, fresher, satvik (pure and nourishing) food', tag: 'सात्विक', name: 'Lighter food', emblem: 'seva' },
-        { text: 'Sleep that feels more restful', tag: 'विश्राम', name: 'Rest', emblem: 'gyan' },
+        { text: 'A shift towards lighter, fresher, satvik (pure and nourishing) food', tag: 'सात्विक', name: 'Sattvic Foods', emblem: 'seva' },
+        { text: 'Sleep that is deep and restful', tag: 'विश्राम', name: 'Restful Sleep', emblem: 'gyan' },
       ],
-      outro:
-        "Much of what the Naad does, happens quietly, beyond what you can notice. Its deepest gifts lie beyond words, unfolding within you as Shiva's grace. Now it is your turn to receive them.",
+      outro: [
+        { text: 'Its deepest gifts lie beyond words, unfolding within you as Shiva’s grace.', strong: true },
+      ],
       cta,
     },
     {
@@ -251,115 +265,91 @@ export const panchakshari = {
       id: 'mantra',
       navLabel: 'The mantra',
       eyebrow: 'The sadhana',
-      title: 'Five syllables, one sacred sound of Shiva',
+      title: 'Panchakshari Naad, one sacred sound of Shiva',
       terms: [
         { word: 'Panch', meaning: 'five' },
         { word: 'Akshar', meaning: 'syllable' },
         { word: 'Naad', meaning: 'sound' },
       ],
-      intro:
-        'The five syllables, Na Ma Shi Va Ya, form one of the most profound mantras of Shiva. It is also the mantra of the five elements within us.',
+      intro: [
+        'The five syllables, Na Ma Shi Va Ya, form one of the most profound mantras of Shiva.',
+        'Each syllable touches one of the elements, and each element has its home in our body.',
+      ],
       // No emblems yet: the brush emblems for the elements are drawn later.
       // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's; and each
       // element's form (as the tattva yantras draw them), for the designs that draw them
       syllables: [
         { sound: 'Na', element: 'Earth', script: 'न', form: 'square' },
-        { sound: 'Ma', element: 'Water', script: 'म', form: 'crescent' },
+        { sound: 'Ma', element: 'Water', script: 'मः', form: 'crescent' },
         { sound: 'Shi', element: 'Fire', script: 'शि', form: 'triangle' },
         { sound: 'Va', element: 'Air', script: 'वा', form: 'circle' },
         { sound: 'Ya', element: 'Space', script: 'य', form: 'egg' },
       ],
-      bridge: 'Each syllable touches one of the elements, and each element has its home in our body.',
       om: {
         sound: 'Aum',
         script: 'ॐ',
-        text: 'Prefixed by Om, the Pranava and primordial sound, the mantra becomes an invocation of Shiva Tattva, the presence of Shiva within us.',
+        text: 'The mantra becomes an invocation of Shiva Tattva, the presence of Shiva within us.',
       },
       body: [
-        'This is more than a mantra to repeat. It is a naad sadhana. Behind every mantra lies naad, the vibration of sound, which has a transformative effect on your consciousness. Here the sound of Shiva is received, entered into and allowed to work within, calming the waves of the mind and awakening devotion in the heart.',
+        'In this sadhana, the mantra is not merely repeated. Here the Naad, the sound of Shiva is received, entered into and allowed to work within, calming the waves of the mind and awakening devotion in the heart.',
       ],
     },
     {
       kind: 'steps',
       id: 'rhythm',
-      navLabel: 'How it works',
+      navLabel: 'Dates & times',
       eyebrow: 'The rhythm',
-      title: 'Thirty minutes, every day, for 42 days',
+      title: 'Sadhana Schedule',
       // Prototype: pending editorial approval. The span and each step's days and mark. Day 1 is
       // Sat 23 January and Day 42 Fri 5 March, the completion with Gurudev in the schedule;
-      // Mahashivratri is the night after, Sat 6 March 2027, which is "42 days before
-      // Mahashivratri" counted from 23 January, as the note and the closing say
+      // MahaShivRatri is the night after, Sat 6 March 2027, which is "42 days before
+      // MahaShivRatri" counted from 23 January, as the note says
       span: { start: '2027-01-23', days: 42 },
+      // Each step's hour is in the program's zone (the reader's own is shown first where it
+      // differs); a batch is chosen with tabs, as the schedule's was
+      zone: { offset: '+05:30', label: 'IST', yours: 'your time' },
+      batches: [
+        { id: 'hindi', label: 'Hindi Batch', lang: 'hi' },
+        { id: 'english', label: 'English Batch', lang: 'en' },
+      ],
+      localTime: { label: 'Check the time where you are', href: LOCAL_TIME_HREF },
       steps: [
         {
-          title: 'Receive the Meditation',
-          text: 'On Day 1, Gurudev initiates you into the Panchakshari Naad Meditation, and you receive his guided meditation audio.',
+          title: 'Receive the Sadhana',
+          text: 'On Day 1, Gurudev initiates you into the Panchakshari Naad Sadhana, and you receive his guided sadhana audio.',
           on: ['2027-01-23'],
+          times: { hindi: { from: '06:30', to: '08:00' }, english: { from: '18:30', to: '20:00' } },
           mark: 'drop',
         },
         {
-          title: 'Meditate daily',
+          title: 'Sit in Sadhana Daily',
           text: 'For 42 days, you meditate with the Panchakshari Naad of Shiva, using the guided audio.',
+          duration: '30 minutes a day',
           mark: 'dot',
         },
         {
-          title: 'Sit with the sangha every week',
-          text: 'On five Sundays, you join the sangha online for a collective naad meditation.',
+          title: 'Collective Sadhana with the Sangha',
+          text: 'On five Sundays, you join the sangha online for a collective naad sadhana.',
           on: SUNDAYS,
+          times: { hindi: { from: '06:30', to: '07:30' }, english: { from: '18:30', to: '19:30' } },
           mark: 'dot',
         },
         {
-          title: 'Mahashivratri, the night of grace',
+          title: 'Completion with Gurudev',
+          text: 'The Sadhana culminates with meditation and satsang with Gurudev.',
+          on: ['2027-03-05'],
+          times: { hindi: { from: '06:30', to: '08:00' }, english: { from: '18:30', to: '20:00' } },
+          mark: 'drop',
+        },
+        {
+          title: 'MahaShivRatri, the Night of Grace',
           text: 'You meet the Great Night silent, still and open. If you meditate deeply that night, you can feel a shift of energy, within you and around you, at each of its auspicious turning points.',
           on: ['2027-03-06'],
           mark: 'flame',
         },
       ],
       cta,
-      note: 'Registration is open until 20 January 2027. The sadhana begins on 23 January 2027, 42 days before Mahashivratri.',
-    },
-    {
-      kind: 'schedule',
-      id: 'schedule',
-      navLabel: 'Dates & times',
-      eyebrow: 'The schedule',
-      title: 'How it will happen',
-      summary: '23 Jan – 5 Mar 2027 · Online · Open worldwide',
-      zone: { offset: '+05:30', label: 'IST', yours: 'your time' },
-      // Prototype: each batch's tag is draft, pending editorial approval: the hour it sits in
-      // India, उषा (dawn: 6:30 AM is before sunrise through the 42 days) and सन्ध्या (dusk)
-      batches: [
-        {
-          id: 'hindi',
-          label: 'Hindi Batch',
-          lang: 'hi',
-          tag: 'उषा',
-          sessions: [
-            { name: 'Receive the meditation from Gurudev', on: ['2027-01-23'], from: '06:30', to: '08:00' },
-            { name: 'Weekly collective naad meditation', on: SUNDAYS, from: '06:30', to: '07:30' },
-            { name: 'Completion with Gurudev', on: ['2027-03-05'], from: '06:30', to: '08:00' },
-          ],
-        },
-        {
-          id: 'english',
-          label: 'English Batch',
-          lang: 'en',
-          tag: 'सन्ध्या',
-          sessions: [
-            { name: 'Receive the sadhana from Gurudev', on: ['2027-01-23'], from: '18:30', to: '20:00' },
-            { name: 'Weekly collective naad meditation', on: SUNDAYS, from: '18:30', to: '19:30' },
-            { name: 'Completion with Gurudev', on: ['2027-03-05'], from: '18:30', to: '20:00' },
-          ],
-        },
-      ],
-      localTime: { label: 'Check the time where you are', href: LOCAL_TIME_HREF },
-      notes: [
-        { label: 'Weekly sessions', text: 'A collective practice of the Panchakshari Naad Meditation with the sangha.' },
-        {
-          label: 'Daily meditation, all 42 days',
-          text: 'Gurudev’s guided Panchakshari Naad Meditation, as your individual practice every day until 5 March.',
-        },
-      ],
+      note: 'Registration is open until 20 January 2027. The sadhana begins on 23 January 2027, 42 days before MahaShivRatri.',
     },
     {
       kind: 'faq',
@@ -370,7 +360,7 @@ export const panchakshari = {
       title: 'Frequently asked questions',
       items: [
         { q: 'Who can join?', a: 'Anyone aged 14 and above.' },
-        { q: 'Do I need any experience in meditation?', a: 'No experience or special preparation is needed.' },
+        { q: 'Do I need any experience in sadhana?', a: 'No experience or special preparation is needed.' },
         {
           q: 'How much time does it need?',
           a: 'Thirty minutes every day, a collective sitting on five Sundays, and the opening and completion sessions with Gurudev.',
@@ -383,9 +373,9 @@ export const panchakshari = {
           q: 'Where do I take part?',
           a: [
             'Online, from wherever you are. All timings are in IST. ',
-            // Prototype: to the schedule above, which shows each time in the reader's own zone,
+            // Prototype: to the rhythm above, which shows each time in the reader's own zone,
             // until the page this link stands for exists
-            { text: 'Check the time where you are', section: 'schedule' },
+            { text: 'Check the time where you are', section: 'rhythm' },
             '.',
           ],
         },
@@ -404,7 +394,7 @@ export const panchakshari = {
         { q: 'What happens in the weekly sessions?', a: 'You meditate with the sangha and share your experiences.' },
         {
           q: 'What if I miss a day?',
-          a: 'Gurudev’s guidance is to avoid breaking the rhythm, because continuity is what reprograms you from within. If you miss a day, begin again the next day and keep going. Come ready to continue, even when the mind makes a fuss.',
+          a: 'Gurudev’s guidance is to avoid breaking the rhythm, because continuity is what reprograms you from within. If you miss a day, begin again the next day.',
         },
         {
           q: 'Is it safe to do alongside my other practices?',
@@ -417,18 +407,16 @@ export const panchakshari = {
       ],
     },
   ],
+  // Prototype: draft copy, pending editorial approval. The page's last word, after the questions
   closing: {
-    text: 'Registration is open until 20 January 2027.',
-    note: 'The sadhana begins on 23 January 2027, 42 days before Mahashivratri.',
+    text: 'Make the sankalp.',
+    note: '30 mins a day, for 42 days, and an open heart ready to receive Shiva’s grace & blessings on MahaShivRatri.',
     cta,
-    // Prototype: pending editorial approval. The flame, lit over the page's last word
+    after: 'Registration is open until 20 January 2027. The sadhana begins on 23 January.',
+    // The flame, lit over the page's last word
     mark: 'flame',
-    // Prototype: pending editorial approval. The 42 days as the mala's beads, and the count of
-    // days left to register (ClosingMala, ?closing=mala)
+    // The 42 days as the mala's beads, and the count of days left to register (ClosingMala, ?closing=mala)
     days: 42,
     deadline: { on: '2027-01-20', label: 'Registration closes' },
-    // Prototype: pending editorial approval. A vow being made, red thread tied to a tree, for the
-    // call set over a photo (ClosingVow, ?closing=vow): framed on the hands and the face beside them
-    photo: { ...PHOTOS.uncertain, position: '40% 42%', focus: '40% 38%' },
   },
 };

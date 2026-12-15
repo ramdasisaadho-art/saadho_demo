@@ -1,4 +1,5 @@
 import { cx } from '../../lib/cx.js';
+import { Lines } from './Lines.jsx';
 import './section-head.css';
 
 /** The id of a section's heading, which its <section> names itself by. */
@@ -11,6 +12,7 @@ export const headingId = (sectionId) => `${sectionId}-title`;
  * align:     'start' | 'center'
  * introRole: the opening line's voice: 'lede' (the sans) or a felt serif line
  *            ('statement-xs' | 'statement-s'), where the text after it is also sans
+ * intro:     a string, or a list of lines, each a string or { text, strong: true } (Lines)
  * mark:      what is drawn under the title, before the opening line: an ornament (a divider)
  *            or a small figure (a mantra's name glossed word by word); it spaces itself
  */
@@ -22,7 +24,7 @@ export function SectionHead({ id, eyebrow, title, intro, align = 'start', introR
         {title}
       </h2>
       {mark}
-      {intro && <p className={`section-head__intro t-${introRole}`}>{intro}</p>}
+      {intro && <p className={`section-head__intro t-${introRole}`}><Lines value={intro} /></p>}
     </header>
   );
 }

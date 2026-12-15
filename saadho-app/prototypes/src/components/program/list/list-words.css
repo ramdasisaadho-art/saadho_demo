@@ -52,6 +52,16 @@
   color: var(--words-gold);
 }
 
+/* The word's name in the page's language, close under it: the two are one heading */
+.list-words__name {
+  margin: 0 0 calc(var(--section-item-gap) / 2);
+  color: var(--words-gold);
+}
+
+.list-words__tag:has(+ .list-words__name) {
+  margin-bottom: calc(var(--section-item-gap) / 4);
+}
+
 .list-words__text {
   margin: 0;
   color: var(--section-ink);

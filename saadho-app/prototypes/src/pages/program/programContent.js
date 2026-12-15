@@ -62,6 +62,20 @@ function toRich(raw) {
   return parts.length ? parts : '';
 }
 
+/** An opening line, or closing words (Lines): a string, or a list of lines, each a string or { text, strong: true }, with
+    the empty ones dropped; '' if nothing is left. */
+function toLines(raw) {
+  if (!Array.isArray(raw)) return text(raw);
+  const lines = raw
+    .map((l) => {
+      if (typeof l === 'string') return text(l);
+      const t = text(l?.text);
+      return t && l.strong === true ? { text: t, strong: true } : t;
+    })
+    .filter(Boolean);
+  return lines.length ? lines : '';
+}
+
 /** `rich` with each link to a section that isn't on the page (`ids`) left as its words. */
 function linkSections(rich, ids, why) {
   if (!Array.isArray(rich)) return rich;
@@ -101,7 +115,7 @@ const CHECKS = {
     if (raw.quote && !(quoteText && quoteName)) warn(`${why}: a quote needs its words and a name, so it was left out`);
     const quote = quoteText && quoteName ? { text: quoteText, name: quoteName } : undefined;
     const body = strings(raw.body);
-    const lede = text(raw.lede) || undefined;
+    const lede = toLines(raw.lede) || undefined;
     if (!lede && !quote && !body.length) return null;
     return {
       lede,
@@ -132,7 +146,7 @@ const CHECKS = {
     return {
       intro: text(raw.intro) || undefined,
       items,
-      outro: text(raw.outro) || undefined,
+      outro: toLines(raw.outro) || undefined,
       cta: toCta(raw.cta),
       emblem: text(raw.emblem) || undefined,
     };
@@ -157,7 +171,7 @@ const CHECKS = {
     const omSound = text(raw.om?.sound);
     return {
       terms,
-      intro: text(raw.intro) || undefined,
+      intro: toLines(raw.intro) || undefined,
       syllables,
       bridge: text(raw.bridge) || undefined,
       om: omSound ? { sound: omSound, text: text(raw.om.text), script: text(raw.om.script) || undefined } : undefined,
@@ -166,6 +180,10 @@ const CHECKS = {
   },
 
   steps(raw, why) {
+    const batches = list(raw.batches)
+      .map((b) => ({ id: slug(b?.id), label: text(b?.label), lang: LANG.test(text(b?.lang)) ? text(b.lang) : undefined }))
+      .filter((b) => b.id && b.label);
+    const batchIds = new Set(batches.map((b) => b.id));
     const steps = list(raw.steps)
       .map((s, i) => {
         const at = `${why} step ${i + 1}`;
@@ -173,11 +191,19 @@ const CHECKS = {
         if (!title) return void warn(`${at}: needs a title, so it was left out`);
         const on = strings(s.on).filter((d) => isDay(d) || void warn(`${at}: "${d}" is not an ISO date, so it was left out`));
         const mark = text(s.mark);
+        const times = {};
+        for (const [batch, t] of Object.entries(s.times ?? {})) {
+          if (!batchIds.has(batch)) warn(`${at}: no batch "${batch}" for its time, so it was left out`);
+          else if (CLOCK.test(text(t?.from))) times[batch] = { from: text(t.from), to: CLOCK.test(text(t.to)) ? text(t.to) : undefined };
+          else warn(`${at}: the time for "${batch}" needs an HH:MM start, so it was left out`);
+        }
         if (mark && !STEP_MARKS.has(mark)) warn(`${at}: no marker "${mark}", so it is marked as plain`);
         return {
           title,
           text: text(s.text),
           on: on.length ? [...new Set(on)].sort() : undefined,
+          times: Object.keys(times).length ? times : undefined,
+          duration: text(s.duration) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
         };
       })
@@ -186,9 +212,16 @@ const CHECKS = {
     const days = raw.span?.days;
     const spanOk = isDay(text(raw.span?.start)) && Number.isInteger(days) && days > 0 && days <= MAX_SPAN;
     if (raw.span && !spanOk) warn(`${why}: a span needs an ISO start and 1 to ${MAX_SPAN} days, so it was left out`);
+    // Hours are told only with their batches and a zone's name
+    const offset = text(raw.zone?.offset);
+    if (raw.zone?.offset && !OFFSET.test(offset)) warn(`${why}: the zone's offset "${offset}" is not like "+05:30", so no local times are shown`);
     return {
       span: spanOk ? { start: text(raw.span.start), days } : undefined,
       steps,
+      batches: batches.length ? batches : undefined,
+      batchesLabel: text(raw.batchesLabel) || BATCHES_LABEL,
+      zone: { offset: OFFSET.test(offset) ? offset : '', label: text(raw.zone?.label), yours: text(raw.zone?.yours) || YOURS },
+      localTime: toCta(raw.localTime),
       cta: toCta(raw.cta),
       note: text(raw.note) || undefined,
     };
@@ -306,6 +339,7 @@ function toClosing(raw) {
     text: line,
     note: text(raw.note) || undefined,
     cta: toCta(raw.cta),
+    after: text(raw.after) || undefined,
     mark: STEP_MARKS.has(mark) ? mark : undefined,
     days,
     deadline,

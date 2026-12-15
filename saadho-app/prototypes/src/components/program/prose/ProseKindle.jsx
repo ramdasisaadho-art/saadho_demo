@@ -47,7 +47,7 @@ function useReadTo(itemsRef) {
 }
 
 /**
- * Prose as a vigil: Mahashivratri is kept awake through the night, so the invitation is set
+ * Prose as a vigil: MahaShivRatri is kept awake through the night, so the invitation is set
  * in the dark, and Gurudev's words are lit one by one, as lamps are lit along a row. They are
  * set large, at the title's size, from one edge, as a page of a book is, rather than on the
  * letter's axis, so they are the section's figure. Each word stands as an ember until the

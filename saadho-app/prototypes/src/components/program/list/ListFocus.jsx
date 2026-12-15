@@ -5,6 +5,7 @@ import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { useChoice } from './useChoice.js';
@@ -86,8 +87,8 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
           </div>
         </div>
       )}
-      {outro && <p className="list-focus__outro t-body">{outro}</p>}
       {cta && <SectionCta cta={cta} />}
+      {outro && <p className="list-focus__outro t-body"><Lines value={outro} /></p>}
     </Section>
   );
 }

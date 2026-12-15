@@ -22,7 +22,7 @@
 
 .closing-call__note {
   margin-top: 16px;
-  max-width: 34ch;
+  max-width: 40ch;
   color: var(--ink-3);
   text-wrap: balance;
 }
@@ -30,4 +30,12 @@
 .closing-call__cta {
   display: flex;
   margin-top: 36px;
+}
+
+/* The line under the call: smaller and quieter than the note above it */
+.closing-call__after {
+  margin-top: 20px;
+  max-width: 40ch;
+  color: var(--ink-3);
+  text-wrap: balance;
 }

@@ -4,6 +4,7 @@ import { Emblem } from '../../icons/Emblem.jsx';
 import { ArrowIcon } from '../../icons/BrushIcons.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead, headingId } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { Invocation } from '../prose/Invocation.jsx';
@@ -44,8 +45,8 @@ export function ListDeck({ id, eyebrow, title, intro, items, outro, cta }) {
         ))}
         {close && (
           <li ref={leaf(items.length)} className="list-deck__close">
-            {outro && <p className="list-deck__outro t-body-s">{outro}</p>}
             {cta && <SectionCta cta={cta} />}
+            {outro && <p className="list-deck__outro t-body-s"><Lines value={outro} /></p>}
           </li>
         )}
       </ol>

@@ -26,6 +26,16 @@
   --quote-line: 40px;
 }
 
+/* Nothing after the band, and a coloured section next: the clay meets it, with no strip of
+   paper left between them */
+.prose-band--last:has(+ .program-section:not(.program-section--paper)) {
+  padding-bottom: 0;
+}
+
+.prose-band--last:has(+ .program-section:not(.program-section--paper)) .prose-letter__voice {
+  margin-bottom: 0;
+}
+
 /* The clay, edge to edge, with the paper's grain in it so it is the same handmade sheet, dyed */
 .prose-band__band::before {
   content: '';

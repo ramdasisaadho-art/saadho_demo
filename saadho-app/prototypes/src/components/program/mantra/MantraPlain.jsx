@@ -1,4 +1,5 @@
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import './mantra-plain.css';
 
@@ -21,7 +22,7 @@ export function MantraPlain({ id, eyebrow, title, terms, intro, syllables, bridg
           ))}
         </dl>
       )}
-      {intro && <p className="mantra-plain__intro t-body">{intro}</p>}
+      {intro && <p className="mantra-plain__intro t-body"><Lines value={intro} /></p>}
       <ol className="mantra-plain__syllables">
         {syllables.map((s, i) => (
           <li key={i} className="mantra-plain__syllable">

@@ -2,6 +2,7 @@ import { useCallback, useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useFocusCount } from '../../../lib/hooks.js';
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import './list-litany.css';
@@ -43,8 +44,8 @@ export function ListLitany({ id, eyebrow, title, intro, items, outro, cta }) {
           </li>
         ))}
       </ol>
-      {outro && <p className="list-litany__outro t-body">{outro}</p>}
       {cta && <SectionCta cta={cta} />}
+      {outro && <p className="list-litany__outro t-body"><Lines value={outro} /></p>}
     </Section>
   );
 }

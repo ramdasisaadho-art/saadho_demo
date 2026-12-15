@@ -3,6 +3,7 @@ import { useInView, useReveal } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { Invocation } from '../prose/Invocation.jsx';
@@ -58,8 +59,8 @@ export function ListCards({ id, eyebrow, title, intro, items, outro, cta, emblem
       {(emblem || outro || cta) && (
         <div className="list-cards__close">
           {emblem && <Emblem className="list-cards__beyond" name={emblem} drawn={false} ghost />}
-          {outro && <p className="list-cards__outro t-body">{outro}</p>}
           {cta && <SectionCta cta={cta} />}
+          {outro && <p className="list-cards__outro t-body"><Lines value={outro} /></p>}
         </div>
       )}
     </Section>

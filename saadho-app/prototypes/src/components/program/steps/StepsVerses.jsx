@@ -20,7 +20,7 @@ const devanagari = new Intl.NumberFormat('hi-IN-u-nu-deva');
  * is set on a band of night from edge to edge (`data-nav="dark"`, so the header turns smoky
  * over it), and in place of a number it has a lamp: its marker (a flame by default), put down
  * as it is reached, whose light comes up around it and breathes.
- * Night is the section's own here, not a surface: Mahashivratri is the Great Night, and it is
+ * Night is the section's own here, not a surface: MahaShivRatri is the Great Night, and it is
  * one held moment at the foot of the sand. On a laptop the verses before it stand in a row,
  * over the band. Same props as StepsPlain; it has no place for the span, and of the markers
  * only for the last step's.

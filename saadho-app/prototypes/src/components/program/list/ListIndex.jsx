@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { useIndexFocus } from './useIndexFocus.js';
@@ -77,8 +78,8 @@ export function ListIndex({ id, eyebrow, title, intro, items, outro, cta, emblem
         </ol>
         {(outro || cta) && (
           <div className="list-index__close">
-            {outro && <p className="list-index__outro t-body">{outro}</p>}
             {cta && <SectionCta className="list-index__cta" cta={cta} />}
+            {outro && <p className="list-index__outro t-body"><Lines value={outro} /></p>}
           </div>
         )}
       </div>
