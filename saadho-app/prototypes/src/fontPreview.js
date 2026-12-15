@@ -71,6 +71,21 @@ export const SERIF_CANDIDATES = {
     weights: lightest(400),
     note: 'Inscriptional, a carved-stone temple feel (one weight, 400).',
   },
+  merriweather: {
+    family: 'Merriweather',
+    url: gf('Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900'),
+    stack: `'Merriweather', ${FALLBACK}`,
+    axes: 'normal',
+    note: 'Sturdy and open; made for reading on screens.',
+  },
+  playfair: {
+    family: 'Playfair Display',
+    url: gf('Playfair+Display:ital,wght@0,400..900;1,400..900'),
+    stack: `'Playfair Display', ${FALLBACK}`,
+    axes: 'normal',
+    weights: lightest(400),
+    note: 'High-contrast display elegance (no dot-below letters: ṛ ṣ ṃ ḥ fall back).',
+  },
 };
 
 /** Prototype: apply ?serif=<id> before first paint; unknown ids do nothing. */
