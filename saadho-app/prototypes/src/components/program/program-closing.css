@@ -3,7 +3,7 @@
 .program-closing {
   /* The marker: a little larger than drawn, so a single flame holds the middle of the paper
      above a line of the statement's size (geometry) */
-  --closing-mark: 24px;
+  --closing-mark: var(--icon-lamp);
 }
 
 /* The flame in its light: positioned and isolated, so the light lies beneath the flame and
@@ -31,4 +31,10 @@
 .program-closing__mark {
   width: var(--closing-mark);
   color: var(--section-accent, var(--clay-600));
+}
+
+/* The last word is a heading of the page: the section title's size (a role's tokens, where a class can't reach) */
+.program-closing .closing-call__text {
+  font: var(--font-title);
+  letter-spacing: var(--type-title-track);
 }

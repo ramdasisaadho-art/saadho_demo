@@ -10,7 +10,7 @@
      invitation's band is */
   --band-y: calc(var(--section-head-gap) * 1.25);
   /* The lamp of the last verse: a flame the height of a time (geometry) */
-  --flame: 34px;
+  --flame: var(--icon-lamp);
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
 }
@@ -71,7 +71,8 @@
 }
 
 .steps-verses__title {
-  margin-top: var(--section-eyebrow-gap);
+  /* Close under its time, so the two read as one heading, with a little air between */
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
   color: var(--section-ink);
   text-wrap: balance;
 }
@@ -91,11 +92,11 @@
 }
 
 /* ---------- The last verse: the Great Night ----------
-   Night from edge to edge (a layer behind it, as wide as any screen, which the section clips
-   at its sides), its parts in the night's colours; its lamp in gold, lit. */
+   Clay from edge to edge (a layer behind it, as wide as any screen, which the section clips
+   at its sides), as the mantra's band, its parts in that band's colours; its lamp in gold, lit. */
 .steps-verses__step--night {
-  --section-ink: var(--on-dark);
-  --section-ink-2: var(--on-dark-2);
+  --section-ink: var(--on-clay);
+  --section-ink-2: color-mix(in srgb, var(--on-clay) 82%, transparent);
   isolation: isolate;
   margin-top: var(--verse-gap);
   padding-block: var(--band-y);
@@ -108,7 +109,7 @@
   position: absolute;
   z-index: -1;
   inset: 0 -100vmax;
-  background: var(--paper-grain), var(--bark);
+  background: var(--paper-grain), var(--clay-600);
 }
 
 /* The lamp, where the time would be: as tall as it, so the verse keeps its shape */

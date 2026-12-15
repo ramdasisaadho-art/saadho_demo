@@ -111,11 +111,21 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
             </span>
           </div>
           {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
-          {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in t-statement-s">{om.text}</p>}
+          {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in mantra-mandala__om-line t-lede">{om.text}</p>}
+          {/* On a phone the words about the sadhana are said on the band itself, under the figure */}
+          {!beside && body?.length > 0 && (
+            <div className="mantra-mandala__om-text mantra-mandala__om-text--in mantra-mandala__body--in">
+              {body.map((p, i) => (
+                <p key={i} className="t-lede">
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       </WatercolorFrame>
-      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside t-statement-s">{om.text}</p>}
-      {body?.length > 0 && (
+      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside mantra-mandala__om-line t-lede">{om.text}</p>}
+      {beside && body?.length > 0 && (
         <div className="mantra-mandala__body">
           {body.map((p, i) => (
             <p key={i} className="t-lede">

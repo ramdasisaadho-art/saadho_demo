@@ -74,6 +74,7 @@
 .list-focus__name {
   margin: 0 0 calc(var(--section-item-gap) / 2);
   color: var(--focus-gold);
+  font-weight: 600; /* semi bold: the name stands apart from the line under it */
 }
 
 .list-focus__text {
