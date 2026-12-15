@@ -1,0 +1,31 @@
+/* A watercolour edge (WatercolorEdge.jsx): a painted band where one surface turns into another. */
+
+.watercolor-edge {
+  /* The painting's own proportions (3 : 1) across the screen, but never so low on a phone that
+     its hills flatten into a line, nor so tall on a wide screen that it takes the page; past
+     those it is cut, at its sides or at its flat ends (--edge-focus) (geometry) */
+  --edge-h: calc(clamp(11rem, 100vw / 3, 30rem) * var(--edge-depth, 1));
+  position: relative;
+  height: var(--edge-h);
+  /* Until the painting has soaked in, a plain fade from one surface to the other. Flat at
+     both ends, so where the painting's ends dissolve the surface beneath them is the same */
+  background: linear-gradient(var(--edge-top) 20%, var(--edge-foot) 80%);
+}
+
+.watercolor-edge__painting {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--edge-focus);
+  /* Its paper's grain dissolves into the flat surface at both ends, so no seam shows */
+  -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-bloom);
+}
+
+/* Loaded and in view: the paint soaks in. A change of light, so it stays under reduced motion */
+.watercolor-edge.is-shown .watercolor-edge__painting {
+  opacity: 1;
+}

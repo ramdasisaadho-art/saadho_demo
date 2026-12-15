@@ -1,0 +1,195 @@
+/* Prose as a vigil (ProseKindle.jsx): on the night, Gurudev's words set large from one edge,
+   each lit as the reading reaches it.
+
+   On the bark the accents are ochre, the lamp's own colour, which reads on the dark where on
+   the paper it can't (as ProseNight's). */
+
+.prose-kindle {
+  --section-accent: var(--ochre);
+  /* A word not yet lit: an ember, the ochre barely glowing in the dark, so the words are
+     there to be seen coming but can't yet be read across the room */
+  --kindle-ember: color-mix(in srgb, var(--ochre) 30%, var(--bark));
+  /* The moment a word catches: gold, with a little of its light around it */
+  --kindle-catch: var(--ochre-soft);
+  --kindle-glow: color-mix(in srgb, var(--ochre) 70%, transparent);
+  /* Where the scroll can't drive them: how long the row takes to catch, first word to last */
+  --kindle-span: 1.8s;
+  /* Held in view beside the words on a laptop, under the header and the navigator's bar */
+  --kindle-stick: calc(var(--nav-h) + 4.5rem);
+}
+
+/* The head and the words: one under the other on a phone; side by side with room, the head
+   staying beside the words as they are read */
+.prose-kindle__spread {
+  container-type: inline-size;
+}
+
+.prose-kindle__leaf {
+  max-width: var(--measure);
+}
+
+.prose-kindle__head {
+  max-width: 30rem;
+}
+
+@container (min-width: 52rem) {
+  .prose-kindle__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 8cqi, 7rem);
+    align-items: start;
+  }
+
+  .prose-kindle__head {
+    position: sticky;
+    top: var(--kindle-stick);
+    margin-bottom: 0;
+  }
+}
+
+/* ---------- The voice ---------- */
+
+.prose-kindle__voice {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: var(--section-head-gap);
+  /* The light comes up behind the words once they are all lit: a wide, low pool, since
+     in a dark room a small flame lights far more of the space around it */
+  --lamp-glow: 30%;
+  --lamp-glow-mid: 11%;
+  --lamp-reach: 34rem;
+  --lamp-shape: 1.25;
+  --lamp-at: 48%;
+}
+
+/* The diya: the size of a capital or two, from the words' edge, its gold the lamp's.
+   Faintly drawn until the reading reaches his name (ghost), then painted and lit (geometry) */
+.prose-kindle__diya {
+  width: clamp(44px, 44px + 12 * var(--type-grow), 56px);
+  height: clamp(44px, 44px + 12 * var(--type-grow), 56px);
+  margin: 0 0 var(--section-title-gap) -6px;
+  color: var(--on-dark);
+  --emblem-gold: var(--ochre);
+}
+
+.prose-kindle__figure {
+  margin: 0;
+}
+
+.prose-kindle__words {
+  margin: 0;
+  color: var(--on-dark);
+}
+
+.prose-kindle__words p {
+  text-wrap: pretty;
+}
+
+.prose-kindle__words p + p {
+  margin-top: 0.5em;
+}
+
+/* The opening mark hangs in the margin, so the words themselves line up on the edge */
+.prose-kindle__words p:first-child {
+  text-indent: -0.4em;
+}
+
+/* His name after a short line, in ochre, as Quote signs a voice */
+.prose-kindle__name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  color: var(--ochre);
+}
+
+.prose-kindle__name::before {
+  content: '';
+  flex: none;
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* The sacred line, from the same edge, written once the diya is painted */
+.prose-kindle__invocation {
+  --delay: var(--dur-settle);
+  margin-top: var(--section-item-gap);
+  text-align: start;
+  color: var(--ochre);
+}
+
+/* ---------- The paragraphs and the closing line ---------- */
+
+.prose-kindle__body {
+  color: var(--section-ink-2);
+}
+
+.prose-kindle__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+.prose-kindle__close {
+  margin-top: calc(var(--section-head-gap) * 0.75);
+}
+
+.prose-kindle__coda {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* Signed off with a long, low stroke of the brush in the lamp's ochre, from the same edge */
+.prose-kindle__sign {
+  display: block;
+  margin-top: var(--section-title-gap);
+  color: var(--ochre);
+}
+
+/* ---------- Lighting the words ----------
+   Each word is lit in its turn along the row (--k, 0 for the first to 1 for the last): it
+   catches, gold and glowing, then settles to the cream of the words. A change of light, not
+   a movement, so it stays under reduced motion. */
+
+@supports (animation-timeline: view()) {
+  /* Driven by the reading: the words catch one by one as the voice rises from the lower
+     part of the screen to a little above its middle, so the last has caught as his name
+     reaches the reading line (ProseKindle's READING_LINE), and they go back to embers if the
+     reader goes back up */
+  .prose-kindle__words {
+    view-timeline: --prose-kindle block;
+  }
+
+  .prose-kindle__word {
+    animation: prose-kindle-catch linear both;
+    animation-timeline: --prose-kindle;
+    animation-range: cover calc(20% + 28% * var(--k)) cover calc(26% + 28% * var(--k));
+  }
+}
+
+@keyframes prose-kindle-catch {
+  from {
+    color: var(--kindle-ember);
+    text-shadow: 0 0 0 transparent;
+  }
+  45% {
+    color: var(--kindle-catch);
+    text-shadow: 0 0 0.45em var(--kindle-glow);
+  }
+  to {
+    color: var(--on-dark);
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+/* Elsewhere: embers until most of the voice is in view, then they catch one after another */
+@supports not (animation-timeline: view()) {
+  .prose-kindle__word {
+    color: var(--kindle-ember);
+    transition: color var(--dur-slow) var(--ease-tone) calc(var(--k) * var(--kindle-span));
+  }
+
+  .prose-kindle__words.is-seen .prose-kindle__word {
+    color: var(--on-dark);
+  }
+}

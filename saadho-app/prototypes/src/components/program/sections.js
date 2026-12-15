@@ -6,7 +6,7 @@ import { ProseBand } from './prose/ProseBand.jsx';
 import { ListWords } from './list/ListWords.jsx';
 import { MantraMandalaGold } from './mantra/MantraMandalaGold.jsx';
 import { StepsPath } from './steps/StepsPath.jsx';
-import { ScheduleRows } from './schedule/ScheduleRows.jsx';
+import { ScheduleTimeline } from './schedule/ScheduleTimeline.jsx';
 import { FaqAccordion } from './faq/FaqAccordion.jsx';
 
 export const SECTION_KINDS = {
@@ -14,6 +14,6 @@ export const SECTION_KINDS = {
   list: ListWords,
   mantra: MantraMandalaGold,
   steps: StepsPath,
-  schedule: ScheduleRows,
+  schedule: ScheduleTimeline,
   faq: FaqAccordion,
 };

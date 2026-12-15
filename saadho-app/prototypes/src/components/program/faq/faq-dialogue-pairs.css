@@ -1,0 +1,244 @@
+/* Questions and their answers as a dialogue about one axis (FaqDialoguePairs.jsx). A laptop
+   (a container query, so it follows the room the section has, not the screen): each question
+   set to the centre from the left, its answer starting from it on the right, the bead between
+   them on the axis. A phone: each pair a block, the answer close under its question; centred
+   under its bead, or, folding, read down one edge with the beads hanging in the margin. */
+
+.faq-dialogue-pairs {
+  /* Two reading columns and the axis between them */
+  --pairs-w: 60rem;
+  --pairs-axis: clamp(3rem, 5vw, 4.5rem);
+  /* From one pair to the next: well over the room inside a pair, so each reads as one */
+  --pairs-gap: calc(var(--section-item-gap) * 2.4);
+  /* A question's first line, which its bead is set beside (geometry: the role's own line) */
+  --pairs-q-line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
+  /* …and an answer's, which a folding answer is set level with */
+  --pairs-a-line: calc(var(--type-body-size) * var(--type-body-lh));
+  /* Room above and below a question that is a button (folding): its reach for a finger */
+  --pairs-q-pad: 0px;
+  /* The bead is put down as the answer is given; the answer comes a breath later, slowly */
+  --pairs-breath: var(--dur-draw);
+  --pairs-give: var(--dur-slow) var(--ease-calm);
+  /* Answers given together are told one after another (--turn), at an unhurried count */
+  --pairs-pace: 110ms;
+  container-type: inline-size;
+  max-width: var(--pairs-w);
+  margin: 0 auto;
+}
+
+/* Folding: the questions sit closer, a button's room apart; an answer comes up through the
+   opening once it has begun to give it room; all shown at once, the beads are told quickly */
+.faq-dialogue-pairs--fold {
+  --pairs-gap: 0px;
+  --pairs-q-pad: calc(var(--section-item-gap) / 2);
+  --pairs-breath: calc(var(--dur-unfold) * 0.3);
+  --pairs-pace: 50ms;
+  /* The margin the beads hang in on a phone */
+  --pairs-hang: 1.75rem;
+}
+
+/* ---------- A phone, and what every width shares ---------- */
+
+.faq-dialogue-pairs__pair {
+  --told: calc(var(--turn, 0) * var(--pairs-pace));
+  /* Narrower than reading text, so a centred answer of a few lines keeps an even shape */
+  max-width: 28em;
+  margin-inline: auto;
+  text-align: center;
+  /* A long address or word in an answer wraps rather than leave the screen */
+  overflow-wrap: break-word;
+}
+
+.faq-dialogue-pairs__pair + .faq-dialogue-pairs__pair {
+  margin-top: var(--pairs-gap);
+}
+
+.faq-dialogue-pairs__q {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* The bead: over its question, or beside it. Ochre, as a mala's beads are (the mandala's):
+   softer than the clay of things you act on, so the column of them reads as a string of beads
+   and not as a list's bullets */
+.faq-dialogue-pairs__bead {
+  --delay: var(--told);
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+/* The answer, close under its question, in the sans and the softer ink: the other voice */
+.faq-dialogue-pairs__a {
+  margin: calc(var(--section-eyebrow-gap) / 2) 0 0;
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+  opacity: 0;
+  translate: 0 calc(0.5em * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate 0s linear var(--dur-quick);
+}
+
+/* Given, it comes up out of the sand once the bead is down. A link in it reached by keyboard
+   before then shows at once, so focus never lands on words that aren't there */
+.faq-dialogue-pairs__pair.is-shown .faq-dialogue-pairs__a,
+.faq-dialogue-pairs__a:focus-within {
+  --given: calc(var(--told) + var(--pairs-breath));
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--pairs-give) var(--given),
+    translate var(--pairs-give) var(--given);
+}
+
+/* ---------- Folding ---------- */
+
+.faq-dialogue-pairs--fold .faq-dialogue-pairs__a {
+  margin: 0;
+}
+
+/* The question is the button: the whole line, with room for a finger above and below */
+.faq-dialogue-pairs__ask {
+  display: block;
+  width: 100%;
+  padding-block: var(--pairs-q-pad);
+  text-align: inherit;
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Its bead stands faint and small until the answer is open, then is put down in full; told
+   in turn when all are shown together. The bead and the answer beside it say a question is
+   open, not the question's colour: with every answer shown, a column of clay would shout */
+.faq-dialogue-pairs--fold .faq-dialogue-pairs__bead {
+  opacity: 0.4;
+  scale: calc(1 - 0.3 * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    scale var(--dur) var(--ease-tone);
+}
+
+.faq-dialogue-pairs--fold .faq-dialogue-pairs__pair.is-shown .faq-dialogue-pairs__bead {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) var(--told),
+    scale var(--dur-draw) var(--ease-icon) var(--told);
+}
+
+@media (hover: hover) {
+  .faq-dialogue-pairs__ask:hover {
+    color: var(--section-accent);
+  }
+
+  .faq-dialogue-pairs--fold .faq-dialogue-pairs__q:hover .faq-dialogue-pairs__bead {
+    opacity: 1;
+  }
+}
+
+/* The opening: a grid row from nothing to the answer's own height, so any answer, however
+   long, unfolds at the sheet's pace without being measured (as FaqItem's). Folded, it is
+   hidden once it has closed, so nothing in it can be found or reached */
+.faq-dialogue-pairs__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    visibility 0s linear var(--dur-fold);
+}
+
+.faq-dialogue-pairs__pair.is-shown .faq-dialogue-pairs__fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold) var(--told),
+    visibility 0s;
+}
+
+.faq-dialogue-pairs__answer {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Room after an open answer, before the next question: inside the opening, so it folds with it */
+.faq-dialogue-pairs__words {
+  margin: 0;
+  padding-bottom: var(--section-item-gap);
+}
+
+/* A phone, folding: the questions and answers read down one edge, the beads hanging in the
+   margin beside each question's first line */
+@container (width < 46rem) {
+  .faq-dialogue-pairs--fold .faq-dialogue-pairs__pair {
+    max-width: var(--measure);
+    padding-left: var(--pairs-hang);
+    text-align: start;
+  }
+
+  .faq-dialogue-pairs--fold .faq-dialogue-pairs__q {
+    position: relative;
+  }
+
+  .faq-dialogue-pairs--fold .faq-dialogue-pairs__bead {
+    position: absolute;
+    top: calc(var(--pairs-q-pad) + var(--pairs-q-line) / 2);
+    left: calc(var(--pairs-hang) / -2);
+    margin: 0;
+    translate: -50% -50%;
+  }
+}
+
+/* ---------- A laptop: question and answer side by side, met on the axis ---------- */
+
+@container (width >= 46rem) {
+  .faq-dialogue-pairs__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--pairs-axis);
+    /* The question's first line and its answer's sit on one baseline */
+    align-items: baseline;
+    max-width: none;
+    text-align: start;
+  }
+
+  .faq-dialogue-pairs__q {
+    position: relative;
+    text-align: end;
+  }
+
+  .faq-dialogue-pairs__bead {
+    position: absolute;
+    top: calc(var(--pairs-q-pad) + var(--pairs-q-line) / 2);
+    left: calc(100% + var(--pairs-axis) / 2);
+    margin: 0;
+    translate: -50% -50%;
+  }
+
+  .faq-dialogue-pairs__a {
+    margin: 0;
+  }
+
+  /* Folding, the answer is set level with its question by their first lines, not by baseline:
+     Safari lays out a baseline-aligned item that holds an opening (a grid row from 0fr) as if
+     its words ran on one line, and cut the rest of a longer answer off */
+  .faq-dialogue-pairs--fold .faq-dialogue-pairs__pair {
+    align-items: start;
+  }
+
+  .faq-dialogue-pairs--fold .faq-dialogue-pairs__a {
+    margin-top: calc(var(--pairs-q-pad) + (var(--pairs-q-line) - var(--pairs-a-line)) / 2);
+  }
+}
+
+/* Reduced motion: the opening is a wipe, so an answer is simply there (or gone) at once, and
+   its words still fade in */
+@media (prefers-reduced-motion: reduce) {
+  .faq-dialogue-pairs__fold,
+  .faq-dialogue-pairs__pair.is-shown .faq-dialogue-pairs__fold {
+    transition: none;
+  }
+}

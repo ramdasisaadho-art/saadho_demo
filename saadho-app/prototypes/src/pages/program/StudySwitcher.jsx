@@ -3,16 +3,20 @@ import { cx } from '../../lib/cx.js';
 import { prefersReducedMotion } from '../../lib/motion.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { normalizeProgram } from './programContent.js';
-import { CLOSINGS, SECTION_NAV_MARKS, SECTION_NAV_STATES, STUDY, closingNameOf, variantOf } from './study.js';
+import { CLOSINGS, HERO_LOOKS, SECTION_NAV_MARKS, SECTION_NAV_STATES, STUDY, closingNameOf, heroLookOf, variantOf } from './study.js';
+import { MOUNTAIN_PLACES, mountainsOf, mountainsParam, washOf } from './watercolorStudy.js';
 import './study-switcher.css';
 
 /**
  * Prototype: a small pill that opens a sheet with one row per section kind on the page: its
  * name, which scrolls to the section, and its variants as chips, the one on show marked.
+ * Above them, a row for the hero's look (?hero=), whose name scrolls to the top.
  * Shown with ?study=1 (StudyProgramPage). Esc closes it and returns to the pill. After the
  * kinds, a row for the closing call (?closing=), whose name scrolls to the page's end. Its last row
  * turns the section navigator on, off, or on with a Join (?sectionnav=, withSectionNav), and
- * the one after picks the marks beside its name (?navmark=, withNavMark).
+ * the one after picks the marks beside its name (?navmark=, withNavMark). The last two turn the
+ * watercolour on and off: the gentle washes at every change of colour (?wash=), and the bolder
+ * mountains, design by design or all at once (?mountains=).
  */
 export function StudySwitcher({ content, params, onChoose }) {
   const [open, setOpen] = useState(false);
@@ -55,11 +59,50 @@ export function StudySwitcher({ content, params, onChoose }) {
   // The closing call has no id of its own: it is the end of the page's main, just before the footer
   const scrollToClosing = () => document.getElementById('main')?.scrollIntoView({ behavior: behavior(), block: 'end' });
   const closing = closingNameOf(params);
+  const heroLook = heroLookOf(params);
+
+  // The watercolour: the washes on or off; the mountains, each chip one design's, `all` every one
+  const wash = washOf(params) ? 'on' : 'off';
+  const mountains = mountainsOf(params);
+  const allMountains = MOUNTAIN_PLACES.every((p) => mountains.has(p));
+  const hasMountains = (name) => (name === 'all' ? allMountains : mountains.has(name));
+  const toggleMountains = (name) => {
+    let next;
+    if (name === 'all') next = new Set(allMountains ? [] : MOUNTAIN_PLACES);
+    else {
+      next = new Set(mountains);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
+    }
+    onChoose('mountains', mountainsParam(next));
+  };
 
   return (
     <div className="study-switcher">
       {open && (
         <div className="study-switcher__sheet" id={sheetId} role="group" aria-label="Section designs">
+          <div className="study-switcher__row">
+            <button
+              type="button"
+              className="study-switcher__kind t-body-s t-strong"
+              onClick={() => window.scrollTo({ top: 0, behavior: behavior() })}
+            >
+              Hero
+            </button>
+            <div className="study-switcher__chips">
+              {HERO_LOOKS.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={cx('study-switcher__chip', 't-meta', name === heroLook && 'is-current')}
+                  aria-pressed={name === heroLook}
+                  onClick={() => onChoose('hero', name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
           {rows.map((s) => (
             <div key={s.kind} className="study-switcher__row">
               <button type="button" className="study-switcher__kind t-body-s t-strong" onClick={() => scrollTo(s.id)}>
@@ -129,6 +172,38 @@ export function StudySwitcher({ content, params, onChoose }) {
                   className={cx('study-switcher__chip', 't-meta', name === navMark && 'is-current')}
                   aria-pressed={name === navMark}
                   onClick={() => onChoose('navmark', name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="study-switcher__row">
+            <span className="study-switcher__kind t-body-s t-strong">Wash</span>
+            <div className="study-switcher__chips">
+              {['off', 'on'].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={cx('study-switcher__chip', 't-meta', name === wash && 'is-current')}
+                  aria-pressed={name === wash}
+                  onClick={() => onChoose('wash', name === 'on' ? '1' : '0')}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="study-switcher__row">
+            <span className="study-switcher__kind t-body-s t-strong">Mountains</span>
+            <div className="study-switcher__chips">
+              {['all', ...MOUNTAIN_PLACES].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={cx('study-switcher__chip', 't-meta', hasMountains(name) && 'is-current')}
+                  aria-pressed={hasMountains(name)}
+                  onClick={() => toggleMountains(name)}
                 >
                   {name}
                 </button>

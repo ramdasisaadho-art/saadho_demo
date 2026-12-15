@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useInView } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
+import { useMountains } from '../../watercolor/useWatercolor.js';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
@@ -16,10 +17,13 @@ import './list-words.css';
  * painted on, and the two strokes of the brush either side of it are drawn out from it;
  * between the experiences, a dab of the brush marks the breath. Stitch's icon, title and Hindi tag rows, with the icon, the card and the
  * pill taken away. Same props as ListPlain: an item without a tag is its sentence alone.
+ * With its mountains on (useMountains), the night falls over golden ridges at dusk and lifts at
+ * its foot into a sky of warm, sunlit cloud, in place of the page's gentle wash (Section).
  */
 export function ListWords({ id, eyebrow, title, intro, items, outro, cta, emblem }) {
   const ref = useRef(null);
   const shown = useInView(ref, 0.6);
+  const mountains = useMountains('list');
   const mark = (
     <div ref={ref} className="list-words__divider" aria-hidden="true">
       <Ornament className="list-words__rule" name="rule-left" drawn={shown} />
@@ -28,7 +32,12 @@ export function ListWords({ id, eyebrow, title, intro, items, outro, cta, emblem
     </div>
   );
   return (
-    <Section id={id} surface="night" className="list-words">
+    <Section
+      id={id}
+      surface="night"
+      className="list-words"
+      edges={mountains ? { top: 'dusk-ridges', foot: 'sky-mist' } : undefined}
+    >
       <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" mark={mark} />
       <ul className="list-words__items">
         {items.map((item, i) => (

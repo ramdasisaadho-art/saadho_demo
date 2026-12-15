@@ -1,0 +1,8 @@
+/* The folded dialogue (FaqDialogueFold.jsx): the control that shows or hides every answer,
+   centred under the head, nearer the title than the questions so it reads as the head's own */
+
+.faq-dialogue-fold__all {
+  display: flex;
+  justify-content: center;
+  margin: calc(var(--section-head-gap) * -0.5) 0 calc(var(--section-head-gap) * 0.75);
+}

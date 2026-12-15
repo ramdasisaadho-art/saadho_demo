@@ -1,0 +1,198 @@
+/* The mantra as an index (MantraIndex.jsx): a ruled ledger on the paper, one line to a
+   syllable, ॐ leading; a row of columns on a laptop.
+
+   The ledger measures itself (a container query), so it turns into columns wherever it has
+   the room for six of them, whatever the screen. */
+
+.mantra-index {
+  /* The syllables, set as figures a step under the display's size, and the room their
+     column keeps: शि and वा are a third wider than न (geometry) */
+  --glyph: clamp(3.25rem, 3.25rem + 16 * var(--type-grow), 4.25rem);
+  --glyph-col: calc(var(--glyph) * 1.5);
+  /* The form: as tall as the syllable stands, a key beside it, weighed against it */
+  --form: calc(var(--glyph) * 1.05);
+  --row-y: clamp(14px, 14px + 10 * var(--type-grow), 24px);
+  /* Devanagari's letters hang in the upper part of their line: set this much lower, their
+     bodies sit on the row's middle with the words beside them (geometry) */
+  --hang: 0.14;
+}
+
+/* The head, the caption and the paragraphs keep the reading column; the ledger is wider */
+.mantra-index__head,
+.mantra-index__om-text,
+.mantra-index__body {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.mantra-index__terms {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The ledger ---------- */
+
+.mantra-index__sheet {
+  container-type: inline-size;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+/* A phone: one line to a syllable, between fine rules, as wide as the reading column */
+.mantra-index__ledger {
+  max-width: 30rem;
+  margin-inline: auto;
+  border-top: 1px solid var(--section-line);
+}
+
+.mantra-index__row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--glyph-col) minmax(0, 1fr) var(--form);
+  align-items: center;
+  column-gap: clamp(12px, 4cqi, 24px);
+  padding: var(--row-y) 4px;
+  border-bottom: 1px solid var(--section-line);
+}
+
+/* The element's tint, laid from the side its form stands on and fading across the line,
+   coming up as the line is read */
+.mantra-index__row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to left, color-mix(in srgb, var(--tattva, transparent) 11%, transparent), transparent 75%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.mantra-index__row.is-read::before {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+.mantra-index__glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* As tall as the syllable's body, so a line without one keeps the ledger's rhythm */
+  min-height: calc(var(--glyph) * 1.1);
+}
+
+/* In the element's colour where it has one (dark enough for type on the paper); ॐ in the
+   section's clay */
+.mantra-index__script {
+  --type-display-size: var(--glyph);
+  --invocation-write: var(--dur-slow) var(--ease-calm);
+  translate: 0 calc(var(--glyph) * var(--hang));
+  color: var(--tattva-ink, var(--section-accent));
+}
+
+.mantra-index__reading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mantra-index__sound {
+  color: var(--section-ink);
+}
+
+.mantra-index__element {
+  color: var(--tattva-ink, var(--section-accent));
+}
+
+.mantra-index__form {
+  width: var(--form);
+  height: var(--form);
+  --tattva-wash: 0.14;
+  --delay: var(--dur-quick);
+}
+
+/* ॐ's line: its light gathered close round it, laid on the paper as the page's lamps are */
+.mantra-index__light {
+  --lamp-glow: 30%;
+  --lamp-glow-mid: 10%;
+  --lamp-reach: calc(var(--glyph) * 3);
+  --lamp-shape: 1;
+}
+
+/* The caption under the ledger: the bridge, quiet, as a figure's caption */
+.mantra-index__bridge {
+  max-width: 30rem;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- A laptop: a row of columns ---------- */
+
+/* Each line turned upright, in a column of its own between fine rules: the syllable, its
+   form under it, then its sound and element; ॐ's column first, its light at its head */
+@container (min-width: 46rem) {
+  .mantra-index__ledger {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    max-width: none;
+    border-block: 1px solid var(--section-line);
+  }
+
+  .mantra-index__row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto var(--form) auto;
+    justify-items: center;
+    row-gap: var(--section-item-gap);
+    padding: calc(var(--row-y) * 1.5) 8px;
+    border-bottom: 0;
+    text-align: center;
+  }
+
+  .mantra-index__row + .mantra-index__row {
+    border-inline-start: 1px solid var(--section-line);
+  }
+
+  /* The tint rises from the foot of the column, under the form */
+  .mantra-index__row::before {
+    background: linear-gradient(to top, color-mix(in srgb, var(--tattva, transparent) 11%, transparent), transparent 70%);
+  }
+
+  .mantra-index__form {
+    grid-row: 2;
+  }
+
+  .mantra-index__reading {
+    grid-row: 3;
+    align-items: center;
+  }
+
+  .mantra-index__bridge {
+    max-width: 34rem;
+  }
+}
+
+/* ---------- After the ledger ---------- */
+
+.mantra-index__om-text,
+.mantra-index__body {
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}
+
+.mantra-index__om-text {
+  max-width: 24em;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.mantra-index__body {
+  color: var(--section-ink-2);
+}
+
+.mantra-index__body > * + * {
+  margin-top: var(--section-para-gap);
+}

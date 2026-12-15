@@ -1,0 +1,117 @@
+/* Steps as an almanac (StepsAlmanac.jsx): a ledger of rows between fine rules. On a phone each
+   row is its figure, then its title and words; with room (a container query), the figure
+   stands in a column of its own beside them. */
+
+.steps-almanac {
+  /* Room above and below a row's words, inside its rules */
+  --row-y: clamp(22px, 22px + 14 * var(--type-grow), 36px);
+  /* The ledger at its widest: the figures' column and a reading measure beside it */
+  --ledger-w: 54rem;
+  --figure-w: 16rem;
+  /* The goal's flame: about the height of the figure's capitals (geometry) */
+  --flame: 24px;
+  /* From one row to the next as they rise in together */
+  --row-pace: 140ms;
+}
+
+.steps-almanac__ledger {
+  container-type: inline-size;
+}
+
+.steps-almanac__steps {
+  max-width: var(--ledger-w);
+  margin-inline: auto;
+  border-bottom: 1px solid var(--section-line);
+}
+
+/* A row: risen into place once the reader has come to it, after those before it */
+.steps-almanac__step {
+  --delay: calc(max(0, var(--i) - var(--from)) * var(--row-pace));
+  display: grid;
+  padding-block: var(--row-y);
+  border-top: 1px solid var(--section-line);
+  opacity: 0;
+  translate: 0 calc(16px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease) var(--delay),
+    translate var(--dur-slow) var(--ease) var(--delay);
+}
+
+.steps-almanac__step.is-reached {
+  opacity: 1;
+  translate: none;
+}
+
+.steps-almanac__figure {
+  margin-bottom: var(--section-title-gap);
+}
+
+.steps-almanac__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.steps-almanac__text {
+  max-width: var(--measure);
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The goal: its flame lit before its figure ---------- */
+
+/* The flame on the figure's baseline, a little above it, as tall as its capitals; it holds
+   the stacking context its light is laid in */
+.steps-almanac__lamp {
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+}
+
+.steps-almanac__flame {
+  --delay: var(--dur-slow);
+  width: var(--flame);
+}
+
+/* The light: a pool round the flame that reaches across the figure. Lamplight fills its
+   parent, so this sizes it */
+.steps-almanac__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 16rem;
+  aspect-ratio: 1.8;
+  translate: -35% -50%;
+  --lamp-shape: 1.8;
+  --lamp-glow: 40%;
+  --lamp-glow-mid: 14%;
+}
+
+.steps-almanac__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: the figures in a column of their own ---------- */
+@container (min-width: 40rem) {
+  .steps-almanac__step {
+    grid-template-columns: var(--figure-w) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--section-head-gap);
+  }
+
+  .steps-almanac__figure {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  /* The title on the figure's first line: a little down from the row's top, to meet the
+     number's capitals rather than the line's top */
+  .steps-almanac__title {
+    padding-top: 0.35em;
+  }
+}

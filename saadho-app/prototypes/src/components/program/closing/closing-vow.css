@@ -1,0 +1,162 @@
+/* A program page's closing call over a photograph (ClosingVow.jsx).
+
+   The sheet holds its own stacking context: the print (the photo on its own paper, since
+   BloomPhoto multiplies onto what lies beneath), the evening's dark over it where the words
+   sit, then the words. Its height is a floor, never a fixed size: tall on a phone (the vow
+   framed upright), and taller whenever the words need it. On a laptop (a container query
+   from 46rem) the print takes the sheet's left and the words its right. */
+
+.closing-vow {
+  padding-block: var(--section-y);
+}
+
+.closing-vow__frame {
+  container-type: inline-size;
+}
+
+.closing-vow__sheet {
+  /* The room around the words and the time left */
+  --pad: clamp(18px, 6cqi, 56px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--section-head-gap);
+  max-width: 64rem;
+  min-height: min(150cqi, 40rem);
+  margin-inline: auto;
+  padding: var(--pad);
+  border-radius: var(--r-xl);
+  /* Plain, so the print's fade into it on a laptop meets it without a seam */
+  background: var(--bark);
+  box-shadow: var(--shadow-lg);
+  color: var(--on-dark);
+}
+
+/* The photo printed on its own paper, the blend kept inside it */
+.closing-vow__print {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  isolation: isolate;
+  background: var(--paper);
+}
+
+.closing-vow__photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* The evening gathered where the words are, deepest at the foot, and a little at the top
+   for the time left; as the hero's shade, so the page ends as it began */
+.closing-vow__shade {
+  --dark: var(--bark);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--dark) 50%, transparent), transparent 24%),
+    linear-gradient(0deg, color-mix(in srgb, var(--dark) 94%, transparent), color-mix(in srgb, var(--dark) 80%, transparent) 44%, transparent 74%);
+}
+
+/* How long is left, on a pane of frosted glass, as the light Button is on a photo */
+.closing-vow__left {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--frost-edge);
+  border-radius: var(--r-pill);
+  background: var(--frost-fill);
+  -webkit-backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-filter);
+  color: var(--on-dark);
+}
+
+/* The marker, a little larger than a dot, so a flame reads as one, in the pale gold that
+   reads on the glass */
+.closing-vow__left-mark {
+  width: 9px;
+  --ornament-gold: var(--ochre-soft);
+}
+
+.closing-vow__words {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The line (.t-statement-l), a few words a line so it reads as one breath. The words are
+   lifted off whatever of the photo is still light beneath them, as the hero's are */
+.closing-vow__text {
+  max-width: 18ch;
+  text-wrap: balance;
+  text-shadow: var(--glow-on-photo);
+}
+
+.closing-vow__note {
+  margin-top: var(--section-title-gap);
+  max-width: 32ch;
+  color: var(--on-dark-2);
+  text-shadow: var(--glow-on-photo);
+}
+
+/* The call across the sheet on a phone, a thumb's reach wide */
+.closing-vow__cta {
+  display: grid;
+  margin-top: var(--section-head-gap);
+}
+
+/* The narrowest phones: the call keeps its one line only with the sheet's whole width, so the
+   sheet reaches the screen's edges, its paddings down to the page's gutter */
+@container (max-width: 19rem) {
+  .closing-vow__sheet {
+    --pad: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}
+
+/* A laptop: the print on the left, framed on the vow, fading into the evening where the
+   words stand on the right; the time left stays on the photo, at its top */
+@container (min-width: 46rem) {
+  .closing-vow__sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    min-height: min(52cqi, 34rem);
+    padding: 0;
+  }
+
+  .closing-vow__print,
+  .closing-vow__shade {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .closing-vow__shade {
+    background: linear-gradient(90deg, transparent 62%, var(--dark));
+  }
+
+  .closing-vow__left {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin: var(--pad);
+  }
+
+  .closing-vow__words {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    justify-content: center;
+    padding: var(--pad);
+  }
+
+  .closing-vow__cta {
+    display: flex;
+  }
+}

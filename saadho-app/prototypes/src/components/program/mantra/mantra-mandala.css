@@ -61,6 +61,18 @@
   z-index: -2;
   inset: 0 -100vmax;
   background: var(--paper-grain), var(--mandala-ground);
+  /* Between watercolour edges, it comes in and goes out across the band's room (WatercolorFrame) */
+  -webkit-mask-image: var(--frame-ground-mask, none);
+  mask-image: var(--frame-ground-mask, none);
+}
+
+/* Between watercolour edges, the frame takes the band's place under the head */
+.mantra-mandala__frame {
+  margin-top: var(--section-head-gap);
+}
+
+.mantra-mandala__frame > .mantra-mandala__band {
+  margin-top: 0;
 }
 
 /* ---------- The figure ---------- */

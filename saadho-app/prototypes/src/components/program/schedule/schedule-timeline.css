@@ -1,0 +1,177 @@
+/* The schedule as one timeline (ScheduleTimeline.jsx): under the batch's tabs, a station for each
+   session on one stroke of the brush. On a phone the stroke runs down the left, the words beside
+   it; with room, down the middle, the days on its left and the sessions on its right. */
+
+.schedule-timeline {
+  /* The column the stroke and its markers run down (geometry) */
+  --line-col: 2.25rem;
+  /* The stroke's breadth: the brush's taper laid along a length, as thin as a hairline at its
+     ends (geometry) */
+  --stroke-w: 6px;
+  /* Room left between a marker and the stroke either side of it (geometry) */
+  --stroke-clear: 10px;
+  /* Room between one station and the next: generous, so each reads on its own */
+  --station-gap: var(--section-head-gap);
+  /* From one station to the next as the line is walked: a beat once a station has come, then
+     the brush's pass down to the next */
+  --line-beat: calc(var(--dur-draw) / 2);
+  --line-pass: calc(var(--dur-draw) * 1.5);
+  --pace: calc(var(--line-beat) + var(--line-pass));
+  /* The timeline's widest, where the days and the sessions stand either side of the stroke */
+  --frame-w: 48rem;
+}
+
+.schedule-timeline__frame {
+  container: schedule-timeline / inline-size;
+}
+
+.schedule-timeline__stations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--station-gap);
+  /* A phone's timeline: a narrow column, centred under the tabs, read from its left edge */
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+/* ---------- A station ----------
+   Its marker in the stroke's column, beside the first line of its words. The marker sits on
+   the middle of that line (--mark-line), and the stroke down to the next station starts and ends
+   that far from the top of each */
+.schedule-timeline__station {
+  /* The first line of the words, which the marker stands beside: the day's label */
+  --mark-line: calc(var(--type-label-size) * var(--type-label-lh));
+  --mark-y: calc(var(--mark-line) / 2);
+  /* When this station comes, once the line is in view: after those before it, each a pace */
+  --arrive: calc(var(--i) * var(--pace));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--line-col) minmax(0, 1fr);
+  grid-template-areas:
+    'mark when'
+    '.    what';
+}
+
+.schedule-timeline__mark {
+  grid-area: mark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--mark-line);
+  color: var(--section-accent);
+}
+
+/* Put down as the stroke reaches it; a day of its own (a drop) a little larger than a run's dab,
+   both sized to the stroke (geometry) */
+.schedule-timeline__marker {
+  --delay: var(--arrive);
+}
+
+.schedule-timeline__marker--drop {
+  width: 11px;
+}
+
+.schedule-timeline__marker--dot {
+  width: 8px;
+}
+
+/* ---------- The stroke ----------
+   From under this station's marker to above the next one's, in the column's middle. Its box is
+   as tall as that run; the brush's rule, laid along it, is turned to run down (a rule is drawn
+   across, so its length is the box's height: a size container's cqh) and wiped on from the top */
+.schedule-timeline__line {
+  position: absolute;
+  top: calc(var(--mark-y) + var(--stroke-clear));
+  bottom: calc(-1 * (var(--station-gap) + var(--mark-y) - var(--stroke-clear)));
+  left: calc(var(--line-col) / 2 - var(--stroke-w) / 2);
+  width: var(--stroke-w);
+  container-type: size;
+  /* Quieter than the markers, so the stations lead */
+  color: color-mix(in srgb, var(--section-ink-2) 45%, transparent);
+  pointer-events: none;
+}
+
+.schedule-timeline__stroke {
+  /* Drawn down from this station a beat after it comes, reaching the next as that one comes */
+  --ornament-paint: var(--line-pass);
+  --delay: calc(var(--arrive) + var(--line-beat));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqh;
+  /* Longer than its box is wide, before it is turned (the page's reset holds images to 100%) */
+  max-width: none;
+  height: var(--stroke-w);
+  transform-origin: 0 0;
+  rotate: 90deg;
+  translate: var(--stroke-w) 0;
+}
+
+/* ---------- The words ---------- */
+.schedule-timeline__when {
+  grid-area: when;
+  margin: 0 0 var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.schedule-timeline__what {
+  grid-area: what;
+}
+
+.schedule-timeline__name {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* Every day of a run, said once */
+.schedule-timeline__days {
+  margin: calc(var(--section-eyebrow-gap) / 3) 0 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.schedule-timeline__time {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+}
+
+/* Until the line is in view the words wait, a little low; then each station's words fade up in place */
+.schedule-timeline__when,
+.schedule-timeline__what {
+  opacity: 0;
+  translate: 0 calc(10px * var(--motion));
+}
+
+.schedule-timeline__stations.is-seen :is(.schedule-timeline__when, .schedule-timeline__what) {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--arrive),
+    translate var(--dur-slow) var(--ease) var(--arrive);
+}
+
+/* ---------- With room: the stroke down the middle ----------
+   The day on its left, against it; the session on its right. The marker now stands beside the
+   session's name, and the day's label is set on the middle of that same line */
+@container schedule-timeline (min-width: 44rem) {
+  .schedule-timeline__stations {
+    max-width: var(--frame-w);
+  }
+
+  .schedule-timeline__station {
+    --mark-line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
+    --line-col: 4.5rem;
+    grid-template-columns: minmax(0, 1fr) var(--line-col) minmax(0, 1fr);
+    grid-template-areas: 'when mark what';
+  }
+
+  .schedule-timeline__line {
+    left: calc(50% - var(--stroke-w) / 2);
+  }
+
+  .schedule-timeline__when {
+    margin: calc((var(--mark-line) - var(--type-label-size) * var(--type-label-lh)) / 2) 0 0;
+    text-align: end;
+  }
+}

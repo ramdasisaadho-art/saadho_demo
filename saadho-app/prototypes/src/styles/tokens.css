@@ -43,6 +43,12 @@
   --ochre-soft: #f1e0bf;
   --moss: #5e6a48;
   --moss-soft: #e1e3d1;
+  /* Watercolour pigments, as each lies on white paper; washes of them multiply over the
+     sheet (the watercolour waves: components/watercolor/WatercolorWaves) */
+  --pigment-blue: #5f7fc0;
+  --pigment-violet: #8f7fc4;
+  --pigment-rose: #e5806f;
+  --pigment-apricot: #f2a24e;
 
   /* Text */
   --ink: #2a2019;

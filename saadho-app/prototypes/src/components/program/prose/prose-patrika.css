@@ -1,0 +1,248 @@
+/* Prose as a letter, with Gurudev's words in an invitation card that opens (ProsePatrika.jsx).
+
+   The card is a sheet of paper laid on the sand, with a frame printed just inside its edge;
+   its two doors are clay with a gold frame of their own, hinged at the card's sides, held
+   shut by a seal on the seam whose halves part with them. Opened, each door lies back beside
+   the card, its inside the card's paper: on a phone they lie mostly past the screen's edges,
+   which the section clips. */
+
+.prose-patrika {
+  /* An invitation is held in the hand: a card a little narrower than the letter */
+  --patrika-w: 22rem;
+  --patrika-pad: clamp(36px, 36px + 16 * var(--type-grow), 52px);
+  /* The printed frame, just inside the card's edge and each door's */
+  --patrika-frame: 10px;
+  --patrika-seal: 64px;
+  /* How far the doors swing: nearly flat, laid back beside the card (the start door's
+     angle; the end door's mirrors it), and how deep the space they swing through is */
+  --patrika-open: -172deg;
+  --patrika-depth: 1600px;
+  /* Where the scroll can't drive it: how long the doors take to open */
+  --patrika-swing: calc(var(--dur-settle) * 0.8);
+  overflow-x: clip;
+  --letter-voice-gap: var(--section-head-gap);
+}
+
+.prose-patrika__card {
+  position: relative;
+  max-width: var(--patrika-w);
+  margin-inline: auto;
+  perspective: var(--patrika-depth);
+}
+
+/* ---------- Inside the card ---------- */
+
+.prose-patrika__page {
+  padding: var(--patrika-pad) calc(var(--patrika-pad) * 0.75);
+  border-radius: 3px;
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+  outline: 1px solid color-mix(in srgb, var(--clay-600) 26%, transparent);
+  outline-offset: calc(-1 * var(--patrika-frame));
+  color: var(--section-ink);
+}
+
+/* At the card's head, as a patrika opens with an invocation, in the clay that reads on cream */
+.prose-patrika__invocation {
+  margin-bottom: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+/* The diya: small, the size of a few letters, so the words stay first (geometry) */
+.prose-patrika__diya {
+  width: clamp(40px, 40px + 8 * var(--type-grow), 48px);
+  height: clamp(40px, 40px + 8 * var(--type-grow), 48px);
+  margin: 0 auto var(--section-title-gap);
+  color: var(--section-accent);
+  --emblem-gold: var(--ochre);
+  --delay: var(--dur-slow);
+}
+
+/* His name between its lines in clay, as a signature is */
+.prose-patrika__quote {
+  --quote-name: var(--section-accent);
+}
+
+/* ---------- The doors ---------- */
+
+/* Decoration over the page, which stays readable beneath them; they take no clicks, so
+   the words can be selected once they open */
+.prose-patrika__door {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.prose-patrika__door--start {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.prose-patrika__door--end {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+/* Each door's two faces: clay outside, with a gold frame; the card's paper inside, which
+   shows as it swings past upright */
+.prose-patrika__door::before,
+.prose-patrika__door::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.prose-patrika__door::before {
+  background: var(--paper-grain), var(--clay-600);
+  outline: 1px solid color-mix(in srgb, var(--ochre) 70%, transparent);
+  outline-offset: calc(-1 * var(--patrika-frame));
+}
+
+.prose-patrika__door::after {
+  transform: rotateY(180deg);
+  background: var(--paper-grain), var(--paper-sheet);
+  outline: 1px solid color-mix(in srgb, var(--clay-600) 18%, transparent);
+  outline-offset: calc(-1 * var(--patrika-frame));
+  box-shadow: var(--shadow-sm);
+}
+
+.prose-patrika__door--start::before,
+.prose-patrika__door--end::after {
+  border-radius: 3px 0 0 3px;
+}
+
+.prose-patrika__door--end::before,
+.prose-patrika__door--start::after {
+  border-radius: 0 3px 3px 0;
+}
+
+/* The seal on the seam: a disc of pale gold ringed in ochre, with the passage's emblem in
+   clay. Each door carries the whole seal, centred on its edge, and shows only its own half,
+   so the seal parts as the doors do. It sits just in front of the door's clay */
+.prose-patrika__seal {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--patrika-seal);
+  aspect-ratio: 1;
+  margin-top: calc(var(--patrika-seal) / -2);
+  border-radius: 50%;
+  background: var(--ochre-soft);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ochre) 80%, transparent),
+    inset 0 0 0 5px var(--ochre-soft),
+    inset 0 0 0 6px color-mix(in srgb, var(--ochre) 45%, transparent);
+  color: var(--clay-600);
+  transform: translateZ(1px);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.prose-patrika__door--start .prose-patrika__seal {
+  right: calc(var(--patrika-seal) / -2);
+  clip-path: inset(0 50% 0 0);
+}
+
+.prose-patrika__door--end .prose-patrika__seal {
+  left: calc(var(--patrika-seal) / -2);
+  clip-path: inset(0 0 0 50%);
+}
+
+/* The emblem inside the seal: most of it, so it reads as a stamp (geometry) */
+.prose-patrika__seal-mark {
+  width: 62%;
+  height: 62%;
+  --emblem-gold: var(--ochre);
+}
+
+/* The closing line's sign-off: a stroke of the brush, in the clay that passes contrast on
+   sand, at its real size */
+.prose-patrika__sign {
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-accent, var(--clay-600));
+}
+
+/* ---------- Opening ---------- */
+
+@supports (animation-timeline: view()) {
+  /* Driven by the reading: the card is seen closed, seal and all, as it comes into view,
+     and opens evenly as it rises from there to the middle of the screen, at the reader's
+     pace (and closes again if the reader goes back up) */
+  .prose-patrika__card {
+    view-timeline: --prose-patrika block;
+  }
+
+  .prose-patrika__door--start {
+    animation: prose-patrika-open-start var(--ease-tone) both;
+    animation-timeline: --prose-patrika;
+    animation-range: entry 100% cover 52%;
+  }
+
+  .prose-patrika__door--end {
+    animation: prose-patrika-open-end var(--ease-tone) both;
+    animation-timeline: --prose-patrika;
+    animation-range: entry 100% cover 52%;
+  }
+}
+
+/* Elsewhere: it opens once most of it is in view */
+@supports not (animation-timeline: view()) {
+  .prose-patrika__door {
+    transition: transform var(--patrika-swing) var(--ease-unfold);
+  }
+
+  .prose-patrika__card.is-open .prose-patrika__door--start {
+    transform: rotateY(var(--patrika-open));
+  }
+
+  .prose-patrika__card.is-open .prose-patrika__door--end {
+    transform: rotateY(calc(-1 * var(--patrika-open)));
+  }
+}
+
+@keyframes prose-patrika-open-start {
+  to {
+    transform: rotateY(var(--patrika-open));
+  }
+}
+
+@keyframes prose-patrika-open-end {
+  to {
+    transform: rotateY(calc(-1 * var(--patrika-open)));
+  }
+}
+
+/* Reduced motion: the doors don't swing; they fade where they stand, at the same moment,
+   and the card is open */
+@media (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: view()) {
+    .prose-patrika__door--start,
+    .prose-patrika__door--end {
+      animation-name: prose-patrika-fade;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .prose-patrika__door,
+    .prose-patrika__card.is-open .prose-patrika__door--start,
+    .prose-patrika__card.is-open .prose-patrika__door--end {
+      transform: none;
+      transition: opacity var(--dur-slow) var(--ease-tone);
+    }
+
+    .prose-patrika__card.is-open .prose-patrika__door {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes prose-patrika-fade {
+  to {
+    opacity: 0;
+  }
+}

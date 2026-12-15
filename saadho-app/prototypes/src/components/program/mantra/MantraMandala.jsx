@@ -3,6 +3,8 @@ import { cx } from '../../../lib/cx.js';
 import { useInView } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
+import { useWash } from '../../watercolor/useWatercolor.js';
+import { WatercolorFrame } from '../../watercolor/WatercolorFrame.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { Lamplight } from '../Lamplight.jsx';
@@ -24,7 +26,9 @@ const BEADS_BETWEEN = 2;
  * the beads after it are touched. The
  * name is glossed under the title (MantraTerms), and the band closes on the bridge, under the
  * figure; what Om is and the paragraphs follow on the paper. A syllable's emblem, once drawn,
- * stands outside the ring over its reading. Same props as MantraPlain.
+ * stands outside the ring over its reading. With the page's wash on (useWash), the band comes
+ * up out of the paper in a wash of its own colour and thins out into it again
+ * (WatercolorFrame). Same props as MantraPlain.
  *
  * tone: the band's colour, a design choice rather than content (MantraMandalaGold sets it).
  *   'clay': cream words on clay, the light added to it (screen) as the invitation's diya's;
@@ -38,6 +42,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
   const n = syllables.length;
   // Where each syllable stands on the ring (a share of a turn, from the top, clockwise)
   const at = (i) => `${i / n}turn`;
+  const wash = useWash(tone, id);
   return (
     <Section id={id} className={cx('mantra-mandala', `mantra-mandala--${tone}`)}>
       <SectionHead
@@ -48,53 +53,59 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
         align="center"
         mark={<MantraTerms className="mantra-mandala__terms" terms={terms} />}
       />
-      <div className="mantra-mandala__band" data-nav={tone === 'clay' ? 'dark' : undefined}>
-        <div ref={ref} className={cx('mantra-mandala__figure', om && 'mantra-mandala__figure--om')} style={{ '--n': n }}>
-          <Lamplight className="mantra-mandala__light" lit={recited} blend={tone === 'clay' ? 'add' : 'gild'} />
-          {om && (
-            <div className="mantra-mandala__om">
-              {om.script ? (
-                <>
-                  <Invocation className="mantra-mandala__om-script" text={om.script} size="xxl" written={recited} />
-                  <span className="visually-hidden">{om.sound}</span>
-                </>
-              ) : (
-                <p className="mantra-mandala__om-sound t-statement-l">{om.sound}</p>
-              )}
-            </div>
-          )}
-          <ol className="mantra-mandala__ring">
-            {syllables.map((s, i) => (
-              <li key={i} className="mantra-mandala__syllable" style={{ '--i': i, '--a': at(i) }}>
-                {s.script ? (
-                  <Invocation className="mantra-mandala__script" text={s.script} size="xxl" written={recited} />
+      <WatercolorFrame edges={wash} className="mantra-mandala__frame">
+        <div className="mantra-mandala__band" data-nav={tone === 'clay' ? 'dark' : undefined}>
+          <div ref={ref} className={cx('mantra-mandala__figure', om && 'mantra-mandala__figure--om')} style={{ '--n': n }}>
+            <Lamplight className="mantra-mandala__light" lit={recited} blend={tone === 'clay' ? 'add' : 'gild'} />
+            {om && (
+              <div className="mantra-mandala__om">
+                {om.script ? (
+                  <>
+                    <Invocation className="mantra-mandala__om-script" text={om.script} size="xxl" written={recited} />
+                    <span className="visually-hidden">{om.sound}</span>
+                  </>
                 ) : (
-                  <span className="mantra-mandala__script t-statement-l">{s.sound}</span>
+                  <p className="mantra-mandala__om-sound t-statement-l">{om.sound}</p>
                 )}
-                <span className="mantra-mandala__reading">
-                  {s.emblem && <Emblem className="mantra-mandala__emblem" name={s.emblem} drawn={recited} />}
-                  {s.script && <span className="mantra-mandala__sound t-statement-s">{s.sound}</span>}
-                  {s.element && <span className="mantra-mandala__element t-label">{s.element}</span>}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <span className="mantra-mandala__beads" aria-hidden="true">
-            {syllables.flatMap((_, i) =>
-              Array.from({ length: BEADS_BETWEEN }, (_, k) => {
-                const f = (k + 1) / (BEADS_BETWEEN + 1);
-                // Between this syllable and the next, touched after it is said
-                return (
-                  <span key={`${i}-${k}`} className="mantra-mandala__bead" style={{ '--a': `${(i + f) / n}turn`, '--i': i + f }}>
-                    <Ornament name="dot" drawn={recited} />
-                  </span>
-                );
-              }),
+              </div>
             )}
-          </span>
+            <ol className="mantra-mandala__ring">
+              {syllables.map((s, i) => (
+                <li key={i} className="mantra-mandala__syllable" style={{ '--i': i, '--a': at(i) }}>
+                  {s.script ? (
+                    <Invocation className="mantra-mandala__script" text={s.script} size="xxl" written={recited} />
+                  ) : (
+                    <span className="mantra-mandala__script t-statement-l">{s.sound}</span>
+                  )}
+                  <span className="mantra-mandala__reading">
+                    {s.emblem && <Emblem className="mantra-mandala__emblem" name={s.emblem} drawn={recited} />}
+                    {s.script && <span className="mantra-mandala__sound t-statement-s">{s.sound}</span>}
+                    {s.element && <span className="mantra-mandala__element t-label">{s.element}</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <span className="mantra-mandala__beads" aria-hidden="true">
+              {syllables.flatMap((_, i) =>
+                Array.from({ length: BEADS_BETWEEN }, (_, k) => {
+                  const f = (k + 1) / (BEADS_BETWEEN + 1);
+                  // Between this syllable and the next, touched after it is said
+                  return (
+                    <span
+                      key={`${i}-${k}`}
+                      className="mantra-mandala__bead"
+                      style={{ '--a': `${(i + f) / n}turn`, '--i': i + f }}
+                    >
+                      <Ornament name="dot" drawn={recited} />
+                    </span>
+                  );
+                }),
+              )}
+            </span>
+          </div>
+          {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
         </div>
-        {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
-      </div>
+      </WatercolorFrame>
       {om?.text && <p className="mantra-mandala__om-text t-statement-s">{om.text}</p>}
       {body?.length > 0 && (
         <div className="mantra-mandala__body">

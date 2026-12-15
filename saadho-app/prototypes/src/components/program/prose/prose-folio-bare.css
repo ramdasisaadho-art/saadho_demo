@@ -1,0 +1,92 @@
+/* =========================================================
+   Prose as an editorial folio, with no photograph (ProseFolioBare.jsx). It wears the folio's
+   own styles (prose-folio.css) for the seal, the pull quote, the paragraphs and the close, and
+   lays out only its opening and its spread here.
+
+   A phone: at the top of the column a long stroke of the brush runs across to the seal, which
+   is pressed onto its end, at the right, where the folio presses it onto its photo's tear.
+   Under it the head, left-aligned, the column's full width; then the pull quote, the
+   paragraphs, the closing line and the colophon, as in the folio.
+   A laptop (the spread): the head is the left page, held still under the header beneath its
+   stroke and seal; the words go by on the right page, the quote's mark hanging in the gutter.
+
+   Arriving: the brush runs across to where the seal goes; as it gets there the seal comes down
+   on its end and its emblem is painted. Reduced motion: the stroke and the seal fade in
+   (Ornament, and the folio's --motion).
+   ========================================================= */
+
+.prose-folio-bare {
+  /* The seal laps over the stroke's end, so it reads pressed onto it, not set beside it */
+  --folio-press-lap: 12px;
+  /* The brush's thickness, drawn out along the column (Ornament's stretch keeps it) */
+  --folio-stroke-w: 12px;
+  /* The seal comes down as the brush reaches it (the brush takes --dur-draw * 2) */
+  --folio-press-delay: calc(var(--dur-draw) * 1.4);
+  /* From the seal to the head: less than a section's head gap, so the two read as one opening */
+  --folio-press-gap: clamp(20px, 20px + 8 * var(--type-grow), 28px);
+}
+
+/* ---------- The opening ---------- */
+
+.prose-folio-bare__opening {
+  margin-bottom: var(--folio-quote-gap);
+}
+
+/* The stroke, and the seal on its end */
+.prose-folio-bare__press {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--folio-press-gap);
+}
+
+.prose-folio-bare__stroke {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  height: var(--folio-stroke-w);
+  margin-right: calc(-1 * var(--folio-press-lap));
+  color: var(--section-accent);
+}
+
+/* Over the stroke's end; it comes down once the brush is there, and is painted after */
+.prose-folio-bare .prose-folio-bare__seal {
+  position: relative;
+}
+
+.prose-folio-bare .prose-folio-bare__seal.is-shown {
+  transition-delay: var(--folio-press-delay);
+}
+
+.prose-folio-bare .prose-folio-bare__seal .prose-folio__emblem {
+  --delay: calc(var(--folio-press-delay) + var(--dur-slow) * 0.6);
+}
+
+.prose-folio-bare__head {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   The spread (laptops)
+   ========================================================= */
+
+@media (min-width: 900px) {
+  .prose-folio-bare__leaf {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--folio-gutter);
+    align-items: start;
+    max-width: none;
+  }
+
+  /* The left page: the stroke and the seal, then the head, held under the bars while the
+     words pass */
+  .prose-folio-bare__opening {
+    position: sticky;
+    top: calc(var(--folio-pin) + var(--section-head-gap));
+    margin-bottom: 0;
+  }
+
+  .prose-folio-bare__words {
+    max-width: 32em;
+  }
+}

@@ -1,0 +1,133 @@
+/* The mantra assembling at the foot of the screen (MantraChantHud.jsx): a small pane of glass,
+   centred, above the phone's bottom bar where there is one (--tabbar-room, 0 where there is
+   none). It floats in the page's own layer, under the header and the phone menu, which cover
+   it. Its panes are the bars' glass, milky by day and smoky by night, cross-faded as theirs
+   are; the HUD fades its panes and its letters rather than itself, since a fading parent would
+   cut the glass off from the page it frosts. The panes are denser than the bars': the HUD
+   floats over the stages' words, which should fall back behind it. */
+
+.mantra-chant-hud {
+  --hud-z: var(--z-sectionnav);
+  /* Room between it and the bar beneath, or the screen's foot */
+  --hud-gap: 12px;
+  /* How it arrives and leaves: up from a little below, slowly; away quicker */
+  --hud-rise: calc(10px * var(--motion));
+  /* By day the chanted syllables in the clay of the figures, the rest in faint ink */
+  --hud-ink: var(--ink);
+  --hud-lit: var(--clay-600);
+  --hud-gold: var(--clay-600);
+  position: fixed;
+  z-index: var(--hud-z);
+  left: 50%;
+  bottom: calc(var(--tabbar-room, 0px) + var(--hud-gap));
+  display: flex;
+  align-items: flex-start;
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: 9px 12px 5px;
+  border-radius: var(--r-pill);
+  color: var(--hud-ink);
+  pointer-events: none;
+  translate: -50% var(--hud-rise);
+  visibility: hidden;
+  transition:
+    translate var(--dur) var(--ease-tone),
+    visibility 0s linear var(--dur);
+}
+
+.mantra-chant-hud.is-shown {
+  translate: -50% 0;
+  visibility: visible;
+  transition:
+    translate var(--dur-slow) var(--ease),
+    visibility 0s;
+}
+
+/* By night: cream letters, and Om in the lamp's own gold, which reads on the smoke */
+.mantra-chant-hud--night {
+  --hud-ink: var(--on-dark);
+  --hud-lit: var(--on-dark);
+  --hud-gold: var(--ochre);
+}
+
+/* ---------- The glass ---------- */
+
+.mantra-chant-hud::before,
+.mantra-chant-hud::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.mantra-chant-hud::before {
+  background: color-mix(in srgb, var(--glass-milky) 84%, transparent);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  backdrop-filter: var(--glass-milky-filter);
+  box-shadow: var(--glass-milky-edges);
+}
+
+.mantra-chant-hud::after {
+  background: color-mix(in srgb, var(--glass-smoky) 78%, transparent);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: var(--glass-smoky-edges);
+}
+
+/* Shown, the pane of the hour; as the night falls, one fades into the other at the pace of
+   the field behind (mantra-chant.css) */
+.mantra-chant-hud.is-shown:not(.mantra-chant-hud--night)::before,
+.mantra-chant-hud--night.is-shown::after {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* ---------- The mantra ---------- */
+
+/* Each syllable over the place its mark is put down: wide enough to touch at a glance, and
+   all of one width, so the line doesn't shift as they light */
+.mantra-chant-hud__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 34px;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.mantra-chant-hud.is-shown .mantra-chant-hud__mark {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* Not yet chanted: the syllable is there, faint, waiting its turn */
+.mantra-chant-hud__script,
+.mantra-chant-hud__sound {
+  color: color-mix(in srgb, var(--hud-ink) 34%, transparent);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.mantra-chant-hud__mark.is-lit :is(.mantra-chant-hud__script, .mantra-chant-hud__sound) {
+  color: var(--hud-lit);
+}
+
+.mantra-chant-hud__mark--om.is-lit :is(.mantra-chant-hud__script, .mantra-chant-hud__sound) {
+  color: var(--hud-gold);
+}
+
+/* Devanagari in its own face, which hangs from one headline: never letterspaced (as
+   prose/invocation.css sets it) */
+.mantra-chant-hud__script {
+  font-family: var(--font-devanagari);
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+
+/* The mark under the syllable being chanted: a dab of the brush in gold */
+.mantra-chant-hud__dot {
+  width: 6px;
+  color: var(--ochre);
+}

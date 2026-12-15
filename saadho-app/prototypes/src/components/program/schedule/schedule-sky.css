@@ -1,0 +1,440 @@
+/* The schedule as a sky clock (ScheduleSky.jsx): the head and the batches' tabs, then the dial
+   of the day with its hour said large under it, then the sessions as tickets. On a laptop the
+   dial stands in a column of its own beside the tickets, held in view as they scroll.
+
+   The dial is one drawing, sized by its own width (cqi): a disc, day above and night below; the
+   horizon; a dab for each hour on a ring inside the rim; and one arm, turned to the chosen
+   hour, carrying the markers. Everything on the ring is placed by angle from noon at the top,
+   clockwise (CSS sin() / cos()), so 6:00 is on the left, 18:00 on the right. */
+
+.schedule-sky {
+  /* The marker carried round the rim to another hour: slow, a soft start and a long settle,
+     the sky turning rather than a hand ticking */
+  --sky-travel: var(--dur-bloom);
+  /* The hours put down round the rim as the dial comes into view, one after another from dawn */
+  --sky-tick-pace: var(--stagger);
+  /* The dial on a phone: most of the column, never more than a palm */
+  --sky-dial: 18rem;
+}
+
+.schedule-sky__frame {
+  container: schedule-sky / inline-size;
+}
+
+/* A phone and a tablet: one column, the page's reading measure */
+.schedule-sky__inner {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* A tablet: a larger dial, in proportion to the wider column */
+@container schedule-sky (min-width: 34rem) {
+  .schedule-sky__inner {
+    --sky-dial: 22rem;
+  }
+}
+
+/* Tabs has no width of its own to set: here the choice spans the column, each batch a wide
+   target under the thumb (a candidate for a --tabs-* setting in tabs.css) */
+.schedule-sky__tabs .tabs__list {
+  width: 100%;
+}
+
+/* ---------- The sky: the dial, and its hour under it ---------- */
+.schedule-sky__sky {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.schedule-sky__dial {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, var(--sky-dial));
+  aspect-ratio: 1;
+  /* The drawing's parts, as shares of its width (geometry): the disc, the ring the hours and
+     the marker stand on inside its rim, an hour's dab (the noon's and midnight's larger), the
+     marker and the reach of its light */
+  --disc-inset: 6cqi;
+  --ring: 37cqi;
+  --tick: 1.4cqi;
+  --tick-major: 2.4cqi;
+  --mark: 6.5cqi;
+  --mark-light: 30cqi;
+  /* The word's distance from the horizon, into the half of the sky it names */
+  --word-lift: 17cqi;
+}
+
+/* The disc: the day's light over its upper half, falling off softly just under the horizon
+   into the night beneath it, so the two meet as dusk does, not along a seam. It has no ground
+   of its own, so no dark fringe shows round the day's rim */
+.schedule-sky__disc {
+  position: absolute;
+  inset: var(--disc-inset);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+}
+
+.schedule-sky__day,
+.schedule-sky__night {
+  position: absolute;
+  inset-inline: 0;
+}
+
+/* The day: pale at the zenith, deepening to gold at the horizon, then gone. Before the dial is
+   seen the sky is all night; its light comes up as it comes into view */
+.schedule-sky__day {
+  top: 0;
+  height: 56%;
+  background:
+    var(--paper-grain),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ochre-soft) 70%, var(--paper-sheet)) 0%,
+      var(--ochre-soft) 52%,
+      color-mix(in srgb, var(--ochre) 38%, var(--ochre-soft)) 86%,
+      transparent 100%
+    );
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.schedule-sky__dial.is-seen .schedule-sky__day {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom);
+}
+
+/* The night: from under the day's falling light, a little lighter near the horizon and
+   deepest at the nadir */
+.schedule-sky__night {
+  z-index: -1;
+  top: 44%;
+  bottom: 0;
+  background: radial-gradient(120% 100% at 50% 0%, var(--bark-2), var(--bark));
+}
+
+/* The horizon: one stroke of the brush across the disc, a little past its rim either side,
+   in gold, which reads on the day's light and on the night alike */
+.schedule-sky__horizon {
+  --ornament-paint: var(--dur-settle);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2.4cqi;
+  translate: 0 -50%;
+  color: var(--ochre);
+}
+
+/* ---------- The hours ---------- */
+.schedule-sky__tick {
+  --a: calc((var(--h) / 24 - 0.5) * 1turn);
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--ring));
+  top: calc(50% - cos(var(--a)) * var(--ring));
+  width: var(--tick);
+  translate: -50% -50%;
+}
+
+.schedule-sky__tick--major {
+  width: var(--tick-major);
+}
+
+.schedule-sky__tick > .ornament {
+  --delay: calc(var(--from-dawn) * var(--sky-tick-pace));
+  width: 100%;
+}
+
+.schedule-sky__tick[data-sky='day'] {
+  color: color-mix(in srgb, var(--ink-2) 45%, transparent);
+}
+
+.schedule-sky__tick[data-sky='night'] {
+  color: color-mix(in srgb, var(--on-dark-2) 55%, transparent);
+}
+
+/* ---------- The marker ----------
+   The arm is the whole dial, turned by --turn (turns from noon, counting on); its markers stand
+   at its top, on the ring, and turn back by as much, so the flame stays upright */
+.schedule-sky__arm {
+  position: absolute;
+  inset: 0;
+  rotate: calc(var(--turn) * 1turn);
+  transition: rotate var(--sky-travel) var(--ease-unfold);
+}
+
+.schedule-sky__marker {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--ring));
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  isolation: isolate;
+  opacity: 0;
+  /* Leaving: it stays under the one arriving until the arm has come round, then goes */
+  transition: opacity var(--dur) var(--ease-tone) var(--sky-travel);
+}
+
+/* Arriving: over the one leaving, its light coming up as the arm turns, so the sun becomes
+   the lamp on the way round */
+.schedule-sky__dial.is-seen .schedule-sky__marker.is-on {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--sky-travel) var(--ease-tone);
+}
+
+.schedule-sky__glyph {
+  width: 100%;
+  rotate: calc(var(--turn) * -1turn);
+  transition: rotate var(--sky-travel) var(--ease-unfold);
+}
+
+/* By day a sun: the clay's warm dab, its light a rosy gold on the pale sky */
+.schedule-sky__marker[data-sky='day'] {
+  color: var(--clay-500);
+}
+
+.schedule-sky__marker[data-sky='day'] .schedule-sky__light {
+  --lamp-heart: var(--clay-300);
+  --lamp-tone: var(--ochre);
+  --lamp-glow: 70%;
+  --lamp-glow-mid: 26%;
+  --lamp-mid-at: 38%;
+}
+
+/* By night a lamp: the flame's gold, a warm pool of light round it on the dark */
+.schedule-sky__marker[data-sky='night'] .schedule-sky__glyph {
+  width: 90%;
+}
+
+.schedule-sky__marker[data-sky='night'] .schedule-sky__light {
+  --lamp-glow: 65%;
+  --lamp-glow-mid: 24%;
+  --lamp-mid-at: 34%;
+}
+
+.schedule-sky__light {
+  --lamp-reach: var(--mark-light);
+  --lamp-shape: 1;
+  width: var(--mark-light);
+}
+
+/* ---------- The word ----------
+   The batch's hour in Devanagari, in the middle of the half of the sky it names: clay on the
+   day's light, gold on the night */
+.schedule-sky__word {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--word-lift));
+  translate: -50% -50%;
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.schedule-sky__dial[data-sky='night'] .schedule-sky__word {
+  top: calc(50% + var(--word-lift));
+  color: var(--ochre);
+}
+
+/* ---------- The hour, said ----------
+   The figures large in the light serif; beside them, small, the period over whose time it is */
+.schedule-sky__hour {
+  margin-top: var(--section-title-gap);
+  text-align: center;
+}
+
+.schedule-sky__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--section-ink);
+}
+
+.schedule-sky__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.schedule-sky__period {
+  color: var(--section-ink);
+}
+
+.schedule-sky__whose {
+  color: var(--section-accent);
+}
+
+.schedule-sky__own {
+  margin-top: 4px;
+  color: var(--section-ink-2);
+}
+
+/* ---------- The tickets ---------- */
+.schedule-sky__tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: var(--section-head-gap);
+  /* A ticket's parts (geometry): its padding, and the bites out of its edges where it tears */
+  --ticket-pad: 20px;
+  --notch: 8px;
+}
+
+/* By day: the pale gold of the dial's sky, the stub a shade deeper */
+.schedule-sky__tickets[data-sky='day'] {
+  --stub-fill: var(--ochre-soft);
+  --ticket-fill: color-mix(in srgb, var(--ochre-soft) 45%, var(--paper));
+}
+
+/* By night: the bark, and the night's colours for everything on it */
+.schedule-sky__tickets[data-sky='night'] {
+  --stub-fill: var(--bark);
+  --ticket-fill: var(--bark-2);
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--ochre);
+  --section-line: var(--line-dark);
+}
+
+/* The stub and the body, each with half a bite out of either edge where they meet, so the two
+   halves read as one ticket torn along that line */
+.schedule-sky__stub,
+.schedule-sky__body {
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--tear), #0000 96%, #000),
+    radial-gradient(circle var(--notch) at 100% var(--tear), #0000 96%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--tear), #0000 96%, #000),
+    radial-gradient(circle var(--notch) at 100% var(--tear), #0000 96%, #000);
+  mask-composite: intersect;
+}
+
+.schedule-sky__stub {
+  --tear: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--section-eyebrow-gap);
+  padding: var(--ticket-pad) var(--ticket-pad) calc(var(--ticket-pad) * 0.7);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--stub-fill);
+}
+
+.schedule-sky__body {
+  --tear: 0%;
+  padding: calc(var(--ticket-pad) * 0.8) var(--ticket-pad) var(--ticket-pad);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--ticket-fill);
+}
+
+/* The days: a group for each month, its figures in a row and the month under the first */
+.schedule-sky__days {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: var(--section-eyebrow-gap);
+}
+
+.schedule-sky__month {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.schedule-sky__figures {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  color: var(--section-ink);
+  font-variant-numeric: lining-nums;
+}
+
+.schedule-sky__month-name,
+.schedule-sky__weekday {
+  color: var(--section-accent);
+}
+
+/* The weekday stands at the stub's far end, on the figures' first line */
+.schedule-sky__weekday {
+  margin-top: 0.6em;
+  text-align: end;
+}
+
+.schedule-sky__name {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.schedule-sky__session-time {
+  margin-top: 6px;
+}
+
+/* ---------- The notes, under the tickets, on their left edge ---------- */
+.schedule-sky__notes {
+  margin-inline: 0;
+  text-align: start;
+}
+
+/* ---------- A laptop ----------
+   The dial in a column of its own on the left, beside the choice and the tickets on the right.
+   The choice and the notes keep to the right-hand column; the panel under the choice reaches
+   back across the left one, so the dial (which the chosen batch draws) stands there, and
+   stays in view, under the header and the section navigator, while the tickets scroll */
+@container schedule-sky (min-width: 52rem) {
+  .schedule-sky__inner {
+    --sky-col: 42cqi;
+    --sky-gap: 7cqi;
+    --sky-dial: 26rem;
+    /* Clear of the header and the section navigator under it (geometry) */
+    --sky-stick: calc(var(--nav-h) + 5rem);
+    max-width: none;
+  }
+
+  .schedule-sky__choice,
+  .schedule-sky__notes {
+    margin-left: calc(var(--sky-col) + var(--sky-gap));
+    max-width: 36rem;
+  }
+
+  .schedule-sky__panel {
+    display: grid;
+    grid-template-columns: var(--sky-col) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--sky-gap);
+    margin-left: calc(-1 * (var(--sky-col) + var(--sky-gap)));
+  }
+
+  .schedule-sky__sky {
+    position: sticky;
+    top: var(--sky-stick);
+  }
+
+  .schedule-sky__tickets {
+    margin-top: 0;
+  }
+}
+
+/* Reduced motion: the marker can't be carried round the rim, so it fades out where it was, the
+   arm turns unseen once it has gone, and the marker fades in at its new hour. The light of the
+   sky and the word's writing change as they do with motion */
+@media (prefers-reduced-motion: reduce) {
+  .schedule-sky__arm,
+  .schedule-sky__glyph {
+    transition: rotate 0s linear var(--dur-slow);
+  }
+
+  .schedule-sky__marker {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .schedule-sky__dial.is-seen .schedule-sky__marker.is-on {
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-slow);
+  }
+}

@@ -1,0 +1,278 @@
+/* The mantra as a scroll (MantraChant.jsx): the head on the paper, then a stage to each
+   syllable over one field of colour that holds still behind them and changes its light with
+   the hour of the stage being chanted, Om's stage the night, then the night lifting into the
+   paper again for the words that close it.
+
+   The field's colour is worked out here from the hour useChant gives the chant (data-hour,
+   day or night, and --depth, how far into it): by day the paper deepens toward a soft gold,
+   by night the clay of sunset deepens into the bark. Every stage's colour passes contrast
+   with the words of its hour (AA, small capitals included). A change of light, so it stays
+   under reduced motion; nothing else travels then. */
+
+.mantra-chant {
+  /* The hours of the field. Dawn is the page itself, its grain and all, so the field begins
+     and the night ends on it without a seam */
+  --chant-dawn: transparent;
+  --chant-noon: color-mix(in srgb, var(--ochre) 50%, var(--ochre-soft));
+  --chant-dusk: var(--clay-700);
+  --chant-night: var(--bark);
+  /* A change of light: the field and the words in it turn together, unhurried */
+  --chant-light: var(--dur-bloom) var(--ease-tone);
+  /* The figure: as large as a phone's width allows, and never more than about a third of the
+     screen's height, so the words under it stay on the stage (geometry) */
+  --chant-figure: clamp(7.5rem, min(46vw, 30svh), 17rem);
+  /* A stage: most of a phone's screen, so one syllable stands in it at a time */
+  --chant-stage: 70svh;
+  /* Between the figure and its words */
+  --chant-gap: 8px;
+  /* The night lifting into the paper, after the last stage */
+  --chant-dawn-h: 34svh;
+  /* The field runs past the page's edges and is cut there, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* Head and closing words keep a column of reading width; the stages go wider on a laptop */
+.mantra-chant__column {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The name, word by word: under the title, as the head's mark */
+.mantra-chant__terms {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The hours ---------- */
+
+/* By day, the words of the paper; the figure in clay (large, so 3:1 is its measure), the
+   elements in the deeper clay, which small capitals need on the gold */
+.mantra-chant__chant {
+  --field: color-mix(in oklab, var(--chant-noon) calc(var(--depth, 0) * 100%), var(--chant-dawn));
+  --chant-ink: var(--ink);
+  --chant-figure-ink: var(--clay-600);
+  --chant-accent: var(--clay-700);
+  --chant-om: var(--clay-600);
+  container-type: inline-size;
+}
+
+/* By night, cream words; ॐ in the lamp's own gold */
+.mantra-chant__chant[data-hour='night'] {
+  --field: color-mix(in oklab, var(--chant-night) calc(var(--depth, 0) * 100%), var(--chant-dusk));
+  --chant-ink: var(--on-dark);
+  --chant-figure-ink: var(--on-dark);
+  --chant-accent: var(--on-dark-2);
+  --chant-om: var(--ochre);
+}
+
+/* ---------- The field ---------- */
+
+/* The stages over the field: they hold the stacking context the field and the lamp lie in */
+.mantra-chant__night {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--section-head-gap);
+}
+
+/* Behind them from edge to edge, cut at the chant's ends */
+.mantra-chant__sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* One screen of colour that holds still while the stages pass (the largest the screen can be,
+   so no strip of the page shows as a phone's address bar slides away) */
+.mantra-chant__field {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  background: var(--field);
+  transition: background-color var(--chant-light);
+}
+
+/* ---------- A stage ---------- */
+
+.mantra-chant__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--chant-gap);
+  min-height: var(--chant-stage);
+  padding-block: var(--section-item-gap);
+  text-align: center;
+}
+
+/* The syllable, the figure of the screen: written on as its stage is reached, in the ink of
+   the hour (an Invocation, at the display's role pointed at the figure's size) */
+.mantra-chant__figure {
+  --type-display-size: var(--chant-figure);
+  --invocation-write: var(--dur-settle) var(--ease-calm);
+  /* Devanagari hangs from its headline at the top of the line, leaving room under it for the
+     vowel signs that fall below; most syllables have none, so the words come up into part
+     of it (geometry) */
+  margin-bottom: calc(var(--chant-figure) * -0.2);
+  color: var(--chant-figure-ink);
+  transition: color var(--chant-light);
+}
+
+/* A sound set as the figure: Latin is wider than a syllable of Devanagari and has no headline
+   to hang from, so it stands smaller and may wrap; it arrives as the words do (geometry) */
+.mantra-chant__figure--sound {
+  --type-display-size: calc(var(--chant-figure) * 0.6);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    color var(--chant-light);
+}
+
+.is-reached > .mantra-chant__figure--sound,
+.is-reached > .mantra-chant__om > .mantra-chant__figure--sound {
+  opacity: 1;
+}
+
+/* Its words: they come up under the figure once it has begun to be written */
+.mantra-chant__words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  translate: 0 calc(12px * var(--motion));
+}
+
+.is-reached > .mantra-chant__words {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-syllable),
+    translate var(--dur-slow) var(--ease) var(--dur-syllable);
+}
+
+.mantra-chant__sound {
+  color: var(--chant-ink);
+  transition: color var(--chant-light);
+}
+
+.mantra-chant__element {
+  color: var(--chant-accent);
+  text-wrap: balance;
+  transition: color var(--chant-light);
+}
+
+/* An element's emblem, once drawn: over the words, the size of a few letters */
+.mantra-chant__emblem {
+  width: 44px;
+  height: 44px;
+  color: var(--chant-ink);
+  transition: color var(--chant-light);
+}
+
+/* ---------- Om's stage: the night itself ---------- */
+
+/* ॐ in the lamp's light, gathered round it and strong, as a flame in a dark room */
+.mantra-chant__om {
+  position: relative;
+  isolation: isolate;
+  --lamp-at: 50%;
+  --lamp-reach: min(100%, 30rem);
+  --lamp-shape: 1.1;
+  --lamp-glow: 42%;
+  --lamp-glow-mid: 16%;
+  --lamp-mid-at: 42%;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+.mantra-chant__figure--om {
+  --type-display-size: calc(var(--chant-figure) * 1.1);
+  color: var(--chant-om);
+}
+
+.mantra-chant__om-text {
+  max-width: 22em;
+  color: var(--chant-ink);
+  text-wrap: balance;
+  transition: color var(--chant-light);
+}
+
+/* ---------- The night lifting ---------- */
+
+/* From the night of the last stage to the paper, from edge to edge */
+.mantra-chant__dawn {
+  position: relative;
+  height: var(--chant-dawn-h);
+}
+
+.mantra-chant__dawn::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100vmax;
+  background: linear-gradient(
+    in oklab,
+    var(--chant-night) 8%,
+    color-mix(in oklab, var(--chant-dusk) 60%, var(--chant-night)) 38%,
+    var(--chant-noon) 72%,
+    var(--chant-dawn)
+  );
+}
+
+/* Its darker half is still night for the bars over it */
+.mantra-chant__dusk {
+  position: absolute;
+  inset: 0 0 50%;
+}
+
+/* ---------- After the chant, on the paper ---------- */
+
+.mantra-chant__after {
+  margin-top: var(--section-item-gap);
+}
+
+.mantra-chant__bridge {
+  color: var(--section-ink);
+}
+
+.mantra-chant__body {
+  color: var(--section-ink-2);
+}
+
+.mantra-chant__after > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+.mantra-chant__bridge + .mantra-chant__body {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- On a laptop ---------- */
+
+/* Shorter stages, the figure on one side of an axis and its words on the other */
+@container (min-width: 46rem) {
+  .mantra-chant__stage {
+    --chant-stage: 60svh;
+    --chant-gap: 56px;
+    /* A laptop's screen is short for its width: the figure takes its height's measure */
+    --chant-figure: clamp(7.5rem, 40svh, 22rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .mantra-chant__figure {
+    justify-self: end;
+    text-align: end;
+  }
+
+  .mantra-chant__words {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .mantra-chant__om {
+    justify-self: end;
+  }
+}

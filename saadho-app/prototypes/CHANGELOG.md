@@ -3,6 +3,417 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-15: The hero on a watercolour of waves (a study)
+
+### Added
+- A second look for the hero to compare with the photo edge to edge, which stays the
+  default: `?hero=watercolor`, or the `?study=1` switcher's new first row, Hero (`?hero=photo`
+  goes back). In the layout of the first Satsang page: the title, the lede and the calls on
+  the left, the photo on the right dissolving into the air, the facts along the foot on their
+  hairline, the words in ink on light paper. Behind the photo and the words, a watercolour of
+  waves in blue, violet, rose and apricot, flowing in from the left and thinning to bare
+  paper before the photo's figure. The photo is printed onto it (multiply), so the paint
+  shows through its light (the garden behind Gurudev) while he stays whole. On phones held
+  upright the photo stands above the words and a painting of their own runs its waves across
+  the lower half, under the photo's dissolving foot and the words, leaving the face clear.
+  Arriving, the paint soaks in, then the photo comes out of it while the words arrive as
+  before. `PageHero` takes it as `look="watercolor"` (`hero-watercolor.css`), and
+  `ProgramPage` as `heroLook`, giving its facts `FactStrip`'s dark tone.
+- **`WatercolorWaves`** (`components/watercolor/`): the watercolour, painted live in SVG
+  rather than shipped as a picture. Each wash is a smooth shape (`waves.js`: points, pigments
+  and how the water behaved), and an SVG filter does what water does to it as it dries: its
+  edge wanders (a slow noise displaces it), the pigment pools into a fine darker rim and thins
+  towards the middle, settles unevenly in clouds and granulates on the paper's tooth. The
+  washes glaze one another (multiply) on the painted sheet (`--paper-painted`), under the
+  page's grain. Two paintings, `wide` and `tall`; a container query picks the one for the
+  shape of its box, and only that one is painted. Nothing in it moves, so it is painted once
+  and costs nothing to scroll.
+- Four pigment tokens for it in `tokens.css`: `--pigment-blue`, `--pigment-violet`,
+  `--pigment-rose`, `--pigment-apricot`.
+
+## 2026-12-15: The mantra in watercolour, and Aum spelt so (a study)
+
+### Added
+- A fourth design of `mantra` to compare with `MantraMandalaGold`, which stays the default:
+  `?mantra=painted`, or its chip in the `?study=1` switcher's Mantra row. **`MantraPainted`**
+  lays the client's watercolour of the elements down the page and letters it as their picture
+  of it is, read in the mantra's own order, Aum Namah Shivaya, as `MantraStupa` reads: ॐ
+  written in a ring of gold with its orbits, in the lamp's light; then earth's ochre peaks,
+  water's slate-blue wave, fire's lotus of flame, air's veils of wind and space's violet
+  galaxy, small, one under the other with air between, a thread of gold down them all. Each
+  syllable is written in gold on its painting, on the thread, in a soft bloom of the paper's
+  light that lifts it off the paint; under each part a quiet caption in the serif's
+  capitals: its sound and its element in English (NA · EARTH), and under the ring ॐ's name,
+  AUM. Each part is said as it comes up into view, and stays: its paint blooms out from its
+  heart as a wash spreads on wet paper, the light comes up, and the syllable is written with
+  its caption coming up alongside it. A part waits for the paint of the one before to come up
+  (half a syllable's breath, from the CSS), so parts that come into view together (a tall
+  screen, a fast scroll, a page opened partway down) are said in the mantra's order, quick
+  enough to keep pace with a reader's scroll; one already scrolled off the top holds nothing
+  up. The paintings load with the page, so the paint never blooms before it has arrived.
+  Under reduced motion the paint fades in where it lies.
+- **`scripts/build-element-paintings.py`**: cuts the painting
+  (`../assests/elements/element-collection.png`, on transparency) into its six parts, bands
+  with no gap between them, so laid again they are the painting whole
+  (`components/program/mantra/paintings/`, WebP with transparency, 50–100 KB each). First it
+  lifts the star out of the ring's centre, where the page writes ॐ, lets in room under each
+  part for its caption and some air, and lays a thread of gold under the paint down the
+  column, broken for each syllable and caption. `paintings.json` keeps each band's size (its
+  room is kept before it loads), its heart (where its syllable is written and its paint
+  blooms from) and where its caption stands; `elementPaintings.js` maps a syllable's `form`
+  to its band.
+
+### Changed
+- Om's name in the content is spelt **Aum** (`panchakshari.js`), so the designs that show it
+  read Aum (AUM where it is set in small capitals). The default shows only ॐ, so it looks the
+  same; the paragraph on Om is unchanged.
+
+## 2026-12-14: Watercolour washes at every change of colour, and the mountains apart (a study)
+
+### Changed
+- The watercolour study is now two, each off by default, so the page is unchanged:
+  - **`?wash=1`** (the `?study=1` switcher's Wash row): every change of colour on the page as a
+    gentle wash, made from the paint of the two gentlest paintings (the ivory-to-sand mist and
+    the sand-to-ivory wisps) laid again in each change's own colours: an ochre mist and wisps
+    into and out of the sand; the same in a deeper ochre around the mantra's pale gold band;
+    umber wisps with the night rising into them at dusk and thinning out of it at dawn; and
+    terracotta wisps around the invitation's clay band. `Section` paints them by its `surface`
+    (`sand`, `night`), so every design on those surfaces has them, and a band of colour in a
+    section has them through **`WatercolorFrame`** (`ProseBand`'s clay, `MantraMandala`'s gold
+    or clay). Each colour has two pairs; where it comes again on the page, the next part takes
+    the next pair (`useWash`), so the steps' sand and the questions' sand differ. Where a
+    section meets another coloured surface, or follows the hero, that end stands down and the
+    page meets it as it did.
+  - **`?mountains=1`** (or `prose`, `list`; the switcher's Mountains row): the bolder paintings,
+    kept to two moments: the invitation's clay band between terracotta mountains and warm
+    foothills, and the night between golden ridges at dusk and a sky of sunlit cloud. They take
+    the wash's place there when both are on.
+  `?watercolor=` is gone. `StepsDusk` paints its own edges, as before.
+- `scripts/build-watercolor.py` also makes the washes: it lifts the two gentle paintings' paint
+  off their paper (how much light it takes out, against each row's clean paper), then lays it
+  again on the page's surfaces in a pigment taken from the tokens (`--ochre`, `--bark-2`,
+  `--clay-500`; `--clay-300` for the clay's haze), multiplying the layers in as watercolour
+  does. Into the night or the clay, the deep colour comes in as a graded wash whose front bleeds
+  up into the paint, with a warm haze ahead of it. Each wash is cut to its band's shape around
+  its paint, and its paint thins out toward its ends, which are the surfaces' own colours, so
+  no line shows. Sixteen washes, 6 to 10 KB each.
+
+### Removed
+- The `sand-mist` and `sand-wisps` edges (the sand's washes replace them), and `useWatercolor`
+  (now `useWash` and `useMountains`).
+
+## 2026-12-14: Six "chapters" designs, one per section kind (a study)
+
+### Added
+- One new design of each section kind, from research into the Isha Foundation site, the
+  Sadhguru app, high-end fashion, games and award-level web design, taken as inspiration and
+  made Saadho's own (nothing copied). The direction: a section opens like a chapter (scale
+  contrast, a left-aligned head), colour fields from the earth palette, photographs as torn
+  paper, progression where the content is a journey, and scroll as the instrument. Phone first.
+  The current designs stay the defaults; each is a chip in the `?study=1` switcher, or all at
+  once: `?prose=folio&list=index&mantra=chant&steps=chapters&schedule=sky&faq=ask`.
+  - **`ProseFolio`** (`?prose=folio`): an editorial folio. The passage opens with its photo,
+    full-bleed, its foot torn like handmade paper (`proseFolioTear.js`), the emblem a seal on
+    the tear; a left-aligned head, Gurudev's words as a pull quote, a drop cap. On a laptop, a
+    spread with the photo beside the words.
+  - **`ListIndex`** (`?list=index`): a numbered index on a saffron field; the current row's
+    word in Devanagari stands large and faint behind the rows and changes as each row passes
+    the middle of the screen (`useIndexFocus`, `useWordFit`).
+  - **`MantraChant`** (`?mantra=chant`): one syllable to a stage, the field deepening from the
+    paper through gold and clay into night as the mantra is chanted, Om in the lamp's gold at
+    night's end; a small strip at the foot of the screen spells the mantra as it is chanted
+    (`MantraChantHud`, `useChant`).
+  - **`StepsChapters`** (`?steps=chapters`): chapter cards that stack under the header as they
+    arrive, each with its time set large and a meter of the 42 days with its own days lit; the
+    last card is the night, its flame lit (`useChapterStack`).
+  - **`ScheduleSky`** (`?schedule=sky`): a dial of the day, the horizon across it; the chosen
+    batch's hour is a lamp on its rim that travels from dawn to dusk when the batch changes,
+    its word written in the centre; the sessions follow as tickets (`useSkyTurn`,
+    `scheduleSkyFormat.js`).
+  - **`FaqAsk`** (`?faq=ask`): an answer card over the questions as chips; tapping one turns
+    the card to its answer and marks the question as read; a control lays every answer out
+    (`useAsk`).
+
+### Changed
+- A `prose` section may carry a `photo` (`{ src, alt, position?, positionNarrow? }`, checked
+  by `normalizeProgram`); the invitation has Gurudev's portrait speaking (`PHOTOS.listening`).
+  Only `ProseFolio` draws it; the other designs leave it out.
+
+## 2026-12-14: Three more designs of the invitation (a study)
+
+### Added
+- **`ProseKindle`**, **`ProsePatrika`** and **`ProseUnion`** (`components/program/prose/`),
+  three designs of `prose` to compare with `ProseBand`, which stays the default
+  (`?prose=kindle`, `patrika`, `union`, or their chips in the `?study=1` switcher's Prose row).
+  Same props as `ProsePlain`; no content changes. Phone first:
+  - `kindle`: a vigil on the night. The head and Gurudev's words set from one edge, his words
+    at the title's size; each word stands as an ember until the reading reaches it, catches in
+    gold and settles to cream (a `view-timeline` per word where the browser has one, so the
+    words keep the reader's pace; elsewhere they catch one after another once in view). Once
+    his name crosses the reading line, the diya above the words, faint until then, is painted
+    and lit, its light comes up behind them and the sacred line is written. On a laptop (a
+    container query from 52rem) the head stays beside the words as they are read.
+  - `patrika`: an invitation card on the sand. It comes into view closed, two clay doors with
+    a gold frame held by a round seal with the passage's emblem, and opens as it rises up the
+    screen, each door swinging out on its hinge (3D, driven by the scroll; elsewhere once most
+    of it is in view) and laid back beside the card, the seal parting with them. Inside, on the
+    card's paper, the sacred line at its head, as a patrika begins, then the diya and his words.
+    The doors are decoration (`aria-hidden`, no clicks): the words are always there for a
+    screen reader. Reduced motion: the doors fade instead of swinging.
+  - `union`: `ProseBand`'s letter, with the band behind his words made of two grounds, the
+    bark and the clay, which come in from the screen's edges as the band arrives and meet under
+    the words, so they are read across the seam; cream like the paper, the words show only once
+    a ground is under them. A pillar of light then rises on the seam from the diya. Reduced
+    motion: the grounds stand met.
+
+## 2026-12-14: Three more designs of the closing call (a study)
+
+### Added
+- **`ClosingTicket`**, **`ClosingNumeral`** and **`ClosingVow`** (`components/program/closing/`),
+  three designs of the page's closing call to compare with `ProgramClosing`, which stays the
+  default, and `ClosingMala` (`?closing=ticket`, `numeral`, `vow`, or their chips in the
+  `?study=1` switcher's Closing row). Each takes the closing's content as it is, so the dates
+  and the line are unchanged; the designs differ in what holds the eye in place of a small
+  marker on bare paper:
+  - `ticket`: a pass to keep, as a show's invitation is an object. A paper card with a clay stub
+    to tear off along a perforation, notched at either end; the cuts are masks, so the page
+    shows through the holes, and the card's drop shadow follows them. The card holds the
+    marker and the practice's length in small capitals ("42 days"), the line and its note; the
+    stub holds the deadline's day set large like a calendar's leaf ("20"), the month, the days
+    left, and the call in cream across the stub. The stub is under the card on a phone and
+    beside it on a laptop (a container query); the card is laid down as it comes into view.
+  - `numeral`: a poster, type as the picture. The practice's `days` as a figure the size of the
+    column in the serif at its lightest, its unit under it in small capitals; first a faint
+    impression in the paper, then the ink rises in it from the foot, clay into gold. The words,
+    the call and the days left (led by the marker) under it on a phone, beside it on a laptop,
+    the two centred as one spread. Reduced motion: the ink fades up instead of rising.
+  - `vow`: the call over a photograph, as a campaign ends on its picture. The closing's new
+    `photo` (a seeker tying red thread to a tree: a vow being made) printed on an inset sheet,
+    blooming into colour as it arrives (`BloomPhoto`); on a phone the line, the note and the
+    call across the sheet lie over its darkened foot, on a laptop they stand beside it on the
+    evening it fades into. The days left sit on a pane of frosted glass at the top, led by the
+    marker.
+  On the narrowest phones (under 19rem) the ticket and the photo's sheet reach the screen's
+  edges, so the call keeps its one line.
+- The closing's content may carry a **`photo`** (`{ src, alt, position, focus }`), checked by
+  `normalizeProgram` (left out without its `src`); the Panchakshari page's is the offering
+  photo (`PHOTOS.uncertain`), marked Prototype. Only `ClosingVow` draws it.
+- `closingDays.js`: `daysCount` (a number of days as its figure and unit, "42" · "days") and
+  `dayAndMonth` (a date as its day and the rest, "20" · "January 2027", and the whole of it for
+  screen readers), both in the page's language with Intl.
+
+## 2026-12-14: What may open up, one at a time (two studies)
+
+### Added
+- **`ListFocus`** (`components/program/list/`), a design of `list` to compare with `ListWords`,
+  which stays the default (`?list=focus`, or its chip in the `?study=1` switcher's List row).
+  On the night, one experience at a time: its emblem large in a lamp's light, painted on afresh
+  each time it is chosen, its name and its sentence under it. Beneath, every experience's emblem
+  small, strung on one stroke of the brush like a mala's beads: a tablist, chosen by a touch, a
+  swipe across the light (`useChoice`), or the arrow keys, Home and End. The beads stay one row
+  on the narrowest phone, each giving up a little room alike. All the experiences share one
+  place, so the tallest holds the room and nothing below moves as the choice changes; the ones
+  not on show are inert. The section is about one phone screen tall.
+- **`ListScene`** (`?list=scene`), a held scene on the sand: once its head has gone by, the
+  stage holds at the top of the screen while the scroll brings one experience after another
+  into it (a step of `--scene-step`, 30svh, each; `useFocusCount`), its emblem painted on large
+  over a wash of gold, its name and sentence; under them a mala of brush beads lit up to the
+  one on show. After the last has been held a step, the scene lets go. Nothing to tap; screen
+  readers read the list straight through.
+- An experience's **`name`** (`ListItem`, `programContent.js`): a word or two in the page's
+  language that heads it in the designs that show one at a time ('Peace', 'Focus'…; draft copy,
+  pending editorial approval, in `panchakshari.js`). The other designs leave it out.
+
+## 2026-12-14: The five elements, three designs of the mantra (a study)
+
+### Added
+- Three designs of `mantra` to compare with `MantraMandalaGold`, which stays the default and
+  unchanged: `?mantra=stupa`, `index` and `swatches`, or their chips in the `?study=1`
+  switcher's Mantra row. Each makes the mapping of the five syllables to the five elements
+  the thing that is seen first, by giving each element a form and a colour of its own.
+- **`TattvaForm`** (`components/program/mantra/`), shared by the three: an element's form as
+  the tattva yantras draw it (earth a square, water a crescent, fire a triangle, air a circle,
+  space an egg), one line drawn on with a wash inside, in its element's colour: ochre, moss,
+  clay, the warm grey of smoke, the night (`tattva-form.css`, all from the palette, each in a
+  strength for lines, grounds, words on paper and words on the night). Prototype: geometric
+  stand-ins until brush versions are painted in `../../saadho-animations`.
+- **`MantraStupa`**: a column of the forms on a night band, read down from ॐ in the mantra's
+  own order, Om Namah Shivaya: ॐ at the head with its name under it, in the lamp's light,
+  then a tier to each syllable, Na at the top to Ya at the foot, every tier the same size.
+  Each form holds its syllable in Devanagari, with the sound on one side and the element on
+  the other, so it reads across ("Na · न · Earth"). The figure is held in view while the page
+  scrolls on: the first beat writes ॐ and brings up its light, a soft aura, then each beat
+  lays the next tier down. Its under-drawing shows faintly first, so the reader sees what is
+  coming. On a screen too short to hold it, the figure is built as it comes into view, in the
+  same order, a syllable to a breath. (It began as a stupa built from the ground up, whence
+  its name; the client chose the mantra's order, top to bottom.)
+- **`MantraIndex`**: a ruled ledger on the paper, as a fine catalogue or a type specimen sets
+  its pieces: ॐ first, then a line to each syllable, the syllable large in its element's
+  colour, its sound and element, and its form as a key on the right, the line faintly tinted
+  from that side as it is read. With room it turns into a row of columns, a spec sheet.
+- **`MantraSwatches`**: a swatch book, a chip of colour to each syllable, ॐ's gold first, the
+  form drawn large on the colour with the syllable in cream, its name and number on a strip
+  of paper under it. On a phone a snapping row, the next chip peeking, with the mantra's
+  sounds as its pager; on a laptop all six at once. About one phone screen tall.
+
+### Changed
+- A mantra syllable may name its element's `form` (`panchakshari.js` typedef and content,
+  kept by `normalizeProgram`). The other designs leave it out.
+
+## 2026-12-14: The rhythm, three more designs to compare (a study)
+
+### Added
+- Three designs of `steps` (the rhythm) to compare with `StepsPath`, which stays the default
+  and unchanged: `?steps=almanac`, `ribbons` and `dusk`, or their chips in the `?study=1`
+  switcher's Steps row. Each makes when a step happens the first thing read. No content
+  changes.
+- **`StepFigure`** (`components/program/steps/`), shared by two of them: when a step happens
+  set large, from `figureOf` (`stepDays.js`): its number in the serif and the word that says
+  what it counts in small capitals on its baseline ("Day 1", "Days 1–42", "5 Sundays",
+  "6 March"), its dates quietly under them.
+- **`StepsAlmanac`**: a ledger, as a printed programme or a retreat's itinerary sets its days.
+  Each step a row between fine rules, led by its figure; on a phone the figure heads its row,
+  with room (a container query) it stands in a column of its own, so the numbers read down the
+  page at a glance. The last step's flame stands before its figure and is lit. Rows rise in
+  as they are reached, one after another (`useWalk`).
+- **`StepsRibbons`**: cards of paper on the sand, each carrying the whole span as a ribbon of
+  brush dots, one a day in weeks (`ribbonOf`, `stepDays.js`), with its own days picked out in
+  clay (Day 1's drop, the five Sundays; every day, in ink, for the daily practice) and the
+  flame after the last week, faint on every card, as a season pass keeps its final reward in
+  view. The last card is a card of the night, its flame lit. Its days are put down first to
+  last as each card is reached. One card to a row on a phone, two with room. Said in words for
+  screen readers (`describeDays`).
+- **`StepsDusk`**, with watercolour edges, which it always paints (it is not one of the
+  `?watercolor=` places): the steps before the last on the paper, each led by its figure,
+  side by side with room; then golden ridges at dusk (`dusk-ridges`) darken into a night from
+  edge to edge (`data-nav="dark"`), where the last step's flame is lit over its figure, title
+  and words, with the section's call and note in its light; then the night lifts into sunlit
+  cloud (`sky-mist`) and back into the paper, which ends the section.
+
+## 2026-12-14: Questions as an index (a study), and the folded dialogue in Safari
+
+### Added
+- **`FaqIndex`** (`components/program/faq/`), a separate design of `faq` to compare
+  (`?faq=index`, or its chip in the `?study=1` switcher's Faq row); `FaqAccordion` stays the
+  default. The questions as an index, each numbered in Devanagari (१ २ ३) in soft ochre, and
+  one answer at a time on a sheet of paper laid on the sand (the brighter sheet, with the
+  page's grain), so the section is no longer than its list of questions. The sheet carries
+  the question's number (॥ १३ ॥) and the question itself in the serif, a brush rule, then the
+  answer, so it is never in doubt which question it answers. On a laptop (`FAQ_INDEX_SPREAD`,
+  960px, in `lib/breakpoints.js`) the index and the sheet stand side by side: a vertical
+  tablist (`role="tab"`, `aria-selected`; the arrow keys, Home and End move through it, Tab
+  goes on to the sheet), the current question in a soft wash of clay with its number in clay,
+  the sheet held in view beside it (sticky) and its words fading in anew (`.arrive`) as
+  another is chosen; it keeps a floor of height so turning from one answer to the next barely
+  moves its edge. On a phone each question opens its own sheet under it (`aria-expanded`;
+  folded `inert`), unfolding at the sheet's pace; several may be open together, so opening
+  one never moves the question just tapped. The first starts open. Reduced motion: the sheet
+  is there at once and fades in.
+
+### Fixed
+- **`FaqDialogueFold` in Safari**: a longer answer, opened, was cut off after its first line,
+  and the next question sat over the rest. Safari lays out a baseline-aligned grid item that
+  holds an opening (a grid row from 0fr) as if its words ran on one line. Folding, the answer
+  is now set level with its question by their first lines (`align-items: start` and a
+  measured offset from the type roles' lines) instead of by baseline. `FaqDialogue`, which
+  holds no opening, keeps its baseline. Checked in WebKit and Chrome.
+
+## 2026-12-14: What may open up, as cards (a study)
+
+### Added
+- **`ListCards`** (`components/program/list/`), a design of `list` to compare with `ListWords`,
+  which stays the default (`?list=cards`, or its chip in the `?study=1` switcher's List row).
+  The experiences as cards on the sand, so the list is seen at a glance before it is read. The
+  first leads, as `ListLitany`'s first line does: a card of the night across the whole row, its
+  emblem lit in a lamp's light (`Lamplight`), its word in gold and its sentence in the cream
+  serif. The rest are small cards of paper, each with its emblem on a soft wash of gold, its
+  Devanagari word in clay and its sentence: two to a row on a phone, three on a laptop (a
+  container query), one under another on the narrowest phones, and a row that is not full is
+  centred. Nothing scrolls sideways. Each card rises in as it comes up, the cards of a row one
+  after another (`useReveal`, staggered with CSS `mod()`), then its emblem is painted on and its
+  word written. Under the cards, the list's `emblem` is only faintly drawn (its under-drawing),
+  for what the Naad does beyond what can be noticed, above the closing words and the call.
+  Reduced motion: the cards fade in where they stand. Same props as `ListPlain`; a card without
+  an emblem or a tag is the rest of it alone. No content changes.
+
+## 2026-12-14: The schedule as one timeline, now the default
+
+### Added
+- **`ScheduleTimeline`** (`components/program/schedule/`), the new default design of `schedule`
+  (`SECTION_KINDS`, and first in the `?study=1` switcher's Schedule row). `ScheduleRows`, the
+  default before it, and the other designs stay to compare (`?schedule=rows`, `plain`, `agenda`,
+  `band`). The chosen batch's sessions stand in the order their days come as
+  stations on one stroke of the brush, from the first day to the last, so the span reads at a
+  glance as one practice: each station's marker (a drop for a day of its own, a dab for a run of
+  days), its day in small clay capitals ("Saturday · 23 Jan", "Sundays"), the session's name in
+  the serif, a run's dates under it, and its time (`ScheduleTime`, the viewer's own first). On a
+  phone the line runs down the left with the words beside it; with room (a container query from
+  44rem) it runs down the middle, the days on its left and the sessions on its right. The
+  batches are chosen with `Tabs` at every width, and their Devanagari `tag` is not drawn. As the
+  line comes into view it is walked once: each station is put down and its words fade up, then
+  the stroke is drawn on to the next. Under reduced motion nothing travels: the stroke and the
+  words fade in.
+
+## 2026-12-14: Watercolour edges (a study)
+
+### Added
+- **`WatercolorEdge`** (`components/watercolor/`): painted hills and mist where one surface of
+  the page turns into another, from the watercolour dividers in `../assests/watercolor`. Off
+  by default, so the page is unchanged; `?watercolor=1` turns them all on and
+  `?watercolor=prose,list` some, and the `?study=1` switcher has a Watercolor row (`all`,
+  `prose`, `list`, `steps`). Three places, each in the default design of its kind:
+  - `prose` (`ProseBand`): the clay band rises out of the paper as terracotta mountains and
+    breaks at its foot into warm foothills. The band lies over their painted clay, its own
+    grained clay fading in and out across its room, so no seam shows.
+  - `list` (`ListWords`): the night falls over golden ridges at dusk, and lifts at its foot
+    into a sky of warm, sunlit cloud (the sky mist).
+  - `steps` (`StepsPath`): the sand settles in as a low ochre mist and lifts in faint golden
+    wisps, in lower bands (their marks fill only the middle of the paintings).
+  Each band is as wide as the screen and as tall as the painting's proportions allow (11rem on
+  a phone, up to 30rem), cut toward its hills where it must be. Until the painting has loaded
+  and come into view the band is a plain fade between its two surfaces; then the painting soaks
+  in (a change of light, so it stays under reduced motion). Decorative, and fetched lazily.
+- `Section` takes `edges` (`{ top, foot }`): watercolour edges in place of its padding there.
+- `scripts/build-watercolor.py` makes the paintings' WebP files (10 to 40 KB each, from PNGs of
+  1 to 2 MB): it dissolves the ruled line where a painting's flat end meets its paint, and
+  grades each painting's ends to the page's surfaces (`--paper`, `--paper-2`, `--clay-600`,
+  `--bark`), so they meet without a seam. The seventh painting, golden foothills in cocoa
+  mist, isn't used.
+
+## 2026-12-14: Questions, held as a dialogue (two studies)
+
+### Added
+- **`FaqDialogue`** and **`FaqDialogueFold`** (`components/program/faq/`), two designs of `faq`
+  to compare with `FaqAccordion`, which stays the default (`?faq=dialogue`,
+  `?faq=dialogue-fold`, or their chips in the `?study=1` switcher's Faq row). Both hold the
+  questions as a dialogue about one axis, `FaqDialoguePairs`, on the sand: on a laptop (a
+  container query, from 46rem) each question in the light serif is set to the page's centre
+  from the left and its answer in the sans starts from it on the right, on one baseline, the
+  two met by an ochre brush bead on the axis, so down the page the beads are a mala, one a
+  question, and no answer can be taken for another's. Questions and answers are a description
+  list (`<dl>`).
+  - **`FaqDialogue`**: every answer in view, nothing to open. On a phone each pair is one
+    centred block, the answer close under its question and the bead over it, with room
+    between one pair and the next. As each pair comes up the screen (`useFocusCount`) its
+    bead is put down and, a breath later, its answer is given; pairs that arrive together (a
+    jump to the section) are told one after another, and a given answer stays. A link in an
+    answer reached by keyboard shows at once.
+  - **`FaqDialogueFold`**: folded, to take little room (under half of `FaqDialogue`'s length
+    on a phone, and less than the accordion's). Each question is a button
+    (`aria-expanded`, `aria-controls`; a folded answer `inert`) that shows or hides its
+    answer, unfolding at the sheet's pace as `FaqItem`'s does: beside it on a laptop, under
+    it on a phone, where the questions read down one edge with the beads hanging in the
+    margin. A bead stands faint until its answer is open, then is put down in full. The first
+    starts open; several may be open together. Under the head a text `Button` with two faces,
+    "Show all answers" / "Hide all answers", opens every answer, the beads told down the axis
+    one after another, or folds them all.
+  - Reduced motion: the beads and answers fade in, and an answer unfolds at once.
+
+### Content
+- `faq` gains optional `showAll` and `hideAll`, the words of a design's control that shows or
+  hides every answer; `normalizeProgram` gives them as "Show all answers" / "Hide all
+  answers" when the content leaves them out. Drawn only by `FaqDialogueFold`.
+
 ## 2026-12-14: The page's last word, held at night (a study)
 
 ### Added

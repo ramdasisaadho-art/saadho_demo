@@ -1,0 +1,129 @@
+/* The five elements' forms (TattvaForm.jsx), and the colour each element wears.
+
+   The colours: whatever carries data-tattva (the form itself, and the row or card a design
+   sets it on) reads its element's colour in four strengths, all from the palette, so the
+   words beside a form can wear it too:
+     --tattva        the element's own colour: a line, a wash
+     --tattva-field  the element as a ground under cream words (AA for large type)
+     --tattva-ink    as small words on the paper or the sand (AA)
+     --tattva-light  as a line or words on the night (AA)
+   and --tattva-seat, how far down its box the middle of its hollow lies, where a design
+   sets the syllable inside the form (the triangle's is low, toward its broad base).
+   Earth is the ochre of the yantra's yellow square, water the moss of a mountain river, fire
+   the clay, air the warm grey of smoke (the tantras' dhumra, Vayu's colour) and space the
+   night, the tattvas' black egg. */
+
+[data-tattva='square'] {
+  --tattva-seat: 0.5;
+  --tattva: var(--ochre);
+  --tattva-field: color-mix(in srgb, var(--ochre) 70%, var(--clay-700));
+  --tattva-ink: color-mix(in srgb, var(--ochre) 55%, var(--ink));
+  --tattva-light: var(--ochre);
+}
+
+[data-tattva='crescent'] {
+  --tattva-seat: 0.5;
+  --tattva: var(--moss);
+  --tattva-field: var(--moss);
+  --tattva-ink: var(--moss);
+  --tattva-light: color-mix(in srgb, var(--moss) 45%, var(--moss-soft));
+}
+
+[data-tattva='triangle'] {
+  --tattva-seat: 0.63;
+  --tattva: var(--clay-500);
+  --tattva-field: var(--clay-500);
+  --tattva-ink: var(--clay-600);
+  --tattva-light: var(--clay-300);
+}
+
+[data-tattva='circle'] {
+  --tattva-seat: 0.5;
+  --tattva: var(--ink-3);
+  --tattva-field: var(--ink-3);
+  --tattva-ink: var(--ink-2);
+  --tattva-light: var(--on-dark-2);
+}
+
+[data-tattva='egg'] {
+  --tattva-seat: 0.52;
+  --tattva: var(--bark);
+  --tattva-field: var(--bark);
+  --tattva-ink: var(--ink);
+  --tattva-light: var(--on-dark);
+}
+
+/* ---------- The drawing ---------- */
+
+/* One line, as fine on a large form as a small one (its width doesn't scale with the
+   drawing), its corners softened, in the colour the parent points it at (--tattva-stroke,
+   the element's own by default) */
+.tattva {
+  display: block;
+  overflow: visible;
+  color: var(--tattva-stroke, var(--tattva));
+}
+
+.tattva__line,
+.tattva__ghost {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--tattva-line, 1.5px);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tattva__wash {
+  fill: currentColor;
+  fill-opacity: var(--tattva-wash, 0.12);
+}
+
+/* Its line, faint, before it is drawn: the figure is seen whole before it is built */
+.tattva__ghost {
+  stroke-opacity: 0.22;
+  stroke-dasharray: 2 5;
+}
+
+/* Drawn on: the line runs once round from its start, then the wash comes up inside it;
+   undrawn, both go quietly. Its length is 1 (pathLength), measured a hair short where the
+   line keeps its width as the drawing scales, so the dash runs a little past its end and
+   the gap after it is longer than the whole line (geometry) */
+.tattva--paint .tattva__line {
+  stroke-dasharray: 1.1 2;
+  stroke-dashoffset: 1.1;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-tone);
+}
+
+.tattva--paint .tattva__wash {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.tattva--paint.is-drawn .tattva__line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--tattva-draw, var(--dur-settle) var(--ease-calm)) var(--delay, 0ms);
+}
+
+.tattva--paint.is-drawn .tattva__wash {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) calc(var(--delay, 0ms) + var(--dur-slow));
+}
+
+.tattva--paint.is-drawn .tattva__ghost {
+  stroke-opacity: 0;
+  transition: stroke-opacity var(--dur-slow) var(--ease-tone) var(--delay, 0ms);
+}
+
+/* Reduced motion: the line doesn't travel round; it fades in whole, with its wash */
+@media (prefers-reduced-motion: reduce) {
+  .tattva--paint .tattva__line {
+    stroke-dasharray: none;
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .tattva--paint.is-drawn .tattva__line {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--delay, 0ms);
+  }
+}

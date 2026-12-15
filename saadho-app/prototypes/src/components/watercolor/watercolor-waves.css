@@ -1,0 +1,52 @@
+/* Watercolour waves (WatercolorWaves.jsx): the painting fills its parent, behind what is in
+   it. Its colours are tokens: the sheet's paper and the pigments (--pigment-*). */
+
+/* A container, so the painting follows the shape of its own box */
+.watercolor-waves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.watercolor-waves__painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The tall painting in a box held upright, the wide one otherwise; the other is not painted */
+.watercolor-waves__painting--tall {
+  display: none;
+}
+
+@container (orientation: portrait) {
+  .watercolor-waves__painting--wide {
+    display: none;
+  }
+
+  .watercolor-waves__painting--tall {
+    display: block;
+  }
+}
+
+.watercolor-waves__sheet {
+  fill: var(--paper-painted);
+}
+
+/* Transparent paint: each wash darkens what lies under it, never covers it */
+.watercolor-waves__wash {
+  mix-blend-mode: multiply;
+}
+
+/* The paper's grain over the paint, as the page has it over its own paper */
+.watercolor-waves::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: var(--paper-grain);
+}

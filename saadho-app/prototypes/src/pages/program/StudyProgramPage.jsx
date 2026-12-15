@@ -1,15 +1,20 @@
 import { useCallback, useMemo, useState } from 'react';
 import { ViewerZoneContext } from '../../lib/viewerZone.js';
+import { WatercolorContext } from '../../components/watercolor/useWatercolor.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { CLOSINGS, closingNameOf, studyKinds, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
+import { CLOSINGS, closingNameOf, heroLookOf, studyKinds, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
+import { watercolorOf } from './watercolorStudy.js';
 
 /**
  * Prototype: the program page with each section kind drawn by the variant the address names
- * (?mantra=row), the closing call by the design ?closing= names, and with ?study=1 a switcher to
+ * (?mantra=row), the closing call by the design ?closing= names, the hero in the look ?hero=
+ * names (heroLookOf), and with ?study=1 a switcher to
  * try them (StudySwitcher). The section
  * navigator follows ?sectionnav= and ?navmark= over the content (withSectionNav, withNavMark), and
- * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). The route uses this in
+ * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). ?wash= turns on
+ * the page's gentle watercolour washes and ?mountains= the bolder mountains of the designs it
+ * names (watercolorOf). The route uses this in
  * place of ProgramPage (src/routes.js); ProgramPage knows nothing of it.
  */
 export function StudyProgramPage({ content }) {
@@ -17,6 +22,7 @@ export function StudyProgramPage({ content }) {
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const kinds = useMemo(() => studyKinds(params), [params]);
   const shown = useMemo(() => withNavMark(withSectionNav(content, params), params), [content, params]);
+  const watercolor = useMemo(() => watercolorOf(params), [params]);
 
   // Keep the address in step with the choice, without a new history entry and with the
   // hash route (which page this is) left as it is
@@ -29,7 +35,9 @@ export function StudyProgramPage({ content }) {
 
   return (
     <ViewerZoneContext.Provider value={viewerZoneOf(params)}>
-      <ProgramPage content={shown} sections={kinds} Closing={CLOSINGS[closingNameOf(params)]} />
+      <WatercolorContext.Provider value={watercolor}>
+        <ProgramPage content={shown} sections={kinds} Closing={CLOSINGS[closingNameOf(params)]} heroLook={heroLookOf(params)} />
+      </WatercolorContext.Provider>
       {params.get('study') === '1' && <StudySwitcher content={content} params={params} onChoose={choose} />}
     </ViewerZoneContext.Provider>
   );

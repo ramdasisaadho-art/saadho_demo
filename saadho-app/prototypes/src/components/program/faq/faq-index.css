@@ -1,0 +1,183 @@
+/* The questions as a numbered index, one answer at a time on a sheet (FaqIndex.jsx). Side by
+   side on a laptop, the sheet held in view; on a phone the sheet opens under its question. */
+
+.faq-index {
+  --index-w: 62rem;
+  --index-gap: clamp(2.5rem, 5vw, 4.5rem);
+  /* The numbers' column, which the questions and, on a phone, the sheet are set beside */
+  --index-num: 2.25rem;
+  /* Room inside a question's row, and the wash that marks the open one reaching past its words */
+  --index-q-pad: calc(var(--section-item-gap) / 2);
+  --index-wash: 12px;
+  /* The sheet: paper laid on the sand, a little brighter, with the page's grain */
+  --index-sheet-pad: clamp(1.25rem, 3.5vw, 3rem);
+  /* Held in view under the header and the section navigator's bar */
+  --index-stick: calc(var(--nav-h) + 4.5rem);
+}
+
+/* ---------- A question in the index ---------- */
+
+.faq-index__q {
+  display: grid;
+  grid-template-columns: var(--index-num) minmax(0, 1fr);
+  align-items: baseline;
+  width: 100%;
+  padding: var(--index-q-pad) var(--index-wash);
+  border-radius: var(--r-sm);
+  color: var(--section-ink-2);
+  text-align: start;
+  transition:
+    color var(--dur) var(--ease-tone),
+    background-color var(--dur-slow) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq-index__words {
+  text-wrap: pretty;
+}
+
+/* The number, in the Devanagari face (the serif has no Devanagari digits), soft ochre; the
+   open question's in clay */
+.faq-index__num {
+  font-family: var(--font-devanagari);
+  color: color-mix(in srgb, var(--ochre) 75%, transparent);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.faq-index__q.is-open {
+  color: var(--section-ink);
+}
+
+.faq-index__q.is-open .faq-index__num {
+  color: var(--section-accent);
+}
+
+@media (hover: hover) {
+  .faq-index__q:hover {
+    color: var(--section-ink);
+  }
+}
+
+/* ---------- The sheet ---------- */
+
+.faq-index__sheet {
+  padding: var(--index-sheet-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+}
+
+/* ॥ ३ ॥, the question's number on the sheet, as the litany numbers its verses */
+.faq-index__verse {
+  margin: 0 0 var(--section-eyebrow-gap);
+  font-family: var(--font-devanagari);
+  color: var(--section-accent);
+}
+
+.faq-index__question {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.faq-index__rule {
+  margin: var(--section-title-gap) 0;
+  color: var(--section-accent);
+}
+
+.faq-index__answer {
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+  /* A long address or word wraps rather than leave the sheet */
+  overflow-wrap: break-word;
+}
+
+/* ---------- A laptop: the index and the sheet side by side ---------- */
+
+.faq-index__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: var(--index-gap);
+  align-items: start;
+  max-width: var(--index-w);
+  margin: 0 auto;
+}
+
+/* The wash reaches past the words, so the words keep the column's edge */
+.faq-index__list {
+  margin-inline: calc(var(--index-wash) * -1);
+}
+
+/* The open question in a soft wash of clay, as Tabs holds its current one, the sheet beside
+   it answering */
+.faq-index__list .faq-index__q.is-open {
+  background-color: color-mix(in srgb, var(--clay-600) 6%, transparent);
+}
+
+.faq-index__spread .faq-index__sheet {
+  position: sticky;
+  top: var(--index-stick);
+  /* Room for most answers, so turning from one to the next barely moves the sheet's edge */
+  min-height: 20rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- A phone: the sheet opens under its question ---------- */
+
+.faq-index__stack {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.faq-index__heading {
+  margin: 0;
+  font: inherit;
+}
+
+/* A grid row from nothing to the sheet's own height, so any answer unfolds at the sheet's pace
+   without being measured (as FaqItem's). Folded, it is hidden once it has closed */
+.faq-index__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    visibility 0s linear var(--dur-fold);
+}
+
+.faq-index__item.is-open .faq-index__fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    visibility 0s;
+}
+
+/* The sheet sits under the question's words, past its number, with room after it before the
+   next question; inside the opening, so it folds with it */
+.faq-index__opening {
+  min-height: 0;
+  overflow: hidden;
+  padding-left: calc(var(--index-num) + var(--index-wash));
+}
+
+.faq-index__stack .faq-index__sheet {
+  --index-sheet-pad: 1.25rem;
+  margin: var(--section-eyebrow-gap) 0 var(--section-item-gap);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.faq-index__item.is-open .faq-index__sheet {
+  opacity: 1;
+  transition: opacity var(--dur-unfold) var(--ease-tone) calc(var(--dur-unfold) * 0.3);
+}
+
+/* Reduced motion: the opening is a wipe, so the sheet is simply there (or gone) at once, and
+   still fades in */
+@media (prefers-reduced-motion: reduce) {
+  .faq-index__fold,
+  .faq-index__item.is-open .faq-index__fold {
+    transition: none;
+  }
+}

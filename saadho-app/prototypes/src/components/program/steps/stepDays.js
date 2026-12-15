@@ -1,6 +1,7 @@
 /* The days a steps section runs over (its `span`) and the days each step falls on (`on`), worked
-   out for the designs that draw them: a calendar of the span, a step's time in words, and the
-   whole of it as one sentence for screen readers. Dates are the program's calendar days, read
+   out for the designs that draw them: a calendar of the span, a step's time in words or as a
+   figure to set large, the span as a ribbon of each step's days, and the whole of it as one
+   sentence for screen readers. Dates are the program's calendar days, read
    as UTC days (scheduleFormat.js), so they never shift with the reader's zone. */
 import { dateOf, formatDates } from '../schedule/scheduleFormat.js';
 
@@ -76,4 +77,72 @@ export function describeDays(span, steps) {
   const parts = [span.days === 1 ? `One day: ${from}.` : `${span.days} days, from ${from} to ${to}.`];
   for (const s of steps) if (s.on) parts.push(`${s.title}: ${formatDates(s.on)}.`);
   return parts.join(' ');
+}
+
+const DAY_OF_MONTH = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric' });
+const MONTH = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'long' });
+
+/**
+ * When a step happens, as a figure a design may set large: a number, with the word that says
+ * what it counts on the side English puts it, kept apart so the two can be sized apart, and a
+ * quiet line of its dates.
+ *   one day in the span        Day | 1          23 Jan
+ *   none: it runs through it   Days | 1–42      23 Jan – 5 Mar
+ *   several days               5 | Sundays      31 Jan – 28 Feb   (5 | days, weekdays apart)
+ *   one day outside the span   6 | March        Saturday, after Day 42
+ * Returns { before?, number, after?, dates }, or null when there's nothing to say.
+ */
+export function figureOf(step, span) {
+  const on = step.on ?? [];
+  if (!on.length) {
+    if (!span) return null;
+    const first = SHORT.format(dateOf(span.start));
+    if (span.days === 1) return { before: 'Day', number: '1', dates: first };
+    return { before: 'Days', number: `1–${span.days}`, dates: `${first} – ${SHORT.format(dateAt(span, span.days - 1))}` };
+  }
+  const dates = on.map(dateOf);
+  if (on.length === 1) {
+    const day = span ? dayOf(span, on[0]) : -1;
+    if (span && day >= 0 && day < span.days) return { before: 'Day', number: String(day + 1), dates: SHORT.format(dates[0]) };
+    const weekday = WEEKDAY_LONG.format(dates[0]);
+    return {
+      number: DAY_OF_MONTH.format(dates[0]),
+      after: MONTH.format(dates[0]),
+      dates: span && day >= span.days ? `${weekday}, after Day ${span.days}` : weekday,
+    };
+  }
+  const weekdays = new Set(dates.map((d) => WEEKDAY_LONG.format(d)));
+  return {
+    number: String(on.length),
+    after: weekdays.size === 1 ? `${WEEKDAY_LONG.format(dates[0])}s` : 'days',
+    dates: `${SHORT.format(dates[0])} – ${SHORT.format(dates[dates.length - 1])}`,
+  };
+}
+
+/**
+ * The span as a ribbon of days, for a design that draws each step's days along it: the days
+ * in weeks from the first; for each step, the days of the span it falls on (`own`, a Set) or
+ * whether it runs through them all (`whole`, a step without days of its own); and after the
+ * last week the days past the span a step names (up to a week on: the night after the last
+ * day), each with its step and that step's marker.
+ * Returns { weeks: number[][], own: Set<number>[], whole: boolean[], after: { day, step, mark }[] }.
+ */
+export function ribbonOf(span, steps) {
+  const weeks = [];
+  for (let start = 0; start < span.days; start += 7) {
+    weeks.push(Array.from({ length: Math.min(7, span.days - start) }, (_, k) => start + k));
+  }
+  const after = new Map();
+  steps.forEach((s, i) =>
+    s.on?.forEach((iso) => {
+      const day = dayOf(span, iso);
+      if (day >= span.days && day < span.days + AFTER && !after.has(day)) after.set(day, { day, step: i, mark: s.mark ?? 'dot' });
+    }),
+  );
+  return {
+    weeks,
+    own: steps.map((s) => new Set((s.on ?? []).map((iso) => dayOf(span, iso)).filter((d) => d >= 0 && d < span.days))),
+    whole: steps.map((s) => !s.on?.length),
+    after: [...after.values()].sort((a, b) => a.day - b.day),
+  };
 }

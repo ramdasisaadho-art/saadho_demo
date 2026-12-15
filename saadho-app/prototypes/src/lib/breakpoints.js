@@ -18,3 +18,9 @@ export const SATSANG_STACKED = '(max-width: 860px) and (min-height: 521px), (max
  * so none is hidden behind a choice; narrower, they are chosen with tabs.
  */
 export const SCHEDULE_SPREAD = '(min-width: 880px)';
+
+/**
+ * Wide enough for a faq's index of questions and the sheet with the chosen answer to stand
+ * side by side (components/program/faq/FaqIndex); narrower, the sheet opens under its question.
+ */
+export const FAQ_INDEX_SPREAD = '(min-width: 960px)';

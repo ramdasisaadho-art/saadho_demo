@@ -1,0 +1,356 @@
+/* =========================================================
+   Prose as an editorial folio (ProseFolio.jsx).
+
+   A phone: the photograph from edge to edge, about two thirds of the screen tall, its foot torn
+   into the page; the seal pressed onto the tear; then one left-aligned column: the head, the
+   pull quote, the paragraphs, the closing line and the colophon, apart by one gap.
+   A laptop (the spread): the photo is the left page, bled off the screen's edge and held still
+   under the header while the words go by on the right page; its tear runs down its inner edge,
+   and the seal rides it beside the head. Without a photo, the head is the left page, held the
+   same way, under its seal.
+
+   The tear: two masks drawn by hand (proseFolioTear.js), laid along the edge as one tile
+   repeated: the print's edge, and beyond it the white core of the paper, which casts a hair of
+   shade on the page. Over the core, the photo (BloomPhoto) prints by multiplying, so its
+   whites are the paper's.
+
+   Arriving: the photo settles out of a little closeness as its colour blooms (BloomPhoto); the
+   seal is pressed on and its emblem painted; his name's stroke is drawn as the quote comes up;
+   at the end the colophon's strokes are drawn outward and the sacred line written on.
+   Reduced motion: nothing travels or zooms (--motion); the seal and the photo fade in, the
+   strokes and the line fade in where they would be drawn (Ornament, Invocation).
+   ========================================================= */
+
+.prose-folio {
+  /* One tile of the tear, in the units proseFolioTear.js draws it in (geometry) */
+  --folio-tear-len: 480px;
+  --folio-tear-depth: 36px;
+  /* How far above the photo's foot the tear runs, on average: the seal is centred on it */
+  --folio-tear-mid: 20px;
+  /* The photograph on a phone: about two thirds of the screen */
+  --folio-plate-h: clamp(360px, 66svh, 760px);
+  /* The seal: a little larger than the title's capitals, so it marks rather than competes */
+  --folio-seal: clamp(68px, 68px + 16 * var(--type-grow), 84px);
+  /* From the tear to the head: room for the seal's lower half, and a breath under it */
+  --folio-under-plate: calc(var(--folio-seal) / 2 + 20px);
+  /* Between the folio's parts: a section's head gap, so each part reads as its own paragraph
+     of the page; the quote, the one thing felt, has more */
+  --folio-gap: var(--section-head-gap);
+  --folio-quote-gap: calc(var(--section-head-gap) * 1.25);
+  /* The quote's opening mark: a drawing, not a letter, sized from the quote's words so its
+     ink stands about two of their lines tall (geometry) */
+  --folio-mark: calc(var(--type-statement-l-size) * 6);
+  /* The photo's left page bleeds off the screen's edge, past the gutter and the container's
+     margin; the clip keeps its overhang (and the scrollbar's few px) from scrolling */
+  overflow-x: clip;
+}
+
+/* ---------- The photograph ---------- */
+
+.prose-folio__plate {
+  /* The content's framing for this layout (a phone's, when it has one) */
+  --folio-frame: var(--folio-pos-narrow, var(--folio-pos));
+  /* The tear's masks, laid along the foot: opaque down to the tile's strip, then torn */
+  --folio-solid: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--folio-tear-depth) + 1px) no-repeat;
+  --folio-torn: var(--folio-tear) 0 100% / var(--folio-tear-len) var(--folio-tear-depth) repeat-x;
+  --folio-torn-core: var(--folio-tear-fibre) 0 100% / var(--folio-tear-len) var(--folio-tear-depth) repeat-x;
+  /* The hair of shade the torn paper casts on the page, below its edge */
+  --folio-tear-shade: 0 1px 1.5px;
+  position: relative;
+  isolation: isolate;
+  height: var(--folio-plate-h);
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.prose-folio__deckle,
+.prose-folio__photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* The paper's core along the tear: the brightest cream, a shade under it. The shade is on the
+   layer around it, since a mask on the same layer would cut its own shadow away */
+.prose-folio__deckle {
+  filter: drop-shadow(var(--folio-tear-shade) color-mix(in srgb, var(--shade) 22%, transparent));
+}
+
+.prose-folio__deckle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  -webkit-mask: var(--folio-solid), var(--folio-torn-core);
+  mask: var(--folio-solid), var(--folio-torn-core);
+}
+
+.prose-folio__photo {
+  -webkit-mask: var(--folio-solid), var(--folio-torn);
+  mask: var(--folio-solid), var(--folio-torn);
+}
+
+/* ---------- The words ---------- */
+
+/* A column of reading width; on a phone, the screen's */
+.prose-folio__leaf {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.prose-folio--photo .prose-folio__leaf {
+  margin-top: var(--folio-under-plate);
+}
+
+/* The head, left-aligned, and the seal beside it */
+.prose-folio__opening {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: var(--folio-quote-gap);
+}
+
+.prose-folio__head {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+/* The seal: a disc of clay, the paper's grain in it, pressed on (a little large, then home);
+   the emblem painted on it in cream, its gold paler than ochre so it lights on the clay */
+.prose-folio__seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--folio-seal);
+  height: var(--folio-seal);
+  border-radius: 50%;
+  background: var(--paper-grain), var(--clay-600);
+  color: var(--on-clay);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: scale(calc(1 + 0.12 * var(--motion)));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform 0s linear var(--dur);
+}
+
+.prose-folio__seal.is-shown {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    transform var(--dur-slow) var(--ease-settle);
+}
+
+.prose-folio__emblem {
+  /* Painted once the seal has come down */
+  --delay: calc(var(--dur-slow) * 0.6);
+  --emblem-gold: color-mix(in srgb, var(--ochre-soft) 55%, var(--ochre));
+  width: 58%;
+  height: 58%;
+}
+
+/* With a photo, the seal is pressed onto the tear, at the right: centred on its line */
+.prose-folio--photo .prose-folio__seal {
+  position: absolute;
+  right: 0;
+  top: calc(-1 * (var(--folio-under-plate) + var(--folio-tear-mid) + var(--folio-seal) / 2));
+}
+
+/* The parts after the head, one gap apart */
+.prose-folio__words > * + * {
+  margin-top: var(--folio-gap);
+}
+
+/* ---------- The pull quote ---------- */
+
+.prose-folio__quote {
+  position: relative;
+  margin: 0;
+  color: var(--section-ink);
+}
+
+.prose-folio__words > .prose-folio__quote + * {
+  margin-top: var(--folio-quote-gap);
+}
+
+/* The opening mark, in the light serif in clay. On a phone it stands over the words; its
+   box is cut to the mark's own height, so the words follow its ink, not its empty line */
+.prose-folio__mark {
+  display: block;
+  height: 0.4em;
+  font: var(--type-display-weight) var(--folio-mark) / 1 var(--font-serif);
+  font-variation-settings: var(--serif-axes-display);
+  color: var(--section-accent);
+  user-select: none;
+}
+
+.prose-folio__quote blockquote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  margin: 0;
+}
+
+/* Signed: a stroke of the brush in clay, then his name */
+.prose-folio__name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  color: var(--section-ink-2);
+}
+
+.prose-folio__sign {
+  color: var(--section-accent);
+}
+
+/* ---------- The paragraphs ---------- */
+
+.prose-folio__body {
+  color: var(--section-ink);
+}
+
+.prose-folio__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* The drop cap: the first letter three lines deep, in the light serif in clay. A paragraph
+   holds it, so a short one never lets it into the next */
+.prose-folio__body > :first-child {
+  display: flow-root;
+}
+
+.prose-folio__body > :first-child::first-letter {
+  -webkit-initial-letter: 3;
+  initial-letter: 3;
+  margin-right: 0.14em;
+  font-family: var(--font-serif);
+  font-weight: var(--type-display-weight);
+  font-variation-settings: var(--serif-axes-display);
+  color: var(--section-accent);
+}
+
+/* Where initial letters aren't supported, a floated capital of the same depth: two lines
+   and a capital's height (geometry) */
+@supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
+  .prose-folio__body > :first-child::first-letter {
+    float: left;
+    /* Its own em is the capital's, so the room beside it is set again in that measure */
+    margin: 0.08em 0.03em 0 0;
+    font-size: calc((var(--type-body-lh) * 2 + 0.72) / 0.72 * 1em);
+    line-height: 0.8;
+  }
+}
+
+/* ---------- The close ---------- */
+
+.prose-folio__coda {
+  color: var(--section-ink);
+}
+
+/* The colophon: the sacred line between two strokes of the brush, drawn outward from it, on
+   the column's axis, as a book's last page closes */
+.prose-folio__colophon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--section-accent);
+}
+
+.prose-folio__invocation {
+  /* Written once its strokes are drawn */
+  --delay: calc(var(--dur-draw) * 1.5);
+  min-width: 0;
+}
+
+/* =========================================================
+   The spread (laptops)
+   ========================================================= */
+
+@media (min-width: 900px) {
+  .prose-folio {
+    /* The section navigator's bar under the header (section-nav.css), which the held page
+       stays clear of */
+    --folio-bar: 44px;
+    --folio-pin: calc(var(--nav-h) + var(--folio-bar));
+    /* From the container's edge to the screen's */
+    --folio-bleed: calc(var(--gutter) + max(0px, (100vw - var(--container) - 2 * var(--gutter)) / 2));
+    /* The gutter between the pages: room for the quote's mark to hang in */
+    --folio-gutter: clamp(64px, 7vw, 120px);
+    --folio-gap: calc(var(--section-head-gap) * 1.1);
+  }
+
+  :root[data-nav-layout='full'] .prose-folio {
+    --folio-bar: 48px;
+  }
+
+  .prose-folio--photo .prose-folio__spread {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--folio-gutter);
+    align-items: start;
+  }
+
+  /* The left page: as tall as the screen under the bars, held there while the words pass */
+  .prose-folio__plate {
+    --folio-frame: var(--folio-pos);
+    /* The tear down its inner edge: opaque across to the tile's strip, then torn */
+    --folio-solid: linear-gradient(#000 0 0) 0 0 / calc(100% - var(--folio-tear-depth) + 1px) 100% no-repeat;
+    --folio-torn: var(--folio-tear-side) 100% 0 / var(--folio-tear-depth) var(--folio-tear-len) repeat-y;
+    --folio-torn-core: var(--folio-tear-side-fibre) 100% 0 / var(--folio-tear-depth) var(--folio-tear-len) repeat-y;
+    --folio-tear-shade: 1px 0 1.5px;
+    position: sticky;
+    top: var(--folio-pin);
+    height: max(440px, 100svh - var(--folio-pin));
+    margin-inline: calc(-1 * var(--folio-bleed)) 0;
+  }
+
+  .prose-folio--photo .prose-folio__leaf {
+    max-width: 32em;
+    margin: 0;
+  }
+
+  /* The seal is pressed onto the tear down the page's inner edge, level with the head, and
+     goes by with the words over the held photo, as a seal on a book's fold would */
+  .prose-folio--photo .prose-folio__seal {
+    top: 0;
+    right: calc(100% + var(--folio-gutter) + var(--folio-tear-mid) - var(--folio-seal) / 2);
+  }
+
+  /* The quote's mark hangs in the gutter, so the words line up with the column */
+  .prose-folio__mark {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    height: auto;
+    margin: 0 0.06em 0 0;
+    line-height: 0.82;
+  }
+
+  /* Without a photo: the head is the left page, held under the bars; the seal over it */
+  .prose-folio--bare .prose-folio__leaf {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--folio-gutter);
+    align-items: start;
+    max-width: none;
+  }
+
+  .prose-folio--bare .prose-folio__opening {
+    position: sticky;
+    top: calc(var(--folio-pin) + var(--section-head-gap));
+    flex-direction: column;
+    gap: var(--section-head-gap);
+    margin-bottom: 0;
+  }
+
+  .prose-folio--bare .prose-folio__seal {
+    order: -1;
+  }
+
+  .prose-folio--bare .prose-folio__words {
+    max-width: 32em;
+  }
+}

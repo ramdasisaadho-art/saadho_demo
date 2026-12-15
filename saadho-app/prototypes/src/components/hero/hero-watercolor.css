@@ -1,0 +1,125 @@
+/* =========================================================
+   PageHero's watercolour look (look="watercolor"; a study, ?hero=watercolor): the opening
+   on light paper, a watercolour of waves painted behind the photo and the words
+   (WatercolorWaves). The photo no longer fills the screen: it dissolves into the paint,
+   above the words on phones and tablets held upright, beside them on laptops and phones on
+   their side, and the words are in ink. Its parts and their arrivals are PageHero's
+   (page-hero.css); this sets only what the look changes.
+   Arriving: the paint soaks into the paper first, then the photo comes out of it while the
+   words arrive as they always do.
+   Reduced motion: the soak and the photo's arrival are keyframe plays, which end at once
+   (base.css), so the painting and the photo are simply there.
+   ========================================================= */
+
+.hero--watercolor {
+  --soak: 2.4s;          /* the paint soaking into the paper */
+  --photo-at: 0.35s;     /* the photo coming out of it */
+
+  /* The page's own paper, which the painting's sheet fades into at its foot */
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- The scene: the painting, a clearing in it for the words, the photo ---------- */
+
+.hero--watercolor .hero__wash {
+  z-index: -3;
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent);
+  mask-image: linear-gradient(180deg, #000 88%, transparent);
+  animation: hero-soak var(--soak) var(--ease-tone) both;
+}
+
+@keyframes hero-soak {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones: the paint thins a little under the words, so they read on any part of it */
+.hero--watercolor .hero__air {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(0deg, transparent 20%, color-mix(in srgb, var(--paper-painted) 16%, transparent) 34%, color-mix(in srgb, var(--paper-painted) 16%, transparent) 52%, transparent 64%);
+}
+
+/* Phones: the photo across the top. Printed onto the painting: it only darkens what lies
+   under it, so its light (a sky, a pale wall) lets the paint through and the figure stays
+   whole. The blend is the wrapper's, since a mask keeps blending inside what it masks */
+.hero--watercolor .hero__media {
+  mix-blend-mode: multiply;
+  bottom: auto;
+  height: max(56svh, 340px);
+}
+
+/* It dissolves into the paint at its foot, and a little under the header, so the bar sits
+   on paint. This fade is the photo's own mask and a fade from the side the wrapper's
+   (laptops): two masks composited on one element leave a seam along its edge.
+   Out of the paint: from nothing, a little close, settling */
+.hero--watercolor .hero__img {
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.35), #000 calc(var(--nav-h) + 6%), #000 50%, rgb(0 0 0 / 0.45) 74%, transparent 96%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.35), #000 calc(var(--nav-h) + 6%), #000 50%, rgb(0 0 0 / 0.45) 74%, transparent 96%);
+  animation: hero-emerge var(--settle) var(--ease-settle) var(--photo-at) both;
+  animation-play-state: var(--arrive-play);
+}
+
+@keyframes hero-emerge {
+  from {
+    opacity: 0;
+    transform: scale(calc(1 + 0.05 * var(--motion)));
+  }
+  24% {
+    opacity: 1;
+  }
+}
+
+/* ---------- The words, in ink, under the photo's face ---------- */
+
+.hero--watercolor .hero__content {
+  padding-top: max(42svh, 260px);
+}
+
+.hero--watercolor .hero__lede {
+  color: var(--ink-2);
+}
+
+/* The text button takes its colour from here */
+.hero--watercolor .hero__ctas {
+  color: var(--ink);
+}
+
+/* ---------- Laptops, and phones on their side: the photo on the right, the words on the
+   left in the middle of the screen, the facts along the foot ---------- */
+
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  /* A clearing of paper where the words rest */
+  .hero--watercolor .hero__air {
+    background: radial-gradient(44% 40% at 18% 46%, color-mix(in srgb, var(--paper-painted) 42%, transparent), transparent 74%);
+  }
+
+  /* Below the header, so its bar sits on the paint, and dissolving into the paint on its left */
+  .hero--watercolor .hero__media {
+    inset: var(--nav-h) 0 0 auto;
+    width: 60%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 15%, #000 34%);
+    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 15%, #000 34%);
+  }
+
+  /* …at the top, and at its foot */
+  .hero--watercolor .hero__img {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 11%, #000 58%, rgb(0 0 0 / 0.45) 74%, transparent 92%);
+    mask-image: linear-gradient(180deg, transparent, #000 11%, #000 58%, rgb(0 0 0 / 0.45) 74%, transparent 92%);
+  }
+
+  .hero--watercolor .hero__content {
+    padding-top: calc(var(--nav-h) + clamp(24px, 5vh, 56px));
+  }
+
+  .hero--watercolor .hero__copy {
+    margin-block: auto;
+    padding-block: clamp(16px, 4vh, 48px);
+    /* Clear of the photo, however narrow the screen */
+    max-width: min(560px, 44vw);
+  }
+}

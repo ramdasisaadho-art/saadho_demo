@@ -2,7 +2,9 @@ import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { Photo } from '../Photo.jsx';
 import { cx } from '../../lib/cx.js';
 import { prefersReducedMotion } from '../../lib/motion.js';
+import { WatercolorWaves } from '../watercolor/WatercolorWaves.jsx';
 import './page-hero.css';
+import './hero-watercolor.css';
 
 /**
  * A page's opening: one full screen, the photo edge to edge under a dark fade at the top (so
@@ -12,26 +14,39 @@ import './page-hero.css';
  *
  * content: { photo, title, lede }. photo is { src, alt, position, positionNarrow? };
  *          positionNarrow frames it for the stacked layout on phones and tablets.
+ * look:    'photo', as above, or 'watercolor' (a study, hero-watercolor.css): on light
+ *          paper, a watercolour of waves behind the photo and the words (WatercolorWaves);
+ *          the photo dissolves into it, above the words on phones and beside them on
+ *          laptops, and the words are in ink. Its facts want FactStrip's `tone="dark"`.
  * actions: the calls, in order (usually Buttons). Each arrives on its own.
  * facts:   what sits on the hairline along the bottom (usually a FactStrip with `arrive`).
  * scene / columnRef: for pages whose calls open panels from the hero (components/unfold):
  *          the open panel (data-unfold-scene) and the words' column it unfolds from. Every
  *          part carries data-unfold-fade, so the words dissolve while a panel is open.
  */
-export function PageHero({ content: hero, actions = [], facts, scene, columnRef }) {
+export function PageHero({ content: hero, look = 'photo', actions = [], facts, scene, columnRef }) {
+  const watercolor = look === 'watercolor';
   const titleRef = useRef(null);
   const waiting = useSceneWait(hero.photo?.src, titleRef);
   const words = hero.title.split(' ');
   // A dash stays with the word before it, never starting a line
   const lede = hero.lede?.replaceAll('—', '⁠—');
   return (
-    <section className={cx('hero', waiting && 'is-waiting')} aria-labelledby="hero-title" data-unfold-scene={scene} data-nav="dark">
+    <section
+      className={cx('hero', watercolor && 'hero--watercolor', waiting && 'is-waiting')}
+      aria-labelledby="hero-title"
+      data-unfold-scene={scene}
+      data-nav={watercolor ? undefined : 'dark'}
+    >
+      {watercolor && <WatercolorWaves className="hero__wash" />}
       {/* The wrapper drifts with scroll (CSS); the photo inside does its slow settle on load */}
       <div className="hero__media" style={{ '--pos': hero.photo?.position, '--pos-narrow': hero.photo?.positionNarrow }}>
         {/* Photo sets its position inline, so it reads the one page-hero.css picked for this layout */}
         <Photo photo={hero.photo} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager />
       </div>
-      <div className="hero__shade" aria-hidden="true" />
+      {/* Over the photo, dark fades where the words and the header sit; on the watercolour,
+          a clearing of paper behind the words */}
+      <div className={watercolor ? 'hero__air' : 'hero__shade'} aria-hidden="true" />
 
       <div className="container hero__content">
         <div className="hero__copy" ref={columnRef}>

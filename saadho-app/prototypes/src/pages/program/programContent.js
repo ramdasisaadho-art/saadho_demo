@@ -23,6 +23,10 @@ const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
     beside the program's, when the content doesn't say */
 const BATCHES_LABEL = 'Batches';
 const YOURS = 'your time';
+/** What a faq's control that shows or hides every answer says (FaqDialogueFold), when the
+    content doesn't say */
+const FAQ_SHOW_ALL = 'Show all answers';
+const FAQ_HIDE_ALL = 'Hide all answers';
 
 /** An ISO date that is a real day (not 2027-02-30). */
 function isDay(v) {
@@ -68,6 +72,18 @@ function linkSections(rich, ids, why) {
   });
 }
 
+/** A section's photograph, `{ src, alt, position?, positionNarrow? }`; none without a src. */
+function toPhoto(raw) {
+  const src = text(raw?.src);
+  if (!src) return undefined;
+  return {
+    src,
+    alt: text(raw.alt),
+    position: text(raw.position) || undefined,
+    positionNarrow: text(raw.positionNarrow) || undefined,
+  };
+}
+
 function toCta(raw) {
   const label = text(raw?.label);
   const href = text(raw?.href);
@@ -94,6 +110,7 @@ const CHECKS = {
       coda: text(raw.coda) || undefined,
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
+      photo: toPhoto(raw.photo),
     };
   },
 
@@ -103,7 +120,12 @@ const CHECKS = {
       .map((it, i) => {
         const words = typeof it === 'string' ? text(it) : text(it?.text);
         if (!words) return void warn(`${why} item ${i + 1}: needs its words, so it was left out`);
-        return { text: words, tag: text(it?.tag) || undefined, emblem: text(it?.emblem) || undefined };
+        return {
+          text: words,
+          tag: text(it?.tag) || undefined,
+          name: text(it?.name) || undefined,
+          emblem: text(it?.emblem) || undefined,
+        };
       })
       .filter(Boolean);
     if (!items.length) return null;
@@ -121,7 +143,7 @@ const CHECKS = {
       .map((s, i) => {
         const sound = text(s?.sound);
         if (!sound) return void warn(`${why} syllable ${i + 1}: needs its sound, so it was left out`);
-        return { sound, element: text(s.element), script: text(s.script) || undefined, emblem: text(s.emblem) || undefined };
+        return { sound, element: text(s.element), script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
       })
       .filter(Boolean);
     if (!syllables.length) return null;
@@ -221,7 +243,8 @@ const CHECKS = {
         return q && a ? { q, a } : void warn(`${why} question ${i + 1}: needs a question and an answer, so it was left out`);
       })
       .filter(Boolean);
-    return items.length ? { items } : null;
+    if (!items.length) return null;
+    return { items, showAll: text(raw.showAll) || FAQ_SHOW_ALL, hideAll: text(raw.hideAll) || FAQ_HIDE_ALL };
   },
 };
 
@@ -263,9 +286,9 @@ export function normalizeProgram(input, kinds) {
 const MAX_BEADS = 108;
 
 /** The page's last word (ProgramClosing), or undefined without its line. Its marker is one of
-    the steps' brush markers; another is left out. `days` (a whole number of beads) and
-    `deadline` ({ on: ISO date, label }) are for the designs that draw them; either is left
-    out when incomplete. */
+    the steps' brush markers; another is left out. `days` (a whole number of beads),
+    `deadline` ({ on: ISO date, label }) and `photo` ({ src, alt, … }) are for the designs that
+    draw them; each is left out when incomplete. */
 function toClosing(raw) {
   const line = text(raw?.text);
   if (!line) return void (raw && warn('closing: needs its line, so it was left out'));
@@ -277,6 +300,8 @@ function toClosing(raw) {
   const deadlineLabel = text(raw.deadline?.label);
   const deadline = isDay(deadlineOn) && deadlineLabel ? { on: deadlineOn, label: deadlineLabel } : undefined;
   if (raw.deadline && !deadline) warn('closing: a deadline needs an ISO date and a label, so it was left out');
+  const photo = text(raw.photo?.src) ? raw.photo : undefined;
+  if (raw.photo && !photo) warn('closing: a photo needs its src, so it was left out');
   return {
     text: line,
     note: text(raw.note) || undefined,
@@ -284,6 +309,7 @@ function toClosing(raw) {
     mark: STEP_MARKS.has(mark) ? mark : undefined,
     days,
     deadline,
+    photo,
   };
 }
 

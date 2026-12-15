@@ -22,12 +22,14 @@ import { PHOTOS } from '../../assets.js';
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
  * @property {{ text: string, note?: string, cta?: ProgramCta, mark?: 'dot' | 'drop' | 'flame',
- *              days?: number, deadline?: { on: string, label: string } }} closing
+ *              days?: number, deadline?: { on: string, label: string },
+ *              photo?: { src: string, alt: string, position?: string, focus?: string } }} closing
  *   the page's last word; mark: a brush marker (icons/Ornament) set over it, the flame lit in
  *   a lamp's light (components/program/ProgramClosing). days: how many days the practice runs,
  *   which a design may string as a mala's beads around the mark; deadline: the last day to act
  *   (ISO date) and what happens then ('Registration closes'), which a design may follow with the
- *   days left ("in 37 days"). Prototype: both are drawn only by ClosingMala (?closing=mala)
+ *   days left ("in 37 days"); photo: what a design may set the call over. Prototype: these
+ *   three are drawn only by the closing's studies (?closing=mala, ticket, numeral, vow)
  * @property {boolean | { join?: string, label?: string, showAll?: string, mark?: 'rules' | 'none' }} [sectionNav]
  *   the section navigator under the header once the hero has gone
  *   (components/nav/section/SectionNav): false turns it off, true or an object on; left out,
@@ -61,6 +63,9 @@ import { PHOTOS } from '../../assets.js';
  *   a variant that has no place for one leaves it out
  * @property {string} [invocation]  a short sacred line in Devanagari (a mantra, ॥ … ॥),
  *   set as ornament around the passage; a variant that has no place for one leaves it out
+ * @property {{ src: string, alt: string, position?: string, positionNarrow?: string }} [photo]
+ *   a photograph the passage may open with (position frames it; positionNarrow on phones);
+ *   a variant that has no place for one leaves it out
  *
  * @typedef {object} ListSection  needs one item at least
  * @property {'list'} kind
@@ -77,8 +82,10 @@ import { PHOTOS } from '../../assets.js';
  * @typedef {object} ListItem  normalized, every item is one of these
  * @property {string} text
  * @property {string} [tag]     a short word in Devanagari naming it (शान्ति), set as ornament
+ * @property {string} [name]    a word or two naming it in the page's language ('Peace'), which
+ *   a design that shows one experience at a time may set as its heading
  * @property {string} [emblem]  a brush emblem (icons/Emblem) to draw with it
- *   Variants without a place for tag or emblem leave them out
+ *   Variants without a place for tag, name or emblem leave them out
  *
  * @typedef {object} MantraSection  needs one syllable at least
  * @property {'mantra'} kind
@@ -87,10 +94,12 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} title
  * @property {{ word: string, meaning: string }[]} [terms]  what its name means, word by word
  * @property {string} [intro]
- * @property {{ sound: string, element: string, script?: string, emblem?: string }[]} syllables
+ * @property {{ sound: string, element: string, script?: string, emblem?: string, form?: string }[]} syllables
  *   script is the syllable in Devanagari (शि), which the designs that have a place for it set
  *   as the figure, with the sound under it; emblem names a brush emblem (icons/Emblem) to
- *   draw with it, in the place a design keeps for one; none are drawn yet
+ *   draw with it, in the place a design keeps for one; none are drawn yet; form names its
+ *   element's form as the yantras draw it (mantra/TattvaForm: square, crescent, triangle,
+ *   circle, egg), which the designs that draw the elements set with it, in its colour
  * @property {string} [bridge]                         the line that joins the syllables to what follows
  * @property {{ sound: string, text: string, script?: string }} [om]  script: ॐ
  * @property {string[]} [body]
@@ -149,6 +158,9 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} [eyebrow]
  * @property {string} title
  * @property {{ q: string, a: RichText }[]} items
+ * @property {string} [showAll]  what a design's control that shows every answer at once says
+ *   ('Show all answers'; FaqDialogueFold)
+ * @property {string} [hideAll]  what it says once every answer is shown ('Hide all answers')
  *
  * @typedef {ProseSection | ListSection | MantraSection | StepsSection | ScheduleSection | FaqSection} ProgramSection
  */
@@ -202,6 +214,9 @@ export const panchakshari = {
       emblem: 'isht',
       // Prototype: pending editorial approval. The Panchakshari mantra itself
       invocation: '॥ ॐ नमः शिवाय ॥',
+      // Prototype: pending editorial approval. Gurudev speaking with his eyes closed, for the
+      // designs that open the passage with a photograph (ProseFolio, ?prose=folio)
+      photo: { ...PHOTOS.listening },
     },
     {
       kind: 'list',
@@ -211,20 +226,21 @@ export const panchakshari = {
       title: 'What may open up in you',
       intro: 'Day by day, as the naad of Shiva works within, many sadhaks notice:',
       // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
-      // experience's word and emblem
+      // experience's word, name and emblem
       emblem: 'sadhana',
       items: [
         {
           text: 'A deep peace that stays within you long after the thirty minutes, in your words, your work and your relationships.',
           tag: 'शान्ति',
+          name: 'Peace',
           emblem: 'dhyan',
         },
-        { text: 'Scattered thoughts and energies gather into a calm focus', tag: 'एकाग्रता', emblem: 'isht' },
-        { text: 'Harmony even at the level of the brain, as its many parts come together', tag: 'सामंजस्य', emblem: 'sangha' },
-        { text: 'Old layers of karma and emotional weight begin to dissolve', tag: 'कर्म', emblem: 'karma' },
-        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own', tag: 'भक्ति', emblem: 'bhakti' },
-        { text: 'A shift towards lighter, fresher, satvik (pure and nourishing) food', tag: 'सात्विक', emblem: 'seva' },
-        { text: 'Sleep that feels more restful', tag: 'विश्राम', emblem: 'gyan' },
+        { text: 'Scattered thoughts and energies gather into a calm focus', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
+        { text: 'Harmony even at the level of the brain, as its many parts come together', tag: 'सामंजस्य', name: 'Harmony', emblem: 'sangha' },
+        { text: 'Old layers of karma and emotional weight begin to dissolve', tag: 'कर्म', name: 'Release', emblem: 'karma' },
+        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
+        { text: 'A shift towards lighter, fresher, satvik (pure and nourishing) food', tag: 'सात्विक', name: 'Lighter food', emblem: 'seva' },
+        { text: 'Sleep that feels more restful', tag: 'विश्राम', name: 'Rest', emblem: 'gyan' },
       ],
       outro:
         "Much of what the Naad does, happens quietly, beyond what you can notice. Its deepest gifts lie beyond words, unfolding within you as Shiva's grace. Now it is your turn to receive them.",
@@ -244,17 +260,18 @@ export const panchakshari = {
       intro:
         'The five syllables, Na Ma Shi Va Ya, form one of the most profound mantras of Shiva. It is also the mantra of the five elements within us.',
       // No emblems yet: the brush emblems for the elements are drawn later.
-      // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's
+      // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's; and each
+      // element's form (as the tattva yantras draw them), for the designs that draw them
       syllables: [
-        { sound: 'Na', element: 'Earth', script: 'न' },
-        { sound: 'Ma', element: 'Water', script: 'म' },
-        { sound: 'Shi', element: 'Fire', script: 'शि' },
-        { sound: 'Va', element: 'Air', script: 'वा' },
-        { sound: 'Ya', element: 'Space', script: 'य' },
+        { sound: 'Na', element: 'Earth', script: 'न', form: 'square' },
+        { sound: 'Ma', element: 'Water', script: 'म', form: 'crescent' },
+        { sound: 'Shi', element: 'Fire', script: 'शि', form: 'triangle' },
+        { sound: 'Va', element: 'Air', script: 'वा', form: 'circle' },
+        { sound: 'Ya', element: 'Space', script: 'य', form: 'egg' },
       ],
       bridge: 'Each syllable touches one of the elements, and each element has its home in our body.',
       om: {
-        sound: 'Om',
+        sound: 'Aum',
         script: 'ॐ',
         text: 'Prefixed by Om, the Pranava and primordial sound, the mantra becomes an invocation of Shiva Tattva, the presence of Shiva within us.',
       },
@@ -410,5 +427,8 @@ export const panchakshari = {
     // days left to register (ClosingMala, ?closing=mala)
     days: 42,
     deadline: { on: '2027-01-20', label: 'Registration closes' },
+    // Prototype: pending editorial approval. A vow being made, red thread tied to a tree, for the
+    // call set over a photo (ClosingVow, ?closing=vow): framed on the hands and the face beside them
+    photo: { ...PHOTOS.uncertain, position: '40% 42%', focus: '40% 38%' },
   },
 };

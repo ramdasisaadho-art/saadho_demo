@@ -1,0 +1,38 @@
+{
+  "halo": {
+    "width": 1024,
+    "height": 420,
+    "heart": 0.35,
+    "caption": 0.6952
+  },
+  "square": {
+    "width": 1024,
+    "height": 368,
+    "heart": 0.3315,
+    "caption": 0.6359
+  },
+  "crescent": {
+    "width": 1024,
+    "height": 352,
+    "heart": 0.4205,
+    "caption": 0.642
+  },
+  "triangle": {
+    "width": 1024,
+    "height": 426,
+    "heart": 0.3756,
+    "caption": 0.7089
+  },
+  "circle": {
+    "width": 1024,
+    "height": 384,
+    "heart": 0.4323,
+    "caption": 0.6719
+  },
+  "egg": {
+    "width": 1024,
+    "height": 486,
+    "heart": 0.3128,
+    "caption": 0.6975
+  }
+}

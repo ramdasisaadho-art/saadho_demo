@@ -1,0 +1,21 @@
+/* A band between two watercolour edges (WatercolorFrame.jsx). */
+
+.watercolor-frame {
+  isolation: isolate;
+  /* For the band's ground: in across its room at the top, out across it at the foot */
+  --frame-ground-mask: linear-gradient(transparent, #000 var(--band-y), #000 calc(100% - var(--band-y)), transparent);
+}
+
+/* As wide as the screen, as the band's colour; under the band, which lies over their ends */
+.watercolor-frame__edge {
+  z-index: -1;
+  margin-inline: calc(50% - 50vw);
+}
+
+.watercolor-frame__edge--top {
+  margin-bottom: calc(-1 * var(--band-y));
+}
+
+.watercolor-frame__edge--foot {
+  margin-top: calc(-1 * var(--band-y));
+}

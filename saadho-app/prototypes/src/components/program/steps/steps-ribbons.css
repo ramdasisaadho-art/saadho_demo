@@ -1,0 +1,183 @@
+/* Steps as cards, each with the span as a ribbon of days (StepsRibbons.jsx). One card to a row
+   on a phone, two where there is room (a container query). */
+
+.steps-ribbons {
+  /* Two cards of a few lines side by side, and no wider */
+  --cards-w: 58rem;
+  --cards-gap: clamp(12px, 12px + 8 * var(--type-grow), 20px);
+  --card-pad: clamp(20px, 20px + 8 * var(--type-grow), 28px);
+  /* The ribbon: a plain day's dot, a day of a step that runs through them all, a step's own
+     day (its marker, larger, so a drop reads as one), and the flame at the end (geometry) */
+  --dot: 4px;
+  --dot-whole: 5px;
+  --dot-own: 10px;
+  --flame: 15px;
+  /* A breath between the weeks, so the six read as weeks; a longer one before the flame */
+  --week-gap: 7px;
+  --after-gap: 12px;
+  /* From one day to the next as a ribbon's days are put down: the span in about a second */
+  --day-pace: 24ms;
+  /* A card reached with others waits for those before it */
+  --card-pace: 320ms;
+}
+
+.steps-ribbons__deck {
+  container-type: inline-size;
+}
+
+.steps-ribbons__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cards-gap);
+  max-width: var(--cards-w);
+  margin-inline: auto;
+}
+
+/* A card of paper: the lighter sheet with the page's grain, a fine sand edge, softly rounded,
+   resting on the sand by a shadow you barely see (as the list's cards) */
+.steps-ribbons__card {
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--card-pace));
+  position: relative;
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The last card, the goal: a card of the night, its parts in the night's colours */
+.steps-ribbons__card--goal {
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--clay-300);
+  border-color: transparent;
+  background: var(--paper-grain), var(--bark);
+  /* Its flame's light stays on the night: it ends at the card's edges */
+  overflow: clip;
+}
+
+/* ---------- The ribbon ---------- */
+
+/* The weeks side by side, each as wide as its days, so every day has the same room */
+.steps-ribbons__ribbon {
+  display: flex;
+  align-items: center;
+  gap: var(--week-gap);
+  height: calc(var(--flame) * 1.6);
+  margin-bottom: var(--section-title-gap);
+}
+
+.steps-ribbons__week {
+  flex: var(--days) 1 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* A day: an even share of its week, its dot at the middle */
+.steps-ribbons__day {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  color: color-mix(in srgb, var(--section-ink-2) 38%, transparent);
+}
+
+/* Each put down in its turn, first day to last, once the card's turn has come */
+.steps-ribbons__day > svg,
+.steps-ribbons__after > svg {
+  --delay: calc(var(--wait) + var(--d) * var(--day-pace));
+  width: var(--dot);
+}
+
+.steps-ribbons__day[data-state='whole'] {
+  color: var(--section-ink-2);
+}
+
+.steps-ribbons__day[data-state='whole'] > svg {
+  width: var(--dot-whole);
+}
+
+.steps-ribbons__day[data-state='own'] {
+  color: var(--section-accent);
+}
+
+.steps-ribbons__day[data-state='own'] > svg {
+  width: var(--dot-own);
+}
+
+/* A day after the span (the night after the last): its marker past a longer breath, faint
+   on every card but its own, where it is lit */
+.steps-ribbons__after {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin-left: calc(var(--after-gap) - var(--week-gap));
+  color: color-mix(in srgb, var(--section-ink-2) 38%, transparent);
+}
+
+.steps-ribbons__after--lamp > svg {
+  width: var(--flame);
+}
+
+.steps-ribbons__after--lamp[data-state='off'] {
+  opacity: 0.45;
+}
+
+.steps-ribbons__after[data-state='own'] {
+  color: var(--section-accent);
+}
+
+/* The flame's light: a small pool round it, on the night card. Lamplight fills its parent,
+   so this sizes it */
+.steps-ribbons__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 7rem;
+  aspect-ratio: 1.3;
+  translate: -50% -50%;
+  --lamp-shape: 1.3;
+  --lamp-glow: 46%;
+  --lamp-glow-mid: 16%;
+}
+
+/* ---------- The words ---------- */
+
+.steps-ribbons__when {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.steps-ribbons__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.steps-ribbons__text {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.steps-ribbons__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: two cards to a row ---------- */
+@container (min-width: 40rem) {
+  .steps-ribbons__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* The days a little larger, as the cards are */
+    --dot: 5px;
+    --dot-whole: 6px;
+    --dot-own: 11px;
+    --flame: 17px;
+  }
+}

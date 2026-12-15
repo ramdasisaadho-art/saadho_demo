@@ -1,0 +1,144 @@
+/* A program page's closing call set as a poster (ClosingNumeral.jsx).
+
+   The figure is type used as a picture: the serif at its lightest, far past the display
+   role, sized to the column (cqi), so it is geometry, not a role. Its ink is a background
+   clipped to the letters: the paper's grain over a gradient twice their height, whose lower
+   half is the ink (clay at the foot into gold) and upper half a faint impression. Moving it
+   from the upper half to the lower raises the ink through the letters. */
+
+.closing-numeral {
+  padding-block: var(--section-y);
+  color: var(--ink);
+}
+
+.closing-numeral__frame {
+  container-type: inline-size;
+}
+
+/* A phone: the figure over the words, on one centred axis */
+.closing-numeral__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  max-width: 60rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.closing-numeral__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closing-numeral__number {
+  /* The impression before the ink: the gold, barely there, as a blind print */
+  --faint: color-mix(in srgb, var(--ochre) 14%, transparent);
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: var(--type-display-weight);
+  font-variation-settings: var(--serif-axes-display);
+  /* As large as the column lets it be, up to a poster's size on a laptop (geometry) */
+  font-size: clamp(8rem, 60cqi, 19rem);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  /* The ink is painted only inside the box, and the figures' strokes reach past it (the tight
+     line, the tight track): room for them all round, given back to the layout. Letterspacing
+     leaves air after the last figure; that is taken back too, so the figure sits centred */
+  padding: 0.08em 0.1em;
+  margin: -0.08em calc(-0.1em - 0.05em) -0.08em -0.1em;
+  font-variant-numeric: lining-nums;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(to top, var(--clay-600), var(--clay-500) 16%, var(--ochre) 42%, var(--ochre) 50%, var(--faint) 50%);
+  background-size: auto, 100% 200%;
+  background-position: 0 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.closing-numeral__figure.is-inked .closing-numeral__number {
+  background-position: 0 0, 0 100%;
+  transition: background-position var(--dur-settle) var(--ease-calm);
+}
+
+/* Its unit under it, in the clay of the call */
+.closing-numeral__unit {
+  margin-top: 6px;
+  color: var(--clay-600);
+}
+
+.closing-numeral__words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The line (.t-statement-l), a few words a line so it reads as one breath */
+.closing-numeral__text {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.closing-numeral__note {
+  margin-top: var(--section-title-gap);
+  max-width: 34ch;
+  color: var(--ink-3);
+  text-wrap: balance;
+}
+
+.closing-numeral__cta {
+  display: flex;
+  margin-top: var(--section-head-gap);
+}
+
+/* How long is left, under the call: quiet, led by the content's marker */
+.closing-numeral__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--section-item-gap);
+  color: var(--ink-2);
+}
+
+.closing-numeral__left-mark {
+  width: 8px;
+}
+
+/* A laptop: the figure beside the words, which stand at its left edge, as a spread */
+@container (min-width: 46rem) {
+  .closing-numeral__inner--figure {
+    display: grid;
+    /* The pair centred as one spread, however long the words */
+    grid-template-columns: auto minmax(0, auto);
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(40px, 7cqi, 112px);
+    text-align: start;
+  }
+
+  .closing-numeral__number {
+    font-size: clamp(12rem, 30cqi, 19rem);
+  }
+
+  .closing-numeral__words {
+    align-items: flex-start;
+  }
+}
+
+/* Reduced motion: the rising ink is a wipe, so the ink is there from the start and the
+   figure comes up out of the faint impression instead */
+@media (prefers-reduced-motion: reduce) {
+  .closing-numeral__number {
+    background-position: 0 0, 0 100%;
+    opacity: 0.2;
+  }
+
+  .closing-numeral__figure.is-inked .closing-numeral__number {
+    opacity: 1;
+    transition: opacity var(--dur-settle) var(--ease-tone);
+  }
+}

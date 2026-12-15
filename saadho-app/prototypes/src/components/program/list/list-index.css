@@ -1,0 +1,252 @@
+/* A list as an editorial index (ListIndex.jsx): a saffron field from edge to edge, everything
+   on it standing to the left; the rows of the index over the word of the row being read,
+   held in the middle of the screen. On a laptop, a spread: the head and the word on the left,
+   the rows on the right. */
+
+.list-index {
+  /* The field: the soft ochre, the saffron of the palette, with the page's grain */
+  --index-field: var(--ochre-soft);
+  /* Its words, all AA on the field: the ink (12:1), the second ink (6.4:1), the clay (5.8:1) */
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  /* The rules between rows: the clay, thinned, so they belong to the field (the sand's line
+     greys on it) */
+  --section-line: color-mix(in srgb, var(--clay-600) 24%, transparent);
+  /* The emblems' gold: ochre sinks into an ochre field, so it is deepened with the clay */
+  --index-gold: color-mix(in srgb, var(--ochre) 70%, var(--clay-600));
+  /* A row not being read: its numeral and emblem rest this soft; its words never do */
+  --index-rest: 0.38;
+  /* The word behind the rows: clay, barely there, so the rows over it read as on the field */
+  --index-word-ink: color-mix(in srgb, var(--clay-600) 13%, transparent);
+  /* How far a word rises as it comes up, of its own size */
+  --index-rise: 0.06em;
+  /* How long the next word waits for the last to have mostly gone: a crossfade, not a cut */
+  --index-cross: calc(var(--dur-slow) / 3);
+  background: var(--paper-grain), var(--index-field);
+  /* The word may run past the screen's edge, and is cut there, without a scrollbar */
+  overflow-x: clip;
+  /* The spread opens at the section's width (and its word is sized to it) */
+  container-type: inline-size;
+}
+
+/* On a phone, one column: the head, then the rows laid over the held word, then the close */
+.list-index__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'lead'
+    'field'
+    'close';
+}
+
+.list-index__lead {
+  grid-area: lead;
+}
+
+/* The list's emblem, painted on over the head: a chapter's mark, the size of the title's
+   capitals and a little more (geometry) */
+.list-index__emblem {
+  --emblem-gold: var(--index-gold);
+  width: clamp(52px, 52px + 12 * var(--type-grow), 64px);
+  height: clamp(52px, 52px + 12 * var(--type-grow), 64px);
+  margin-bottom: var(--section-title-gap);
+  color: var(--section-accent);
+}
+
+/* ---------- The word behind the rows ----------
+   Held in the middle of the screen while the rows pass over it, and let go at the rows' end.
+   Its words stand one on another, one shown at a time, each scaled to span the field (--fill,
+   measured by useWordFit) */
+.list-index__stage {
+  /* The word's size before it is fitted to the field: geometry, sized to the field, not a
+     type role */
+  --word-size: 26cqi;
+  /* A short word grows to span the field only so far, or it would stand taller than the
+     rows over it */
+  --word-most: 1.35;
+  /* The Devanagari face's own geometry (Noto Serif Devanagari), in ems: on a line as tall as
+     its size, its baseline lies 0.65 down; its letters reach 0.9 above the baseline (a vowel
+     sign over the headline) and 0.16 below it (the foot of a conjunct) */
+  --word-baseline: 0.65;
+  --word-ascent: 0.9;
+  --word-descent: 0.16;
+  /* The words' box holds the letters of the largest word, so what follows stands clear */
+  --word-box: calc(var(--word-size) * var(--word-most) * (var(--word-ascent) + var(--word-descent)));
+  grid-area: field;
+  align-self: start;
+  position: sticky;
+  top: calc(50svh - var(--word-box) / 2);
+  pointer-events: none;
+}
+
+.list-index__words {
+  display: grid;
+  align-items: start;
+  height: var(--word-box);
+}
+
+.list-index__word {
+  grid-area: 1 / 1;
+  justify-self: start;
+  font-family: var(--font-devanagari);
+  font-size: var(--word-size);
+  font-weight: var(--type-display-weight);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--index-word-ink);
+  /* Its baseline where the largest word's falls, and scaled from there, so every word stands
+     on one line whatever its size, as a heading's words in two sizes share a baseline */
+  margin-top: calc(var(--word-size) * (var(--word-most) * var(--word-ascent) - var(--word-baseline)));
+  transform-origin: 0 calc(var(--word-baseline) * 1em);
+  scale: min(var(--fill, 1), var(--word-most));
+  opacity: 0;
+  translate: 0 calc(var(--index-rise) * var(--motion));
+  /* Leaving: it fades where it stands, then is set back below, unseen */
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate 0s linear var(--dur-slow);
+}
+
+/* Arriving: it comes up into place, slower than the last one went */
+.list-index__word.is-shown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--index-cross),
+    translate var(--dur-bloom) var(--ease-settle) var(--index-cross);
+}
+
+/* Where the reader is in the index (06 / 07), under the word: a lookbook's counter, which
+   only a laptop has room for beside the rows. It comes once a row is read; its figure, keyed
+   by the row, arrives anew with each (.arrive) */
+.list-index__count {
+  display: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--section-ink-2);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.list-index__count.is-shown {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--index-cross);
+}
+
+.list-index__at {
+  display: inline-block;
+  color: var(--section-accent);
+}
+
+/* ---------- The rows ----------
+   One grid, so every row's numeral hangs in the same margin, however many figures the
+   longest has. Positioned, so the rows lie over the held word. */
+.list-index__items {
+  grid-area: field;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(14px, 14px + 18 * var(--type-grow), 32px);
+  border-bottom: 1px solid var(--section-line);
+}
+
+.list-index__item {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto 1fr;
+  row-gap: calc(var(--section-item-gap) / 2);
+  padding-block: calc(var(--section-item-gap) * 1.2);
+  border-top: 1px solid var(--section-line);
+}
+
+/* The numeral hangs in the margin on the sentence's first line. Its figures are tabular, so
+   the margin is as wide for 01 as for 11 */
+.list-index__numeral {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: baseline;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--section-accent);
+}
+
+/* The row's emblem under its numeral: the size of a few letters, so the words lead (geometry) */
+.list-index__mark {
+  --emblem-gold: var(--index-gold);
+  grid-column: 1;
+  grid-row: 2;
+  width: clamp(34px, 34px + 10 * var(--type-grow), 44px);
+  height: clamp(34px, 34px + 10 * var(--type-grow), 44px);
+  color: var(--section-accent);
+}
+
+.list-index__text {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: baseline;
+  margin: 0;
+  color: var(--section-ink);
+}
+
+/* At rest, a row's numeral and emblem are soft; going back to rest, they fade slowly */
+.list-index__numeral,
+.list-index__mark {
+  opacity: var(--index-rest);
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* The row being read: its numeral and emblem come up to full colour as the word arrives */
+.list-index__item.is-current :is(.list-index__numeral, .list-index__mark) {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* ---------- The close ---------- */
+
+.list-index__close {
+  grid-area: close;
+  margin-top: var(--section-head-gap);
+}
+
+.list-index__outro {
+  max-width: var(--measure);
+  color: var(--section-ink-2);
+}
+
+/* The call stands to the left, with the rest of the field */
+.list-index__cta {
+  justify-content: flex-start;
+}
+
+.list-index__cta:first-child {
+  margin-top: 0;
+}
+
+/* ---------- A laptop: the spread ----------
+   The head on the left and, under it, the word held in the middle of the screen; the rows
+   on the right from the top, and the close under them */
+@container (min-width: 52rem) {
+  .list-index__spread {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'lead items'
+      'stage items'
+      '. close';
+    column-gap: clamp(40px, 6cqi, 96px);
+  }
+
+  .list-index__stage {
+    --word-size: 13cqi;
+    grid-area: stage;
+  }
+
+  .list-index__count {
+    display: block;
+    margin-top: var(--section-title-gap);
+  }
+
+  .list-index__items {
+    grid-area: items;
+  }
+}

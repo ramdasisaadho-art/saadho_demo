@@ -33,6 +33,9 @@
   z-index: -1;
   inset: 0 -100vmax;
   background: var(--paper-grain), var(--clay-600);
+  /* Between watercolour edges, it comes in and goes out across the band's room (WatercolorFrame) */
+  -webkit-mask-image: var(--frame-ground-mask, none);
+  mask-image: var(--frame-ground-mask, none);
 }
 
 /* The diya's light on the clay. Ochre laid over terracotta only muddies it, so the light is

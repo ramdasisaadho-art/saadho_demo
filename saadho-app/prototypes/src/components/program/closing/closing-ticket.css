@@ -1,0 +1,209 @@
+/* A program page's closing call as a pass to keep (ClosingTicket.jsx).
+
+   One card in two parts, the paper card and its clay stub, meeting along the tear. The tear
+   is cut, not drawn: each part is masked with a notch at either end of their shared edge and
+   a row of half holes along it, so together they make the notches and round holes of a
+   perforation, with the page showing through. The card's shadow is a drop shadow on the
+   pair, so it follows the cuts. Stacked on a phone, side by side on a laptop (a container
+   query from 46rem): only the edge the masks cut on changes. */
+
+.closing-ticket {
+  padding-block: var(--section-y);
+}
+
+.closing-ticket__frame {
+  container-type: inline-size;
+}
+
+.closing-ticket__card {
+  /* The cuts: the notches at the tear's ends, its holes and their spacing (geometry) */
+  --notch: 13px;
+  --hole: 3px;
+  --pitch: 15px;
+  /* The card's paddings: snug on the narrowest phones, so the call keeps its one line */
+  --pad-x: clamp(16px, 7cqi - 8px, 56px);
+  --pad-y: clamp(28px, 7cqi, 56px);
+  display: grid;
+  grid-template-rows: auto auto;
+  max-width: 60rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--bark) 8%, transparent))
+    drop-shadow(0 18px 28px color-mix(in srgb, var(--bark) 12%, transparent));
+  /* Laid down as it comes into view: up out of a little depth, and the marker painted on */
+  opacity: 0;
+  translate: 0 calc(20px * var(--motion));
+}
+
+.closing-ticket__card.is-in {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-unfold) var(--ease-settle);
+}
+
+/* ---------- The cuts ----------
+   Three mask layers, intersected: a notch at each end of the tear edge, and the half holes
+   along it (a tile a pitch wide, rounded so a whole number of holes fits). --at-a / --at-b
+   are the notches' centres, --holes the half hole's centre in its tile */
+.closing-ticket__main,
+.closing-ticket__stub {
+  --cut: transparent var(--notch), black calc(var(--notch) + 0.5px);
+  -webkit-mask-image:
+    radial-gradient(circle at var(--at-a), var(--cut)),
+    radial-gradient(circle at var(--at-b), var(--cut)),
+    radial-gradient(circle at var(--holes), transparent var(--hole), black calc(var(--hole) + 0.5px));
+  mask-image:
+    radial-gradient(circle at var(--at-a), var(--cut)),
+    radial-gradient(circle at var(--at-b), var(--cut)),
+    radial-gradient(circle at var(--holes), transparent var(--hole), black calc(var(--hole) + 0.5px));
+  -webkit-mask-size: 100% 100%, 100% 100%, var(--tile);
+  mask-size: 100% 100%, 100% 100%, var(--tile);
+  -webkit-mask-repeat: no-repeat, no-repeat, var(--tiling);
+  mask-repeat: no-repeat, no-repeat, var(--tiling);
+  -webkit-mask-position: 0 0, 0 0, center;
+  mask-position: 0 0, 0 0, center;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  /* A phone: the tear runs across, at the foot of the card and the head of the stub. The holes'
+     tile reaches a pixel past either edge, so its own edge never shows as a seam there */
+  --tile: var(--pitch) calc(100% + 2px);
+  --tiling: round no-repeat;
+}
+
+/* ---------- The card: what the practice is ---------- */
+
+.closing-ticket__main {
+  --at-a: 0 100%;
+  --at-b: 100% 100%;
+  --holes: 50% 100%;
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--paper-grain), var(--paper-sheet);
+  color: var(--ink);
+}
+
+/* The marker and the practice's length, as a pass names its event in small capitals */
+.closing-ticket__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--section-item-gap);
+  color: var(--clay-600);
+}
+
+/* The marker at the size of a capital and a half, so it leads the line rather than floats */
+.closing-ticket__mark {
+  width: 11px;
+}
+
+.closing-ticket__text {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.closing-ticket__note {
+  margin-top: var(--section-title-gap);
+  max-width: 34ch;
+  color: var(--ink-3);
+}
+
+/* ---------- The stub: what to do ---------- */
+
+.closing-ticket__stub {
+  --at-a: 0 0;
+  --at-b: 100% 0;
+  --holes: 50% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--section-head-gap);
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--paper-grain), var(--clay-600);
+  color: var(--on-clay);
+}
+
+/* The deadline as a calendar's leaf: its label over the day, set large, with the month and
+   the days left beside it */
+.closing-ticket__when {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: 14px;
+}
+
+.closing-ticket__label {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+  color: color-mix(in srgb, var(--on-clay) 72%, transparent);
+}
+
+/* The day and the month, read as one date (the whole of it is said once, for screen readers) */
+.closing-ticket__date {
+  display: contents;
+}
+
+.closing-ticket__day {
+  grid-row: 2 / span 2;
+  /* Its figures sit on the month's line, not on the display role's air */
+  line-height: 0.86;
+}
+
+.closing-ticket__month {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.closing-ticket__left {
+  grid-column: 2;
+  grid-row: 3;
+  color: var(--clay-100);
+}
+
+/* The call across the stub, so it is a thumb's reach wide on a phone */
+.closing-ticket__cta {
+  display: grid;
+}
+
+/* The narrowest phones: the call keeps its one line only with the card's whole width, so the
+   card reaches the screen's edges, its paddings down to the page's gutter */
+@container (max-width: 19rem) {
+  .closing-ticket__card {
+    --pad-x: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}
+
+/* ---------- A laptop: the card beside its stub, the tear running down between ---------- */
+
+@container (min-width: 46rem) {
+  .closing-ticket__card {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
+  }
+
+  .closing-ticket__main,
+  .closing-ticket__stub {
+    --tile: calc(100% + 2px) var(--pitch);
+    --tiling: no-repeat round;
+  }
+
+  .closing-ticket__main {
+    --at-a: 100% 0;
+    --at-b: 100% 100%;
+    --holes: 100% 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+  }
+
+  .closing-ticket__stub {
+    --at-a: 0 0;
+    --at-b: 0 100%;
+    --holes: 0 50%;
+    padding-inline: clamp(28px, 5cqi, 48px);
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  }
+}

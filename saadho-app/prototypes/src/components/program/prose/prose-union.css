@@ -1,0 +1,181 @@
+/* Prose as a letter, with Gurudev's words where two grounds meet (ProseUnion.jsx).
+
+   As ProseBand's, the band stays in the letter's column, so its words keep the letter's
+   measure, and only its grounds run out to the screen's edges (layers as wide as any screen,
+   which the section clips at its sides). The seam is the band's middle, which is the
+   screen's, since the letter is centred. */
+
+.prose-union {
+  /* Room inside the band, above and below its words: half again the gap under a section's
+     head, so the band is a held moment, not a section of its own */
+  --band-y: calc(var(--section-head-gap) * 1.5);
+  /* How far each ground comes in: from the screen's edge to the seam */
+  --union-travel: 50vw;
+  /* The pillar's light: its core, and the glow either side of it */
+  --union-core: color-mix(in srgb, var(--ochre-soft) 75%, transparent);
+  --union-glow: color-mix(in srgb, var(--ochre) 34%, transparent);
+  /* The grounds run past the page's edges and are cut there, without a scrollbar */
+  overflow-x: clip;
+  --letter-voice-gap: var(--section-head-gap);
+}
+
+.prose-union__band {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--band-y);
+  color: var(--on-clay);
+  /* The light stays on the grounds: it ends at the band's edges, not on the paper */
+  overflow-y: clip;
+  /* The name and its lines in the soft ochre, which reads on both grounds */
+  --quote-name: var(--ochre-soft);
+  --quote-line: 40px;
+}
+
+/* The two grounds, each with the paper's grain in it, so they are the same handmade sheet,
+   dyed: the night's bark from one side, the clay from the other, meeting at the seam */
+.prose-union__half {
+  position: absolute;
+  z-index: -2;
+  inset-block: 0;
+}
+
+.prose-union__half--start {
+  left: -100vmax;
+  right: 50%;
+  background: var(--paper-grain), var(--bark);
+}
+
+.prose-union__half--end {
+  left: 50%;
+  right: -100vmax;
+  background: var(--paper-grain), var(--clay-600);
+}
+
+/* The pillar of light on the seam: a fine core with a soft glow either side, added to the
+   grounds (screen) so it lifts both alike, and faded out toward the band's edges, so it has
+   no beginning and no end. It rises both ways from the band's middle once the grounds have
+   met, after the diya has begun to be painted */
+.prose-union__pillar {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 96px;
+  translate: -50% 0;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--union-core) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent, var(--union-glow), transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  scale: 1 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    scale var(--dur-slow) var(--ease-tone);
+}
+
+.prose-union__band.is-met .prose-union__pillar {
+  opacity: 1;
+  scale: 1 1;
+  transition:
+    opacity var(--dur-bloom) var(--ease-bloom) var(--dur-slow),
+    scale var(--dur-settle) var(--ease-unfold) var(--dur-slow);
+}
+
+/* Reduced motion: the pillar doesn't rise; its light comes up where it stands */
+@media (prefers-reduced-motion: reduce) {
+  .prose-union__pillar {
+    scale: none;
+  }
+}
+
+/* The diya's light on the grounds, as on ProseBand's clay: added (screen), pale cream-ochre
+   at the flame, ochre around it, then nothing, gathered close so the cream words keep their
+   contrast. It comes up and breathes as night's does (lamp-voice.css). */
+.prose-union__voice {
+  --lamp-heart: color-mix(in srgb, var(--ochre-soft) 30%, var(--ochre));
+  --lamp-tone: var(--ochre);
+  --lamp-glow: 64%;
+  --lamp-glow-mid: 20%;
+  --lamp-mid-at: 38%;
+  /* Wider than tall, so on a phone it fades out before the band's top edge */
+  --lamp-reach: 17rem;
+  --lamp-shape: 2;
+  /* The flame sits a little under halfway down the drawing */
+  --lamp-at: calc(var(--diya-rise) + var(--diya) * 0.45);
+  /* Small, the size of a few letters, so the words stay first (geometry); in the words' cream */
+  --diya: clamp(44px, 44px + 12 * var(--type-grow), 56px);
+  --diya-ink: currentColor;
+  /* Its flame paler than the light it throws, so it stays the brightest point */
+  --diya-gold: color-mix(in srgb, var(--ochre-soft) 55%, var(--ochre));
+  --diya-rise: 0px;
+  --diya-gap: var(--section-item-gap);
+}
+
+/* The sacred line, after his name: written on once the emblem is painted */
+.prose-union__invocation {
+  --delay: var(--dur-settle);
+  margin-top: var(--section-item-gap);
+  color: var(--ochre-soft);
+}
+
+/* The sign-off under the closing line: a stroke of the brush, in the clay that passes
+   contrast on cream, at its real size */
+.prose-union__sign {
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-accent, var(--clay-600));
+}
+
+/* ---------- The grounds coming together ---------- */
+
+@supports (animation-timeline: view()) {
+  /* Driven by the scroll: the grounds come in from the edges as the band comes up the
+     screen and meet as it settles fully into view (and part again if the reader goes back
+     up). The words need no fade of their own: in the cream of the paper they can't be seen
+     on it, so they appear as the grounds pass in under them */
+  .prose-union__band {
+    view-timeline: --prose-union block;
+  }
+
+  .prose-union__half--start {
+    animation: prose-union-from-start var(--ease-tone) both;
+    animation-timeline: --prose-union;
+    animation-range: entry 0% entry 100%;
+  }
+
+  .prose-union__half--end {
+    animation: prose-union-from-end var(--ease-tone) both;
+    animation-timeline: --prose-union;
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+/* Elsewhere: they come together once half the band is in view */
+@supports not (animation-timeline: view()) {
+  .prose-union__half {
+    transition: translate var(--dur-settle) var(--ease-unfold);
+  }
+
+  .prose-union__band:not(.is-met) .prose-union__half--start {
+    translate: calc(-1 * var(--union-travel) * var(--motion)) 0;
+  }
+
+  .prose-union__band:not(.is-met) .prose-union__half--end {
+    translate: calc(var(--union-travel) * var(--motion)) 0;
+  }
+}
+
+/* Reduced motion: nothing travels (--motion), so the grounds stand met from the start */
+@keyframes prose-union-from-start {
+  from {
+    translate: calc(-1 * var(--union-travel) * var(--motion)) 0;
+  }
+}
+
+@keyframes prose-union-from-end {
+  from {
+    translate: calc(var(--union-travel) * var(--motion)) 0;
+  }
+}

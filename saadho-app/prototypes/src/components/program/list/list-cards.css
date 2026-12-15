@@ -1,0 +1,176 @@
+/* A list as cards (ListCards.jsx): the leading card of the night across the row, then small
+   cards of paper, two to a row on a phone and three on a laptop, the last row centred. */
+
+.list-cards {
+  /* As wide as three cards of a few short lines, and no wider: a held set, not a wall */
+  --cards-w: 60rem;
+  --cards-gap: clamp(12px, 12px + 8 * var(--type-grow), 20px);
+  --card-pad: clamp(18px, 18px + 10 * var(--type-grow), 28px);
+  /* The emblem on a card: a few letters' size, so the words stay first (geometry) */
+  --card-emblem: clamp(46px, 46px + 8 * var(--type-grow), 54px);
+  /* One after another along a row, at an unhurried count */
+  --cards-pace: 110ms;
+}
+
+.list-cards__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The cards: a centred wrap, so a row that is not full sits in the middle. Each row's cards
+   share its height. The columns follow the room the list has (a container query, below) */
+.list-cards__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cards-gap);
+  max-width: var(--cards-w);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+/* A card of paper: the lighter sheet with the page's grain, a fine sand edge, softly rounded,
+   resting on the sand by a shadow you barely see. Its parts start at its head, so the emblems
+   and words of cards side by side line up, whatever their sentences' lengths */
+.list-cards__card {
+  /* Cards to a row: two on a phone; the room the list has may change it (below) */
+  --cols: 2;
+  /* Its place along its row, and so its turn to rise (mod: a row is --cols cards long) */
+  --delay: calc(mod(var(--i, 0), var(--cols)) * var(--cards-pace));
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--cards-gap)) / var(--cols));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--card-pad) calc(var(--card-pad) * 0.75);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  /* A long word wraps rather than leave a narrow card */
+  overflow-wrap: break-word;
+}
+
+/* The emblem on its wash of gold: a soft dab of the brush behind it, not a disc */
+.list-cards__wash {
+  display: grid;
+  place-items: center;
+  width: calc(var(--card-emblem) * 1.5);
+  aspect-ratio: 1;
+  margin-bottom: calc(var(--section-item-gap) / 2);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--ochre-soft) 55%,
+    color-mix(in srgb, var(--ochre-soft) 50%, transparent) 80%,
+    transparent
+  );
+}
+
+/* Painted on just after its card begins to rise; its gold is the lamp's */
+.list-cards__emblem {
+  --delay: calc(mod(var(--i, 0), var(--cols)) * var(--cards-pace) + var(--dur-quick));
+  width: var(--card-emblem);
+  height: var(--card-emblem);
+  color: var(--section-accent);
+}
+
+/* Written on after the emblem has begun to paint */
+.list-cards__tag {
+  --delay: calc(mod(var(--i, 0), var(--cols)) * var(--cards-pace) + var(--dur-slow));
+  margin-bottom: calc(var(--section-item-gap) / 2);
+  color: var(--section-accent);
+}
+
+.list-cards__text {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* ---------- The leading card: the night, across the row ---------- */
+
+.list-cards__card--lead {
+  flex-basis: 100%;
+  position: relative;
+  /* The lamp's light lies behind the words, inside the card's rounded edge */
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--card-pad) * 1.4) var(--card-pad);
+  border-color: var(--bark-2);
+  background: var(--bark);
+  box-shadow: var(--shadow-md);
+}
+
+/* The emblem in a lamp's light, gathered close around it */
+.list-cards__lamp {
+  position: relative;
+  /* Across the card, so the light has the card's width to reach into */
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--section-item-gap);
+  --lamp-reach: 18rem;
+  --lamp-glow: 30%;
+  --lamp-glow-mid: 12%;
+}
+
+.list-cards__card--lead .list-cards__emblem {
+  --emblem: clamp(68px, 68px + 16 * var(--type-grow), 84px);
+  width: var(--emblem);
+  height: var(--emblem);
+  color: var(--on-dark);
+}
+
+/* Gold reads on the night, where the clay would sink */
+.list-cards__card--lead .list-cards__tag {
+  color: var(--ochre);
+}
+
+.list-cards__card--lead .list-cards__text {
+  max-width: 26em;
+  color: var(--on-dark);
+}
+
+/* ---------- The close: what lies beyond notice, the words, the call ---------- */
+
+.list-cards__close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+}
+
+/* The list's emblem, only its under-drawing: there, and barely seen. The size of a word or
+   two, a mark between the cards and the closing words (geometry) */
+.list-cards__beyond {
+  width: 48px;
+  height: 48px;
+  margin-bottom: calc(var(--section-item-gap) * 0.75);
+  color: var(--section-accent);
+}
+
+.list-cards__outro {
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- The room the list has ---------- */
+
+/* The narrowest phones: one card to a row, so a sentence keeps a readable line */
+@container (max-width: 21rem) {
+  .list-cards__card {
+    --cols: 1;
+  }
+}
+
+/* A laptop or a wide tablet: three to a row */
+@container (min-width: 42rem) {
+  .list-cards__card {
+    --cols: 3;
+  }
+}

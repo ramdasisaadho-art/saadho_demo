@@ -1,0 +1,298 @@
+/* The mantra as a column of the elements (MantraStupa.jsx), read down from ॐ on a night
+   band, each tier read across (sound · form with its syllable · element); held in view while
+   the scroll's beats say it in its order: ॐ first, then Na to Ya, top to bottom.
+
+   The figure is one drawing, sized by the stage that holds it (cqh, cqw): its tiers are as
+   large as the stage's height allows for the whole column, and its width for the words
+   either side, so it fits any phone held upright and grows to a laptop's. The words keep
+   their roles. */
+
+.mantra-stupa {
+  /* Room inside the band, above and below the figure */
+  --band-y: calc(var(--section-head-gap) * 1.25);
+  /* Where the figure is held: under the header and the section navigator's bar (44px on a
+     phone, 48 on a laptop: geometry, the bar's) */
+  --stage-top: calc(var(--nav-h) + 3rem);
+  /* The scroll that says one syllable (ॐ, then a tier each): about a third of the screen, so
+     the whole column is said in two screens' scrolling, a syllable to a flick of the thumb */
+  --beat: 34svh;
+  /* The band's night runs past the page's edges and is cut there, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The name, word by word: under the title, as the head's mark */
+.mantra-stupa__terms {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The band ---------- */
+
+/* The night from edge to edge, as the evening the practice is kept in: its words read
+   cream, and each element its own colour in its light strength (--tattva-light). It holds
+   the stacking context the lamp's light is laid in; `data-nav="dark"`, so the header turns
+   smoky over it */
+.mantra-stupa__band {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--section-head-gap);
+  padding-block: var(--band-y);
+  /* The lamp's light stays on the night, though ॐ stands near the band's top */
+  overflow-y: clip;
+  text-align: center;
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--ochre);
+  color: var(--section-ink);
+}
+
+.mantra-stupa__band::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 -100vmax;
+  background: var(--paper-grain), var(--bark);
+}
+
+/* ---------- The stage, held while the beats pass ---------- */
+
+/* Its own height where it is held: the screen between the bars, so the whole column stays in
+   view; elsewhere as tall as the figure */
+.mantra-stupa__stage {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+}
+
+.mantra-stupa__track.is-held .mantra-stupa__stage {
+  container-type: size;
+  position: sticky;
+  top: var(--stage-top);
+  height: min(46rem, 100svh - var(--stage-top) - var(--tabbar-room, 0px));
+}
+
+.mantra-stupa__beats {
+  display: none;
+}
+
+.mantra-stupa__track.is-held .mantra-stupa__beats {
+  display: block;
+}
+
+/* The first beat lies under the stage's foot, so ॐ is written as the figure arrives rather
+   than a beat after; after the last, one more of stillness, so the finished column is held a
+   while before the page carries it on */
+.mantra-stupa__track.is-held .mantra-stupa__beats {
+  margin-top: calc(var(--beat) * -1);
+  padding-bottom: var(--beat);
+}
+
+.mantra-stupa__beats > span {
+  display: block;
+  height: var(--beat);
+}
+
+/* ---------- The figure ---------- */
+
+/* ॐ at the head, then the tiers down, in the mantra's order */
+.mantra-stupa__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 30rem);
+  /* A tier's side: what the stage's height allows for the whole column (ॐ and its name
+     about one and a third of a tier, with room for its label), capped by its width (the
+     words either side need the rest) and by a laptop's (geometry) */
+  --base: min(6.5rem, 26cqw, (100cqh - 3.5rem) / (var(--n) * 1.12 + 1.35));
+  /* Room between the tiers, so each syllable stands as its own breath */
+  --tier-gap: calc(var(--base) * 0.12);
+  /* Devanagari's letters hang in the upper part of their line: set this much lower, their
+     bodies, not their boxes, sit in a form's hollow (geometry) */
+  --hang: 0.14;
+  /* Breaths before Na where the figure is built at once: none without an Om */
+  --om-beats: 0;
+}
+
+/* Om is said first: where the figure is built at once, the round waits three breaths while
+   ॐ is written and its light comes up, so Na follows a written ॐ (as MantraMandala's) */
+.mantra-stupa__figure--om {
+  --om-beats: 3;
+}
+
+/* Where the stage can't hold it (a phone on its side), the figure is sized by its width */
+.mantra-stupa__track:not(.is-held) .mantra-stupa__figure {
+  --base: min(6rem, 22cqw);
+}
+
+.mantra-stupa__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tier-gap);
+  width: 100%;
+}
+
+/* A tier: the sound, its form, the element, read across, every tier the same size */
+.mantra-stupa__tier {
+  --side: var(--base);
+  /* Its turn: none while the scroll lays it (the beat is the turn), and its form is drawn
+     the moment it is laid (a form keeps no delay of its own) */
+  --turn: 0ms;
+  --delay: var(--turn);
+  display: grid;
+  grid-template-columns: 1fr var(--side) 1fr;
+  align-items: center;
+  column-gap: clamp(0.75rem, 4cqw, 1.5rem);
+}
+
+/* Each reads toward its form, so a long one wraps away from it */
+/* Where the figure is built at once, each tier waits its turn in the mantra, after Om, one
+   syllable to a breath */
+.mantra-stupa__track:not(.is-held) .mantra-stupa__tier {
+  --turn: calc((var(--i) + var(--om-beats)) * var(--dur-syllable));
+}
+
+.mantra-stupa__sound {
+  justify-self: end;
+  text-align: end;
+  color: var(--section-ink);
+}
+
+.mantra-stupa__element {
+  justify-self: start;
+  text-align: start;
+  text-wrap: balance;
+  color: var(--tattva-light, var(--section-accent));
+}
+
+/* The words come up as their tier is laid, after its line has begun to be drawn; undone,
+   they go quietly */
+.mantra-stupa__sound,
+.mantra-stupa__element {
+  opacity: 0;
+  translate: 0 calc(6px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-slow) var(--ease);
+}
+
+.mantra-stupa__tier.is-laid :is(.mantra-stupa__sound, .mantra-stupa__element) {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) calc(var(--turn) + var(--dur-quick)),
+    translate var(--dur-slow) var(--ease) calc(var(--turn) + var(--dur-quick));
+}
+
+/* The form with its syllable in its hollow: the form's line in the element's light colour,
+   its wash a little stronger than on paper, so it glows on the night */
+.mantra-stupa__seat {
+  position: relative;
+  width: var(--side);
+  aspect-ratio: 1;
+}
+
+.mantra-stupa__form {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  --tattva-stroke: var(--tattva-light);
+  --tattva-wash: 0.16;
+  --tattva-draw: var(--dur-settle) var(--ease-calm);
+}
+
+/* Two fifths of its form's side: well inside the hollow, even the triangle's (geometry) */
+.mantra-stupa__script {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tattva-seat, 0.5) * 100%);
+  translate: -50% calc(-50% + var(--script) * var(--hang));
+  white-space: nowrap;
+  --script: calc(var(--side) * 0.4);
+  --type-display-size: var(--script);
+  --invocation-write: var(--dur-slow) var(--ease-calm);
+  --delay: calc(var(--turn) + var(--dur-quick));
+  color: var(--section-ink);
+}
+
+/* ---------- ॐ, the head ---------- */
+
+/* ॐ at the head, written first, as the mantra begins, in the soft gold, the lamp's light
+   coming up around it, a soft aura (added to the night, so it warms toward amber) */
+.mantra-stupa__crown {
+  position: relative;
+  /* As wide as the figure, so the light has room to spread */
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: var(--base) auto;
+  place-items: center;
+  margin-bottom: calc(var(--tier-gap) * 2.5);
+}
+
+.mantra-stupa__om {
+  --type-display-size: calc(var(--base) * 0.82);
+  --invocation-write: var(--dur-settle) var(--ease-calm);
+  translate: 0 calc(var(--base) * 0.82 * var(--hang));
+  color: var(--ochre-soft);
+}
+
+.mantra-stupa__om-sound {
+  color: var(--ochre-soft);
+}
+
+/* Its name under it, in the same gold, coming up as it is written */
+.mantra-stupa__om-name {
+  margin-top: 4px;
+  color: var(--ochre-soft);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.mantra-stupa__crown.is-laid .mantra-stupa__om-name {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-slow);
+}
+
+.mantra-stupa__light {
+  --lamp-heart: color-mix(in srgb, var(--ochre-soft) 30%, var(--ochre));
+  --lamp-tone: var(--ochre);
+  --lamp-glow: 55%;
+  --lamp-glow-mid: 18%;
+  --lamp-mid-at: 40%;
+  --lamp-at: calc(var(--base) / 2);
+  --lamp-reach: calc(var(--base) * 4);
+  --lamp-shape: 1;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+/* ---------- After the figure ---------- */
+
+.mantra-stupa__bridge {
+  max-width: 26em;
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.mantra-stupa__om-text,
+.mantra-stupa__body {
+  margin: var(--band-y) auto 0;
+  text-align: center;
+}
+
+.mantra-stupa__om-text {
+  max-width: 24em;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.mantra-stupa__body {
+  color: var(--section-ink-2);
+}
+
+.mantra-stupa__om-text + .mantra-stupa__body {
+  margin-top: var(--section-head-gap);
+}
+
+.mantra-stupa__body > * + * {
+  margin-top: var(--section-para-gap);
+}

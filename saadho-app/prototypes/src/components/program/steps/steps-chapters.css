@@ -1,0 +1,335 @@
+/* Steps as chapters that stack (StepsChapters.jsx): sheets of paper on the sand, each held
+   under the header a little lower than the one before, so each new one slides up over the
+   last and the earlier ones' edges show above it. The last sheet is night. On a laptop the
+   head stays beside the deck.
+
+   A sheet: its index and marker, its time as a large figure, its title and words (at its foot
+   whatever its height, so the sheets of one deck line up), and the meter of the span. */
+
+.steps-chapters {
+  /* How much of each earlier sheet shows above the next: its edge, as a deck's (geometry) */
+  --peek: 12px;
+  /* The section navigator's bar under the header, when it shows (its height in either
+     layout; it docks by <html data-section-nav>, below): the sheets are held clear of it */
+  --stack-bar: 0px;
+  /* Room between the bars and the deck, and between a tall sheet's foot and the screen's */
+  --stack-air: 12px;
+  --stack-top: calc(var(--nav-h) + var(--stack-bar) + var(--stack-air));
+  /* Inside a sheet: a phone's thumb of margin, a little more on a laptop */
+  --card-pad: clamp(20px, 20px + 16 * var(--type-grow), 36px);
+  /* Between two sheets as they come: a breath before the next covers the last */
+  --deck-gap: var(--section-head-gap);
+  /* From one chapter to the next when several are reached together (a fast scroll) */
+  --pace: var(--dur-slow);
+  /* From one day to the next as a meter fills: forty-two in a little over a second, a calm
+     count rather than a flicker */
+  --day-pace: 28ms;
+  /* The meter (geometry): one cell a day, a short segment as a game's meter has, in weeks
+     with a little more room between them, as many weeks to a row as fit */
+  --cell-h: 6px;
+  --day-gap: 3px;
+  --week-gap: 10px;
+  --week-min: 4.5rem;
+  /* A step's marker, standing over each of its days */
+  --pin: 8px;
+  /* Past the strip's end, room for a day after the span (the night after the last day) */
+  --after-w: 22px;
+  /* A sheet's marker by its index, and the culmination's lamp, larger: the size of a capital
+     in the title, so it reads as the goal (geometry) */
+  --sigil: 11px;
+  --lamp: 22px;
+}
+
+:root[data-section-nav] .steps-chapters {
+  --stack-bar: 44px;
+}
+
+:root[data-section-nav][data-nav-layout='full'] .steps-chapters {
+  --stack-bar: 48px;
+}
+
+.steps-chapters__frame {
+  container-type: inline-size;
+}
+
+/* A phone, a tablet: one column, of a sheet's comfortable width */
+.steps-chapters__layout {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* ---------- The deck ---------- */
+
+.steps-chapters__deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--deck-gap);
+}
+
+/* A sheet. Held under the header, each a peek lower than the one before; one taller than the
+   screen leaves (--card-h, useChapterStack) is held by its foot instead, just clear of the
+   bottom bar, so all of it is read before the next comes over it */
+.steps-chapters__chapter {
+  /* How long this chapter waits, when several are reached together, for those before it */
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  /* A day the step doesn't fall on: the words' ink, faint */
+  --cell-off: color-mix(in srgb, var(--section-ink-2) 22%, transparent);
+  position: sticky;
+  top: min(
+    calc(var(--stack-top) + var(--i) * var(--peek)),
+    calc(100dvh - var(--tabbar-room, 0px) - var(--stack-air) - var(--card-h, 0px))
+  );
+  display: flex;
+  flex-direction: column;
+  min-height: var(--card-h, auto);
+  padding: var(--card-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  /* Its own soft shadow on the sand, and a shadow up over the sheet it covers, so the deck's
+     edges read as sheets laid one on another */
+  box-shadow:
+    0 -14px 30px -22px color-mix(in srgb, var(--bark) 45%, transparent),
+    var(--shadow-md);
+  color: var(--section-ink);
+}
+
+/* Measured at their own heights, their meters fitting what they can (useChapterStack) */
+.steps-chapters__deck[data-measuring] .steps-chapters__chapter {
+  min-height: 0;
+}
+
+.steps-chapters__deck[data-measuring] .steps-chapters__meter {
+  grid-template-columns: repeat(auto-fill, minmax(var(--week-min), 1fr));
+}
+
+/* The culmination: a sheet of night. Its light stays on it */
+.steps-chapters__chapter--night {
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--clay-300);
+  --section-line: var(--line-dark);
+  overflow: clip;
+  background: var(--paper-grain), var(--bark);
+}
+
+/* ---------- A sheet's head: its index, its marker ---------- */
+
+.steps-chapters__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--lamp);
+}
+
+.steps-chapters__index {
+  color: var(--section-accent);
+}
+
+.steps-chapters__count {
+  color: var(--section-ink-2);
+}
+
+/* The marker, as the meter's key: in clay where the step falls on days of its own, in the
+   words' ink where it runs through the span */
+.steps-chapters__sigil {
+  position: relative;
+  isolation: isolate;
+  margin-left: auto;
+  color: var(--section-ink-2);
+}
+
+.steps-chapters__sigil--own {
+  color: var(--section-accent);
+}
+
+.steps-chapters__sigil > .ornament {
+  width: var(--sigil);
+}
+
+.steps-chapters__chapter--night .steps-chapters__sigil > .ornament {
+  width: var(--lamp);
+}
+
+/* The lamp's light: a pool round the flame that reaches into the sheet, cut at its edges.
+   Lamplight fills its parent, so this sizes it */
+.steps-chapters__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 16rem;
+  aspect-ratio: 1.3;
+  translate: -50% -50%;
+  --lamp-shape: 1.3;
+  --lamp-glow: 40%;
+  --lamp-glow-mid: 13%;
+}
+
+/* ---------- Its time, large; its title and words, at its foot ---------- */
+
+.steps-chapters__when {
+  margin-top: var(--section-title-gap);
+}
+
+.steps-chapters__figure {
+  display: block;
+  color: var(--section-ink);
+}
+
+.steps-chapters__dates {
+  display: block;
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-ink-2);
+}
+
+/* The sheets of a deck share one height: what's left of it lies between the time and the
+   words, so the figure stands at the top and the words rest on the meter */
+.steps-chapters__words {
+  margin-top: auto;
+  padding-top: var(--section-head-gap);
+}
+
+.steps-chapters__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.steps-chapters__text {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The meter: the span, a cell a day ---------- */
+
+.steps-chapters__meter {
+  /* The row a marker stands in over its day: none where the step runs through the span */
+  --pin-row: 0px;
+  display: grid;
+  /* As many weeks to a row as fit, the rows evened out (--per-row, useChapterStack) */
+  grid-template-columns: repeat(var(--per-row, auto-fill), minmax(var(--week-min), 1fr));
+  column-gap: var(--week-gap);
+  row-gap: var(--section-eyebrow-gap);
+  margin-top: var(--section-item-gap);
+  padding-top: var(--section-item-gap);
+  padding-right: var(--after-w);
+  border-top: 1px solid var(--section-line);
+}
+
+.steps-chapters__meter--pinned {
+  --pin-row: calc(var(--pin) * 1.4 + 4px);
+}
+
+.steps-chapters__week {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: var(--day-gap);
+}
+
+.steps-chapters__day {
+  --fill-at: calc(var(--wait) + var(--d) * var(--day-pace));
+  position: relative;
+  height: calc(var(--pin-row) + var(--cell-h));
+}
+
+/* The day's cell, and the clay that fills it */
+.steps-chapters__day::before,
+.steps-chapters__day--lit::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--cell-h);
+  border-radius: 2px;
+}
+
+.steps-chapters__day::before {
+  background: var(--cell-off);
+}
+
+/* A lit day fills from its left as the chapter comes up, after the days before it: the
+   meter counting the days. Unreached, it fades and is reset unseen */
+.steps-chapters__day--lit::after {
+  background: var(--section-accent);
+  transform-origin: left;
+  opacity: 0;
+  scale: calc(1 - var(--motion)) 1;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    scale 0s linear var(--dur);
+}
+
+.is-reached .steps-chapters__day--lit::after {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--fill-at),
+    scale var(--dur-slow) var(--ease) var(--fill-at);
+}
+
+/* The step's marker over each of its days, put down as its day fills */
+.steps-chapters__pin {
+  --delay: var(--fill-at);
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cell-h) + 4px);
+  width: var(--pin);
+  translate: -50% 0;
+  color: var(--section-accent);
+}
+
+/* A day after the span: its marker just past the strip's end, level with the cells, put down
+   once the span's days have passed */
+.steps-chapters__after {
+  position: absolute;
+  left: calc(100% + var(--week-gap));
+  bottom: calc(var(--cell-h) / 2);
+  display: flex;
+  gap: var(--day-gap);
+  width: max-content;
+  translate: 0 50%;
+  color: var(--section-accent);
+}
+
+.steps-chapters__beyond {
+  --delay: calc(var(--wait) + var(--d) * var(--day-pace));
+  flex: none;
+  width: calc(var(--pin) * 1.5);
+}
+
+/* ---------- The call and the note ---------- */
+
+.steps-chapters__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- A laptop: the head stays beside the deck ----------
+   The head on the left, held at the deck's top while the chapters stack on the right; the
+   call and the note follow the deck. */
+@container (min-width: 58rem) {
+  .steps-chapters__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: calc(var(--section-head-gap) * 2);
+    align-items: start;
+    max-width: none;
+  }
+
+  .steps-chapters__head {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: var(--stack-top);
+    margin-bottom: 0;
+  }
+
+  .steps-chapters__deck,
+  .steps-chapters__cta,
+  .steps-chapters__note {
+    grid-column: 2;
+  }
+}

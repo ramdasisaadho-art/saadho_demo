@@ -9,36 +9,63 @@ import { ProseBand } from '../../components/program/prose/ProseBand.jsx';
 import { ProseNight } from '../../components/program/prose/ProseNight.jsx';
 import { ProseSacred } from '../../components/program/prose/ProseSacred.jsx';
 import { ProseLamp } from '../../components/program/prose/ProseLamp.jsx';
+import { ProseKindle } from '../../components/program/prose/ProseKindle.jsx';
+import { ProsePatrika } from '../../components/program/prose/ProsePatrika.jsx';
+import { ProseUnion } from '../../components/program/prose/ProseUnion.jsx';
 import { ListPlain } from '../../components/program/list/ListPlain.jsx';
 import { ListLitany } from '../../components/program/list/ListLitany.jsx';
 import { ListWords } from '../../components/program/list/ListWords.jsx';
 import { ListDeck } from '../../components/program/list/ListDeck.jsx';
+import { ListCards } from '../../components/program/list/ListCards.jsx';
+import { ListFocus } from '../../components/program/list/ListFocus.jsx';
+import { ListScene } from '../../components/program/list/ListScene.jsx';
 import { MantraPlain } from '../../components/program/mantra/MantraPlain.jsx';
 import { MantraRow } from '../../components/program/mantra/MantraRow.jsx';
 import { MantraLadder } from '../../components/program/mantra/MantraLadder.jsx';
 import { MantraMandala } from '../../components/program/mantra/MantraMandala.jsx';
 import { MantraMandalaGold } from '../../components/program/mantra/MantraMandalaGold.jsx';
+import { MantraStupa } from '../../components/program/mantra/MantraStupa.jsx';
+import { MantraIndex } from '../../components/program/mantra/MantraIndex.jsx';
+import { MantraSwatches } from '../../components/program/mantra/MantraSwatches.jsx';
+import { MantraPainted } from '../../components/program/mantra/MantraPainted.jsx';
 import { StepsPlain } from '../../components/program/steps/StepsPlain.jsx';
 import { StepsPath } from '../../components/program/steps/StepsPath.jsx';
 import { StepsDays } from '../../components/program/steps/StepsDays.jsx';
 import { StepsVerses } from '../../components/program/steps/StepsVerses.jsx';
+import { StepsAlmanac } from '../../components/program/steps/StepsAlmanac.jsx';
+import { StepsRibbons } from '../../components/program/steps/StepsRibbons.jsx';
+import { StepsDusk } from '../../components/program/steps/StepsDusk.jsx';
 import { SchedulePlain } from '../../components/program/schedule/SchedulePlain.jsx';
 import { ScheduleRows } from '../../components/program/schedule/ScheduleRows.jsx';
 import { ScheduleAgenda } from '../../components/program/schedule/ScheduleAgenda.jsx';
 import { ScheduleBand } from '../../components/program/schedule/ScheduleBand.jsx';
+import { ScheduleTimeline } from '../../components/program/schedule/ScheduleTimeline.jsx';
 import { FaqAccordion } from '../../components/program/faq/FaqAccordion.jsx';
 import { FaqPlain } from '../../components/program/faq/FaqPlain.jsx';
+import { FaqDialogue } from '../../components/program/faq/FaqDialogue.jsx';
+import { FaqDialogueFold } from '../../components/program/faq/FaqDialogueFold.jsx';
+import { FaqIndex } from '../../components/program/faq/FaqIndex.jsx';
+import { ProseFolio } from '../../components/program/prose/ProseFolio.jsx';
+import { ProseFolioBare } from '../../components/program/prose/ProseFolioBare.jsx';
+import { ListIndex } from '../../components/program/list/ListIndex.jsx';
+import { MantraChant } from '../../components/program/mantra/MantraChant.jsx';
+import { StepsChapters } from '../../components/program/steps/StepsChapters.jsx';
+import { ScheduleSky } from '../../components/program/schedule/ScheduleSky.jsx';
+import { FaqAsk } from '../../components/program/faq/FaqAsk.jsx';
 import { ProgramClosing } from '../../components/program/ProgramClosing.jsx';
 import { ClosingMala } from '../../components/program/closing/ClosingMala.jsx';
+import { ClosingTicket } from '../../components/program/closing/ClosingTicket.jsx';
+import { ClosingNumeral } from '../../components/program/closing/ClosingNumeral.jsx';
+import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
 
 // The first variant of a kind is its default
 export const STUDY = {
-  prose: { band: ProseBand, plain: ProsePlain, night: ProseNight, sacred: ProseSacred, lamp: ProseLamp },
-  list: { words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck },
-  mantra: { 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, mandala: MantraMandala },
-  steps: { path: StepsPath, plain: StepsPlain, days: StepsDays, verses: StepsVerses },
-  schedule: { rows: ScheduleRows, plain: SchedulePlain, agenda: ScheduleAgenda, band: ScheduleBand },
-  faq: { accordion: FaqAccordion, plain: FaqPlain },
+  prose: { band: ProseBand, plain: ProsePlain, night: ProseNight, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
+  list: { words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, focus: ListFocus, scene: ListScene, index: ListIndex },
+  mantra: { 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, mandala: MantraMandala, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
+  steps: { path: StepsPath, plain: StepsPlain, days: StepsDays, verses: StepsVerses, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
+  schedule: { timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, agenda: ScheduleAgenda, band: ScheduleBand, sky: ScheduleSky },
+  faq: { accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex, ask: FaqAsk },
 };
 
 /** The variant of `kind` that `params` (URLSearchParams) names; an unknown name falls back to the first. */
@@ -50,12 +77,22 @@ export function variantOf(kind, params) {
 
 /* Prototype: the designs of the page's closing call, which is not a section kind but is chosen
    the same way (?closing=mala). The first is the default, ProgramPage's own. */
-export const CLOSINGS = { flame: ProgramClosing, mala: ClosingMala };
+export const CLOSINGS = { flame: ProgramClosing, mala: ClosingMala, ticket: ClosingTicket, numeral: ClosingNumeral, vow: ClosingVow };
 
 /** The closing design `params` names; an unknown name falls back to the first. */
 export function closingNameOf(params) {
   const asked = params.get('closing');
   return Object.hasOwn(CLOSINGS, asked) ? asked : Object.keys(CLOSINGS)[0];
+}
+
+/* Prototype: the looks of the page's opening (PageHero's `look`), chosen the same way
+   (?hero=watercolor). The first is the default, the photo edge to edge. */
+export const HERO_LOOKS = ['photo', 'watercolor'];
+
+/** The hero's look `params` names; an unknown name falls back to the first. */
+export function heroLookOf(params) {
+  const asked = params.get('hero');
+  return HERO_LOOKS.includes(asked) ? asked : HERO_LOOKS[0];
 }
 
 /** SECTION_KINDS with each kind drawn by the variant `params` names. */

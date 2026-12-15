@@ -1,0 +1,36 @@
+/* When a step happens, set large (StepFigure.jsx). Its colours are the section's: the figure
+   in its accent, the dates in its second ink, so it reads on the sand, the paper and the
+   night alike; a parent may point --figure-ink elsewhere (a lamp's gold). */
+
+.step-figure {
+  --figure-ink: var(--section-accent);
+}
+
+/* The number and its word share a baseline; the word sits a little off the number, as a
+   unit does beside its value */
+.step-figure__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.55em;
+  color: var(--figure-ink);
+}
+
+.step-figure--center {
+  text-align: center;
+}
+
+.step-figure--center .step-figure__when {
+  justify-content: center;
+}
+
+/* Figures that stand on the line, kept whole */
+.step-figure__number {
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.step-figure__dates {
+  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--section-ink-2);
+}

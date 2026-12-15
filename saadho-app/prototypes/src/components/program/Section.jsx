@@ -1,4 +1,6 @@
 import { cx } from '../../lib/cx.js';
+import { useWash } from '../watercolor/useWatercolor.js';
+import { WatercolorEdge } from '../watercolor/WatercolorEdge.jsx';
 import { headingId } from './SectionHead.jsx';
 import './section.css';
 
@@ -12,8 +14,15 @@ import './section.css';
  *          colours (--section-ink, --section-ink-2, --section-accent, --section-line).
  * column:  keeps the content in one centred column of reading width (--measure); a variant
  *          that lays its content wider passes false.
+ * edges:   optional watercolour edges, { top, foot }, each a WatercolorEdge painting's name:
+ *          the page turning into this surface at its top, and back out of it at its foot,
+ *          in place of the padding there. With the page's wash on (useWash), a surface other
+ *          than the paper has its own gentle ones without them. Where the section meets
+ *          another coloured surface, or the hero, the edge on that side stands down.
  */
-export function Section({ id, surface = 'paper', column = true, className, children }) {
+export function Section({ id, surface = 'paper', column = true, edges: own, className, children }) {
+  const wash = useWash(surface, id);
+  const edges = own ?? wash;
   return (
     <section
       id={id}
@@ -21,9 +30,11 @@ export function Section({ id, surface = 'paper', column = true, className, child
       className={cx('program-section', `program-section--${surface}`, className)}
       data-nav={surface === 'night' ? 'dark' : undefined}
     >
+      {edges?.top && <WatercolorEdge className="program-section__edge program-section__edge--top" name={edges.top} />}
       <div className="container">
         <div className={cx('program-section__body', column && 'program-section__body--column')}>{children}</div>
       </div>
+      {edges?.foot && <WatercolorEdge className="program-section__edge program-section__edge--foot" name={edges.foot} />}
     </section>
   );
 }

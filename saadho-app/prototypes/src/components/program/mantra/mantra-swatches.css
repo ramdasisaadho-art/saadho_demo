@@ -1,0 +1,263 @@
+/* The mantra as a book of swatches (MantraSwatches.jsx): a chip of colour to each syllable,
+   ॐ's gold first, in a row that runs out to the screen's edges and snaps; under it, the
+   mantra as the pager. Every chip at once where the book has room for them all. */
+
+.mantra-swatches {
+  --chip-gap: clamp(12px, 12px + 8 * var(--type-grow), 20px);
+  /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The head and the words after the book keep the reading column */
+.mantra-swatches__head,
+.mantra-swatches__bridge,
+.mantra-swatches__om-text,
+.mantra-swatches__body {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.mantra-swatches__terms {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- The book ---------- */
+
+/* It measures itself, so the chips fit the room it has, whatever the screen */
+.mantra-swatches__book {
+  container-type: inline-size;
+}
+
+/* The row: as wide as the screen, its first chip on the page's margin (the padding and the
+   snap both keep that margin). The margin is the page container's, worked out from the
+   screen's width, since the snap's padding can't see the page's width (as ListDeck's row) */
+.mantra-swatches__rail {
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* A chip: two thirds of a phone's column, so the next shows a third of itself and asks to
+     be leafed to; a hand's width on a tablet */
+  --chip-w: min(15rem, 64cqi);
+  display: flex;
+  gap: var(--chip-gap);
+  margin-inline: calc(var(--bleed) * -1);
+  /* Room under the chips for their shadow */
+  padding: 4px var(--bleed) 14px;
+  scroll-padding-inline: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.mantra-swatches__rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Room for every chip, a sixth of the page each (a laptop): the whole range at once, ॐ and
+   the five filling the page's width, nothing to leaf */
+@container (min-width: 56rem) {
+  .mantra-swatches__rail {
+    --chip-w: calc((100cqi - (var(--count) - 1) * var(--chip-gap)) / var(--count));
+  }
+}
+
+/* Focused, the row is outlined inside its edges: they lie off the screen */
+.mantra-swatches__rail:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* ---------- A chip ---------- */
+
+/* Colour over a strip of paper, as a swatch book's chip: the lighter sheet, its corners
+   barely rounded, resting on the page. The chips rise in one after another as the row
+   arrives */
+.mantra-swatches__chip {
+  flex: 0 0 var(--chip-w);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  translate: 0 calc(16px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-slow) var(--ease);
+}
+
+.mantra-swatches__rail.is-in .mantra-swatches__chip {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--i) * var(--stagger) * 2);
+}
+
+/* The colour: the element as a ground for cream (--tattva-field), the page's grain on it and
+   a soft glaze of light from above, so it reads as pigment on card, not a flat fill. It is
+   the measure of what it holds (cqi) */
+.mantra-swatches__field {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 4.6;
+  background:
+    radial-gradient(120% 80% at 30% 0%, color-mix(in srgb, var(--cream-light) 16%, transparent), transparent 60%),
+    var(--paper-grain),
+    var(--chip-field);
+  /* The element's colour; a syllable without a form, the section's clay */
+  --chip-field: var(--tattva-field, var(--clay-600));
+  color: var(--on-clay);
+}
+
+/* The form, large on the colour, its line a light veil of cream over it */
+.mantra-swatches__form {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68cqi;
+  height: 68cqi;
+  translate: -50% -50%;
+  --tattva-stroke: color-mix(in srgb, var(--cream-light) 60%, transparent);
+  --tattva-wash: 0.08;
+}
+
+/* The syllable in cream in the form's hollow, written once its line has begun (geometry:
+   a third of the chip, so शि sits inside the triangle). Devanagari's letters hang in the
+   upper part of their line, so it is set this much lower to sit on the hollow's middle */
+.mantra-swatches__script {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + (var(--tattva-seat, 0.5) - 0.5) * 68cqi);
+  --script: 26cqi;
+  --type-display-size: var(--script);
+  --invocation-write: var(--dur-slow) var(--ease-calm);
+  --delay: var(--dur-slow);
+  translate: -50% calc(-50% + var(--script) * 0.14);
+  white-space: nowrap;
+  color: var(--on-clay);
+}
+
+/* ॐ's chip: the pale gold, its light gilding it, ॐ in clay and larger, as the mantra's head */
+.mantra-swatches__chip--om .mantra-swatches__field {
+  --chip-field: var(--ochre-soft);
+}
+
+.mantra-swatches__chip--om .mantra-swatches__script {
+  --script: 42cqi;
+  --delay: var(--dur-quick);
+  top: 50%;
+  color: var(--clay-600);
+}
+
+.mantra-swatches__light {
+  --lamp-heart: var(--ochre);
+  --lamp-glow: 90%;
+  --lamp-glow-mid: 45%;
+  --lamp-mid-at: 45%;
+  --lamp-reach: 110cqi;
+  --lamp-shape: 1;
+}
+
+/* The name on its strip of paper: the sound, the element in its colour under it, the
+   number in the corner */
+.mantra-swatches__name {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: 6px;
+  /* As tall as a name with its element, so ॐ's strip, which has none, matches the rest */
+  min-height: 4.75rem;
+  align-content: start;
+  padding: 14px 16px 16px;
+  text-align: start;
+}
+
+.mantra-swatches__sound {
+  color: var(--section-ink);
+}
+
+.mantra-swatches__element {
+  grid-column: 1;
+  color: var(--tattva-ink, var(--section-accent));
+}
+
+.mantra-swatches__number {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ink-3);
+}
+
+/* ---------- The pager ---------- */
+
+/* The mantra itself, its sounds in a row, each a button that brings its chip, a brush dab
+   lit under each chip in view */
+.mantra-swatches__pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: calc(var(--section-item-gap) / 2);
+}
+
+/* A comfortable target for a finger round a short word (geometry) */
+.mantra-swatches__page {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--section-ink-2);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.mantra-swatches__page.is-shown,
+.mantra-swatches__page:hover {
+  color: var(--section-accent);
+}
+
+/* A touch smaller than its drawing, under the word (geometry) */
+.mantra-swatches__dab {
+  width: 6px;
+  color: var(--ochre);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.mantra-swatches__page.is-shown .mantra-swatches__dab {
+  opacity: 1;
+}
+
+/* ---------- After the book ---------- */
+
+.mantra-swatches__bridge {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.mantra-swatches__om-text,
+.mantra-swatches__body {
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}
+
+.mantra-swatches__om-text {
+  max-width: 24em;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.mantra-swatches__body {
+  color: var(--section-ink-2);
+}
+
+.mantra-swatches__body > * + * {
+  margin-top: var(--section-para-gap);
+}
