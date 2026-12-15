@@ -2,7 +2,8 @@
    line break, so they are read one at a time */
 .lines__line {
   display: block;
-  text-wrap: balance;
+  /* Balanced where lines stand on an axis; a parent setting them from an edge asks for `pretty` */
+  text-wrap: var(--lines-wrap, balance);
 }
 
 .lines__line + .lines__line {

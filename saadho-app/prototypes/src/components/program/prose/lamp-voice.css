@@ -32,3 +32,8 @@
   color: var(--diya-ink);
   --emblem-gold: var(--diya-gold);
 }
+
+/* From the left edge: the diya stands over the first letter, not the middle */
+.lamp-voice--start .lamp-voice__diya {
+  margin-inline: 0;
+}

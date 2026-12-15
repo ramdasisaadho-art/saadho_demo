@@ -5,6 +5,7 @@ import { MenuOverlay } from './components/nav/menu/MenuOverlay.jsx';
 import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
 import { TypeSpecimen } from './pages/specimen/TypeSpecimen.jsx';
+import { BreakSpecimen } from './pages/breaks/BreakSpecimen.jsx';
 import { useHashRoute, useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
 import { useNavLayout } from './components/nav/useNavLayout.js';
 import { useSectionNavTone } from './components/nav/section/sectionNavDock.js';
@@ -26,6 +27,9 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons
     ?serif=newsreader                 try another serif in place of Literata (ids in fontPreview.js)
+    ?breaks=wave-line                 the page's turns between sections as a wave with a brush line
+                                      (?breaks=wave-double: two waves)
+    ?specimen=breaks                  the section breaks (brush strokes) to choose between
     ?specimen=type                    the type specimen in place of the page: every role, its
                                       values read live (with ?serif=… to judge a face across them all)
     #/satsang                         the Satsang page (with its dark footer); any other address shows
@@ -37,6 +41,10 @@ const params = new URLSearchParams(window.location.search);
 applySerifPreview(params.get('serif'));
 // Prototype: the type specimen page (pages/specimen) in place of the page, with the default footer
 const SPECIMEN = params.get('specimen') === 'type';
+// Prototype: the section breaks to choose between (pages/breaks), likewise in place of the page
+const BREAKS = params.get('specimen') === 'breaks';
+// Prototype: the real page's turns between sections as a wave (components/program/Section.jsx)
+if (['wave-line', 'wave-double'].includes(params.get('breaks'))) document.documentElement.dataset.breaks = params.get('breaks');
 
 // Prototype sign-in: remembered in this browser only (storage may be unavailable)
 // The sample person's profile: their name (asked when they register; their card shows it,
@@ -95,7 +103,7 @@ export default function App() {
   }, []);
   // Prototype: the page for the address (routes.js)
   const route = useHashRoute(ROUTES);
-  const Footer = SPECIMEN ? DEFAULT_ROUTE.Footer : route.Footer;
+  const Footer = SPECIMEN || BREAKS ? DEFAULT_ROUTE.Footer : route.Footer;
   const scrolled = useScrollState(80, 32);
   const surface = useSurfaceUnder(40, 'top');
   // While a page's section navigator is docked under the header, the two are one pane with
@@ -175,7 +183,7 @@ export default function App() {
       {/* The page rests behind the open menu: out of reach of focus and readers */}
       <div inert={menuOpen}>
         {/* Keyed by route, so a page arrives afresh (its hero plays again) as you go to it */}
-        {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
+        {BREAKS ? <BreakSpecimen /> : SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
         <Footer />
       </div>
       <MenuOverlay

@@ -2,6 +2,7 @@
    colours its parts read. The paper is the page's own, so it paints nothing. */
 
 .program-section {
+  position: relative;
   --section-ink: var(--ink);
   --section-ink-2: var(--ink-2);
   /* The clay that passes contrast on cream (ochre does not) */
@@ -13,12 +14,25 @@
   scroll-margin-top: var(--nav-h);
 }
 
+.program-section {
+  /* Prototype (?breaks=, Section.jsx): the wave's colours: the section's own ground, a brush
+     line in the accent that reads on it, and a paler wash behind the wave */
+  --edge: var(--paper);
+  --edge-ink: var(--clay-600);
+  --edge-band: var(--paper-2);
+}
+
 .program-section--sand {
+  --edge: var(--paper-2);
+  --edge-band: var(--paper-3);
   background: var(--paper-2);
   --section-line: var(--line-strong);
 }
 
 .program-section--night {
+  --edge: var(--bark);
+  --edge-ink: var(--ochre);
+  --edge-band: color-mix(in srgb, var(--bark) 80%, var(--on-dark));
   --section-ink: var(--on-dark);
   --section-ink-2: var(--on-dark-2);
   --section-accent: var(--clay-300);
@@ -46,6 +60,15 @@
    and the page meets it as it always has */
 :not(.program-section--paper) + .program-section > .program-section__edge--top,
 .program-section:has(+ .program-section:not(.program-section--paper)) > .program-section__edge--foot {
+  display: none;
+}
+
+/* Prototype (?breaks=): a wave only where the ground changes, and not under the hero (the
+   first section's) */
+.program-section--paper + .program-section--paper > .wave-edge-wrap,
+.program-section--sand + .program-section--sand > .wave-edge-wrap,
+.program-section--night + .program-section--night > .wave-edge-wrap,
+.program-section:not(.program-section ~ .program-section) > .wave-edge-wrap {
   display: none;
 }
 

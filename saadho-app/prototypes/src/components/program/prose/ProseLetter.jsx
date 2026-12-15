@@ -18,13 +18,17 @@ import './prose-letter.css';
  *   signOff  what signs the letter off in place of the wave; it shows even without a coda
  * and tune the spacing on its root (className) with --letter-voice-gap.
  *
- * On a laptop the letter splits in two: the head (label, title, mark) on the left, and on the
- * right everything that is read: the opening lines, the voice, the paragraphs and the close.
+ * layout: how it sits on a laptop (the phone is always the one centred axis; ProseNight
+ *   is 'aligned', the other designs 'split').
+ *   'split'   the head (label, title, mark) on the left, the opening lines, paragraphs and close
+ *             on the right, and the voice under both on the page's centre.
+ *   'aligned' two axes only: the head on the left, standing as you read; everything read, the
+ *             voice too, in one column on the right.
  */
-export function ProseLetter({ id, surface, eyebrow, title, lede, body, coda, crown, mark, voice, signOff, className }) {
+export function ProseLetter({ id, layout = 'split', surface, eyebrow, title, lede, body, coda, crown, mark, voice, signOff, className }) {
   const sign = signOff || (coda && <span className="prose-letter__wave" aria-hidden="true" />);
   return (
-    <Section id={id} surface={surface} column={false} className={cx('prose-letter', className)}>
+    <Section id={id} surface={surface} column={false} className={cx('prose-letter', `prose-letter--${layout}`, className)}>
       <div className="prose-letter__sheet">
         {crown}
         <SectionHead className="prose-letter__head" id={id} eyebrow={eyebrow} title={title} align="center" mark={mark} />

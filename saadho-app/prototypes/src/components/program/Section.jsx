@@ -1,6 +1,7 @@
 import { cx } from '../../lib/cx.js';
 import { useWash } from '../watercolor/useWatercolor.js';
 import { WatercolorEdge } from '../watercolor/WatercolorEdge.jsx';
+import { WaveEdge } from '../../pages/breaks/WaveEdge.jsx';
 import { headingId } from './SectionHead.jsx';
 import './section.css';
 
@@ -23,6 +24,8 @@ import './section.css';
 export function Section({ id, surface = 'paper', column = true, edges: own, className, children }) {
   const wash = useWash(surface, id);
   const edges = own ?? wash;
+  // Prototype: ?breaks=wave-line | wave-double (App.jsx), the turn between surfaces as a wave
+  const breaks = document.documentElement.dataset.breaks;
   return (
     <section
       id={id}
@@ -30,6 +33,7 @@ export function Section({ id, surface = 'paper', column = true, edges: own, clas
       className={cx('program-section', `program-section--${surface}`, className)}
       data-nav={surface === 'night' ? 'dark' : undefined}
     >
+      {breaks && <WaveEdge kind={breaks} />}
       {edges?.top && <WatercolorEdge className="program-section__edge program-section__edge--top" name={edges.top} />}
       <div className="container">
         <div className={cx('program-section__body', column && 'program-section__body--column')}>{children}</div>

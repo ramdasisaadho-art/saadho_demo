@@ -31,7 +31,7 @@ const BEADS_BETWEEN = 2;
  * up out of the paper in a wash of its own colour and thins out into it again
  * (WatercolorFrame). On a laptop the head and the paragraphs stand on the left and the band,
  * as a card of its colour, on the right, so the mantra is read beside the words about it, not
- * under them, and what Om is stands under the head's lines instead of in the band. Same props as MantraPlain.
+ * under them, and what Om is stands under the head's lines instead of in the band, as the line the paragraph turns on, in the serif. Same props as MantraPlain.
  *
  * tone: the band's colour, a design choice rather than content (MantraMandalaGold sets it).
  *   'clay': cream words on clay, the light added to it (screen) as the invitation's diya's;
@@ -58,7 +58,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
         title={title}
         intro={intro}
         align="center"
-        mark={<MantraTerms className="mantra-mandala__terms" terms={terms} />}
+        mark={<MantraTerms className="mantra-mandala__terms" terms={terms} align={beside ? 'start' : 'center'} />}
       />
       <WatercolorFrame edges={wash} className="mantra-mandala__frame">
         <div className="mantra-mandala__band" data-nav={tone === 'clay' ? 'dark' : undefined}>
@@ -86,7 +86,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
                   )}
                   <span className="mantra-mandala__reading">
                     {s.emblem && <Emblem className="mantra-mandala__emblem" name={s.emblem} drawn={recited} />}
-                    {s.script && <span className="mantra-mandala__sound t-statement-s">{s.sound}</span>}
+                    {s.script && <span className={cx('mantra-mandala__sound', beside ? 't-statement-m' : 't-statement-s')}>{s.sound}</span>}
                     {s.element && <span className="mantra-mandala__element t-label">{s.element}</span>}
                   </span>
                 </li>
@@ -124,7 +124,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
           )}
         </div>
       </WatercolorFrame>
-      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside mantra-mandala__om-line t-lede">{om.text}</p>}
+      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside t-statement-m">{om.text}</p>}
       {beside && body?.length > 0 && (
         <div className="mantra-mandala__body">
           {body.map((p, i) => (

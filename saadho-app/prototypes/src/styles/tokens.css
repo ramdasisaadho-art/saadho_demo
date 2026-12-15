@@ -126,6 +126,8 @@
   /* The faces. Changing typeface: --font-serif with its axes here, and the roles' weights
      below (prototype: ?serif=<id> tries candidates, fontPreview.js). */
   --font-serif: 'Literata', 'Iowan Old Style', Georgia, serif;
+  /* The hand that signs a voice (.t-signature): a name written under someone's words */
+  --font-script: 'Italianno', 'Snell Roundhand', cursive;
   /* The serif's own variation axes, so changing typeface is one edit (with --font-serif).
      Literata has weight and optical size only, so `normal`; optical size stays automatic
      (font-optical-sizing in base.css). */
@@ -230,6 +232,12 @@
   /* Labels in a row that must fit (the header's links and Donate on small laptops):
      a component points --type-label-track here */
   --type-label-track-tight: 0.12em;
+
+  /* The signature: a name written under someone's words. Script faces read small, so it is larger
+     than the label it replaces */
+  --type-signature-size: 2.5rem;                                                      /* 40 */
+  --type-signature-lh: 1.1;
+  --type-signature-weight: 400;
 
   /* The sans at its strong weight: a small word you act on, a field's name (.t-strong) */
   --type-strong-weight: 600;

@@ -43,7 +43,8 @@
   --section-accent: var(--ochre-soft);
   --mandala-ground: var(--clay-600);
   --mandala-script: var(--section-ink);
-  --mandala-om: var(--ochre-soft);
+  /* ॐ is the figure's centre: the soft gold lifted toward the cream, so it holds on the clay */
+  --mandala-om: color-mix(in srgb, var(--ochre-soft) 65%, var(--on-clay));
   --mandala-bead: var(--ochre-soft);
   color: var(--section-ink);
 }
@@ -98,9 +99,11 @@
   /* The ring the syllables and beads stand on, and the one their readings start from */
   --ring: 25cqi;
   --outer: 35cqi;
+  /* How much further out the readings below the middle stand (geometry) */
+  --drop: 3cqi;
   /* The syllables, and ॐ, sized as parts of the drawing (geometry) */
   --script: 13.5cqi;
-  --om: 19cqi;
+  --om: 23cqi;
   /* Devanagari's letters hang in the upper part of their line: set this much lower, their
      bodies, not their boxes, sit on the ring (geometry) */
   --hang: 0.14;
@@ -136,12 +139,16 @@
 }
 
 /* Outside the ring, read where a seal's inscription runs: its box set outward from its
-   place, so it leans away from the ring whichever side it is on */
+   place, so it leans away from the ring whichever side it is on. Those at the top and foot
+   stand on the outer ring; one at the side (cos a near 0) comes level with its letter, its
+   words centred on it, so the radius and the lean across are weighed by cos² a. Below the
+   middle they stand a little further out again (--drop), clear of the letters above them */
 .mantra-mandala__reading {
+  --seat: calc(var(--ring) + (var(--outer) - var(--ring)) * cos(var(--a)) * cos(var(--a)) + var(--drop) * max(0, -1 * cos(var(--a))));
   position: absolute;
   left: calc(50% + sin(var(--a)) * var(--outer));
-  top: calc(var(--cy) - cos(var(--a)) * var(--outer));
-  translate: calc(-50% + 50% * sin(var(--a))) calc(-50% - 50% * cos(var(--a)));
+  top: calc(var(--cy) - cos(var(--a)) * var(--seat));
+  translate: calc(-50% + 50% * sin(var(--a))) calc(-50% - 50% * cos(var(--a)) * cos(var(--a)) * cos(var(--a)));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -278,7 +285,7 @@
   margin-top: var(--section-item-gap);
 }
 
-/* The line on what the mantra becomes: the sans paragraph, semi bold, so it stands out from the words after it */
+/* The line on what the mantra becomes, in the band on a phone: the sans paragraph, semi bold, so it stands out from the words after it */
 .mantra-mandala__om-line {
   font-weight: 600;
 }
@@ -293,7 +300,16 @@
    The head and the paragraphs on the left, set from the left; the band on the right as a
    card of its colour, as tall as the three, its figure centred in it. */
 @media (min-width: 64rem) {
+  /* The words down the left read as one column: set from the edge, their lines ending where the
+     paragraphs do, and a single gap before and after the line the paragraph turns on
+     (geometry) */
   .mantra-mandala__layout {
+    --mantra-flow: 1.5rem;
+    /* The disc with its two rings: as wide as its column, the outer ring on both of its edges; and how
+       far that ring stands off the disc (geometry) */
+    --disc: 600px;
+    --disc-ring: 12px;
+    --lines-wrap: pretty;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     grid-template-rows: auto auto 1fr;
@@ -303,26 +319,32 @@
 
   .mantra-mandala__head {
     grid-area: 1 / 1;
-    margin-bottom: var(--section-item-gap);
+    margin-bottom: var(--mantra-flow);
     text-align: start;
   }
 
-  /* What Om is, under the lines that name the elements, in the ink of the paper */
+  /* What Om is, under the lines that name the elements, in the ink of the paper: the serif, the line
+     the paragraph turns on */
   .mantra-mandala__om-text--beside {
     grid-area: 2 / 1;
     align-self: start;
     max-width: none;
     margin: 0;
     text-align: start;
+    text-wrap: pretty;
   }
 
-  .mantra-mandala__body {
+  .mantra-mandala__body,
+  .mantra-mandala__om-text + .mantra-mandala__body {
     grid-area: 3 / 1;
     align-self: start;
-    margin: var(--section-head-gap) 0 0;
+    margin: var(--mantra-flow) 0 0;
     text-align: start;
   }
 
+  /* A disc, as tall as it is wide, its outer ring on its column's left edge (the line the other
+     sections' second columns stand on) and centred on the words beside it; the figure centred
+     in it */
   .mantra-mandala__layout > .mantra-mandala__frame,
   .mantra-mandala__layout > .mantra-mandala__band {
     grid-area: 1 / 2 / 4 / 3;
@@ -330,10 +352,17 @@
     margin-top: 0;
   }
 
-  /* A card, not a band from edge to edge: its colour stops at its own edges */
   .mantra-mandala__band {
-    padding-inline: var(--section-head-gap);
-    border-radius: var(--r-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(min(100%, var(--disc)) - 2 * var(--disc-ring));
+    justify-self: start;
+    /* The outer ring, not the disc, stands on the column's edge */
+    margin-inline-start: var(--disc-ring);
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
   }
 
   .mantra-mandala__band::before {
@@ -343,7 +372,25 @@
     mask-image: none;
   }
 
-  .mantra-mandala__terms {
-    text-align: center;
+  /* A double border, two shades: a ring of golden yellow standing off the disc, half way to the
+     outer ring, and outside it a finer one in clay (geometry: the gaps and the line weights) */
+  .mantra-mandala__band::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--disc-ring) / -2);
+    border: 3px solid var(--ochre);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .mantra-mandala__band {
+    outline: 1px solid color-mix(in srgb, var(--clay-600) 55%, transparent);
+    outline-offset: var(--disc-ring);
+  }
+
+  /* The readings are read from further off than a phone's: the elements a step larger (the
+     sounds, in the JSX, a role larger) */
+  .mantra-mandala__element {
+    --type-label-size: 0.875rem;
   }
 }
