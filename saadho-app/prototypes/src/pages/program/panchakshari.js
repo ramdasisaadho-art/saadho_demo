@@ -238,22 +238,22 @@ export const panchakshari = {
       emblem: 'sadhana',
       items: [
         {
-          text: 'A deep peace that stays within you long after the thirty minutes.',
+          text: 'A deep peace that stays within you long after the 30 minutes.',
           tag: 'शान्ति',
           name: 'Inner Peace',
           emblem: 'dhyan',
         },
-        { text: 'Scattered thoughts and energies gather into a calm focus', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
+        { text: 'Scattered thoughts and energies gather into a calm focus.', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
         {
-          text: 'A deep sense of harmony and oneness within, bringing your being into alignment',
+          text: 'A deep sense of harmony and oneness within, bringing your being into alignment.',
           tag: 'समरसता',
           name: 'Harmony & Alignment',
           emblem: 'sangha',
         },
-        { text: 'Old layers of karma and emotional weight begin to dissolve', tag: 'कर्म-क्षय', name: 'Release Karmic Layers', emblem: 'karma' },
-        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
-        { text: 'A shift towards lighter, fresher, satvik (pure and nourishing) food', tag: 'सात्विक', name: 'Sattvic Foods', emblem: 'seva' },
-        { text: 'Sleep that is deep and restful', tag: 'विश्राम', name: 'Restful Sleep', emblem: 'gyan' },
+        { text: 'Old layers of karma and emotional weight begin to dissolve.', tag: 'कर्म-क्षय', name: 'Release Karmic Layers', emblem: 'karma' },
+        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
+        { text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.', tag: 'सात्विक', name: 'Sattvic Foods', emblem: 'seva' },
+        { text: 'Sleep that is deep and restful.', tag: 'विश्राम', name: 'Restful Sleep', emblem: 'gyan' },
       ],
       outro: [
         { text: 'Its deepest gifts lie beyond words, unfolding within you as Shiva’s grace.', strong: true },
@@ -316,7 +316,7 @@ export const panchakshari = {
       steps: [
         {
           title: 'Receive the Sadhana',
-          text: 'On Day 1, Gurudev initiates you into the Panchakshari Naad Sadhana, and you receive his guided sadhana audio.',
+          text: 'Gurudev initiates you into the Panchakshari Naad Sadhana, and you receive his guided sadhana audio.',
           on: ['2027-01-23'],
           times: { hindi: { from: '06:30', to: '08:00' }, english: { from: '18:30', to: '20:00' } },
           mark: 'drop',
@@ -329,7 +329,7 @@ export const panchakshari = {
         },
         {
           title: 'Collective Sadhana with the Sangha',
-          text: 'On five Sundays, you join the sangha online for a collective naad sadhana.',
+          text: 'You join the sangha online for a collective naad sadhana.',
           on: SUNDAYS,
           times: { hindi: { from: '06:30', to: '07:30' }, english: { from: '18:30', to: '19:30' } },
           mark: 'dot',
@@ -363,7 +363,7 @@ export const panchakshari = {
         { q: 'Do I need any experience in sadhana?', a: 'No experience or special preparation is needed.' },
         {
           q: 'How much time does it need?',
-          a: 'Thirty minutes every day, a collective sitting on five Sundays, and the opening and completion sessions with Gurudev.',
+          a: '30 minutes every day, a collective sitting on five Sundays, and the opening and completion sessions with Gurudev.',
         },
         {
           q: 'Which languages is it available in?',
@@ -391,7 +391,7 @@ export const panchakshari = {
         { q: 'Are there any dietary restrictions?', a: 'No, there are none.' },
         { q: 'Will I be guided?', a: 'Yes. Once you receive the sadhana, you are guided in the practice.' },
         { q: 'When will I get the guided audio?', a: 'On Day 1, after your initiation with Gurudev.' },
-        { q: 'What happens in the weekly sessions?', a: 'You meditate with the sangha and share your experiences.' },
+        { q: 'What happens in the Collective Sadhana?', a: 'You meditate with the sangha and share your experiences.' },
         {
           q: 'What if I miss a day?',
           a: 'Gurudev’s guidance is to avoid breaking the rhythm, because continuity is what reprograms you from within. If you miss a day, begin again the next day.',
