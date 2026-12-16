@@ -72,8 +72,9 @@ import { PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
  * @property {{ src: string, alt: string, position?: string, positionNarrow?: string }} [photo]
  *   a photograph the passage may open with (position frames it; positionNarrow on phones);
  *   a variant that has no place for one leaves it out
- * @property {{ src: string }} [backdrop]  a painting the passage may be set over, its subject
- *   at its centre (decorative); a variant that has no place for one leaves it out
+ * @property {{ src: string, focus?: string }} [backdrop]  a painting the passage may be set
+ *   over (decorative), its subject at its centre or at its focus ('50% 23%', x then y); a
+ *   variant that has no place for one leaves it out
  *
  * @typedef {object} ListSection  needs one item at least
  * @property {'list'} kind
@@ -139,6 +140,9 @@ import { PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
  * @property {'dot' | 'drop' | 'flame'} [mark]  the brush marker (icons/Ornament) that keys it
  *   to its days, wherever a design draws them: a step's days in clay, gold for the flame
  *   (a lamp: the designs light it)
+ * @property {{ src: string, focus?: string }} [backdrop]  a painting the step may be set over,
+ *   as a passage's backdrop; a design that sets the last step apart may set it there, its
+ *   subject where the marker would be, and the others leave it out
  *
  * @typedef {object} ScheduleSession
  * @property {string} name
@@ -389,6 +393,8 @@ export const panchakshari = {
           text: 'You meet the Great Night silent, still and open. If you meditate deeply that night, you can feel a shift of energy, within you and around you, at each of its auspicious turning points.',
           on: ['2027-03-06'],
           mark: 'flame',
+          // The tripundra in the night's mist (StepsVerses with figure="painting", ?steps=vibhuti)
+          backdrop: { ...PAINTINGS.tripundraMist },
         },
       ],
     },

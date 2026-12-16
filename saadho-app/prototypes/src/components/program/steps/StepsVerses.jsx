@@ -23,12 +23,18 @@ import './steps-verses.css';
  * is the section's foot, so it runs on into a dark section below rather than leaving a strip
  * of sand between them. On a laptop the verses before it stand in a row, over the band. Same
  * props as StepsPlain, plus `span` for the times; of the markers only the last step's is drawn.
+ * figure: what stands at the head of the night, 'mark' (the default: the last step's marker,
+ *   in a lamp's light) or 'painting': the last step's painting (its `backdrop`) is the night,
+ *   its subject (the tripundra) standing where the marker would, lit and breathing as the
+ *   marker's light does, its mist behind the title and words. A last step without one keeps
+ *   its marker.
  */
-export function StepsVerses({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsVerses({ id, eyebrow, title, span, steps, cta, note, figure = 'mark' }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
   const nightFoot = last > 0 && !cta && !note;
+  const painting = figure === 'painting' && last > 0 ? steps[last].backdrop : undefined;
   return (
     <Section id={id} surface="sand" column={false} className={cx('steps-verses', nightFoot && 'steps-verses--night-foot')}>
       <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
@@ -41,7 +47,7 @@ export function StepsVerses({ id, eyebrow, title, span, steps, cta, note }) {
               <li
                 key={i}
                 ref={(el) => (rows.current[i] = el)}
-                className={cx('steps-verses__step', night && 'steps-verses__step--night')}
+                className={cx('steps-verses__step', night && 'steps-verses__step--night', night && painting && 'steps-verses__step--painted')}
                 data-nav={night ? 'dark' : undefined}
                 style={{ '--i': i }}
               >
@@ -52,7 +58,16 @@ export function StepsVerses({ id, eyebrow, title, span, steps, cta, note }) {
                     <Ornament className="steps-verses__rule" name="rule-right" drawn={read} />
                   </span>
                 )}
-                {night ? (
+                {night && painting ? (
+                  <div
+                    className="steps-verses__lamp steps-verses__lamp--painted"
+                    aria-hidden="true"
+                    style={painting.focus && { '--focus-x': painting.focus.x, '--focus-y': painting.focus.y }}
+                  >
+                    <img className={cx('steps-verses__painting', read && 'is-lit')} src={painting.src} alt="" decoding="async" />
+                    <Lamplight lit={read} blend="add" />
+                  </div>
+                ) : night ? (
                   <div className="steps-verses__lamp" aria-hidden="true">
                     <span className="steps-verses__glow">
                       <Lamplight lit={read} />

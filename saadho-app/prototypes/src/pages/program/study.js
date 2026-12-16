@@ -67,7 +67,7 @@ export const STUDY = {
   prose: { night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, shrine: ProseShrine, folio: ProseFolio, 'folio-bare': ProseFolioBare },
   list: { carousel: ListCarousel, painted: ListCarouselPainted, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
   mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
-  steps: { verses: StepsVerses, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
+  steps: { verses: StepsVerses, vibhuti: StepsVersesVibhuti, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
   schedule: { days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
   faq: { ask: FaqAsk, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
 };
@@ -75,6 +75,11 @@ export const STUDY = {
 /** The carousel with each experience's painted icon in its emblem's place */
 function ListCarouselPainted(props) {
   return createElement(ListCarousel, { ...props, figure: 'painting' });
+}
+
+/** The verses with the night's painting, the tripundra in its mist, in the flame's place */
+function StepsVersesVibhuti(props) {
+  return createElement(StepsVerses, { ...props, figure: 'painting' });
 }
 
 /** The variant of `kind` that `params` (URLSearchParams) names; an unknown name falls back to the first. */

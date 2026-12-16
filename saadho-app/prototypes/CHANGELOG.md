@@ -3,6 +3,23 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: MahaShivRatri under the tripundra, a study
+
+### Added
+- A study of the Programs page's last step ("MahaShivRatri, the Night of Grace"),
+  `?steps=vibhuti`: the verses as they are, with the night band set over a painting of the
+  tripundra glowing gold in a smoky brown mist. The tripundra stands where the flame did,
+  over the title, and the mist lies behind the title and words. It comes up as the step is
+  reached and breathes in the lamp's light, as the flame did, and dissolves into the night
+  at its sides and down the band's foot into the schedule below. Prototype: the painting is
+  a PNG (`src/paintings/tripundra-mist.png`, 1.4 MB), to judge on the page before it is
+  drawn as an SVG. The default, `?steps=verses`, is unchanged.
+- The content carries it: a step's new `backdrop` (`{ src, focus }`, checked by
+  `normalizeProgram`), from `PAINTINGS.tripundraMist` in `src/assets.js`. `focus` says where a
+  painting's subject is when it is not at its centre (`'50% 22.8%'`); a passage's backdrop
+  takes one too. `StepsVerses` draws it with `figure="painting"`; a last step without one keeps
+  its flame.
+
 ## 2026-12-16: The experiences in painted icons, a study
 
 ### Added
@@ -10,7 +27,8 @@ What changed in the saadho.org prototypes, newest first. Design studies live in
   `?list=painted`: the carousel with the client's seven painted icons (Inner Peace, Focus,
   Harmony & Alignment, Release Karmic Layers, Devotion, Sattvic Foods, Restful Sleep) in
   place of the brush emblems, each in the lamp's light and brushed on from the left as it
-  arrives. The default, `?list=carousel`, is unchanged.
+  arrives. Restful Sleep is the moon alone: its star and the star's glow were taken out of
+  the SVG at the client's ask. The default, `?list=carousel`, is unchanged.
 - The content carries them: a list item's new `painting` (its src, checked by
   `normalizeProgram`), from `PAINTED_ICONS` in `src/assets.js`, vector SVGs in
   `src/paintings/icons/` (25 to 40 kB each, about 10 kB gzipped). `ListCarousel` draws them

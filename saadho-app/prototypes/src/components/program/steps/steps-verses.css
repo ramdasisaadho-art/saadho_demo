@@ -142,6 +142,77 @@
   --lamp-glow-mid: 11%;
 }
 
+/* ---------- The night in its painting (figure="painting") ----------
+   The painting lies behind the band's words with its subject on the lamp's place, spilling
+   past it on every side; the band cuts it at its top and foot, the section at its sides. Its
+   width sets its subject's size: about twice a phone's width, so the tripundra reads at the
+   size of a short word of the title, and the screen's on a laptop, so its mist fills the band */
+.steps-verses__step--painted {
+  --mist-w: clamp(720px, 100vw, 1360px);
+  /* The room the subject keeps where the flame stood: its three bands and the light close
+     round them (geometry of the painting; Prototype: the PNG's) */
+  --mist-subject: calc(var(--mist-w) * 0.06);
+  /* How far the painting fades into the night at the band's foot, so no edge of it shows
+     where the band ends (and runs on into a dark section below). Long: the painting's mist is
+     a little warmer than the night, and a short fade would show where it stops */
+  --mist-fade: min(50%, 13rem);
+}
+
+/* The painting, its light and the fade at the foot share the band's layer behind its words */
+.steps-verses__lamp--painted {
+  isolation: auto;
+  height: var(--mist-subject);
+  /* Its light: a small pool over the tripundra's own glow, added to it, that breathes */
+  --lamp-reach: calc(var(--mist-subject) * 4);
+  --lamp-glow: 22%;
+  --lamp-glow-mid: 6%;
+  --lamp-shape: 2.4;
+}
+
+/* Its focus on the lamp's place; it dissolves into the night toward each edge, so no edge of
+   the picture is ever seen. It comes up slowly as it is reached, as a lamp is lit: a change
+   of light, so reduced motion keeps it */
+.steps-verses__painting {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: var(--mist-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
+  /* Eased fades (a half-way stop), so their ends don't show as a line */
+  --mist-sides: linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 9%, #000 20%, #000 80%, rgb(0 0 0 / 0.5) 91%, transparent);
+  --mist-ends: linear-gradient(transparent, rgb(0 0 0 / 0.5) 6%, #000 13%, #000 66%, rgb(0 0 0 / 0.5) 82%, transparent);
+  -webkit-mask-image: var(--mist-sides), var(--mist-ends);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--mist-sides), var(--mist-ends);
+  mask-composite: intersect;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.steps-verses__painting.is-lit {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-bloom);
+}
+
+.steps-verses__step--painted::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -100vmax 0;
+  height: var(--mist-fade);
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bark) 35%, transparent) 40%,
+    color-mix(in srgb, var(--bark) 80%, transparent) 75%,
+    var(--bark)
+  );
+  pointer-events: none;
+}
+
 /* ---------- A laptop: the verses before the night in a row ----------
    Between two, only the dab, standing at the height of the times. The columns keep the room
    between items, not a head's: the times are small, and each title has the room for a short

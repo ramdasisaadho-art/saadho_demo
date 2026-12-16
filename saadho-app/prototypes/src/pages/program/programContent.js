@@ -98,10 +98,21 @@ function toPhoto(raw) {
   };
 }
 
-/** A painting a passage may be set over, `{ src }` (decorative, so no alt); none without a src. */
-function toBackdrop(raw) {
+/** Where a painting's subject is, two shares of it ('50% 23%'): across, then down */
+const FOCUS = /^(\d{1,3}(?:\.\d+)?)% (\d{1,3}(?:\.\d+)?)%$/;
+
+/**
+ * A painting a passage or a step may be set over, `{ src, focus? }` (decorative, so no alt);
+ * none without a src. focus is where its subject is, as `{ x, y }` ('50%'), when it is not at
+ * its centre; one out of the painting is left out, so the subject is taken as centred.
+ */
+function toBackdrop(raw, why) {
   const src = text(raw?.src);
-  return src ? { src } : undefined;
+  if (!src) return undefined;
+  const [, x, y] = FOCUS.exec(text(raw.focus)) ?? [];
+  const focusOk = x !== undefined && Number(x) <= 100 && Number(y) <= 100;
+  if (raw.focus && !focusOk) warn(`${why}: a backdrop's focus is "x% y%" within the painting, so it was taken as centred`);
+  return { src, focus: focusOk ? { x: `${x}%`, y: `${y}%` } : undefined };
 }
 
 function toCta(raw) {
@@ -131,7 +142,7 @@ const CHECKS = {
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
       photo: toPhoto(raw.photo),
-      backdrop: toBackdrop(raw.backdrop),
+      backdrop: toBackdrop(raw.backdrop, why),
     };
   },
 
@@ -203,6 +214,7 @@ const CHECKS = {
           label: text(s.label) || undefined,
           duration: text(s.duration) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
+          backdrop: toBackdrop(s.backdrop, at),
         };
       })
       .filter(Boolean);

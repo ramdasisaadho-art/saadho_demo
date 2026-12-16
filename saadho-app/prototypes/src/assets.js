@@ -23,6 +23,7 @@ import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaHalo from './paintings/linga-halo.svg';
+import tripundraMist from './paintings/tripundra-mist.png';
 import iconInnerPeace from './paintings/icons/inner-peace.svg';
 import iconFocus from './paintings/icons/focus.svg';
 import iconHarmony from './paintings/icons/harmony-alignment.svg';
@@ -155,8 +156,8 @@ export const NAV_PHOTOS = {
 };
 
 /**
- * Paintings a passage may be set over (a section's `backdrop`): decorative, so no alt. Each
- * has its subject at its centre.
+ * Paintings a passage or a step may be set over (its `backdrop`): decorative, so no alt. Each
+ * has its subject at its centre, or where its `focus` says (`x% y%` of the painting).
  */
 export const PAINTINGS = {
   // Prototype: a Shivalinga glowing in the dark, in watercolour, its halo and the gold at its
@@ -167,6 +168,11 @@ export const PAINTINGS = {
   // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
   // (src/paintings/linga-halo.svg, a vector trace of the painting)
   lingaHalo: { src: lingaHalo, width: 1612, height: 976 },
+  // Prototype: the tripundra, Shiva's three bands of ash with the bindu, glowing gold in a
+  // smoky brown mist over dark clouds (src/paintings/tripundra-mist.png, 1672×941). Its
+  // subject is high in the painting, the clouds below it; its edges are the night's dark.
+  // A PNG to judge on the page before it is drawn as an SVG
+  tripundraMist: { src: tripundraMist, focus: '50% 22.8%' },
 };
 
 /**
