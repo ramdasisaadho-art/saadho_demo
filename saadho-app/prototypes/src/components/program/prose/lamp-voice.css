@@ -37,3 +37,8 @@
 .lamp-voice--start .lamp-voice__diya {
   margin-inline: 0;
 }
+
+/* Prototype (?serif=newsreader, fontPreview.js): in Newsreader the quote is set in italics */
+:root[data-serif='newsreader'] .lamp-voice blockquote p {
+  font-style: italic;
+}

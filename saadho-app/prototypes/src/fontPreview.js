@@ -97,6 +97,8 @@ export function applySerifPreview(id) {
     if (import.meta.env.DEV) console.warn(`?serif=${id}: unknown. Try ${Object.keys(SERIF_CANDIDATES).join(', ')}`);
     return;
   }
+  // Lets a candidate's own touches be styled (lamp-voice.css: Newsreader's quote in italics)
+  document.documentElement.dataset.serif = id;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = c.url;

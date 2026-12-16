@@ -13,6 +13,9 @@
   --flame: var(--icon-lamp);
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
+  /* The night is the section's last word: its band runs down to the section's foot, with no
+     sand left under it, so it meets the next section as one surface turning into another */
+  padding-bottom: 0;
 }
 
 .steps-verses__frame {
@@ -158,16 +161,47 @@
     margin-inline: auto;
   }
 
+  /* The times on one line, as a timeline: a fine rule under each, run on across the room to the
+     next verse (the first starts, the last ends, with its own column), and the dab marking the
+     turn from one verse to the next on it */
+  .steps-verses__when {
+    --rule-y: var(--section-eyebrow-gap);
+    position: relative;
+    padding-bottom: var(--rule-y);
+  }
+
+  .steps-verses__when::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline: calc(var(--section-head-gap) * -0.75);
+    height: 1px;
+    background: color-mix(in srgb, var(--section-accent) 45%, transparent);
+  }
+
+  .steps-verses__step:first-child .steps-verses__when::after {
+    inset-inline-start: 0;
+  }
+
+  .steps-verses__step:nth-last-child(2) .steps-verses__when::after {
+    inset-inline-end: 0;
+  }
+
   .steps-verses__divider {
     position: absolute;
-    /* Level with the middle of the times (geometry) */
-    top: calc(var(--type-heading-size) * 0.6);
+    /* On the rule: under the time, which is a line of the heading's leading and its padding (geometry) */
+    top: calc(var(--type-heading-size) * var(--type-heading-lh) + var(--section-eyebrow-gap));
     left: calc(var(--section-head-gap) * -0.75);
-    translate: -50% 0;
+    translate: -50% -50%;
     margin: 0;
   }
 
   .steps-verses__rule {
     display: none;
+  }
+
+  /* The rule is a little under the time, so the title leaves it less room */
+  .steps-verses__when + .steps-verses__title {
+    margin-top: calc(var(--section-eyebrow-gap) / 2);
   }
 }
