@@ -3,6 +3,43 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: More room on the Programs page, phone first
+
+### Changed
+- The spacing scale opened up, close inside a thing and wide between things, so no section
+  reads as dense text (`tokens.css`, Layout; phone → laptop):
+  - `--gutter` 16 → 24px on a phone (still 40px on a laptop), so reading text never runs
+    close to the screen's edge. Site-wide: the header, menu and footer keep the same edge.
+  - `--section-y` 64 → 88px on a phone (still 144px on a laptop): the room at each
+    section's top and foot. The "Trial: 64px" is over.
+  - `--section-head-gap` 32 → 48px on a phone, 48 → 64px on a laptop.
+  - `--section-item-gap` 20 → 32px: between steps, schedule sessions, slides and questions.
+  - `--section-title-gap` 16 → 20px, `--section-eyebrow-gap` 12 → 14px, and a new
+    `--section-text-gap` (16px) for an item's heading to its words.
+  - A few lines set apart (`Lines`: the invitation's opening, the list's closing words)
+    0.5 → 0.75em apart; the FAQ card's margin 20 → 24px on a phone.
+- The notes under a call (the schedule's, the closing's) sit at the title gap, close enough
+  to read as the call's own. On a laptop the steps' columns are an item gap apart, and the
+  schedule's sessions keep an item gap either side of their rules.
+
+## 2026-12-16: Looks for the phone bottom bar to compare
+
+### Added
+- Looks of the phone bottom bar under study, `?tabbar=` or the new Bottom bar row of the
+  `?study=1` switcher; the current bar stays the default (`default`). Each is set on `<html>`
+  (`data-tabbar`) and kept as you follow the bar to another page, to see it with another tab
+  current (`src/components/nav/tabbar/tabbar-looks.css`, `TABBAR_LOOKS` and `tabbarLookOf`
+  in `study.js`). Most set the bar's centre apart (Programs, today):
+  - `ring`: the centre's icon in a fine circle, filled faintly on its own page
+  - `orb`: the icon in cream on a disc of the logo's clay, inside the bar
+  - `arch`: the bar's edge swells into a low hill, the icon larger, up in it
+  - `rise`: a larger clay disc lifted half out of the bar, cradled by the hill
+  - `island`: the bar floats off the screen's foot as a rounded pane, lit like the header's,
+    its centre an orb (its labels a step smaller, to fit the narrower pane)
+- `TabBar` marks the middle of an odd number of places `tabbar__item--centre`, whatever it
+  is, and `--tabbar-room` adds what a look reaches above the bar (`--tabbar-reach`), so the
+  footers and anything else kept clear of the bar stay clear of a hill or a floating bar.
+
 ## 2026-12-16: The Programs page in one type system
 
 ### Changed

@@ -4,7 +4,7 @@
 
    It is the page's last section, and reads as one: its line in the title's voice and its note
    in the lede's, at a section head's gap; the call at the room a section keeps above its call
-   (SectionCta), and the quiet line under it at the room a schedule's note keeps (ScheduleCall) */
+   (SectionCta), and the quiet line under it as close as a schedule's note is (ScheduleCall) */
 
 .closing-call {
   padding-block: var(--section-y);
@@ -38,7 +38,7 @@
 
 /* The line under the call: smaller and quieter than the note above it */
 .closing-call__after {
-  margin-top: var(--section-item-gap);
+  margin-top: var(--section-title-gap);
   max-width: var(--measure);
   color: var(--ink-2);
   text-wrap: balance;

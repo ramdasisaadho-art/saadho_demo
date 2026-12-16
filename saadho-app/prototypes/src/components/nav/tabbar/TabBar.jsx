@@ -6,6 +6,7 @@ import { WaveIcon } from '../WaveIcon.jsx';
 import { TAB_ICONS } from './tabIcons.js';
 import { useNavContent } from '../navContent.js';
 import './tabbar.css';
+import './tabbar-looks.css';
 
 /** One of the bar's icons, drawn with the logo's brush (tabIcons.js). Without a drawing
  *  (an unknown name in the content), an empty place of the same size keeps the labels in line. */
@@ -67,6 +68,10 @@ function release(e) {
  * Live: from 7:30 AM IST on Sunday, the live section's tab (Satsang) reads "Live" in clay and
  *      leads to the Live Satsang page. Colour and a word, nothing blinking.
  * textOnly: words only, the current one in clay on a fine line (as in the header).
+ *
+ * The bar's centre: with an odd number of places, the middle one (Programs, today) is marked
+ * `tabbar__item--centre`, whatever it is, so a look can set it apart. Prototype: the looks
+ * under study (tabbar-looks.css, chosen on <html data-tabbar>) are the only ones that do.
  */
 export function TabBar({ active, shown, surface = 'light', user, live, textOnly, menuOpen, onToggleMenu }) {
   const nav = useNavContent();
@@ -93,17 +98,21 @@ export function TabBar({ active, shown, surface = 'light', user, live, textOnly,
     greeting === 'playing' && 'is-greeting',
   );
 
+  // The middle of the places (the shortcuts, then Menu), if there is one
+  const places = nav.tabBar.length + 1;
+  const centre = places % 2 ? (places - 1) / 2 : -1;
+
   return (
     <nav ref={bar} className={cls} aria-label="Quick links" inert={!shown}>
       {/* The shortcuts, from the navigation content (navContent.js tabBar) */}
-      {nav.tabBar.map((entry) => {
+      {nav.tabBar.map((entry, i) => {
         // Until the person has the milestone, the shortcut shows its `before`
         const t = entry.before && !user?.milestones?.includes(entry.before.milestone) ? entry.before : entry;
         const isLive = live && nav.live?.section === t.key;
         return (
           <a
             key={entry.key}
-            className={cx('tabbar__item', 't-label', isLive && 'is-live')}
+            className={cx('tabbar__item', 't-label', i === centre && 'tabbar__item--centre', isLive && 'is-live')}
             href={isLive ? nav.live.href : t.href}
             aria-current={active === t.key ? 'page' : undefined}
             aria-label={isLive ? `${t.label}: live now` : undefined}
@@ -116,7 +125,7 @@ export function TabBar({ active, shown, surface = 'light', user, live, textOnly,
       })}
 
       <button
-        className="tabbar__item t-label"
+        className={cx('tabbar__item', 't-label', centre === places - 1 && 'tabbar__item--centre')}
         aria-expanded={menuOpen}
         aria-controls="site-menu"
         onClick={(e) => {

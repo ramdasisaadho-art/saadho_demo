@@ -1,12 +1,12 @@
-/* A text of several lines (Lines.jsx): each stands apart from the next by a little more than a
-   line break, so they are read one at a time */
+/* A text of several lines (Lines.jsx): each stands apart from the next by most of a line, so
+   they are read one at a time */
 .lines__line {
   display: block;
   text-wrap: balance;
 }
 
 .lines__line + .lines__line {
-  margin-top: 0.5em;
+  margin-top: 0.75em;
 }
 
 /* A strong line: the sans's strong weight (base.css), in the section's full ink */

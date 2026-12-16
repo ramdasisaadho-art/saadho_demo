@@ -198,16 +198,21 @@
 
   /* Layout */
   --container: 1200px;
-  --gutter: clamp(16px, 4vw, 40px);
-  /* Trial: 64px on phones (was 80), so a section's core fits one phone screen */
-  --section-y: clamp(64px, 10vw, 144px);
+  /* The page's margin: 24px on a phone, so reading text never runs close to the screen's
+     edge, growing to 40px */
+  --gutter: clamp(24px, 5vw, 40px);
+  /* Room at the top and foot of a section: 88px on a phone, 144px on a laptop. Each section
+     is a pause, so the page reads as a few calm rooms rather than one long column of text */
+  --section-y: clamp(5.5rem, 5.5rem + 56 * var(--type-grow), 9rem);
   /* Inside a page section (components/program): the same few gaps everywhere, so a variant
-     of a section keeps the rhythm of the others */
-  --section-eyebrow-gap: 12px;  /* the small label sits close to the title it names; inside an
-                                   item, its label, heading and words sit as close */
-  --section-title-gap: 16px;    /* the title and the line that opens under it read as one head */
-  --section-head-gap: clamp(2rem, 2rem + 16 * var(--type-grow), 3rem);  /* head to content: 32 on a phone, a little more on a laptop */
-  --section-item-gap: 20px;     /* between the items of a list: rows, steps, questions */
+     of a section keeps the rhythm of the others. Close inside a thing, wide between things,
+     so each item reads as one and the items stand apart */
+  --section-eyebrow-gap: 14px;  /* a small label over the title or heading it names */
+  --section-text-gap: 16px;     /* inside an item: its heading to its words */
+  --section-title-gap: 20px;    /* a section's title to the line that opens under it; a call to
+                                   the quiet line under it */
+  --section-head-gap: clamp(3rem, 3rem + 16 * var(--type-grow), 4rem);  /* head to content: 48 on a phone, 64 on a laptop */
+  --section-item-gap: 32px;     /* between the items of a list: rows, steps, questions */
   --section-para-gap: 1em;      /* between paragraphs, in step with the text around */
   --measure: 34em;              /* a comfortable line of reading text, which a section's column keeps */
   --nav-h: 84px;      /* the header bar; 64px on phones & tablets (below) */

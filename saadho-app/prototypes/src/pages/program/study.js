@@ -106,6 +106,16 @@ export function themeOf(params) {
   return THEMES.includes(asked) ? asked : THEMES[0];
 }
 
+/* Prototype: the looks of the phone bottom bar under study (components/nav/tabbar/tabbar-looks.css),
+   chosen the same way (?tabbar=orb). The first is the default, tabbar.css as it is. */
+export const TABBAR_LOOKS = ['default', 'ring', 'orb', 'arch', 'rise', 'island'];
+
+/** The bottom bar's look `params` names; an unknown name falls back to the first. */
+export function tabbarLookOf(params) {
+  const asked = params.get('tabbar');
+  return TABBAR_LOOKS.includes(asked) ? asked : TABBAR_LOOKS[0];
+}
+
 /** SECTION_KINDS with each kind drawn by the variant `params` names. */
 export function studyKinds(params) {
   const kinds = { ...SECTION_KINDS };

@@ -18,7 +18,7 @@
   /* The margin of paper round the card's words, which is also the room either side of a
      question's words in its chip: the words of the card and of the questions start on the
      same line from their edges */
-  --ask-pad: clamp(20px, 20px + 6 * var(--type-grow), 26px);
+  --ask-pad: clamp(24px, 24px + 4 * var(--type-grow), 28px);
   /* A page turning: the old words lift away quickly; once they have mostly gone, the new
      question rises into place, slowly, and its answer a breath after it */
   --ask-rise: 10px;
@@ -154,7 +154,7 @@
 
 .faq-ask__a {
   max-width: var(--measure);
-  margin-top: var(--section-eyebrow-gap);
+  margin-top: var(--section-text-gap);
   color: var(--section-ink-2);
 }
 
@@ -263,7 +263,7 @@
 }
 
 .faq-ask__entry-a {
-  margin-top: var(--section-eyebrow-gap);
+  margin-top: var(--section-text-gap);
   color: var(--section-ink-2);
 }
 

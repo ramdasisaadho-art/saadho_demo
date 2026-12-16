@@ -56,11 +56,11 @@
    keeps between its heading and its words; what it is follows it, closer still, as one */
 .schedule-days__time {
   --time-ink: var(--schedule-gold);
-  margin-top: var(--section-eyebrow-gap);
+  margin-top: var(--section-text-gap);
 }
 
 .schedule-days__name {
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: calc(var(--section-text-gap) / 2);
   color: var(--section-ink-2);
   text-wrap: balance;
 }
@@ -80,7 +80,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: var(--section-item-gap) var(--section-head-gap);
+    /* The room between items either side of the rule, so a session names itself on one line */
+    padding: var(--section-item-gap);
   }
 
   .schedule-days__row + .schedule-days__row::before {

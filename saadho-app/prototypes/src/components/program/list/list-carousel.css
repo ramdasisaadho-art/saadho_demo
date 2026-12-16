@@ -95,9 +95,9 @@
 }
 
 /* Its name in the serif's heading, and its sentence under it in the body's sans, at the
-   room every item on the page keeps between the two */
+   gap every item on the page keeps between the two */
 .list-carousel__name {
-  margin: 0 0 var(--section-eyebrow-gap);
+  margin: 0 0 var(--section-text-gap);
   color: var(--carousel-gold);
   text-wrap: balance;
 }
