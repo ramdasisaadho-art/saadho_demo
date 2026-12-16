@@ -3,7 +3,7 @@
    in pages/program/panchakshari.js), so a new design for a kind is dropped in here, in place
    of the one before it, and nothing else changes. */
 import { ProseNight } from './prose/ProseNight.jsx';
-import { ListFocus } from './list/ListFocus.jsx';
+import { ListCarousel } from './list/ListCarousel.jsx';
 import { MantraMandala } from './mantra/MantraMandala.jsx';
 import { StepsVerses } from './steps/StepsVerses.jsx';
 import { ScheduleDays } from './schedule/ScheduleDays.jsx';
@@ -11,7 +11,7 @@ import { FaqAsk } from './faq/FaqAsk.jsx';
 
 export const SECTION_KINDS = {
   prose: ProseNight,
-  list: ListFocus,
+  list: ListCarousel,
   mantra: MantraMandala,
   steps: StepsVerses,
   schedule: ScheduleDays,

@@ -7,16 +7,17 @@ const SHOWN = 0.6;
 const WHOLE = 0.98;
 
 /**
- * A deck of sheets in a row that scrolls sideways and snaps (ListDeck): which sheets are in
- * view, whether the row is at its start or its end, and a step to the next or previous sheet
- * for the arrows. The row scrolls itself, by touch, trackpad, or the keys once it has focus;
- * nothing here moves it but a step. Watched with an IntersectionObserver on the row, so
- * nothing is measured while it scrolls.
+ * A deck of sheets in a row that scrolls sideways and snaps (ListDeck, ListCarousel,
+ * MantraSwatches): which sheets are in view, whether the row is at its start or its end, and
+ * a step to the next or previous sheet for the arrows. The row scrolls itself, by touch,
+ * trackpad, or the keys once it has focus; nothing here moves it but a step or a goTo.
+ * Watched with an IntersectionObserver on the row, so nothing is measured while it scrolls.
  *
  * rowRef:    the scrolling row
  * sheetsRef: its sheets, in order
  * count:     how many sheets there are (watched again when it changes)
- * Returns { shown: boolean[], atStart, atEnd, step(dir) }, dir -1 or 1.
+ * Returns { shown: boolean[], atStart, atEnd, step(dir), goTo(i) }: dir is -1 or 1; goTo
+ * brings sheet i to the row's start, or as near as the row's end allows (a carousel's dots).
  */
 export function useDeck(rowRef, sheetsRef, count) {
   const [ratios, setRatios] = useState([]);
@@ -51,10 +52,21 @@ export function useDeck(rowRef, sheetsRef, count) {
     [rowRef, sheetsRef],
   );
 
+  const goTo = useCallback(
+    (i) => {
+      const [a] = sheetsRef.current;
+      const to = sheetsRef.current[i];
+      if (!a || !to) return;
+      rowRef.current.scrollTo({ left: to.offsetLeft - a.offsetLeft, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    },
+    [rowRef, sheetsRef],
+  );
+
   return {
     shown: ratios.map((r) => r >= SHOWN),
     atStart: (ratios[0] ?? 1) >= WHOLE,
     atEnd: (ratios[count - 1] ?? 1) >= WHOLE,
     step,
+    goTo,
   };
 }

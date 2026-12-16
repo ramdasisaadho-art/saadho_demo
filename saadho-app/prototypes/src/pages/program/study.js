@@ -2,6 +2,7 @@
    parameters that choose between them (?mantra=row). Once a design is chosen for a kind, its
    component goes into components/program/sections.js and this file, StudyProgramPage and
    StudySwitcher are deleted, with the route's use of them (src/routes.js). */
+import { createElement } from 'react';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { isZone } from '../../lib/viewerZone.js';
 import { ProsePlain } from '../../components/program/prose/ProsePlain.jsx';
@@ -12,12 +13,14 @@ import { ProseLamp } from '../../components/program/prose/ProseLamp.jsx';
 import { ProseKindle } from '../../components/program/prose/ProseKindle.jsx';
 import { ProsePatrika } from '../../components/program/prose/ProsePatrika.jsx';
 import { ProseUnion } from '../../components/program/prose/ProseUnion.jsx';
+import { ProseShrine } from '../../components/program/prose/ProseShrine.jsx';
 import { ListPlain } from '../../components/program/list/ListPlain.jsx';
 import { ListLitany } from '../../components/program/list/ListLitany.jsx';
 import { ListWords } from '../../components/program/list/ListWords.jsx';
 import { ListDeck } from '../../components/program/list/ListDeck.jsx';
 import { ListCards } from '../../components/program/list/ListCards.jsx';
 import { ListFocus } from '../../components/program/list/ListFocus.jsx';
+import { ListCarousel } from '../../components/program/list/ListCarousel.jsx';
 import { ListScene } from '../../components/program/list/ListScene.jsx';
 import { MantraPlain } from '../../components/program/mantra/MantraPlain.jsx';
 import { MantraRow } from '../../components/program/mantra/MantraRow.jsx';
@@ -53,6 +56,7 @@ import { StepsChapters } from '../../components/program/steps/StepsChapters.jsx'
 import { ScheduleSky } from '../../components/program/schedule/ScheduleSky.jsx';
 import { FaqAsk } from '../../components/program/faq/FaqAsk.jsx';
 import { ProgramClosing } from '../../components/program/ProgramClosing.jsx';
+import { ClosingDrawn } from '../../components/program/closing/ClosingDrawn.jsx';
 import { ClosingMala } from '../../components/program/closing/ClosingMala.jsx';
 import { ClosingTicket } from '../../components/program/closing/ClosingTicket.jsx';
 import { ClosingNumeral } from '../../components/program/closing/ClosingNumeral.jsx';
@@ -60,13 +64,23 @@ import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
 
 // The first variant of a kind is its default
 export const STUDY = {
-  prose: { night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
-  list: { focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
+  prose: { night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, shrine: ProseShrine, folio: ProseFolio, 'folio-bare': ProseFolioBare },
+  list: { carousel: ListCarousel, painted: ListCarouselPainted, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
   mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
-  steps: { verses: StepsVerses, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
+  steps: { verses: StepsVerses, vibhuti: StepsVersesVibhuti, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
   schedule: { days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
   faq: { ask: FaqAsk, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
 };
+
+/** The carousel with each experience's painted icon in its emblem's place */
+function ListCarouselPainted(props) {
+  return createElement(ListCarousel, { ...props, figure: 'painting' });
+}
+
+/** The verses with the night's painting, the tripundra in its mist, in the flame's place */
+function StepsVersesVibhuti(props) {
+  return createElement(StepsVerses, { ...props, figure: 'painting' });
+}
 
 /** The variant of `kind` that `params` (URLSearchParams) names; an unknown name falls back to the first. */
 export function variantOf(kind, params) {
@@ -77,7 +91,12 @@ export function variantOf(kind, params) {
 
 /* Prototype: the designs of the page's closing call, which is not a section kind but is chosen
    the same way (?closing=mala). The first is the default, ProgramPage's own. */
-export const CLOSINGS = { flame: ProgramClosing, mala: ClosingMala, ticket: ClosingTicket, numeral: ClosingNumeral, vow: ClosingVow };
+export const CLOSINGS = { linga: ProgramClosing, drawn: ClosingDrawn, flame: ClosingFlame, mala: ClosingMala, ticket: ClosingTicket, numeral: ClosingNumeral, vow: ClosingVow };
+
+/** The flame the linga replaced: ProgramClosing without the content's painting, so its marker shows */
+function ClosingFlame(props) {
+  return createElement(ProgramClosing, { ...props, painting: undefined });
+}
 
 /** The closing design `params` names; an unknown name falls back to the first. */
 export function closingNameOf(params) {
@@ -93,6 +112,26 @@ export const HERO_LOOKS = ['photo', 'watercolor'];
 export function heroLookOf(params) {
   const asked = params.get('hero');
   return HERO_LOOKS.includes(asked) ? asked : HERO_LOOKS[0];
+}
+
+/* Prototype: the colour themes under study (theme-studies.css), chosen the same way
+   (?theme=valley). The first is the default, styles/theme.css as it is. */
+export const THEMES = ['default', 'valley', 'marigold', 'snowline', 'deodar', 'dusk'];
+
+/** The colour theme `params` names; an unknown name falls back to the first. */
+export function themeOf(params) {
+  const asked = params.get('theme');
+  return THEMES.includes(asked) ? asked : THEMES[0];
+}
+
+/* Prototype: the looks of the phone bottom bar under study (components/nav/tabbar/tabbar-looks.css),
+   chosen the same way (?tabbar=orb). The first is the default, tabbar.css as it is. */
+export const TABBAR_LOOKS = ['default', 'ring', 'orb', 'arch', 'rise', 'island'];
+
+/** The bottom bar's look `params` names; an unknown name falls back to the first. */
+export function tabbarLookOf(params) {
+  const asked = params.get('tabbar');
+  return TABBAR_LOOKS.includes(asked) ? asked : TABBAR_LOOKS[0];
 }
 
 /** SECTION_KINDS with each kind drawn by the variant `params` names. */

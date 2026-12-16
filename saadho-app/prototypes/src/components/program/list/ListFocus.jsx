@@ -53,7 +53,7 @@ export function ListFocus({ id, eyebrow, title, intro, items, outro, cta }) {
 
   return (
     <Section id={id} surface="night" column={false} className="list-focus">
-      <SectionHead className="list-focus__head" id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" />
+      <SectionHead className="list-focus__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div
         ref={stage}
         className={cx('list-focus__stage', spread && 'list-focus__stage--row')}

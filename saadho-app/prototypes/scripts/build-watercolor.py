@@ -8,7 +8,7 @@ own creams, browns and terracottas, not the page's, and where a flat end meets t
 is often a hard, ruled line. So:
   - where a flat end meets the paint along a line, the paint comes out of the flat colour
     gradually instead (dissolved), as a wash does;
-  - then each is graded to the two surfaces it joins, as tokens.css has them: the difference at
+  - then each is graded to the two surfaces it joins, as theme.css has them: the difference at
     its top and at its foot is taken out, eased from one to the other down the painting, so its
     ends are the page's own colours and the painting between is barely touched.
 
@@ -25,7 +25,7 @@ multiplied in):
 So every change of colour on the page can have its own gentle edge, all in one hand.
 
 Each is saved as WebP, a fraction of a PNG's weight. Re-run this when a painting changes, or one
-of the colours in tokens.css it reads (the surfaces --paper, --paper-2, --ochre-soft,
+of the colours in theme.css it reads (the surfaces --paper, --paper-2, --ochre-soft,
 --clay-600, --bark; the pigments --ochre, --clay-300, --clay-500, --bark-2). Never edit the
 WebP files by hand.
 
@@ -41,7 +41,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/watercolor'))
 OUT = os.path.normpath(os.path.join(HERE, '../src/components/watercolor/paintings'))
-TOKENS = os.path.normpath(os.path.join(HERE, '../src/styles/tokens.css'))
+TOKENS = os.path.normpath(os.path.join(HERE, '../src/styles/theme.css'))
 
 # The mountains. name: (the painting, the surface at its top, the surface at its foot)
 EDGES = {
@@ -121,7 +121,7 @@ QUALITY = 82
 def token(name, css):
     m = re.search(re.escape(name) + r':\s*#([0-9a-fA-F]{6})\b', css)
     if not m:
-        raise SystemExit(f'{name} is not a hex colour in tokens.css')
+        raise SystemExit(f'{name} is not a hex colour in theme.css')
     return np.array([int(m.group(1)[i : i + 2], 16) for i in (0, 2, 4)], dtype=np.float32)
 
 

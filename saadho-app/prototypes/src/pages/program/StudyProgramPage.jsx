@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { ViewerZoneContext } from '../../lib/viewerZone.js';
 import { WatercolorContext } from '../../components/watercolor/useWatercolor.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { CLOSINGS, closingNameOf, heroLookOf, studyKinds, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
+import { CLOSINGS, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
 import { watercolorOf } from './watercolorStudy.js';
+import './theme-studies.css';
 
 /**
  * Prototype: the program page with each section kind drawn by the variant the address names
@@ -14,7 +15,9 @@ import { watercolorOf } from './watercolorStudy.js';
  * navigator follows ?sectionnav= and ?navmark= over the content (withSectionNav, withNavMark), and
  * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). ?wash= turns on
  * the page's gentle watercolour washes and ?mountains= the bolder mountains of the designs it
- * names (watercolorOf). The route uses this in
+ * names (watercolorOf). ?theme= dresses the whole site, header and footer too, in one of the
+ * colour themes under study (themeOf, theme-studies.css), and ?tabbar= draws the phone bottom
+ * bar in one of its looks under study (tabbarLookOf, tabbar-looks.css). The route uses this in
  * place of ProgramPage (src/routes.js); ProgramPage knows nothing of it.
  */
 export function StudyProgramPage({ content }) {
@@ -23,6 +26,25 @@ export function StudyProgramPage({ content }) {
   const kinds = useMemo(() => studyKinds(params), [params]);
   const shown = useMemo(() => withNavMark(withSectionNav(content, params), params), [content, params]);
   const watercolor = useMemo(() => watercolorOf(params), [params]);
+  const theme = themeOf(params);
+  const tabbarLook = tabbarLookOf(params);
+
+  // The theme is on <html>, so everything outside the page (header, footer, menus) wears it.
+  // Before paint, so a chosen theme never flashes the default first; gone with the page.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (theme === THEMES[0]) delete root.dataset.theme;
+    else root.dataset.theme = theme;
+    return () => delete root.dataset.theme;
+  }, [theme]);
+
+  // The bottom bar's look, on <html> too (the bar is the app's, not the page's). Kept as you
+  // follow the bar to another page, to see the look with another of its tabs current.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (tabbarLook === TABBAR_LOOKS[0]) delete root.dataset.tabbar;
+    else root.dataset.tabbar = tabbarLook;
+  }, [tabbarLook]);
 
   // Keep the address in step with the choice, without a new history entry and with the
   // hash route (which page this is) left as it is

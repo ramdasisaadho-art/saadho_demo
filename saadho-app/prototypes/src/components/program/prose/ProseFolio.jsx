@@ -16,7 +16,7 @@ import './prose-folio.css';
  * the tear (proseFolioTear.js). It comes in in black and white, slightly close, and settles as
  * its colour blooms (BloomPhoto). The passage's emblem is a seal of clay pressed onto the tear,
  * painted on as it arrives. The head breaks the page's centred rhythm: left-aligned, under the
- * photo, its opening line a felt serif line. Gurudev's words are a pull quote under an oversized
+ * photo, its opening line the lede. Gurudev's words are a pull quote under an oversized
  * opening mark in clay, signed with his name after a stroke of the brush; the paragraphs open on
  * a drop cap three lines deep; the closing line is felt, and the sacred line is the folio's
  * colophon, written on between two strokes of the brush. On a laptop it is a spread: the photo
@@ -57,7 +57,6 @@ export function ProseFolio({ id, eyebrow, title, lede, quote, body, coda, emblem
               eyebrow={eyebrow}
               title={title}
               intro={lede}
-              introRole="statement-s"
             />
             {emblem && (
               <span ref={sealRef} className={cx('prose-folio__seal', sealed && 'is-shown')} aria-hidden="true">

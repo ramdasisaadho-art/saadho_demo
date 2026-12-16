@@ -1,0 +1,267 @@
+/* A list as a carousel on the night (ListCarousel.jsx): ListFocus's lit experiences in a row
+   that runs out to the screen's edges and snaps each to the page's margin, as ListDeck's
+   sheets do; under it, the dots between two arrows. */
+
+.list-carousel {
+  /* The emblem in the light: the size of a held flame, the figure of the section (geometry) */
+  --carousel-emblem: clamp(84px, 84px + 24 * var(--type-grow), 108px);
+  /* A painted icon in its place: its square, the share of it its glow takes on each side,
+     and how long it takes to brush on (geometry of the icons; the pace of the emblem's
+     painting) */
+  --carousel-painting: calc(var(--carousel-emblem) * 1.45);
+  --carousel-painting-glow: 0.14;
+  --carousel-paint: calc(var(--dur-bloom) * 1.6);
+  --carousel-gap: var(--section-head-gap);
+  /* One: on a phone the page's whole column, so it stands on the same axis as the head above
+     it, the next one waiting just past the screen's edge; two side by side on a tablet,
+     three on a laptop (below) */
+  --slide-w: 100%;
+  /* A dot, and the length one in view is drawn out to, short enough that a few in view
+     side by side still read as dots (geometry) */
+  --dot: 8px;
+  --dot-long: 18px;
+  /* The gold of the light, the names and the controls: reads on the night, where the clay
+     would sink */
+  --carousel-gold: var(--ochre);
+  /* The page's margin, worked out from the screen's width: the row runs out across it */
+  --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* The row runs past the page's edges and is cut at the screen's, without a scrollbar */
+  overflow-x: clip;
+}
+
+/* The head keeps a reading column, though the row below it is wider */
+.list-carousel__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The row: as wide as the screen, its first one on the page's margin (the padding and the
+   snap both keep that margin, worked out from the screen's width as ListDeck's is). It keeps a little air above, where its scrolling would
+   otherwise cut the lamps' light (below them are only words) */
+.list-carousel__row {
+  display: flex;
+  gap: var(--carousel-gap);
+  margin: -3rem calc(var(--bleed) * -1) 0;
+  padding: 3rem var(--bleed) 0;
+  list-style: none;
+  scroll-padding-inline: var(--bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Across the margins, so one passing through them fades rather than being cut */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--bleed), #000 calc(100% - var(--bleed)), transparent);
+}
+
+.list-carousel__row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focused, the row is outlined inside its edges: they lie off the screen */
+.list-carousel__row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* One experience: dim while it waits at the edge, lit once wholly in view */
+.list-carousel__slide {
+  flex: 0 0 var(--slide-w);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0.32;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.list-carousel__slide.is-lit {
+  opacity: 1;
+}
+
+/* The emblem, across the slide's width so the lamp has room to reach */
+.list-carousel__light {
+  position: relative;
+  /* The lamp's light lies behind the emblem, in the slide's own layer */
+  isolation: isolate;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--section-item-gap);
+  --lamp-reach: 20rem;
+  --lamp-glow: 34%;
+  --lamp-glow-mid: 12%;
+}
+
+.list-carousel__emblem {
+  width: var(--carousel-emblem);
+  height: var(--carousel-emblem);
+  color: var(--section-ink);
+}
+
+/* A painted icon in the emblem's place (figure="painting"). Its figure lies inside a glow of
+   its own, so its square is drawn larger than the emblem's for the figure to stand as tall,
+   and the glow's margin is taken back above and below, so the name keeps the emblem's
+   distance. It is brushed on from the left as it arrives, a soft edge sweeping across it, as
+   the emblem's strokes are painted on; leaving, it is wiped at once, ready to paint again.
+   Reduced motion: the sweep's play ends at once (base.css), so it simply stands painted */
+.list-carousel__painting {
+  display: block;
+  width: var(--carousel-painting);
+  height: var(--carousel-painting);
+  margin-block: calc(var(--carousel-painting) * var(--carousel-painting-glow) * -1);
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+
+.list-carousel__slide.is-lit .list-carousel__painting {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: carousel-paint var(--carousel-paint) var(--ease-calm) both;
+}
+
+@keyframes carousel-paint {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+/* Its name in the serif's heading, and its sentence under it in the body's sans, at the
+   gap every item on the page keeps between the two */
+.list-carousel__name {
+  margin: 0 0 var(--section-text-gap);
+  color: var(--carousel-gold);
+  text-wrap: balance;
+}
+
+.list-carousel__text {
+  margin: 0;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- The controls: the dots between two arrows ---------- */
+
+.list-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--section-item-gap) * 1.2);
+  color: var(--carousel-gold);
+}
+
+/* A comfortable target for a finger or a mouse around a small arrow (geometry) */
+.list-carousel__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.list-carousel__step:hover,
+.list-carousel__step:focus-visible {
+  --lean: 1;
+}
+
+.list-carousel__step:active {
+  --push: 1;
+}
+
+.list-carousel__step:disabled {
+  opacity: 0.3;
+  cursor: default;
+  --lean: 0;
+}
+
+.list-carousel__step--back svg {
+  transform: scaleX(-1);
+}
+
+/* The dots: one row, and each as tall as a finger's reach though drawn small, so a few of
+   them lie close without a miss. The row gives up room evenly on a narrow phone */
+.list-carousel__dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.list-carousel__dot {
+  position: relative;
+  width: calc(var(--dot) + 16px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The drawn dot: a ring of gold at rest, and those in view solid, drawn out into a short
+   stroke. Width is geometry on a small shape, so it is the one that animates, quickly */
+.list-carousel__dot::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(50% - var(--dot) / 2);
+  inset-inline: calc(50% - var(--dot) / 2);
+  border-radius: var(--dot);
+  border: 1.5px solid color-mix(in srgb, var(--carousel-gold) 70%, transparent);
+  background: transparent;
+  transition:
+    inset-inline var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.list-carousel__dot:hover::before {
+  border-color: var(--carousel-gold);
+}
+
+.list-carousel__dot.is-current::before {
+  inset-inline: calc(50% - var(--dot-long) / 2);
+  border-color: var(--carousel-gold);
+  background: var(--carousel-gold);
+}
+
+/* ---------- The close ---------- */
+
+.list-carousel__outro {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+  /* The lede, as a section's closing words are, in the gold of the dots and the names */
+  color: var(--carousel-gold);
+  text-wrap: balance;
+}
+
+/* Its strong line keeps the closing's own weight and gold, not the strong's cream */
+.list-carousel__outro .lines__line strong {
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* ---------- A tablet: two side by side ---------- */
+@media (min-width: 40rem) {
+  .list-carousel {
+    --slide-w: calc((100% - var(--carousel-gap)) / 2);
+  }
+}
+
+/* ---------- A laptop: three side by side, the fourth waiting in the margin ---------- */
+@media (min-width: 64rem) {
+  .list-carousel {
+    --slide-w: calc((100% - var(--carousel-gap) * 2) / 3);
+  }
+}

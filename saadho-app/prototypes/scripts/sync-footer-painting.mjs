@@ -1,7 +1,7 @@
 /*
   Copies the footer's painting (footer/footer-painting.svg in ../saadho-animations) into
   src/components/backdrop/. The study's build.py draws it from the watercolour concept; never
-  edit the copy by hand. Its paper is --paper-painted in tokens.css.
+  edit the copy by hand. Its paper is --paper-painted in theme.css.
 
   Run from prototypes/:  node scripts/sync-footer-painting.mjs
 */

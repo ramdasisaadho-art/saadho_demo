@@ -3,13 +3,14 @@
    ========================================================= */
 
 /* Only in the compact layout (logo · Sign in · ☰), which useNavLayout sets on <html>. --tabbar-room is
-   the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar) */
+   the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar),
+   with anything a look of the bar reaches above its height (--tabbar-reach: tabbar-looks.css) */
 .tabbar {
   display: none;
 }
 
 :root[data-nav-layout='compact'] {
-  --tabbar-room: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  --tabbar-room: calc(var(--tabbar-h) + var(--tabbar-reach, 0px) + env(safe-area-inset-bottom));
 }
 
 :root[data-nav-layout='compact'] .tabbar {

@@ -111,15 +111,18 @@ ol {
 
 /* =========================================================
    Type: the roles, one class each, built only from the tokens (tokens.css, Type).
-   A role is the whole recipe; components add colour and layout around it.
+   A role is the whole recipe; components add colour and layout around it. The serif names
+   and speaks, the sans is read (tokens.css, Type).
      .t-display          the hero's title
-     .t-title            a section's name: a page section's title, the phone menu's
-                         sections and the head of each level
-     .t-heading          a sheet's or a card's title (and any heading without a role)
-     .t-statement-l…xs   light serif lines that should be felt: quotes, ledes, names,
-                         facts, rows of pages
-     .t-lede             the sans line that opens a page, under its title
-     .t-body / .t-body-s reading text (the page's own); smaller notes and intros
+     .t-title            a section's name: a page section's title (and a page's closing
+                         call), the phone menu's sections and the head of each level
+     .t-heading          an item's name: a sheet's or a card's title, a step's, a
+                         question (and any heading without a role)
+     .t-statement-l…xs   light serif lines that should be felt: a quote, a felt line;
+                         short figures: facts, names in a row
+     .t-lede             the sans line that opens a page or a section, and a section's
+                         closing words
+     .t-body / .t-body-s reading text (paragraphs, an item's words); smaller notes and intros
      .t-meta             small secondary text: hints, times, field names
      .t-label            small letterspaced capitals, for things you act on and small titles
      .t-signature        a name written in script under someone's words (Quote's `sign`)

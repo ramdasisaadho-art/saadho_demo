@@ -15,8 +15,8 @@ import './prose-folio-bare.css';
  * Where the folio's photo is torn across its foot and the seal pressed onto the tear, here a
  * long stroke of the brush runs across the top of the column and the seal is pressed onto its
  * end: the brush is drawn, then the seal comes down on it and its emblem is painted. Under it
- * the folio as it is (prose-folio.css): the head left-aligned, its opening line a felt serif
- * line; Gurudev's words a pull quote under an oversized opening mark in clay, signed after a
+ * the folio as it is (prose-folio.css): the head left-aligned, its opening line the lede
+ * (the sans); Gurudev's words a pull quote under an oversized opening mark in clay, signed after a
  * stroke of the brush; the paragraphs on a drop cap; the felt closing line; the sacred line as
  * the colophon between two strokes. On a laptop it is a spread with the head as the left page,
  * held still under the header beneath its stroke and seal, the words going by on the right page
@@ -48,7 +48,6 @@ export function ProseFolioBare({ id, eyebrow, title, lede, quote, body, coda, em
             eyebrow={eyebrow}
             title={title}
             intro={lede}
-            introRole="statement-s"
           />
         </div>
         <div className="prose-folio__words prose-folio-bare__words">

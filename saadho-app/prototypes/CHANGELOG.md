@@ -3,6 +3,194 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: MahaShivRatri under the tripundra, a study
+
+### Added
+- A study of the Programs page's last step ("MahaShivRatri, the Night of Grace"),
+  `?steps=vibhuti`: the verses as they are, with the night band set over a painting of the
+  tripundra glowing gold in a smoky brown mist. The tripundra stands where the flame did,
+  over the title, and the mist lies behind the title and words. It comes up as the step is
+  reached and breathes in the lamp's light, as the flame did, and dissolves into the night
+  at its sides and down the band's foot into the schedule below. Prototype: the painting is
+  a PNG (`src/paintings/tripundra-mist.png`, 1.4 MB), to judge on the page before it is
+  drawn as an SVG. The default, `?steps=verses`, is unchanged.
+- The content carries it: a step's new `backdrop` (`{ src, focus }`, checked by
+  `normalizeProgram`), from `PAINTINGS.tripundraMist` in `src/assets.js`. `focus` says where a
+  painting's subject is when it is not at its centre (`'50% 22.8%'`); a passage's backdrop
+  takes one too. `StepsVerses` draws it with `figure="painting"`; a last step without one keeps
+  its flame.
+
+## 2026-12-16: The experiences in painted icons, a study
+
+### Added
+- A study of the Programs page's experiences ("You Begin to Experience during Sadhana"),
+  `?list=painted`: the carousel with the client's seven painted icons (Inner Peace, Focus,
+  Harmony & Alignment, Release Karmic Layers, Devotion, Sattvic Foods, Restful Sleep) in
+  place of the brush emblems, each in the lamp's light and brushed on from the left as it
+  arrives. Restful Sleep is the moon alone: its star and the star's glow were taken out of
+  the SVG at the client's ask. The default, `?list=carousel`, is unchanged.
+- The content carries them: a list item's new `painting` (its src, checked by
+  `normalizeProgram`), from `PAINTED_ICONS` in `src/assets.js`, vector SVGs in
+  `src/paintings/icons/` (25 to 40 kB each, about 10 kB gzipped). `ListCarousel` draws them
+  with `figure="painting"`; an item without one keeps its emblem.
+
+## 2026-12-16: The invitation over a painted Shivalinga, a study
+
+### Added
+- A study of the Programs page's invitation ("The Inner Bhava"), `?prose=shrine`
+  (`ProseShrine`): `ProseNight`'s letter with a watercolour of a Shivalinga glowing in the
+  dark set into the night between the opening lines and Gurudev's words, his words read
+  beneath it under the diya. The painting dissolves at its edges into its own dark, which the
+  section deepens into from the night at its top; it comes up as it arrives. Prototype: the
+  painting is a PNG (`src/paintings/linga-glow.png`, 1.8 MB), to judge on the page before it
+  is drawn as an SVG. The default, `ProseNight`, is unchanged.
+- The content carries it: a prose section's new `backdrop` (`{ src }`, checked by
+  `normalizeProgram`), from `PAINTINGS` in `src/assets.js`; designs without a place for it
+  leave it out. Its dark is `--night-painted` in `theme.css`.
+
+## 2026-12-16: A Shivalinga over the Programs page's last word
+
+### Changed
+- The closing call ("Make the sankalp.") is set under a Shivalinga in watercolour in place of
+  the flame: the client's painting, traced as a vector (`src/paintings/linga-halo.svg`,
+  `assets.js` `PAINTINGS.lingaHalo`), its stone, the tripundra's three bands of ash, the
+  sindoor, its thin ring of gold and the gold pool at its foot. Its paper fades out from the
+  middle into a light of the same paper (`--paper-painted`), so no edge of the sheet shows; it
+  comes up as the close arrives, settling a little. Reduced motion: it fades in where it rests.
+  It is 2.4 MB (490 kB gzipped), loaded lazily.
+- The content chooses it: a closing's new `painting` (`{ src, alt?, width?, height? }`,
+  `ProgramContent`, checked by `normalizeProgram`), so a program of another deity keeps its
+  marker. `ProgramClosing` draws it; the marker stays for the studies.
+
+### Added
+- `?closing=drawn` (`closing/ClosingDrawn`), to compare: a Shivalinga the browser paints in SVG
+  (`components/program/Shivalinga`), an umber stone mottled where the pigment settled, the ash
+  and sindoor, standing in a pool of gold under a fine ring of gold, painted in part by part as
+  it arrives. Its pigments are in `theme.css`: `--pigment-gold`, `--pigment-umber`,
+  `--pigment-sindoor`, `--pigment-ash`.
+- The flame stays to compare too: `?closing=flame`. The study's default is `?closing=linga`.
+
+## 2026-12-16: More room on the Programs page, phone first
+
+### Changed
+- The spacing scale opened up, close inside a thing and wide between things, so no section
+  reads as dense text (`tokens.css`, Layout; phone → laptop):
+  - `--gutter` 16 → 24px on a phone (still 40px on a laptop), so reading text never runs
+    close to the screen's edge. Site-wide: the header, menu and footer keep the same edge.
+  - `--section-y` 64 → 88px on a phone (still 144px on a laptop): the room at each
+    section's top and foot. The "Trial: 64px" is over.
+  - `--section-head-gap` 32 → 48px on a phone, 48 → 64px on a laptop.
+  - `--section-item-gap` 20 → 32px: between steps, schedule sessions, slides and questions.
+  - `--section-title-gap` 16 → 20px, `--section-eyebrow-gap` 12 → 14px, and a new
+    `--section-text-gap` (16px) for an item's heading to its words.
+  - A few lines set apart (`Lines`: the invitation's opening, the list's closing words)
+    0.5 → 0.75em apart; the FAQ card's margin 20 → 24px on a phone.
+- The notes under a call (the schedule's, the closing's) sit at the title gap, close enough
+  to read as the call's own. On a laptop the steps' columns are an item gap apart, and the
+  schedule's sessions keep an item gap either side of their rules.
+
+## 2026-12-16: Looks for the phone bottom bar to compare
+
+### Added
+- Looks of the phone bottom bar under study, `?tabbar=` or the new Bottom bar row of the
+  `?study=1` switcher; the current bar stays the default (`default`). Each is set on `<html>`
+  (`data-tabbar`) and kept as you follow the bar to another page, to see it with another tab
+  current (`src/components/nav/tabbar/tabbar-looks.css`, `TABBAR_LOOKS` and `tabbarLookOf`
+  in `study.js`). Most set the bar's centre apart (Programs, today):
+  - `ring`: the centre's icon in a fine circle, filled faintly on its own page
+  - `orb`: the icon in cream on a disc of the logo's clay, inside the bar
+  - `arch`: the bar's edge swells into a low hill, the icon larger, up in it
+  - `rise`: a larger clay disc lifted half out of the bar, cradled by the hill
+  - `island`: the bar floats off the screen's foot as a rounded pane, lit like the header's,
+    its centre an orb (its labels a step smaller, to fit the narrower pane)
+- `TabBar` marks the middle of an odd number of places `tabbar__item--centre`, whatever it
+  is, and `--tabbar-room` adds what a look reaches above the bar (`--tabbar-reach`), so the
+  footers and anything else kept clear of the bar stay clear of a hill or a floating bar.
+
+## 2026-12-16: The Programs page in one type system
+
+### Changed
+- One rule for the two faces, written into `tokens.css` and the README: the serif names and
+  speaks (titles, headings, a quote, short figures), the sans is read and acted on (every
+  opening line, paragraph, item's words and note). Each part of the page now wears the same
+  role wherever it appears:
+  - Every item's name is the heading (22 → 28px): the list's names (already), and now a
+    step's title, a session's days in the schedule and the FAQ's questions (on the card and
+    on the all-answers sheet), which were the smaller statement.
+  - A section's opening lines are always the lede, the sans. The invitation's were a small
+    serif with one line a size up; they are now the lede, its strong line in the sans's
+    bold. `SectionHead` loses `introRole` (and `SectionIntro` its `role`), so no design can
+    set them otherwise; the studies that did (`ListIndex`, `ListFocus`, `ListWords`,
+    `ProseFolio`, `ProseFolioBare`, `ProseKindle`) follow.
+  - An item's words are the body, the sans: the carousel's sentences were a serif statement.
+  - A voice is `statement-m`: Gurudev's words, and now the mantra's "The mantra becomes an
+    invocation…" (was `statement-s`).
+  - The steps' times ("Day 1", "Five Sundays") are small clay capitals over the title, as a
+    section's label is over its own, where they were larger than the title under them.
+  - The closing call reads as the page's last section: its line in the title's voice (was
+    `statement-m`), its note in the lede's (was the body), both in the second ink as a
+    section's opening is.
+- Spacing by role: inside every item (a step, a slide, a session, a question) the label,
+  heading and words sit `--section-eyebrow-gap` apart (they were 6, 10 or 12px). The closing
+  call's raw gaps became the section tokens: title to note as a head's, the call as
+  `SectionCta`'s, the line under it as a schedule's note.
+- On a laptop the steps' columns sit closer (three quarters of the head gap, was one and a
+  half), now their times are small, so the shorter titles hold one line at the heading's size.
+
+## 2026-12-16: The colour theme in one file, and five themes to compare
+
+### Changed
+- Every colour the site wears moved out of `tokens.css` into its own file,
+  `src/styles/theme.css` (imported first, in `main.jsx`): the palette and the roles built
+  from it. The site looks exactly as before (full-page screenshots match pixel for pixel).
+  `--line-dark` is now built from `--on-dark` (the same colour), so a theme carries it.
+  `scripts/sync-himalaya.mjs` and `scripts/build-watercolor.py` read their colours from it.
+
+### Added
+- Colour themes under study, `?theme=` or the new first row of the `?study=1` switcher,
+  Theme: each sets the palette over the default on `<html>` (`data-theme`), so the header,
+  the page and the footer all wear it (`src/pages/program/theme-studies.css`, `THEMES` and
+  `themeOf` in `study.js`). All keep the logo's rust and make the page the paper the footer's
+  valley is painted on, so the page runs into the painting with no band of changing colour;
+  the rest of their colours come from the painting:
+  - `valley`: only that; the sand, sheets and lines move with the paper
+  - `marigold`: the sand a wash of the painting's marigold gold, the lamps and names in its
+    brighter gold
+  - `snowline`: the sand the grey of snow in shade, slate lines
+  - `deodar`: the night the deep olive under the painting's trees, a pale sage sand, the
+    marigold's gold
+  - `dusk`: the night the slate blue of the far ranges, a warmer gold
+  Valley, marigold and snowline keep the night, so the hero is exactly as it is; in deodar
+  and dusk the hero's foot, which fades into the night below it, follows their night.
+
+## 2026-12-16: The program page's chosen designs, working as one page
+
+### Added
+- `ListCarousel`, the list's new default (`?list=carousel`, the first chip of the `?study=1`
+  switcher's list row): `ListFocus`'s experiences at its size, each its emblem large in a
+  lamp's light with its name in gold and its sentence, laid in `ListDeck`'s row, which
+  follows a finger and snaps to each, on the night. One at a time on a phone, on the axis of
+  the head above it; two on a tablet; three on a laptop with the fourth waiting in the margin.
+  Those wholly in view are lit and their emblems painted on as they arrive; one passing
+  through the margin is dim and fades out at the screen's edge. Under the row, a dot for each,
+  drawn out in gold while it is in view, between two arrows; touching a dot brings that one
+  to the row's start (`useDeck`'s new `goTo`). The row is its own scroller (touch, trackpad,
+  the arrow keys once focused), so the page's scroll is never taken over. `ListFocus` and
+  `ListDeck` stay in the study.
+
+### Changed
+- The hero runs into a dark section below it without a seam: its shade's very foot is the
+  bark itself, and reaches two pixels past the hero's edge (which clips it), so on screens
+  whose pixel ratio puts that edge on a fraction of a pixel (2.625, 1.25, 1.5) the drifting
+  photo can no longer show as a bright hairline between the hero and `ProseNight`.
+- `StepsVerses`: with no call or note after it, the night band is the section's foot, so it
+  runs on into the dark schedule below instead of leaving a strip of sand between the two.
+  The band is the night sections' plain bark (no grain), so the two read as one night.
+- A night section after anything but the paper reaches a pixel up under what ends above it,
+  so where two dark grounds meet on a fraction of a pixel no light hairline shows between.
+- README: the program sections' chosen designs brought up to date (`ProseNight`,
+  `ListCarousel`, `MantraMandala`, `StepsVerses`, `ScheduleDays`, `FaqAsk`).
+
 ## 2026-12-15: The hero on a watercolour of waves (a study)
 
 ### Added

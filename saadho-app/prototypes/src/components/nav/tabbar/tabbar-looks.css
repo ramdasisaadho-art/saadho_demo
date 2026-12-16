@@ -1,0 +1,199 @@
+/* =========================================================
+   Prototype: looks of the phone bottom bar under study (?tabbar=orb, or the Bottom bar row
+   of ?study=1). StudyProgramPage puts the look's name on <html> as data-tabbar; without one
+   the bar is as tabbar.css draws it, the default.
+
+   Most set the bar's centre apart (TabBar marks the middle place: Programs, today):
+     ring    its icon in a fine circle, filled faintly when it is the page you're on
+     orb     its icon on a disc of the logo's clay, inside the bar
+     arch    the bar's edge swells into a low hill around it, the icon larger, up in the hill
+     rise    a larger clay disc lifted half out of the bar, cradled by the hill
+     island  the bar floats off the screen's foot as a rounded pane, its centre an orb
+
+   A disc is the icon itself (an outer <svg> takes a background, and its drawing keeps to
+   its padding), held to the icon's place by negative margins so every label stays on one
+   line; translate lifts it, and composes with the press's transforms.
+
+   Once one is chosen, its rules go into tabbar.css and this file is deleted, with
+   TABBAR_LOOKS in study.js and the switcher's Bottom bar row.
+   ========================================================= */
+
+/* How far above its height the bar reaches (a hill over its edge, or the air under a
+   floating bar): tabbar.css adds it to --tabbar-room, so what must stay clear of the bar does */
+:root[data-tabbar='arch'] {
+  --tabbar-reach: 14px;
+}
+
+:root[data-tabbar='rise'] {
+  --tabbar-reach: 22px;
+}
+
+:root[data-tabbar='island'] {
+  /* The air beneath it, and its head and foot, each a little deeper than the bar's (padding below) */
+  --tabbar-reach: calc(var(--island-air) + 6px);
+  --island-air: 10px;
+}
+
+/* ---------- The disc: shared by ring, orb, rise and island ---------- */
+:root:is([data-tabbar='ring'], [data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre {
+  --disc: 38px;
+  --disc-lift: 2px;
+}
+
+:root:is([data-tabbar='ring'], [data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre > .tab-icon {
+  width: var(--disc);
+  height: var(--disc);
+  margin: calc((26px - var(--disc)) / 2);
+  border-radius: 50%;
+  translate: 0 calc(-1 * var(--disc-lift));
+  transition:
+    transform 250ms var(--ease),
+    background var(--dur-quick) var(--ease-tone),
+    border-color var(--dur-quick) var(--ease-tone);
+}
+
+/* The press's ring spreads from the disc, wherever it is */
+:root:is([data-tabbar='ring'], [data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre::after {
+  width: calc(var(--disc) + 8px);
+  height: calc(var(--disc) + 8px);
+  margin: calc(-0.5 * (var(--disc) + 8px)) 0 0 calc(-0.5 * (var(--disc) + 8px));
+  translate: 0 calc(-1 * var(--disc-lift));
+}
+
+/* ---------- ring: a fine circle about the icon ---------- */
+:root[data-tabbar='ring'] .tabbar__item--centre > .tab-icon {
+  padding: 5px;
+  border: 1.25px solid color-mix(in srgb, currentColor 42%, transparent);
+}
+
+:root[data-tabbar='ring'] .tabbar__item--centre[aria-current='page'] > .tab-icon {
+  border-color: color-mix(in srgb, currentColor 75%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* ---------- orb, rise, island: a disc of the logo's clay, the icon in cream on it ---------- */
+:root:is([data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre {
+  --disc-fill: var(--clay-600);
+  /* A filled icon's cuts show the disc */
+  --fill-cut: var(--disc-fill);
+}
+
+:root:is([data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar--dark .tabbar__item--centre {
+  --disc-fill: var(--clay-500);
+}
+
+:root:is([data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre > .tab-icon {
+  padding: 7.5px;
+  background: var(--disc-fill);
+  color: var(--on-clay);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -8px color-mix(in srgb, var(--clay-700) 80%, transparent);
+}
+
+/* ---------- arch and rise: the bar's edge swells into a low hill at its centre ---------- */
+:root:is([data-tabbar='arch'], [data-tabbar='rise']) .tabbar__item--centre {
+  /* The hill: the top of an ellipse, as wide as --hill-w, rising --tabbar-reach over the edge */
+  --hill-w: 172px;
+  --hill-h: 76px;
+}
+
+:root[data-tabbar='rise'] .tabbar__item--centre {
+  --hill-w: 112px;
+  --hill-h: 64px;
+}
+
+/* The same glass as the bar's top, cut off at the bar's edge (its shadow and highlight
+   follow the curve; the bar's own edge, beneath it, is lost in its blur). Behind the
+   icon and label, over the bar's panes */
+:root:is([data-tabbar='arch'], [data-tabbar='rise']) .tabbar:not(.tabbar--text) .tabbar__item--centre::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(-4px - var(--tabbar-reach));
+  width: var(--hill-w);
+  height: var(--hill-h);
+  margin-left: calc(-0.5 * var(--hill-w));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 56%, transparent);
+  backdrop-filter: var(--glass-milky-filter);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 -1px 0 var(--edge-soft),
+    0 -14px 34px -22px rgba(45, 30, 20, 0.25);
+  clip-path: inset(-40px -40px calc(var(--hill-h) - var(--tabbar-reach) - 1px) -40px);
+  pointer-events: none;
+  transition: background var(--dur-quick) var(--ease-tone);
+}
+
+:root:is([data-tabbar='arch'], [data-tabbar='rise']) .tabbar--dark:not(.tabbar--text) .tabbar__item--centre::before {
+  background: color-mix(in srgb, var(--glass-smoky) 34%, transparent);
+  backdrop-filter: var(--glass-smoky-filter);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.14);
+}
+
+/* arch: the icon a little larger, up in the hill */
+:root[data-tabbar='arch'] .tabbar__item--centre > .tab-icon {
+  width: 32px;
+  height: 32px;
+  margin: -3px;
+  translate: 0 -9px;
+}
+
+:root[data-tabbar='arch'] .tabbar__item--centre::after {
+  translate: 0 -9px;
+}
+
+/* rise: the disc larger, lifted half out of the bar into the hill */
+:root[data-tabbar='rise'] .tabbar__item--centre {
+  --disc: 50px;
+  --disc-lift: 17px;
+}
+
+:root[data-tabbar='rise'] .tabbar__item--centre > .tab-icon {
+  padding: 11px;
+}
+
+/* ---------- island: the bar floats as a rounded pane ---------- */
+:root[data-tabbar='island'] .tabbar {
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--island-air) + env(safe-area-inset-bottom));
+  /* A little more air in it than in the bar, so the disc and the selected wave rest clear of
+     its rounded edges */
+  padding-top: 6px;
+  padding-bottom: 8px;
+  /* Geometry: a narrower pane than the screen, so its labels a step smaller than the bar's
+     (tabbar.css), each still whole on one line in a fifth of it on a 360px phone */
+  --type-label-size: clamp(8px, 2.3vw - 0.25px, 10px);
+  /* Hidden: all the way below the screen's foot */
+  transform: translateY(calc(100% + var(--island-air) + env(safe-area-inset-bottom)));
+}
+
+:root[data-tabbar='island'] .tabbar.is-shown {
+  transform: none;
+}
+
+:root[data-tabbar='island'] .tabbar::before,
+:root[data-tabbar='island'] .tabbar::after {
+  border-radius: var(--r-xl);
+}
+
+/* Lit like the header's pane: a highlight above and below, and a shadow under it too */
+:root[data-tabbar='island'] .tabbar::before {
+  box-shadow: var(--glass-milky-edges);
+}
+
+:root[data-tabbar='island'] .tabbar::after {
+  box-shadow: var(--glass-smoky-edges);
+}
+
+/* Reduced motion: the floating bar is simply there, as the default is */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tabbar='island'] .tabbar {
+    transform: none;
+  }
+}

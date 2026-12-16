@@ -98,6 +98,23 @@ function toPhoto(raw) {
   };
 }
 
+/** Where a painting's subject is, two shares of it ('50% 23%'): across, then down */
+const FOCUS = /^(\d{1,3}(?:\.\d+)?)% (\d{1,3}(?:\.\d+)?)%$/;
+
+/**
+ * A painting a passage or a step may be set over, `{ src, focus? }` (decorative, so no alt);
+ * none without a src. focus is where its subject is, as `{ x, y }` ('50%'), when it is not at
+ * its centre; one out of the painting is left out, so the subject is taken as centred.
+ */
+function toBackdrop(raw, why) {
+  const src = text(raw?.src);
+  if (!src) return undefined;
+  const [, x, y] = FOCUS.exec(text(raw.focus)) ?? [];
+  const focusOk = x !== undefined && Number(x) <= 100 && Number(y) <= 100;
+  if (raw.focus && !focusOk) warn(`${why}: a backdrop's focus is "x% y%" within the painting, so it was taken as centred`);
+  return { src, focus: focusOk ? { x: `${x}%`, y: `${y}%` } : undefined };
+}
+
 function toCta(raw) {
   const label = text(raw?.label);
   const href = text(raw?.href);
@@ -125,6 +142,7 @@ const CHECKS = {
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
       photo: toPhoto(raw.photo),
+      backdrop: toBackdrop(raw.backdrop, why),
     };
   },
 
@@ -139,6 +157,7 @@ const CHECKS = {
           tag: text(it?.tag) || undefined,
           name: text(it?.name) || undefined,
           emblem: text(it?.emblem) || undefined,
+          painting: text(it?.painting) || undefined,
         };
       })
       .filter(Boolean);
@@ -195,6 +214,7 @@ const CHECKS = {
           label: text(s.label) || undefined,
           duration: text(s.duration) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
+          backdrop: toBackdrop(s.backdrop, at),
         };
       })
       .filter(Boolean);
@@ -303,13 +323,15 @@ export function normalizeProgram(input, kinds) {
 /** A closing's days, strung as beads (ClosingMala): a mala's 108 at most */
 const MAX_BEADS = 108;
 
-/** The page's last word (ProgramClosing), or undefined without its line. Its marker is one of
-    the steps' brush markers; another is left out. `days` (a whole number of beads),
+/** The page's last word (ProgramClosing), or undefined without its line. Its painting needs
+    its src, and its marker is one of the steps' brush markers; another is left out. `days` (a whole number of beads),
     `deadline` ({ on: ISO date, label }) and `photo` ({ src, alt, … }) are for the designs that
     draw them; each is left out when incomplete. */
 function toClosing(raw) {
   const line = text(raw?.text);
   if (!line) return void (raw && warn('closing: needs its line, so it was left out'));
+  const painting = text(raw.painting?.src) ? raw.painting : undefined;
+  if (raw.painting && !painting) warn('closing: a painting needs its src, so it was left out');
   const mark = text(raw.mark);
   if (mark && !STEP_MARKS.has(mark)) warn(`closing: no marker "${mark}", so it was left out`);
   const days = Number.isInteger(raw.days) && raw.days > 0 && raw.days <= MAX_BEADS ? raw.days : undefined;
@@ -325,6 +347,7 @@ function toClosing(raw) {
     note: text(raw.note) || undefined,
     cta: toCta(raw.cta),
     after: text(raw.after) || undefined,
+    painting,
     mark: STEP_MARKS.has(mark) ? mark : undefined,
     days,
     deadline,

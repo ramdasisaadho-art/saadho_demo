@@ -49,7 +49,7 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
         <ul className="faq-ask__list faq-ask__sheet arrive">
           {items.map((item, i) => (
             <li key={i} className="faq-ask__entry">
-              <h3 className="faq-ask__entry-q t-statement-s">{item.q}</h3>
+              <h3 className="faq-ask__entry-q t-heading">{item.q}</h3>
               <p className="faq-ask__entry-a t-body">
                 <RichText value={item.a} />
               </p>
@@ -76,7 +76,7 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
                 data-state={i === at ? 'asked' : i === was ? 'leaving' : undefined}
                 inert={i !== at}
               >
-                <h3 id={questionId(i)} className="faq-ask__q t-statement-m">
+                <h3 id={questionId(i)} className="faq-ask__q t-heading">
                   {item.q}
                 </h3>
                 <p className="faq-ask__a t-body">

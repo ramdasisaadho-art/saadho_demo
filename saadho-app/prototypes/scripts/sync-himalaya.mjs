@@ -4,7 +4,7 @@
   lit lamp, as ONE still SVG, into src/components/backdrop/footer-scene.svg. The footer shows
   it as an image, so there is no script, scroll work or parallax on the site.
 
-  The front ridge is drawn in the footer's own colour, read from --bark in tokens.css, so it
+  The front ridge is drawn in the footer's own colour, read from --bark in theme.css, so it
   runs into the footer without a seam. Re-run this when the design or --bark changes.
 
   Run from prototypes/:  node scripts/sync-himalaya.mjs
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(here, '../../../saadho-animations/background/himalaya-bg.js');
-const TOKENS = path.resolve(here, '../src/styles/tokens.css');
+const TOKENS = path.resolve(here, '../src/styles/theme.css');
 const OUT = path.resolve(here, '../src/components/backdrop/footer-scene.svg');
 
 const bark = /--bark:\s*(#[0-9a-f]{6})\b/i.exec(fs.readFileSync(TOKENS, 'utf8'));
