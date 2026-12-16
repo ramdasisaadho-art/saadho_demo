@@ -33,7 +33,8 @@
   --bark: #2d221c;         /* dark, cozy evening section */
   --bark-2: #3b2d25;
   /* Prototype: the dark the Shivalinga backdrop is painted in (src/paintings/linga-glow.png,
-     ProseShrine); a ground of this runs into the painting unseen */
+     ProseShrine); a ground of this runs into the painting unseen. A theme that repaints the
+     painting sets its own (theme-studies.css, Dusk) */
   --night-painted: #271407;
 
   /* Clay: the logo colour, used for actions and emphasis */

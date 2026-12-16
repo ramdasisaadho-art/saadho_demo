@@ -3,7 +3,7 @@ import { ViewerZoneContext } from '../../lib/viewerZone.js';
 import { WatercolorContext } from '../../components/watercolor/useWatercolor.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { CLOSINGS, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav } from './study.js';
+import { CLOSINGS, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withThemePaintings } from './study.js';
 import { watercolorOf } from './watercolorStudy.js';
 import './theme-studies.css';
 
@@ -16,7 +16,8 @@ import './theme-studies.css';
  * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). ?wash= turns on
  * the page's gentle watercolour washes and ?mountains= the bolder mountains of the designs it
  * names (watercolorOf). ?theme= dresses the whole site, header and footer too, in one of the
- * colour themes under study (themeOf, theme-studies.css), and ?tabbar= draws the phone bottom
+ * colour themes under study (themeOf, theme-studies.css), with the paintings it has repainted
+ * in place of the content's (withThemePaintings), and ?tabbar= draws the phone bottom
  * bar in one of its looks under study (tabbarLookOf, tabbar-looks.css). The route uses this in
  * place of ProgramPage (src/routes.js); ProgramPage knows nothing of it.
  */
@@ -24,9 +25,12 @@ export function StudyProgramPage({ content }) {
   const [search, setSearch] = useState(() => window.location.search);
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const kinds = useMemo(() => studyKinds(params), [params]);
-  const shown = useMemo(() => withNavMark(withSectionNav(content, params), params), [content, params]);
-  const watercolor = useMemo(() => watercolorOf(params), [params]);
   const theme = themeOf(params);
+  const shown = useMemo(
+    () => withThemePaintings(withNavMark(withSectionNav(content, params), params), theme),
+    [content, params, theme],
+  );
+  const watercolor = useMemo(() => watercolorOf(params), [params]);
   const tabbarLook = tabbarLookOf(params);
 
   // The theme is on <html>, so everything outside the page (header, footer, menus) wears it.

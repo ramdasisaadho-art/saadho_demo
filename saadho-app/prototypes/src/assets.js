@@ -22,6 +22,7 @@ import navPrograms from './photos/nav-sadhana.jpg';
 import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
 import lingaGlow from './paintings/linga-glow.png';
+import lingaGlowDusk from './paintings/linga-glow-dusk.png';
 import lingaHalo from './paintings/linga-halo.svg';
 import tripundraMist from './paintings/tripundra-mist.png';
 import iconInnerPeace from './paintings/icons/inner-peace.svg';
@@ -164,6 +165,11 @@ export const PAINTINGS = {
   // foot (src/paintings/linga-glow.png, 1671×941). A PNG to judge on the page before it is
   // drawn as an SVG
   lingaGlow: { src: lingaGlow },
+  // Prototype: the same Shivalinga for the Dusk theme, in watercolour on a slate night: a warm
+  // mist around it, its ring of gold and the lamp-lit stone (src/paintings/linga-glow-dusk.png,
+  // 1376×768). Painted to lingaGlow's composition, its subject centred at about the same size,
+  // so it takes its place under that theme (pages/program/study.js THEME_PAINTINGS)
+  lingaGlowDusk: { src: lingaGlowDusk },
   // A Shivalinga on paper, in watercolour: its thin ring of gold, the three bands and the
   // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
   // (src/paintings/linga-halo.svg, a vector trace of the painting)

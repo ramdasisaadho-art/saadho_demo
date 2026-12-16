@@ -3,6 +3,7 @@
    component goes into components/program/sections.js and this file, StudyProgramPage and
    StudySwitcher are deleted, with the route's use of them (src/routes.js). */
 import { createElement } from 'react';
+import { PAINTINGS } from '../../assets.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { isZone } from '../../lib/viewerZone.js';
 import { ProsePlain } from '../../components/program/prose/ProsePlain.jsx';
@@ -122,6 +123,27 @@ export const THEMES = ['default', 'valley', 'marigold', 'snowline', 'deodar', 'd
 export function themeOf(params) {
   const asked = params.get('theme');
   return THEMES.includes(asked) ? asked : THEMES[0];
+}
+
+/* Prototype: paintings a theme has repainted in its own colours, each in place of the one it
+   repaints, by that one's src. The theme's CSS sets the night they are painted in
+   (--night-painted, theme-studies.css). If the theme is chosen, its painting goes into the
+   content in place of the other, and this goes with THEMES. */
+const THEME_PAINTINGS = {
+  dusk: new Map([[PAINTINGS.lingaGlow.src, PAINTINGS.lingaGlowDusk]]),
+};
+
+/** `content` with each passage's backdrop in `theme`'s painting of it, where the theme has one. */
+export function withThemePaintings(content, theme) {
+  const repainted = THEME_PAINTINGS[theme];
+  if (!repainted || !Array.isArray(content.sections)) return content;
+  return {
+    ...content,
+    sections: content.sections.map((section) => {
+      const painting = repainted.get(section?.backdrop?.src);
+      return painting ? { ...section, backdrop: { ...section.backdrop, ...painting } } : section;
+    }),
+  };
 }
 
 /* Prototype: the looks of the phone bottom bar under study (components/nav/tabbar/tabbar-looks.css),

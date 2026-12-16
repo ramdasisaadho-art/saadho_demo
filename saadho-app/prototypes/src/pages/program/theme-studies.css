@@ -82,7 +82,10 @@
 }
 
 /* Dusk: the evening sky over the peaks. The night is the slate blue of the far ranges, the
-   gold the last light on them; the paper and sand stay the valley's warm cream */
+   gold the last light on them; the paper and sand stay the valley's warm cream. The passage's
+   Shivalinga is repainted on a slate night of its own (study.js THEME_PAINTINGS), and
+   --night-painted is that night, the slate at its edges, so the passage's ground deepens from
+   the far ranges' slate into it and the painting dissolves into its own colour */
 :root[data-theme='dusk'] {
   --paper: var(--paper-painted);
   --paper-2: #f7e6c9;
@@ -91,6 +94,7 @@
   --surface: #fffbf1;
   --bark: #222a31;
   --bark-2: #2e3841;
+  --night-painted: #172024;
   --ochre: #e0a640;
   --ochre-soft: #f4ddb0;
   --on-dark: #f5efe5;
