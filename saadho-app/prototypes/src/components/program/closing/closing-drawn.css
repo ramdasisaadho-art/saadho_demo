@@ -1,0 +1,30 @@
+/* A program page's closing call under a Shivalinga drawn in SVG (ClosingDrawn.jsx). */
+
+/* The linga in a lamp's light: positioned and isolated, so the light lies beneath the drawing
+   and stays on the paper here */
+.closing-drawn__shrine {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  /* As wide as the column, so the light has the room it reaches for */
+  align-self: stretch;
+  /* The ring has its own air above it; below, the pool runs out into the paper, so the line
+     sits a step further off than a section's title from its words */
+  margin-bottom: var(--section-item-gap);
+  /* A soft warm pool round the stone and its ring, a little wider than tall, as the ring is */
+  --lamp-reach: 19rem;
+  --lamp-shape: 1.35;
+  --lamp-glow: 26%;
+  --lamp-glow-mid: 10%;
+  --lamp-mid-at: 48%;
+  /* Its heart at the stone, under the ring's centre */
+  --lamp-at: 46%;
+  /* The light comes up with the ring, as the drawing finishes */
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-slow);
+}
+
+/* About as wide as the line under it on a phone, wider with room; it keeps its proportions */
+.closing-drawn__linga {
+  width: clamp(12.5rem, 8rem + 12vw, 18rem);
+}

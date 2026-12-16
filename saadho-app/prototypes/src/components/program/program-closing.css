@@ -32,3 +32,45 @@
   width: var(--closing-mark);
   color: var(--section-accent, var(--clay-600));
 }
+
+/* A painting in its light: the light is the painting's own paper, gathered round it and
+   thinning into the page's, so the sheet's edge never shows and the warm paper reads as
+   lamplight */
+.program-closing__lamp--painting {
+  /* The painting's paper above and below its subject is the air round it */
+  padding-block: 0;
+  --lamp-heart: var(--paper-painted);
+  --lamp-tone: var(--paper-painted);
+  --lamp-reach: 34rem;
+  --lamp-shape: 1.6;
+  --lamp-glow: 100%;
+  --lamp-glow-mid: 60%;
+  --lamp-mid-at: 45%;
+  /* The light comes up as the painting does */
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+}
+
+/* As wide as the column on a phone, which sets its stone over the line about as the flame
+   was; no wider with room, as it is a small thing at the end. Its paper fades out from the
+   middle, past the ring and the pool, into the light round it. It comes up as the close
+   comes into view, settling a little; unlit, it is reset unseen. Reduced motion: it fades in
+   where it rests (--motion). */
+.program-closing__painting {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  opacity: 0;
+  transform: translateY(calc(6px * var(--motion)));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform 0s linear var(--dur);
+}
+
+.program-closing__painting.is-lit {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-bloom),
+    transform var(--dur-settle) var(--ease-settle);
+}

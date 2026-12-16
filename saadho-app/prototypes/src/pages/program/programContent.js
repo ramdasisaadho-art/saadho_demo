@@ -98,6 +98,12 @@ function toPhoto(raw) {
   };
 }
 
+/** A painting a passage may be set over, `{ src }` (decorative, so no alt); none without a src. */
+function toBackdrop(raw) {
+  const src = text(raw?.src);
+  return src ? { src } : undefined;
+}
+
 function toCta(raw) {
   const label = text(raw?.label);
   const href = text(raw?.href);
@@ -125,6 +131,7 @@ const CHECKS = {
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
       photo: toPhoto(raw.photo),
+      backdrop: toBackdrop(raw.backdrop),
     };
   },
 
@@ -139,6 +146,7 @@ const CHECKS = {
           tag: text(it?.tag) || undefined,
           name: text(it?.name) || undefined,
           emblem: text(it?.emblem) || undefined,
+          painting: text(it?.painting) || undefined,
         };
       })
       .filter(Boolean);
@@ -303,13 +311,15 @@ export function normalizeProgram(input, kinds) {
 /** A closing's days, strung as beads (ClosingMala): a mala's 108 at most */
 const MAX_BEADS = 108;
 
-/** The page's last word (ProgramClosing), or undefined without its line. Its marker is one of
-    the steps' brush markers; another is left out. `days` (a whole number of beads),
+/** The page's last word (ProgramClosing), or undefined without its line. Its painting needs
+    its src, and its marker is one of the steps' brush markers; another is left out. `days` (a whole number of beads),
     `deadline` ({ on: ISO date, label }) and `photo` ({ src, alt, … }) are for the designs that
     draw them; each is left out when incomplete. */
 function toClosing(raw) {
   const line = text(raw?.text);
   if (!line) return void (raw && warn('closing: needs its line, so it was left out'));
+  const painting = text(raw.painting?.src) ? raw.painting : undefined;
+  if (raw.painting && !painting) warn('closing: a painting needs its src, so it was left out');
   const mark = text(raw.mark);
   if (mark && !STEP_MARKS.has(mark)) warn(`closing: no marker "${mark}", so it was left out`);
   const days = Number.isInteger(raw.days) && raw.days > 0 && raw.days <= MAX_BEADS ? raw.days : undefined;
@@ -325,6 +335,7 @@ function toClosing(raw) {
     note: text(raw.note) || undefined,
     cta: toCta(raw.cta),
     after: text(raw.after) || undefined,
+    painting,
     mark: STEP_MARKS.has(mark) ? mark : undefined,
     days,
     deadline,

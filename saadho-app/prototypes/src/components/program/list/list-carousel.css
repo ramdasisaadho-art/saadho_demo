@@ -5,6 +5,12 @@
 .list-carousel {
   /* The emblem in the light: the size of a held flame, the figure of the section (geometry) */
   --carousel-emblem: clamp(84px, 84px + 24 * var(--type-grow), 108px);
+  /* A painted icon in its place: its square, the share of it its glow takes on each side,
+     and how long it takes to brush on (geometry of the icons; the pace of the emblem's
+     painting) */
+  --carousel-painting: calc(var(--carousel-emblem) * 1.45);
+  --carousel-painting-glow: 0.14;
+  --carousel-paint: calc(var(--dur-bloom) * 1.6);
   --carousel-gap: var(--section-head-gap);
   /* One: on a phone the page's whole column, so it stands on the same axis as the head above
      it, the next one waiting just past the screen's edge; two side by side on a tablet,
@@ -92,6 +98,39 @@
   width: var(--carousel-emblem);
   height: var(--carousel-emblem);
   color: var(--section-ink);
+}
+
+/* A painted icon in the emblem's place (figure="painting"). Its figure lies inside a glow of
+   its own, so its square is drawn larger than the emblem's for the figure to stand as tall,
+   and the glow's margin is taken back above and below, so the name keeps the emblem's
+   distance. It is brushed on from the left as it arrives, a soft edge sweeping across it, as
+   the emblem's strokes are painted on; leaving, it is wiped at once, ready to paint again.
+   Reduced motion: the sweep's play ends at once (base.css), so it simply stands painted */
+.list-carousel__painting {
+  display: block;
+  width: var(--carousel-painting);
+  height: var(--carousel-painting);
+  margin-block: calc(var(--carousel-painting) * var(--carousel-painting-glow) * -1);
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+
+.list-carousel__slide.is-lit .list-carousel__painting {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: carousel-paint var(--carousel-paint) var(--ease-calm) both;
+}
+
+@keyframes carousel-paint {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
 }
 
 /* Its name in the serif's heading, and its sentence under it in the body's sans, at the

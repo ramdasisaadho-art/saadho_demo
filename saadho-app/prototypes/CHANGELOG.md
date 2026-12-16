@@ -3,6 +3,55 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: The experiences in painted icons, a study
+
+### Added
+- A study of the Programs page's experiences ("You Begin to Experience during Sadhana"),
+  `?list=painted`: the carousel with the client's seven painted icons (Inner Peace, Focus,
+  Harmony & Alignment, Release Karmic Layers, Devotion, Sattvic Foods, Restful Sleep) in
+  place of the brush emblems, each in the lamp's light and brushed on from the left as it
+  arrives. The default, `?list=carousel`, is unchanged.
+- The content carries them: a list item's new `painting` (its src, checked by
+  `normalizeProgram`), from `PAINTED_ICONS` in `src/assets.js`, vector SVGs in
+  `src/paintings/icons/` (25 to 40 kB each, about 10 kB gzipped). `ListCarousel` draws them
+  with `figure="painting"`; an item without one keeps its emblem.
+
+## 2026-12-16: The invitation over a painted Shivalinga, a study
+
+### Added
+- A study of the Programs page's invitation ("The Inner Bhava"), `?prose=shrine`
+  (`ProseShrine`): `ProseNight`'s letter with a watercolour of a Shivalinga glowing in the
+  dark set into the night between the opening lines and Gurudev's words, his words read
+  beneath it under the diya. The painting dissolves at its edges into its own dark, which the
+  section deepens into from the night at its top; it comes up as it arrives. Prototype: the
+  painting is a PNG (`src/paintings/linga-glow.png`, 1.8 MB), to judge on the page before it
+  is drawn as an SVG. The default, `ProseNight`, is unchanged.
+- The content carries it: a prose section's new `backdrop` (`{ src }`, checked by
+  `normalizeProgram`), from `PAINTINGS` in `src/assets.js`; designs without a place for it
+  leave it out. Its dark is `--night-painted` in `theme.css`.
+
+## 2026-12-16: A Shivalinga over the Programs page's last word
+
+### Changed
+- The closing call ("Make the sankalp.") is set under a Shivalinga in watercolour in place of
+  the flame: the client's painting, traced as a vector (`src/paintings/linga-halo.svg`,
+  `assets.js` `PAINTINGS.lingaHalo`), its stone, the tripundra's three bands of ash, the
+  sindoor, its thin ring of gold and the gold pool at its foot. Its paper fades out from the
+  middle into a light of the same paper (`--paper-painted`), so no edge of the sheet shows; it
+  comes up as the close arrives, settling a little. Reduced motion: it fades in where it rests.
+  It is 2.4 MB (490 kB gzipped), loaded lazily.
+- The content chooses it: a closing's new `painting` (`{ src, alt?, width?, height? }`,
+  `ProgramContent`, checked by `normalizeProgram`), so a program of another deity keeps its
+  marker. `ProgramClosing` draws it; the marker stays for the studies.
+
+### Added
+- `?closing=drawn` (`closing/ClosingDrawn`), to compare: a Shivalinga the browser paints in SVG
+  (`components/program/Shivalinga`), an umber stone mottled where the pigment settled, the ash
+  and sindoor, standing in a pool of gold under a fine ring of gold, painted in part by part as
+  it arrives. Its pigments are in `theme.css`: `--pigment-gold`, `--pigment-umber`,
+  `--pigment-sindoor`, `--pigment-ash`.
+- The flame stays to compare too: `?closing=flame`. The study's default is `?closing=linga`.
+
 ## 2026-12-16: More room on the Programs page, phone first
 
 ### Changed

@@ -1,6 +1,6 @@
 /* The 42 Day Panchakshari Naad Sadhana, in the shape the CMS will send (ProgramContent).
    Copy from ref/PNS_1.1 Updated.docx. */
-import { PHOTOS } from '../../assets.js';
+import { PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
 
 /**
  * @typedef {object} ProgramCta
@@ -21,11 +21,16 @@ import { PHOTOS } from '../../assets.js';
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
- * @property {{ text: string, note?: string, cta?: ProgramCta, after?: string, mark?: 'dot' | 'drop' | 'flame',
+ * @property {{ text: string, note?: string, cta?: ProgramCta, after?: string,
+ *              painting?: { src: string, alt?: string, width?: number, height?: number },
+ *              mark?: 'dot' | 'drop' | 'flame',
  *              days?: number, deadline?: { on: string, label: string },
  *              photo?: { src: string, alt: string, position?: string, focus?: string } }} closing
- *   the page's last word; after: a quiet line under the call (the deadline); mark: a brush marker (icons/Ornament) set over it, the flame lit in
- *   a lamp's light (components/program/ProgramClosing). days: how many days the practice runs,
+ *   the page's last word; after: a quiet line under the call (the deadline); painting: a painting set over it on
+ *   its own paper, which fades into the page's (assets.js PAINTINGS; width and height, its size, hold its room
+ *   while it loads; alt only if it says something the words don't); mark: a brush marker
+ *   (icons/Ornament) set over it when there is no painting, the flame lit in a lamp's light
+ *   (components/program/ProgramClosing); the closing's studies draw the marker. days: how many days the practice runs,
  *   which a design may string as a mala's beads around the mark; deadline: the last day to act
  *   (ISO date) and what happens then ('Registration closes'), which a design may follow with the
  *   days left ("in 37 days"); photo: what a design may set the call over. Prototype: these
@@ -67,6 +72,8 @@ import { PHOTOS } from '../../assets.js';
  * @property {{ src: string, alt: string, position?: string, positionNarrow?: string }} [photo]
  *   a photograph the passage may open with (position frames it; positionNarrow on phones);
  *   a variant that has no place for one leaves it out
+ * @property {{ src: string }} [backdrop]  a painting the passage may be set over, its subject
+ *   at its centre (decorative); a variant that has no place for one leaves it out
  *
  * @typedef {object} ListSection  needs one item at least
  * @property {'list'} kind
@@ -87,7 +94,9 @@ import { PHOTOS } from '../../assets.js';
  * @property {string} [name]    a word or two naming it in the page's language ('Peace'), which
  *   a design that shows one experience at a time may set as its heading
  * @property {string} [emblem]  a brush emblem (icons/Emblem) to draw with it
- *   Variants without a place for tag, name or emblem leave them out
+ * @property {string} [painting]  a small painting (its src, assets.js PAINTED_ICONS) a design
+ *   may draw in its emblem's place; decorative
+ *   Variants without a place for tag, name, emblem or painting leave them out
  *
  * @typedef {object} MantraSection  needs one syllable at least
  * @property {'mantra'} kind
@@ -231,6 +240,9 @@ export const panchakshari = {
       // Prototype: pending editorial approval. Gurudev speaking with his eyes closed, for the
       // designs that open the passage with a photograph (ProseFolio, ?prose=folio)
       photo: { ...PHOTOS.listening },
+      // Prototype: a Shivalinga glowing in the dark, for the design that sets the passage over
+      // a painting (ProseShrine, ?prose=shrine)
+      backdrop: { ...PAINTINGS.lingaGlow },
     },
     {
       kind: 'mantra',
@@ -273,7 +285,8 @@ export const panchakshari = {
       eyebrow: 'Along the way',
       title: 'You Begin to Experience during Sadhana',
       // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
-      // experience's word, name and emblem
+      // experience's word, name and emblem; each painting is the client's icon for it, which the
+      // carousel's study draws in the emblem's place (?list=painted)
       emblem: 'sadhana',
       items: [
         {
@@ -281,18 +294,50 @@ export const panchakshari = {
           tag: 'शान्ति',
           name: 'Inner Peace',
           emblem: 'dhyan',
+          painting: PAINTED_ICONS.innerPeace,
         },
-        { text: 'Scattered thoughts and energies gather into a calm focus.', tag: 'एकाग्रता', name: 'Focus', emblem: 'isht' },
+        {
+          text: 'Scattered thoughts and energies gather into a calm focus.',
+          tag: 'एकाग्रता',
+          name: 'Focus',
+          emblem: 'isht',
+          painting: PAINTED_ICONS.focus,
+        },
         {
           text: 'A deep sense of harmony and oneness within.',
           tag: 'समरसता',
           name: 'Harmony & Alignment',
           emblem: 'sangha',
+          painting: PAINTED_ICONS.harmony,
         },
-        { text: 'Old layers of karma and emotional weight begin to dissolve.', tag: 'कर्म-क्षय', name: 'Release Karmic Layers', emblem: 'karma' },
-        { text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.', tag: 'भक्ति', name: 'Devotion', emblem: 'bhakti' },
-        { text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.', tag: 'सात्विक', name: 'Sattvic Foods', emblem: 'seva' },
-        { text: 'Sleep that is deep and restful.', tag: 'विश्राम', name: 'Restful Sleep', emblem: 'gyan' },
+        {
+          text: 'Old layers of karma and emotional weight begin to dissolve.',
+          tag: 'कर्म-क्षय',
+          name: 'Release Karmic Layers',
+          emblem: 'karma',
+          painting: PAINTED_ICONS.releaseKarma,
+        },
+        {
+          text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.',
+          tag: 'भक्ति',
+          name: 'Devotion',
+          emblem: 'bhakti',
+          painting: PAINTED_ICONS.devotion,
+        },
+        {
+          text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.',
+          tag: 'सात्विक',
+          name: 'Sattvic Foods',
+          emblem: 'seva',
+          painting: PAINTED_ICONS.sattvicFoods,
+        },
+        {
+          text: 'Sleep that is deep and restful.',
+          tag: 'विश्राम',
+          name: 'Restful Sleep',
+          emblem: 'gyan',
+          painting: PAINTED_ICONS.restfulSleep,
+        },
       ],
       outro: [
         { text: 'Its deepest gifts lie beyond words, unfolding within you as Shiva’s grace.', strong: true },
@@ -446,7 +491,9 @@ export const panchakshari = {
     note: '30 mins a day, for 42 days, and an open heart ready to receive Shiva’s grace & blessings on MahaShivRatri.',
     cta,
     after: 'Registration is open until 20\u00a0January\u00a02027. The sadhana begins on 23\u00a0January.',
-    // The flame, lit over the page's last word
+    // A Shivalinga in watercolour over the page's last word
+    painting: { ...PAINTINGS.lingaHalo },
+    // The flame: the marker the closing's studies light (?closing=flame, mala, ticket, numeral, vow)
     mark: 'flame',
     // The 42 days as the mala's beads, and the count of days left to register (ClosingMala, ?closing=mala)
     days: 42,

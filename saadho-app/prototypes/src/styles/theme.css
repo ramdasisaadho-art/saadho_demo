@@ -13,6 +13,7 @@
     --clay-600       the logo's rust
     --paper-painted  the paper the footer's valley is painted on (its own colours are baked
                      into the painting); a page whose --paper is this runs into it unseen
+    --night-painted  the dark a passage's painted backdrop is painted in, likewise
 
   In component CSS, colours come from here. A one-off transparency is fine as
   color-mix(in srgb, var(--token) N%, transparent).
@@ -31,6 +32,9 @@
   --surface: #fffcf7;      /* cards, form fields */
   --bark: #2d221c;         /* dark, cozy evening section */
   --bark-2: #3b2d25;
+  /* Prototype: the dark the Shivalinga backdrop is painted in (src/paintings/linga-glow.png,
+     ProseShrine); a ground of this runs into the painting unseen */
+  --night-painted: #271407;
 
   /* Clay: the logo colour, used for actions and emphasis */
   --clay-50: #fbede5;
@@ -53,6 +57,12 @@
   --pigment-violet: #8f7fc4;
   --pigment-rose: #e5806f;
   --pigment-apricot: #f2a24e;
+  /* and the Shivalinga's (components/program/Shivalinga): the gold of the pool it stands in; its
+     stone, a warm umber; the sindoor marked down it; the ash of its three bands */
+  --pigment-gold: #eba640;
+  --pigment-umber: #865a24;
+  --pigment-sindoor: #e4612b;
+  --pigment-ash: #f3e0bb;
 
   /* Text */
   --ink: #2a2019;

@@ -1,5 +1,5 @@
 /*
-  Every photo the prototype uses, in one place.
+  Every photo the prototype uses, in one place, and the paintings a page is set over.
   Originals live in ../assests. Web-sized copies (made with ImageMagick) live in
   src/photos and are imported, so Vite fingerprints and serves them efficiently.
   When `src` is null, a labelled placeholder shows where the photo goes.
@@ -21,6 +21,15 @@ import ashramAbove from './photos/ashram-above.jpg';
 import navPrograms from './photos/nav-sadhana.jpg';
 import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
+import lingaGlow from './paintings/linga-glow.png';
+import lingaHalo from './paintings/linga-halo.svg';
+import iconInnerPeace from './paintings/icons/inner-peace.svg';
+import iconFocus from './paintings/icons/focus.svg';
+import iconHarmony from './paintings/icons/harmony-alignment.svg';
+import iconReleaseKarma from './paintings/icons/release-karmic-layers.svg';
+import iconDevotion from './paintings/icons/devotion.svg';
+import iconSattvicFoods from './paintings/icons/sattvic-foods.svg';
+import iconRestfulSleep from './paintings/icons/restful-sleep.svg';
 
 /**
  * A stand-in profile photo for previewing a signed-in person with a picture (?avatar=photo).
@@ -143,4 +152,34 @@ export const NAV_PHOTOS = {
   programs: { src: navPrograms, alt: 'Gurudev with folded hands, eyes closed', position: '50% 30%', focus: '56% 45%' },
   // media-and-publishing
   teachings: { src: navTeachings, alt: 'Books by Gurudev, an open book on a stand, lamp light', position: '40% 65%', focus: '50% 60%' },
+};
+
+/**
+ * Paintings a passage may be set over (a section's `backdrop`): decorative, so no alt. Each
+ * has its subject at its centre.
+ */
+export const PAINTINGS = {
+  // Prototype: a Shivalinga glowing in the dark, in watercolour, its halo and the gold at its
+  // foot (src/paintings/linga-glow.png, 1671×941). A PNG to judge on the page before it is
+  // drawn as an SVG
+  lingaGlow: { src: lingaGlow },
+  // A Shivalinga on paper, in watercolour: its thin ring of gold, the three bands and the
+  // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
+  // (src/paintings/linga-halo.svg, a vector trace of the painting)
+  lingaHalo: { src: lingaHalo, width: 1612, height: 976 },
+};
+
+/**
+ * Small paintings an item may be drawn with in place of its brush emblem (a list item's
+ * `painting`): the client's icons in watercolour and gold, traced as vectors, each its figure
+ * in a glow of its own on transparency, in a square (src/paintings/icons). Decorative.
+ */
+export const PAINTED_ICONS = {
+  innerPeace: iconInnerPeace,
+  focus: iconFocus,
+  harmony: iconHarmony,
+  releaseKarma: iconReleaseKarma,
+  devotion: iconDevotion,
+  sattvicFoods: iconSattvicFoods,
+  restfulSleep: iconRestfulSleep,
 };
