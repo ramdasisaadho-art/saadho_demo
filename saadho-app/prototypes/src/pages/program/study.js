@@ -96,6 +96,16 @@ export function heroLookOf(params) {
   return HERO_LOOKS.includes(asked) ? asked : HERO_LOOKS[0];
 }
 
+/* Prototype: the colour themes under study (theme-studies.css), chosen the same way
+   (?theme=valley). The first is the default, styles/theme.css as it is. */
+export const THEMES = ['default', 'valley', 'marigold', 'snowline', 'deodar', 'dusk'];
+
+/** The colour theme `params` names; an unknown name falls back to the first. */
+export function themeOf(params) {
+  const asked = params.get('theme');
+  return THEMES.includes(asked) ? asked : THEMES[0];
+}
+
 /** SECTION_KINDS with each kind drawn by the variant `params` names. */
 export function studyKinds(params) {
   const kinds = { ...SECTION_KINDS };

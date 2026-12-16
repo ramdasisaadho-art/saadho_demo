@@ -3,6 +3,32 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: The colour theme in one file, and five themes to compare
+
+### Changed
+- Every colour the site wears moved out of `tokens.css` into its own file,
+  `src/styles/theme.css` (imported first, in `main.jsx`): the palette and the roles built
+  from it. The site looks exactly as before (full-page screenshots match pixel for pixel).
+  `--line-dark` is now built from `--on-dark` (the same colour), so a theme carries it.
+  `scripts/sync-himalaya.mjs` and `scripts/build-watercolor.py` read their colours from it.
+
+### Added
+- Colour themes under study, `?theme=` or the new first row of the `?study=1` switcher,
+  Theme: each sets the palette over the default on `<html>` (`data-theme`), so the header,
+  the page and the footer all wear it (`src/pages/program/theme-studies.css`, `THEMES` and
+  `themeOf` in `study.js`). All keep the logo's rust and make the page the paper the footer's
+  valley is painted on, so the page runs into the painting with no band of changing colour;
+  the rest of their colours come from the painting:
+  - `valley`: only that; the sand, sheets and lines move with the paper
+  - `marigold`: the sand a wash of the painting's marigold gold, the lamps and names in its
+    brighter gold
+  - `snowline`: the sand the grey of snow in shade, slate lines
+  - `deodar`: the night the deep olive under the painting's trees, a pale sage sand, the
+    marigold's gold
+  - `dusk`: the night the slate blue of the far ranges, a warmer gold
+  Valley, marigold and snowline keep the night, so the hero is exactly as it is; in deodar
+  and dusk the hero's foot, which fades into the night below it, follows their night.
+
 ## 2026-12-16: The program page's chosen designs, working as one page
 
 ### Added

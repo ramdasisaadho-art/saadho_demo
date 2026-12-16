@@ -12,8 +12,9 @@ code. So prototype code is not throwaway. Write it as if it ships, because it wi
 
 ```
 prototypes/                React app (npm run dev → http://localhost:5180, npm run build)
-  src/styles/              tokens.css (every design value), base.css (reset, type roles,
-                           the site-wide reduced-motion policy), motion.css (registered properties)
+  src/styles/              theme.css (every colour: the theme), tokens.css (every other
+                           design value), base.css (reset, type roles, the site-wide
+                           reduced-motion policy), motion.css (registered properties)
   src/components/          shared building blocks: Button, Avatar, BloomPhoto, ArrowList, …
   src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
                            navContent.js (checks content), useNavLayout.js (full vs compact)
@@ -76,14 +77,17 @@ Components must not know what the content is. They render whatever the content g
 
 ### 3. Design values live in tokens
 
-- **Raw values.** Component CSS uses tokens from `src/styles/tokens.css`, never raw hex or
-  `rgba()` palette colours. For a one-off transparency, use
-  `color-mix(in srgb, var(--token) N%, transparent)`. Neutral white highlights and shadow
-  tints inside a local recipe, like the glass or the button glaze, may stay literal.
-- **Global or local.** A value goes in `tokens.css` if two or more components use it, or if
-  it's a brand decision someone might change site-wide: colour, glass, depth, z-index,
-  durations, curves. Choreography and geometry only one component needs are custom
-  properties on that component's root, such as `--tone` or `--panel-h` on `.nav`.
+- **Raw values.** Component CSS uses tokens from `src/styles/theme.css` (colour) and
+  `src/styles/tokens.css` (everything else), never raw hex or `rgba()` palette colours.
+  For a one-off transparency, use `color-mix(in srgb, var(--token) N%, transparent)`.
+  Neutral white highlights and shadow tints inside a local recipe, like the glass or the
+  button glaze, may stay literal.
+- **Global or local.** A value goes in `theme.css` (a colour, glass) or `tokens.css` (the
+  rest) if two or more components use it, or if it's a brand decision someone might change
+  site-wide: colour, glass, depth, z-index, durations, curves. A colour built from another
+  is built with `var()` or `color-mix()` in `theme.css`, so a change of theme carries
+  it. Choreography and geometry only one component needs are custom properties on that
+  component's root, such as `--tone` or `--panel-h` on `.nav`.
 - **Type.** One system of roles, defined once. `tokens.css` (Type) holds the scale and each
   role's whole recipe (`--type-<role>-size`, `-lh`, `-track`, `-weight`; large roles are
   fluid from a 360px phone to a 1440px laptop); `base.css` has one class per role:
