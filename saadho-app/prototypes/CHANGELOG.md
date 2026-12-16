@@ -3,6 +3,34 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: The program page's chosen designs, working as one page
+
+### Added
+- `ListCarousel`, the list's new default (`?list=carousel`, the first chip of the `?study=1`
+  switcher's list row): `ListFocus`'s experiences at its size, each its emblem large in a
+  lamp's light with its name in gold and its sentence, laid in `ListDeck`'s row, which
+  follows a finger and snaps to each, on the night. One at a time on a phone, on the axis of
+  the head above it; two on a tablet; three on a laptop with the fourth waiting in the margin.
+  Those wholly in view are lit and their emblems painted on as they arrive; one passing
+  through the margin is dim and fades out at the screen's edge. Under the row, a dot for each,
+  drawn out in gold while it is in view, between two arrows; touching a dot brings that one
+  to the row's start (`useDeck`'s new `goTo`). The row is its own scroller (touch, trackpad,
+  the arrow keys once focused), so the page's scroll is never taken over. `ListFocus` and
+  `ListDeck` stay in the study.
+
+### Changed
+- The hero runs into a dark section below it without a seam: its shade's very foot is the
+  bark itself, and reaches two pixels past the hero's edge (which clips it), so on screens
+  whose pixel ratio puts that edge on a fraction of a pixel (2.625, 1.25, 1.5) the drifting
+  photo can no longer show as a bright hairline between the hero and `ProseNight`.
+- `StepsVerses`: with no call or note after it, the night band is the section's foot, so it
+  runs on into the dark schedule below instead of leaving a strip of sand between the two.
+  The band is the night sections' plain bark (no grain), so the two read as one night.
+- A night section after anything but the paper reaches a pixel up under what ends above it,
+  so where two dark grounds meet on a fraction of a pixel no light hairline shows between.
+- README: the program sections' chosen designs brought up to date (`ProseNight`,
+  `ListCarousel`, `MantraMandala`, `StepsVerses`, `ScheduleDays`, `FaqAsk`).
+
 ## 2026-12-15: The hero on a watercolour of waves (a study)
 
 ### Added

@@ -18,16 +18,18 @@ import './steps-verses.css';
  * over it), and in place of a number it has a lamp: its marker (a flame by default), put down
  * as it is reached, whose light comes up around it and breathes.
  * Night is the section's own here, not a surface: MahaShivRatri is the Great Night, and it is
- * one held moment at the foot of the sand. On a laptop the verses before it stand in a row,
- * over the band. Same props as StepsPlain, plus `span` for the times; of the markers only the
- * last step's is drawn.
+ * one held moment at the foot of the sand. With nothing after it (no call, no note), the band
+ * is the section's foot, so it runs on into a dark section below rather than leaving a strip
+ * of sand between them. On a laptop the verses before it stand in a row, over the band. Same
+ * props as StepsPlain, plus `span` for the times; of the markers only the last step's is drawn.
  */
 export function StepsVerses({ id, eyebrow, title, span, steps, cta, note }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
+  const nightFoot = last > 0 && !cta && !note;
   return (
-    <Section id={id} surface="sand" column={false} className="steps-verses">
+    <Section id={id} surface="sand" column={false} className={cx('steps-verses', nightFoot && 'steps-verses--night-foot')}>
       <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
       <div className="steps-verses__frame">
         <ol className="steps-verses__steps" style={{ '--from': from }}>

@@ -26,6 +26,15 @@
   background: var(--bark);
 }
 
+/* After anything but the paper, the night reaches a pixel up, under whatever ends above it.
+   Where that is dark too (the hero, a band of night at the foot of the section before), the
+   two would each only part-cover the row of pixels they share whenever it falls on a fraction
+   of one, and the lighter ground behind would show between them as a hairline. (After the
+   paper, a watercolour edge may meet it there instead, which this would underline) */
+:not(.program-section--paper) + .program-section--night {
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
 /* Watercolour edges (Section's `edges`): each stands in for the padding at its end, so the
    painting meets the surface before or after the section; the flat colour it ends on is most
    of the content's room from it. Each reaches a pixel past the section's own edge: where the

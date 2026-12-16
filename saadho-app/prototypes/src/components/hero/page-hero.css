@@ -72,16 +72,21 @@
 
 /* Dark where the words and the header sit, so both read on any photo: the header's glass
    at the top, the facts and words at the foot, a little ground on the words' side, and
-   a trace of morning light at the top right */
+   a trace of morning light at the top right. The very foot is the bark itself, so the hero
+   runs on into a night section below without a seam */
 .hero__shade {
   --dark: var(--bark);
   position: absolute;
-  inset: 0;
+  /* A little past the foot, where the hero's own edge cuts it: when that edge falls on a
+     fraction of a device pixel, the drifting photo fills the last row of pixels and the shade
+     would only part-cover it, leaving a bright hairline between the hero and a dark section
+     below */
+  inset: 0 0 -2px;
   z-index: -1;
   background:
     radial-gradient(55% 45% at 85% 0%, color-mix(in srgb, var(--on-dark) 14%, transparent), transparent 70%),
     linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), color-mix(in srgb, var(--dark) 20%, transparent) 12%, transparent 24%),
-    linear-gradient(0deg, color-mix(in srgb, var(--dark) 88%, transparent), color-mix(in srgb, var(--dark) 60%, transparent) 30%, transparent 62%),
+    linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 88%, transparent) 7%, color-mix(in srgb, var(--dark) 60%, transparent) 30%, transparent 62%),
     linear-gradient(90deg, color-mix(in srgb, var(--dark) 45%, transparent), transparent 55%);
 }
 
@@ -210,7 +215,7 @@
   .hero__shade {
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), transparent 18%),
-      linear-gradient(0deg, color-mix(in srgb, var(--dark) 92%, transparent), color-mix(in srgb, var(--dark) 72%, transparent) 42%, transparent 68%);
+      linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 92%, transparent) 7%, color-mix(in srgb, var(--dark) 72%, transparent) 42%, transparent 68%);
   }
 
   .hero__content {

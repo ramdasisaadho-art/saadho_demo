@@ -18,6 +18,7 @@ import { ListWords } from '../../components/program/list/ListWords.jsx';
 import { ListDeck } from '../../components/program/list/ListDeck.jsx';
 import { ListCards } from '../../components/program/list/ListCards.jsx';
 import { ListFocus } from '../../components/program/list/ListFocus.jsx';
+import { ListCarousel } from '../../components/program/list/ListCarousel.jsx';
 import { ListScene } from '../../components/program/list/ListScene.jsx';
 import { MantraPlain } from '../../components/program/mantra/MantraPlain.jsx';
 import { MantraRow } from '../../components/program/mantra/MantraRow.jsx';
@@ -61,7 +62,7 @@ import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
 // The first variant of a kind is its default
 export const STUDY = {
   prose: { night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
-  list: { focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
+  list: { carousel: ListCarousel, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
   mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
   steps: { verses: StepsVerses, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
   schedule: { days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },

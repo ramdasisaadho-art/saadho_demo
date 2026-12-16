@@ -103,12 +103,18 @@
   overflow-y: clip;
 }
 
+/* The band is the section's foot: no sand under it */
+.steps-verses--night-foot {
+  padding-bottom: 0;
+}
+
 .steps-verses__step--night::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0 -100vmax;
-  background: var(--paper-grain), var(--bark);
+  /* The night sections' own ground, so where the band runs on into one they are one night */
+  background: var(--bark);
 }
 
 /* The lamp, where the time would be: as tall as it, so the verse keeps its shape */

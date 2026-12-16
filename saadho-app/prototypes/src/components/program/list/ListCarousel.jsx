@@ -1,0 +1,81 @@
+import { useRef } from 'react';
+import { cx } from '../../../lib/cx.js';
+import { useInView } from '../../../lib/hooks.js';
+import { Emblem } from '../../icons/Emblem.jsx';
+import { ArrowIcon } from '../../icons/BrushIcons.jsx';
+import { Lamplight } from '../Lamplight.jsx';
+import { Section } from '../Section.jsx';
+import { Lines } from '../Lines.jsx';
+import { SectionHead, headingId } from '../SectionHead.jsx';
+import { SectionCta } from '../SectionCta.jsx';
+import { useDeck } from './useDeck.js';
+import './list-carousel.css';
+
+/**
+ * A list as a carousel on the night: ListFocus's experiences, each its emblem large in a
+ * lamp's light with its name in gold and its sentence under it, laid in ListDeck's row, which
+ * the reader leafs through with a finger as with any carousel: the row follows the finger and
+ * snaps to each. On a phone one stands in the light at a time, as in ListFocus; on a tablet
+ * two, and on a laptop three side by side, with the fourth waiting in the margin. Those wholly
+ * in view are lit, their emblems painted on as they arrive; one passing through the margin is
+ * dim, and fades out at the screen's edge.
+ *
+ * Under the row, a dot for each experience between two arrows (for a mouse): the dots of
+ * those in view drawn out in gold, and touching one brings it to the start of the row. The
+ * row is a scroller of its own (touch, a trackpad, or the arrow keys once it has focus), so
+ * the page's own scroll is never taken over. Then the closing words and the call.
+ * Same props as ListPlain; an item's `name` heads it, and without one its sentence is alone.
+ */
+export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta }) {
+  const row = useRef(null);
+  const slides = useRef([]);
+  const seen = useInView(row, 0.4);
+  const { shown, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
+
+  return (
+    <Section id={id} surface="night" column={false} className="list-carousel">
+      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" />
+      <ol ref={row} className="list-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
+        {items.map((item, i) => {
+          const lit = seen && Boolean(shown[i]);
+          return (
+            <li key={i} ref={(el) => (slides.current[i] = el)} className={cx('list-carousel__slide', lit && 'is-lit')}>
+              {item.emblem && (
+                <span className="list-carousel__light">
+                  <Lamplight lit={lit} />
+                  <Emblem className="list-carousel__emblem" name={item.emblem} drawn={lit} />
+                </span>
+              )}
+              {item.name && <h3 className="list-carousel__name t-heading">{item.name}</h3>}
+              <p className="list-carousel__text t-statement-m">{item.text}</p>
+            </li>
+          );
+        })}
+      </ol>
+      {!(atStart && atEnd) && (
+        <div className="list-carousel__controls">
+          <button type="button" className="list-carousel__step list-carousel__step--back" onClick={() => step(-1)} disabled={atStart} aria-label="Previous">
+            <ArrowIcon />
+          </button>
+          <div className="list-carousel__dots">
+            {items.map((item, i) => (
+              <button
+                key={i}
+                type="button"
+                className={cx('list-carousel__dot', shown[i] && 'is-current')}
+                aria-current={shown[i] ? 'true' : undefined}
+                aria-label={item.name ?? item.text}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+          <button type="button" className="list-carousel__step" onClick={() => step(1)} disabled={atEnd} aria-label="Next">
+            <ArrowIcon />
+          </button>
+        </div>
+      )}
+      {outro && <p className="list-carousel__outro t-lede"><Lines value={outro} /></p>}
+      {cta && <SectionCta cta={cta} />}
+    </Section>
+  );
+}
