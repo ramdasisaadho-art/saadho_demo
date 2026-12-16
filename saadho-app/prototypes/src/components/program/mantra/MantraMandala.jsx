@@ -111,10 +111,10 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
             </span>
           </div>
           {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
-          {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in t-statement-s">{om.text}</p>}
+          {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in t-statement-m">{om.text}</p>}
         </div>
       </WatercolorFrame>
-      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside t-statement-s">{om.text}</p>}
+      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside t-statement-m">{om.text}</p>}
       {body?.length > 0 && (
         <div className="mantra-mandala__body">
           {body.map((p, i) => (

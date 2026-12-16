@@ -94,15 +94,17 @@
   color: var(--section-ink);
 }
 
+/* Its name in the serif's heading, and its sentence under it in the body's sans, at the
+   room every item on the page keeps between the two */
 .list-carousel__name {
-  margin: 0 0 calc(var(--section-item-gap) / 2);
+  margin: 0 0 var(--section-eyebrow-gap);
   color: var(--carousel-gold);
   text-wrap: balance;
 }
 
 .list-carousel__text {
   margin: 0;
-  color: var(--section-ink);
+  color: var(--section-ink-2);
   text-wrap: balance;
 }
 
@@ -200,7 +202,7 @@
   max-width: var(--measure);
   margin: var(--section-head-gap) auto 0;
   text-align: center;
-  /* The sans, in the gold of the dots and the names: a quiet closing line after the serif's */
+  /* The lede, as a section's closing words are, in the gold of the dots and the names */
   color: var(--carousel-gold);
   text-wrap: balance;
 }

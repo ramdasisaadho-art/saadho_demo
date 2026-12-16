@@ -11,8 +11,9 @@ import './steps-verses.css';
 
 /**
  * Steps as verses (the numbered rows of the Stitch pages, made ours), but led by when each
- * happens rather than by a number: "Day 1", "Days 1 – 42", "Five Sundays", large, in clay, and
- * coming up as the reader comes to it, then its title in the serif and its words; between two
+ * happens rather than by a number: "Day 1", "Days 1 – 42", "Five Sundays", in clay capitals,
+ * as a section's label leads its title, and coming up as the reader comes to it, then its title
+ * in the serif's heading and its words in the body's sans; between two
  * verses, the brush's divider (rule-left · dot · rule-right) is drawn out from its dab. The last step is the night the others lead to: it
  * is set on a band of night from edge to edge (`data-nav="dark"`, so the header turns smoky
  * over it), and in place of a number it has a lamp: its marker (a flame by default), put down
@@ -59,9 +60,9 @@ export function StepsVerses({ id, eyebrow, title, span, steps, cta, note }) {
                     <Ornament className="steps-verses__flame" name={s.mark ?? 'flame'} drawn={read} />
                   </div>
                 ) : (
-                  <p className={cx('steps-verses__when t-heading', read && 'is-read')}>{s.label ?? whenOf(s, span)}</p>
+                  <p className={cx('steps-verses__when t-label', read && 'is-read')}>{s.label ?? whenOf(s, span)}</p>
                 )}
-                <h3 className="steps-verses__title t-statement-m">{s.title}</h3>
+                <h3 className="steps-verses__title t-heading">{s.title}</h3>
                 {s.text && <p className="steps-verses__text t-body">{s.text}</p>}
               </li>
             );

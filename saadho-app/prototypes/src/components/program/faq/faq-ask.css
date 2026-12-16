@@ -263,7 +263,7 @@
 }
 
 .faq-ask__entry-a {
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: var(--section-eyebrow-gap);
   color: var(--section-ink-2);
 }
 

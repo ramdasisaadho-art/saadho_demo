@@ -34,7 +34,7 @@ export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta }) {
 
   return (
     <Section id={id} surface="night" column={false} className="list-carousel">
-      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" />
+      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <ol ref={row} className="list-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
         {items.map((item, i) => {
           const lit = seen && Boolean(shown[i]);
@@ -47,7 +47,7 @@ export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta }) {
                 </span>
               )}
               {item.name && <h3 className="list-carousel__name t-heading">{item.name}</h3>}
-              <p className="list-carousel__text t-statement-m">{item.text}</p>
+              <p className="list-carousel__text t-body">{item.text}</p>
             </li>
           );
         })}

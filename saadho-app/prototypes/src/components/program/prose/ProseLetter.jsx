@@ -5,9 +5,10 @@ import './prose-letter.css';
 
 /**
  * The letter: what the letter designs of `prose` share (ProseLamp, ProseBand, ProseNight,
- * ProseSacred). Everything on one centred axis, like a letter of invitation: the head, whose
- * opening line is a felt serif line so it isn't mistaken for the reading text; the voice,
- * which each design draws in its own way (`voice`); the paragraphs; and the closing line, the
+ * ProseSacred). Everything on one centred axis, like a letter of invitation: the head and its
+ * opening lines, in the sans as every section's are (a strong one in its bold); the voice, in
+ * the serif, which each design draws in its own way (`voice`), so our words and Gurudev's are
+ * told apart by their face; the paragraphs; and the closing line, the
  * one that lingers, signed off with a stroke of the logo's wave, as if the chatter it names
  * had settled.
  *
@@ -29,7 +30,7 @@ export function ProseLetter({ id, surface, eyebrow, title, lede, body, coda, cro
         {crown}
         <SectionHead className="prose-letter__head" id={id} eyebrow={eyebrow} title={title} align="center" mark={mark} />
         <div className="prose-letter__main">
-          {lede && <SectionIntro className="prose-letter__lede" intro={lede} role="statement-xs" />}
+          {lede && <SectionIntro className="prose-letter__lede" intro={lede} />}
           {voice && <div className="prose-letter__voice">{voice}</div>}
           {body?.length > 0 && (
             <div className="prose-letter__body">

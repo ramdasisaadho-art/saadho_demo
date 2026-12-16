@@ -50,7 +50,7 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (
             <li key={i} className="schedule-days__row">
-              <p className="schedule-days__when t-statement-m">{whenOf(s.on)}</p>
+              <p className="schedule-days__when t-heading">{whenOf(s.on)}</p>
               <ScheduleTime className="schedule-days__time" session={s} zone={zone} size="body" />
               <h3 className="schedule-days__name t-body">{s.name}</h3>
             </li>

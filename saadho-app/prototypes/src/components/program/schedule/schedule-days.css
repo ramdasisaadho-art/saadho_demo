@@ -52,10 +52,11 @@
   text-wrap: balance;
 }
 
-/* The time to act on, in the gold */
+/* The time to act on, in the gold: close under its days, at the room every item on the page
+   keeps between its heading and its words; what it is follows it, closer still, as one */
 .schedule-days__time {
   --time-ink: var(--schedule-gold);
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: var(--section-eyebrow-gap);
 }
 
 .schedule-days__name {

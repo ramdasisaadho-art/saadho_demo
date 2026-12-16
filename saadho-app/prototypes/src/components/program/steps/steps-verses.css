@@ -9,7 +9,8 @@
   /* Room inside the night band, above and below its verse: a held moment, as the
      invitation's band is */
   --band-y: calc(var(--section-head-gap) * 1.25);
-  /* The lamp of the last verse: a flame the height of a time (geometry) */
+  /* The lamp of the last verse, where its time would be: a flame about as tall as a line of
+     its title (geometry) */
   --flame: 34px;
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
@@ -57,8 +58,9 @@
   isolation: isolate;
 }
 
-/* When it happens, where a verse's number would be: in clay, and coming up once the divider
-   before it has been drawn. A line of its own so a long one ("Five Sundays") wraps with grace */
+/* When it happens, where a verse's number would be: clay capitals over the title, as a section's
+   label is over its own, coming up once the divider before it has been drawn. A line of its own
+   so a long one ("Five Sundays") wraps with grace */
 .steps-verses__when {
   color: var(--section-accent);
   opacity: 0;
@@ -70,6 +72,8 @@
   opacity: 1;
 }
 
+/* The title close under its time, and its words close under it, at the room every item on
+   the page keeps between its parts */
 .steps-verses__title {
   margin-top: var(--section-eyebrow-gap);
   color: var(--section-ink);
@@ -117,7 +121,7 @@
   background: var(--bark);
 }
 
-/* The lamp, where the time would be: as tall as it, so the verse keeps its shape */
+/* The lamp, where the time would be */
 .steps-verses__flame {
   width: var(--flame);
   margin-inline: auto;
@@ -139,11 +143,14 @@
 }
 
 /* ---------- A laptop: the verses before the night in a row ----------
-   Between two, only the dab, standing at the height of the times. */
+   Between two, only the dab, standing at the height of the times. The columns keep close, now
+   the times are small: each title has the room for a short one to hold one line at the
+   heading's size */
 @container (min-width: 46rem) {
   .steps-verses__steps {
+    --verse-col-gap: calc(var(--section-head-gap) * 0.75);
     flex-flow: row wrap;
-    column-gap: calc(var(--section-head-gap) * 1.5);
+    column-gap: var(--verse-col-gap);
     row-gap: var(--section-head-gap);
     max-width: none;
   }
@@ -165,10 +172,10 @@
 
   .steps-verses__divider {
     position: absolute;
-    /* Level with the middle of the times (geometry) */
-    top: calc(var(--type-heading-size) * 0.6);
-    left: calc(var(--section-head-gap) * -0.75);
-    translate: -50% 0;
+    /* Level with the middle of the times' line (geometry) */
+    top: calc(var(--type-label-size) * var(--type-label-lh) / 2);
+    left: calc(var(--verse-col-gap) / -2);
+    translate: -50% -50%;
     margin: 0;
   }
 

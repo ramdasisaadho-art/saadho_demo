@@ -38,7 +38,7 @@ export function ListIndex({ id, eyebrow, title, intro, items, outro, cta, emblem
       <div className="list-index__spread">
         <div className="list-index__lead">
           {emblem && <Emblem className="list-index__emblem" name={emblem} />}
-          <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-s" />
+          <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} />
         </div>
         <div className="list-index__stage" aria-hidden="true">
           {tags.some(Boolean) && (

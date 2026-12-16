@@ -2,7 +2,7 @@
 
 .program-closing {
   /* The marker: a little larger than drawn, so a single flame holds the middle of the paper
-     above a line of the statement's size (geometry) */
+     above a line of the title's size (geometry) */
   --closing-mark: 24px;
 }
 

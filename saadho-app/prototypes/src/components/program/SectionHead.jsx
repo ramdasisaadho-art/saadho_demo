@@ -10,22 +10,22 @@ export const headingId = (sectionId) => `${sectionId}-title`;
  * opens the section. `id` is the section's id (Section.jsx), from which the title's id follows.
  *
  * align:     'start' | 'center'
- * introRole: the opening line's voice: 'lede' (the sans) or a felt serif line
- *            ('statement-xs' | 'statement-s'), where the text after it is also sans
- * intro:     a string, or a list of lines, each a string or { text, strong: true } (Lines)
+ * intro:     a string, or a list of lines, each a string or { text, strong: true } (Lines),
+ *            always in the lede's voice: the sans, as every section's opening is, so the serif
+ *            stays with what is named (titles, headings) and what is spoken (a quote)
  * Without `intro`, a design that sets the opening line apart draws it with SectionIntro.
  * mark:      what is drawn under the title, before the opening line: an ornament (a divider)
  *            or a small figure (a mantra's name glossed word by word); it spaces itself
  */
-export function SectionIntro({ intro, role = 'lede', className }) {
+export function SectionIntro({ intro, className }) {
   return (
-    <p className={cx('section-head__intro', `t-${role}`, className)}>
+    <p className={cx('section-head__intro t-lede', className)}>
       <Lines value={intro} />
     </p>
   );
 }
 
-export function SectionHead({ id, eyebrow, title, intro, align = 'start', introRole = 'lede', mark, className }) {
+export function SectionHead({ id, eyebrow, title, intro, align = 'start', mark, className }) {
   return (
     <header className={cx('section-head', `section-head--${align}`, className)}>
       {eyebrow && <p className="section-head__eyebrow t-label">{eyebrow}</p>}
@@ -33,7 +33,7 @@ export function SectionHead({ id, eyebrow, title, intro, align = 'start', introR
         {title}
       </h2>
       {mark}
-      {intro && <SectionIntro intro={intro} role={introRole} />}
+      {intro && <SectionIntro intro={intro} />}
     </header>
   );
 }

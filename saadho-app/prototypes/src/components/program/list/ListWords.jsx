@@ -39,7 +39,7 @@ export function ListWords({ id, eyebrow, title, intro, items, outro, cta, emblem
       className="list-words"
       edges={mountains ? { top: 'dusk-ridges', foot: 'sky-mist' } : undefined}
     >
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} introRole="statement-xs" align="center" mark={mark} />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" mark={mark} />
       <ul className="list-words__items">
         {items.map((item, i) => (
           <li key={i} className="list-words__item">

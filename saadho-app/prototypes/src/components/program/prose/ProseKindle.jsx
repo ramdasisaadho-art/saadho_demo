@@ -80,7 +80,6 @@ export function ProseKindle({ id, eyebrow, title, lede, quote, body, coda, emble
             eyebrow={eyebrow}
             title={title}
             intro={lede}
-            introRole="statement-xs"
           />
           <div className="prose-kindle__leaf">
             {quote && (

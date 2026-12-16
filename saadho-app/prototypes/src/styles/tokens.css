@@ -23,18 +23,28 @@
      can't reach (a pseudo-element, a state that switches roles), they use the role's
      tokens below. No raw sizes in components (exceptions: AGENTS.md §3).
 
+     The serif names and speaks; the sans is read and acted on. So a title, a heading, a
+     quote and a short figure (a date, a fact) are in the serif, and every sentence that is
+     read (an opening line, a paragraph, an item's words, a note) is in the sans, whatever
+     the design around it.
+
      The roles, from the largest:
        display        Satsang with Gurudev (the hero's title)            serif
-       title          a section's name: a page section, the phone menu's
-                      sections and the head of each level                 serif
-       heading        a sheet's or a card's title                         serif
-       statement-l…xs light lines that should be felt: quotes, ledes,
-                      names, facts, rows of pages (l, m, s, xs)           serif
-       lede           the sans line that opens a page, under its title    sans
-       body / body-s  reading text; smaller notes, intros in sheets       sans
+       title          a section's name: a page section (and a page's
+                      closing call), the phone menu's sections and the
+                      head of each level                                  serif
+       heading        an item's name: a sheet's or a card's title, a
+                      step's, a session's days, a question               serif
+       statement-l…xs light lines that should be felt: a quote, a felt
+                      line; short figures: facts, names in a row (l, m,
+                      s, xs)                                              serif
+       lede           the line that opens a page or a section, under its
+                      title, and a section's closing words                sans
+       body / body-s  reading text: paragraphs, an item's words, answers;
+                      smaller notes under a call, intros in sheets        sans
        meta           small secondary text: hints, times, field names     sans
        label          small letterspaced capitals: things you act on,
-                      small titles                                        sans */
+                      small titles, the time over an item's heading       sans */
 
   /* The faces. Changing typeface: --font-serif with its axes here, and the roles' weights
      below (prototype: ?serif=<id> tries candidates, fontPreview.js). */
@@ -193,7 +203,8 @@
   --section-y: clamp(64px, 10vw, 144px);
   /* Inside a page section (components/program): the same few gaps everywhere, so a variant
      of a section keeps the rhythm of the others */
-  --section-eyebrow-gap: 12px;  /* the small label sits close to the title it names */
+  --section-eyebrow-gap: 12px;  /* the small label sits close to the title it names; inside an
+                                   item, its label, heading and words sit as close */
   --section-title-gap: 16px;    /* the title and the line that opens under it read as one head */
   --section-head-gap: clamp(2rem, 2rem + 16 * var(--type-grow), 3rem);  /* head to content: 32 on a phone, a little more on a laptop */
   --section-item-gap: 20px;     /* between the items of a list: rows, steps, questions */

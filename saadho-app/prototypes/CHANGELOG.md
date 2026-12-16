@@ -3,6 +3,36 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-16: The Programs page in one type system
+
+### Changed
+- One rule for the two faces, written into `tokens.css` and the README: the serif names and
+  speaks (titles, headings, a quote, short figures), the sans is read and acted on (every
+  opening line, paragraph, item's words and note). Each part of the page now wears the same
+  role wherever it appears:
+  - Every item's name is the heading (22 → 28px): the list's names (already), and now a
+    step's title, a session's days in the schedule and the FAQ's questions (on the card and
+    on the all-answers sheet), which were the smaller statement.
+  - A section's opening lines are always the lede, the sans. The invitation's were a small
+    serif with one line a size up; they are now the lede, its strong line in the sans's
+    bold. `SectionHead` loses `introRole` (and `SectionIntro` its `role`), so no design can
+    set them otherwise; the studies that did (`ListIndex`, `ListFocus`, `ListWords`,
+    `ProseFolio`, `ProseFolioBare`, `ProseKindle`) follow.
+  - An item's words are the body, the sans: the carousel's sentences were a serif statement.
+  - A voice is `statement-m`: Gurudev's words, and now the mantra's "The mantra becomes an
+    invocation…" (was `statement-s`).
+  - The steps' times ("Day 1", "Five Sundays") are small clay capitals over the title, as a
+    section's label is over its own, where they were larger than the title under them.
+  - The closing call reads as the page's last section: its line in the title's voice (was
+    `statement-m`), its note in the lede's (was the body), both in the second ink as a
+    section's opening is.
+- Spacing by role: inside every item (a step, a slide, a session, a question) the label,
+  heading and words sit `--section-eyebrow-gap` apart (they were 6, 10 or 12px). The closing
+  call's raw gaps became the section tokens: title to note as a head's, the call as
+  `SectionCta`'s, the line under it as a schedule's note.
+- On a laptop the steps' columns sit closer (three quarters of the head gap, was one and a
+  half), now their times are small, so the shorter titles hold one line at the heading's size.
+
 ## 2026-12-16: The colour theme in one file, and five themes to compare
 
 ### Changed
