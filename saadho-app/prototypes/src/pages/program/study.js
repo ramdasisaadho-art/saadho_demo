@@ -130,18 +130,25 @@ export function themeOf(params) {
    (--night-painted, theme-studies.css). If the theme is chosen, its painting goes into the
    content in place of the other, and this goes with THEMES. */
 const THEME_PAINTINGS = {
-  dusk: new Map([[PAINTINGS.lingaGlow.src, PAINTINGS.lingaGlowDusk]]),
+  dusk: new Map([
+    [PAINTINGS.lingaGlow.src, PAINTINGS.lingaGlowDusk],
+    [PAINTINGS.tripundraMist.src, PAINTINGS.tripundraMistDusk],
+  ]),
 };
 
-/** `content` with each passage's backdrop in `theme`'s painting of it, where the theme has one. */
+/** `content` with each backdrop, a passage's or a step's, in `theme`'s painting of it, where the theme has one. */
 export function withThemePaintings(content, theme) {
   const repainted = THEME_PAINTINGS[theme];
   if (!repainted || !Array.isArray(content.sections)) return content;
+  const repaint = (part) => {
+    const painting = repainted.get(part?.backdrop?.src);
+    return painting ? { ...part, backdrop: { ...part.backdrop, ...painting } } : part;
+  };
   return {
     ...content,
     sections: content.sections.map((section) => {
-      const painting = repainted.get(section?.backdrop?.src);
-      return painting ? { ...section, backdrop: { ...section.backdrop, ...painting } } : section;
+      const shown = repaint(section);
+      return Array.isArray(shown?.steps) ? { ...shown, steps: shown.steps.map(repaint) } : shown;
     }),
   };
 }

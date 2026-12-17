@@ -25,6 +25,7 @@ import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
 import lingaHalo from './paintings/linga-halo.svg';
 import tripundraMist from './paintings/tripundra-mist.png';
+import tripundraMistDusk from './paintings/tripundra-mist-dusk.png';
 import iconInnerPeace from './paintings/icons/inner-peace.svg';
 import iconFocus from './paintings/icons/focus.svg';
 import iconHarmony from './paintings/icons/harmony-alignment.svg';
@@ -179,6 +180,11 @@ export const PAINTINGS = {
   // subject is high in the painting, the clouds below it; its edges are the night's dark.
   // A PNG to judge on the page before it is drawn as an SVG
   tripundraMist: { src: tripundraMist, focus: '50% 22.8%' },
+  // Prototype: the same tripundra for the Dusk theme, glowing gold through dark slate storm
+  // clouds (src/paintings/tripundra-mist-dusk.png, 1672×941). Painted to tripundraMist's
+  // composition, its subject at the same place and size and its edges the slate night, so it
+  // takes that one's place under that theme (pages/program/study.js THEME_PAINTINGS)
+  tripundraMistDusk: { src: tripundraMistDusk, focus: '50% 22.9%' },
 };
 
 /**
