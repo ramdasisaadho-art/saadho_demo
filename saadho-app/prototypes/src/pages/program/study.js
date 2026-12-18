@@ -3,7 +3,7 @@
    component goes into components/program/sections.js and this file, StudyProgramPage and
    StudySwitcher are deleted, with the route's use of them (src/routes.js). */
 import { createElement } from 'react';
-import { GROUNDS, PAINTINGS } from '../../assets.js';
+import { GOLD_ICONS, GOLD_ICONS_LIT, GROUNDS, PAINTINGS } from '../../assets.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { isZone } from '../../lib/viewerZone.js';
 import { ProsePlain } from '../../components/program/prose/ProsePlain.jsx';
@@ -66,11 +66,11 @@ import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
 // The first variant of a kind is its default
 export const STUDY = {
   prose: { shrine: ProseShrine, night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
-  list: { 'gold-ink': goldOnTeal('fill', GROUNDS.tealInk), gold: goldOnTeal('page'), 'gold-night': goldOnTeal('surface'), 'gold-pool': goldOnTeal('pool'), painted: ListCarouselPainted, carousel: ListCarousel, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
+  list: { 'gold-lit': ListCarouselLit, 'gold-ink': goldOnTeal('fill', GROUNDS.tealInk), gold: goldOnTeal('page'), 'gold-night': goldOnTeal('surface'), 'gold-pool': goldOnTeal('pool'), painted: ListCarouselPainted, carousel: ListCarousel, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
   mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
   steps: { vibhuti: StepsVersesVibhuti, verses: StepsVerses, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
-  schedule: { days: ScheduleDays, 'days-light': ScheduleDaysLight, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
-  faq: { ask: FaqAsk, 'ask-dark': FaqAskDark, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
+  schedule: { 'days-light': ScheduleDaysLight, days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
+  faq: { 'ask-dark': FaqAskDark, ask: FaqAsk, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
 };
 
 /** The carousel with each experience's painted icon in its emblem's place */
@@ -87,6 +87,21 @@ function goldOnTeal(groundBlend, ground = GROUNDS.tealClouds) {
   return function ListCarouselGold(props) {
     return createElement(ListCarousel, { ...props, figure: 'gold', ground, groundBlend });
   };
+}
+
+/* Each gold icon's lit twin, found by its file: its src without the query, which the dev
+   server stamps afresh when a file changes, so a page open across a change can hold the same
+   icon under two srcs */
+const fileOf = (src) => String(src).split('?')[0];
+const LIT_ICONS = new Map(Object.entries(GOLD_ICONS).map(([key, src]) => [fileOf(src), GOLD_ICONS_LIT[key]]));
+
+/** The carousel with each icon lit, as in the client's lit grid: in its amber, giving off a
+    glow with gold dust drifting in it, each in a cloud of the client's midnight mist that
+    dissolves into the page's own night on every side. If it
+    is chosen, the content's icons become the lit ones and this goes */
+function ListCarouselLit(props) {
+  const items = props.items.map((item) => ({ ...item, gold: LIT_ICONS.get(fileOf(item.gold)) ?? item.gold }));
+  return createElement(ListCarousel, { ...props, items, figure: 'gold', glow: true });
 }
 
 /** The verses with the night's painting, the tripundra in its mist, in the flame's place */
@@ -179,9 +194,41 @@ export function withThemePaintings(content, theme) {
   };
 }
 
+/* Prototype: the painting the passage's shrine is set over (ProseShrine), chosen the same way
+   (?shrine=ardhanarishvara): each in place of the content's Shivalinga, found by its src. The
+   first is the default, the client's choice; `linga` is the content's own painting. A choice
+   wins over the theme: the theme
+   repaints the Shivalinga only (THEME_PAINTINGS), so once it is replaced there is nothing to
+   repaint, and the choice brings its own night (shrine-studies.css). If one is chosen, its
+   painting goes into the content in place of the Shivalinga, and this goes. */
+export const SHRINES = { ardhanarishvara: PAINTINGS.ardhanarishvara, linga: null };
+
+/** The shrine's painting `params` names; an unknown name falls back to the first. */
+export function shrineOf(params) {
+  const asked = params.get('shrine');
+  return Object.hasOwn(SHRINES, asked) ? asked : Object.keys(SHRINES)[0];
+}
+
+/** Whether a section is set over the Shivalinga, the painting a shrine choice replaces. */
+export function isShrineSection(section) {
+  return section?.backdrop?.src === PAINTINGS.lingaGlow.src;
+}
+
+/** `content` with the Shivalinga a passage is set over in `shrine`'s painting, when it names one. */
+export function withShrine(content, shrine) {
+  const painting = SHRINES[shrine];
+  if (!painting || !Array.isArray(content.sections)) return content;
+  return {
+    ...content,
+    sections: content.sections.map((s) => (isShrineSection(s) ? { ...s, backdrop: { ...painting } } : s)),
+  };
+}
+
 /* Prototype: the looks of the phone bottom bar under study (components/nav/tabbar/tabbar-looks.css),
-   chosen the same way (?tabbar=orb). The first is the default, tabbar.css as it is. */
-export const TABBAR_LOOKS = ['default', 'ring', 'orb', 'arch', 'rise', 'island'];
+   chosen the same way (?tabbar=orb). The first is the default, the client's choice; the plain
+   look (PLAIN_TABBAR) is tabbar.css as it is, and sets no look on the page. */
+export const TABBAR_LOOKS = ['brush-contrast', 'default', 'ring', 'orb', 'arch', 'rise', 'island', 'brush', 'brush-orb'];
+export const PLAIN_TABBAR = 'default';
 
 /** The bottom bar's look `params` names; an unknown name falls back to the first. */
 export function tabbarLookOf(params) {

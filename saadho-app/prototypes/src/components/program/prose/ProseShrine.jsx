@@ -10,7 +10,8 @@ import './prose-shrine.css';
 /**
  * Prose as a letter read in a shrine at night: ProseNight's letter, with the passage's
  * painting (its `backdrop`) set into the night between our words and Gurudev's. Its subject
- * glows faintly there, under the opening lines, and his words are read beneath it, under the
+ * (the painting's centre, or its `focus`) glows faintly there, under the opening lines, and
+ * his words are read beneath it, under the
  * diya (LampVoice), whose own light is turned down so the painting stays the one glow. The
  * painting comes up as it arrives and dissolves into the night at its edges, under the words
  * around it. Without a backdrop it is the letter alone. Same props as ProsePlain.
@@ -19,7 +20,12 @@ export function ProseShrine({ quote, emblem, invocation, backdrop, ...letter }) 
   const ref = useRef(null);
   const lit = useInView(ref, 0.4);
   const painting = backdrop && (
-    <div ref={ref} className={cx('prose-shrine__painting', lit && 'is-lit')} aria-hidden="true">
+    <div
+      ref={ref}
+      className={cx('prose-shrine__painting', lit && 'is-lit')}
+      aria-hidden="true"
+      style={backdrop.focus && { '--focus-x': backdrop.focus.x, '--focus-y': backdrop.focus.y }}
+    >
       <img className="prose-shrine__image" src={backdrop.src} alt="" decoding="async" />
     </div>
   );

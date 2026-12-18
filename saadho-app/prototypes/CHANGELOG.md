@@ -3,6 +3,111 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-18: The chosen designs are the defaults
+
+### Changed
+- The program page opens with the client's choices, each now first in its study, the others
+  kept to compare: the schedule on the paper (`?schedule=days-light`), the questions on the
+  night (`?faq=ask-dark`), the painted bottom bar with its contrasting centre
+  (`?tabbar=brush-contrast`), and the Ardhanarishvara behind the shrine
+  (`?shrine=ardhanarishvara`). The mandala, the shrine passage and the lit carousel were
+  already the defaults. The plain bottom bar is named (`PLAIN_TABBAR`, `default`) rather than
+  being whichever look is first.
+
+## 2026-12-18: The experiences' icons lit, with gold dust
+
+### Added
+- `?list=gold-lit`, now the carousel's starting design (also in the List row of `?study=1`):
+  the experiences' gold icons drawn as the client's reference paints them, lit. Their paint is
+  the reference's amber, deep orange in the shadows to pale yellow in the light
+  (`src/paintings/gold-icons-lit/`, `GOLD_ICONS_LIT`): `scripts/trace-gold-icons.py` now also
+  writes each trace in that amber, carrying every colour along the paint's lightness from the
+  gold grid to the lit one (`../assests/gold-icons/wellness-icons-lit.png`), so the bowl, which
+  has no lit painting, is lit like the others, and the set is matched as a whole to the lit
+  painting's mean colour. The study finds each icon's lit twin by its file, so a page left open
+  while the dev server re-stamps an icon's src still shows the lit one. Each icon gives off a soft orange halo round its
+  strokes, brushed on with it, light enough that the strokes stay crisp (`--pigment-ember`;
+  gold light on the dark mixed toward olive). Each comes to rest in a cloud
+  of the client's midnight mist on the page's own night, one across the row's places (round the
+  icon on a phone, an even band behind two or three), still as the icons pass over it, while the mist inside drifts the same way at a fifth of the row's
+  speed, so it lies further back (a parallax on the row's scroll; still under reduced motion): the mist's wisps alone, as a mask
+  (`components/program/list/mist.webp`, made seamless across by `scripts/build-ground.py` from
+  `../assests/grounds/nebula-mist.png`), lit warm along the icons' waves and grey-blue above
+  and below, dissolving into the night at its ends, top and foot, so the corners, the head and
+  the words stand on the night alone, as in the client's mockup. There is no lamp's pool, which muddied the night. Specks of gold dust drift
+  slowly up round it and glint (`GoldDust`, `components/program/GoldDust.jsx`), only while it
+  is in view. Reduced motion: the dust holds still where it lies.
+
+### Changed
+- The carousel (every design of it) follows the finger as it is leafed through: each
+  experience comes up as it enters the page's column, its figure growing to its size and its
+  words drifting in a little behind it, and goes down the same way as it leaves, its words
+  first, so one's words are gone before the next one's come (a scroll-driven view timeline per
+  slide; where the browser has none, those in view are lit as before). Its icons are painted on
+  once, as the row comes into view, so one arriving is already painted instead of crossing
+  empty and brushing on after it stops. Reduced motion: nothing grows or drifts; the fades
+  stay. The previous gold look stays
+  at `?list=gold-ink`.
+
+## 2026-12-18: The Ardhanarishvara behind the shrine, a study
+
+### Added
+- `?shrine=ardhanarishvara` (or the Shrine row of `?study=1`): the passage set over the
+  Shivalinga's painting shows the Ardhanarishvara in its place, Shiva and Shakti as one figure,
+  the night half under the crescent and the lit half in warm light, in a fine ring of gold
+  (`src/paintings/ardhanarishvara.png`, `PAINTINGS.ardhanarishvara`). It brings the slate night
+  it is painted in (`--night-painted`, `src/pages/program/shrine-studies.css`), so it runs into
+  the section unseen, and wins over a theme's repainting of the Shivalinga. The content keeps
+  the Shivalinga (`linga`, the default).
+
+### Changed
+- The shrine honours its painting's `focus`, as a backdrop's other places do: the painting and
+  its fade are centred on it (the Ardhanarishvara's face sits high in its painting). Without
+  one, as the Shivalinga, it is centred as before.
+
+## 2026-12-18: The painted bottom bar, a study
+
+### Added
+- The phone bottom bar painted after the client's concept, `?tabbar=brush` (also in the
+  Bottom bar row of `?study=1`). Glass across the screen with a paper grain in it, tinted so
+  lightly that it takes the colour of what passes beneath as you scroll: cream over the page,
+  the night over the night, rust over the clay band, teal over a teal ground (deepened over a
+  dark section, so the colour comes through rich), with a fine rim along its top. The
+  client's icons are brushed in ink on the light and in gold on the dark: the home under its
+  arch, the sun rising over the water, the lotus, the joined palms and Menu's three strokes;
+  the words are in the serif. The current tab's icon is lit and lifted into a brushed enso
+  that rises over the bar's edge, in a soft glow, its words a step heavier on a stroke of the
+  client's brush in gold (the top one of Menu's strokes, traced on its own); the enso
+  paints itself round from where the brush lands as the bar rises on a page, and as a tab
+  becomes current (under reduced motion it fades in whole). Teachings has no drawing of its
+  own yet, so it keeps its line drawing.
+- `?tabbar=brush-orb`: the same bar with the current tab's drawing on a disc raised half out
+  of the bar, a lens of what passes beneath that changes with it as the bar's glass does: over
+  a dark section a jewel of that colour, deepened and richer (a rust bead over the clay, deep
+  teal over teal, deep slate over the night), its drawing in cream, its rim gold; over the
+  cream page a raised pearl of the paper, its drawing in rust, its rim apricot. Lit from above
+  with the paper's grain in it, a soft shadow beneath and a warm light about it; it swells into
+  place as the bar rises and as a tab becomes current (under reduced motion it fades in).
+- `?tabbar=brush-contrast`: the same disc in a colour set against what passes beneath rather
+  than taken from it: over a dark section (the night, teal, a photo) an ember of orange, bright
+  enough to hold over the clay band too; over the cream page the logo's clay, deep against the
+  light paper and one with the current tab's rust words (a deep teal was tried there first, and
+  fought the warm paper); its drawing in cream on both. A lens that turned the colour beneath
+  to its opposite was tried first: it gave dull maroon over teal and a harsh cyan over the clay.
+- In the painted looks the bar holds the menu: it shows from the top of the page, and the
+  header keeps only Sign in (or you), its ☰ shown only as the open menu's ×, fading in with the
+  header's light; closing the menu, focus returns to the bar's Menu (`menuInBar`, `App.jsx`, from
+  `<html data-tabbar>`; `MenuButton`'s `closeOnly`; `TabBar`'s `menuRef`). A phone on its side,
+  where the bar steps aside, keeps the ☰ (`TABBAR_HIDDEN` in `lib/breakpoints.js`, the bar's
+  CSS asking the same). The hero keeps its words clear of a bar shown from the top, its shade
+  rising with them (`--tabbar-room-top`, 0 where the bar rises only once you scroll).
+- The icons and the enso are traced as vectors by `scripts/trace-tab-brush.py` from the
+  paintings in `../assests/tab-brush` (into `src/components/nav/tabbar/brush/`): one colour
+  each, the paint's strength in its opacity, so the bar paints them in any colour through
+  them as masks, their dry-brush grain and wisps showing in it. The five share one
+  artboard, so they keep the sizes and line they were painted in.
+- `TabBar` puts each icon's name on it (`data-icon`), for a look to paint its own drawing.
+
 ## 2026-12-18: The experiences in gold on teal, a study
 
 ### Added

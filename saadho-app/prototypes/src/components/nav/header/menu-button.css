@@ -74,3 +74,40 @@
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__burger {
   display: grid;
 }
+
+/* ---------- Only the menu's × (closeOnly: the bottom bar's Menu opens the menu) ----------
+   Out of the row, lying over its right end just where it would stand (the row is its
+   anchor in the compact layout: navbar.css), so Sign in (or your circle) keeps the end.
+   At rest it is out of sight and out of reach. */
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__burger--close-only {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--gutter);
+  margin-block: auto;
+}
+
+.nav__burger--close-only:not([aria-expanded='true']) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* It fades in with the header's light, as the menu's ripple (spreading from the bar) reaches
+   the header and Sign in steps away (signin-menu.css); already clay by then, so the × simply
+   appears where Sign in was */
+.nav--menu .nav__burger--close-only {
+  transition:
+    color 200ms var(--ease-tone),
+    opacity var(--tone-t);
+}
+
+/* As the menu closes (the header letting go: .nav--folding) it fades with the header's light,
+   crossing back with Sign in, then rests out of reach. Any other time (arriving on a page,
+   the bar's look changing) it is simply not there, with nothing to fade */
+.nav--folding .nav__burger--close-only:not([aria-expanded='true']) {
+  transition:
+    color var(--tone-t),
+    opacity var(--tone-t),
+    visibility 0s linear calc(var(--tone-delay) + var(--tone));
+}

@@ -3,7 +3,7 @@ import { cx } from '../../lib/cx.js';
 import { prefersReducedMotion } from '../../lib/motion.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { normalizeProgram } from './programContent.js';
-import { CLOSINGS, HERO_LOOKS, SECTION_NAV_MARKS, SECTION_NAV_STATES, STUDY, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, tabbarLookOf, themeOf, variantOf } from './study.js';
+import { CLOSINGS, HERO_LOOKS, SECTION_NAV_MARKS, SECTION_NAV_STATES, SHRINES, STUDY, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, isShrineSection, shrineOf, tabbarLookOf, themeOf, variantOf } from './study.js';
 import { MOUNTAIN_PLACES, mountainsOf, mountainsParam, washOf } from './watercolorStudy.js';
 import './study-switcher.css';
 
@@ -11,8 +11,9 @@ import './study-switcher.css';
  * Prototype: a small pill that opens a sheet with one row per section kind on the page: its
  * name, which scrolls to the section, and its variants as chips, the one on show marked.
  * Above them, a row for the colour theme of the whole site (?theme=, themeOf), one for the
- * phone bottom bar's look (?tabbar=, tabbarLookOf), and one for the hero's look (?hero=), whose
- * name scrolls to the top.
+ * phone bottom bar's look (?tabbar=, tabbarLookOf), one for the hero's look (?hero=), whose
+ * name scrolls to the top, and one for the painting the passage's shrine is set over
+ * (?shrine=, shrineOf), whose name scrolls to that passage.
  * Shown with ?study=1 (StudyProgramPage). Esc closes it and returns to the pill. After the
  * kinds, a row for the closing call (?closing=), whose name scrolls to the page's end. Its last row
  * turns the section navigator on, off, or on with a Join (?sectionnav=, withSectionNav), and
@@ -33,6 +34,12 @@ export function StudySwitcher({ content, params, onChoose }) {
     }
     return [...seen.values()];
   }, [content]);
+
+  // The passage set over the Shivalinga, whose painting the shrine row chooses; none, no row
+  const shrineAt = useMemo(
+    () => normalizeProgram(content, SECTION_KINDS).sections.find(isShrineSection)?.id,
+    [content],
+  );
 
   // The navigator's state on show: as the address asks, or else as the content has it
   const navState = useMemo(() => {
@@ -62,6 +69,7 @@ export function StudySwitcher({ content, params, onChoose }) {
   const scrollToClosing = () => document.getElementById('main')?.scrollIntoView({ behavior: behavior(), block: 'end' });
   const closing = closingNameOf(params);
   const heroLook = heroLookOf(params);
+  const shrine = shrineOf(params);
   const theme = themeOf(params);
   const tabbarLook = tabbarLookOf(params);
 
@@ -139,6 +147,26 @@ export function StudySwitcher({ content, params, onChoose }) {
               ))}
             </div>
           </div>
+          {shrineAt && (
+            <div className="study-switcher__row">
+              <button type="button" className="study-switcher__kind t-body-s t-strong" onClick={() => scrollTo(shrineAt)}>
+                Shrine
+              </button>
+              <div className="study-switcher__chips">
+                {Object.keys(SHRINES).map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className={cx('study-switcher__chip', 't-meta', name === shrine && 'is-current')}
+                    aria-pressed={name === shrine}
+                    onClick={() => onChoose('shrine', name)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {rows.map((s) => (
             <div key={s.kind} className="study-switcher__row">
               <button type="button" className="study-switcher__kind t-body-s t-strong" onClick={() => scrollTo(s.id)}>

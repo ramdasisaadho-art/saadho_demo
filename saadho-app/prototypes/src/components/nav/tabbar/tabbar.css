@@ -1,10 +1,13 @@
 /* =========================================================
-   Phone bottom bar: rises once you scroll
+   Phone bottom bar: rises when the app shows it (TabBar.jsx, shown)
    ========================================================= */
 
 /* Only in the compact layout (logo · Sign in · ☰), which useNavLayout sets on <html>. --tabbar-room is
    the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar),
-   with anything a look of the bar reaches above its height (--tabbar-reach: tabbar-looks.css) */
+   with anything a look of the bar reaches above its height (--tabbar-reach: tabbar-looks.css).
+   --tabbar-room-top is the room it takes at the very top of the page, for what fills the first
+   screen (the hero) to keep clear of: none, as the bar rises only once you scroll (unset, 0); a
+   look that shows it from the top sets it to --tabbar-room (tabbar-looks.css) */
 .tabbar {
   display: none;
 }
@@ -17,7 +20,8 @@
   display: grid;
 }
 
-/* A phone on its side: too short a screen to give up its foot (the menu holds every shortcut) */
+/* A phone on its side: too short a screen to give up its foot (the menu holds every shortcut).
+   Script asks the same (TABBAR_HIDDEN, lib/breakpoints.js): there the header keeps its ☰ */
 @media (max-height: 520px) {
   :root[data-nav-layout='compact'] {
     --tabbar-room: 0px;
@@ -583,7 +587,7 @@
   }
 }
 
-/* Reduced motion: the bar is simply there once you scroll, instead of rising (its
+/* Reduced motion: the bar is simply there when shown, instead of rising (its
    glass still changes tone gently); a selected tab's wave fades in instead of drawing
    out. The press's spring, ring and play are keyframes, which end at once (base.css) */
 @media (prefers-reduced-motion: reduce) {

@@ -20,6 +20,13 @@ then its colours are matched once to the painting's (the mean colour of the pain
 with resvg). No glow and no ground: they sit on the teal they were painted on, and the page
 lights them. Re-run this when a painting changes; never edit the SVG files by hand.
 
+The same icons are also written lit (src/paintings/gold-icons-lit, assets.js GOLD_ICONS_LIT), in
+the amber of wellness-icons-lit.png, the grid repainted as if it gave off light: every colour of
+the trace is carried from the gold paint's ramp to the lit paint's by its place in the paint's
+lightness, so the bowl, which has no lit painting, is lit as the others are; then the set is
+matched as a whole to the lit painting's mean colour, one gain for all. Its glow is still the
+page's.
+
 Run from prototypes/:  python3 scripts/trace-gold-icons.py   (needs Pillow, numpy, scipy,
 resvg_py, and potrace on the PATH). Pass icon names, comma-separated, to trace only those.
 """
@@ -39,6 +46,8 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/gold-icons'))
 OUT = os.path.normpath(os.path.join(HERE, '../src/paintings/gold-icons'))
+OUT_LIT = os.path.normpath(os.path.join(HERE, '../src/paintings/gold-icons-lit'))
+LIT = ('wellness-icons.png', 'wellness-icons-lit.png')   # the grid in gold, and repainted lit
 
 S = 4                                  # traced at S x the painting's resolution
 P = 20                                 # room round each icon's box, painting px
@@ -238,6 +247,50 @@ def svg_of(j):
         f'<title id="{p}-title">{j["title"]}</title>', '<defs>', *defs, '</defs>', *body, '</svg>', ''])
 
 
+luma = lambda rgb: rgb @ np.array([.299, .587, .114], np.float32)
+
+
+def inner_paint(im):
+    """Where an image is paint, well inside its strokes: clear of the ground, and of the glow
+    round them in the lit painting."""
+    s = im[..., 0] - im[..., 2]
+    core = np.percentile(s[s > 40], 90)
+    return ndi.binary_erosion(s > 0.5 * core, iterations=2)
+
+
+def paint_of(name):
+    """A painting's paint, well inside its strokes."""
+    im = np.asarray(Image.open(os.path.join(SRC, name)).convert('RGB')).astype(np.float32)
+    return im[inner_paint(im)]
+
+
+def lit_ramp(n=33):
+    """The gold paint's lightness and the lit paint's colour at the same places in each one's
+    range of lightness (quantiles), so a colour of the gold paint finds its lit one."""
+    gold, lit = paint_of(LIT[0]), paint_of(LIT[1])
+    qs = np.linspace(0, 1, n)
+    ly = luma(lit)
+    order = np.argsort(ly)
+    band = len(lit) // (n - 1) // 2
+    cols = np.array([np.median(lit[order[max(0, i - band):i + band + 1]], 0)
+                     for i in (qs * (len(lit) - 1)).astype(int)])
+    return np.quantile(luma(gold), qs), cols
+
+
+def lit_of(j, ramp, gain=(1, 1, 1)):
+    """An icon's layers in the lit paint: each colour carried along the ramp by its lightness,
+    then by the lit set's gain (its calibration)."""
+    ys, cols = ramp
+
+    def carry(h):
+        y = luma(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32))
+        return hexc([np.interp(y, ys, cols[:, c]) * gain[c] for c in range(3)])
+
+    return dict(j, body=dict(j['body'], fill=carry(j['body']['fill'])),
+                washes=[dict(w, fill=carry(w['fill'])) for w in j['washes']],
+                tones=[dict(t, fill=carry(t['fill'])) for t in j['tones']])
+
+
 def render(svg, bg, z=1):
     png = resvg_py.svg_to_bytes(svg_string=svg, width=ART_W * z, height=ART_H * z)
     r = np.asarray(Image.open(io.BytesIO(bytes(png))).convert('RGBA')).astype(np.float32) / 255
@@ -253,7 +306,10 @@ def reference(j, src, sc):
 
 
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT_LIT, exist_ok=True)
+ramp = lit_ramp()
 report = {}
+lit = []
 for name, (src, x0, x1, y0, y1, sc, title, opts) in ICONS.items():
     if ONLY and name not in ONLY:
         continue
@@ -267,8 +323,24 @@ for name, (src, x0, x1, y0, y1, sc, title, opts) in ICONS.items():
     j = build(name, src, x0, x1, y0, y1, sc, title, opts, gain)
     svg = svg_of(j)
     open(os.path.join(OUT, name + '.svg'), 'w').write(svg)
+    lit.append((name, src, sc, j))
     out = render(svg, bgc)
     err = np.abs(out[paint] - ref[paint]).mean()
     report[name] = dict(kb=round(len(svg) / 1024, 1), gain=gain.round(3).tolist(), mae=round(float(err), 1),
                         tones=len(j['tones']), washes=len(j['washes']))
     print(name, report[name], flush=True)
+
+# The lit set, calibrated once as a whole: the traced tones lean to the paint's darker bands, so
+# the icons of the lit grid are rendered and their paint's mean colour matched to the lit
+# painting's, and that one gain is given to every lit icon, the bowl's too
+gains = []
+for name, src, sc, j in lit:
+    if src != LIT[0]:
+        continue
+    ref = reference(j, LIT[1], sc)
+    out = render(svg_of(lit_of(j, ramp)), np.median(ref[~ndi.binary_dilation(inner_paint(ref), iterations=12)], 0))
+    gains.append(ref[inner_paint(ref)].mean(0) / out[inner_paint(out)].mean(0))
+lit_gain = np.clip(np.mean(gains, 0), 0.9, 1.25) if gains else np.ones(3)
+for name, src, sc, j in lit:
+    open(os.path.join(OUT_LIT, name + '.svg'), 'w').write(svg_of(lit_of(j, ramp, lit_gain)))
+print('lit gain', lit_gain.round(3).tolist(), 'per icon', [g.round(3).tolist() for g in gains])
