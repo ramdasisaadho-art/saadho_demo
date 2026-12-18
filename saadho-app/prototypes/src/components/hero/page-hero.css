@@ -148,7 +148,7 @@
 
 /* The text button takes its colour from here: cream on the photo */
 .hero__ctas {
-  margin-top: 36px;
+  margin-top: var(--cta-gap-above);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -19,6 +19,12 @@
   text-wrap: balance;
 }
 
+/* The title's last words, in the section's accent (gold on the night) */
+.section-head__title-em {
+  font-style: normal;
+  color: var(--section-accent);
+}
+
 .section-head__intro {
   margin-top: var(--section-title-gap);
   color: var(--section-ink-2);

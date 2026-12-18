@@ -39,7 +39,7 @@ import './list-carousel.css';
  * ground, groundBlend: a texture (its src) laid on the night, and how it meets the page
  * (Section's).
  */
-export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, figure = 'emblem', glow = false, ground, groundBlend }) {
+export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro, cta, figure = 'emblem', glow = false, ground, groundBlend }) {
   const row = useRef(null);
   const slides = useRef([]);
   const seen = useInView(row, 0.4);
@@ -49,7 +49,7 @@ export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, fig
 
   return (
     <Section id={id} surface="night" column={false} ground={ground} groundBlend={groundBlend} className={cx('list-carousel', gold && 'list-carousel--gold', glowing && 'list-carousel--glow')}>
-      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div className="list-carousel__stage">
         {glowing && <div className="list-carousel__mist" aria-hidden="true" />}
         <ol ref={row} className={cx('list-carousel__row', seen && 'is-seen')} tabIndex={0} aria-labelledby={headingId(id)}>

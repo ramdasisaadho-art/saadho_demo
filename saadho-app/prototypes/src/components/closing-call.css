@@ -33,12 +33,12 @@
 
 .closing-call__cta {
   display: flex;
-  margin-top: var(--section-head-gap);
+  margin-top: var(--cta-gap-above);
 }
 
 /* The line under the call: smaller and quieter than the note above it */
 .closing-call__after {
-  margin-top: var(--section-title-gap);
+  margin-top: var(--cta-gap-below);
   max-width: var(--measure);
   color: var(--ink-2);
   text-wrap: balance;

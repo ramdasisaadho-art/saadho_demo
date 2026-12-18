@@ -15,11 +15,12 @@ import './program-closing.css';
  * lamp's light comes up around it, then breathes. Without one, the marker: the flame, the one
  * the page keeps for a lamp, is lit the same way: put down in gold, its light coming up around
  * it. The Invitation at the top lit the diya; at the end only its flame is left, kept burning
- * for the reader to carry into the 42 days. Another marker (a dot, a drop) is put down unlit;
+ * for the reader to carry into the 21 days. Another marker (a dot, a drop) is put down unlit;
  * without either this is the plain call.
  *
- * text, note?, cta?: as ClosingCall; painting?: { src, alt?, width?, height? } (assets.js
- * PAINTINGS); mark?: 'dot' | 'drop' | 'flame' (icons/Ornament), drawn when there is no painting.
+ * text, note?, cta?: as ClosingCall; painting?: { src, alt?, width?, height?, blank? } (assets.js
+ * PAINTINGS; `blank` is its paper above and below its subject, as shares of its height: the
+ * close takes it back so the subject sits --icon-gap-above and -below from what is round it); mark?: 'dot' | 'drop' | 'flame' (icons/Ornament), drawn when there is no painting.
  */
 export function ProgramClosing({ painting, mark, ...call }) {
   const ref = useRef(null);
@@ -35,6 +36,15 @@ export function ProgramClosing({ painting, mark, ...call }) {
         height={painting.height}
         loading="lazy"
         decoding="async"
+        style={
+          painting.blank && painting.width && painting.height
+            ? {
+                '--painting-blank-top': painting.blank.top,
+                '--painting-blank-bottom': painting.blank.bottom,
+                '--painting-ratio': painting.height / painting.width,
+              }
+            : undefined
+        }
       />
     </div>
   ) : (

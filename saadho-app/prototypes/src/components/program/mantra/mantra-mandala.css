@@ -174,6 +174,100 @@
   height: 28px;
 }
 
+/* A syllable that can be chosen: a ring around its letter, drawn in the accent when chosen.
+   Its layer lets the pointer through, so the buttons of every layer can be reached */
+.mantra-mandala__syllable {
+  pointer-events: none;
+}
+
+.mantra-mandala__pick {
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--ring));
+  top: calc(var(--cy) - cos(var(--a)) * var(--ring));
+  translate: -50% -50%;
+  width: calc(var(--script) * 1.5);
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color var(--dur-quick) var(--ease-calm);
+}
+
+.mantra-mandala__pick[aria-pressed='true'] {
+  border-color: var(--section-accent);
+}
+
+.mantra-mandala__pick:focus-visible {
+  outline: 2px solid var(--section-accent);
+  outline-offset: 3px;
+}
+
+/* The syllables as a row of choices, the one on show held in the accent */
+.mantra-mandala__meanings {
+  max-width: 26em;
+  margin: var(--section-item-gap) auto 0;
+}
+
+.mantra-mandala__chooser {
+  display: flex;
+  justify-content: center;
+  gap: var(--section-eyebrow-gap);
+  margin-bottom: var(--section-title-gap);
+}
+
+.mantra-mandala__choice {
+  min-width: 3.25em;
+  padding: 0.6em 1em;
+  border: 1px solid color-mix(in srgb, var(--section-ink) 30%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--section-ink-2);
+  cursor: pointer;
+  transition: border-color var(--dur-quick) var(--ease-calm), color var(--dur-quick) var(--ease-calm), background-color var(--dur-quick) var(--ease-calm);
+}
+
+.mantra-mandala__choice[aria-pressed='true'] {
+  border-color: var(--section-accent);
+  background: color-mix(in srgb, var(--section-accent) 16%, transparent);
+  color: var(--section-accent);
+}
+
+.mantra-mandala__choice:focus-visible {
+  outline: 2px solid var(--section-accent);
+  outline-offset: 2px;
+}
+
+/* Every reading stacked in one place, so the room is the tallest's and nothing moves when
+   another is chosen */
+.mantra-mandala__readings {
+  display: grid;
+}
+
+.mantra-mandala__meaning {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-quick) var(--ease-calm), visibility 0s linear var(--dur-quick);
+}
+
+.mantra-mandala__meaning[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.mantra-mandala__meaning-name {
+  color: var(--section-accent);
+}
+
+.mantra-mandala__meaning-text {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
 /* The mala's beads on the ring between the syllables, in the tone's bead colour, each
    touched in turn after the syllable before it */
 .mantra-mandala__bead {
@@ -309,6 +403,9 @@
        far that ring stands off the disc (geometry) */
     --disc: 600px;
     --disc-ring: 12px;
+    /* Its corners, and the room above its figure and below its readings (geometry) */
+    --disc-corner: 6rem;
+    --disc-pad: 2.5rem;
     --lines-wrap: pretty;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -360,9 +457,8 @@
     justify-self: start;
     /* The outer ring, not the disc, stands on the column's edge */
     margin-inline-start: var(--disc-ring);
-    aspect-ratio: 1;
-    padding: 0;
-    border-radius: 50%;
+    padding-block: var(--disc-pad);
+    border-radius: var(--disc-corner);
   }
 
   .mantra-mandala__band::before {
@@ -379,7 +475,7 @@
     position: absolute;
     inset: calc(var(--disc-ring) / -2);
     border: 3px solid var(--ochre);
-    border-radius: 50%;
+    border-radius: calc(var(--disc-corner) + var(--disc-ring) / 2);
     pointer-events: none;
   }
 

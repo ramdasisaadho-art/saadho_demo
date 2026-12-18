@@ -27,6 +27,7 @@ One hierarchy for the whole site. Each role is a complete recipe defined once in
 | label | `.t-label` | sans 600, uppercase | 12px |
 | signature | `.t-signature` | script (Italianno) | 40px |
 
+
 Component CSS sets colour and layout only; where a class can't reach, it uses the role's shorthand, `font: var(--font-<role>)`. To change the serif, change `--font-serif` and `--serif-axes` in `tokens.css`. To compare candidates first, use `?serif=` and `?specimen=type` below.
 
 ## Preview helpers

@@ -93,6 +93,11 @@
   opacity: 1;
 }
 
+/* The title's last words in the carousel's gold, as the names under the icons */
+.list-carousel__head .section-head__title-em {
+  color: var(--carousel-gold);
+}
+
 /* The emblem, across the slide's width so the lamp has room to reach */
 .list-carousel__light {
   position: relative;
@@ -101,7 +106,7 @@
   align-self: stretch;
   display: grid;
   place-items: center;
-  margin-bottom: var(--section-item-gap);
+  margin-bottom: var(--icon-gap-below);
   --lamp-reach: 20rem;
   --lamp-glow: 34%;
   --lamp-glow-mid: 12%;
@@ -154,7 +159,7 @@
    baseline, a low glow along the ground, as a lamp lights the floor it stands on. It comes
    up with the slide, and fades as it leaves */
 .list-carousel--gold {
-  --carousel-gold-icon: calc(var(--carousel-emblem) * 1.8);
+  --carousel-gold-icon: calc(var(--carousel-emblem) * 1.3);
   --gold-floor: color-mix(in srgb, var(--ochre) 34%, transparent);
   --gold-floor-mid: color-mix(in srgb, var(--ochre) 14%, transparent);
   --gold-floor-low: color-mix(in srgb, var(--ochre) 4%, transparent);
@@ -499,5 +504,11 @@
 @media (min-width: 64rem) {
   .list-carousel {
     --slide-w: calc((100% - var(--carousel-gap) * 2) / 3);
+  }
+
+  /* A name stays on one line, centred on its slide: a long one runs a little into the gap
+     either side (the gap is far wider than the few pixels it takes) */
+  .list-carousel__name {
+    white-space: nowrap;
   }
 }

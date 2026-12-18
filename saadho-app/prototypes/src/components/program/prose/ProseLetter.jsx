@@ -25,16 +25,15 @@ import './prose-letter.css';
  *   'aligned' two axes only: the head on the left, standing as you read; everything read, the
  *             voice too, in one column on the right.
  */
-export function ProseLetter({ id, layout = 'split', surface, eyebrow, title, lede, body, coda, crown, mark, voice, signOff, className }) {
+export function ProseLetter({ id, layout = 'split', surface, eyebrow, title, titleEm, lede, body, coda, crown, mark, voice, signOff, className }) {
   const sign = signOff || (coda && <span className="prose-letter__wave" aria-hidden="true" />);
   return (
     <Section id={id} surface={surface} column={false} className={cx('prose-letter', `prose-letter--${layout}`, className)}>
       <div className="prose-letter__sheet">
         {crown}
-        <SectionHead className="prose-letter__head" id={id} eyebrow={eyebrow} title={title} align="center" mark={mark} />
+        <SectionHead className="prose-letter__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" mark={mark} />
         <div className="prose-letter__main">
           {lede && <SectionIntro className="prose-letter__lede" intro={lede} role="lede" />}
-          {voice && <div className="prose-letter__voice">{voice}</div>}
           {body?.length > 0 && (
             <div className="prose-letter__body">
               {body.map((p, i) => (
@@ -44,6 +43,7 @@ export function ProseLetter({ id, layout = 'split', surface, eyebrow, title, led
               ))}
             </div>
           )}
+          {voice && <div className="prose-letter__voice">{voice}</div>}
           {(coda || sign) && (
             <div className="prose-letter__close">
               {coda && <p className="prose-letter__coda t-statement-s">{coda}</p>}

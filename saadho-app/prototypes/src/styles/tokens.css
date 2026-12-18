@@ -229,6 +229,13 @@
      so each item reads as one and the items stand apart */
   --section-eyebrow-gap: 14px;  /* a small label over the title or heading it names */
   --section-text-gap: 16px;     /* inside an item: its heading to its words */
+  /* A call (a button): from what it follows, and to the quiet line right under it */
+  --cta-gap-above: var(--section-item-gap);
+  --cta-gap-below: var(--section-title-gap);
+  /* An icon: from the edge of the section to the art of one that leads it (the painting's own
+     paper taken back, ProgramClosing), and from its art to the words it stands over */
+  --icon-gap-above: var(--section-item-gap);
+  --icon-gap-below: var(--section-title-gap);
   --section-title-gap: 20px;    /* a section's title to the line that opens under it; a call to
                                    the quiet line under it */
   --section-head-gap: clamp(3rem, 3rem + 16 * var(--type-grow), 4rem);  /* head to content: 48 on a phone, 64 on a laptop */

@@ -29,7 +29,7 @@ import './steps-verses.css';
  *   marker's light does, its mist behind the title and words. A last step without one keeps
  *   its marker.
  */
-export function StepsVerses({ id, eyebrow, title, span, steps, cta, note, figure = 'mark' }) {
+export function StepsVerses({ id, eyebrow, title, titleEm, intro, span, steps, cta, note, figure = 'mark' }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
@@ -37,7 +37,7 @@ export function StepsVerses({ id, eyebrow, title, span, steps, cta, note, figure
   const painting = figure === 'painting' && last > 0 ? steps[last].backdrop : undefined;
   return (
     <Section id={id} surface="sand" column={false} className={cx('steps-verses', nightFoot && 'steps-verses--night-foot')}>
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div className="steps-verses__frame">
         <ol className="steps-verses__steps" style={{ '--from': from }}>
           {steps.map((s, i) => {

@@ -63,6 +63,19 @@
   margin-top: var(--section-text-gap);
 }
 
+/* An eyebrow over its days, in the span's colour, at the gap a section's label keeps */
+.schedule-days__day {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--schedule-mark);
+}
+
+.schedule-days__text {
+  max-width: 24em;
+  margin-top: calc(var(--section-text-gap) / 2);
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
 .schedule-days__name {
   margin-top: calc(var(--section-text-gap) / 2);
   color: var(--section-ink-2);

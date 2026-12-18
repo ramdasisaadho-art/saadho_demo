@@ -177,7 +177,7 @@ const CHECKS = {
       .map((s, i) => {
         const sound = text(s?.sound);
         if (!sound) return void warn(`${why} syllable ${i + 1}: needs its sound, so it was left out`);
-        return { sound, element: text(s.element), script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
+        return { sound, element: text(s.element), meaning: text(s.meaning) || undefined, script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
       })
       .filter(Boolean);
     if (!syllables.length) return null;
@@ -224,6 +224,7 @@ const CHECKS = {
     const spanOk = isDay(text(raw.span?.start)) && Number.isInteger(days) && days > 0 && days <= MAX_SPAN;
     if (raw.span && !spanOk) warn(`${why}: a span needs an ISO start and 1 to ${MAX_SPAN} days, so it was left out`);
     return {
+      intro: text(raw.intro) || undefined,
       span: spanOk ? { start: text(raw.span.start), days } : undefined,
       steps,
       cta: toCta(raw.cta),
@@ -245,7 +246,7 @@ const CHECKS = {
             // An end is optional (a session that simply begins); one that isn't a time is dropped
             const to = CLOCK.test(text(s?.to)) ? text(s.to) : undefined;
             const ok = name && on.length && on.every(isDay) && CLOCK.test(from);
-            return ok ? { name, text: text(s?.text) || undefined, on: [...new Set(on)].sort(), from, to } : void warn(`${at} session ${j + 1}: needs a name, ISO dates and an HH:MM time, so it was left out`);
+            return ok ? { name, day: text(s?.day) || undefined, text: text(s?.text) || undefined, on: [...new Set(on)].sort(), from, to } : void warn(`${at} session ${j + 1}: needs a name, ISO dates and an HH:MM time, so it was left out`);
           })
           .filter(Boolean);
         if (!label || !sessions.length) return void warn(`${at}: needs a label and a session, so it was left out`);
@@ -310,7 +311,7 @@ export function normalizeProgram(input, kinds) {
     const id = uniqueKey(base, (k) => used.has(k) || used.has(`${k}-title`));
     if (id !== raw.id) warn(`${where}: id "${raw.id ?? ''}" is used as "${id}"`);
     used.add(id).add(`${id}-title`);
-    sections.push({ kind, id, eyebrow: text(raw.eyebrow) || undefined, title, ...fields });
+    sections.push({ kind, id, eyebrow: text(raw.eyebrow) || undefined, title, titleEm: text(raw.titleEm) || undefined, ...fields });
     navItems.push({ id, label: text(raw.navLabel) || title });
   });
   // The answers' links to sections, now that every section's id is known

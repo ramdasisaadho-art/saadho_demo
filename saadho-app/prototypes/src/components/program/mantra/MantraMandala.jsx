@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { SECTION_SPLIT } from '../../../lib/breakpoints.js';
 import { cx } from '../../../lib/cx.js';
 import { useInView, useMediaQuery } from '../../../lib/hooks.js';
@@ -33,6 +33,10 @@ const BEADS_BETWEEN = 2;
  * as a card of its colour, on the right, so the mantra is read beside the words about it, not
  * under them, and what Om is stands under the head's lines instead of in the band, as the line the paragraph turns on, in the serif. Same props as MantraPlain.
  *
+ * Where the syllables carry a `meaning`, each can be chosen (hover, focus, tap) and what its
+ * element is in the reader is read under the figure, in the band, the first on show to begin with; a row
+ * of the sounds under it chooses them too.
+ *
  * tone: the band's colour, a design choice rather than content (MantraMandalaGold sets it).
  *   'clay': cream words on clay, the light added to it (screen) as the invitation's diya's;
  *           the band is `data-nav="dark"`, so the header turns smoky over it.
@@ -45,9 +49,37 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
   // On a laptop what Om is stands with the words about the mantra, not inside its band
   const beside = useMediaQuery(SECTION_SPLIT);
   const n = syllables.length;
+  const [picked, setPicked] = useState(0);
+  const meant = syllables.some((s) => s.meaning);
   // Where each syllable stands on the ring (a share of a turn, from the top, clockwise)
   const at = (i) => `${i / n}turn`;
   const wash = useWash(tone, id);
+  // Under the figure, in the band
+  const meanings = meant && (
+    <div className="mantra-mandala__meanings">
+      <div className="mantra-mandala__chooser" role="group" aria-label="The syllables">
+        {syllables.map((s, i) => (
+          <button
+            key={i}
+            type="button"
+            className="mantra-mandala__choice t-label"
+            aria-pressed={i === picked}
+            onClick={() => setPicked(i)}
+          >
+            {s.sound}
+          </button>
+        ))}
+      </div>
+      <div className="mantra-mandala__readings" aria-live="polite">
+        {syllables.map((s, i) => (
+          <div key={i} className="mantra-mandala__meaning" data-on={i === picked || undefined} aria-hidden={i !== picked}>
+            <p className="mantra-mandala__meaning-name t-label">{[s.sound, s.element].filter(Boolean).join(' · ')}</p>
+            {s.meaning && <p className="mantra-mandala__meaning-text t-body">{s.meaning}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
   return (
     <Section id={id} column={false} className={cx('mantra-mandala', `mantra-mandala--${tone}`)}>
       <div className="mantra-mandala__layout">
@@ -79,6 +111,17 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
             <ol className="mantra-mandala__ring">
               {syllables.map((s, i) => (
                 <li key={i} className="mantra-mandala__syllable" style={{ '--i': i, '--a': at(i) }}>
+                  {meant && (
+                    <button
+                      type="button"
+                      className="mantra-mandala__pick"
+                      aria-pressed={i === picked}
+                      aria-label={[s.sound, s.element].filter(Boolean).join(', ')}
+                      onClick={() => setPicked(i)}
+                      onPointerEnter={() => setPicked(i)}
+                      onFocus={() => setPicked(i)}
+                    />
+                  )}
                   {s.script ? (
                     <Invocation className="mantra-mandala__script" text={s.script} size="xxl" written={recited} />
                   ) : (
@@ -110,6 +153,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
               )}
             </span>
           </div>
+          {meanings}
           {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
           {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in mantra-mandala__om-line t-lede">{om.text}</p>}
           {/* On a phone the words about the sadhana are said on the band itself, under the figure */}

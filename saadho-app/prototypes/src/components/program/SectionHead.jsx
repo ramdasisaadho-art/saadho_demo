@@ -9,6 +9,8 @@ export const headingId = (sectionId) => `${sectionId}-title`;
  * The head of a content section: a small label, the title and, optionally, the line that
  * opens the section. `id` is the section's id (Section.jsx), from which the title's id follows.
  *
+ * titleEm:   the title's last words, set apart in the section's accent colour (a design may
+ *            put them on a line of their own, ProseLetter does) (the title alone still names the section, in the navigator and for readers)
  * align:     'start' | 'center'
  * intro:     a string, or a list of lines, each a string or { text, strong: true } (Lines),
  *            always in the lede's voice: the sans, as every section's opening is, so the serif
@@ -25,12 +27,14 @@ export function SectionIntro({ intro, className }) {
   );
 }
 
-export function SectionHead({ id, eyebrow, title, intro, align = 'start', mark, className }) {
+export function SectionHead({ id, eyebrow, title, titleEm, intro, align = 'start', mark, className }) {
   return (
     <header className={cx('section-head', `section-head--${align}`, className)}>
       {eyebrow && <p className="section-head__eyebrow t-label">{eyebrow}</p>}
       <h2 className="section-head__title t-title" id={headingId(id)}>
         {title}
+        {titleEm && ' '}
+        {titleEm && <em className="section-head__title-em">{titleEm}</em>}
       </h2>
       {mark}
       {intro && <SectionIntro intro={intro} />}

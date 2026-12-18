@@ -9,13 +9,11 @@
   /* Room inside the night band, above and below its verse: a held moment, as the
      invitation's band is */
   --band-y: calc(var(--section-head-gap) * 1.25);
-  /* The lamp of the last verse: a flame the height of a time (geometry) */
-  --flame: var(--icon-lamp);
+  /* The lamp of the last verse, where its time would be: a flame about as tall as a line of
+     its title (geometry) */
+  --flame: 34px;
   /* The band's colour runs past the page's edges and is cut there, without a scrollbar */
   overflow-x: clip;
-  /* The night is the section's last word: its band runs down to the section's foot, with no
-     sand left under it, so it meets the next section as one surface turning into another */
-  padding-bottom: 0;
 }
 
 .steps-verses__frame {
@@ -77,8 +75,7 @@
 /* The title close under its time, and its words close under it, at the gaps every item on
    the page keeps between its parts */
 .steps-verses__title {
-  /* Close under its time, so the two read as one heading, with a little air between */
-  margin-top: calc(var(--section-eyebrow-gap) / 2);
+  margin-top: var(--section-eyebrow-gap);
   color: var(--section-ink);
   text-wrap: balance;
 }
@@ -98,11 +95,11 @@
 }
 
 /* ---------- The last verse: the Great Night ----------
-   Clay from edge to edge (a layer behind it, as wide as any screen, which the section clips
-   at its sides), as the mantra's band, its parts in that band's colours; its lamp in gold, lit. */
+   Night from edge to edge (a layer behind it, as wide as any screen, which the section clips
+   at its sides), its parts in the night's colours; its lamp in gold, lit. */
 .steps-verses__step--night {
-  --section-ink: var(--on-clay);
-  --section-ink-2: color-mix(in srgb, var(--on-clay) 82%, transparent);
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
   isolation: isolate;
   margin-top: var(--verse-gap);
   padding-block: var(--band-y);
@@ -120,7 +117,8 @@
   position: absolute;
   z-index: -1;
   inset: 0 -100vmax;
-  background: var(--paper-grain), var(--clay-600);
+  /* The night sections' own ground, so where the band runs on into one they are one night */
+  background: var(--bark);
 }
 
 /* The lamp, where the time would be */
@@ -256,7 +254,7 @@
     content: '';
     position: absolute;
     bottom: 0;
-    inset-inline: calc(var(--section-head-gap) * -0.75);
+    inset-inline: calc(var(--verse-col-gap) / -2);
     height: 1px;
     background: color-mix(in srgb, var(--section-accent) 45%, transparent);
   }
@@ -271,19 +269,14 @@
 
   .steps-verses__divider {
     position: absolute;
-    /* On the rule: under the time, which is a line of the heading's leading and its padding (geometry) */
-    top: calc(var(--type-heading-size) * var(--type-heading-lh) + var(--section-eyebrow-gap));
-    left: calc(var(--section-head-gap) * -0.75);
+    /* On the rule: under the time, which is a line of the label's leading and its padding (geometry) */
+    top: calc(var(--type-label-size) * var(--type-label-lh) + var(--rule-y, 0px));
+    left: calc(var(--verse-col-gap) / -2);
     translate: -50% -50%;
     margin: 0;
   }
 
   .steps-verses__rule {
     display: none;
-  }
-
-  /* The rule is a little under the time, so the title leaves it less room */
-  .steps-verses__when + .steps-verses__title {
-    margin-top: calc(var(--section-eyebrow-gap) / 2);
   }
 }

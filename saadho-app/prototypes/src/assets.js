@@ -190,8 +190,9 @@ export const PAINTINGS = {
   lingaGlowDusk: { src: lingaGlowDusk },
   // A Shivalinga on paper, in watercolour: its thin ring of gold, the three bands and the
   // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
-  // (src/paintings/linga-halo.svg, a vector trace of the painting)
-  lingaHalo: { src: lingaHalo, width: 1612, height: 976 },
+  // (src/paintings/linga-halo.svg, a vector trace of the painting). `blank` is its paper above
+  // and below its subject as shares of its height, which the close takes back (ProgramClosing)
+  lingaHalo: { src: lingaHalo, width: 1612, height: 976, blank: { top: 0.215, bottom: 0.157 } },
   // Prototype: Ardhanarishvara, Shiva and Shakti as one figure, in watercolour: his half in
   // blue-grey night mist under the crescent moon, hers in warm orange light, a fine ring of
   // halo round their head and clouds all about, on a slate night

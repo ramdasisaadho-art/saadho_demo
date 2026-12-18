@@ -27,6 +27,11 @@
   margin-bottom: var(--letter-voice-gap);
 }
 
+/* The title's last words stand on a line of their own */
+.prose-letter__head .section-head__title-em {
+  display: block;
+}
+
 .prose-letter__main {
   margin-top: var(--letter-voice-gap);
 }
@@ -92,7 +97,10 @@
     grid-column: 1 / -1;
   }
 
+  /* The head stands beside everything read, so the paragraphs follow the opening lines at their
+     own gap, not under the head's height */
   .prose-letter--split .prose-letter__head {
+    grid-row: 1 / span 3;
     text-align: start;
   }
 
@@ -108,7 +116,15 @@
     max-width: var(--letter-w);
   }
 
-  /* The voice stands on the page's own axis, under both: centred */
+  /* The opening lines start level with the title (under the eyebrow's line and its gap) and
+     are followed by the paragraphs as one paragraph follows another */
+  .prose-letter--split .prose-letter__lede {
+    margin-top: calc(var(--type-label-size) * var(--type-label-lh) + var(--section-eyebrow-gap));
+    margin-bottom: var(--section-para-gap);
+  }
+
+  /* The voice stands on the page's own axis, under both: centred (it follows the paragraphs in
+     the markup, so on a phone too the words of the letter are read before it) */
   .prose-letter--split .prose-letter__voice {
     grid-column: 1 / -1;
     text-align: center;
