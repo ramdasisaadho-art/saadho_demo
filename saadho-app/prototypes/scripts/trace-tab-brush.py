@@ -66,9 +66,10 @@ BODY_F = 0.42                           # the outline: this share of the paint's
 # Not fainter: below it is the glow round the strokes on the paper, which made a soft halo
 WASH, REACH = 0.26, 2
 # The paint's opacity by its strength (share of it: the opacity from there up), the first the
-# body's. Its weakest is about half, as in the painting: a higher floor flattens the streaks
-# into even paint at the bar's size
-LEVELS = [(BODY_F, 0.45), (0.55, 0.72), (0.68, 0.9), (0.8, 1)]
+# body's. Its weakest is a little over half: lower, the ground shows through the thin paint and
+# dulls it (the gold went muddy over the rust); higher flattens the streaks into even paint at
+# the bar's size
+LEVELS = [(BODY_F, 0.6), (0.55, 0.78), (0.68, 0.92), (0.8, 1)]
 SIGMA = 0.5                             # the strength's smoothing before it is cut, painting px
 # The streaks drawn for the bar's size (above), painting px: the brush's direction over ALONG[0],
 # the strength smoothed ALONG[1] along it and ALONG[2] across; then deepened DEEPEN[1] times its
@@ -340,7 +341,7 @@ def write(name, j, w, h, d, ox, oy):
     ys, xs = slice(max(0, -oy), min(d.shape[0], h - oy)), slice(max(0, -ox), min(d.shape[1], w - ox))
     ref[ys.start + oy:ys.stop + oy, xs.start + ox:xs.stop + ox] = np.clip(d[ys, xs] / core, 0, 1)
     paint = ref > 0.5
-    # covered: painted at all (the weakest paint is drawn a little under half, LEVELS)
+    # covered: painted at all (the weakest paint is drawn a little over half, LEVELS)
     print(f'{name:8s} {len(svg) / 1024:5.1f} KB  covers {(a[paint] > 0.3).mean():.0%} of the paint, '
           f'{((a > 0.5) & ~(ref > 0.2)).sum() / max(1, paint.sum()):.0%} outside it, '
           f'opacity off by {np.abs(a - ref)[ref > 0.1].mean():.2f}', flush=True)
