@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { cx } from '../../../lib/cx.js';
 import { useViewerZone } from '../../../lib/viewerZone.js';
 import { Tabs } from '../../Tabs.jsx';
 import { Section } from '../Section.jsx';
@@ -34,8 +35,10 @@ function whenOf(on) {
  * The batches' `tag` (their hour in Devanagari) is not drawn: the time says morning or
  * evening. The default design of `schedule`. Same props as SchedulePlain, plus `cta`, `note`,
  * and a batch's own `localTime` where it has one.
+ * surface: its ground, a design choice rather than content: 'night' (the default, its span and
+ *   times in gold) or a light one, 'paper' or 'sand' (in the clay that reads on them).
  */
-export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batchesLabel, localTime, notes, cta, note }) {
+export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batchesLabel, localTime, notes, cta, note, surface = 'night' }) {
   const [batch, choose] = useBatch(id, batches);
   const viewer = useViewerZone();
   // In the order the days come; sessions on the same days keep the content's order
@@ -44,7 +47,7 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
     [batch],
   );
   return (
-    <Section id={id} surface="night" column={false} className="schedule-days">
+    <Section id={id} surface={surface} column={false} className={cx('schedule-days', surface === 'night' && 'schedule-days--night')}>
       <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<ScheduleSpan batches={batches} />} />
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">

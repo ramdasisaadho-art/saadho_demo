@@ -158,6 +158,7 @@ const CHECKS = {
           name: text(it?.name) || undefined,
           emblem: text(it?.emblem) || undefined,
           painting: text(it?.painting) || undefined,
+          gold: text(it?.gold) || undefined,
         };
       })
       .filter(Boolean);

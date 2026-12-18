@@ -49,6 +49,107 @@
   box-shadow: 0 -1px 0 var(--bark);
 }
 
+/* A ground (Section's `ground`): the section laid on a texture, repeated across, which meets
+   the page one of four ways (`groundBlend`):
+     page:    it dissolves at its top and foot into the surfaces before and after it, as a
+              wash's edge does into the paper, so the page passes into it and out of it
+              rather than meeting it at a line
+     surface: the section keeps its borders and its own flat colour, and the texture fades
+              into that colour at its top and foot, as a painting dissolves into the night
+     pool:    the same, the texture held in a soft pool round the section's middle, fading
+              into the section's colour toward every edge
+     fill:    the texture to the section's borders, where it meets the page at a line as a
+              surface does (no mask)
+   The fades at the ends are masks painted with soft clouds leaning as the texture's do
+   (ground/edge-*.webp, by scripts/build-ground.py), repeated across at their own
+   proportions; the middle between them is solid, overlapping both by a pixel so no seam
+   shows */
+.program-section--grounded {
+  position: relative;
+  isolation: isolate;
+}
+
+.program-section--grounded::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--section-ground) 50% 0 / auto 100% repeat-x;
+  pointer-events: none;
+}
+
+.program-section--ground-page::before,
+.program-section--ground-surface::before {
+  -webkit-mask:
+    url('./ground/edge-top.webp') 0 0 / auto var(--ground-edge) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--ground-edge) - 1px) / 100% calc(100% - var(--ground-edge) * 2 + 2px) no-repeat,
+    url('./ground/edge-foot.webp') 0 100% / auto var(--ground-edge) repeat-x;
+  mask:
+    url('./ground/edge-top.webp') 0 0 / auto var(--ground-edge) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--ground-edge) - 1px) / 100% calc(100% - var(--ground-edge) * 2 + 2px) no-repeat,
+    url('./ground/edge-foot.webp') 0 100% / auto var(--ground-edge) repeat-x;
+}
+
+/* Into the page: under the texture is the colour of the surface on each side, the paper's
+   unless that is the sand or the night, meeting behind its solid middle; the room for each
+   edge is added to the padding, so the words always stand on the texture */
+.program-section--ground-page {
+  --ground-edge: calc(var(--section-y) * 1.25);
+  --ground-before: var(--paper);
+  --ground-after: var(--paper);
+  padding-block: calc(var(--section-y) + var(--ground-edge) * 0.35);
+  background: linear-gradient(var(--ground-before) 50%, var(--ground-after) 50%);
+}
+
+.program-section--sand + .program-section--ground-page {
+  --ground-before: var(--paper-2);
+}
+
+.program-section--night + .program-section--ground-page {
+  --ground-before: var(--bark);
+}
+
+.program-section--ground-page:has(+ .program-section--sand) {
+  --ground-after: var(--paper-2);
+}
+
+.program-section--ground-page:has(+ .program-section--night) {
+  --ground-after: var(--bark);
+}
+
+/* Its top is the surface before it, so the night's reach a pixel up (above) would only
+   underline it */
+.program-section.program-section--ground-page {
+  box-shadow: none;
+}
+
+/* Where a dark ground is solid enough for the header to turn light over it: inside its
+   dissolving edges (Section marks this, not the section) */
+.program-section__ground-mark {
+  position: absolute;
+  inset: calc(var(--ground-edge) * 0.55) 0;
+  pointer-events: none;
+}
+
+/* Into its own colour: long fades, since two darks meet in them and a short one would show
+   where the texture stops; within the padding and a little past it */
+.program-section--ground-surface {
+  --ground-edge: calc(var(--section-y) * 1.6);
+}
+
+/* A pool: an oval round the middle, a little above it, where the content's weight is; eased
+   (a half-way stop) so its rim never shows as a line */
+.program-section--ground-pool::before {
+  --ground-pool: radial-gradient(
+    ellipse 72% 62% at 50% 46%,
+    #000 30%,
+    rgb(0 0 0 / 0.5) 66%,
+    transparent
+  );
+  -webkit-mask-image: var(--ground-pool);
+  mask-image: var(--ground-pool);
+}
+
 /* Watercolour edges (Section's `edges`): each stands in for the padding at its end, so the
    painting meets the surface before or after the section; the flat colour it ends on is most
    of the content's room from it. Each reaches a pixel past the section's own edge: where the

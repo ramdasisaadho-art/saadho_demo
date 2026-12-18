@@ -25,29 +25,33 @@ import './list-carousel.css';
  * row is a scroller of its own (touch, a trackpad, or the arrow keys once it has focus), so
  * the page's own scroll is never taken over. Then the closing words and the call.
  * Same props as ListPlain; an item's `name` heads it, and without one its sentence is alone.
- * figure: what stands in the light, 'emblem' (the default) or 'painting', the item's painted
- * icon, brushed on as it arrives as the emblem is painted; an item without one keeps its emblem.
+ * figure: what stands in the light, 'emblem' (the default); 'painting', the item's painted
+ * icon, brushed on as it arrives as the emblem is painted; or 'gold', its icon brushed in gold,
+ * brushed on the same way with a warm glow of its own; an item without one keeps its emblem.
+ * ground, groundBlend: a texture (its src) laid on the night, and how it meets the page
+ * (Section's).
  */
-export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, figure = 'emblem' }) {
+export function ListCarousel({ id, eyebrow, title, intro, items, outro, cta, figure = 'emblem', ground, groundBlend }) {
   const row = useRef(null);
   const slides = useRef([]);
   const seen = useInView(row, 0.4);
   const { shown, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
+  const gold = figure === 'gold';
 
   return (
-    <Section id={id} surface="night" column={false} className="list-carousel">
+    <Section id={id} surface="night" column={false} ground={ground} groundBlend={groundBlend} className={cx('list-carousel', gold && 'list-carousel--gold')}>
       <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <ol ref={row} className="list-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
         {items.map((item, i) => {
           const lit = seen && Boolean(shown[i]);
-          const painting = figure === 'painting' ? item.painting : undefined;
+          const painting = figure === 'painting' || gold ? item[figure] : undefined;
           return (
             <li key={i} ref={(el) => (slides.current[i] = el)} className={cx('list-carousel__slide', lit && 'is-lit')}>
               {(painting || item.emblem) && (
                 <span className="list-carousel__light">
                   <Lamplight lit={lit} />
                   {painting ? (
-                    <img className="list-carousel__painting" src={painting} alt="" aria-hidden="true" decoding="async" />
+                    <img className={cx('list-carousel__painting', gold && 'list-carousel__painting--gold')} src={painting} alt="" aria-hidden="true" decoding="async" />
                   ) : (
                     <Emblem className="list-carousel__emblem" name={item.emblem} drawn={lit} />
                   )}

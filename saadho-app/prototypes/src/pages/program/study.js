@@ -3,6 +3,7 @@
    component goes into components/program/sections.js and this file, StudyProgramPage and
    StudySwitcher are deleted, with the route's use of them (src/routes.js). */
 import { createElement } from 'react';
+import { GROUNDS, PAINTINGS } from '../../assets.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { isZone } from '../../lib/viewerZone.js';
 import { ProsePlain } from '../../components/program/prose/ProsePlain.jsx';
@@ -64,12 +65,12 @@ import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
 
 // The first variant of a kind is its default
 export const STUDY = {
-  prose: { night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, shrine: ProseShrine, folio: ProseFolio, 'folio-bare': ProseFolioBare },
-  list: { carousel: ListCarousel, painted: ListCarouselPainted, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
+  prose: { shrine: ProseShrine, night: ProseNight, band: ProseBand, plain: ProsePlain, sacred: ProseSacred, lamp: ProseLamp, kindle: ProseKindle, patrika: ProsePatrika, union: ProseUnion, folio: ProseFolio, 'folio-bare': ProseFolioBare },
+  list: { 'gold-ink': goldOnTeal('fill', GROUNDS.tealInk), gold: goldOnTeal('page'), 'gold-night': goldOnTeal('surface'), 'gold-pool': goldOnTeal('pool'), painted: ListCarouselPainted, carousel: ListCarousel, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
   mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
-  steps: { verses: StepsVerses, vibhuti: StepsVersesVibhuti, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
-  schedule: { days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
-  faq: { ask: FaqAsk, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
+  steps: { vibhuti: StepsVersesVibhuti, verses: StepsVerses, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
+  schedule: { days: ScheduleDays, 'days-light': ScheduleDaysLight, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
+  faq: { ask: FaqAsk, 'ask-dark': FaqAskDark, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
 };
 
 /** The carousel with each experience's painted icon in its emblem's place */
@@ -77,9 +78,33 @@ function ListCarouselPainted(props) {
   return createElement(ListCarousel, { ...props, figure: 'painting' });
 }
 
+/** The carousel with each experience's icon brushed in gold, on the teal it was painted on,
+    which meets the page as `groundBlend` says (Section's): dissolving into the paper above and
+    below it (gold), or inside the night's own borders, fading into the night at its top and
+    foot (gold-night) or held in a pool round the icons (gold-pool); or on the same teal
+    deepened to the client's mockup, `ground`, filling the section to its borders (gold-ink) */
+function goldOnTeal(groundBlend, ground = GROUNDS.tealClouds) {
+  return function ListCarouselGold(props) {
+    return createElement(ListCarousel, { ...props, figure: 'gold', ground, groundBlend });
+  };
+}
+
 /** The verses with the night's painting, the tripundra in its mist, in the flame's place */
 function StepsVersesVibhuti(props) {
   return createElement(StepsVerses, { ...props, figure: 'painting' });
+}
+
+/* The schedule and the questions with their grounds swapped, the schedule on the paper and the
+   questions on the night, so the page alternates light and dark from the rhythm's night band on */
+
+/** The schedule led by its days, on the paper instead of the night */
+function ScheduleDaysLight(props) {
+  return createElement(ScheduleDays, { ...props, surface: 'paper' });
+}
+
+/** The questions asked one at a time, on the night instead of the sand */
+function FaqAskDark(props) {
+  return createElement(FaqAsk, { ...props, surface: 'night' });
 }
 
 /** The variant of `kind` that `params` (URLSearchParams) names; an unknown name falls back to the first. */
@@ -115,13 +140,43 @@ export function heroLookOf(params) {
 }
 
 /* Prototype: the colour themes under study (theme-studies.css), chosen the same way
-   (?theme=valley). The first is the default, styles/theme.css as it is. */
-export const THEMES = ['default', 'valley', 'marigold', 'snowline', 'deodar', 'dusk'];
+   (?theme=valley). The first is the default; `original` is styles/theme.css as it is, the one
+   that puts no theme on the page (StudyProgramPage). */
+export const THEMES = ['dusk', 'original', 'valley', 'marigold', 'snowline', 'deodar'];
+export const ORIGINAL_THEME = 'original';
 
 /** The colour theme `params` names; an unknown name falls back to the first. */
 export function themeOf(params) {
   const asked = params.get('theme');
   return THEMES.includes(asked) ? asked : THEMES[0];
+}
+
+/* Prototype: paintings a theme has repainted in its own colours, each in place of the one it
+   repaints, by that one's src. The theme's CSS sets the night they are painted in
+   (--night-painted, theme-studies.css). If the theme is chosen, its painting goes into the
+   content in place of the other, and this goes with THEMES. */
+const THEME_PAINTINGS = {
+  dusk: new Map([
+    [PAINTINGS.lingaGlow.src, PAINTINGS.lingaGlowDusk],
+    [PAINTINGS.tripundraMist.src, PAINTINGS.tripundraMistDusk],
+  ]),
+};
+
+/** `content` with each backdrop, a passage's or a step's, in `theme`'s painting of it, where the theme has one. */
+export function withThemePaintings(content, theme) {
+  const repainted = THEME_PAINTINGS[theme];
+  if (!repainted || !Array.isArray(content.sections)) return content;
+  const repaint = (part) => {
+    const painting = repainted.get(part?.backdrop?.src);
+    return painting ? { ...part, backdrop: { ...part.backdrop, ...painting } } : part;
+  };
+  return {
+    ...content,
+    sections: content.sections.map((section) => {
+      const shown = repaint(section);
+      return Array.isArray(shown?.steps) ? { ...shown, steps: shown.steps.map(repaint) } : shown;
+    }),
+  };
 }
 
 /* Prototype: the looks of the phone bottom bar under study (components/nav/tabbar/tabbar-looks.css),

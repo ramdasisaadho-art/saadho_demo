@@ -20,8 +20,11 @@ import './faq-ask.css';
  * through, and takes them back. On a laptop the questions stand in a column on the right from the
  * top of the section, level with the label and the title, with the card under them on the left. (Suggested questions beside a program's helper, and a game's
  * dialogue choices and collected entries, reinterpreted; the app's cards.) Same props as FaqPlain, with the control's words (showAll, hideAll).
+ * surface: its ground, a design choice rather than content: 'sand' (the default, the card a
+ *   sheet of paper on it) or 'night' (the card a sheet of the night's lighter dark, lifted by a
+ *   hairline of its light; the section is `data-nav="dark"`, so the header turns smoky over it).
  */
-export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
+export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll, surface = 'sand' }) {
   const baseId = useId();
   const card = useRef(null);
   const chips = useRef(null);
@@ -31,7 +34,7 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll }) {
   const questionId = (i) => `${baseId}-q${i}`;
 
   return (
-    <Section id={id} surface="sand" column={false} className="faq-ask">
+    <Section id={id} surface={surface} column={false} className={cx('faq-ask', surface === 'night' && 'faq-ask--night')}>
       <div className="faq-ask__layout">
       <SectionHead className="faq-ask__head" id={id} eyebrow={eyebrow} title={title} />
       {several && showAll && hideAll && (
