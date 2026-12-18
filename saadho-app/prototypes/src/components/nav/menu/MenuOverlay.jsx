@@ -47,13 +47,15 @@ import './menu.css';
  *   'signin'; 'account'), held by the app (the menu's own foot opens 'signin' and 'account').
  * live: Sunday's doors are open; a small clay "Live" sits beside Satsang.
  * feature: { session, status } puts the next Satsang above the foot (preview: ?menu=next).
- * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰).
+ * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰, or the
+ *   bottom bar's Menu where the header shows no ☰ at rest).
  * onPulse(pulse | null): Donate's pulse began (ripple.js, pulseFrom: where, how far, at
  *   what pace) or ended, so the header can turn its marks cream as the clay passes them.
  *
  * Focus: opening moves it onto the menu (then Tab walks its lines); moving between
  * levels it follows you in (to the level's name) and back out (to what opened it);
- * closing returns it to the ☰. The page behind is inert meanwhile (App.jsx).
+ * closing returns it to the button that opens it (returnFocusRef). The page behind is inert
+ * meanwhile (App.jsx).
  */
 export function MenuOverlay({
   open,
@@ -117,7 +119,7 @@ export function MenuOverlay({
     return () => document.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
-  // Opening, focus moves onto the menu; closing from inside, back to the ☰ (before the
+  // Opening, focus moves onto the menu; closing from inside, back to its button (before the
   // menu turns inert, which would drop it)
   useEffect(() => {
     if (!open) return;

@@ -19,7 +19,8 @@ import './navbar.css';
  *
  * Laptop: logo · the section links · Donate · Sign in (or, once signed in, your circle), always in place.
  * Phone:  logo · Sign in (or your circle) · ☰, always (after scrolling, the bottom bar rises
- *         as well). Donate lives in the phone menu's foot. While the phone menu is open,
+ *         as well; where the bar's Menu is the way in, ☰ is only the open menu's ×: menuInBar).
+ *         Donate lives in the phone menu's foot. While the phone menu is open,
  *         Sign in or your circle steps away: the menu's foot holds them.
  *
  * At the top it is clear, with a soft shade behind it over photos. Once you scroll,
@@ -46,6 +47,8 @@ import './navbar.css';
  * burgerRef: attached to the ☰ button, so the app can drain the menu's ripple back into it.
  * rowRef: attached to the row, so the app can tell whether the full header fits (useNavLayout).
  * compact: the logo · Sign in · ☰ layout is showing (its CSS follows <html data-nav-layout>).
+ * menuInBar: the bottom bar's Menu is the way into the phone menu, so the row is logo · Sign in,
+ *   and ☰ shows only while the menu is open, as the × that closes it (MenuButton, closeOnly).
  * pulse: Donate's pulse while it plays in the phone menu (useMenuSteps), so the logo and
  *   ☰ turn cream exactly where its clay passes beneath them (usePulseMarks, PulseEcho).
  */
@@ -63,6 +66,7 @@ export function Navbar({
   burgerRef,
   rowRef,
   compact,
+  menuInBar = false,
   pulse,
 }) {
   const header = useRef(null);
@@ -166,7 +170,13 @@ export function Navbar({
         ) : (
           <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} away={menuOpen} />
         )}
-        <MenuButton open={menuOpen} onClick={onToggleMenu} buttonRef={burgerRef} echo={echoes?.burger} />
+        <MenuButton
+          open={menuOpen}
+          onClick={onToggleMenu}
+          buttonRef={burgerRef}
+          echo={echoes?.burger}
+          closeOnly={menuInBar}
+        />
       </div>
     </header>
   );

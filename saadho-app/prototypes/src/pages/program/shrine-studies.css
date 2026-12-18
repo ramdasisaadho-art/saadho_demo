@@ -1,0 +1,16 @@
+/*
+  Prototype: the night each painting under study in the Shivalinga's place is painted in
+  (?shrine=, study.js SHRINES), as --night-painted, so the passage's ground deepens into the
+  painting's own night and it dissolves into its own colour, whatever the theme: no theme
+  repaints these (THEME_PAINTINGS repaints the Shivalinga only). StudyProgramPage puts the
+  choice on <html> as data-shrine and imports this after theme-studies.css, so the painting's
+  night wins over a theme's.
+
+  Once one is chosen, its night goes into styles/theme.css (or its theme's) and this file is
+  deleted, with SHRINES in study.js and the Shrine row of the switcher.
+*/
+
+/* Ardhanarishvara: the blue slate at the painting's edges, a shade bluer than Dusk's night */
+:root[data-shrine='ardhanarishvara'] {
+  --night-painted: #1a242a;
+}

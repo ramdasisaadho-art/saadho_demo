@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Navbar } from './components/nav/header/Navbar.jsx';
 import { TabBar } from './components/nav/tabbar/TabBar.jsx';
 import { MenuOverlay } from './components/nav/menu/MenuOverlay.jsx';
@@ -6,7 +6,8 @@ import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
 import { TypeSpecimen } from './pages/specimen/TypeSpecimen.jsx';
 import { BreakSpecimen } from './pages/breaks/BreakSpecimen.jsx';
-import { useHashRoute, useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
+import { useHashRoute, useMediaQuery, useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
+import { TABBAR_HIDDEN } from './lib/breakpoints.js';
 import { useNavLayout } from './components/nav/useNavLayout.js';
 import { useSectionNavTone } from './components/nav/section/sectionNavDock.js';
 import { sessionStatus, upcomingSatsangs } from './lib/satsang.js';
@@ -78,6 +79,23 @@ function rememberUser(signedIn) {
   }
 }
 
+// Prototype: the bottom bar's look under study, which the program page puts on
+// <html data-tabbar> from ?tabbar= (StudyProgramPage) and keeps as you go to other pages.
+// Read once the page has set it, before the first paint, and followed as the study's
+// switcher changes it.
+function useBarLook() {
+  const [look, setLook] = useState(() => document.documentElement.dataset.tabbar ?? null);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const read = () => setLook(root.dataset.tabbar ?? null);
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(root, { attributes: true, attributeFilter: ['data-tabbar'] });
+    return () => mo.disconnect();
+  }, []);
+  return look;
+}
+
 export default function App() {
   const offset = useMemo(() => {
     // A '+' typed in an address arrives as a space (…T07:45:00+05:30): put it back
@@ -124,6 +142,12 @@ export default function App() {
   // decided once here, for the header, the phone menu and the bottom bar alike
   const navRow = useRef(null);
   const compact = useNavLayout(navRow);
+  // Prototype: in the bottom bar's painted looks (brush…), its Menu is the way into the menu:
+  // the bar is there from the top of the page, and the header's ☰ is only the open menu's ×.
+  // Not on a phone on its side, where the bar steps aside and the ☰ stays.
+  const barLook = useBarLook();
+  const barHidden = useMediaQuery(TABBAR_HIDDEN);
+  const menuInBar = Boolean(barLook?.startsWith('brush')) && !barHidden;
   // The menu belongs to the compact layout: when the header goes back to full (a wider
   // window), the menu closes (freeing the page's scroll and the header's look). Adjusted
   // during render, so the full header never draws a frame in the menu's state.
@@ -133,6 +157,10 @@ export default function App() {
   const [menuOrigin, setMenuOrigin] = useState(null);
   const [menuDelay, setMenuDelay] = useState(null);
   const burgerRef = useRef(null); // the header's ☰ / ×, where the ripple drains back to
+  const barMenuRef = useRef(null); // the bar's Menu
+  // Closing, focus returns to the button that opens the menu: the ☰, or the bar's Menu
+  // where the ☰ is only the open menu's × (MenuOverlay returns it from inside the menu)
+  const openerRef = menuInBar ? barMenuRef : burgerRef;
   const openFrom = (e) => {
     const origin = originOf(e?.currentTarget);
     setMenuOrigin(origin);
@@ -159,6 +187,13 @@ export default function App() {
     },
     [menuOpen],
   );
+  // …and closed with the × itself, where the × then goes out of sight, focus moves on to
+  // the bar's Menu rather than stay on it
+  useLayoutEffect(() => {
+    if (!menuOpen && menuInBar && document.activeElement === burgerRef.current) {
+      barMenuRef.current?.focus({ preventScroll: true });
+    }
+  }, [menuOpen, menuInBar]);
   return (
     <NavContentProvider content={navContent}>
       <a className="skip-link" href="#main">
@@ -178,6 +213,7 @@ export default function App() {
         burgerRef={burgerRef}
         rowRef={navRow}
         compact={compact}
+        menuInBar={menuInBar}
         pulse={menuOpen ? menuPulse : null}
       />
       {/* The page rests behind the open menu: out of reach of focus and readers */}
@@ -198,19 +234,21 @@ export default function App() {
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
-        returnFocusRef={burgerRef}
+        returnFocusRef={openerRef}
         onPulse={setMenuPulse}
       />
-      {/* The bar steps away while the menu is open: the header's × closes it */}
+      {/* The bar rises once you scroll, or is there from the top where its Menu is the way
+          into the menu; it steps away while the menu is open: the header's × closes it */}
       <TabBar
         active={route.active}
-        shown={scrolled && !menuOpen}
+        shown={(scrolled || menuInBar) && !menuOpen}
         surface={surfaceBelow}
         user={user}
         live={live}
         textOnly={params.get('bar') === 'text'}
         menuOpen={menuOpen}
         onToggleMenu={toggleMenu}
+        menuRef={barMenuRef}
       />
     </NavContentProvider>
   );

@@ -24,6 +24,7 @@ import sampleAvatar from './photos/sample-avatar.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
 import lingaHalo from './paintings/linga-halo.svg';
+import ardhanarishvara from './paintings/ardhanarishvara.png';
 import tripundraMist from './paintings/tripundra-mist.png';
 import tripundraMistDusk from './paintings/tripundra-mist-dusk.png';
 import iconInnerPeace from './paintings/icons/inner-peace.svg';
@@ -40,6 +41,13 @@ import goldReleaseKarma from './paintings/gold-icons/release-karmic-layers.svg';
 import goldDevotion from './paintings/gold-icons/devotion.svg';
 import goldSattvicFoods from './paintings/gold-icons/sattvic-foods.svg';
 import goldRestfulSleep from './paintings/gold-icons/restful-sleep.svg';
+import litInnerPeace from './paintings/gold-icons-lit/inner-peace.svg';
+import litFocus from './paintings/gold-icons-lit/focus.svg';
+import litHarmony from './paintings/gold-icons-lit/harmony-alignment.svg';
+import litReleaseKarma from './paintings/gold-icons-lit/release-karmic-layers.svg';
+import litDevotion from './paintings/gold-icons-lit/devotion.svg';
+import litSattvicFoods from './paintings/gold-icons-lit/sattvic-foods.svg';
+import litRestfulSleep from './paintings/gold-icons-lit/restful-sleep.svg';
 import tealClouds from './paintings/teal-clouds.webp';
 import tealInk from './paintings/teal-ink.webp';
 
@@ -184,6 +192,13 @@ export const PAINTINGS = {
   // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
   // (src/paintings/linga-halo.svg, a vector trace of the painting)
   lingaHalo: { src: lingaHalo, width: 1612, height: 976 },
+  // Prototype: Ardhanarishvara, Shiva and Shakti as one figure, in watercolour: his half in
+  // blue-grey night mist under the crescent moon, hers in warm orange light, a fine ring of
+  // halo round their head and clouds all about, on a slate night
+  // (src/paintings/ardhanarishvara.png, 1672×941, from ../assests/paintings). A study in the
+  // Shivalinga's place (pages/program/study.js SHRINES). Its subject, halo to chin, is high in
+  // the painting, the figure's flowing hair and the clouds below it
+  ardhanarishvara: { src: ardhanarishvara, focus: '50% 35.5%' },
   // Prototype: the tripundra, Shiva's three bands of ash with the bindu, glowing gold in a
   // smoky brown mist over dark clouds (src/paintings/tripundra-mist.png, 1672×941). Its
   // subject is high in the painting, the clouds below it; its edges are the night's dark.
@@ -234,6 +249,23 @@ export const GOLD_ICONS = {
   sattvicFoods: goldSattvicFoods,
   // A crescent moon and a star over the waves
   restfulSleep: goldRestfulSleep,
+};
+
+/**
+ * Prototype: the same icons lit, in the amber of the client's grid repainted as if it gave off
+ * light (src/paintings/gold-icons-lit, by scripts/trace-gold-icons.py from
+ * ../assests/gold-icons/wellness-icons-lit.png): the same artboard and strokes, so either set
+ * stands in for the other. The paint only; its glow is the page's. A study of the carousel
+ * (pages/program/study.js, ?list=gold-lit); if it is chosen, these become GOLD_ICONS.
+ */
+export const GOLD_ICONS_LIT = {
+  innerPeace: litInnerPeace,
+  focus: litFocus,
+  harmony: litHarmony,
+  releaseKarma: litReleaseKarma,
+  devotion: litDevotion,
+  sattvicFoods: litSattvicFoods,
+  restfulSleep: litRestfulSleep,
 };
 
 /**

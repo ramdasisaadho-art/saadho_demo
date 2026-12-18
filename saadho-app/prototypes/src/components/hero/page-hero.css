@@ -98,6 +98,8 @@
   flex-direction: column;
   justify-content: flex-end;
   padding-top: calc(var(--nav-h) + clamp(24px, 5vh, 56px));
+  /* Clear of the bottom bar where it shows from the top of the page (tabbar.css) */
+  padding-bottom: var(--tabbar-room-top, 0px);
 }
 
 .hero__copy {
@@ -212,10 +214,13 @@
     --pos-now: var(--pos-narrow, var(--pos));
   }
 
+  /* The shade under the words rises with them where the bottom bar shows from the top of the
+     page (--tabbar-room-top, 0 otherwise), so they keep the same dark behind them */
   .hero__shade {
+    --lift: var(--tabbar-room-top, 0px);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), transparent 18%),
-      linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 92%, transparent) 7%, color-mix(in srgb, var(--dark) 72%, transparent) 42%, transparent 68%);
+      linear-gradient(0deg, var(--dark) var(--lift), color-mix(in srgb, var(--dark) 92%, transparent) calc(7% + var(--lift)), color-mix(in srgb, var(--dark) 72%, transparent) calc(42% + var(--lift)), transparent calc(68% + var(--lift)));
   }
 
   .hero__content {

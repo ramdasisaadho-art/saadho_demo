@@ -10,6 +10,13 @@
  */
 export const NAV_COMPACT = '(max-width: 1023px)';
 
+/**
+ * A phone on its side: too short a screen to give up its foot, so the bottom bar steps aside
+ * (the menu holds every shortcut) and the header's ☰ is the way into the menu. The bar's CSS
+ * asks the same, as `(max-height: 520px)`.
+ */
+export const TABBAR_HIDDEN = '(max-height: 520px)';
+
 /** Matches the stacked Satsang hero and its bottom-aligned sheets. */
 export const SATSANG_STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
 

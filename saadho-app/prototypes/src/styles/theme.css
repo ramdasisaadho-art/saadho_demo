@@ -64,6 +64,9 @@
   --pigment-umber: #865a24;
   --pigment-sindoor: #e4612b;
   --pigment-ash: #f3e0bb;
+  /* and the client's lit gold icons (components/program/list, ?list=gold-lit): the orange of
+     the light they give off, as their painting lights the ground round them */
+  --pigment-ember: #ea7012;
 
   /* Text */
   --ink: #2a2019;

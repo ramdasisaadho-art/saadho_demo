@@ -35,6 +35,14 @@
   initial-value: 0px;
 }
 
+/* How far round a brushed ring has been painted (prototype: the enso on the bottom bar's
+   current tab, in its painted looks, tabbar-looks.css): registered so it sweeps round */
+@property --sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 /* A ripple widening to its reach (--pr), and one following it. Donate's pulse in the
    phone menu (MenuPulse) and the header marks' cream twins (PulseEcho) play these same
    ripples at the same pace, so they stay in step. */

@@ -9,12 +9,14 @@ import './tabbar.css';
 import './tabbar-looks.css';
 
 /** One of the bar's icons, drawn with the logo's brush (tabIcons.js). Without a drawing
- *  (an unknown name in the content), an empty place of the same size keeps the labels in line. */
+ *  (an unknown name in the content), an empty place of the same size keeps the labels in line.
+ *  Its name goes on it too (data-icon), so a look of the bar can paint its own drawing of it. */
 function TabIcon({ name }) {
   if (!TAB_ICONS[name]) return <span className="tab-icon" aria-hidden="true" />;
   return (
     <svg
       className="tab-icon"
+      data-icon={name}
       viewBox="0 0 28 28"
       aria-hidden="true"
       focusable="false"
@@ -50,10 +52,12 @@ function release(e) {
  * until the signed-in person has that milestone (user.milestones), then its own words
  * (Teachings). A signed-out visitor sees `before`. All of it is in the navigation content
  * (navContent.js tabBar), which is also what the current page (active, a key) is matched against.
- * Hidden at the top of the page; rises once you scroll. Glass like the header:
+ * It rises when the app shows it (shown: once you scroll, or from the top of the page where
+ * its Menu is the only way into the menu). Glass like the header:
  * smoky over dark sections, milky over the cream page.
  * It steps away while the menu is open (the header's × closes the menu), and keeps
- * its look as it goes, so nothing flips mid-slide.
+ * its look as it goes, so nothing flips mid-slide. menuRef: attached to Menu, so the app can
+ * return focus to it as the menu closes when the header has no ☰ to return to.
  *
  * The icons are drawn with the logo's brush, as designed in saadho-animations/menu:
  * the home, the sun rising over the water, the lotus, the open book whose edge is the logo's
@@ -71,9 +75,10 @@ function release(e) {
  *
  * The bar's centre: with an odd number of places, the middle one (Programs, today) is marked
  * `tabbar__item--centre`, whatever it is, so a look can set it apart. Prototype: the looks
- * under study (tabbar-looks.css, chosen on <html data-tabbar>) are the only ones that do.
+ * under study (tabbar-looks.css, chosen on <html data-tabbar>) are the only ones that do; the
+ * painted one (brush) also paints its own drawings over the icons, by name (data-icon).
  */
-export function TabBar({ active, shown, surface = 'light', user, live, textOnly, menuOpen, onToggleMenu }) {
+export function TabBar({ active, shown, surface = 'light', user, live, textOnly, menuOpen, onToggleMenu, menuRef }) {
   const nav = useNavContent();
 
   // The current page's icon plays once, as the bar first rises on this page; done once
@@ -125,6 +130,7 @@ export function TabBar({ active, shown, surface = 'light', user, live, textOnly,
       })}
 
       <button
+        ref={menuRef}
         className={cx('tabbar__item', 't-label', centre === places - 1 && 'tabbar__item--centre')}
         aria-expanded={menuOpen}
         aria-controls="site-menu"
