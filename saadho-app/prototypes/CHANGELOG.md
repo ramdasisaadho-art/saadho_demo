@@ -3,6 +3,67 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-18: The experiences in gold on teal, a study
+
+### Added
+- `?list=gold-ink`, now the page's starting design for the list, closer to the client's
+  mockup of it: the same teal deepened to the mockup's ink teal and quieted to about half its
+  contrast, so it reads as one still dark under the words (`GROUNDS.tealInk`,
+  `src/paintings/teal-ink.webp`, made by `scripts/build-ground.py` with the rest), filling the
+  section to its borders, which meet the paper and the sand at a line as the night does, with
+  no clouds at its ends (`Section`'s `groundBlend="fill"`). `?list=gold` is kept to compare.
+
+- Two more of it that keep the section's borders, the night meeting the paper and the sand
+  at a line as it did, with the teal blended into the night inside them, as the tripundra's
+  painting is: `?list=gold-night`, the teal fading into the night at its top and foot through
+  the same soft clouds, and `?list=gold-pool`, the teal held in a soft oval round the icons,
+  fading into the night toward every edge. `Section`'s `groundBlend` says which (`page`, the
+  default, `surface` or `pool`).
+- A study of "You Begin to Experience during Sadhana", `?list=gold`: the carousel with each experience drawn by the client's icon brushed in gold,
+  on the teal they were painted on. The meditating figure is Inner Peace, the circle and its
+  point Focus, the balanced stones Harmony & Alignment, the web coming apart Release Karmic
+  Layers, the joined hands Devotion, the bowl with leaves Sattvic Foods and the crescent moon
+  Restful Sleep. Each icon is brushed on as it arrives, as the painted icons are, in a warm
+  light that lies wholly behind it, so its strokes stay as crisp as they were brushed: a
+  lamp's soft pool round it and a low glow on the ground it stands on. The painted icons are
+  a chip away (`?list=painted`).
+- The icons are traced as vectors, one SVG each, on one artboard and one baseline so a row
+  of them lines up (`src/paintings/gold-icons/`, `GOLD_ICONS` in `src/assets.js`, 50 to 85 KB
+  each), by `scripts/trace-gold-icons.py` from the client's two paintings, kept in
+  `../assests/gold-icons` (not committed). The content carries each in an item's new `gold`,
+  checked by `normalizeProgram`.
+- `Section`'s new `ground`: a texture laid in place of the surface's flat colour, here the
+  client's teal clouds (`GROUNDS.tealClouds`, made seamless across by
+  `scripts/build-ground.py`). Its top and foot dissolve in soft clouds, leaning as the
+  texture's do, into the surface before it and the one after (the paper, the sand or the
+  night), so the page passes into it and out of it without a line; the padding makes room
+  for them, and the header turns light only where the teal is solid.
+
+### Changed
+- Every gold study's light is gathered closer and warmer round each icon, as in the mockup: a
+  pool about the icon's own size behind it, its heart stronger.
+
+## 2026-12-18: The page's new starting designs, and the schedule and questions in each other's light
+
+### Changed
+- The program page, with no study chosen, now opens on the invitation over the painted
+  Shivalinga (`?prose=shrine`), the experiences in painted icons (`?list=painted`), the night
+  of the rhythm under the tripundra (`?steps=vibhuti`) and the Dusk theme (`?theme=dusk`): each
+  is first in its row of the study switcher. The designs they replace are a chip away
+  (`?prose=night`, `?list=carousel`, `?steps=verses`). The client's choices in `sections.js`
+  are unchanged.
+- The theme that is `styles/theme.css` as it is, the one that was the default, is now called
+  `original` (`?theme=original`), since it is no longer the default.
+
+### Added
+- A study of the schedule and the questions with their grounds swapped, so the page
+  alternates light and dark from the rhythm's night band to the close:
+  `?schedule=days-light` lays `ScheduleDays` on the paper, its span and times in the clay that
+  reads there, and `?faq=ask-dark` lays `FaqAsk` on the night, its card a sheet of the night's
+  lighter dark lifted by a hairline of its light, its chips on the same dark and the question
+  asked held in the night's clay. Each design takes a new `surface` prop for it; the defaults,
+  `?schedule=days` on the night and `?faq=ask` on the sand, are unchanged.
+
 ## 2026-12-16: MahaShivRatri under the tripundra, a study
 
 ### Added

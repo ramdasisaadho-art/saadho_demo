@@ -3,7 +3,7 @@ import { ViewerZoneContext } from '../../lib/viewerZone.js';
 import { WatercolorContext } from '../../components/watercolor/useWatercolor.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { CLOSINGS, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withThemePaintings } from './study.js';
+import { CLOSINGS, ORIGINAL_THEME, TABBAR_LOOKS, closingNameOf, heroLookOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withThemePaintings } from './study.js';
 import { watercolorOf } from './watercolorStudy.js';
 import './theme-studies.css';
 
@@ -37,7 +37,7 @@ export function StudyProgramPage({ content }) {
   // Before paint, so a chosen theme never flashes the default first; gone with the page.
   useLayoutEffect(() => {
     const root = document.documentElement;
-    if (theme === THEMES[0]) delete root.dataset.theme;
+    if (theme === ORIGINAL_THEME) delete root.dataset.theme;
     else root.dataset.theme = theme;
     return () => delete root.dataset.theme;
   }, [theme]);

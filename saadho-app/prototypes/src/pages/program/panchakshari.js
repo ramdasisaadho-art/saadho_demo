@@ -1,6 +1,6 @@
 /* The 42 Day Panchakshari Naad Sadhana, in the shape the CMS will send (ProgramContent).
    Copy from ref/PNS_1.1 Updated.docx. */
-import { PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
+import { GOLD_ICONS, PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
 
 /**
  * @typedef {object} ProgramCta
@@ -97,7 +97,9 @@ import { PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
  * @property {string} [emblem]  a brush emblem (icons/Emblem) to draw with it
  * @property {string} [painting]  a small painting (its src, assets.js PAINTED_ICONS) a design
  *   may draw in its emblem's place; decorative
- *   Variants without a place for tag, name, emblem or painting leave them out
+ * @property {string} [gold]  its icon brushed in gold (its src, assets.js GOLD_ICONS), which a
+ *   design may draw in its emblem's place; decorative
+ *   Variants without a place for tag, name, emblem, painting or gold leave them out
  *
  * @typedef {object} MantraSection  needs one syllable at least
  * @property {'mantra'} kind
@@ -290,7 +292,8 @@ export const panchakshari = {
       title: 'You Begin to Experience during Sadhana',
       // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
       // experience's word, name and emblem; each painting is the client's icon for it, which the
-      // carousel's study draws in the emblem's place (?list=painted)
+      // carousel's study draws in the emblem's place (?list=painted), and each gold the client's
+      // icon for it brushed in gold, which the carousel on the teal ground draws (?list=gold)
       emblem: 'sadhana',
       items: [
         {
@@ -299,6 +302,7 @@ export const panchakshari = {
           name: 'Inner Peace',
           emblem: 'dhyan',
           painting: PAINTED_ICONS.innerPeace,
+          gold: GOLD_ICONS.innerPeace,
         },
         {
           text: 'Scattered thoughts and energies gather into a calm focus.',
@@ -306,6 +310,7 @@ export const panchakshari = {
           name: 'Focus',
           emblem: 'isht',
           painting: PAINTED_ICONS.focus,
+          gold: GOLD_ICONS.focus,
         },
         {
           text: 'A deep sense of harmony and oneness within.',
@@ -313,6 +318,7 @@ export const panchakshari = {
           name: 'Harmony & Alignment',
           emblem: 'sangha',
           painting: PAINTED_ICONS.harmony,
+          gold: GOLD_ICONS.harmony,
         },
         {
           text: 'Old layers of karma and emotional weight begin to dissolve.',
@@ -320,6 +326,7 @@ export const panchakshari = {
           name: 'Release Karmic Layers',
           emblem: 'karma',
           painting: PAINTED_ICONS.releaseKarma,
+          gold: GOLD_ICONS.releaseKarma,
         },
         {
           text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.',
@@ -327,6 +334,7 @@ export const panchakshari = {
           name: 'Devotion',
           emblem: 'bhakti',
           painting: PAINTED_ICONS.devotion,
+          gold: GOLD_ICONS.devotion,
         },
         {
           text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.',
@@ -334,6 +342,7 @@ export const panchakshari = {
           name: 'Sattvic Foods',
           emblem: 'seva',
           painting: PAINTED_ICONS.sattvicFoods,
+          gold: GOLD_ICONS.sattvicFoods,
         },
         {
           text: 'Sleep that is deep and restful.',
@@ -341,6 +350,7 @@ export const panchakshari = {
           name: 'Restful Sleep',
           emblem: 'gyan',
           painting: PAINTED_ICONS.restfulSleep,
+          gold: GOLD_ICONS.restfulSleep,
         },
       ],
       outro: [

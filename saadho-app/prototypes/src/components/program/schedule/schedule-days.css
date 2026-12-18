@@ -1,13 +1,12 @@
-/* The schedule on the night, led by its days (ScheduleDays.jsx): a row each between hairlines,
-   its days, its time and what it is, on the section's centred axis. A light rule lies between
-   one and the next, not edge to edge, drawn finer at its ends than in the middle. */
+/* The schedule led by its days (ScheduleDays.jsx), on the night or a light ground: a row each
+   between hairlines, its days, its time and what it is, on the section's centred axis. A rule
+   lies between one and the next, not edge to edge, drawn finer at its ends than in the middle. */
 
 .schedule-days {
-  /* The gold of the span, the times and the Join call's neighbours: reads on the night, where
-     the clay would sink (as the list on the night does) */
-  --schedule-gold: var(--ochre);
-  --span-ink: var(--schedule-gold);
-  --span-line: color-mix(in srgb, var(--schedule-gold) 45%, transparent);
+  /* The colour of the span and the times: the section's clay on a light ground */
+  --schedule-mark: var(--section-accent);
+  --span-ink: var(--schedule-mark);
+  --span-line: color-mix(in srgb, var(--schedule-mark) 45%, transparent);
   /* The rows are a little wider than reading text, so the longest run of days keeps to a line
      or two (geometry) */
   --days-w: 36rem;
@@ -16,6 +15,11 @@
   --days-rule-w: 20rem;
   --days-rule-h: 2px;
   --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
+}
+
+/* On the night, gold: it reads there, where the clay would sink (as the list on the night does) */
+.schedule-days--night {
+  --schedule-mark: var(--ochre);
 }
 
 .schedule-days__head {
@@ -52,10 +56,10 @@
   text-wrap: balance;
 }
 
-/* The time to act on, in the gold: close under its days, at the room every item on the page
-   keeps between its heading and its words; what it is follows it, closer still, as one */
+/* The time to act on, in the span's colour: close under its days, at the room every item on
+   the page keeps between its heading and its words; what it is follows it, closer still, as one */
 .schedule-days__time {
-  --time-ink: var(--schedule-gold);
+  --time-ink: var(--schedule-mark);
   margin-top: var(--section-text-gap);
 }
 

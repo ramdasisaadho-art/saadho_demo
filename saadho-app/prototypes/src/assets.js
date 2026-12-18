@@ -33,6 +33,15 @@ import iconReleaseKarma from './paintings/icons/release-karmic-layers.svg';
 import iconDevotion from './paintings/icons/devotion.svg';
 import iconSattvicFoods from './paintings/icons/sattvic-foods.svg';
 import iconRestfulSleep from './paintings/icons/restful-sleep.svg';
+import goldInnerPeace from './paintings/gold-icons/inner-peace.svg';
+import goldFocus from './paintings/gold-icons/focus.svg';
+import goldHarmony from './paintings/gold-icons/harmony-alignment.svg';
+import goldReleaseKarma from './paintings/gold-icons/release-karmic-layers.svg';
+import goldDevotion from './paintings/gold-icons/devotion.svg';
+import goldSattvicFoods from './paintings/gold-icons/sattvic-foods.svg';
+import goldRestfulSleep from './paintings/gold-icons/restful-sleep.svg';
+import tealClouds from './paintings/teal-clouds.webp';
+import tealInk from './paintings/teal-ink.webp';
 
 /**
  * A stand-in profile photo for previewing a signed-in person with a picture (?avatar=photo).
@@ -200,4 +209,43 @@ export const PAINTED_ICONS = {
   devotion: iconDevotion,
   sattvicFoods: iconSattvicFoods,
   restfulSleep: iconRestfulSleep,
+};
+
+/**
+ * The client's icons brushed in gold on teal, traced as vectors (src/paintings/gold-icons, by
+ * scripts/trace-gold-icons.py), which an item may be drawn with in place of its brush emblem
+ * (a list item's `gold`): the paint alone on transparency, no glow, so they sit on the teal
+ * ground they were painted on (GROUNDS.tealClouds) and a design lights them as it likes. Each
+ * is drawn on one artboard, 6 : 5, centred across it and standing on one baseline, so a row
+ * of them lines up. Decorative.
+ */
+export const GOLD_ICONS = {
+  // A meditating figure, hands joined, on the waves
+  innerPeace: goldInnerPeace,
+  // A circle and the point at its centre
+  focus: goldFocus,
+  // Stones balanced one on another
+  harmony: goldHarmony,
+  // A web coming apart into specks of gold
+  releaseKarma: goldReleaseKarma,
+  // Hands joined in prayer
+  devotion: goldDevotion,
+  // A bowl, leaves rising from it
+  sattvicFoods: goldSattvicFoods,
+  // A crescent moon and a star over the waves
+  restfulSleep: goldRestfulSleep,
+};
+
+/**
+ * Textures a section may be laid on in place of its flat colour (program/Section's `ground`),
+ * each seamless across so it repeats on a wide screen. Decorative.
+ */
+export const GROUNDS = {
+  // Prototype: the client's teal, clouded like wet paper, the ground the gold icons were
+  // painted on (src/paintings/teal-clouds.webp, 1688×768, from ../assests/grounds by
+  // scripts/build-ground.py)
+  tealClouds: tealClouds,
+  // The same, deepened to the ink teal of the client's mockup of the list and quieted, a still
+  // dark for the words (src/paintings/teal-ink.webp, by the same script)
+  tealInk: tealInk,
 };
