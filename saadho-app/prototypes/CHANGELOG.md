@@ -3,6 +3,65 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-18: The footer's valley without the tree
+
+### Changed
+- The painted footer's valley no longer has the tree reaching in from the left (its branch
+  across the sky, its leaves and the flecks drifting off it, and its trunk over the left hill):
+  the sky's cloud wash and the hill behind it are painted back in. `saadho-animations/footer`'s
+  new `clear_tree.py` paints it out of a copy of the concept
+  (`concept/golden-mountain-ashram-without-tree.png`; the original stays), and `build.py` traces
+  that copy where the two differ, keeping the original's palette and frame, so the rest of the
+  painting is unchanged. Synced with `scripts/sync-footer-painting.mjs`.
+
+## 2026-12-18: The painted bar after the concept, and Menu's drawings
+
+### Added
+- The painted bar's Menu is the old menu icon, the logo's two waves (`WaveIcon.jsx`), painted in
+  the client's brush (`?menuicon=logo-waves`, the default): the tracer bends two of Menu's
+  strokes to the old icon's line and fills its shape with them (round ends, swelling middle, the
+  shorter wave on top), so they carry the brush's grain, streaks and dry edges, and crosses them
+  for its x, which closes the menu (in the bar as it steps away, and as the header's x while the
+  menu is open). It takes the bar's paint as every icon does: ink on the cream page, gilded
+  over the dark.
+- Its other drawings stay to compare (`?menuicon=`, the Menu icon row of `?study=1`): `strokes`,
+  the client's three strokes (the drawing until now); and, each brushed in gold by the client
+  and traced (`../assests/tab-brush/menu-*.png` into `src/components/nav/tabbar/brush/menu-*.svg`)
+  at the size of the row's drawings, `mark`, the logo's mark, its dot over two waves, in a light
+  hand; `mark-bold`, the same fuller; and `waves`, two waves that close as the x painted beside
+  them.
+
+### Changed
+- The painted bar's centre (`?tabbar=brush-contrast`) is a painted coin rather than a lit orb,
+  matched to the client's concept on its dark, cream and rust bars: a face of deep vermilion
+  (sindoor laid over gold, deeper at its foot) with the paper's grain in it, its edge a quiet
+  lip of its own colour. Its light and shade take their colour from whatever lies behind each
+  part of it (the page above the bar's edge, the glass on the bar), not from the bar's tone: a
+  layer of light brightens what is behind by a third under a veil of pale gold at a quarter,
+  which cancels out on paper, so it glows gold where its top rises over a dark section (as in
+  the concept), warms the clay band only modestly, and leaves the cream page as it is, with no
+  orange outline or haze. Its shade beneath is a warm umber, seen on the cream and lost on dark.
+  Its lotus is pale apricot gilded toward cream, a little larger.
+- The icons carry no halo; their colour gives the contrast: a pale, luminous gold over every
+  dark ground (night, teal, rust; apricot with ash, lit toward cream at the top), the words a
+  paler gold; a warm dark brown on the cream page, the words to match; the current tab's in
+  cream or rust, on a stroke of gold or vermilion.
+- The brush is crisp at the bar's size: `scripts/trace-tab-brush.py` now cuts the paint into
+  levels of its own strength (the weakest at 0.6, where it was filled almost flat, and thin
+  paint still holds on the rust), smooths it along each stroke so its mottle reads as bristle
+  streaks, deepens the light and dark inside a stroke, opens the slits between bristles, and
+  keeps the faint wash from ringing the strokes; every drawing is traced again. The noise laid
+  over the paint in CSS (it crossed the strokes like scanlines) is gone.
+- The dark glass is deeper and richer (more saturated, dimmer), with a paper's fibres and
+  mottle in it, and casts only a faint shadow above the bar's edge, so the page behind the
+  coin's top keeps its own colour. The painted looks' glass is one pane whose filter, tint and
+  foot ease with the bar's tone (`--brush-glass-filter`, `--brush-glass`, `--brush-glass-foot`),
+  where two cross-fading panes let the page show sharply through the bar for a moment at every
+  change of tone; the icons' sheen and the current tab's stroke ease with it too (their colours
+  registered in `motion.css`).
+- Checked over every ground of the program page in every theme, the section designs with their
+  own bands, and Satsang, and through the changes of tone while scrolling.
+
 ## 2026-12-18: The chosen designs are the defaults
 
 ### Changed

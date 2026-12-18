@@ -76,7 +76,7 @@ export const DEFAULT_NAV = {
   // A shortcut is a section ({ section }) or a page ({ key, label, href }).
   // icon: one of the brush drawings in tabbar/tabIcons.js; label defaults to the section's.
   // before: what the shortcut shows until the person has that milestone (user.milestones):
-  // Namo Abhyas leads the way in, and Teachings takes its place once it is done.
+  // until Namo Abhyas is done, the Teachings tab leads the way into it (with its own drawing).
   tabBar: [
     { key: 'home', label: 'Home', href: '#/', icon: 'home' },
     { section: 'satsang', icon: 'satsang' },
@@ -84,7 +84,7 @@ export const DEFAULT_NAV = {
     {
       section: 'teachings',
       icon: 'wisdom',
-      before: { milestone: 'namo-abhyas', key: 'namo-abhyas', label: 'Namo Abhyas', href: '#/programs/namo-abhyas', icon: 'namo' },
+      before: { milestone: 'namo-abhyas', key: 'namo-abhyas', label: 'Teachings', href: '#/programs/namo-abhyas', icon: 'namo' },
     },
   ],
 

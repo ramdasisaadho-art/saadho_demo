@@ -3,7 +3,7 @@ import { ViewerZoneContext } from '../../lib/viewerZone.js';
 import { WatercolorContext } from '../../components/watercolor/useWatercolor.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { CLOSINGS, ORIGINAL_THEME, PLAIN_TABBAR, SHRINES, closingNameOf, heroLookOf, shrineOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withShrine, withThemePaintings } from './study.js';
+import { CLOSINGS, MENU_ICONS, ORIGINAL_THEME, PLAIN_TABBAR, SHRINES, closingNameOf, heroLookOf, menuIconOf, shrineOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withShrine, withThemePaintings } from './study.js';
 import { watercolorOf } from './watercolorStudy.js';
 import './theme-studies.css';
 // After the themes, so a chosen shrine painting's night wins over the theme's
@@ -22,7 +22,8 @@ import './shrine-studies.css';
  * in place of the content's (withThemePaintings). ?shrine= sets the passage's shrine over
  * another painting in the Shivalinga's place (shrineOf, withShrine), with its own night
  * (shrine-studies.css), and ?tabbar= draws the phone bottom
- * bar in one of its looks under study (tabbarLookOf, tabbar-looks.css). The route uses this in
+ * bar in one of its looks under study (tabbarLookOf, tabbar-looks.css), and ?menuicon= its
+ * painted looks' Menu in one of its drawings under study (menuIconOf). The route uses this in
  * place of ProgramPage (src/routes.js); ProgramPage knows nothing of it.
  */
 export function StudyProgramPage({ content }) {
@@ -38,6 +39,7 @@ export function StudyProgramPage({ content }) {
   );
   const watercolor = useMemo(() => watercolorOf(params), [params]);
   const tabbarLook = tabbarLookOf(params);
+  const menuIcon = menuIconOf(params);
 
   // The theme is on <html>, so everything outside the page (header, footer, menus) wears it.
   // Before paint, so a chosen theme never flashes the default first; gone with the page.
@@ -62,6 +64,13 @@ export function StudyProgramPage({ content }) {
     if (tabbarLook === PLAIN_TABBAR) delete root.dataset.tabbar;
     else root.dataset.tabbar = tabbarLook;
   }, [tabbarLook]);
+
+  // Its Menu's drawing, kept the same way; the first, the default, sets nothing
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (menuIcon === MENU_ICONS[0]) delete root.dataset.menuIcon;
+    else root.dataset.menuIcon = menuIcon;
+  }, [menuIcon]);
 
   // Keep the address in step with the choice, without a new history entry and with the
   // hash route (which page this is) left as it is

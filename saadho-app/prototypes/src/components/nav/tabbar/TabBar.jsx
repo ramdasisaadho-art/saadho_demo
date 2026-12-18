@@ -46,11 +46,11 @@ function release(e) {
 }
 
 /**
- * Phone bottom bar: the content's shortcuts (four: Home · Satsang · Programs · Teachings,
- * or Namo Abhyas in its place), then Menu, sharing the width equally. A shortcut is a
- * section or a page; one may change with the person: it shows its `before` (Namo Abhyas)
- * until the signed-in person has that milestone (user.milestones), then its own words
- * (Teachings). A signed-out visitor sees `before`. All of it is in the navigation content
+ * Phone bottom bar: the content's shortcuts (four: Home · Satsang · Programs · Teachings),
+ * then Menu, sharing the width equally. A shortcut is a section or a page; one may change
+ * with the person: it shows its `before` (Teachings opening Namo Abhyas, with its drawing)
+ * until the signed-in person has that milestone (user.milestones), then its own (the
+ * Teachings section). A signed-out visitor sees `before`. All of it is in the navigation content
  * (navContent.js tabBar), which is also what the current page (active, a key) is matched against.
  * It rises when the app shows it (shown: once you scroll, or from the top of the page where
  * its Menu is the only way into the menu). Glass like the header:

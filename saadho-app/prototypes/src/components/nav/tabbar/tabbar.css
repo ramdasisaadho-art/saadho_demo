@@ -39,7 +39,7 @@
   bottom: 0;
   z-index: var(--z-tabbar);
   /* Its labels (.t-label), in every place: one size and tracking for all of them, each
-     whole on one line in a fifth of a 360px phone and up (the longest today: Namo Abhyas).
+     whole on one line in a fifth of a 360px phone and up (room for one as long as Namo Abhyas).
      So they are tracked less than other labels, and grow with the screen to their full
      size. Geometry, not a role of its own: the bar points the label role's size and track
      at these, for itself. The side padding is slight, to give the places all the width
@@ -230,7 +230,8 @@
 }
 
 /* Selected (the page you're on): the label rests on the logo's lower wave, drawn out
-   from the left */
+   from the left. Its colour eases with the bar's tone (a look may paint it a colour of its own,
+   tabbar-looks.css) */
 .tabbar:not(.tabbar--text) .tabbar__item > span {
   position: relative;
 }
@@ -250,12 +251,16 @@
   transform-origin: 12% 50%;
   -webkit-mask: var(--logo-wave) center / 100% 100% no-repeat;
   mask: var(--logo-wave) center / 100% 100% no-repeat;
-  transition: transform 220ms ease-in;
+  transition:
+    transform 220ms ease-in,
+    background-color var(--dur-quick) var(--ease-tone);
 }
 
 .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
   transform: none;
-  transition: transform 700ms var(--ease-icon) 220ms;
+  transition:
+    transform 700ms var(--ease-icon) 220ms,
+    background-color var(--dur-quick) var(--ease-tone);
 }
 
 /* The current page: the logo's clay, and its icon a touch heavier */
@@ -599,10 +604,14 @@
   .tabbar:not(.tabbar--text) .tabbar__item > span::after {
     transform: none;
     opacity: 0;
-    transition: opacity 220ms var(--ease-tone);
+    transition:
+      opacity 220ms var(--ease-tone),
+      background-color var(--dur-quick) var(--ease-tone);
   }
   .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page'] > span::after {
     opacity: 0.8;
-    transition: opacity 450ms var(--ease-tone) 100ms;
+    transition:
+      opacity 450ms var(--ease-tone) 100ms,
+      background-color var(--dur-quick) var(--ease-tone);
   }
 }

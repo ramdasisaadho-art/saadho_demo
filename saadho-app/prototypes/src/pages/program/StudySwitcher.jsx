@@ -3,7 +3,7 @@ import { cx } from '../../lib/cx.js';
 import { prefersReducedMotion } from '../../lib/motion.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
 import { normalizeProgram } from './programContent.js';
-import { CLOSINGS, HERO_LOOKS, SECTION_NAV_MARKS, SECTION_NAV_STATES, SHRINES, STUDY, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, isShrineSection, shrineOf, tabbarLookOf, themeOf, variantOf } from './study.js';
+import { CLOSINGS, HERO_LOOKS, MENU_ICONS, SECTION_NAV_MARKS, SECTION_NAV_STATES, SHRINES, STUDY, TABBAR_LOOKS, THEMES, closingNameOf, heroLookOf, isShrineSection, menuIconOf, shrineOf, tabbarLookOf, themeOf, variantOf } from './study.js';
 import { MOUNTAIN_PLACES, mountainsOf, mountainsParam, washOf } from './watercolorStudy.js';
 import './study-switcher.css';
 
@@ -11,7 +11,8 @@ import './study-switcher.css';
  * Prototype: a small pill that opens a sheet with one row per section kind on the page: its
  * name, which scrolls to the section, and its variants as chips, the one on show marked.
  * Above them, a row for the colour theme of the whole site (?theme=, themeOf), one for the
- * phone bottom bar's look (?tabbar=, tabbarLookOf), one for the hero's look (?hero=), whose
+ * phone bottom bar's look (?tabbar=, tabbarLookOf), one for its Menu's drawing in the painted
+ * looks (?menuicon=, menuIconOf), one for the hero's look (?hero=), whose
  * name scrolls to the top, and one for the painting the passage's shrine is set over
  * (?shrine=, shrineOf), whose name scrolls to that passage.
  * Shown with ?study=1 (StudyProgramPage). Esc closes it and returns to the pill. After the
@@ -72,6 +73,7 @@ export function StudySwitcher({ content, params, onChoose }) {
   const shrine = shrineOf(params);
   const theme = themeOf(params);
   const tabbarLook = tabbarLookOf(params);
+  const menuIcon = menuIconOf(params);
 
   // The watercolour: the washes on or off; the mountains, each chip one design's, `all` every one
   const wash = washOf(params) ? 'on' : 'off';
@@ -119,6 +121,22 @@ export function StudySwitcher({ content, params, onChoose }) {
                   className={cx('study-switcher__chip', 't-meta', name === tabbarLook && 'is-current')}
                   aria-pressed={name === tabbarLook}
                   onClick={() => onChoose('tabbar', name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="study-switcher__row">
+            <span className="study-switcher__kind t-body-s t-strong">Menu icon</span>
+            <div className="study-switcher__chips">
+              {MENU_ICONS.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={cx('study-switcher__chip', 't-meta', name === menuIcon && 'is-current')}
+                  aria-pressed={name === menuIcon}
+                  onClick={() => onChoose('menuicon', name)}
                 >
                   {name}
                 </button>
