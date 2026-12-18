@@ -295,8 +295,8 @@
   --brush-glass: color-mix(in srgb, var(--paper) 42%, transparent);
   --brush-glass-foot: color-mix(in srgb, var(--glass-milky) 42%, transparent);
   /* Geometry: the serif's capitals are wider than the sans's, so they are tracked a little
-     tighter and the places given a little more of the bar, for Namo Abhyas to be whole in a
-     fifth of it on a 360px phone */
+     tighter and the places given a little more of the bar, for a label as long as Namo Abhyas
+     to be whole in a fifth of it on a 360px phone */
   --type-label-track: 0.02em;
   --tab-side: 2px;
   /* Room under the current tab's brush stroke */
@@ -357,7 +357,7 @@
 :root[data-tabbar^='brush'] .tabbar__item {
   color: var(--brush-ink);
   /* Its words in the serif, at the serif's own weight (the label role's is the sans's, too
-     heavy and too wide in the serif for Namo Abhyas to fit its place) */
+     heavy and too wide in the serif for a label as long as Namo Abhyas to fit its place) */
   font-family: var(--font-serif);
   font-variation-settings: var(--serif-axes);
   font-weight: var(--type-heading-weight);
@@ -380,7 +380,7 @@
    from the left as the wave is (tabbar.css). Its box keeps the stroke's own proportion, 254 x 52 */
 :root[data-tabbar^='brush'] .tabbar__item[aria-current='page'] {
   font-weight: var(--type-label-weight);
-  /* Geometry: untracked, so the heavier word stays whole in its place (Namo Abhyas, 360px) */
+  /* Geometry: untracked, so the heavier word stays whole in its place (as long as Namo Abhyas, 360px) */
   --type-label-track: 0em;
 }
 

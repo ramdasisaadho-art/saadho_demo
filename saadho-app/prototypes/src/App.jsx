@@ -22,7 +22,7 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
                                       sign in from the header with any number and any 6 digits)
     ?avatar=photo                     the signed-in person has a profile photo (default: their initial)
     ?name=0                           …and hasn't given their name yet (their card shows how they signed in)
-    ?namo=done                        …and has completed Namo Abhyas (the bar's fourth tab reads Teachings)
+    ?namo=done                        …and has completed Namo Abhyas (the bar's Teachings tab opens Teachings, not Namo Abhyas)
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
     ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons

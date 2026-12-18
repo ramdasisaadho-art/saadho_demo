@@ -39,7 +39,7 @@
   bottom: 0;
   z-index: var(--z-tabbar);
   /* Its labels (.t-label), in every place: one size and tracking for all of them, each
-     whole on one line in a fifth of a 360px phone and up (the longest today: Namo Abhyas).
+     whole on one line in a fifth of a 360px phone and up (room for one as long as Namo Abhyas).
      So they are tracked less than other labels, and grow with the screen to their full
      size. Geometry, not a role of its own: the bar points the label role's size and track
      at these, for itself. The side padding is slight, to give the places all the width
