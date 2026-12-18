@@ -15,10 +15,11 @@ The footer alone: `make footer`, or http://127.0.0.1:5190/footer/index.html
 
 | File in `saadho-animations/footer/` | What it is | In the app |
 | --- | --- | --- |
-| `footer-painting.svg` | The painting: 3600 × 1049, 788 KB, 272 KB gzipped | Copy as is, with the script below |
+| `footer-painting.svg` | The painting: 3600 × 1049, 732 KB, 252 KB gzipped | Copy as is, with the script below |
 | `saadho-footer.css` | The approved look | Already translated to the app's tokens below |
 | `index.html` | The markup | For reference; the app builds its own from the content |
 | `build.py`, `concept/` | Draws the SVG from the watercolour concept | Stay here |
+| `clear_tree.py` | Paints the tree that reached in from the left out of the concept, into `concept/golden-mountain-ashram-without-tree.png`, which `build.py` draws from. Run it only if the concept changes, then `build.py` | Stays here |
 
 ## The code
 

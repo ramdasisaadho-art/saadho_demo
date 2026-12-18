@@ -236,6 +236,20 @@ export function tabbarLookOf(params) {
   return TABBAR_LOOKS.includes(asked) ? asked : TABBAR_LOOKS[0];
 }
 
+/* Prototype: the drawings of the painted bar's Menu under study (tabbar-looks.css, keyed on
+   <html data-menu-icon>), chosen the same way (?menuicon=mark). The first is the default, the
+   client's pick, and sets nothing on the page: `logo-waves`, the old menu icon, the logo's two
+   waves (WaveIcon.jsx), painted in the client's brush and closing as the x they cross into.
+   The others: `strokes`, the client's three strokes; `mark` and `mark-bold`, the logo's mark,
+   its dot over two waves, in two hands; and `waves`, two waves that close as an x. */
+export const MENU_ICONS = ['logo-waves', 'strokes', 'mark', 'mark-bold', 'waves'];
+
+/** The Menu drawing `params` names; an unknown name falls back to the first. */
+export function menuIconOf(params) {
+  const asked = params.get('menuicon');
+  return MENU_ICONS.includes(asked) ? asked : MENU_ICONS[0];
+}
+
 /** SECTION_KINDS with each kind drawn by the variant `params` names. */
 export function studyKinds(params) {
   const kinds = { ...SECTION_KINDS };

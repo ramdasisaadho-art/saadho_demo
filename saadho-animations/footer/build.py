@@ -5,11 +5,15 @@
 """Builds the footer's painting: the watercolour concept as one still SVG.
 
 Run:  uv run footer/build.py          (uv fetches the packages above; nothing is uploaded)
-Writes footer/footer-painting.svg from footer/concept/golden-mountain-ashram.png.
+Writes footer/footer-painting.svg from footer/concept/golden-mountain-ashram.png, without the tree
+that reached in from the left across the sky: clear_tree.py paints it out of the concept, into
+concept/golden-mountain-ashram-without-tree.png (run it again only if the concept changes).
 
   1  enlarge   on this machine, so the twigs and tiles are still crisp on a large screen
   2  washes    the painting becomes a palette of flat washes, laid light to dark as a watercolour is,
-               each tucked a little under the next so no seam shows
+               each tucked a little under the next so no seam shows. The palette, its colours and the
+               frame are the concept's as painted, tree and all, and only where the tree was is the
+               picture the cleared one, so taking the tree out changed nothing else
   3  tooth     flecks of the sheet showing through the pigment, in the paper's own colour, under
                the darkest washes (the shade inside the hall, the trunks), which fill the grain
 
@@ -28,6 +32,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "concept", "golden-mountain-ashram.png")
+CLEAR = os.path.join(HERE, "concept", "golden-mountain-ashram-without-tree.png")   # SRC without its tree (clear_tree.py)
 OUT = os.path.join(HERE, "footer-painting.svg")
 
 PAPER = "#FEF2DC"              # the concept's sheet; the same value as --foot-paper in saadho-footer.css
@@ -44,17 +49,18 @@ bgr = lambda h: np.array([int(h[i:i + 2], 16) for i in (5, 3, 1)], np.float32)
 
 
 # ── 1 · Enlarge ─────────────────────────────────────────────────────────────
-def enlarge():
-    """The concept at the drawing's size, twice: sharpened, for the shapes, and as it is, for the colours."""
-    art = Image.open(SRC).convert("RGB")
+def enlarge(path):
+    """A concept at the drawing's size, twice: sharpened, for the shapes, and as it is, for the colours."""
+    art = Image.open(path).convert("RGB")
     size = (WIDTH, round(WIDTH * art.height / art.width))
     sharp = Realesrgan(gpuid=0, model=4).process_pil(art)
     return [cv2.cvtColor(np.asarray(i.resize(size, Image.LANCZOS)), cv2.COLOR_RGB2BGR) for i in (sharp, art)]
 
 
 # ── 2 · Washes ──────────────────────────────────────────────────────────────
-def to_washes(art, true):
-    """Each pixel's wash (0 is bare paper, then light to dark) and the washes' colours."""
+def to_washes(art, true, mix=None):
+    """Each pixel's wash (0 is bare paper, then light to dark), the washes' colours and their palette.
+    Given a palette (mix), the picture is drawn in that one rather than its own."""
     h, w = art.shape[:2]
 
     # The hall and its marigolds are small but are what the eye goes to: less smoothing, more samples, finer marks
@@ -69,12 +75,13 @@ def to_washes(art, true):
     flat = lab.reshape(-1, 3)
     bare = np.linalg.norm(flat - paper, axis=1) < BARE
 
-    idx = np.flatnonzero(~bare)
-    weight = 1 + 1.5 * (np.hypot(flat[idx, 1], flat[idx, 2]) > 52) + 2 * (flat[idx, 0] < 42) + 1.2 * (flat[idx, 0] > 82) + 2.5 * hall.ravel()[idx]
-    pick = np.random.default_rng(3).choice(idx, 160000, p=weight / weight.sum())
-    cv2.setRNGSeed(5)
-    _, _, mix = cv2.kmeans(flat[pick].astype(np.float32), COLOURS, None, (3, 60, .05), 3, cv2.KMEANS_PP_CENTERS)
-    mix = mix[np.argsort(-mix[:, 0])]
+    if mix is None:
+        idx = np.flatnonzero(~bare)
+        weight = 1 + 1.5 * (np.hypot(flat[idx, 1], flat[idx, 2]) > 52) + 2 * (flat[idx, 0] < 42) + 1.2 * (flat[idx, 0] > 82) + 2.5 * hall.ravel()[idx]
+        pick = np.random.default_rng(3).choice(idx, 160000, p=weight / weight.sum())
+        cv2.setRNGSeed(5)
+        _, _, mix = cv2.kmeans(flat[pick].astype(np.float32), COLOURS, None, (3, 60, .05), 3, cv2.KMEANS_PP_CENTERS)
+        mix = mix[np.argsort(-mix[:, 0])]
     wash = cKDTree(mix).query(flat, workers=-1)[1].astype(np.int32) + 1
     wash[bare] = 0
     wash = wash.reshape(h, w)
@@ -86,7 +93,18 @@ def to_washes(art, true):
         m = wash == c
         rgb = np.median(true[m], axis=0)[::-1] if m.any() else bgr(PAPER)[::-1]
         return "#%02X%02X%02X" % tuple(int(round(v)) for v in rgb)
-    return wash, [colour(c) for c in range(COLOURS + 1)]
+    return wash, [colour(c) for c in range(COLOURS + 1)], mix
+
+
+def without_tree(painted, clear):
+    """The painted concept, with the cleared one where the tree was: wherever the two differ. Sharpening
+    reaches a few pixels past what it changes (a twig's halo), so there the sharpened cleared one takes over
+    a little further out."""
+    (sharp, true), (sharp_clear, true_clear) = painted, clear
+    tree = cv2.dilate((true != true_clear).any(2).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    sharp = sharp.copy()
+    sharp[tree] = sharp_clear[tree]
+    return sharp, true_clear
 
 
 def drop_specks(wash, palette, hall, lim):
@@ -162,10 +180,14 @@ def tooth(x, y, w, h):
 
 
 def main():
-    wash, colours = to_washes(*enlarge())
+    painted, clear = enlarge(SRC), enlarge(CLEAR)
+    # The palette, its colours and the frame come from the concept as painted, so every wash away from the
+    # tree keeps its colour and its shape, and the footer its crop (the tree's twigs were the first strokes)
+    wash, colours, mix = to_washes(*painted)
     w = wash.shape[1]
     top, last = np.flatnonzero((wash > 0).any(1))[[0, -1]].tolist()
     h = last + 1 - top                                   # from the first stroke to the last
+    wash = to_washes(*without_tree(painted, clear), mix)[0]
     svg = "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {top} {w} {h}" width="{w}" height="{h}">',
                      *draw(wash, colours, tooth(0, top, w, h)), "</svg>"]) + "\n"
     with open(OUT, "w") as f:

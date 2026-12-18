@@ -3,6 +3,49 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-18: The painted bar after the concept, and Menu's drawings
+
+### Added
+- The painted bar's Menu is the old menu icon, the logo's two waves (`WaveIcon.jsx`), painted in
+  the client's brush (`?menuicon=logo-waves`, the default): the tracer bends two of Menu's
+  strokes to the old icon's line and fills its shape with them (round ends, swelling middle, the
+  shorter wave on top), so they carry the brush's grain, streaks and dry edges, and crosses them
+  for its x, which closes the menu (in the bar as it steps away, and as the header's x while the
+  menu is open). It takes the bar's paint as every icon does: ink on the cream page, gilded
+  over the dark.
+- Its other drawings stay to compare (`?menuicon=`, the Menu icon row of `?study=1`): `strokes`,
+  the client's three strokes (the drawing until now); and, each brushed in gold by the client
+  and traced (`../assests/tab-brush/menu-*.png` into `src/components/nav/tabbar/brush/menu-*.svg`)
+  at the size of the row's drawings, `mark`, the logo's mark, its dot over two waves, in a light
+  hand; `mark-bold`, the same fuller; and `waves`, two waves that close as the x painted beside
+  them.
+
+### Changed
+- The painted bar's centre (`?tabbar=brush-contrast`) is a painted coin rather than a lit orb,
+  matched to the client's concept on its dark, cream and rust bars: a face of deep vermilion
+  (sindoor laid over gold, deeper at its foot) with the paper's grain in it, and a fine rim lit
+  at the top left. Its light is a filter on what lies beneath it (the coin's own box, larger
+  than the coin, its light pooled on the bar with only a modest halo above), so it lifts each
+  ground by that ground's own colour: the night a little, the clay band like a lamp. A thin
+  contact line and a soft shadow under its foot: a faint warm black over the dark, an ember tint
+  on the cream page. Its lotus is a pale peach-gold, a little larger.
+- The icons carry no halo; their colour gives the contrast: a gilded amber over every dark
+  ground (night, teal, rust), a warm dark brown on the cream page, the words pale gold or dark
+  brown to match, the current tab's in cream or rust, on a stroke of gold or vermilion.
+- The brush is crisp at the bar's size: `scripts/trace-tab-brush.py` now cuts the paint into
+  levels of its own strength (the weakest at 0.45, as painted, where it was filled almost
+  flat), smooths it along each stroke so its mottle reads as bristle streaks, deepens the light
+  and dark inside a stroke, opens the slits between bristles, and keeps the faint wash from
+  ringing the strokes; every drawing is traced again. The noise laid over the paint in CSS
+  (it crossed the strokes like scanlines) is gone.
+- The dark glass is deeper and richer (more saturated, dimmer), with a paper's fibres and
+  mottle in it. The painted looks' glass is one pane whose filter, tint and foot ease with the
+  bar's tone (`--brush-glass-filter`, `--brush-glass`, `--brush-glass-foot`, registered in
+  `motion.css` with the coin's shadow colours, so they ease too), where two cross-fading panes
+  let the page show sharply through the bar for a moment at every change of tone.
+- Checked over every ground of the program page in every theme, the section designs with their
+  own bands, and Satsang, and through the changes of tone while scrolling.
+
 ## 2026-12-18: The chosen designs are the defaults
 
 ### Changed
