@@ -32,7 +32,8 @@ import './archive-page.css';
 
 // The Menu's live drawing, which puts nothing on <html>
 const LIVE_MENU_ICON = 'logo-waves';
-const NAV_STATES = ['off', 'on', 'join'];
+// The gallery's own way about: the archived section navigator over its chapters, on unless asked off
+const NAV_STATES = ['on', 'join', 'off'];
 const NAV_MARKS = ['rules', 'none'];
 
 const INDEX_ID = 'archive-index';
@@ -90,8 +91,12 @@ const pick = (asked, choices) => (choices.includes(asked) ? asked : choices[0]);
  * exhibit (ArchiveExhibit): a plate naming it and saying what it looks like, then the design
  * itself, drawn with a real page's words (samples.js).
  *
+ * Under the header the archived section navigator (SectionNav) runs over the chapters: it names
+ * the kind of section being looked at and has every chapter a tap away. It answers the
+ * gallery's jumps too (lib/sectionJump.js), so a chapter lands clear of it.
+ *
  * The looks that dress every page rather than a section (the colour theme, the bottom bar, its
- * Menu's drawing, the section navigator) have a chapter of their own, whose choices, like the
+ * Menu's drawing, the section navigator's form) have a chapter of their own, whose choices, like the
  * Archive pill's, put a look on this whole page, kept in the address (?theme=, ?tabbar=,
  * ?menuicon=, ?sectionnav=, ?navmark=). The pill also goes to any chapter. Leaving, the site's
  * own bar and Menu come back.
@@ -169,7 +174,7 @@ export function ArchivePage() {
     { key: 'navmark', current: mark, options: NAV_MARKS.map((name) => ({ name, note: c.markNotes[name] })) },
   ].map((look) => ({ ...look, ...c.looks[look.key], onChoose: (value) => choose(look.key, value) }));
 
-  // The archived section navigator over the gallery's chapters, when it is turned on
+  // The section navigator over the gallery's chapters, each named for what it is
   const sectionNav =
     nav === 'off'
       ? null

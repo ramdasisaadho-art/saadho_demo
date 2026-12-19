@@ -14,7 +14,10 @@ What changed in the saadho.org prototypes, newest first. Design studies live in
   (each a link to see it there) and the ones set aside (each a jump to its exhibit). Every
   exhibit has a plate: its name, its place in the chapter, a line on what it looks like and
   whose words it is drawn with, and a way back. The looks have a chapter of their own, each
-  option with its line, chosen in place; the Archive pill also goes to any chapter.
+  option with its line, chosen in place; the Archive pill also goes to any chapter. Under the
+  header the archived section navigator is the gallery's way about, on by default: it names
+  the kind of section in view, from Passage to Footer, with every chapter a tap away, and lands
+  the gallery's jumps clear of itself (`?sectionnav=off` hides it).
 - Each archived kind's `designs.js` has `NOTES`, a line per design; the archived themes, bar
   looks and menu icons carry theirs in `archive/designs.js`. The gallery's parts are in
   `src/archive/gallery/`, each with its own stylesheet.

@@ -6,7 +6,7 @@ export const archive = {
   intro:
     'Every design tried for a page and not chosen, kept to look back on, to bring back, or to borrow from for a new page.',
   guide:
-    'Find the kind of section you are making. Its chapter says what that section is for, which designs the pages use now (open one to see it in place), and then every design set aside, each drawn with a real page’s words.',
+    'Find the kind of section you are making. Its chapter says what that section is for, which designs the pages use now (open one to see it in place), and then every design set aside, each drawn with a real page’s words. As you scroll, the bar under the header names the kind of section in view; tap it to go to another.',
   map: 'Sections and looks',
   // {count}: how many designs of a kind are set aside
   count: '{count} set aside',
@@ -77,7 +77,7 @@ export const archive = {
     menuicon: { title: 'Menu icon', purpose: 'The drawing on the bar’s Menu tab, in the painted (brush) bars.' },
     sectionnav: {
       title: 'Section navigator',
-      purpose: 'A bar under the header naming the part of a long page being read, with all the parts a tap away. Here it runs over this page’s chapters.',
+      purpose: 'A bar under the header naming the part of a long page being read, with all the parts a tap away. Set aside for the program pages; here it is the way about this one.',
     },
     navmark: { title: 'Its marks', purpose: 'Brush rules either side of the navigator’s current name, or the name alone.' },
   },
@@ -85,9 +85,9 @@ export const archive = {
   wornBy: 'worn by {pages}',
   // The section navigator's states and marks, each in a line
   navNotes: {
-    off: 'None, as on every page now',
-    on: 'The bar under the header, over this page’s chapters',
+    on: 'Over this page’s chapters, as you see it here, naming the kind of section in view',
     join: 'The same, with a Join at its end for the program’s call',
+    off: 'None, as on every program page now',
   },
   markNotes: { rules: 'Brush rules either side of the current name', none: 'The current name alone' },
   // The pill's row that goes to a chapter
