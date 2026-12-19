@@ -13,3 +13,12 @@ export const DESIGNS = {
   'dialogue-fold': FaqDialogueFold,
   index: FaqIndex,
 };
+
+/** Each design in a line, for the gallery's plate: what it looks like and what sets it apart */
+export const NOTES = {
+  accordion: 'Each question a row that opens its answer in place, several may stay open, the first starting open.',
+  plain: 'Each question a native disclosure on the sand, plain rows with no motion of their own.',
+  dialogue: 'Every answer in view, questions left and answers right of a beaded axis, shown as you scroll.',
+  'dialogue-fold': 'The same beaded dialogue, folded: each question opens its answer, with one control to show all.',
+  index: 'A numbered index of questions with one answer at a time on a sheet beside it, held in view.',
+};

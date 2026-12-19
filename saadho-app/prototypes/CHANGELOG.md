@@ -3,6 +3,22 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-19: The archive, by what each part of a page does
+
+### Changed
+- The archive's gallery (`#/archive`) reads as a catalogue. An index first, every part of a
+  page named for what it does (Passage, Verse, Mantra, List, Rhythm, Schedule, Order of the
+  event, How to join, Contribution, Questions, Related page, Closing call, Looks, Footer), with
+  its code name, how many designs are set aside and what it is for, grouped in the order a page
+  runs. Each chapter says what that part is for, shows the designs pages wear in its place now
+  (each a link to see it there) and the ones set aside (each a jump to its exhibit). Every
+  exhibit has a plate: its name, its place in the chapter, a line on what it looks like and
+  whose words it is drawn with, and a way back. The looks have a chapter of their own, each
+  option with its line, chosen in place; the Archive pill also goes to any chapter.
+- Each archived kind's `designs.js` has `NOTES`, a line per design; the archived themes, bar
+  looks and menu icons carry theirs in `archive/designs.js`. The gallery's parts are in
+  `src/archive/gallery/`, each with its own stylesheet.
+
 ## 2026-12-19: Pages name their designs; the archive
 
 ### Added

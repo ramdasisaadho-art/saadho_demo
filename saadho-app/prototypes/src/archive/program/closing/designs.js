@@ -16,3 +16,13 @@ export const DESIGNS = {
   numeral: ClosingNumeral,
   vow: ClosingVow,
 };
+
+/** Each design in a line, for the gallery's plate: what it looks like and what sets it apart */
+export const NOTES = {
+  drawn: 'The last word under a Shivalinga drawn in SVG, painted in with its pool and ring of gold.',
+  flame: 'The plain closing call on paper with only a lit flame over the line, kept burning.',
+  mala: 'A sheet of night where the days are told as a mala of beads round a flame, with days left.',
+  ticket: 'A paper pass with a clay stub torn off along a perforation, the deadline set large like a leaf.',
+  numeral: "The practice's length as a huge printed numeral, ink rising from clay to gold, the call beside it.",
+  vow: 'The photograph of a vow, black and white blooming to colour, the call in cream at its foot.',
+};

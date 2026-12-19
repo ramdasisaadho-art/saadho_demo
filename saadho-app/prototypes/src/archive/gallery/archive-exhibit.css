@@ -1,0 +1,48 @@
+/* Prototype: an exhibit's plate (ArchiveExhibit.jsx), on the paper just above the design it
+   names: the name in clay with its place in the chapter, the design in a line, then whose words
+   it is drawn with and the way back. */
+
+.archive-exhibit:focus {
+  outline: none;
+}
+
+.archive-exhibit__plate {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 56px 20px;
+}
+
+.archive-exhibit__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--clay-600);
+}
+
+.archive-exhibit__position {
+  color: var(--ink-3);
+}
+
+.archive-exhibit__note {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.archive-exhibit__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-3);
+}
+
+.archive-exhibit__back {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur-quick) var(--ease-tone);
+}
+
+.archive-exhibit__back:hover {
+  color: var(--clay-600);
+}

@@ -23,3 +23,17 @@ export const DESIGNS = {
   folio: ProseFolio,
   'folio-bare': ProseFolioBare,
 };
+
+/** Each design in a line, for the gallery's plate: what it looks like and what sets it apart */
+export const NOTES = {
+  night: "The letter read in the dark, Gurudev's words lit by one diya, signed off with the sacred line.",
+  band: "Gurudev's words in cream on a clay band from edge to edge, a diya painted above them.",
+  plain: 'The bare letter on the paper: head, opening line, his words, paragraphs and a closing line.',
+  sacred: 'His words on a parchment sheet with a fine rule, the sacred line over the head and an emblem under it.',
+  lamp: 'The letter on the paper with his words held in a small pool of lamplight from a painted diya.',
+  kindle: 'On the night his words are set large and catch word by word, ember to gold, as you read.',
+  patrika: 'His words inside an invitation card whose two clay doors swing open as it rises up the screen.',
+  union: 'His words across a band of two grounds, bark and clay, that meet at a pillar of light.',
+  folio: 'A magazine feature: a torn-edged photograph, a clay seal, a pull quote and a drop cap.',
+  'folio-bare': 'The same editorial folio with no photograph, a brush stroke and the seal where the tear was.',
+};

@@ -9,12 +9,36 @@ import { normalizeProgram } from '../pages/program/programContent.js';
 import { panchakshari } from '../pages/program/panchakshari.js';
 import { LISTENING, PAINTED_ICONS, TEAL_GOLD_ICONS } from './assets.js';
 
-// The pages a sample is taken from, in the order they are looked through: most designs set
-// aside were made with Panchakshari's content
+// The pages a sample is taken from, in the order they are looked through (most designs set
+// aside were made with Panchakshari's content), with where each is (routes.js)
 const PAGES = [
-  { name: 'Panchakshari', content: normalizeProgram(panchakshari, SECTION_DESIGNS) },
-  { name: 'Mahashivratri', content: normalizeProgram(mahashivratri, SECTION_DESIGNS) },
+  { name: 'Panchakshari', href: '#/programs/panchakshari', content: normalizeProgram(panchakshari, SECTION_DESIGNS) },
+  { name: 'Mahashivratri', href: '#/', content: normalizeProgram(mahashivratri, SECTION_DESIGNS) },
 ];
+
+const hasKind = (page, kind) => page.content.sections.some((s) => s.kind === kind);
+
+/**
+ * A kind's live designs (components/program/sections.js), in order, each with the pages that
+ * wear it ([] for one only the study tries) and where to see it in place: on the first page
+ * wearing it, or else on the first page with the kind, tried from the address (?<kind>=).
+ */
+export function liveDesigns(kind) {
+  return Object.keys(SECTION_DESIGNS[kind] ?? {}).map((design) => {
+    const pages = PAGES.filter((p) => p.content.sections.some((s) => s.kind === kind && s.design === design));
+    const at = pages[0] ?? PAGES.find((p) => hasKind(p, kind));
+    return { design, pages: pages.map((p) => p.name), href: at && `?study=1&${kind}=${design}${at.href}` };
+  });
+}
+
+/** The pages wearing each theme, by its name ({ dusk: ['Panchakshari'] }), and where each is */
+export const PAGE_THEMES = PAGES.reduce((by, p) => {
+  (by[p.content.theme] ??= []).push({ name: p.name, href: p.href });
+  return by;
+}, {});
+
+/** Every page with a closing call wears the one live design, ProgramClosing */
+export const CLOSING_PAGES = PAGES.filter((p) => p.content.closing).map(({ name, href }) => ({ name, href }));
 
 /** The program's call, for a section navigator's Join */
 export const SAMPLE_CTA = PAGES[0].content.cta;

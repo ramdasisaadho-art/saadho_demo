@@ -1,0 +1,25 @@
+/* Prototype: the looks chapter's body (ArchiveLooks.jsx): each look a block of its own, its
+   name and what it is, then its options; side by side in two columns while there is room. */
+
+.archive-looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 56px 64px;
+  padding-block: 16px 96px;
+}
+
+.archive-looks__look {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.archive-looks__title {
+  color: var(--ink);
+}
+
+.archive-looks__purpose {
+  max-width: var(--measure);
+  margin-bottom: 8px;
+  color: var(--ink-2);
+}

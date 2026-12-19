@@ -226,7 +226,9 @@ Designs are tried, picked and set aside. The pages only ever hold the ones picke
 - **Pick.** Set `design` on the page's section in its content file. A page's look is read
   from its content alone.
 - **Archive.** Move the unit to `src/archive/program/<kind>/` and its line from
-  `sections.js` to that folder's `designs.js`. The gallery shows it with no other change.
+  `sections.js` to that folder's `designs.js`, with a line on what it looks like in its
+  `NOTES` (the plate the gallery names it with). The gallery shows it with no other change;
+  a new kind also gets its chapter, named for what it is for, in `archive/content.js`.
   Content fields only it reads move to `archive/samples.js`. Assets only it uses move into
   `src/archive/` (`archive/assets.js`), and the script that writes them is repointed.
 - **Looks.** Themes, bar looks and Menu drawings are studied in `src/study/`. A picked one

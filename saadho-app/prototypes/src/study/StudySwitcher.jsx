@@ -10,7 +10,8 @@ import './study-switcher.css';
  * (src/archive/ArchivePage) each give it their rows.
  *
  * label: the pill's word, which also names the sheet for screen readers
- * rows:  [{ key, label, choices: string[], current, onChoose(name), onLabel? }]
+ * rows:  [{ key, label, choices: string[], current, onChoose(name), onLabel?, close? }]; a row
+ *        with `close` folds the sheet once a choice is made (a choice that takes you somewhere)
  */
 export function StudySwitcher({ label, rows }) {
   const [open, setOpen] = useState(false);
@@ -50,7 +51,10 @@ export function StudySwitcher({ label, rows }) {
                     type="button"
                     className={cx('study-switcher__chip', 't-meta', name === row.current && 'is-current')}
                     aria-pressed={name === row.current}
-                    onClick={() => row.onChoose(name)}
+                    onClick={() => {
+                      row.onChoose(name);
+                      if (row.close) setOpen(false);
+                    }}
                   >
                     {name}
                   </button>

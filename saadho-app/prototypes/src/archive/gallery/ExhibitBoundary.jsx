@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import './exhibit-boundary.css';
 
 /**
  * Prototype: one exhibit of the archive's gallery. Archived designs are frozen while the live
@@ -16,7 +17,7 @@ export class ExhibitBoundary extends Component {
     const { error } = this.state;
     if (!error) return this.props.children;
     return (
-      <p className="archive__broken t-body-s" role="note">
+      <p className="exhibit-boundary container t-body-s" role="note">
         {this.props.broken}: {String(error?.message ?? error)}
       </p>
     );
