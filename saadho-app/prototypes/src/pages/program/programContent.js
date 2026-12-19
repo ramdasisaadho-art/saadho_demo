@@ -77,9 +77,11 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  *   a variant that has no place for one leaves it out
  * @property {string} [invocation]  a short sacred line in Devanagari (a mantra, ॥ … ॥),
  *   set as ornament around the passage; a variant that has no place for one leaves it out
- * @property {{ src: string, focus?: string }} [backdrop]  a painting the passage may be set
- *   over (decorative), its subject at its centre or at its focus ('50% 23%', x then y); a
- *   variant that has no place for one leaves it out
+ * @property {{ src: string, focus?: string, width?: number, height?: number }} [backdrop]  a
+ *   painting the passage may be set over (decorative), its subject at its centre or at its
+ *   focus ('50% 23%', x then y), and its size in pixels where a design lays it as a band from
+ *   edge to edge, so the band can take the painting's own shape; a variant that has no place
+ *   for one leaves it out
  *
  * @typedef {object} ListSection  needs one item at least
  * @property {'list'} kind
@@ -211,12 +213,18 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {FlowMoment[]} moments  in the order they happen; the last is the culmination,
  *   which a design may set apart
  * @property {string} [coda]
+ * @property {{ src: string, focus?: string }} [backdrop]  a painting of the night's end, as a
+ *   passage's backdrop: a design that paints the night may run its foot out through it, its
+ *   top the night and its foot the surface below, and the others leave it out
  *
  * @typedef {object} FlowMoment
  * @property {string} name
  * @property {string} [text]
  * @property {string} [time]  when it happens ('6 PM'), which a design may set as its label
  * @property {'dot' | 'drop' | 'flame'} [mark]  a brush marker (icons/Ornament) keying it
+ * @property {{ src: string, focus?: string }} [backdrop]  a painting of the moment, as a
+ *   passage's backdrop; a design that paints the night may set it by the moment's words, and
+ *   the others leave it out
  *
  * @typedef {object} VerseSection  a poem; needs one line
  * @property {'verse'} kind
@@ -225,6 +233,9 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} title
  * @property {string[]} lines  one line of the poem per entry
  * @property {string} [name]   who wrote it
+ * @property {{ src: string, focus?: string }} [backdrop]  a painting the poem may be set on,
+ *   as a passage's backdrop (painted on the dawn's paper, --paper-dawn); a design that
+ *   paints the poem lays it under the words, and the others leave it out
  *
  * @typedef {object} RelatedSection  a passage that points to another page; needs page.title,
  *   page.href and page.label
@@ -348,9 +359,11 @@ function toPhoto(raw) {
 const FOCUS = /^(\d{1,3}(?:\.\d+)?)% (\d{1,3}(?:\.\d+)?)%$/;
 
 /**
- * A painting a passage or a step may be set over, `{ src, focus? }` (decorative, so no alt);
- * none without a src. focus is where its subject is, as `{ x, y }` ('50%'), when it is not at
- * its centre; one out of the painting is left out, so the subject is taken as centred.
+ * A painting a section or one of its parts may be set over, `{ src, focus?, width?, height? }`
+ * (decorative, so no alt); none without a src. focus is where its subject is, as `{ x, y }`
+ * ('50%'), when it is not at its centre; one out of the painting is left out, so the subject
+ * is taken as centred. width and height, the painting's size, are kept only as a pair of
+ * positive numbers (a band laid from edge to edge takes the painting's shape from them).
  */
 function toBackdrop(raw, why) {
   const src = text(raw?.src);
@@ -358,7 +371,13 @@ function toBackdrop(raw, why) {
   const [, x, y] = FOCUS.exec(text(raw.focus)) ?? [];
   const focusOk = x !== undefined && Number(x) <= 100 && Number(y) <= 100;
   if (raw.focus && !focusOk) warn(`${why}: a backdrop's focus is "x% y%" within the painting, so it was taken as centred`);
-  return { src, focus: focusOk ? { x: `${x}%`, y: `${y}%` } : undefined };
+  const sized = raw.width > 0 && raw.height > 0;
+  if ((raw.width || raw.height) && !sized) warn(`${why}: a backdrop's width and height are two positive numbers, so its size was left out`);
+  return {
+    src,
+    focus: focusOk ? { x: `${x}%`, y: `${y}%` } : undefined,
+    ...(sized && { width: Number(raw.width), height: Number(raw.height) }),
+  };
 }
 
 function toCta(raw) {
@@ -540,16 +559,27 @@ const CHECKS = {
         if (!name) return void warn(`${why} moment ${i + 1}: needs a name, so it was left out`);
         const mark = text(m.mark);
         if (mark && !STEP_MARKS.has(mark)) warn(`${why} moment ${i + 1}: no marker "${mark}", so it is marked as plain`);
-        return { name, text: text(m.text) || undefined, time: text(m.time) || undefined, mark: STEP_MARKS.has(mark) ? mark : undefined };
+        return {
+          name,
+          text: text(m.text) || undefined,
+          time: text(m.time) || undefined,
+          mark: STEP_MARKS.has(mark) ? mark : undefined,
+          backdrop: toBackdrop(m.backdrop, `${why} moment ${i + 1}`),
+        };
       })
       .filter(Boolean);
     if (!moments.length) return null;
-    return { intro: toLines(raw.intro) || undefined, moments, coda: text(raw.coda) || undefined };
+    return {
+      intro: toLines(raw.intro) || undefined,
+      moments,
+      coda: text(raw.coda) || undefined,
+      backdrop: toBackdrop(raw.backdrop, why),
+    };
   },
 
-  verse(raw) {
+  verse(raw, why) {
     const lines = strings(raw.lines);
-    return lines.length ? { lines, name: text(raw.name) || undefined } : null;
+    return lines.length ? { lines, name: text(raw.name) || undefined, backdrop: toBackdrop(raw.backdrop, why) } : null;
   },
 
   related(raw, why) {

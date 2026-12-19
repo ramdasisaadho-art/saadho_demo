@@ -1,6 +1,6 @@
 /* Verse as a hymn (VerseHymn.jsx): on the sand, the poem typeset as a book sets one, flush
    left in a centred block, turnovers indented, the close set apart after the tripundra and
-   the name signed flush right. */
+   the name signed flush right; or on the dawn, over its painting (Section's foot). */
 
 .verse-hymn {
   /* How far a turnover is indented under its line: plainly more than a word space, so a line

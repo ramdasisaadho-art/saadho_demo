@@ -1,0 +1,81 @@
+import { useRef } from 'react';
+import { cx } from '../../../lib/cx.js';
+import { useArrivals } from '../../../lib/hooks.js';
+import { Ornament } from '../../icons/Ornament.jsx';
+import { Section } from '../Section.jsx';
+import { SectionHead } from '../SectionHead.jsx';
+import { SectionCta } from '../SectionCta.jsx';
+import { useRowFits } from './useRowFits.js';
+import './process-line.css';
+
+/**
+ * Process on one line: the steps stand as quiet columns of type on the sand, joined by one fine
+ * stroke of the brush, a dot put down at each step and the flame at the last, the arrival, in
+ * the clay. The way and its marks are all there is to see besides the words: no numbers, no
+ * boxes, so the page's paintings above and below keep their weight. Each step is its label in
+ * the clay, its title in the serif and its words, set flush left from its mark.
+ *
+ * Side by side while they fit (useRowFits: measured, so more steps or longer words stack), the
+ * line running over the columns; otherwise one under another, the line running down beside them.
+ *
+ * As the reader comes to the steps (useArrivals), the stroke is drawn from one mark to the next
+ * and each mark put down as it reaches it, steps reached together one after another; once, on
+ * the way down: a step passed unseen, or reached in a leap, is simply there (data-arrived). The
+ * words are always there to be read. Same props as the kind's typedef
+ * (pages/program/programContent.js); a step's `icon` stands in its mark's place, larger.
+ * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
+ */
+export function ProcessLine({ id, eyebrow, title, intro, steps, cta, note }) {
+  const list = useRef(null);
+  const items = useRef([]);
+  const row = useRowFits(list);
+  const walk = useArrivals(items);
+  const last = steps.length - 1;
+  const still = (i) => (walk.still[i] ? 'still' : undefined);
+  return (
+    <Section id={id} surface="sand" column={false} className="process-line">
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" className="process-line__head" />
+      <ol
+        ref={list}
+        className={cx('process-line__steps', steps.some((s) => s.icon) && 'process-line__steps--icons')}
+        data-layout={row ? 'row' : 'column'}
+        style={{ '--from': walk.from }}
+      >
+        {steps.map((s, i) => {
+          const arrival = i === last;
+          return (
+            <li
+              key={i}
+              ref={(el) => (items.current[i] = el)}
+              className={cx('process-line__step', !s.label && 'process-line__step--bare')}
+              style={{ '--i': i }}
+            >
+              <span className="process-line__mark" data-arrived={still(i)} aria-hidden="true">
+                {s.icon ? (
+                  <img className={cx('process-line__icon', i < walk.reached && 'is-drawn')} src={s.icon} alt="" decoding="async" />
+                ) : (
+                  <Ornament
+                    className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
+                    name={arrival ? 'flame' : 'dot'}
+                    drawn={i < walk.reached}
+                  />
+                )}
+              </span>
+              {/* The stroke on to the next step's mark, drawn as that step is reached */}
+              {!arrival && (
+                <span className="process-line__leg" data-arrived={still(i + 1)} aria-hidden="true">
+                  <Ornament className="process-line__stroke" name="rule-l" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
+                </span>
+              )}
+              {s.label && <p className="process-line__label t-label">{s.label}</p>}
+              <h3 className="process-line__title t-heading">{s.title}</h3>
+              {s.text && <p className="process-line__text t-body">{s.text}</p>}
+            </li>
+          );
+        })}
+      </ol>
+      {cta && <SectionCta cta={cta} />}
+      {note && <p className="process-line__note t-body-s">{note}</p>}
+    </Section>
+  );
+}

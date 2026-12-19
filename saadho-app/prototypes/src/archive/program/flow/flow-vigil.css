@@ -6,11 +6,10 @@
 .flow-vigil {
   /* The ground through the night, from the theme's own colours, so another theme carries it:
      at the top the dark the night above ends in (the passage's painted night); in the middle
-     the deepest hour of a moonless night, the same violet in shadow (a shadow tint, mixed in
-     oklab so it keeps its hue: a warm shade would turn it brown, and the dawn would not stand
-     out from it); at the foot the night sections' own, so it runs on into one below */
+     the deepest hour of a moonless night (the same violet in shadow, so the dawn stands out
+     from it); at the foot the night sections' own, so it runs on into one below */
   --vigil-dusk: var(--night-painted);
-  --vigil-deep: color-mix(in oklab, var(--night-painted), black 32%);
+  --vigil-deep: var(--night-deep);
   --vigil-foot: var(--bark);
   /* First light, low behind the culmination: the rose of alpenglow warmed with apricot where
      the sun will come, then rose and a breath of violet up into the night. Rose rather than
@@ -165,9 +164,8 @@
 }
 
 /* The thread: from the bead before (less the room round it) to above this one. Its box is as
-   tall as that run; the brush's rule, laid along it, is turned to run down (a rule is drawn
-   across, so its length is the box's height: a size container's cqh) and wiped on from the
-   top (below) */
+   tall as that run; the brush's rule is laid down it (Ornament's stretch="down", which needs
+   the box to be a size container) and wiped on from the top (below) */
 .flow-vigil__thread {
   position: absolute;
   bottom: calc(50% + var(--enter));
@@ -182,19 +180,6 @@
 /* The first bead has none before it: on a phone the mala starts there */
 .flow-vigil__moment:first-child .flow-vigil__thread {
   display: none;
-}
-
-.flow-vigil__stroke {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100cqh;
-  /* Longer than its box is wide, before it is turned (the page's reset holds images to 100%) */
-  max-width: none;
-  height: var(--stroke-w);
-  transform-origin: 0 0;
-  rotate: 90deg;
-  translate: var(--stroke-w) 0;
 }
 
 /* ---------- The words ----------

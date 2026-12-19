@@ -22,6 +22,22 @@
   fill: var(--ornament-gold);
 }
 
+/* Stretched down a run (stretch="down"): a rule is drawn across, so it is laid along the
+   parent's height (its size container's cqh) as long as that, as thick as the parent is wide,
+   and turned to run down, so its start is at the top */
+.ornament--down {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqh;
+  /* Longer than its box is wide, before it is turned (the page's reset holds images to 100%) */
+  max-width: none;
+  height: 100cqw;
+  transform-origin: 0 0;
+  rotate: 90deg;
+  translate: 100cqw 0;
+}
+
 /* ---------- Painted on (drawn) ----------
    Undrawn, it fades away, then is reset unseen (a rule clipped back to its start, a
    marker made small), ready to be painted again */

@@ -41,6 +41,12 @@
   color: var(--section-ink);
 }
 
+/* Whatever the letter ends on (the voice, when no paragraphs follow it) ends on the section's
+   own padding, with no gap of the letter's stacked on it */
+.prose-letter__main > :last-child {
+  margin-bottom: 0;
+}
+
 .prose-letter__body {
   color: var(--section-ink-2);
 }

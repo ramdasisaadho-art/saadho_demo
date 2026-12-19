@@ -5,7 +5,21 @@ import { ViewerZoneContext } from '../lib/viewerZone.js';
 import { ProgramPage } from '../pages/program/ProgramPage.jsx';
 import { normalizeProgram } from '../pages/program/programContent.js';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { SHRINES, THEMES, isShrineSection, shrineOf, themeOf, viewerZoneOf, withDesigns, withShrine, withThemePaintings } from './study.js';
+import {
+  DAYBREAKS,
+  SHRINES,
+  THEMES,
+  daybreakOf,
+  hasDaybreak,
+  isShrineSection,
+  shrineOf,
+  themeOf,
+  viewerZoneOf,
+  withDaybreak,
+  withDesigns,
+  withShrine,
+  withThemePaintings,
+} from './study.js';
 import './theme-studies.css';
 // After the themes, so a chosen shrine painting's night wins over the theme's
 import './shrine-studies.css';
@@ -15,20 +29,23 @@ import './shrine-studies.css';
  * a section kind in another of its designs (?faq=ask), the whole site in another colour theme
  * (?theme=), the theme's repaintings of the content's paintings (withThemePaintings), the
  * passage's shrine over another painting with its own night (?shrine=, shrine-studies.css),
- * and the viewer's time zone (?tz=). With ?study=1 a switcher tries them (StudySwitcher): one
- * row for the theme, one for the shrine where the page has one, and one per section kind on
- * the page that has more than one design. The routes draw program pages with this in place of
- * ProgramPage (src/routes.js); ProgramPage knows nothing of it.
+ * the night's flow with its daybreak apart from the sunrise, together with it, or off
+ * (?daybreak=) and the viewer's time zone (?tz=). With ?study=1 a switcher tries them
+ * (StudySwitcher): one row for the theme, one for the shrine where the page has one, one per
+ * section kind on the page that has more than one design, and the daybreak's after the flow's
+ * where the page has one. The routes draw program pages with this in place of ProgramPage
+ * (src/routes.js); ProgramPage knows nothing of it.
  */
 export function StudyProgramPage({ content }) {
   const [search, setSearch] = useState(() => window.location.search);
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const theme = themeOf(params, content.theme);
   const shrine = shrineOf(params);
+  const daybreak = daybreakOf(params);
   // The shrine's painting is chosen before the theme repaints, so a chosen painting is not repainted
   const shown = useMemo(
-    () => ({ ...withThemePaintings(withShrine(withDesigns(content, params), shrine), theme), theme }),
-    [content, params, shrine, theme],
+    () => ({ ...withThemePaintings(withShrine(withDaybreak(withDesigns(content, params), daybreak), shrine), theme), theme }),
+    [content, params, shrine, theme, daybreak],
   );
 
   // The chosen shrine painting's night, on <html> beside the theme it wins over; gone with the
@@ -51,7 +68,10 @@ export function StudyProgramPage({ content }) {
   }, []);
 
   const studying = params.get('study') === '1';
-  const rows = useMemo(() => (studying ? studyRows(content, shown, { theme, shrine, hasShrine }, choose) : []), [studying, content, shown, theme, shrine, hasShrine, choose]);
+  const rows = useMemo(
+    () => (studying ? studyRows(content, shown, { theme, shrine, hasShrine, daybreak }, choose) : []),
+    [studying, content, shown, theme, shrine, hasShrine, daybreak, choose],
+  );
 
   return (
     <ViewerZoneContext.Provider value={viewerZoneOf(params)}>
@@ -64,8 +84,9 @@ export function StudyProgramPage({ content }) {
 const scrollBehavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 
-/** The switcher's rows: the theme, the shrine, then the first section of each kind, in page order. */
-function studyRows(content, shown, { theme, shrine, hasShrine }, choose) {
+/** The switcher's rows: the theme, the shrine, then the first section of each kind, in page
+    order, the flow's followed by its daybreak's. */
+function studyRows(content, shown, { theme, shrine, hasShrine, daybreak }, choose) {
   const rows = [{ key: 'theme', label: 'Theme', choices: THEMES, current: theme, onChoose: (name) => choose('theme', name) }];
   if (hasShrine) {
     // The passage set over the Shivalinga, found before the shrine's painting replaces it
@@ -91,6 +112,16 @@ function studyRows(content, shown, { theme, shrine, hasShrine }, choose) {
       onChoose: (name) => choose(s.kind, name),
       onLabel: () => scrollTo(s.id),
     });
+    if (s.kind === 'flow' && hasDaybreak(content)) {
+      rows.push({
+        key: 'daybreak',
+        label: 'Daybreak',
+        choices: DAYBREAKS,
+        current: daybreak,
+        onChoose: (name) => choose('daybreak', name),
+        onLabel: () => scrollTo(s.id),
+      });
+    }
   }
   return rows;
 }

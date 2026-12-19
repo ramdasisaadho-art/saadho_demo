@@ -3,7 +3,7 @@
    to it. */
 
 .verse-pillar {
-  /* On the night, the accents are the lamp's gold (as FlowVigil's) */
+  /* On the night, the accents are the lamp's gold, as the night sections' are */
   --section-accent: var(--ochre);
   /* The light: the gold of the night's lettering, glowing a little round its stroke; the
      shaft behind the poem far fainter, so the words over it keep their contrast */
@@ -117,9 +117,8 @@
 
 /* ---------- The light ----------
    Down to each line from the one before, across the breath between them, stopping a little
-   short of both. Its box is as tall as that run; the brush's rule, laid along it, is turned
-   to run down (a rule is drawn across, so its length is the box's height: a size container's
-   cqh), as FlowVigil's thread is */
+   short of both. Its box is as tall as that run, and the brush's rule is laid down it
+   (Ornament's stretch="down", which needs the box to be a size container) */
 .verse-pillar__light {
   position: absolute;
   left: 50%;
@@ -167,16 +166,6 @@
 }
 
 .verse-pillar__stroke {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100cqh;
-  /* Longer than its box is wide, before it is turned (the page's reset holds images to 100%) */
-  max-width: none;
-  height: var(--stroke-w);
-  transform-origin: 0 0;
-  rotate: 90deg;
-  translate: var(--stroke-w) 0;
   /* A glow close round the stroke and a haze wider out: light, not ink */
   filter: drop-shadow(0 0 3px var(--pillar-halo)) drop-shadow(0 0 10px var(--pillar-haze));
 }

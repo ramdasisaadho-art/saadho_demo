@@ -3,6 +3,128 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-19: The night in paintings
+
+### Changed
+- Mahashivratri's Registration & Participation is now `line` (the steps as quiet columns on
+  one brush stroke, the flame at the arrival). Inner Preparation keeps its card (`path`) and
+  the Contribution its `offering`; the other studies stay in the study, nothing archived.
+- The night's scenes on a laptop take turns either side of the thread and the words, centred
+  under the head, each painting centred on its words, so they no longer stack down one column
+  with their glows touching (from a 58rem container; every scene to the right, with more room
+  between moments, below that and in the study `?flow=scenes-beside`). Phones are unchanged.
+- Mahashivratri's flow is now `scenes-rising` (the sunrise scrolled through at its foot) with
+  the wide daybreak, and the poem stands on the wide dawn, the sun risen higher. The earlier
+  16:9 pair stays in the study (`?daybreak=together`, `apart`, `off`); nothing is archived yet.
+- The night's scenes stay Mahashivratri's flow. The vigil and the three studies that showed
+  them one painting at a time (`held`, `drift`, `lantern`) are set aside in the archive
+  (`src/archive/program/flow/`, with their hooks).
+- Mahashivratri's night and poem are now its painted night: the flow in `scenes`, its daybreak
+  the sunrise and the night's end in one painting (the culmination without a scene of its
+  own), and the poem as the `prayer` card on the dawn. The hymn and the daybreak `apart` and
+  `off` stay in the study (`?verse=hymn`, `?daybreak=apart`).
+- Spacing where the program pages ran thin or hollow. Below the hero, the passage (`shrine`)
+  takes the bottom bar's room, which the hero keeps under its facts on phones and tablets, back
+  from its own top, so the two no longer stack into a hole of dark (Mahashivratri and
+  Panchakshari, 210 → 140px on a phone; laptops unchanged). The scenes keep half their top
+  after another night section (one dark, no change of surface between them). In the passage,
+  a centred quote's paragraphs have more room between them, and his words and ours are a
+  head's gap apart. A letter that ends on its voice no longer adds the letter's gap to the
+  section's own padding (Panchakshari's passage now meets the mantra in the page's usual
+  rhythm).
+- The night's scenes graded into one set by `scripts/build-night-flow-scenes.py`, which makes
+  their web copies from the originals: Dhyan's orange cloud calmed to the set's amber,
+  Prasadam's cool haze warmed to plum, Kirtan given a heart, Abhishekam's pale light and
+  Yagya's hot flame brought to the middle; the originals unchanged.
+- The night's sunrise and the poem's dawn graded to one morning by the same script: the
+  transition's coral calmed toward rose and its orange toward apricot and honey, the poem's
+  mountains a little deeper and warmer; the night and both papers exactly as painted.
+
+### Added
+- `scenes-rising` (flow, now Mahashivratri's): the night's foot as a sunrise the reader scrolls
+  through. As the dawn comes up the screen its sky stays night while the sun's own light comes
+  up in the fold of the mountains, then swells, spreads along the ridges and rises a little as
+  the night lifts from the horizon upward. The scroll drives it (a view timeline), once, on the
+  way down: it holds where it has come (`flow/useSunrise.js`), so going back up never sets it,
+  and a dawn reached in a jump or under reduced motion has simply risen. Without view
+  timelines it rises by itself as the dawn comes into view.
+- Quiet studies for the three sections after the sunrise, planned for the page's balance (no
+  paintings, type first, at most one mark each, no motif repeated between neighbours):
+  Inner Preparation `sankalpa`, `print`, `measure`; Registration & Participation `line`,
+  `rows`, `sentence`; Contribution `terms`, `count`, `settled` (`?study=1&related=…`,
+  `&process=…`, `&contribution=…`). The page keeps its own until one is picked; nothing is
+  archived.
+- Three studies of the night's flow that show one painting at a time, from the same content
+  as `scenes` (`?study=1&flow=held`, `drift`, `lantern`): `FlowHeld`, the night held on one
+  stage, each moment brought onto it by a screen of scroll, its painting large; `FlowDrift`,
+  one sky behind the section that takes on each moment's painting as its words are read and
+  sinks back to night between; `FlowLantern`, the moments as words on the thread with one
+  painting that follows the reading, beside them on a laptop and in a band under the header
+  on a phone. Each changes slowly going down and quickly going back up, and at once in a leap.
+- `FlowScenes` (flow `scenes`), a study from the client's concept for Mahashivratri's Sacred
+  Flow of the Night (`?study=1&flow=scenes`): a small watercolour scene glowing in the dark by
+  each moment (under its words on a phone, beside them on a laptop), the moments on one thread
+  of the brush lit by embers, the culmination by the flame, and the section's foot a daybreak
+  from edge to edge, rising behind the culmination's sunrise, that runs on into the poem's
+  paper. Reached as the reader comes down: the
+  thread painted down to each moment, its ember put down, its words brought up from the dark,
+  its painting lit as it comes into view.
+- `hymn-dawn` (verse): the hymn on the dawn's warm paper over its painting, the mountains along
+  its foot (`?verse=hymn-dawn`; with `&flow=scenes` the night runs on into it).
+- `VersePrayer` (verse `prayer`), a study from the client's concept: the poem centred as a
+  prayer card on the dawn's paper, the title and the close in the clay, the lines in the sans
+  wrapping into even halves on a phone, the name in spaced capitals, the dawn's mountains along
+  its foot (`?verse=prayer`).
+- The concept's own thread and ember, traced into vectors in their copper and gold by
+  `scripts/trace-night-flow-marks.py` (`flow/marks/`), mark the scenes' thread. As in the
+  concept, the thread dims as it comes to each ember and brightens as it leaves it.
+- Section's `foot`: a painting along a section's foot from edge to edge (the hymn on the dawn
+  and the prayer share it; the hymn looks exactly as before, compared in screenshots).
+- A `wide` daybreak in the study (`?daybreak=wide`): the transition and the poem's dawn painted
+  wide (3:1), the sun risen higher under the poem, each framed on its sun. A painting may now
+  carry its size (`backdrop.width` / `height`), and Section's `foot` takes its shape on a wide
+  screen, so it lies low on a laptop; its `focus` sets how much room the section keeps under
+  the words. (The transition's band takes the same shape with the sunrise study.)
+- A Daybreak row in the study (`?daybreak=`): `apart`, the culmination's sunrise and then the
+  daybreak (the content's); `together`, the two in one painting, the dawn rising straight out
+  from under the culmination's words; `off`, the night ending where the poem begins. Without a
+  daybreak the scenes draw no dawn at all. The dawn reaches up behind the culmination either
+  way.
+
+- Things arrive once, on the way down (`useArrival` / `useArrivals` in `lib/hooks.js`, and one
+  policy in `base.css`): what the reader did not see coming, passed above the screen or reached
+  in a leap (a jump to a section, the page reopening part way down), is simply there,
+  so scrolling back up or landing anywhere shows everything plainly, with nothing fading, wiping
+  or waiting. The shrine's painting and lamp, the hymn's tripundra, the night's scenes, its
+  thread, embers and words, and the prayer's lines arrive this way. The night's paintings and
+  the poem's mountains are fetched with the page at low priority, so none is late.
+- The night's thread now runs on from each moment as it is reached, toward the next, over a
+  long, slow stroke, so the line leads the eye on instead of waiting for the next moment; the
+  ember is put down with its words.
+
+### Fixed
+- Reveals skipped on a brisk scroll: on a 120Hz screen a trackpad moves the page a little every
+  8ms, which the leap test read as a jump, so the paintings appeared at once instead of coming
+  up. A leap is now only a single step of more than a screen (a jump, the page reopening part
+  way down); scrolling at any speed plays everything.
+- A hairline where the daybreak met the poem, on screens that round the join between two
+  pixels: the flow's own ground now ends in the dawn's paper under its foot, and the dawn
+  reaches a pixel up under the section before it.
+- The paintings: seven scenes, the daybreak and the poem's dawn, each with its prompt and every
+  version in `ref/paintings/mahashivratri/` (`night-flow-*`, `grace-of-shiva-dawn`), web copies
+  in `src/paintings/night-flow/` and `src/paintings/grace-of-shiva/`. A prompt for the thread's
+  embers in the brush style, `ref/icons/mahashivratri/night-flow-markers`, where the concept's
+  own marks are kept.
+- Content: a flow moment, a flow and a verse may carry a `backdrop`; the vigil and the hymn
+  leave them out, so the page looks as before.
+- `--night-deep` (the page's night in shadow, which the scenes are painted into) and
+  `--paper-dawn` (the warm paper the dawn paintings come to) in `theme.css`; Section's `dawn`
+  surface.
+
+### Changed
+- Ornament's `stretch="down"` lays a rule down a run: the vigil's thread and the pillar's light
+  share it in place of their own copies (both look exactly as before, compared in screenshots).
+
 ## 2026-12-19: The archive, by what each part of a page does
 
 ### Changed

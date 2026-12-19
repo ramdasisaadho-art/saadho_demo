@@ -1,0 +1,124 @@
+/* Contribution as the mala counts (ContributionCount.jsx): centred on the paper, the figures
+   strung in a short mala's guru bead's place, a strand of rudraksha either side, then the
+   call, the lines as short notes and the quiet note. */
+
+.contribution-count {
+  /* The strands (geometry): beads the size of a lower-case letter, strung close as a mala's
+     are, so a strand reads as beads on a thread and not a dotted line. The pitch is one bead
+     and the room after it, in px: useFitCount reads it to string as many as there is room
+     for, up to a short strand's length either side */
+  --bead: 12px;
+  --fit-pitch: 14px;
+  --strand: 7;
+  /* Telling a strand: a little quicker than a syllable of a chant, as fingers run over beads
+     already known, so the round comes to the figure within a breath */
+  --bead-pace: calc(var(--dur-syllable) / 2);
+  /* The notes' measure: short, so each sits under the call as a few balanced lines */
+  --notes-w: 30rem;
+}
+
+/* ---------- The mala: a strand, the figures, a strand ---------- */
+
+/* The figures at their own width first (the middle column), each strand in the room left on
+   its side */
+.contribution-count__mala {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  column-gap: clamp(14px, 2vw, 22px);
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+/* Several figures in a row that wraps, centred between the strands */
+.contribution-count__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-item-gap) clamp(2rem, 5vw, 3.5rem);
+  margin: 0;
+}
+
+/* The figure over whom it is for (the label comes first, as a list of terms reads aloud), so
+   the figures of a row stand on one line, level with the strands */
+.contribution-count__amount {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+}
+
+.contribution-count__value {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.contribution-count__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* A strand: a short length beside the figures, or as much of one as its side has room for, so
+   on a narrow screen it holds fewer beads, or none. Level with the middle of the first figures
+   (geometry): the middle of the title role's line, and a little under it, since figures stand
+   on the baseline with nothing hanging below. Its own size never follows its beads (contain),
+   so their count can follow its size */
+.contribution-count__strand {
+  --figure-middle: calc(var(--type-title-size) * (var(--type-title-lh) / 2 + 0.08));
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  gap: calc(var(--fit-pitch) - var(--bead));
+  width: min(100%, var(--strand) * var(--fit-pitch));
+  height: var(--bead);
+  margin-top: calc(var(--figure-middle) - var(--bead) / 2);
+  contain: size;
+  color: color-mix(in srgb, var(--section-accent) 70%, transparent);
+}
+
+/* The left strand strung from the figure outward too, so each side's beads hug the figure */
+.contribution-count__strand:first-child {
+  flex-direction: row-reverse;
+  justify-self: end;
+}
+
+/* Told in turn from the strand's far end in to the figure (--d, how far it lies from that end) */
+.contribution-count__told {
+  --delay: calc(var(--d) * var(--bead-pace));
+  display: flex;
+}
+
+.contribution-count__bead {
+  width: var(--bead);
+}
+
+/* ---------- The lines and the note ---------- */
+
+.contribution-count__lines {
+  max-width: var(--notes-w);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contribution-count__lines > * + * {
+  margin-top: var(--section-text-gap);
+}
+
+/* The quiet line at the foot: as close under the call as a call's line keeps, and at an
+   item's room under the notes */
+.contribution-count__note {
+  max-width: var(--notes-w);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contribution-count__cta + .contribution-count__note {
+  margin-top: var(--section-title-gap);
+}

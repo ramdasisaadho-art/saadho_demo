@@ -331,6 +331,20 @@ strong,
   }
 }
 
+/* ---------- Arrived unseen ----------
+   Things arrive once, as the reader scrolls down to them. What the reader did not see coming
+   (gone by above the screen, or reached in a jump or the page reopening part way
+   down) is marked data-arrived="still" (useArrival / useArrivals, lib/hooks.js) and shown as
+   it is: it takes its arrived state with no transition, itself and all in it, so going back
+   up, or landing anywhere, shows everything plainly. Motion that runs on (a lamp breathing)
+   runs on. One policy, as reduced motion's below, so no component writes its own. */
+[data-arrived='still'],
+[data-arrived='still'] *,
+[data-arrived='still'] *::before,
+[data-arrived='still'] *::after {
+  transition: none !important;
+}
+
 /* =========================================================
    Reduced motion: one policy for the whole site.
      Nothing travels: every slide, rise and zoom scales its distance by --motion,

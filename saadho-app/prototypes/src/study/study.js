@@ -5,6 +5,9 @@
                        the kind's in components/program/sections.js
      ?theme=<name>     the whole site in another colour theme (THEMES)
      ?shrine=<name>    the passage's Shivalinga in another painting (SHRINES)
+     ?daybreak=<name>  the night's flow's daybreak, the painting its foot runs out through into
+                       the section below: apart from the culmination's sunrise (the
+                       content's), together with it in one painting, or off (DAYBREAKS)
      ?tz=<zone>        the schedule as a viewer in another time zone would see it
    The routes draw the program pages through StudyProgramPage, which reads this; ProgramPage
    and the content never do. Once a study is decided, the winner goes into the content (or
@@ -98,6 +101,58 @@ export function withShrine(content, shrine) {
   return {
     ...content,
     sections: content.sections.map((s) => (isShrineSection(s) ? { ...s, backdrop: { ...painting } } : s)),
+  };
+}
+
+/* The night's daybreak (a flow's `backdrop`, which the scenes design runs its foot out through
+   into the section below), and the poem's dawn after it, tried four ways (?daybreak=together):
+     wide      the content's: the sunrise and the daybreak in one painting, painted wide so it
+               lies low on a laptop, and the poem after it on its own wide dawn, the sun risen
+               higher; the culmination without a scene of its own
+     together  the same in the earlier pair: the daybreak painted 16:9
+               (PAINTINGS.nightFlowDaybreakSunrise) and the poem's first dawn
+               (PAINTINGS.graceOfShivaDawn)
+     apart     the culmination's sunrise, a scene of its own (PAINTINGS.nightFlowSunrise),
+               then the daybreak of clouds alone (PAINTINGS.nightFlowDaybreak), and the poem's
+               first dawn
+     off       no daybreak: the night ends on its own, where the section below begins
+   Wide is the page's now; whichever stays goes into the content, and this goes. */
+export const DAYBREAKS = ['wide', 'together', 'apart', 'off'];
+
+/** The daybreak `params` names; an unknown name, or none, is the content's own (wide). */
+export function daybreakOf(params) {
+  const asked = params.get('daybreak');
+  return DAYBREAKS.includes(asked) ? asked : DAYBREAKS[0];
+}
+
+/** Whether a page has a daybreak to change: a flow section with a backdrop. */
+export function hasDaybreak(content) {
+  return Array.isArray(content.sections) && content.sections.some((s) => s?.kind === 'flow' && s.backdrop);
+}
+
+/** `content` with the flow's daybreak, and the poem's dawn after it, as `daybreak` says. */
+export function withDaybreak(content, daybreak) {
+  if (daybreak === 'wide' || !Array.isArray(content.sections)) return content;
+  const flow = (s) => {
+    if (daybreak === 'off') return { ...s, backdrop: undefined };
+    if (daybreak === 'together') return { ...s, backdrop: { ...PAINTINGS.nightFlowDaybreakSunrise } };
+    const moments = Array.isArray(s.moments) ? s.moments : [];
+    const last = moments.length - 1;
+    return {
+      ...s,
+      backdrop: { ...PAINTINGS.nightFlowDaybreak },
+      moments: moments.map((m, i) => (i === last ? { ...m, backdrop: { ...PAINTINGS.nightFlowSunrise } } : m)),
+    };
+  };
+  // The earlier pairs were painted with the poem's first dawn
+  const verse = (s) => (daybreak === 'off' ? s : { ...s, backdrop: { ...PAINTINGS.graceOfShivaDawn } });
+  return {
+    ...content,
+    sections: content.sections.map((s) => {
+      if (s?.kind === 'flow' && s.backdrop) return flow(s);
+      if (s?.kind === 'verse' && s.backdrop) return verse(s);
+      return s;
+    }),
   };
 }
 

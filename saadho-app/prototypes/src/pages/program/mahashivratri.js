@@ -56,24 +56,59 @@ export const mahashivratri = {
     },
     {
       kind: 'flow',
-      design: 'vigil',
+      // The scenes, the dawn at their foot a sunrise the reader scrolls through
+      design: 'scenes-rising',
       id: 'the-night',
       navLabel: 'The night',
       title: 'The Sacred Flow of the Night',
       intro: 'One night. One Sangha. In the presence of Gurudev and the Grace of Shiva.',
+      // Each moment's painting, which the scenes design sets by its words, and the night's end,
+      // which it runs its foot out through: ref/paintings/README.md,
+      // the night's scenes
       moments: [
-        { name: 'Maha-abhishekam', text: 'Participate in the sacred Maha-abhishekam of Shiva, offering your prayers and devotion and surrendering yourself at His feet.' },
-        { name: 'Yagya in the Shiva Temple', text: 'Release what is no longer needed within you and receive the strength and blessings to go deeper within.' },
-        { name: 'Satsang with Gurudev', text: 'Be in the presence of Gurudev, receive His guidance and deepen your Sadhana.' },
-        { name: 'Kirtan', text: 'Immerse yourself in the sacred chants and collective devotion. Let their vibrations awaken your heart.' },
-        { name: 'Dhyan / Meditation', text: 'As the night deepens, turn inward in meditation. Rest in silence, deepen your awareness and experience the stillness within.' },
-        { name: 'Maha-prasadam', text: 'Share the Maha-prasadam together as one Sangha, in gratitude, togetherness and devotion.' },
-        { name: 'Sacred Culmination at Sunrise', text: 'We conclude the night together in stillness, offering our gratitude and receiving the Grace of Shiva.' },
+        {
+          name: 'Maha-abhishekam',
+          text: 'Participate in the sacred Maha-abhishekam of Shiva, offering your prayers and devotion and surrendering yourself at His feet.',
+          backdrop: { ...PAINTINGS.nightFlowAbhishekam },
+        },
+        {
+          name: 'Yagya in the Shiva Temple',
+          text: 'Release what is no longer needed within you and receive the strength and blessings to go deeper within.',
+          backdrop: { ...PAINTINGS.nightFlowYagya },
+        },
+        {
+          name: 'Satsang with Gurudev',
+          text: 'Be in the presence of Gurudev, receive His guidance and deepen your Sadhana.',
+          backdrop: { ...PAINTINGS.nightFlowSatsang },
+        },
+        {
+          name: 'Kirtan',
+          text: 'Immerse yourself in the sacred chants and collective devotion. Let their vibrations awaken your heart.',
+          backdrop: { ...PAINTINGS.nightFlowKirtan },
+        },
+        {
+          name: 'Dhyan / Meditation',
+          text: 'As the night deepens, turn inward in meditation. Rest in silence, deepen your awareness and experience the stillness within.',
+          backdrop: { ...PAINTINGS.nightFlowDhyan },
+        },
+        {
+          name: 'Maha-prasadam',
+          text: 'Share the Maha-prasadam together as one Sangha, in gratitude, togetherness and devotion.',
+          backdrop: { ...PAINTINGS.nightFlowPrasadam },
+        },
+        {
+          // No scene of its own: its sunrise is in the daybreak below it
+          name: 'Sacred Culmination at Sunrise',
+          text: 'We conclude the night together in stillness, offering our gratitude and receiving the Grace of Shiva.',
+        },
       ],
+      // The sunrise and the night's end in one painting, painted wide so it lies low on a
+      // laptop, dissolving into the poem's paper
+      backdrop: { ...PAINTINGS.nightFlowDaybreakWide },
     },
     {
       kind: 'verse',
-      design: 'hymn',
+      design: 'prayer',
       id: 'in-the-grace-of-shiva',
       title: 'In the Grace of Shiva',
       lines: [
@@ -86,6 +121,8 @@ export const mahashivratri = {
         'O Shiva, in your love, make me forever bound!',
       ],
       name: 'Gurudev Sri Anish',
+      // The dawn the poem is set on, along its foot
+      backdrop: { ...PAINTINGS.graceOfShivaDawnWide },
     },
     {
       kind: 'related',
@@ -109,7 +146,8 @@ export const mahashivratri = {
     },
     {
       kind: 'process',
-      design: 'ledger',
+      // The steps as quiet columns on one stroke of the brush, the flame at the arrival
+      design: 'line',
       id: 'registration',
       navLabel: 'How to apply',
       title: 'Registration & Participation Process',

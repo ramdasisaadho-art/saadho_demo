@@ -25,6 +25,10 @@
   --paper-3: #e8dbc6;      /* deeper sand, placeholders */
   --paper-sheet: #faf6ef;  /* a sheet laid over the page: the header's open sheet, drop cards */
   --paper-painted: #fef2dc; /* the sheet the footer's valley is painted on (PAPER in saadho-animations/footer/build.py) */
+  /* The warm peach paper the dawn paintings come to: the night's daybreak at the flow's foot
+     and the poem's mountains (Mahashivratri, ref/paintings), between their #FADDC3 and
+     #FDDEBF; the dawn surface (Section) is this, so the two meet on it unseen */
+  --paper-dawn: #fcdec1;
   /* The air photos dissolve into and words rest on: the page itself */
   --mist: var(--paper);
   /* A faint grain, so flat colour feels like handmade paper (the page; Donate's clay wave) */
@@ -36,6 +40,10 @@
      ProseShrine); a ground of this runs into the painting unseen. A theme whose paintings are
      painted on a night of their own sets its own (Page themes, below) */
   --night-painted: #271407;
+  /* The same night in shadow, the deepest hour of a moonless night (mixed in oklab so it keeps
+     its hue: a warm shade would turn it brown): the night's flow falls to it, and the scenes
+     painted for its scenes design (ref/paintings) fade into it, #0D0713 on Mahashivratri */
+  --night-deep: color-mix(in oklab, var(--night-painted), black 32%);
 
   /* Clay: the logo colour, used for actions and emphasis */
   --clay-50: #fbede5;

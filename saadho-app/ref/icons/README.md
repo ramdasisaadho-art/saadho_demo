@@ -87,6 +87,11 @@ Maha-abhishekam, the kalash pouring).
 | [The contribution's offering](mahashivratri/contribution-offering/prompt.md) | Over the contribution's amount | Watercolour | To generate in this style; the earlier list-style result is kept |
 | [The night's moments](mahashivratri/night-moments/prompt.md) | The Sacred Flow of the Night, one for each moment | Watercolour | To generate in this style; the earlier list-style result was not used |
 | [The marks](mahashivratri/marks/prompt.md) | Small marks: flame, rudraksha bead, tripundra, guru bead | Brush marks | Optional (the page's own brushed marks may do). One brush result, not liked; prompt revised from the real shrine |
+| [The night's markers](mahashivratri/night-flow-markers/prompt.md) | The Sacred Flow's scenes study: the ember on the thread beside each moment, and the culmination's | Brush marks, in the concept's ember colour, on the section's night (#0D0713) | **On the study:** the client's ember and thread from the concept, traced |
+
+In the scenes study, each of the night's moments is shown by a painting (the paintings'
+index, [The Sacred Flow of the Night: the night's scenes](../paintings/README.md#the-sacred-flow-of-the-night-the-nights-scenes)),
+so the night's moments need no figures there; the figures above are for the vigil.
 
 ## Panchakshari Naad Sadhana
 

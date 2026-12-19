@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
-import { Ornament } from '../../icons/Ornament.jsx';
-import { Section } from '../Section.jsx';
-import { SectionHead } from '../SectionHead.jsx';
-import { Lamplight } from '../Lamplight.jsx';
-import { GoldDust } from '../GoldDust.jsx';
+import { Ornament } from '../../../components/icons/Ornament.jsx';
+import { Section } from '../../../components/program/Section.jsx';
+import { SectionHead } from '../../../components/program/SectionHead.jsx';
+import { Lamplight } from '../../../components/program/Lamplight.jsx';
+import { GoldDust } from '../../../components/program/GoldDust.jsx';
 import { useBeadRises } from './useBeadRises.js';
 import { useStrung } from './useStrung.js';
 import './flow-vigil.css';
@@ -62,7 +62,7 @@ export function FlowVigil({ id, eyebrow, title, intro, moments, coda }) {
               >
                 <span ref={(el) => (beads.current[i] = el)} className="flow-vigil__bead" aria-hidden="true">
                   <span className="flow-vigil__thread">
-                    <Ornament className="flow-vigil__stroke" name="rule-l" stretch drawn={drawn} />
+                    <Ornament className="flow-vigil__stroke" name="rule-l" stretch="down" drawn={drawn} />
                   </span>
                   {guru && (
                     <>

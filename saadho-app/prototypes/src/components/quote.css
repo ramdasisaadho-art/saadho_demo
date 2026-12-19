@@ -55,6 +55,12 @@
   text-align: center;
 }
 
+/* Centred, no ragged edge or indent shows where a paragraph turns, so the room between them
+   has to: more than a voice set from the left keeps */
+.quote--center blockquote {
+  gap: 1.2em;
+}
+
 /* Lines set on an axis wrap evenly, or a lone word hangs off the middle */
 .quote--center blockquote p {
   text-wrap: balance;

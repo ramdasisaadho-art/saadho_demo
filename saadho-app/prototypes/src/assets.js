@@ -28,6 +28,18 @@ import lingaHalo from './paintings/linga-halo.svg';
 import ardhanarishvara from './paintings/ardhanarishvara.png';
 import tripundraMist from './paintings/tripundra-mist.png';
 import tripundraMistDusk from './paintings/tripundra-mist-dusk.png';
+import nightFlowAbhishekam from './paintings/night-flow/abhishekam.webp';
+import nightFlowYagya from './paintings/night-flow/yagya.webp';
+import nightFlowSatsang from './paintings/night-flow/satsang.webp';
+import nightFlowKirtan from './paintings/night-flow/kirtan.webp';
+import nightFlowDhyan from './paintings/night-flow/dhyan.webp';
+import nightFlowPrasadam from './paintings/night-flow/prasadam.webp';
+import nightFlowSunrise from './paintings/night-flow/sunrise.webp';
+import nightFlowDaybreak from './paintings/night-flow/daybreak.webp';
+import nightFlowDaybreakSunrise from './paintings/night-flow/daybreak-sunrise.webp';
+import graceOfShivaDawn from './paintings/grace-of-shiva/dawn.webp';
+import nightFlowDaybreakWide from './paintings/night-flow/daybreak-wide.webp';
+import graceOfShivaDawnWide from './paintings/grace-of-shiva/dawn-wide.webp';
 import goldInnerPeace from './paintings/gold-icons/inner-peace.svg';
 import goldFocus from './paintings/gold-icons/focus.svg';
 import goldHarmony from './paintings/gold-icons/harmony-alignment.svg';
@@ -208,6 +220,48 @@ export const PAINTINGS = {
   // composition, its subject at the same place and size and its edges the slate night, so it
   // takes that one's place under that theme (src/study/study.js THEME_PAINTINGS)
   tripundraMistDusk: { src: tripundraMistDusk, focus: '50% 22.9%' },
+  // The night's scenes, one under each moment of Mahashivratri's flow (its scenes study):
+  // each a small subject low and to the right, glowing in violet mist, the left third empty
+  // night, its edges the section's deepest night (ref/paintings/mahashivratri/night-flow-*,
+  // the prompts and every version; originals in ../assests/paintings/mahashivratri, web
+  // copies made with ImageMagick at 1672×941). The Shivalinga, a golden stream falling onto it
+  nightFlowAbhishekam: { src: nightFlowAbhishekam, focus: '62% 55%' },
+  // The fire altar, a calm flame and its smoke
+  nightFlowYagya: { src: nightFlowYagya, focus: '66% 56%' },
+  // Gurudev in a pool of gold light, the Sangha seated round him
+  nightFlowSatsang: { src: nightFlowSatsang, focus: '72% 50%' },
+  // A circle of seekers, a drum lit in its middle, the chant rising as warm mist
+  nightFlowKirtan: { src: nightFlowKirtan, focus: '71% 53%' },
+  // One figure in meditation, in a soft amber glow: the quietest
+  nightFlowDhyan: { src: nightFlowDhyan, focus: '69% 56%' },
+  // Bowls of glowing prasadam, steam rising
+  nightFlowPrasadam: { src: nightFlowPrasadam, focus: '68% 56%' },
+  // Prototype: the sunrise and the night's end apart, for the study that lays them as two
+  // (src/study/study.js, ?daybreak=apart): first light in a fold of the mountains, the
+  // culmination's own scene; and the daybreak below it, the dark at its top, clouds of plum and
+  // apricot, the dawn's warm paper (--paper-dawn) at its foot, edge to edge (1672×941)
+  nightFlowSunrise: { src: nightFlowSunrise, focus: '69% 57%' },
+  nightFlowDaybreak: { src: nightFlowDaybreak },
+  // Prototype: the earlier daybreak, 16:9, for the study (src/study/study.js,
+  // ?daybreak=together): the sunrise and the night's end in one painting: the night at its top,
+  // the sun in a fold of the mountains, the clouds below it dissolving into the dawn's paper
+  // (1672×941), so the night runs out through it into the poem. Framed on its sun where a
+  // phone shows only part of its width
+  nightFlowDaybreakSunrise: { src: nightFlowDaybreakSunrise, focus: '73% 51%' },
+  // Prototype: the poem's first ground, for the study's earlier daybreaks (src/study/study.js):
+  // the dawn's warm paper, the mountains in rose and lilac along its foot,
+  // the sun just risen between them (src/paintings/grace-of-shiva/dawn.webp, 1672×941; ref
+  // and original as the night's scenes)
+  graceOfShivaDawn: { src: graceOfShivaDawn },
+  // The daybreak and the poem's dawn painted wide (2172×724, 3:1), the page's: a large screen
+  // shows more of each and crops less: the night over a valley, the sun on its horizon, the clouds below
+  // dissolving into the dawn's paper; and under the poem, the sun risen higher over misted
+  // mountains, its paper above and a pale cream below. Each framed on its sun, and each band
+  // takes the painting's own shape on a wide screen (its size), so the two lie low on a laptop
+  // rather than filling its height; the poem's sun also sets how much room the section keeps
+  // under the words (Section's `foot`)
+  nightFlowDaybreakWide: { src: nightFlowDaybreakWide, focus: '65% 49%', width: 2172, height: 724 },
+  graceOfShivaDawnWide: { src: graceOfShivaDawnWide, focus: '52% 32%', width: 2172, height: 724 },
 };
 
 /**

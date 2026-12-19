@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useInView } from '../../../lib/hooks.js';
+import { useArrival } from '../../../lib/hooks.js';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
@@ -16,14 +16,21 @@ import './verse-hymn.css';
  * temple's hymn sheet sets its invocation: after the tripundra, painted on as it comes into
  * view, a step larger and in the clay. The name is signed under it, flush right, after a stroke
  * of the brush, as a book signs a poem. Same props as the kind's typedef (pages/program/programContent.js).
+ *
+ * surface: 'sand' (the default) | 'dawn': the poem on the dawn's warm paper (the hymn-dawn
+ *          design), the section's `backdrop`, the dawn's mountains, laid along its foot from
+ *          edge to edge (Section's `foot`), so a night that ends in dawn above runs on into it.
+ *          The hymn on the sand leaves the backdrop out.
  */
-export function VerseHymn({ id, eyebrow, title, lines, name }) {
+export function VerseHymn({ id, eyebrow, title, lines, name, backdrop, surface = 'sand' }) {
   const markRef = useRef(null);
-  const painted = useInView(markRef, 1);
+  // Painted on once, on the way down: passed unseen, it simply stands (useArrival)
+  const painted = useArrival(markRef, 1);
   const body = lines.slice(0, -1);
   const close = lines[lines.length - 1];
+  const ground = surface === 'dawn' && backdrop;
   return (
-    <Section id={id} surface="sand" column={false} className="verse-hymn">
+    <Section id={id} surface={surface} column={false} foot={ground || undefined} className="verse-hymn">
       <div className="verse-hymn__page">
         <SectionHead id={id} eyebrow={eyebrow} title={title} />
         <figure className="verse-hymn__poem">
@@ -33,8 +40,8 @@ export function VerseHymn({ id, eyebrow, title, lines, name }) {
                 {line}
               </p>
             ))}
-            <div ref={markRef} className="verse-hymn__mark" aria-hidden="true">
-              <Ornament className="verse-hymn__tripundra" name="tripundra" drawn={painted} />
+            <div ref={markRef} className="verse-hymn__mark" aria-hidden="true" data-arrived={painted.still ? 'still' : undefined}>
+              <Ornament className="verse-hymn__tripundra" name="tripundra" drawn={painted.arrived} />
             </div>
             <p className="verse-hymn__line verse-hymn__line--close t-statement-l">{close}</p>
           </blockquote>

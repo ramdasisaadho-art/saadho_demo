@@ -1,0 +1,101 @@
+/* Contribution as clear terms (ContributionTerms.jsx): centred on the paper, the amounts large
+   in the serif, one guru bead between two strokes of the brush, then the lines as facts side
+   by side, the call and its note. */
+
+.contribution-terms {
+  /* A fact's column: a short measure, so two stand side by side on a laptop and each reads as
+     a fact of its own rather than half of one paragraph; one to a row on a phone */
+  --fact-w: 21rem;
+  --fact-min: 16rem;
+}
+
+/* ---------- The amounts ---------- */
+
+/* Several in a row that wraps, centred; each its figure under whom it is for. A figure is
+   never broken where it fits, and a long one turns over evenly */
+.contribution-terms__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-item-gap) clamp(2rem, 6vw, 4.5rem);
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.contribution-terms__amount {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.contribution-terms__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.contribution-terms__value {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+/* ---------- The divider: stroke, guru bead, stroke ----------
+   The bead put down first, then the strokes drawn out from it */
+
+.contribution-terms__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+/* A guru bead, a little larger than a lower-case letter, so it can be seen put down (geometry) */
+.contribution-terms__bead {
+  width: 14px;
+}
+
+.contribution-terms__rule {
+  --delay: var(--ornament-paint);
+  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+}
+
+/* ---------- The lines: facts side by side ----------
+   As many to a row as there is room for at a fact's narrowest measure, sharing the row up to
+   a fact's widest, the row centred; each reads on its own edge, as a column does */
+
+.contribution-terms__lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-item-gap) clamp(2rem, 5vw, 4rem);
+  max-width: 64rem;
+  margin: var(--section-item-gap) auto 0;
+  padding: 0;
+  list-style: none;
+  color: var(--section-ink);
+}
+
+.contribution-terms__line {
+  flex: 1 1 var(--fact-min);
+  max-width: var(--fact-w);
+  text-wrap: pretty;
+}
+
+/* ---------- The note ---------- */
+
+/* The quiet line at the foot: as close under the call as a call's line keeps, and at an
+   item's room under whatever else comes before it */
+.contribution-terms__note {
+  max-width: 30rem;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contribution-terms__cta + .contribution-terms__note {
+  margin-top: var(--section-title-gap);
+}

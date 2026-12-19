@@ -50,7 +50,7 @@ export function VersePillar({ id, eyebrow, title, lines, name }) {
         )}
         {/* The light running on past the poem, into the dark */}
         <span className="verse-pillar__tail" aria-hidden="true" style={{ '--i': lines.length + (name ? 1 : 0) }}>
-          <Ornament className="verse-pillar__stroke" name="rule-l" stretch />
+          <Ornament className="verse-pillar__stroke" name="rule-l" stretch="down" />
         </span>
       </figure>
     </Section>
@@ -61,7 +61,7 @@ export function VersePillar({ id, eyebrow, title, lines, name }) {
 function light() {
   return (
     <span className="verse-pillar__light" aria-hidden="true">
-      <Ornament className="verse-pillar__stroke" name="rule-l" stretch />
+      <Ornament className="verse-pillar__stroke" name="rule-l" stretch="down" />
     </span>
   );
 }

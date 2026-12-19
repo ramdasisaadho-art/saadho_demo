@@ -26,6 +26,8 @@ check it before sending.
 | Page | Night colour |
 | --- | --- |
 | Mahashivratri 2027 | **#1D1427** (deep violet; red 29, green 20, blue 39) |
+| Mahashivratri 2027, The Sacred Flow of the Night | **#0D0713** (the page's violet in shadow, the deepest hour the section's ground falls to; red 13, green 7, blue 19) |
+| Mahashivratri 2027, the dawn: the daybreak's foot and the poem's paper | **#FCDEC1** (the dawn's warm peach paper; red 252, green 222, blue 193) |
 | Panchakshari, and every page in the dusk theme | **#172024** (slate) |
 
 ## Trying versions, and sending the chosen one
@@ -52,6 +54,12 @@ Photos to attach for a place's look, in [references/](references/):
 - [mountains-_1779055112265.jpg](references/mountains-_1779055112265.jpg): Machapuchare (the
   Fishtail, in Nepal), in daylight. Its forested ridge in front is useful, but its single
   pyramid peak is not the Dhauladhar's wall: use it for the foreground only.
+- [sacred-flow-of-the-night.png](references/sacred-flow-of-the-night.png) and
+  [saadhos-sacred-sunrise-timeline.png](references/saadhos-sacred-sunrise-timeline.png): the
+  client's concept for The Sacred Flow of the Night, six phone screens: a painted scene under
+  each moment, an ember on the thread beside each name, and the dawn running into the poem's
+  paper. For the idea and the composition only: its plum ground is lighter than our night,
+  and its words and buttons are not ours.
 
 ## Mahashivratri 2027
 
@@ -86,7 +94,36 @@ figure.
 On the page now: the Shivalinga on the violet night (`prototypes/src/paintings/linga-glow-violet.png`,
 from `assests/paintings/mahashivratri/`), while the pillar paintings are explored.
 
-### The Sacred Flow of the Night
+### The Sacred Flow of the Night: the night's scenes
+
+On the page now (the flow's `scenes` design, the poem's `prayer`), from the client's concept (in [references/](#references)): a small painted scene by each
+moment of the night, then the daybreak at the section's foot, which runs on into the poem's
+dawn. One set: every scene has its subject small, low and to the right (its centre about
+two-thirds across and three-fifths down), the left third empty night so the words can lie over
+it, and its edges the section's night, **#0D0713**. The first two results are the set's style
+references; attach them to each new one.
+
+| Moment | What it shows | Status |
+| --- | --- | --- |
+| [Maha-abhishekam](mahashivratri/night-flow-abhishekam/prompt.md) | The Shivalinga, a golden stream falling onto it out of the dark | **2 results**; *Quiet stone in golden waterlight* on the page |
+| [Yagya in the Shiva Temple](mahashivratri/night-flow-yagya/prompt.md) | A low stone fire altar, a calm flame and its smoke | **1 result, on the page** |
+| [Satsang with Gurudev](mahashivratri/night-flow-satsang/prompt.md) | Gurudev in a pool of gold light, the Sangha seated round him | **1 result, on the page** |
+| [Kirtan](mahashivratri/night-flow-kirtan/prompt.md) | A circle of seekers round a drum, the chant rising as warm mist | **1 result, on the page** |
+| [Dhyan / Meditation](mahashivratri/night-flow-dhyan/prompt.md) | One figure in meditation, in a soft amber glow: the quietest | **2 results, the amber one on the page** |
+| [Maha-prasadam](mahashivratri/night-flow-prasadam/prompt.md) | Bowls of glowing prasadam, steam rising | **1 result, on the page** |
+| [Sacred Culmination at Sunrise](mahashivratri/night-flow-sunrise/prompt.md) | First light in a fold of the mountains, still small in the dark | **1 result, on the study** (`?daybreak=apart`); the page has its sunrise in the daybreak |
+
+And the two grounds the night ends in, each from edge to edge:
+
+| Where | What it shows | Status |
+| --- | --- | --- |
+| [The daybreak](mahashivratri/night-flow-daybreak/prompt.md) | The flow's foot: the night at its top, clouds catching the dawn, the dawn's paper (#FCDEC1) at its foot; or the sunrise in it too, in place of the culmination's scene | **3 results**: the sunrise in it **on the page**; painted wide on the study (`?daybreak=wide`); the clouds alone on the study (`?daybreak=apart`) |
+| [The poem's dawn](mahashivratri/grace-of-shiva-dawn/prompt.md) | In the Grace of Shiva: the dawn's paper, low mountains in rose and lilac along its foot, the sun between them | **2 results**: on the page (under the prayer card); painted wide, the sun risen higher, on the study (`?daybreak=wide`) |
+
+A moment without a painting is drawn without one, and without the daybreak the flow's foot is
+a glow. The thread's embers are an icon set: [the night's markers](../icons/mahashivratri/night-flow-markers/prompt.md).
+
+### The Sacred Flow of the Night: the vigil (on the page)
 
 | Idea | What it shows | Status |
 | --- | --- | --- |
