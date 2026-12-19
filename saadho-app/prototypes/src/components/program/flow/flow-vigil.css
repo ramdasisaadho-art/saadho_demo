@@ -28,7 +28,7 @@
   /* Before the culmination is reached, the night is only beginning to pale there */
   --dawn-before: 0.35;
 
-  /* On the night, the accents are the lamp's gold (as ProseNight's) */
+  /* On the night, the accents are the lamp's gold (as the lamp's night elsewhere) */
   --section-accent: var(--ochre);
   /* The beads: the rudraksha's warm brown, the clay of the night's accents settled into the
      dark; the thread quieter, so the beads lead */

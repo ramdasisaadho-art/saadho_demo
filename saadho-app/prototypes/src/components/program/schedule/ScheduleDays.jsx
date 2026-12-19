@@ -33,8 +33,10 @@ function whenOf(on) {
  * differs, ScheduleTime) and what it is. Then the link to the batch's own time (or the
  * section's), and the call and its note, which leave with the section when it is switched off.
  * The batches' `tag` (their hour in Devanagari) is not drawn: the time says morning or
- * evening. The default design of `schedule`. Same props as SchedulePlain, plus `cta`, `note`,
+ * evening. Registered as 'days-light' (surface 'paper'). Takes the schedule kind's props, plus `cta`, `note`,
  * and a batch's own `localTime` where it has one.
+ * Archive: surface 'night' (the default) is the archived 'days' design (src/archive/program/schedule/
+ * designs.js); the live 'days-light' is 'paper', and 'sand' has no user.
  * surface: its ground, a design choice rather than content: 'night' (the default, its span and
  *   times in gold) or a light one, 'paper' or 'sand' (in the clay that reads on them).
  */

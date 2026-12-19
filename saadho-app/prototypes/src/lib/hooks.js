@@ -52,7 +52,8 @@ export function useNow(intervalMs = 30000) {
   return now;
 }
 
-/** Adds `is-in` to `.reveal` elements inside the returned ref as they enter the viewport. */
+/** Archive: for the archived ListCards (src/archive/program/list/); no live design reveals this way.
+ *  Adds `is-in` to `.reveal` elements inside the returned ref as they enter the viewport. */
 export function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -119,8 +120,8 @@ const ABOVE_ANY_PAGE = 1000000;
 
 /**
  * How far the reader has come through a list: how many of its items have crossed a focus
- * line across the screen (their top at or above it). A held scene beside the list follows
- * it: the step, the person or the voice being read.
+ * line across the screen (their top at or above it): the steps of a walk (useWalk) and the
+ * beads of a strung list (useStrung) are drawn as the reader passes them.
  *
  * itemsRef: a ref holding the items' elements, in order (as they are when it starts).
  * line():   the line's distance from the top of the screen, in px. Measured when it starts

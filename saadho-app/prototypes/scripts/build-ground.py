@@ -1,11 +1,14 @@
 """
-Makes the teal ground a section may be laid on (Section's `ground`, assets.js GROUNDS) from the
+Makes the teal ground a section may be laid on (Section's `ground`, src/archive/assets.js
+GROUNDS, for the archived gold-on-teal lists) from the
 client's texture, ../assests/grounds/teal-clouds.png (2048x768, teal clouded like wet paper),
 and the two edges any ground dissolves through into the page (section.css):
 
-  src/paintings/teal-clouds.webp        the texture, its two ends cross-faded into each other
+  src/archive/paintings/teal-clouds.webp
+                                        the texture, its two ends cross-faded into each other
                                         so it repeats across a wide screen without a seam
-  src/paintings/teal-ink.webp           the same, deepened to the ink teal of the client's
+  src/archive/paintings/teal-ink.webp
+                                        the same, deepened to the ink teal of the client's
                                         mockup of the section and quieted to half its contrast,
                                         so it reads as one still dark under the words
   src/components/program/list/mist.webp
@@ -38,8 +41,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/grounds/teal-clouds.png'))
 MIST_SRC = os.path.normpath(os.path.join(HERE, '../../assests/grounds/nebula-mist.png'))
-TEXTURE = os.path.normpath(os.path.join(HERE, '../src/paintings/teal-clouds.webp'))
-INK = os.path.normpath(os.path.join(HERE, '../src/paintings/teal-ink.webp'))
+TEXTURE = os.path.normpath(os.path.join(HERE, '../src/archive/paintings/teal-clouds.webp'))
+INK = os.path.normpath(os.path.join(HERE, '../src/archive/paintings/teal-ink.webp'))
 MIST = os.path.normpath(os.path.join(HERE, '../src/components/program/list/mist.webp'))
 EDGES = os.path.normpath(os.path.join(HERE, '../src/components/program/ground'))
 

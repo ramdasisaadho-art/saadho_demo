@@ -2,7 +2,8 @@
    The words take the colour around them; the name is a softer shade of it, after a short line. */
 
 /* A parent (or an element around the quote) may set:
-     --quote-line  the length of the short line by the name (32px)
+     --quote-line  the length of the short line by the name (32px). Archive: only the archived
+                   prose-band.css and prose-union.css set it (src/archive/program/prose/)
      --quote-name  the colour of the name and its lines (a softer shade of the words), an accent
    They are read with their defaults where they are used, so a value set further out reaches in */
 .quote {
@@ -27,6 +28,7 @@
   color: var(--quote-name, color-mix(in srgb, currentColor 62%, transparent));
 }
 
+/* Archive: size 'l' serves the archived ProseUnion and ProseBand (src/archive/program/prose/) */
 .quote--l figcaption {
   margin-top: 30px;
 }

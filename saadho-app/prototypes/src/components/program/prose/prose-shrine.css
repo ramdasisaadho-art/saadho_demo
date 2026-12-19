@@ -58,7 +58,7 @@
   transition: opacity var(--dur-settle) var(--ease-bloom);
 }
 
-/* The diya over his words, as on the night (prose-night.css), with its light turned down: the
+/* The diya over his words, as on the night's letter, with its light turned down: the
    painting is the glow here, the lamp only warms the words */
 .prose-shrine__voice {
   --lamp-glow: 16%;

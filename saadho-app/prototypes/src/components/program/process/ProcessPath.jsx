@@ -39,7 +39,7 @@ const pinAt = (i) => 2 * i + 1;
  * own place in a column, in order along a row), its waypoint put down as the stroke reaches
  * it, and last the lamp comes up. Scroll-driven where the browser can, so the way keeps pace
  * with the reader and never makes them wait; elsewhere walked once, in turn, as the steps come
- * into view. The words are always there to be read. Same props as ProcessPlain; a step's
+ * into view. The words are always there to be read. Same props as the kind's typedef (pages/program/programContent.js); a step's
  * `icon` stands in its waypoint's place, larger.
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */

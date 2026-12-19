@@ -20,7 +20,7 @@ const READ_AT = 0.62;
  * poem is in view). Once the reading reaches the name, the brush's two strokes are drawn out
  * from it either side, as a centred Quote stands its name between two lines. A line that
  * wraps on a phone wraps evenly, and more breath lies between two lines than inside one, so
- * it still reads as one line of verse. Same props as VersePlain.
+ * it still reads as one line of verse. Same props as the kind's typedef (pages/program/programContent.js).
  */
 export function VerseChant({ id, eyebrow, title, lines, name }) {
   const markRef = useRef(null);

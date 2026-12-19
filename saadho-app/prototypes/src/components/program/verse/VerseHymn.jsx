@@ -15,7 +15,7 @@ import './verse-hymn.css';
  * turnover never reads as a line of its own. The last line, the close, is set apart as a
  * temple's hymn sheet sets its invocation: after the tripundra, painted on as it comes into
  * view, a step larger and in the clay. The name is signed under it, flush right, after a stroke
- * of the brush, as a book signs a poem. Same props as VersePlain.
+ * of the brush, as a book signs a poem. Same props as the kind's typedef (pages/program/programContent.js).
  */
 export function VerseHymn({ id, eyebrow, title, lines, name }) {
   const markRef = useRef(null);

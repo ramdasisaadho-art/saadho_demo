@@ -7,7 +7,7 @@ import { FactStrip } from '../FactStrip.jsx';
  *   time      · "Every Sunday" (or the viewer's own time, outside India)
  *   language  · the following Sunday's language, so the alternation reads naturally
  *   format    · when the link opens
- * tone, arrive and className pass through to FactStrip.
+ * arrive and className pass through to FactStrip.
  */
 export function SatsangStrip({ session, following, status, now, ...strip }) {
   const zone = viewerZone();

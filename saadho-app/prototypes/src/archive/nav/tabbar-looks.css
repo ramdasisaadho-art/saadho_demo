@@ -1,0 +1,388 @@
+/* =========================================================
+   Archive: looks of the phone bottom bar that were set aside, each keyed on <html data-tabbar>
+   as it was, so the archive's gallery can set the attribute and show them. The look in use is
+   'brush-contrast' (components/nav/tabbar/tabbar-brush.css), whose rules the painted looks
+   here build on: everything keyed on [data-tabbar^='brush'] there is their common ground, and
+   their keyframe (coin-greet) is that file's too. Without a data-tabbar, the bar is as
+   tabbar.css draws it.
+
+   Most set the bar's centre apart (TabBar marks the middle place with tabbar__item--centre):
+     ring    its icon in a fine circle, filled faintly when it is the page you're on
+     orb     its icon on a disc of the logo's clay, inside the bar
+     arch    the bar's edge swells into a low hill around it, the icon larger, up in the hill
+     rise    a larger clay disc lifted half out of the bar, cradled by the hill
+     island  the bar floats off the screen's foot as a rounded pane, its centre an orb
+   and two of the painted bar, glass across the screen with a paper grain in it, taking the
+   colour of what passes beneath:
+     brush       the client's icons brushed in ink on the light and in gold on the dark, the
+                 words in the serif, and the current tab lit and lifted into a brushed enso that
+                 rises over the bar's edge and paints itself round, in a soft glow, its words on
+                 a stroke of the brush in gold
+     brush-orb   the same bar with the current tab's drawing on a raised disc, a lens of what
+                 passes beneath (a jewel of its colour over a dark section, a pearl over the
+                 cream page)
+
+   A disc is the icon itself (an outer <svg> takes a background, and its drawing keeps to
+   its padding), held to the icon's place by negative margins so every label stays on one
+   line; translate lifts it, and composes with the press's transforms.
+   ========================================================= */
+
+/* How far round a brushed ring has been painted (the brush look's enso on the current tab):
+   registered so it sweeps round */
+@property --sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* How far above its height the bar reaches (a hill over its edge, or the air under a
+   floating bar): tabbar.css adds it to --tabbar-room, so what must stay clear of the bar does */
+:root[data-tabbar='arch'] {
+  --tabbar-reach: 14px;
+}
+
+:root[data-tabbar='rise'] {
+  --tabbar-reach: 22px;
+}
+
+:root[data-tabbar='island'] {
+  /* The air beneath it, and its head and foot, each a little deeper than the bar's (padding below) */
+  --tabbar-reach: calc(var(--island-air) + 6px);
+  --island-air: 10px;
+}
+
+/* brush: the enso stands about 9px over the edge, its words just below it */
+:root[data-tabbar='brush'] {
+  --brush-lift: 7px;
+  --enso-d: 60px;
+  --tabbar-reach: 21px;
+}
+
+/* brush-orb: the disc, half out of the bar, about 18px over its edge */
+:root[data-tabbar='brush-orb'] {
+  --brush-lift: 17px;
+  --disc-d: 58px;
+  --tabbar-reach: 30px;
+}
+
+/* ---------- The disc: shared by ring, orb, rise and island ---------- */
+:root:is([data-tabbar='ring'], [data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre {
+  --disc: 38px;
+  --disc-lift: 2px;
+}
+
+:root:is([data-tabbar='ring'], [data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre > .tab-icon {
+  width: var(--disc);
+  height: var(--disc);
+  margin: calc((26px - var(--disc)) / 2);
+  border-radius: 50%;
+  translate: 0 calc(-1 * var(--disc-lift));
+  transition:
+    transform 250ms var(--ease),
+    background var(--dur-quick) var(--ease-tone),
+    border-color var(--dur-quick) var(--ease-tone);
+}
+
+/* The press's ring spreads from the disc, wherever it is */
+:root:is([data-tabbar='ring'], [data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre::after {
+  width: calc(var(--disc) + 8px);
+  height: calc(var(--disc) + 8px);
+  margin: calc(-0.5 * (var(--disc) + 8px)) 0 0 calc(-0.5 * (var(--disc) + 8px));
+  translate: 0 calc(-1 * var(--disc-lift));
+}
+
+/* ---------- ring: a fine circle about the icon ---------- */
+:root[data-tabbar='ring'] .tabbar__item--centre > .tab-icon {
+  padding: 5px;
+  border: 1.25px solid color-mix(in srgb, currentColor 42%, transparent);
+}
+
+:root[data-tabbar='ring'] .tabbar__item--centre[aria-current='page'] > .tab-icon {
+  border-color: color-mix(in srgb, currentColor 75%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* ---------- orb, rise, island: a disc of the logo's clay, the icon in cream on it ---------- */
+:root:is([data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre {
+  --disc-fill: var(--clay-600);
+  /* A filled icon's cuts show the disc */
+  --fill-cut: var(--disc-fill);
+}
+
+:root:is([data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar--dark .tabbar__item--centre {
+  --disc-fill: var(--clay-500);
+}
+
+:root:is([data-tabbar='orb'], [data-tabbar='rise'], [data-tabbar='island']) .tabbar__item--centre > .tab-icon {
+  padding: 7.5px;
+  background: var(--disc-fill);
+  color: var(--on-clay);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -8px color-mix(in srgb, var(--clay-700) 80%, transparent);
+}
+
+/* ---------- arch and rise: the bar's edge swells into a low hill at its centre ---------- */
+:root:is([data-tabbar='arch'], [data-tabbar='rise']) .tabbar__item--centre {
+  /* The hill: the top of an ellipse, as wide as --hill-w, rising --tabbar-reach over the edge */
+  --hill-w: 172px;
+  --hill-h: 76px;
+}
+
+:root[data-tabbar='rise'] .tabbar__item--centre {
+  --hill-w: 112px;
+  --hill-h: 64px;
+}
+
+/* The same glass as the bar's top, cut off at the bar's edge (its shadow and highlight
+   follow the curve; the bar's own edge, beneath it, is lost in its blur). Behind the
+   icon and label, over the bar's panes */
+:root:is([data-tabbar='arch'], [data-tabbar='rise']) .tabbar:not(.tabbar--text) .tabbar__item--centre::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(-4px - var(--tabbar-reach));
+  width: var(--hill-w);
+  height: var(--hill-h);
+  margin-left: calc(-0.5 * var(--hill-w));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 56%, transparent);
+  backdrop-filter: var(--glass-milky-filter);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 -1px 0 var(--edge-soft),
+    0 -14px 34px -22px rgba(45, 30, 20, 0.25);
+  clip-path: inset(-40px -40px calc(var(--hill-h) - var(--tabbar-reach) - 1px) -40px);
+  pointer-events: none;
+  transition: background var(--dur-quick) var(--ease-tone);
+}
+
+:root:is([data-tabbar='arch'], [data-tabbar='rise']) .tabbar--dark:not(.tabbar--text) .tabbar__item--centre::before {
+  background: color-mix(in srgb, var(--glass-smoky) 34%, transparent);
+  backdrop-filter: var(--glass-smoky-filter);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.14);
+}
+
+/* arch: the icon a little larger, up in the hill */
+:root[data-tabbar='arch'] .tabbar__item--centre > .tab-icon {
+  width: 32px;
+  height: 32px;
+  margin: -3px;
+  translate: 0 -9px;
+}
+
+:root[data-tabbar='arch'] .tabbar__item--centre::after {
+  translate: 0 -9px;
+}
+
+/* rise: the disc larger, lifted half out of the bar into the hill */
+:root[data-tabbar='rise'] .tabbar__item--centre {
+  --disc: 50px;
+  --disc-lift: 17px;
+}
+
+:root[data-tabbar='rise'] .tabbar__item--centre > .tab-icon {
+  padding: 11px;
+}
+
+/* ---------- island: the bar floats as a rounded pane ---------- */
+:root[data-tabbar='island'] .tabbar {
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--island-air) + env(safe-area-inset-bottom));
+  /* A little more air in it than in the bar, so the disc and the selected wave rest clear of
+     its rounded edges */
+  padding-top: 6px;
+  padding-bottom: 8px;
+  /* Geometry: a narrower pane than the screen, so its labels a step smaller than the bar's
+     (tabbar.css), each still whole on one line in a fifth of it on a 360px phone */
+  --type-label-size: clamp(8px, 2.3vw - 0.25px, 10px);
+  /* Hidden: all the way below the screen's foot */
+  transform: translateY(calc(100% + var(--island-air) + env(safe-area-inset-bottom)));
+}
+
+:root[data-tabbar='island'] .tabbar.is-shown {
+  transform: none;
+}
+
+:root[data-tabbar='island'] .tabbar::before,
+:root[data-tabbar='island'] .tabbar::after {
+  border-radius: var(--r-xl);
+}
+
+/* Lit like the header's pane: a highlight above and below, and a shadow under it too */
+:root[data-tabbar='island'] .tabbar::before {
+  box-shadow: var(--glass-milky-edges);
+}
+
+:root[data-tabbar='island'] .tabbar::after {
+  box-shadow: var(--glass-smoky-edges);
+}
+
+/* ---------- brush: the painted bar's enso ---------- */
+
+/* The enso round the current tab's drawing: painted round as the tab becomes current, from
+   where the brush lands (--enso-from), its leading edge soft as a dry brush's. Leaving, it
+   fades, then is wound back unseen */
+:root[data-tabbar='brush'] .tabbar:not(.tabbar--text) .tabbar__item::before {
+  --enso-from: -110deg;
+  --enso-paint: 900ms;
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: var(--brush-cy);
+  width: var(--enso-d);
+  height: var(--enso-d);
+  margin: calc(-0.5 * var(--enso-d)) 0 0 calc(-0.5 * var(--enso-d));
+  background-color: var(--brush-enso);
+  background-image: linear-gradient(170deg, var(--brush-sheen-lit), transparent 45%, var(--brush-sheen-deep));
+  mask:
+    url('./brush/enso.svg') center / contain no-repeat,
+    conic-gradient(from var(--enso-from), #000 calc(var(--sweep) - 40deg), transparent var(--sweep));
+  mask-composite: intersect;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    background-color var(--dur-quick) var(--ease-tone),
+    --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+    --brush-sheen-deep var(--dur-quick) var(--ease-tone),
+    --sweep 0s linear var(--dur-quick);
+}
+
+:root[data-tabbar='brush'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page']::before {
+  --sweep: 400deg;
+  opacity: 1;
+  transition:
+    opacity var(--dur) var(--ease-tone) 120ms,
+    background-color var(--dur-quick) var(--ease-tone),
+    --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+    --brush-sheen-deep var(--dur-quick) var(--ease-tone),
+    --sweep var(--enso-paint) var(--ease-calm) 120ms;
+}
+
+/* Rising with the bar on a page, it paints itself round once the bar has risen most of the way */
+:root[data-tabbar='brush'] .tabbar.is-greeting:not(.tabbar--text) .tabbar__item[aria-current='page']::before {
+  animation: brush-enso var(--enso-paint) var(--ease-calm) 520ms both;
+}
+
+@keyframes brush-enso {
+  from {
+    --sweep: 0deg;
+    opacity: 0;
+  }
+}
+
+/* ---------- brush-orb: the current tab on a raised disc ---------- */
+
+/* The disc is a lens of what passes beneath, as the bar's glass is: over a dark section a
+   jewel of that colour, deepened and made richer (a rust bead over the clay, a deep teal over
+   teal, a deep slate over the night), its drawing in cream, its rim gold; on the cream page a
+   raised pearl of the paper, its drawing in the logo's rust, its rim apricot. Lit from above
+   (--orb-shine) and shaded below (--orb-shade), a pearl more than a jewel. Its tones change
+   with the bar's, at the bar's pace */
+:root[data-tabbar='brush-orb'] .tabbar {
+  --orb-tint: color-mix(in srgb, var(--paper-sheet) 70%, transparent);
+  --orb-lens: blur(10px) saturate(1.3) brightness(1.06);
+  --orb-shine: rgba(255, 255, 255, 0.3);
+  --orb-shade: rgba(30, 10, 0, 0.22);
+  --orb-rim: color-mix(in srgb, var(--pigment-apricot) 60%, transparent);
+  --orb-lit: var(--brush-lit);
+}
+
+:root[data-tabbar='brush-orb'] .tabbar--dark {
+  --orb-tint: transparent;
+  --orb-lens: blur(10px) saturate(2.6) brightness(0.88);
+  --orb-shine: rgba(255, 255, 255, 0.16);
+  --orb-shade: rgba(10, 4, 0, 0.3);
+  --orb-rim: color-mix(in srgb, var(--pigment-gold) 72%, transparent);
+  --orb-lit: var(--cream-light);
+}
+
+/* The disc is behind its drawing and its words (the place its own layer, in place of the glow),
+   the drawing a little smaller on the lit lens */
+:root[data-tabbar='brush-orb'] .tabbar__item[aria-current='page'] {
+  --brush-fill: var(--orb-lit);
+  filter: none;
+  isolation: isolate;
+}
+
+:root[data-tabbar='brush-orb'] .tabbar__item[aria-current='page'] > .tab-icon {
+  scale: 0.92;
+}
+
+/* The disc (its paint below). It swells into place as the tab becomes current; leaving, it
+   fades, then is set back unseen. The lens changes with the bar's tone, at the bar's pace */
+:root[data-tabbar='brush-orb'] .tabbar:not(.tabbar--text) .tabbar__item::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: var(--brush-cy);
+  width: var(--disc-d);
+  height: var(--disc-d);
+  margin: calc(-0.5 * var(--disc-d)) 0 0 calc(-0.5 * var(--disc-d));
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(calc(1 - 0.3 * var(--motion)));
+  pointer-events: none;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    background-color var(--dur-quick) var(--ease-tone),
+    backdrop-filter var(--dur-quick) var(--ease-tone),
+    box-shadow var(--dur-quick) var(--ease-tone),
+    transform 0s linear var(--dur-quick);
+}
+
+:root[data-tabbar='brush-orb'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page']::before {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur) var(--ease-tone) 80ms,
+    background-color var(--dur-quick) var(--ease-tone),
+    backdrop-filter var(--dur-quick) var(--ease-tone),
+    box-shadow var(--dur-quick) var(--ease-tone),
+    transform var(--dur-slow) var(--ease-icon) 80ms;
+}
+
+/* brush-orb's disc is a lens, with the paper's grain in it, lit: from above (--orb-shine) and
+   shaded below (--orb-shade), a highlight along its top, its rim, a soft shadow beneath and a
+   warm light about it */
+:root[data-tabbar='brush-orb'] .tabbar:not(.tabbar--text) .tabbar__item::before {
+  background-color: var(--orb-tint);
+  background-image:
+    var(--paper-grain),
+    radial-gradient(circle at 50% 16%, var(--orb-shine), transparent 58%),
+    radial-gradient(circle at 50% 110%, var(--orb-shade), transparent 62%);
+  backdrop-filter: var(--orb-lens);
+  -webkit-backdrop-filter: var(--orb-lens);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 1.5px var(--orb-rim),
+    0 8px 18px -8px rgba(20, 8, 0, 0.55),
+    0 0 24px -4px var(--brush-glow);
+}
+
+/* Rising with the bar on a page, it swells into place once the bar has risen most of the way
+   (coin-greet: tabbar-brush.css) */
+:root[data-tabbar='brush-orb'] .tabbar.is-greeting:not(.tabbar--text) .tabbar__item[aria-current='page']::before {
+  animation: coin-greet var(--dur-slow) var(--ease-icon) 520ms both;
+}
+
+/* Reduced motion: the floating bar is simply there, as the default is; the enso fades in whole
+   rather than being painted round */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tabbar='island'] .tabbar {
+    transform: none;
+  }
+  :root[data-tabbar='brush'] .tabbar:not(.tabbar--text) .tabbar__item[aria-current='page']::before {
+    transition:
+      opacity var(--dur-slow) var(--ease-tone),
+      background-color var(--dur-quick) var(--ease-tone),
+      --brush-sheen-lit var(--dur-quick) var(--ease-tone),
+      --brush-sheen-deep var(--dur-quick) var(--ease-tone);
+  }
+}

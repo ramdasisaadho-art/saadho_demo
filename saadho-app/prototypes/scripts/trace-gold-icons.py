@@ -1,6 +1,7 @@
 """
-Traces the client's icons brushed in gold on teal into SVGs, one an icon (src/paintings/gold-icons,
-assets.js GOLD_ICONS), from the two paintings in ../assests/gold-icons:
+Traces the client's icons brushed in gold on teal into SVGs, one an icon, from the two paintings
+in ../assests/gold-icons, unlit as painted (src/archive/paintings/gold-icons, the archive's
+TEAL_GOLD_ICONS, for the carousel designs set aside on the teal ground):
   wellness-icons.png   six icons in a grid (1536x1024): the meditating figure, the web coming
                        apart, the crescent moon, the balanced stones, the joined hands, the circle
                        and its point
@@ -20,7 +21,8 @@ then its colours are matched once to the painting's (the mean colour of the pain
 with resvg). No glow and no ground: they sit on the teal they were painted on, and the page
 lights them. Re-run this when a painting changes; never edit the SVG files by hand.
 
-The same icons are also written lit (src/paintings/gold-icons-lit, assets.js GOLD_ICONS_LIT), in
+The same icons are also written lit (src/paintings/gold-icons, assets.js GOLD_ICONS, the ones the
+site draws), in
 the amber of wellness-icons-lit.png, the grid repainted as if it gave off light: every colour of
 the trace is carried from the gold paint's ramp to the lit paint's by its place in the paint's
 lightness, so the bowl, which has no lit painting, is lit as the others are; then the set is
@@ -45,8 +47,8 @@ from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/gold-icons'))
-OUT = os.path.normpath(os.path.join(HERE, '../src/paintings/gold-icons'))
-OUT_LIT = os.path.normpath(os.path.join(HERE, '../src/paintings/gold-icons-lit'))
+OUT = os.path.normpath(os.path.join(HERE, '../src/archive/paintings/gold-icons'))
+OUT_LIT = os.path.normpath(os.path.join(HERE, '../src/paintings/gold-icons'))
 LIT = ('wellness-icons.png', 'wellness-icons-lit.png')   # the grid in gold, and repainted lit
 
 S = 4                                  # traced at S x the painting's resolution

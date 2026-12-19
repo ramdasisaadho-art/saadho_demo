@@ -1,6 +1,6 @@
 /* The 42 Day Panchakshari Naad Sadhana, in the shape the CMS will send (ProgramContent, programContent.js).
    Copy from ref/PNS_1.1 Updated.docx. */
-import { GOLD_ICONS, PAINTED_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
+import { GOLD_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
 
 /* The content's typedefs (ProgramContent and the sections') are in programContent.js. */
 
@@ -23,8 +23,8 @@ export const panchakshari = {
     lede: 'An inner preparation to receive Shiva’s grace and blessings on the great night of MahaShivRatri.',
   },
   cta,
-  // The section navigator under the header is off: the page is short enough to read through.
-  // (true brings it back, with the sections' own `navLabel`s)
+  // No page draws a section navigator now; the content keeps `sectionNav` and each section's
+  // `navLabel` for the archived one (src/archive/nav/section)
   sectionNav: false,
   factsLabel: 'The sadhana at a glance',
   // Prototype: draft copy, pending editorial approval. Short values, so each holds one line in
@@ -38,6 +38,7 @@ export const panchakshari = {
   sections: [
     {
       kind: 'prose',
+      design: 'shrine',
       id: 'invitation',
       // Prototype: pending editorial approval. The section navigator's short name, here and
       // in each section below
@@ -56,15 +57,12 @@ export const panchakshari = {
       // Prototype: a stand-in until this sadhana's own emblem is drawn (the diya, an invitation
       // kept lit)
       emblem: 'isht',
-      // Prototype: pending editorial approval. Gurudev speaking with his eyes closed, for the
-      // designs that open the passage with a photograph (ProseFolio, ?prose=folio)
-      photo: { ...PHOTOS.listening },
-      // Prototype: a Shivalinga glowing in the dark, for the design that sets the passage over
-      // a painting (ProseShrine, ?prose=shrine)
+      // Prototype: a Shivalinga glowing in the dark, the painting the shrine is set over
       backdrop: { ...PAINTINGS.lingaGlow },
     },
     {
       kind: 'mantra',
+      design: 'mandala',
       id: 'mantra',
       navLabel: 'The mantra',
       eyebrow: 'The sadhana',
@@ -79,14 +77,13 @@ export const panchakshari = {
         'Each syllable touches one of the elements, and each element has its home in our body.',
       ],
       // No emblems yet: the brush emblems for the elements are drawn later.
-      // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's; and each
-      // element's form (as the tattva yantras draw them), for the designs that draw them
+      // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's
       syllables: [
-        { sound: 'Na', element: 'Earth', script: 'न', form: 'square' },
-        { sound: 'Ma', element: 'Water', script: 'मः', form: 'crescent' },
-        { sound: 'Shi', element: 'Fire', script: 'शि', form: 'triangle' },
-        { sound: 'Va', element: 'Air', script: 'वा', form: 'circle' },
-        { sound: 'Ya', element: 'Space', script: 'य', form: 'egg' },
+        { sound: 'Na', element: 'Earth', script: 'न' },
+        { sound: 'Ma', element: 'Water', script: 'मः' },
+        { sound: 'Shi', element: 'Fire', script: 'शि' },
+        { sound: 'Va', element: 'Air', script: 'वा' },
+        { sound: 'Ya', element: 'Space', script: 'य' },
       ],
       om: {
         sound: 'Aum',
@@ -99,70 +96,54 @@ export const panchakshari = {
     },
     {
       kind: 'list',
+      design: 'gold-lit',
       id: 'what-opens',
       navLabel: 'What you may notice',
       eyebrow: 'Along the way',
       title: 'You Begin to Experience during Sadhana',
-      // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
-      // experience's word, name and emblem; each painting is the client's icon for it, which the
-      // carousel's study draws in the emblem's place (?list=painted), and each gold the client's
-      // icon for it brushed in gold, which the carousel on the teal ground draws (?list=gold)
-      emblem: 'sadhana',
+      // Prototype: pending editorial approval. Each experience's name and emblem, and its gold:
+      // the client's icon for it, brushed in gold and lit
       items: [
         {
           text: 'A deep peace that stays within you long after the 30 minutes.',
-          tag: 'शान्ति',
           name: 'Inner Peace',
           emblem: 'dhyan',
-          painting: PAINTED_ICONS.innerPeace,
           gold: GOLD_ICONS.innerPeace,
         },
         {
           text: 'Scattered thoughts and energies gather into a calm focus.',
-          tag: 'एकाग्रता',
           name: 'Focus',
           emblem: 'isht',
-          painting: PAINTED_ICONS.focus,
           gold: GOLD_ICONS.focus,
         },
         {
           text: 'A deep sense of harmony and oneness within.',
-          tag: 'समरसता',
           name: 'Harmony & Alignment',
           emblem: 'sangha',
-          painting: PAINTED_ICONS.harmony,
           gold: GOLD_ICONS.harmony,
         },
         {
           text: 'Old layers of karma and emotional weight begin to dissolve.',
-          tag: 'कर्म-क्षय',
           name: 'Release Karmic Layers',
           emblem: 'karma',
-          painting: PAINTED_ICONS.releaseKarma,
           gold: GOLD_ICONS.releaseKarma,
         },
         {
           text: 'The heart’s expansion and devotion to Guru and Shiva growing on its own.',
-          tag: 'भक्ति',
           name: 'Devotion',
           emblem: 'bhakti',
-          painting: PAINTED_ICONS.devotion,
           gold: GOLD_ICONS.devotion,
         },
         {
           text: 'A shift towards lighter, fresher, sattvic (pure and nourishing) food.',
-          tag: 'सात्विक',
           name: 'Sattvic Foods',
           emblem: 'seva',
-          painting: PAINTED_ICONS.sattvicFoods,
           gold: GOLD_ICONS.sattvicFoods,
         },
         {
           text: 'Sleep that is deep and restful.',
-          tag: 'विश्राम',
           name: 'Restful Sleep',
           emblem: 'gyan',
-          painting: PAINTED_ICONS.restfulSleep,
           gold: GOLD_ICONS.restfulSleep,
         },
       ],
@@ -173,6 +154,7 @@ export const panchakshari = {
     },
     {
       kind: 'steps',
+      design: 'vibhuti',
       id: 'rhythm',
       navLabel: 'How it works',
       eyebrow: 'The rhythm',
@@ -216,26 +198,24 @@ export const panchakshari = {
           text: 'You meet the Great Night silent, still and open. If you meditate deeply that night, you can feel a shift of energy, within you and around you, at each of its auspicious turning points.',
           on: ['2027-03-06'],
           mark: 'flame',
-          // The tripundra in the night's mist (StepsVerses with figure="painting", ?steps=vibhuti)
+          // The tripundra in the night's mist, in the flame's place
           backdrop: { ...PAINTINGS.tripundraMist },
         },
       ],
     },
     {
       kind: 'schedule',
+      design: 'days-light',
       id: 'schedule',
       navLabel: 'Dates & times',
       eyebrow: 'The schedule',
       title: 'Sadhana Schedule',
       zone: { offset: '+05:30', label: 'IST', yours: 'your time' },
-      // Prototype: each batch's tag is draft, pending editorial approval: the hour it sits in
-      // India, उषा (dawn: 6:30 AM is before sunrise through the 42 days) and सन्ध्या (dusk)
       batches: [
         {
           id: 'hindi',
           label: 'Hindi Batch',
           lang: 'hi',
-          tag: 'उषा',
           localTime: { label: 'Check the time where you are', href: LOCAL_TIME_HREF_HINDI },
           sessions: [
             { name: 'Receive the sadhana from Gurudev', on: ['2027-01-23'], from: '06:30', to: '08:00' },
@@ -247,7 +227,6 @@ export const panchakshari = {
           id: 'english',
           label: 'English Batch',
           lang: 'en',
-          tag: 'सन्ध्या',
           sessions: [
             { name: 'Receive the sadhana from Gurudev', on: ['2027-01-23'], from: '18:30', to: '20:00' },
             { name: 'Collective Sadhana with the Sangha', on: SUNDAYS, from: '18:30', to: '19:30' },
@@ -260,6 +239,7 @@ export const panchakshari = {
     },
     {
       kind: 'faq',
+      design: 'ask-dark',
       id: 'faq',
       navLabel: 'FAQs',
       // Prototype: draft eyebrow and title, pending editorial approval
@@ -322,10 +302,7 @@ export const panchakshari = {
     after: 'Registration is open until 20\u00a0January\u00a02027. The sadhana begins on 23\u00a0January.',
     // A Shivalinga in watercolour over the page's last word
     painting: { ...PAINTINGS.lingaHalo },
-    // The flame: the marker the closing's studies light (?closing=flame, mala, ticket, numeral, vow)
+    // The flame, should the painting be missing
     mark: 'flame',
-    // The 42 days as the mala's beads, and the count of days left to register (ClosingMala, ?closing=mala)
-    days: 42,
-    deadline: { on: '2027-01-20', label: 'Registration closes' },
   },
 };

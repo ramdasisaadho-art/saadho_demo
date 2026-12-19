@@ -4,10 +4,10 @@
 
 /* Only in the compact layout (logo · Sign in · ☰), which useNavLayout sets on <html>. --tabbar-room is
    the foot of the screen it takes, for whatever must stay clear of it (0 where there's no bar),
-   with anything a look of the bar reaches above its height (--tabbar-reach: tabbar-looks.css).
+   with anything a look of the bar reaches above its height (--tabbar-reach: tabbar-brush.css).
    --tabbar-room-top is the room it takes at the very top of the page, for what fills the first
    screen (the hero) to keep clear of: none, as the bar rises only once you scroll (unset, 0); a
-   look that shows it from the top sets it to --tabbar-room (tabbar-looks.css) */
+   look that shows it from the top sets it to --tabbar-room (tabbar-brush.css) */
 .tabbar {
   display: none;
 }
@@ -231,7 +231,7 @@
 
 /* Selected (the page you're on): the label rests on the logo's lower wave, drawn out
    from the left. Its colour eases with the bar's tone (a look may paint it a colour of its own,
-   tabbar-looks.css) */
+   tabbar-brush.css) */
 .tabbar:not(.tabbar--text) .tabbar__item > span {
   position: relative;
 }

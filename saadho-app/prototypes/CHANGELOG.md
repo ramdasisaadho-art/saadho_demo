@@ -3,6 +3,71 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-19: Pages name their designs; the archive
+
+### Added
+- The archive, a gallery at `#/archive` of every design set aside, each drawn with a real
+  page's content (`src/archive/`: `ArchivePage.jsx`, its words in `content.js`, `samples.js`,
+  `assets.js`, `designs.js`). It is loaded lazily, so none of it ships with the pages;
+  `routes.js` holds the only import. Each exhibit sits in an `ExhibitBoundary`, so a design
+  that no longer draws says so and the gallery stands. Its Archive pill tries `?theme=` (with
+  the archived `marigold`, `snowline`, `deodar` and `original`), `?tabbar=`, `?menuicon=`,
+  `?sectionnav=` (off, on, join) and `?navmark=` over the whole gallery.
+- `design` on each section in a page's content, naming how it is drawn. `SECTION_DESIGNS` in
+  `components/program/sections.js` replaces `SECTION_KINDS`: each kind lists its live designs
+  by name, the first its default. `normalizeProgram` falls back to the kind's first, with a
+  development warning, when a section names none or one the kind lacks.
+- `variant(Component, fixedProps)` in `lib/variant.js`: a named design that is a component
+  with some props fixed (`ask-dark` is `FaqAsk` on the night, `gold-lit` is `ListCarousel`
+  lit in gold).
+- `barLook.js` (`BAR_LOOK`, `brush-contrast`): the bottom bar's one look for every page, put on
+  `<html data-tabbar>` by `App.jsx` before first paint.
+- A section "Studies and the archive" in `AGENTS.md` (§9), and a bullet in §2 that a page
+  names its own look.
+
+### Changed
+- Mahashivratri and Panchakshari name their designs. Mahashivratri: prose `shrine`, flow
+  `vigil`, verse `hymn`, related `path`, process `ledger`, contribution `offering`, faq
+  `ask-dark`, theme `nightfall`. Panchakshari: prose `shrine`, mantra `mandala`, list
+  `gold-lit`, steps `vibhuti`, schedule `days-light`, faq `ask-dark`, theme `dusk`. Both look
+  exactly as they did before (full-page screenshots at 390, 1024, 1240 and 1440 match pixel
+  for pixel).
+- `ProgramPage({ content })` draws each section in its design. Its `sections`, `Closing` and
+  `heroLook` props are gone; `ProgramClosing` is the only closing call.
+- The study layer moved to `src/study/` (`study.js`, `StudyProgramPage.jsx`,
+  `StudySwitcher.jsx`, `study-switcher.css`, `theme-studies.css` with `valley` only,
+  `shrine-studies.css`). `StudySwitcher` is generic (it takes rows), and the archive uses it
+  too. What can be tried now: `?<kind>=<design>` for any kind with more than one design,
+  `?theme=` (`dusk`, `nightfall`, `valley`), `?shrine=` and `?tz=`; `?study=1` shows the
+  switcher, whose rows appear only where there are two or more choices.
+- Satsang ends in the painted footer, like every page; `HimalayaFooter` is archived, and
+  `scripts/sync-himalaya.mjs` now writes `src/archive/footer/footer-scene.svg`.
+- Satsang, like every page, has the one bottom bar look (`tabbar.css` as the base,
+  `tabbar-brush.css` the painted bar; the Menu drawing is `logo-waves`): there from the top of
+  the page, so on phones and tablets the hero's words rise to make room for it, as on the
+  program pages. The other looks and drawings are in the archive.
+- The section navigator is archived (`src/archive/nav/section/`) and no page draws it, so
+  `App.jsx` no longer pairs the header's tone with a docked navigator. Pages keep their
+  `sectionNav` and `navLabel` content for it.
+- Assets only archived designs use moved into `src/archive/` (`assets.js`: `LISTENING`,
+  `PAINTED_ICONS`, `TEAL_GOLD_ICONS`, `GROUNDS`; `paintings/`, `photos/`). The lit gold icons
+  stay live as `GOLD_ICONS` in `src/assets.js`.
+- Scripts point at the new places: `trace-tab-brush.py` (archived drawings to
+  `src/archive/nav/brush/`), `trace-gold-icons.py` (unlit to `src/archive/paintings/gold-icons`,
+  lit to `src/paintings/gold-icons`), `build-ground.py` (the teal grounds to
+  `src/archive/paintings/`), `build-element-paintings.py` (to
+  `src/archive/program/mantra/paintings`) and `sync-himalaya.mjs`.
+- `AGENTS.md` and `README.md` follow the new structure.
+
+### Removed
+- The hero's watercolour look (`PageHero` has no `look`), and `FactStrip`'s `tone`.
+- The page watercolour wash and mountains: `src/components/watercolor/` (`WatercolorEdge`
+  is kept in the archive for the archived `StepsDusk`), `Section`'s `edges` and
+  `scripts/build-watercolor.py`.
+- The study rows and parameters `?hero`, `?wash`, `?mountains`, `?sectionnav`, `?navmark`,
+  `?tabbar` and `?menuicon` on program pages. The last four now belong to the archive's
+  gallery.
+
 ## 2026-12-19: A process kind, three verse studies and a strung vigil
 
 ### Added

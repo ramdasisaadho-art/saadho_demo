@@ -19,17 +19,21 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
   src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
                            navContent.js (checks content), useNavLayout.js (full vs compact)
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js, content.js, pageTheme.js
-  src/components/program/  a program page's content sections: registry (sections.js), the shell
-                           (Section, SectionHead) and one plain baseline per kind
-  src/components/footer/   the footers: FooterLinks (the words, shared), PaintedFooter (main),
-                           HimalayaFooter (Satsang's dark one); each page picks its own
+  src/components/program/  a program page's content sections: the design registry (sections.js),
+                           the shell (Section, SectionHead) and each kind's live designs
+  src/components/footer/   the footer: FooterLinks (the words), PaintedFooter (every page ends in it)
   src/pages/               pages, each with its copy in a content file (program/ is one template,
                            ProgramPage, with a content file per program)
+  src/study/               Prototype: the study layer, which tries other designs, themes and
+                           paintings over a page's own from the address (?study=1)
+  src/archive/             Prototype: every design set aside, shown as a gallery at #/archive
   src/routes.js            Prototype: which page and footer each #/ address shows
   scripts/                 sync-tab-icons.mjs, sync-brush-icons.mjs, sync-emblems.mjs,
                            sync-ornaments.mjs, sync-himalaya.mjs, sync-footer-painting.mjs
-                           (icons, emblems, ornaments, the dark footer's Himalaya scene and
-                           the painted footer's valley, drawn from ../saadho-animations)
+                           (icons, emblems, ornaments, the archived footer's Himalaya scene and
+                           the painted footer's valley, drawn from ../saadho-animations), and
+                           trace-/build-*.py, which make paintings and drawings for the live
+                           site and for the archive (each says where it writes)
 assests/                   original photos (served as-is)
 ref/                       site plan and copy documents
 ```
@@ -51,7 +55,7 @@ ends, clean up before moving on:
 - `npm run build` passes, with no console errors in the browser.
 
 Prototype-only behaviour stays at the edges and is labelled, so it's easy to strip:
-preview URL params live in `App.jsx`, and fake data lives in data files. For example,
+preview URL params live in `App.jsx` and `src/study/`, and fake data lives in data files. For example,
 `SignInForm` accepting any 6 digits is marked `Prototype:`. Never bury prototype shortcuts
 inside reusable components.
 
@@ -71,6 +75,9 @@ Components must not know what the content is. They render whatever the content g
   Express it in the content instead, for example `live: { section: 'satsang' }`.
 - **Assets travel with their content.** A section's photo (`src`, `alt`, `position`,
   `focus`) is part of the section, not a separate map joined by key.
+- **A page names its own look.** Its theme and each section's `design` are in its content,
+  so pages may differ (Mahashivratri and Panchakshari do). Components never ask which page
+  they are on.
 - **One edit reaches every screen.** A change to a section, page or photo must show up on
   desktop and mobile alike. If a feature exists in one layout, its content reaches the
   other too.
@@ -121,9 +128,11 @@ Components must not know what the content is. They render whatever the content g
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
   (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, FactLine,
   FactStrip, ClosingCall, RichText (inline text with links), Tabs (a choice between a few short options, the current one in clay), `program/Section` + `SectionHead` (every program section renders through them), `hero/PageHero` (the full-bleed photo hero: Satsang's and every
-  program's), `footer/FooterLinks`, `nav/section/SectionNav` (a long page's section navigator under the header), and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
+  program's), `footer/FooterLinks`, and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
   rather than copying their markup or CSS. The same thing looks and behaves the same on
-  every screen: the phone menu's Donate and circle are the header's, not lookalikes.
+  every screen: the phone menu's Donate and circle are the header's, not lookalikes. Before
+  drawing a new design, check `src/archive` (`#/archive`): bring one back, or borrow from it,
+  rather than redraw it.
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
   Sign out, You), the tab bar's icons, `icons/Emblem` (the four yogas and five fires,
   painted on as they arrive), and `icons/Ornament` (sign-off rules, a divider's two
@@ -203,6 +212,38 @@ Editors will add sections, write long labels and swap photos. Nothing may break.
   layout switch, with normal and reduced motion.
 - **Report outcomes plainly**, including anything that changed visibly on purpose and
   anything not yet verified.
+
+### 9. Studies and the archive
+
+Designs are tried, picked and set aside. The pages only ever hold the ones picked.
+
+- **A design is one unit.** `Name.jsx`, `name.css`, its own `useName*.js` hooks and its
+  `@keyframes`, named with its block prefix. Motion several designs share lives in
+  `styles/motion.css`. When a design moves, its CSS, hooks, keyframes and `@property`
+  registrations go with it. Helpers it shares with a live design stay live.
+- **Explore.** Add the design to its kind's folder and to `sections.js`, and try it with
+  `?study=1&<kind>=<name>`.
+- **Pick.** Set `design` on the page's section in its content file. A page's look is read
+  from its content alone.
+- **Archive.** Move the unit to `src/archive/program/<kind>/` and its line from
+  `sections.js` to that folder's `designs.js`. The gallery shows it with no other change.
+  Content fields only it reads move to `archive/samples.js`. Assets only it uses move into
+  `src/archive/` (`archive/assets.js`), and the script that writes them is repointed.
+- **Looks.** Themes, bar looks and Menu drawings are studied in `src/study/`. A picked one
+  goes into `styles/theme.css` or the component's own CSS. A set-aside one goes into
+  `src/archive/`, and its name into the lists in `archive/designs.js`.
+- **Keep it tidy.**
+  - Archived designs are frozen. Only imports, and comments naming moved files, are
+    updated. Fix one only to bring it back.
+  - Live code never imports from `src/archive`. `routes.js`'s lazy route is the one import.
+  - A live component may keep a mode only archived designs use, when removing it would mean
+    forking the component. The mode's doc carries an `Archive:` note naming who uses it.
+  - When you rename or delete a live piece an archived design imports, update the import or
+    move the piece into the archive.
+  - Each exhibit sits in an error boundary, so a design that no longer draws says so and
+    the gallery stands.
+  - The archive's `content.js` and `samples.js` are `Prototype:` data feeding the gallery,
+    outside §2's content flow.
 
 ## Writing style
 

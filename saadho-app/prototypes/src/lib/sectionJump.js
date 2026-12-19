@@ -1,22 +1,21 @@
-import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from './motion.js';
 
 /*
   Going to a section of this page from anywhere in it (a link in an answer: RichText's
   { text, section }), never by the address: the app routes on the hash, so a #section link
-  would change the page. The page's section navigator, when it has one, takes the jump
-  (useSectionJumpRequests), so the head lands just under its bar and the bar names where the
-  page is going, as when one of its own names is chosen. Without one, the section is
-  scrolled to under the header (its scroll-margin, section.css) and its heading focused.
-  One event on window, so neither side knows the other's parts.
+  would change the page. The section is scrolled to under the header (its scroll-margin,
+  section.css) and its heading focused.
+  Archive: SECTION_JUMP_EVENT, and the jump being a cancelable event on window, exist so the
+  archived section navigator can take a jump over (src/archive/nav/section); no live listener.
 */
 
-const JUMP = 'saadho:section-jump';
+/** The event a jump is announced with; its detail is { id }. */
+export const SECTION_JUMP_EVENT = 'saadho:section-jump';
 
 /** Scrolls to the section with this id and moves focus to its heading. */
 export function jumpToSection(id) {
-  const asked = new CustomEvent(JUMP, { detail: { id }, cancelable: true });
-  // Cancelled: a navigator took it
+  const asked = new CustomEvent(SECTION_JUMP_EVENT, { detail: { id }, cancelable: true });
+  // Cancelled: a listener took it
   if (!window.dispatchEvent(asked)) return;
   const section = document.getElementById(id);
   if (!section) return;
@@ -24,22 +23,4 @@ export function jumpToSection(id) {
   const heading = document.getElementById(section.getAttribute('aria-labelledby')) ?? section;
   if (heading.tabIndex < 0 && !heading.hasAttribute('tabindex')) heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
-}
-
-/**
- * Takes jumps asked for with jumpToSection: `take(id)` returns true when it has gone there
- * (a section it knows), false to leave it to the plain scroll.
- */
-export function useSectionJumpRequests(take) {
-  const latest = useRef(take);
-  useEffect(() => {
-    latest.current = take;
-  });
-  useEffect(() => {
-    const on = (e) => {
-      if (latest.current(e.detail.id)) e.preventDefault();
-    };
-    window.addEventListener(JUMP, on);
-    return () => window.removeEventListener(JUMP, on);
-  }, []);
 }

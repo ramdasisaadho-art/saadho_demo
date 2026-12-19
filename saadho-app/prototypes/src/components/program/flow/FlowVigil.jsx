@@ -30,7 +30,7 @@ import './flow-vigil.css';
  * On a phone the thread runs down the left, the words beside it. Where the section is wide
  * enough for two columns to read well, it runs down the middle, hanging from the head, the
  * moments alternating either side and each starting half way down the one before, and the
- * culmination is centred under it, the mala's guru bead. Same props as FlowPlain; a moment's
+ * culmination is centred under it, the mala's guru bead. Same props as the kind's typedef (pages/program/programContent.js); a moment's
  * `time`, when the content gives one, is its label.
  * Reduced motion: a still ground, everything shown and lit.
  */

@@ -299,7 +299,8 @@ strong,
   transform: none;
 }
 
-/* ---------- Gentle reveal on scroll ---------- */
+/* ---------- Gentle reveal on scroll ----------
+   Archive: for the archived ListCards (src/archive/program/list/), through useReveal (hooks.js) */
 
 .reveal {
   opacity: 0;

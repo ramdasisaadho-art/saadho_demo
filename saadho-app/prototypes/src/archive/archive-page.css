@@ -1,0 +1,79 @@
+/* Prototype: the archive's gallery (ArchivePage.jsx). Its own words wear the type roles; this
+   sets their colour and layout, and the quiet plates that name each exhibit. The exhibits are
+   the archived designs themselves, each drawing as it did on its page. */
+
+.archive__head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 44rem;
+  padding-block: calc(var(--nav-h) + 56px) 48px;
+}
+
+.archive__eyebrow {
+  color: var(--clay-600);
+}
+
+.archive__intro {
+  color: var(--ink-2);
+}
+
+/* The chapters, as a quiet row of links; each scrolls to its chapter without leaving the page */
+.archive__index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-3);
+}
+
+.archive__index button {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur) var(--ease);
+}
+
+.archive__index button:hover {
+  color: var(--clay-600);
+}
+
+/* A chapter: one kind's designs, under its name and how many there are; a jump to it lands
+   its name under the header */
+.archive__chapter {
+  scroll-margin-top: var(--nav-h);
+}
+
+.archive__chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 72px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.archive__chapter-head > :first-child {
+  color: var(--ink);
+}
+
+.archive__count {
+  color: var(--ink-3);
+}
+
+/* The plate that names an exhibit: the kind and the design's name, and whose content it draws */
+.archive__plate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-block: 40px 16px;
+  color: var(--ink-3);
+}
+
+.archive__plate > :first-child {
+  color: var(--clay-600);
+}
+
+/* A design that no longer draws, in its place */
+.archive__broken {
+  padding: 24px var(--gutter);
+  color: var(--clay-600);
+}

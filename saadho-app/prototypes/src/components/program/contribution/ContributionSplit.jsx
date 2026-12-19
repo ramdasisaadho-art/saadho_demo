@@ -17,7 +17,7 @@ import './contribution-split.css';
  * has room for (useFitCount), the larger guru bead at its head, told one by one from it as
  * the spread comes into view. On a phone the columns stack, everything on one edge, and the
  * mala is a short strand across between the figures and the words. Same props as
- * ContributionPlain.
+ * the kind's typedef (pages/program/programContent.js).
  */
 export function ContributionSplit({ id, eyebrow, title, amounts, lines, cta, note }) {
   const strand = useRef(null);

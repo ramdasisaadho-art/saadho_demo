@@ -35,38 +35,33 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {{ text: string, note?: string, cta?: ProgramCta, after?: string,
  *              quote?: { text: string, name: string },
  *              painting?: { src: string, alt?: string, width?: number, height?: number },
- *              mark?: 'dot' | 'drop' | 'flame',
- *              days?: number, deadline?: { on: string, label: string },
- *              photo?: { src: string, alt: string, position?: string, focus?: string } }} closing
- *   the page's last word; after: a quiet line under the call (the deadline); quote: someone's
- *   words that sign it off after the call; painting: a painting set over it on
- *   its own paper, which fades into the page's (assets.js PAINTINGS; width and height, its size, hold its room
- *   while it loads; alt only if it says something the words don't); mark: a brush marker
- *   (icons/Ornament) set over it when there is no painting, the flame lit in a lamp's light
- *   (components/program/ProgramClosing); the closing's studies draw the marker. days: how many days the practice runs,
- *   which a design may string as a mala's beads around the mark; deadline: the last day to act
- *   (ISO date) and what happens then ('Registration closes'), which a design may follow with the
- *   days left ("in 37 days"); photo: what a design may set the call over. Prototype: these
- *   three are drawn only by the closing's studies (?closing=mala, ticket, numeral, vow)
- * @property {boolean | { join?: string, label?: string, showAll?: string, mark?: 'rules' | 'none' }} [sectionNav]
- *   the section navigator under the header once the hero has gone
- *   (components/nav/section/SectionNav): false turns it off, true or an object on; left out,
- *   a page of 4 sections or more has it. join: a short label ('Join') for the program's cta
- *   at its end; label / showAll: what it is and what its bar does, for screen readers
- *   (default 'On this page', 'Show all sections'); mark: the brush divider's halves either
- *   side of the current name ('rules', the default) or the name alone ('none').
- *   Prototype: ?sectionnav=0|1|join and ?navmark=rules|none override it
+ *              mark?: 'dot' | 'drop' | 'flame' }} closing
+ *   the page's last word (components/program/ProgramClosing); after: a quiet line under the
+ *   call (the deadline); quote: someone's words that sign it off after the call; painting: a
+ *   painting set over it on its own paper, which fades into the page's (assets.js PAINTINGS;
+ *   width and height, its size, hold its room while it loads; alt only if it says something
+ *   the words don't); mark: a brush marker (icons/Ornament) set over it when there is no
+ *   painting, the flame lit in a lamp's light
+ * @property {boolean | { join?: string, label?: string, showAll?: string }} [sectionNav]
+ *   Content kept for the section navigator, which no page draws now (it is in the archive:
+ *   src/archive/nav/section): whether a page has one (false off; true or an object on; left
+ *   out, a page of 4 sections or more), a short label ('Join') for the program's cta at its
+ *   end, and what it is and what its bar does, for screen readers. Each section names itself
+ *   in it with its `navLabel`
  *
  * RichText: inline text that may hold links,
  *   `string | Array<string | { text, href } | { text, section }>` (components/RichText.jsx):
  *   href leaves the page (mailto:, another page); section names a section of this page by its
  *   id, which the link scrolls to (one not on the page leaves its words plain)
  *
- * The sections. Each has a `kind`, an `id` (what a link, or the study switcher, scrolls to), an
- * optional `eyebrow` and a `title`, then the fields of its kind. Every component of a kind
- * takes exactly these fields as props (without `kind`). An optional `navLabel` names the
- * section in the section navigator, in a word or two ('Schedule'); without one it is named
- * by its title, which the navigator shortens with an ellipsis where it must.
+ * The sections. Each has a `kind`, a `design`, an `id` (what a link, or the study switcher,
+ * scrolls to), an optional `eyebrow` and a `title`, then the fields of its kind. `design`
+ * names how the section is drawn, one of its kind's designs (components/program/sections.js);
+ * left out, or one the kind lacks, it is drawn in the kind's first. Every design of a kind
+ * takes exactly these fields as props (without `kind` and `design`). An optional `navLabel`
+ * names the section in the archived section navigator (src/archive/nav/section), in a word or
+ * two ('Schedule'); without one it is named by its title. It is kept for that navigator;
+ * normalizeProgram doesn't read it.
  *
  * @typedef {object} ProseSection  an opening or a passage; needs a title and one of lede, quote, body
  * @property {'prose'} kind
@@ -82,9 +77,6 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  *   a variant that has no place for one leaves it out
  * @property {string} [invocation]  a short sacred line in Devanagari (a mantra, ॥ … ॥),
  *   set as ornament around the passage; a variant that has no place for one leaves it out
- * @property {{ src: string, alt: string, position?: string, positionNarrow?: string }} [photo]
- *   a photograph the passage may open with (position frames it; positionNarrow on phones);
- *   a variant that has no place for one leaves it out
  * @property {{ src: string, focus?: string }} [backdrop]  a painting the passage may be set
  *   over (decorative), its subject at its centre or at its focus ('50% 23%', x then y); a
  *   variant that has no place for one leaves it out
@@ -99,20 +91,15 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string | Array<string | { text: string, strong?: boolean }>} [outro]  a paragraph
  *   after them, or a few lines, as a prose's lede
  * @property {ProgramCta} [cta]
- * @property {string} [emblem]  a brush emblem (icons/Emblem) the list may be drawn with;
- *   a variant that has no place for one leaves it out
  *
  * @typedef {object} ListItem  normalized, every item is one of these
  * @property {string} text
- * @property {string} [tag]     a short word in Devanagari naming it (शान्ति), set as ornament
  * @property {string} [name]    a word or two naming it in the page's language ('Peace'), which
  *   a design that shows one experience at a time may set as its heading
  * @property {string} [emblem]  a brush emblem (icons/Emblem) to draw with it
- * @property {string} [painting]  a small painting (its src, assets.js PAINTED_ICONS) a design
- *   may draw in its emblem's place; decorative
  * @property {string} [gold]  its icon brushed in gold (its src, assets.js GOLD_ICONS), which a
  *   design may draw in its emblem's place; decorative
- *   Variants without a place for tag, name, emblem, painting or gold leave them out
+ *   Variants without a place for name, emblem or gold leave them out
  *
  * @typedef {object} MantraSection  needs one syllable at least
  * @property {'mantra'} kind
@@ -122,12 +109,10 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {{ word: string, meaning: string }[]} [terms]  what its name means, word by word
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  or a few
  *   lines, as a prose's lede
- * @property {{ sound: string, element: string, script?: string, emblem?: string, form?: string }[]} syllables
+ * @property {{ sound: string, element: string, script?: string, emblem?: string }[]} syllables
  *   script is the syllable in Devanagari (शि), which the designs that have a place for it set
  *   as the figure, with the sound under it; emblem names a brush emblem (icons/Emblem) to
- *   draw with it, in the place a design keeps for one; none are drawn yet; form names its
- *   element's form as the yantras draw it (mantra/TattvaForm: square, crescent, triangle,
- *   circle, egg), which the designs that draw the elements set with it, in its colour
+ *   draw with it, in the place a design keeps for one; none are drawn yet
  * @property {string} [bridge]                         the line that joins the syllables to what follows
  * @property {{ sound: string, text: string, script?: string }} [om]  script: ॐ
  * @property {string[]} [body]
@@ -169,7 +154,6 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  *   it; a step without them runs through the whole span (a daily practice)
  * @property {string} [label]  what the designs that name its days say in their place ('Day 1'),
  *   where the dates are told elsewhere (the schedule)
- * @property {string} [duration]  how long it takes, where it has no days of its own ("30 minutes a day")
  * @property {'dot' | 'drop' | 'flame'} [mark]  the brush marker (icons/Ornament) that keys it
  *   to its days, wherever a design draws them: a step's days in clay, gold for the flame
  *   (a lamp: the designs light it)
@@ -189,7 +173,6 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} label
  * @property {string} [lang]  the language it is held in ('hi'): a viewer whose browser speaks it
  *   is shown it first
- * @property {string} [tag]   a word in Devanagari for it, which a design may set as its ornament
  * @property {{ label: string, href: string }} [localTime]  where to see this batch's times in the
  *   reader's own zone, in place of the section's
  * @property {ScheduleSession[]} sessions
@@ -216,7 +199,7 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} title
  * @property {{ q: string, a: RichText }[]} items
  * @property {string} [showAll]  what a design's control that shows every answer at once says
- *   ('Show all answers'; FaqDialogueFold)
+ *   ('Show all answers')
  * @property {string} [hideAll]  what it says once every answer is shown ('Hide all answers')
  *
  * @typedef {object} FlowSection  the order of an event, in time; needs one moment with a name
@@ -286,7 +269,7 @@ const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
     beside the program's, when the content doesn't say */
 const BATCHES_LABEL = 'Batches';
 const YOURS = 'your time';
-/** What a faq's control that shows or hides every answer says (FaqDialogueFold), when the
+/** What a faq's control that shows or hides every answer says (FaqAsk), when the
     content doesn't say */
 const FAQ_SHOW_ALL = 'Show all answers';
 const FAQ_HIDE_ALL = 'Hide all answers';
@@ -349,7 +332,7 @@ function linkSections(rich, ids, why) {
   });
 }
 
-/** A section's photograph, `{ src, alt, position?, positionNarrow? }`; none without a src. */
+/** A photograph, `{ src, alt, position?, positionNarrow? }`; none without a src. */
 function toPhoto(raw) {
   const src = text(raw?.src);
   if (!src) return undefined;
@@ -404,7 +387,6 @@ const CHECKS = {
       coda: text(raw.coda) || undefined,
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
-      photo: toPhoto(raw.photo),
       backdrop: toBackdrop(raw.backdrop, why),
     };
   },
@@ -417,10 +399,8 @@ const CHECKS = {
         if (!words) return void warn(`${why} item ${i + 1}: needs its words, so it was left out`);
         return {
           text: words,
-          tag: text(it?.tag) || undefined,
           name: text(it?.name) || undefined,
           emblem: text(it?.emblem) || undefined,
-          painting: text(it?.painting) || undefined,
           gold: text(it?.gold) || undefined,
         };
       })
@@ -431,7 +411,6 @@ const CHECKS = {
       items,
       outro: toLines(raw.outro) || undefined,
       cta: toCta(raw.cta),
-      emblem: text(raw.emblem) || undefined,
     };
   },
 
@@ -440,7 +419,7 @@ const CHECKS = {
       .map((s, i) => {
         const sound = text(s?.sound);
         if (!sound) return void warn(`${why} syllable ${i + 1}: needs its sound, so it was left out`);
-        return { sound, element: text(s.element), script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
+        return { sound, element: text(s.element), script: text(s.script) || undefined, emblem: text(s.emblem) || undefined };
       })
       .filter(Boolean);
     if (!syllables.length) return null;
@@ -476,7 +455,6 @@ const CHECKS = {
           text: text(s.text),
           on: on.length ? [...new Set(on)].sort() : undefined,
           label: text(s.label) || undefined,
-          duration: text(s.duration) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
           backdrop: toBackdrop(s.backdrop, at),
         };
@@ -533,7 +511,7 @@ const CHECKS = {
         const id = uniqueKey(slug(b.id) || slug(label) || 'batch', (k) => batchIds.has(k));
         batchIds.add(id);
         const lang = text(b.lang);
-        return { id, label, lang: LANG.test(lang) ? lang : undefined, tag: text(b.tag) || undefined, localTime: toCta(b.localTime), sessions };
+        return { id, label, lang: LANG.test(lang) ? lang : undefined, localTime: toCta(b.localTime), sessions };
       })
       .filter(Boolean);
     if (!batches.length) return null;
@@ -616,21 +594,21 @@ const CHECKS = {
 };
 
 /**
- * Checks and completes a program's content. `kinds` is the registry of section kinds the page
- * can draw (components/program/sections.js): a section of any other kind is left out.
- * Returns the content with `sections` as { kind, id, eyebrow?, title, …the kind's fields },
- * and `sectionNav` as the section navigator's props ({ label, items, join? }) or null.
+ * Checks and completes a program's content. `designs` is the registry of section designs the
+ * page can draw (components/program/sections.js), kind → { name → component }: a section of a
+ * kind it lacks is left out, and one whose `design` its kind lacks is drawn in the kind's
+ * first. Returns the content with `sections` as { kind, design, id, eyebrow?, title, …the
+ * kind's fields }.
  */
-export function normalizeProgram(input, kinds) {
+export function normalizeProgram(input, designs) {
   const content = input && typeof input === 'object' ? input : {};
   // A section's heading is `${id}-title`, so neither name may be taken by another section
   const used = new Set(RESERVED);
   const sections = [];
-  const navItems = [];
   list(content.sections).forEach((raw, i) => {
     const where = `section ${i + 1}`;
     const kind = text(raw?.kind);
-    if (!kind || !Object.hasOwn(kinds, kind)) return void warn(`${where}: no kind "${kind}" to draw it, so it was left out`, raw);
+    if (!kind || !Object.hasOwn(designs, kind)) return void warn(`${where}: no kind "${kind}" to draw it, so it was left out`, raw);
     const title = text(raw.title);
     const fields = title && CHECKS[kind]?.(raw, `${where} (${kind})`);
     if (!fields) return void warn(`${where} (${kind}): needs a title and its content, so it was left out`, raw);
@@ -638,24 +616,26 @@ export function normalizeProgram(input, kinds) {
     const id = uniqueKey(base, (k) => used.has(k) || used.has(`${k}-title`));
     if (id !== raw.id) warn(`${where}: id "${raw.id ?? ''}" is used as "${id}"`);
     used.add(id).add(`${id}-title`);
-    sections.push({ kind, id, eyebrow: text(raw.eyebrow) || undefined, title, ...fields });
-    navItems.push({ id, label: text(raw.navLabel) || title });
+    sections.push({ kind, design: toDesign(designs[kind], raw.design, `${where} (${kind})`), id, eyebrow: text(raw.eyebrow) || undefined, title, ...fields });
   });
   // The answers' links to sections, now that every section's id is known
   const ids = new Set(sections.map((s) => s.id));
   for (const s of sections) {
     if (s.kind === 'faq') s.items = s.items.map((it) => ({ ...it, a: linkSections(it.a, ids, `faq "${it.q}"`) }));
   }
-  return { ...content, theme: slug(content.theme) || DEFAULT_PAGE_THEME, sections, closing: toClosing(content.closing), sectionNav: toSectionNav(content, navItems) };
+  return { ...content, theme: slug(content.theme) || DEFAULT_PAGE_THEME, sections, closing: toClosing(content.closing) };
 }
 
-/** A closing's days, strung as beads (ClosingMala): a mala's 108 at most */
-const MAX_BEADS = 108;
+/** The name of the section's design among its kind's (`named`), or the kind's first. */
+function toDesign(named, raw, why) {
+  const asked = text(raw);
+  if (Object.hasOwn(named, asked)) return asked;
+  if (asked) warn(`${why}: no design "${asked}", so it is drawn in the kind's first`);
+  return Object.keys(named)[0];
+}
 
 /** The page's last word (ProgramClosing), or undefined without its line. Its painting needs
-    its src, and its marker is one of the steps' brush markers; another is left out. `days` (a whole number of beads),
-    `deadline` ({ on: ISO date, label }) and `photo` ({ src, alt, … }) are for the designs that
-    draw them; each is left out when incomplete. */
+    its src, and its marker is one of the steps' brush markers; another is left out. */
 function toClosing(raw) {
   const line = text(raw?.text);
   if (!line) return void (raw && warn('closing: needs its line, so it was left out'));
@@ -663,14 +643,6 @@ function toClosing(raw) {
   if (raw.painting && !painting) warn('closing: a painting needs its src, so it was left out');
   const mark = text(raw.mark);
   if (mark && !STEP_MARKS.has(mark)) warn(`closing: no marker "${mark}", so it was left out`);
-  const days = Number.isInteger(raw.days) && raw.days > 0 && raw.days <= MAX_BEADS ? raw.days : undefined;
-  if (raw.days !== undefined && !days) warn(`closing: days must be a whole number from 1 to ${MAX_BEADS}, so they were left out`);
-  const deadlineOn = text(raw.deadline?.on);
-  const deadlineLabel = text(raw.deadline?.label);
-  const deadline = isDay(deadlineOn) && deadlineLabel ? { on: deadlineOn, label: deadlineLabel } : undefined;
-  if (raw.deadline && !deadline) warn('closing: a deadline needs an ISO date and a label, so it was left out');
-  const photo = text(raw.photo?.src) ? raw.photo : undefined;
-  if (raw.photo && !photo) warn('closing: a photo needs its src, so it was left out');
   const quoteText = text(raw.quote?.text);
   const quoteName = text(raw.quote?.name);
   if (raw.quote && !(quoteText && quoteName)) warn('closing: a quote needs its words and a name, so it was left out');
@@ -682,40 +654,5 @@ function toClosing(raw) {
     after: text(raw.after) || undefined,
     painting,
     mark: STEP_MARKS.has(mark) ? mark : undefined,
-    days,
-    deadline,
-    photo,
-  };
-}
-
-/** A page with this many sections or more gets the section navigator unless its content says otherwise */
-const SECTION_NAV_FROM = 4;
-/** What the navigator is called, and what its bar does, for screen readers when the content doesn't say */
-const SECTION_NAV_LABEL = 'On this page';
-const SECTION_NAV_SHOW_ALL = 'Show all sections';
-/** The marks either side of the current name: the brush divider's halves, or none */
-const SECTION_NAV_MARKS = new Set(['rules', 'none']);
-
-/**
- * The section navigator's props (components/nav/section/SectionNav), or null for none:
- * content.sectionNav false turns it off, true (or an object) on; left out, a long page has
- * one. A section is named by its navLabel, or else its title (every section kept has one).
- * Fewer than two names make nothing to move between. A Join at its end needs the object's
- * `join` (its short label) and the program's call (its address).
- */
-function toSectionNav(content, items) {
-  const raw = content.sectionNav;
-  const asked = raw && typeof raw === 'object' ? raw : {};
-  const on = raw === false ? false : raw === true || raw === asked || items.length >= SECTION_NAV_FROM;
-  if (!on || items.length < 2) return null;
-  const cta = toCta(content.cta);
-  const joinLabel = text(asked.join);
-  if (joinLabel && !cta) warn('sectionNav: a join needs the program\'s cta for its address, so it was left out');
-  return {
-    label: text(asked.label) || SECTION_NAV_LABEL,
-    showAll: text(asked.showAll) || SECTION_NAV_SHOW_ALL,
-    mark: SECTION_NAV_MARKS.has(asked.mark) ? asked.mark : 'rules',
-    items,
-    join: joinLabel && cta ? { label: joinLabel, href: cta.href } : undefined,
   };
 }

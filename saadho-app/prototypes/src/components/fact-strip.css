@@ -58,12 +58,6 @@
   }
 }
 
-.fact-strip--dark {
-  --line-c: var(--line-strong);
-  --value-c: var(--ink);
-  --sub-c: var(--ink-3);
-}
-
 .fact-strip > div {
   min-width: 0;
 }

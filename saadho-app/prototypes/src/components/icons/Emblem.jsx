@@ -15,7 +15,8 @@ import './emblem.css';
  *         the parent decide (a step painted once it is reached).
  * scroll: painted by the scroll instead, as part of a held scene: the parent names the
  *         scroll timeline and where in it the painting happens (emblem.css)
- * ghost:  its under-drawing shows faintly until it is painted
+ * ghost:  its under-drawing shows faintly until it is painted (Archive: for the archived ListCards
+ *         and ProseKindle, src/archive/program/)
  * Parents size it (the drawing fills its box) and may delay it with --delay. Decorative:
  * the words beside it say what it means.
  */

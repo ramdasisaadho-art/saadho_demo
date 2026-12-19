@@ -18,7 +18,7 @@ import './verse-pillar.css';
  * the browser can, so the light keeps pace with the reader; elsewhere line by line once the
  * poem is in view). A soft shaft of the same light lies behind the whole poem. A line that
  * wraps on a phone wraps evenly, and the light between lines tells one line from the next.
- * Same props as VersePlain.
+ * Same props as the kind's typedef (pages/program/programContent.js).
  * Reduced motion: the light fades in where it stands instead of being drawn down.
  */
 export function VersePillar({ id, eyebrow, title, lines, name }) {

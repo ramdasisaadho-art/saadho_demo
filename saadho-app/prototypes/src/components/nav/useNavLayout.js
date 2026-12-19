@@ -81,6 +81,7 @@ const followLayout = (onChange) => {
 };
 
 /**
+ * Archive: for the archived section navigator (src/archive/nav/section); no live part reads it.
  * The layout useNavLayout decided ('full' | 'compact'), for a part outside the header whose
  * script must follow it (the page's section navigator), as the CSS follows
  * <html data-nav-layout>. Read from that attribute, so there is still one decision.

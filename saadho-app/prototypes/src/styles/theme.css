@@ -52,20 +52,19 @@
   --ochre-soft: #f1e0bf;
   --moss: #5e6a48;
   --moss-soft: #e1e3d1;
-  /* Watercolour pigments, as each lies on white paper; washes of them multiply over the
-     sheet (the watercolour waves: components/watercolor/WatercolorWaves) */
-  --pigment-blue: #5f7fc0;
+  /* Watercolour pigments, as each lies on white paper */
   --pigment-violet: #8f7fc4;
   --pigment-rose: #e5806f;
   --pigment-apricot: #f2a24e;
-  /* and the Shivalinga's (components/program/Shivalinga): the gold of the pool it stands in; its
-     stone, a warm umber; the sindoor marked down it; the ash of its three bands */
+  /* and the drawn Shivalinga's (an archived closing, src/archive/program/closing/Shivalinga),
+     which the painted bottom bar paints with too: the gold of the pool it stands in; its stone,
+     a warm umber; the sindoor marked down it; the ash of its three bands */
   --pigment-gold: #eba640;
   --pigment-umber: #865a24;
   --pigment-sindoor: #e4612b;
   --pigment-ash: #f3e0bb;
-  /* and the client's lit gold icons (components/program/list, ?list=gold-lit): the orange of
-     the light they give off, as their painting lights the ground round them */
+  /* and the client's lit gold icons (the list's carousel): the orange of the light they give
+     off, as their painting lights the ground round them */
   --pigment-ember: #ea7012;
 
   /* Text */
@@ -122,10 +121,10 @@
 
 /* Dusk: the evening sky over the peaks. The night is the slate blue of the far ranges, the
    gold the last light on them; the paper and sand stay the valley's warm cream. The passage's
-   Shivalinga is repainted on a slate night of its own (study.js THEME_PAINTINGS), and
+   Shivalinga is repainted on a slate night of its own (src/study/study.js THEME_PAINTINGS), and
    --night-painted is that night, the slate at its edges, so the passage's ground deepens from
    the far ranges' slate into it and the painting dissolves into its own colour. The rhythm's
-   tripundra (?steps=vibhuti) is repainted too, glowing gold through slate storm clouds */
+   tripundra (its last step's backdrop) is repainted too, glowing gold through slate storm clouds */
 :root[data-theme='dusk'] {
   --paper: var(--paper-painted);
   --paper-2: #f7e6c9;

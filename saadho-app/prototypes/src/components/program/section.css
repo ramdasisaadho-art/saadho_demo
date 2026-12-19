@@ -29,13 +29,14 @@
 /* After anything but the paper, the night reaches a pixel up, under whatever ends above it.
    Where that is dark too (the hero, a band of night at the foot of the section before), the
    two would each only part-cover the row of pixels they share whenever it falls on a fraction
-   of one, and the lighter ground behind would show between them as a hairline. (After the
-   paper, a watercolour edge may meet it there instead, which this would underline) */
+   of one, and the lighter ground behind would show between them as a hairline */
 :not(.program-section--paper) + .program-section--night {
   box-shadow: 0 -1px 0 var(--bark);
 }
 
-/* A ground (Section's `ground`): the section laid on a texture, repeated across, which meets
+/* Archive: the grounded rules down to the ground-mark, and the ground/*.webp edge masks they
+   url(), serve the archived gold-on-teal lists (src/archive/program/list/designs.js).
+   A ground (Section's `ground`): the section laid on a texture, repeated across, which meets
    the page one of four ways (`groundBlend`):
      page:    it dissolves at its top and foot into the surfaces before and after it, as a
               wash's edge does into the paper, so the page passes into it and out of it
@@ -134,29 +135,6 @@
   );
   -webkit-mask-image: var(--ground-pool);
   mask-image: var(--ground-pool);
-}
-
-/* Watercolour edges (Section's `edges`): each stands in for the padding at its end, so the
-   painting meets the surface before or after the section; the flat colour it ends on is most
-   of the content's room from it. Each reaches a pixel past the section's own edge: where the
-   two would end together on a fraction of a device pixel, the section's colour would show
-   there as a hairline */
-.program-section__edge--top {
-  margin-top: calc(-1 * var(--section-y) - 1px);
-  margin-bottom: var(--section-item-gap);
-}
-
-.program-section__edge--foot {
-  margin-top: var(--section-item-gap);
-  margin-bottom: calc(-1 * var(--section-y) - 1px);
-}
-
-/* An edge turns the paper into the section's surface, so where the section meets something
-   else (another coloured surface, or the hero above the first section), that end stands down
-   and the page meets it as it always has */
-:not(.program-section--paper) + .program-section > .program-section__edge--top,
-.program-section:has(+ .program-section:not(.program-section--paper)) > .program-section__edge--foot {
-  display: none;
 }
 
 .program-section__body--column {

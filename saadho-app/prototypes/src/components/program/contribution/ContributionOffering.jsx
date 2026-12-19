@@ -19,7 +19,7 @@ const GURU = Math.floor(BEADS / 2);
  * one under another on a phone. Under them, the poster's divider in our hand: a short string
  * of rudraksha beads between the brush's two strokes, told one by one as it comes into view,
  * from the guru bead outward, then the strokes drawn out from them. Then the lines, the call
- * and a quiet note under it. Same props as ContributionPlain.
+ * and a quiet note under it. Same props as the kind's typedef (pages/program/programContent.js).
  */
 export function ContributionOffering({ id, eyebrow, title, amounts, lines, cta, note }) {
   const ref = useRef(null);

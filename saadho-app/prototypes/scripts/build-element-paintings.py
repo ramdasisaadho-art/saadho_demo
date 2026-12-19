@@ -1,5 +1,5 @@
 """
-Cuts the watercolours of the mantra's painted design (components/program/mantra/MantraPainted)
+Cuts the watercolours of the mantra's painted design (archive/program/mantra/MantraPainted, set aside)
 from the client's painting of the elements (../assests/elements/element-collection.png):
 ॐ's ring of gold, then earth, water, fire, air and space down one column, in the mantra's
 order, on transparency.
@@ -32,7 +32,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/elements/element-collection.png'))
-OUT = os.path.normpath(os.path.join(HERE, '../src/components/program/mantra/paintings'))
+# Archived with the design that draws them (src/archive/program/mantra, elementPaintings.js)
+OUT = os.path.normpath(os.path.join(HERE, '../src/archive/program/mantra/paintings'))
 
 # The column's parts, top to bottom: each band's first row in the painting (each runs to the
 # next one's), cut where the paint between two parts thins to nothing; its heart, the row on

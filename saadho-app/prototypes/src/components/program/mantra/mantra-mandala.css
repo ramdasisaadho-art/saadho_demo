@@ -48,10 +48,11 @@
   color: var(--section-ink);
 }
 
-/* Pale gold, as MantraRow's Om band (the same ground, so the two golds are one band), for a
-   page whose clay band comes just before. Its words read as on the paper: the syllables and
-   ॐ in clay, the sounds in ink, the elements in clay (both AA for small type on the gold),
-   the bridge in the second ink; the beads in ochre, darker than the gold, as a mala's are */
+/* Archive: the gold tone, here and in its light below, is for the archived mandala-gold
+   (src/archive/program/mantra/). Pale gold, for a page whose clay band comes just before. Its
+   words read as on the paper: the syllables and ॐ in clay, the sounds in ink, the elements in
+   clay (both AA for small type on the gold), the bridge in the second ink; the beads in ochre,
+   darker than the gold, as a mala's are */
 .mantra-mandala--gold .mantra-mandala__band {
   --section-ink: var(--ink);
   --section-ink-2: var(--ink-2);
@@ -68,18 +69,6 @@
   z-index: -2;
   inset: 0 -100vmax;
   background: var(--paper-grain), var(--mandala-ground);
-  /* Between watercolour edges, it comes in and goes out across the band's room (WatercolorFrame) */
-  -webkit-mask-image: var(--frame-ground-mask, none);
-  mask-image: var(--frame-ground-mask, none);
-}
-
-/* Between watercolour edges, the frame takes the band's place under the head */
-.mantra-mandala__frame {
-  margin-top: var(--section-head-gap);
-}
-
-.mantra-mandala__frame > .mantra-mandala__band {
-  margin-top: 0;
 }
 
 /* ---------- The figure ---------- */
@@ -210,10 +199,10 @@
   --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
 }
 
-/* On the gold, the light gilds the ground (Lamplight's 'gild'), as on MantraRow's band: full
-   ochre at its heart, so ॐ stands in saturated gold light, half as strong at its middle so it
-   fades smoothly to the plain gold, reaching a little less far than on the clay, so the
-   readings stay on the plain gold */
+/* On the gold, the light gilds the ground (Lamplight's 'gild'): full ochre at its heart, so ॐ
+   stands in saturated gold light, half as strong at its middle so it fades smoothly to the
+   plain gold, reaching a little less far than on the clay, so the readings stay on the plain
+   gold */
 .mantra-mandala--gold .mantra-mandala__light {
   --lamp-heart: var(--ochre);
   --lamp-glow: 100%;
@@ -312,7 +301,6 @@
     text-align: start;
   }
 
-  .mantra-mandala__layout > .mantra-mandala__frame,
   .mantra-mandala__layout > .mantra-mandala__band {
     grid-area: 1 / 2 / 4 / 3;
     align-self: center;

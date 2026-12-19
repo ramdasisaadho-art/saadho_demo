@@ -7,11 +7,14 @@ import { Lamplight } from '../Lamplight.jsx';
 import './lamp-voice.css';
 
 /**
- * Someone's words held in a lamp's light (ProseLamp on the paper, ProseNight in the dark,
- * ProseBand on the clay): the passage's emblem (a diya) is painted on above them, and as it
+ * Someone's words held in a lamp's light (ProseShrine, in the dark, and the lamp designs in
+ * the archive, on the paper and the clay): the passage's emblem (a diya) is painted on above them, and as it
  * lights a pool of warm light comes up around the words, then breathes, very slowly, like a
  * flame in still air. Without an emblem the light alone holds them.
  *
+ * Archive: `lit`, `additive`, `children` and size 'l' serve the archived lamp designs on the paper
+ * and the clay (src/archive/program/prose/: ProseUnion, ProseBand; ProseLamp, ProseNight); the live
+ * ProseShrine sets only quote, emblem and size 'm'.
  * size:     the words' size (Quote). The parent tunes the light (Lamplight, --lamp-*) and the
  *           diya on its root (lamp-voice.css).
  * lit:      when to light it. Left out, it lights as it comes into view; true / false lets

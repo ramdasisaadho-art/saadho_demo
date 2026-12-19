@@ -1,5 +1,7 @@
 /* The footer's words, on whatever ground the outer footer gives them. The outer footer sets
-   these on itself; the defaults are the painted footer's:
+   these on itself; the defaults are the painted footer's.
+   Archive: the hooks below are set only by the archived HimalayaFooter
+   (src/archive/footer/himalaya-footer.css); the painted footer takes the defaults.
      --footer-ink            text and links
      --footer-title          a column's section title
      --footer-group          a group's small title inside a column

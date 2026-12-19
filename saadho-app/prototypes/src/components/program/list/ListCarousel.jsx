@@ -13,10 +13,10 @@ import { useDeck } from './useDeck.js';
 import './list-carousel.css';
 
 /**
- * A list as a carousel on the night: ListFocus's experiences, each its emblem large in a
- * lamp's light with its name in gold and its sentence under it, laid in ListDeck's row, which
- * the reader leafs through with a finger as with any carousel: the row follows the finger and
- * snaps to each. On a phone one stands in the light at a time, as in ListFocus; on a tablet
+ * A list as a carousel on the night: each experience its emblem large in a lamp's light
+ * with its name in gold and its sentence under it, laid in a row (useDeck) which the reader
+ * leafs through with a finger as with any carousel: the row follows the finger and
+ * snaps to each. On a phone one stands in the light at a time; on a tablet
  * two, and on a laptop three side by side, with the fourth waiting in the margin. The emblems
  * are painted on once, as the row comes into view, and stay painted as it is leafed through.
  * Those in view are lit. As the row moves, each experience follows the finger: it comes up as
@@ -28,7 +28,10 @@ import './list-carousel.css';
  * those in view drawn out in gold, and touching one brings it to the start of the row. The
  * row is a scroller of its own (touch, a trackpad, or the arrow keys once it has focus), so
  * the page's own scroll is never taken over. Then the closing words and the call.
- * Same props as ListPlain; an item's `name` heads it, and without one its sentence is alone.
+ * Takes the list kind's props (programContent.js); an item's `name` heads it, and without one its sentence is alone.
+ * Archive: only figure 'gold' with `glow` is live (components/program/sections.js). The 'emblem'
+ * (default) and 'painting' figures, glow off, and `ground`/`groundBlend` serve the archived
+ * carousel, painted and gold-on-teal lists (src/archive/program/list/designs.js).
  * figure: what stands in the light, 'emblem' (the default); 'painting', the item's painted
  * icon, brushed on as it arrives as the emblem is painted; or 'gold', its icon brushed in gold,
  * brushed on the same way with a warm glow of its own; an item without one keeps its emblem.

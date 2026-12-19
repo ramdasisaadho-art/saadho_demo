@@ -8,7 +8,6 @@ import gurudevMic from './photos/gurudev-mic.jpg';
 import gardenNamaste from './photos/garden-namaste.jpg';
 import seekersField from './photos/seekers-field.jpg';
 import foldedHands from './photos/folded-hands.jpg';
-import portraitMic from './photos/portrait-mic.jpg';
 import gardenWalk from './photos/garden-walk.jpg';
 import readingRoom from './photos/reading-room.jpg';
 import sevaMoment from './photos/seva-moment.jpg';
@@ -29,13 +28,6 @@ import lingaHalo from './paintings/linga-halo.svg';
 import ardhanarishvara from './paintings/ardhanarishvara.png';
 import tripundraMist from './paintings/tripundra-mist.png';
 import tripundraMistDusk from './paintings/tripundra-mist-dusk.png';
-import iconInnerPeace from './paintings/icons/inner-peace.svg';
-import iconFocus from './paintings/icons/focus.svg';
-import iconHarmony from './paintings/icons/harmony-alignment.svg';
-import iconReleaseKarma from './paintings/icons/release-karmic-layers.svg';
-import iconDevotion from './paintings/icons/devotion.svg';
-import iconSattvicFoods from './paintings/icons/sattvic-foods.svg';
-import iconRestfulSleep from './paintings/icons/restful-sleep.svg';
 import goldInnerPeace from './paintings/gold-icons/inner-peace.svg';
 import goldFocus from './paintings/gold-icons/focus.svg';
 import goldHarmony from './paintings/gold-icons/harmony-alignment.svg';
@@ -43,15 +35,6 @@ import goldReleaseKarma from './paintings/gold-icons/release-karmic-layers.svg';
 import goldDevotion from './paintings/gold-icons/devotion.svg';
 import goldSattvicFoods from './paintings/gold-icons/sattvic-foods.svg';
 import goldRestfulSleep from './paintings/gold-icons/restful-sleep.svg';
-import litInnerPeace from './paintings/gold-icons-lit/inner-peace.svg';
-import litFocus from './paintings/gold-icons-lit/focus.svg';
-import litHarmony from './paintings/gold-icons-lit/harmony-alignment.svg';
-import litReleaseKarma from './paintings/gold-icons-lit/release-karmic-layers.svg';
-import litDevotion from './paintings/gold-icons-lit/devotion.svg';
-import litSattvicFoods from './paintings/gold-icons-lit/sattvic-foods.svg';
-import litRestfulSleep from './paintings/gold-icons-lit/restful-sleep.svg';
-import tealClouds from './paintings/teal-clouds.webp';
-import tealInk from './paintings/teal-ink.webp';
 
 /**
  * A stand-in profile photo for previewing a signed-in person with a picture (?avatar=photo).
@@ -73,13 +56,6 @@ export const PHOTOS = {
     alt: 'Gurudev Sri Anish speaking into the microphone in a live Satsang, eyes closed, window light',
     position: '100% 30%',
   },
-  // The transmission's three steps, one held scene each
-  // From assests/6-2184-235d4f7d.jpg (listening)
-  listening: {
-    src: portraitMic,
-    alt: 'Gurudev speaking into a microphone, eyes closed, wrapped in a shawl against a warm ochre wall',
-    position: '50% 18%',
-  },
   // From assests/gurudev/6-9950-08ae4a4b.jpg (2560×1707, kept at 85%). The Maha-abhishekam:
   // Gurudev, the copper kalash pouring onto the Shivalinga beside him, seekers standing behind.
   // He stands left of centre, where the hero's words go, so the room's dark is carried on to the
@@ -94,6 +70,7 @@ export const PHOTOS = {
     alt: 'Gurudev Sri Anish at the Maha-abhishekam, eyes closed, a copper kalash pouring water onto the Shivalinga beside him',
     position: '92% 0%',
   },
+  // The transmission's steps, one held scene each (the first, listening, is in src/archive)
   // From assests/6-7489-71decf61.jpg (receiving)
   receiving: {
     src: foldedHands,
@@ -202,7 +179,7 @@ export const PAINTINGS = {
   // Prototype: the same Shivalinga for the Dusk theme, in watercolour on a slate night: a warm
   // mist around it, its ring of gold and the lamp-lit stone (src/paintings/linga-glow-dusk.png,
   // 1376×768). Painted to lingaGlow's composition, its subject centred at about the same size,
-  // so it takes its place under that theme (pages/program/study.js THEME_PAINTINGS)
+  // so it takes its place under that theme (src/study/study.js THEME_PAINTINGS)
   lingaGlowDusk: { src: lingaGlowDusk },
   // The same Shivalinga repainted on Mahashivratri's violet night: its ring of gold, the gold
   // mist at its foot and a plum sky all round (src/paintings/linga-glow-violet.png, 1679×937,
@@ -218,7 +195,7 @@ export const PAINTINGS = {
   // blue-grey night mist under the crescent moon, hers in warm orange light, a fine ring of
   // halo round their head and clouds all about, on a slate night
   // (src/paintings/ardhanarishvara.png, 1672×941, from ../assests/paintings). A study in the
-  // Shivalinga's place (pages/program/study.js SHRINES). Its subject, halo to chin, is high in
+  // Shivalinga's place (src/study/study.js SHRINES). Its subject, halo to chin, is high in
   // the painting, the figure's flowing hair and the clouds below it
   ardhanarishvara: { src: ardhanarishvara, focus: '50% 35.5%' },
   // Prototype: the tripundra, Shiva's three bands of ash with the bindu, glowing gold in a
@@ -229,32 +206,17 @@ export const PAINTINGS = {
   // Prototype: the same tripundra for the Dusk theme, glowing gold through dark slate storm
   // clouds (src/paintings/tripundra-mist-dusk.png, 1672×941). Painted to tripundraMist's
   // composition, its subject at the same place and size and its edges the slate night, so it
-  // takes that one's place under that theme (pages/program/study.js THEME_PAINTINGS)
+  // takes that one's place under that theme (src/study/study.js THEME_PAINTINGS)
   tripundraMistDusk: { src: tripundraMistDusk, focus: '50% 22.9%' },
 };
 
 /**
- * Small paintings an item may be drawn with in place of its brush emblem (a list item's
- * `painting`): the client's icons in watercolour and gold, traced as vectors, each its figure
- * in a glow of its own on transparency, in a square (src/paintings/icons). Decorative.
- */
-export const PAINTED_ICONS = {
-  innerPeace: iconInnerPeace,
-  focus: iconFocus,
-  harmony: iconHarmony,
-  releaseKarma: iconReleaseKarma,
-  devotion: iconDevotion,
-  sattvicFoods: iconSattvicFoods,
-  restfulSleep: iconRestfulSleep,
-};
-
-/**
- * The client's icons brushed in gold on teal, traced as vectors (src/paintings/gold-icons, by
- * scripts/trace-gold-icons.py), which an item may be drawn with in place of its brush emblem
- * (a list item's `gold`): the paint alone on transparency, no glow, so they sit on the teal
- * ground they were painted on (GROUNDS.tealClouds) and a design lights them as it likes. Each
- * is drawn on one artboard, 6 : 5, centred across it and standing on one baseline, so a row
- * of them lines up. Decorative.
+ * The client's icons brushed in gold and lit, traced as vectors (src/paintings/gold-icons, by
+ * scripts/trace-gold-icons.py from ../assests/gold-icons/wellness-icons-lit.png): an item may be
+ * drawn with one in place of its brush emblem (a list item's `gold`). In the amber of the
+ * client's lit grid, the paint only, on transparency: its glow is the page's. Each is drawn on
+ * one artboard, 6 : 5, centred across it and standing on one baseline, so a row of them lines
+ * up. Decorative. (The same icons unlit, as painted on teal, are in the archive.)
  */
 export const GOLD_ICONS = {
   // A meditating figure, hands joined, on the waves
@@ -271,35 +233,4 @@ export const GOLD_ICONS = {
   sattvicFoods: goldSattvicFoods,
   // A crescent moon and a star over the waves
   restfulSleep: goldRestfulSleep,
-};
-
-/**
- * Prototype: the same icons lit, in the amber of the client's grid repainted as if it gave off
- * light (src/paintings/gold-icons-lit, by scripts/trace-gold-icons.py from
- * ../assests/gold-icons/wellness-icons-lit.png): the same artboard and strokes, so either set
- * stands in for the other. The paint only; its glow is the page's. A study of the carousel
- * (pages/program/study.js, ?list=gold-lit); if it is chosen, these become GOLD_ICONS.
- */
-export const GOLD_ICONS_LIT = {
-  innerPeace: litInnerPeace,
-  focus: litFocus,
-  harmony: litHarmony,
-  releaseKarma: litReleaseKarma,
-  devotion: litDevotion,
-  sattvicFoods: litSattvicFoods,
-  restfulSleep: litRestfulSleep,
-};
-
-/**
- * Textures a section may be laid on in place of its flat colour (program/Section's `ground`),
- * each seamless across so it repeats on a wide screen. Decorative.
- */
-export const GROUNDS = {
-  // Prototype: the client's teal, clouded like wet paper, the ground the gold icons were
-  // painted on (src/paintings/teal-clouds.webp, 1688×768, from ../assests/grounds by
-  // scripts/build-ground.py)
-  tealClouds: tealClouds,
-  // The same, deepened to the ink teal of the client's mockup of the list and quieted, a still
-  // dark for the words (src/paintings/teal-ink.webp, by the same script)
-  tealInk: tealInk,
 };

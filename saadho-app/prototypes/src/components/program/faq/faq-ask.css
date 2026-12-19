@@ -9,9 +9,8 @@
    .faq-ask__chip[aria-current]     the question on the card */
 
 .faq-ask {
-  /* Where the card holds its place: under the header and, while it is docked there, the
-     section navigator's bar (its --secnav-h, section-nav.css: 44px on a phone, at most 48px
-     on a laptop), with a little air */
+  /* Where the card holds its place: under the header and whatever bar is docked under it
+     (--ask-bar, none now), with a little air */
   --ask-bar: 0px;
   --ask-air: var(--section-eyebrow-gap);
   --ask-top: calc(var(--nav-h) + var(--ask-bar) + var(--ask-air));
@@ -46,14 +45,6 @@
   --ask-held-line: color-mix(in srgb, var(--section-accent) 45%, transparent);
   --ask-held-fill: color-mix(in srgb, var(--section-accent) 14%, transparent);
   --ask-rule: var(--section-line);
-}
-
-:root[data-section-nav] .faq-ask {
-  --ask-bar: 44px;
-}
-
-:root[data-nav-layout='full'][data-section-nav] .faq-ask {
-  --ask-bar: 48px;
 }
 
 /* The control that lays every answer out, close under the head so it reads as the head's own */

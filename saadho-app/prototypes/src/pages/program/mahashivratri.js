@@ -21,7 +21,7 @@ export const mahashivratri = {
     byline: 'With Gurudev Sri Anish',
   },
   cta,
-  // The section navigator under the header is off, as on Panchakshari (?sectionnav=1 to try it)
+  // No page draws a section navigator now; kept for the archived one (src/archive/nav/section)
   sectionNav: false,
   factsLabel: 'The night at a glance',
   // The document's three: date and hours, venue, seats (the contribution has its own section).
@@ -34,6 +34,7 @@ export const mahashivratri = {
   sections: [
     {
       kind: 'prose',
+      design: 'shrine',
       id: 'why-this-night',
       navLabel: 'Why this night',
       eyebrow: 'Why this night',
@@ -55,6 +56,7 @@ export const mahashivratri = {
     },
     {
       kind: 'flow',
+      design: 'vigil',
       id: 'the-night',
       navLabel: 'The night',
       title: 'The Sacred Flow of the Night',
@@ -71,6 +73,7 @@ export const mahashivratri = {
     },
     {
       kind: 'verse',
+      design: 'hymn',
       id: 'in-the-grace-of-shiva',
       title: 'In the Grace of Shiva',
       lines: [
@@ -86,6 +89,7 @@ export const mahashivratri = {
     },
     {
       kind: 'related',
+      design: 'path',
       id: 'inner-preparation',
       navLabel: 'Preparation',
       eyebrow: 'Inner Preparation',
@@ -105,6 +109,7 @@ export const mahashivratri = {
     },
     {
       kind: 'process',
+      design: 'ledger',
       id: 'registration',
       navLabel: 'How to apply',
       title: 'Registration & Participation Process',
@@ -130,6 +135,7 @@ export const mahashivratri = {
     },
     {
       kind: 'contribution',
+      design: 'offering',
       id: 'contribution',
       title: 'Contribution',
       amounts: [{ label: 'Sadhaks in India', value: '₹13,000' }],
@@ -142,6 +148,7 @@ export const mahashivratri = {
     },
     {
       kind: 'faq',
+      design: 'ask-dark',
       id: 'faq',
       navLabel: 'FAQs',
       title: 'Frequently Asked Questions',

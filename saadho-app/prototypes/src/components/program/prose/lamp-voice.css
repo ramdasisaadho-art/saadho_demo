@@ -19,7 +19,8 @@
   isolation: isolate;
 }
 
-/* Additive: not isolated, so the light's blend reaches the parent's ground (it holds the
+/* Archive: the additive voice serves the archived ProseUnion and ProseBand (src/archive/program/prose/).
+   Additive: not isolated, so the light's blend reaches the parent's ground (it holds the
    stacking context); the light still sits beneath the words */
 .lamp-voice--additive {
   isolation: auto;

@@ -13,7 +13,7 @@ import './related-path.css';
  * the link's words with the brush arrow, which leans on as the card is hovered or focused.
  * Under each other and centred on a phone; side by side with room (a container query), the
  * words from one edge beside the card. Without a photograph the card is its words. Same
- * props as RelatedPlain.
+ * props as the kind's typedef (pages/program/programContent.js).
  */
 export function RelatedPath({ id, eyebrow, title, lede, body, note, page }) {
   return (

@@ -17,7 +17,8 @@
   --days-rule: color-mix(in srgb, var(--section-line) 70%, transparent);
 }
 
-/* On the night, gold: it reads there, where the clay would sink (as the list on the night does) */
+/* Archive: the night is the archived 'days' design (src/archive/program/schedule/designs.js).
+   On the night, gold: it reads there, where the clay would sink (as the list on the night does) */
 .schedule-days--night {
   --schedule-mark: var(--ochre);
 }

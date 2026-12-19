@@ -67,7 +67,7 @@
      around the 17px body: close steps, because a quiet page tells things apart by voice
      (serif or sans, light, capitals) more than by size. */
   --fs-2xs: 0.75rem;     /* 12 */
-  --fs-xs: 0.8125rem;    /* 13 */
+  --fs-xs: 0.8125rem;    /* 13; Archive: only the archived mantra-painted.css uses it */
   --fs-sm: 0.9375rem;    /* 15 */
   --fs-md: 1.0625rem;    /* 17 */
   --fs-lg: 1.1875rem;    /* 19 */
@@ -172,7 +172,7 @@
   --r-sm: 10px;
   --r-md: 16px;
   --r-lg: 24px;
-  --r-xl: 32px;
+  --r-xl: 32px;          /* Archive: only the archived tabbar-looks.css, closing-mala.css, closing-vow.css, verse-pothi.css */
   --r-pill: 999px;
 
   /* Depth: warm, soft shadows */
@@ -188,8 +188,9 @@
     0 28px 56px -24px rgba(30, 20, 12, 0.4);
 
   /* Layers: everything that floats, in one order */
-  --z-sectionnav: 40; /* a page's section navigator, the header's second line: under the
-                         header's sheets and the phone menu, which simply cover it */
+  --z-sectionnav: 40; /* the archived section navigator, the header's second line (under the
+                         header's sheets and the phone menu, which simply cover it), and the
+                         mantra's chant HUD */
   --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
   --z-header: 50;
   --z-tabbar: 60;

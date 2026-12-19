@@ -51,7 +51,8 @@
     calc(var(--delay, 0ms) + var(--t) * 1s * var(--emblem-pace)) forwards;
 }
 
-/* Its under-drawing (ghost), faintly there until it is painted over */
+/* Archive: for the archived ListCards and ProseKindle (src/archive/program/).
+   Its under-drawing (ghost), faintly there until it is painted over */
 .emblem .e-ghost {
   fill: currentColor;
   opacity: 0.14;
