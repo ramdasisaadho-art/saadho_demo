@@ -1,0 +1,45 @@
+/* Related, plain (RelatedPlain.jsx): the words, then one card that is the link. */
+
+.related-plain__note {
+  margin-top: var(--section-item-gap);
+  text-align: center;
+  color: var(--section-accent);
+}
+
+.related-plain__body {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink);
+  text-align: center;
+}
+
+.related-plain__card {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--section-head-gap);
+  overflow: hidden;
+  border: 1px solid var(--section-line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--section-ink);
+}
+
+.related-plain__photo {
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+
+.related-plain__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--section-eyebrow-gap);
+  padding: var(--section-item-gap);
+}
+
+.related-plain__text {
+  color: var(--section-ink-2);
+}
+
+.related-plain__link {
+  color: var(--clay-600);
+}

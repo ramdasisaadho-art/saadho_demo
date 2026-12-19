@@ -3,6 +3,121 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-19: A process kind, three verse studies and a strung vigil
+
+### Added
+- The `process` section kind: a few steps taken in order towards an outcome, with no days,
+  unlike `steps` (`ProcessSection` in `programContent.js`: `intro`, `steps` of `title`, `text`,
+  `label` and `icon`, then `cta` and `note`; the last step is the outcome). Registered in
+  `sections.js` with its plain baseline `ProcessPlain` (an ordered list, the label in clay over
+  the title and words, then the call and a note); Mahashivratri's registration uses it. A step's
+  `icon` is a painted gold icon's src, drawn in the place each design keeps for one. Four
+  designs are a study (`?process=`, `STUDY.process`, in this order): `ProcessPatrika` (the
+  default: on the night, paper cards with their flaps folded to a point, a dab of kumkum put on
+  each as it is reached, the outcome sealed with vermilion lac and the tripundra painted into
+  it), `ProcessLedger` (on the sand, rows between brush rules, a large numeral in its own
+  column, rule and numeral drawn as each row is reached), `ProcessPath` (the steps as waypoints
+  on a path of brush strokes up the foothills to the ashram's lamp, each stretch measured by
+  `usePathLegs`) and `ProcessThreshold` (each step a round-arched doorway, the last opening onto
+  the lit sanctum).
+- Three studies for the `verse` kind (`?verse=`, `STUDY.verse`: `pillar` the default, `hymn`,
+  `pothi`, then `chant` and `plain`): `VersePillar` (on the night, the poem on a pillar of gold
+  light, each line coming into light as it is reached), `VerseHymn` (on the sand, lines flush
+  left in a centred block, the tripundra before a larger last line, the name signed flush right)
+  and `VersePothi` (on the sand, the poem on a long pale-gold manuscript leaf, upright on a
+  phone). `?study=1` has a row for each of the two kinds where the page has them. `VerseChant`
+  is still the registry's.
+- Three studies for the `contribution` kind (`?contribution=`, `STUDY.contribution`: `lamp` the
+  default, `lamp-night`, `split`, `pass`, then `offering` and `plain`): `ContributionLamp` (the
+  amounts in a round-headed alcove of the night cut into the paper, a flame put down on its sill
+  and its light rising, each figure warming into gold; `lamp-night` sets it on the section's own
+  night), `ContributionSplit` (an editorial spread, the figures large in one column and the words
+  in the other, a mala of beads between them, as many as fit, `useFitCount`) and
+  `ContributionPass` (a paper card and a stub of the night along a cut tear, the figures in gold
+  and the call across the stub).
+- The prompts for the client's painted icons, beside those for the paintings, in `ref/icons/`
+  (indexed by page, a folder per prompt with its `prompt.md` and `results/`).
+
+### Changed
+- `FlowVigil` is strung by the reader's scroll: the thread's tip follows a line low on the
+  screen (a `view()` timeline per segment), each bead is put down as the thread reaches it, and a
+  moment's words come into full ink before it rises past a fifth of the screen. Once at rest a
+  moment is strung and stays (`useStrung`, via `afterAnimations`, which replaces `useStringing`),
+  and the culmination's flame is lit with the dawn behind it. Without view timelines each moment
+  is strung as it comes into view, those arriving together a `--dur-draw` apart.
+- `ProseLetter` on laptops splits into two columns (the head left, the text right) only when
+  the letter has opening lines. Without them it keeps its one centred axis there, as on a phone,
+  the voice a little wider (`--letter-voice-w`, 36em) than the paragraphs (`--letter-w`, 28em);
+  `ProseShrine`'s stroke under the title is set from the left only in the split.
+
+## 2026-12-19: Mahashivratri 2027, the default page
+
+### Added
+- The Mahashivratri 2027 page (`src/pages/program/mahashivratri.js`, from
+  `ref/Mahashivratri 2027.docx`), drawn by the program template with the section navigator off.
+  It is now the default: `/`, `#/programs/mahashivratri` and any other address show it,
+  `#/programs/panchakshari…` shows Panchakshari and `#/satsang` Satsang. Both program pages are
+  drawn by `StudyProgramPage`, so `?study=1` and its other parameters work on both. It is the
+  first page under Programs in the navigation (`navData.js`).
+- Page themes. A page's content names its theme (`theme`, read by `normalizeProgram`; `dusk` when
+  it names none) and `ProgramPage` applies it with `usePageTheme` (`src/lib/pageTheme.js`), which
+  puts it on `<html data-theme>` before paint, so the header and footer wear it too. `theme.css`
+  has a new "Page themes" block holding `dusk` (moved unchanged from `theme-studies.css`) and the
+  new `nightfall`: the violet night after dusk, taken from the poster, with the night a
+  plum-violet, the gold the poster's lettering, the words on it rose-cream and lilac, the sand a
+  faint rose, and `--night-painted` (`#1D1427`) the deeper violet the page's paintings are
+  painted on; the paper stays the footer painting's paper, so the painted footer still joins
+  without a seam. `?theme=` falls back to the page's own theme; `THEMES` is now dusk, nightfall,
+  original, valley, marigold, snowline and deodar (`original` is only a name with no CSS, which
+  shows the base palette). Satsang has no theme.
+- Four section kinds, each with a plain baseline kept beside its design, registered in
+  `sections.js`, with typedefs and checks in `programContent.js`: `flow` (`FlowVigil`: the night
+  as a mala on a ground that follows it, each moment a bead strung as it is reached, the last
+  a lit flame), `verse` (`VerseChant`: the poem one line to a row, each line coming into full ink
+  as it is read, the tripundra painted under the title), `related` (`RelatedPath`: the page the
+  words point to as one quiet card with its photo) and `contribution` (`ContributionOffering`:
+  the amounts, then five rudraksha beads told from the guru bead outward).
+- The hero's `byline` (`PageHero`, typed in `programContent.js`): a short line in the serif close
+  under the title (`t-statement-m`), as the poster sets "With Gurudev Sri Anish", arriving after
+  the title's words and hidden, like the lede, on short phones. A hero without a lede sets its
+  title as a name (`hero__title--wide`): on one line where it fits in about half a laptop's
+  screen, so the photo keeps the other half for its subject. Mahashivratri's hero has the title,
+  the byline, the call, and the document's three facts (date and hours, venue, seats; the
+  contribution has its own section); it has no lede, as the document has no paragraph for it.
+  Heroes with a lede (Panchakshari, Satsang) are unchanged.
+- On phones, an odd number of facts gives the first, which leads, a row of its own (`FactStrip`),
+  so the rest pair up; four facts are unchanged.
+- A closing call's `quote` (`{ text, name }`): someone's words that `ClosingCall` signs the page
+  off with after the call. A steps section's `intro`: its head's lede, passed on by every steps
+  design.
+- Two brush ornaments from `saadho-animations/ornaments`, `tripundra` (Shiva's three bands of ash
+  with the bindu, painted on from the left, the bindu last) and `bead` (a rudraksha bead), synced
+  by `sync-ornaments.mjs`.
+- The hero's photo, `PHOTOS.abhishekam`: Gurudev at the Maha-abhishekam, the kalash pouring onto
+  the Shivalinga (`assests/gurudev/6-9950-08ae4a4b.jpg`, 2560px, kept at 85%), with the room's
+  dark carried on to its left and below it and its far right cropped
+  (`src/photos/abhishekam-hero.jpg`): on laptops he stands beside the words, on phones his face
+  sits in the top third above them with the kalash pouring beside him, and no words cross his
+  face at any width.
+- The passage's painting, `PAINTINGS.lingaGlowViolet` (`linga-glow-violet.png`: the Shivalinga of
+  `linga-glow-dusk.png` repainted on the violet night, under its own key so the shrine and theme
+  studies leave it alone). The prompts for the paintings, one file each
+  and indexed by page, are in `ref/paintings/` (`README.md`).
+
+### Changed
+- The `ProgramContent` and section typedefs moved from `panchakshari.js` to `programContent.js`.
+- `useReadTo` moved into `lib/hooks.js`, shared by `ProseKindle` and `VerseChant`.
+- `theme-studies.css` keeps valley, marigold, snowline and deodar.
+- `StudyProgramPage` sets `data-shrine` only when the content has the Shivalinga's passage, so
+  Mahashivratri, which has none, is no longer given a shrine's night.
+- The keyboard focus ring takes the gold (`--ochre`) on dark grounds (`data-nav="dark"`), where
+  the clay ring was too faint to find (`base.css`), on every page.
+
+### Still to come
+- The pillar paintings are being explored for the passage's painting (the Shivalinga's is on the
+  page now), and optionally a dawn painting for the night's flow.
+- The Form of Intent page, which the page's call points to (`#/programs/mahashivratri/intent`).
+
 ## 2026-12-18: The footer's valley without the tree
 
 ### Changed

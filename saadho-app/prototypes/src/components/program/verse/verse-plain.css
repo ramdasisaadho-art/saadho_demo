@@ -1,0 +1,12 @@
+/* Verse, plain (VersePlain.jsx): the lines stacked and centred, the name under them. */
+
+.verse-plain__lines {
+  text-align: center;
+  color: var(--section-ink);
+}
+
+.verse-plain__name {
+  margin-top: var(--section-item-gap);
+  text-align: center;
+  color: var(--section-accent);
+}

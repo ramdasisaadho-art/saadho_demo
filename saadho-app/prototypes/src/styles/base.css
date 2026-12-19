@@ -91,6 +91,12 @@ ol {
   border-radius: 6px;
 }
 
+/* On a dark ground (the ones the header turns light over, data-nav="dark") the clay ring is too
+   faint to find, so it takes the gold the night's own labels are lit in */
+[data-nav='dark'] :focus-visible {
+  outline-color: var(--ochre);
+}
+
 ::selection {
   background: var(--clay-100);
   color: var(--clay-700);

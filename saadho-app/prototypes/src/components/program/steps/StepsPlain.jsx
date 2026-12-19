@@ -4,10 +4,10 @@ import { SectionCta } from '../SectionCta.jsx';
 import './steps-plain.css';
 
 /** Steps, plain: each one's number and title over its words, then the call and a note. */
-export function StepsPlain({ id, eyebrow, title, steps, cta, note }) {
+export function StepsPlain({ id, eyebrow, title, intro, steps, cta, note }) {
   return (
     <Section id={id} surface="sand">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <ol className="steps-plain__steps">
         {steps.map((s, i) => (
           <li key={i} className="steps-plain__step">

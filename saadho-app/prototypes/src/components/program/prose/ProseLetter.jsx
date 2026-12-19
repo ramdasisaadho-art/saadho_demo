@@ -19,8 +19,9 @@ import './prose-letter.css';
  *   signOff  what signs the letter off in place of the wave; it shows even without a coda
  * and tune the spacing on its root (className) with --letter-voice-gap.
  *
- * On a laptop the letter splits in two: the head (label, title, mark) on the left, and on the
- * right everything that is read: the opening lines, the voice, the paragraphs and the close.
+ * On a laptop, when it has opening lines, the letter splits in two: the head (label, title,
+ * mark) on the left, and on the right everything that is read: the opening lines, the
+ * paragraphs and the close, the voice under both. Without opening lines it stays on one axis.
  */
 export function ProseLetter({ id, surface, eyebrow, title, lede, body, coda, crown, mark, voice, signOff, className }) {
   const sign = signOff || (coda && <span className="prose-letter__wave" aria-hidden="true" />);

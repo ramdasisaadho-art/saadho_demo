@@ -24,7 +24,7 @@ import './steps-dusk.css';
  * The paintings are this design's own, so it paints them whatever the page's watercolour
  * study says (useWash, useMountains). Same props as StepsPlain, plus `span` for the figures.
  */
-export function StepsDusk({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsDusk({ id, eyebrow, title, intro, span, steps, cta, note }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
@@ -32,7 +32,7 @@ export function StepsDusk({ id, eyebrow, title, span, steps, cta, note }) {
   const lit = last < reached;
   return (
     <Section id={id} column={false} className="steps-dusk">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div className="steps-dusk__way">
         <ol className="steps-dusk__steps" style={{ '--from': from, '--n': last }}>
           {steps.slice(0, last).map((s, i) => (

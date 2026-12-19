@@ -1,6 +1,6 @@
-import { Fragment, useMemo, useRef, useState } from 'react';
+import { Fragment, useMemo, useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
-import { useFocusCount, useInView } from '../../../lib/hooks.js';
+import { useInView, useReadTo } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Lamplight } from '../Lamplight.jsx';
@@ -30,21 +30,10 @@ function kindleWords(text) {
   );
 }
 
-// Where the reader is reading: a little above the middle of the screen, where the words
-// have all been lit by the time his name reaches it (the words' range, prose-kindle.css)
-const READING_LINE = () => window.innerHeight * 0.55;
-
-/**
- * Whether the element in `itemsRef` (a ref holding it as the first of a list, as
- * useFocusCount takes) has once been read to: its top has crossed the reading line. Once it
- * has, it stays true, so a lamp lit there stays lit if the reader goes back up.
- */
-function useReadTo(itemsRef) {
-  const crossed = useFocusCount(itemsRef, READING_LINE) > 0;
-  const [reached, setReached] = useState(false);
-  if (crossed && !reached) setReached(true);
-  return reached;
-}
+// Where the reader is reading, as a share of the screen's height: a little above the middle,
+// where the words have all been lit by the time his name reaches it (the words' range,
+// prose-kindle.css)
+const READING_LINE = 0.55;
 
 /**
  * Prose as a vigil: MahaShivRatri is kept awake through the night, so the invitation is set
@@ -67,7 +56,7 @@ export function ProseKindle({ id, eyebrow, title, lede, quote, body, coda, emble
   // Where the scroll can't drive them, the words catch in turn once most of them are in view
   const seen = useInView(wordsRef, 0.6);
   // The lamp is lit once the reading has reached his name, after the last word
-  const lit = useReadTo(nameRef);
+  const lit = useReadTo(nameRef, READING_LINE);
   const paras = useMemo(() => (quote ? kindleWords(quote.text) : []), [quote]);
 
   return (

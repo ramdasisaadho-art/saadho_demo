@@ -20,7 +20,7 @@ import './steps-days.css';
  * each title led by its marker. The calendar is said in words for screen readers.
  * Without a span it is the steps alone. Same props as StepsPlain, plus `span`.
  */
-export function StepsDays({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsDays({ id, eyebrow, title, intro, span, steps, cta, note }) {
   const ref = useRef(null);
   const shown = useInView(ref, 0.5);
   const calendar = span && calendarOf(span, steps);
@@ -28,7 +28,7 @@ export function StepsDays({ id, eyebrow, title, span, steps, cta, note }) {
   const markOf = (step) => step?.mark ?? 'dot';
   return (
     <Section id={id} surface="sand" column={false} className="steps-days">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div className="steps-days__body">
         <div className="steps-days__layout">
           {calendar && (

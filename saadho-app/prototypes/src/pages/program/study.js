@@ -5,6 +5,7 @@
 import { createElement } from 'react';
 import { GOLD_ICONS, GOLD_ICONS_LIT, GROUNDS, PAINTINGS } from '../../assets.js';
 import { SECTION_KINDS } from '../../components/program/sections.js';
+import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
 import { isZone } from '../../lib/viewerZone.js';
 import { ProsePlain } from '../../components/program/prose/ProsePlain.jsx';
 import { ProseBand } from '../../components/program/prose/ProseBand.jsx';
@@ -39,6 +40,16 @@ import { StepsVerses } from '../../components/program/steps/StepsVerses.jsx';
 import { StepsAlmanac } from '../../components/program/steps/StepsAlmanac.jsx';
 import { StepsRibbons } from '../../components/program/steps/StepsRibbons.jsx';
 import { StepsDusk } from '../../components/program/steps/StepsDusk.jsx';
+import { ProcessPatrika } from '../../components/program/process/ProcessPatrika.jsx';
+import { ProcessLedger } from '../../components/program/process/ProcessLedger.jsx';
+import { ProcessPath } from '../../components/program/process/ProcessPath.jsx';
+import { ProcessThreshold } from '../../components/program/process/ProcessThreshold.jsx';
+import { ProcessPlain } from '../../components/program/process/ProcessPlain.jsx';
+import { VerseChant } from '../../components/program/verse/VerseChant.jsx';
+import { VersePlain } from '../../components/program/verse/VersePlain.jsx';
+import { VersePillar } from '../../components/program/verse/VersePillar.jsx';
+import { VerseHymn } from '../../components/program/verse/VerseHymn.jsx';
+import { VersePothi } from '../../components/program/verse/VersePothi.jsx';
 import { SchedulePlain } from '../../components/program/schedule/SchedulePlain.jsx';
 import { ScheduleRows } from '../../components/program/schedule/ScheduleRows.jsx';
 import { ScheduleBand } from '../../components/program/schedule/ScheduleBand.jsx';
@@ -62,6 +73,11 @@ import { ClosingMala } from '../../components/program/closing/ClosingMala.jsx';
 import { ClosingTicket } from '../../components/program/closing/ClosingTicket.jsx';
 import { ClosingNumeral } from '../../components/program/closing/ClosingNumeral.jsx';
 import { ClosingVow } from '../../components/program/closing/ClosingVow.jsx';
+import { ContributionLamp } from '../../components/program/contribution/ContributionLamp.jsx';
+import { ContributionPass } from '../../components/program/contribution/ContributionPass.jsx';
+import { ContributionSplit } from '../../components/program/contribution/ContributionSplit.jsx';
+import { ContributionOffering } from '../../components/program/contribution/ContributionOffering.jsx';
+import { ContributionPlain } from '../../components/program/contribution/ContributionPlain.jsx';
 
 // The first variant of a kind is its default
 export const STUDY = {
@@ -69,8 +85,11 @@ export const STUDY = {
   list: { 'gold-lit': ListCarouselLit, 'gold-ink': goldOnTeal('fill', GROUNDS.tealInk), gold: goldOnTeal('page'), 'gold-night': goldOnTeal('surface'), 'gold-pool': goldOnTeal('pool'), painted: ListCarouselPainted, carousel: ListCarousel, focus: ListFocus, words: ListWords, plain: ListPlain, litany: ListLitany, deck: ListDeck, cards: ListCards, scene: ListScene, index: ListIndex },
   mantra: { mandala: MantraMandala, 'mandala-gold': MantraMandalaGold, plain: MantraPlain, row: MantraRow, ladder: MantraLadder, stupa: MantraStupa, index: MantraIndex, swatches: MantraSwatches, chant: MantraChant, painted: MantraPainted },
   steps: { vibhuti: StepsVersesVibhuti, verses: StepsVerses, path: StepsPath, plain: StepsPlain, days: StepsDays, almanac: StepsAlmanac, ribbons: StepsRibbons, dusk: StepsDusk, chapters: StepsChapters },
+  process: { patrika: ProcessPatrika, ledger: ProcessLedger, path: ProcessPath, threshold: ProcessThreshold, plain: ProcessPlain },
+  verse: { pillar: VersePillar, hymn: VerseHymn, pothi: VersePothi, chant: VerseChant, plain: VersePlain },
   schedule: { 'days-light': ScheduleDaysLight, days: ScheduleDays, timeline: ScheduleTimeline, rows: ScheduleRows, plain: SchedulePlain, band: ScheduleBand, sky: ScheduleSky },
   faq: { 'ask-dark': FaqAskDark, ask: FaqAsk, accordion: FaqAccordion, plain: FaqPlain, dialogue: FaqDialogue, 'dialogue-fold': FaqDialogueFold, index: FaqIndex },
+  contribution: { lamp: ContributionLamp, 'lamp-night': ContributionLampNight, split: ContributionSplit, pass: ContributionPass, offering: ContributionOffering, plain: ContributionPlain },
 };
 
 /** The carousel with each experience's painted icon in its emblem's place */
@@ -122,6 +141,12 @@ function FaqAskDark(props) {
   return createElement(FaqAsk, { ...props, surface: 'night' });
 }
 
+/** The offering before the lamp in the section's own night, joined to the dark bands around it,
+    its alcove a deeper dark cut into the night */
+function ContributionLampNight(props) {
+  return createElement(ContributionLamp, { ...props, surface: 'night' });
+}
+
 /** The variant of `kind` that `params` (URLSearchParams) names; an unknown name falls back to the first. */
 export function variantOf(kind, params) {
   const names = Object.keys(STUDY[kind] ?? {});
@@ -154,16 +179,18 @@ export function heroLookOf(params) {
   return HERO_LOOKS.includes(asked) ? asked : HERO_LOOKS[0];
 }
 
-/* Prototype: the colour themes under study (theme-studies.css), chosen the same way
-   (?theme=valley). The first is the default; `original` is styles/theme.css as it is, the one
-   that puts no theme on the page (StudyProgramPage). */
-export const THEMES = ['dusk', 'original', 'valley', 'marigold', 'snowline', 'deodar'];
-export const ORIGINAL_THEME = 'original';
+/* Prototype: the colour themes to try (?theme=valley), over the page's own. Dusk and Nightfall
+   are the pages' themes (styles/theme.css, Page themes); the rest are under study
+   (theme-studies.css). `original` names no theme, so the page wears the base palette
+   (lib/pageTheme.js). If a study is chosen, its values go into theme.css and the rest of
+   THEMES goes. */
+export const THEMES = ['dusk', 'nightfall', 'original', 'valley', 'marigold', 'snowline', 'deodar'];
 
-/** The colour theme `params` names; an unknown name falls back to the first. */
-export function themeOf(params) {
+/** The colour theme `params` names; an unknown name, or none, is the page's own (`fallback`,
+    its content's `theme`), or else the default. */
+export function themeOf(params, fallback) {
   const asked = params.get('theme');
-  return THEMES.includes(asked) ? asked : THEMES[0];
+  return THEMES.includes(asked) ? asked : fallback || DEFAULT_PAGE_THEME;
 }
 
 /* Prototype: paintings a theme has repainted in its own colours, each in place of the one it

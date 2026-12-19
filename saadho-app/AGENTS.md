@@ -18,7 +18,7 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
   src/components/          shared building blocks: Button, Avatar, BloomPhoto, ArrowList, …
   src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
                            navContent.js (checks content), useNavLayout.js (full vs compact)
-  src/lib/                 hooks, motion.js, breakpoints.js, cx.js, content.js
+  src/lib/                 hooks, motion.js, breakpoints.js, cx.js, content.js, pageTheme.js
   src/components/program/  a program page's content sections: registry (sections.js), the shell
                            (Section, SectionHead) and one plain baseline per kind
   src/components/footer/   the footers: FooterLinks (the words, shared), PaintedFooter (main),
@@ -88,6 +88,10 @@ Components must not know what the content is. They render whatever the content g
   is built with `var()` or `color-mix()` in `theme.css`, so a change of theme carries
   it. Choreography and geometry only one component needs are custom properties on that
   component's root, such as `--tone` or `--panel-h` on `.nav`.
+- **Page themes.** A page wears the theme its content names (`theme`: a name from theme.css's
+  Page themes; `dusk` when it names none), put on `<html>` by `usePageTheme` (`lib/pageTheme.js`)
+  so the header and footer wear it too. A theme only sets palette values, and components never
+  ask which theme is on.
 - **Type.** One system of roles, defined once. `tokens.css` (Type) holds the scale and each
   role's whole recipe (`--type-<role>-size`, `-lh`, `-track`, `-weight`; large roles are
   fluid from a 360px phone to a 1440px laptop); `base.css` has one class per role:
@@ -123,7 +127,8 @@ Components must not know what the content is. They render whatever the content g
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
   Sign out, You), the tab bar's icons, `icons/Emblem` (the four yogas and five fires,
   painted on as they arrive), and `icons/Ornament` (sign-off rules, a divider's two
-  halves either side of an emblem, and the dot, drop and flame markers). Ornamental marks
+  halves either side of an emblem, the dot, drop, flame and bead markers, and Shiva's
+  tripundra). Ornamental marks
   (sign-offs, dividers, markers) use `Ornament`, never a CSS or SVG hairline. They come from `../saadho-animations` through the
   `scripts/sync-*.mjs` scripts; never edit the generated files by hand. Reach
   for a generic icon set only where no brush version exists yet. An arrow's lean is

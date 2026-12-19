@@ -1,0 +1,482 @@
+/* Flow as a vigil (FlowVigil.jsx): the night as a mala. On a phone the thread runs down the
+   left, the words beside it; with room, down the middle, the moments alternating either side
+   and the culmination centred under it. The ground deepens from the night above to the
+   moonless middle and warms into first light behind the culmination. */
+
+.flow-vigil {
+  /* The ground through the night, from the theme's own colours, so another theme carries it:
+     at the top the dark the night above ends in (the passage's painted night); in the middle
+     the deepest hour of a moonless night, the same violet in shadow (a shadow tint, mixed in
+     oklab so it keeps its hue: a warm shade would turn it brown, and the dawn would not stand
+     out from it); at the foot the night sections' own, so it runs on into one below */
+  --vigil-dusk: var(--night-painted);
+  --vigil-deep: color-mix(in oklab, var(--night-painted), black 32%);
+  --vigil-foot: var(--bark);
+  /* First light, low behind the culmination: the rose of alpenglow warmed with apricot where
+     the sun will come, then rose and a breath of violet up into the night. Rose rather than
+     gold: gold laid thinly on the violet goes to brown, where rose stays a light. Faint mixes,
+     so the cream words and the header's smoky glass still read over its heart */
+  --dawn-heart: color-mix(in srgb, color-mix(in srgb, var(--pigment-rose), var(--pigment-apricot) 45%) 32%, transparent);
+  --dawn-glow: color-mix(in srgb, var(--pigment-rose) 20%, transparent);
+  --dawn-rose: color-mix(in srgb, var(--pigment-rose) 10%, transparent);
+  --dawn-violet: color-mix(in srgb, var(--pigment-violet) 7%, transparent);
+  /* How far it rises into the night above the culmination, how wide it spreads (past any
+     screen, so it lies along the horizon), and how soon it sinks into the dark below */
+  --dawn-rise: min(70vh, 32rem);
+  --dawn-w: max(60rem, 110vw);
+  --dawn-fall: 14rem;
+  /* Before the culmination is reached, the night is only beginning to pale there */
+  --dawn-before: 0.35;
+
+  /* On the night, the accents are the lamp's gold (as ProseNight's) */
+  --section-accent: var(--ochre);
+  /* The beads: the rudraksha's warm brown, the clay of the night's accents settled into the
+     dark; the thread quieter, so the beads lead */
+  --bead-ink: color-mix(in srgb, var(--clay-300) 82%, var(--vigil-foot));
+  --thread-ink: color-mix(in srgb, var(--on-dark-2) 40%, transparent);
+
+  /* Geometry: the column the thread runs down; the stroke's breadth, the brush's taper laid
+     along a length; a bead a little larger than the label's capitals, the guru bead (the
+     flame) about a line of the heading; the room left between a bead and the thread either side */
+  --thread-col: 2.25rem;
+  --stroke-w: 7px;
+  --bead: 13px;
+  --flame: 24px;
+  --thread-clear: 5px;
+  /* The first line of a moment's name, which its bead stands beside */
+  --name-line: calc(var(--type-heading-size) * var(--type-heading-lh));
+  /* Between one moment and the next: an hour of the night apart */
+  --moment-gap: calc(var(--section-item-gap) * 1.5);
+
+  /* Stringing, as the reader comes down (below), measured up from the screen's foot. A
+     moment's words come into full ink as its top rises from just inside the screen (above the
+     phone's bottom bar, where there is one: --screen-foot) to a fifth of the way up, by when
+     it is in view, so no one reads a dim word; the thread's tip follows a line low on the
+     screen, below that, and a bead is put down over a little scroll once the thread reaches
+     it. Over a bottom bar the words have less room to come up in, but at least 6vh */
+  --screen-foot: var(--tabbar-room, 0px);
+  --ink-from: max(4vh, var(--screen-foot));
+  --ink-to: max(20vh, var(--screen-foot) + 6vh);
+  --thread-at: max(12vh, var(--screen-foot) + 2vh);
+  --bead-over: 4vh;
+  /* Where the scroll can't drive it: moments strung together come one after another, this
+     far apart */
+  --pace: var(--dur-draw);
+  /* How far a moment not yet reached shows: words still in the dark, barely seen */
+  --unlit: 0.3;
+
+  position: relative;
+  isolation: isolate;
+  /* The dawn spreads past the section's edges and is cut there, without a scrollbar */
+  overflow: clip;
+  background: linear-gradient(var(--vigil-dusk), var(--vigil-deep) 40%, var(--vigil-deep) 60%, var(--vigil-foot));
+}
+
+/* Where the night above runs on into it, its reach a pixel up (section.css) is in its own
+   top colour, not the bark, which would underline the painted night */
+:not(.program-section--paper) + .flow-vigil.program-section {
+  box-shadow: 0 -1px 0 var(--vigil-dusk);
+}
+
+/* Its two ends: whatever light reaches them (the dawn, in a short section, rises to the top)
+   settles back into the ground's own colour across the section's padding, where there are
+   no words, so it meets the night above unseen, and the section after it as every night
+   section does, whatever that is */
+.flow-vigil::before,
+.flow-vigil::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: var(--section-y);
+  pointer-events: none;
+}
+
+.flow-vigil::before {
+  top: 0;
+  background: linear-gradient(var(--vigil-dusk), transparent);
+}
+
+.flow-vigil::after {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--vigil-foot));
+}
+
+.flow-vigil__frame {
+  container: flow-vigil / inline-size;
+}
+
+/* ---------- The moments: a phone's, down one side ---------- */
+.flow-vigil__moments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--moment-gap);
+  /* A narrow column, centred under the head, read from its left edge */
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.flow-vigil__moment {
+  /* Where the scroll can't drive it, how long it waits once strung: a pace for each moment
+     strung with it before it (useStrung); 0 where the scroll drives it */
+  --wait: calc(var(--n, 0) * var(--pace));
+  /* Where the thread enters its bead: half the bead and a little room */
+  --enter: calc(var(--bead) / 2 + var(--thread-clear));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--thread-col) minmax(0, 1fr);
+  grid-template-areas:
+    '.    time'
+    'bead name'
+    '.    text';
+  align-content: start;
+}
+
+/* ---------- A bead and the thread down to it ----------
+   The bead stands in the thread's column, on the middle of the name's first line; the thread
+   comes down into it from the bead before (its length measured: useBeadRises), stopping a
+   little short of both */
+.flow-vigil__bead {
+  grid-area: bead;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: var(--name-line);
+  color: var(--bead-ink);
+}
+
+.flow-vigil__marker {
+  width: var(--bead);
+}
+
+/* The content's own markers, at their sizes beside a bead (geometry) */
+.flow-vigil__marker--dot {
+  width: calc(var(--bead) * 0.7);
+}
+
+.flow-vigil__marker--drop {
+  width: calc(var(--bead) * 0.85);
+}
+
+.flow-vigil__marker--flame {
+  width: calc(var(--bead) * 0.9);
+}
+
+/* The thread: from the bead before (less the room round it) to above this one. Its box is as
+   tall as that run; the brush's rule, laid along it, is turned to run down (a rule is drawn
+   across, so its length is the box's height: a size container's cqh) and wiped on from the
+   top (below) */
+.flow-vigil__thread {
+  position: absolute;
+  bottom: calc(50% + var(--enter));
+  left: calc(50% - var(--stroke-w) / 2);
+  width: var(--stroke-w);
+  height: calc(var(--rise, 0px) - var(--enter) - var(--bead) / 2 - var(--thread-clear));
+  container-type: size;
+  color: var(--thread-ink);
+  pointer-events: none;
+}
+
+/* The first bead has none before it: on a phone the mala starts there */
+.flow-vigil__moment:first-child .flow-vigil__thread {
+  display: none;
+}
+
+.flow-vigil__stroke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqh;
+  /* Longer than its box is wide, before it is turned (the page's reset holds images to 100%) */
+  max-width: none;
+  height: var(--stroke-w);
+  transform-origin: 0 0;
+  rotate: 90deg;
+  translate: var(--stroke-w) 0;
+}
+
+/* ---------- The words ----------
+   A moment's time over its name, in the gold capitals of a label; its name in the serif; its
+   words close under it. Until it is reached they wait in the dark, barely seen (below) */
+.flow-vigil__time {
+  grid-area: time;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.flow-vigil__name {
+  grid-area: name;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.flow-vigil__text {
+  grid-area: text;
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The culmination: the guru bead, lit at dawn ---------- */
+.flow-vigil__moment--guru {
+  --enter: calc(var(--flame) * 0.7 + var(--thread-clear));
+  /* Where its horizon lies: level with the flame, beside the middle of its name's first line
+     (below its time, when it has one) */
+  --above-name: 0px;
+  --horizon: calc(var(--above-name) + var(--name-line) / 2);
+  /* Its flame lit a beat after it is strung (where the scroll can't drive it, once the thread
+     has come to it): the light comes up, then the dust in it */
+  --kindle-at: calc(var(--wait) + var(--dur-draw));
+}
+
+.flow-vigil__moment--guru:has(> .flow-vigil__time) {
+  --above-name: calc(var(--type-label-size) * var(--type-label-lh) + var(--section-eyebrow-gap));
+}
+
+.flow-vigil__moment--guru .flow-vigil__bead {
+  color: var(--section-accent);
+}
+
+.flow-vigil__moment--guru .flow-vigil__marker {
+  width: var(--flame);
+}
+
+/* Its light: a pool round the flame that reaches the name beside it. Lamplight fills its
+   parent, so this sizes it */
+.flow-vigil__lamp {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 16rem;
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+  --lamp-shape: 1.6;
+  --lamp-glow: 30%;
+  --lamp-glow-mid: 10%;
+  --lamp-kindle: var(--dur-settle) var(--ease-bloom) var(--kindle-at);
+}
+
+/* Close round the flame on a phone, where it stands near the screen's edge */
+.flow-vigil__dust {
+  --dust-w: 4.5rem;
+  --dust-h: 5rem;
+  --dust-kindle: var(--dur-bloom) var(--ease-bloom) calc(var(--kindle-at) + var(--dur-slow));
+}
+
+/* First light: an arc of glow rising from the horizon at the flame, wider than any screen and
+   centred on the section, sinking into the dark below the horizon. Faintly there before the
+   culmination is strung, as the night pales; it comes up slowly as the flame is lit, a
+   change of light, so reduced motion keeps it (shown, since everything is lit there) */
+.flow-vigil__dawn {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(var(--horizon) - var(--dawn-rise));
+  width: 200vw;
+  height: calc(var(--dawn-rise) + var(--dawn-fall));
+  translate: -50% 0;
+  background: radial-gradient(
+    var(--dawn-w) var(--dawn-rise) at 50% var(--dawn-rise),
+    var(--dawn-heart),
+    var(--dawn-glow) 20%,
+    var(--dawn-rose) 45%,
+    var(--dawn-violet) 72%,
+    transparent
+  );
+  /* Eased (a half-way stop), so the horizon never shows as a line */
+  -webkit-mask-image: linear-gradient(#000 var(--dawn-rise), rgb(0 0 0 / 0.5) calc(var(--dawn-rise) + var(--dawn-fall) * 0.35), transparent);
+  mask-image: linear-gradient(#000 var(--dawn-rise), rgb(0 0 0 / 0.5) calc(var(--dawn-rise) + var(--dawn-fall) * 0.35), transparent);
+  pointer-events: none;
+  opacity: var(--dawn-before);
+}
+
+.flow-vigil__moment--guru.is-strung .flow-vigil__dawn {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 2.5) var(--ease-bloom) var(--wait);
+}
+
+/* The closing line, centred under the night, in the dawn */
+.flow-vigil__coda {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room for two columns: the thread down the middle ----------
+   From 48rem, each side has at least about 22rem, some 36 letters of the body's sans to a
+   line (measured); at 45rem it was down to 31, the words breaking every few, and below it the
+   phone's single column, centred, reads better (a tablet held upright). The moments
+   alternate, the first on the left; each spans two rows of the list's grid and the next
+   starts on the second, so it starts half way down the one before, and two on the same side
+   never meet. A moment on the left is set against the thread from its right. The thread
+   hangs from the head, on its axis. */
+@container flow-vigil (min-width: 48rem) {
+  .flow-vigil__moments {
+    --thread-col: 4.5rem;
+    /* A side's widest: some 45 letters of the body's sans, which the moments' short words
+       fill in two or three lines */
+    --side-w: 26rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--thread-col) minmax(0, 1fr);
+    /* Two moments on one side: further apart than one's name from its words */
+    row-gap: calc(var(--section-item-gap) * 1.75);
+    max-width: calc(var(--side-w) * 2 + var(--thread-col));
+  }
+
+  .flow-vigil__moment {
+    grid-row: calc(var(--i) + 1) / span 2;
+    grid-column: 2 / 4;
+  }
+
+  .flow-vigil__moment:nth-child(odd) {
+    grid-column: 1 / 3;
+    grid-template-columns: minmax(0, 1fr) var(--thread-col);
+    grid-template-areas:
+      'time .'
+      'name bead'
+      'text .';
+    text-align: end;
+  }
+
+  /* The thread from under the head, from a little below its last line down to the first bead */
+  .flow-vigil__moment:first-child .flow-vigil__thread {
+    display: block;
+    height: calc(var(--rise, 0px) + var(--section-head-gap) - var(--section-title-gap) - var(--enter));
+  }
+
+  /* The culmination: under the last moment, across both sides, centred on the thread, its
+     flame over its words, with a little more room before it: the last hour before dawn */
+  .flow-vigil__moment--guru,
+  .flow-vigil__moment--guru:nth-child(odd) {
+    --flame: 34px;
+    --horizon: calc(var(--flame) * 0.7);
+    grid-row: calc(var(--i) + 2);
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, var(--side-w));
+    grid-template-areas:
+      'bead'
+      'time'
+      'name'
+      'text';
+    justify-content: center;
+    margin-top: var(--section-item-gap);
+    text-align: center;
+  }
+
+  .flow-vigil__moment--guru:only-child {
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .flow-vigil__moment--guru .flow-vigil__bead {
+    height: calc(var(--flame) * 1.4);
+    margin-bottom: var(--section-title-gap);
+  }
+
+  .flow-vigil__dust {
+    --dust-w: 8rem;
+    --dust-h: 6rem;
+  }
+}
+
+/* ---------- Stringing, as the reader comes down ----------
+   Driven by the scroll where the browser can, so it keeps the reader's pace, however fast or
+   slow, and never makes them wait: the thread's tip follows a line low on the screen
+   (--thread-at), a bead is put down as the thread reaches it, and a moment's words come into
+   full ink as it rises to a fifth of the way up (--ink-to), before it reaches the reading.
+   Once a moment has come to rest it is strung (useStrung: .is-strung) and held there, so
+   going back up never unstrings it; only the thread below the last bead strung follows the
+   scroll back up.
+   Reduced motion: nothing is driven, and every moment is strung at once (useStrung), so the
+   mala stands strung and lit. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-vigil__moment {
+      view-timeline: --moment block;
+    }
+
+    /* The thread's own timeline, seen through a slit on the line (its two insets meet there),
+       so it runs from the thread's top reaching the line to its foot reaching it: the tip is
+       always on the line */
+    .flow-vigil__thread {
+      view-timeline: --thread block;
+      view-timeline-inset: calc(100% - var(--thread-at)) var(--thread-at);
+    }
+
+    .flow-vigil__moment:not(.is-strung) .flow-vigil__stroke {
+      animation: flow-vigil-thread linear both;
+      animation-timeline: --thread;
+    }
+
+    /* Its bead, on its own timeline: put down from when its top meets the line */
+    .flow-vigil__moment:not(.is-strung) .flow-vigil__marker {
+      animation: flow-vigil-bead var(--ease-icon) both;
+      animation-timeline: view();
+      animation-range: cover var(--thread-at) cover calc(var(--thread-at) + var(--bead-over));
+    }
+
+    /* Its words, on the moment's: all of them together, from its top */
+    .flow-vigil__moment:not(.is-strung) > :is(.flow-vigil__time, .flow-vigil__name, .flow-vigil__text) {
+      animation: flow-vigil-ink linear both;
+      animation-timeline: --moment;
+      animation-range: cover var(--ink-from) cover var(--ink-to);
+    }
+  }
+}
+
+/* The brush's way: the rule wiped on from its start (the top, once turned), as ornament.css
+   paints it on */
+@keyframes flow-vigil-thread {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+  to {
+    clip-path: inset(-50% 0);
+  }
+}
+
+/* Put down in one touch, as a marker is */
+@keyframes flow-vigil-bead {
+  from {
+    opacity: 0;
+    scale: calc(1 - 0.4 * var(--motion));
+  }
+}
+
+@keyframes flow-vigil-ink {
+  from {
+    opacity: var(--unlit);
+  }
+}
+
+/* Elsewhere: each moment strung as it comes into view, the thread painted down to it, its
+   bead put down and its words brought up together; strung with others, it waits its turn
+   (--wait). The marks are painted on by Ornament (drawn) */
+@supports not (animation-timeline: view()) {
+  .flow-vigil__stroke {
+    --ornament-paint: var(--dur-draw);
+    --delay: var(--wait);
+  }
+
+  .flow-vigil__marker {
+    --ornament-paint: var(--dur-slow);
+    --delay: calc(var(--wait) + var(--dur-draw));
+  }
+
+  .flow-vigil__time,
+  .flow-vigil__name,
+  .flow-vigil__text {
+    opacity: var(--unlit);
+  }
+
+  .flow-vigil__moment.is-strung > :is(.flow-vigil__time, .flow-vigil__name, .flow-vigil__text) {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--wait);
+  }
+}

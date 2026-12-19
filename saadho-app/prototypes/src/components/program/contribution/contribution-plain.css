@@ -1,0 +1,35 @@
+/* Contribution, plain (ContributionPlain.jsx): centred, the amounts in a row that wraps. */
+
+.contribution-plain__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-item-gap) var(--section-head-gap);
+  text-align: center;
+}
+
+.contribution-plain__value {
+  color: var(--section-ink);
+}
+
+.contribution-plain__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.contribution-plain__lines {
+  margin-top: var(--section-head-gap);
+  color: var(--section-ink);
+  text-align: center;
+}
+
+.contribution-plain__lines > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+.contribution-plain__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}

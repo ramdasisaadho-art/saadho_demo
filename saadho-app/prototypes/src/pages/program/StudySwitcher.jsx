@@ -71,7 +71,7 @@ export function StudySwitcher({ content, params, onChoose }) {
   const closing = closingNameOf(params);
   const heroLook = heroLookOf(params);
   const shrine = shrineOf(params);
-  const theme = themeOf(params);
+  const theme = themeOf(params, content.theme);
   const tabbarLook = tabbarLookOf(params);
   const menuIcon = menuIconOf(params);
 

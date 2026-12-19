@@ -24,14 +24,14 @@ import './steps-ribbons.css';
  * ribbons are said in words for screen readers (describeDays). Without a span, the cards
  * alone. Same props as StepsPlain, plus `span`.
  */
-export function StepsRibbons({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsRibbons({ id, eyebrow, title, intro, span, steps, cta, note }) {
   const cards = useRef([]);
   const { reached, from } = useWalk(cards);
   const ribbon = span && ribbonOf(span, steps);
   const last = steps.length - 1;
   return (
     <Section id={id} surface="sand" column={false} className="steps-ribbons">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       {ribbon && <p className="visually-hidden">{describeDays(span, steps)}</p>}
       <div className="steps-ribbons__deck">
         <ol className="steps-ribbons__cards" style={{ '--from': from }}>

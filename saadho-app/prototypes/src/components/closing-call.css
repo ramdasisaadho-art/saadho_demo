@@ -43,3 +43,9 @@
   color: var(--ink-2);
   text-wrap: balance;
 }
+
+/* Someone's words that sign the page off: set apart from the call by a section's head gap */
+.closing-call__quote {
+  margin-top: var(--section-head-gap);
+  max-width: var(--measure);
+}

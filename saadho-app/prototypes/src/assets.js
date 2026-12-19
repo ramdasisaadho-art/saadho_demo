@@ -21,8 +21,10 @@ import ashramAbove from './photos/ashram-above.jpg';
 import navPrograms from './photos/nav-sadhana.jpg';
 import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
+import abhishekamHero from './photos/abhishekam-hero.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
+import lingaGlowViolet from './paintings/linga-glow-violet.png';
 import lingaHalo from './paintings/linga-halo.svg';
 import ardhanarishvara from './paintings/ardhanarishvara.png';
 import tripundraMist from './paintings/tripundra-mist.png';
@@ -77,6 +79,20 @@ export const PHOTOS = {
     src: portraitMic,
     alt: 'Gurudev speaking into a microphone, eyes closed, wrapped in a shawl against a warm ochre wall',
     position: '50% 18%',
+  },
+  // From assests/gurudev/6-9950-08ae4a4b.jpg (2560×1707, kept at 85%). The Maha-abhishekam:
+  // Gurudev, the copper kalash pouring onto the Shivalinga beside him, seekers standing behind.
+  // He stands left of centre, where the hero's words go, so the room's dark is carried on to the
+  // photo's left (1000px of the original) and below it (880px), its edges mirrored, blurred and
+  // deepened into the night, and its far right (past the kalash, 620px) is cropped (made with
+  // ImageMagick). On laptops, where it fills the width, he then stands beside the words and the
+  // foot's dark is cropped; on phones, where it fills the height, his face sits in the top third,
+  // clear of the words below, with the kalash pouring beside him. Framed from the top (0%), and
+  // on the right (92%) where it is wider than the screen, so the kalash stays in
+  abhishekam: {
+    src: abhishekamHero,
+    alt: 'Gurudev Sri Anish at the Maha-abhishekam, eyes closed, a copper kalash pouring water onto the Shivalinga beside him',
+    position: '92% 0%',
   },
   // From assests/6-7489-71decf61.jpg (receiving)
   receiving: {
@@ -188,6 +204,12 @@ export const PAINTINGS = {
   // 1376×768). Painted to lingaGlow's composition, its subject centred at about the same size,
   // so it takes its place under that theme (pages/program/study.js THEME_PAINTINGS)
   lingaGlowDusk: { src: lingaGlowDusk },
+  // The same Shivalinga repainted on Mahashivratri's violet night: its ring of gold, the gold
+  // mist at its foot and a plum sky all round (src/paintings/linga-glow-violet.png, 1679×937,
+  // from ../assests/paintings/mahashivratri). This page's own painting, under its own key so
+  // the shrine and theme studies, which find the Shivalinga by lingaGlow's src, leave it alone.
+  // Its subject sits a little below centre, halo to foot
+  lingaGlowViolet: { src: lingaGlowViolet, focus: '50% 53.5%' },
   // A Shivalinga on paper, in watercolour: its thin ring of gold, the three bands and the
   // sindoor, the gold pool at its foot, with its paper all round to fade into the page's
   // (src/paintings/linga-halo.svg, a vector trace of the painting)

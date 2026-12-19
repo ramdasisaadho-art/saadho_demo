@@ -3,7 +3,7 @@ import { ViewerZoneContext } from '../../lib/viewerZone.js';
 import { WatercolorContext } from '../../components/watercolor/useWatercolor.js';
 import { ProgramPage } from './ProgramPage.jsx';
 import { StudySwitcher } from './StudySwitcher.jsx';
-import { CLOSINGS, MENU_ICONS, ORIGINAL_THEME, PLAIN_TABBAR, SHRINES, closingNameOf, heroLookOf, menuIconOf, shrineOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withShrine, withThemePaintings } from './study.js';
+import { CLOSINGS, MENU_ICONS, PLAIN_TABBAR, SHRINES, closingNameOf, heroLookOf, isShrineSection, menuIconOf, shrineOf, studyKinds, tabbarLookOf, themeOf, viewerZoneOf, withNavMark, withSectionNav, withShrine, withThemePaintings } from './study.js';
 import { watercolorOf } from './watercolorStudy.js';
 import './theme-studies.css';
 // After the themes, so a chosen shrine painting's night wins over the theme's
@@ -18,8 +18,9 @@ import './shrine-studies.css';
  * ?tz= sets the viewer's time zone, to preview the schedule's times elsewhere (viewerZoneOf). ?wash= turns on
  * the page's gentle watercolour washes and ?mountains= the bolder mountains of the designs it
  * names (watercolorOf). ?theme= dresses the whole site, header and footer too, in one of the
- * colour themes under study (themeOf, theme-studies.css), with the paintings it has repainted
- * in place of the content's (withThemePaintings). ?shrine= sets the passage's shrine over
+ * colour themes to try over the page's own (themeOf, theme-studies.css), with the paintings it
+ * has repainted in place of the content's (withThemePaintings); the choice goes to ProgramPage
+ * as the content's theme, which puts it on the page. ?shrine= sets the passage's shrine over
  * another painting in the Shivalinga's place (shrineOf, withShrine), with its own night
  * (shrine-studies.css), and ?tabbar= draws the phone bottom
  * bar in one of its looks under study (tabbarLookOf, tabbar-looks.css), and ?menuicon= its
@@ -30,32 +31,26 @@ export function StudyProgramPage({ content }) {
   const [search, setSearch] = useState(() => window.location.search);
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const kinds = useMemo(() => studyKinds(params), [params]);
-  const theme = themeOf(params);
+  const theme = themeOf(params, content.theme);
   const shrine = shrineOf(params);
   // The shrine's painting is chosen before the theme repaints, so a chosen painting is not repainted
   const shown = useMemo(
-    () => withThemePaintings(withShrine(withNavMark(withSectionNav(content, params), params), shrine), theme),
+    () => ({ ...withThemePaintings(withShrine(withNavMark(withSectionNav(content, params), params), shrine), theme), theme }),
     [content, params, shrine, theme],
   );
   const watercolor = useMemo(() => watercolorOf(params), [params]);
   const tabbarLook = tabbarLookOf(params);
   const menuIcon = menuIconOf(params);
 
-  // The theme is on <html>, so everything outside the page (header, footer, menus) wears it.
-  // Before paint, so a chosen theme never flashes the default first; gone with the page.
+  // The chosen shrine painting's night, on <html> beside the theme it wins over; gone with the
+  // page. Only where the page has the Shivalinga's passage, so it never paints another page's night.
+  const hasShrine = useMemo(() => Array.isArray(content.sections) && content.sections.some(isShrineSection), [content]);
   useLayoutEffect(() => {
+    if (!hasShrine || !SHRINES[shrine]) return;
     const root = document.documentElement;
-    if (theme === ORIGINAL_THEME) delete root.dataset.theme;
-    else root.dataset.theme = theme;
-    return () => delete root.dataset.theme;
-  }, [theme]);
-
-  // The chosen shrine painting's night, on <html> beside the theme it wins over; gone with the page
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    if (SHRINES[shrine]) root.dataset.shrine = shrine;
+    root.dataset.shrine = shrine;
     return () => delete root.dataset.shrine;
-  }, [shrine]);
+  }, [hasShrine, shrine]);
 
   // The bottom bar's look, on <html> too (the bar is the app's, not the page's). Kept as you
   // follow the bar to another page, to see the look with another of its tabs current.

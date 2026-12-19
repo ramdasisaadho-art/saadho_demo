@@ -6,7 +6,7 @@ import './prose-plain.css';
 /**
  * Prose, plain: the head and its opening line, a voice, paragraphs and a closing line, in one
  * column on the paper. Every variant of `prose` takes these props (see ProseSection in
- * pages/program/panchakshari.js).
+ * pages/program/programContent.js).
  */
 export function ProsePlain({ id, eyebrow, title, lede, quote, body, coda }) {
   return (

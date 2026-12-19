@@ -29,7 +29,7 @@ const TRAIL = 3;
  * takes (`duration`); one with a `label` says it in the label's place. Same props as
  * StepsPlain, plus `span` for the times.
  */
-export function StepsPath({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsPath({ id, eyebrow, title, intro, span, steps, cta, note }) {
   const rows = useRef([]);
   const list = useRef(null);
   const { reached, from } = useWalk(rows);
@@ -81,7 +81,7 @@ export function StepsPath({ id, eyebrow, title, span, steps, cta, note }) {
   );
   return (
     <Section id={id} surface="sand" column={false} className="steps-path">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       {way}
       {cta && <SectionCta cta={cta} />}
       {note && <p className="steps-path__note t-body-s">{note}</p>}

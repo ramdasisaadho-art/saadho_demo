@@ -29,8 +29,9 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?serif=newsreader                 try another serif in place of Literata (ids in fontPreview.js)
     ?specimen=type                    the type specimen in place of the page: every role, its
                                       values read live (with ?serif=… to judge a face across them all)
-    #/satsang                         the Satsang page (with its dark footer); any other address shows
-                                      the Panchakshari program page (routes.js)
+    #/satsang                         the Satsang page (with its dark footer)
+    #/programs/panchakshari           the Panchakshari program page; any other address shows the
+                                      Mahashivratri program page (routes.js)
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
 const params = new URLSearchParams(window.location.search);

@@ -32,6 +32,7 @@ export const DEFAULT_NAV = {
       label: 'Programs',
       href: '#/programs',
       items: [
+        { label: 'Mahashivratri 2027', href: '#/programs/mahashivratri' },
         { label: 'Namo Abhyas', href: '#/programs/namo-abhyas' },
         { label: 'Swasthayam', href: '#/programs/swasthayam' },
         { label: 'Panchakshari Naad Sadhana', href: '#/programs/panchakshari' },

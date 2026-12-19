@@ -167,6 +167,21 @@ export function useFocusCount(itemsRef, line) {
   return count;
 }
 
+/**
+ * Whether the reading has once reached an element: its top has come up past a line `at` of
+ * the way down the screen (0–1; useFocusCount). Once it has, it stays true, so what was lit
+ * or drawn there (a lamp, a signature's strokes) stays so if the reader goes back up.
+ *
+ * itemsRef: a ref holding the element as the first of a list, as useFocusCount takes.
+ */
+export function useReadTo(itemsRef, at) {
+  const line = useCallback(() => window.innerHeight * at, [at]);
+  const crossed = useFocusCount(itemsRef, line) > 0;
+  const [reached, setReached] = useState(false);
+  if (crossed && !reached) setReached(true);
+  return reached;
+}
+
 /** Closes something on Escape and on a click outside `ref`. */
 export function useDismiss(ref, open, onClose) {
   useEffect(() => {

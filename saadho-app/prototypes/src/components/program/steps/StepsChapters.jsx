@@ -50,7 +50,7 @@ function meterOf(span, step) {
  * a span there are no meters, and the figure is the chapter's number. The meters are
  * decorative: each time is said in words above them. Same props as StepsPlain, plus `span`.
  */
-export function StepsChapters({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsChapters({ id, eyebrow, title, intro, span, steps, cta, note }) {
   const deck = useRef(null);
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
@@ -60,7 +60,7 @@ export function StepsChapters({ id, eyebrow, title, span, steps, cta, note }) {
     <Section id={id} surface="sand" column={false} className="steps-chapters">
       <div className="steps-chapters__frame">
         <div className="steps-chapters__layout">
-          <SectionHead id={id} eyebrow={eyebrow} title={title} className="steps-chapters__head" />
+          <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} className="steps-chapters__head" />
           <ol ref={deck} className="steps-chapters__deck" style={{ '--from': from }}>
             {steps.map((s, i) => {
               const night = i === last && last > 0;

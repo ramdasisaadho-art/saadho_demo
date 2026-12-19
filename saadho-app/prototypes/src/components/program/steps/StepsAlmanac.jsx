@@ -22,13 +22,13 @@ import './steps-almanac.css';
  * Rows rise into place as the reader comes to them, one after another (useWalk). Same props
  * as StepsPlain, plus `span` for the figures.
  */
-export function StepsAlmanac({ id, eyebrow, title, span, steps, cta, note }) {
+export function StepsAlmanac({ id, eyebrow, title, intro, span, steps, cta, note }) {
   const rows = useRef([]);
   const { reached, from } = useWalk(rows);
   const last = steps.length - 1;
   return (
     <Section id={id} surface="sand" column={false} className="steps-almanac">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div className="steps-almanac__ledger">
         <ol className="steps-almanac__steps" style={{ '--from': from }}>
           {steps.map((s, i) => {

@@ -79,6 +79,7 @@
   padding-top: max(42svh, 260px);
 }
 
+.hero--watercolor .hero__byline,
 .hero--watercolor .hero__lede {
   color: var(--ink-2);
 }

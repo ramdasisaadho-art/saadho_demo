@@ -1,10 +1,10 @@
 /* =========================================================
    A page's opening (PageHero.jsx): one full screen, the photo edge to edge, the words on its dark fades.
    Arriving: the photo settles slowly out of a little closeness while the title's words
-   come into focus one after another, then the lede, the calls one by one, the facts'
-   hairline drawn and the facts. One thing at a time, in reading order; everything is
-   readable by about 3s. If the photo or the title's font is late, the first frame holds
-   (briefly, PageHero.jsx) so no word arrives before the scene it belongs to.
+   come into focus one after another, then the byline and the lede, the calls one by one,
+   the facts' hairline drawn and the facts. One thing at a time, in reading order;
+   everything is readable by about 3s. If the photo or the title's font is late, the first
+   frame holds (briefly, PageHero.jsx) so no word arrives before the scene it belongs to.
    Scrolling away (where scroll timelines exist): the photo drifts down at about a third
    of the page's speed and eases in a little. Nothing is pinned.
    Reduced motion: the arrivals are keyframe plays, which end at once (base.css), and
@@ -16,6 +16,7 @@
   --settle: 9s;          /* the photo settling, like breath slowing down */
   --words-at: 0.2s;      /* the title's first word… */
   --word-step: 0.1s;     /* …and each next one */
+  --byline-at: 0.45s;
   --lede-at: 0.6s;
   --calls-at: 0.85s;     /* the first call; each next a moment after */
   --call-step: 0.1s;
@@ -107,9 +108,16 @@
   margin-bottom: clamp(36px, 6vh, 72px);
 }
 
-/* Title (.t-display), on two or three lines */
+/* Title (.t-display), on two or three lines, the lede's measure */
 .hero__title {
   max-width: 7.2em;
+}
+
+/* With no lede to keep to, the title is set as a name, as the poster sets it: on one line
+   where it fits within about half the screen, so the photo keeps the other half for its
+   subject; a longer one wraps at 9em */
+.hero__title--wide {
+  max-width: min(9em, 47vw);
 }
 
 /* The dissolve (opening a panel) has its own layer so the arrivals keep their styles */
@@ -119,6 +127,7 @@
   display: inline-block;
 }
 
+.hero__byline .hero__dissolve,
 .hero__lede .hero__dissolve {
   display: block;
 }
@@ -133,6 +142,14 @@
   animation-play-state: var(--arrive-play);
 }
 
+/* The byline (.t-statement-m): who it is with, in the serif close under the title, as the
+   poster sets it. Meant as one line; a longer one keeps to a short measure, beside the photo */
+.hero__byline {
+  margin-top: 12px;
+  max-width: 32ch;
+  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
+}
+
 /* The lede (.t-lede): the body's voice, a little larger */
 .hero__lede {
   margin-top: 24px;
@@ -144,6 +161,10 @@
   display: block;
   animation: hero-arrive var(--dur-bloom) var(--ease-bloom) var(--lede-at) both;
   animation-play-state: var(--arrive-play);
+}
+
+.hero__byline .hero__arrive {
+  animation-delay: var(--byline-at);
 }
 
 /* The text button takes its colour from here: cream on the photo */
@@ -231,6 +252,15 @@
     margin-bottom: 24px;
   }
 
+  /* The photo's subject stands above the words here, so a name may take the width */
+  .hero__title--wide {
+    max-width: 9em;
+  }
+
+  .hero__byline {
+    margin-top: 6px;
+  }
+
   .hero__lede {
     margin-top: 14px;
   }
@@ -244,6 +274,7 @@
 /* Short phones held upright (e.g. iPhone SE): the essentials stay: title, Join, date, time,
    language */
 @media (max-width: 600px) and (max-height: 700px) {
+  .hero__byline,
   .hero__lede {
     display: none;
   }

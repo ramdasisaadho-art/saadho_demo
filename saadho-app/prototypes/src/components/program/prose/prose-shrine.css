@@ -81,9 +81,9 @@
   color: var(--ochre);
 }
 
-/* A laptop: the head is set from the left (ProseLetter), and so is its stroke */
+/* A laptop with opening lines: the head is set from the left (ProseLetter), and so is its stroke */
 @media (min-width: 64rem) {
-  .prose-shrine__rule {
+  .prose-shrine:has(.prose-letter__lede) .prose-shrine__rule {
     margin-inline: 0;
   }
 }

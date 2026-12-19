@@ -97,6 +97,11 @@
     white-space: normal;
   }
 
+  /* An odd number: the first fact, which leads, has the row to itself, so the rest pair up */
+  .fact-strip > div:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   /* Two to a row, the values step down a size (.t-statement-xs) */
   .fact-strip__value {
     font-size: var(--type-statement-xs-size);

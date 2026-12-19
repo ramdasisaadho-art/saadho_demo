@@ -1,11 +1,12 @@
 /* The letter (ProseLetter.jsx): one centred axis, a column a little narrower than reading
    text needs, and the room between the parts doing the work of rules. Its parts follow one
-   another by the same two gaps, so every design's voice slots in alike. On a laptop it splits
-   in two: the head on the left, everything read on the right. */
+   another by the same two gaps, so every design's voice slots in alike. On a laptop, with opening
+   lines, it splits in two: the head on the left, everything read on the right. */
 
 .prose-letter {
   /* An invitation is held in the hand: narrower than the page's reading column */
   --letter-w: 28em;
+  --letter-voice-w: 36em;
   /* Around the voice, and before the closing line: closer than a section's head keeps from
      its content, because here the parts are one letter, read straight through */
   --letter-gap: calc(var(--section-head-gap) * 0.75);
@@ -74,12 +75,15 @@
   color: var(--section-ink);
 }
 
-/* ---------- A laptop: the head beside what is read ----------
-   The head stands on the left; the opening lines, the voice,
-   the paragraphs and the close are read down the right, set from the left, as a letter's
-   text is. The voice, the lamp's, stands under both on the page's own axis. */
+/* ---------- A laptop ----------
+   With opening lines, the letter splits in two: the head on the left, and on the right
+   everything that is read: the opening lines, the paragraphs and the close, set from the left,
+   as a letter's text is. The voice, the lamp's, stands under both on the page's own axis.
+   Without opening lines there is nothing to sit beside the head, so it would stand alone with
+   the words spread thin under it: the letter keeps its one axis, as on a phone, with the
+   voice given a little more room than the paragraphs. */
 @media (min-width: 64rem) {
-  .prose-letter__sheet {
+  .prose-letter__sheet:has(> .prose-letter__main > .prose-letter__lede) {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     column-gap: clamp(48px, 7vw, 120px);
@@ -88,29 +92,38 @@
     text-align: start;
   }
 
-  .prose-letter__sheet > :not(.prose-letter__head, .prose-letter__main) {
+  .prose-letter__sheet:has(> .prose-letter__main > .prose-letter__lede) > :not(.prose-letter__head, .prose-letter__main) {
     grid-column: 1 / -1;
   }
 
-  .prose-letter__head {
+  .prose-letter__sheet:has(> .prose-letter__main > .prose-letter__lede) .prose-letter__head {
     text-align: start;
   }
 
   /* Its parts become the grid's own, so the voice can leave the right column */
-  .prose-letter__main {
+  .prose-letter__sheet:has(> .prose-letter__main > .prose-letter__lede) .prose-letter__main {
     display: contents;
   }
 
-  .prose-letter__lede,
-  .prose-letter__body,
-  .prose-letter__close {
+  .prose-letter__sheet:has(> .prose-letter__main > .prose-letter__lede) :is(.prose-letter__lede, .prose-letter__body, .prose-letter__close) {
     grid-column: 2;
     max-width: var(--letter-w);
   }
 
   /* The voice stands on the page's own axis, under both: centred */
-  .prose-letter__voice {
+  .prose-letter__sheet:has(> .prose-letter__main > .prose-letter__lede) .prose-letter__voice {
     grid-column: 1 / -1;
     text-align: center;
+  }
+
+  /* On one axis, the voice runs a little wider than the letter, and the words under it keep
+     the letter's measure */
+  .prose-letter__sheet:not(:has(> .prose-letter__main > .prose-letter__lede)) {
+    max-width: var(--letter-voice-w);
+  }
+
+  .prose-letter__sheet:not(:has(> .prose-letter__main > .prose-letter__lede)) :is(.prose-letter__body, .prose-letter__close) {
+    max-width: var(--letter-w);
+    margin-inline: auto;
   }
 }

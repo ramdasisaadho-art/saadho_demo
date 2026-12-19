@@ -9,11 +9,14 @@ import './hero-watercolor.css';
 /**
  * A page's opening: one full screen, the photo edge to edge under a dark fade at the top (so
  * the header reads) and at the foot. The title comes into focus word by word on the left,
- * then the lede, the calls one by one, and the facts along the bottom. The section is
- * `data-nav="dark"`, so the header and bottom bar turn light over it.
+ * then the byline and the lede, the calls one by one, and the facts along the bottom. The
+ * section is `data-nav="dark"`, so the header and bottom bar turn light over it.
  *
- * content: { photo, title, lede }. photo is { src, alt, position, positionNarrow? };
- *          positionNarrow frames it for the stacked layout on phones and tablets.
+ * content: { photo, title, byline?, lede? }. photo is { src, alt, position, positionNarrow? };
+ *          positionNarrow frames it for the stacked layout on phones and tablets. byline: a
+ *          short line in the serif close under the title ('With Gurudev Sri Anish'); lede: a
+ *          sentence or two under that. Without a lede the title is set as a name, on one line
+ *          where there is room (hero__title--wide).
  * look:    'photo', as above, or 'watercolor' (a study, hero-watercolor.css): on light
  *          paper, a watercolour of waves behind the photo and the words (WatercolorWaves);
  *          the photo dissolves into it, above the words on phones and beside them on
@@ -52,7 +55,7 @@ export function PageHero({ content: hero, look = 'photo', actions = [], facts, s
         <div className="hero__copy" ref={columnRef}>
           {/* Each word fades on its own as it passes under the header, so a second line
               stays whole while it can still be read */}
-          <h1 id="hero-title" ref={titleRef} className="hero__title t-display">
+          <h1 id="hero-title" ref={titleRef} className={cx('hero__title t-display', !lede && 'hero__title--wide')}>
             {words.map((w, i) => (
               <Fragment key={i}>
                 {i > 0 && ' '}
@@ -66,6 +69,13 @@ export function PageHero({ content: hero, look = 'photo', actions = [], facts, s
               </Fragment>
             ))}
           </h1>
+          {hero.byline && (
+            <p className="hero__byline t-statement-m">
+              <span className="hero__dissolve" data-unfold-fade>
+                <span className="hero__arrive">{hero.byline}</span>
+              </span>
+            </p>
+          )}
           {lede && (
             <p className="hero__lede t-lede">
               <span className="hero__dissolve" data-unfold-fade>

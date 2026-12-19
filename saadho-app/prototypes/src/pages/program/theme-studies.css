@@ -1,15 +1,17 @@
 /*
   Prototype: colour themes under study (?theme=valley, or the Theme row of ?study=1), each a
-  set of palette values over the default in styles/theme.css. StudyProgramPage puts the
-  theme's name on <html> as data-theme, so the header, the page and the footer all wear it;
-  the roles in theme.css are built from the palette, so they follow.
+  set of palette values over the default in styles/theme.css. A program page puts the chosen
+  theme's name on <html> as data-theme (lib/pageTheme.js), so the header, the page and the
+  footer all wear it; the roles in theme.css are built from the palette, so they follow.
+  Dusk and Nightfall, the themes pages wear, are in theme.css (Page themes); these are the
+  ones still under study, over them.
 
   Every one keeps the logo's rust (--clay-600 and its family) and makes the page the paper
   the footer's valley is painted on (--paper-painted), so the page runs into the painting
   with no change of colour; each then takes its other colours from the painting itself.
   Valley, Marigold and Snowline keep the night (--bark), so the hero is exactly as it is;
-  Deodar and Dusk change the night, and the hero's foot, which fades into the night below
-  it, follows it.
+  Deodar changes the night, and the hero's foot, which fades into the night below it,
+  follows it.
 
   Once one is chosen, its values go into styles/theme.css and this file is deleted, with
   THEMES in study.js and the Theme row of the switcher.
@@ -81,27 +83,3 @@
   --glass-smoky: #14160e;
 }
 
-/* Dusk: the evening sky over the peaks. The night is the slate blue of the far ranges, the
-   gold the last light on them; the paper and sand stay the valley's warm cream. The passage's
-   Shivalinga is repainted on a slate night of its own (study.js THEME_PAINTINGS), and
-   --night-painted is that night, the slate at its edges, so the passage's ground deepens from
-   the far ranges' slate into it and the painting dissolves into its own colour. The rhythm's
-   tripundra (?steps=vibhuti) is repainted too, glowing gold through slate storm clouds */
-:root[data-theme='dusk'] {
-  --paper: var(--paper-painted);
-  --paper-2: #f7e6c9;
-  --paper-3: #efdbba;
-  --paper-sheet: #fff8ea;
-  --surface: #fffbf1;
-  --bark: #222a31;
-  --bark-2: #2e3841;
-  --night-painted: #172024;
-  --ochre: #e0a640;
-  --ochre-soft: #f4ddb0;
-  --on-dark: #f5efe5;
-  --on-dark-2: #bcc3c5;
-  --line: #eeddc1;
-  --line-strong: #d9c29f;
-  --glass-milky: #fff9ec;
-  --glass-smoky: #11161b;
-}

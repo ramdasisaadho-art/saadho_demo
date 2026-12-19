@@ -1,0 +1,159 @@
+/* Contribution as an offering set before a lamp (ContributionLamp.jsx).
+
+   The amounts stand in an alcove: a recess of night, round-headed, cut into the paper (or, on
+   the night, a deeper dark cut into the night). Its crown is an arch whose sides are each half
+   the alcove's width and whose height is fixed (--arch), so one figure wide it is a half
+   circle, and as more figures widen it the crown flattens rather than towering. The alcove
+   holds the stacking context the flame's light is added in and keeps that light on itself. */
+
+.contribution-lamp {
+  /* One amount's room in a row: a figure and a label of a few words, so three stand in a
+     row in the alcove from a tablet */
+  --amount-w: 11rem;
+  /* How high the alcove's crown rises above where its sides begin to curve */
+  --arch: 9.5rem;
+  /* The recess and its shade, deepest under the crown, as a niche cut into a wall is */
+  --niche: var(--bark);
+  --niche-shade: color-mix(in srgb, var(--shade) 55%, transparent);
+  /* The light comes up once the flame is down (the ornament's own dab, ornament.css) */
+  --kindle-at: calc(var(--dur-draw) * 2);
+  /* The figures' gold: the poster's lettering, lifted toward its pale gold so a figure is the
+     brightest thing in the light; before the light reaches it, a figure is the night's ink,
+     dimmed, so it is seen to warm */
+  --gold: color-mix(in srgb, var(--ochre-soft) 45%, var(--ochre));
+  --unlit: color-mix(in srgb, var(--on-dark-2) 70%, var(--niche));
+  /* The flame: the size of a capital and a half (its drawing is 10 by 14) */
+  --flame-w: 18px;
+  --flame-h: calc(var(--flame-w) * 1.4);
+}
+
+/* On the night: the alcove a deeper dark cut into it, the one the page's paintings are
+   painted on */
+.contribution-lamp--night {
+  --niche: var(--night-painted);
+  --niche-shade: color-mix(in srgb, var(--shade) 70%, transparent);
+}
+
+/* ---------- The alcove ---------- */
+
+/* As wide as its figures (never narrower than a round-headed niche, never wider than the
+   page), its words starting under the crown where the arch is still wide enough for them */
+.contribution-lamp__niche {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  min-width: min(100%, 19rem);
+  max-width: 100%;
+  margin-inline: auto;
+  padding: calc(var(--arch) * 0.75) clamp(24px, 6vw, 56px) var(--sill);
+  border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0;
+  background: var(--paper-grain), var(--niche);
+  box-shadow: inset 0 calc(var(--arch) * 0.3) calc(var(--arch) * 0.4) calc(var(--arch) * -0.2) var(--niche-shade);
+  color: var(--on-dark);
+  /* The sill's room under the flame, and so where the flame's heart stands from the foot */
+  --sill: clamp(28px, 4vw, 40px);
+  --flame-at: calc(var(--sill) + var(--flame-h) / 2);
+  /* The dust's field: round the figures and the flame, inside the alcove's walls */
+  --dust-w: 84%;
+  --dust-h: 72%;
+}
+
+/* The flame's light, added to the dark (screen), so the recess warms toward amber round the
+   figures, as a diya lights a niche from its sill: its heart at the flame, rising past the
+   figures to the alcove's walls and fading before the crown */
+.contribution-lamp__light {
+  --lamp-heart: color-mix(in srgb, var(--ochre-soft) 25%, var(--ochre));
+  --lamp-tone: color-mix(in srgb, var(--ochre) 70%, var(--pigment-ember));
+  --lamp-glow: 62%;
+  --lamp-glow-mid: 24%;
+  --lamp-mid-at: 42%;
+  --lamp-reach: 40rem;
+  --lamp-shape: 0.8;
+  --lamp-at: calc(100% - var(--flame-at));
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--kindle-at);
+}
+
+/* ---------- The amounts ---------- */
+
+.contribution-lamp__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-item-gap) clamp(1.5rem, 4vw, 3rem);
+  max-width: 44rem;
+}
+
+/* The figure over whom it is for (the label comes first, as a list of terms reads aloud).
+   Each takes the same room, so a row of them is even, and claims it as its width, so the
+   alcove (as wide as its figures) widens to hold them in a row; never narrower than its
+   figure. Packed to the top, so the figures of a row stand on one line and a long label
+   hangs further down */
+.contribution-lamp__amount {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  flex: 0 1 auto;
+  width: var(--amount-w);
+  min-width: min-content;
+  text-align: center;
+}
+
+/* Warmed into gold as the light reaches it: a change of light, so it stays under reduced
+   motion */
+.contribution-lamp__value {
+  margin: 0;
+  color: var(--unlit);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.contribution-lamp__niche.is-lit .contribution-lamp__value {
+  color: var(--gold);
+  transition: color var(--dur-bloom) var(--ease-bloom) var(--kindle-at);
+}
+
+.contribution-lamp__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--on-dark-2);
+  text-wrap: balance;
+}
+
+/* The flame on the sill, in its own gold, paler than the light it throws, so it stays the
+   brightest point */
+.contribution-lamp__flame {
+  --ornament-gold: color-mix(in srgb, var(--ochre-soft) 55%, var(--ochre));
+  width: var(--flame-w);
+  margin-top: var(--section-head-gap);
+}
+
+/* ---------- The lines, the call, the note ---------- */
+
+.contribution-lamp__lines {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.contribution-lamp__lines > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* The quiet line at the foot: as close under the call as a call's line keeps, and at an
+   item's room under whatever else comes before it */
+.contribution-lamp__note {
+  max-width: 30rem;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contribution-lamp__cta + .contribution-lamp__note {
+  margin-top: var(--section-title-gap);
+}

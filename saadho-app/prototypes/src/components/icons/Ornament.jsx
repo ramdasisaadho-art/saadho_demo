@@ -8,6 +8,10 @@ import './ornament.css';
  *   rule-s, rule-m, rule-l   a sign-off under a closing line, in three lengths (48, 72, 120px)
  *   rule-left, rule-right    the two halves of a divider around an emblem, heavy beside it
  *   dot, drop, flame         markers for lists and separators (the flame is gold)
+ *   bead                     a rudraksha bead: strung between rule-left and rule-right, or
+ *                            down a line as a mala
+ *   tripundra                Shiva's three bands of ash and the bindu, under a poem's title
+ *                            (72px); painted on, the bindu is put down after the bands
  *
  * name:   which ornament (an unknown name draws nothing)
  * drawn:  left out, it simply stands drawn. true / false lets the parent paint it on: the

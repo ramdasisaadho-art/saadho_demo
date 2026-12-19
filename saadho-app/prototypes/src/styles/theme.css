@@ -33,8 +33,8 @@
   --bark: #2d221c;         /* dark, cozy evening section */
   --bark-2: #3b2d25;
   /* Prototype: the dark the Shivalinga backdrop is painted in (src/paintings/linga-glow.png,
-     ProseShrine); a ground of this runs into the painting unseen. A theme that repaints the
-     painting sets its own (theme-studies.css, Dusk) */
+     ProseShrine); a ground of this runs into the painting unseen. A theme whose paintings are
+     painted on a night of their own sets its own (Page themes, below) */
   --night-painted: #271407;
 
   /* Clay: the logo colour, used for actions and emphasis */
@@ -111,5 +111,66 @@
   --glass-smoky-edges:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -1px 0 rgba(255, 245, 230, 0.14);
+}
+
+/*
+  Page themes. A page names its theme in its content (`theme`, lib/pageTheme.js), and the page
+  puts that name on <html> as data-theme, so the header, the page and the footer all wear it.
+  A theme changes the palette only (the paper, the night, the gold, the lines), so the roles
+  above, built from it, follow. A page whose theme has no block here wears the palette above.
+*/
+
+/* Dusk: the evening sky over the peaks. The night is the slate blue of the far ranges, the
+   gold the last light on them; the paper and sand stay the valley's warm cream. The passage's
+   Shivalinga is repainted on a slate night of its own (study.js THEME_PAINTINGS), and
+   --night-painted is that night, the slate at its edges, so the passage's ground deepens from
+   the far ranges' slate into it and the painting dissolves into its own colour. The rhythm's
+   tripundra (?steps=vibhuti) is repainted too, glowing gold through slate storm clouds */
+:root[data-theme='dusk'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f7e6c9;
+  --paper-3: #efdbba;
+  --paper-sheet: #fff8ea;
+  --surface: #fffbf1;
+  --bark: #222a31;
+  --bark-2: #2e3841;
+  --night-painted: #172024;
+  --ochre: #e0a640;
+  --ochre-soft: #f4ddb0;
+  --on-dark: #f5efe5;
+  --on-dark-2: #bcc3c5;
+  --line: #eeddc1;
+  --line-strong: #d9c29f;
+  --glass-milky: #fff9ec;
+  --glass-smoky: #11161b;
+}
+
+/* Nightfall: the violet night after dusk, from the Mahashivratri poster, where the warm photo
+   dissolves through bronze into plum and then a deep violet. The night is that plum-violet,
+   kept as quiet as dusk's slate; its lighter dark the same, lifted. --night-painted is the
+   poster's deeper, cooler violet under it, the dark the page's paintings are painted on (their
+   prompts name this hex: ref/paintings/), so the passage's ground deepens into
+   it and a painting dissolves into its own colour. The gold is the poster's lettering, warm
+   enough to sing on the violet and never brassy; the words on the night are cream with a
+   breath of rose, and the quieter ones the night's own lilac. The paper stays the painted
+   paper, so the footer still joins seamlessly; the sand and lines take a faint rose, so the
+   light sections belong to the violet page and stay warm cream */
+:root[data-theme='nightfall'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f6e4d4;
+  --paper-3: #eed5c2;
+  --paper-sheet: #fff8ef;
+  --surface: #fffaf3;
+  --bark: #2a1c34;
+  --bark-2: #382a43;
+  --night-painted: #1d1427;
+  --ochre: #dba955;
+  --ochre-soft: #f3dfb8;
+  --on-dark: #f7efe9;
+  --on-dark-2: #c7b9c8;
+  --line: #eedccc;
+  --line-strong: #d9c0ab;
+  --glass-milky: #fff8ee;
+  --glass-smoky: #150f1c;
 }
 
