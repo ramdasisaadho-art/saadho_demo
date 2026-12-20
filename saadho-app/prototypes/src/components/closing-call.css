@@ -28,6 +28,11 @@
   margin-top: var(--section-title-gap);
   max-width: var(--measure);
   color: var(--ink-2);
+  /* A vow said to oneself: all of it in italics, always Newsreader's */
+  font-family: var(--font-italic);
+  /* Newsreader sits smaller than the paragraph highlight's serif, so the vow takes the next role's size */
+  font-size: var(--type-heading-l-size);
+  font-style: italic;
   text-wrap: balance;
 }
 

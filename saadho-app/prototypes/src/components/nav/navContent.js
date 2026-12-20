@@ -50,7 +50,7 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  *                             My Sadhana Space: its name, its home, its pages, and the
  *                             words on its way out
  *   signIn: { label: string, lede: string },   the way in, and the line above the form
- *   footer: { note: string, quote: string, moreLinks: string, fewerLinks: string, copyright: string,
+ *   footer: { note?: string (a line above the quote, if any), quote: string, moreLinks: string, fewerLinks: string, copyright: string,
  *             sections: NavSection[], links: NavLink[] },
  *                             its words, and the sections it lists (Donate may be among them)
  * }} NavContent

@@ -77,11 +77,11 @@ export const panchakshari = {
       // No emblems yet: the brush emblems for the elements are drawn later.
       // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's
       syllables: [
-        { sound: 'Na', element: 'Earth', elementScript: 'पृथ्वी', meaning: 'What is solid in you: the body, its weight, its steadiness.', script: 'न', form: 'square' },
-        { sound: 'Ma', element: 'Water', elementScript: 'जल', meaning: 'What flows in you: feeling, emotion, the softness that lets life move.', script: 'म', form: 'crescent' },
-        { sound: 'Shi', element: 'Fire', elementScript: 'अग्नि', meaning: 'What transforms in you: will, digestion, the inner flame of tapas.', script: 'शि', form: 'triangle' },
-        { sound: 'Va', element: 'Air', elementScript: 'वायु', meaning: 'What moves in you: the breath, prana, the current of life.', script: 'वा', form: 'circle' },
-        { sound: 'Ya', element: 'Ether', elementScript: 'आकाश', meaning: 'What holds everything in you: space, the silent ground of awareness.', script: 'य', form: 'egg' },
+        { sound: 'Na', element: 'Earth', elementScript: 'पृथ्वी', meaning: 'What is solid in you: the body, its weight and its steadiness.', script: 'न', form: 'square' },
+        { sound: 'Ma', element: 'Water', elementScript: 'जल', meaning: 'What flows in you: feelings, emotions and the softness that allows life to flow.', script: 'म', form: 'crescent' },
+        { sound: 'Shi', element: 'Fire', elementScript: 'अग्नि', meaning: 'What transforms in you: willpower, digestion and the inner flame of Tapas.', script: 'शि', form: 'triangle' },
+        { sound: 'Va', element: 'Air', elementScript: 'वायु', meaning: 'What moves in you: the breath, Prana and the current of life.', script: 'वा', form: 'circle' },
+        { sound: 'Ya', element: 'Ether', elementScript: 'आकाश', meaning: 'What holds everything within you: the vast inner space, the silent field of awareness.', script: 'य', form: 'egg' },
       ],
       om: {
         sound: 'Aum',

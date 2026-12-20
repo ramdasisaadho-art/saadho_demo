@@ -43,6 +43,34 @@
   text-wrap: balance;
 }
 
+/* The quote on one line wherever there is room for it: on a wide screen it leaves the brand
+   column for a row of its own under the logo and the columns, the page's full width, left-aligned;
+   a tablet's single column is wide enough already. A phone wraps it, balanced */
+@media (min-width: 861px) {
+  .footer-links__brand {
+    display: contents;
+  }
+
+  .footer-links__top {
+    row-gap: 0;
+  }
+
+  .footer-links__brand .footer-links__quote {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    margin-top: 32px;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 860px) {
+  .footer-links__brand .footer-links__quote {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 /* The control that unfolds the columns (a phone), under the brand's words, from their edge */
 .footer-links__more {
   margin-top: 20px;
