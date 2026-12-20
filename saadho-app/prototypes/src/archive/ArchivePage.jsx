@@ -23,7 +23,7 @@ import { ArchiveIndex } from './gallery/ArchiveIndex.jsx';
 import { ArchiveLooks } from './gallery/ArchiveLooks.jsx';
 import { SectionNav } from './nav/section/SectionNav.jsx';
 import { toSectionNav } from './nav/section/sectionNavContent.js';
-import { CLOSING_PAGES, PAGE_THEMES, SAMPLE_CTA, closingSample, liveDesigns, sectionSample } from './samples.js';
+import { PAGE_THEMES, SAMPLE_CTA, closingSample, liveClosings, liveDesigns, sectionSample } from './samples.js';
 import '../study/theme-studies.css';
 import './themes.css';
 import './nav/tabbar-looks.css';
@@ -41,6 +41,8 @@ const chapterId = (key) => `archive-${key}`;
 const exhibitId = (key, name) => `archive-${key}--${name}`;
 /** `text` with each {name} filled from `values` */
 const fill = (text, values) => Object.entries(values).reduce((t, [k, v]) => t.replace(`{${k}}`, v), text);
+/** A live design as an "In use" pill: the pages wearing it, or that only the study tries it */
+const toChip = ({ design, pages, href }) => ({ key: design, label: design, note: pages.length ? pages.join(', ') : c.inStudy, href });
 
 /* The chapters of exhibits: each kind of section with designs set aside, then the closing calls
    and the footers. code: the name the study and the code know it by; sample(id): what an
@@ -55,13 +57,7 @@ const EXHIBITS = {
         designs,
         notes: ARCHIVED_NOTES[kind],
         sample: (id) => sectionSample(kind, id),
-        live: () =>
-          liveDesigns(kind).map(({ design, pages, href }) => ({
-            key: design,
-            label: design,
-            note: pages.length ? pages.join(', ') : c.inStudy,
-            href,
-          })),
+        live: () => liveDesigns(kind).map(toChip),
       },
     ]),
   ),
@@ -70,7 +66,7 @@ const EXHIBITS = {
     designs: ARCHIVED_CLOSINGS,
     notes: ARCHIVED_NOTES.closing,
     sample: closingSample,
-    live: () => [{ key: 'linga', label: 'linga', note: CLOSING_PAGES.map((p) => p.name).join(', '), href: CLOSING_PAGES[0]?.href }],
+    live: () => liveClosings().map(toChip),
   },
   footer: {
     designs: { himalaya: HimalayaFooter },

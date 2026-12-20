@@ -126,7 +126,8 @@ export const mahashivratri = {
     },
     {
       kind: 'related',
-      design: 'path',
+      // The page's card is its photograph, its name and link on a pane of glass at its foot
+      design: 'pane',
       id: 'inner-preparation',
       navLabel: 'Preparation',
       eyebrow: 'Inner Preparation',
@@ -173,7 +174,9 @@ export const mahashivratri = {
     },
     {
       kind: 'contribution',
-      design: 'offering',
+      // The terms as rows by a flame; the figure and the call on a pane of the page's night that
+      // rides the screen's foot while they are read, then settles after them
+      design: 'dock-night',
       id: 'contribution',
       title: 'Contribution',
       amounts: [{ label: 'Sadhaks in India', value: '₹13,000' }],
@@ -209,6 +212,7 @@ export const mahashivratri = {
     },
   ],
   closing: {
+    design: 'linga',
     text: 'An Invitation to the Night-long Invocation',
     note: 'Come with an open heart. Chant, meditate, pray, sit in silence and immerse yourself in the collective Sadhana to receive the blessings of the Cosmic Shiva in the presence of Gurudev.',
     cta,

@@ -1,0 +1,134 @@
+/* Contribution as a card (ContributionCard.jsx): one sheet of raised paper on one edge under
+   the title, the figures across its head on a ground of their own, the lines as rows with a
+   dot of the brush, the call; the note under the card. A container query on the section, so
+   it follows the room it has. */
+
+.contribution-card {
+  container-type: inline-size;
+  /* The card's width: room for a line of reading at the sheet's measure inside it, so the
+     card stays a card on a laptop and is never a band */
+  --card-w: 32rem;
+  /* The room inside the card, round its figures and its rows */
+  --card-pad: clamp(24px, 3.5cqi, 40px);
+  /* How far the card reaches out into the page's margin: none, but on a phone (below) */
+  --card-reach: 0px;
+  /* The ground the figures stand on: the gold's soft wash, a change of ground from the sheet
+     under it, and never the sand a section before it may be laid on */
+  --card-crown: var(--ochre-soft);
+  /* A row's mark (the brush's dot, geometry), and the pace they are put down at, one to a
+     slow syllable, as the steps' marks are */
+  --mark: 8px;
+  --mark-pace: var(--dur-syllable);
+}
+
+.contribution-card__column {
+  max-width: var(--card-w);
+  margin-inline: auto;
+}
+
+/* The title close over its card, so the two read as one */
+.contribution-card__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+/* ---------- The card ----------
+   The sheet a shade lighter than the page, lifted off it by a warm shadow; its corners clip
+   the ground its figures stand on */
+
+.contribution-card__card {
+  overflow: clip;
+  margin-inline: calc(-1 * var(--card-reach));
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  color: var(--section-ink);
+}
+
+/* ---------- The figures, on their ground ---------- */
+
+.contribution-card__amounts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  margin: 0;
+  padding: var(--card-pad);
+  background: var(--card-crown);
+}
+
+/* The figure over whom it is for (the label comes first, as a list of terms reads aloud) */
+.contribution-card__amount {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.contribution-card__value {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.contribution-card__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* ---------- The sheet: the rows, the call ---------- */
+
+.contribution-card__sheet {
+  padding: var(--card-pad);
+}
+
+.contribution-card__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-text-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-wrap: pretty;
+}
+
+/* A row: its mark, then its words, which turn over clear of the mark */
+.contribution-card__line {
+  display: grid;
+  grid-template-columns: var(--mark) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 14px;
+}
+
+/* The dot on the row's first line, in the clay, put down in turn */
+.contribution-card__marker {
+  --delay: calc(var(--i) * var(--mark-pace));
+  width: var(--mark);
+  margin-top: calc((1lh - var(--mark)) / 2);
+  color: var(--section-accent);
+}
+
+/* The call on the rows' edge, at an item's room under them */
+.contribution-card__cta {
+  display: flex;
+}
+
+.contribution-card__lines + .contribution-card__cta {
+  margin-top: var(--section-item-gap);
+}
+
+/* ---------- The note, under the card ----------
+   On the card's inner edge, so it reads as the card's own foot */
+.contribution-card__note {
+  max-width: 30rem;
+  margin-top: var(--section-title-gap);
+  padding-inline: calc(var(--card-pad) - var(--card-reach));
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- A phone ----------
+   The card reaches half way into the page's margin, so the call keeps its one line inside it
+   and the rows keep a reading measure */
+@container (width < 34rem) {
+  .contribution-card__column {
+    --card-reach: calc(var(--gutter) / 2);
+  }
+}

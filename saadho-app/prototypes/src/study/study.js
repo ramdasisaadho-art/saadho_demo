@@ -3,6 +3,7 @@
    (StudySwitcher, from StudyProgramPage):
      ?<kind>=<design>  every section of that kind in another of its designs (?faq=ask), one of
                        the kind's in components/program/sections.js
+     ?closing=<design> the closing call in another of its designs (CLOSING_DESIGNS there)
      ?theme=<name>     the whole site in another colour theme (THEMES)
      ?shrine=<name>    the passage's Shivalinga in another painting (SHRINES)
      ?daybreak=<name>  the night's flow's daybreak, the painting its foot runs out through into
@@ -13,25 +14,29 @@
    and the content never do. Once a study is decided, the winner goes into the content (or
    styles/theme.css), the rest into src/archive, and its entries here go. */
 import { PAINTINGS } from '../assets.js';
-import { SECTION_DESIGNS } from '../components/program/sections.js';
+import { CLOSING_DESIGNS, SECTION_DESIGNS } from '../components/program/sections.js';
 import { DEFAULT_PAGE_THEME } from '../lib/pageTheme.js';
 import { isZone } from '../lib/viewerZone.js';
 
-/** The design ?<kind>= asks for, when the kind has one by that name; else null (the content's own). */
-export function askedDesign(kind, params) {
-  const asked = params.get(kind);
-  return asked && Object.hasOwn(SECTION_DESIGNS[kind] ?? {}, asked) ? asked : null;
+/** The design ?<key>= asks for, when `designs` has one by that name; else null (the content's own). */
+function askedDesign(key, params, designs = SECTION_DESIGNS[key]) {
+  const asked = params.get(key);
+  return asked && Object.hasOwn(designs ?? {}, asked) ? asked : null;
 }
 
-/** `content` with every section of a kind the address names in the design it asks for. */
+/** `content` with every section of a kind the address names, and the closing call if it names
+    one, in the design it asks for. */
 export function withDesigns(content, params) {
-  if (!Array.isArray(content.sections)) return content;
+  const closing = content.closing && askedDesign('closing', params, CLOSING_DESIGNS);
   return {
     ...content,
-    sections: content.sections.map((s) => {
-      const design = askedDesign(s?.kind, params);
-      return design ? { ...s, design } : s;
-    }),
+    sections: Array.isArray(content.sections)
+      ? content.sections.map((s) => {
+          const design = askedDesign(s?.kind, params);
+          return design ? { ...s, design } : s;
+        })
+      : content.sections,
+    closing: closing ? { ...content.closing, design: closing } : content.closing,
   };
 }
 

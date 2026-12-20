@@ -19,8 +19,9 @@ prototypes/                React app (npm run dev → http://localhost:5180, npm
   src/components/nav/      the navigation: header/, menu/, tabbar/, navData.js (content),
                            navContent.js (checks content), useNavLayout.js (full vs compact)
   src/lib/                 hooks, motion.js, breakpoints.js, cx.js, content.js, pageTheme.js
-  src/components/program/  a program page's content sections: the design registry (sections.js),
-                           the shell (Section, SectionHead) and each kind's live designs
+  src/components/program/  a program page's content sections: the design registry (sections.js,
+                           the closing call's too), the shell (Section, SectionHead) and each
+                           kind's live designs
   src/components/footer/   the footer: FooterLinks (the words), PaintedFooter (every page ends in it)
   src/pages/               pages, each with its copy in a content file (program/ is one template,
                            ProgramPage, with a content file per program)
@@ -127,7 +128,7 @@ Components must not know what the content is. They render whatever the content g
   is guaranteed.
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
   (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, FactLine,
-  FactStrip, ClosingCall, RichText (inline text with links), Tabs (a choice between a few short options, the current one in clay), `program/Section` + `SectionHead` (every program section renders through them), `hero/PageHero` (the full-bleed photo hero: Satsang's and every
+  FactStrip, ClosingCall, RichText (inline text with links), Tabs (a choice between a few short options, the current one in clay), `program/Section` + `SectionHead` (every program section renders through them), `program/closing/ClosingMark` (the flame lit in its lamp over a closing), `hero/PageHero` (the full-bleed photo hero: Satsang's and every
   program's), `footer/FooterLinks`, and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
   rather than copying their markup or CSS. The same thing looks and behaves the same on
   every screen: the phone menu's Donate and circle are the header's, not lookalikes. Before
@@ -222,8 +223,9 @@ Designs are tried, picked and set aside. The pages only ever hold the ones picke
   `styles/motion.css`. When a design moves, its CSS, hooks, keyframes and `@property`
   registrations go with it. Helpers it shares with a live design stay live.
 - **Explore.** Add the design to its kind's folder and to `sections.js`, and try it with
-  `?study=1&<kind>=<name>`.
-- **Pick.** Set `design` on the page's section in its content file. A page's look is read
+  `?study=1&<kind>=<name>`. The closing call is chosen the same way: `closing/`,
+  `CLOSING_DESIGNS` and `?study=1&closing=<name>`.
+- **Pick.** Set `design` on the page's section (or its `closing`) in its content file. A page's look is read
   from its content alone.
 - **Archive.** Move the unit to `src/archive/program/<kind>/` and its line from
   `sections.js` to that folder's `designs.js`, with a line on what it looks like in its

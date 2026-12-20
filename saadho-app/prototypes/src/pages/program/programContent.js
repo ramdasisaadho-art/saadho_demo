@@ -32,11 +32,12 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
- * @property {{ text: string, note?: string, cta?: ProgramCta, after?: string,
+ * @property {{ design?: string, text: string, note?: string, cta?: ProgramCta, after?: string,
  *              quote?: { text: string, name: string },
  *              painting?: { src: string, alt?: string, width?: number, height?: number },
  *              mark?: 'dot' | 'drop' | 'flame' }} closing
- *   the page's last word (components/program/ProgramClosing); after: a quiet line under the
+ *   the page's last word, drawn in the design it names (`design`: one of CLOSING_DESIGNS in
+ *   components/program/sections.js, the first when left out or unknown); after: a quiet line under the
  *   call (the deadline); quote: someone's words that sign it off after the call; painting: a
  *   painting set over it on its own paper, which fades into the page's (assets.js PAINTINGS;
  *   width and height, its size, hold its room while it loads; alt only if it says something
@@ -627,10 +628,11 @@ const CHECKS = {
  * Checks and completes a program's content. `designs` is the registry of section designs the
  * page can draw (components/program/sections.js), kind → { name → component }: a section of a
  * kind it lacks is left out, and one whose `design` its kind lacks is drawn in the kind's
- * first. Returns the content with `sections` as { kind, design, id, eyebrow?, title, …the
- * kind's fields }.
+ * first. `closings` is the closing call's, name → component, chosen the same way. Returns the
+ * content with `sections` as { kind, design, id, eyebrow?, title, …the kind's fields } and
+ * `closing` with its `design`.
  */
-export function normalizeProgram(input, designs) {
+export function normalizeProgram(input, designs, closings) {
   const content = input && typeof input === 'object' ? input : {};
   // A section's heading is `${id}-title`, so neither name may be taken by another section
   const used = new Set(RESERVED);
@@ -653,20 +655,20 @@ export function normalizeProgram(input, designs) {
   for (const s of sections) {
     if (s.kind === 'faq') s.items = s.items.map((it) => ({ ...it, a: linkSections(it.a, ids, `faq "${it.q}"`) }));
   }
-  return { ...content, theme: slug(content.theme) || DEFAULT_PAGE_THEME, sections, closing: toClosing(content.closing) };
+  return { ...content, theme: slug(content.theme) || DEFAULT_PAGE_THEME, sections, closing: toClosing(content.closing, closings) };
 }
 
-/** The name of the section's design among its kind's (`named`), or the kind's first. */
+/** The name of a design among those `named` (a kind's, or the closing's), or the first. */
 function toDesign(named, raw, why) {
   const asked = text(raw);
   if (Object.hasOwn(named, asked)) return asked;
-  if (asked) warn(`${why}: no design "${asked}", so it is drawn in the kind's first`);
+  if (asked) warn(`${why}: no design "${asked}", so it is drawn in the first`);
   return Object.keys(named)[0];
 }
 
-/** The page's last word (ProgramClosing), or undefined without its line. Its painting needs
-    its src, and its marker is one of the steps' brush markers; another is left out. */
-function toClosing(raw) {
+/** The page's last word, in one of `closings`' designs, or undefined without its line. Its
+    painting needs its src, and its marker is one of the steps' brush markers; another is left out. */
+function toClosing(raw, closings) {
   const line = text(raw?.text);
   if (!line) return void (raw && warn('closing: needs its line, so it was left out'));
   const painting = text(raw.painting?.src) ? raw.painting : undefined;
@@ -677,6 +679,7 @@ function toClosing(raw) {
   const quoteName = text(raw.quote?.name);
   if (raw.quote && !(quoteText && quoteName)) warn('closing: a quote needs its words and a name, so it was left out');
   return {
+    design: toDesign(closings, raw.design, 'closing'),
     text: line,
     note: text(raw.note) || undefined,
     quote: quoteText && quoteName ? { text: quoteText, name: quoteName } : undefined,

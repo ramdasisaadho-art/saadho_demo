@@ -1,0 +1,192 @@
+/* Contribution held on the screen (ContributionHeld.jsx): a centred stage of the title, the
+   amounts, one thing to know at a time and the call, held under the header for a step of
+   scrolling a note; or, where it cannot be held, all of it standing in the page. */
+
+.contribution-held {
+  /* The room a held stage has: the screen under the header, above the phone's bottom bar
+     (--tabbar-room: tabbar.css), at its smallest (a phone's address bar showing) */
+  --room: calc(100svh - var(--nav-h) - var(--tabbar-room, 0px));
+  /* The stage's own air at its top and foot, inside that room */
+  --stage-pad: 24px;
+  /* How far the reader scrolls while a note is held: under half a screen, so the three are
+     read in little more than one */
+  --step: 42svh;
+  /* A note rising into place as it comes */
+  --rise: 10px;
+}
+
+.contribution-held__hold {
+  position: relative;
+  display: grid;
+}
+
+/* As tall as the room for the stage's content: measured, never seen */
+.contribution-held__ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: calc(var(--room) - var(--stage-pad) * 2);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.contribution-held__stage {
+  grid-area: 1 / 1;
+}
+
+.contribution-held__content {
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The title close over the figures, so the stage reads as one */
+.contribution-held__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+/* ---------- The amounts ---------- */
+
+.contribution-held__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-text-gap) clamp(28px, 5vw, 56px);
+  margin: 0;
+}
+
+/* The figure over whom it is for (the label first, as a list of terms reads aloud) */
+.contribution-held__amount {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.contribution-held__value {
+  margin: 0;
+  color: var(--section-ink);
+  overflow-wrap: break-word;
+}
+
+.contribution-held__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- The things to know ----------
+   Standing in the page, one under another; held, all in one place, the one whose turn it is
+   shown */
+
+.contribution-held__notes {
+  display: grid;
+  gap: var(--section-item-gap);
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+}
+
+.contribution-held__lead,
+.contribution-held__rest {
+  text-wrap: balance;
+}
+
+.contribution-held__lead {
+  color: var(--section-ink);
+}
+
+.contribution-held__rest {
+  margin-top: 8px;
+  color: var(--section-ink-2);
+}
+
+/* A short stroke of the brush for each note, the one being read in the clay. Seen only when
+   held; standing in the page, their room is kept, so the stage measures the same either way */
+.contribution-held__strokes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: var(--section-item-gap);
+  visibility: hidden;
+}
+
+.contribution-held--held .contribution-held__strokes {
+  visibility: visible;
+}
+
+.contribution-held__stroke {
+  color: color-mix(in srgb, var(--section-ink-2) 32%, transparent);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.contribution-held__stroke.is-on {
+  color: var(--section-accent);
+}
+
+/* The call at the stage's foot, a section's head-to-content room under the rest */
+.contribution-held__cta {
+  margin-top: var(--section-head-gap);
+}
+
+/* ---------- Held ----------
+   The section is the stage's room and the scrolling under it, so it keeps no padding of its
+   own: the stage centres its content in the room, which leaves as much air above it */
+
+.contribution-held--held {
+  padding-block: 0;
+}
+
+.contribution-held--held .contribution-held__stage {
+  position: sticky;
+  top: var(--nav-h);
+  align-self: start;
+  display: grid;
+  align-content: center;
+  height: var(--room);
+  padding-block: var(--stage-pad);
+}
+
+.contribution-held--held .contribution-held__notes {
+  grid-template-areas: 'note';
+}
+
+/* Leaving, a note fades at once and is set back down unseen; coming, it waits for that, then
+   rises into place as it fades in */
+/* A short note stands in the middle of the room the tallest keeps, so nothing under it moves */
+.contribution-held--held .contribution-held__note {
+  grid-area: note;
+  align-self: center;
+  opacity: 0;
+  transform: translateY(calc(var(--rise) * var(--motion)));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform 0s linear var(--dur);
+}
+
+.contribution-held--held .contribution-held__note.is-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur),
+    transform var(--dur-slow) var(--ease) var(--dur);
+}
+
+/* The turns: a step each, then the rest of the stage's room, so the section is as long as the
+   stage plus a step for every turn after the first */
+.contribution-held__turns {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.contribution-held__step {
+  flex: none;
+  height: var(--step);
+}
+
+.contribution-held__rest-of-room {
+  flex: none;
+  height: calc(var(--room) - var(--step));
+}

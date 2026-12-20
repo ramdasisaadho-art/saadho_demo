@@ -2,7 +2,8 @@
    designs by name. A section names its design in the content (`design`); a kind's first is its
    default. Every design of a kind takes the same props (the kind's typedef in
    pages/program/programContent.js), so a new design is one more entry here and nothing else
-   changes; one set aside moves to its kind in src/archive/program (never imported from here). */
+   changes; one set aside moves to its kind in src/archive/program (never imported from here).
+   The closing call is not a section, but is chosen the same way: CLOSING_DESIGNS, below. */
 import { variant } from '../../lib/variant.js';
 import { ProseShrine } from './prose/ProseShrine.jsx';
 import { ListCarousel } from './list/ListCarousel.jsx';
@@ -23,12 +24,31 @@ import { ContributionSplit } from './contribution/ContributionSplit.jsx';
 import { ContributionTerms } from './contribution/ContributionTerms.jsx';
 import { ContributionCount } from './contribution/ContributionCount.jsx';
 import { ContributionSettled } from './contribution/ContributionSettled.jsx';
+import { ContributionCard } from './contribution/ContributionCard.jsx';
+import { ContributionBand } from './contribution/ContributionBand.jsx';
+import { ContributionAside } from './contribution/ContributionAside.jsx';
+import { ContributionBar } from './contribution/ContributionBar.jsx';
+import { ContributionMargin } from './contribution/ContributionMargin.jsx';
+import { ContributionHeadline } from './contribution/ContributionHeadline.jsx';
+import { ContributionDock } from './contribution/ContributionDock.jsx';
+import { ContributionHeld } from './contribution/ContributionHeld.jsx';
 import { FaqAsk } from './faq/FaqAsk.jsx';
 import { FlowScenes } from './flow/FlowScenes.jsx';
 import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedMeasure } from './related/RelatedMeasure.jsx';
+import { RelatedNotice } from './related/RelatedNotice.jsx';
+import { RelatedPortrait } from './related/RelatedPortrait.jsx';
+import { RelatedPane } from './related/RelatedPane.jsx';
+import { RelatedDiptych } from './related/RelatedDiptych.jsx';
+import { RelatedLayered } from './related/RelatedLayered.jsx';
+import { ProgramClosing } from './ProgramClosing.jsx';
+import { ClosingWord } from './closing/ClosingWord.jsx';
+import { ClosingCard } from './closing/ClosingCard.jsx';
+import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
+import { ClosingTiles } from './closing/ClosingTiles.jsx';
+import { ClosingFacing } from './closing/ClosingFacing.jsx';
 
 export const SECTION_DESIGNS = {
   prose: { shrine: ProseShrine },
@@ -53,14 +73,30 @@ export const SECTION_DESIGNS = {
   // (?study=1&process=line, rows, sentence)
   process: { ledger: ProcessLedger, path: ProcessPath, line: ProcessLine, rows: ProcessRows, sentence: ProcessSentence },
   // Centred, or as an editorial spread; studies (?study=1&contribution=…): the facts side by
-  // side under the figure (terms), the figure in a counted mala's guru bead's place (count), or
-  // type alone in two columns on one edge (settled)
+  // side under the figure (terms), the figure in a counted mala's guru bead's place (count),
+  // type alone in two columns on one edge (settled), a card led by its figure on the gold (card),
+  // a band of the gold across the page (band), the terms beside a small card of the night (aside),
+  // the terms read first and the figures and the call on one strip under them (bar), the
+  // title and the note hung in a margin, the figures as rate lines beside it (margin), the call
+  // set large as the headline, the figures its byline and the terms its deck (headline), the
+  // terms as rows by a flame, the figures and the call on a pane riding the screen's foot till it
+  // settles after them (dock; dock-night, the pane in the page's night), or held on the screen, the terms shown one at a time as the
+  // reader scrolls, the figures and the call always in sight (held)
   contribution: {
     offering: ContributionOffering,
     split: ContributionSplit,
     terms: ContributionTerms,
     count: ContributionCount,
     settled: ContributionSettled,
+    card: ContributionCard,
+    band: ContributionBand,
+    aside: ContributionAside,
+    bar: ContributionBar,
+    margin: ContributionMargin,
+    headline: ContributionHeadline,
+    dock: ContributionDock,
+    'dock-night': variant(ContributionDock, { tone: 'night' }),
+    held: ContributionHeld,
   },
   // The questions asked one at a time, on the night or on the sand
   faq: { 'ask-dark': variant(FaqAsk, { surface: 'night' }), ask: FaqAsk },
@@ -74,6 +110,43 @@ export const SECTION_DESIGNS = {
   },
   // Studies (?study=1&related=…): one centred passage in type, the resolve under the tripundra
   // (sankalpa); the photograph printed on the paper without its card (print); the page told
-  // by its name's figure, set large (measure)
-  related: { path: RelatedPath, sankalpa: RelatedSankalpa, print: RelatedPrint, measure: RelatedMeasure },
+  // by its name's figure, set large (measure); the passage held in one flat card on the sand,
+  // its line that stands out a clay tag, the page a lighter row with its photo in a circle
+  // (notice); the photograph large beside the words, out to the screen's edge (portrait); the
+  // page a card that is its photograph, its name on a pane of milky glass at its foot (pane);
+  // one card in two leaves, the line that stands out a status over the page's name, the
+  // photograph printed to the card's edge (diptych); the passage on a sheet laid over the
+  // photograph's edge (layered)
+  related: {
+    path: RelatedPath,
+    sankalpa: RelatedSankalpa,
+    print: RelatedPrint,
+    measure: RelatedMeasure,
+    notice: RelatedNotice,
+    portrait: RelatedPortrait,
+    pane: RelatedPane,
+    diptych: RelatedDiptych,
+    layered: RelatedLayered,
+  },
+};
+
+/* The closing call's designs (the content's `closing.design`; the first is the default), each
+   taking ClosingCall's props (text, note?, cta?, after?, quote?) and a program's painting? and
+   mark?. A new one goes in ./closing and is tried with ?study=1&closing=<name>. */
+export const CLOSING_DESIGNS = {
+  // The watercolour Shivalinga over the last word, in its lamp's light; the lit flame without it
+  linga: ProgramClosing,
+  // Studies (?study=1&closing=…): Gurudev's words set large under the lit flame, the invitation
+  // quieter beneath them (word); the invitation on one sheet lit from its head, his words
+  // under it on the page (card); in type along one long stroke of the brush, the line left
+  // and the call and his words right (horizon)
+  word: ClosingWord,
+  card: ClosingCard,
+  horizon: ClosingHorizon,
+  // Studies (?study=1&closing=…): a few tiles laid on the paper, the invitation on a sheet and
+  // the deadline and his words on the sand beside it (tiles); two voices facing each other
+  // across a stroke of the brush down the middle, his words left and the invitation right
+  // (facing)
+  tiles: ClosingTiles,
+  facing: ClosingFacing,
 };

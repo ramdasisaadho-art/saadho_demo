@@ -296,6 +296,7 @@ export const panchakshari = {
   ],
   // Prototype: draft copy, pending editorial approval. The page's last word, after the questions
   closing: {
+    design: 'linga',
     text: 'Make the sankalp.',
     note: '30 mins a day, for 42 days, and an open heart ready to receive Shiva’s grace & blessings on MahaShivRatri.',
     cta,

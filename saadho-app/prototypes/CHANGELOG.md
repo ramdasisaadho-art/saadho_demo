@@ -3,6 +3,25 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-20: A lighter end to the night's page
+
+### Changed
+- Mahashivratri's Inner Preparation is now `pane` (the page's card is its photograph, its name
+  and link on a pane of milky glass at its foot, the words beside it), and its Contribution
+  `dock-night` (the terms as rows by a flame; the figure and the call on a pane of the page's
+  night that rides the screen's foot while they are read, then settles after them). `path` and
+  `offering` stay in the study; nothing is archived.
+- The closing call is chosen like a section: `CLOSING_DESIGNS` in `sections.js`, a page's
+  `closing.design` (both pages: `linga`, unchanged) and `?study=1&closing=<name>`, with a row in
+  the study switcher; the archive's closing chapter reads it. The flame lit in its lamp is
+  `closing/ClosingMark`, shared by the closings.
+- `Quote` may be signed with the brush (`sign="brush"`) and set from the right (`align="end"`).
+
+### Added
+- Studies that rebalance the page without another painting: related `notice`, `portrait`,
+  `diptych`, `layered`; contribution `card`, `band`, `aside` (centred on a phone), `bar`,
+  `margin`, `headline`, `dock`, `held`; closing `word`, `card`, `horizon`, `tiles`, `facing`.
+
 ## 2026-12-19: The night in paintings
 
 ### Changed
