@@ -6,10 +6,10 @@ import { GOLD_ICONS, PAINTINGS, PHOTOS } from '../../assets.js';
 
 // Prototype: the registration flow comes later; this address has no page yet
 const cta = { label: 'Join the 21 Day Sankalp', href: '#/programs/panchakshari/register' };
-// Where the reader's own time is worked out: the Hindi batch's first session on a world clock
-// (the English batch has none yet)
+// Where the reader's own time is worked out: each batch's first session on a world clock
 const LOCAL_TIME = 'https://www.timeanddate.com/worldclock/fixedtime.html?p1=176&ah=1&am=30';
 const LOCAL_TIME_HREF_HINDI = `${LOCAL_TIME}&msg=Panchakshari+Naad+Sadhana+Hindi+Batch&iso=20270213T0630`;
+const LOCAL_TIME_HREF_ENGLISH = `${LOCAL_TIME}&msg=Panchakshari+Naad+Sadhana+English+Batch&iso=20270213T1830`;
 // The two Sundays of the sadhana with the Sangha, for both batches
 const SUNDAYS = ['2027-02-21', '2027-02-28'];
 const EMAIL = 'programs@saadho.org';
@@ -259,6 +259,7 @@ export const panchakshari = {
           id: 'english',
           label: 'English Batch',
           lang: 'en',
+          localTime: { label: 'Check the time where you are', href: LOCAL_TIME_HREF_ENGLISH },
           sessions: [
             { name: 'The Initiation', day: 'Day 1', text: 'You are initiated into the sadhana and take the Sankalpa.', on: ['2027-02-13'], from: '18:30', to: '20:00' },
             { name: 'Collective Sadhana', day: 'Day 9 & Day 16', text: 'The Sangha meditates together and receives Gurudev’s guidance to deepen the sadhana.', on: SUNDAYS, from: '18:30', to: '19:30' },
