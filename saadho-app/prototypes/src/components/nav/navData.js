@@ -74,19 +74,18 @@ export const DEFAULT_NAV = {
   live: { section: 'satsang', label: 'Live', href: '#/satsang/live' },
 
   // Phone bottom bar: four shortcuts, then Menu (always there).
-  // A shortcut is a section ({ section }) or a page ({ key, label, href }).
-  // icon: one of the brush drawings in tabbar/tabIcons.js; label defaults to the section's.
-  // before: what the shortcut shows until the person has that milestone (user.milestones):
-  // until Namo Abhyas is done, the Teachings tab leads the way into it (with its own drawing).
+  // A shortcut is a section ({ section }) or a page ({ key, label, href }). A section with
+  // pages opens them in a small card above the bar; one without is a plain link, as a page is.
+  // A section's shortcut shows what the section has, so the bar, the header and the menu
+  // never disagree about where it leads.
+  // icon: one of the brush drawings in tabbar/tabIcons.js (Teachings wears the joined palms,
+  // painted in the client's brush; its book isn't yet); label defaults to the section's.
+  // A shortcut may add before: what it shows until the person has a milestone (user.milestones).
   tabBar: [
     { key: 'home', label: 'Home', href: '#/', icon: 'home' },
     { section: 'satsang', icon: 'satsang' },
     { section: 'programs', icon: 'sadhana' },
-    {
-      section: 'teachings',
-      icon: 'wisdom',
-      before: { milestone: 'namo-abhyas', key: 'namo-abhyas', label: 'Teachings', href: '#/programs/namo-abhyas', icon: 'namo' },
-    },
+    { section: 'teachings', icon: 'namo' },
   ],
 
   // My Sadhana Space. signOut: the way out

@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Navbar } from './components/nav/header/Navbar.jsx';
 import { TabBar } from './components/nav/tabbar/TabBar.jsx';
-import { BAR_LOOK } from './components/nav/tabbar/barLook.js';
+import { BAR_LOOK, TRAY_DESIGN } from './components/nav/tabbar/barLook.js';
 import { MenuOverlay } from './components/nav/menu/MenuOverlay.jsx';
 import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
@@ -14,6 +14,7 @@ import { SAMPLE_AVATAR } from './assets.js';
 import { applySerifPreview } from './fontPreview.js';
 import { DEFAULT_ROUTE, ROUTES } from './routes.js';
 import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
+import { trayOf } from './study/study.js';
 
 /*
   Preview helpers (URL params):
@@ -22,10 +23,14 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
                                       sign in from the header with any number and any 6 digits)
     ?avatar=photo                     the signed-in person has a profile photo (default: their initial)
     ?name=0                           …and hasn't given their name yet (their card shows how they signed in)
-    ?namo=done                        …and has completed Namo Abhyas (the bar's Teachings tab opens Teachings, not Namo Abhyas)
+    ?namo=done                        …and has completed Namo Abhyas (user.milestones, which a bar shortcut's
+                                      `before` is matched against; none has one now)
     ?glass=light                      milky header glass everywhere (default adapts: smoky over dark sections)
     ?menu=next                        phone menu: feature the next Satsang above Donate / Sign in
     ?bar=text                         phone bottom bar: words only, no icons
+    ?tray=rise                        the bar's card of pages in another of its designs (ripple,
+                                      rise, grow, ink, fan: tabbar/trays/trays.js; also from the
+                                      study switcher's "Bar card", ?study=1 on a program page)
     ?serif=newsreader                 try another serif in place of Literata (ids in fontPreview.js)
     ?specimen=type                    the type specimen in place of the page: every role, its
                                       values read live (with ?serif=… to judge a face across them all)
@@ -75,23 +80,26 @@ function rememberUser(signedIn) {
   }
 }
 
-// The bottom bar's look (barLook.js), on <html> before the first paint, for every page
+// The bottom bar's look and its card's design (barLook.js), on <html> before the first paint,
+// for every page. Prototype: ?tray= tries another design of the card (study.js)
 document.documentElement.dataset.tabbar = BAR_LOOK;
+document.documentElement.dataset.tray = trayOf(params) ?? TRAY_DESIGN;
 
-// Archive: following <html data-tabbar> as it changes (the MutationObserver) exists for the bar
-// looks the archive's gallery tries (src/archive/nav); the site's own look is always
-// brush-contrast (barLook.js)
-function useBarLook() {
-  const [look, setLook] = useState(() => document.documentElement.dataset.tabbar ?? null);
+// Following an attribute of <html> as it changes (the MutationObserver), for what a page
+// elsewhere may change. Archive: the bar looks the archive's gallery tries (src/archive/nav;
+// the site's own is always brush-contrast). Prototype: the card's designs the study switcher
+// tries (data-tray)
+function useRootData(name) {
+  const [value, setValue] = useState(() => document.documentElement.dataset[name] ?? null);
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const read = () => setLook(root.dataset.tabbar ?? null);
+    const read = () => setValue(root.dataset[name] ?? null);
     read();
     const mo = new MutationObserver(read);
-    mo.observe(root, { attributes: true, attributeFilter: ['data-tabbar'] });
+    mo.observe(root, { attributes: true, attributeFilter: [`data-${name}`] });
     return () => mo.disconnect();
-  }, []);
-  return look;
+  }, [name]);
+  return value;
 }
 
 export default function App() {
@@ -140,7 +148,8 @@ export default function App() {
   // In the bottom bar's painted looks (brush…), its Menu is the way into the menu: the bar is
   // there from the top of the page, and the header's ☰ is only the open menu's ×. Not on a
   // phone on its side, where the bar steps aside and the ☰ stays.
-  const barLook = useBarLook();
+  const barLook = useRootData('tabbar');
+  const trayDesign = useRootData('tray');
   const barHidden = useMediaQuery(TABBAR_HIDDEN);
   // Archive: startsWith('brush') is for the gallery's bar looks (src/archive/nav); the live look is brush-contrast
   const menuInBar = Boolean(barLook?.startsWith('brush')) && !barHidden;
@@ -197,6 +206,7 @@ export default function App() {
       </a>
       <Navbar
         active={route.active}
+        activeHref={route.href}
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
@@ -230,6 +240,7 @@ export default function App() {
         feature={params.get('menu') === 'next' ? { session: next, status } : null}
         live={live}
         active={route.active}
+        activeHref={route.href}
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
@@ -240,6 +251,7 @@ export default function App() {
           into the menu; it steps away while the menu is open: the header's × closes it */}
       <TabBar
         active={route.active}
+        activeHref={route.href}
         shown={(scrolled || menuInBar) && !menuOpen}
         surface={surfaceBelow}
         user={user}
@@ -248,6 +260,7 @@ export default function App() {
         menuOpen={menuOpen}
         onToggleMenu={toggleMenu}
         menuRef={barMenuRef}
+        trayDesign={trayDesign ?? TRAY_DESIGN}
       />
     </NavContentProvider>
   );

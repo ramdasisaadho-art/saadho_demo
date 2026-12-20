@@ -1,6 +1,7 @@
 /* Process on one line (ProcessLine.jsx): quiet columns of type on the sand, joined by one fine
    stroke of the brush with a dot at each step and the flame at the last. Side by side while they
-   fit (useRowFits), the line over the columns; else stacked, the line running down beside them. */
+   fit (useRowFits), the line over the columns, each step centred under its mark; else stacked,
+   the line running down beside them. */
 
 .process-line {
   /* The row's widest: the columns keep a reading width, never the whole screen */
@@ -164,18 +165,24 @@
   padding-top: calc(var(--mark-h) + var(--mark-gap));
 }
 
-/* Flush with the words under it */
-.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__mark {
-  top: 0;
-  left: 0;
-  justify-items: start;
+/* Centred under the head: each step's words centred under its mark, so the row stands on the
+   section's axis as the title and the opening line do, the way running from mark to mark
+   through the middle of the columns */
+.process-line__steps:is([data-layout='row'], [data-measuring]) > .process-line__step {
+  text-align: center;
 }
 
-/* From just past this mark, across the gap, to just before the next */
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__mark {
+  top: 0;
+  left: calc(50% - var(--mark-w) / 2);
+}
+
+/* From just past this mark, across to just before the next, which stands half a column and a
+   gap on (the columns share the row evenly, so half of this one is half of the next) */
 .process-line__steps[data-layout='row'] .process-line__leg {
   top: calc((var(--mark-h) - var(--stroke-h)) / 2);
-  left: calc(var(--mark-w) + var(--leg-gap));
-  right: calc(var(--leg-gap) - var(--col-gap));
+  left: calc(50% + var(--mark-w) / 2 + var(--leg-gap));
+  right: calc(var(--mark-w) / 2 + var(--leg-gap) - var(--col-gap) - 50%);
   height: var(--stroke-h);
 }
 

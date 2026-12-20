@@ -74,6 +74,10 @@
   /* and the client's lit gold icons (the list's carousel): the orange of the light they give
      off, as their painting lights the ground round them */
   --pigment-ember: #ea7012;
+  /* The warm gold a line is written in before it settles to its ink (the bar's cards: the
+     ink-write motion, styles/motion.css): legible on the paper, built from the two golds so a
+     theme's ochre warms it */
+  --ink-gold: color-mix(in srgb, var(--pigment-gold), var(--ochre));
 
   /* Text */
   --ink: #2a2019;

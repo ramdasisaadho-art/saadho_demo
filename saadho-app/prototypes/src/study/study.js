@@ -10,10 +10,13 @@
                        the section below: apart from the culmination's sunrise (the
                        content's), together with it in one painting, or off (DAYBREAKS)
      ?tz=<zone>        the schedule as a viewer in another time zone would see it
+     ?tray=<design>    the bottom bar's card of pages in another of its designs (TRAY_DESIGNS in
+                       components/nav/tabbar/trays/trays.js), on every page (App.jsx reads it)
    The routes draw the program pages through StudyProgramPage, which reads this; ProgramPage
    and the content never do. Once a study is decided, the winner goes into the content (or
    styles/theme.css), the rest into src/archive, and its entries here go. */
 import { PAINTINGS } from '../assets.js';
+import { TRAY_DESIGNS } from '../components/nav/tabbar/trays/trays.js';
 import { CLOSING_DESIGNS, SECTION_DESIGNS } from '../components/program/sections.js';
 import { DEFAULT_PAGE_THEME } from '../lib/pageTheme.js';
 import { isZone } from '../lib/viewerZone.js';
@@ -159,6 +162,29 @@ export function withDaybreak(content, daybreak) {
       return s;
     }),
   };
+}
+
+/* The bottom bar's card of pages, in another of its designs (?tray=grow), on <html data-tray>,
+   which the app follows (App.jsx). The study switcher changes it in place (chooseTray), so the
+   card changes at once, with the address kept in step. Once one is picked it becomes
+   TRAY_DESIGN (barLook.js), the rest go to src/archive/nav, and this goes. */
+export const TRAYS = Object.keys(TRAY_DESIGNS);
+
+/** The card's design `params` names, or null (the site's own) when it names none there is. */
+export function trayOf(params) {
+  const asked = params.get('tray');
+  return TRAYS.includes(asked) ? asked : null;
+}
+
+/** The card's design on show (<html data-tray>). */
+export const shownTray = () => document.documentElement.dataset.tray;
+
+/** Shows the card in `design` everywhere at once, and keeps it in the address. */
+export function chooseTray(design) {
+  document.documentElement.dataset.tray = design;
+  const url = new URL(window.location.href);
+  url.searchParams.set('tray', design);
+  window.history.replaceState(window.history.state, '', url);
 }
 
 /* The viewer's time zone, over the device's, to see the schedule as a viewer

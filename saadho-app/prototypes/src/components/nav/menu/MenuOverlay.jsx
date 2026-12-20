@@ -46,6 +46,8 @@ import './menu.css';
  * view / onViewChange: the level on show (null: the sections; a section's key or Donate's;
  *   'signin'; 'account'), held by the app (the menu's own foot opens 'signin' and 'account').
  * live: Sunday's doors are open; a small clay "Live" sits beside Satsang.
+ * active / activeHref: the current page's section key, and its own address (its line is
+ *   marked in its section's level).
  * feature: { session, status } puts the next Satsang above the foot (preview: ?menu=next).
  * returnFocusRef: where focus goes back to when the menu closes from inside (the ☰, or the
  *   bottom bar's Menu where the header shows no ☰ at rest).
@@ -66,6 +68,7 @@ export function MenuOverlay({
   feature,
   live,
   active,
+  activeHref,
   user,
   onSignIn,
   onSignOut,
@@ -204,6 +207,7 @@ export function MenuOverlay({
               <SectionLevel
                 key={s.key}
                 section={s}
+                current={activeHref}
                 shown={view === s.key}
                 open={open}
                 word={steps.word(s.key, 'level', { pulse: s.key === nav.donate?.key })}

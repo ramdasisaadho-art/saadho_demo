@@ -9,9 +9,12 @@ import {
   DAYBREAKS,
   SHRINES,
   THEMES,
+  TRAYS,
+  chooseTray,
   daybreakOf,
   hasDaybreak,
   isShrineSection,
+  shownTray,
   shrineOf,
   themeOf,
   viewerZoneOf,
@@ -32,7 +35,8 @@ import './shrine-studies.css';
  * passage's shrine over another painting with its own night (?shrine=, shrine-studies.css),
  * the night's flow with its daybreak apart from the sunrise, together with it, or off
  * (?daybreak=) and the viewer's time zone (?tz=). With ?study=1 a switcher tries them
- * (StudySwitcher): one row for the theme, one for the shrine where the page has one, one per
+ * (StudySwitcher): one row for the theme, one for the bottom bar's card of pages (?tray=,
+ * on <html data-tray>, which the bar follows at once), one for the shrine where the page has one, one per
  * section kind on the page that has more than one design, and the daybreak's after the flow's
  * where the page has one, then the closing call's. The routes draw program pages with this in place of ProgramPage
  * (src/routes.js); ProgramPage knows nothing of it.
@@ -68,10 +72,17 @@ export function StudyProgramPage({ content }) {
     setSearch(url.search);
   }, []);
 
+  // The bar's card: on <html>, for the bar to follow; this keeps the switcher's row in step
+  const [tray, setTray] = useState(shownTray);
+  const pickTray = useCallback((name) => {
+    chooseTray(name);
+    setTray(name);
+  }, []);
+
   const studying = params.get('study') === '1';
   const rows = useMemo(
-    () => (studying ? studyRows(content, shown, { theme, shrine, hasShrine, daybreak }, choose) : []),
-    [studying, content, shown, theme, shrine, hasShrine, daybreak, choose],
+    () => (studying ? studyRows(content, shown, { theme, shrine, hasShrine, daybreak, tray }, choose, pickTray) : []),
+    [studying, content, shown, theme, shrine, hasShrine, daybreak, tray, choose, pickTray],
   );
 
   return (
@@ -87,10 +98,13 @@ const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:
 // The closing call has no id of its own: it is the end of the page's main, just before the footer
 const scrollToEnd = () => document.getElementById('main')?.scrollIntoView({ behavior: scrollBehavior(), block: 'end' });
 
-/** The switcher's rows: the theme, the shrine, then the first section of each kind, in page
-    order, the flow's followed by its daybreak's, then the closing call. */
-function studyRows(content, shown, { theme, shrine, hasShrine, daybreak }, choose) {
-  const rows = [{ key: 'theme', label: 'Theme', choices: THEMES, current: theme, onChoose: (name) => choose('theme', name) }];
+/** The switcher's rows: the theme, the bar's card, the shrine, then the first section of each
+    kind, in page order, the flow's followed by its daybreak's, then the closing call. */
+function studyRows(content, shown, { theme, shrine, hasShrine, daybreak, tray }, choose, pickTray) {
+  const rows = [
+    { key: 'theme', label: 'Theme', choices: THEMES, current: theme, onChoose: (name) => choose('theme', name) },
+    { key: 'tray', label: 'Bar card', choices: TRAYS, current: tray, onChoose: pickTray },
+  ];
   if (hasShrine) {
     // The passage set over the Shivalinga, found before the shrine's painting replaces it
     const at = normalizeProgram(content, SECTION_DESIGNS, CLOSING_DESIGNS).sections.find(isShrineSection)?.id;

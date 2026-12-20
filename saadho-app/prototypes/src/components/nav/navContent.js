@@ -35,8 +35,10 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  *   footer: { hint: string, label: string, href: string } | null,   a helpful line under them
  *   photo: NavPhoto | null,   beside the pages on laptops, under them on phones
  * }} NavSection
- * @typedef {{ key: string, label: string, href: string, icon: string | null }} TabLink
- *   icon: one of the bar's brush drawings (tabIcons.js), or null (an unknown name)
+ * @typedef {{ key: string, label: string, href: string, icon: string | null, panel: NavSection | null }} TabLink
+ *   icon:  one of the bar's brush drawings (tabIcons.js), or null (an unknown name)
+ *   panel: its section, when that has pages: they open in a small card above the bar (as
+ *          they open a panel on laptops and a level in the menu). null: a plain link
  * @typedef {{
  *   sections: NavSection[],   header order
  *   donate: NavSection | null,
@@ -187,13 +189,14 @@ export function normalizeNav(input) {
   });
 }
 
-/** A bar shortcut's own words, address and drawing (the same for a page and for a variant). */
+/** A bar shortcut's own words, address and drawing (the same for a page and for a variant);
+ *  a page opens no card of pages (panel: null; a section's shortcut sets its own). */
 function toTab(raw, fallback, key, where) {
   const label = text(raw.label) || fallback?.label || '';
   const href = text(raw.href) || fallback?.href || '';
   const icon = text(raw.icon) || key;
   if (!SHORTCUT_ICONS.has(icon)) warn(`${where}: no drawing "${icon}" (one of: ${[...SHORTCUT_ICONS].join(', ')})`);
-  return { key, label, href, icon: SHORTCUT_ICONS.has(icon) ? icon : null };
+  return { key, label, href, icon: SHORTCUT_ICONS.has(icon) ? icon : null, panel: null };
 }
 
 /**
@@ -218,7 +221,7 @@ function toTabBar(rawTabs, find, sectionKeys) {
         if (!s) return void warn(`${where}: no section "${t.section}", so its shortcut was left out`);
         if (inBar.has(s.key)) return void warn(`${where}: "${s.key}" is already in the bar`);
         inBar.add(s.key);
-        tab = toTab(t, s, s.key, where);
+        tab = { ...toTab(t, s, s.key, where), panel: s.items.length ? s : null };
       } else {
         const label = text(t?.label);
         const href = text(t?.href);

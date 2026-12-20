@@ -13,10 +13,12 @@ import './process-line.css';
  * stroke of the brush, a dot put down at each step and the flame at the last, the arrival, in
  * the clay. The way and its marks are all there is to see besides the words: no numbers, no
  * boxes, so the page's paintings above and below keep their weight. Each step is its label in
- * the clay, its title in the serif and its words, set flush left from its mark.
+ * the clay, its title in the serif and its words.
  *
  * Side by side while they fit (useRowFits: measured, so more steps or longer words stack), the
- * line running over the columns; otherwise one under another, the line running down beside them.
+ * line running over the columns and each step centred under its mark, on the section's axis as
+ * its head is; otherwise one under another, set from their marks, the line running down beside
+ * them.
  *
  * As the reader comes to the steps (useArrivals), the stroke is drawn from one mark to the next
  * and each mark put down as it reaches it, steps reached together one after another; once, on
