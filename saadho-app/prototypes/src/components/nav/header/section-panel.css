@@ -26,8 +26,15 @@
   transition-delay: 0s;
 }
 
+/* A list longer than the screen below the bar (a short laptop screen, or an editor's many
+   pages) scrolls in place, the photo staying beside it, so every page stays in reach; the
+   page itself doesn't scroll on past it (which would fold the sheet away) */
 .nav__panel-inner {
   position: relative;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   padding-top: 28px;
   padding-bottom: 28px;
 }

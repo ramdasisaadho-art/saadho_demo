@@ -2,6 +2,7 @@ import { cx } from '../../../lib/cx.js';
 import { Avatar, whoLabel } from '../../Avatar.jsx';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
 import { LinkGroups } from '../../LinkGroups.jsx';
+import { LinkName } from '../../LinkName.jsx';
 import { MoreLink } from '../../MoreLink.jsx';
 import { SignInForm } from '../../SignInForm.jsx';
 import { SignOutButton } from '../../SignOutButton.jsx';
@@ -17,7 +18,7 @@ function MenuLinks({ items, from, current, onNavigate }) {
       {items.map((l, j) => (
         <li key={l.href + l.label} className="menu__rise" style={{ '--i': from + j }}>
           <a className="t-statement-l" href={l.href} aria-current={l.href === current ? 'page' : undefined} onClick={onNavigate}>
-            {l.label}
+            <LinkName link={l} />
           </a>
         </li>
       ))}

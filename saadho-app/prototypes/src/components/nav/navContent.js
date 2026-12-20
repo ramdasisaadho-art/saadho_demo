@@ -19,7 +19,10 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
 
 /**
  * @typedef {{ label: string, href: string }} NavLink
- * @typedef {{ label: string, items: NavLink[] }} NavGroup
+ * @typedef {NavLink & { note?: string }} NavPage
+ *   note: a word or two about a section's page, not part of its name ("Foundational"):
+ *         drawn after the name in a quieter voice wherever the page is listed (LinkName)
+ * @typedef {{ label: string, items: NavPage[] }} NavGroup
  *   label: a small title over its links; '' for links that stand without one
  * @typedef {{ src: string, alt: string, position?: string, focus?: string }} NavPhoto
  *   position: how the photo is framed (CSS object-position)
@@ -29,7 +32,7 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  *   key: string,              unique, safe as an id; also what the current page matches
  *   label: string,
  *   href: string,             the section's own page (the link itself)
- *   items: NavLink[],         all its pages, in order: with any, a panel on laptops and a
+ *   items: NavPage[],         all its pages, in order: with any, a panel on laptops and a
  *                             level on phones; with none, a plain link
  *   groups: NavGroup[],       the same pages, in their groups, for showing them
  *   footer: { hint: string, label: string, href: string } | null,   a helpful line under them
@@ -58,7 +61,7 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  * }} NavContent
  *
  * The CMS sends the same shape, except that:
- *   sections[].items     may hold groups among the links: { label, items: NavLink[] }
+ *   sections[].items     may hold groups among the pages: { label, items: NavPage[] }
  *   live.section, tabBar[].section and footer.sections name sections by key:
  *     { live: { section, label?, href? }, footer: { sections?: [key…] } }
  *   tabBar[]             is { section, icon, label? } for a section, or { key, label, href,
@@ -86,6 +89,13 @@ function toLink(raw, where) {
   return null;
 }
 
+/** A section's page: its link, and its note if it has one. */
+function toPage(raw, where) {
+  const link = toLink(raw, where);
+  const note = text(raw?.note);
+  return link && note ? { ...link, note } : link;
+}
+
 /**
  * A section's pages: links, and groups of links ({ label, items }). Links before the first
  * group stand in a group with no label; links after a group stand in a new one. Empty groups
@@ -97,13 +107,13 @@ function toGroups(rawItems, where) {
     const at = `${where} page ${i + 1}`;
     if (Array.isArray(r?.items)) {
       const label = text(r.label);
-      const items = r.items.map((l, j) => toLink(l, `${at} link ${j + 1}`)).filter(Boolean);
+      const items = r.items.map((l, j) => toPage(l, `${at} link ${j + 1}`)).filter(Boolean);
       if (!label) warn(`${at}: a group needs a label; its links stand without one`);
       if (items.length) groups.push({ label, items });
       else warn(`${at}: the group "${label}" has no links, so it was left out`);
       return;
     }
-    const link = toLink(r, at);
+    const link = toPage(r, at);
     if (!link) return;
     const last = groups[groups.length - 1];
     if (last && !last.label) last.items.push(link);

@@ -88,6 +88,8 @@ beside each moment.
 on the page**: the concept's own.
 
 **On the page:** both traced into vectors by `prototypes/scripts/trace-night-flow-marks.py`
-(from `assests/night-flow-marks/`) into `prototypes/src/components/program/flow/marks/`
+(from `assests/night-flow-marks/`) into `prototypes/src/components/program/marks/`
 (`ember.svg`, `thread.svg`), in their own colours; the page adds their glow. To try another,
-run the script with its name (`ember-3`, `thread-2`) and look at it beside the others.
+run the script with its name (`ember-3`, `thread-2`) and look at it beside the others. All four
+threads are also traced in ink (`thread-1-ink.svg` … `thread-4-ink.svg`), for the process
+path's way on the paper: the copper one is its default, the others its studies.

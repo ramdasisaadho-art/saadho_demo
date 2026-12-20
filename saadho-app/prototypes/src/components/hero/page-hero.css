@@ -74,9 +74,14 @@
 /* Dark where the words and the header sit, so both read on any photo: the header's glass
    at the top, the facts and words at the foot, a little ground on the words' side, and
    a trace of morning light at the top right. The very foot is the bark itself, so the hero
-   runs on into a night section below without a seam */
+   runs on into a night section below without a seam. Each layer is named, so the centred
+   words (hero--centred) can move the ground under them and leave the rest */
 .hero__shade {
   --dark: var(--bark);
+  --shade-light: radial-gradient(55% 45% at 85% 0%, color-mix(in srgb, var(--on-dark) 14%, transparent), transparent 70%);
+  --shade-top: linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), color-mix(in srgb, var(--dark) 20%, transparent) 12%, transparent 24%);
+  --shade-foot: linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 88%, transparent) 7%, color-mix(in srgb, var(--dark) 60%, transparent) 30%, transparent 62%);
+  --shade-ground: linear-gradient(90deg, color-mix(in srgb, var(--dark) 45%, transparent), transparent 55%);
   position: absolute;
   /* A little past the foot, where the hero's own edge cuts it: when that edge falls on a
      fraction of a device pixel, the drifting photo fills the last row of pixels and the shade
@@ -84,11 +89,7 @@
      below */
   inset: 0 0 -2px;
   z-index: -1;
-  background:
-    radial-gradient(55% 45% at 85% 0%, color-mix(in srgb, var(--on-dark) 14%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--dark) 55%, transparent), color-mix(in srgb, var(--dark) 20%, transparent) 12%, transparent 24%),
-    linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 88%, transparent) 7%, color-mix(in srgb, var(--dark) 60%, transparent) 30%, transparent 62%),
-    linear-gradient(90deg, color-mix(in srgb, var(--dark) 45%, transparent), transparent 55%);
+  background: var(--shade-light), var(--shade-top), var(--shade-foot), var(--shade-ground);
 }
 
 /* ---------- The words ---------- */
@@ -284,5 +285,61 @@
 @media (max-height: 520px) and (min-width: 601px) {
   .hero__copy {
     max-width: 44vw;
+  }
+}
+
+/* ---------- Centred (hero--centred, align 'centre'): the words down the middle ----------
+   Low over the photo's darkened foot, under its subject, so the subject keeps the screen
+   above them whichever side it stands. With no side of dark to lean on, the foot's fade is a
+   little deeper, and the ground moves from the words' side to beneath them: a pool of dark
+   in the middle of the foot, where the words cross whatever the subject lets fall there */
+.hero--centred .hero__shade {
+  --shade-foot: linear-gradient(0deg, var(--dark), color-mix(in srgb, var(--dark) 90%, transparent) 8%, color-mix(in srgb, var(--dark) 68%, transparent) 32%, transparent 64%);
+  --shade-ground: radial-gradient(45% 36% at 50% 80%, color-mix(in srgb, var(--dark) 50%, transparent), transparent);
+}
+
+/* Each line keeps its own measure, centred; the column itself takes the width (also on a
+   phone on its side, where the words would otherwise keep to the left) */
+.hero--centred .hero__copy {
+  max-width: none;
+  text-align: center;
+}
+
+.hero--centred .hero__title,
+.hero--centred .hero__byline,
+.hero--centred .hero__lede {
+  margin-inline: auto;
+}
+
+/* Centred lines read best of a like length: the title is balanced already (base.css), and so
+   are the byline and the lede here */
+.hero--centred .hero__byline,
+.hero--centred .hero__lede {
+  text-wrap: balance;
+}
+
+/* The subject stands above the words, not beside them, so the title keeps no column: it runs
+   wide, and a long one takes two lines, not four, staying low and clear of the subject */
+.hero--centred .hero__title {
+  max-width: 14em;
+}
+
+.hero--centred .hero__ctas {
+  justify-content: center;
+}
+
+/* The facts follow the words to the middle (text-align is inherited, so any strip does) */
+.hero--centred .hero__strip {
+  text-align: center;
+}
+
+/* A screen more than twice as wide as it is tall (a laptop's browser under its bars): a photo
+   filling the width shows only its upper part, so a subject there comes down to the words.
+   The byline and the lede step out, as on short phones, and the title keeps clear under it.
+   A phone on its side scrolls its opening anyway, so keeps them */
+@media (min-aspect-ratio: 2/1) and (min-height: 521px) {
+  .hero--centred .hero__byline,
+  .hero--centred .hero__lede {
+    display: none;
   }
 }

@@ -93,6 +93,12 @@
   color: var(--clay-700);
 }
 
+/* A group's title (LinkGroups) keeps a little air above it, so it reads with the pages under it
+   rather than with the section's name over them (as in the phone menu) */
+.tab-tray__label {
+  margin-top: 10px;
+}
+
 .tab-tray__more {
   margin-top: 10px;
   padding-block: 6px;

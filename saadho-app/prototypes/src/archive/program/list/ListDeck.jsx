@@ -8,7 +8,7 @@ import { Lines } from '../../../components/program/Lines.jsx';
 import { SectionHead, headingId } from '../../../components/program/SectionHead.jsx';
 import { SectionCta } from '../../../components/program/SectionCta.jsx';
 import { Invocation } from '../../../components/program/prose/Invocation.jsx';
-import { useDeck } from '../../../components/program/list/useDeck.js';
+import { useDeck } from '../../../components/program/useDeck.js';
 import './list-deck.css';
 
 /**

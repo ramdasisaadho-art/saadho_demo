@@ -13,7 +13,8 @@ import './section-panel.css';
  *
  * Each item owns its panel (so Tab moves from a link into its pages); all panels sit
  * in the same place inside the sheet. Its height follows its contents, never below the
- * photo's minimum: while open, it reports its height (onHeight) so the sheet fits it.
+ * photo's minimum nor past the screen's foot (a longer list scrolls in place): while open,
+ * it reports its height (onHeight) so the sheet fits it.
  *
  * section: a NavSection (navContent.js); open: this panel is the one on show.
  * current: the address of the page you're on (its row is marked, if it is among these).

@@ -6,22 +6,25 @@ import './page-hero.css';
 
 /**
  * A page's opening: one full screen, the photo edge to edge under a dark fade at the top (so
- * the header reads) and at the foot. The title comes into focus word by word on the left,
- * then the byline and the lede, the calls one by one, and the facts along the bottom. The
- * section is `data-nav="dark"`, so the header and bottom bar turn light over it.
+ * the header reads) and at the foot. The title comes into focus word by word, then the byline
+ * and the lede, the calls one by one, and the facts along the bottom. The section is
+ * `data-nav="dark"`, so the header and bottom bar turn light over it.
  *
  * content: { photo, title, byline?, lede? }. photo is { src, alt, position, positionNarrow? };
  *          positionNarrow frames it for the stacked layout on phones and tablets. byline: a
  *          short line in the serif close under the title ('With Gurudev Sri Anish'); lede: a
  *          sentence or two under that. Without a lede the title is set as a name, on one line
  *          where there is room (hero__title--wide).
+ * align:   where the words stand. 'start' (the default): on the left, beside the photo's
+ *          subject, on a little ground of dark at that side. 'centre': down the middle, low
+ *          over the photo's darkened foot, under its subject (hero--centred).
  * actions: the calls, in order (usually Buttons). Each arrives on its own.
  * facts:   what sits on the hairline along the bottom (usually a FactStrip with `arrive`).
  * scene / columnRef: for pages whose calls open panels from the hero (components/unfold):
  *          the open panel (data-unfold-scene) and the words' column it unfolds from. Every
  *          part carries data-unfold-fade, so the words dissolve while a panel is open.
  */
-export function PageHero({ content: hero, actions = [], facts, scene, columnRef }) {
+export function PageHero({ content: hero, align = 'start', actions = [], facts, scene, columnRef }) {
   const titleRef = useRef(null);
   const waiting = useSceneWait(hero.photo?.src, titleRef);
   const words = hero.title.split(' ');
@@ -29,7 +32,7 @@ export function PageHero({ content: hero, actions = [], facts, scene, columnRef 
   const lede = hero.lede?.replaceAll('—', '⁠—');
   return (
     <section
-      className={cx('hero', waiting && 'is-waiting')}
+      className={cx('hero', align === 'centre' && 'hero--centred', waiting && 'is-waiting')}
       aria-labelledby="hero-title"
       data-unfold-scene={scene}
       data-nav="dark"

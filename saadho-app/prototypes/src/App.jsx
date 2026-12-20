@@ -3,6 +3,7 @@ import { Navbar } from './components/nav/header/Navbar.jsx';
 import { TabBar } from './components/nav/tabbar/TabBar.jsx';
 import { BAR_LOOK, TRAY_DESIGN } from './components/nav/tabbar/barLook.js';
 import { MenuOverlay } from './components/nav/menu/MenuOverlay.jsx';
+import { DEFAULT_MARK_SET, MarkSetContext } from './components/icons/markSets.js';
 import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
 import { TypeSpecimen } from './pages/specimen/TypeSpecimen.jsx';
@@ -37,8 +38,8 @@ import { trayOf } from './study/study.js';
     #/satsang                         the Satsang page (with its dark footer)
     #/programs/panchakshari           the Panchakshari program page; any other address shows the
                                       Mahashivratri program page (routes.js)
-    ?study=1, ?<kind>=, ?theme=, ?shrine=, ?tz=   study the program pages' designs, themes and
-                                      time zones (src/study/study.js)
+    ?study=1, ?<kind>=, ?theme=, ?shrine=, ?tz=, ?marks=   study the program pages' designs,
+                                      themes, time zones and markers (src/study/study.js)
     #/archive                         the designs set aside, in one gallery (src/archive)
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
@@ -86,9 +87,9 @@ document.documentElement.dataset.tabbar = BAR_LOOK;
 document.documentElement.dataset.tray = trayOf(params) ?? TRAY_DESIGN;
 
 // Following an attribute of <html> as it changes (the MutationObserver), for what a page
-// elsewhere may change. Archive: the bar looks the archive's gallery tries (src/archive/nav;
-// the site's own is always brush-contrast). Prototype: the card's designs the study switcher
-// tries (data-tray)
+// elsewhere may change: the page's mark set (data-marks, icons/markSets.js). Archive: the bar
+// looks the archive's gallery tries (src/archive/nav; the site's own is always brush-contrast).
+// Prototype: the card's designs the study switcher tries (data-tray)
 function useRootData(name) {
   const [value, setValue] = useState(() => document.documentElement.dataset[name] ?? null);
   useLayoutEffect(() => {
@@ -150,6 +151,8 @@ export default function App() {
   // phone on its side, where the bar steps aside and the ☰ stays.
   const barLook = useRootData('tabbar');
   const trayDesign = useRootData('tray');
+  // The page's markers (a flame, a bead), drawn alike in the page and outside it (the bar's cards)
+  const marks = useRootData('marks');
   const barHidden = useMediaQuery(TABBAR_HIDDEN);
   // Archive: startsWith('brush') is for the gallery's bar looks (src/archive/nav); the live look is brush-contrast
   const menuInBar = Boolean(barLook?.startsWith('brush')) && !barHidden;
@@ -200,68 +203,70 @@ export default function App() {
     }
   }, [menuOpen, menuInBar]);
   return (
-    <NavContentProvider content={navContent}>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Navbar
-        active={route.active}
-        activeHref={route.href}
-        user={user}
-        onSignIn={signIn}
-        onSignOut={signOut}
-        surface={surface}
-        glassTone={params.get('glass') === 'light' ? 'light' : 'auto'}
-        scrolled={scrolled}
-        menuOpen={menuOpen}
-        menuDelay={menuDelay}
-        onToggleMenu={toggleMenu}
-        burgerRef={burgerRef}
-        rowRef={navRow}
-        compact={compact}
-        menuInBar={menuInBar}
-        pulse={menuOpen ? menuPulse : null}
-      />
-      {/* The page rests behind the open menu: out of reach of focus and readers */}
-      <div inert={menuOpen}>
-        {/* Keyed by route, so a page arrives afresh (its hero plays again) as you go to it */}
-        {/* A page loaded on demand (the archive's gallery) shows nothing until it arrives */}
-        <Suspense fallback={null}>
-          {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
-        </Suspense>
-        <Footer />
-      </div>
-      <MenuOverlay
-        open={menuOpen}
-        origin={menuOrigin}
-        onClose={closeMenu}
-        view={menuView}
-        onViewChange={setMenuView}
-        feature={params.get('menu') === 'next' ? { session: next, status } : null}
-        live={live}
-        active={route.active}
-        activeHref={route.href}
-        user={user}
-        onSignIn={signIn}
-        onSignOut={signOut}
-        returnFocusRef={openerRef}
-        onPulse={setMenuPulse}
-      />
-      {/* The bar rises once you scroll, or is there from the top where its Menu is the way
-          into the menu; it steps away while the menu is open: the header's × closes it */}
-      <TabBar
-        active={route.active}
-        activeHref={route.href}
-        shown={(scrolled || menuInBar) && !menuOpen}
-        surface={surfaceBelow}
-        user={user}
-        live={live}
-        textOnly={params.get('bar') === 'text'}
-        menuOpen={menuOpen}
-        onToggleMenu={toggleMenu}
-        menuRef={barMenuRef}
-        trayDesign={trayDesign ?? TRAY_DESIGN}
-      />
-    </NavContentProvider>
+    <MarkSetContext.Provider value={marks ?? DEFAULT_MARK_SET}>
+      <NavContentProvider content={navContent}>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Navbar
+          active={route.active}
+          activeHref={route.href}
+          user={user}
+          onSignIn={signIn}
+          onSignOut={signOut}
+          surface={surface}
+          glassTone={params.get('glass') === 'light' ? 'light' : 'auto'}
+          scrolled={scrolled}
+          menuOpen={menuOpen}
+          menuDelay={menuDelay}
+          onToggleMenu={toggleMenu}
+          burgerRef={burgerRef}
+          rowRef={navRow}
+          compact={compact}
+          menuInBar={menuInBar}
+          pulse={menuOpen ? menuPulse : null}
+        />
+        {/* The page rests behind the open menu: out of reach of focus and readers */}
+        <div inert={menuOpen}>
+          {/* Keyed by route, so a page arrives afresh (its hero plays again) as you go to it */}
+          {/* A page loaded on demand (the archive's gallery) shows nothing until it arrives */}
+          <Suspense fallback={null}>
+            {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
+          </Suspense>
+          <Footer />
+        </div>
+        <MenuOverlay
+          open={menuOpen}
+          origin={menuOrigin}
+          onClose={closeMenu}
+          view={menuView}
+          onViewChange={setMenuView}
+          feature={params.get('menu') === 'next' ? { session: next, status } : null}
+          live={live}
+          active={route.active}
+          activeHref={route.href}
+          user={user}
+          onSignIn={signIn}
+          onSignOut={signOut}
+          returnFocusRef={openerRef}
+          onPulse={setMenuPulse}
+        />
+        {/* The bar rises once you scroll, or is there from the top where its Menu is the way
+            into the menu; it steps away while the menu is open: the header's × closes it */}
+        <TabBar
+          active={route.active}
+          activeHref={route.href}
+          shown={(scrolled || menuInBar) && !menuOpen}
+          surface={surfaceBelow}
+          user={user}
+          live={live}
+          textOnly={params.get('bar') === 'text'}
+          menuOpen={menuOpen}
+          onToggleMenu={toggleMenu}
+          menuRef={barMenuRef}
+          trayDesign={trayDesign ?? TRAY_DESIGN}
+        />
+      </NavContentProvider>
+    </MarkSetContext.Provider>
   );
 }

@@ -1,16 +1,19 @@
 import { LinkGroups } from '../LinkGroups.jsx';
+import { LinkName } from '../LinkName.jsx';
 import { Logo } from '../Logo.jsx';
 import { Button } from '../Button.jsx';
 import { useNavContent } from '../nav/navContent.js';
 import { useMoreLinks } from './useMoreLinks.js';
 import './footer-links.css';
 
-/** A list of links, plain. */
+/** A list of links, plain (a page's note after its name: LinkName). */
 const LinkList = ({ items }) => (
   <ul>
     {items.map((l) => (
       <li key={l.href + l.label}>
-        <a href={l.href}>{l.label}</a>
+        <a href={l.href}>
+          <LinkName link={l} />
+        </a>
       </li>
     ))}
   </ul>

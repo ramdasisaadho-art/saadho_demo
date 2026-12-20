@@ -12,7 +12,14 @@ const EMAIL = 'programs@saadho.org';
 export const mahashivratri = {
   // The violet night after dusk (styles/theme.css, Page themes)
   theme: 'nightfall',
+  // Its flames and rudraksha the client's, brushed in gold leaf: the flame in the leaf, the bead
+  // in the clay (components/icons/markSets.js; still under study: ?study=1&marks=…)
+  marks: 'leaf-gold',
   hero: {
+    // The words centred low over the photo's dark foot, under Gurudev and the kalash, and no
+    // call: the night's name and its facts open the page, and the Form of Intent waits for the
+    // contribution and the closing
+    design: 'centred',
     // The Maha-abhishekam: Gurudev beside the kalash pouring onto the Shivalinga
     photo: { ...PHOTOS.abhishekam },
     title: 'Mahashivratri 2027',
@@ -108,7 +115,9 @@ export const mahashivratri = {
     },
     {
       kind: 'verse',
-      design: 'prayer',
+      // Chanted line by line on the sand, the client's tripundra with its bindu painted on under
+      // the title (still under study: ?study=1&verse=prayer, the prayer card on the dawn)
+      design: 'chant-bindu',
       id: 'in-the-grace-of-shiva',
       title: 'In the Grace of Shiva',
       lines: [
@@ -120,9 +129,60 @@ export const mahashivratri = {
         'Every moment, my heart cries to hear your sound;',
         'O Shiva, in your love, make me forever bound!',
       ],
-      name: 'Gurudev Sri Anish',
+      name: 'Gurudev',
       // The dawn the poem is set on, along its foot
       backdrop: { ...PAINTINGS.graceOfShivaDawnWide },
+    },
+    {
+      kind: 'gallery',
+      // Under study (?study=1&gallery=…): strip, spread, candle, rows, and the centred row's
+      // lamp, window, glow and niche
+      design: 'strip',
+      id: 'glimpses',
+      navLabel: 'Glimpses',
+      title: 'Glimpses from Mahashivratri',
+      // Prototype: draft copy, pending editorial approval; the photos are placeholders from
+      // past nights (assets.js), and the captions, labels and sentences drafts (the sentences
+      // after the night's own words, in the flow above)
+      intro: 'Moments from the night-long invocation at Saadho Ashram.',
+      photos: [
+        {
+          ...PHOTOS.glimpseAbhishekam,
+          label: 'Maha-abhishekam',
+          caption: 'Maha-abhishekam with Gurudev',
+          text: 'Prayers and devotion offered at the feet of Shiva, in the presence of Gurudev.',
+        },
+        {
+          ...PHOTOS.glimpseOffering,
+          label: 'The offering',
+          caption: 'Offerings to Shiva in the night',
+          text: 'Through the night the Shivalinga is bathed and adorned, an offering of the heart.',
+        },
+        {
+          ...PHOTOS.glimpseGarlanded,
+          label: 'The shrine',
+          caption: 'The Shivalinga, garlanded for the night',
+          text: 'Marigolds and rudraksha, and a lamp kept burning before Him.',
+        },
+        {
+          ...PHOTOS.glimpseBliss,
+          label: 'Kirtan',
+          caption: 'Lost in the Kirtan',
+          text: 'The sacred chants rise, and their vibrations awaken the heart.',
+        },
+        {
+          ...PHOTOS.glimpseSwayambhu,
+          label: 'The temple',
+          caption: 'Swayambhu Shiva in the ashram temple',
+          text: 'Lamps lit all around Him as the night deepens.',
+        },
+        {
+          ...PHOTOS.glimpseSeekers,
+          label: 'Satsang',
+          caption: 'With the Sangha',
+          text: 'One night, one Sangha, in the presence of Gurudev.',
+        },
+      ],
     },
     {
       kind: 'related',
@@ -147,8 +207,9 @@ export const mahashivratri = {
     },
     {
       kind: 'process',
-      // The steps as quiet columns on one stroke of the brush, the flame at the arrival
-      design: 'line',
+      // The steps down one hand-drawn path, each by its dot and the last by the flame it ends
+      // in, over the misty Himalaya along the section's foot (still under study: ?study=1&process=…)
+      design: 'path-misty',
       id: 'registration',
       navLabel: 'How to apply',
       title: 'Registration & Participation Process',
@@ -171,12 +232,14 @@ export const mahashivratri = {
           text: 'If your application is approved, the Ashram team will get in touch with you and guide you through the remaining participation formalities.',
         },
       ],
+      // The misty Himalaya the path lies over, along the section's foot
+      backdrop: { ...PAINTINGS.mistyMountains },
     },
     {
       kind: 'contribution',
-      // The terms as rows by a flame; the figure and the call on a pane of the page's night that
-      // rides the screen's foot while they are read, then settles after them
-      design: 'dock-night',
+      // The facts side by side under the figure (still under study: ?study=1&contribution=…,
+      // e.g. dock-night, the terms by a flame and the call on a pane of the night)
+      design: 'terms',
       id: 'contribution',
       title: 'Contribution',
       amounts: [{ label: 'Sadhaks in India', value: '₹13,000' }],
@@ -219,6 +282,6 @@ export const mahashivratri = {
     // A Shivalinga in watercolour over the page's last word, as on Panchakshari
     painting: { ...PAINTINGS.lingaHalo },
     mark: 'flame',
-    quote: { text: 'The purpose of every incarnation is to awaken the Shivattva within.', name: 'Gurudev Sri Anish' },
+    quote: { text: 'The purpose of every incarnation is to awaken the Shivattva within.', name: 'Gurudev' },
   },
 };

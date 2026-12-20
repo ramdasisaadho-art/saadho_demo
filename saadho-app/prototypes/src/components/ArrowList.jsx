@@ -2,6 +2,7 @@ import { cx } from '../lib/cx.js';
 import { ArrowIcon } from './icons/BrushIcons.jsx';
 import { Ornament } from './icons/Ornament.jsx';
 import { LinkGroups } from './LinkGroups.jsx';
+import { LinkName } from './LinkName.jsx';
 import './arrow-list.css';
 
 // A row's voice at each size: the light serif, a step smaller in the small card
@@ -17,7 +18,9 @@ function Rows({ items, from, type, current, onNavigate }) {
           <li key={l.href + l.label} style={{ '--i': from + i }}>
             <a className={type} href={l.href} aria-current={here ? 'page' : undefined} onClick={onNavigate}>
               {here && <Ornament name="dot" className="arrow-list__here" />}
-              <span>{l.label}</span>
+              <span>
+                <LinkName link={l} />
+              </span>
               <ArrowIcon />
             </a>
           </li>
@@ -31,7 +34,7 @@ function Rows({ items, from, type, current, onNavigate }) {
  * Rows of pages in the light serif voice (ROW_TYPE, arrow-list.css). Hovering a row, the others
  * step back; yours leans in and turns clay as a small brush arrow is drawn on beside it.
  *
- * items:    [{ label, href }]
+ * items:    [{ label, href, note? }] (a note follows the name: LinkName)
  * groups:   [{ label, items }] instead of items: each group's title over its rows
  *           (LinkGroups), the rows counting on through them
  * size:     'md' (the header's section panels) | 'sm' (the small account card)

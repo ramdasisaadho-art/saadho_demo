@@ -1,4 +1,5 @@
 import { Ornament } from '../../../icons/Ornament.jsx';
+import { LinkName } from '../../../LinkName.jsx';
 import { TabTray } from '../TabTray.jsx';
 import { useTrayMala } from './useTrayMala.js';
 import './tray-mala.css';
@@ -13,7 +14,9 @@ function Bead({ page, at, current, open, onNavigate }) {
         <span className="tray-mala__seat">
           <Ornament name="dot" drawn={open} className="tray-mala__bead" />
         </span>
-        <span className="tray-mala__name">{page.label}</span>
+        <span className="tray-mala__name">
+          <LinkName link={page} />
+        </span>
       </a>
     </li>
   );

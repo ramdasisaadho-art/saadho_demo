@@ -1,4 +1,4 @@
-/* Verse as a chant (VerseChant.jsx): on the sand, the poem centred under the tripundra, each
+/* Verse as a chant (VerseChant.jsx): on the sand, the poem centred under its mark, each
    line coming into full ink as it is read, the name signed between two strokes of the brush. */
 
 .verse-chant {
@@ -12,20 +12,6 @@
   --verse-w: 44rem;
   /* Where the scroll can't drive the ink: from one line coming up to the next */
   --verse-pace: var(--dur);
-}
-
-/* The tripundra under the title, painted on as the section arrives: Shiva's mark over his
-   poem, in the clay of the page's labels */
-.verse-chant__mark {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--section-title-gap);
-  color: var(--section-accent);
-}
-
-/* About as wide as a short word of the title, growing with it (geometry) */
-.verse-chant__tripundra {
-  width: clamp(72px, 72px + 16 * var(--type-grow), 88px);
 }
 
 /* ---------- The poem ---------- */

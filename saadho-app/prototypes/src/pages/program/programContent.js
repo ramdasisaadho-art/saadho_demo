@@ -1,5 +1,6 @@
 import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
 import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
+import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js';
 
 /*
   A program page's content (its typedefs first), checked once (see ProgramContent below). Like
@@ -23,11 +24,19 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} [theme]  the page's colour theme: the name of a block in styles/theme.css
  *   (Page themes), put on <html> as data-theme (lib/pageTheme.js); default 'dusk'. A name with
  *   no block there wears the base palette
- * @property {{ photo: { src: string, alt: string, position?: string, positionNarrow?: string },
+ * @property {string} [marks]  how the page's markers are drawn: the name of a set in
+ *   components/icons/markSets.js (MARK_SETS), which says what a flame or a bead is on it, put
+ *   on <html> as data-marks; default 'brush', the brush's own. A name with no set draws those
+ * @property {{ design?: string,
+ *              photo: { src: string, alt: string, position?: string, positionNarrow?: string },
  *              title: string, byline?: string, lede?: string }} hero
- *   photo.positionNarrow frames it for the stacked layout on phones and tablets; byline: a short
- *   line in the serif under the title ('With Gurudev Sri Anish'); lede: a sentence or two
- * @property {ProgramCta} cta          the program's one call, in the hero and at the close
+ *   drawn in the design it names (`design`: one of HERO_DESIGNS in components/hero/heroes.js,
+ *   the first when left out or unknown: the words on the left with the call; 'centred' sets
+ *   them down the middle, with no call); photo.positionNarrow frames it for the stacked layout
+ *   on phones and tablets; byline: a short line in the serif under the title ('With Gurudev Sri
+ *   Anish'); lede: a sentence or two
+ * @property {ProgramCta} cta          the program's one call, in the hero (where its design has
+ *   one) and at the close
  * @property {string} factsLabel        what the hero's facts are about, for screen readers
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
@@ -135,6 +144,10 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  *   for one, and decorative
  * @property {ProgramCta} [cta]
  * @property {string} [note]
+ * @property {{ src: string, focus?: string, width?: number, height?: number }} [backdrop]  a
+ *   very pale painting the steps may stand over, as a passage's backdrop (painted on the page's
+ *   paper): a design that lays a ground lays it along the section's foot, and the others leave
+ *   it out
  *
  * @typedef {object} StepsSection  needs one step at least
  * @property {'steps'} kind
@@ -262,8 +275,31 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {ProgramCta} [cta]
  * @property {string} [note]     a quiet line under the call
  *
+ * @typedef {object} GallerySection  glimpses of an event in photographs; needs one photo
+ * @property {'gallery'} kind
+ * @property {string} id
+ * @property {string} [eyebrow]
+ * @property {string} title
+ * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  as a prose's lede
+ * @property {GalleryPhoto[]} photos  in the order the editor set
+ * @property {string} [earlier]  what a design that names its way back through the photos calls
+ *   it ('Earlier': the night's photos run in its order, dusk to dawn)
+ * @property {string} [later]    and its way on ('Later')
+ *
+ * @typedef {object} GalleryPhoto
+ * @property {string} src
+ * @property {string} alt  what it shows; one without is given its caption, so it still says something
+ * @property {number} [width]   its size in pixels, kept only as a pair (the CMS sends both):
+ * @property {number} [height]  a design holds its shape while it loads and lays mixed shapes
+ *   without cropping them; without them a design takes it as a landscape
+ * @property {string} [position]  how it is framed where a design crops it ('50% 30%')
+ * @property {string} [caption]   a few words under it, which a design may set as the photo's name
+ * @property {string} [label]     a word or two over the caption naming the moment ('Kirtan'),
+ *   which a design that sets the caption large may set above it as its overline
+ * @property {string} [text]      a sentence about it, which such a design may set under the caption
+ *
  * @typedef {ProseSection | ListSection | MantraSection | StepsSection | ProcessSection | ScheduleSection | FaqSection |
- *   FlowSection | VerseSection | RelatedSection | ContributionSection} ProgramSection
+ *   FlowSection | VerseSection | RelatedSection | ContributionSection | GallerySection} ProgramSection
  */
 
 const warn = warnIn('program content');
@@ -285,6 +321,10 @@ const YOURS = 'your time';
     content doesn't say */
 const FAQ_SHOW_ALL = 'Show all answers';
 const FAQ_HIDE_ALL = 'Hide all answers';
+/** What a gallery's way back and way on through its photos say, where a design names them,
+    when the content doesn't say */
+const GALLERY_EARLIER = 'Earlier';
+const GALLERY_LATER = 'Later';
 
 /** An ISO date that is a real day (not 2027-02-30). */
 function isDay(v) {
@@ -507,6 +547,7 @@ const CHECKS = {
       steps,
       cta: toCta(raw.cta),
       note: text(raw.note) || undefined,
+      backdrop: toBackdrop(raw.backdrop, why),
     };
   },
 
@@ -611,6 +652,40 @@ const CHECKS = {
     return { amounts, lines: strings(raw.lines), cta: toCta(raw.cta), note: text(raw.note) || undefined };
   },
 
+  gallery(raw, why) {
+    const photos = list(raw.photos)
+      .map((p, i) => {
+        const at = `${why} photo ${i + 1}`;
+        const src = text(p?.src);
+        if (!src) return void warn(`${at}: needs its src, so it was left out`);
+        const caption = text(p.caption) || undefined;
+        let alt = text(p.alt);
+        if (!alt) {
+          warn(`${at}: needs its alt, so ${caption ? 'its caption stands in' : 'it says nothing to a screen reader'}`);
+          alt = caption ?? '';
+        }
+        const sized = p.width > 0 && p.height > 0;
+        if ((p.width || p.height) && !sized) warn(`${at}: width and height are two positive numbers, so its size was left out`);
+        return {
+          src,
+          alt,
+          ...(sized && { width: Number(p.width), height: Number(p.height) }),
+          position: text(p.position) || undefined,
+          caption,
+          label: text(p.label) || undefined,
+          text: text(p.text) || undefined,
+        };
+      })
+      .filter(Boolean);
+    if (!photos.length) return null;
+    return {
+      intro: toLines(raw.intro) || undefined,
+      photos,
+      earlier: text(raw.earlier) || GALLERY_EARLIER,
+      later: text(raw.later) || GALLERY_LATER,
+    };
+  },
+
   faq(raw, why) {
     const items = list(raw.items)
       .map((it, i) => {
@@ -628,11 +703,12 @@ const CHECKS = {
  * Checks and completes a program's content. `designs` is the registry of section designs the
  * page can draw (components/program/sections.js), kind → { name → component }: a section of a
  * kind it lacks is left out, and one whose `design` its kind lacks is drawn in the kind's
- * first. `closings` is the closing call's, name → component, chosen the same way. Returns the
- * content with `sections` as { kind, design, id, eyebrow?, title, …the kind's fields } and
- * `closing` with its `design`.
+ * first. `closings` is the closing call's, name → component, chosen the same way, and `heroes`
+ * the hero's (components/hero/heroes.js), when given. Returns the content with `sections` as
+ * { kind, design, id, eyebrow?, title, …the kind's fields }, `closing` with its `design` and,
+ * with `heroes`, `hero` with its.
  */
-export function normalizeProgram(input, designs, closings) {
+export function normalizeProgram(input, designs, closings, heroes) {
   const content = input && typeof input === 'object' ? input : {};
   // A section's heading is `${id}-title`, so neither name may be taken by another section
   const used = new Set(RESERVED);
@@ -655,10 +731,25 @@ export function normalizeProgram(input, designs, closings) {
   for (const s of sections) {
     if (s.kind === 'faq') s.items = s.items.map((it) => ({ ...it, a: linkSections(it.a, ids, `faq "${it.q}"`) }));
   }
-  return { ...content, theme: slug(content.theme) || DEFAULT_PAGE_THEME, sections, closing: toClosing(content.closing, closings) };
+  return {
+    ...content,
+    theme: slug(content.theme) || DEFAULT_PAGE_THEME,
+    marks: toMarks(content.marks),
+    hero: heroes && content.hero ? { ...content.hero, design: toDesign(heroes, content.hero.design, 'hero') } : content.hero,
+    sections,
+    closing: toClosing(content.closing, closings),
+  };
 }
 
-/** The name of a design among those `named` (a kind's, or the closing's), or the first. */
+/** The page's mark set (components/icons/markSets.js), or the brush's when it names none there is. */
+function toMarks(raw) {
+  const name = slug(raw);
+  if (Object.hasOwn(MARK_SETS, name)) return name;
+  if (name) warn(`marks: no set "${name}", so the brush's markers are drawn`);
+  return DEFAULT_MARK_SET;
+}
+
+/** The name of a design among those `named` (a kind's, the closing's or the hero's), or the first. */
 function toDesign(named, raw, why) {
   const asked = text(raw);
   if (Object.hasOwn(named, asked)) return asked;

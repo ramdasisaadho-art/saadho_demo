@@ -206,6 +206,19 @@
   --foot-after: var(--bark);
 }
 
+/* Before the night, the painting runs down to its foot rather than fading into its own paper,
+   and the night comes up over its last stretch, slowly at first: the mountains darken into the
+   night as at dusk. (Faded into the cream first, the join passed through a band of grey) */
+.program-section--footed:has(+ .program-section--night) .program-section__foot {
+  -webkit-mask-image: linear-gradient(transparent, #000 30%);
+  mask-image: linear-gradient(transparent, #000 30%);
+}
+
+.program-section--footed:has(+ .program-section--night)::after {
+  height: calc(var(--section-y) * 1.5);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bark) 70%, transparent) 55%, var(--bark));
+}
+
 .program-section__foot {
   position: absolute;
   z-index: -1;

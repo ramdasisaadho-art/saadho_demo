@@ -123,11 +123,31 @@ And the two grounds the night ends in, each from edge to edge:
 A moment without a painting is drawn without one, and without the daybreak the flow's foot is
 a glow. The thread's embers are an icon set: [the night's markers](../icons/mahashivratri/night-flow-markers/prompt.md).
 
+### The Sacred Flow of the Night: in more colour (a storyboard)
+
+The same six scenes repainted so each moment has its own colours and, read down the section,
+they tell the night from dusk to dawn: one folder with the section's snapshots, the scenes and
+the daybreak as they are on the page, and the "Why this night" Shivalinga as a style reference.
+
+| Prompt | What it tries | Status |
+| --- | --- | --- |
+| [The night's colour journey, and its variants](mahashivratri/night-flow-storyboard/prompt.md) | Four colour arcs (dusk to dawn; the ritual's pigments; jewel lamps; the whole storyboard on one sheet) and two style variants in the manner of the Shivalinga, same composition | Prompts to try |
+
 ### The Sacred Flow of the Night: the vigil (on the page)
 
 | Idea | What it shows | Status |
 | --- | --- | --- |
 | [Dawn over the Dhauladhar](mahashivratri/night-flow-dawn/prompt.md) | First light on the ridge, behind the night's culmination | Optional: the section already draws its dawn as a glow |
+
+### Registration & Participation Process
+
+The client's own painting; no prompt was kept. It is painted on the page's cream paper rather
+than the night, so its edges are the paper (about #FAF2E0 against the page's #FEF2DC) and
+dissolve into it with no box.
+
+| Painting | What it shows | Status |
+| --- | --- | --- |
+| `assests/paintings/misty-mountain-panorama.png` (1672 × 941) | The Himalaya in mist on cream paper, very pale: soft white snow peaks over grey-blue ridges and clouds, the empty sky above them half the painting | **On the study** (`?process=path-misty`): along the registration's foot, the steps over it (`prototypes/src/paintings/process/misty-mountains.webp`) |
 
 ## Panchakshari Naad Sadhana
 

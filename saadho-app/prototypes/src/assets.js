@@ -21,6 +21,12 @@ import navPrograms from './photos/nav-sadhana.jpg';
 import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
 import abhishekamHero from './photos/abhishekam-hero.jpg';
+import glimpseAbhishekam from './photos/glimpses/abhishekam.jpg';
+import glimpseOffering from './photos/glimpses/offering.jpg';
+import glimpseGarlanded from './photos/glimpses/garlanded-linga.jpg';
+import glimpseBliss from './photos/glimpses/bliss.jpg';
+import glimpseSwayambhu from './photos/glimpses/swayambhu.jpg';
+import glimpseSeekers from './photos/glimpses/with-seekers.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
 import lingaGlowViolet from './paintings/linga-glow-violet.png';
@@ -40,6 +46,7 @@ import nightFlowDaybreakSunrise from './paintings/night-flow/daybreak-sunrise.we
 import graceOfShivaDawn from './paintings/grace-of-shiva/dawn.webp';
 import nightFlowDaybreakWide from './paintings/night-flow/daybreak-wide.webp';
 import graceOfShivaDawnWide from './paintings/grace-of-shiva/dawn-wide.webp';
+import mistyMountains from './paintings/process/misty-mountains.webp';
 import goldInnerPeace from './paintings/gold-icons/inner-peace.svg';
 import goldFocus from './paintings/gold-icons/focus.svg';
 import goldHarmony from './paintings/gold-icons/harmony-alignment.svg';
@@ -47,6 +54,18 @@ import goldReleaseKarma from './paintings/gold-icons/release-karmic-layers.svg';
 import goldDevotion from './paintings/gold-icons/devotion.svg';
 import goldSattvicFoods from './paintings/gold-icons/sattvic-foods.svg';
 import goldRestfulSleep from './paintings/gold-icons/restful-sleep.svg';
+import markMoonOverWaves from './paintings/gold-marks/moon-over-waves.svg?raw';
+import markMoonOverWavesInk from './paintings/gold-marks/moon-over-waves-ink.svg?raw';
+import markTripundraBindu from './paintings/gold-marks/tripundra-bindu.svg?raw';
+import markTripundraBinduInk from './paintings/gold-marks/tripundra-bindu-ink.svg?raw';
+import markFlameTwo from './paintings/gold-marks/flame-two-tongues.svg?raw';
+import markFlameTwoInk from './paintings/gold-marks/flame-two-tongues-ink.svg?raw';
+import markFlameThree from './paintings/gold-marks/flame-three-tongues.svg?raw';
+import markFlameThreeInk from './paintings/gold-marks/flame-three-tongues-ink.svg?raw';
+import markRudrakshaTassel from './paintings/gold-marks/rudraksha-tassel.svg?raw';
+import markRudrakshaTasselInk from './paintings/gold-marks/rudraksha-tassel-ink.svg?raw';
+import markRudrakshaFaces from './paintings/gold-marks/rudraksha-faces.svg?raw';
+import markRudrakshaFacesInk from './paintings/gold-marks/rudraksha-faces-ink.svg?raw';
 
 /**
  * A stand-in profile photo for previewing a signed-in person with a picture (?avatar=photo).
@@ -76,7 +95,9 @@ export const PHOTOS = {
   // ImageMagick). On laptops, where it fills the width, he then stands beside the words and the
   // foot's dark is cropped; on phones, where it fills the height, his face sits in the top third,
   // clear of the words below, with the kalash pouring beside him. Framed from the top (0%), and
-  // on the right (92%) where it is wider than the screen, so the kalash stays in
+  // on the right (92%) where it is wider than the screen, so the kalash stays in view. The same
+  // framing serves the centred hero (Mahashivratri's): its words sit low, so he and the kalash
+  // stand above them at every width, his face in the upper part of the screen
   abhishekam: {
     src: abhishekamHero,
     alt: 'Gurudev Sri Anish at the Maha-abhishekam, eyes closed, a copper kalash pouring water onto the Shivalinga beside him',
@@ -163,6 +184,57 @@ export const PHOTOS = {
     alt: 'Gurudev with folded hands and eyes closed, in greeting',
     position: '62% 40%',
     focus: '56% 34%',
+  },
+  // Prototype: glimpses of past Mahashivratri nights, placeholders until the CMS sends the
+  // night's own (from assests/gurudev, long edge 1600px at most). Each with its size, so a
+  // gallery holds its shape while it loads and lays mixed shapes without cropping them.
+  // From 6-9950-08ae4a4b.jpg (also the hero's source; sangha-moment-9950 is the same frame)
+  glimpseAbhishekam: {
+    src: glimpseAbhishekam,
+    alt: 'Gurudev at the Maha-abhishekam, a copper kalash pouring onto the Shivalinga, seekers standing in prayer behind',
+    position: '40% 40%',
+    width: 1600,
+    height: 1067,
+  },
+  // From 6-0032-cc51506c.jpg
+  glimpseOffering: {
+    src: glimpseOffering,
+    alt: 'A hand letting an offering fall like golden dust onto the Shivalinga and its silver serpent, lit in the dark',
+    position: '60% 50%',
+    width: 1067,
+    height: 1600,
+  },
+  // From 6-9573-1973dbf0.jpg
+  glimpseGarlanded: {
+    src: glimpseGarlanded,
+    alt: 'The Shivalinga garlanded in marigolds and rudraksha, the tripundra on the stone, a kalash dripping above and a lamp burning before it',
+    position: '58% 50%',
+    width: 1600,
+    height: 1067,
+  },
+  // From gurudev-bliss-9f7158b9.jpg
+  glimpseBliss: {
+    src: glimpseBliss,
+    alt: 'Gurudev with his eyes closed and head tilted back, one hand raised, lost in the moment',
+    position: '44% 30%',
+    width: 900,
+    height: 675,
+  },
+  // From swayambhu-shiva-temple-9570ba04.jpg
+  glimpseSwayambhu: {
+    src: glimpseSwayambhu,
+    alt: 'The Swayambhu Shivalinga in the ashram temple, covered in turmeric and flowers, clay lamps burning around it',
+    position: '50% 55%',
+    width: 1200,
+    height: 1500,
+  },
+  // From gurudev-with-seekers-a269f229.jpg
+  glimpseSeekers: {
+    src: glimpseSeekers,
+    alt: 'Gurudev smiling, seated among seekers in the ashram garden',
+    position: '48% 36%',
+    width: 900,
+    height: 601,
   },
 };
 
@@ -262,6 +334,12 @@ export const PAINTINGS = {
   // under the words (Section's `foot`)
   nightFlowDaybreakWide: { src: nightFlowDaybreakWide, focus: '65% 49%', width: 2172, height: 724 },
   graceOfShivaDawnWide: { src: graceOfShivaDawnWide, focus: '52% 32%', width: 2172, height: 724 },
+  // Prototype: the Himalaya in mist on cream paper, very pale: soft white snow peaks over
+  // grey-blue ridges and clouds, the sky above them half the painting and the paper's own colour
+  // (src/paintings/process/misty-mountains.webp, 1600×900, from
+  // ../assests/paintings/misty-mountain-panorama.png). A quiet ground for the registration's
+  // steps, along its foot; tried on the study (?process=path-misty, lent by src/study/study.js)
+  mistyMountains: { src: mistyMountains, width: 1600, height: 900 },
 };
 
 /**
@@ -287,4 +365,33 @@ export const GOLD_ICONS = {
   sattvicFoods: goldSattvicFoods,
   // A crescent moon and a star over the waves
   restfulSleep: goldRestfulSleep,
+};
+
+/**
+ * The client's marks brushed in gold leaf on a dark ground, traced as vectors
+ * (src/paintings/gold-marks, by scripts/trace-gold-marks.py from ../assests/gold-marks): a mark
+ * to set under a title, as the tripundra is under the poem's, and the markers the page's mark
+ * sets draw in place of the brush's flame and bead (icons/markSets.js). Each in two forms:
+ * `ink`, the paint as one shape in the colour of the words round it (a flame's in the
+ * ornament's gold, as the brush's flame), and `gold`, the leaf in its own tones; both the paint
+ * only, on transparency. Kept as markup (?raw), since Ornament lays them inline, by their names
+ * here ('-gold' for the leaf), so the ink takes the page's colour and the parts are painted on
+ * apart: a title mark's strokes and then its disc, a marker's strokes one by one. Decorative.
+ */
+export const GOLD_MARKS = {
+  // A full moon (or the bindu) over two brushed waves, the logo's waves; 102 × 55
+  'moon-over-waves': { ink: markMoonOverWavesInk, gold: markMoonOverWaves },
+  // The tripundra as three long brushed bands, the middle one broken by the bindu; 90 × 57
+  'tripundra-bindu': { ink: markTripundraBinduInk, gold: markTripundraBindu },
+  // The markers, each in the brush marker's box (ornaments.js), its paint where the brush's is,
+  // filling a little more of it (open brushed strokes weigh less than the brush's solid marks).
+  // A tall flame of two brushed tongues, the smaller inside the curve of the larger; 10 × 14
+  'flame-two-tongues': { ink: markFlameTwoInk, gold: markFlameTwo },
+  // A flame of three nested tongues, in a paler, sepia leaf; 10 × 14
+  'flame-three-tongues': { ink: markFlameThreeInk, gold: markFlameThree },
+  // The rudraksha as a brushed ring, open at its top left, the box's width; the tassel of three
+  // strokes under it hangs below the box, as a tassel hangs below a bead; 10 × 10
+  'rudraksha-tassel': { ink: markRudrakshaTasselInk, gold: markRudrakshaTassel },
+  // The rudraksha drawn as its faces (mukhi): four curved strokes making a sphere; 10 × 10
+  'rudraksha-faces': { ink: markRudrakshaFacesInk, gold: markRudrakshaFaces },
 };

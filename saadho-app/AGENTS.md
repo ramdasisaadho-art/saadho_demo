@@ -128,8 +128,8 @@ Components must not know what the content is. They render whatever the content g
   is guaranteed.
 - **Reuse before you write.** Check `src/components/` first: Button (incl. `tint`), Avatar
   (incl. `pressable`), BloomPhoto (incl. `inView`), ArrowList, MoreLink, Quote, SignOutButton, FactLine,
-  FactStrip, ClosingCall, RichText (inline text with links), Tabs (a choice between a few short options, the current one in clay), `program/Section` + `SectionHead` (every program section renders through them), `program/closing/ClosingMark` (the flame lit in its lamp over a closing), `hero/PageHero` (the full-bleed photo hero: Satsang's and every
-  program's), `footer/FooterLinks`, and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
+  FactStrip, ClosingCall, RichText (inline text with links), Tabs (a choice between a few short options, the current one in clay), StepButton (a row's brush arrows, back and on), `program/Section` + `SectionHead` (every program section renders through them), `program/closing/ClosingMark` (the flame lit in its lamp over a closing), `hero/PageHero` (the full-bleed photo hero: Satsang's and every
+  program's; incl. `align`, the words on the left or centred), `footer/FooterLinks`, and the navigation's DropCard, SectionPanel and MenuLevel. Extend them with a prop or variant
   rather than copying their markup or CSS. The same thing looks and behaves the same on
   every screen: the phone menu's Donate and circle are the header's, not lookalikes. Before
   drawing a new design, check `src/archive` (`#/archive`): bring one back, or borrow from it,
@@ -137,10 +137,14 @@ Components must not know what the content is. They render whatever the content g
 - **Icons are drawn with the logo's brush.** Use `icons/BrushIcons` (arrow, ink line,
   Sign out, You), the tab bar's icons, `icons/Emblem` (the four yogas and five fires,
   painted on as they arrive), and `icons/Ornament` (sign-off rules, a divider's two
-  halves either side of an emblem, the dot, drop, flame and bead markers, and Shiva's
-  tripundra). Ornamental marks
+  halves either side of an emblem, the dot, drop, flame and bead markers, Shiva's
+  tripundra, and the client's gold-leaf marks: the moon over waves and the tripundra
+  with its bindu, and flames and rudraksha the page's mark set draws in place of the
+  flame and bead markers, in ink or gold). A design names the marker (`flame`, `bead`),
+  never the set: the page's content names that (`marks`). Ornamental marks
   (sign-offs, dividers, markers) use `Ornament`, never a CSS or SVG hairline. They come from `../saadho-animations` through the
-  `scripts/sync-*.mjs` scripts; never edit the generated files by hand. Reach
+  `scripts/sync-*.mjs` scripts, and the gold-leaf marks from the client's paintings through
+  `scripts/trace-gold-marks.py`; never edit the generated files by hand. Reach
   for a generic icon set only where no brush version exists yet. An arrow's lean is
   the icon's own (brush-icons.css): its control only sets `--lean: 1` (hover, focus)
   and `--push: 1` (a press).
@@ -224,8 +228,9 @@ Designs are tried, picked and set aside. The pages only ever hold the ones picke
   registrations go with it. Helpers it shares with a live design stay live.
 - **Explore.** Add the design to its kind's folder and to `sections.js`, and try it with
   `?study=1&<kind>=<name>`. The closing call is chosen the same way: `closing/`,
-  `CLOSING_DESIGNS` and `?study=1&closing=<name>`.
-- **Pick.** Set `design` on the page's section (or its `closing`) in its content file. A page's look is read
+  `CLOSING_DESIGNS` and `?study=1&closing=<name>`, and so is the hero: `hero/heroes.js`'s
+  `HERO_DESIGNS` and `?study=1&hero=<name>`.
+- **Pick.** Set `design` on the page's section (or its `closing` or `hero`) in its content file. A page's look is read
   from its content alone.
 - **Archive.** Move the unit to `src/archive/program/<kind>/` and its line from
   `sections.js` to that folder's `designs.js`, with a line on what it looks like in its
@@ -233,9 +238,10 @@ Designs are tried, picked and set aside. The pages only ever hold the ones picke
   a new kind also gets its chapter, named for what it is for, in `archive/content.js`.
   Content fields only it reads move to `archive/samples.js`. Assets only it uses move into
   `src/archive/` (`archive/assets.js`), and the script that writes them is repointed.
-- **Looks.** Themes, bar looks and Menu drawings are studied in `src/study/`. A picked one
-  goes into `styles/theme.css` or the component's own CSS. A set-aside one goes into
-  `src/archive/`, and its name into the lists in `archive/designs.js`.
+- **Looks.** Themes, mark sets, bar looks and Menu drawings are studied in `src/study/`. A
+  picked one goes into `styles/theme.css`, the page's content (a mark set) or the
+  component's own CSS. A set-aside one goes into `src/archive/`, and its name into the lists
+  in `archive/designs.js`.
 - **Keep it tidy.**
   - Archived designs are frozen. Only imports, and comments naming moved files, are
     updated. Fix one only to bring it back.
