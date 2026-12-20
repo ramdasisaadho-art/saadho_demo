@@ -2,6 +2,7 @@ import { cx } from '../../../lib/cx.js';
 import { Avatar, whoLabel } from '../../Avatar.jsx';
 import { BloomPhoto } from '../../BloomPhoto.jsx';
 import { LinkGroups } from '../../LinkGroups.jsx';
+import { LinkName } from '../../LinkName.jsx';
 import { MoreLink } from '../../MoreLink.jsx';
 import { SignInForm } from '../../SignInForm.jsx';
 import { SignOutButton } from '../../SignOutButton.jsx';
@@ -9,14 +10,15 @@ import { useNavContent } from '../navContent.js';
 import { MenuLevel } from './MenuLevel.jsx';
 import './menu.css';
 
-/** Pages as centred lines in the light serif (.t-statement-l), rising in from --i = `from`. */
-function MenuLinks({ items, from, onNavigate }) {
+/** Pages as centred lines in the light serif (.t-statement-l), rising in from --i = `from`;
+ *  the page you're on (current, its address) in clay, as the menu marks your section. */
+function MenuLinks({ items, from, current, onNavigate }) {
   return (
     <ul className="menu__links">
       {items.map((l, j) => (
         <li key={l.href + l.label} className="menu__rise" style={{ '--i': from + j }}>
-          <a className="t-statement-l" href={l.href} onClick={onNavigate}>
-            {l.label}
+          <a className="t-statement-l" href={l.href} aria-current={l.href === current ? 'page' : undefined} onClick={onNavigate}>
+            <LinkName link={l} />
           </a>
         </li>
       ))}
@@ -32,9 +34,10 @@ function MenuLinks({ items, from, onNavigate }) {
  * header's panel shows (navContent.js).
  * open: the menu itself is open (the photo is fetched once it first opens, and plays only
  *       while it is).
+ * current: the address of the page you're on (its line is marked, if it is among these).
  * word / clay / headRef: see MenuLevel.
  */
-export function SectionLevel({ section, shown, open, word, clay, headRef, onBack, onNavigate }) {
+export function SectionLevel({ section, current, shown, open, word, clay, headRef, onBack, onNavigate }) {
   const { photo } = section;
   return (
     <MenuLevel
@@ -48,7 +51,7 @@ export function SectionLevel({ section, shown, open, word, clay, headRef, onBack
       media={photo && <BloomPhoto photo={photo} shown={open && shown} load={open} decorative className="menu__photo" />}
     >
       <LinkGroups groups={section.groups} from={1} labelClassName="menu__group-label menu__rise">
-        {(items, from) => <MenuLinks items={items} from={from} onNavigate={onNavigate} />}
+        {(items, from) => <MenuLinks items={items} from={from} current={current} onNavigate={onNavigate} />}
       </LinkGroups>
       {section.footer && (
         <MoreLink

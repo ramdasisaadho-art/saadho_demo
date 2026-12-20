@@ -13,13 +13,15 @@ import './section-panel.css';
  *
  * Each item owns its panel (so Tab moves from a link into its pages); all panels sit
  * in the same place inside the sheet. Its height follows its contents, never below the
- * photo's minimum: while open, it reports its height (onHeight) so the sheet fits it.
+ * photo's minimum nor past the screen's foot (a longer list scrolls in place): while open,
+ * it reports its height (onHeight) so the sheet fits it.
  *
  * section: a NavSection (navContent.js); open: this panel is the one on show.
+ * current: the address of the page you're on (its row is marked, if it is among these).
  * loadPhoto: fetch its photo now (the header asks once you first reach for it).
  * onHeight(px): told its height while it's open, measured before the paint (useNavSheet).
  */
-export function SectionPanel({ section, open, loadPhoto, onHeight, onNavigate }) {
+export function SectionPanel({ section, current, open, loadPhoto, onHeight, onNavigate }) {
   const { groups, items, footer, photo } = section;
   const box = useRef(null);
   useLayoutEffect(() => {
@@ -36,7 +38,14 @@ export function SectionPanel({ section, open, loadPhoto, onHeight, onNavigate })
     <div ref={box} className="nav__panel">
       {photo && <BloomPhoto photo={photo} shown={open} load={loadPhoto || open} className="nav__panel-media" fetchPriority="low" />}
       <div className="container nav__panel-inner">
-        <ArrowList groups={groups} divided className="nav__panel-links" labelClassName="nav__panel-label" onNavigate={onNavigate} />
+        <ArrowList
+          groups={groups}
+          current={current}
+          divided
+          className="nav__panel-links"
+          labelClassName="nav__panel-label"
+          onNavigate={onNavigate}
+        />
         {footer && (
           <MoreLink
             hint={footer.hint}

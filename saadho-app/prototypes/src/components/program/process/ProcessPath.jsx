@@ -6,6 +6,10 @@ import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
 import { Lamplight } from '../Lamplight.jsx';
+import threadInk from '../marks/thread-1-ink.svg';
+import threadGoldInk from '../marks/thread-2-ink.svg';
+import threadDryInk from '../marks/thread-3-ink.svg';
+import threadFadingInk from '../marks/thread-4-ink.svg';
 import { strokesOf, usePathLegs } from './usePathLegs.js';
 import './process-path.css';
 
@@ -18,16 +22,21 @@ const ROW_MOST = 4;
 const turnAt = (i) => 2 * i;
 const pinAt = (i) => 2 * i + 1;
 
+/* The client's painted threads the way may be drawn with (program/marks, traced in ink by
+   scripts/trace-night-flow-marks.py from the night's flow's sheet of them), by its `stroke` */
+const THREADS = { thread: threadInk, gold: threadGoldInk, dry: threadDryInk, fading: threadFadingInk };
+
 /**
  * Process as the path to the ashram: the steps are waypoints on one way up through the
  * foothills, from the wish to come to the arrival, as a shanshui scroll leads a small path up
  * through the hills to the temple whose lamp is the end of the journey (Fan Kuan's Travelers
  * among Mountains and Streams), and as Hiroshige's Tōkaidō is told station by station along
  * its road. Each step is a waypoint, a dab of the brush, and the way from one to the next is
- * one stroke of it (rule-l, laid along the measured leg: usePathLegs). The last step is the
- * arrival: its flame, the ashram's lamp, lit in a lamp's light on the summit of a low range of
- * foothills washed in the page's own colours, quiet, as the painted footer's valley is the
- * place the path leads to.
+ * one thread of it, tapering at both ends: the client's painted thread, the night's flow's
+ * own, in the page's warm ink, stretched along the measured leg (usePathLegs). The last step
+ * is the arrival: its flame, the ashram's lamp, lit in a lamp's light on the summit of a low
+ * range of foothills washed in the page's own colours, quiet, as the painted footer's valley
+ * is the place the path leads to.
  *
  * On a phone the way winds down beside the words, each waypoint swaying a little aside from
  * the last, then turns in and climbs to the arrival, centred under it with the hills behind.
@@ -41,18 +50,72 @@ const pinAt = (i) => 2 * i + 1;
  * with the reader and never makes them wait; elsewhere walked once, in turn, as the steps come
  * into view. The words are always there to be read. Same props as the kind's typedef (pages/program/programContent.js); a step's
  * `icon` stands in its waypoint's place, larger.
- * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
+ * Reduced motion: nothing travels; each leg fades in where it would be drawn.
+ *
+ * arrival: where the last step stands.
+ *          'summit' (the default): as above, its lamp on the summit of the foothills, centred
+ *            under the way in a column.
+ *          'waypoint': by the way as the others are, its flame in a waypoint's place and the way
+ *            ending in it, lit in a small pool of its light; no hills, so the arrival is the
+ *            flame alone and the section stays quiet (path-left).
+ *          'card': the same, the last step laid on a soft card of the paper, the way coming
+ *            into it to end at the flame (path-card).
+ * marks:   'dots' (the default): a dab at each waypoint, the flame at the arrival.
+ *          'kindling': each step's mark its own, the light growing toward the lamp: a dab at
+ *            the first, the brush's drop at each after it, warmer, the flame at the arrival,
+ *            the way warming from the ink toward the flame's gold as it nears it
+ *            (path-kindling).
+ * ground:  lays the section's `backdrop` (the content's: a very pale painting, the misty
+ *          Himalaya) along its foot from edge to edge (Section's `foot`), the way and the
+ *          steps over its sky and peaks (path-misty). Without a backdrop there is none.
+ * stroke:  what the way is drawn with (THREADS).
+ *          'thread' (the default): the client's copper thread, the one the night's flow
+ *            hangs its moments on, in a warm umber ink, even and calm.
+ *          'gold': the brighter gold thread, in the gold a line is written in on the paper
+ *            (path-misty-gold).
+ *          'dry': the dry, broken thread, the paper showing through where the brush ran dry
+ *            (path-misty-dry).
+ *          'fading': the thread that fades toward its foot, each leg setting out full from
+ *            its waypoint and thinning as it nears the next, as a brush runs out of ink
+ *            (path-misty-fading).
+ *          'line': the brush's thin rule, a few even strokes to a leg, as the way was first
+ *            drawn, kept for comparison (path-misty-line).
+ * weight:  how heavy a thread is drawn (the line keeps its own).
+ *          'thin' (the default): about three fifths of the painted thread across, laid twice
+ *            over itself so its dry streaks and its taper stay clear rather than blur into a
+ *            hairline.
+ *          'fine': about half, laid the same way (path-misty-fine).
+ *          'full': as heavy as it is painted, as the way was first drawn in it
+ *            (path-misty-full).
  */
-export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note }) {
+export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note, backdrop, arrival = 'summit', marks = 'dots', ground = false, stroke = 'thread', weight = 'thin' }) {
   const list = useRef(null);
   const points = useRef([]);
   const legs = usePathLegs(list, points, pinAt(steps.length - 1) + 1);
   // Where the scroll can't drive the walk, it is walked once the way is in view
   const seen = useInView(list, 0.2);
   const last = steps.length - 1;
+  const summit = arrival === 'summit';
   const point = (k) => (el) => (points.current[k] = el);
+  const markOf = (i) => (i === last ? 'flame' : marks === 'kindling' && i > 0 ? 'drop' : 'dot');
+  const thread = THREADS[stroke];
   return (
-    <Section id={id} column={false} className="process-path">
+    <Section
+      id={id}
+      column={false}
+      foot={ground ? backdrop : undefined}
+      className={cx(
+        'process-path',
+        !summit && 'process-path--waypoint',
+        arrival === 'card' && 'process-path--card',
+        marks === 'kindling' && 'process-path--kindling',
+        ground && backdrop && 'process-path--ground',
+        thread ? 'process-path--thread' : 'process-path--line',
+        stroke === 'gold' && 'process-path--gold',
+        thread && weight === 'thin' && 'process-path--thin',
+        thread && weight === 'fine' && 'process-path--fine',
+      )}
+    >
       <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div className="process-path__frame">
         <ol
@@ -63,31 +126,33 @@ export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note }) {
             steps.some((s) => s.icon) && 'process-path__steps--icons',
             seen && 'is-seen',
           )}
-          style={{ '--legs': Math.max(1, last) }}
+          style={{ '--legs': Math.max(1, last), ...(thread && { '--thread': `url("${thread}")` }) }}
         >
           {steps.map((s, i) => {
-            const arrival = i === last;
+            const arrives = i === last;
+            const climbs = arrives && summit;
             return (
               <li
                 key={i}
                 className={cx(
                   'process-path__step',
-                  arrival && 'process-path__step--arrival',
-                  arrival && i > 0 && 'process-path__step--turn',
-                  s.icon && 'process-path__step--icon',
+                  arrives && 'process-path__step--arrival',
+                  climbs && 'process-path__step--summit',
+                  climbs && i > 0 && 'process-path__step--turn',
+                  s.icon ? 'process-path__step--icon' : markOf(i) === 'drop' && 'process-path__step--drop',
                 )}
                 style={{ '--i': i }}
               >
                 <span className="process-path__spot" aria-hidden="true">
-                  {arrival && i > 0 && (
+                  {climbs && i > 0 && (
                     <span ref={point(turnAt(i))} className="process-path__turn">
-                      <Leg leg={legs[turnAt(i)]} side={i % 2 ? -1 : 1} />
+                      <Leg leg={legs[turnAt(i)]} side={i % 2 ? -1 : 1} thread={Boolean(thread)} />
                     </span>
                   )}
                   <span ref={point(pinAt(i))} className="process-path__pin">
-                    {arrival && <Foothills />}
-                    <Leg leg={legs[pinAt(i)]} side={i % 2 ? 1 : -1} />
-                    {arrival && (
+                    {climbs && <Foothills />}
+                    <Leg leg={legs[pinAt(i)]} side={i % 2 ? 1 : -1} thread={Boolean(thread)} />
+                    {arrives && (
                       <span className="process-path__lamp">
                         <Lamplight lit />
                       </span>
@@ -95,7 +160,7 @@ export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note }) {
                     {s.icon ? (
                       <img className="process-path__marker process-path__icon" src={s.icon} alt="" decoding="async" />
                     ) : (
-                      <Ornament className="process-path__marker" name={arrival ? 'flame' : 'dot'} />
+                      <Ornament className="process-path__marker" name={markOf(i)} />
                     )}
                   </span>
                 </span>
@@ -113,13 +178,24 @@ export function ProcessPath({ id, eyebrow, title, intro, steps, cta, note }) {
   );
 }
 
-/** The way into a point from the one before it, once measured: a few strokes of the brush laid
-    end to end along a gentle curve to one `side`, as a path follows the ground (strokesOf). */
-function Leg({ leg, side }) {
+/** The way into a point from the one before it, once measured, along a gentle curve to one
+    `side`, as a path follows the ground (strokesOf): one `thread` of the brush laid in pieces,
+    each showing its own stretch of it, or a few strokes of the brush's rule end to end. */
+function Leg({ leg, side, thread }) {
   if (!leg) return null;
+  const strokes = strokesOf(leg, side, thread);
+  const end = strokes.at(-1);
   return (
-    <span className="process-path__leg" style={{ '--rise': `${leg.rise}px` }}>
-      {strokesOf(leg, side).map((s, k) => (
+    <span
+      className="process-path__leg"
+      style={{
+        '--rise': `${leg.rise}px`,
+        '--whole': `${end.along + end.length}px`,
+        '--leg-lead': strokes[0].lead,
+        '--leg-tail': end.tail,
+      }}
+    >
+      {strokes.map((s, k) => (
         <span
           key={k}
           className="process-path__stroke"
@@ -132,9 +208,16 @@ function Leg({ leg, side }) {
             '--tail': s.tail,
             '--t0': s.t0,
             '--t1': s.t1,
+            '--along': `${s.along}px`,
+            '--join-in': k > 0 ? 1 : 0,
+            '--join-out': k < strokes.length - 1 ? 1 : 0,
           }}
         >
-          <Ornament className="process-path__brush" name="rule-l" stretch />
+          {thread ? (
+            <span className="process-path__brush process-path__brush--thread" />
+          ) : (
+            <Ornament className="process-path__brush" name="rule-l" stretch />
+          )}
         </span>
       ))}
     </span>

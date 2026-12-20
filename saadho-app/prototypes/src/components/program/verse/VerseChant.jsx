@@ -4,6 +4,7 @@ import { useInView, useReadTo } from '../../../lib/hooks.js';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
+import { TitleMark } from '../TitleMark.jsx';
 import './verse-chant.css';
 
 // Where the name counts as read: a little below the middle of the screen, where the last
@@ -13,33 +14,31 @@ const READ_AT = 0.62;
 /**
  * Verse as a chant: the poem on the sand, centred, one line of the content to a row in the
  * voice of someone speaking (.t-statement-m), so it reads apart from the page's prose. As the
- * section arrives the tripundra is painted on under the title, the bindu put down last. Each
+ * section arrives its mark is painted on under the title (the tripundra, unless `mark` names
+ * another), the bindu put down last. Each
  * line stands as a faint impression of its ink until the reading reaches it, then comes into
  * full ink, as a chant is taken up line by line (driven by the scroll where the browser can,
  * so the lines keep pace with the reader; elsewhere they come up one after another once the
  * poem is in view). Once the reading reaches the name, the brush's two strokes are drawn out
  * from it either side, as a centred Quote stands its name between two lines. A line that
  * wraps on a phone wraps evenly, and more breath lies between two lines than inside one, so
- * it still reads as one line of verse. Same props as the kind's typedef (pages/program/programContent.js).
+ * it still reads as one line of verse. Same props as the kind's typedef (pages/program/programContent.js),
+ * and the design's own:
+ * mark: the ornament under the title (icons/Ornament): 'tripundra', the brush's (the default),
+ *       or one of the client's marks brushed in gold leaf, in the section's clay
+ *       ('moon-over-waves', 'tripundra-bindu') or in its leaf ('moon-over-waves-gold',
+ *       'tripundra-bindu-gold'), each painted on as the tripundra is, its disc put down last
  */
-export function VerseChant({ id, eyebrow, title, lines, name }) {
-  const markRef = useRef(null);
+export function VerseChant({ id, eyebrow, title, lines, name, mark = 'tripundra' }) {
   const linesRef = useRef(null);
   const nameRef = useRef([]);
-  const painted = useInView(markRef, 1);
   // Where the scroll can't drive them, the lines come up in turn once the poem is in view
   const seen = useInView(linesRef, 0.3);
   const signed = useReadTo(nameRef, READ_AT);
 
-  const mark = (
-    <div ref={markRef} className="verse-chant__mark" aria-hidden="true">
-      <Ornament className="verse-chant__tripundra" name="tripundra" drawn={painted} />
-    </div>
-  );
-
   return (
     <Section id={id} surface="sand" column={false} className="verse-chant">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" mark={mark} />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} align="center" mark={<TitleMark name={mark} />} />
       <figure className="verse-chant__poem">
         <blockquote ref={linesRef} className={cx('verse-chant__lines', seen && 'is-seen')}>
           {lines.map((line, i) => (

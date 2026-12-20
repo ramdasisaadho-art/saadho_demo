@@ -6,7 +6,8 @@ import { NAV_PHOTOS } from '../../assets.js';
 
     sections  the header's links and their panels (laptops), the phone menu's list and
               its levels, the footer's columns. A section's items are links, or groups
-              ({ label, items }) that head their links with a small title
+              ({ label, items }) that head their links with a small title; a link may
+              add a note, a word about the page after its name ("Foundational")
     donate    the highlighted pill (a plain link: campaigns are reached from its page)
     live      which section turns "Live" on Sunday morning (phone menu, bottom bar)
     tabBar    the phone bottom bar's shortcuts: sections or pages, some changing once
@@ -32,16 +33,29 @@ export const DEFAULT_NAV = {
       label: 'Programs',
       href: '#/programs',
       items: [
-        { label: 'Mahashivratri 2027', href: '#/programs/mahashivratri' },
-        { label: 'Namo Abhyas', href: '#/programs/namo-abhyas' },
-        { label: 'Swasthayam', href: '#/programs/swasthayam' },
-        { label: 'Panchakshari Naad Sadhana', href: '#/programs/panchakshari' },
-        { label: 'Navratri Naad Meditation', href: '#/programs/navratri' },
         {
-          label: 'Advanced',
+          label: 'Path of Sadhanas',
           items: [
-            { label: 'Svabodh Sadhana Retreat', href: '#/programs/svabodh' },
-            { label: 'Monsoon Sadhana', href: '#/programs/monsoon' },
+            { label: 'Namo Abhyas', note: 'Foundational', href: '#/programs/namo-abhyas' },
+            // The team's "PNS"
+            { label: 'Panchakshari Naad Sadhana', href: '#/programs/panchakshari' },
+            { label: 'Navratri Naad Sadhana', href: '#/programs/navratri' },
+            { label: 'Swasthyam', href: '#/programs/swasthyam' },
+            { label: 'Yoga Nidra', href: '#/programs/yoga-nidra' },
+          ],
+        },
+        {
+          label: 'Meditations',
+          items: [
+            { label: 'Om Naad', href: '#/programs/om-naad' },
+            { label: 'Humming', href: '#/programs/humming' },
+          ],
+        },
+        {
+          label: 'Retreat with Gurudev',
+          items: [
+            { label: 'Svabodh', href: '#/programs/svabodh' },
+            { label: 'Mahashivratri', href: '#/programs/mahashivratri' },
           ],
         },
       ],
@@ -74,19 +88,18 @@ export const DEFAULT_NAV = {
   live: { section: 'satsang', label: 'Live', href: '#/satsang/live' },
 
   // Phone bottom bar: four shortcuts, then Menu (always there).
-  // A shortcut is a section ({ section }) or a page ({ key, label, href }).
-  // icon: one of the brush drawings in tabbar/tabIcons.js; label defaults to the section's.
-  // before: what the shortcut shows until the person has that milestone (user.milestones):
-  // until Namo Abhyas is done, the Teachings tab leads the way into it (with its own drawing).
+  // A shortcut is a section ({ section }) or a page ({ key, label, href }). A section with
+  // pages opens them in a small card above the bar; one without is a plain link, as a page is.
+  // A section's shortcut shows what the section has, so the bar, the header and the menu
+  // never disagree about where it leads.
+  // icon: one of the brush drawings in tabbar/tabIcons.js (Teachings wears the joined palms,
+  // painted in the client's brush; its book isn't yet); label defaults to the section's.
+  // A shortcut may add before: what it shows until the person has a milestone (user.milestones).
   tabBar: [
     { key: 'home', label: 'Home', href: '#/', icon: 'home' },
     { section: 'satsang', icon: 'satsang' },
     { section: 'programs', icon: 'sadhana' },
-    {
-      section: 'teachings',
-      icon: 'wisdom',
-      before: { milestone: 'namo-abhyas', key: 'namo-abhyas', label: 'Teachings', href: '#/programs/namo-abhyas', icon: 'namo' },
-    },
+    { section: 'teachings', icon: 'namo' },
   ],
 
   // My Sadhana Space. signOut: the way out

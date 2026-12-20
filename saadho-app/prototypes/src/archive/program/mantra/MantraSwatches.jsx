@@ -7,7 +7,7 @@ import { Section } from '../../../components/program/Section.jsx';
 import { SectionHead, headingId } from '../../../components/program/SectionHead.jsx';
 import { Lamplight } from '../../../components/program/Lamplight.jsx';
 import { Invocation } from '../../../components/program/prose/Invocation.jsx';
-import { useDeck } from '../../../components/program/list/useDeck.js';
+import { useDeck } from '../../../components/program/useDeck.js';
 import { MantraTerms } from '../../../components/program/mantra/MantraTerms.jsx';
 import { TattvaForm } from './TattvaForm.jsx';
 import './mantra-swatches.css';

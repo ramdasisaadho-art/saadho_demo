@@ -570,6 +570,11 @@
   color: var(--ink);
 }
 
+/* The page you're on: in the logo's clay, as the section you're in is among the sections */
+.menu__links a[aria-current='page'] {
+  color: var(--clay-600);
+}
+
 @media (hover: hover) {
   .menu__links a:hover {
     color: var(--ink);

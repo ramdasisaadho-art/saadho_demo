@@ -38,14 +38,7 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-tabbar);
-  /* Its labels (.t-label), in every place: one size and tracking for all of them, each
-     whole on one line in a fifth of a 360px phone and up (room for one as long as Namo Abhyas).
-     So they are tracked less than other labels, and grow with the screen to their full
-     size. Geometry, not a role of its own: the bar points the label role's size and track
-     at these, for itself. The side padding is slight, to give the places all the width
-     there is */
-  --type-label-size: clamp(8.5px, 2.43vw - 0.25px, 10.5px);
-  --type-label-track: 0.06em;
+  /* The side padding is slight, to give the places all the width there is */
   --tab-side: 4px;
   /* As many places as it has, sharing the width equally */
   grid-auto-flow: column;
@@ -76,8 +69,11 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* Quick, like the header's: sections pass under the bar fast while scrolling */
-  transition: opacity var(--dur-quick) var(--ease-tone);
+  /* Quick, like the header's: sections pass under the bar fast while scrolling (and stepping
+     away while a card's design asks it to: below) */
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--away);
 }
 
 .tabbar::before {
@@ -116,8 +112,37 @@
   opacity: 1;
 }
 
+/* While a card of pages is open above the bar (TabTray): a soft veil over the page and the
+   header, so the card and the bar read over a quiet page. It is the bar's own (fixed inside
+   it, beneath its glass panes), and a tap on it closes the card (useTabTray). Each design of
+   the card may want another (below) */
+.tabbar__veil {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: color-mix(in srgb, var(--shade) 22%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-fold) var(--ease-tone) 90ms;
+}
+
+.tabbar__veil.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
 /* As designed in saadho-animations/menu: brush icons over small capitals */
 .tabbar__item {
+  /* Its label (.t-label), in every place: one size and tracking for all of them, each
+     whole on one line in a fifth of a 360px phone and up (room for one as long as Namo Abhyas).
+     So they are tracked less than other labels, and grow with the screen to their full
+     size. Geometry, not a role of its own: each place points the label role's size and
+     track at these, for itself (not the whole bar: a card of pages above it, TabTray, keeps
+     the role's own) */
+  --type-label-size: clamp(8.5px, 2.43vw - 0.25px, 10.5px);
+  --type-label-track: 0.06em;
   height: 56px;
   display: flex;
   flex-direction: column;
@@ -128,7 +153,103 @@
   color: var(--ink-3);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: color var(--dur-quick) var(--ease-tone);
+  transition:
+    color var(--dur-quick) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone),
+    translate var(--away);
+}
+
+/* A shortcut whose card of pages is open (TabTray) is in clay, as the page you're on is; the
+   other places step back, so the bar leads up into the card. The page you're on keeps its
+   place (a coin faded over the veil reads as a stain, not a step back) */
+.tabbar__item--pages[aria-expanded='true'] {
+  color: var(--clay-600);
+}
+
+.tabbar.is-tray-open .tabbar__item:not([aria-expanded='true'], [aria-current='page']) {
+  opacity: 0.5;
+}
+
+/* ---------- How the bar answers each design of its card (data-tray: trays/trays.js) ----------
+   What lies behind an open card, as each wants it: the soft dim above (ripple, fan); a deeper
+   scrim under rise's sheet; a frost of the paper over the page for grow (apple.com's curtain,
+   Tunic's blurred world behind a crisp page); and for ink, the page turned to paper (Ōkami's
+   brush: the world stills into a wash of cream and grain) */
+.tabbar[data-tray='rise'] .tabbar__veil {
+  background: color-mix(in srgb, var(--shade) 32%, transparent);
+}
+
+.tabbar[data-tray='grow'] .tabbar__veil {
+  background: color-mix(in srgb, var(--paper) 30%, transparent);
+  backdrop-filter: blur(8px) saturate(0.85);
+  -webkit-backdrop-filter: blur(8px) saturate(0.85);
+}
+
+.tabbar[data-tray='ink'] .tabbar__veil {
+  background: var(--paper-grain), color-mix(in srgb, var(--paper) 36%, transparent);
+  backdrop-filter: grayscale(0.7) sepia(0.25) brightness(1.04);
+  -webkit-backdrop-filter: grayscale(0.7) sepia(0.25) brightness(1.04);
+}
+
+/* mala lays its names straight over the page, so the page is stilled further into paper, enough
+   for words in ink to read over the night or a photo */
+.tabbar[data-tray='mala'] .tabbar__veil {
+  background: var(--paper-grain), color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: grayscale(0.7) sepia(0.2) blur(3px);
+  -webkit-backdrop-filter: grayscale(0.7) sepia(0.2) blur(3px);
+}
+
+/* rise: while its sheet is open the bar sinks away below the screen's foot, its glass and its
+   places together, as the sheet rises from behind it; it comes back up as the sheet sinks,
+   with the bar's own soft start and long settle, once the sheet has begun to go (--away: the
+   pace each way, on the state it is heading for). Reduced motion: it fades where it is
+   (--motion) */
+.tabbar {
+  --away: var(--dur-slow) var(--ease-unfold) 160ms;
+}
+
+.tabbar[data-tray='rise'].is-tray-open {
+  --away: var(--fold);
+}
+
+.tabbar[data-tray='rise'].is-tray-open::before,
+.tabbar[data-tray='rise'].is-tray-open::after {
+  translate: 0 calc(100% * var(--motion));
+  opacity: 0;
+}
+
+/* The places go all the way down, the current tab's coin with them (it stands --tabbar-reach
+   over the bar's edge), so none of it peeks over the sheet's foot as they come back */
+.tabbar[data-tray='rise'].is-tray-open .tabbar__item {
+  translate: 0 calc((100% + var(--tabbar-reach, 0px) + 16px + env(safe-area-inset-bottom)) * var(--motion));
+  opacity: 0;
+}
+
+/* mala: while its thread is open the other places settle into a low, quiet band, and the bar's
+   glass with them, so the pressed tab (the meru the thread rises from) stands alone; they rise
+   back as it closes (--away). Reduced motion: they only fade back (--motion) */
+.tabbar[data-tray='mala'].is-tray-open {
+  --away: var(--unfold);
+}
+
+.tabbar[data-tray='mala'].is-tray-open::before,
+.tabbar[data-tray='mala'].is-tray-open::after {
+  translate: 0 calc(30% * var(--motion));
+}
+
+.tabbar[data-tray='mala'].is-tray-open .tabbar__item:not([aria-expanded='true']) {
+  translate: 0 calc(16px * var(--motion));
+  opacity: 0.35;
+}
+
+/* Reduced motion: the glass can't sink, so it fades, the dark tone's too (the painted bar
+   keeps that pane lit over a dark section: tabbar-brush.css, hence :root to outrank it).
+   Only here: moving, the dark glass fading back in on close would let the page show through */
+@media (prefers-reduced-motion: reduce) {
+  :root .tabbar[data-tray='rise'].is-tray-open::before,
+  :root .tabbar[data-tray='rise'].is-tray-open::after {
+    opacity: 0;
+  }
 }
 
 /* Letterspacing leaves air after the last letter; take it back so words sit centred.

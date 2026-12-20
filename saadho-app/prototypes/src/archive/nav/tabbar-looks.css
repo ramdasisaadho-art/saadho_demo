@@ -197,11 +197,14 @@
      its rounded edges */
   padding-top: 6px;
   padding-bottom: 8px;
-  /* Geometry: a narrower pane than the screen, so its labels a step smaller than the bar's
-     (tabbar.css), each still whole on one line in a fifth of it on a 360px phone */
-  --type-label-size: clamp(8px, 2.3vw - 0.25px, 10px);
   /* Hidden: all the way below the screen's foot */
   transform: translateY(calc(100% + var(--island-air) + env(safe-area-inset-bottom)));
+}
+
+/* Geometry: a narrower pane than the screen, so its labels a step smaller than the bar's
+   (tabbar.css), each still whole on one line in a fifth of it on a 360px phone */
+:root[data-tabbar='island'] .tabbar__item {
+  --type-label-size: clamp(8px, 2.3vw - 0.25px, 10px);
 }
 
 :root[data-tabbar='island'] .tabbar.is-shown {

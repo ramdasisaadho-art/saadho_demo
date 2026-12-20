@@ -1,6 +1,7 @@
 /* Process on one line (ProcessLine.jsx): quiet columns of type on the sand, joined by one fine
    stroke of the brush with a dot at each step and the flame at the last. Side by side while they
-   fit (useRowFits), the line over the columns; else stacked, the line running down beside them. */
+   fit (useRowFits), the line over the columns, each step centred under its mark; else stacked,
+   the line running down beside them. */
 
 .process-line {
   /* The row's widest: room for five columns of a reading width on a laptop, never the whole screen */

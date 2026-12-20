@@ -3,14 +3,14 @@ import { cx } from '../../../lib/cx.js';
 import { useInView } from '../../../lib/hooks.js';
 import { withAccent } from '../../../lib/withAccent.jsx';
 import { Emblem } from '../../icons/Emblem.jsx';
-import { ArrowIcon } from '../../icons/BrushIcons.jsx';
+import { StepButton } from '../../StepButton.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import { GoldDust } from '../GoldDust.jsx';
 import { Section } from '../Section.jsx';
 import { Lines } from '../Lines.jsx';
 import { SectionHead, headingId } from '../SectionHead.jsx';
 import { SectionCta } from '../SectionCta.jsx';
-import { useDeck } from './useDeck.js';
+import { useDeck } from '../useDeck.js';
 import './list-carousel.css';
 
 /**
@@ -89,9 +89,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
           page down when it comes (the reader may already be below it) */}
       {(!ready || !(atStart && atEnd)) && (
         <div className={cx('list-carousel__controls', !ready && 'is-pending')} aria-hidden={ready ? undefined : 'true'}>
-          <button type="button" className="list-carousel__step list-carousel__step--back" onClick={() => step(-1)} disabled={atStart} aria-label="Previous">
-            <ArrowIcon />
-          </button>
+          <StepButton dir={-1} label="Previous" onClick={() => step(-1)} disabled={atStart} />
           <div className="list-carousel__dots">
             {items.map((item, i) => (
               <button
@@ -104,9 +102,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
               />
             ))}
           </div>
-          <button type="button" className="list-carousel__step" onClick={() => step(1)} disabled={atEnd} aria-label="Next">
-            <ArrowIcon />
-          </button>
+          <StepButton dir={1} label="Next" onClick={() => step(1)} disabled={atEnd} />
         </div>
       )}
       {outro && <p className="list-carousel__outro t-highlight"><Lines value={outro} /></p>}

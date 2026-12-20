@@ -105,10 +105,8 @@
   --brush-glass-filter: var(--glass-milky-filter);
   --brush-glass: color-mix(in srgb, var(--paper) 42%, transparent);
   --brush-glass-foot: color-mix(in srgb, var(--glass-milky) 42%, transparent);
-  /* Geometry: the serif's capitals are wider than the sans's, so they are tracked a little
-     tighter and the places given a little more of the bar, for a label as long as Namo Abhyas
-     to be whole in a fifth of it on a 360px phone */
-  --type-label-track: 0.02em;
+  /* Geometry: the places given a little more of the bar, for a label as long as Namo Abhyas
+     to be whole in a fifth of it on a 360px phone (and tracked tighter: below) */
   --tab-side: 2px;
   /* Room under the current tab's brush stroke */
   padding-bottom: calc(8px + env(safe-area-inset-bottom));
@@ -134,11 +132,27 @@
     backdrop-filter var(--dur-quick) var(--ease-tone),
     background-color var(--dur-quick) var(--ease-tone),
     box-shadow var(--dur-quick) var(--ease-tone),
-    --brush-glass-foot var(--dur-quick) var(--ease-tone);
+    --brush-glass-foot var(--dur-quick) var(--ease-tone),
+    translate var(--away),
+    opacity var(--away);
 }
 
 :root[data-tabbar^='brush'] .tabbar--dark::before {
   opacity: 1;
+}
+
+/* Joined (a card's design that makes the bar its paper, as tide's and swell's do: TabBar's
+   joinsBar): while its card is open and until it has gone, the bar is the card's own paper, one
+   surface with it, solid, with no rim or shadow between them (as the client's panels sketch has
+   it: "the bar and the panel are one surface while open"); it keeps its light tone then */
+:root[data-tabbar^='brush'] .tabbar.is-joined {
+  --brush-glass: var(--paper-sheet);
+  --brush-glass-foot: transparent;
+  --brush-glass-filter: none;
+}
+
+:root[data-tabbar^='brush'] .tabbar.is-joined::before {
+  box-shadow: none;
 }
 
 /* The dark tone's paper over the glass: a soft light along its top and shade at its foot, and
@@ -166,6 +180,9 @@
 }
 
 :root[data-tabbar^='brush'] .tabbar__item {
+  /* Geometry: the serif's capitals are wider than the sans's, so they are tracked a little
+     tighter, for a label as long as Namo Abhyas to be whole in its place on a 360px phone */
+  --type-label-track: 0.02em;
   color: var(--brush-ink);
   /* Its words in the sans, at the body's weight (the label role's own is too heavy for five
      words in a row; the current tab takes it, below) */
@@ -173,7 +190,16 @@
   font-weight: var(--type-body-weight);
   transition:
     color var(--dur-quick) var(--ease-tone),
-    filter var(--dur-slow) var(--ease-tone);
+    filter var(--dur-slow) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone),
+    translate var(--away);
+}
+
+/* A shortcut whose card of pages is open (TabTray): its drawing lit and its words in the
+   current tab's colours, without the coin (which stays the page you're on) */
+:root[data-tabbar^='brush'] .tabbar__item--pages[aria-expanded='true'] {
+  --brush-fill: var(--brush-lit);
+  color: var(--brush-current);
 }
 
 /* The current tab: its drawing lit and lifted into its enso or onto its disc (below), and
@@ -205,8 +231,10 @@
 
 /* The client's drawings, painted through their own shapes (the SVG's opacity is the paint's
    strength, its streaks and dry gaps the brush's own, along each stroke), over the bar's line
-   drawings, which step aside. Teachings has no drawing of its own yet, so keeps its line drawing */
-:root[data-tabbar^='brush'] .tabbar__item > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) {
+   drawings, which step aside. The book (wisdom) has no painted drawing yet, so keeps its line drawing.
+   The same wherever the bar sets a tab's drawing: in its place, or heading the tab's card of pages
+   (TabTray's icon slot, a design that heads it so) */
+:root[data-tabbar^='brush'] :is(.tabbar__item, .tab-tray__icon) > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) {
   background-color: var(--brush-fill, var(--brush-paint));
   background-image: linear-gradient(170deg, var(--brush-sheen-lit), transparent 45%, var(--brush-sheen-deep));
   mask-position: center;
@@ -221,7 +249,7 @@
     --brush-sheen-deep var(--dur-quick) var(--ease-tone);
 }
 
-:root[data-tabbar^='brush'] .tabbar__item > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) > * {
+:root[data-tabbar^='brush'] :is(.tabbar__item, .tab-tray__icon) > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) > * {
   visibility: hidden;
 }
 
@@ -455,7 +483,7 @@
 /* Reduced motion: the current drawing is simply in its place (the coin only fades, as it
    doesn't swell: --motion) */
 @media (prefers-reduced-motion: reduce) {
-  :root[data-tabbar^='brush'] .tabbar__item > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) {
+  :root[data-tabbar^='brush'] :is(.tabbar__item, .tab-tray__icon) > :is([data-icon='home'], [data-icon='satsang'], [data-icon='sadhana'], [data-icon='namo'], .wave-icon) {
     transition:
       transform 250ms var(--ease),
       background-color var(--dur-quick) var(--ease-tone),

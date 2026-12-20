@@ -1,17 +1,22 @@
 """
-Traces the night's marks for the scenes study of the Sacred Flow of the Night (FlowScenes) from
-the client's concept, brushed in gold and lifted off their paper, on transparency
-(../assests/night-flow-marks; kept with their prompt in
+Traces the night's marks from the client's concept, brushed in gold and lifted off their paper,
+on transparency (../assests/night-flow-marks; kept with their prompt in
 ref/icons/mahashivratri/night-flow-markers/results):
   embers.png   six embers in a row (2172x724); the first is the one the concept lays across
                the thread beside each moment
   threads.png  four threads side by side (724x2172), long strokes of gold tapering at both
-               ends; the first is the concept's copper one
-into SVGs beside the design (src/components/program/flow/marks): ember.svg and thread.svg, the
-ones it draws (MARKS). Name others to try them (ember-3,thread-2): they are written there too,
-as ember-3.svg, for a look; adopt one by changing MARKS, and delete the rest.
+               ends: 1 the concept's copper one, 2 a brighter gold, 3 dry and broken, 4 fading
+               out toward its foot
+into SVGs in src/components/program/marks, shared by the designs that draw them:
+  in gold  ember.svg and thread.svg, the ones the scenes study of the Sacred Flow of the Night
+           (FlowScenes) draws on its night (MARKS). Name others to try them (ember-3,thread-2):
+           they are written there too, as ember-3.svg, for a look; adopt one by changing MARKS,
+           and delete the rest.
+  in ink   thread-1-ink.svg …, the threads the process path (ProcessPath) lays along its way on
+           the paper (INKS), one shape in currentColor so the page inks it, or lays it as a
+           mask over its own colour. Name one to try it (thread-2-ink).
 
-Each mark is traced (potrace) as
+Each gold mark is traced (potrace) as
   wash:   the faint dry-brush wisps at its edges, translucent and softened
   body:   its outline, where the paint is at a little under half its strength
   tones:  lighter paint inside the body, in bands of its lightness, each in its own colour
@@ -19,6 +24,14 @@ in the paint's own colours. No glow and no ground: the
 page lights them on its night. A thread is drawn to be stretched along a run of any length
 (preserveAspectRatio="none"), a few pixels wide: it is cropped close across and traced as its
 body alone, in its paint's colour, since no wisp or tone would show at that width.
+
+A thread in ink keeps the brush that the body alone loses on the paper: its strength is read
+as ink, the gold's lighter streaks as thinner ink (INK_TONE), and traced in bands of it
+(INK_BANDS), each laid over the last at the opacity that brings the stack to the band's
+strength, from a faint wash at its edges, through the dry streaks, to the full ink at its heart;
+so its taper, its dry breaks (3) and its fading (4) carry. Smoothed more along the thread than
+across it, since a way squeezes its length tenfold and keeps its breadth. It runs across, its
+brush's start at the left, as the brush's rules do, to be laid along a way at any angle.
 Re-run this when a painting changes; never edit the SVG files by hand.
 
 Run from prototypes/:
@@ -38,7 +51,7 @@ from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/night-flow-marks'))
-OUT = os.path.normpath(os.path.join(HERE, '../src/components/program/flow/marks'))
+OUT = os.path.normpath(os.path.join(HERE, '../src/components/program/marks'))
 
 # kind: its sheet (the marks side by side, read left to right), the room kept round each
 # (across, along, painting px), whether it is stretched along a run, and the paths' grid (a
@@ -49,6 +62,8 @@ SHEETS = {
     'thread': ('threads.png', (1, 6), True, 10),
 }
 MARKS = {'ember': 1, 'thread': 1}      # the one of each the design draws (1: the first)
+INKS = (1, 2, 3, 4)                    # the threads the path lays in ink: its default, the
+                                       # gold, the dry and the fading (its studies)
 
 S = 4                                  # traced at S x the painting's resolution
 BODY_F = 0.42                          # the outline: this share of the paint's strength
@@ -59,6 +74,14 @@ TONE_SIGMA = 0.8                       # how far the tones are smoothed, paintin
 TONE_MIN = 6                           # a tone's smallest patch, painting px
 OPT = '1.5'                            # potrace's curve tolerance
 SOFT, WASH_SOFT = 0.5, 0.6             # the tones' and the wisps' softening in the SVG, units
+
+# A thread in ink: the room round it (across, along: its wash), how much thinner the ink is
+# where the gold is lightest, the bands of its strength (shares of it at its heart), and how far
+# it is smoothed along and across (painting px)
+INK_PAD = (3, 6)
+INK_TONE = 0.4
+INK_BANDS = (0.10, 0.28, 0.5, 0.75)
+INK_SIGMA = (3, 0.35)
 
 TOK = re.compile(r'[MmLlCcZz]|-?\d*\.?\d+(?:e-?\d+)?')
 hexc = lambda rgb: '#%02x%02x%02x' % tuple(int(round(min(255, max(0, v)))) for v in rgb)
@@ -152,17 +175,24 @@ def runs(cols, gap):
     return out
 
 
-def build(kind, index):
-    src, (pad_x, pad_y), stretched, q = SHEETS[kind]
-    trace_ = lambda m: trace(m, q)
+def locate(src, index, pad):
+    """A mark on its sheet (the index-th, left to right): the sheet's colour and strength, the
+    paint found on it, and the mark's box with `pad` (across, along) round it."""
     im, d = sheet(src)
     paint0 = keep_big(d > 0.08 * np.percentile(d, 99.5), 30)
     marks = runs(paint0.any(0), 40)
     x0, x1 = marks[index - 1]
     ys = np.flatnonzero(paint0[:, x0:x1 + 1].any(1))
     y0, y1 = ys[0], ys[-1]
-    X0, Y0 = max(0, x0 - pad_x), max(0, y0 - pad_y)
-    X1, Y1 = min(im.shape[1], x1 + pad_x + 1), min(im.shape[0], y1 + pad_y + 1)
+    X0, Y0 = max(0, x0 - pad[0]), max(0, y0 - pad[1])
+    X1, Y1 = min(im.shape[1], x1 + pad[0] + 1), min(im.shape[0], y1 + pad[1] + 1)
+    return im, d, paint0, (X0, Y0, X1, Y1)
+
+
+def build(kind, index):
+    src, pad, stretched, q = SHEETS[kind]
+    trace_ = lambda m: trace(m, q)
+    im, d, paint0, (X0, Y0, X1, Y1) = locate(src, index, pad)
     col, dc = im[Y0:Y1, X0:X1], d[Y0:Y1, X0:X1]
     core = float(np.percentile(dc[paint0[Y0:Y1, X0:X1]], 90))
     dU = ndi.gaussian_filter(zoom(dc), 0.35 * S)
@@ -196,6 +226,33 @@ def build(kind, index):
                 tones=[(c, dd) for c, dd in tones if dd])
 
 
+def build_ink(index):
+    """A thread in ink: the bands of its strength as ink, turned to run across (its start at
+    the left), each with the opacity that brings the stack to the band's strength."""
+    src, _, _, q = SHEETS['thread']
+    im, d, paint0, (X0, Y0, X1, Y1) = locate(src, index, INK_PAD)
+    a, light = d[Y0:Y1, X0:X1], im[Y0:Y1, X0:X1].mean(-1)
+    lo, hi = np.percentile(light[a > 0.5 * 255], [5, 95])
+    ink = a * (1 - INK_TONE * np.clip((light - lo) / max(1, hi - lo), 0, 1))
+    core = float(np.percentile(ink[paint0[Y0:Y1, X0:X1]], 90))
+    inkU = ndi.gaussian_filter(zoom(ink), (INK_SIGMA[0] * S, INK_SIGMA[1] * S))
+    bands, a_prev = [], 0.0
+    for b, b_next in zip(INK_BANDS, INK_BANDS[1:] + (None,)):
+        a_tot = 1.0 if b_next is None else (b + b_next) / 2
+        m = keep_big(inkU > b * core, 3 * S * S)
+        bands.append((round(1 - (1 - a_tot) / (1 - a_prev), 3), trace(m.T, q)))
+        a_prev = a_tot
+    return dict(w=Y1 - Y0, h=X1 - X0, bands=[(o, dd) for o, dd in bands if dd])
+
+
+def ink_svg(j):
+    w, h = j['w'], j['h']
+    opacity = lambda o: '' if o >= 1 else f' fill-opacity="{o}"'
+    return '\n'.join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" preserveAspectRatio="none" aria-hidden="true">',
+        *[f'<path fill="currentColor"{opacity(o)} d="{dd}"/>' for o, dd in j['bands']], '</svg>', ''])
+
+
 def svg_of(p, j):
     w, h = j['w'], j['h']
     fit = ' preserveAspectRatio="none"' if j['stretched'] else ''
@@ -222,8 +279,15 @@ def svg_of(p, j):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    asked = sys.argv[1].split(',') if len(sys.argv) > 1 else [f'{k}-{i}' for k, i in MARKS.items()]
+    asked = (sys.argv[1].split(',') if len(sys.argv) > 1 else
+             [f'{k}-{i}' for k, i in MARKS.items()] + [f'thread-{i}-ink' for i in INKS])
     for name in asked:
+        if name.endswith('-ink'):
+            j = build_ink(int(name[:-len('-ink')].rsplit('-', 1)[1]))
+            svg = ink_svg(j)
+            open(os.path.join(OUT, name + '.svg'), 'w').write(svg)
+            print(name, f'{j["w"]}x{j["h"]}', f'{len(svg) / 1024:.1f} KB', 'bands', len(j['bands']))
+            continue
         kind, index = name.rsplit('-', 1)
         j = build(kind, int(index))
         # the ones the design draws are named for their kind alone

@@ -3,15 +3,15 @@ import { cx } from '../../../lib/cx.js';
 import { Ornament } from '../../../components/icons/Ornament.jsx';
 import { Section } from '../../../components/program/Section.jsx';
 import { SectionHead } from '../../../components/program/SectionHead.jsx';
-import emberMark from '../../../components/program/flow/marks/ember.svg';
-import threadMark from '../../../components/program/flow/marks/thread.svg';
+import emberMark from '../../../components/program/marks/ember.svg';
+import threadMark from '../../../components/program/marks/thread.svg';
 import { useLanternReading } from './useLanternReading.js';
 import './flow-lantern.css';
 
 /**
  * Flow as a lantern carried through the night: the words lead, and one painting follows the
  * reading. The moments read as a quiet sequence on the concept's thread, each marked by its
- * ember (marks/, as the scenes design's), the culmination by the brush's flame. One lantern
+ * ember (program/marks/, as the scenes design's), the culmination by the brush's flame. One lantern
  * shows the painting of the moment being read (its `backdrop`), dissolving into the night at
  * its edges: where the section is wide enough, a large window held beside the words as they
  * pass; on a phone, a modest window under the header, the words that have been read passing

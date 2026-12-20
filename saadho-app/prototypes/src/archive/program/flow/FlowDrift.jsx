@@ -4,8 +4,8 @@ import { useArrivals, useMediaQuery } from '../../../lib/hooks.js';
 import { Ornament } from '../../../components/icons/Ornament.jsx';
 import { Section } from '../../../components/program/Section.jsx';
 import { SectionHead } from '../../../components/program/SectionHead.jsx';
-import emberMark from '../../../components/program/flow/marks/ember.svg';
-import threadMark from '../../../components/program/flow/marks/thread.svg';
+import emberMark from '../../../components/program/marks/ember.svg';
+import threadMark from '../../../components/program/marks/thread.svg';
 import { useDriftSky } from './useDriftSky.js';
 import './flow-drift.css';
 
@@ -13,7 +13,7 @@ import './flow-drift.css';
  * Flow as one changing sky: the night told in words over a single sky held behind them, the
  * screen's whole height, which takes on each moment's painting (its `backdrop`) as the moment
  * is read. The moments go by over it as words alone, far apart, on one thread of the brush down
- * the left with an ember laid across it at each (marks/, the concept's own copper thread and
+ * the left with an ember laid across it at each (program/marks/, the concept's own copper thread and
  * gold ember, as in FlowScenes), and the culmination marked by the brush's flame.
  *
  * As a moment's words come up into the reading band (useDriftSky) the sky slowly lights with

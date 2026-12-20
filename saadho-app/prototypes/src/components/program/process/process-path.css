@@ -1,20 +1,32 @@
 /* Process as the path to the ashram (ProcessPath.jsx): the steps as waypoints on one way of
-   brush strokes, the last the ashram's lamp lit on the summit of the foothills. On a phone the
+   painted threads, the last the ashram's lamp lit on the summit of the foothills. On a phone the
    way winds down beside the words and turns in to the arrival, centred; with room for a few
-   side by side, it runs over their columns, left to right, and climbs at the end to the lamp. */
+   side by side, it runs over their columns, left to right, and climbs at the end to the lamp.
+   Its studies (ProcessPath's arrival, marks, ground, stroke and weight): the arrival by the
+   way, its flame in a waypoint's place; that on a soft card; each step its own mark, the way
+   warming toward the flame; the misty Himalaya along the foot; the way in another of the
+   client's threads, or in the brush's thin rule; and the thread finer, or as heavy as painted. */
 
 .process-path {
-  /* The way: quieter than the waypoints, so the steps lead; the waypoints in the clay of the
-     page's labels */
-  --path-ink: color-mix(in srgb, var(--section-ink-2) 55%, transparent);
-  /* Geometry: the stroke's breadth (the brush's taper laid along a length); a waypoint's dab;
-     the arrival's flame, about a line of the title; a step's own icon in its waypoint's place;
-     the room left between a marker and the stroke either side */
-  --stroke-w: 7px;
+  /* The way: a warm umber ink, the page's quieter ink warmed with the umber of the painted
+     stone, a little translucent as a wash is, so the paper breathes through it; quieter than
+     the waypoints, so the steps lead; the waypoints in the clay of the page's labels */
+  --path-ink: color-mix(in srgb, color-mix(in srgb, var(--section-ink-2), var(--pigment-umber) 40%) 85%, transparent);
+  /* Geometry: the stroke's breadth, in a column and in a row (the thread's painting, its ink
+     about half of it, with room for its wash), at its weight (a share of it: the thread's
+     weight, below); a waypoint's dab, or its drop (kindling, below); the arrival's flame, about
+     a line of the title; a step's own icon in its waypoint's place; the room left between a
+     marker and the stroke either side (little: a thread's taper already leaves some) */
+  --weight: 1;
+  --stroke-w: calc(7px * var(--weight));
+  --stroke-w-row: calc(8px * var(--weight));
   --dab: 12px;
+  --drop: 14px;
   --flame: 26px;
   --icon: 3.5rem;
-  --clear: 7px;
+  --clear: 4px;
+  /* Where two pieces of one leg's thread meet, they overlap this far and cross-fade */
+  --seam: 2.5px;
   /* The column the way winds down in a column of steps, and how far a waypoint sways from
      its middle, one to the left and the next to the right, so the way winds rather than falls */
   --path-col: 3.5rem;
@@ -133,12 +145,16 @@
   object-fit: contain;
 }
 
-/* ---------- The arrival, in a column: centred under the way ----------
-   The way comes down its column to below the last step's words, turns in (a bend, with no
-   marker) and climbs to the lamp, which stands over the arrival's words, centred */
+/* The arrival's flame (its drawing is 10 × 14) */
 .process-path__step--arrival {
   --pin-w: var(--flame);
   --pin-h: calc(var(--flame) * 1.4);
+}
+
+/* ---------- The arrival on the summit, in a column: centred under the way ----------
+   The way comes down its column to below the last step's words, turns in (a bend, with no
+   marker) and climbs to the lamp, which stands over the arrival's words, centred */
+.process-path__step--summit {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'spot'
@@ -154,12 +170,12 @@
   --pin-h: var(--icon);
 }
 
-.process-path__step--arrival .process-path__spot {
+.process-path__step--summit .process-path__spot {
   height: calc(var(--pin-h) + var(--climb));
   margin-bottom: var(--section-title-gap);
 }
 
-.process-path__step--arrival .process-path__pin {
+.process-path__step--summit .process-path__pin {
   --at-x: 50%;
   --at-y: calc(var(--pin-h) / 2);
 }
@@ -179,10 +195,9 @@
 
 /* ---------- The way between two points ----------
    The leg's box runs down from the point before to this one (its length measured:
-   usePathLegs), so the reading reaches it as it reaches the way. In it, a few strokes of the
-   brush's rule laid end to end, each where it starts, at its angle and length (strokesOf: the
-   way curving a little to one side), leaving room by a marker, and drawn on in turn, the way
-   the brush went */
+   usePathLegs), so the reading reaches it as it reaches the way. In it, the pieces the way is
+   laid in, each where it starts, at its angle and length (strokesOf: the way curving a little
+   to one side), leaving room by a marker, and drawn on in turn, the way the brush went */
 .process-path__leg {
   position: absolute;
   left: 50%;
@@ -207,6 +222,83 @@
 .process-path__brush {
   width: 100%;
   height: 100%;
+}
+
+/* ---------- The way as a thread (stroke 'thread', 'gold', 'dry', 'fading') ----------
+   Each leg is one of the client's painted threads (--thread: ProcessPath's THREADS), laid as a
+   mask over the way's ink, so the page colours it, and stretched from the marker before it to
+   the next, tapering at both ends. It is laid in short pieces along the leg's curve, each
+   showing its own stretch of the one thread (--along), so the brush runs on unbroken; where two
+   pieces meet, each reaches half a seam past the join and fades out over it as the next fades
+   in, and they add up (plus-lighter, in the leg's own group) to one thread with no line between */
+.process-path--thread .process-path__leg {
+  --thread-l: calc(var(--whole) - (var(--leg-lead) + var(--leg-tail)) * var(--clear));
+  /* Its pieces are put together on their own, where two meet adding up to one thread, before
+     it is laid on the page */
+  isolation: isolate;
+}
+
+.process-path--thread .process-path__stroke {
+  --open: calc(var(--join-in) * var(--seam) / 2);
+  --close: calc(var(--join-out) * var(--seam) / 2);
+  width: max(0px, calc(var(--length) - (var(--lead) + var(--tail)) * var(--clear) + var(--open) + var(--close)));
+  transform: translate(var(--x), var(--y)) rotate(var(--angle)) translateX(calc(var(--lead) * var(--clear) - var(--open)));
+  mix-blend-mode: plus-lighter;
+}
+
+.process-path__brush--thread {
+  /* Where the leg's one thread lies against this piece of it */
+  --thread-at: calc((var(--leg-lead) - var(--lead)) * var(--clear) + var(--open) - var(--along));
+  display: block;
+  background: currentColor;
+  /* The thread; the thread again over it, below full weight (--thread-again: the thread's
+     weight, below; at full, a solid layer that changes nothing); the fade where this piece
+     meets the next */
+  mask-image:
+    var(--thread),
+    var(--thread-again, linear-gradient(#000, #000)),
+    linear-gradient(90deg, transparent, #000 calc(2 * var(--open)), #000 calc(100% - 2 * var(--close)), transparent);
+  mask-size: var(--thread-l) 100%, var(--thread-l) 100%, 100% 100%;
+  mask-position: var(--thread-at) 0, var(--thread-at) 0, 0 0;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+/* ---------- The thread's weight (weight 'thin', 'fine'; at 'full', as painted) ----------
+   Its breadth a share of the painting's (--weight). Narrowed, the dry streaks along the thread
+   would blur into one even tone and it would read as a plain hairline, so below full it is laid
+   twice over itself (one mask on the other, each band of its ink at its strength squared): the
+   streaks and the dry breaks stay clear, the faint wash at its edges falls away and the taper
+   sharpens, so it reads a little thinner than its breadth. 'thin' (the default) about three
+   fifths of the painted thread's ink across, nearly 2px, a little heavier than a line of the
+   words (a 5px breadth in a column, 6px in a row); 'fine' about half, about 1.5px (4px, 5px).
+   Chrome draws the mask's breadth at whole pixels, so a share between two changes nothing.
+   The ink stays as it is */
+.process-path--thin {
+  --weight: 0.75;
+}
+
+.process-path--fine {
+  --weight: 0.6;
+}
+
+.process-path--thin .process-path__brush--thread,
+.process-path--fine .process-path__brush--thread {
+  --thread-again: var(--thread);
+}
+
+/* The gold thread in the gold a line is written in on the paper, kin to the flame it leads to */
+.process-path--gold {
+  --path-ink: color-mix(in srgb, var(--ink-gold) 90%, transparent);
+}
+
+/* ---------- The way as the brush's rule (stroke 'line') ----------
+   As it was first drawn: a few even strokes of the thin rule to a leg, in the page's quieter
+   ink, kept for comparison */
+.process-path--line {
+  --path-ink: color-mix(in srgb, var(--section-ink-2) 55%, transparent);
+  --stroke-w-row: 9px;
+  --clear: 7px;
 }
 
 /* ---------- The words ---------- */
@@ -295,7 +387,7 @@
     --band-h: 9rem;
     --dip: 1.25rem;
     --rise-to: 2.75rem;
-    --stroke-w: 9px;
+    --stroke-w: var(--stroke-w-row);
     --flame: 30px;
     /* The hills a little wider than the row, so its first waypoint stands on them, and tall
        enough that the middle range's ridge runs just under the waypoints */
@@ -330,7 +422,7 @@
     --walk-i: var(--i);
   }
 
-  .process-path__steps--row .process-path__step--arrival .process-path__pin {
+  .process-path__steps--row .process-path__step--summit .process-path__pin {
     --at-y: calc(var(--pin-h) / 2);
   }
 
@@ -342,6 +434,95 @@
   .process-path__steps--row .process-path__lamp {
     width: 18rem;
   }
+}
+
+/* ---------- The arrival by the way (arrival 'waypoint', 'card') ----------
+   The last step stands as the others do, by the way, its flame in a waypoint's place and the
+   way ending in it. No hills: the arrival is the flame alone, so the section stays quiet among
+   the paintings above it. The flame smaller than on the summit, a mark beside a title, still
+   the largest of them; its light a small pool round it, warming the title's first words */
+.process-path--waypoint {
+  --flame: 20px;
+}
+
+.process-path--waypoint .process-path__lamp {
+  width: 7rem;
+}
+
+/* In a row, a lower band, with no climb to a summit: the way only rises and dips along it, and
+   comes up a little at its end, to the flame */
+@container process-path (min-width: 46rem) {
+  .process-path--waypoint .process-path__steps--row {
+    --band-h: 5.5rem;
+    --flame: 24px;
+  }
+
+  .process-path--waypoint .process-path__step--arrival {
+    --rest: calc(var(--rise-to) + 0.75rem);
+  }
+
+  .process-path--waypoint .process-path__lamp {
+    width: 9rem;
+  }
+}
+
+/* ---------- The arrival on a card (arrival 'card') ----------
+   The last step laid on a soft card of the paper, a shade lighter than the page and lifted by
+   a fine edge and a low shadow, as the related page's cards are: the way comes down the page
+   into it and ends at its flame, which stands in the card's margin as the waypoints stand in
+   theirs, centred there rather than swayed. Its own layer, so the flame's light lies on the
+   card, under its words */
+.process-path--card .process-path__step--arrival {
+  --card-pad: 1.5rem;
+  --sway: 0rem;
+  isolation: isolate;
+  padding-block: var(--card-pad);
+  padding-inline-end: var(--card-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+}
+
+/* In a row, the card reaches out round its column, into the gap before it and above the band,
+   so its words keep the column's measure and stand level with the others' */
+@container process-path (min-width: 46rem) {
+  .process-path--card .process-path__steps--row .process-path__step--arrival {
+    --card-pad: 1.25rem;
+    margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0;
+    padding: var(--card-pad);
+  }
+}
+
+/* ---------- Over the misty Himalaya (ground) ----------
+   The painting lies along the section's foot (Section's `foot`), the steps over its sky and
+   the last of them over its peaks. Its band lower on a wide screen than a dawn's, so the peaks
+   rise into the band's dissolving top and the mountains stay a quiet ground under the steps
+   rather than a picture of their own (geometry: Section's --foot-h, the design's band) */
+.process-path--ground {
+  --foot-h: clamp(20rem, 40vw, 30rem);
+}
+
+/* ---------- Each step its own mark (marks 'kindling') ----------
+   The light growing toward the lamp: the dab of the first step, the brush's drop (a longer
+   touch; its drawing is 10 × 12) at each after it, warmer, between the clay and the flame's
+   gold, and the flame at the arrival. The way warms with them, from the ink toward the gold,
+   leg by leg as it nears the lamp (a leg is drawn in the step it leads to, so it reads that
+   step's place, --i, against the way's legs, --legs) */
+.process-path--kindling {
+  --path-gold: color-mix(in srgb, var(--ochre) 80%, transparent);
+}
+
+.process-path__step--drop {
+  --pin-w: var(--drop);
+  --pin-h: calc(var(--drop) * 1.2);
+}
+
+.process-path__step--drop .process-path__pin {
+  color: color-mix(in srgb, var(--section-accent), var(--ochre));
+}
+
+.process-path--kindling .process-path__stroke {
+  color: color-mix(in srgb, var(--path-ink), var(--path-gold) calc(var(--i) / var(--legs) * 100%));
 }
 
 /* ---------- Walking the way ----------
@@ -502,11 +683,13 @@
   }
 }
 
-/* Reduced motion: a wipe travels, so each stroke fades in over the same stretch instead */
+/* Reduced motion: a wipe travels, and so would pieces fading in turn, so each leg fades in
+   whole over its stretch instead */
 @media (prefers-reduced-motion: reduce) {
   @supports (animation-timeline: view()) {
     .process-path__brush {
       animation-name: process-path-fade;
+      animation-range: entry var(--leg-from) entry calc(var(--leg-from) + var(--leg-span));
     }
   }
 
@@ -514,6 +697,11 @@
     .process-path__brush,
     .process-path__steps.is-seen .process-path__brush {
       clip-path: none;
+    }
+
+    .process-path__steps.is-seen .process-path__brush {
+      --leg-at: calc((var(--walk-i) - 1) * var(--pace) + var(--leg-beat));
+      --leg-for: var(--leg-pass);
     }
   }
 }

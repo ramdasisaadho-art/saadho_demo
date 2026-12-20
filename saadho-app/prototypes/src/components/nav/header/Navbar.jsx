@@ -38,6 +38,8 @@ import './navbar.css';
  *
  * What it shows comes from the navigation content (useNavContent: navData.js now, the
  * CMS later); the same content drives the phone menu and bottom bar.
+ * active: the current page's section key; activeHref: the current page's own address, whose
+ * link the panels mark (as the phone menu and the bar's cards do).
  * The parts: NavSections, DonateMenu, AccountMenu / SignInMenu, MenuButton; their state
  * lives in useNavMenus (what's open), useNavSheet (how the sheet moves) and
  * useAccountSwap (signing in and out).
@@ -54,6 +56,7 @@ import './navbar.css';
  */
 export function Navbar({
   active,
+  activeHref,
   user,
   onSignIn,
   onSignOut,
@@ -155,7 +158,7 @@ export function Navbar({
             </PulseEcho>
           )}
         </a>
-        <NavSections active={active} menus={menus} loadPhotos={reached} onPanelHeight={sheet.onPanelHeight} />
+        <NavSections active={active} activeHref={activeHref} menus={menus} loadPhotos={reached} onPanelHeight={sheet.onPanelHeight} />
         {nav.donate && (
           <DonateMenu
             donate={nav.donate}

@@ -4,8 +4,8 @@ import { useArrival } from '../../../lib/hooks.js';
 import { Ornament } from '../../../components/icons/Ornament.jsx';
 import { Section } from '../../../components/program/Section.jsx';
 import { SectionHead } from '../../../components/program/SectionHead.jsx';
-import emberMark from '../../../components/program/flow/marks/ember.svg';
-import threadMark from '../../../components/program/flow/marks/thread.svg';
+import emberMark from '../../../components/program/marks/ember.svg';
+import threadMark from '../../../components/program/marks/thread.svg';
 import { useHeldMoment } from './useHeldMoment.js';
 import './flow-held.css';
 
@@ -17,7 +17,7 @@ import './flow-held.css';
  * its name and words in the painting's empty dark: over its left where the stage is wide,
  * above its subject on a phone. The one before gives way to it in a soft change of light;
  * going back up, the moments switch quickly and quietly, and a moment come to in a leap is
- * simply there. The concept's thread (marks/) keeps the reader's place, down the stage's left
+ * simply there. The concept's thread (program/marks/) keeps the reader's place, down the stage's left
  * (along its foot on a phone), an ember on it for each moment (a content's own marker for one
  * that has it, the brush's flame for the culmination), lit up to the moment on show. The first
  * moment's painting is lit as the stage comes into view (useArrival), or is there at once if

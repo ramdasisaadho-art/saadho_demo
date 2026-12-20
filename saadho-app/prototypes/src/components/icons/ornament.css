@@ -2,8 +2,8 @@
    Ornament (Ornament.jsx): a sign-off, a divider's half or a marker, drawn with the logo's
    brush. At rest it is simply there. Painted on (drawn), a rule is wiped on the way the
    brush went and a marker is put down in one touch, as an emblem's ink is painted and its
-   gold lit; a dab among strokes (the tripundra's bindu) is put down once they are on.
-   Then it rests.
+   gold lit; a dab among strokes (the tripundra's bindu) is put down once they are on; a
+   gold-leaf marker is painted stroke by stroke. Then it rests.
    ========================================================= */
 
 .ornament {
@@ -20,6 +20,13 @@
 
 .ornament .o-gold {
   fill: var(--ornament-gold);
+}
+
+/* The client's two-tongue flame leans to the right as it was painted: stood upright from its
+   foot, so it rises straight beside a step's words and on its thread, as a lamp's flame does */
+.ornament:is([data-mark='flame-two-tongues'], [data-mark='flame-two-tongues-gold']) {
+  transform-origin: 50% 92%;
+  rotate: -10deg;
 }
 
 /* Stretched down a run (stretch="down"): a rule is drawn across, so it is laid along the
@@ -95,9 +102,37 @@
     transform var(--ornament-paint) var(--ease-icon) var(--dab-at);
 }
 
-/* Reduced motion: a wipe travels, so a rule fades in over the same stretch instead */
+/* ---------- Stroke by stroke (data-draw 'strokes') ----------
+   A marker of several strokes (the client's gold-leaf flames and rudraksha): each stroke is
+   seen through a mask of its centre line (o-k), as an emblem's ink is. At rest the line is
+   whole; painted on, each is drawn along from where the brush set down, at its own moment (--t)
+   and pace (--d), shares of the ornament's painting time: a flame's tongues rise from their
+   foot, the larger first; a ring is drawn round and its tassel last; faces one after another.
+   Undrawn, the lines are reset unseen once the drawing has faded */
+.ornament .o-k {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+.ornament--paint:not(.is-drawn) .o-k {
+  stroke-dashoffset: 1.0001;
+  transition: stroke-dashoffset 0s linear var(--dur);
+}
+
+.ornament--paint.is-drawn .o-k {
+  transition: stroke-dashoffset calc(var(--d) * var(--ornament-paint)) var(--ease-calm)
+    calc(var(--delay, 0ms) + var(--t) * var(--ornament-paint));
+}
+
+/* Reduced motion: a wipe travels, so a rule fades in over the same stretch instead; and a
+   stroke drawn along its line is there whole, fading in with the rest */
 @media (prefers-reduced-motion: reduce) {
   .ornament.ornament--paint[data-draw]:not([data-draw='dab']) {
     clip-path: none;
+  }
+
+  .ornament.ornament--paint .o-k {
+    stroke-dashoffset: 0;
+    transition: none;
   }
 }

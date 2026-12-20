@@ -27,6 +27,14 @@
   initial-value: 0px;
 }
 
+/* How far a brush wash has painted its way across a surface (the bar's ink card,
+   components/nav/tabbar/trays/tray-ink.css): registered so the wash travels smoothly */
+@property --wash {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 /* A second ripple following the first (Donate's paper behind its clay, where one
    element needs both: the header marks' cream twins, PulseEcho) */
 @property --rip-trail {
@@ -69,5 +77,22 @@
 @keyframes ripple-trail {
   to {
     --rip-trail: var(--pr);
+  }
+}
+
+/* A line written in: it arrives in warm gold and a little soft, then settles, over most of the
+   play, to its own colour (the bar's cards: tray-ink.css and the layouts that write their lines
+   as it does). Played on the words, with fill-mode backwards, so once written a link's own
+   colour and hover are untouched; the blur stays on small words */
+@keyframes ink-write {
+  from {
+    opacity: 0;
+    color: var(--ink-gold);
+    filter: blur(2px);
+  }
+  22% {
+    opacity: 1;
+    color: var(--ink-gold);
+    filter: blur(1.2px);
   }
 }

@@ -4,8 +4,8 @@ import { useArrival, useArrivals, useMediaQuery } from '../../../lib/hooks.js';
 import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
-import emberMark from './marks/ember.svg';
-import threadMark from './marks/thread.svg';
+import emberMark from '../marks/ember.svg';
+import threadMark from '../marks/thread.svg';
 import { useSunrise } from './useSunrise.js';
 import './flow-scenes.css';
 
@@ -13,7 +13,7 @@ import './flow-scenes.css';
  * Flow as the night's scenes (the client's concept, ref/paintings/references): the night told
  * in small paintings, each moment's `backdrop` glowing in the dark by its words. The moments
  * hang on one thread of the brush down the left, each marked by an ember laid across it, the
- * concept's own copper thread and gold ember (marks/, traced by
+ * concept's own copper thread and gold ember (program/marks/, traced by
  * scripts/trace-night-flow-marks.py), and the culmination by the brush's flame. As a moment is
  * reached its words come up from the dark and its ember is put down, then the thread runs on
  * from it toward the next moment; its painting is lit as it comes into view. A moment is

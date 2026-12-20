@@ -245,6 +245,11 @@
     0 2px 6px rgba(40, 26, 16, 0.05),
     0 28px 56px -24px rgba(30, 20, 12, 0.4);
 
+  /* A photo not yet in its light (a gallery's photos waiting at the margin, or before they
+     are lit as the reader arrives): dimmer and quieter in colour, as by a lamp not yet lit.
+     A photo comes into its light by easing this filter to none */
+  --photo-unlit: brightness(0.5) saturate(0.55);
+
   /* Layers: everything that floats, in one order */
   --z-sectionnav: 40; /* the archived section navigator, the header's second line (under the
                          header's sheets and the phone menu, which simply cover it), and the

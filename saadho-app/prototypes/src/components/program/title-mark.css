@@ -1,0 +1,12 @@
+/* A brush mark under a section's title (TitleMark.jsx), in the clay of the page's labels */
+.title-mark {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-title-gap);
+  color: var(--section-accent);
+}
+
+/* About as wide as a short word of the title, growing with it (geometry) */
+.title-mark__sign {
+  width: clamp(72px, 72px + 16 * var(--type-grow), 88px);
+}

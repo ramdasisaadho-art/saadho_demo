@@ -4,7 +4,7 @@ import { ArrowIcon } from '../../icons/BrushIcons.jsx';
 import { QuoteIcon } from '../../icons/QuoteIcon.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
-import { useDeck } from '../list/useDeck.js';
+import { useDeck } from '../useDeck.js';
 import './voices-carousel.css';
 
 /**

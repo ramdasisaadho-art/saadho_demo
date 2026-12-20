@@ -44,6 +44,19 @@ import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPane } from './related/RelatedPane.jsx';
 import { RelatedDiptych } from './related/RelatedDiptych.jsx';
 import { RelatedLayered } from './related/RelatedLayered.jsx';
+import { GalleryStrip } from './gallery/GalleryStrip.jsx';
+import { GallerySpread } from './gallery/GallerySpread.jsx';
+import { GalleryCandle } from './gallery/GalleryCandle.jsx';
+import { GalleryRows } from './gallery/GalleryRows.jsx';
+import { GalleryLamp } from './gallery/GalleryLamp.jsx';
+import { GalleryWindow } from './gallery/GalleryWindow.jsx';
+import { GalleryGlow } from './gallery/GalleryGlow.jsx';
+import { GalleryNiche } from './gallery/GalleryNiche.jsx';
+import { GalleryWindowNumeral } from './gallery/GalleryWindowNumeral.jsx';
+import { GalleryWindowLater } from './gallery/GalleryWindowLater.jsx';
+import { GalleryWindowMala } from './gallery/GalleryWindowMala.jsx';
+import { GalleryWindowLegend } from './gallery/GalleryWindowLegend.jsx';
+import { GalleryIndex } from './gallery/GalleryIndex.jsx';
 import { ProgramClosing } from './ProgramClosing.jsx';
 import { ClosingWord } from './closing/ClosingWord.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
@@ -61,19 +74,55 @@ export const SECTION_DESIGNS = {
   // Led by its days, on the paper, so the page alternates light and dark after the rhythm's night
   schedule: { 'days-light': variant(ScheduleDays, { surface: 'paper' }) },
   // The poem typeset on the sand, or on the dawn over its painting; centred as a prayer card on
-  // the dawn (studies: ?study=1&verse=hymn-dawn, ?study=1&verse=prayer); on a pillar of light;
-  // or chanted line by line
+  // the dawn, the tripundra with its bindu under its title (prayer, Mahashivratri's; without the
+  // mark, a study: prayer-plain); on a pillar of light;
+  // or chanted line by line. Studies of the chant's mark, the client's brushed in gold leaf in
+  // place of the tripundra (?study=1&verse=…): the moon over two waves, in the clay
+  // (chant-waves) or in its leaf (chant-waves-gold); the tripundra broken by the bindu, in the
+  // clay (chant-bindu) or in its leaf (chant-bindu-gold)
   verse: {
     hymn: VerseHymn,
     'hymn-dawn': variant(VerseHymn, { surface: 'dawn' }),
     prayer: VersePrayer,
+    'prayer-plain': variant(VersePrayer, { mark: null }),
     pillar: VersePillar,
     chant: VerseChant,
+    'chant-waves': variant(VerseChant, { mark: 'moon-over-waves' }),
+    'chant-waves-gold': variant(VerseChant, { mark: 'moon-over-waves-gold' }),
+    'chant-bindu': variant(VerseChant, { mark: 'tripundra-bindu' }),
+    'chant-bindu-gold': variant(VerseChant, { mark: 'tripundra-bindu-gold' }),
   },
   // Studies: the steps on one line of the brush, as quiet rows, or as one sentence
-  // (?study=1&process=line, rows, sentence); line-centred is the line that, stacked, stands on one
-  // centred axis (Panchakshari's rhythm)
-  process: { ledger: ProcessLedger, path: ProcessPath, line: ProcessLine, 'line-centred': variant(ProcessLine, { stacked: 'centred' }), rows: ProcessRows, sentence: ProcessSentence },
+  // (?study=1&process=line, rows, sentence). Studies of the path's arrival, the client's, its
+  // flame by the way as the other waypoints are, in place of the lamp on the summit
+  // (?study=1&process=…): the way ending in the flame, no hills (path-left); that, over the
+  // misty Himalaya along the section's foot (path-misty); the last step on a soft card the way
+  // comes into (path-card); each step its own mark, a dab, then drops of ghee, then the flame,
+  // the way warming toward its gold (path-kindling). Each draws its way with the client's copper
+  // thread, thin, in a warm ink; studies of the way over the misty Himalaya in that thread as
+  // heavy as it is painted (path-misty-full) or finer still (path-misty-fine), in the other
+  // threads of their sheet, thin: the brighter one in gold (path-misty-gold), the dry, broken
+  // one (path-misty-dry), the one fading as it nears each waypoint (path-misty-fading), and the
+  // brush's thin rule it was first drawn with (path-misty-line)
+  process: {
+    ledger: ProcessLedger,
+    path: ProcessPath,
+    'path-left': variant(ProcessPath, { arrival: 'waypoint' }),
+    'path-misty': variant(ProcessPath, { arrival: 'waypoint', ground: true }),
+    'path-misty-full': variant(ProcessPath, { arrival: 'waypoint', ground: true, weight: 'full' }),
+    'path-misty-fine': variant(ProcessPath, { arrival: 'waypoint', ground: true, weight: 'fine' }),
+    'path-misty-gold': variant(ProcessPath, { arrival: 'waypoint', ground: true, stroke: 'gold' }),
+    'path-misty-dry': variant(ProcessPath, { arrival: 'waypoint', ground: true, stroke: 'dry' }),
+    'path-misty-fading': variant(ProcessPath, { arrival: 'waypoint', ground: true, stroke: 'fading' }),
+    'path-misty-line': variant(ProcessPath, { arrival: 'waypoint', ground: true, stroke: 'line' }),
+    'path-card': variant(ProcessPath, { arrival: 'card' }),
+    'path-kindling': variant(ProcessPath, { arrival: 'waypoint', marks: 'kindling' }),
+    line: ProcessLine,
+    // the line that, stacked, stands on one centred axis (Panchakshari's rhythm)
+    'line-centred': variant(ProcessLine, { stacked: 'centred' }),
+    rows: ProcessRows,
+    sentence: ProcessSentence,
+  },
   // Centred, or as an editorial spread; studies (?study=1&contribution=…): the facts side by
   // side under the figure (terms), the figure in a counted mala's guru bead's place (count),
   // type alone in two columns on one edge (settled), a card led by its figure on the gold (card),
@@ -131,6 +180,37 @@ export const SECTION_DESIGNS = {
     pane: RelatedPane,
     diptych: RelatedDiptych,
     layered: RelatedLayered,
+  },
+  // Glimpses of the night in photographs, each photo kept in its own shape and coming into its
+  // light. Studies (?study=1&gallery=…): a strip of film on the night, run off the screen's
+  // edge, lit as each comes in (strip); a photo essay on the paper, laid in uneven pairs
+  // (spread); one photo at a time in a lamp's light on the night, a rail of small frames
+  // under it (candle); justified rows on the night, lit one by one like lamps (rows). Then the
+  // centred row, one photo at its centre and its neighbours cut by the screen's edges either
+  // side (useCentre): lit while the row's edges fade into the night (lamp); the neighbours
+  // only slivers of themselves, opening into the next as it comes (window); the section's night
+  // taking the centre photo's light (glow); every photo whole in one upright frame (niche).
+  // And the window's variants, on its stage (WindowStage), each with its own way of bringing in
+  // the title and the caption and its own arrows and count: the count a large numeral, the
+  // title's lines rising (window-numeral); Earlier and Later round the caption, the title
+  // settling like ink (window-later); a mala of beads for the count, the title written with
+  // light (window-mala); the photo's name set large with its label and sentence beside the
+  // count, its track and round arrows (window-legend). And on a laptop, the photos as a loose
+  // cluster beside an index of their names, a name lighting its photo (index)
+  gallery: {
+    strip: GalleryStrip,
+    spread: GallerySpread,
+    candle: GalleryCandle,
+    rows: GalleryRows,
+    lamp: GalleryLamp,
+    window: GalleryWindow,
+    glow: GalleryGlow,
+    niche: GalleryNiche,
+    'window-numeral': GalleryWindowNumeral,
+    'window-later': GalleryWindowLater,
+    'window-mala': GalleryWindowMala,
+    'window-legend': GalleryWindowLegend,
+    index: GalleryIndex,
   },
 };
 

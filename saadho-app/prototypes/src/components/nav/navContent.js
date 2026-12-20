@@ -19,7 +19,10 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
 
 /**
  * @typedef {{ label: string, href: string }} NavLink
- * @typedef {{ label: string, items: NavLink[] }} NavGroup
+ * @typedef {NavLink & { note?: string }} NavPage
+ *   note: a word or two about a section's page, not part of its name ("Foundational"):
+ *         drawn after the name in a quieter voice wherever the page is listed (LinkName)
+ * @typedef {{ label: string, items: NavPage[] }} NavGroup
  *   label: a small title over its links; '' for links that stand without one
  * @typedef {{ src: string, alt: string, position?: string, focus?: string }} NavPhoto
  *   position: how the photo is framed (CSS object-position)
@@ -29,14 +32,16 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  *   key: string,              unique, safe as an id; also what the current page matches
  *   label: string,
  *   href: string,             the section's own page (the link itself)
- *   items: NavLink[],         all its pages, in order: with any, a panel on laptops and a
+ *   items: NavPage[],         all its pages, in order: with any, a panel on laptops and a
  *                             level on phones; with none, a plain link
  *   groups: NavGroup[],       the same pages, in their groups, for showing them
  *   footer: { hint: string, label: string, href: string } | null,   a helpful line under them
  *   photo: NavPhoto | null,   beside the pages on laptops, under them on phones
  * }} NavSection
- * @typedef {{ key: string, label: string, href: string, icon: string | null }} TabLink
- *   icon: one of the bar's brush drawings (tabIcons.js), or null (an unknown name)
+ * @typedef {{ key: string, label: string, href: string, icon: string | null, panel: NavSection | null }} TabLink
+ *   icon:  one of the bar's brush drawings (tabIcons.js), or null (an unknown name)
+ *   panel: its section, when that has pages: they open in a small card above the bar (as
+ *          they open a panel on laptops and a level in the menu). null: a plain link
  * @typedef {{
  *   sections: NavSection[],   header order
  *   donate: NavSection | null,
@@ -57,7 +62,7 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  * }} NavContent
  *
  * The CMS sends the same shape, except that:
- *   sections[].items     may hold groups among the links: { label, items: NavLink[] }
+ *   sections[].items     may hold groups among the pages: { label, items: NavPage[] }
  *   live.section, tabBar[].section and footer.sections name sections by key:
  *     { live: { section, label?, href? }, footer: { sections?: [key…] } }
  *   tabBar[]             is { section, icon, label? } for a section, or { key, label, href,
@@ -85,6 +90,13 @@ function toLink(raw, where) {
   return null;
 }
 
+/** A section's page: its link, and its note if it has one. */
+function toPage(raw, where) {
+  const link = toLink(raw, where);
+  const note = text(raw?.note);
+  return link && note ? { ...link, note } : link;
+}
+
 /**
  * A section's pages: links, and groups of links ({ label, items }). Links before the first
  * group stand in a group with no label; links after a group stand in a new one. Empty groups
@@ -96,13 +108,13 @@ function toGroups(rawItems, where) {
     const at = `${where} page ${i + 1}`;
     if (Array.isArray(r?.items)) {
       const label = text(r.label);
-      const items = r.items.map((l, j) => toLink(l, `${at} link ${j + 1}`)).filter(Boolean);
+      const items = r.items.map((l, j) => toPage(l, `${at} link ${j + 1}`)).filter(Boolean);
       if (!label) warn(`${at}: a group needs a label; its links stand without one`);
       if (items.length) groups.push({ label, items });
       else warn(`${at}: the group "${label}" has no links, so it was left out`);
       return;
     }
-    const link = toLink(r, at);
+    const link = toPage(r, at);
     if (!link) return;
     const last = groups[groups.length - 1];
     if (last && !last.label) last.items.push(link);
@@ -188,13 +200,14 @@ export function normalizeNav(input) {
   });
 }
 
-/** A bar shortcut's own words, address and drawing (the same for a page and for a variant). */
+/** A bar shortcut's own words, address and drawing (the same for a page and for a variant);
+ *  a page opens no card of pages (panel: null; a section's shortcut sets its own). */
 function toTab(raw, fallback, key, where) {
   const label = text(raw.label) || fallback?.label || '';
   const href = text(raw.href) || fallback?.href || '';
   const icon = text(raw.icon) || key;
   if (!SHORTCUT_ICONS.has(icon)) warn(`${where}: no drawing "${icon}" (one of: ${[...SHORTCUT_ICONS].join(', ')})`);
-  return { key, label, href, icon: SHORTCUT_ICONS.has(icon) ? icon : null };
+  return { key, label, href, icon: SHORTCUT_ICONS.has(icon) ? icon : null, panel: null };
 }
 
 /**
@@ -219,7 +232,7 @@ function toTabBar(rawTabs, find, sectionKeys) {
         if (!s) return void warn(`${where}: no section "${t.section}", so its shortcut was left out`);
         if (inBar.has(s.key)) return void warn(`${where}: "${s.key}" is already in the bar`);
         inBar.add(s.key);
-        tab = toTab(t, s, s.key, where);
+        tab = { ...toTab(t, s, s.key, where), panel: s.items.length ? s : null };
       } else {
         const label = text(t?.label);
         const href = text(t?.href);

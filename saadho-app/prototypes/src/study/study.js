@@ -2,18 +2,28 @@
    design; the address tries others over them, and ?study=1 shows a switcher to choose with
    (StudySwitcher, from StudyProgramPage):
      ?<kind>=<design>  every section of that kind in another of its designs (?faq=ask), one of
-                       the kind's in components/program/sections.js
+                       the kind's in components/program/sections.js (a process section is lent
+                       the misty Himalaya for the design that lays it: withProcessGround)
      ?closing=<design> the closing call in another of its designs (CLOSING_DESIGNS there)
+     ?hero=<design>    the hero in another of its designs (HERO_DESIGNS in
+                       components/hero/heroes.js)
      ?theme=<name>     the whole site in another colour theme (THEMES)
+     ?marks=<name>     every flame and bead on the page, and in the bar's cards, in another mark
+                       set (MARK_SETS in components/icons/markSets.js)
      ?shrine=<name>    the passage's Shivalinga in another painting (SHRINES)
      ?daybreak=<name>  the night's flow's daybreak, the painting its foot runs out through into
                        the section below: apart from the culmination's sunrise (the
                        content's), together with it in one painting, or off (DAYBREAKS)
      ?tz=<zone>        the schedule as a viewer in another time zone would see it
+     ?tray=<design>    the bottom bar's card of pages in another of its designs (TRAY_DESIGNS in
+                       components/nav/tabbar/trays/trays.js), on every page (App.jsx reads it)
    The routes draw the program pages through StudyProgramPage, which reads this; ProgramPage
    and the content never do. Once a study is decided, the winner goes into the content (or
    styles/theme.css), the rest into src/archive, and its entries here go. */
 import { PAINTINGS } from '../assets.js';
+import { TRAY_DESIGNS } from '../components/nav/tabbar/trays/trays.js';
+import { HERO_DESIGNS } from '../components/hero/heroes.js';
+import { DEFAULT_MARK_SET, MARK_SETS } from '../components/icons/markSets.js';
 import { CLOSING_DESIGNS, SECTION_DESIGNS } from '../components/program/sections.js';
 import { DEFAULT_PAGE_THEME } from '../lib/pageTheme.js';
 import { isZone } from '../lib/viewerZone.js';
@@ -24,12 +34,14 @@ function askedDesign(key, params, designs = SECTION_DESIGNS[key]) {
   return asked && Object.hasOwn(designs ?? {}, asked) ? asked : null;
 }
 
-/** `content` with every section of a kind the address names, and the closing call if it names
-    one, in the design it asks for. */
+/** `content` with every section of a kind the address names, and the closing call and the hero
+    if it names them, in the design it asks for. */
 export function withDesigns(content, params) {
   const closing = content.closing && askedDesign('closing', params, CLOSING_DESIGNS);
+  const hero = content.hero && askedDesign('hero', params, HERO_DESIGNS);
   return {
     ...content,
+    hero: hero ? { ...content.hero, design: hero } : content.hero,
     sections: Array.isArray(content.sections)
       ? content.sections.map((s) => {
           const design = askedDesign(s?.kind, params);
@@ -50,6 +62,19 @@ export const THEMES = ['dusk', 'nightfall', 'valley'];
 export function themeOf(params, fallback) {
   const asked = params.get('theme');
   return THEMES.includes(asked) ? asked : fallback || DEFAULT_PAGE_THEME;
+}
+
+/* The page's markers in another set (?marks=leaf), over the page's own: the brush's flame and
+   bead, or the client's in gold leaf, each in ink or in its leaf (MARK_SETS). If one is chosen,
+   the page names it in its content (`marks`) or it becomes the default; the rest go to
+   src/archive, with the drawings only they use. */
+export const MARK_SET_NAMES = Object.keys(MARK_SETS);
+
+/** The mark set `params` names; an unknown name, or none, is the page's own (`fallback`, its
+    content's `marks`), or else the brush's. */
+export function marksOf(params, fallback) {
+  const asked = params.get('marks');
+  return MARK_SET_NAMES.includes(asked) ? asked : fallback || DEFAULT_MARK_SET;
 }
 
 /* Paintings a theme has repainted in its own colours, each in place of the one it repaints,
@@ -159,6 +184,43 @@ export function withDaybreak(content, daybreak) {
       return s;
     }),
   };
+}
+
+/* The misty Himalaya (PAINTINGS.mistyMountains), lent to a process section that has no backdrop
+   of its own, for the study that lays it along the section's foot (?process=path-misty). The
+   other designs leave a process's backdrop out, so lending it changes nothing else. If that
+   study is picked, the painting goes into the page's content, and this goes. */
+export function withProcessGround(content) {
+  if (!Array.isArray(content.sections)) return content;
+  return {
+    ...content,
+    sections: content.sections.map((s) =>
+      s?.kind === 'process' && !s.backdrop ? { ...s, backdrop: { ...PAINTINGS.mistyMountains } } : s,
+    ),
+  };
+}
+
+/* The bottom bar's card of pages, in another of its designs (?tray=grow), on <html data-tray>,
+   which the app follows (App.jsx). The study switcher changes it in place (chooseTray), so the
+   card changes at once, with the address kept in step. Once one is picked it becomes
+   TRAY_DESIGN (barLook.js), the rest go to src/archive/nav, and this goes. */
+export const TRAYS = Object.keys(TRAY_DESIGNS);
+
+/** The card's design `params` names, or null (the site's own) when it names none there is. */
+export function trayOf(params) {
+  const asked = params.get('tray');
+  return TRAYS.includes(asked) ? asked : null;
+}
+
+/** The card's design on show (<html data-tray>). */
+export const shownTray = () => document.documentElement.dataset.tray;
+
+/** Shows the card in `design` everywhere at once, and keeps it in the address. */
+export function chooseTray(design) {
+  document.documentElement.dataset.tray = design;
+  const url = new URL(window.location.href);
+  url.searchParams.set('tray', design);
+  window.history.replaceState(window.history.state, '', url);
 }
 
 /* The viewer's time zone, over the device's, to see the schedule as a viewer

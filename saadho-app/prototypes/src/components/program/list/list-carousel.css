@@ -407,39 +407,6 @@
   color: var(--carousel-gold);
 }
 
-/* A comfortable target for a finger or a mouse around a small arrow (geometry) */
-.list-carousel__step {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.list-carousel__step:hover,
-.list-carousel__step:focus-visible {
-  --lean: 1;
-}
-
-.list-carousel__step:active {
-  --push: 1;
-}
-
-.list-carousel__step:disabled {
-  opacity: 0.3;
-  cursor: default;
-  --lean: 0;
-}
-
-.list-carousel__step--back svg {
-  transform: scaleX(-1);
-}
-
 /* The dots: one row, and each as tall as a finger's reach though drawn small, so a few of
    them lie close without a miss. The row gives up room evenly on a narrow phone */
 .list-carousel__dots {

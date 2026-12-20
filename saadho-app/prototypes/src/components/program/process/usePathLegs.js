@@ -1,6 +1,8 @@
 import { useLayoutEffect, useState } from 'react';
 
 const px = (n) => Math.round(n * 2) / 2;
+// Where a stroke lies, finer than a pixel, so the pieces of a thread meet where they should
+const fine = (n) => Math.round(n * 100) / 100;
 
 /**
  * Each leg of a path between points, measured, so the stroke from one point to the next is laid
@@ -61,19 +63,27 @@ const BOW_MOST = 18;
 // its taper and a long leg reads as a few strokes laid end to end, as a trail is marked on a map
 const STROKE = 100;
 const STROKES_MOST = 6;
+// A thread is one stroke along the whole leg, laid in pieces about this long (px) so it follows
+// the curve without a corner showing
+const PIECE = 28;
+const PIECES_MOST = 24;
 
 /**
  * The strokes a leg is drawn in, laid end to end along a gentle curve that bows a little to
  * one `side` (1 or -1: to the right or the left of the way), as a path follows the ground:
- * each { x, y, length, angle, lead, tail, t0, t1 }: where it starts against the leg's box
- * (whose top left is level with the point before, straight above or below this one), how long
- * it is, which way it runs (degrees), whether a marker stands at its start or its end (1 or 0,
- * so the CSS leaves room there; the marker's own half is already left out), and its share of
- * the leg (0–1), from and to, by which it is drawn in turn.
+ * each { x, y, length, angle, lead, tail, t0, t1, along }: where it starts against the leg's
+ * box (whose top left is level with the point before, straight above or below this one), how
+ * long it is, which way it runs (degrees), whether a marker stands at its start or its end (1
+ * or 0, so the CSS leaves room there; the marker's own half is already left out), its share of
+ * the leg (0–1), from and to, by which it is drawn in turn, and how much of the way lies before
+ * it (px), so a thread laid along the whole leg shows its own stretch of it there.
+ * thread: the leg is one thread of the brush rather than a few strokes, laid in shorter pieces,
+ *         so it curves smoothly.
  */
-export function strokesOf({ run, rise, from, to }, side) {
+export function strokesOf({ run, rise, from, to }, side, thread = false) {
   const length = Math.hypot(run, rise) || 1;
-  const count = Math.min(STROKES_MOST, Math.max(1, Math.round(length / STROKE)));
+  const [each, most] = thread ? [PIECE, PIECES_MOST] : [STROKE, STROKES_MOST];
+  const count = Math.min(most, Math.max(1, Math.round(length / each)));
   // A quadratic curve from the point before (0, 0) to this one (run, rise), its control pushed
   // aside square to the leg twice the bow, so the curve passes the bow's width from the chord
   const bow = 2 * side * Math.min(BOW_MOST, length * BOW);
@@ -82,6 +92,7 @@ export function strokesOf({ run, rise, from, to }, side) {
     x: 2 * (1 - t) * t * control.x + t * t * run,
     y: 2 * (1 - t) * t * control.y + t * t * rise,
   });
+  let along = 0;
   return Array.from({ length: count }, (_, k) => {
     const start = at(k / count);
     const end = at((k + 1) / count);
@@ -90,15 +101,18 @@ export function strokesOf({ run, rise, from, to }, side) {
     const dx = end.x - start.x;
     const dy = end.y - start.y;
     const l = Math.hypot(dx, dy) || 1;
-    return {
-      x: px(start.x - run + (dx / l) * cutStart),
-      y: px(start.y + (dy / l) * cutStart),
-      length: px(Math.max(0, l - cutStart - cutEnd)),
-      angle: Math.round(((Math.atan2(dy, dx) * 180) / Math.PI) * 10) / 10,
+    const stroke = {
+      x: fine(start.x - run + (dx / l) * cutStart),
+      y: fine(start.y + (dy / l) * cutStart),
+      length: fine(Math.max(0, l - cutStart - cutEnd)),
+      angle: fine((Math.atan2(dy, dx) * 180) / Math.PI),
       lead: cutStart > 0 ? 1 : 0,
       tail: cutEnd > 0 ? 1 : 0,
       t0: Math.round((k / count) * 1000) / 1000,
       t1: Math.round(((k + 1) / count) * 1000) / 1000,
+      along: fine(along),
     };
+    along += stroke.length;
+    return stroke;
   });
 }

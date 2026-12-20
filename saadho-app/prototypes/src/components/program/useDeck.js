@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { prefersReducedMotion } from '../../../lib/motion.js';
+import { prefersReducedMotion } from '../../lib/motion.js';
 
 // How much of a sheet must show for it to count as in view (a peeking edge doesn't)
 const SHOWN = 0.6;
@@ -7,8 +7,9 @@ const SHOWN = 0.6;
 const WHOLE = 0.98;
 
 /**
- * A deck of sheets in a row that scrolls sideways and snaps (ListCarousel, and the
- * archived ListDeck and MantraSwatches): which sheets are in view, whether the row is at its start or its end, and
+ * A deck of sheets in a row that scrolls sideways and snaps (ListCarousel, the gallery's
+ * sideways rows, and the archived ListDeck and MantraSwatches): which sheets are in view,
+ * whether the row is at its start or its end, and
  * a step to the next or previous sheet for the arrows. The row scrolls itself, by touch,
  * trackpad, or the keys once it has focus; nothing here moves it but a step or a goTo.
  * Watched with an IntersectionObserver on the row, so nothing is measured while it scrolls.

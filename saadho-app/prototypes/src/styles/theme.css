@@ -66,7 +66,8 @@
   --pigment-apricot: #f2a24e;
   /* and the drawn Shivalinga's (an archived closing, src/archive/program/closing/Shivalinga),
      which the painted bottom bar paints with too: the gold of the pool it stands in; its stone,
-     a warm umber; the sindoor marked down it; the ash of its three bands */
+     a warm umber (which warms the ink of the process path's thread); the sindoor marked down
+     it; the ash of its three bands */
   --pigment-gold: #eba640;
   --pigment-umber: #865a24;
   --pigment-sindoor: #e4612b;
@@ -74,6 +75,10 @@
   /* and the client's lit gold icons (the list's carousel): the orange of the light they give
      off, as their painting lights the ground round them */
   --pigment-ember: #ea7012;
+  /* The warm gold a line is written in before it settles to its ink (the bar's cards: the
+     ink-write motion, styles/motion.css): legible on the paper, built from the two golds so a
+     theme's ochre warms it */
+  --ink-gold: color-mix(in srgb, var(--pigment-gold), var(--ochre));
 
   /* Text */
   --ink: #2a2019;
