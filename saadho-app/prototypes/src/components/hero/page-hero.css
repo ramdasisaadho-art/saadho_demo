@@ -261,8 +261,10 @@
     margin-top: 6px;
   }
 
+  /* On a phone the lede takes the body's size (17), not the larger 20 it has on a laptop */
   .hero__lede {
     margin-top: 14px;
+    font-size: var(--type-body-size);
   }
 
   .hero__ctas {

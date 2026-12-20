@@ -109,13 +109,25 @@ export const DEFAULT_NAV = {
   // The footer's words. Its columns are the sections (all of them unless `sections` names
   // some), and Donate: those without pages together in the first, each with pages in its own.
   footer: {
-    quote: 'Raising the consciousness of humanity one seeker at a time',
+    quote: 'Raising the consciousness of humanity one seeker at a time..',
+    // Under the quote, as marks. An empty `href` draws the mark without a link until it is given
+    social: [
+      { key: 'youtube', label: 'YouTube', href: '' },
+      { key: 'instagram', label: 'Instagram', href: '' },
+      { key: 'facebook', label: 'Facebook', href: '' },
+      { key: 'email', label: 'Email', href: 'mailto:programs@saadho.org' },
+    ],
     moreLinks: 'More links',
     fewerLinks: 'Fewer links',
-    copyright: 'Saadho',
-    links: [
-      { label: 'Privacy', href: '#/privacy' },
-      { label: 'Contact', href: '#/contact' },
-    ],
+    copyright: 'Saadho Sangha Foundation',
+    // The footer's own group, in the column of the section it names, under that section's pages
+    terms: {
+      under: 'teachings',
+      label: 'Terms',
+      links: [
+        { label: 'Privacy', href: '#/privacy' },
+        { label: 'Terms & Conditions', href: '#/terms' },
+      ],
+    },
   },
 };

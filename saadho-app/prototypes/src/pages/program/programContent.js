@@ -259,6 +259,14 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  *   the page it points to: its name, address, the link's words and one line about it, with
  *   a photograph (as a section's `photo`)
  *
+ * @typedef {object} VoicesSection  what seekers say of the sadhana; needs one voice
+ * @property {'voices'} kind
+ * @property {string} id
+ * @property {string} [eyebrow]
+ * @property {string} title
+ * @property {{ text: string, name: string, lang?: string }[]} items  each a quote and who said it;
+ *   `lang` ('hi') marks one in Devanagari
+ *
  * @typedef {object} ContributionSection  what taking part asks; needs one amount
  * @property {'contribution'} kind
  * @property {string} id
@@ -270,7 +278,7 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} [note]     a quiet line under the call
  *
  * @typedef {ProseSection | ListSection | MantraSection | StepsSection | ProcessSection | ScheduleSection | FaqSection |
- *   FlowSection | VerseSection | RelatedSection | ContributionSection} ProgramSection
+ *   FlowSection | VerseSection | RelatedSection | ContributionSection | VoicesSection} ProgramSection
  */
 
 const warn = warnIn('program content');
@@ -620,6 +628,17 @@ const CHECKS = {
       .filter(Boolean);
     if (!amounts.length) return null;
     return { amounts, lines: strings(raw.lines), cta: toCta(raw.cta), note: text(raw.note) || undefined };
+  },
+
+  voices(raw, why) {
+    const items = list(raw.items)
+      .map((v, i) => {
+        const quote = text(v?.text);
+        const name = text(v?.name);
+        return quote && name ? { text: quote, name, lang: text(v.lang) || undefined } : void warn(`${why} voice ${i + 1}: needs its words and a name, so it was left out`);
+      })
+      .filter(Boolean);
+    return items.length ? { items } : null;
   },
 
   faq(raw, why) {

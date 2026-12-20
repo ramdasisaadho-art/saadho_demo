@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useViewerZone } from '../../../lib/viewerZone.js';
 import { Tabs } from '../../Tabs.jsx';
+import { Ornament } from '../../icons/Ornament.jsx';
 import { Section } from '../Section.jsx';
 import { SectionHead } from '../SectionHead.jsx';
 import { ScheduleCall } from './ScheduleCall.jsx';
 import { ScheduleNotes } from './ScheduleNotes.jsx';
-import { ScheduleSpan } from './ScheduleSpan.jsx';
 import { ScheduleTime } from './ScheduleTime.jsx';
 import { datesOf, leadOf, showsLocal } from './scheduleFormat.js';
 import { useBatch } from './useBatch.js';
@@ -26,8 +26,8 @@ function whenOf(on) {
 }
 
 /**
- * The schedule on the night, led by its days: the whole span drawn as one stroke of the brush
- * under the title, a marker on it for every day that holds a session (ScheduleSpan); under it
+ * The schedule, led by its days: under its title the stroke the page's second section draws
+ * (ProseShrine's `rule-m`); under it
  * the batches, chosen with tabs, and the chosen one's sessions in the order their days come,
  * each a few lines between hairlines: its days, the day of the sadhana it is (`day`, a small label above its days), its time
  * (the viewer's own first where it differs, ScheduleTime), what it is and, where there is one,
@@ -51,7 +51,7 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
   );
   return (
     <Section id={id} surface={surface} column={false} className={cx('schedule-days', surface === 'night' && 'schedule-days--night')}>
-      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<ScheduleSpan batches={batches} />} />
+      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} intro={summary} align="center" mark={<Ornament className="schedule-days__rule" name="rule-m" />} />
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (

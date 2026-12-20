@@ -95,7 +95,7 @@ export function MantraMandala({ id, eyebrow, title, titleEm, terms, intro, sylla
                 </>
               )}
             </p>
-            {s.meaning && <p className="mantra-mandala__meaning-text t-highlight">{s.meaning}</p>}
+            {s.meaning && <p className="mantra-mandala__meaning-text t-highlight">{withAccent(s.meaning, s.meaning.split(':')[0] + ':', 'mantra-mandala__lead')}</p>}
           </div>
         ))}
       </div>

@@ -151,7 +151,9 @@
 }
 
 /* ---------- Side by side: the line over the columns ----------
-   Also while useRowFits lays it out to see whether it fits (data-measuring) */
+   Also while useRowFits lays it out to see whether it fits (data-measuring). Each step is a
+   centred column: its label (Day 1, Every day) above the line, its mark on the line at the
+   column's middle, its title and words under it */
 .process-line__steps:is([data-layout='row'], [data-measuring]) {
   display: flex;
   column-gap: var(--col-gap);
@@ -159,23 +161,39 @@
 }
 
 .process-line__steps:is([data-layout='row'], [data-measuring]) > .process-line__step {
+  /* The label's capitals (it is trimmed to them), then the air to the line */
+  --label-h: calc(var(--type-label-size) * 0.7);
+  --line-top: calc(var(--label-h) + var(--mark-gap));
   flex: 1 1 0;
   min-width: var(--step-min);
-  padding-top: calc(var(--mark-h) + var(--mark-gap));
+  padding-top: calc(var(--line-top) + var(--mark-h) + var(--mark-gap));
+  text-align: center;
 }
 
-/* Flush with the words under it */
-.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__mark {
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__label {
+  position: absolute;
   top: 0;
   left: 0;
-  justify-items: start;
+  right: 0;
+  margin: 0;
 }
 
-/* From just past this mark, across the gap, to just before the next */
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__text {
+  text-wrap: balance;
+}
+
+/* On the line, at the middle of its column */
+.process-line__steps:is([data-layout='row'], [data-measuring]) .process-line__mark {
+  top: var(--line-top);
+  left: calc(50% - var(--mark-w) / 2);
+}
+
+/* From just past this mark, across the gap, to just before the next: the next column's middle is
+   half a column and a gap beyond this one's end */
 .process-line__steps[data-layout='row'] .process-line__leg {
-  top: calc((var(--mark-h) - var(--stroke-h)) / 2);
-  left: calc(var(--mark-w) + var(--leg-gap));
-  right: calc(var(--leg-gap) - var(--col-gap));
+  top: calc(var(--line-top) + (var(--mark-h) - var(--stroke-h)) / 2);
+  left: calc(50% + var(--mark-w) / 2 + var(--leg-gap));
+  right: calc(var(--mark-w) / 2 + var(--leg-gap) - var(--col-gap) - 50%);
   height: var(--stroke-h);
 }
 

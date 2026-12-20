@@ -285,7 +285,7 @@
   --section-para-gap: 1em;      /* between paragraphs, in step with the text around */
   --measure: 34em;              /* a comfortable line of reading text, which a section's column keeps */
   --nav-h: 84px;      /* the header bar; 64px on phones & tablets (below) */
-  --tabbar-h: 64px;   /* the phone bottom bar, before the safe area */
+  --tabbar-h: 51px;   /* the phone bottom bar, before the safe area */
   --pair-gap: 14px;   /* Donate and you, side by side (header, phone menu): close, so they read as a pair */
 
   /* Motion: slow and soft.

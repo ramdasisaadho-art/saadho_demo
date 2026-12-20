@@ -325,6 +325,11 @@
   text-wrap: balance;
 }
 
+/* Its first half, the question it answers ("What moves in you:"), in the section's accent */
+.mantra-mandala__lead {
+  color: var(--section-accent);
+}
+
 /* The mala's beads on the ring between the syllables, in the tone's bead colour, each
    touched in turn after the syllable before it */
 .mantra-mandala__bead {

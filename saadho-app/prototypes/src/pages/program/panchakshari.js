@@ -164,7 +164,6 @@ export const panchakshari = {
       eyebrow: 'The 21-Day Sankalpa',
       title: 'Twenty-one days',
       titleEm: 'Sadhana',
-      intro: 'Three weeks of daily sadhana, held together by four sessions in the presence of Gurudev.',
       // Prototype: pending editorial approval. Each step is named by its label, not by dates, and
       // MahaShivRatri follows as its own night band
       steps: [
@@ -203,6 +202,34 @@ export const panchakshari = {
           title: 'MahaShivRatri\nthe Night of Grace',
           text: 'The night after the culmination is Mahashivratri. Wherever you are, you enter the Great Night prepared to receive the grace of Shiva.',
           backdrop: { ...PAINTINGS.tripundraMist },
+        },
+      ],
+    },
+    {
+      kind: 'voices',
+      design: 'carousel',
+      id: 'voices',
+      navLabel: 'From the Sangha',
+      eyebrow: 'From the Sangha',
+      title: 'Sadhaks',
+      titleEm: 'who have walked it.',
+      items: [
+        {
+          text: 'I could never meditate before, but through this sadhana, for the first time, I was able to truly meditate. At times I felt very happy without any reason. My behaviour towards others changed. I have found some calmness inside. Somewhere I feel my spiritual journey got a proper beginning under Gurudev’s guidance.',
+          name: 'Moumita',
+        },
+        {
+          text: 'गुरुदेव अनीश जी की कृपा में साधना नियमित हो रही है। कभी अलग सी खुशबू महसूस होती है, कभी ज़ोर से झटके होते हैं, तो कभी रोने को आता है। खूब खूब धन्यवाद आप सभी का। हर हर महादेव।',
+          name: 'Anjali Bavare',
+          lang: 'hi',
+        },
+        {
+          text: 'I have been practising the Panchakshari Sadhana for the past month. It has been an immensely helpful experience, bringing me a sense of inner peace and aiding my spiritual growth.',
+          name: 'Rashmi Gupta',
+        },
+        {
+          text: 'Pranams and dhanyavad for the excellent mandala session. Grateful to Gurudev, and to all at the Ashram, for this blessing. Saadho Namah Shivaya.',
+          name: 'Balaji',
         },
       ],
     },

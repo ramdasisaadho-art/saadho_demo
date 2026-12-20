@@ -66,8 +66,8 @@ function release(e) {
  * the book opens, the lotus opens) the first time the bar rises on a page.
  * Pressing, as designed there too: hover leaves a trace of ink in the icon, a press
  * squashes it as the ink soaks in, and releasing springs it back, plays it and spreads a
- * ring from it. The tab of the page you're on is selected: its icon filled, its label
- * resting on the logo's wave (each tab simply opens its page).
+ * ring from it. The tab of the page you're on is selected: its icon filled (each tab
+ * simply opens its page).
  *
  * Live: from 7:30 AM IST on Sunday, the live section's tab (Satsang) reads "Live" in clay and
  *      leads to the Live Satsang page. Colour and a word, nothing blinking.

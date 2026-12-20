@@ -33,6 +33,7 @@ import { ContributionHeadline } from './contribution/ContributionHeadline.jsx';
 import { ContributionDock } from './contribution/ContributionDock.jsx';
 import { ContributionHeld } from './contribution/ContributionHeld.jsx';
 import { FaqAsk } from './faq/FaqAsk.jsx';
+import { VoicesCarousel } from './voices/VoicesCarousel.jsx';
 import { FlowScenes } from './flow/FlowScenes.jsx';
 import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
@@ -99,6 +100,8 @@ export const SECTION_DESIGNS = {
     'dock-night': variant(ContributionDock, { tone: 'night' }),
     held: ContributionHeld,
   },
+  // What seekers who walked the sadhana say, as a carousel of cards on the sand
+  voices: { carousel: VoicesCarousel },
   // The questions asked one at a time, on the night or on the sand
   faq: { 'ask-dark': variant(FaqAsk, { surface: 'night' }), ask: FaqAsk },
   // The night told in its painted scenes, a painting glowing in the dark by each moment; its

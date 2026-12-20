@@ -37,38 +37,39 @@
   max-width: 30ch;
 }
 
+/* The marks under the quote: small, in the footer's ink, a finger's width apart; the brand's
+   colour under the pointer */
+.footer-links__social {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links__social a,
+.footer-links__social span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--footer-ink, var(--ink-2));
+  transition: color var(--dur) var(--ease);
+}
+
+.footer-links__social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-links__social a:hover {
+  color: var(--footer-hover, var(--clay-600));
+}
+
 /* The quote, in the serif and the brand's own colour, a step above the note */
 .footer-links__quote {
   color: var(--footer-title, var(--clay-600));
   text-wrap: balance;
-}
-
-/* The quote on one line wherever there is room for it: on a wide screen it leaves the brand
-   column for a row of its own under the logo and the columns, the page's full width, left-aligned;
-   a tablet's single column is wide enough already. A phone wraps it, balanced */
-@media (min-width: 861px) {
-  .footer-links__brand {
-    display: contents;
-  }
-
-  .footer-links__top {
-    row-gap: 0;
-  }
-
-  .footer-links__brand .footer-links__quote {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    max-width: none;
-    margin-top: 32px;
-    white-space: nowrap;
-  }
-}
-
-@media (min-width: 600px) and (max-width: 860px) {
-  .footer-links__brand .footer-links__quote {
-    max-width: none;
-    white-space: nowrap;
-  }
 }
 
 /* The control that unfolds the columns (a phone), under the brand's words, from their edge */
@@ -125,8 +126,8 @@
 }
 
 .footer-links__base {
-  margin-top: var(--footer-base-gap, 64px);
-  padding-top: 22px;
+  margin-top: var(--footer-base-gap, 32px);
+  padding-top: 14px;
   /* Hairline that respects the container's side padding */
   --hairline: var(--footer-line, color-mix(in srgb, var(--ink-2) 24%, transparent));
   background: linear-gradient(var(--hairline), var(--hairline)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
@@ -137,6 +138,17 @@
 
 .footer-links__base span {
   margin-right: auto;
+}
+
+/* A laptop: the copyright alone in the row, centred */
+@media (min-width: 861px) {
+  .footer-links__base {
+    justify-content: center;
+  }
+
+  .footer-links__base span {
+    margin-right: 0;
+  }
 }
 
 @media (max-width: 860px) {
@@ -155,7 +167,7 @@
   }
 
   .footer-links__base {
-    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 48px));
+    margin-top: var(--footer-base-gap-narrow, var(--footer-base-gap, 24px));
   }
 }
 
