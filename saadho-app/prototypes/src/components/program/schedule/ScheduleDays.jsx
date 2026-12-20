@@ -59,8 +59,8 @@ export function ScheduleDays({ id, eyebrow, title, summary, zone, batches, batch
               {s.day && <p className="schedule-days__day t-label">{s.day}</p>}
               <p className="schedule-days__when t-heading">{whenOf(s.on)}</p>
               <ScheduleTime className="schedule-days__time" session={s} zone={zone} size="body" />
-              <h3 className="schedule-days__name t-body">{s.name}</h3>
-              {s.text && <p className="schedule-days__text t-body-s">{s.text}</p>}
+              <h3 className="schedule-days__name t-heading">{s.name}</h3>
+              {s.text && <p className="schedule-days__text t-body">{s.text}</p>}
             </li>
           ))}
         </ol>

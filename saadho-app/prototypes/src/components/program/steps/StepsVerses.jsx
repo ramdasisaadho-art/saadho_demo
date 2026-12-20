@@ -90,7 +90,7 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, span, steps, c
                 ) : (
                   <h3 className="steps-verses__title t-heading">{s.title}</h3>
                 )}
-                {s.text && <p className="steps-verses__text t-body">{s.text}</p>}
+                {s.text && <p className={cx('steps-verses__text', night ? 't-body-l' : 't-body')}>{s.text}</p>}
               </li>
             );
           })}

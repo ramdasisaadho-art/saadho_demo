@@ -17,13 +17,38 @@
 /* The head, the band and the paragraphs, in this order down a phone's one column; on a laptop
    the band stands beside the other two (below) */
 .mantra-mandala__layout {
+  /* The room between the head, the line the paragraph turns on and the paragraphs (geometry) */
+  --mantra-flow: 1.5rem;
   max-width: var(--measure);
   margin-inline: auto;
 }
 
-/* The name, word by word: under the title, as the head's mark */
-.mantra-mandala__terms {
-  margin-top: var(--section-title-gap);
+/* A phrase picked out of the words, in the section's accent (the clay on the paper) */
+.mantra-mandala__accent {
+  color: var(--section-accent);
+}
+
+/* The title is the mantra in Devanagari, larger, in the section's accent and in the face that has
+   its letters (the serif has none); its name in English stands under it, a step smaller, in the
+   words' ink, on a line of its own */
+.mantra-mandala__head .section-head__title {
+  font-family: var(--font-devanagari);
+  font-size: calc(var(--type-title-size) * 1.6);
+  font-weight: 700;
+  line-height: 1.05;
+  /* the letters' own head (the mark over the Om) rises past the line box, so the eyebrow needs room */
+  padding-top: 0.25em;
+  color: var(--section-accent);
+}
+
+.mantra-mandala__head .section-head__title-em {
+  display: block;
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-weight: var(--type-title-weight);
+  line-height: 1.2;
+  font-size: var(--type-title-s-size);
+  color: var(--section-ink);
 }
 
 /* ---------- The band ---------- */
@@ -87,9 +112,9 @@
   --cy: 53%;
   /* The ring the syllables and beads stand on, and the one their readings start from */
   --ring: 25cqi;
-  --outer: 35cqi;
+  --outer: 37cqi;
   /* How much further out the readings below the middle stand (geometry) */
-  --drop: 3cqi;
+  --drop: 10cqi;
   /* The syllables, and ॐ, sized as parts of the drawing (geometry) */
   --script: 13.5cqi;
   --om: 23cqi;
@@ -174,7 +199,7 @@
   left: calc(50% + sin(var(--a)) * var(--ring));
   top: calc(var(--cy) - cos(var(--a)) * var(--ring));
   translate: -50% -50%;
-  width: calc(var(--script) * 1.5);
+  width: calc(var(--script) * 1.3);
   aspect-ratio: 1;
   border: 1px solid transparent;
   border-radius: 50%;
@@ -186,6 +211,26 @@
 
 .mantra-mandala__pick[aria-pressed='true'] {
   border-color: var(--section-accent);
+}
+
+/* A light behind the syllable that is chosen: a soft glow in the accent, one colour for all five,
+   on the ring where the letter stands (geometry: its reach, a little over the ring around it) */
+.mantra-mandala__halo {
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--ring));
+  top: calc(var(--cy) - cos(var(--a)) * var(--ring));
+  translate: -50% -50%;
+  width: calc(var(--script) * 3);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--section-accent) 70%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-calm);
+}
+
+.mantra-mandala__syllable[data-picked] .mantra-mandala__halo {
+  opacity: 0.55;
 }
 
 .mantra-mandala__pick:focus-visible {
@@ -207,12 +252,16 @@
 }
 
 .mantra-mandala__choice {
-  min-width: 3.25em;
-  padding: 0.6em 1em;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid color-mix(in srgb, var(--section-ink) 30%, transparent);
-  border-radius: 999px;
+  border-radius: 50%;
   background: none;
   color: var(--section-ink-2);
+  font: 700 1.125rem / 1 var(--font-devanagari);
   cursor: pointer;
   transition: border-color var(--dur-quick) var(--ease-calm), color var(--dur-quick) var(--ease-calm), background-color var(--dur-quick) var(--ease-calm);
 }
@@ -251,8 +300,27 @@
   color: var(--section-accent);
 }
 
+/* The element's name in Devanagari beside its English one, in the gold, a little larger than the serif beside it (its letters sit smaller on the line) */
+.mantra-mandala__meaning-sa {
+  color: var(--ochre);
+  font-family: var(--font-devanagari);
+  font-size: 1.15em;
+}
+
+/* A reading rises a little as it comes in (still, with reduced motion) */
+.mantra-mandala__meaning[data-on] {
+  animation: mantra-reading-in 600ms var(--ease-calm) both;
+}
+
+@keyframes mantra-reading-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8px * var(--motion)));
+  }
+}
+
 .mantra-mandala__meaning-text {
-  margin-top: var(--section-eyebrow-gap);
+  margin-top: 0.25rem;
   color: var(--section-ink);
   text-wrap: balance;
 }
@@ -356,7 +424,23 @@
 }
 
 .mantra-mandala__om-text + .mantra-mandala__body {
-  margin-top: var(--section-head-gap);
+  margin-top: var(--mantra-flow);
+}
+
+/* A phone: what Om is stands right under the head's lines, as on a laptop, then the band, then the
+   paragraphs */
+@media (max-width: 63.99rem) {
+  .mantra-mandala__head {
+    margin-bottom: 0;
+  }
+
+  .mantra-mandala__om-text {
+    margin-top: var(--mantra-flow);
+  }
+
+  .mantra-mandala__om-text + .mantra-mandala__band {
+    margin-top: var(--section-head-gap);
+  }
 }
 
 .mantra-mandala__body > * + * {
@@ -376,7 +460,6 @@
      paragraphs do, and a single gap before and after the line the paragraph turns on
      (geometry) */
   .mantra-mandala__layout {
-    --mantra-flow: 1.5rem;
     /* The disc with its two rings: as wide as its column, the outer ring on both of its edges; and how
        far that ring stands off the disc (geometry) */
     --disc: 600px;
@@ -387,7 +470,7 @@
     --lines-wrap: pretty;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     column-gap: clamp(48px, 7vw, 120px);
     max-width: none;
   }
@@ -417,8 +500,32 @@
     text-align: start;
   }
 
+  /* With no line on what Om is between them, the head's own room is the gap above the paragraphs,
+     not that and the paragraphs' own as well */
+  .mantra-mandala__layout:not(:has(.mantra-mandala__om-text)) > .mantra-mandala__body {
+    margin-top: 0;
+  }
+
+  /* The syllables to choose from and the reading of the one chosen: under the paragraphs, on the
+     paper, from the left edge, in the paper's colours */
+  .mantra-mandala__layout > .mantra-mandala__meanings {
+    grid-area: 4 / 1;
+    align-self: start;
+    max-width: 30em;
+    margin: var(--mantra-flow) 0 0;
+    text-align: start;
+  }
+
+  .mantra-mandala__layout > .mantra-mandala__meanings .mantra-mandala__chooser {
+    justify-content: flex-start;
+  }
+
+  .mantra-mandala__layout > .mantra-mandala__meanings .mantra-mandala__meaning-text {
+    text-wrap: pretty;
+  }
+
   .mantra-mandala__layout > .mantra-mandala__band {
-    grid-area: 1 / 2 / 4 / 3;
+    grid-area: 1 / 2 / 5 / 3;
     align-self: center;
     margin-top: 0;
   }
@@ -431,8 +538,10 @@
     justify-self: start;
     /* The outer ring, not the disc, stands on the column's edge */
     margin-inline-start: var(--disc-ring);
-    padding-block: var(--disc-pad);
-    border-radius: var(--disc-corner);
+    padding-block: 0;
+    /* A disc: as tall as it is wide, the figure at its middle */
+    aspect-ratio: 1;
+    border-radius: 50%;
   }
 
   .mantra-mandala__band::before {
@@ -449,7 +558,7 @@
     position: absolute;
     inset: calc(var(--disc-ring) / -2);
     border: 3px solid var(--ochre);
-    border-radius: calc(var(--disc-corner) + var(--disc-ring) / 2);
+    border-radius: 50%;
     pointer-events: none;
   }
 

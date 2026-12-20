@@ -14,7 +14,7 @@
   /* It rises a little into the room above the voice, which is air a flame wants over it
      anyway (geometry) */
   --diya-rise: -8px;
-  --diya-gap: var(--icon-gap-below);
+  --diya-gap: var(--quote-name-gap);
   position: relative;
   isolation: isolate;
 }

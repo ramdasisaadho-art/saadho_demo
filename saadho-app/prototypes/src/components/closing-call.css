@@ -31,6 +31,11 @@
   text-wrap: balance;
 }
 
+/* Lines set as a verse, one under the other, close */
+.closing-call__note .lines__line + .lines__line {
+  margin-top: 0;
+}
+
 .closing-call__cta {
   display: flex;
   margin-top: var(--cta-gap-above);

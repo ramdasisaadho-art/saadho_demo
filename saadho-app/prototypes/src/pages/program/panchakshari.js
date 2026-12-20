@@ -20,6 +20,7 @@ export const panchakshari = {
     // The face and folded hands on the right, clear of the words on the left and at the foot
     photo: { ...PHOTOS.receiving, position: '50% 30%', positionNarrow: '56% 30%' },
     title: 'Panchakshari Naad Sadhana',
+    byline: 'With Gurudev Sri Anish',
     lede: 'Twenty-one days with the sacred sound of Om Namah Shivaya, to invoke the Shiva within and prepare yourself to receive his grace on the Great Night.',
   },
   cta,
@@ -31,9 +32,8 @@ export const panchakshari = {
   // the phone's two columns
   facts: [
     { label: 'Dates', value: '13 Feb – 5 Mar 2027', sub: '21 days before MahaShivRatri' },
-    { label: 'Initiation', value: 'Initiation', sub: 'Sat, 13 February 2027' },
-    { label: 'The Sankalpa', value: 'The Sankalpa', sub: '21 days · Online' },
-    { label: 'Culmination', value: 'Culmination', sub: 'Fri, 5 March 2027' },
+    { label: 'Daily practice', value: '30 mins everyday', sub: 'Guided Sadhana' },
+    { label: 'The Sankalpa', value: '21 days · Online', sub: 'In English & Hindi' },
     { label: 'Registration', value: 'Until 10 February', sub: 'Registration open' },
   ],
   sections: [
@@ -49,7 +49,6 @@ export const panchakshari = {
       titleEm: 'How much we receive depends on how prepared we are.',
       // A long line: the title a step smaller on a laptop
       titleSize: 'small',
-      lede: 'On Mahashivratri, the Grace of Shiva flows for everyone. How much we receive depends on how prepared we are.',
       body: [
         'This twenty-one-day Sankalpa with the sacred sound of Shiva works on the five elements within you, so that on the Great Night you can receive his grace fully.',
         'It is open to every seeker, whether at the Ashram or at home.',
@@ -57,6 +56,7 @@ export const panchakshari = {
       quote: {
         text: 'The Purpose of every incarnation is to awaken the Shivattva within.',
         name: 'Gurudev',
+        accent: 'Shivattva',
       },
       // Prototype: a stand-in until this sadhana's own emblem is drawn (the diya, an invitation
       // kept lit)
@@ -70,25 +70,29 @@ export const panchakshari = {
       id: 'mantra',
       navLabel: 'The mantra',
       eyebrow: 'The Panchakshari Mantra',
-      title: 'Om Namah Shivaya',
-      intro: 'Panchakshari means "of five syllables". Na · Ma · Shi · Va · Ya are the five elements of which you are made.',
+      // The mantra in Devanagari, large, over its name in English
+      title: 'ॐ नमः शिवाय',
+      titleEm: 'Om Namah Shivaya',
+      intro: 'Panchakshari means "of five syllables". Na · Ma · Shi · Va · Ya are the five elements of which you are made. Om, the Pranava, is the primordial sound that contains all others.',
       // No emblems yet: the brush emblems for the elements are drawn later.
       // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's
       syllables: [
-        { sound: 'Na', element: 'Earth', meaning: 'What is solid in you: the body, its weight, its steadiness.', script: 'न', form: 'square' },
-        { sound: 'Ma', element: 'Water', meaning: 'What flows in you: feeling, emotion, the softness that lets life move.', script: 'म', form: 'crescent' },
-        { sound: 'Shi', element: 'Fire', meaning: 'What transforms in you: will, digestion, the inner flame of tapas.', script: 'शि', form: 'triangle' },
-        { sound: 'Va', element: 'Air', meaning: 'What moves in you: the breath, prana, the current of life.', script: 'वा', form: 'circle' },
-        { sound: 'Ya', element: 'Ether', meaning: 'What holds everything in you: space, the silent ground of awareness.', script: 'य', form: 'egg' },
+        { sound: 'Na', element: 'Earth', elementScript: 'पृथ्वी', meaning: 'What is solid in you: the body, its weight, its steadiness.', script: 'न', form: 'square' },
+        { sound: 'Ma', element: 'Water', elementScript: 'जल', meaning: 'What flows in you: feeling, emotion, the softness that lets life move.', script: 'म', form: 'crescent' },
+        { sound: 'Shi', element: 'Fire', elementScript: 'अग्नि', meaning: 'What transforms in you: will, digestion, the inner flame of tapas.', script: 'शि', form: 'triangle' },
+        { sound: 'Va', element: 'Air', elementScript: 'वायु', meaning: 'What moves in you: the breath, prana, the current of life.', script: 'वा', form: 'circle' },
+        { sound: 'Ya', element: 'Ether', elementScript: 'आकाश', meaning: 'What holds everything in you: space, the silent ground of awareness.', script: 'य', form: 'egg' },
       ],
       om: {
         sound: 'Aum',
         script: 'ॐ',
-        text: 'Om, the Pranava, is the primordial sound that contains all others.',
       },
       body: [
-        'This is not merely a mantra to be repeated. It is an invitation to Shiva, a Naad to be received, entered into, and allowed to work within. Together, the five syllables become an invocation of Shiva Tattva, the presence of Shiva within you.',
+        'This is not merely a mantra to be repeated. It is an invitation to Shiva, a Naad to be received, entered into, and allowed to work within.',
+        'Together, the five syllables become an invocation of Shiva Tattva, the presence of Shiva within you.',
       ],
+      // A phrase in the words to set in the section's accent
+      bodyAccent: 'Shiva Tattva',
     },
     {
       kind: 'list',
@@ -96,7 +100,7 @@ export const panchakshari = {
       id: 'what-opens',
       navLabel: 'What you receive',
       eyebrow: 'What You Receive',
-      title: 'Six gifts of',
+      title: 'Gifts of',
       titleEm: 'this sadhana',
       // Prototype: pending editorial approval. The section's emblem (the lotus, opening) and each
       // gift's emblem; each painting is the client's icon nearest to it, which the carousel's
@@ -105,38 +109,44 @@ export const panchakshari = {
       emblem: 'sadhana',
       items: [
         {
-          text: 'Purifies the five elements within, preparing you to receive Shiva’s Grace.',
-          name: 'Purification of the Five Elements',
+          text: 'Purifies the five elements within, & prepares us to receive Shiva’s Grace.',
+          name: 'Purification of Five Elements',
+          lead: 'Purification of',
           emblem: 'sangha',
           gold: GOLD_ICONS.harmony,
         },
         {
           text: 'Calms the nervous system and brings stability to the mind.',
           name: 'Deepening of Inner Peace',
+          lead: 'Deepening of',
           emblem: 'dhyan',
           gold: GOLD_ICONS.innerPeace,
         },
         {
           text: 'Deepens your connection with Shiva and allows devotion to blossom.',
           name: 'Awakening of Devotion',
+          lead: 'Awakening of',
           emblem: 'bhakti',
           gold: GOLD_ICONS.devotion,
         },
         {
           text: 'Reduces tamas and rajas while nurturing sattva within.',
           name: 'Dissolution of Karmic Layers',
+          lead: 'Dissolution of',
           emblem: 'karma',
           gold: GOLD_ICONS.releaseKarma,
         },
         {
           text: 'Settles mental chatter and brings greater clarity and intuition.',
           name: 'Expansion of Consciousness',
+          lead: 'Expansion of',
           emblem: 'isht',
           gold: GOLD_ICONS.focus,
         },
         {
           text: 'Naturally reduces anger, fear, anxiety and inner restlessness.',
           name: 'Healing of Emotional Layers',
+          lead: 'Healing of',
           emblem: 'gyan',
           gold: GOLD_ICONS.restfulSleep,
         },
@@ -152,8 +162,8 @@ export const panchakshari = {
       id: 'rhythm',
       navLabel: 'How it works',
       eyebrow: 'The 21-Day Sankalpa',
-      title: 'Twenty-one days.',
-      titleEm: 'Not one missed.',
+      title: 'Twenty-one days',
+      titleEm: 'Sadhana',
       intro: 'Three weeks of daily sadhana, held together by four sessions in the presence of Gurudev.',
       // Prototype: pending editorial approval. Each step is named by its label, not by dates, and
       // MahaShivRatri follows as its own night band
@@ -191,7 +201,7 @@ export const panchakshari = {
         {
           label: 'MahaShivRatri',
           title: 'MahaShivRatri\nthe Night of Grace',
-          text: 'You meet the Great Night silent, still and open. If you meditate deeply that night, you can feel a shift of energy, within you and around you, at each of its auspicious turning points.',
+          text: 'The night after the culmination is Mahashivratri. Wherever you are, you enter the Great Night prepared to receive the grace of Shiva.',
           backdrop: { ...PAINTINGS.tripundraMist },
         },
       ],
@@ -297,9 +307,14 @@ export const panchakshari = {
   closing: {
     design: 'linga',
     text: 'Make the sankalp.',
-    note: '30 mins a day, for 21 days, and an open heart ready to receive Shiva’s grace & blessings on MahaShivRatri.',
+    note: [
+      'For twenty-one days,',
+      'I will sit with the sound of Shiva.',
+      { text: 'Not by force, but by invitation.', accent: true },
+      'So that on the Great Night,',
+      'I am ready to receive.',
+    ],
     cta,
-    after: 'Registration is open until 10\u00a0February\u00a02027. The sadhana begins on 13\u00a0February.',
     // A Shivalinga in watercolour over the page's last word
     painting: { ...PAINTINGS.lingaHalo },
     // The flame, should the painting be missing

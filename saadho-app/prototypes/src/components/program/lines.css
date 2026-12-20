@@ -6,6 +6,16 @@
   text-wrap: var(--lines-wrap, balance);
 }
 
+.lines__lead {
+  color: var(--section-ink);
+}
+
+.lines__line--accent {
+  color: var(--clay-600);
+  font-family: var(--font-italic);
+  font-style: italic;
+}
+
 .lines__line + .lines__line {
   margin-top: 0.75em;
 }

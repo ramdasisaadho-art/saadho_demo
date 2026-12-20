@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
 import { useInView } from '../../../lib/hooks.js';
+import { withAccent } from '../../../lib/withAccent.jsx';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { ArrowIcon } from '../../icons/BrushIcons.jsx';
 import { Lamplight } from '../Lamplight.jsx';
@@ -46,7 +47,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
   const row = useRef(null);
   const slides = useRef([]);
   const seen = useInView(row, 0.4);
-  const { shown, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
+  const { shown, ready, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
   const gold = figure === 'gold';
   const glowing = gold && glow;
 
@@ -77,15 +78,17 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
                     {painting && glowing && <GoldDust lit={lit} seed={i} />}
                   </span>
                 )}
-                {item.name && <h3 className="list-carousel__name t-heading-l">{item.name}</h3>}
+                {item.name && <h3 className="list-carousel__name t-heading-l">{withAccent(item.name, item.lead, 'list-carousel__lead')}</h3>}
                 <p className="list-carousel__text t-body-l">{item.text}</p>
               </li>
             );
           })}
         </ol>
       </div>
-      {!(atStart && atEnd) && (
-        <div className="list-carousel__controls">
+      {/* Held in its place, unseen, until the sheets have been seen once, so it never pushes the
+          page down when it comes (the reader may already be below it) */}
+      {(!ready || !(atStart && atEnd)) && (
+        <div className={cx('list-carousel__controls', !ready && 'is-pending')} aria-hidden={ready ? undefined : 'true'}>
           <button type="button" className="list-carousel__step list-carousel__step--back" onClick={() => step(-1)} disabled={atStart} aria-label="Previous">
             <ArrowIcon />
           </button>

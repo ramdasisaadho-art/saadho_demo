@@ -25,7 +25,7 @@ One hierarchy for the whole site. Each role is a complete recipe defined once in
 | statement (quotes) | `.t-statement-l` / `-m` / `-s` / `-xs` | serif 400 | 22.4 → 28.8, 20.8 → 26, 17, 17px |
 | highlight | `.t-highlight` | serif 400 | 20px |
 | lede, body | `.t-lede` / `.t-body` | sans 400 | 17 → 18px |
-| body-l | `.t-body-l` | sans 400 | 19 → 20px |
+| body-l | `.t-body-l` | sans 400 | 20px |
 | body-s, meta | `.t-body-s` / `.t-meta` | sans 400 | 15px |
 | label | `.t-label` | sans 600, uppercase | 12px |
 | author | `.t-author` | sans 600, uppercase | 14px |

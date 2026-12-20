@@ -19,7 +19,6 @@
 .verse-chant__mark {
   display: flex;
   justify-content: center;
-  margin-top: var(--section-title-gap);
   color: var(--section-accent);
 }
 

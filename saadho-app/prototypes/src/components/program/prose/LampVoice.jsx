@@ -40,7 +40,7 @@ export function LampVoice({ quote, emblem, size, lit, align = 'center', sign = f
     >
       <Lamplight lit={auto ? seen.arrived : lit} blend={additive ? 'add' : 'lay'} />
       {emblem && <Emblem className="lamp-voice__diya" name={emblem} drawn={auto ? seen.arrived : lit} />}
-      <Quote quote={quote.text} name={quote.name} size={size} align={align} marks sign={sign ? 'script' : undefined} />
+      <Quote quote={quote.text} name={quote.name} accent={quote.accent} size={size} align={align} sign={sign ? 'script' : undefined} />
       {children}
     </div>
   );

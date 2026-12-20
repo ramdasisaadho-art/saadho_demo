@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { cx } from '../lib/cx.js';
+import { withAccent } from '../lib/withAccent.jsx';
 import { Ornament } from './icons/Ornament.jsx';
 import './quote.css';
 
@@ -16,6 +17,7 @@ const SENTENCE_END = /(?<=[.!?][”’"]?)\s+/;
  * The parent may lengthen the lines by the name with --quote-line, and colour the name and
  * its lines with --quote-name (quote.css).
  * sign:   the name is written in script (.t-signature), without the short lines
+ * accent: a word in the words to set in the gold (the parent's --quote-accent, else the ochre)
  * marks:  wraps the words in quotation marks (the opening one hangs in the margin)
  * read:   each sentence comes to full light as it is read, rising from a quarter lit
  * arrive: the whole voice comes up out of the page's dusk as you reach it, its name's line
@@ -27,7 +29,7 @@ const SENTENCE_END = /(?<=[.!?][”’"]?)\s+/;
  *         centred or set to the end, before it otherwise. The parent may colour the stroke with
  *         --quote-rule.
  */
-export function Quote({ quote, name, size = 's', align = 'start', marks = false, read = false, arrive = false, sign = 'lines', className, style }) {
+export function Quote({ quote, name, accent, size = 's', align = 'start', marks = false, read = false, arrive = false, sign = 'lines', className, style }) {
   const paras = quote.split('\n');
   const brush = sign === 'brush';
   const script = sign === 'script';
@@ -47,7 +49,7 @@ export function Quote({ quote, name, size = 's', align = 'start', marks = false,
                       {s}
                     </span>
                   ) : (
-                    s
+                    withAccent(s, accent, 'quote__accent')
                   )}
                 </Fragment>
               ))}

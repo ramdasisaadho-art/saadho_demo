@@ -68,7 +68,7 @@ export function PageHero({ content: hero, actions = [], facts, scene, columnRef 
             </p>
           )}
           {lede && (
-            <p className="hero__lede t-lede">
+            <p className="hero__lede t-body-l">
               <span className="hero__dissolve" data-unfold-fade>
                 <span className="hero__arrive">{lede}</span>
               </span>

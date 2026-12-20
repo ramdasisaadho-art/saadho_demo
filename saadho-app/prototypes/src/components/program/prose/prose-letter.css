@@ -41,6 +41,11 @@
   margin-top: 0;
 }
 
+/* After a head that ends on its mark, the words follow at the mark's own gap below it */
+.prose-letter__head.section-head--marked + .prose-letter__main {
+  margin-top: var(--section-mark-gap-below);
+}
+
 .prose-letter__voice {
   margin-bottom: var(--letter-voice-gap);
   color: var(--section-ink);

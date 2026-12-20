@@ -32,7 +32,7 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {ProgramFact[]} facts      along the foot of the hero
  * @property {ProgramSection[]} sections  between the hero and the closing call, in order;
  *   each is drawn by the component its `kind` names (components/program/sections.js)
- * @property {{ design?: string, text: string, note?: string, cta?: ProgramCta, after?: string,
+ * @property {{ design?: string, text: string, note?: string | (string | { text: string, strong?: boolean })[], cta?: ProgramCta, after?: string,
  *              quote?: { text: string, name: string },
  *              painting?: { src: string, alt?: string, width?: number, height?: number },
  *              mark?: 'dot' | 'drop' | 'flame' }} closing
@@ -73,7 +73,7 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {'small'} [titleSize]  the title set a step smaller on a laptop (32px, H3), for one that is a long line
  * @property {string | Array<string | { text: string, strong?: boolean }>} [lede]  the line that
  *   opens it, or a few, each on a line of its own; strong sets one in bold
- * @property {{ text: string, name: string }} [quote]  someone's words
+ * @property {{ text: string, name: string, accent?: string }} [quote]  someone's words (accent: a word in them, set in the gold)
  * @property {string[]} [body]                         paragraphs
  * @property {string} [coda]                           the closing line
  * @property {string} [emblem]  a brush emblem (icons/Emblem) the passage may be drawn with;
@@ -93,14 +93,15 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} title
  * @property {string} [intro]                          the line leading into the items
  * @property {Array<string | ListItem>} items          a plain string is { text }
- * @property {string | Array<string | { text: string, strong?: boolean }>} [outro]  a paragraph
- *   after them, or a few lines, as a prose's lede
+ * @property {string | Array<string | { text: string, strong?: boolean, lead?: string }>} [outro]  a paragraph
+ *   after them, or a few lines, as a prose's lede (a strong line's lead: its first words, in the ink)
  * @property {ProgramCta} [cta]
  *
  * @typedef {object} ListItem  normalized, every item is one of these
  * @property {string} text
  * @property {string} [name]    a word or two naming it in the page's language ('Peace'), which
  *   a design that shows one experience at a time may set as its heading
+ * @property {string} [lead]  the first words of the name, set in the ink while the rest is in the gold
  * @property {string} [emblem]  a brush emblem (icons/Emblem) to draw with it
  * @property {string} [gold]  its icon brushed in gold (its src, assets.js GOLD_ICONS), which a
  *   design may draw in its emblem's place; decorative
@@ -114,7 +115,8 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {{ word: string, meaning: string }[]} [terms]  what its name means, word by word
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  or a few
  *   lines, as a prose's lede
- * @property {{ sound: string, element: string, meaning?: string, script?: string, emblem?: string }[]} syllables
+ * @property {{ sound: string, element: string, elementScript?: string, meaning?: string, script?: string, emblem?: string }[]} syllables
+ *   elementScript is the element's name in Devanagari ('अग्नि'), read with its English one
  *   meaning is what the element is in the reader ('What is solid in you…'), which the designs
  *   that let a syllable be chosen show under the figure
  *   script is the syllable in Devanagari (शि), which the designs that have a place for it set
@@ -325,7 +327,7 @@ function toRich(raw) {
   return parts.length ? parts : '';
 }
 
-/** An opening line, or closing words (Lines): a string, or a list of lines, each a string or { text, strong: true }, with
+/** An opening line, or closing words (Lines): a string, or a list of lines, each a string or { text, strong: true } or { text, accent: true }, with
     the empty ones dropped; '' if nothing is left. */
 function toLines(raw) {
   if (!Array.isArray(raw)) return text(raw);
@@ -333,7 +335,8 @@ function toLines(raw) {
     .map((l) => {
       if (typeof l === 'string') return text(l);
       const t = text(l?.text);
-      return t && l.strong === true ? { text: t, strong: true } : t;
+      if (t && l.strong === true) return { text: t, strong: true, lead: text(l.lead) || undefined };
+      return t && l.accent === true ? { text: t, accent: true } : t;
     })
     .filter(Boolean);
   return lines.length ? lines : '';
@@ -401,7 +404,8 @@ const CHECKS = {
     const quoteText = text(raw.quote?.text);
     const quoteName = text(raw.quote?.name);
     if (raw.quote && !(quoteText && quoteName)) warn(`${why}: a quote needs its words and a name, so it was left out`);
-    const quote = quoteText && quoteName ? { text: quoteText, name: quoteName } : undefined;
+    const quoteAccent = text(raw.quote?.accent);
+    const quote = quoteText && quoteName ? { text: quoteText, name: quoteName, accent: quoteAccent || undefined } : undefined;
     const body = strings(raw.body);
     const lede = toLines(raw.lede) || undefined;
     if (!lede && !quote && !body.length) return null;
@@ -425,6 +429,7 @@ const CHECKS = {
         return {
           text: words,
           name: text(it?.name) || undefined,
+          lead: text(it?.lead) || undefined,
           emblem: text(it?.emblem) || undefined,
           gold: text(it?.gold) || undefined,
         };
@@ -444,7 +449,7 @@ const CHECKS = {
       .map((s, i) => {
         const sound = text(s?.sound);
         if (!sound) return void warn(`${why} syllable ${i + 1}: needs its sound, so it was left out`);
-        return { sound, element: text(s.element), meaning: text(s.meaning) || undefined, script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
+        return { sound, element: text(s.element), elementScript: text(s.elementScript) || undefined, meaning: text(s.meaning) || undefined, script: text(s.script) || undefined, emblem: text(s.emblem) || undefined, form: text(s.form) || undefined };
       })
       .filter(Boolean);
     if (!syllables.length) return null;
@@ -463,6 +468,7 @@ const CHECKS = {
       bridge: text(raw.bridge) || undefined,
       om: omSound ? { sound: omSound, text: text(raw.om.text), script: text(raw.om.script) || undefined } : undefined,
       body: strings(raw.body),
+      bodyAccent: text(raw.bodyAccent) || undefined,
     };
   },
 
@@ -686,7 +692,7 @@ function toClosing(raw, closings) {
   return {
     design: toDesign(closings, raw.design, 'closing'),
     text: line,
-    note: text(raw.note) || undefined,
+    note: toLines(raw.note) || undefined,
     quote: quoteText && quoteName ? { text: quoteText, name: quoteName } : undefined,
     cta: toCta(raw.cta),
     after: text(raw.after) || undefined,

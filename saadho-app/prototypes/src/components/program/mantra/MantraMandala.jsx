@@ -1,6 +1,8 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { SECTION_SPLIT } from '../../../lib/breakpoints.js';
+import { withAccent } from '../../../lib/withAccent.jsx';
 import { cx } from '../../../lib/cx.js';
+import { useAutoCycle } from './useAutoCycle.js';
 import { useInView, useMediaQuery } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Ornament } from '../../icons/Ornament.jsx';
@@ -25,10 +27,12 @@ const BEADS_BETWEEN = 2;
  * the beads after it are touched. The
  * name is glossed under the title (MantraTerms), and the band closes on the bridge, under the
  * figure; what Om is and the paragraphs follow on the paper. A syllable's emblem, once drawn,
- * stands outside the ring over its reading. The head (with its intro) comes before the band
- * and what Om is (`om.text`, the line the paragraph turns on, in the serif) and the paragraphs
- * after it, all on the paper; on a laptop they stand on the left and the band, as a card of its
- * colour, on the right, so the mantra is read beside the words about it, not under them.
+ * stands outside the ring over its reading. The head (with its intro) comes first, then what Om
+ * is (`om.text`, the line the paragraph turns on, in the serif), all on the paper, and the
+ * paragraphs; on a phone the band comes between that line and the paragraphs, with the syllables to
+ * choose from and their readings in it; on a laptop the words stand on the left, with the choice and
+ * the reading under the paragraphs, and the band, as a card of its colour holding the figure alone, on
+ * the right, so the mantra is read beside the words about it, not under them.
  * Props: the kind's typedef
  * (pages/program/programContent.js).
  *
@@ -39,7 +43,7 @@ const BEADS_BETWEEN = 2;
  *   'gold': clay words on a pale gold, the light gilding it (overlay); dark words, so the
  *           header stays light glass over it.
  */
-export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bridge, om, body, tone = 'clay' }) {
+export function MantraMandala({ id, eyebrow, title, titleEm, terms, intro, syllables, bridge, om, body, bodyAccent, tone = 'clay' }) {
   const ref = useRef(null);
   const recited = useInView(ref, 0.5);
   // On a laptop what Om is stands with the words about the mantra, not inside its band
@@ -50,6 +54,15 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
   // Where the syllables carry a `meaning`, each can be chosen (hover, focus, tap), and what its
   // element is in the reader is read under the figure, in the band; a row of the sounds chooses too
   const [picked, setPicked] = useState(0);
+  // The choice walks on by itself while the figure is on screen, until someone chooses for themselves
+  const [chosen, setChosen] = useState(false);
+  const calm = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const walk = useCallback(() => setPicked((p) => (p + 1) % n), [n]);
+  useAutoCycle(ref, n, walk, { stopped: chosen, off: calm });
+  const choose = (i) => {
+    setChosen(true);
+    setPicked(i);
+  };
   const meant = syllables.some((s) => s.meaning);
   const meanings = meant && (
     <div className="mantra-mandala__meanings">
@@ -58,18 +71,30 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
           <button
             key={i}
             type="button"
-            className="mantra-mandala__choice t-label"
+            className="mantra-mandala__choice"
+            lang={s.script ? 'sa' : undefined}
+            aria-label={[s.sound, s.element].filter(Boolean).join(', ')}
             aria-pressed={i === picked}
-            onClick={() => setPicked(i)}
+            onClick={() => choose(i)}
           >
-            {s.sound}
+            {s.script || s.sound}
           </button>
         ))}
       </div>
       <div className="mantra-mandala__readings" aria-live="polite">
         {syllables.map((s, i) => (
           <div key={i} className="mantra-mandala__meaning" data-on={i === picked || undefined} aria-hidden={i !== picked}>
-            <p className="mantra-mandala__meaning-name t-label">{[s.sound, s.element].filter(Boolean).join(' · ')}</p>
+            <p className="mantra-mandala__meaning-name t-title-s">
+              {s.element || s.sound}
+              {s.elementScript && (
+                <>
+                  {' · '}
+                  <span className="mantra-mandala__meaning-sa" lang="sa">
+                    {s.elementScript}
+                  </span>
+                </>
+              )}
+            </p>
             {s.meaning && <p className="mantra-mandala__meaning-text t-highlight">{s.meaning}</p>}
           </div>
         ))}
@@ -82,6 +107,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
       id={id}
       eyebrow={eyebrow}
       title={title}
+      titleEm={titleEm}
       intro={intro}
       align="center"
       mark={<MantraTerms className="mantra-mandala__terms" terms={terms} align={beside ? 'start' : 'center'} />}
@@ -93,9 +119,10 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
   );
   const bodyText = body?.length > 0 && (
     <div className="mantra-mandala__body">
+      {/* The first paragraph in the sans; any after it (the line that closes the words) in the serif */}
       {body.map((p, i) => (
-        <p key={i} className="t-lede">
-          {p}
+        <p key={i} className={i > 0 ? 't-highlight' : 't-lede'}>
+          {withAccent(p, bodyAccent, 'mantra-mandala__accent')}
         </p>
       ))}
     </div>
@@ -104,6 +131,7 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
     <Section id={id} column={false} className={cx('mantra-mandala', `mantra-mandala--${tone}`)}>
       <div className="mantra-mandala__layout">
       {head}
+      {!beside && omText}
       <div className="mantra-mandala__band" data-nav={tone === 'clay' ? 'dark' : undefined}>
         <div ref={ref} className={cx('mantra-mandala__figure', om && 'mantra-mandala__figure--om')} style={{ '--n': n }}>
           <Lamplight className="mantra-mandala__light" lit={recited} blend={tone === 'clay' ? 'add' : 'gild'} />
@@ -121,16 +149,17 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
           )}
           <ol className="mantra-mandala__ring">
             {syllables.map((s, i) => (
-              <li key={i} className="mantra-mandala__syllable" style={{ '--i': i, '--a': at(i) }}>
+              <li key={i} className="mantra-mandala__syllable" style={{ '--i': i, '--a': at(i) }} data-picked={i === picked || undefined}>
+                <span className="mantra-mandala__halo" aria-hidden="true" />
                 {meant && (
                   <button
                     type="button"
                     className="mantra-mandala__pick"
                     aria-pressed={i === picked}
                     aria-label={[s.sound, s.element].filter(Boolean).join(', ')}
-                    onClick={() => setPicked(i)}
-                    onPointerEnter={() => setPicked(i)}
-                    onFocus={() => setPicked(i)}
+                    onClick={() => choose(i)}
+                    onPointerEnter={() => choose(i)}
+                    onFocus={() => choose(i)}
                   />
                 )}
                 {s.script ? (
@@ -164,11 +193,12 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
             )}
           </span>
         </div>
-        {meanings}
+        {!beside && meanings}
         {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
       </div>
-      {omText}
+      {beside && omText}
       {bodyText}
+      {beside && meanings}
       </div>
     </Section>
   );

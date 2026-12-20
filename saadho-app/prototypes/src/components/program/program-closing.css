@@ -20,7 +20,12 @@
   /* As wide as the column, so the light has the room it reaches for */
   align-self: stretch;
   /* The painting's paper above and below its subject is the air round it */
-  margin-bottom: var(--section-title-gap);
+  margin-bottom: 0;
+  /* The painting's width: a small thing at the end, never wider than the column (geometry) */
+  --closing-w: min(40rem, 100vw - 2 * var(--gutter));
+  /* The stone stands close under the section before it: its own paper above is already air */
+  --icon-gap-above: 0.5rem;
+  --icon-gap-below: 0rem;
   --lamp-heart: var(--paper-painted);
   --lamp-tone: var(--paper-painted);
   --lamp-reach: 34rem;
@@ -64,6 +69,6 @@
 }
 
 /* A painting leads the close: it stands --icon-gap-above from the section's edge, not a section's padding */
-.program-closing:has(.program-closing__lamp--painting) {
+.program-closing:has(.program-closing__lamp) {
   padding-top: 0;
 }

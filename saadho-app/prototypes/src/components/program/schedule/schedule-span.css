@@ -12,8 +12,8 @@
 .schedule-span {
   position: relative;
   max-width: var(--span-w);
-  height: var(--section-item-gap);
-  margin: var(--section-item-gap) auto 0;
+  height: 1rem;
+  margin: 0 auto;
   color: var(--span-ink, var(--section-accent));
 }
 
