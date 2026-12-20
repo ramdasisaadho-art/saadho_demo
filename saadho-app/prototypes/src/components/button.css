@@ -156,7 +156,8 @@
   }
 }
 
-/* On dark sections */
+/* Archive: for the archived ContributionPass and ClosingTicket (src/archive/program/).
+   On dark sections */
 .btn--cream {
   background: var(--on-dark);
   color: var(--clay-700);

@@ -1,12 +1,12 @@
 """
 Traces the bottom bar's brush icons, and the enso that rings the current tab, for the painted
-looks of the bar under study (tabbar-looks.css: ?tabbar=brush-teal, brush-cream, brush-rust),
+looks of the bar (tabbar-brush.css, and the archived looks in archive/nav/tabbar-looks.css),
 from the two paintings in ../assests/tab-brush:
   icons.png  the five icons brushed in gold on brown paper, in a row (2172x724): the home under
              its arch, the sun rising over the water, the lotus, the joined palms, and Menu's
              three strokes
   enso.png   the enso, a ring brushed in copper on white (1268x1241)
-and Menu's icon in its studies (?menuicon=), each brushed in gold on dark paper:
+and Menu's icon in its archived drawings (archive/nav/menu-icons.css), each brushed in gold on dark paper:
   menu-mark.png       the logo's mark, its dot over two waves, in a light hand (375x261)
   menu-mark-bold.png  the same mark, fuller, its dot larger (351x209)
   menu-waves.png      two waves, and beside them the x they become (1774x887)
@@ -14,7 +14,8 @@ and one more, painted with the client's brush rather than traced from a painting
 logo's two waves, as the old menu icon draws them (WaveIcon.jsx), and the x they cross into,
 each wave one of Menu's strokes bent to its line (menu-logo-waves.svg, -close.svg).
 
-Into src/components/nav/tabbar/brush/, one SVG each. Each is one colour (currentColor) with the
+Into src/components/nav/tabbar/brush/ (the live look's drawings) and, for the archived looks',
+src/archive/nav/brush/ (ARCHIVED), one SVG each. Each is one colour (currentColor) with the
 paint's strength in its opacity, so CSS can paint it in any colour: the bar uses them as masks
 over its own. Each is traced (potrace) as
   wash:     a translucent, barely softened layer for the faint dry-brush wisps at the strokes'
@@ -57,6 +58,9 @@ from scipy.signal import fftconvolve
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.normpath(os.path.join(HERE, '../../assests/tab-brush'))
 OUT = os.path.normpath(os.path.join(HERE, '../src/components/nav/tabbar/brush'))
+# The drawings only an archived look uses go to the archive, beside its CSS
+OUT_ARCHIVE = os.path.normpath(os.path.join(HERE, '../src/archive/nav/brush'))
+ARCHIVED = {'enso', 'strokes', 'menu-mark', 'menu-mark-bold', 'menu-waves', 'menu-close'}
 
 S = 2                                   # traced at S x the painting's resolution
 P = 16                                  # room round each drawing, painting px
@@ -333,7 +337,7 @@ def alpha_of(svg, w, h):
 def write(name, j, w, h, d, ox, oy):
     """Write the SVG, and check it against the paint it was traced from (on the artboard)."""
     svg = svg_of(name, j, w, h)
-    open(os.path.join(OUT, name + '.svg'), 'w').write(svg)
+    open(os.path.join(OUT_ARCHIVE if name in ARCHIVED else OUT, name + '.svg'), 'w').write(svg)
     a = alpha_of(svg, w, h)
     # the paint's strength on the artboard, as the opacity it should have
     core = float(np.percentile(d[d > BODY_F * np.percentile(d, 99.5)], 90))
@@ -348,6 +352,7 @@ def write(name, j, w, h, d, ox, oy):
 
 
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT_ARCHIVE, exist_ok=True)
 
 # The icons: gold on brown paper. Strength is lightness over the bare paper's
 im = np.asarray(Image.open(os.path.join(SRC, 'icons.png')).convert('RGB')).astype(np.float32)

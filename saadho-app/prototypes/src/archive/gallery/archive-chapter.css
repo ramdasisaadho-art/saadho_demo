@@ -1,0 +1,70 @@
+/* Prototype: a gallery chapter's head (ArchiveChapter.jsx): its name large with its code name
+   quiet beside it, what it is for, then its facts, each a label over a row of pills. A rule
+   above opens the chapter (a jump lands it under the header: the page's scroll-padding). */
+
+.archive-chapter__head {
+  padding-block: 96px 40px;
+}
+
+/* Inside the page's gutters, so the rule that opens the chapter spans the words, not the gutters */
+.archive-chapter__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.archive-chapter__group {
+  color: var(--clay-600);
+}
+
+.archive-chapter__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  color: var(--ink);
+}
+
+.archive-chapter__code {
+  color: var(--ink-3);
+}
+
+.archive-chapter__purpose {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.archive-chapter__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.archive-chapter__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.archive-chapter__label {
+  color: var(--ink-3);
+}
+
+.archive-chapter__value {
+  margin: 0;
+}
+
+.archive-chapter__back {
+  margin-top: 8px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur-quick) var(--ease-tone);
+}
+
+.archive-chapter__back:hover {
+  color: var(--clay-600);
+}

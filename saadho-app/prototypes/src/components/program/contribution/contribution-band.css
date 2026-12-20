@@ -1,0 +1,153 @@
+/* Contribution as a band (ContributionBand.jsx): the section on a ground of its own, from edge
+   to edge; the title on one edge over one row of figure, lines and call. A container query on
+   the band's frame, so it follows the room it has. */
+
+/* The ground: the gold's soft wash, the last light before the night that follows, in the sand's
+   place (Section's surface is the sand, so what comes after treats it as a band: the night
+   reaches a pixel up under it). Apart from the sand in every theme, so where it meets a sand
+   section the join reads as meant, never as two near-sands */
+.contribution-band {
+  background: var(--ochre-soft);
+}
+
+.contribution-band__frame {
+  container-type: inline-size;
+}
+
+/* A phone: one column on one edge, at reading width */
+.contribution-band__row {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The title close over the figure under it, so the two read as one */
+.contribution-band__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+/* ---------- The figures ---------- */
+
+.contribution-band__amounts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+  margin: 0;
+}
+
+/* The figure over whom it is for (the label comes first, as a list of terms reads aloud) */
+.contribution-band__amount {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.contribution-band__value {
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.contribution-band__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* ---------- The lines, the call, the note ---------- */
+
+.contribution-band__lines {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.contribution-band__lines > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+.contribution-band__act {
+  margin-top: var(--section-item-gap);
+}
+
+.contribution-band__cta {
+  display: flex;
+}
+
+/* The quiet line under the call, as close under it as a call's line keeps */
+.contribution-band__note {
+  max-width: 30rem;
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.contribution-band__cta + .contribution-band__note {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- With room: the figures beside the lines, the call under them ----------
+   The figure's column is as wide as its figure (never broken), up to a short measure a long
+   label turns over in. The figures span the rows of the lines and the call, the last taking
+   whatever height they need beyond them, so the call stays close under the lines however many
+   figures stand beside them */
+@container (min-width: 46rem) {
+  .contribution-band__row {
+    display: grid;
+    grid-template-columns: fit-content(18rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'head head'
+      'figure lines'
+      'figure act';
+    align-items: start;
+    column-gap: clamp(2.5rem, 6cqi, 4.5rem);
+    max-width: none;
+  }
+
+  .contribution-band__head {
+    grid-area: head;
+    margin-bottom: var(--section-head-gap);
+  }
+
+  .contribution-band__amounts {
+    grid-area: figure;
+  }
+
+  .contribution-band__lines {
+    grid-area: lines;
+    max-width: var(--measure);
+    margin-top: 0;
+  }
+
+  .contribution-band__act {
+    grid-area: act;
+  }
+
+  /* Nothing to read beside the figures: the call beside them instead */
+  .contribution-band__row:not(:has(> .contribution-band__lines)) {
+    grid-template-columns: fit-content(18rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'head head'
+      'figure act';
+  }
+
+  .contribution-band__row:not(:has(> .contribution-band__lines)) .contribution-band__act {
+    margin-top: 0;
+  }
+}
+
+/* ---------- A laptop: figure, lines and call in one row ----------
+   The call's column as wide as the call (it never turns over), up to a short measure its note
+   turns over in */
+@container (min-width: 66rem) {
+  .contribution-band__row {
+    grid-template-columns: fit-content(18rem) minmax(0, 1fr) fit-content(20rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'head head head'
+      'figure lines act';
+  }
+
+  .contribution-band__act {
+    margin-top: 0;
+  }
+}

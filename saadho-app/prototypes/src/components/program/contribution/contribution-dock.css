@@ -1,0 +1,200 @@
+/* Contribution with its act docked (ContributionDock.jsx): the things to know as rows, each by a
+   flame in a round of gold, and a pane with the amounts and the call that rides at the foot of
+   the screen on milky glass until it settles at its place after them, a card on the paper. */
+
+.contribution-dock {
+  /* One column: a reading width, wide enough for the pane to hold a figure and the call side
+     by side on a laptop */
+  --page-w: 40rem;
+  /* How far above the screen's foot the pane rides: clear of the phone's bottom bar where there
+     is one (--tabbar-room: tabbar.css), with a little air under it */
+  --ride-at: calc(var(--tabbar-room, 0px) + 16px);
+  /* The round each row's flame stands in, and the flame in it (geometry) */
+  --mark: 40px;
+  --flame-w: 13px;
+}
+
+.contribution-dock__page {
+  max-width: var(--page-w);
+  margin-inline: auto;
+}
+
+/* ---------- The things to know ---------- */
+
+.contribution-dock__notes {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+/* A row: the flame's round, and beside it the first sentence in full ink, the rest under it
+   quieter */
+.contribution-dock__note {
+  display: grid;
+  grid-template-columns: var(--mark) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+}
+
+/* Centred on the lead's first line (geometry) */
+.contribution-dock__mark {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  margin-top: calc((var(--type-body-size) * var(--type-body-lh) - var(--mark)) / 2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ochre) 16%, transparent);
+}
+
+.contribution-dock__flame {
+  width: var(--flame-w);
+}
+
+.contribution-dock__lead,
+.contribution-dock__rest {
+  grid-column: 2;
+  text-wrap: pretty;
+}
+
+.contribution-dock__lead {
+  color: var(--section-ink);
+}
+
+.contribution-dock__rest {
+  margin-top: 6px;
+  color: var(--section-ink-2);
+}
+
+/* ---------- The pane ----------
+   Settled, a card on the paper. Riding, held at the screen's foot on the header's milky glass,
+   so the rows pass softly under it; it turns from one to the other as a change of light */
+.contribution-dock__pane {
+  container-type: inline-size;
+  position: sticky;
+  bottom: var(--ride-at);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: var(--section-head-gap);
+  padding: 16px 16px 16px 24px;
+  border-radius: var(--r-lg);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    box-shadow var(--dur-slow) var(--ease-tone);
+}
+
+.contribution-dock__pane[data-riding] {
+  /* Milkier than the header's, so the words passing under it never read through */
+  background-color: color-mix(in srgb, var(--glass-milky) 88%, transparent);
+  background-image: var(--glass-milky-sheen);
+  box-shadow: var(--glass-milky-edges), var(--shadow-md);
+  -webkit-backdrop-filter: var(--glass-milky-filter);
+  backdrop-filter: var(--glass-milky-filter);
+}
+
+/* Each amount its figure over whom it is for; several in a row that wraps */
+.contribution-dock__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+}
+
+.contribution-dock__amount {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.contribution-dock__value {
+  margin: 0;
+  color: var(--section-ink);
+  overflow-wrap: break-word;
+}
+
+.contribution-dock__label {
+  margin-top: 2px;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+.contribution-dock__cta {
+  margin-left: auto;
+}
+
+/* Where the pane settles: a mark just after it, a pixel high so it can be watched */
+.contribution-dock__place {
+  display: block;
+  height: 1px;
+}
+
+/* A narrow pane: kept low, as it rides over the words on a phone. Each figure with whom it is
+   for beside it, on its baseline (under it when there is less than a few words' room), several
+   one under another; the call runs the pane's width under them */
+@container (max-width: 30rem) {
+  .contribution-dock__pane .contribution-dock__amounts {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contribution-dock__pane .contribution-dock__amount {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+
+  .contribution-dock__pane .contribution-dock__value {
+    order: -1;
+  }
+
+  .contribution-dock__pane .contribution-dock__label {
+    flex: 1 0 8rem;
+    margin-top: 0;
+  }
+
+  .contribution-dock__pane .contribution-dock__cta {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
+
+/* ---------- In the page's night (tone: 'night', dock-night) ----------
+   The pane takes the theme's night (--bark: violet on Nightfall, slate on Dusk) in place of the
+   paper: riding, a glass of that night, dense enough that the words passing under it never read
+   through; settled, a card of it, as the aside's card is. Its parts read the night's colours, as
+   a night section's do (section.css). The rows' flames keep their light rounds: in the night
+   they would each pull the eye as hard as the pane, for words that only need reading */
+.contribution-dock--night .contribution-dock__pane {
+  --section-ink: var(--on-dark);
+  --section-ink-2: var(--on-dark-2);
+  --section-accent: var(--clay-300);
+  background-color: var(--bark);
+  box-shadow: var(--shadow-md);
+  color: var(--section-ink);
+}
+
+.contribution-dock--night .contribution-dock__pane[data-riding] {
+  background-color: color-mix(in srgb, var(--bark) 92%, transparent);
+  background-image: var(--glass-smoky-sheen);
+  box-shadow: var(--glass-smoky-edges), var(--shadow-md);
+  -webkit-backdrop-filter: var(--glass-smoky-filter);
+  backdrop-filter: var(--glass-smoky-filter);
+}
+
+.contribution-dock--night .contribution-dock__label {
+  color: var(--section-accent);
+}
+
+/* On the night the clay ring is too faint to find, so it takes the gold, as on every dark
+   ground (base.css) */
+.contribution-dock--night .contribution-dock__pane :focus-visible {
+  outline-color: var(--ochre);
+}
+

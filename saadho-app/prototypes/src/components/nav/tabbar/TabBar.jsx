@@ -6,7 +6,7 @@ import { WaveIcon } from '../WaveIcon.jsx';
 import { TAB_ICONS } from './tabIcons.js';
 import { useNavContent } from '../navContent.js';
 import './tabbar.css';
-import './tabbar-looks.css';
+import './tabbar-brush.css';
 
 /** One of the bar's icons, drawn with the logo's brush (tabIcons.js). Without a drawing
  *  (an unknown name in the content), an empty place of the same size keeps the labels in line.
@@ -73,10 +73,12 @@ function release(e) {
  *      leads to the Live Satsang page. Colour and a word, nothing blinking.
  * textOnly: words only, the current one in clay on a fine line (as in the header).
  *
- * The bar's centre: with an odd number of places, the middle one (Programs, today) is marked
- * `tabbar__item--centre`, whatever it is, so a look can set it apart. Prototype: the looks
- * under study (tabbar-looks.css, chosen on <html data-tabbar>) are the only ones that do; the
- * painted one (brush) also paints its own drawings over the icons, by name (data-icon).
+ * The bar's painted look (tabbar-brush.css) paints its own drawings over the icons, by name
+ * (data-icon).
+ *
+ * Archive: with an odd number of places, the middle one (Programs, today) is marked
+ * `tabbar__item--centre`, whatever it is. Only the archived looks ring, orb, arch, rise and
+ * island (archive/nav/tabbar-looks.css) set it apart; the live look ignores it.
  */
 export function TabBar({ active, shown, surface = 'light', user, live, textOnly, menuOpen, onToggleMenu, menuRef }) {
   const nav = useNavContent();

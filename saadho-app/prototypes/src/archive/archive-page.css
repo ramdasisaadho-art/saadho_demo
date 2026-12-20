@@ -1,0 +1,23 @@
+/* Prototype: the archive's gallery (ArchivePage.jsx): its opening words. The index, chapters,
+   exhibits and looks style themselves (gallery/); the exhibits are the archived designs, each
+   drawing as it did on its page. */
+
+.archive__head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 48rem;
+  padding-block: calc(var(--nav-h) + 56px) 48px;
+}
+
+.archive__eyebrow {
+  color: var(--clay-600);
+}
+
+.archive__intro {
+  color: var(--ink);
+}
+
+.archive__guide {
+  color: var(--ink-2);
+}

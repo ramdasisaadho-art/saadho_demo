@@ -1,0 +1,301 @@
+/* Process as invitations arriving (ProcessPatrika.jsx): cards of paper laid on the night,
+   each with its flap folded down to a point; a dab of kumkum on each point, and on the last a
+   seal of vermilion lac. One under another on a phone, two and then three to a row with room
+   (a container query), a short last row centred. */
+
+.process-patrika {
+  /* The row's widest: three cards a hand could hold, and no wider */
+  --patrika-w: 64rem;
+  --patrika-gap: clamp(16px, 16px + 12 * var(--type-grow), 28px);
+  --card-pad: clamp(22px, 22px + 10 * var(--type-grow), 32px);
+  /* The flap: as deep as a card's width over this, so it folds to a point about a third of
+     the way down a card of three lines' words (geometry) */
+  --flap-ratio: 2.6;
+  /* The seal, about the width of a thumb pressing it; the dab, a fingertip's (geometry) */
+  --seal: clamp(54px, 54px + 10 * var(--type-grow), 64px);
+  --dab: 11px;
+  /* Lac and kumkum: the sindoor deepened toward the logo's clay, as lac dries darker than
+     the powder; lit, the seal warms back toward the sindoor itself */
+  --lac: color-mix(in srgb, var(--pigment-sindoor) 40%, var(--clay-700));
+  --lac-lit: color-mix(in srgb, var(--pigment-sindoor) 58%, var(--clay-600));
+  --kumkum: color-mix(in srgb, var(--pigment-sindoor) 75%, var(--clay-600));
+  /* From one card to the next when several are reached together (a row) */
+  --pace: calc(var(--dur-draw) * 1.5);
+}
+
+/* The opening line keeps a reading measure; the cards below take the row */
+.process-patrika__head {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.process-patrika__frame {
+  container-type: inline-size;
+}
+
+/* A centred wrap, so a short last row (the outcome alone, under three) stands in the middle */
+.process-patrika__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--patrika-gap);
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+/* ---------- A card ----------
+   The paper's own colours, whatever the section's, since it is a sheet laid on the night. Its
+   shadow is the night's deeper violet, so the card rests on it rather than floats */
+.process-patrika__card {
+  --cols: 1;
+  --wait: calc(max(0, var(--i) - var(--from)) * var(--pace));
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--patrika-gap)) / var(--cols));
+  min-width: 0;
+  border-radius: 4px;
+  overflow: clip;
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--night-painted) 45%, transparent),
+    0 24px 44px -22px color-mix(in srgb, var(--night-painted) 95%, transparent);
+  color: var(--section-ink);
+  text-align: center;
+  /* A long word wraps rather than push the card wider */
+  overflow-wrap: break-word;
+}
+
+/* ---------- The flap ----------
+   The sheet's head folded down to a point. The fold is its own layer, cut to a triangle, with
+   its shadow on the layer around it (a filter follows the cut; on the cut layer itself it
+   would be cut away); the figure and the point's mark stand on it */
+.process-patrika__flap {
+  position: relative;
+  aspect-ratio: var(--flap-ratio);
+}
+
+.process-patrika__fold {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--bark) 12%, transparent))
+    drop-shadow(0 8px 12px color-mix(in srgb, var(--bark) 7%, transparent));
+}
+
+/* The fold's outer face is the same paper, a little lighter at its head where it turns over
+   toward the light */
+.process-patrika__fold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background:
+    var(--paper-grain),
+    linear-gradient(var(--surface), var(--paper-sheet));
+}
+
+/* The figure printed on the flap: the step's painted icon, or its number in clay, a little
+   above the flap's middle where the triangle is still wide */
+.process-patrika__numeral,
+.process-patrika__icon {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  translate: -50% -50%;
+}
+
+.process-patrika__numeral {
+  color: var(--section-accent);
+  font-variant-numeric: lining-nums;
+}
+
+/* Gold leaf on cream: multiplied into the paper, so its gold deepens instead of washing out */
+.process-patrika__icon {
+  width: auto;
+  height: 52%;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- The point: a dab of kumkum, or the seal ---------- */
+.process-patrika__dab,
+.process-patrika__seal,
+.process-patrika__glow {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% -50%;
+}
+
+/* Put down as its card is reached */
+.process-patrika__dab {
+  --delay: var(--wait);
+  width: var(--dab);
+  color: var(--kumkum);
+}
+
+/* The seal: a blob of lac as it spreads under the thumb, never quite round (a few discs laid
+   over one another, the union of the mask's layers: each an ellipse as wide as it is tall,
+   since a circle's size can't be a share of its box), lit from the top left, its shadow
+   following that edge (a filter, since the mask would cut a box shadow away). The lac, then
+   the lac lit, then the hollow the thumb left in its middle with the tripundra in it */
+.process-patrika__seal {
+  --press-at: var(--wait);
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--seal);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--shade) 30%, transparent))
+    drop-shadow(0 4px 5px color-mix(in srgb, var(--shade) 18%, transparent));
+}
+
+.process-patrika__seal::before,
+.process-patrika__seal::after {
+  --blob: #000 calc(100% - 0.5px), transparent 100%;
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask:
+    radial-gradient(46% 46% at 50% 50%, var(--blob)),
+    radial-gradient(42% 42% at 45% 41%, var(--blob)),
+    radial-gradient(42% 42% at 59% 53%, var(--blob)),
+    radial-gradient(41% 41% at 47% 60%, var(--blob)),
+    radial-gradient(40% 40% at 40% 52%, var(--blob));
+  mask:
+    radial-gradient(46% 46% at 50% 50%, var(--blob)),
+    radial-gradient(42% 42% at 45% 41%, var(--blob)),
+    radial-gradient(42% 42% at 59% 53%, var(--blob)),
+    radial-gradient(41% 41% at 47% 60%, var(--blob)),
+    radial-gradient(40% 40% at 40% 52%, var(--blob));
+}
+
+/* Matte, as lac dries: only a soft light on its upper rim */
+.process-patrika__seal::before {
+  background: radial-gradient(
+    circle at 36% 30%,
+    color-mix(in srgb, var(--lac) 84%, var(--cream-light)),
+    var(--lac) 50%,
+    color-mix(in srgb, var(--lac) 82%, var(--shade))
+  );
+}
+
+/* Lit: the lac warms toward the sindoor. A change of light, so it stays under reduced motion */
+.process-patrika__seal::after {
+  background: radial-gradient(
+    circle at 38% 32%,
+    color-mix(in srgb, var(--lac-lit) 80%, var(--cream-light)),
+    var(--lac-lit) 52%,
+    color-mix(in srgb, var(--lac-lit) 80%, var(--clay-700))
+  );
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.process-patrika__seal.is-pressed::after {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-bloom) calc(var(--press-at) + var(--dur-draw));
+}
+
+/* Pressed: the thumb comes down on it once, as the tripundra goes in */
+.process-patrika__seal.is-pressed {
+  animation: process-patrika-press var(--dur-slow) var(--ease-icon) var(--press-at) both;
+}
+
+@keyframes process-patrika-press {
+  45% {
+    scale: calc(1 - 0.07 * var(--motion));
+  }
+}
+
+/* Where the thumb went in: a little sunken, the shadow inside its upper edge and the light
+   inside its lower one, as a pressed hollow is lit from the top left (geometry: most of the
+   seal, leaving its rim) */
+.process-patrika__impression {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 6%, transparent);
+  box-shadow:
+    inset 1px 2px 3px color-mix(in srgb, var(--shade) 32%, transparent),
+    inset -1px -1px 1px color-mix(in srgb, var(--cream-light) 22%, transparent);
+}
+
+/* The tripundra, pressed in: Shiva's three bands of ash and the bindu, painted on as the seal
+   is reached, across most of the hollow (geometry) */
+.process-patrika__tripundra {
+  --delay: var(--press-at);
+  width: 82%;
+  color: var(--pigment-ash);
+}
+
+/* Its light on the paper round it: a warm pool that comes up once it is pressed and breathes
+   (Lamplight), wider than the seal, gathered close. It lies under the seal, and under the
+   words, which stand after it */
+.process-patrika__glow {
+  --press-at: var(--wait);
+  width: calc(var(--seal) * 3.6);
+  aspect-ratio: 1.5;
+  --lamp-reach: 100%;
+  --lamp-shape: 1.5;
+  --lamp-heart: var(--pigment-sindoor);
+  --lamp-glow: 28%;
+  --lamp-glow-mid: 10%;
+  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) calc(var(--press-at) + var(--dur-draw));
+}
+
+/* ---------- The words ----------
+   Clear of the point's mark, the same way on every card, so the titles of a row line up. They
+   stand after the flap, so the seal's light lies under them */
+.process-patrika__words {
+  position: relative;
+  padding: calc(var(--seal) / 2 + var(--section-title-gap)) var(--card-pad) var(--card-pad);
+}
+
+.process-patrika__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.process-patrika__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.process-patrika__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.process-patrika__note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: two, then three to a row ---------- */
+@container (min-width: 36rem) {
+  .process-patrika__cards {
+    max-width: 46rem;
+  }
+
+  .process-patrika__card {
+    --cols: 2;
+  }
+}
+
+@container (min-width: 56rem) {
+  .process-patrika__cards {
+    max-width: var(--patrika-w);
+  }
+
+  .process-patrika__card {
+    --cols: 3;
+  }
+}

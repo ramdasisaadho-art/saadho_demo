@@ -1,13 +1,17 @@
-/* A program page's closing call, with its marker lit over the line (ProgramClosing.jsx). */
+/* A program page's closing call, with its painting or marker lit over the line
+   (ProgramClosing.jsx). */
 
-.program-closing {
-  /* The marker: a little larger than drawn, so a single flame holds the middle of the paper
-     above a line of the statement's size (geometry) */
-  --closing-mark: var(--icon-lamp);
+/* The marker (closing/ClosingMark): as wide as the column, so its light has the room it
+   reaches for, with air between it and the line */
+.program-closing__mark {
+  align-self: stretch;
+  margin-bottom: var(--section-title-gap);
 }
 
-/* The flame in its light: positioned and isolated, so the light lies beneath the flame and
-   stays on the paper here */
+/* A painting in its light: positioned and isolated, so the light lies beneath the painting and
+   stays on the paper here. The light is the painting's own paper, gathered round it and
+   thinning into the page's, so the sheet's edge never shows and the warm paper reads as
+   lamplight */
 .program-closing__lamp {
   position: relative;
   isolation: isolate;
@@ -15,39 +19,8 @@
   place-items: center;
   /* As wide as the column, so the light has the room it reaches for */
   align-self: stretch;
-  /* Room for the light to gather around the flame, and air between it and the line */
-  padding-block: var(--section-item-gap);
-  margin-bottom: var(--section-title-gap);
-  /* Gathered close, rounder than a voice's light, since it lights one small flame */
-  --lamp-reach: 13rem;
-  --lamp-shape: 1.3;
-  --lamp-glow: 36%;
-  --lamp-glow-mid: 14%;
-  --lamp-mid-at: 42%;
-  /* The light comes up as the flame is put down, not long after */
-  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
-}
-
-.program-closing__mark {
-  width: var(--closing-mark);
-  color: var(--section-accent, var(--clay-600));
-}
-
-/* The last word is a heading of the page: the section title's size (a role's tokens, where a class can't reach) */
-.program-closing .closing-call__text {
-  font: var(--font-title);
-  letter-spacing: var(--type-title-track);
-}
-
-/* A painting in its light: the light is the painting's own paper, gathered round it and
-   thinning into the page's, so the sheet's edge never shows and the warm paper reads as
-   lamplight */
-.program-closing__lamp--painting {
   /* The painting's paper above and below its subject is the air round it */
-  padding-block: 0;
-  margin-bottom: 0;
-  /* The painting's width: the column's on a phone, no more than this with room (geometry) */
-  --closing-w: min(26rem, 100vw - 2 * var(--gutter));
+  margin-bottom: var(--section-title-gap);
   --lamp-heart: var(--paper-painted);
   --lamp-tone: var(--paper-painted);
   --lamp-reach: 34rem;

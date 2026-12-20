@@ -1,0 +1,28 @@
+/* Flow, plain (FlowPlain.jsx): the moments one under another, each with the room an item has. */
+
+.flow-plain__moments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+}
+
+.flow-plain__time {
+  display: block;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.flow-plain__name {
+  color: var(--section-ink);
+}
+
+.flow-plain__text {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-ink-2);
+}
+
+.flow-plain__coda {
+  margin-top: var(--section-head-gap);
+  color: var(--section-ink);
+  text-align: center;
+}

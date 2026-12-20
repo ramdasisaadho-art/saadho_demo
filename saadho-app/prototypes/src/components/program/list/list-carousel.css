@@ -1,6 +1,6 @@
-/* A list as a carousel on the night (ListCarousel.jsx): ListFocus's lit experiences in a row
-   that runs out to the screen's edges and snaps each to the page's margin, as ListDeck's
-   sheets do; under it, the dots between two arrows. */
+/* A list as a carousel on the night (ListCarousel.jsx): lit experiences in a row that runs
+   out to the screen's edges and snaps each to the page's margin; under it, the dots between
+   two arrows. */
 
 .list-carousel {
   /* The emblem in the light: the size of a held flame, the figure of the section (geometry) */
@@ -47,7 +47,7 @@
 }
 
 /* The row: as wide as the screen, its first one on the page's margin (the padding and the
-   snap both keep that margin, worked out from the screen's width as ListDeck's is). It keeps a little air above, where its scrolling would
+   snap both keep that margin, worked out from the screen's width). It keeps a little air above, where its scrolling would
    otherwise cut the lamps' light (below them are only words) */
 .list-carousel__row {
   display: flex;
@@ -97,6 +97,9 @@
 .list-carousel__head .section-head__title-em {
   color: var(--carousel-gold);
 }
+/* Archive: from here down to the lit (glow) rules, the emblem, the painted icon and the gold
+   icon without glow serve the archived carousel, painted and gold-on-teal lists
+   (src/archive/program/list/designs.js); the live design is the gold icon lit. */
 
 /* The emblem, across the slide's width so the lamp has room to reach */
 .list-carousel__light {

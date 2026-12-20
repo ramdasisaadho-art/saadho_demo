@@ -1,0 +1,148 @@
+/* Contribution in the margin (ContributionMargin.jsx): on a laptop the title and the note hung
+   in a margin, the figures as rate lines, the lines and the call in one column beside them.
+   One column on one edge on a phone. A container query on the section, so it follows the room
+   it has. */
+
+.contribution-margin {
+  container-type: inline-size;
+  /* A spread's width, as a program's other wide passages keep (a ledger of steps), so their
+     edges line up down the page */
+  --page-w: 60rem;
+  /* The least room a rate line keeps for whom its figure is for: a long word of it at the
+     serif's small size, so a long figure turns over before its label is crushed */
+  --label-room: 9rem;
+}
+
+/* A phone: one column on one edge, at reading width */
+.contribution-margin__page {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The title close over the figures, so the two read as one */
+.contribution-margin__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+/* ---------- The figures: rate lines ----------
+   Each figure with whom it is for on its baseline, in the serif, as a rate is read out; the
+   figures in one column (as wide as the widest, short of a label's room, so a long one turns
+   over and a label always keeps a few words to a line), the labels in the next, on one edge. A
+   pair is placed by its two parts, so dense placement keeps each label on its figure's row */
+
+.contribution-margin__amounts {
+  display: grid;
+  grid-template-columns: fit-content(calc(100% - var(--label-room))) minmax(0, 1fr);
+  grid-auto-flow: row dense;
+  align-items: baseline;
+  gap: var(--section-text-gap) 18px;
+  margin: 0;
+}
+
+.contribution-margin__amount {
+  display: contents;
+}
+
+.contribution-margin__value {
+  grid-column: 1;
+  margin: 0;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.contribution-margin__label {
+  grid-column: 2;
+  max-width: 16rem;
+  color: var(--section-ink-2);
+  text-wrap: balance;
+}
+
+/* ---------- The lines, the call, the note ---------- */
+
+.contribution-margin__lines {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.contribution-margin__lines > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+.contribution-margin__cta {
+  display: flex;
+  margin-top: var(--section-item-gap);
+}
+
+/* The quiet line under the call, as close under it as a call's line keeps, and at an item's
+   room under whatever else comes before it */
+.contribution-margin__note {
+  max-width: 30rem;
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.contribution-margin__cta + .contribution-margin__note {
+  margin-top: var(--section-title-gap);
+}
+
+/* ---------- A laptop: the margin opens ----------
+   The title in the margin on the first figure's baseline (with a small label over the title,
+   the two tops instead), the matter in the column beside it, and the note in the margin across
+   from the call, centred on it. Without a call the note stays in the column, under the lines */
+
+@container (min-width: 52rem) {
+  .contribution-margin__page {
+    display: grid;
+    grid-template-columns: minmax(min-content, 4fr) minmax(0, 7fr);
+    grid-template-areas:
+      'head figures'
+      '. lines'
+      'note act';
+    align-items: start;
+    column-gap: clamp(40px, 7cqi, 96px);
+    max-width: var(--page-w);
+  }
+
+  .contribution-margin__head {
+    grid-area: head;
+    margin-bottom: 0;
+  }
+
+  .contribution-margin__amounts {
+    grid-area: figures;
+  }
+
+  .contribution-margin__head,
+  .contribution-margin__amounts {
+    align-self: first baseline;
+  }
+
+  .contribution-margin__page--eyebrow > :is(.contribution-margin__head, .contribution-margin__amounts) {
+    align-self: start;
+  }
+
+  .contribution-margin__lines {
+    grid-area: lines;
+    max-width: var(--measure);
+  }
+
+  .contribution-margin__cta {
+    grid-area: act;
+  }
+
+  .contribution-margin__note {
+    grid-area: note;
+    align-self: center;
+  }
+
+  .contribution-margin__note,
+  .contribution-margin__cta + .contribution-margin__note {
+    margin-top: var(--section-item-gap);
+  }
+
+  .contribution-margin__page:not(:has(> .contribution-margin__cta)) .contribution-margin__note {
+    grid-area: act;
+  }
+}

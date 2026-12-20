@@ -1,0 +1,56 @@
+/* Prototype: the gallery's index (ArchiveIndex.jsx). Groups one under another, each a heading
+   over its chapters laid out in as many columns as fit; every chapter a plain block of words
+   that leans to clay as you point at it. */
+
+.archive-index {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: 8px 96px;
+}
+
+.archive-index__title {
+  color: var(--clay-600);
+}
+
+.archive-index__group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.archive-index__group-title {
+  color: var(--ink-3);
+}
+
+.archive-index__entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 24px 40px;
+}
+
+.archive-index__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.archive-index__name {
+  transition: color var(--dur-quick) var(--ease-tone);
+}
+
+.archive-index__entry:hover .archive-index__name {
+  color: var(--clay-600);
+}
+
+.archive-index__meta {
+  color: var(--ink-3);
+}
+
+.archive-index__purpose {
+  color: var(--ink-2);
+}

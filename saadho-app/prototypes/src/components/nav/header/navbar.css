@@ -150,25 +150,6 @@
   opacity: 1;
 }
 
-/* While a page's section navigator shows (<html data-section-nav>), its pane carries the
-   glass on from the top of the header to the foot of its bar, one sheet with the shadow at
-   its foot (section-nav.css), and these panes step back in the header's tone time */
-:root[data-section-nav] .nav::before,
-:root[data-section-nav] .nav::after {
-  opacity: 0;
-}
-
-/* …and while its sheet unfolds (its paper reaching up under the header) and folds again, the
-   header's light changes at a sheet's pace, as with its own panels */
-:root[data-section-nav-sheet='open'] .nav {
-  --tone: var(--tone-sheet-open);
-}
-
-:root[data-section-nav-sheet='folding'] .nav {
-  --tone: var(--tone-sheet-fold);
-  --tone-delay: var(--tone-sheet-fold-delay);
-}
-
 /* ---------- The sheet ----------
    Hovering a section turns the header into one solid cream surface, in two parts
    that meet without a seam:

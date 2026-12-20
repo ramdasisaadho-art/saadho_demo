@@ -102,23 +102,19 @@
     opacity var(--tone-t);
 }
 
-/* The painted bottom bar (tabbar-looks.css) closes the menu with the x its Menu's brushed waves
+/* The painted bottom bar (tabbar-brush.css) closes the menu with the x its Menu's brushed waves
    cross into: this button is only that x then, so it is painted through the traced x in place
-   of the crossed line waves, which stay out of sight. Prototype: with Menu's default drawing
-   (no data-menu-icon) and its waves study (?menuicon=waves, the x painted beside them); its other
-   studies keep the crossed line waves. Geometry: the artboard drawn a little wider than the box,
-   so the x, about two thirds of it, stands as tall as the logo's letters; a brushed line is
-   finer than the waves were */
-:root[data-tabbar^='brush']:is(:not([data-menu-icon]), [data-menu-icon='waves']) .nav__burger--close-only .wave-icon {
+   of the crossed line waves, which stay out of sight. With Menu's default drawing (no
+   data-menu-icon); the archive's other drawings (archive/nav/menu-icons.css) keep the crossed
+   line waves, or paint their own x. Geometry: the artboard drawn a little wider than the box, so
+   the x, about two thirds of it, stands as tall as the logo's letters; a brushed line is finer
+   than the waves were */
+:root[data-tabbar^='brush']:not([data-menu-icon]) .nav__burger--close-only .wave-icon {
   background-color: currentColor;
   mask: url('../tabbar/brush/menu-logo-waves-close.svg') center / 128% auto no-repeat;
 }
 
-:root[data-tabbar^='brush'][data-menu-icon='waves'] .nav__burger--close-only .wave-icon {
-  mask-image: url('../tabbar/brush/menu-close.svg');
-}
-
-:root[data-tabbar^='brush']:is(:not([data-menu-icon]), [data-menu-icon='waves']) .nav__burger--close-only .wave-icon > path {
+:root[data-tabbar^='brush']:not([data-menu-icon]) .nav__burger--close-only .wave-icon > path {
   visibility: hidden;
 }
 

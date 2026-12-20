@@ -13,11 +13,18 @@ logo, the arrows and the bottom bar, never a hairline.
   dot                     one dab of the brush, nearly round, for list markers and separators
   drop                    the logo's drop, small, as a marker
   flame                   the emblems' flame, small, as a marker (gold, as in the emblems)
+  tripundra               Shiva's three bands of ash and the bindu, over a title or a poem:
+                          three of the rules' strokes stacked evenly, the middle one longest,
+                          and a dab of the brush on its dip, put down last
+  bead                    one rudraksha bead, a dab a little fuller than the dot with its
+                          threading hole left empty: strung between rule-left and rule-right
+                          as a divider, or down a line as a mala
 
 Each is drawn at its real size (1 unit = 1px at 1×). Ink is currentColor; the flame is
 gold (o-gold), as the emblems' flames are. Every drawing is one group (o-ink or o-gold),
 so a page can paint it on: data-draw says which way the brush went (start: from the left,
-end: from the right, dab: put down in one touch).
+end: from the right, dab: put down in one touch). A dab among strokes (o-dab, the
+tripundra's bindu) is put down once the strokes are on.
 
 Run:  python3 ornaments/build.py
 Writes ornaments/svg/<name>.svg (static, currentColor) and refreshes the inline copies
@@ -30,7 +37,7 @@ import importlib.util, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import brush
-from brush import fmt, wave, drop, flame
+from brush import fmt, wave, drop, flame, polyline
 
 GOLD = "var(--ornament-gold, #C48A3A)"
 
@@ -68,15 +75,19 @@ def rule_half(side, length=56, height=8, weight=2.5, sag=1.6):
     return [("o-ink", [brush.stroke(pts, weight, profile=half_profile)])], ("end" if side == "left" else "start")
 
 # ── The markers ─────────────────────────────────────────────────────────────
-def dot(size=8, r=2.55):
-    # One dab: a touch wider than tall and fuller where the brush pressed (lower right), its
-    # edge a little uneven, as ink spreads on paper.
-    c, pts = size / 2, []
+def dab(cx, cy, r):
+    # One touch of the brush: a touch wider than tall and fuller where it pressed (lower
+    # right), its edge a little uneven, as ink spreads on paper.
+    pts = []
     for k in range(48):
         a = 2*math.pi*k/48
         rr = r * (1 + .05*math.cos(2*(a - .35)) + .025*math.cos(3*a + 1.1) + .012*math.cos(5*a + .4))
-        pts.append((c + rr*math.cos(a) * 1.04, c + rr*math.sin(a) * .97))
-    return [("o-ink", ["M" + "L".join(fmt(x) + " " + fmt(y) for x, y in pts) + "Z"])], "dab"
+        pts.append((cx + rr*math.cos(a) * 1.04, cy + rr*math.sin(a) * .97))
+    return polyline(pts) + "Z"
+
+def dot(size=8, r=2.55):
+    # One dab, nearly round.
+    return [("o-ink", [dab(size / 2, size / 2, r)])], "dab"
 
 def drop_mark():
     # The logo's drop, upright enough to stand as a marker, as on the bottom bar's book.
@@ -85,6 +96,41 @@ def drop_mark():
 def flame_mark():
     # The emblems' flame, small: its core is cut out, so it reads on any colour.
     return [("o-gold", [flame(5, 12.6, 11.4, 5.6, lean=.5, core=.4)])], "dab"
+
+# ── Shiva's marks ───────────────────────────────────────────────────────────
+def tripundra(length=72, height=22, weight=3, pitch=7, sag=2.1, bindu=3.7):
+    # Shiva's three bands of ash, as drawn across a forehead: three of the rules' strokes,
+    # dipping a little more than a rule, as the logo's waves do, stacked evenly. The hand
+    # is not a ruler: the middle band is the longest and a touch fuller (the middle finger),
+    # the others sit in from it, each off-centre its own way. Heavier than a rule, so the
+    # bands stay ink, not hairlines, at 48px. The bindu sits on the middle band's dip, well
+    # wider than the band so it reads as a dab, not a knot; it is put down last (o-dab).
+    cx, cy = length / 2, height / 2
+    pad = weight * .5
+    bands = []
+    for k, (inset, shift, w) in enumerate(((4.5, -.6, .93), (0, 0, 1.05), (3, .8, .97))):
+        span = length - 2*pad - 2*inset
+        bands.append(brush.stroke(wave(cx + shift, cy + (k - 1)*pitch, span, sag, n=64), weight * w,
+                                  profile=rule_profile(.28, .15)))
+    return [("o-ink", bands + [(dab(cx, cy + sag / 2, bindu), "o-dab")])], "start"
+
+def bead(size=10, r=3.8):
+    # One rudraksha bead: a dab a little fuller than the dot, its edge gathered by the bead's
+    # five faces into a pebble, not a circle, and fuller where the brush pressed (lower
+    # right). Its threading hole is left empty, seen at a slant as the bead turns to the
+    # light, so it reads as a bead on any colour, never a dot with a highlight drawn on.
+    c, edge, hole = size / 2, [], []
+    for k in range(64):
+        a = 2*math.pi*k/64
+        rr = r * (1 + .025*math.cos(5*a + .5) + .04*math.cos(2*(a - .35)) + .02*math.cos(3*a + 1.1)
+                  + .01*math.cos(9*a + 2))
+        edge.append((c + rr*math.cos(a) * 1.03, c + rr*math.sin(a) * .98))
+    tilt = math.radians(-30)
+    for k in range(24):   # traced the other way, so the fill leaves it empty
+        a = -2*math.pi*k/24
+        x, y = math.cos(a), .7*math.sin(a)
+        hole.append((c - .45 + x*math.cos(tilt) - y*math.sin(tilt), c - .55 + x*math.sin(tilt) + y*math.cos(tilt)))
+    return [("o-ink", [polyline(edge) + "Z" + polyline(hole) + "Z"])], "dab"
 
 ORNAMENTS = {
     "rule-s": (lambda: rule(48, 6, 2.2, .5), "0 0 48 6"),
@@ -95,15 +141,21 @@ ORNAMENTS = {
     "dot": (dot, "0 0 8 8"),
     "drop": (drop_mark, "0 0 10 12"),
     "flame": (flame_mark, "0 0 10 14"),
+    "tripundra": (tripundra, "0 0 72 22"),
+    "bead": (bead, "0 0 10 10"),
 }
 
 # ── Output ──────────────────────────────────────────────────────────────────
 def svg(name, inline=False):
     make, box = ORNAMENTS[name]
     groups, draw = make()
+    def path(p):
+        # A path is its outline, or (outline, class) for a part painted on its own (o-dab)
+        d, cls = (p, None) if isinstance(p, str) else p
+        return f'<path class="{cls}" d="{d}"/>' if cls and inline else f'<path d="{d}"/>'
     def g(cls, paths):
         style = f' style="fill:{GOLD}"' if cls == "o-gold" and not inline else ""
-        return f'<g class="{cls}"{style}>' + "".join(f'<path d="{d}"/>' for d in paths) + "</g>"
+        return f'<g class="{cls}"{style}>' + "".join(map(path, paths)) + "</g>"
     body = "".join(g(c, p) for c, p in groups)
     w, h = box.split()[2:]
     if inline:

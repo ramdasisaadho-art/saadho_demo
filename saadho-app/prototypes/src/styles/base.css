@@ -91,6 +91,12 @@ ol {
   border-radius: 6px;
 }
 
+/* On a dark ground (the ones the header turns light over, data-nav="dark") the clay ring is too
+   faint to find, so it takes the gold the night's own labels are lit in */
+[data-nav='dark'] :focus-visible {
+  outline-color: var(--ochre);
+}
+
 ::selection {
   background: var(--clay-100);
   color: var(--clay-700);
@@ -302,7 +308,8 @@ strong,
   transform: none;
 }
 
-/* ---------- Gentle reveal on scroll ---------- */
+/* ---------- Gentle reveal on scroll ----------
+   Archive: for the archived ListCards (src/archive/program/list/), through useReveal (hooks.js) */
 
 .reveal {
   opacity: 0;
@@ -331,6 +338,20 @@ strong,
   .arrive {
     opacity: 0;
   }
+}
+
+/* ---------- Arrived unseen ----------
+   Things arrive once, as the reader scrolls down to them. What the reader did not see coming
+   (gone by above the screen, or reached in a jump or the page reopening part way
+   down) is marked data-arrived="still" (useArrival / useArrivals, lib/hooks.js) and shown as
+   it is: it takes its arrived state with no transition, itself and all in it, so going back
+   up, or landing anywhere, shows everything plainly. Motion that runs on (a lamp breathing)
+   runs on. One policy, as reduced motion's below, so no component writes its own. */
+[data-arrived='still'],
+[data-arrived='still'] *,
+[data-arrived='still'] *::before,
+[data-arrived='still'] *::after {
+  transition: none !important;
 }
 
 /* =========================================================

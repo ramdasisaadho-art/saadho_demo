@@ -1,0 +1,115 @@
+/* Contribution as an offering (ContributionOffering.jsx): centred on the paper, the amounts
+   large in the serif, a string of rudraksha beads between two strokes of the brush, then the
+   lines, the call and its note. */
+
+.contribution-offering {
+  /* One amount's room in a row: a figure and a label of a few words, so three stand in a row
+     from a tablet */
+  --amount-w: 12rem;
+  /* From one bead to the next as they are told: one to a syllable of a slow chant, as a
+     mala is told */
+  --bead-pace: var(--dur-syllable);
+}
+
+/* ---------- The amounts ---------- */
+
+.contribution-offering__amounts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--section-item-gap) clamp(1.5rem, 4vw, 3rem);
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+/* The figure over whom it is for (the label comes first, as a list of terms reads aloud).
+   Each takes the same room, so a row of them is even; never narrower than its figure, which
+   is never broken. Packed to the top (the reversed column's end), so the figures of a row
+   stand on one line and a long label hangs further down */
+.contribution-offering__amount {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  flex: 0 1 var(--amount-w);
+  min-width: min-content;
+  text-align: center;
+}
+
+.contribution-offering__value {
+  margin: 0;
+  color: var(--section-ink);
+}
+
+.contribution-offering__label {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+/* ---------- The divider: stroke, beads, stroke ---------- */
+
+.contribution-offering__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+.contribution-offering__beads {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Each bead told in turn from the guru bead outward (--d, how far it lies from it) */
+.contribution-offering__told {
+  --delay: calc(var(--d) * var(--bead-pace));
+  display: flex;
+}
+
+/* Beads the size of a lower-case letter, so each can be seen put down; the guru bead a
+   little larger, as a mala's is (geometry) */
+.contribution-offering__bead {
+  width: 12px;
+}
+
+.contribution-offering__bead--guru {
+  width: 16px;
+}
+
+/* The strokes drawn out from the beads once the outer ones are down */
+.contribution-offering__rule {
+  --delay: calc(3 * var(--bead-pace));
+  color: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+}
+
+/* ---------- The lines, the call, the note ---------- */
+
+.contribution-offering__lines {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.contribution-offering__lines > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* The quiet line at the foot: as close under the call as a call's line keeps, and at an
+   item's room under whatever else comes before it */
+.contribution-offering__note {
+  max-width: 30rem;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contribution-offering__cta + .contribution-offering__note {
+  margin-top: var(--section-title-gap);
+}

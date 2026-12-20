@@ -1,0 +1,192 @@
+/* Verse on a pothi leaf (VersePothi.jsx): on the sand, the poem centred on a long leaf of pale
+   gold, a margin ruled off at each end with the cord's hole in it; upright on a phone. */
+
+.verse-pothi {
+  /* The leaf: the pale gold of a dried palm leaf, with the page's grain, its edges a little
+     darker with age, laid on the sand with a soft shadow under it. Its rules and beads in the
+     clay, the rules quieter, so the words lead */
+  --leaf: color-mix(in srgb, var(--ochre-soft) 55%, var(--paper-sheet));
+  --leaf-edge: color-mix(in srgb, var(--ochre) 26%, transparent);
+  --leaf-age: color-mix(in srgb, var(--ochre) 16%, transparent);
+  --leaf-rule: color-mix(in srgb, var(--section-accent) 45%, transparent);
+  --leaf-bead: color-mix(in srgb, var(--section-accent) 85%, transparent);
+
+  /* Geometry: room inside the leaf round its text; between a margin's bead and its rule, and
+     its rule and the text; the bead's size; a rule's breadth (the brush's taper laid along a
+     length) and, across an upright leaf, its length; how round the leaf's ends are */
+  --leaf-pad: clamp(1.75rem, 1.75rem + 24 * var(--type-grow), 3.25rem);
+  --leaf-margin-gap: clamp(1rem, 1rem + 16 * var(--type-grow), 2rem);
+  --leaf-bead-size: 16px;
+  --stroke-w: 6px;
+  --leaf-rule-across: 9rem;
+  --leaf-r: var(--r-lg);
+  /* Between two lines of the poem; where the leaf lies long, the breath inside a couplet and
+     between two */
+  --line-gap: 0.55em;
+  --couplet-breath: 0.3em;
+  --couplet-gap: 1.1em;
+  /* The leaf's widest: long, as a palm leaf is, but not past where the eye can take it in */
+  --leaf-w: 64rem;
+}
+
+.verse-pothi__frame {
+  container: verse-pothi / inline-size;
+}
+
+/* ---------- The leaf: a phone's, upright ----------
+   A margin at its head and foot, the text between them. A little into the page's gutter, so
+   the lines have room on the narrowest screens */
+.verse-pothi__leaf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--leaf-margin-gap);
+  max-width: var(--leaf-w);
+  margin: 0 calc(var(--gutter) * -0.5);
+  padding: var(--leaf-pad) calc(var(--leaf-pad) * 0.75);
+  background: var(--paper-grain), var(--leaf);
+  /* A palm leaf's ends are rounded off */
+  border-radius: var(--leaf-r);
+  box-shadow:
+    inset 0 0 0 1px var(--leaf-edge),
+    inset 0 0 1.5rem var(--leaf-age),
+    var(--shadow-sm);
+}
+
+/* A margin: its bead, then the rule toward the text (the foot's the other way about) */
+.verse-pothi__margin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--leaf-margin-gap);
+  color: var(--leaf-bead);
+}
+
+.verse-pothi__margin--end {
+  flex-direction: column-reverse;
+}
+
+/* The hole: the leaf worn a little darker round it by the cord, the bead in it */
+.verse-pothi__hole {
+  display: grid;
+  place-items: center;
+  width: calc(var(--leaf-bead-size) * 3);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--leaf-age), transparent);
+}
+
+.verse-pothi__bead {
+  width: var(--leaf-bead-size);
+}
+
+/* The rule: the brush's stroke laid across the leaf */
+.verse-pothi__rule {
+  position: relative;
+  width: var(--leaf-rule-across);
+  height: var(--stroke-w);
+  color: var(--leaf-rule);
+}
+
+.verse-pothi__stroke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* The page's reset holds images to 100%; turned, it must be longer than its box is wide */
+  max-width: none;
+  height: var(--stroke-w);
+}
+
+/* ---------- The words ---------- */
+
+.verse-pothi__text {
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+.verse-pothi__lines {
+  margin: 0;
+  color: var(--section-ink);
+}
+
+/* A line that wraps does so evenly, two halves of one line rather than a line and a word */
+.verse-pothi__line {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.verse-pothi__line + .verse-pothi__line {
+  margin-top: var(--line-gap);
+}
+
+/* The scribe's name between two dots */
+.verse-pothi__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+.verse-pothi__who {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.verse-pothi__dot {
+  width: 5px;
+  color: var(--leaf-rule);
+}
+
+/* ---------- With room: the leaf laid long ----------
+   The text in the middle, a margin at each end with its hole in it, ruled off from the text
+   by a stroke turned to run down it (a rule is drawn across, so its length is its box's
+   height: a size container's cqh). In couplets: lines only one row each here, so a pair
+   reads as one */
+@container verse-pothi (min-width: 44rem) {
+  .verse-pothi__leaf {
+    --leaf-r: var(--r-xl);
+    flex-direction: row;
+    align-items: stretch;
+    margin-inline: auto;
+    padding-inline: calc(var(--leaf-pad) * 0.75);
+  }
+
+  .verse-pothi__margin {
+    flex-direction: row;
+  }
+
+  .verse-pothi__margin--end {
+    flex-direction: row-reverse;
+  }
+
+  .verse-pothi__text {
+    flex: 1;
+    align-self: center;
+  }
+
+  .verse-pothi__rule {
+    width: var(--stroke-w);
+    height: auto;
+    align-self: stretch;
+    container-type: size;
+  }
+
+  .verse-pothi__stroke {
+    width: 100cqh;
+    transform-origin: 0 0;
+    rotate: 90deg;
+    translate: var(--stroke-w) 0;
+  }
+
+  .verse-pothi__line + .verse-pothi__line {
+    margin-top: var(--couplet-breath);
+  }
+
+  .verse-pothi__line:nth-child(odd):not(:first-child) {
+    margin-top: var(--couplet-gap);
+  }
+}

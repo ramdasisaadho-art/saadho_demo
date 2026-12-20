@@ -3,7 +3,8 @@
    Hover, in one movement: the arrow leans on and the link's clay deepens. Pressing, the
    link sinks as the pills do and the arrow steps a little further (brush-icons.css).
    A parent on a dark surface points --more-link-ink (and --more-link-ink-deep, for hover)
-   at its own accent; on the page they are the clay. */
+   at its own accent; on the page they are the clay.
+   Archive: only the archived section-nav.css sets them (src/archive/nav/section/). */
 
 .more-link {
   display: inline-flex;

@@ -1,0 +1,460 @@
+/* Flow as a held scene (FlowHeld.jsx): a stage the screen's height, held while the scroll
+   passes through the track under it, one moment of the night on it at a time, its painting
+   large and its words in the painting's dark; the ember-lit thread keeping the reader's place;
+   and the dawn at the foot running on into the section below. */
+
+.flow-held {
+  /* The ground: at the top the night above ends in (the passage's painted night), settling
+     across the head into the deepest hour, which holds through the stage, so each painting
+     dissolves into the one colour it is painted into (--night-deep) */
+  --held-dusk: var(--night-painted);
+  --held-night: var(--night-deep);
+  --held-settle: calc(var(--section-y) + 16rem);
+  /* What the dawn runs on into: the surface below (set below), the night's bark by default;
+     and the section's own ground at its very foot, under the dawn: the same, so where a
+     screen rounds the join between two pixels, the night never shows through as a line (the
+     night itself where there is no dawn) */
+  --held-after: var(--bark);
+  --held-foot: var(--held-night);
+
+  /* The marks' light, as in the concept: the thread and the embers in their own copper and
+     gold (marks/), giving off the orange the lit gold icons give off; the flame and a
+     content's own marker inked in the embers' apricot touched with it */
+  --section-accent: var(--ochre);
+  --ember: color-mix(in srgb, var(--pigment-apricot), var(--pigment-ember) 35%);
+  --ember-glow: color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+
+  /* The scroll that is one moment: a screen, so each is read in its own breath and its
+     painting is looked at, however many there are, and a reader paging down by keyboard (a
+     little under a screen a press) meets every one */
+  --held-step: 100svh;
+  /* Room inside the stage, under the header and over the phone's bottom bar */
+  --held-air: var(--section-item-gap);
+
+  /* Geometry: the column the thread runs down; the thread's breadth (its painting, a few
+     pixels of paint in a little room); an ember about the heading's capitals across, a
+     content's marker a little smaller, the flame a line of the heading; the room left
+     between a mark and the thread coming to it */
+  --thread-col: 2.25rem;
+  --stroke-w: 3px;
+  --ember-w: 24px;
+  --marker: 12px;
+  --flame: 20px;
+  --thread-clear: 5px;
+  /* The thread's painting tapers at its two ends (a share of its length: geometry of the
+     painting), which would show as a needle at every mark: they are cut off, so each run is
+     the stroke's even middle */
+  --thread-cut-top: 0.04;
+  --thread-cut-foot: 0.1;
+  /* A mark still to come, and the thread to it: barely seen in the dark */
+  --unlit: 0.22;
+
+  /* A painting on a phone or a tall tablet: painted about twice as wide as its room under the
+     words is tall (the room measures itself: a size container), so whatever is left once the
+     words have their room, the painting's mist fills it top to foot and its subject is large
+     in it (Prototype: the paintings' shape, 1672×941, mist about half their height) */
+  --scene-w: clamp(34rem, 190cqh, 80rem);
+
+  /* The dawn: how tall it rises at the foot, and how far up it reaches behind the stage as it
+     lets go, so first light rises under the culmination rather than after a band of night */
+  --dawn-h: clamp(30rem, 62vw, 46rem);
+  --dawn-lift: clamp(9rem, 16vw, 13rem);
+
+  /* One moment giving way to the next, on the way down: the light changes, the new painting
+     coming up slowly as a lamp is lit while the old one fades; the old words go quickly and
+     the new ones come up after them, rising a little, so two moments' words never show
+     together. Going back up, all of it is quick (below) */
+  --held-in: calc(var(--dur-settle) * 1.5) var(--ease-bloom);
+  --held-out: var(--dur-settle) var(--ease-tone);
+  --held-words-in: var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  --held-words-out: var(--dur-quick) var(--ease-tone);
+  --held-rise: 12px;
+
+  position: relative;
+  isolation: isolate;
+  /* The paintings and the dawn spread past the section's edges and are cut there, without a
+     scrollbar (a clip, so the stage still holds) */
+  overflow: clip;
+  background: linear-gradient(
+    var(--held-dusk),
+    var(--held-night) var(--held-settle) calc(100% - var(--section-y)),
+    var(--held-foot)
+  );
+}
+
+.flow-held:has(.flow-held__dawn) {
+  --held-foot: var(--held-after);
+}
+
+/* The dawn runs on into the surface below it */
+.flow-held:has(+ .program-section--dawn) {
+  --held-after: var(--paper-dawn);
+}
+
+.flow-held:has(+ .program-section--sand) {
+  --held-after: var(--paper-2);
+}
+
+.flow-held:has(+ .program-section--paper) {
+  --held-after: var(--paper);
+}
+
+/* Where the night above runs on into it, its reach a pixel up (section.css) is in its own top
+   colour, not the bark, which would underline the painted night */
+:not(.program-section--paper) + .flow-held.program-section {
+  box-shadow: 0 -1px 0 var(--held-dusk);
+}
+
+/* ---------- The hold ----------
+   The stage, then a step of scroll for each moment. The stage is held at the top of the
+   screen while the steps pass under it, so the hold is a step a moment, whatever the stage's
+   height; a moment is on show from the time its step comes up past the foot of the screen
+   (useHeldMoment), so the last is held a full step too, and then the stage lets go */
+.flow-held__track {
+  container: flow-held / inline-size;
+}
+
+.flow-held__stage {
+  /* A phone's: a narrow column under the head, the words across it and the thread laid along
+     its foot (where the foot of the words' room is), over the bottom bar */
+  --stage-w: min(30rem, 100cqi);
+  --thread-at: calc(var(--tabbar-room, 0px) + var(--held-air));
+  position: sticky;
+  top: 0;
+  display: grid;
+  width: var(--stage-w);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-top: calc(var(--nav-h) + var(--held-air));
+  padding-bottom: calc(var(--thread-at) + var(--thread-col) + var(--held-air) / 2);
+}
+
+.flow-held__steps {
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.flow-held__step {
+  flex: none;
+  height: var(--held-step);
+}
+
+/* ---------- The moments ----------
+   Every moment in the same place, filling the stage, so it holds the tallest one's room. A
+   phone's: its words at the top, and its painting in the room under them, lying on it by its
+   subject (its focus, or its centre), spilling past it on every side, its mist rising behind
+   the words; dissolving into the night from a little past its subject to its nearest edges,
+   so no edge of the picture is ever seen, and the section cuts it at the screen's edges */
+.flow-held__moments {
+  grid-area: 1 / 1;
+  display: grid;
+}
+
+.flow-held__moment {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  /* So its painting lies under its own words */
+  isolation: isolate;
+}
+
+.flow-held__room {
+  position: relative;
+  flex: 1;
+  /* However long its words, a room for its painting's subject */
+  min-height: 14rem;
+  container-type: size;
+}
+
+.flow-held__scene {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: var(--scene-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
+  -webkit-mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
+  mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--held-out);
+}
+
+/* ---------- The words ----------
+   A moment's time over its name, in the gold capitals of a label; its name in the serif; its
+   words close under it */
+.flow-held__time {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.flow-held__name {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.flow-held__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Giving way ----------
+   Only the moment on show is seen. One still to come waits a little below, one passed a
+   little above, so the words rise through as the reader goes on. Until the stage is lit, the
+   first one's words wait in the dark, barely seen, and its painting is unlit */
+.flow-held__words {
+  opacity: 0;
+  translate: 0 calc(var(--held-rise) * var(--motion));
+  transition:
+    opacity var(--held-words-out),
+    translate 0s linear var(--dur-quick);
+}
+
+.flow-held__moment.is-past .flow-held__words {
+  translate: 0 calc(-1 * var(--held-rise) * var(--motion));
+}
+
+.flow-held__moment.is-current .flow-held__words {
+  opacity: var(--unlit);
+  translate: none;
+  transition:
+    opacity var(--held-words-in),
+    translate var(--held-words-in);
+}
+
+.flow-held__stage.is-lit .flow-held__moment.is-current .flow-held__words {
+  opacity: 1;
+}
+
+.flow-held__stage.is-lit .flow-held__moment.is-current .flow-held__scene {
+  opacity: 1;
+  transition: opacity var(--held-in);
+}
+
+/* Going back up: the moment before is simply there again, quickly and quietly, with nothing
+   slow replaying and nothing travelling */
+.flow-held__stage[data-going='back'] {
+  --held-in: var(--dur-quick) var(--ease-tone);
+  --held-out: var(--dur-quick) var(--ease-tone);
+  --held-words-in: var(--dur-quick) var(--ease-tone);
+  --held-rise: 0px;
+}
+
+/* ---------- The thread and its embers ----------
+   An ember for each moment, spread evenly along the thread whatever their number, the
+   concept's thread stretched between them (its painting stretches, its tapered tips cut off),
+   each mark set in a little breath of night. Lit up to the moment on show: its ember and the
+   thread that led to it; those still to come wait barely seen. Lit with the words, put out
+   quickly. It is drawn down a column; on a phone that column is laid on its side along the
+   stage's foot, the night running from left to right, its embers still across it and a
+   brush marker turned back upright, so it never stands beside the words as a bullet would */
+.flow-held__thread {
+  position: absolute;
+  left: 0;
+  top: calc(100% - var(--thread-at));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--thread-col);
+  height: var(--stage-w);
+  transform-origin: 0 0;
+  rotate: -90deg;
+  pointer-events: none;
+}
+
+.flow-held__ember--marker {
+  rotate: 90deg;
+}
+
+.flow-held__place {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+}
+
+.flow-held__place:last-child {
+  flex: none;
+}
+
+.flow-held__mark {
+  display: grid;
+  place-items: center;
+  color: var(--ember);
+}
+
+.flow-held__run {
+  position: relative;
+  flex: 1;
+  width: var(--stroke-w);
+  margin-block: var(--thread-clear);
+  overflow: clip;
+}
+
+.flow-held__stroke {
+  --whole: calc(100% / (1 - var(--thread-cut-top) - var(--thread-cut-foot)));
+  position: absolute;
+  left: 0;
+  top: calc(-1 * var(--whole) * var(--thread-cut-top));
+  width: 100%;
+  height: var(--whole);
+  max-height: none;
+}
+
+.flow-held__ember {
+  width: var(--marker);
+}
+
+.flow-held__ember--painted {
+  width: var(--ember-w);
+}
+
+.flow-held__ember--flame {
+  width: var(--flame);
+  --ornament-gold: var(--ember);
+}
+
+/* A run glows from outside its clip, so its light is on the run, not the stroke in it */
+.flow-held__run,
+.flow-held__ember {
+  opacity: var(--unlit);
+  transition:
+    opacity var(--held-words-out),
+    filter var(--held-words-out);
+}
+
+.flow-held__run.is-lit,
+.flow-held__ember.is-lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 4px var(--ember-glow));
+  transition:
+    opacity var(--held-words-in),
+    filter var(--held-words-in);
+}
+
+/* ---------- The dawn ----------
+   The section's foot, edge to edge after the stage: the night pales through violet and mauve
+   to a rose horizon, then apricot, and runs on into the surface below. Violet first, then
+   rose: rose laid on the night alone goes to brown. The section's painting of the night's end
+   lies over it, filling it and dissolving at its top into the night and at its foot into that
+   surface, so it always meets the section below. Its top reaches up behind the stage's last
+   stretch, so first light rises under the culmination as the stage lets go. Without the
+   painting there is no dawn, and the night ends on its own */
+.flow-held__dawn {
+  --dawn-violet: color-mix(in oklab, var(--pigment-violet) 30%, var(--held-night));
+  --dawn-mauve: color-mix(in oklab, color-mix(in oklab, var(--pigment-rose), var(--pigment-violet) 45%) 62%, var(--held-night));
+  --dawn-rose: color-mix(in oklab, var(--pigment-rose) 70%, var(--pigment-apricot));
+  --dawn-apricot: color-mix(in oklab, var(--pigment-apricot) 50%, var(--held-after));
+  position: relative;
+  /* Under the stage, over the section's own ground */
+  z-index: -1;
+  height: var(--dawn-h);
+  margin-top: calc(-1 * var(--dawn-lift));
+  /* Down to the section's foot, and from edge to edge of the screen */
+  margin-bottom: calc(-1 * var(--section-y));
+  margin-inline: calc(50% - 50vw);
+  /* Its first light comes in eased (the hint), so where it begins, coming up under the stage
+     as it lets go, no edge shows */
+  background: linear-gradient(
+    transparent,
+    21%,
+    var(--dawn-violet) 30%,
+    var(--dawn-mauve) 44%,
+    var(--dawn-rose) 60%,
+    var(--dawn-apricot) 78%,
+    var(--held-after)
+  );
+}
+
+.flow-held__daybreak {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Its top, a flat night a little lighter than the section's, comes in over a long stretch,
+     so no edge shows where it begins, and is whole by the middle, where a sunrise may be */
+  -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
+}
+
+/* The closing line, centred under the night, before the dawn */
+.flow-held__coda {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- A wide stage: the painting fills it ----------
+   On a laptop, or a tablet or a phone on its side, each painting fills the stage from edge to
+   edge of the screen, lying by its subject where it was painted (its focus where the painting
+   has it) and dissolving into the night all round, and the words stand in its empty dark,
+   over its left, about 40 letters of the body's sans across (on a narrow screen, no more than
+   half of it, the painted side's), in the middle of the stage's height. A tall screen keeps a
+   phone's stage, the painting under the words: there the painting would fill the stage behind
+   the words */
+@media (orientation: landscape) {
+  @container flow-held (min-width: 36rem) {
+    .flow-held__stage {
+      --thread-col: 4.5rem;
+      --ember-w: 28px;
+      --marker: 13px;
+      --flame: 22px;
+      grid-template-columns: var(--thread-col) minmax(0, 1fr);
+      width: auto;
+      padding-bottom: var(--thread-at);
+    }
+
+    .flow-held__moments {
+      grid-area: 1 / 2;
+    }
+
+    /* The thread down the stage's left, from under the header to over its foot */
+    .flow-held__thread {
+      grid-area: 1 / 1;
+      position: relative;
+      top: auto;
+      width: auto;
+      height: auto;
+      rotate: none;
+    }
+
+    .flow-held__ember--marker {
+      rotate: none;
+    }
+
+    .flow-held__moment {
+      display: grid;
+      grid-template-columns: minmax(0, min(24rem, 50%)) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    /* The painting lies on the whole stage, not the room beside the words (a container would
+       hold it in the room) */
+    .flow-held__room {
+      position: static;
+      min-height: 0;
+      container-type: normal;
+    }
+
+    .flow-held__scene {
+      left: calc(50% - 50vw);
+      top: 0;
+      width: 100vw;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--focus-x, 50%) var(--focus-y, 50%);
+      translate: none;
+      -webkit-mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 55%, transparent);
+      mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 55%, transparent);
+    }
+  }
+}

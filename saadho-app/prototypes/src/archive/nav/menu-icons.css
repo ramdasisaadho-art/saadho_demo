@@ -1,0 +1,43 @@
+/* =========================================================
+   Archive: the painted bar's other Menu drawings, picked by <html data-menu-icon> (the live
+   drawing is the logo's two waves, with no attribute: tabbar-brush.css). The client's three
+   strokes (strokes), the logo's mark, its dot over two waves, in a light hand (mark) or a
+   fuller one (mark-bold), or two waves (waves), each brushed in gold by the client. Traced
+   with the others (scripts/trace-tab-brush.py) at the row's size and in its place, they take
+   the bar's paint as every icon does: ink on the cream page, gilded over the dark.
+   They come after the default's x, so those without an x of their own keep their drawing as
+   the menu opens.
+   ========================================================= */
+
+:root[data-tabbar^='brush'][data-menu-icon='strokes'] .tabbar__item > .wave-icon {
+  mask-image: url('./brush/strokes.svg');
+}
+
+:root[data-tabbar^='brush'][data-menu-icon='mark'] .tabbar__item > .wave-icon {
+  mask-image: url('./brush/menu-mark.svg');
+}
+
+:root[data-tabbar^='brush'][data-menu-icon='mark-bold'] .tabbar__item > .wave-icon {
+  mask-image: url('./brush/menu-mark-bold.svg');
+}
+
+:root[data-tabbar^='brush'][data-menu-icon='waves'] .tabbar__item > .wave-icon {
+  mask-image: url('./brush/menu-waves.svg');
+}
+
+/* The waves close as the x painted beside them */
+:root[data-tabbar^='brush'][data-menu-icon='waves'] .tabbar__item[aria-expanded='true'] > .wave-icon {
+  mask-image: url('./brush/menu-close.svg');
+}
+
+/* The header's x while the menu is open, for the waves: the x painted beside them, in place of
+   the live one (menu-button.css, Menu's default drawing). Geometry: the artboard drawn a little
+   wider than the box, so the x, about two thirds of it, stands as tall as the logo's letters */
+:root[data-tabbar^='brush'][data-menu-icon='waves'] .nav__burger--close-only .wave-icon {
+  background-color: currentColor;
+  mask: url('./brush/menu-close.svg') center / 128% auto no-repeat;
+}
+
+:root[data-tabbar^='brush'][data-menu-icon='waves'] .nav__burger--close-only .wave-icon > path {
+  visibility: hidden;
+}

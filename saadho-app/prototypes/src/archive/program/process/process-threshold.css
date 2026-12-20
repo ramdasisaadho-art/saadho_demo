@@ -1,0 +1,225 @@
+/* Process as a threshold (ProcessThreshold.jsx): each step a doorway passed through, the last
+   opening onto the lit sanctum. One after another on a phone, each doorway heading its words;
+   side by side as a colonnade with room. */
+
+.process-threshold__frame {
+  container: process-threshold / inline-size;
+}
+
+.process-threshold__gates {
+  /* Geometry: a doorway's opening, its arch a half circle on it, half as tall again as it is
+     wide; the jamb of the wall framing it; the sill, a step wider than the doorway; the
+     sanctum's flame, about a line of the title; an icon in a doorway, most of its width */
+  --door-w: 5rem;
+  --door-h: calc(var(--door-w) * 1.55);
+  --jamb: 0.5rem;
+  --sill-w: calc(var(--door-w) + 2 * var(--jamb) + 2.5rem);
+  --sill-h: 9px;
+  --flame: 26px;
+  --icon-w: 72%;
+  /* The temple's inside, seen from the bright court: darkest under the arch, its floor a
+     little lighter where the court's light falls in. The jamb in the rose sand of the page's
+     deeper paper; the numeral in the lamp's gold, quiet; the sill in the ink of the words */
+  --door-deep: var(--night-painted);
+  --door-floor: var(--bark-2);
+  --jamb-ink: var(--paper-3);
+  --numeral-ink: color-mix(in srgb, var(--ochre) 78%, transparent);
+  --sill-ink: color-mix(in srgb, var(--section-ink-2) 60%, transparent);
+  /* The sanctum's light, low in the doorway where the lamp stands: the ember's orange at its
+     heart, the lamp's gold around it, so it reads as flame on the dark rather than a wash */
+  --sanctum-heart: color-mix(in srgb, color-mix(in srgb, var(--ochre), var(--pigment-ember) 40%) 55%, transparent);
+  --sanctum-glow: color-mix(in srgb, var(--ochre) 30%, transparent);
+  /* The sanctum's light seen far down the axis through a gate before it: faint through the
+     first, brighter at each gate nearer (--near: 0 at the first, 1 at the sanctum) */
+  --far-from: 0.35;
+  --far-to: 0.9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-head-gap);
+  max-width: 26rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.process-threshold__gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- A doorway ---------- */
+.process-threshold__figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--section-title-gap);
+}
+
+/* The wall's jamb round the opening, flush with it at the floor */
+.process-threshold__arch {
+  padding: var(--jamb) var(--jamb) 0;
+  border-radius: calc(var(--door-w) / 2 + var(--jamb)) calc(var(--door-w) / 2 + var(--jamb)) 0 0;
+  background: var(--jamb-ink);
+}
+
+.process-threshold__door {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--door-w);
+  height: var(--door-h);
+  border-radius: calc(var(--door-w) / 2) calc(var(--door-w) / 2) 0 0;
+  background: linear-gradient(var(--door-deep) 45%, var(--door-floor));
+  overflow: hidden;
+}
+
+/* The sanctum's light far down the axis, low on the floor beyond the doorway */
+.process-threshold__far {
+  --near: calc(var(--i) / var(--last));
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: 110%;
+  aspect-ratio: 1.3;
+  translate: -50% 42%;
+  background: radial-gradient(closest-side, var(--sanctum-heart), var(--sanctum-glow) 40%, transparent);
+  opacity: calc(var(--far-from) + (var(--far-to) - var(--far-from)) * var(--near));
+}
+
+/* Its place in the way, a little below the middle, where the eye meets a doorway */
+.process-threshold__numeral {
+  translate: 0 12%;
+  color: var(--numeral-ink);
+}
+
+.process-threshold__icon {
+  width: var(--icon-w);
+  translate: 0 8%;
+}
+
+/* The sill, a stroke of the brush laid across the doorway's foot */
+.process-threshold__sill {
+  width: var(--sill-w);
+  height: var(--sill-h);
+  max-width: none;
+  margin-top: calc(var(--sill-h) / -2);
+  color: var(--sill-ink);
+}
+
+/* ---------- The words ---------- */
+.process-threshold__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.process-threshold__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.process-threshold__text {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.process-threshold__note {
+  max-width: var(--measure);
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- The sanctum: its light coming up ----------
+   Dark as the other doorways until the reading reaches it; then the light rises inside, low
+   where the lamp stands, the flame is put down in it, gold dust drifts up, and the light falls
+   out over the sill onto the paper. A change of light, so reduced motion keeps it */
+.process-threshold__glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(130% 75% at 50% 88%, var(--sanctum-heart), var(--sanctum-glow) 45%, transparent 85%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.process-threshold__gate--sanctum.is-lit .process-threshold__glow {
+  opacity: 1;
+  transition: opacity calc(var(--dur-settle) * 2) var(--ease-bloom) var(--dur-slow);
+}
+
+/* The lamp's own light round the flame, added to the dark so it lifts it toward amber.
+   Lamplight fills its parent, so this sizes it */
+.process-threshold__lamp {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 64%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  --lamp-shape: 1;
+  --lamp-glow: 55%;
+  --lamp-glow-mid: 20%;
+}
+
+.process-threshold__flame {
+  --delay: var(--dur-slow);
+  width: var(--flame);
+  translate: 0 22%;
+}
+
+/* Close round the flame, rising into the arch */
+.process-threshold__dust {
+  --dust-w: 80%;
+  --dust-h: 70%;
+  --dust-kindle: var(--dur-bloom) var(--ease-bloom) calc(var(--dur-slow) * 2);
+}
+
+/* The light falling out of the doorway onto the paper in front of it: a low, wide pool under
+   the sill, behind everything */
+.process-threshold__spill {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--sill-w) * 1.8);
+  aspect-ratio: 2.6;
+  translate: -50% 45%;
+  pointer-events: none;
+  --lamp-shape: 2.6;
+  --lamp-glow: 34%;
+  --lamp-glow-mid: 12%;
+  --lamp-kindle: calc(var(--dur-settle) * 2) var(--ease-bloom) var(--dur-bloom);
+}
+
+/* ---------- With room: a colonnade ----------
+   The doorways side by side, their sills on one line, each over its words: a few in a row,
+   more in rows of three, the last row centred */
+@container process-threshold (min-width: 46rem) {
+  .process-threshold__gates {
+    --door-w: 6.5rem;
+    --gate-gap: calc(var(--section-item-gap) * 1.5);
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    column-gap: var(--gate-gap);
+    row-gap: var(--section-head-gap);
+    max-width: 62rem;
+  }
+
+  .process-threshold__gate {
+    flex: 0 1 calc((100% - 2 * var(--gate-gap)) / 3);
+  }
+
+  .process-threshold__gates--row .process-threshold__gate {
+    flex: 1 1 0;
+  }
+}

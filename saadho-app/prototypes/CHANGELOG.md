@@ -3,6 +3,346 @@
 What changed in the saadho.org prototypes, newest first. Design studies live in
 `../../saadho-animations`; changes there are listed where the site uses them.
 
+## 2026-12-20: A lighter end to the night's page
+
+### Changed
+- Mahashivratri's Inner Preparation is now `pane` (the page's card is its photograph, its name
+  and link on a pane of milky glass at its foot, the words beside it), and its Contribution
+  `dock-night` (the terms as rows by a flame; the figure and the call on a pane of the page's
+  night that rides the screen's foot while they are read, then settles after them). `path` and
+  `offering` stay in the study; nothing is archived.
+- The closing call is chosen like a section: `CLOSING_DESIGNS` in `sections.js`, a page's
+  `closing.design` (both pages: `linga`, unchanged) and `?study=1&closing=<name>`, with a row in
+  the study switcher; the archive's closing chapter reads it. The flame lit in its lamp is
+  `closing/ClosingMark`, shared by the closings.
+- `Quote` may be signed with the brush (`sign="brush"`) and set from the right (`align="end"`).
+
+### Added
+- Studies that rebalance the page without another painting: related `notice`, `portrait`,
+  `diptych`, `layered`; contribution `card`, `band`, `aside` (centred on a phone), `bar`,
+  `margin`, `headline`, `dock`, `held`; closing `word`, `card`, `horizon`, `tiles`, `facing`.
+
+## 2026-12-19: The night in paintings
+
+### Changed
+- Mahashivratri's Registration & Participation is now `line` (the steps as quiet columns on
+  one brush stroke, the flame at the arrival). Inner Preparation keeps its card (`path`) and
+  the Contribution its `offering`; the other studies stay in the study, nothing archived.
+- The night's scenes on a laptop take turns either side of the thread and the words, centred
+  under the head, each painting centred on its words, so they no longer stack down one column
+  with their glows touching (from a 58rem container; every scene to the right, with more room
+  between moments, below that and in the study `?flow=scenes-beside`). Phones are unchanged.
+- Mahashivratri's flow is now `scenes-rising` (the sunrise scrolled through at its foot) with
+  the wide daybreak, and the poem stands on the wide dawn, the sun risen higher. The earlier
+  16:9 pair stays in the study (`?daybreak=together`, `apart`, `off`); nothing is archived yet.
+- The night's scenes stay Mahashivratri's flow. The vigil and the three studies that showed
+  them one painting at a time (`held`, `drift`, `lantern`) are set aside in the archive
+  (`src/archive/program/flow/`, with their hooks).
+- Mahashivratri's night and poem are now its painted night: the flow in `scenes`, its daybreak
+  the sunrise and the night's end in one painting (the culmination without a scene of its
+  own), and the poem as the `prayer` card on the dawn. The hymn and the daybreak `apart` and
+  `off` stay in the study (`?verse=hymn`, `?daybreak=apart`).
+- Spacing where the program pages ran thin or hollow. Below the hero, the passage (`shrine`)
+  takes the bottom bar's room, which the hero keeps under its facts on phones and tablets, back
+  from its own top, so the two no longer stack into a hole of dark (Mahashivratri and
+  Panchakshari, 210 → 140px on a phone; laptops unchanged). The scenes keep half their top
+  after another night section (one dark, no change of surface between them). In the passage,
+  a centred quote's paragraphs have more room between them, and his words and ours are a
+  head's gap apart. A letter that ends on its voice no longer adds the letter's gap to the
+  section's own padding (Panchakshari's passage now meets the mantra in the page's usual
+  rhythm).
+- The night's scenes graded into one set by `scripts/build-night-flow-scenes.py`, which makes
+  their web copies from the originals: Dhyan's orange cloud calmed to the set's amber,
+  Prasadam's cool haze warmed to plum, Kirtan given a heart, Abhishekam's pale light and
+  Yagya's hot flame brought to the middle; the originals unchanged.
+- The night's sunrise and the poem's dawn graded to one morning by the same script: the
+  transition's coral calmed toward rose and its orange toward apricot and honey, the poem's
+  mountains a little deeper and warmer; the night and both papers exactly as painted.
+
+### Added
+- `scenes-rising` (flow, now Mahashivratri's): the night's foot as a sunrise the reader scrolls
+  through. As the dawn comes up the screen its sky stays night while the sun's own light comes
+  up in the fold of the mountains, then swells, spreads along the ridges and rises a little as
+  the night lifts from the horizon upward. The scroll drives it (a view timeline), once, on the
+  way down: it holds where it has come (`flow/useSunrise.js`), so going back up never sets it,
+  and a dawn reached in a jump or under reduced motion has simply risen. Without view
+  timelines it rises by itself as the dawn comes into view.
+- Quiet studies for the three sections after the sunrise, planned for the page's balance (no
+  paintings, type first, at most one mark each, no motif repeated between neighbours):
+  Inner Preparation `sankalpa`, `print`, `measure`; Registration & Participation `line`,
+  `rows`, `sentence`; Contribution `terms`, `count`, `settled` (`?study=1&related=…`,
+  `&process=…`, `&contribution=…`). The page keeps its own until one is picked; nothing is
+  archived.
+- Three studies of the night's flow that show one painting at a time, from the same content
+  as `scenes` (`?study=1&flow=held`, `drift`, `lantern`): `FlowHeld`, the night held on one
+  stage, each moment brought onto it by a screen of scroll, its painting large; `FlowDrift`,
+  one sky behind the section that takes on each moment's painting as its words are read and
+  sinks back to night between; `FlowLantern`, the moments as words on the thread with one
+  painting that follows the reading, beside them on a laptop and in a band under the header
+  on a phone. Each changes slowly going down and quickly going back up, and at once in a leap.
+- `FlowScenes` (flow `scenes`), a study from the client's concept for Mahashivratri's Sacred
+  Flow of the Night (`?study=1&flow=scenes`): a small watercolour scene glowing in the dark by
+  each moment (under its words on a phone, beside them on a laptop), the moments on one thread
+  of the brush lit by embers, the culmination by the flame, and the section's foot a daybreak
+  from edge to edge, rising behind the culmination's sunrise, that runs on into the poem's
+  paper. Reached as the reader comes down: the
+  thread painted down to each moment, its ember put down, its words brought up from the dark,
+  its painting lit as it comes into view.
+- `hymn-dawn` (verse): the hymn on the dawn's warm paper over its painting, the mountains along
+  its foot (`?verse=hymn-dawn`; with `&flow=scenes` the night runs on into it).
+- `VersePrayer` (verse `prayer`), a study from the client's concept: the poem centred as a
+  prayer card on the dawn's paper, the title and the close in the clay, the lines in the sans
+  wrapping into even halves on a phone, the name in spaced capitals, the dawn's mountains along
+  its foot (`?verse=prayer`).
+- The concept's own thread and ember, traced into vectors in their copper and gold by
+  `scripts/trace-night-flow-marks.py` (`flow/marks/`), mark the scenes' thread. As in the
+  concept, the thread dims as it comes to each ember and brightens as it leaves it.
+- Section's `foot`: a painting along a section's foot from edge to edge (the hymn on the dawn
+  and the prayer share it; the hymn looks exactly as before, compared in screenshots).
+- A `wide` daybreak in the study (`?daybreak=wide`): the transition and the poem's dawn painted
+  wide (3:1), the sun risen higher under the poem, each framed on its sun. A painting may now
+  carry its size (`backdrop.width` / `height`), and Section's `foot` takes its shape on a wide
+  screen, so it lies low on a laptop; its `focus` sets how much room the section keeps under
+  the words. (The transition's band takes the same shape with the sunrise study.)
+- A Daybreak row in the study (`?daybreak=`): `apart`, the culmination's sunrise and then the
+  daybreak (the content's); `together`, the two in one painting, the dawn rising straight out
+  from under the culmination's words; `off`, the night ending where the poem begins. Without a
+  daybreak the scenes draw no dawn at all. The dawn reaches up behind the culmination either
+  way.
+
+- Things arrive once, on the way down (`useArrival` / `useArrivals` in `lib/hooks.js`, and one
+  policy in `base.css`): what the reader did not see coming, passed above the screen or reached
+  in a leap (a jump to a section, the page reopening part way down), is simply there,
+  so scrolling back up or landing anywhere shows everything plainly, with nothing fading, wiping
+  or waiting. The shrine's painting and lamp, the hymn's tripundra, the night's scenes, its
+  thread, embers and words, and the prayer's lines arrive this way. The night's paintings and
+  the poem's mountains are fetched with the page at low priority, so none is late.
+- The night's thread now runs on from each moment as it is reached, toward the next, over a
+  long, slow stroke, so the line leads the eye on instead of waiting for the next moment; the
+  ember is put down with its words.
+
+### Fixed
+- Reveals skipped on a brisk scroll: on a 120Hz screen a trackpad moves the page a little every
+  8ms, which the leap test read as a jump, so the paintings appeared at once instead of coming
+  up. A leap is now only a single step of more than a screen (a jump, the page reopening part
+  way down); scrolling at any speed plays everything.
+- A hairline where the daybreak met the poem, on screens that round the join between two
+  pixels: the flow's own ground now ends in the dawn's paper under its foot, and the dawn
+  reaches a pixel up under the section before it.
+- The paintings: seven scenes, the daybreak and the poem's dawn, each with its prompt and every
+  version in `ref/paintings/mahashivratri/` (`night-flow-*`, `grace-of-shiva-dawn`), web copies
+  in `src/paintings/night-flow/` and `src/paintings/grace-of-shiva/`. A prompt for the thread's
+  embers in the brush style, `ref/icons/mahashivratri/night-flow-markers`, where the concept's
+  own marks are kept.
+- Content: a flow moment, a flow and a verse may carry a `backdrop`; the vigil and the hymn
+  leave them out, so the page looks as before.
+- `--night-deep` (the page's night in shadow, which the scenes are painted into) and
+  `--paper-dawn` (the warm paper the dawn paintings come to) in `theme.css`; Section's `dawn`
+  surface.
+
+### Changed
+- Ornament's `stretch="down"` lays a rule down a run: the vigil's thread and the pillar's light
+  share it in place of their own copies (both look exactly as before, compared in screenshots).
+
+## 2026-12-19: The archive, by what each part of a page does
+
+### Changed
+- The archive's gallery (`#/archive`) reads as a catalogue. An index first, every part of a
+  page named for what it does (Passage, Verse, Mantra, List, Rhythm, Schedule, Order of the
+  event, How to join, Contribution, Questions, Related page, Closing call, Looks, Footer), with
+  its code name, how many designs are set aside and what it is for, grouped in the order a page
+  runs. Each chapter says what that part is for, shows the designs pages wear in its place now
+  (each a link to see it there) and the ones set aside (each a jump to its exhibit). Every
+  exhibit has a plate: its name, its place in the chapter, a line on what it looks like and
+  whose words it is drawn with, and a way back. The looks have a chapter of their own, each
+  option with its line, chosen in place; the Archive pill also goes to any chapter. Under the
+  header the archived section navigator is the gallery's way about, on by default: it names
+  the kind of section in view, from Passage to Footer, with every chapter a tap away, and lands
+  the gallery's jumps clear of itself (`?sectionnav=off` hides it).
+- Each archived kind's `designs.js` has `NOTES`, a line per design; the archived themes, bar
+  looks and menu icons carry theirs in `archive/designs.js`. The gallery's parts are in
+  `src/archive/gallery/`, each with its own stylesheet.
+
+## 2026-12-19: Pages name their designs; the archive
+
+### Added
+- The archive, a gallery at `#/archive` of every design set aside, each drawn with a real
+  page's content (`src/archive/`: `ArchivePage.jsx`, its words in `content.js`, `samples.js`,
+  `assets.js`, `designs.js`). It is loaded lazily, so none of it ships with the pages;
+  `routes.js` holds the only import. Each exhibit sits in an `ExhibitBoundary`, so a design
+  that no longer draws says so and the gallery stands. Its Archive pill tries `?theme=` (with
+  the archived `marigold`, `snowline`, `deodar` and `original`), `?tabbar=`, `?menuicon=`,
+  `?sectionnav=` (off, on, join) and `?navmark=` over the whole gallery.
+- `design` on each section in a page's content, naming how it is drawn. `SECTION_DESIGNS` in
+  `components/program/sections.js` replaces `SECTION_KINDS`: each kind lists its live designs
+  by name, the first its default. `normalizeProgram` falls back to the kind's first, with a
+  development warning, when a section names none or one the kind lacks.
+- `variant(Component, fixedProps)` in `lib/variant.js`: a named design that is a component
+  with some props fixed (`ask-dark` is `FaqAsk` on the night, `gold-lit` is `ListCarousel`
+  lit in gold).
+- `barLook.js` (`BAR_LOOK`, `brush-contrast`): the bottom bar's one look for every page, put on
+  `<html data-tabbar>` by `App.jsx` before first paint.
+- A section "Studies and the archive" in `AGENTS.md` (§9), and a bullet in §2 that a page
+  names its own look.
+
+### Changed
+- Mahashivratri and Panchakshari name their designs. Mahashivratri: prose `shrine`, flow
+  `vigil`, verse `hymn`, related `path`, process `ledger`, contribution `offering`, faq
+  `ask-dark`, theme `nightfall`. Panchakshari: prose `shrine`, mantra `mandala`, list
+  `gold-lit`, steps `vibhuti`, schedule `days-light`, faq `ask-dark`, theme `dusk`. Both look
+  exactly as they did before (full-page screenshots at 390, 1024, 1240 and 1440 match pixel
+  for pixel).
+- `ProgramPage({ content })` draws each section in its design. Its `sections`, `Closing` and
+  `heroLook` props are gone; `ProgramClosing` is the only closing call.
+- The study layer moved to `src/study/` (`study.js`, `StudyProgramPage.jsx`,
+  `StudySwitcher.jsx`, `study-switcher.css`, `theme-studies.css` with `valley` only,
+  `shrine-studies.css`). `StudySwitcher` is generic (it takes rows), and the archive uses it
+  too. What can be tried now: `?<kind>=<design>` for any kind with more than one design,
+  `?theme=` (`dusk`, `nightfall`, `valley`), `?shrine=` and `?tz=`; `?study=1` shows the
+  switcher, whose rows appear only where there are two or more choices.
+- Satsang ends in the painted footer, like every page; `HimalayaFooter` is archived, and
+  `scripts/sync-himalaya.mjs` now writes `src/archive/footer/footer-scene.svg`.
+- Satsang, like every page, has the one bottom bar look (`tabbar.css` as the base,
+  `tabbar-brush.css` the painted bar; the Menu drawing is `logo-waves`): there from the top of
+  the page, so on phones and tablets the hero's words rise to make room for it, as on the
+  program pages. The other looks and drawings are in the archive.
+- The section navigator is archived (`src/archive/nav/section/`) and no page draws it, so
+  `App.jsx` no longer pairs the header's tone with a docked navigator. Pages keep their
+  `sectionNav` and `navLabel` content for it.
+- Assets only archived designs use moved into `src/archive/` (`assets.js`: `LISTENING`,
+  `PAINTED_ICONS`, `TEAL_GOLD_ICONS`, `GROUNDS`; `paintings/`, `photos/`). The lit gold icons
+  stay live as `GOLD_ICONS` in `src/assets.js`.
+- Scripts point at the new places: `trace-tab-brush.py` (archived drawings to
+  `src/archive/nav/brush/`), `trace-gold-icons.py` (unlit to `src/archive/paintings/gold-icons`,
+  lit to `src/paintings/gold-icons`), `build-ground.py` (the teal grounds to
+  `src/archive/paintings/`), `build-element-paintings.py` (to
+  `src/archive/program/mantra/paintings`) and `sync-himalaya.mjs`.
+- `AGENTS.md` and `README.md` follow the new structure.
+
+### Removed
+- The hero's watercolour look (`PageHero` has no `look`), and `FactStrip`'s `tone`.
+- The page watercolour wash and mountains: `src/components/watercolor/` (`WatercolorEdge`
+  is kept in the archive for the archived `StepsDusk`), `Section`'s `edges` and
+  `scripts/build-watercolor.py`.
+- The study rows and parameters `?hero`, `?wash`, `?mountains`, `?sectionnav`, `?navmark`,
+  `?tabbar` and `?menuicon` on program pages. The last four now belong to the archive's
+  gallery.
+
+## 2026-12-19: A process kind, three verse studies and a strung vigil
+
+### Added
+- The `process` section kind: a few steps taken in order towards an outcome, with no days,
+  unlike `steps` (`ProcessSection` in `programContent.js`: `intro`, `steps` of `title`, `text`,
+  `label` and `icon`, then `cta` and `note`; the last step is the outcome). Registered in
+  `sections.js` with its plain baseline `ProcessPlain` (an ordered list, the label in clay over
+  the title and words, then the call and a note); Mahashivratri's registration uses it. A step's
+  `icon` is a painted gold icon's src, drawn in the place each design keeps for one. Four
+  designs are a study (`?process=`, `STUDY.process`, in this order): `ProcessPatrika` (the
+  default: on the night, paper cards with their flaps folded to a point, a dab of kumkum put on
+  each as it is reached, the outcome sealed with vermilion lac and the tripundra painted into
+  it), `ProcessLedger` (on the sand, rows between brush rules, a large numeral in its own
+  column, rule and numeral drawn as each row is reached), `ProcessPath` (the steps as waypoints
+  on a path of brush strokes up the foothills to the ashram's lamp, each stretch measured by
+  `usePathLegs`) and `ProcessThreshold` (each step a round-arched doorway, the last opening onto
+  the lit sanctum).
+- Three studies for the `verse` kind (`?verse=`, `STUDY.verse`: `pillar` the default, `hymn`,
+  `pothi`, then `chant` and `plain`): `VersePillar` (on the night, the poem on a pillar of gold
+  light, each line coming into light as it is reached), `VerseHymn` (on the sand, lines flush
+  left in a centred block, the tripundra before a larger last line, the name signed flush right)
+  and `VersePothi` (on the sand, the poem on a long pale-gold manuscript leaf, upright on a
+  phone). `?study=1` has a row for each of the two kinds where the page has them. `VerseChant`
+  is still the registry's.
+- Three studies for the `contribution` kind (`?contribution=`, `STUDY.contribution`: `lamp` the
+  default, `lamp-night`, `split`, `pass`, then `offering` and `plain`): `ContributionLamp` (the
+  amounts in a round-headed alcove of the night cut into the paper, a flame put down on its sill
+  and its light rising, each figure warming into gold; `lamp-night` sets it on the section's own
+  night), `ContributionSplit` (an editorial spread, the figures large in one column and the words
+  in the other, a mala of beads between them, as many as fit, `useFitCount`) and
+  `ContributionPass` (a paper card and a stub of the night along a cut tear, the figures in gold
+  and the call across the stub).
+- The prompts for the client's painted icons, beside those for the paintings, in `ref/icons/`
+  (indexed by page, a folder per prompt with its `prompt.md` and `results/`).
+
+### Changed
+- `FlowVigil` is strung by the reader's scroll: the thread's tip follows a line low on the
+  screen (a `view()` timeline per segment), each bead is put down as the thread reaches it, and a
+  moment's words come into full ink before it rises past a fifth of the screen. Once at rest a
+  moment is strung and stays (`useStrung`, via `afterAnimations`, which replaces `useStringing`),
+  and the culmination's flame is lit with the dawn behind it. Without view timelines each moment
+  is strung as it comes into view, those arriving together a `--dur-draw` apart.
+- `ProseLetter` on laptops splits into two columns (the head left, the text right) only when
+  the letter has opening lines. Without them it keeps its one centred axis there, as on a phone,
+  the voice a little wider (`--letter-voice-w`, 36em) than the paragraphs (`--letter-w`, 28em);
+  `ProseShrine`'s stroke under the title is set from the left only in the split.
+
+## 2026-12-19: Mahashivratri 2027, the default page
+
+### Added
+- The Mahashivratri 2027 page (`src/pages/program/mahashivratri.js`, from
+  `ref/Mahashivratri 2027.docx`), drawn by the program template with the section navigator off.
+  It is now the default: `/`, `#/programs/mahashivratri` and any other address show it,
+  `#/programs/panchakshari…` shows Panchakshari and `#/satsang` Satsang. Both program pages are
+  drawn by `StudyProgramPage`, so `?study=1` and its other parameters work on both. It is the
+  first page under Programs in the navigation (`navData.js`).
+- Page themes. A page's content names its theme (`theme`, read by `normalizeProgram`; `dusk` when
+  it names none) and `ProgramPage` applies it with `usePageTheme` (`src/lib/pageTheme.js`), which
+  puts it on `<html data-theme>` before paint, so the header and footer wear it too. `theme.css`
+  has a new "Page themes" block holding `dusk` (moved unchanged from `theme-studies.css`) and the
+  new `nightfall`: the violet night after dusk, taken from the poster, with the night a
+  plum-violet, the gold the poster's lettering, the words on it rose-cream and lilac, the sand a
+  faint rose, and `--night-painted` (`#1D1427`) the deeper violet the page's paintings are
+  painted on; the paper stays the footer painting's paper, so the painted footer still joins
+  without a seam. `?theme=` falls back to the page's own theme; `THEMES` is now dusk, nightfall,
+  original, valley, marigold, snowline and deodar (`original` is only a name with no CSS, which
+  shows the base palette). Satsang has no theme.
+- Four section kinds, each with a plain baseline kept beside its design, registered in
+  `sections.js`, with typedefs and checks in `programContent.js`: `flow` (`FlowVigil`: the night
+  as a mala on a ground that follows it, each moment a bead strung as it is reached, the last
+  a lit flame), `verse` (`VerseChant`: the poem one line to a row, each line coming into full ink
+  as it is read, the tripundra painted under the title), `related` (`RelatedPath`: the page the
+  words point to as one quiet card with its photo) and `contribution` (`ContributionOffering`:
+  the amounts, then five rudraksha beads told from the guru bead outward).
+- The hero's `byline` (`PageHero`, typed in `programContent.js`): a short line in the serif close
+  under the title (`t-statement-m`), as the poster sets "With Gurudev Sri Anish", arriving after
+  the title's words and hidden, like the lede, on short phones. A hero without a lede sets its
+  title as a name (`hero__title--wide`): on one line where it fits in about half a laptop's
+  screen, so the photo keeps the other half for its subject. Mahashivratri's hero has the title,
+  the byline, the call, and the document's three facts (date and hours, venue, seats; the
+  contribution has its own section); it has no lede, as the document has no paragraph for it.
+  Heroes with a lede (Panchakshari, Satsang) are unchanged.
+- On phones, an odd number of facts gives the first, which leads, a row of its own (`FactStrip`),
+  so the rest pair up; four facts are unchanged.
+- A closing call's `quote` (`{ text, name }`): someone's words that `ClosingCall` signs the page
+  off with after the call. A steps section's `intro`: its head's lede, passed on by every steps
+  design.
+- Two brush ornaments from `saadho-animations/ornaments`, `tripundra` (Shiva's three bands of ash
+  with the bindu, painted on from the left, the bindu last) and `bead` (a rudraksha bead), synced
+  by `sync-ornaments.mjs`.
+- The hero's photo, `PHOTOS.abhishekam`: Gurudev at the Maha-abhishekam, the kalash pouring onto
+  the Shivalinga (`assests/gurudev/6-9950-08ae4a4b.jpg`, 2560px, kept at 85%), with the room's
+  dark carried on to its left and below it and its far right cropped
+  (`src/photos/abhishekam-hero.jpg`): on laptops he stands beside the words, on phones his face
+  sits in the top third above them with the kalash pouring beside him, and no words cross his
+  face at any width.
+- The passage's painting, `PAINTINGS.lingaGlowViolet` (`linga-glow-violet.png`: the Shivalinga of
+  `linga-glow-dusk.png` repainted on the violet night, under its own key so the shrine and theme
+  studies leave it alone). The prompts for the paintings, one file each
+  and indexed by page, are in `ref/paintings/` (`README.md`).
+
+### Changed
+- The `ProgramContent` and section typedefs moved from `panchakshari.js` to `programContent.js`.
+- `useReadTo` moved into `lib/hooks.js`, shared by `ProseKindle` and `VerseChant`.
+- `theme-studies.css` keeps valley, marigold, snowline and deodar.
+- `StudyProgramPage` sets `data-shrine` only when the content has the Shivalinga's passage, so
+  Mahashivratri, which has none, is no longer given a shrine's night.
+- The keyboard focus ring takes the gold (`--ochre`) on dark grounds (`data-nav="dark"`), where
+  the clay ring was too faint to find (`base.css`), on every page.
+
+### Still to come
+- The pillar paintings are being explored for the passage's painting (the Shivalinga's is on the
+  page now), and optionally a dawn painting for the night's flow.
+- The Form of Intent page, which the page's call points to (`#/programs/mahashivratri/intent`).
+
 ## 2026-12-18: The footer's valley without the tree
 
 ### Changed

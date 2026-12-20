@@ -1,0 +1,59 @@
+/*
+  Prototype: colour themes set aside (once under study in src/study/theme-studies.css), each a
+  set of palette values over styles/theme.css, worn when the archive's gallery puts its name on
+  <html> as data-theme. `original`, the other theme set aside, has no block here: it is the base
+  palette of styles/theme.css as it is.
+*/
+
+/* Marigold: the valley's marigold trees and sunlit slopes. The sand is a wash of their gold,
+   and the gold the lamps and names are lit in is theirs, brighter than the default ochre */
+:root[data-theme='marigold'] {
+  --paper: var(--paper-painted);
+  --paper-2: #f8e1b6;
+  --paper-3: #f0d29c;
+  --paper-sheet: #fff8e7;
+  --surface: #fffaee;
+  --ochre: #d59923;
+  --ochre-soft: #f6dca4;
+  --line: #f0d8aa;
+  --line-strong: #dcb877;
+  --glass-milky: #fff7e3;
+}
+
+/* Snowline: the snow on the peaks and the slate of their shadows. The sand cools to the
+   grey of snow in shade and the lines to slate; the paper, the night and the gold stay warm,
+   as the painting's sunlit slopes do under its cold peaks */
+:root[data-theme='snowline'] {
+  --paper: var(--paper-painted);
+  --paper-2: #ebe9e2;
+  --paper-3: #dcdcd4;
+  --paper-sheet: #fffaf0;
+  --surface: #fffcf5;
+  --moss: #657e81;
+  --moss-soft: #e2e8e8;
+  --line: #e7e1d4;
+  --line-strong: #c8c9c2;
+  --glass-milky: #fefaf1;
+}
+
+/* Deodar: the valley's forest. The night is the deep olive under its trees, the sand a pale
+   sage, and the gold is the marigold that lights the green in the painting */
+:root[data-theme='deodar'] {
+  --paper: var(--paper-painted);
+  --paper-2: #edebd7;
+  --paper-3: #dedbc0;
+  --paper-sheet: #fffaec;
+  --surface: #fffcf2;
+  --bark: #272a1d;
+  --bark-2: #343829;
+  --ochre: #d3a137;
+  --ochre-soft: #f3dfae;
+  --moss: #516343;
+  --moss-soft: #e3e6d2;
+  --on-dark: #f5efdf;
+  --on-dark-2: #c8c5aa;
+  --line: #e5e0c7;
+  --line-strong: #cbc5a2;
+  --glass-milky: #fefaeb;
+  --glass-smoky: #14160e;
+}

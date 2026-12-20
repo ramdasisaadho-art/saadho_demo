@@ -121,6 +121,8 @@
   background: var(--bark);
 }
 
+/* Archive: the flame and its light (to `.steps-verses__glow`) are the archived 'verses' design
+   (src/archive/program/steps/designs.js); live, only a last step with no painting draws them. */
 /* The lamp, where the time would be */
 .steps-verses__flame {
   width: var(--flame);

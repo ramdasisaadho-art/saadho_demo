@@ -2,8 +2,11 @@
    The words take the colour around them; the name is a softer shade of it, after a short line. */
 
 /* A parent (or an element around the quote) may set:
-     --quote-line  the length of the short line by the name (32px)
+     --quote-line  the length of the short line by the name (32px). Archive: only the archived
+                   prose-band.css and prose-union.css set it (src/archive/program/prose/)
      --quote-name  the colour of the name and its lines (a softer shade of the words), an accent
+     --quote-rule  the colour of the brush's stroke over a name signed with it (sign: 'brush'),
+                   the name's own by default
    They are read with their defaults where they are used, so a value set further out reaches in */
 .quote {
   position: relative;
@@ -27,6 +30,7 @@
   color: var(--quote-name, color-mix(in srgb, currentColor 62%, transparent));
 }
 
+/* Archive: size 'l' serves the archived ProseUnion and ProseBand (src/archive/program/prose/) */
 .quote--l figcaption {
   margin-top: 30px;
 }
@@ -53,6 +57,12 @@
   text-align: center;
 }
 
+/* Centred, no ragged edge or indent shows where a paragraph turns, so the room between them
+   has to: more than a voice set from the left keeps */
+.quote--center blockquote {
+  gap: 1.2em;
+}
+
 /* Lines set on an axis wrap evenly, or a lone word hangs off the middle */
 .quote--center blockquote p {
   text-wrap: balance;
@@ -62,7 +72,45 @@
   justify-content: center;
 }
 
+/* Signed with the brush (sign: 'brush'): its stroke in place of the short lines, before the
+   name, or over it when centred, so the stroke stands on the axis the words are set on */
+.quote--brush figcaption::before,
+.quote--brush figcaption::after {
+  content: none;
+}
+
+.quote--brush.quote--center figcaption {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote__rule {
+  color: var(--quote-rule, currentColor);
+}
+
 .quote--center.quote--marks blockquote p:first-child {
+  text-indent: 0;
+}
+
+/* Set to the end (align="end"): the words and the name against the edge the quote faces, as a
+   voice set across an axis from another (closing/ClosingFacing). The opening mark no longer
+   hangs, since the words line up on the other edge */
+.quote--end {
+  text-align: end;
+}
+
+.quote--end figcaption {
+  justify-content: flex-end;
+}
+
+/* …signed with the brush, its stroke over the name, both against that edge, as when centred */
+.quote--brush.quote--end figcaption {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.quote--end.quote--marks blockquote p:first-child {
   text-indent: 0;
 }
 

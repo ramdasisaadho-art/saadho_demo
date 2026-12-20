@@ -1,0 +1,519 @@
+/* Process as the path to the ashram (ProcessPath.jsx): the steps as waypoints on one way of
+   brush strokes, the last the ashram's lamp lit on the summit of the foothills. On a phone the
+   way winds down beside the words and turns in to the arrival, centred; with room for a few
+   side by side, it runs over their columns, left to right, and climbs at the end to the lamp. */
+
+.process-path {
+  /* The way: quieter than the waypoints, so the steps lead; the waypoints in the clay of the
+     page's labels */
+  --path-ink: color-mix(in srgb, var(--section-ink-2) 55%, transparent);
+  /* Geometry: the stroke's breadth (the brush's taper laid along a length); a waypoint's dab;
+     the arrival's flame, about a line of the title; a step's own icon in its waypoint's place;
+     the room left between a marker and the stroke either side */
+  --stroke-w: 7px;
+  --dab: 12px;
+  --flame: 26px;
+  --icon: 3.5rem;
+  --clear: 7px;
+  /* The column the way winds down in a column of steps, and how far a waypoint sways from
+     its middle, one to the left and the next to the right, so the way winds rather than falls */
+  --path-col: 3.5rem;
+  --sway: 0.8rem;
+  /* The first line of a step's title, which its waypoint stands beside */
+  --title-line: calc(var(--type-heading-size) * var(--type-heading-lh));
+  /* Between one step and the next; a little longer on the last of the way, to the arrival; and
+     how far the way climbs from where it turns in to the lamp's foot */
+  --step-gap: calc(var(--section-item-gap) * 1.5);
+  --arrive-gap: calc(var(--section-item-gap) * 2);
+  --climb: 2.5rem;
+  /* The foothills (geometry): their drawing is 1600 × 320, the middle range's summit, where
+     the lamp stands, three quarters across and a quarter down. In a column they keep its
+     proportions, wider than a phone, so they spread either side of the lamp and the rest is
+     cut away */
+  --hills-w: 48rem;
+  --hills-h: calc(var(--hills-w) * 320 / 1600);
+  --summit-x: 0.75;
+  --summit-y: 0.25;
+  /* The ranges, each a wash of the page's own colours on its paper, the farthest palest: the
+     far one touched with the rose of the last light, the nearer ones with the night's own
+     dark, so a theme repaints them */
+  --range-far: color-mix(in srgb, var(--paper), var(--pigment-rose) 13%);
+  --range-mid: color-mix(in srgb, var(--paper), var(--bark) 9%);
+  --range-near: color-mix(in srgb, var(--paper), var(--bark) 14%);
+  /* Where the scroll can't drive the way, it is walked once in view: a beat at a waypoint,
+     then the brush's pass on to the next */
+  --leg-beat: calc(var(--dur-draw) / 2);
+  --leg-pass: calc(var(--dur-draw) * 2);
+  --pace: calc(var(--leg-beat) + var(--leg-pass));
+  position: relative;
+  isolation: isolate;
+  /* The foothills reach past the screen's edges and are cut there, without a scrollbar */
+  overflow: clip;
+}
+
+.process-path__frame {
+  container: process-path / inline-size;
+}
+
+/* ---------- A column of steps: a phone's, the way down one side ---------- */
+.process-path__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-gap);
+  /* A narrow column, centred under the head, read from its left edge */
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* With icons in the waypoints' places, the way's column makes room for them and sways less */
+.process-path__steps--icons {
+  --path-col: 4.75rem;
+  --sway: 0.4rem;
+}
+
+.process-path__step {
+  /* The size of its marker (geometry): a dab, the arrival's flame, or its own icon */
+  --pin-w: var(--dab);
+  --pin-h: var(--dab);
+  /* Its place in the walk (where the scroll can't drive it) */
+  --walk-i: var(--i);
+  /* Which side of the way's middle its waypoint sways to in a column, and how high it rests
+     in a row's band: odd steps to the left and low, even ones to the right and higher */
+  --side: -1;
+  --rest: var(--dip);
+  display: grid;
+  grid-template-columns: var(--path-col) minmax(0, 1fr);
+  grid-template-areas:
+    '.    label'
+    'spot title'
+    '.    text';
+  align-content: start;
+}
+
+.process-path__step--icon {
+  --pin-w: var(--icon);
+  --pin-h: var(--icon);
+}
+
+.process-path__step:nth-child(even) {
+  --side: 1;
+  --rest: var(--rise-to);
+}
+
+/* Where its waypoint stands: beside the first line of its title */
+.process-path__spot {
+  grid-area: spot;
+  position: relative;
+  height: var(--title-line);
+}
+
+/* The waypoint, as large as its marker, swayed to its side of the column's middle. Placed by
+   its corner rather than moved, so nothing in it becomes a layer of its own: the hills and the
+   lamp it holds lie behind every step's words */
+.process-path__pin {
+  --at-x: calc(50% + var(--side) * var(--sway));
+  --at-y: 50%;
+  position: absolute;
+  left: var(--at-x);
+  top: var(--at-y);
+  display: grid;
+  place-items: center;
+  width: var(--pin-w);
+  height: var(--pin-h);
+  margin: calc(var(--pin-h) / -2) 0 0 calc(var(--pin-w) / -2);
+  color: var(--section-accent);
+}
+
+.process-path__marker {
+  width: 100%;
+}
+
+.process-path__icon {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- The arrival, in a column: centred under the way ----------
+   The way comes down its column to below the last step's words, turns in (a bend, with no
+   marker) and climbs to the lamp, which stands over the arrival's words, centred */
+.process-path__step--arrival {
+  --pin-w: var(--flame);
+  --pin-h: calc(var(--flame) * 1.4);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'spot'
+    'label'
+    'title'
+    'text';
+  margin-top: calc(var(--arrive-gap) - var(--step-gap));
+  text-align: center;
+}
+
+.process-path__step--arrival.process-path__step--icon {
+  --pin-w: var(--icon);
+  --pin-h: var(--icon);
+}
+
+.process-path__step--arrival .process-path__spot {
+  height: calc(var(--pin-h) + var(--climb));
+  margin-bottom: var(--section-title-gap);
+}
+
+.process-path__step--arrival .process-path__pin {
+  --at-x: 50%;
+  --at-y: calc(var(--pin-h) / 2);
+}
+
+/* After the bend, in the walk */
+.process-path__step--turn .process-path__pin {
+  --walk-i: calc(var(--i) + 1);
+}
+
+.process-path__turn {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--path-col) / 2);
+  width: 0;
+  height: 0;
+}
+
+/* ---------- The way between two points ----------
+   The leg's box runs down from the point before to this one (its length measured:
+   usePathLegs), so the reading reaches it as it reaches the way. In it, a few strokes of the
+   brush's rule laid end to end, each where it starts, at its angle and length (strokesOf: the
+   way curving a little to one side), leaving room by a marker, and drawn on in turn, the way
+   the brush went */
+.process-path__leg {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--rise));
+  width: var(--stroke-w);
+  height: max(0px, var(--rise));
+  pointer-events: none;
+}
+
+.process-path__stroke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(0px, calc(var(--length) - (var(--lead) + var(--tail)) * var(--clear)));
+  height: var(--stroke-w);
+  margin-top: calc(var(--stroke-w) / -2);
+  color: var(--path-ink);
+  transform-origin: 0 50%;
+  transform: translate(var(--x), var(--y)) rotate(var(--angle)) translateX(calc(var(--lead) * var(--clear)));
+}
+
+.process-path__brush {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- The words ---------- */
+.process-path__label {
+  grid-area: label;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.process-path__title {
+  grid-area: title;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.process-path__text {
+  grid-area: text;
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.process-path__note {
+  max-width: var(--measure);
+  margin: var(--section-title-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- The lamp and the hills it stands on ---------- */
+
+/* Its light: a pool round the flame that reaches the title under it. Lamplight fills its
+   parent, so this sizes it */
+.process-path__lamp {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 16rem;
+  aspect-ratio: 1.5;
+  translate: -50% -50%;
+  pointer-events: none;
+  --lamp-shape: 1.5;
+  --lamp-glow: 36%;
+  --lamp-glow-mid: 13%;
+}
+
+/* The foothills under the lamp, their summit just under its foot, behind everything; thinning
+   toward their foot (each range: Foothills) and dissolving at their ends, so they meet the
+   paper on every side */
+.process-path__hills {
+  position: absolute;
+  z-index: -2;
+  left: calc(50% - var(--summit-x) * var(--hills-w));
+  top: calc(100% - var(--summit-y) * var(--hills-h));
+  width: var(--hills-w);
+  height: var(--hills-h);
+  max-width: none;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28%, #000 90%, transparent);
+}
+
+.process-path__range--far {
+  fill: var(--range-far);
+}
+
+.process-path__range--mid {
+  fill: var(--range-mid);
+}
+
+.process-path__range--near {
+  fill: var(--range-near);
+}
+
+/* ---------- With room: the way over the columns, left to right ----------
+   A few steps side by side, each under a band the way runs along: a waypoint low in it, the
+   next a little higher, the next low again, as a path rises and dips along a ridge, and the
+   arrival at its top, where the way climbs to the lamp on the summit. The words are centred
+   under their waypoints, and the hills lie along the band, just under the way */
+@container process-path (min-width: 46rem) {
+  .process-path__steps--row {
+    /* The band over the columns: room for the way to rise and dip, and climb to the lamp */
+    --band-h: 9rem;
+    --dip: 1.25rem;
+    --rise-to: 2.75rem;
+    --stroke-w: 9px;
+    --flame: 30px;
+    /* The hills a little wider than the row, so its first waypoint stands on them, and tall
+       enough that the middle range's ridge runs just under the waypoints */
+    --hills-w: calc(min(66rem, 100cqw) * 1.15);
+    --hills-h: calc(var(--band-h) * 1.4);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: calc(var(--section-item-gap) * 1.5);
+    max-width: 66rem;
+  }
+
+  .process-path__steps--row .process-path__step {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'spot'
+      'label'
+      'title'
+      'text';
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .process-path__steps--row .process-path__spot {
+    height: var(--band-h);
+    margin-bottom: var(--section-title-gap);
+  }
+
+  .process-path__steps--row .process-path__pin {
+    --at-x: 50%;
+    --at-y: calc(100% - var(--rest));
+    --walk-i: var(--i);
+  }
+
+  .process-path__steps--row .process-path__step--arrival .process-path__pin {
+    --at-y: calc(var(--pin-h) / 2);
+  }
+
+  /* No bend: the way climbs straight to the lamp */
+  .process-path__steps--row .process-path__turn {
+    display: none;
+  }
+
+  .process-path__steps--row .process-path__lamp {
+    width: 18rem;
+  }
+}
+
+/* ---------- Walking the way ----------
+   Drawn by the scroll where the browser can. In a column, each leg as it rises to be read,
+   from when the point before it is a little up the screen to when its own is a little below
+   the middle; the waypoint put down as the stroke reaches it. At the arrival, the way turns
+   in and climbs to the lamp once the bend has come there, its flame is put down, and its
+   light comes up. Back undrawn if the reader goes back up, as the reading would be. Each
+   part reads its timeline and its stretch of it from the custom properties below */
+@supports (animation-timeline: view()) {
+  .process-path__steps {
+    view-timeline: --process-way block;
+  }
+
+  .process-path__step {
+    --leg-timeline: --process-leg;
+    --leg-from: 12vh;
+    --leg-span: calc(100% + 26vh);
+    --put-timeline: --process-pin;
+    --put-range: entry calc(100% + 36vh) entry calc(100% + 40vh);
+    --light-range: entry calc(100% + 38vh) entry calc(100% + 58vh);
+  }
+
+  .process-path__step--turn {
+    timeline-scope: --process-turn;
+  }
+
+  .process-path__step--turn .process-path__pin {
+    --leg-timeline: --process-turn;
+    --leg-from: 38vh;
+    --leg-span: 10vh;
+    --put-timeline: --process-turn;
+    --put-range: entry 47vh entry 51vh;
+    --light-range: entry 48vh entry 66vh;
+  }
+
+  .process-path__leg {
+    view-timeline: --process-leg block;
+  }
+
+  .process-path__pin {
+    view-timeline: --process-pin block;
+  }
+
+  .process-path__turn {
+    view-timeline: --process-turn block;
+  }
+
+  /* Each stroke its share of its leg's stretch (--t0 to --t1) */
+  .process-path__brush {
+    animation: process-path-draw linear both;
+    animation-timeline: var(--leg-timeline);
+    animation-range:
+      entry calc(var(--leg-from) + var(--leg-span) * var(--t0))
+      entry calc(var(--leg-from) + var(--leg-span) * var(--t1));
+  }
+
+  .process-path__marker {
+    animation: process-path-put linear both;
+    animation-timeline: var(--put-timeline);
+    animation-range: var(--put-range);
+  }
+
+  .process-path__lamp {
+    animation: process-path-fade linear both;
+    animation-timeline: var(--put-timeline);
+    animation-range: var(--light-range);
+  }
+
+  /* In a row the waypoints stand at about one height, so the way is walked in order along
+     it instead, as the row rises from low on the screen to above its middle (--walk): each
+     leg its share of that, its waypoint put down at the end of it, and the lamp's light
+     coming up after */
+  @container process-path (min-width: 46rem) {
+    .process-path__steps--row {
+      --walk-from: 12vh;
+      --walk: 42vh;
+      --walk-leg: calc(var(--walk) / var(--legs));
+    }
+
+    .process-path__steps--row .process-path__pin {
+      --leg-timeline: --process-way;
+      --leg-from: calc(var(--walk-from) + (var(--i) - 1) * var(--walk-leg));
+      --leg-span: var(--walk-leg);
+      --put-timeline: --process-way;
+      --put-range:
+        entry calc(var(--walk-from) + var(--i) * var(--walk-leg))
+        entry calc(var(--walk-from) + var(--i) * var(--walk-leg) + 4vh);
+      --light-range:
+        entry calc(var(--walk-from) + var(--walk))
+        entry calc(var(--walk-from) + var(--walk) + 20vh);
+    }
+  }
+}
+
+/* Elsewhere: walked once, in turn, as the steps come into view */
+@supports not (animation-timeline: view()) {
+  .process-path__brush {
+    clip-path: inset(-50% 100% -50% 0);
+    opacity: 0;
+  }
+
+  /* Each stroke of a leg its share of the brush's pass, one after another */
+  .process-path__steps.is-seen .process-path__brush {
+    --leg-at: calc((var(--walk-i) - 1) * var(--pace) + var(--leg-beat) + var(--t0) * var(--leg-pass));
+    --leg-for: calc((var(--t1) - var(--t0)) * var(--leg-pass));
+    clip-path: inset(-50% 0);
+    opacity: 1;
+    transition:
+      clip-path var(--leg-for) linear var(--leg-at),
+      opacity var(--leg-for) var(--ease-tone) var(--leg-at);
+  }
+
+  .process-path__marker {
+    opacity: 0;
+    scale: calc(1 - 0.4 * var(--motion));
+  }
+
+  .process-path__steps.is-seen .process-path__marker {
+    opacity: 1;
+    scale: none;
+    transition:
+      opacity var(--dur-slow) var(--ease-tone) calc(var(--walk-i) * var(--pace)),
+      scale var(--dur-slow) var(--ease-icon) calc(var(--walk-i) * var(--pace));
+  }
+
+  .process-path__lamp {
+    opacity: 0;
+  }
+
+  .process-path__steps.is-seen .process-path__lamp {
+    opacity: 1;
+    transition: opacity var(--dur-bloom) var(--ease-bloom) calc(var(--walk-i) * var(--pace) + var(--dur-slow));
+  }
+}
+
+@keyframes process-path-draw {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+  to {
+    clip-path: inset(-50% 0);
+  }
+}
+
+/* A waypoint put down in one touch of the brush */
+@keyframes process-path-put {
+  from {
+    opacity: 0;
+    scale: calc(1 - 0.4 * var(--motion));
+  }
+}
+
+/* The lamp's light coming up (and, under reduced motion, a stroke where it would be drawn) */
+@keyframes process-path-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: a wipe travels, so each stroke fades in over the same stretch instead */
+@media (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: view()) {
+    .process-path__brush {
+      animation-name: process-path-fade;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .process-path__brush,
+    .process-path__steps.is-seen .process-path__brush {
+      clip-path: none;
+    }
+  }
+}

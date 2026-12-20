@@ -22,7 +22,10 @@ import './steps-verses.css';
  * one held moment at the foot of the sand. With nothing after it (no call, no note), the band
  * is the section's foot, so it runs on into a dark section below rather than leaving a strip
  * of sand between them. On a laptop the verses before it stand in a row, over the band. Same
- * props as StepsPlain, plus `span` for the times; of the markers only the last step's is drawn.
+ * props as the steps kind (programContent.js), plus `span` for the times; of the markers only the last step's is drawn.
+ * Archive: figure 'mark' (the default, the flame) is the archived 'verses' design
+ * (src/archive/program/steps/designs.js); the live 'vibhuti' (components/program/sections.js) is
+ * 'painting', and keeps the marker only for a last step with no painting.
  * figure: what stands at the head of the night, 'mark' (the default: the last step's marker,
  *   in a lamp's light) or 'painting': the last step's painting (its `backdrop`) is the night,
  *   its subject (the tripundra) standing where the marker would, lit and breathing as the

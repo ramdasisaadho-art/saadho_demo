@@ -1,6 +1,7 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Navbar } from './components/nav/header/Navbar.jsx';
 import { TabBar } from './components/nav/tabbar/TabBar.jsx';
+import { BAR_LOOK } from './components/nav/tabbar/barLook.js';
 import { MenuOverlay } from './components/nav/menu/MenuOverlay.jsx';
 import { NavContentProvider } from './components/nav/NavContentProvider.jsx';
 import { DEFAULT_NAV } from './components/nav/navData.js';
@@ -9,7 +10,6 @@ import { BreakSpecimen } from './pages/breaks/BreakSpecimen.jsx';
 import { useHashRoute, useMediaQuery, useNow, useScrollState, useSurfaceUnder } from './lib/hooks.js';
 import { TABBAR_HIDDEN } from './lib/breakpoints.js';
 import { useNavLayout } from './components/nav/useNavLayout.js';
-import { useSectionNavTone } from './components/nav/section/sectionNavDock.js';
 import { sessionStatus, upcomingSatsangs } from './lib/satsang.js';
 import { SAMPLE_AVATAR } from './assets.js';
 import { applySerifPreview } from './fontPreview.js';
@@ -33,8 +33,12 @@ import { headerCoveredAt, originOf } from './components/nav/menu/ripple.js';
     ?specimen=breaks                  the section breaks (brush strokes) to choose between
     ?specimen=type                    the type specimen in place of the page: every role, its
                                       values read live (with ?serif=… to judge a face across them all)
-    #/satsang                         the Satsang page (with its dark footer); any other address shows
-                                      the Panchakshari program page (routes.js)
+    #/satsang                         the Satsang page (with its dark footer)
+    #/programs/panchakshari           the Panchakshari program page; any other address shows the
+                                      Mahashivratri program page (routes.js)
+    ?study=1, ?<kind>=, ?theme=, ?shrine=, ?tz=   study the program pages' designs, themes and
+                                      time zones (src/study/study.js)
+    #/archive                         the designs set aside, in one gallery (src/archive)
     (Sunday 7:30–9:00 AM IST the bar's Satsang turns Live; try ?now=2026-12-13T08:10:00+05:30)
 */
 const params = new URLSearchParams(window.location.search);
@@ -79,10 +83,12 @@ function rememberUser(signedIn) {
   }
 }
 
-// Prototype: the bottom bar's look under study, which the program page puts on
-// <html data-tabbar> from ?tabbar= (StudyProgramPage) and keeps as you go to other pages.
-// Read once the page has set it, before the first paint, and followed as the study's
-// switcher changes it.
+// The bottom bar's look (barLook.js), on <html> before the first paint, for every page
+document.documentElement.dataset.tabbar = BAR_LOOK;
+
+// Archive: following <html data-tabbar> as it changes (the MutationObserver) exists for the bar
+// looks the archive's gallery tries (src/archive/nav); the site's own look is always
+// brush-contrast (barLook.js)
 function useBarLook() {
   const [look, setLook] = useState(() => document.documentElement.dataset.tabbar ?? null);
   useLayoutEffect(() => {
@@ -124,9 +130,6 @@ export default function App() {
   const Footer = SPECIMEN || BREAKS ? DEFAULT_ROUTE.Footer : route.Footer;
   const scrolled = useScrollState(80, 32);
   const surface = useSurfaceUnder(40, 'top');
-  // While a page's section navigator is docked under the header, the two are one pane with
-  // one tone, sampled at the bar's lower edge (sectionNavDock.js)
-  const dockedTone = useSectionNavTone();
   const surfaceBelow = useSurfaceUnder(36, 'bottom');
   // The next Satsang, and whether its doors are open (Sunday 7:30 AM IST until it ends)
   const next = upcomingSatsangs(now, 1)[0];
@@ -142,11 +145,12 @@ export default function App() {
   // decided once here, for the header, the phone menu and the bottom bar alike
   const navRow = useRef(null);
   const compact = useNavLayout(navRow);
-  // Prototype: in the bottom bar's painted looks (brush…), its Menu is the way into the menu:
-  // the bar is there from the top of the page, and the header's ☰ is only the open menu's ×.
-  // Not on a phone on its side, where the bar steps aside and the ☰ stays.
+  // In the bottom bar's painted looks (brush…), its Menu is the way into the menu: the bar is
+  // there from the top of the page, and the header's ☰ is only the open menu's ×. Not on a
+  // phone on its side, where the bar steps aside and the ☰ stays.
   const barLook = useBarLook();
   const barHidden = useMediaQuery(TABBAR_HIDDEN);
+  // Archive: startsWith('brush') is for the gallery's bar looks (src/archive/nav); the live look is brush-contrast
   const menuInBar = Boolean(barLook?.startsWith('brush')) && !barHidden;
   // The menu belongs to the compact layout: when the header goes back to full (a wider
   // window), the menu closes (freeing the page's scroll and the header's look). Adjusted
@@ -204,7 +208,7 @@ export default function App() {
         user={user}
         onSignIn={signIn}
         onSignOut={signOut}
-        surface={dockedTone ?? surface}
+        surface={surface}
         glassTone={params.get('glass') === 'light' ? 'light' : 'auto'}
         scrolled={scrolled}
         menuOpen={menuOpen}
@@ -219,7 +223,10 @@ export default function App() {
       {/* The page rests behind the open menu: out of reach of focus and readers */}
       <div inert={menuOpen}>
         {/* Keyed by route, so a page arrives afresh (its hero plays again) as you go to it */}
-        {BREAKS ? <BreakSpecimen /> : SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
+        {/* A page loaded on demand (the archive's gallery) shows nothing until it arrives */}
+        <Suspense fallback={null}>
+          {SPECIMEN ? <TypeSpecimen serif={params.get('serif')} /> : <route.Page key={route.id} now={now} {...route.props} />}
+        </Suspense>
         <Footer />
       </div>
       <MenuOverlay

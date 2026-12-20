@@ -1,0 +1,58 @@
+/* Prototype: the gallery's pills (ArchiveChips.jsx): quiet outlines on the paper, a name and,
+   after it, where it is worn in the second ink; the one on show held in clay. */
+
+.archive-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.archive-chips__chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color var(--dur-quick) var(--ease-tone),
+    background var(--dur-quick) var(--ease-tone),
+    color var(--dur-quick) var(--ease-tone);
+}
+
+.archive-chips__note {
+  color: var(--ink-3);
+}
+
+.archive-chips__chip:hover {
+  border-color: var(--clay-outline);
+  color: var(--clay-600);
+}
+
+.archive-chips__chip.is-current {
+  border-color: var(--clay-600);
+  background: var(--clay-tint);
+  color: var(--clay-600);
+}
+
+/* As a list: one pill to a line, its note beside it in a column of its own */
+.archive-chips--list {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.archive-chips--list .archive-chips__item {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: 16px;
+}
+
+/* Its first line level with the pill's name: the pill's padding and border above it */
+.archive-chips__aside {
+  padding-top: 7px;
+  color: var(--ink-2);
+}

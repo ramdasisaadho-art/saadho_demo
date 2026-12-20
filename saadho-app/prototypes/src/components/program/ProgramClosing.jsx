@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useInView } from '../../lib/hooks.js';
 import { cx } from '../../lib/cx.js';
 import { ClosingCall } from '../ClosingCall.jsx';
-import { Ornament } from '../icons/Ornament.jsx';
+import { ClosingMark } from './closing/ClosingMark.jsx';
 import { Lamplight } from './Lamplight.jsx';
 import './program-closing.css';
 
@@ -12,10 +12,8 @@ import './program-closing.css';
  *
  * A painting (a Shivalinga, for a program of Shiva's) lies on its own paper, which fades into
  * the page's at its edges; as the close comes into view it comes up, settling a little, and a
- * lamp's light comes up around it, then breathes. Without one, the marker: the flame, the one
- * the page keeps for a lamp, is lit the same way: put down in gold, its light coming up around
- * it. The Invitation at the top lit the diya; at the end only its flame is left, kept burning
- * for the reader to carry into the 21 days. Another marker (a dot, a drop) is put down unlit;
+ * lamp's light comes up around it, then breathes. Without one, the marker, lit as the closings
+ * light it (closing/ClosingMark: the flame put down in gold, its light coming up around it);
  * without either this is the plain call.
  *
  * text, note?, cta?: as ClosingCall; painting?: { src, alt?, width?, height?, blank? } (assets.js
@@ -24,9 +22,9 @@ import './program-closing.css';
  */
 export function ProgramClosing({ painting, mark, ...call }) {
   const ref = useRef(null);
-  const lit = useInView(ref, painting ? 0.5 : 0.8);
+  const lit = useInView(ref, 0.5);
   const crown = painting ? (
-    <div ref={ref} className="program-closing__lamp program-closing__lamp--painting">
+    <div ref={ref} className="program-closing__lamp">
       <Lamplight lit={lit} />
       <img
         className={cx('program-closing__painting', lit && 'is-lit')}
@@ -48,12 +46,7 @@ export function ProgramClosing({ painting, mark, ...call }) {
       />
     </div>
   ) : (
-    mark && (
-      <div ref={ref} className="program-closing__lamp" aria-hidden="true">
-        {mark === 'flame' && <Lamplight lit={lit} />}
-        <Ornament className="program-closing__mark" name={mark} drawn={lit} />
-      </div>
-    )
+    mark && <ClosingMark className="program-closing__mark" mark={mark} />
   );
   return <ClosingCall {...call} mark={crown} className="program-closing" />;
 }

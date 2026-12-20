@@ -1,0 +1,188 @@
+/* Contribution as a pass to the night (ContributionPass.jsx).
+
+   One pass in two parts, the paper card and its stub of the night, meeting along the tear.
+   The tear's notches are cut, not drawn: each part is masked with a half circle at either end
+   of their shared edge, so the page shows through and the pass's shadow (a drop shadow on the
+   pair) follows them. Its holes are the brush's dots in the page's own colour, laid across the seam
+   and cut in half by the stub's edge, so they read as punched through. Stacked on a phone,
+   side by side on a laptop (a container query from 46rem): only the edge the notches and the
+   holes lie on changes. */
+
+.contribution-pass__frame {
+  container-type: inline-size;
+}
+
+.contribution-pass__pass {
+  /* The cuts (geometry): the notches at the tear's ends, the holes, and their pitch along it
+     in px, which useFitCount reads to punch as many as there is room for */
+  --notch: 12px;
+  --hole: 7px;
+  --fit-pitch: 15px;
+  /* The paddings: generous on a laptop, as a pass's printed margin is */
+  --pad-x: clamp(28px, 6cqi, 56px);
+  --pad-y: clamp(32px, 6cqi, 56px);
+  display: grid;
+  max-width: 54rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--bark) 8%, transparent))
+    drop-shadow(0 18px 28px color-mix(in srgb, var(--bark) 12%, transparent));
+}
+
+/* A phone: the pass reaches almost to the screen's edges, as a card held in the hand, so its
+   words keep the page's own margin and the call keeps its one line across the stub */
+@container (max-width: 30rem) {
+  .contribution-pass__pass {
+    --edge: 8px;
+    --pad-x: calc(var(--gutter) - var(--edge));
+    margin-inline: calc(var(--edge) - var(--gutter));
+  }
+}
+
+/* ---------- The cuts ----------
+   Two mask layers, intersected: a notch at each end of the tear's edge (--at-a, --at-b, their
+   centres). A phone: the tear runs across, at the card's foot and the stub's head */
+.contribution-pass__card,
+.contribution-pass__stub {
+  --cut: transparent var(--notch), #000 calc(var(--notch) + 0.5px);
+  -webkit-mask-image:
+    radial-gradient(circle at var(--at-a), var(--cut)),
+    radial-gradient(circle at var(--at-b), var(--cut));
+  mask-image:
+    radial-gradient(circle at var(--at-a), var(--cut)),
+    radial-gradient(circle at var(--at-b), var(--cut));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* ---------- The card: the pass's name, the lines, its terms ---------- */
+
+.contribution-pass__card {
+  --at-a: 0 100%;
+  --at-b: 100% 100%;
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--paper-grain), var(--paper-sheet);
+}
+
+.contribution-pass__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.contribution-pass__head:last-child {
+  margin-bottom: 0;
+}
+
+.contribution-pass__lines {
+  color: var(--section-ink);
+  text-wrap: pretty;
+}
+
+.contribution-pass__lines > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* The terms in small print at the card's foot */
+.contribution-pass__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- The stub: what is given, and the call ----------
+   Of the night the pass admits to, the page's own, with the paper's grain in it: the same
+   handmade stock, dyed. The figures in the poster's gold */
+
+.contribution-pass__stub {
+  --at-a: 0 0;
+  --at-b: 100% 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--section-item-gap);
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--paper-grain), var(--bark);
+  color: var(--on-dark);
+}
+
+/* The holes along the tear, spaced evenly between the notches; the stub's mask halves them */
+.contribution-pass__tear {
+  position: absolute;
+  inset: 0 calc(var(--notch) * 1.5) auto;
+  height: var(--hole);
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: var(--paper);
+}
+
+.contribution-pass__hole {
+  width: var(--hole);
+}
+
+.contribution-pass__amounts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-item-gap);
+}
+
+/* Whom it is for over its figure, as a pass names what it admits to over its mark */
+.contribution-pass__label {
+  margin-bottom: calc(var(--section-eyebrow-gap) / 2);
+  color: var(--on-dark-2);
+  text-wrap: balance;
+}
+
+.contribution-pass__value {
+  margin: 0;
+  color: var(--ochre);
+  text-wrap: balance;
+}
+
+/* The call at its own width under the figures; on a phone, across the stub */
+.contribution-pass__cta {
+  display: flex;
+}
+
+@container (max-width: 30rem) {
+  .contribution-pass__cta {
+    display: grid;
+  }
+}
+
+/* ---------- A laptop: the card beside its stub, the tear running down between ---------- */
+
+@container (min-width: 46rem) {
+  /* The stub as wide as its figures need, within a pass's proportion, so a long label wraps
+     rather than squeezing the card; never narrower than its call, which keeps its one line */
+  .contribution-pass__pass {
+    grid-template-columns: minmax(0, 1fr) fit-content(24rem);
+  }
+
+  .contribution-pass__card {
+    --at-a: 100% 0;
+    --at-b: 100% 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+  }
+
+  .contribution-pass__stub {
+    --at-a: 0 0;
+    --at-b: 0 100%;
+    min-width: 22rem;
+    padding-inline: clamp(28px, 5cqi, 48px);
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+  }
+
+  .contribution-pass__tear {
+    inset: calc(var(--notch) * 1.5) auto calc(var(--notch) * 1.5) 0;
+    width: var(--hole);
+    height: auto;
+    translate: -50% 0;
+    flex-direction: column;
+  }
+}

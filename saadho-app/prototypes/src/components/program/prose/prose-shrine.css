@@ -14,9 +14,25 @@
   /* The share of its height its subject takes, halo to foot: the room it keeps in the letter
      (geometry of the painting) */
   --shrine-subject: 0.39;
+  /* His words and ours are two voices: around his, the whole gap a head keeps from its
+     content rather than the letter's closer one, so on a phone the passage reads as his words,
+     then ours, and not as one column of text (ProseLetter) */
+  --letter-voice-gap: var(--section-head-gap);
   /* The painting lies behind everything in the section and is cut at its edges */
   isolation: isolate;
   overflow: clip;
+}
+
+/* Straight after the hero (the page's dark opening, not a section), whose foot is this same
+   night: nothing changes colour where they meet, so the room between the hero's facts and this
+   head is all that marks the pause. Where the bottom bar shows from the top of the page (phones
+   and tablets) the hero keeps the bar's room under its facts (--tabbar-room-top); once scrolled
+   that is only more night, and the section's whole padding on top of it made a hole about a
+   quarter of a phone's screen tall. So the section takes the bar's room back from its top,
+   keeping at least a title's gap (a jump here still lands with air under the header). Without
+   a bar (laptops) it keeps its whole padding */
+[data-nav='dark']:not(.program-section) + .prose-shrine {
+  padding-top: max(var(--section-title-gap), var(--section-y) - var(--tabbar-room-top, 0px));
 }
 
 /* The ground: the night the page's other dark sections share at the top, where the hero's foot
@@ -58,7 +74,7 @@
   transition: opacity var(--dur-settle) var(--ease-bloom);
 }
 
-/* The diya over his words, as on the night (prose-night.css), with its light turned down: the
+/* The diya over his words, as on the night's letter, with its light turned down: the
    painting is the glow here, the lamp only warms the words */
 .prose-shrine__voice {
   --lamp-glow: 16%;
@@ -81,9 +97,9 @@
   color: var(--ochre);
 }
 
-/* A laptop: the head is set from the left (ProseLetter), and so is its stroke */
+/* A laptop with opening lines: the head is set from the left (ProseLetter), and so is its stroke */
 @media (min-width: 64rem) {
-  .prose-shrine__rule {
+  .prose-shrine:has(.prose-letter__lede) .prose-shrine__rule {
     margin-inline: 0;
   }
 }

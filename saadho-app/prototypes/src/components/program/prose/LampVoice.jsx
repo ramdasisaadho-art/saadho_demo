@@ -1,17 +1,20 @@
 import { useRef } from 'react';
 import { cx } from '../../../lib/cx.js';
-import { useInView } from '../../../lib/hooks.js';
+import { useArrival } from '../../../lib/hooks.js';
 import { Emblem } from '../../icons/Emblem.jsx';
 import { Quote } from '../../Quote.jsx';
 import { Lamplight } from '../Lamplight.jsx';
 import './lamp-voice.css';
 
 /**
- * Someone's words held in a lamp's light (ProseLamp on the paper, ProseNight in the dark,
- * ProseBand on the clay): the passage's emblem (a diya) is painted on above them, and as it
+ * Someone's words held in a lamp's light (ProseShrine, in the dark, and the lamp designs in
+ * the archive, on the paper and the clay): the passage's emblem (a diya) is painted on above them, and as it
  * lights a pool of warm light comes up around the words, then breathes, very slowly, like a
  * flame in still air. Without an emblem the light alone holds them.
  *
+ * Archive: `lit`, `additive`, `children` and size 'l' serve the archived lamp designs on the paper
+ * and the clay (src/archive/program/prose/: ProseUnion, ProseBand; ProseLamp, ProseNight); the live
+ * ProseShrine sets only quote, emblem and size 'm'.
  * size:     the words' size (Quote). The parent tunes the light (Lamplight, --lamp-*) and the
  *           diya on its root (lamp-voice.css).
  * lit:      when to light it. Left out, it lights as it comes into view; true / false lets
@@ -27,15 +30,17 @@ import './lamp-voice.css';
 export function LampVoice({ quote, emblem, size, lit, align = 'center', sign = false, additive = false, className, children }) {
   const ref = useRef(null);
   const auto = lit === undefined;
-  const seen = useInView(ref, 0.5);
+  // Lit once, on the way down: passed unseen, the lamp is simply lit (useArrival)
+  const seen = useArrival(ref, 0.5);
   return (
     <div
       ref={auto ? ref : undefined}
       className={cx('lamp-voice', align === 'start' && 'lamp-voice--start', additive && 'lamp-voice--additive', className)}
+      data-arrived={auto && seen.still ? 'still' : undefined}
     >
-      <Lamplight lit={auto ? seen : lit} blend={additive ? 'add' : 'lay'} />
-      {emblem && <Emblem className="lamp-voice__diya" name={emblem} drawn={auto ? seen : lit} />}
-      <Quote quote={quote.text} name={quote.name} size={size} align={align} marks sign={sign} />
+      <Lamplight lit={auto ? seen.arrived : lit} blend={additive ? 'add' : 'lay'} />
+      {emblem && <Emblem className="lamp-voice__diya" name={emblem} drawn={auto ? seen.arrived : lit} />}
+      <Quote quote={quote.text} name={quote.name} size={size} align={align} marks sign={sign ? 'script' : undefined} />
       {children}
     </div>
   );

@@ -1,0 +1,475 @@
+/* Flow as a lantern carried through the night (FlowLantern.jsx): the moments as words on one
+   ember-lit thread, one painting beside them (on a phone, under the header) showing the moment
+   being read, and the dawn at the foot running on into the section below. */
+
+.flow-lantern {
+  /* The ground, as the scenes design's: the night above's painted night at the top, settling
+     across the head into the deepest hour, which holds through every moment, so the paintings
+     dissolve into the one colour they are painted into (--night-deep) */
+  --lantern-dusk: var(--night-painted);
+  --lantern-night: var(--night-deep);
+  --lantern-settle: calc(var(--section-y) + 16rem);
+  /* What the dawn runs on into: the surface below (set below), the night's bark by default;
+     and the section's own ground at its very foot, under the dawn: the same, so where a
+     screen rounds the join between two pixels, the night never shows through as a line (the
+     night itself where there is no dawn) */
+  --lantern-after: var(--bark);
+  --lantern-foot: var(--lantern-night);
+
+  /* The marks' light, as in the concept: the thread and the embers are painted in their own
+     copper and gold (marks/) and give off the orange the lit gold icons give off; the flame
+     and a content's own marker are inked in the embers' apricot touched with it */
+  --section-accent: var(--ochre);
+  --ember: color-mix(in srgb, var(--pigment-apricot), var(--pigment-ember) 35%);
+  --ember-glow: color-mix(in srgb, var(--pigment-ember) 55%, transparent);
+
+  /* Geometry of the thread and its marks, as the scenes design's: the column the thread runs
+     down; its breadth; an ember about the heading's capitals across, a content's marker a
+     little smaller, the flame a line of the heading; the room between the flame and the thread
+     coming down to it; how far an ember reaches along the thread either side of its middle (as
+     it lies, slanted); how long the thread takes to dim as it comes to a mark, and how far; the
+     painting's tapered tips, cut off so each run is the stroke's even middle */
+  --thread-col: 2.25rem;
+  --stroke-w: 3px;
+  --ember-w: 28px;
+  --marker: 13px;
+  --flame: 22px;
+  --thread-clear: 1px;
+  --ember-reach: calc(var(--ember-w) * 0.2);
+  --thread-fade: 16px;
+  --thread-dim: 0.3;
+  --thread-cut-top: 0.04;
+  --thread-cut-foot: 0.1;
+  /* The first line of a moment's name, which its mark stands beside, and a label's line */
+  --name-line: calc(var(--type-heading-size) * var(--type-heading-lh));
+  --label-line: calc(var(--type-label-size) * var(--type-label-lh) + var(--section-eyebrow-gap));
+  /* Between one moment and the next: close, so the night reads as one sequence of words */
+  --moment-gap: calc(var(--section-item-gap) * 1.5);
+
+  /* The reading: the moments not being read a little quieter (their words still clear on the
+     night: the body's sans at better than 4.5:1); the thread ahead of the reading barely lit;
+     an ember passed still warm, one ahead faint, both a little smaller than the one lit */
+  --quiet: 0.7;
+  --thread-ahead: 0.35;
+  --ember-passed: 0.7;
+  --ember-ahead: 0.4;
+  --ember-rest: 0.85;
+
+  /* The lantern. Prototype: the paintings' shape, 1672×941. On a phone, a modest window under
+     the header, its painting a little taller than it, so the window holds its subject and its
+     night spills past its top and foot */
+  --painting-shape: calc(941 / 1672);
+  --lantern-h: clamp(8.5rem, 21svh, 11.5rem);
+  --painting-w: calc(var(--lantern-h) * 1.15 / var(--painting-shape));
+  /* Where a moment comes to be read: just under the lantern, so the moment being read is
+     never under it (useLanternReading measures it) */
+  --reading-line: calc(var(--nav-h) + var(--lantern-h) + var(--section-text-gap));
+
+  /* The dawn: how tall it rises at the foot, and how far up it reaches behind the culmination,
+     so its light rises straight out of the last moment rather than after a band of night */
+  --dawn-h: clamp(30rem, 62vw, 46rem);
+  --dawn-lift: clamp(9rem, 16vw, 13rem);
+
+  /* How the reading changes (data-pace, set below): down to the next moment, slowly, the new
+     painting coming up as a lamp is lit while the last one sinks, the words coming into ink */
+  --light-in: calc(var(--dur-settle) * 1.5);
+  --light-out: var(--dur-settle);
+  --ink: var(--dur-slow);
+
+  position: relative;
+  isolation: isolate;
+  /* The paintings and the dawn spread past the section's edges and are cut there, without a
+     scrollbar (a clip, not a scroller, so the lantern still rides the page) */
+  overflow: clip;
+  background: linear-gradient(
+    var(--lantern-dusk),
+    var(--lantern-night) var(--lantern-settle) calc(100% - var(--section-y)),
+    var(--lantern-foot)
+  );
+}
+
+.flow-lantern:has(.flow-lantern__dawn) {
+  --lantern-foot: var(--lantern-after);
+}
+
+/* The dawn runs on into the surface below it */
+.flow-lantern:has(+ .program-section--dawn) {
+  --lantern-after: var(--paper-dawn);
+}
+
+.flow-lantern:has(+ .program-section--sand) {
+  --lantern-after: var(--paper-2);
+}
+
+.flow-lantern:has(+ .program-section--paper) {
+  --lantern-after: var(--paper);
+}
+
+/* Where the night above runs on into it, its reach a pixel up (section.css) is in its own top
+   colour, not the bark, which would underline the painted night */
+:not(.program-section--paper) + .flow-lantern.program-section {
+  box-shadow: 0 -1px 0 var(--lantern-dusk);
+}
+
+/* Back up, or on faster than reading: a quick, quiet change, nothing slow replayed. The
+   lantern lit unseen (passed, or reached in a leap): at once, as base.css shows what arrives
+   unseen, kept to the lantern's own lighting since its later changes still fade */
+.flow-lantern__frame[data-pace='quick'] {
+  --light-in: var(--dur);
+  --light-out: var(--dur-quick);
+  --ink: var(--dur-quick);
+}
+
+.flow-lantern__frame[data-pace='still'] {
+  --light-in: 0s;
+  --light-out: 0s;
+  --ink: 0s;
+}
+
+.flow-lantern__frame {
+  container: flow-lantern / inline-size;
+}
+
+/* ---------- The lantern: a phone's, under the header ----------
+   A band across the screen that rides at the top of the moments as they pass under it: its
+   night is solid down most of it and dissolves at its foot, so the words that have been read
+   fade into the night as they reach it, and the painting glows in its middle. Out (a moment
+   without a painting, or before it is lit), it is not there at all */
+.flow-lantern__lantern {
+  position: sticky;
+  top: var(--nav-h);
+  /* Over the moments passing under it */
+  z-index: 1;
+  height: var(--lantern-h);
+  margin-bottom: var(--section-text-gap);
+  /* From edge to edge of the screen */
+  margin-inline: calc(50% - 50vw);
+  background: linear-gradient(var(--lantern-night) 78%, transparent);
+  opacity: 0;
+  transition: opacity var(--light-out) var(--ease-tone);
+}
+
+.flow-lantern__lantern[data-light='lit'] {
+  opacity: 1;
+  transition: opacity var(--light-in) var(--ease-bloom);
+}
+
+.flow-lantern__window {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+}
+
+/* A painting lies on the window by its subject (its focus, or its centre), and dissolves into
+   the night from a little past its subject to its nearest edges, so no edge of the picture is
+   ever seen. Shown, it comes up slowly as a lamp is lit; set aside, it sinks a little faster,
+   so the two pass through each other in the night. A change of light: reduced motion keeps it */
+.flow-lantern__painting {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--painting-w);
+  max-width: none;
+  height: auto;
+  translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
+  -webkit-mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
+  mask-image: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 45%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--light-out) var(--ease-tone);
+}
+
+.flow-lantern__painting.is-shown {
+  opacity: 1;
+  transition: opacity var(--light-in) var(--ease-bloom);
+}
+
+/* ---------- The moments ---------- */
+.flow-lantern__moments {
+  /* Their marks over their threads, all of it under the lantern */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--moment-gap);
+  /* A narrow column, centred under the head, read from its left edge */
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.flow-lantern__moment {
+  /* Where its mark stands, down from its top: beside the middle of its name's first line
+     (below its label, when it has one); and the next moment's, for the thread to reach, and
+     how far short of it the thread stops */
+  --mark-at: calc(var(--name-line) / 2);
+  --next-at: calc(var(--name-line) / 2);
+  --next-stop: calc(var(--ember-reach) + var(--thread-clear));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--thread-col) minmax(0, 1fr);
+  grid-template-areas:
+    '.    time'
+    'mark name'
+    '.    text';
+  align-content: start;
+  scroll-margin-top: var(--reading-line);
+}
+
+.flow-lantern__moment:has(> .flow-lantern__time) {
+  --mark-at: calc(var(--label-line) + var(--name-line) / 2);
+}
+
+.flow-lantern__moment:has(+ .flow-lantern__moment > .flow-lantern__time) {
+  --next-at: calc(var(--label-line) + var(--name-line) / 2);
+}
+
+/* The thread runs into the culmination's flame from below its base, as a wick */
+.flow-lantern__moment:has(+ .flow-lantern__moment--culmination) {
+  --next-stop: calc(var(--flame) * 0.7 + var(--thread-clear));
+}
+
+/* ---------- The thread and its embers ----------
+   As in the concept, one line runs down from mark to mark, dimming as it comes to each mark
+   and brightening as it leaves it, so each ember sits in a little breath of night. The concept's
+   thread is stretched down each run (its tapered tips cut off). It is lit down to the moment
+   being read, and barely lit ahead of it */
+.flow-lantern__thread {
+  --dim: rgb(0 0 0 / var(--thread-dim));
+  position: absolute;
+  left: calc(var(--thread-col) / 2 - var(--stroke-w) / 2);
+  top: calc(var(--mark-at) + var(--ember-reach) + var(--thread-clear));
+  bottom: calc(var(--next-stop) - var(--moment-gap) - var(--next-at));
+  width: var(--stroke-w);
+  overflow: clip;
+  filter: drop-shadow(0 0 3px var(--ember-glow));
+  -webkit-mask-image: linear-gradient(var(--dim), #000 var(--thread-fade), #000 calc(100% - var(--thread-fade)), var(--dim));
+  mask-image: linear-gradient(var(--dim), #000 var(--thread-fade), #000 calc(100% - var(--thread-fade)), var(--dim));
+  pointer-events: none;
+  opacity: var(--thread-ahead);
+  transition: opacity var(--ink) var(--ease-tone);
+}
+
+.flow-lantern__moment[data-reading='past'] > .flow-lantern__thread {
+  opacity: 1;
+  transition: opacity var(--light-in) var(--ease-bloom);
+}
+
+.flow-lantern__stroke {
+  display: block;
+  width: 100%;
+  height: calc(100% / (1 - var(--thread-cut-top) - var(--thread-cut-foot)));
+  max-height: none;
+  translate: 0 calc(-100% * var(--thread-cut-top));
+}
+
+.flow-lantern__mark {
+  grid-area: mark;
+  /* Over the thread that runs through it */
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: var(--name-line);
+  color: var(--ember);
+}
+
+/* The lit ember's glow: a breath of its orange round it, only while its moment is read */
+.flow-lantern__mark::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--ember-w) * 2.4);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ember-glow), transparent);
+  opacity: 0;
+  transition: opacity var(--ink) var(--ease-tone);
+}
+
+/* A moment's mark: lit while it is read, still warm once passed, faint ahead; a little smaller
+   when not lit, which reduced motion keeps still. A content's own marker at its size beside a
+   name (geometry) */
+.flow-lantern__ember {
+  width: var(--marker);
+  filter: drop-shadow(0 0 4px var(--ember-glow));
+  opacity: var(--ember-passed);
+  scale: calc(1 - (1 - var(--ember-rest)) * var(--motion));
+  transition:
+    opacity var(--ink) var(--ease-tone),
+    scale var(--ink) var(--ease-tone);
+}
+
+/* The concept's ember, laid across the thread at its own slant */
+.flow-lantern__ember--painted {
+  width: var(--ember-w);
+}
+
+.flow-lantern__moment[data-reading='ahead'] .flow-lantern__ember {
+  opacity: var(--ember-ahead);
+}
+
+.flow-lantern__moment[data-reading='now'] .flow-lantern__ember {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--ink) var(--ease-tone),
+    scale var(--ink) var(--ease-icon);
+}
+
+.flow-lantern__moment[data-reading='now'] .flow-lantern__mark::before {
+  opacity: 1;
+  transition: opacity var(--light-in) var(--ease-bloom);
+}
+
+.flow-lantern__moment--culmination .flow-lantern__mark {
+  color: var(--section-accent);
+}
+
+.flow-lantern__moment--culmination .flow-lantern__ember {
+  width: var(--flame);
+  --ornament-gold: var(--ember);
+}
+
+/* ---------- The words ----------
+   A moment's time over its name, in the gold capitals of a label; its name in the serif; its
+   words close under it. The moment being read in full ink, the others a little quieter */
+.flow-lantern__time {
+  grid-area: time;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+.flow-lantern__name {
+  grid-area: name;
+  color: var(--section-ink);
+  text-wrap: balance;
+}
+
+.flow-lantern__text {
+  grid-area: text;
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.flow-lantern__moment > :is(.flow-lantern__time, .flow-lantern__name, .flow-lantern__text) {
+  opacity: var(--quiet);
+  transition: opacity var(--ink) var(--ease-tone);
+}
+
+.flow-lantern__moment[data-reading='now'] > :is(.flow-lantern__time, .flow-lantern__name, .flow-lantern__text) {
+  opacity: 1;
+}
+
+/* ---------- The dawn ----------
+   The section's foot, edge to edge under the culmination, as the scenes design's: the night
+   pales through violet and mauve to a rose horizon, then apricot, and runs on into the surface
+   below. Violet first, then rose: rose laid on the night alone goes to brown. The section's
+   painting of the night's end lies over it, filling it and dissolving at its top into the
+   night and at its foot into that surface, so it always meets the section below. Its top is
+   clear, so where it reaches up behind the culmination, its words stay over it */
+.flow-lantern__dawn {
+  --dawn-violet: color-mix(in oklab, var(--pigment-violet) 30%, var(--lantern-night));
+  --dawn-mauve: color-mix(in oklab, color-mix(in oklab, var(--pigment-rose), var(--pigment-violet) 45%) 62%, var(--lantern-night));
+  --dawn-rose: color-mix(in oklab, var(--pigment-rose) 70%, var(--pigment-apricot));
+  --dawn-apricot: color-mix(in oklab, var(--pigment-apricot) 50%, var(--lantern-after));
+  position: relative;
+  /* Under everything in the section, over its own ground */
+  z-index: -1;
+  height: var(--dawn-h);
+  margin-top: calc(-1 * var(--dawn-lift));
+  /* Down to the section's foot, and from edge to edge of the screen */
+  margin-bottom: calc(-1 * var(--section-y));
+  margin-inline: calc(50% - 50vw);
+  background: linear-gradient(
+    transparent,
+    var(--dawn-violet) 30%,
+    var(--dawn-mauve) 44%,
+    var(--dawn-rose) 60%,
+    var(--dawn-apricot) 78%,
+    var(--lantern-after)
+  );
+}
+
+.flow-lantern__daybreak {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Its top, a flat night a little lighter than the section's, comes in over a long stretch,
+     so no edge shows where it begins, and is whole by the middle, where a sunrise may be */
+  -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
+}
+
+/* The closing line, centred under the night, before the dawn */
+.flow-lantern__coda {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- With room: the lantern beside the words ----------
+   From 52rem the words keep a column of their own by the thread, about 40 letters of the
+   body's sans, and the lantern rides down beside them, a window as tall as the screen allows,
+   held in the middle of the screen between the header and the bottom bar (where there is one:
+   --tabbar-room), its painting large in it. It has no night of its own, since nothing passes
+   under it, and its painting may spill past it into the section's night. The reading line
+   sits a third of the way down that room, so the moment being read is the one beside the
+   lantern */
+@container flow-lantern (min-width: 52rem) {
+  .flow-lantern__body {
+    --words-w: clamp(20rem, 42cqi, 28rem);
+    /* The screen under the header, clear of the bottom bar */
+    --room: calc(100svh - var(--nav-h) - var(--tabbar-room, 0px));
+    display: grid;
+    grid-template-columns: var(--words-w) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5cqi, 4rem);
+    max-width: 66rem;
+    margin-inline: auto;
+  }
+
+  .flow-lantern__moments {
+    --thread-col: 3.5rem;
+    --moment-gap: calc(var(--section-item-gap) * 2);
+    grid-row: 1;
+    grid-column: 1;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .flow-lantern__moment {
+    --reading-line: calc(var(--nav-h) + var(--room) * 0.3);
+  }
+
+  /* The painting about one and three quarters the window's width, so its subject fills it; the
+     window as tall as the painting, unless the screen is shorter */
+  .flow-lantern__lantern {
+    --painting-zoom: 1.75;
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    height: var(--room);
+    margin: 0;
+    background: none;
+  }
+
+  .flow-lantern__window {
+    width: 100%;
+    height: auto;
+    aspect-ratio: calc(1 / (var(--painting-shape) * var(--painting-zoom)));
+    max-height: calc(100% - var(--section-head-gap));
+    overflow: visible;
+  }
+
+  .flow-lantern__painting {
+    width: calc(100% * var(--painting-zoom));
+  }
+}

@@ -1,7 +1,7 @@
 /*
   Draws the footer's scene (background/himalaya-bg.js in ../saadho-animations): the end of
   the Himalaya descent, with its evening sky, ranges, clouds, the ashram on its knoll and the
-  lit lamp, as ONE still SVG, into src/components/backdrop/footer-scene.svg. The footer shows
+  lit lamp, as ONE still SVG, into src/archive/footer/footer-scene.svg. The footer shows
   it as an image, so there is no script, scroll work or parallax on the site.
 
   The front ridge is drawn in the footer's own colour, read from --bark in theme.css, so it
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(here, '../../../saadho-animations/background/himalaya-bg.js');
 const TOKENS = path.resolve(here, '../src/styles/theme.css');
-const OUT = path.resolve(here, '../src/components/backdrop/footer-scene.svg');
+const OUT = path.resolve(here, '../src/archive/footer/footer-scene.svg');
 
 const bark = /--bark:\s*(#[0-9a-f]{6})\b/i.exec(fs.readFileSync(TOKENS, 'utf8'));
 if (!bark) throw new Error(`expected a six-digit --bark colour in ${TOKENS}`);

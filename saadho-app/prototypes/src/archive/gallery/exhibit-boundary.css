@@ -1,0 +1,6 @@
+/* Prototype: a design that no longer draws, said in its place (ExhibitBoundary.jsx) */
+
+.exhibit-boundary {
+  padding-block: 24px;
+  color: var(--clay-600);
+}
