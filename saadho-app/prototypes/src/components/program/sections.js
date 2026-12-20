@@ -70,8 +70,9 @@ export const SECTION_DESIGNS = {
     chant: VerseChant,
   },
   // Studies: the steps on one line of the brush, as quiet rows, or as one sentence
-  // (?study=1&process=line, rows, sentence)
-  process: { ledger: ProcessLedger, path: ProcessPath, line: ProcessLine, rows: ProcessRows, sentence: ProcessSentence },
+  // (?study=1&process=line, rows, sentence); line-centred is the line that, stacked, stands on one
+  // centred axis (Panchakshari's rhythm)
+  process: { ledger: ProcessLedger, path: ProcessPath, line: ProcessLine, 'line-centred': variant(ProcessLine, { stacked: 'centred' }), rows: ProcessRows, sentence: ProcessSentence },
   // Centred, or as an editorial spread; studies (?study=1&contribution=…): the facts side by
   // side under the figure (terms), the figure in a counted mala's guru bead's place (count),
   // type alone in two columns on one edge (settled), a card led by its figure on the gold (card),

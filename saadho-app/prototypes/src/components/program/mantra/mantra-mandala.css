@@ -363,20 +363,9 @@
   margin-top: var(--section-para-gap);
 }
 
-/* What Om is, inside the band under the figure: the band's ink, a little room from the figure */
-.mantra-mandala__om-text--in {
-  margin-top: var(--section-item-gap);
-}
-
-/* The line on what the mantra becomes, in the band on a phone: the sans paragraph, semi bold, so it stands out from the words after it */
-.mantra-mandala__om-line {
-  font-weight: 600;
-}
-
-/* The sadhana's words on the band: a paragraph, so wider than a line, and set in the band's ink */
-.mantra-mandala__body--in {
+/* The sadhana's words: a paragraph, so wider than a line */
+.mantra-mandala__body {
   max-width: 30em;
-  color: inherit;
 }
 
 /* ---------- A laptop: the mantra beside the words about it ----------

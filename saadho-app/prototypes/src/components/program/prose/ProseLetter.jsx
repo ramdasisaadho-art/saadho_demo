@@ -26,13 +26,13 @@ import './prose-letter.css';
  * mark) on the left, and on the right everything that is read: the opening lines, the
  * paragraphs and the close, the voice under both. Without opening lines it stays on one axis.
  */
-export function ProseLetter({ id, surface, eyebrow, title, titleEm, lede, body, coda, crown, mark, voice, signOff, className }) {
+export function ProseLetter({ id, surface, eyebrow, title, titleEm, titleSize, lede, body, coda, crown, mark, voice, signOff, className }) {
   const sign = signOff || (coda && <span className="prose-letter__wave" aria-hidden="true" />);
   return (
     <Section id={id} surface={surface} column={false} className={cx('prose-letter', className)}>
       <div className="prose-letter__sheet">
         {crown}
-        <SectionHead className="prose-letter__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" mark={mark} />
+        <SectionHead className="prose-letter__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} titleSize={titleSize} align="center" mark={mark} />
         <div className="prose-letter__main">
           {lede && <SectionIntro className="prose-letter__lede" intro={lede} role="lede" />}
           {body?.length > 0 && (

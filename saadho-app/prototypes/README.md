@@ -17,16 +17,21 @@ One hierarchy for the whole site. Each role is a complete recipe defined once in
 
 | Role | Class | Face | Size (phone → laptop) |
 | --- | --- | --- | --- |
-| display | `.t-display` | serif 300 | 42 → 80px |
-| title | `.t-title` | serif 300 | 30 → 48px |
-| heading | `.t-heading` | serif 300 | 24 → 30px |
-| statement | `.t-statement-l` / `-m` / `-s` / `-xs` | serif 300 | 23 → 32, 21 → 26, 19, 17px |
-| lede | `.t-lede` | sans 400 | 17 → 19px |
-| body | `.t-body` / `.t-body-s` | sans 400 | 17 / 15px |
-| meta | `.t-meta` | sans 400 | 13px |
+| display (H1) | `.t-display` | serif 400 | 40 → 72px |
+| title (H2) | `.t-title` | serif 400 | 28 → 42px |
+| title-s (H3) | `.t-title-s` | serif 400 | 28 → 32px |
+| heading | `.t-heading` | serif 400 | 19.2 → 24px |
+| heading-l | `.t-heading-l` | serif 400 | 22.4 → 26px |
+| statement (quotes) | `.t-statement-l` / `-m` / `-s` / `-xs` | serif 400 | 22.4 → 28.8, 20.8 → 26, 17, 17px |
+| highlight | `.t-highlight` | serif 400 | 20px |
+| lede, body | `.t-lede` / `.t-body` | sans 400 | 17 → 18px |
+| body-l | `.t-body-l` | sans 400 | 19 → 20px |
+| body-s, meta | `.t-body-s` / `.t-meta` | sans 400 | 15px |
 | label | `.t-label` | sans 600, uppercase | 12px |
+| author | `.t-author` | sans 600, uppercase | 14px |
 | signature | `.t-signature` | script (Italianno) | 40px |
 
+All of them, with where each is used, are in [TYPE-SIZES.md](TYPE-SIZES.md).
 
 Component CSS sets colour and layout only; where a class can't reach, it uses the role's shorthand, `font: var(--font-<role>)`. To change the serif, change `--font-serif` and `--serif-axes` in `tokens.css`. To compare candidates first, use `?serif=` and `?specimen=type` below.
 

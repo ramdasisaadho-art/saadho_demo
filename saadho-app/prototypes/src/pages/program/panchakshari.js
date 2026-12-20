@@ -47,6 +47,8 @@ export const panchakshari = {
       eyebrow: 'Why this Sadhana',
       title: 'The grace pours on the Great Night.',
       titleEm: 'How much we receive depends on how prepared we are.',
+      // A long line: the title a step smaller on a laptop
+      titleSize: 'small',
       lede: 'On Mahashivratri, the Grace of Shiva flows for everyone. How much we receive depends on how prepared we are.',
       body: [
         'This twenty-one-day Sankalpa with the sacred sound of Shiva works on the five elements within you, so that on the Great Night you can receive his grace fully.',
@@ -69,10 +71,6 @@ export const panchakshari = {
       navLabel: 'The mantra',
       eyebrow: 'The Panchakshari Mantra',
       title: 'Om Namah Shivaya',
-      terms: [
-        { word: 'Panch', meaning: 'five' },
-        { word: 'Akshar', meaning: 'syllable' },
-      ],
       intro: 'Panchakshari means "of five syllables". Na · Ma · Shi · Va · Ya are the five elements of which you are made.',
       // No emblems yet: the brush emblems for the elements are drawn later.
       // Prototype: pending editorial approval. Each syllable's Devanagari, and Om's
@@ -149,8 +147,8 @@ export const panchakshari = {
       cta,
     },
     {
-      kind: 'steps',
-      design: 'vibhuti',
+      kind: 'process',
+      design: 'line-centred',
       id: 'rhythm',
       navLabel: 'How it works',
       eyebrow: 'The 21-Day Sankalpa',
@@ -158,38 +156,42 @@ export const panchakshari = {
       titleEm: 'Not one missed.',
       intro: 'Three weeks of daily sadhana, held together by four sessions in the presence of Gurudev.',
       // Prototype: pending editorial approval. Each step is named by its label, not by dates, and
-      // the last is the night band: MahaShivRatri
+      // MahaShivRatri follows as its own night band
       steps: [
         {
           label: 'Day 1',
           title: 'Initiation',
           text: 'In the presence of Gurudev, you are initiated and take the Sankalpa.',
-          mark: 'drop',
         },
         {
           label: 'Every day',
           title: 'The daily sadhana',
           text: 'A short daily practice in your own home, without a single break.',
-          mark: 'dot',
         },
         {
           label: 'Two Sundays',
           title: 'Collective sadhana',
           text: 'The Sangha sits together and receives Gurudev’s guidance.',
-          mark: 'dot',
         },
         {
           label: 'Day 21',
           title: 'Culmination',
           text: 'The Sankalpa culminates in the presence of Gurudev, on the eve of Mahashivratri.',
-          mark: 'drop',
         },
+      ],
+    },
+    {
+      kind: 'steps',
+      design: 'vibhuti',
+      id: 'night',
+      navLabel: 'The Great Night',
+      title: 'MahaShivRatri\nthe Night of Grace',
+      // The night the 21 days lead to, alone on its band; the tripundra in the night's mist stands where the flame would
+      steps: [
         {
           label: 'MahaShivRatri',
-          title: 'MahaShivRatri, the Night of Grace',
+          title: 'MahaShivRatri\nthe Night of Grace',
           text: 'You meet the Great Night silent, still and open. If you meditate deeply that night, you can feel a shift of energy, within you and around you, at each of its auspicious turning points.',
-          mark: 'flame',
-          // The tripundra in the night's mist, in the flame's place
           backdrop: { ...PAINTINGS.tripundraMist },
         },
       ],

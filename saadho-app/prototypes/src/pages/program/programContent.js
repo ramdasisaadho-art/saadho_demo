@@ -70,6 +70,7 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  * @property {string} [eyebrow]
  * @property {string} title
  * @property {string} [titleEm]  the title's last words, in the section's accent colour
+ * @property {'small'} [titleSize]  the title set a step smaller on a laptop (32px, H3), for one that is a long line
  * @property {string | Array<string | { text: string, strong?: boolean }>} [lede]  the line that
  *   opens it, or a few, each on a line of its own; strong sets one in bold
  * @property {{ text: string, name: string }} [quote]  someone's words
@@ -652,7 +653,7 @@ export function normalizeProgram(input, designs, closings) {
     const id = uniqueKey(base, (k) => used.has(k) || used.has(`${k}-title`));
     if (id !== raw.id) warn(`${where}: id "${raw.id ?? ''}" is used as "${id}"`);
     used.add(id).add(`${id}-title`);
-    sections.push({ kind, design: toDesign(designs[kind], raw.design, `${where} (${kind})`), id, eyebrow: text(raw.eyebrow) || undefined, title, titleEm: text(raw.titleEm) || undefined, ...fields });
+    sections.push({ kind, design: toDesign(designs[kind], raw.design, `${where} (${kind})`), id, eyebrow: text(raw.eyebrow) || undefined, title, titleEm: text(raw.titleEm) || undefined, titleSize: raw.titleSize === 'small' ? 'small' : undefined, ...fields });
   });
   // The answers' links to sections, now that every section's id is known
   const ids = new Set(sections.map((s) => s.id));

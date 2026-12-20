@@ -77,8 +77,8 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
                     {painting && glowing && <GoldDust lit={lit} seed={i} />}
                   </span>
                 )}
-                {item.name && <h3 className="list-carousel__name t-heading">{item.name}</h3>}
-                <p className="list-carousel__text t-body">{item.text}</p>
+                {item.name && <h3 className="list-carousel__name t-heading-l">{item.name}</h3>}
+                <p className="list-carousel__text t-body-l">{item.text}</p>
               </li>
             );
           })}
@@ -106,7 +106,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
           </button>
         </div>
       )}
-      {outro && <p className="list-carousel__outro t-lede"><Lines value={outro} /></p>}
+      {outro && <p className="list-carousel__outro t-highlight"><Lines value={outro} /></p>}
       {cta && <SectionCta cta={cta} />}
     </Section>
   );

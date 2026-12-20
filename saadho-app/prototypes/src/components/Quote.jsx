@@ -55,7 +55,7 @@ export function Quote({ quote, name, size = 's', align = 'start', marks = false,
           );
         })}
       </blockquote>
-      <figcaption className={script ? 't-signature' : 't-label'}>
+      <figcaption className={script ? 't-signature' : 't-author'}>
         {brush && <Ornament className="quote__rule" name={size === 'l' ? 'rule-m' : 'rule-s'} />}
         {name}
       </figcaption>

@@ -25,11 +25,11 @@ const BEADS_BETWEEN = 2;
  * the beads after it are touched. The
  * name is glossed under the title (MantraTerms), and the band closes on the bridge, under the
  * figure; what Om is and the paragraphs follow on the paper. A syllable's emblem, once drawn,
- * stands outside the ring over its reading. What Om is (`om.text`) closes the band, under the
- * figure. On a laptop the head and the paragraphs stand on the left and the band, as a card of
- * its colour, on the right, so the mantra is read beside the words about it, not under them, and
- * what Om is stands under the head's lines instead of in the band, as the line the paragraph
- * turns on, in the serif. Props: the kind's typedef
+ * stands outside the ring over its reading. The head (with its intro) comes before the band
+ * and what Om is (`om.text`, the line the paragraph turns on, in the serif) and the paragraphs
+ * after it, all on the paper; on a laptop they stand on the left and the band, as a card of its
+ * colour, on the right, so the mantra is read beside the words about it, not under them.
+ * Props: the kind's typedef
  * (pages/program/programContent.js).
  *
  * tone: the band's colour, a design choice rather than content.
@@ -70,24 +70,40 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
         {syllables.map((s, i) => (
           <div key={i} className="mantra-mandala__meaning" data-on={i === picked || undefined} aria-hidden={i !== picked}>
             <p className="mantra-mandala__meaning-name t-label">{[s.sound, s.element].filter(Boolean).join(' · ')}</p>
-            {s.meaning && <p className="mantra-mandala__meaning-text t-body">{s.meaning}</p>}
+            {s.meaning && <p className="mantra-mandala__meaning-text t-highlight">{s.meaning}</p>}
           </div>
         ))}
       </div>
     </div>
   );
+  const head = (
+    <SectionHead
+      className="mantra-mandala__head"
+      id={id}
+      eyebrow={eyebrow}
+      title={title}
+      intro={intro}
+      align="center"
+      mark={<MantraTerms className="mantra-mandala__terms" terms={terms} align={beside ? 'start' : 'center'} />}
+    />
+  );
+  // What Om is and the words about the sadhana
+  const omText = om?.text && (
+    <p className={cx('mantra-mandala__om-text t-highlight', beside && 'mantra-mandala__om-text--beside')}>{om.text}</p>
+  );
+  const bodyText = body?.length > 0 && (
+    <div className="mantra-mandala__body">
+      {body.map((p, i) => (
+        <p key={i} className="t-lede">
+          {p}
+        </p>
+      ))}
+    </div>
+  );
   return (
     <Section id={id} column={false} className={cx('mantra-mandala', `mantra-mandala--${tone}`)}>
       <div className="mantra-mandala__layout">
-      <SectionHead
-        className="mantra-mandala__head"
-        id={id}
-        eyebrow={eyebrow}
-        title={title}
-        intro={intro}
-        align="center"
-        mark={<MantraTerms className="mantra-mandala__terms" terms={terms} align={beside ? 'start' : 'center'} />}
-      />
+      {head}
       <div className="mantra-mandala__band" data-nav={tone === 'clay' ? 'dark' : undefined}>
         <div ref={ref} className={cx('mantra-mandala__figure', om && 'mantra-mandala__figure--om')} style={{ '--n': n }}>
           <Lamplight className="mantra-mandala__light" lit={recited} blend={tone === 'clay' ? 'add' : 'gild'} />
@@ -150,28 +166,9 @@ export function MantraMandala({ id, eyebrow, title, terms, intro, syllables, bri
         </div>
         {meanings}
         {bridge && <p className="mantra-mandala__bridge t-body">{bridge}</p>}
-        {om?.text && !beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--in mantra-mandala__om-line t-lede">{om.text}</p>}
-        {/* On a phone the words about the sadhana are said on the band itself, under the figure */}
-        {!beside && body?.length > 0 && (
-          <div className="mantra-mandala__om-text mantra-mandala__om-text--in mantra-mandala__body--in">
-            {body.map((p, i) => (
-              <p key={i} className="t-lede">
-                {p}
-              </p>
-            ))}
-          </div>
-        )}
       </div>
-      {om?.text && beside && <p className="mantra-mandala__om-text mantra-mandala__om-text--beside t-statement-m">{om.text}</p>}
-      {beside && body?.length > 0 && (
-        <div className="mantra-mandala__body">
-          {body.map((p, i) => (
-            <p key={i} className="t-lede">
-              {p}
-            </p>
-          ))}
-        </div>
-      )}
+      {omText}
+      {bodyText}
       </div>
     </Section>
   );

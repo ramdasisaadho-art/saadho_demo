@@ -27,11 +27,11 @@ export function SectionIntro({ intro, className }) {
   );
 }
 
-export function SectionHead({ id, eyebrow, title, titleEm, intro, align = 'start', mark, className }) {
+export function SectionHead({ id, eyebrow, title, titleEm, titleSize, intro, align = 'start', mark, className }) {
   return (
     <header className={cx('section-head', `section-head--${align}`, className)}>
       {eyebrow && <p className="section-head__eyebrow t-label">{eyebrow}</p>}
-      <h2 className="section-head__title t-title" id={headingId(id)}>
+      <h2 className={cx('section-head__title', titleSize === 'small' ? 't-title-s' : 't-title')} id={headingId(id)}>
         {title}
         {titleEm && ' '}
         {titleEm && <em className="section-head__title-em">{titleEm}</em>}

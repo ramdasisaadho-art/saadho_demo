@@ -112,6 +112,20 @@
   padding-bottom: 0;
 }
 
+/* A night alone follows the steps of another design, whose own room above it is enough */
+.steps-verses--lone {
+  padding-top: 0;
+}
+
+.steps-verses--lone .steps-verses__step--night {
+  margin-top: 0;
+}
+
+/* The night's name is set on the lines the content breaks it into */
+.steps-verses--lone .steps-verses__title {
+  white-space: pre-line;
+}
+
 .steps-verses__step--night::before {
   content: '';
   position: absolute;
