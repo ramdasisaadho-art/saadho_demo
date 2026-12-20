@@ -157,6 +157,10 @@
   color: color-mix(in srgb, var(--on-dark) 82%, transparent);
 }
 
+.hero__lede-narrow {
+  display: none !important;
+}
+
 .hero__arrive {
   display: block;
   animation: hero-arrive var(--dur-bloom) var(--ease-bloom) var(--lede-at) both;
@@ -257,8 +261,10 @@
     max-width: 9em;
   }
 
+  /* The byline (With Gurudev Sri Anish) is left out on a phone: the words stand lower, clear
+     of the face above them */
   .hero__byline {
-    margin-top: 6px;
+    display: none;
   }
 
   /* On a phone the lede takes the body's size (17), not the larger 20 it has on a laptop */
@@ -270,6 +276,35 @@
   .hero__ctas {
     margin-top: 24px;
     gap: 12px 24px;
+  }
+}
+
+/* A phone: the hairline lies under the facts, not over them, and they take less room under the
+   call, so the words above stand lower on the photo, clear of the face */
+@media (max-width: 600px) {
+  .hero .fact-strip::before {
+    top: auto;
+    bottom: 0;
+  }
+
+  .hero .fact-strip {
+    gap: 12px 20px;
+    /* The hairline lies as far under the facts as the call stands over them (the copy's margin
+       and the top padding: 24px) */
+    padding: 10px 0 24px;
+  }
+
+  .hero__copy {
+    margin-bottom: 14px;
+  }
+
+  /* The shorter lede, where the content gives one, in place of the full one */
+  .hero__lede-wide {
+    display: none !important;
+  }
+
+  .hero__lede-narrow {
+    display: block !important;
   }
 }
 

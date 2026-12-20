@@ -27,6 +27,7 @@ export function PageHero({ content: hero, actions = [], facts, scene, columnRef 
   const words = hero.title.split(' ');
   // A dash stays with the word before it, never starting a line
   const lede = hero.lede?.replaceAll('—', '⁠—');
+  const ledeNarrow = hero.ledeNarrow?.replaceAll('—', '⁠—');
   return (
     <section
       className={cx('hero', waiting && 'is-waiting')}
@@ -70,7 +71,9 @@ export function PageHero({ content: hero, actions = [], facts, scene, columnRef 
           {lede && (
             <p className="hero__lede t-body-l">
               <span className="hero__dissolve" data-unfold-fade>
-                <span className="hero__arrive">{lede}</span>
+                {/* A phone may be given a shorter line; the other is not drawn (hero__lede--wide/narrow) */}
+                <span className={cx('hero__arrive', ledeNarrow && 'hero__lede-wide')}>{lede}</span>
+                {ledeNarrow && <span className="hero__arrive hero__lede-narrow">{ledeNarrow}</span>}
               </span>
             </p>
           )}

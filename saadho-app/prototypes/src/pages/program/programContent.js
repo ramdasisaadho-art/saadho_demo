@@ -24,9 +24,10 @@ import { DEFAULT_PAGE_THEME } from '../../lib/pageTheme.js';
  *   (Page themes), put on <html> as data-theme (lib/pageTheme.js); default 'dusk'. A name with
  *   no block there wears the base palette
  * @property {{ photo: { src: string, alt: string, position?: string, positionNarrow?: string },
- *              title: string, byline?: string, lede?: string }} hero
+ *              title: string, byline?: string, lede?: string, ledeNarrow?: string }} hero
  *   photo.positionNarrow frames it for the stacked layout on phones and tablets; byline: a short
- *   line in the serif under the title ('With Gurudev Sri Anish'); lede: a sentence or two
+ *   line in the serif under the title ('With Gurudev Sri Anish'); lede: a sentence or two;
+ *   ledeNarrow: a shorter one for a phone, in its place
  * @property {ProgramCta} cta          the program's one call, in the hero and at the close
  * @property {string} factsLabel        what the hero's facts are about, for screen readers
  * @property {ProgramFact[]} facts      along the foot of the hero

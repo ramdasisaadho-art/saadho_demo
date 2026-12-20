@@ -18,10 +18,12 @@ const EMAIL = 'programs@saadho.org';
 export const panchakshari = {
   hero: {
     // The face and folded hands on the right, clear of the words on the left and at the foot
-    photo: { ...PHOTOS.receiving, position: '50% 30%', positionNarrow: '56% 30%' },
+    photo: { ...PHOTOS.receiving, position: '50% 30%', positionNarrow: '56% 100%' },
     title: 'Panchakshari Naad Sadhana',
     byline: 'With Gurudev Sri Anish',
     lede: 'Twenty-one days with the sacred sound of Om Namah Shivaya, to invoke the Shiva within and prepare yourself to receive his grace on the Great Night.',
+    // A phone's shorter line, so the words stand lower on the photo, clear of the face
+    ledeNarrow: 'Twenty-one days with the sacred sound of Om Namah Shivaya, to invoke the Shiva within..',
   },
   cta,
   // No page draws a section navigator now; the content keeps `sectionNav` and each section's
@@ -31,9 +33,9 @@ export const panchakshari = {
   // Prototype: draft copy, pending editorial approval. Short values, so each holds one line in
   // the phone's two columns
   facts: [
-    { label: 'Dates', value: '13 Feb – 5 Mar 2027', sub: '21 days before MahaShivRatri' },
+    { label: 'Dates', value: '13 Feb – 5 Mar 2027', sub: '21 days' },
     { label: 'Daily practice', value: '30 mins everyday', sub: 'Guided Sadhana' },
-    { label: 'The Sankalpa', value: '21 days · Online', sub: 'In English & Hindi' },
+    { label: 'The Sankalpa', value: 'Online · Worldwide', sub: 'In English & Hindi' },
     { label: 'Registration', value: 'Until 10 February', sub: 'Registration open' },
   ],
   sections: [
@@ -45,7 +47,7 @@ export const panchakshari = {
       // in each section below
       navLabel: 'The invitation',
       eyebrow: 'Why this Sadhana',
-      title: 'The grace pours on the Great Night.',
+      title: 'The Grace pours on the Great Night.',
       titleEm: 'How much we receive depends on how prepared we are.',
       // A long line: the title a step smaller on a laptop
       titleSize: 'small',
