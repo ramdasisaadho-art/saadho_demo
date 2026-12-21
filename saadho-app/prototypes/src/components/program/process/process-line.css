@@ -54,6 +54,15 @@
   position: relative;
 }
 
+.process-line--ground {
+  /* Over the misty Himalaya: the painting fills the section behind its words (Section's `foot`,
+     its band the section's whole height), so no room is kept under them for it */
+  --foot-band: 100%;
+  /* The painting's sky dissolves in at its top and is the breath after the section before, so
+     half the usual top padding, as a section that runs on into the next keeps (Section) */
+  padding-block: calc(var(--section-y) / 2) var(--section-y);
+}
+
 .process-line__label,
 .process-line__title,
 .process-line__text {
@@ -149,6 +158,11 @@
   color: var(--section-ink-2);
   text-align: center;
   text-wrap: balance;
+}
+ 
+/* As close under the call as a call's line keeps (as the contribution's note is) */
+.section-cta + .process-line__note {
+  margin-top: var(--section-title-gap);
 }
 
 /* ---------- Side by side: the line over the columns ----------

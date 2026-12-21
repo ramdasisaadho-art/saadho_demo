@@ -63,7 +63,7 @@ export const mahashivratri = {
       // After his words: the passage's body follows its voice (ProseLetter), on the voice's measure
       wide: true,
       body: [
-        'At Saadho, we come together in the presence of Gurudev to immerse ourselves in the night-long invocation through Yajna, Kirtan, Satsang, Maha-abhishekam, Dhyan and Jaap, and receive the blessings of the Cosmic Shiva.',
+        'At Saadho, we come together in the presence of Gurudev to immerse ourselves in the night-long invocation to receive the blessings of the Cosmic Shiva.',
       ],
       // The Shivalinga on this page's own violet night (ProseShrine)
       backdrop: { ...PAINTINGS.lingaGlowViolet },
@@ -141,10 +141,72 @@ export const mahashivratri = {
       name: 'Gurudev',
     },
     {
+      kind: 'related',
+      // The page as a sheet: its photograph beside its tag, name, words and the link as a button
+      // (the pane, its photograph with the words on glass at its foot, is under study:
+      // ?study=1&related=pane)
+      design: 'sheet',
+      id: 'inner-preparation',
+      navLabel: 'Preparation',
+      eyebrow: 'Inner Preparation',
+      title: 'Prepare Yourself for Mahashivratri',
+      lede: 'The Panchakshari Naad Sadhana, guided by Gurudev Sri Anish, is an essential part of preparing ourselves for the sacred night. It is mandatory for every sadhak participating in Mahashivratri at Saadho Ashram.',
+      note: 'Mandatory',
+      body: ['The MahaShivRatri contribution includes Panchakshari Naad Sadhana. No separate registration is required.'],
+      // Prototype: the page this points to, taken from its content; the CMS would resolve the
+      // reference to the program
+      page: {
+        title: panchakshari.hero.title,
+        href: '#/programs/panchakshari',
+        label: 'About the sadhana',
+        text: panchakshari.facts[0].value,
+        photo: { ...PHOTOS.innerPreparation },
+      },
+    },
+    {
+      kind: 'process',
+      // The steps on one line of the brush over the misty Himalaya, which lies behind the whole
+      // section (line-misty). The last step holds the contribution, its call under the steps
+      // (the contribution is no section of its own)
+      design: 'line-misty',
+      id: 'registration',
+      navLabel: 'How to apply',
+      title: 'MahaShivRatri Registration',
+      intro: 'Mahashivratri at Saadho is an intimate gathering with limited seats.',
+      steps: [
+        {
+          // Prototype: draft labels, pending editorial approval
+          label: 'Step 1',
+          title: 'Submit Your Intent',
+          text: 'Fill in the Form of Intent to express your wish to participate in Mahashivratri at Saadho Ashram.',
+        },
+        {
+          label: 'Step 2',
+          title: 'Application Review',
+          text: 'Your application will reach the Ashram and be reviewed by the Saadho team.',
+        },
+        {
+          label: 'Step 3',
+          title: 'Confirmation',
+          text: 'After your application is approved, Ashram team will guide you through the remaining process.',
+        },
+        {
+          label: 'Step 4',
+          title: 'Contribution & Participation',
+          text: 'Registrations will close once all places are filled.',
+          figure: { value: '₹13000/sadhak' },
+        },
+      ],
+      cta,
+      note: 'Participation is subject to approval by the Ashram.',
+      // The misty Himalaya behind the steps
+      backdrop: { ...PAINTINGS.mistyMountains },
+    },
+    {
       kind: 'gallery',
       // Under study (?study=1&gallery=…): strip, spread, candle, rows, and the centred row's
       // lamp, window, glow and niche; and the strip of film and the ring, set aside for the cards
-      design: 'cards',
+      design: 'cards-paper',
       id: 'glimpses',
       navLabel: 'Glimpses',
       title: 'Glimpses from Mahashivratri',
@@ -152,8 +214,6 @@ export const mahashivratri = {
       // past nights (assets.js), and the captions, labels and sentences drafts (the sentences
       // after the night's own words, in the flow above)
       intro: 'Moments from the night-long invocation at Saadho Ashram.',
-      // The dawn along the gallery's foot, wide so it lies low on a laptop
-      backdrop: { ...PAINTINGS.graceOfShivaDawnWide },
       photos: [
         {
           ...PHOTOS.glimpseAbhishekam,
@@ -194,74 +254,6 @@ export const mahashivratri = {
       ],
     },
     {
-      kind: 'related',
-      // The page as a sheet: its photograph beside its tag, name, words and the link as a button
-      // (the pane, its photograph with the words on glass at its foot, is under study:
-      // ?study=1&related=pane)
-      design: 'sheet',
-      id: 'inner-preparation',
-      navLabel: 'Preparation',
-      eyebrow: 'Inner Preparation',
-      title: 'Prepare Yourself for Mahashivratri',
-      lede: 'The Panchakshari Naad Sadhana, guided by Gurudev Sri Anish, is an essential part of preparing ourselves for the sacred night. It is mandatory for every sadhak participating in Mahashivratri at Saadho Ashram.',
-      note: 'Mandatory for all participants',
-      body: ['You will receive the Sadhana instructions once your participation is confirmed.'],
-      // Prototype: the page this points to, taken from its content; the CMS would resolve the
-      // reference to the program
-      page: {
-        title: panchakshari.hero.title,
-        href: '#/programs/panchakshari',
-        label: 'About the sadhana',
-        text: panchakshari.facts[0].value,
-        photo: { ...PHOTOS.innerPreparation },
-      },
-    },
-    {
-      kind: 'process',
-      // The steps down one hand-drawn path, each by its dot and the last by the flame it ends
-      // in, over the misty Himalaya along the section's foot (still under study: ?study=1&process=…)
-      design: 'path-misty',
-      id: 'registration',
-      navLabel: 'How to apply',
-      title: 'Registration & Participation Process',
-      intro: 'Mahashivratri at Saadho is an intimate gathering. Participation is through an application and approval process.',
-      steps: [
-        {
-          // Prototype: draft labels, pending editorial approval
-          label: 'Step 1',
-          title: 'Submit Your Intent',
-          text: 'Fill in the Form of Intent to express your wish to participate in Mahashivratri at Saadho Ashram.',
-        },
-        {
-          label: 'Step 2',
-          title: 'Application Review',
-          text: 'Your application will reach the Ashram and be reviewed by the Saadho team.',
-        },
-        {
-          label: 'Step 3',
-          title: 'Confirmation & Participation',
-          text: 'If your application is approved, the Ashram team will get in touch with you and guide you through the remaining participation formalities.',
-        },
-      ],
-      // The misty Himalaya the path lies over, along the section's foot
-      backdrop: { ...PAINTINGS.mistyMountains },
-    },
-    {
-      kind: 'contribution',
-      // The facts side by side under the figure (still under study: ?study=1&contribution=…,
-      // e.g. dock-night, the terms by a flame and the call on a pane of the night)
-      design: 'terms',
-      id: 'contribution',
-      title: 'Contribution',
-      amounts: [{ label: 'Sadhaks in India', value: '₹13,000' }],
-      lines: [
-        'The MahaShivRatri contribution includes the Panchakshari Naad Sadhana contribution. You do not need to register separately for Panchakshari Naad Sadhana.',
-        'As this is an intimate gathering, places are limited and will be offered in the order applications are received. Registrations will close once all places are filled.',
-      ],
-      cta,
-      note: 'Submitting the Form of Intent does not confirm your participation. Participation is subject to approval by the Ashram.',
-    },
-    {
       kind: 'faq',
       design: 'ask-dark',
       id: 'faq',
@@ -279,7 +271,7 @@ export const mahashivratri = {
         { q: 'Are seats limited?', a: 'As this is an intimate gathering, places are limited and will be offered in the order applications are received. Registrations will close once all places are filled.' },
         {
           q: 'How do I apply to participate?',
-          a: ['Begin by submitting the ', { text: 'Form of Intent', section: 'contribution' }, ' on this page. Your application will be reviewed by the Ashram. If approved, the team will contact you to complete the participation process.'],
+          a: ['Begin by submitting the ', { text: 'Form of Intent', section: 'registration' }, ' on this page. Your application will be reviewed by the Ashram. If approved, the team will contact you to complete the participation process.'],
         },
         { q: 'Who can I contact for queries?', a: ['Write to ', { text: EMAIL, href: `mailto:${EMAIL}` }, ' and the Saadho team will assist you.'] },
       ],
@@ -288,11 +280,10 @@ export const mahashivratri = {
   closing: {
     design: 'linga',
     text: 'An Invitation to the Night-long Invocation',
-    note: 'Come with an open heart. Chant, meditate, pray, sit in silence and immerse yourself in the collective Sadhana to receive the blessings of the Cosmic Shiva in the presence of Gurudev.',
+    note: ['Come with an open heart.', 'Chant, meditate, pray, or sit in silence and immerse yourself in the collective Sadhana to receive the blessings of the Cosmic Shiva.'],
     cta,
     // A Shivalinga in watercolour over the page's last word, as on Panchakshari
     painting: { ...PAINTINGS.lingaHalo },
     mark: 'flame',
-    quote: { text: 'The purpose of every incarnation is to awaken the Shivattva within.', name: 'Gurudev' },
   },
 };

@@ -79,6 +79,9 @@
      ink-write motion, styles/motion.css): legible on the paper, built from the two golds so a
      theme's ochre warms it */
   --ink-gold: color-mix(in srgb, var(--pigment-gold), var(--ochre));
+  /* The fine gold line where one dark section meets another (the hero and the night's first
+     section, the night's first and its flow), so the two part at a line found by looking */
+  --night-seam: color-mix(in srgb, var(--pigment-gold) 16%, transparent);
 
   /* Text */
   --ink: #2a2019;

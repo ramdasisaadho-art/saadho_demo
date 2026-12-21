@@ -148,7 +148,17 @@
   }
 }
 
-/* ---------- The dots ---------- */
+/* ---------- The controls: the dots between two arrows ---------- */
+
+.gallery-cards__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--section-item-gap);
+  /* The arrows take the colour around them */
+  color: var(--section-accent);
+}
 
 .gallery-cards__dots {
   display: flex;
@@ -156,7 +166,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: var(--section-item-gap);
+  min-width: 0;
 }
 
 /* A dot, with a hit area of a finger's size round it (geometry) */

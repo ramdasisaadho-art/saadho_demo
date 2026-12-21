@@ -121,6 +121,8 @@ export const SECTION_DESIGNS = {
     'path-card': variant(ProcessPath, { arrival: 'card' }),
     'path-kindling': variant(ProcessPath, { arrival: 'waypoint', marks: 'kindling' }),
     line: ProcessLine,
+    // the line, over the misty Himalaya behind the whole section
+    'line-misty': variant(ProcessLine, { ground: true }),
     // the line that, stacked, stands on one centred axis (Panchakshari's rhythm)
     'line-centred': variant(ProcessLine, { stacked: 'centred' }),
     rows: ProcessRows,
@@ -209,6 +211,7 @@ export const SECTION_DESIGNS = {
     strip: GalleryStrip,
     ring: GalleryRing,
     cards: GalleryCards,
+    'cards-paper': variant(GalleryCards, { surface: 'paper' }),
     spread: GallerySpread,
     candle: GalleryCandle,
     rows: GalleryRows,

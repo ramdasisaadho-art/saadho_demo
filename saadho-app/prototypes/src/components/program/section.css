@@ -66,6 +66,13 @@
   box-shadow: 0 -1px 0 var(--bark);
 }
 
+/* Under the hero, the same fine hairline as between two nights (flow-scenes.css) */
+.hero + .program-section--night {
+  box-shadow:
+    0 -1px 0 var(--bark),
+    inset 0 0.5px 0 var(--night-seam);
+}
+
 /* Archive: the grounded rules down to the ground-mark, and the ground/*.webp edge masks they
    url(), serve the archived gold-on-teal lists (src/archive/program/list/designs.js).
    A ground (Section's `ground`): the section laid on a texture, repeated across, which meets
@@ -220,6 +227,10 @@
 
 .program-section--footed:has(+ .program-section--sand) {
   --foot-after: var(--paper-2);
+}
+
+.program-section--footed:has(+ .program-section--dawn) {
+  --foot-after: var(--paper-dawn);
 }
 
 .program-section--footed:has(+ .program-section--night) {

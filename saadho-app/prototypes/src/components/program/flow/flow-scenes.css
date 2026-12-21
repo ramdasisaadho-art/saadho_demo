@@ -115,11 +115,16 @@
   box-shadow: 0 -1px 0 var(--scenes-dusk);
 }
 
-/* After another night section (the passage above it, on Mahashivratri) no change of surface
-   marks where the two rooms meet, so both paddings read as one long stretch of empty night: it
-   keeps half its top, a section and a half between the two rooms' words */
+/* After another night section (the passage above it, on Mahashivratri), a fine hairline along its
+   top (half a pixel, so the finest a screen can draw: one device pixel on a sharp screen): the
+   two rooms part at it */
 .program-section--night + .flow-scenes.program-section {
-  padding-top: calc(var(--section-y) * 0.5);
+  /* The line stands midway between the two rooms' words: the room under it is the section's full
+     padding, as the room over it is */
+  padding-top: var(--section-y);
+  box-shadow:
+    0 -1px 0 var(--scenes-dusk),
+    inset 0 0.5px 0 var(--night-seam);
 }
 
 .flow-scenes__frame {
@@ -312,9 +317,15 @@
   text-wrap: balance;
 }
 
+.flow-scenes__head .section-head__title {
+  /* The gold the moments' names are written in below it */
+  color: var(--pigment-gold);
+}
+
 .flow-scenes__name {
   grid-area: name;
-  color: var(--section-ink);
+  /* Written in the gold the page's lit marks are, golden against the night */
+  color: var(--pigment-gold);
   text-wrap: balance;
 }
 
@@ -399,6 +410,17 @@
     var(--dawn-apricot) 78%,
     var(--scenes-after)
   );
+}
+
+/* Its foot settles into the surface below in a veil of that surface's own colour, so the
+   painting's last warm pixels never end at a line against a paper that is not quite theirs */
+.flow-scenes__dawn::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(transparent, var(--scenes-after));
+  pointer-events: none;
 }
 
 .flow-scenes__daybreak {

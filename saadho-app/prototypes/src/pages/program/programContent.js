@@ -145,7 +145,9 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} title
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  the line
  *   that opens it, or a few, as a prose's lede
- * @property {{ title: string, text?: string, label?: string, icon?: string }[]} steps  label is
+ * @property {{ title: string, text?: string, label?: string, icon?: string,
+ *   figure?: { value: string, label?: string } }[]} steps  figure is an amount the step asks
+ *   ('₹13,000', and whom it is for, if the content says), set after its text; label is
  *   the step's name for its place in the order ('Step 1'), where a design shows one; icon, its
  *   painted icon (a src, as a list item's `gold`), which a design may draw in the place it keeps
  *   for one, and decorative
@@ -569,7 +571,9 @@ const CHECKS = {
       .map((s, i) => {
         const title = text(s?.title);
         if (!title) return void warn(`${why} step ${i + 1}: needs a title, so it was left out`);
-        return { title, text: text(s.text) || undefined, label: text(s.label) || undefined, icon: text(s.icon) || undefined };
+        const figure = text(s.figure?.value) ? { value: text(s.figure.value), label: text(s.figure.label) || undefined } : undefined;
+        if (s.figure && !figure) warn(`${why} step ${i + 1}: a figure needs a value, so it was left out`);
+        return { title, text: text(s.text) || undefined, label: text(s.label) || undefined, icon: text(s.icon) || undefined, figure };
       })
       .filter(Boolean);
     if (!steps.length) return null;

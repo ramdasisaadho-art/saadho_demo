@@ -265,9 +265,13 @@
   /* The page's margin: 24px on a phone, so reading text never runs close to the screen's
      edge, growing to 40px */
   --gutter: clamp(24px, 5vw, 40px);
-  /* Room at the top and foot of a section: 88px on a phone, 144px on a laptop. Each section
-     is a pause, so the page reads as a few calm rooms rather than one long column of text */
-  --section-y: clamp(5.5rem, 5.5rem + 56 * var(--type-grow), 9rem);
+  /* Room at the top and foot of a section: 88px on a phone, 120px on a laptop (two sections
+     meet at twice this). Each section is a pause, so the page reads as a few calm rooms rather
+     than one long column of text */
+  --section-y: clamp(5.5rem, 5.5rem + 32 * var(--type-grow), 7.5rem);
+  /* The room either side of the hairline between the hero and the page's first section, two
+     thirds of a section's: 80px on a laptop, 60px on a small phone */
+  --seam-room: calc(var(--section-y) * 2 / 3);
   /* Inside a page section (components/program): the same few gaps everywhere, so a variant
      of a section keeps the rhythm of the others. Close inside a thing, wide between things,
      so each item reads as one and the items stand apart */
