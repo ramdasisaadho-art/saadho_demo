@@ -169,10 +169,11 @@ export default function App() {
   // during render, so the full header never draws a frame in the menu's state.
   if (menuOpen && !compact) setMenuOpen(false);
   // The menu's ripple spreads from the button you pressed (the ☰, or the bar's Menu) and
-  // always drains back into the header's ×, the button that closes it. The header waits to clear its glass until the ripple has spread under it.
+  // drains back into the same place, whichever button closes it (the origin is kept until the
+  // menu next opens). The header waits to clear its glass until the ripple has spread under it.
   const [menuOrigin, setMenuOrigin] = useState(null);
   const [menuDelay, setMenuDelay] = useState(null);
-  const burgerRef = useRef(null); // the header's ☰ / ×, where the ripple drains back to
+  const burgerRef = useRef(null); // the header's ☰ / ×
   const barMenuRef = useRef(null); // the bar's Menu
   // Closing, focus returns to the button that opens the menu: the ☰, or the bar's Menu
   // where the ☰ is only the open menu's × (MenuOverlay returns it from inside the menu)
@@ -182,18 +183,13 @@ export default function App() {
     setMenuOrigin(origin);
     setMenuDelay(Math.max(0, Math.round(headerCoveredAt(origin) - 30)));
   };
-  const drainToClose = () => setMenuOrigin(originOf(burgerRef.current));
   // Donate's pulse in the menu, while it plays: the header times its marks by it
   const [menuPulse, setMenuPulse] = useState(null);
-  const closeMenu = useCallback(() => {
-    drainToClose();
-    setMenuOpen(false);
-  }, []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   // ☰ and the bar's Menu: open at the sections, or close
   const toggleMenu = useCallback(
     (e) => {
       if (menuOpen) {
-        drainToClose();
         setMenuOpen(false);
         return;
       }

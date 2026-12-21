@@ -86,9 +86,9 @@
   margin-top: var(--footer-cols-top, 12px);
 }
 
-/* A group's small title is the page's label: quieter than its section */
+/* A group's small title is the page's label, in the logo's rust: quieter than its section */
 .footer-links__groups {
-  --group-label: var(--footer-group, var(--ink-2));
+  --group-label: var(--footer-group, var(--clay-600));
 }
 
 /* A column's section, and the groups inside it (.t-label) */
