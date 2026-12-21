@@ -22,7 +22,7 @@ export const mahashivratri = {
     design: 'centred',
     // The Maha-abhishekam: Gurudev beside the kalash pouring onto the Shivalinga
     photo: { ...PHOTOS.abhishekam },
-    title: 'MahaShivRatri\nThe Great Night of Shiva',
+    title: 'MahaShivRatri',
     // The document's header and the poster set it under the title. No lede: the document has
     // no paragraph for the opening, so the title stands as a name
     byline: 'With Gurudev Sri Anish',
@@ -53,8 +53,13 @@ export const mahashivratri = {
           'But on this sacred night, He allows us to feel His presence, to have His Darshan and to experience the Anand of Satya much more easily.',
         ].join('\n'),
         name: 'Gurudev',
+        size: 'highlight',
+        accent: ['His Ashirwad', 'MahaShivRatri', 'But on this sacred night, He allows us to feel His presence, to have His Darshan and to experience the Anand of Satya much more easily.'],
       },
-      // After his words: the passage's body follows its voice (ProseLetter)
+      // The diya over his words, as on Panchakshari's
+      emblem: 'isht',
+      // After his words: the passage's body follows its voice (ProseLetter), on the voice's measure
+      wide: true,
       body: [
         'At Saadho, we come together in the presence of Gurudev to immerse ourselves in the night-long invocation through Yajna, Kirtan, Satsang, Maha-abhishekam, Dhyan and Jaap, and receive the blessings of the Cosmic Shiva.',
       ],
@@ -64,49 +69,51 @@ export const mahashivratri = {
     {
       kind: 'flow',
       // The scenes, the dawn at their foot a sunrise the reader scrolls through
-      design: 'scenes-rising',
+      design: 'scenes-photos',
       id: 'the-night',
       navLabel: 'The night',
       title: 'The Sacred Flow of the Night',
       intro: 'One night. One Sangha. In the presence of Gurudev and the Grace of Shiva.',
+      // Each moment keyed with the Programs lotus of the bottom bar, in the painted ember's place
+      icon: 'sadhana',
       // Each moment's painting, which the scenes design sets by its words, and the night's end,
       // which it runs its foot out through: ref/paintings/README.md,
       // the night's scenes
       moments: [
         {
-          name: 'Maha-abhishekam',
-          text: 'Participate in the sacred Maha-abhishekam of Shiva, offering your prayers and devotion and surrendering yourself at His feet.',
-          backdrop: { ...PAINTINGS.nightFlowAbhishekam },
+          name: 'Maha-Abhishekam',
+          text: 'Participate in the sacred Maha-Abhishekam of Shiva, offering your prayers and devotion and surrendering yourself at His feet.',
+          photos: [{ ...PHOTOS.flowAbhishekam }, { ...PHOTOS.glimpseAbhishekam }, { ...PHOTOS.glimpseGarlanded }],
         },
         {
           name: 'Yagya in the Shiva Temple',
           text: 'Release what is no longer needed within you and receive the strength and blessings to go deeper within.',
-          backdrop: { ...PAINTINGS.nightFlowYagya },
+          photos: [{ ...PHOTOS.flowYajna }, { ...PHOTOS.glimpseOffering }],
         },
         {
           name: 'Satsang with Gurudev',
           text: 'Be in the presence of Gurudev, receive His guidance and deepen your Sadhana.',
-          backdrop: { ...PAINTINGS.nightFlowSatsang },
+          photos: [{ ...PHOTOS.flowSatsang }, { ...PHOTOS.glimpseBliss }],
         },
         {
-          name: 'Kirtan',
+          name: 'Kirtan & Celebration',
           text: 'Immerse yourself in the sacred chants and collective devotion. Let their vibrations awaken your heart.',
-          backdrop: { ...PAINTINGS.nightFlowKirtan },
+          photos: [{ ...PHOTOS.flowKirtan }, { ...PHOTOS.flowCelebration }],
         },
         {
-          name: 'Dhyan / Meditation',
+          name: 'Dhyan - Meditation',
           text: 'As the night deepens, turn inward in meditation. Rest in silence, deepen your awareness and experience the stillness within.',
-          backdrop: { ...PAINTINGS.nightFlowDhyan },
+          photos: [{ ...PHOTOS.flowDhyan }, { ...PHOTOS.glimpseSwayambhu }],
         },
         {
-          name: 'Maha-prasadam',
-          text: 'Share the Maha-prasadam together as one Sangha, in gratitude, togetherness and devotion.',
-          backdrop: { ...PAINTINGS.nightFlowPrasadam },
+          name: 'Maha-Prasadam',
+          text: 'Share the Maha-Prasadam together as one Sangha, in gratitude, togetherness and devotion.',
+          photos: [{ ...PHOTOS.flowPrasadam }, { ...PHOTOS.glimpseSeekers }],
         },
         {
-          // No scene of its own: its sunrise is in the daybreak below it
           name: 'Sacred Culmination at Sunrise',
           text: 'We conclude the night together in stillness, offering our gratitude and receiving the Grace of Shiva.',
+          photos: [{ ...PHOTOS.flowAwakening }],
         },
       ],
       // The sunrise and the night's end in one painting, painted wide so it lies low on a
@@ -115,9 +122,9 @@ export const mahashivratri = {
     },
     {
       kind: 'verse',
-      // Chanted line by line on the sand, the client's tripundra with its bindu painted on under
+      // Chanted line by line on the sand, the client's gold-leaf moon over waves painted on over
       // the title (still under study: ?study=1&verse=prayer, the prayer card on the dawn)
-      design: 'chant-bindu',
+      design: 'chant-waves-gold',
       id: 'in-the-grace-of-shiva',
       title: 'In the Grace of Shiva',
       lines: [
@@ -136,8 +143,8 @@ export const mahashivratri = {
     {
       kind: 'gallery',
       // Under study (?study=1&gallery=…): strip, spread, candle, rows, and the centred row's
-      // lamp, window, glow and niche
-      design: 'strip',
+      // lamp, window, glow and niche; and the strip of film and the ring, set aside for the cards
+      design: 'cards',
       id: 'glimpses',
       navLabel: 'Glimpses',
       title: 'Glimpses from Mahashivratri',

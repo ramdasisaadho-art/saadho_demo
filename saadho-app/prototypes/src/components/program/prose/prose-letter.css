@@ -23,6 +23,11 @@
   margin-bottom: 0;
 }
 
+/* A letter whose words run wider (`wide` in the content): the paragraphs keep the voice's measure */
+.prose-letter--wide {
+  --letter-w: var(--letter-voice-w);
+}
+
 /* The opening lines are the head's own: the gap that follows them is the letter's */
 .prose-letter__lede {
   margin-bottom: var(--letter-voice-gap);

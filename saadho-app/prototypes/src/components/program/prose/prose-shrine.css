@@ -14,6 +14,7 @@
   /* The share of its height its subject takes, halo to foot: the room it keeps in the letter
      (geometry of the painting) */
   --shrine-subject: 0.39;
+  --shrine-slot: calc(var(--shrine-w) * var(--shrine-shape) * var(--shrine-subject));
   /* His words and ours are two voices: around his, the whole gap a head keeps from its
      content rather than the letter's closer one, so on a phone the passage reads as his words,
      then ours, and not as one column of text (ProseLetter) */
@@ -45,8 +46,9 @@
 
 .prose-shrine__painting {
   position: relative;
-  height: calc(var(--shrine-w) * var(--shrine-shape) * var(--shrine-subject));
-  margin-bottom: var(--section-title-gap);
+  height: var(--shrine-slot);
+  /* His words rise a tenth of the subject's height onto it, over the foot of the glow */
+  margin-bottom: calc(var(--section-title-gap) - var(--shrine-slot) * 0.1);
 }
 
 /* Its subject (its focus, or its centre) on the slot's centre, behind the words, and

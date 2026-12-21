@@ -27,6 +27,14 @@ import glimpseGarlanded from './photos/glimpses/garlanded-linga.jpg';
 import glimpseBliss from './photos/glimpses/bliss.jpg';
 import glimpseSwayambhu from './photos/glimpses/swayambhu.jpg';
 import glimpseSeekers from './photos/glimpses/with-seekers.jpg';
+import flowAbhishekam from './photos/flow/abhishekam.jpg';
+import flowYajna from './photos/flow/yajna.jpg';
+import flowSatsang from './photos/flow/satsang.png';
+import flowKirtan from './photos/flow/kirtan.jpg';
+import flowDhyan from './photos/flow/dhyan.jpg';
+import flowPrasadam from './photos/flow/prasadam.jpg';
+import flowAwakening from './photos/flow/awakening.jpg';
+import flowCelebration from './photos/flow/celebration.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
 import lingaGlowViolet from './paintings/linga-glow-violet.png';
@@ -185,6 +193,16 @@ export const PHOTOS = {
     position: '62% 40%',
     focus: '56% 34%',
   },
+  // The Sacred Flow of the night: one photograph for each moment (square, 768px), from the
+  // Mahashivratri page on saadho.org, placeholders until the CMS sends the night's own
+  flowAbhishekam: { src: flowAbhishekam, alt: 'Gurudev pouring the abhishekam from a copper kalash over the Shivalinga', width: 768, height: 768 },
+  flowYajna: { src: flowYajna, alt: 'Gurudev making an offering into the sacred fire at night', width: 768, height: 768 },
+  flowSatsang: { src: flowSatsang, alt: 'Gurudev speaking in satsang', width: 768, height: 768 },
+  flowKirtan: { src: flowKirtan, alt: 'A singer in a mustard shawl leading kirtan, eyes closed, with musicians behind her', width: 768, height: 768 },
+  flowDhyan: { src: flowDhyan, alt: 'Gurudev in deep meditation', width: 768, height: 768 },
+  flowPrasadam: { src: flowPrasadam, alt: 'Sadhaks seated in a row under the trees, sharing prasadam', width: 768, height: 768 },
+  flowCelebration: { src: flowCelebration, alt: 'Sadhaks dancing in celebration in the decorated hall', width: 768, height: 768 },
+  flowAwakening: { src: flowAwakening, alt: 'The Sangha at first light, the night complete', width: 768, height: 768 },
   // Prototype: glimpses of past Mahashivratri nights, placeholders until the CMS sends the
   // night's own (from assests/gurudev, long edge 1600px at most). Each with its size, so a
   // gallery holds its shape while it loads and lays mixed shapes without cropping them.

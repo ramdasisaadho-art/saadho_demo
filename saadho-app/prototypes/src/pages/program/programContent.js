@@ -82,7 +82,8 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {'small'} [titleSize]  the title set a step smaller on a laptop (32px, H3), for one that is a long line
  * @property {string | Array<string | { text: string, strong?: boolean }>} [lede]  the line that
  *   opens it, or a few, each on a line of its own; strong sets one in bold
- * @property {{ text: string, name: string, accent?: string }} [quote]  someone's words (accent: a word in them, set in the gold)
+ * @property {boolean} [wide]  (prose) the paragraphs run on the voice's wider measure
+ * @property {{ text: string, name: string, accent?: string | string[], size?: 's' | 'm' | 'l' | 'highlight' }} [quote]  someone's words (accent: a word in them, or a few, set in the gold; size: the quote's role, 'm' when left out, 'highlight' the paragraph highlight's)
  * @property {string[]} [body]                         paragraphs
  * @property {string} [coda]                           the closing line
  * @property {string} [emblem]  a brush emblem (icons/Emblem) the passage may be drawn with;
@@ -231,6 +232,8 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} [eyebrow]
  * @property {string} title
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  as a prose's lede
+ * @property {string} [icon]  a painted drawing of the bottom bar's (icons/BarIcon: 'sadhana' is the Programs lotus)
+ *   that keys every moment in place of the painted ember; the culmination keeps its flame
  * @property {FlowMoment[]} moments  in the order they happen; the last is the culmination,
  *   which a design may set apart
  * @property {string} [coda]
@@ -246,6 +249,9 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {{ src: string, focus?: string }} [backdrop]  a painting of the moment, as a
  *   passage's backdrop; a design that paints the night may set it by the moment's words, and
  *   the others leave it out
+ * @property {Array<{ src: string, alt: string, position?: string, width?: number, height?: number }>} [photos]
+ *   two or three photographs of the moment, which a design that shows the night in photographs
+ *   sets beside its words, and the others leave out (more than three are cut to three)
  *
  * @typedef {object} VerseSection  a poem; needs one line
  * @property {'verse'} kind
@@ -409,6 +415,7 @@ function toPhoto(raw) {
     alt: text(raw.alt),
     position: text(raw.position) || undefined,
     positionNarrow: text(raw.positionNarrow) || undefined,
+    ...(raw.width > 0 && raw.height > 0 && { width: Number(raw.width), height: Number(raw.height) }),
   };
 }
 
@@ -452,8 +459,9 @@ const CHECKS = {
     const quoteText = text(raw.quote?.text);
     const quoteName = text(raw.quote?.name);
     if (raw.quote && !(quoteText && quoteName)) warn(`${why}: a quote needs its words and a name, so it was left out`);
-    const quoteAccent = text(raw.quote?.accent);
-    const quote = quoteText && quoteName ? { text: quoteText, name: quoteName, accent: quoteAccent || undefined } : undefined;
+    const quoteAccent = [raw.quote?.accent].flat().map(text).filter(Boolean);
+    const quoteSize = ['s', 'm', 'l', 'highlight'].includes(raw.quote?.size) ? raw.quote.size : undefined;
+    const quote = quoteText && quoteName ? { text: quoteText, name: quoteName, accent: quoteAccent.length ? quoteAccent : undefined, size: quoteSize } : undefined;
     const body = strings(raw.body);
     const lede = toLines(raw.lede) || undefined;
     if (!lede && !quote && !body.length) return null;
@@ -462,6 +470,7 @@ const CHECKS = {
       quote,
       body,
       coda: text(raw.coda) || undefined,
+      wide: raw.wide === true || undefined,
       emblem: text(raw.emblem) || undefined,
       invocation: text(raw.invocation) || undefined,
       backdrop: toBackdrop(raw.backdrop, why),
@@ -626,12 +635,14 @@ const CHECKS = {
           time: text(m.time) || undefined,
           mark: STEP_MARKS.has(mark) ? mark : undefined,
           backdrop: toBackdrop(m.backdrop, `${why} moment ${i + 1}`),
+          photos: list(m.photos).map(toPhoto).filter(Boolean).slice(0, 3),
         };
       })
       .filter(Boolean);
     if (!moments.length) return null;
     return {
       intro: toLines(raw.intro) || undefined,
+      icon: text(raw.icon) || undefined,
       moments,
       coda: text(raw.coda) || undefined,
       backdrop: toBackdrop(raw.backdrop, why),

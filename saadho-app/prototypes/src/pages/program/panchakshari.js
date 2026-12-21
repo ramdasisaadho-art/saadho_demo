@@ -164,7 +164,7 @@ export const panchakshari = {
       id: 'rhythm',
       navLabel: 'How it works',
       eyebrow: 'The 21-Day Sankalpa',
-      title: 'Twenty-one days',
+      title: 'Panchakshari Naad',
       titleEm: 'Sadhana',
       // Prototype: pending editorial approval. Each step is named by its label, not by dates, and
       // MahaShivRatri follows as its own night band

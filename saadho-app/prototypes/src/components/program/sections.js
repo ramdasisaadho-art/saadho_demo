@@ -44,6 +44,8 @@ import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPane } from './related/RelatedPane.jsx';
 import { RelatedDiptych } from './related/RelatedDiptych.jsx';
 import { RelatedLayered } from './related/RelatedLayered.jsx';
+import { GalleryCards } from './gallery/GalleryCards.jsx';
+import { GalleryRing } from './gallery/GalleryRing.jsx';
 import { GalleryStrip } from './gallery/GalleryStrip.jsx';
 import { GallerySpread } from './gallery/GallerySpread.jsx';
 import { GalleryCandle } from './gallery/GalleryCandle.jsx';
@@ -88,7 +90,7 @@ export const SECTION_DESIGNS = {
     pillar: VersePillar,
     chant: VerseChant,
     'chant-waves': variant(VerseChant, { mark: 'moon-over-waves' }),
-    'chant-waves-gold': variant(VerseChant, { mark: 'moon-over-waves-gold' }),
+    'chant-waves-gold': variant(VerseChant, { mark: 'moon-over-waves-gold', markAbove: true, size: 'highlight' }),
     'chant-bindu': variant(VerseChant, { mark: 'tripundra-bindu' }),
     'chant-bindu-gold': variant(VerseChant, { mark: 'tripundra-bindu-gold' }),
   },
@@ -160,6 +162,9 @@ export const SECTION_DESIGNS = {
     scenes: FlowScenes,
     'scenes-rising': variant(FlowScenes, { sunrise: true }),
     'scenes-beside': variant(FlowScenes, { sunrise: true, layout: 'beside' }),
+    // The night told in photographs of it, each beside its words, the dawn at their foot a
+    // sunrise the reader scrolls through
+    'scenes-photos': variant(FlowScenes, { sunrise: true, startLeft: true }),
   },
   // Studies (?study=1&related=…): one centred passage in type, the resolve under the tripundra
   // (sankalpa); the photograph printed on the paper without its card (print); the page told
@@ -196,9 +201,12 @@ export const SECTION_DESIGNS = {
   // settling like ink (window-later); a mala of beads for the count, the title written with
   // light (window-mala); the photo's name set large with its label and sentence beside the
   // count, its track and round arrows (window-legend). And on a laptop, the photos as a loose
-  // cluster beside an index of their names, a name lighting its photo (index)
+  // cluster beside an index of their names, a name lighting its photo (index). And a ring of
+  // close photographs the page's own scroll turns (ring); and a row of cards, a photo over its words on paper, the centre one full size (cards)
   gallery: {
     strip: GalleryStrip,
+    ring: GalleryRing,
+    cards: GalleryCards,
     spread: GallerySpread,
     candle: GalleryCandle,
     rows: GalleryRows,

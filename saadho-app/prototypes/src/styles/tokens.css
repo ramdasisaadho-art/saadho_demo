@@ -284,7 +284,7 @@
   --section-title-gap: 20px;    /* a section's title to the line that opens under it; a call to
                                    the quiet line under it */
   --section-mark-gap-above: var(--section-title-gap);  /* a mark under a title (a stroke, an ornament) from the title */
-  --section-mark-gap-below: var(--section-item-gap);   /* and from it to what the head opens, where it ends the head */
+  --section-mark-gap-below: var(--section-title-gap);   /* and from it to what the head opens, where it ends the head: the same room as above it */
   --section-head-gap: clamp(3rem, 3rem + 16 * var(--type-grow), 4rem);  /* head to content: 48 on a phone, 64 on a laptop */
   --section-item-gap: 32px;     /* between the items of a list: rows, steps, questions */
   --section-para-gap: 1em;      /* between paragraphs, in step with the text around */
