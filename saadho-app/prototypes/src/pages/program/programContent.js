@@ -29,7 +29,7 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  *   on <html> as data-marks; default 'brush', the brush's own. A name with no set draws those
  * @property {{ design?: string,
  *              photo: { src: string, alt: string, position?: string, positionNarrow?: string },
- *              title: string, byline?: string, lede?: string, ledeNarrow?: string }} hero
+ *              title: string, mark?: string, byline?: string, lede?: string, ledeNarrow?: string }} hero
  *   drawn in the design it names (`design`: one of HERO_DESIGNS in components/hero/heroes.js,
  *   the first when left out or unknown: the words on the left with the call; 'centred' sets
  *   them down the middle, with no call); photo.positionNarrow frames it for the stacked layout
@@ -303,6 +303,9 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  * @property {string} title
  * @property {string | Array<string | { text: string, strong?: boolean }>} [intro]  as a prose's lede
  * @property {GalleryPhoto[]} photos  in the order the editor set
+ * @property {{ src: string, focus?: string, width?: number, height?: number }} [backdrop]  a painting
+ *   laid along the section's foot (painted on the dawn's paper, --paper-dawn); a design that
+ *   takes it (cards) sits on the dawn and lets it end the section
  * @property {string} [earlier]  what a design that names its way back through the photos calls
  *   it ('Earlier': the night's photos run in its order, dusk to dawn)
  * @property {string} [later]    and its way on ('Later')
@@ -724,6 +727,7 @@ const CHECKS = {
       photos,
       earlier: text(raw.earlier) || GALLERY_EARLIER,
       later: text(raw.later) || GALLERY_LATER,
+      backdrop: toBackdrop(raw.backdrop, why),
     };
   },
 

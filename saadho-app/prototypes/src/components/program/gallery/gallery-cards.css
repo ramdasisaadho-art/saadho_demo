@@ -8,6 +8,15 @@
   overflow-x: clip;
 }
 
+.gallery-cards--painted {
+  /* The room kept under the dots, as a share of the painting's height: more than the design's
+     0.34, so the painting lies low and the sun under the row is not hidden by the cards */
+  --foot-room: 0.5;
+  /* The painting is the section's end, so the room under the row is the painting's alone: no
+     further page margin, which would only be white between it and the next section */
+  padding-bottom: calc(var(--foot-band) * var(--foot-room));
+}
+
 .gallery-cards__head {
   max-width: var(--measure);
   margin-inline: auto;
@@ -78,7 +87,9 @@
   overflow: hidden;
   border-radius: var(--r-md);
   background: var(--night-deep);
-  border: 1px solid color-mix(in srgb, var(--section-ink) 30%, transparent);
+  /* A light hairline: the photographs are dark, so a dark one would vanish into them, and
+     where two cards touch it is the line between them */
+  border: 1px solid color-mix(in srgb, var(--paper) 55%, transparent);
   /* Grows from its middle, so the cards stand on one line as they grow */
   transform-origin: 50% 50%;
 }

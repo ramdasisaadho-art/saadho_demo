@@ -192,6 +192,12 @@
   padding-bottom: calc(var(--section-y) + var(--foot-band) * var(--foot-room));
 }
 
+/* After a section with a painting along its foot, the painting is the breath between them (the
+   room under its words, and its own fade), so the next one keeps a third of its top padding */
+.program-section--footed + .program-section {
+  padding-top: calc(var(--section-y) / 3);
+}
+
 /* A foot painting with a size (Section's `foot.width` / `height`): its band takes the
    painting's shape across the screen, so a wide painting lies low on a laptop instead of
    filling its height, never taller than the design's band nor lower than a phone's floor */

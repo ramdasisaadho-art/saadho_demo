@@ -42,6 +42,7 @@ import { RelatedMeasure } from './related/RelatedMeasure.jsx';
 import { RelatedNotice } from './related/RelatedNotice.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPane } from './related/RelatedPane.jsx';
+import { RelatedSheet } from './related/RelatedSheet.jsx';
 import { RelatedDiptych } from './related/RelatedDiptych.jsx';
 import { RelatedLayered } from './related/RelatedLayered.jsx';
 import { GalleryCards } from './gallery/GalleryCards.jsx';
@@ -183,6 +184,7 @@ export const SECTION_DESIGNS = {
     notice: RelatedNotice,
     portrait: RelatedPortrait,
     pane: RelatedPane,
+    sheet: RelatedSheet,
     diptych: RelatedDiptych,
     layered: RelatedLayered,
   },

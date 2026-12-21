@@ -22,6 +22,8 @@ export const mahashivratri = {
     design: 'centred',
     // The Maha-abhishekam: Gurudev beside the kalash pouring onto the Shivalinga
     photo: { ...PHOTOS.abhishekam },
+    // The client's gold-leaf moon over waves, brushed on over the name
+    mark: 'moon-over-waves-gold',
     title: 'MahaShivRatri',
     // The document's header and the poster set it under the title. No lede: the document has
     // no paragraph for the opening, so the title stands as a name
@@ -137,8 +139,6 @@ export const mahashivratri = {
         'O Shiva, in your love, make me forever bound!',
       ],
       name: 'Gurudev',
-      // The dawn the poem is set on, along its foot
-      backdrop: { ...PAINTINGS.graceOfShivaDawnWide },
     },
     {
       kind: 'gallery',
@@ -152,6 +152,8 @@ export const mahashivratri = {
       // past nights (assets.js), and the captions, labels and sentences drafts (the sentences
       // after the night's own words, in the flow above)
       intro: 'Moments from the night-long invocation at Saadho Ashram.',
+      // The dawn along the gallery's foot, wide so it lies low on a laptop
+      backdrop: { ...PAINTINGS.graceOfShivaDawnWide },
       photos: [
         {
           ...PHOTOS.glimpseAbhishekam,
@@ -193,8 +195,10 @@ export const mahashivratri = {
     },
     {
       kind: 'related',
-      // The page's card is its photograph, its name and link on a pane of glass at its foot
-      design: 'pane',
+      // The page as a sheet: its photograph beside its tag, name, words and the link as a button
+      // (the pane, its photograph with the words on glass at its foot, is under study:
+      // ?study=1&related=pane)
+      design: 'sheet',
       id: 'inner-preparation',
       navLabel: 'Preparation',
       eyebrow: 'Inner Preparation',
@@ -209,7 +213,7 @@ export const mahashivratri = {
         href: '#/programs/panchakshari',
         label: 'About the sadhana',
         text: panchakshari.facts[0].value,
-        photo: panchakshari.hero.photo,
+        photo: { ...PHOTOS.innerPreparation },
       },
     },
     {

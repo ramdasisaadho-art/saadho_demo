@@ -22,19 +22,21 @@ import './gallery-cards.css';
  * runs while it moves; where the browser has none, the card at the centre is full size and the
  * rest smaller. Reduced motion: nothing grows, and the row jumps rather than glides.
  *
+ * With a `backdrop` the section stands on the dawn's paper and the painting lies along its foot
+ * (Section's `foot`); without, on the night.
  * Sizes (gallery-cards.css): on an upright screen a card is about three fifths of the screen's
  * width, a sliver of each neighbour at the edges; on a wide one about a quarter, one neighbour
  * whole each side. Photos are set in one upright frame (5:6), cropped by their own `position`.
  * Takes the gallery kind's props (programContent.js).
  */
-export function GalleryCards({ id, eyebrow, title, intro, photos }) {
+export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop }) {
   const row = useRef(null);
   const items = useRef([]);
   const { at, told, goTo, onKeyDown } = useCentre(row, items, photos.length);
   const alone = photos.length < 2;
 
   return (
-    <Section id={id} surface="night" column={false} className="gallery-cards">
+    <Section id={id} surface={backdrop ? 'dawn' : 'night'} column={false} foot={backdrop} className={cx('gallery-cards', backdrop && 'gallery-cards--painted')}>
       <SectionHead className="gallery-cards__head" align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
       <div className="gallery-cards__gallery">
         <ol

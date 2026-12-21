@@ -34,6 +34,7 @@ import flowKirtan from './photos/flow/kirtan.jpg';
 import flowDhyan from './photos/flow/dhyan.jpg';
 import flowPrasadam from './photos/flow/prasadam.jpg';
 import flowAwakening from './photos/flow/awakening.jpg';
+import innerPreparation from './photos/inner-preparation.jpg';
 import flowCelebration from './photos/flow/celebration.jpg';
 import lingaGlow from './paintings/linga-glow.png';
 import lingaGlowDusk from './paintings/linga-glow-dusk.png';
@@ -202,6 +203,7 @@ export const PHOTOS = {
   flowDhyan: { src: flowDhyan, alt: 'Gurudev in deep meditation', width: 768, height: 768 },
   flowPrasadam: { src: flowPrasadam, alt: 'Sadhaks seated in a row under the trees, sharing prasadam', width: 768, height: 768 },
   flowCelebration: { src: flowCelebration, alt: 'Sadhaks dancing in celebration in the decorated hall', width: 768, height: 768 },
+  innerPreparation: { src: innerPreparation, alt: 'Gurudev Sri Anish seated in meditation, eyes closed, wrapped in a brown shawl, trees in soft light behind him', width: 1200, height: 800, position: '45% 50%' },
   flowAwakening: { src: flowAwakening, alt: 'The Sangha at first light, the night complete', width: 768, height: 768 },
   // Prototype: glimpses of past Mahashivratri nights, placeholders until the CMS sends the
   // night's own (from assests/gurudev, long edge 1600px at most). Each with its size, so a

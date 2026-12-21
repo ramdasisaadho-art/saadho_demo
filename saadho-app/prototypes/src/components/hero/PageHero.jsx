@@ -1,5 +1,6 @@
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { Photo } from '../Photo.jsx';
+import { TitleMark } from '../program/TitleMark.jsx';
 import { cx } from '../../lib/cx.js';
 import { prefersReducedMotion } from '../../lib/motion.js';
 import './page-hero.css';
@@ -10,7 +11,8 @@ import './page-hero.css';
  * and the lede, the calls one by one, and the facts along the bottom. The section is
  * `data-nav="dark"`, so the header and bottom bar turn light over it.
  *
- * content: { photo, title, byline?, lede? }. photo is { src, alt, position, positionNarrow? };
+ * content: { photo, title, byline?, mark?, lede? }. mark: a brush mark painted on over the title
+ *          (an Ornament name for TitleMark: 'tripundra-bindu-gold', 'moon-over-waves-gold', …). photo is { src, alt, position, positionNarrow? };
  *          positionNarrow frames it for the stacked layout on phones and tablets. byline: a
  *          short line in the serif close under the title ('With Gurudev Sri Anish'); lede: a
  *          sentence or two under that. Without a lede the title is set as a name, on one line
@@ -51,6 +53,7 @@ export function PageHero({ content: hero, align = 'start', actions = [], facts, 
 
       <div className="container hero__content">
         <div className="hero__copy" ref={columnRef}>
+          {hero.mark && <TitleMark name={hero.mark} above />}
           {/* Each word fades on its own as it passes under the header, so a second line
               stays whole while it can still be read */}
           <h1 id="hero-title" ref={titleRef} className={cx('hero__title t-display', !lede && 'hero__title--wide')}>
