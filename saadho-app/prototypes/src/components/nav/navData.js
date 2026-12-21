@@ -128,6 +128,7 @@ export const DEFAULT_NAV = {
       { key: 'youtube', label: 'YouTube', href: '' },
       { key: 'instagram', label: 'Instagram', href: '' },
       { key: 'facebook', label: 'Facebook', href: '' },
+      { key: 'linkedin', label: 'LinkedIn', href: '' },
       { key: 'email', label: 'Email', href: 'mailto:programs@saadho.org' },
     ],
     moreLinks: 'More links',
