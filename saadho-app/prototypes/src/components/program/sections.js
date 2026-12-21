@@ -95,7 +95,8 @@ export const SECTION_DESIGNS = {
     'chant-bindu': variant(VerseChant, { mark: 'tripundra-bindu' }),
     'chant-bindu-gold': variant(VerseChant, { mark: 'tripundra-bindu-gold' }),
   },
-  // Studies: the steps on one line of the brush, as quiet rows, or as one sentence
+  // Picked: the steps on one line of the brush over the misty mountains (line-misty, Mahashivratri's
+  // registration). Studies: the same without them, as quiet rows, or as one sentence
   // (?study=1&process=line, rows, sentence). Studies of the path's arrival, the client's, its
   // flame by the way as the other waypoints are, in place of the lamp on the summit
   // (?study=1&process=…): the way ending in the flame, no hills (path-left); that, over the
