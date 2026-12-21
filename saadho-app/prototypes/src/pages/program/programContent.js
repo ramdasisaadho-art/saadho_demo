@@ -29,7 +29,8 @@ import { DEFAULT_MARK_SET, MARK_SETS } from '../../components/icons/markSets.js'
  *   on <html> as data-marks; default 'brush', the brush's own. A name with no set draws those
  * @property {{ design?: string,
  *              photo: { src: string, alt: string, position?: string, positionNarrow?: string },
- *              title: string, mark?: string, byline?: string, lede?: string, ledeNarrow?: string }} hero
+ *              title: string, mark?: string, byline?: string, lede?: string, ledeAccent?: string | string[],
+ *              ledeNarrow?: string }} hero
  *   drawn in the design it names (`design`: one of HERO_DESIGNS in components/hero/heroes.js,
  *   the first when left out or unknown: the words on the left with the call; 'centred' sets
  *   them down the middle, with no call); photo.positionNarrow frames it for the stacked layout

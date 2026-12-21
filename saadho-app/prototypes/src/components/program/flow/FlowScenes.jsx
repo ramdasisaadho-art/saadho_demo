@@ -70,7 +70,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, moments, coda, bac
   const onLeft = moments.map((m) => Boolean(m.backdrop || m.photos.length) && painted++ % 2 === (startLeft ? 0 : 1));
   return (
     <Section id={id} surface="night" column={false} runsOn={Boolean(backdrop)} className={cx('flow-scenes', icon && 'flow-scenes--coin', moments.some((m) => m.photos.length) && 'flow-scenes--photos')}>
-      <SectionHead className="flow-scenes__head" id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
       <div className="flow-scenes__frame">
         <ol className={cx('flow-scenes__moments', layout === 'alternate' && 'flow-scenes__moments--alternate')}>
           {moments.map((m, i) => {

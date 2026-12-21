@@ -317,11 +317,6 @@
   text-wrap: balance;
 }
 
-.flow-scenes__head .section-head__title {
-  /* The gold the moments' names are written in below it */
-  color: var(--pigment-gold);
-}
-
 .flow-scenes__name {
   grid-area: name;
   /* Written in the gold the page's lit marks are, golden against the night */

@@ -2,6 +2,7 @@ import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { Photo } from '../Photo.jsx';
 import { TitleMark } from '../program/TitleMark.jsx';
 import { cx } from '../../lib/cx.js';
+import { withAccent } from '../../lib/withAccent.jsx';
 import { prefersReducedMotion } from '../../lib/motion.js';
 import './page-hero.css';
 
@@ -11,7 +12,7 @@ import './page-hero.css';
  * and the lede, the calls one by one, and the facts along the bottom. The section is
  * `data-nav="dark"`, so the header and bottom bar turn light over it.
  *
- * content: { photo, title, byline?, mark?, lede? }. mark: a brush mark painted on over the title
+ * content: { photo, title, byline?, mark?, lede?, ledeAccent? }. mark: a brush mark painted on over the title
  *          (an Ornament name for TitleMark: 'tripundra-bindu-gold', 'moon-over-waves-gold', …). photo is { src, alt, position, positionNarrow? };
  *          positionNarrow frames it for the stacked layout on phones and tablets. byline: a
  *          short line in the serif close under the title ('With Gurudev Sri Anish'); lede: a
@@ -88,7 +89,7 @@ export function PageHero({ content: hero, align = 'start', actions = [], facts, 
             <p className="hero__lede t-body-l">
               <span className="hero__dissolve" data-unfold-fade>
                 {/* A phone may be given a shorter line; the other is not drawn (hero__lede--wide/narrow) */}
-                <span className={cx('hero__arrive', ledeNarrow && 'hero__lede-wide')}>{lede}</span>
+                <span className={cx('hero__arrive', ledeNarrow && 'hero__lede-wide')}>{withAccent(lede, hero.ledeAccent, 'hero__accent')}</span>
                 {ledeNarrow && <span className="hero__arrive hero__lede-narrow">{ledeNarrow}</span>}
               </span>
             </p>

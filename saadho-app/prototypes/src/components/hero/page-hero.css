@@ -161,6 +161,12 @@
   color: var(--pigment-gold);
 }
 
+/* A word or two of the lede picked out (the content's `ledeAccent`), in the gold of the page's
+   lit marks */
+.hero__accent {
+  color: var(--pigment-gold);
+}
+
 /* The lede (.t-lede): the body's voice, a little larger */
 .hero__lede {
   margin-top: 24px;

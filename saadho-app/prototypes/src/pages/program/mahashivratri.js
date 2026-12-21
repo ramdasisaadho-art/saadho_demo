@@ -25,9 +25,11 @@ export const mahashivratri = {
     // The client's gold-leaf moon over waves, brushed on over the name
     mark: 'moon-over-waves-gold',
     title: 'MahaShivRatri',
-    // The document's header and the poster set it under the title. No lede: the document has
-    // no paragraph for the opening, so the title stands as a name
+    // The document's header and the poster set it under the title
     byline: 'With Gurudev Sri Anish',
+    // Gurudev's line, as the subline under the byline
+    lede: 'The Purpose of every incarnation is to awaken the Shivattva within.',
+    ledeAccent: 'Shivattva',
   },
   cta,
   // No page draws a section navigator now; kept for the archived one (src/archive/nav/section)
@@ -74,6 +76,7 @@ export const mahashivratri = {
       design: 'scenes-photos',
       id: 'the-night',
       navLabel: 'The night',
+      eyebrow: 'MahaShivRatri',
       title: 'The Sacred Flow of the Night',
       intro: 'One night. One Sangha. In the presence of Gurudev and the Grace of Shiva.',
       // Each moment keyed with the Programs lotus of the bottom bar, in the painted ember's place
@@ -84,12 +87,12 @@ export const mahashivratri = {
       moments: [
         {
           name: 'Maha-Abhishekam',
-          text: 'Participate in the sacred Maha-Abhishekam of Shiva, offering your prayers and devotion and surrendering yourself at His feet.',
+          text: 'Participate in the sacred Maha-Abhishekam of Shiva, offering your prayers and devotion at His feet.',
           photos: [{ ...PHOTOS.flowAbhishekam }, { ...PHOTOS.glimpseAbhishekam }, { ...PHOTOS.glimpseGarlanded }],
         },
         {
           name: 'Yagya in the Shiva Temple',
-          text: 'Release what is no longer needed within you and receive the strength and blessings to go deeper within.',
+          text: 'Release what is no longer needed within you and receive the strength & blessings to go deeper within.',
           photos: [{ ...PHOTOS.flowYajna }, { ...PHOTOS.glimpseOffering }],
         },
         {
@@ -99,17 +102,17 @@ export const mahashivratri = {
         },
         {
           name: 'Kirtan & Celebration',
-          text: 'Immerse yourself in the sacred chants and collective devotion. Let their vibrations awaken your heart.',
+          text: 'Immerse yourself in sacred chants and collective devotion, awakening the heart.',
           photos: [{ ...PHOTOS.flowKirtan }, { ...PHOTOS.flowCelebration }],
         },
         {
           name: 'Dhyan - Meditation',
-          text: 'As the night deepens, turn inward in meditation. Rest in silence, deepen your awareness and experience the stillness within.',
+          text: 'As the night deepens, turn inward in meditation. Deepen your awareness and experience the stillness within.',
           photos: [{ ...PHOTOS.flowDhyan }, { ...PHOTOS.glimpseSwayambhu }],
         },
         {
           name: 'Maha-Prasadam',
-          text: 'Share the Maha-Prasadam together as one Sangha, in gratitude, togetherness and devotion.',
+          text: 'Share the Maha-Prasadam together as one Sangha, in gratitude and devotion.',
           photos: [{ ...PHOTOS.flowPrasadam }, { ...PHOTOS.glimpseSeekers }],
         },
         {
