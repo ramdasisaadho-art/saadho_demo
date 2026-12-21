@@ -22,7 +22,7 @@ export const mahashivratri = {
     design: 'centred',
     // The Maha-abhishekam: Gurudev beside the kalash pouring onto the Shivalinga
     photo: { ...PHOTOS.abhishekam },
-    title: 'Mahashivratri 2027',
+    title: 'MahaShivRatri\nThe Great Night of Shiva',
     // The document's header and the poster set it under the title. No lede: the document has
     // no paragraph for the opening, so the title stands as a name
     byline: 'With Gurudev Sri Anish',

@@ -121,6 +121,15 @@
   max-width: min(9em, 47vw);
 }
 
+/* A line the title takes after its first: the name stands above it, and it is set a size down in
+   the section title's recipe (H2), on a line of its own */
+.hero__title-sub {
+  display: block;
+  font: var(--font-title);
+  letter-spacing: var(--type-title-track);
+  margin-top: 0.15em;
+}
+
 /* The dissolve (opening a panel) has its own layer so the arrivals keep their styles */
 .hero__word,
 .hero__focus,
@@ -263,8 +272,8 @@
   }
 
   /* The byline (With Gurudev Sri Anish) is left out on a phone: the words stand lower, clear
-     of the face above them */
-  .hero__byline {
+     of the face above them. A centred hero keeps it: its words stand under the subject already */
+  .hero:not(.hero--centred) .hero__byline {
     display: none;
   }
 
@@ -359,6 +368,10 @@
    wide, and a long one takes two lines, not four, staying low and clear of the subject */
 .hero--centred .hero__title {
   max-width: 14em;
+  text-wrap: balance;
+  /* The name a little firmer than the display's 400, over the lighter line under it (geometry
+     of this design: the poster's name) */
+  font-weight: 600;
 }
 
 .hero--centred .hero__ctas {

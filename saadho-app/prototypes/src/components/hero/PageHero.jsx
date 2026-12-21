@@ -27,7 +27,10 @@ import './page-hero.css';
 export function PageHero({ content: hero, align = 'start', actions = [], facts, scene, columnRef }) {
   const titleRef = useRef(null);
   const waiting = useSceneWait(hero.photo?.src, titleRef);
-  const words = hero.title.split(' ');
+  // A new line in the title (\n) starts a line of its own, set a size down (the section title's)
+  // under the first, which is the name; each word counts on in the one order they arrive
+  let n = 0;
+  const lines = hero.title.split('\n').map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   // A dash stays with the word before it, never starting a line
   const lede = hero.lede?.replaceAll('—', '⁠—');
   const ledeNarrow = hero.ledeNarrow?.replaceAll('—', '⁠—');
@@ -51,18 +54,25 @@ export function PageHero({ content: hero, align = 'start', actions = [], facts, 
           {/* Each word fades on its own as it passes under the header, so a second line
               stays whole while it can still be read */}
           <h1 id="hero-title" ref={titleRef} className={cx('hero__title t-display', !lede && 'hero__title--wide')}>
-            {words.map((w, i) => (
-              <Fragment key={i}>
-                {i > 0 && ' '}
-                <span className="hero__word">
-                  <span className="hero__dissolve" data-unfold-fade>
-                    <span className="hero__focus" style={{ '--i': i }}>
-                      {w}
+            {lines.map((words, l) => {
+              const line = words.map(({ w, i }, k) => (
+                <Fragment key={i}>
+                  {k > 0 && ' '}
+                  <span className="hero__word">
+                    <span className="hero__dissolve" data-unfold-fade>
+                      <span className="hero__focus" style={{ '--i': i }}>
+                        {w}
+                      </span>
                     </span>
                   </span>
+                </Fragment>
+              ));
+              return l === 0 ? line : (
+                <span key={l} className="hero__title-sub">
+                  {line}
                 </span>
-              </Fragment>
-            ))}
+              );
+            })}
           </h1>
           {hero.byline && (
             <p className="hero__byline t-statement-m">
