@@ -44,6 +44,7 @@
 
 .hero__media {
   --pos-now: var(--pos);
+  --raise: var(--lift-asked, 0);
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -56,6 +57,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* A photo that asks to be raised (content's `photo.lift`) is slid up that share of the screen
+     at its own size, never zoomed. The foot it leaves is the hero's own dark, so the photo's
+     last stretch (three times the lift) dissolves into it and no edge shows; with no lift the
+     mask is solid */
+  translate: 0 calc(var(--raise, 0) * -100%);
+  mask-image: linear-gradient(#000 calc(100% - var(--raise, 0) * 300%), transparent);
   animation: hero-settle var(--settle) var(--ease-settle) both;
   animation-play-state: var(--arrive-play);
 }
@@ -251,9 +258,10 @@
    A phone on its side (wide and short) keeps the laptop layout ---------- */
 
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
-  /* The content's framing for narrow screens, when it has one */
+  /* The content's framing and lift for narrow screens, when it has them */
   .hero__media {
     --pos-now: var(--pos-narrow, var(--pos));
+    --raise: var(--lift-asked-narrow, var(--lift-asked, 0));
   }
 
   /* The shade under the words rises with them where the bottom bar shows from the top of the

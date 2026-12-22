@@ -14,7 +14,9 @@ import './page-hero.css';
  *
  * content: { photo, title, byline?, mark?, lede?, ledeAccent? }. mark: a brush mark painted on over the title
  *          (an Ornament name for TitleMark: 'tripundra-bindu-gold', 'moon-over-waves-gold', …). photo is { src, alt, position, positionNarrow? };
- *          positionNarrow frames it for the stacked layout on phones and tablets. byline: a
+ *          positionNarrow frames it for the stacked layout on phones and tablets; lift (0.07: 7%
+ *          of the screen; liftNarrow for the stacked layout, else the same) slides the picture up that far at its own size, the dark of the
+ *          hero showing at the foot. byline: a
  *          short line in the serif close under the title ('With Gurudev Sri Anish'); lede: a
  *          sentence or two under that. Without a lede the title is set as a name, on one line
  *          where there is room (hero__title--wide).
@@ -45,7 +47,7 @@ export function PageHero({ content: hero, align = 'start', actions = [], facts, 
       data-nav="dark"
     >
       {/* The wrapper drifts with scroll (CSS); the photo inside does its slow settle on load */}
-      <div className="hero__media" style={{ '--pos': hero.photo?.position, '--pos-narrow': hero.photo?.positionNarrow }}>
+      <div className="hero__media" style={{ '--pos': hero.photo?.position, '--pos-narrow': hero.photo?.positionNarrow, '--lift-asked': hero.photo?.lift, '--lift-asked-narrow': hero.photo?.liftNarrow }}>
         {/* Photo sets its position inline, so it reads the one page-hero.css picked for this layout */}
         <Photo photo={hero.photo} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager />
       </div>

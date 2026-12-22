@@ -117,7 +117,17 @@ export const DEFAULT_NAV = {
   },
 
   // Until someone signs in: the way in, and the line above the quick sign-in
-  signIn: { label: 'Sign in', lede: 'Welcome back to your Sadhana Space.' },
+  signIn: {
+    label: 'Sign in',
+    title: 'Welcome to Saadho',
+    lede: 'An evolutionary journey towards Truth, Awakening and Ananda.',
+    // Under the form: the words, and the pages they name
+    agree: 'By continuing, you agree to our',
+    links: [
+      { label: 'Terms', href: '#/terms' },
+      { label: 'Privacy Policy', href: '#/privacy' },
+    ],
+  },
 
   // The footer's words. Its columns are the sections (all of them unless `sections` names
   // some), and Donate: those without pages together in the first, each with pages in its own.

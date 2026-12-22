@@ -20,7 +20,7 @@ import ashramAbove from './photos/ashram-above.jpg';
 import navPrograms from './photos/nav-sadhana.jpg';
 import navTeachings from './photos/nav-wisdom.jpg';
 import sampleAvatar from './photos/sample-avatar.jpg';
-import abhishekamHero from './photos/abhishekam-hero.jpg';
+import abhishekamHero from './photos/abhishekam-night.jpg';
 import glimpseAbhishekam from './photos/glimpses/abhishekam.jpg';
 import glimpseOffering from './photos/glimpses/offering.jpg';
 import glimpseGarlanded from './photos/glimpses/garlanded-linga.jpg';
@@ -96,21 +96,20 @@ export const PHOTOS = {
     alt: 'Gurudev Sri Anish speaking into the microphone in a live Satsang, eyes closed, window light',
     position: '100% 30%',
   },
-  // From assests/gurudev/6-9950-08ae4a4b.jpg (2560×1707, kept at 85%). The Maha-abhishekam:
-  // Gurudev, the copper kalash pouring onto the Shivalinga beside him, seekers standing behind.
-  // He stands left of centre, where the hero's words go, so the room's dark is carried on to the
-  // photo's left (1000px of the original) and below it (880px), its edges mirrored, blurred and
-  // deepened into the night, and its far right (past the kalash, 620px) is cropped (made with
-  // ImageMagick). On laptops, where it fills the width, he then stands beside the words and the
-  // foot's dark is cropped; on phones, where it fills the height, his face sits in the top third,
-  // clear of the words below, with the kalash pouring beside him. Framed from the top (0%), and
-  // on the right (92%) where it is wider than the screen, so the kalash stays in view. The same
-  // framing serves the centred hero (Mahashivratri's): its words sit low, so he and the kalash
-  // stand above them at every width, his face in the upper part of the screen
+  // From the media library's program-glimpses-abhishekam-fa9f7f46.jpg (1600×1067, as supplied).
+  // The Maha-abhishekam, close: Gurudev left of centre bent over the Shivalinga, the copper kalash
+  // above it, seekers behind. On laptops, where it fills the width, he stands left of the words and
+  // the kalash right of them; on phones, where it fills the height, the frame is slid left (39%) so
+  // his face fills the top and the kalash stays at the edge
   abhishekam: {
     src: abhishekamHero,
-    alt: 'Gurudev Sri Anish at the Maha-abhishekam, eyes closed, a copper kalash pouring water onto the Shivalinga beside him',
-    position: '92% 0%',
+    alt: 'Gurudev Sri Anish at the Maha-abhishekam, bent over the Shivalinga, a copper kalash pouring above it',
+    position: '50% 0%',
+    positionNarrow: '39% 0%',
+    // Slid up a little (7% of the screen), so his face stands clear above the words
+    lift: 0.07,
+    // On a phone, slid up more (10%): his face fills the top of the screen, a little room left above his head
+    liftNarrow: 0.1,
   },
   // The transmission's steps, one held scene each (the first, listening, is in src/archive)
   // From assests/6-7489-71decf61.jpg (receiving)

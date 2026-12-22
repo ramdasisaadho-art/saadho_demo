@@ -54,7 +54,9 @@ import { slug, text, uniqueKey, warnIn } from '../../lib/content.js';
  *   account: { label: string, href: string, items: NavLink[], signOut: string },
  *                             My Sadhana Space: its name, its home, its pages, and the
  *                             words on its way out
- *   signIn: { label: string, lede: string },   the way in, and the line above the form
+ *   signIn: { label: string, title?: string, lede?: string, agree?: string, links: { label, href }[] },
+ *                             the way in, the welcome and line above the form, and the
+ *                             words under it that name the terms (agree, then the links)
  *   footer: { note?: string (a line above the quote, if any), quote: string,
  *             social: { key: 'youtube' | 'instagram' | 'facebook' | 'email', label: string, href: string }[], moreLinks: string, fewerLinks: string, copyright: string,
  *             sections: NavSection[], terms: { under: string, label: string, links: NavLink[] } | null },
@@ -195,7 +197,7 @@ export function normalizeNav(input) {
     live,
     tabBar,
     account: toAccount(raw.account),
-    signIn: { label: text(raw.signIn?.label) || FALLBACK.signIn, lede: text(raw.signIn?.lede) },
+    signIn: toSignIn(raw.signIn),
     footer,
   });
 }
@@ -293,6 +295,19 @@ function toFooter(raw, sections, donate, find) {
     copyright: text(r.copyright),
     sections: [...new Set(listed)],
     terms: toTerms(r.terms),
+  };
+}
+
+/** The way in: its label falls back (FALLBACK); the welcome, its line and the terms are optional. */
+function toSignIn(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  const links = (Array.isArray(r.links) ? r.links : []).map((l, i) => toLink(l, `sign-in link ${i + 1}`)).filter(Boolean);
+  return {
+    label: text(r.label) || FALLBACK.signIn,
+    title: text(r.title),
+    lede: text(r.lede),
+    agree: links.length ? text(r.agree) : '',
+    links,
   };
 }
 

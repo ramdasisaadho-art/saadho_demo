@@ -626,12 +626,6 @@
 }
 
 /* .t-statement-m */
-.menu__lede {
-  max-width: 22ch;
-  margin-bottom: 28px;
-  color: var(--ink);
-}
-
 .menu__form {
   width: min(100%, 340px);
 }
