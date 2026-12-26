@@ -225,6 +225,11 @@
   position: relative;
 }
 
+/* In as few lines as there is width for: Safari's `pretty` takes nearly twice as many in a narrow place */
+.card-words :is(.card-words__whole, .talk-question) {
+  text-wrap: wrap;
+}
+
 .card-words__whole {
   max-width: var(--measure);
   color: var(--ink-2);
