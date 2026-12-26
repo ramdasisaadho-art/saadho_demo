@@ -128,8 +128,9 @@
   max-width: calc(100% - 2 * var(--gutter));
 }
 
+/* They come again once the magnifier has passed them */
 .pebble__words {
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-draw);
 }
 
 .pebble__year {
