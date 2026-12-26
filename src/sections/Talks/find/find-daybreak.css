@@ -317,7 +317,7 @@
     opacity: 1;
   }
 
-  .keeps-tags.is-found .find-daybreak__list {
+  .keeps-tags.is-found:not(.is-from-bar) .find-daybreak__list {
     margin-top: calc(var(--pause) - var(--under) - 62px);
   }
 }
@@ -352,6 +352,11 @@
 
 .is-found .find-daybreak__list {
   margin-top: calc(var(--found) - var(--under));
+}
+
+/* Found from the bar, it begins under the header: there is paper behind that, and none of the night */
+.is-from-bar.is-found {
+  --found: calc(34px + var(--nav-h));
 }
 
 .find-daybreak__spelled {

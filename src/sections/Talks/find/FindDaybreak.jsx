@@ -94,7 +94,7 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
+      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-found={cx('plain', Search.onNight && 'night')}
       data-nav={Search.onNight && finds ? 'dark' : undefined}
@@ -177,6 +177,7 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
 
 FindDaybreak.keepsList = true;
 FindDaybreak.takesTurns = true;
+FindDaybreak.takesBarSearch = true;
 
 /** The page's h1 is the name of what is on show (that of a place one has left is hidden with it). A
     long one is set smaller. said: what is read aloud in its place */

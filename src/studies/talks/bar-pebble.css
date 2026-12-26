@@ -42,6 +42,16 @@
   transition-duration: var(--dur-unfold);
 }
 
+/* A search takes no light from the page, and what is found can be pressed */
+[data-open='search'] > .pebble__beside {
+  opacity: 0;
+  touch-action: auto;
+}
+
+[data-written] > .pebble__beside {
+  pointer-events: none;
+}
+
 /* ---------- The paper ---------- */
 .pebble__paper {
   position: fixed;
@@ -94,17 +104,21 @@
 }
 
 .pebble__shade--rests {
-  top: var(--rt, 0);
-  left: var(--rl, 0);
-  width: var(--rw, 0);
-  height: var(--rh, 0);
+  right: var(--right, 0);
+  width: auto;
+  height: var(--high);
   border-radius: var(--r-pill);
   box-shadow: var(--shadow-pop);
 }
 
-.pebble.is-here:not(.is-open) > .pebble__shade--rests {
+/* The field is as high as the pebble, and its shadow goes with it as it gets wider: one element, with nothing in it to
+   lay out. Under a paper that opens there is that one's own, and this comes again once it has folded */
+.pebble.is-here:not([data-open='years'], [data-open='subjects']) > .pebble__shade--rests {
   opacity: 1;
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-draw);
+  transition:
+    left var(--pace),
+    right var(--pace),
+    opacity var(--dur) var(--ease-tone) var(--dur-draw);
 }
 
 /* ---------- The line: the year, the subject, the magnifier ---------- */
@@ -142,21 +156,36 @@
   padding-inline: 10px;
 }
 
+/* The magnifier stands at the line's end, and goes to where the field begins */
+.pebble__place {
+  flex: none;
+  width: 44px;
+}
+
 .pebble__search {
   --pen: 19px;
-  flex: none;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 44px;
-  height: 44px;
+  height: var(--high);
   color: var(--clay-600);
+  translate: var(--sign-x, 0) var(--line-y, 0);
+  transition:
+    translate var(--pace),
+    scale var(--dur-release) var(--ease);
+}
+
+.pebble__search:active {
+  scale: calc(1 - 0.04 * var(--motion));
 }
 
 .pebble__search .pen-icon {
-  transition:
-    translate var(--pace),
-    rotate var(--dur) var(--ease),
-    scale var(--dur-release) var(--ease);
+  transform-origin: 50% 50%;
+  transition: rotate var(--dur) var(--ease);
 }
 
 .pebble__line [aria-expanded] .pen-icon[class] {
@@ -184,7 +213,7 @@
 }
 
 /* The search: the words give way, and only the magnifier stays, on its way to the field's beginning */
-.pebble[data-open='search'] .pebble__words {
+.pebble[data-field] .pebble__words {
   opacity: 0;
   visibility: hidden;
   transition:
@@ -192,12 +221,8 @@
     visibility 0s 120ms;
 }
 
-.pebble[data-open='search'] .pebble__line {
+.pebble[data-field] :is(.pebble__line, .pebble__search) {
   pointer-events: none;
-}
-
-.pebble[data-open='search'] .pebble__search .pen-icon {
-  translate: calc(-1 * var(--back, 0px)) 0;
 }
 
 /* Near and pressed: one small movement each */
@@ -206,7 +231,7 @@
     translate: 0 calc(2px * var(--motion));
   }
 
-  .pebble__search[aria-expanded='false']:hover .pen-icon {
+  .pebble__search:hover .pen-icon {
     rotate: calc(-10deg * var(--motion));
   }
 
