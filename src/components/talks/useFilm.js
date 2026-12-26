@@ -17,6 +17,7 @@ let stopOther = null;
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
+ * onEnd:   (stop) => void, at its end: what is to go with it calls stop() itself (may be left out)
  * Returns:
  *   on           the player is there (draw its frame)
  *   play(from)   starts it at a second, or goes on with one that was paused
@@ -26,7 +27,7 @@ let stopOther = null;
  *   subtitles(shown)  false: YouTube's own subtitles are kept off the film, true: they are as its viewer has them
  *   frame        the <iframe>'s props
  */
-export function useFilm({ talk, onTime, onPlaying }) {
+export function useFilm({ talk, onTime, onPlaying, onEnd }) {
   const [from, setFrom] = useState(null);
   const frame = useRef(null);
   // What it last said it was doing
@@ -34,7 +35,7 @@ export function useFilm({ talk, onTime, onPlaying }) {
   const tell = useRef({});
   const isBare = useRef(false);
   useEffect(() => {
-    tell.current = { onTime, onPlaying };
+    tell.current = { onTime, onPlaying, onEnd };
   });
   const on = from !== null;
 
@@ -86,7 +87,9 @@ export function useFilm({ talk, onTime, onPlaying }) {
         // While it waits for more of the film it goes on as it was
         if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
       }
-      if (info?.playerState === ENDED) stop();
+      if (info?.playerState !== ENDED) return;
+      if (tell.current.onEnd) tell.current.onEnd(stop);
+      else stop();
     };
     window.addEventListener('message', heard);
     return () => {
