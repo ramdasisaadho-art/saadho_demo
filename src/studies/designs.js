@@ -47,6 +47,7 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
@@ -193,6 +194,11 @@ export const STUDIES = {
       dusk: { Read: ReadDusk },
       // The same by day, over the footer's valley
       valley: { Read: ReadValley },
+    },
+    // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
+    next: {
+      // Its subject as a mala through the years, each talk a bead, pulled by a finger
+      thread: { Next: NextThread },
     },
   },
   flow: {
