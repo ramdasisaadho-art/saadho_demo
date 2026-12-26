@@ -74,7 +74,9 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const pause = useCallback(() => command('pauseVideo'), [command]);
 
   // YouTube documents no way to do this. Its player lets go of what draws subtitles, and takes it back with the choice
-  // its viewer had made, on or off (tried December 2026). Should it stop listening, the subtitles just stay
+  // its viewer had made, on or off (tried December 2026). Should it stop listening, the subtitles just stay.
+  // What draws them comes some time after the film has begun, on a slow line seconds later, and told before that the
+  // player doesn't hear: so it is told again with every time it tells (below)
   const subtitles = useCallback(
     (shown) => {
       isBare.current = !shown;
@@ -89,13 +91,11 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
       if (e.source !== frame.current?.contentWindow) return;
       let info;
       try {
-        const told = JSON.parse(e.data);
-        info = told?.info;
-        // Its subtitles are there only a moment after it has begun
-        if (told?.event === 'apiInfoDelivery' && isBare.current) subtitles(false);
+        info = JSON.parse(e.data)?.info;
       } catch {
         return;
       }
+      if (info?.currentTime !== undefined && isBare.current) subtitles(false);
       if (info?.currentTime) tell.current.onTime?.(info.currentTime);
       if (info?.playerState !== undefined) {
         doing.current = info.playerState;
