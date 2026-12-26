@@ -1,0 +1,42 @@
+/* Words to press, with the brush's line under them (DuskTool.jsx) */
+.dusk-tool {
+  --pen: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dusk-tool__words {
+  position: relative;
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.dusk-tool:active .dusk-tool__words {
+  scale: calc(1 - 0.03 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.dusk-tool .ink-line {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  width: 100%;
+  height: 6px;
+  fill: currentcolor;
+  clip-path: inset(0 100% 0 0);
+  /* Reduced motion: it isn't drawn along, its light comes */
+  opacity: var(--motion);
+  transition:
+    clip-path var(--dur-draw) var(--ease-calm),
+    opacity var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .dusk-tool:hover .ink-line {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}

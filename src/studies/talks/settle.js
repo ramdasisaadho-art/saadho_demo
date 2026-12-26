@@ -64,7 +64,7 @@ export function settle(card, change, others = [], { stays = false } = {}) {
   const highest = parseFloat(scrollMarginTop);
   const lowest = window.innerHeight - parseFloat(scrollMarginBottom) - now.height;
   const keeps = stays && (now.height > height || now.top >= highest);
-  if (!keeps) window.scrollBy({ top: now.top - Math.max(highest, stays ? highest : Math.min(top, lowest)), behavior: 'instant' });
+  if (!keeps) window.scrollTo({ top: window.scrollY + now.top - Math.max(highest, stays ? highest : Math.min(top, lowest)), behavior: 'instant' });
 
   const tone = token('--ease-tone');
   if (prefersReducedMotion()) {

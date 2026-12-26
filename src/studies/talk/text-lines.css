@@ -1,0 +1,144 @@
+/* What is said, as a page to read (TextLines.jsx). What hangs by a line hangs in the margin at its left; where a
+   window has none, in the gap over the paragraph */
+.text-lines {
+  --away: color-mix(in srgb, var(--ink-2) 86%, var(--paper));
+  /* One that a press would play: warmer, and as dark as what is said */
+  --near: color-mix(in srgb, var(--clay-700) 62%, var(--ink));
+  --gap: 1.5em;
+  --type-body-lh: 1.65;
+  position: relative;
+  max-width: var(--measure);
+  /* Chrome would keep a place of its own choosing as the words change */
+  overflow-anchor: none;
+  hanging-punctuation: first last;
+}
+
+/* Hindi's letters are smaller in their line, and reach higher and lower */
+.text-lines:lang(hi) {
+  --type-body-size: calc(1.0625rem * 1.06);
+  --type-body-lh: 1.9;
+}
+
+/* It fills its measure: `pretty`, which the site's paragraphs have, draws a long one in to a narrower column in Safari */
+.text-lines__one {
+  text-wrap: wrap;
+}
+
+.text-lines__one + .text-lines__one {
+  margin-top: var(--gap);
+}
+
+.text-line {
+  color: var(--ink);
+  cursor: pointer;
+  /* Where it comes to when it is brought into sight (readingRoom.js) */
+  scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 1100ms var(--ease-tone);
+}
+
+/* While he speaks, and the reader is with him, what he isn't saying steps back: still 5.2:1 on the paper */
+.is-with .text-line {
+  color: var(--away);
+}
+
+.is-with .text-line.is-now {
+  color: var(--ink);
+}
+
+/* Between two lines there is a space. Where a machine wrote no full stops it is wider, a breath: the only rest
+   there is for the eye */
+.has-no-stops .text-lines__breath {
+  word-spacing: 0.5em;
+}
+
+/* ---------- What hangs by a line: its time, and the sign to share it ---------- */
+.text-line__by {
+  position: absolute;
+  top: calc(var(--over, 0px) - 1.55em);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--clay-600);
+  font-variant-numeric: tabular-nums;
+  cursor: auto;
+  user-select: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.text-line:is(.is-now, :hover, :focus-within) > .text-line__by,
+.text-line__by:has([aria-expanded='true']) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.text-line__at,
+.text-line__share {
+  --pen: 16px;
+  position: relative;
+}
+
+.text-line__share {
+  display: grid;
+  place-items: center;
+  width: 32px;
+}
+
+/* A finger's room */
+.text-line__at::before,
+.text-line__share::before {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
+
+/* ---------- The flame ---------- */
+.text-lines__flame {
+  --ornament-gold: var(--ochre);
+  position: absolute;
+  top: 0;
+  left: -18px;
+  display: grid;
+  place-items: center;
+  height: calc(1em * var(--type-body-lh));
+  translate: 0 var(--row);
+  pointer-events: none;
+  transition:
+    translate calc(900ms * var(--motion)) var(--ease-unfold),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .text-line:not(.is-now):hover {
+    color: var(--near);
+    transition-duration: var(--dur);
+  }
+}
+
+.text-line:not(.is-now):has(.text-line__at:focus-visible) {
+  color: var(--near);
+  transition-duration: var(--dur);
+}
+
+/* A margin wide enough: at the line's own row, before the flame. It reaches to the words, so a pointer can go over to it */
+@media (min-width: 1180px) {
+  .text-line__by {
+    top: var(--row, 0px);
+    right: 100%;
+    left: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    /* The time stands on the row of the words */
+    padding: calc((var(--type-body-size) * var(--type-body-lh) - 1.55em) / 2 + 0.5px) 34px 0 0;
+  }
+
+  .text-line__share {
+    height: 30px;
+    width: 24px;
+    justify-items: end;
+  }
+}
