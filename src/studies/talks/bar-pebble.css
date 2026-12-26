@@ -1,0 +1,61 @@
+/* A pebble of paper at the screen's top (BarPebble.jsx). It is paper through and through: glass over films
+   would have to be read against every one of them */
+.bar-pebble {
+  --pen: 13px;
+  --high: 46px;
+  position: fixed;
+  z-index: var(--z-page-bar);
+  top: 10px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  height: var(--high);
+  padding-inline: 8px 4px;
+  border-radius: calc(var(--high) / 2);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% calc(-12px * var(--motion));
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur-slow) var(--ease),
+    visibility 0s var(--dur);
+}
+
+.bar-pebble.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition-delay: 0s;
+}
+
+/* The header is back over it */
+.bar-pebble.is-under {
+  translate: -50% var(--nav-h);
+}
+
+.bar-pebble__search {
+  --pen: 19px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--clay-600);
+}
+
+@media (min-width: 600px) {
+  .bar-pebble {
+    padding-inline: 14px 8px;
+  }
+}
+
+/* Reduced motion: it is simply under the header, once that is there */
+@media (prefers-reduced-motion: reduce) {
+  .bar-pebble {
+    transition-property: opacity, visibility;
+  }
+}

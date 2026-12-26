@@ -72,7 +72,8 @@ button.said-line__at ~ .said-line__words {
 }
 
 .said-line.is-now .said-line__share,
-.said-line:focus-within .said-line__share {
+.said-line:focus-within .said-line__share,
+.said-line__share[aria-expanded='true'] {
   display: grid;
 }
 

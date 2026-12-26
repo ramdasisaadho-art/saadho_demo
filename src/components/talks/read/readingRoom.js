@@ -20,6 +20,9 @@ function roomOf(line) {
   return { top: parseFloat(scrollMarginTop), bottom: window.innerHeight - parseFloat(scrollMarginBottom), scroller: window };
 }
 
+/** A line by its number: the list's own child, or, where the lines stand inside passages, the one that says so (data-line). */
+export const lineIn = (list, n) => list?.querySelector(`[data-line="${n}"]`) ?? list?.children[n];
+
 /** Whether a line can be seen: its beginning within the first `part` of the room. */
 export function isInSight(line, part = 1) {
   const { top, bottom } = roomOf(line);

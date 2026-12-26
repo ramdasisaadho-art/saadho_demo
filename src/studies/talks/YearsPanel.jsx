@@ -1,13 +1,15 @@
 import { say, timeInWords } from '#lib/talks/tell.js';
+import { cx } from '#lib/cx.js';
 import './years-panel.css';
 
 /**
  * Every year of the list, each its name and how many talks it has, and the months of the one being
  * read. Each is a link to there.
  * read: the month being read, "2021-03";  onGone: called as one is pressed
+ * bare: no leaf of its own: it lies on what opened it
  * The rest: src/sections/Talks/more/README.md
  */
-export function YearsPanel({ id, hidden, words, times, link, read, onGone }) {
+export function YearsPanel({ id, hidden, words, times, link, read, onGone, bare = false }) {
   const here = times.find(({ key }) => key === read?.slice(0, 4)) ?? times[0];
   const to = (time) => {
     const { onClick, ...rest } = link(time);
@@ -20,7 +22,7 @@ export function YearsPanel({ id, hidden, words, times, link, read, onGone }) {
     };
   };
   return (
-    <div className="years-panel" id={id} hidden={hidden}>
+    <div className={cx('years-panel', bare && 'years-panel--bare')} id={id} hidden={hidden}>
       <ul className="years-panel__years" aria-label={words.more.years}>
         {times.map(({ key, count, at }) => (
           <li key={key}>

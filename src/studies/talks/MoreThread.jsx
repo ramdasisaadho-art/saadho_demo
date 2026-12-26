@@ -70,6 +70,7 @@ export function MoreThread({ draw, ...way }) {
   );
 }
 MoreThread.jumps = true;
+MoreThread.saysTime = true;
 
 /** The month that lies where a year's stretch of the thread is pointed at: as far through its talks. */
 function monthUnder({ clientY, currentTarget }, { at, count, months }) {

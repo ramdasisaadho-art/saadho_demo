@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { useBarContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
 import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { Still } from '#sections/Talks/ListOrFound.jsx';
@@ -52,6 +54,10 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   const finding = search.q !== null;
   const isOpen = fold.state === 'open';
   const pin = usePinned(head, finding, search.finds);
+  // With a bar that is the header's own line, it stands there too, on the header's paper; opened from the
+  // bar it has the words under it, on the same paper
+  const { inHeader } = useBarContext().Bar;
+  useNavGives(inHeader && finding && pin.name ? 'logo middle end paper' : null);
 
   // One thing on show: the reader's own list, a subject, or several topics together (other heads choose so)
   const several = among && topics.filter((t) => among.includes(t.key));
@@ -107,7 +113,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   );
 
   return (
-    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', pin.name)}>
+    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', inHeader && 'is-in-header', pin.name)}>
       <div className="find-line__head" ref={head}>
         <div className="find-line__tools" data-part="find" data-part-in="line">{tools}</div>
         <SearchLine ref={field} {...{ words, choose }} search={{ ...search, type }} subject={one} finding={finding} large={large} stroke={stroke} onOpen={seek} className="find-line__row">
@@ -175,6 +181,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
         <StayingBar
           upwards
           instead={pin.name === 'is-leaving'}
+          away={inHeader && finding}
           head={isOpen ? place : head}
           now={one?.name ?? words.heads.allTalks}
           every={words.subjects.every}

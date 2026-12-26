@@ -42,8 +42,8 @@ export function FoundTalk({ hit: { places, text }, talk, asked, most }) {
 /** The moment in the film: the talk's page opens there and plays. */
 const momentOf = (talk, at, asked) => `/talks/${talk.id}?${new URLSearchParams({ t: at, q: asked, play: '' })}`;
 
-/** The strongest place, with what was found there. */
-function Place({ place, talk, text, asked, most }) {
+/** The strongest place, with what was found there. most: Infinity for all of a text */
+export function Place({ place, talk, text, asked, most }) {
   const { words, subject } = useTalksContext();
   const { kind, where, which, marks, also } = place;
   if (kind === 'said') {

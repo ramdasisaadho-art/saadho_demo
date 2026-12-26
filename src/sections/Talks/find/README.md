@@ -23,7 +23,7 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `ways` | the language and the length, those switched on: `[{ key, name, value, said, options: [{ value, label, lang, count }] }]`. `value` is `null` for any; `said` is how a sentence says it ("in Hindi") |
 | `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }`, `{ among: ['mind', 'emotions'] }` for any of these topics. Another subject, several, or everything is a step that Back undoes, and takes the one before it off; the language and the length stay |
 | `count` | how many talks are on show |
-| `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it) |
+| `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it). `finds`: what is found stands there. `scope`: what `useFound` is given of the page ("Its parts", `Search`) |
 | `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
 | `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`../GoOn.jsx`), or `null`. The count's line says it; a head with `saysCount` may |
@@ -43,7 +43,8 @@ nothing has the page as it is.
 | `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". A study's two menus, the head's and the cards', both come in `tools` |
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
-| `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight |
+| `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight. `search.open({ atTop: true })` goes to the page's top all the same |
+| `takesTurns` | with `keepsList`: once there is an answer, all that is in sight fades where it stands, and only then is the one exchanged for the other (`useTurn`). `search.answered` turns first, `search.finds` when it has faded; what of the head goes with the list fades in between |
 | `saysSubjects` | with `keepsList`: the head says the subjects a search finds, and offers some where nothing is found, so what is found leaves both out. `search.answer` is the last answer (`found/useFound.js`: its `asked`, `subjects`, `counts`), `null` until there is one |
 
 A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
@@ -82,8 +83,7 @@ In `src/studies/talks/`, for heads being tried:
 - It must draw the same in the built page and as the browser takes over: what depends on the screen's
   width (`useMediaQuery`) is not there in the first drawing.
 - What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
-  length), `SearchField`, `StayingBar` (what is on show, under the header once the head has gone by; `upwards`: only on the way
-  back up; `every`: with a word at its right for every subject); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
+  length), `SearchField`, `StayingBar` (what stays at hand once the head has gone by: below, "The bar that stays"); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
   each topic its tags, each to press. `SubjectSheet` with `wide` lies across a laptop's page in three columns, all
   names in one look, with everything at its head and the language and the length in one quiet row. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
   takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
@@ -115,8 +115,8 @@ design has no menu.
 | `one` | what is on show, `{ name, … }`: the reader's own list, a subject or a place; `null` for everything |
 | `places` | the five places, each `{ name, hint, topics, isOpen, open() }` (`usePlaces.js`) |
 | `openAll(e)` | opens the filters, given the event of the press |
-| `finding` | something is searched for: the field is in use, what is found stands under the head, and the tags are gone |
-| `held`, `hold(true)` | the field is in use before anything is searched for: a design says so with `hold(true)`, where it grows or shows something at the press. It ends as a search begins or a subject is chosen |
+| `finding` | the field is searched with (on a phone from the press on). Tags, count's line and films stay until there is an answer (`search.answered`), fade together, and then what is found comes (`search.finds`); the same way back. The head does all that |
+| `held`, `hold(true)` | the field is in use before anything is searched for: a design says so with `hold(true)`, where it grows or shows something at the press. It is false while `finding` is true, and ends with the search or as a subject is chosen. Emptied, the field stays in use where it was held |
 | `field` | the ref for the search's `<input>` |
 | `seek()` | begins a search from anywhere, in one press: the page goes to its top as a step that Back undoes, and the focus into `field` |
 | `begin()` | for a press on the field: on a phone it seeks, elsewhere it does nothing |
@@ -134,10 +134,17 @@ design has no menu.
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
   (`useDismiss`, `lib/hooks.js`). A design whose field goes away gives the focus back to what opened it.
+  - **It shows an answer of its own** with `useFound(asked, { ...search.scope, kind: null, most: 4 })` (`found/useFound.js`), drawn once
+    something is asked, and `Place` (`found/FoundTalk.jsx`) for where a talk was found: `{ place, talk, text, asked, most }`. Kept
+    from `search.type`, the page's own search doesn't begin.
+  - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
+    a subject is chosen, where the search isn't in sight.
+  - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`found/found.css`,
+    `data-found`). Its ground, and the sky's paper (`.find-daybreak__sky::after`), are the design's to change.
 - **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
   page may stand where it is. The words that open it, at the end of the count's line, are `FiltersLine`, or its own
-  `Filters.Line`: given all of the above, and `everySaid` (a phone has "Every subject" among the tags). That line is 44px
+  `Filters.Line`: given all of the above, and `everySaid` (`'phone'` or `'always'`: the head says "Every subject" itself). That line is 44px
   high, and gone while something is searched for.
 
 **What the head promises**
@@ -148,8 +155,8 @@ design has no menu.
   head's. The words in the mist begin `--open` under its foot. What it lays out while it is in use lies over the films.
 - `Search.over = 'title tags'` (or one of them): these fade while it is in use, and keep their room.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
-  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`).
-- `is-held`, `is-finding` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
+  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others).
+- `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
 - The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
   lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
   `--on-dark` over the one, `--ink` over the other.
@@ -158,6 +165,47 @@ design has no menu.
 - **A part can change its measures:** `TagsRail.root = 'tags-rail'` puts that class on the head's root, and the design's own
   stylesheet sets there, for each width, what it needs: `--lead`, `--title-h`, `--gap`, `--field-h`, `--open` (from the search to the words in
   the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
-  far the sky goes on under the tags), `--found` (the room under the field while something is found). The sky follows them all.
-  A class of its state takes room away while it is in use (`.search-rise.is-finding { --title-h: 0px; }`). That is at once, so
-  what is seen to move is for the design to move, by `translate`.
+  far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
+  that went up), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
+  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`). The sky follows them all.
+  They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`
+  and `--clear` glide, by `--sky`; the search itself is the design's to move, by `translate`.
+- On a phone "Subjects" and "Talks" are no headings over what is found (`data-found="plain"`), so talks are to be seen over the keyboard.
+
+## The bar that stays: `bar`
+
+What is at hand while one scrolls: where one is, the way to other years and subjects, and the search. A head draws
+`<StayingBar … />`, and the design that is chosen stands there. Nothing is drawn twice: the header and the bar are one.
+
+| Design | What it is |
+|---|---|
+| `strip` | a strip under the header (`BarStrip`). The page's own |
+| `header` | studied: the words stand in the header's own line, in the place of the site's links |
+| `pebble` | studied: the header steps away, and a small pebble of paper has the words |
+
+**Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
+Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
+
+**It is given**, by the head:
+
+| Prop | What it is |
+|---|---|
+| `head` | the ref of what has to go up under the header before the bar comes: `useGoneBy(head, { back, goes })` |
+| `now` | the name of what is on show |
+| `onChange(e)`, `change` | opens every subject, language and length; what a screen reader is told of it |
+| `onSearch(e)`, `search`, `onNear` | opens the search; its word; the finger is on it |
+| `instead` | the head gives the place back to the bar: the head counts as gone at once |
+| `away` | the head's search stands in the header's line: the bar steps aside |
+| `lead`, `sign`, `every`, `upwards`, `className`, `children` | for `strip` alone |
+
+**And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
+the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`).
+
+**What it says of itself**
+
+- `BarHeader.Years = YearsFold`: how the years open from it, in the place of the list's own (`more/MoreYears.jsx`). It
+  leaves room for them, `ref={setBar}`.
+- `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
+
+**The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
+`createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.

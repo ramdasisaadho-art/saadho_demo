@@ -102,6 +102,57 @@
   pointer-events: none;
 }
 
+/* With a bar that is the header's own line (Bar.inHeader) the field goes up into it, the only thing there, in
+   the header's middle and on its paper. Come up by itself it leaves the words under it behind; opened from
+   the bar it has them, on one paper with the header */
+.is-in-header:is(.is-finding, .is-leaving) .find-line__head {
+  --in-header: calc((var(--nav-h) - 52px) / 2);
+  z-index: calc(var(--z-header) + 1);
+  top: var(--in-header);
+}
+
+.is-in-header:is(.is-pinned, .is-leaving) .find-line__head {
+  pointer-events: none;
+}
+
+.is-in-header.is-pinned .find-line__row {
+  border-image: none;
+  pointer-events: auto;
+}
+
+.is-in-header:is(.is-pinned, .is-leaving) .find-line__line {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+.is-in-header.is-deep .find-line__line {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  /* It begins at the header's edge */
+  padding-top: calc(var(--in-header) / 2);
+  border-image: linear-gradient(var(--paper-sheet) calc(100% - 1px), var(--line) 0) fill 0 / 0 / 0 100vw 6px;
+  animation: find-line-in var(--dur-draw) var(--ease-tone) backwards;
+}
+
+/* The phone's menu opens under the header */
+:root:has(.nav--menu) .is-in-header.is-pinned .find-line__head {
+  visibility: hidden;
+}
+
+/* A phone on its side keeps its ☰ at the end (lib/breakpoints.js, TABBAR_HIDDEN) */
+@media (max-height: 520px) {
+  :root[data-nav-layout='compact'] .is-in-header.is-pinned .find-line__row {
+    margin-right: 48px;
+  }
+}
+
+/* The phone's menu opens under the header */
+:root:has(.nav--menu) .is-in-header.is-pinned .find-line__head {
+  visibility: hidden;
+}
+
 /* ---------- The line ---------- */
 .find-line__line {
   display: flex;
