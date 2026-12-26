@@ -63,7 +63,7 @@ export function NextThread({ talk, tags, threads, next, fullTalk, words, base, l
   const one = talks[at];
   const { own: thisTalk, before: talkBefore, after: talkAfter, name: slider } = words.thread;
   const isOwn = at === own;
-  const meta = isOwn ? thisTalk : [reasonFor(next, one.id)?.says, metaOf(one, words.list)].filter(Boolean).join(' · ');
+  const meta = isOwn ? thisTalk : [one.subtitle, reasonFor(next, one.id)?.says, metaOf(one, words.list)].filter(Boolean).join(' · ');
   const href = isOwn ? '#main' : `${base}/${one.id}`;
 
   const isLetGo = key !== name;
@@ -109,7 +109,7 @@ export function NextThread({ talk, tags, threads, next, fullTalk, words, base, l
           <>
             <ArrowIcon />
             <span className="visually-hidden">{label}: </span>
-            <span key={other.id} className="next-thread__other arrive" lang={i === own ? undefined : langOf(other.title)}>{i === own ? thisTalk : other.title}</span>
+            <span key={other.id} className="next-thread__other arrive" lang={i === own ? undefined : langOf(other.title)}>{i === own ? thisTalk : [other.title, other.subtitle].filter(Boolean).join(' · ')}</span>
           </>
         )}
       </button>

@@ -26,7 +26,7 @@ export async function talkPages() {
   const entries = await getCollection('talks');
   const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
   const { tags } = (await getEntry('taxonomy', 'taxonomy')).data;
-  const { features, card, list, next, talk: own, read, sharing, subjects, thread } = (await getEntry('talksPage', 'talks')).data;
+  const { features, card, list, next, talk: own, read, sharing, subjects } = (await getEntry('talksPage', 'talks')).data;
   const transcripts = new Map(features.read ? (await getCollection('transcripts')).map(({ id, data }) => [id, data]) : []);
   const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
   const ask = features.ask ? await formNamed('ask') : null;
@@ -46,7 +46,7 @@ export async function talkPages() {
           next: nextOf?.(talk.id) ?? [],
           fullTalk: fullTalkOf?.(talk.id) ?? null,
           ask,
-          words: { features, card, list, next, talk: own, read, sharing, subjects: { hi: subjects.hi, en: subjects.en }, thread },
+          words: { features, card, list, next, talk: own, read, sharing, subjects: { hi: subjects.hi, en: subjects.en } },
         },
       },
     };

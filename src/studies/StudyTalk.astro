@@ -28,12 +28,12 @@ export const getStaticPaths = talkPages;
 const { page, said, content } = Astro.props;
 const { theme, marks } = page;
 // What a talk is read under: `dusk` has the valley of the talks' head and its night, `valley` the footer's
-const { daybreak } = (await getEntry('talksPage', 'talks')).data;
+const { daybreak, thread } = (await getEntry('talksPage', 'talks')).data;
 const skies = {
   dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night },
   valley: { painting: studyPainting('valley-by-day') },
 };
-const words = { ...content.words, skies };
+const words = { ...content.words, skies, thread };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
 const entries = await getCollection('talks');
 const talks = talksForPage(entries);
