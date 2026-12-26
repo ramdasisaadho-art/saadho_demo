@@ -57,3 +57,26 @@
   padding: 24px;
   color: var(--clay-600);
 }
+
+/* A phone has two beside each other, everything a little smaller, so that they are all seen soon */
+@media (max-width: 640px) {
+  .collection {
+    padding-inline: 16px;
+  }
+
+  .collection__all {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .collection__stage {
+    --stage-pad: 8px 14px;
+    height: 8rem;
+  }
+
+  /* Not a screen of its own: Safari zooms what is in it, but not its size */
+  .collection__stage:not(iframe) {
+    zoom: 0.8;
+    height: 10rem;
+  }
+}
