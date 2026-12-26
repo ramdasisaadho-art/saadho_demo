@@ -144,7 +144,7 @@
   background: linear-gradient(var(--gold) 30%, var(--gold-light) 85%);
   mask:
     var(--rim-left) 0 0 / 19px 100% no-repeat,
-    var(--rim-middle) 50% 0 / calc(100% - 37px) 100% no-repeat,
+    var(--rim-middle) 50% 0 / calc(100% - 34px) 100% no-repeat,
     var(--rim-right) 100% 0 / 19px 100% no-repeat;
 }
 

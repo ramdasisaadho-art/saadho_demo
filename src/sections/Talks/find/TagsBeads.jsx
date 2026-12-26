@@ -11,7 +11,7 @@ import './tags-beads.css';
 const BEADS = 6;
 
 /**
- * The way to subjects from the head: the first of them on small beads of dark glass, in one row right under
+ * The way to subjects from the head: the first of them on small beads of dark glass, on one thread right under
  * the search, in its night. The last is "Every subject", unless the search says it (everySaid). The head stays as
  * it is with one chosen (stays): its bead is lit, and what has none of its own stands on the last. While something is
  * searched for, a bead changes where it is looked for, and the words stay.

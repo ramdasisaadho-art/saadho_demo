@@ -30,7 +30,7 @@ function Shown({ Row, go, lit: asked = null, hasLast = false, quick = false, pal
   const row = {
     beads: NAMES.map((name) => ({ key: name, name, isLit: name === lit, isPale: name === pale, link: { href: '#', 'aria-current': name === lit ? 'true' : undefined, onClick: (e) => (e.preventDefault(), go(`${name} lit`)) } })),
     last: lit && !NAMES.includes(lit) ? lit : null,
-    hasLast: hasLast || Boolean(lit && !NAMES.includes(lit)),
+    hasLast,
     every: 'Every subject',
     takeOff: 'take off',
     onOpen: () => go('chosen from every subject'),
