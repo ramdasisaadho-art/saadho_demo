@@ -1,17 +1,18 @@
 import { useEffect, useId, useRef } from 'react';
-import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { Ornament } from '#components/icons/Ornament.jsx';
 import { Film } from '#components/talks/Film.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
-import { FindsHead, FindsMore } from './FindsHead.jsx';
-import { FoundMeta, FoundTitle } from './FoundTitle.jsx';
-import { hasFinds, Told } from './Told.jsx';
-import { ToldInPlace } from './ToldInPlace.jsx';
-import { useMoreSaid, Why } from './Why.jsx';
-import { findsOf } from './findsOf.js';
-import { useFoundFilm } from './useFoundFilm.js';
-import { useOpenFind } from './useOpenFind.js';
+import { FindsFoot, FindsHead } from '#studies/talks/found/FindsHead.jsx';
+import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
+import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
+import { hasFinds, Told } from '#studies/talks/found/Told.jsx';
+import { ToldInPlace } from '#studies/talks/found/ToldInPlace.jsx';
+import { useFinds } from '#studies/talks/found/useFinds.js';
+import { useFoundFilm } from '#studies/talks/found/useFoundFilm.js';
+import { useOpenFind } from '#studies/talks/found/useOpenFind.js';
+import { useSteady } from '#studies/talks/found/useSteady.js';
+import { Why } from '#studies/talks/found/Why.jsx';
 import './finds-thread.css';
 
 /**
@@ -21,30 +22,30 @@ import './finds-thread.css';
  * Its props: src/sections/Talks/found/README.md
  */
 export function FindsThread(props) {
-  const { answer, talk } = props;
+  const { talk } = props;
+  const answer = useSteady(props.answer);
   const list = useRef(null);
-  const [open, turn] = useOpenFind(list);
+  const [open, turn] = useOpenFind(list, answer.list);
   return (
-    <section className="finds-thread">
+    <section className="finds-thread found-ink">
       <FindsHead {...props} />
       <div className="finds-thread__list" ref={list}>
         {answer.list.map((hit) => (
           <FoundOnThread key={hit.id} hit={hit} talk={talk(hit.id)} asked={answer.asked} isOpen={open === hit.id} turn={turn} />
         ))}
       </div>
-      <FindsMore {...props} within={list} />
+      <FindsFoot {...props} inside={list} />
     </section>
   );
 }
 FindsThread.few = () => 8;
+FindsThread.saysSubjects = true;
 
 function FoundOnThread({ hit, talk, asked, isOpen, turn }) {
-  const { words } = useTalksContext();
   const id = useId();
   const more = useRef(null);
-  const finds = findsOf(hit, asked);
-  const moreSaid = useMoreSaid();
-  const { film, ...told } = useFoundFilm(talk, finds, isOpen);
+  const finds = useFinds(hit, talk, asked);
+  const { film, ...told } = useFoundFilm(talk, finds, { isRead: isOpen });
   const { play, stop } = film.film;
   // Where there is room beside the film, what it is about stands under it, and the thread is what was found
   const isApart = useMediaQuery('(min-width: 700px)') && hasFinds(finds);
@@ -53,9 +54,9 @@ function FoundOnThread({ hit, talk, asked, isOpen, turn }) {
   useEffect(() => {
     if (!isOpen) stop();
   }, [isOpen, stop]);
-  const close = () => {
+  const close = (byKeys) => {
     turn(null, stop);
-    more.current.focus({ preventScroll: true });
+    more.current.focus({ preventScroll: true, focusVisible: byKeys });
   };
   return (
     <article
@@ -64,27 +65,28 @@ function FoundOnThread({ hit, talk, asked, isOpen, turn }) {
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !isOpen) return;
         e.stopPropagation();
-        close();
+        close(true);
       }}
     >
       <div className="thread-card__film" data-settle="film">
         <Film {...film} film={{ ...film.film, play: (from) => turn(hit.id, () => play(from)) }} />
       </div>
       <div className="thread-card__words" data-settle="words">
-        {!isOpen && <Why place={finds.best} talk={talk} text={hit.text} large most={104} id={`${id}why`} />}
+        {!isOpen && <Why why={finds.why} role="t-heading" most={104} id={`${id}why`} />}
         <FoundTitle talk={talk} marks={finds.title} role={isOpen ? 't-heading' : 't-body-s'} why={isOpen ? undefined : `${id}why`} />
         <div className="thread-card__foot">
           <FoundMeta talk={talk} />
-          <button type="button" className="thread-card__more t-meta" ref={more} aria-expanded={isOpen} onClick={() => (isOpen ? close() : turn(hit.id))}>
-            {isOpen ? words.subjects.close : moreSaid(finds.more)}
-            <PenIcon name={isOpen ? 'close' : 'down'} />
-          </button>
+          <MoreSign more={finds.more} talk={talk} isOpen={isOpen} icon={isOpen ? 'close' : 'down'} ref={more} aria-expanded={isOpen} onClick={(e) => (isOpen ? close(!e.detail) : turn(hit.id))} />
         </div>
         {isOpen && isApart && <Told talk={talk} finds={finds} only="about" />}
       </div>
       {isOpen && (
         <div className="thread-card__told" data-settle="more">
-          <ToldInPlace className="thread-card__place" talk={talk} finds={finds} only={isApart ? 'found' : undefined} strung={hasFinds(finds)} {...told} />
+          <ToldInPlace className={cx('thread-card__place', hasFinds(finds) && 'is-strung')} talk={talk} finds={finds} only={isApart ? 'found' : undefined} {...told}>
+            <span className="thread-card__thread" aria-hidden="true">
+              <Ornament name="rule-l" stretch="down" />
+            </span>
+          </ToldInPlace>
         </div>
       )}
     </article>

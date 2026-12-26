@@ -9,6 +9,10 @@ talk where the search stays in one subject.
 
     STUDIES.talks.found = { moments: { Finds: FindsMoments } }
 
+`src/studies/talks/found/` holds three of them, `room`, `corner` and `stage`, and what they share with each other and with
+the playground's `found-beyond` and `found-in-card`: why a talk is here (`Why`), everything it was found by (`Told`), the
+film that begins at a moment (`useFoundFilm`), the row (`FoundRow`). Take from there before writing it again.
+
 ## What it is given
 
 | prop | what it is |

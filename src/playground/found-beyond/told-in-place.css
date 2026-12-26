@@ -1,9 +1,0 @@
-/* What scrolls cuts off what reaches out of it: it is as much wider as the wash under a moment is (told.css, --in) */
-.told-place {
-  --soft-line-out: 3px;
-  margin-inline: -12px;
-}
-
-.told-place .soft-scroll__all {
-  padding-inline: 12px;
-}

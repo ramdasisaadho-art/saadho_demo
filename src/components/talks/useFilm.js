@@ -132,6 +132,19 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
     };
   }, [on, stop, wait, subtitles]);
 
+  // What it is in may be put out of sight as a whole (the list, once a search is answered): it would be heard and not seen
+  useEffect(() => {
+    if (!on) return undefined;
+    // Only what has been in sight can go out of it: it may be told of before it has a size
+    let wasSeen = false;
+    const watch = new ResizeObserver(([{ contentRect }]) => {
+      if (contentRect.width) wasSeen = true;
+      else if (wasSeen) stop();
+    });
+    watch.observe(frame.current);
+    return () => watch.disconnect();
+  }, [on, stop]);
+
   return {
     on,
     begun: on && begun,
