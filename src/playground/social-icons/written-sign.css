@@ -1,7 +1,7 @@
 /* A mark written again (WrittenSign.jsx) */
 .written-sign {
   /* The hand's way through all its strokes: as one comes near, and once more as it is sent */
-  --hand: calc(clamp(0, max(var(--near), var(--seen)) * 1.1, 1) * (1 - clamp(0, var(--sent) * 1000, 1)) + clamp(0, var(--go) * 1.15, 1) * clamp(0, var(--sent) * 1000, 1));
+  --hand: calc(clamp(0, max(var(--brand-near), var(--brand-seen)) * 1.1, 1) * (1 - clamp(0, var(--brand-sent) * 1000, 1)) + clamp(0, var(--brand-go) * 1.15, 1) * clamp(0, var(--brand-sent) * 1000, 1));
 }
 
 /* Its parts keep still */
@@ -22,11 +22,11 @@
 }
 
 .written-sign__trace {
-  opacity: calc(1 - 0.76 * var(--lit) * var(--motion) * clamp(0, min(var(--hand) * 8, (1 - var(--hand)) * 8), 1));
+  opacity: calc(1 - 0.76 * var(--brand-lit) * var(--motion) * clamp(0, min(var(--hand) * 8, (1 - var(--hand)) * 8), 1));
 }
 
 .written-sign__ink {
-  opacity: var(--lit);
+  opacity: var(--brand-lit);
 }
 
 .written-sign__stroke {

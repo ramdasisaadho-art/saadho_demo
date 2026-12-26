@@ -12,8 +12,8 @@
   width: var(--sign, 40px);
   height: var(--sign, 40px);
   border-radius: 50%;
-  color: color-mix(in srgb, var(--near-ink) calc(var(--lit) * 100%), var(--rest));
-  transform: scale(calc(1 - var(--press) * 0.07 * var(--motion)));
+  color: color-mix(in srgb, var(--near-ink) calc(var(--brand-lit) * 100%), var(--rest));
+  transform: scale(calc(1 - var(--brand-press) * 0.07 * var(--motion)));
 }
 
 .brand-sign > * {
@@ -32,7 +32,7 @@
 /* The mark takes a breath with its light, and lies over it */
 .brand-sign > .brand-icon {
   position: relative;
-  transform: scale(calc(1 + var(--lit) * 0.05 * var(--motion)));
+  transform: scale(calc(1 + var(--brand-lit) * 0.05 * var(--motion)));
 }
 
 .brand-sign::before,
@@ -48,14 +48,14 @@
 /* The light: up from the middle, as a wick takes; pressed, it gathers */
 .brand-sign::before {
   background: radial-gradient(circle, color-mix(in srgb, var(--pigment-gold) 16%, var(--surface)) 20%, color-mix(in srgb, var(--pigment-gold) 46%, var(--surface)) 100%);
-  opacity: calc(var(--lit) * (1 - var(--press) * 0.25));
-  transform: scale(calc(1 - (1 - var(--lit)) * 0.35 * var(--motion)));
+  opacity: calc(var(--brand-lit) * (1 - var(--brand-press) * 0.25));
+  transform: scale(calc(1 - (1 - var(--brand-lit)) * 0.35 * var(--motion)));
 }
 
 /* The brush, once round it, from below on the left. Reduced motion: the ring is there at once, and comes by light */
 .brand-sign::after {
-  --drawn: calc(clamp(0, max(var(--near), var(--seen), (1 - var(--go)) * var(--go) * 1000) * 1.7, 1) * var(--motion) + 1 - var(--motion));
-  --brush: color-mix(in srgb, var(--near-ink) calc(var(--lit) * 100%), var(--ring-rest, transparent));
+  --drawn: calc(clamp(0, max(var(--brand-near), var(--brand-seen), (1 - var(--brand-go)) * var(--brand-go) * 1000) * 1.7, 1) * var(--motion) + 1 - var(--motion));
+  --brush: color-mix(in srgb, var(--near-ink) calc(var(--brand-lit) * 100%), var(--ring-rest, transparent));
   background: conic-gradient(from 215deg, var(--brush) calc(var(--drawn) * 370deg), var(--ring-rest, transparent) calc(var(--drawn) * 370deg + 8deg));
   -webkit-mask: var(--ring);
   mask: var(--ring);
@@ -64,6 +64,6 @@
 /* Let go: a drop's ring goes out */
 .brand-sign__drop {
   border: 1.5px solid var(--near-ink);
-  opacity: calc(clamp(0, var(--sent) * 1.6 - 0.6, 1) * 0.6);
-  transform: scale(calc(1 + clamp(0, var(--go) * 1.7, 1) * 0.42 * var(--motion)));
+  opacity: calc(clamp(0, var(--brand-sent) * 1.6 - 0.6, 1) * 0.6);
+  transform: scale(calc(1 + clamp(0, var(--brand-go) * 1.7, 1) * 0.42 * var(--motion)));
 }
