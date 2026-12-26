@@ -7,17 +7,17 @@ const FEW = 12;
 
 /**
  * marks: where the words found stand, [[from, to], …] (search.js, said.js);  most: letters at the most,
- * about, since a word is never cut
+ * about, since a word is never cut;  before: how many of them may stand before the first word found
  * Returns [{ text, marked }], with "…" where something was left out.
  */
-export function excerpt(text, marks = [], most = Infinity) {
+export function excerpt(text, marks = [], most = Infinity, before = BEFORE) {
   const inOrder = [...marks].sort((a, b) => a[0] - b[0]);
   const [first, firstEnds] = inOrder[0] ?? [0, 0];
   let from = 0;
   let to = text.length;
   if (to > most + FEW) {
     // Not so near the end that there is room left over
-    const early = Math.max(0, Math.min(first - BEFORE, to - most));
+    const early = Math.max(0, Math.min(first - before, to - most));
     if (early) from = Math.min(first, text.indexOf(' ', early) + 1);
     if (from + most + FEW < to) to = Math.max(firstEnds, text.lastIndexOf(' ', from + most));
   }
