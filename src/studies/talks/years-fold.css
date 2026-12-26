@@ -1,0 +1,78 @@
+/* The years on the header's own paper (YearsFold.jsx) */
+.years-fold__year {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px var(--year-end, 10px);
+}
+
+.years-fold__year .pen-icon {
+  display: var(--year-sign, block);
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.years-fold__year[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+/* It unfolds from the header's edge, over the films, and folds back up into it (as navbar.css, .nav__fold) */
+.years-fold__paper {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  color: var(--ink);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sheet);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--fold) 40ms,
+    visibility 0s calc(var(--dur-fold) + 40ms);
+}
+
+.years-fold__paper[data-open] {
+  clip-path: inset(0 0 -90px 0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: clip-path var(--unfold) 90ms;
+}
+
+.years-fold__inner {
+  --month-min: 50px;
+  max-height: calc(100dvh - var(--nav-h));
+  padding-block: 10px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.years-fold__paper[data-open] .years-fold__inner {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) 280ms;
+}
+
+@media (min-width: 600px) {
+  .years-fold__inner {
+    --year-min: 62px;
+    --month-min: 43px;
+  }
+}
+
+/* Reduced motion: it fades in and out where it is */
+@media (prefers-reduced-motion: reduce) {
+  .years-fold__paper {
+    clip-path: inset(0 0 -90px 0);
+    opacity: 0;
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      visibility 0s var(--dur);
+  }
+
+  .years-fold__paper[data-open] {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}

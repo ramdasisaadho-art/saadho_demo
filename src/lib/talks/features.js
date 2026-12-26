@@ -53,6 +53,7 @@ export const talksPage = strictObject('The talks page', {
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage'),
   sharing: words('Sharing', 'share talk line begin copy copied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),
+  bar: words('The bar that stays', 'subjects menu'),
   places: z
     .array(strictObject('A place', { name: line, hint: line, subjects: z.array(z.string()).min(1, 'is empty: these are the subjects that stand in the place') }))
     .min(2, 'has too few places'),

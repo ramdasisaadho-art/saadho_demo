@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
-import { TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
+import { BarContext, TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { CloseTo } from './CloseTo.jsx';
@@ -9,6 +9,7 @@ import { CardsDetails } from './CardsDetails.jsx';
 import { FiltersSheet } from './find/FiltersSheet.jsx';
 import { FindDaybreak } from './find/FindDaybreak.jsx';
 import { SearchNight } from './find/SearchNight.jsx';
+import { BarStrip } from './find/StayingBar.jsx';
 import { TagsPlaces } from './find/TagsPlaces.jsx';
 import { GoOn } from './GoOn.jsx';
 import { ListOrFound, useAnswered } from './ListOrFound.jsx';
@@ -35,12 +36,13 @@ function Lost({ onAnswer }) {
  *        TalkList). It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
  * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
- * tools: { find, tags, search, filters, card, more }: what a study lays over each of them, its menus
+ * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
+ * tools: { find, tags, search, filters, card, more, bar }: what a study lays over each of them, its menus
  * The rest is the content (talks.js).
  */
 export function TalksPage({
   Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, tools, ...content
+  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, tools, ...content
 }) {
   const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
   const { words } = context;
@@ -49,6 +51,18 @@ export function TalksPage({
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
   const finds = Find.keepsList ? isAnswered : Boolean(found);
   const cards = useRef(null);
+  const bar = {
+    Bar,
+    chosen: {
+      subject: Boolean(head.subject || head.among || head.saved?.on),
+      everything: () => head.choose({ topic: null, tag: null }),
+      ways: head.ways.filter((way) => way.value).map(({ key, said }) => ({ key, said, off: () => head.choose({ [key]: null }) })),
+      clear: list.clear,
+    },
+    reading: finds || More.saysTime ? null : { within: cards, talks: list.talks },
+  };
+  // The menus of what has no place of its own in the page
+  const loose = tools && <>{tools.card}{tools.bar}</>;
   const way = useWay(list, cards);
   // How many there are is the head's to say, if it asks; that there are none is said here
   const unsaid = Find.saysCount && total > 0;
@@ -75,7 +89,7 @@ export function TalksPage({
                 {words.list.everything}
               </button>
             )}
-            {!Find.saysCount && tools?.card && <span data-part="card" data-part-in="line">{tools.card}</span>}
+            {!Find.saysCount && loose && <span data-part="card" data-part-in="line">{loose}</span>}
             {end}
           </span>
         )}
@@ -105,19 +119,21 @@ export function TalksPage({
 
   return (
     <TalksContext.Provider value={context}>
-      <div className="talks" data-wide={Find.wide || undefined}>
-        <Find {...head} search={{ ...head.search, finds }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
-          {drawn()}
-        </Find>
-        {!narrowed && !finds && (
-          <section className="talks__every" aria-labelledby="every-subject">
-            <div className="container">
-              <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>
-              <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="talks__subjects" />
-            </div>
-          </section>
-        )}
-      </div>
+      <BarContext.Provider value={bar}>
+        <div className="talks" data-wide={Find.wide || undefined}>
+          <Find {...head} search={{ ...head.search, finds }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
+            {drawn()}
+          </Find>
+          {!narrowed && !finds && (
+            <section className="talks__every" aria-labelledby="every-subject">
+              <div className="container">
+                <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>
+                <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="talks__subjects" />
+              </div>
+            </section>
+          )}
+        </div>
+      </BarContext.Provider>
     </TalksContext.Provider>
   );
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
+import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { useDismiss } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
@@ -22,6 +22,9 @@ import './more-years.css';
 export function MoreYears({ draw, ...way }) {
   const { words, talks, times, began, link } = way;
   const { bar } = useTalksContext();
+  const { Bar } = useBarContext();
+  // How they open from the bar is the bar's own, if it says so
+  const Here = Bar.Years ?? Years;
   const list = useRef(null);
   const at = useReading(list, talks.length);
   const read = talks[Math.max(at, 0)]?.published.slice(0, 7);
@@ -48,7 +51,7 @@ export function MoreYears({ draw, ...way }) {
       ))}
       <MoreFoot {...way} />
       {bar && times.length > 0 && read && createPortal(
-        <Years {...years} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>{read.slice(0, 4)}</Years>,
+        <Here {...years} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>{read.slice(0, 4)}</Here>,
         bar,
       )}
     </div>

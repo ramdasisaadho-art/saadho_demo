@@ -44,6 +44,11 @@ export const talks = {
       // A button at its foot that adds the next, and how many of all are on show
       button: {},
     },
+    // What stays at hand once the head has gone by
+    bar: {
+      // A strip under the header
+      strip: {},
+    },
   },
   attrs: {},
   holds: { title: false },
