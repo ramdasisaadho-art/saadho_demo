@@ -1,5 +1,5 @@
+import { CardDrawer } from '#studies/talks/still/CardDrawer.jsx';
 import { Among } from './Among.jsx';
-import { CardDrawer } from './CardDrawer.jsx';
 import { CardLeaf } from './CardLeaf.jsx';
 import { CardLine } from './CardLine.jsx';
 import { CardParting } from './CardParting.jsx';

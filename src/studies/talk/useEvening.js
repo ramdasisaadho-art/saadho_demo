@@ -8,10 +8,12 @@ const KEYBOARD = 120;
 /**
  * Evening over the page: a sheet of night with the talk's film lifted onto it, and the page back again. The film stays
  * where it is in the page's elements, and as large as it was laid out: it is moved and drawn smaller by a transform
- * alone, so its player is never loaded nor laid out again. Everything is a transition between two states, so a press
- * halfway turns it from where it is. How long each takes is the stylesheet's (read-dusk.css).
+ * alone, so its player is never loaded nor laid out again. Where it stays under the header (useStayingFilm.js) it is drawn
+ * smaller already, by its `scale`: this movement is within that. While it is over the page it has `data-lifted`.
+ * Everything is a transition between two states, so a press halfway turns it from where it is. How long each takes is the
+ * stylesheet's (read-dusk.css).
  *
- * sheet: the night;  place: the empty room for the film on it;  film: the film's box on the page. All refs
+ * sheet: the night;  place: the empty room for the film on it;  film: the film on the page. All refs
  * Returns { is: 'day' | 'evening' | 'leaving', fall(), leave() }. Meanwhile the page is held where it is and all of it but the
  * night and the film is out of reach.
  * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.
@@ -30,20 +32,23 @@ export function useEvening({ sheet, place, film }) {
   /** Where the film goes, from where it lies on the page. */
   const measured = useCallback(() => {
     const to = place.current.getBoundingClientRect();
-    const from = restOf(film.current);
-    return `translate(${to.left - from.x}px, ${to.top - from.y}px) scale(${to.width / from.w})`;
+    const { middle, y, w, scale } = restOf(film.current);
+    // Within its own scale, and like it from the middle of its top
+    return `translate(${(to.left + to.width / 2 - middle) / scale}px, ${(to.top - y) / scale}px) scale(${to.width / w / scale})`;
   }, [place, film]);
 
   const lift = useCallback(() => {
     const box = film.current;
     const covered = headerOver(restOf(box).y);
-    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', transformOrigin: '0 0', clipPath: `inset(${covered}px 0 0)` });
+    box.dataset.lifted = '';
+    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', clipPath: `inset(${covered}px 0 0)` });
     box.getBoundingClientRect(); // it sets out from there
   }, [film]);
 
   const putDown = useCallback(() => {
     aim.current = '';
-    Object.assign(film.current.style, { zIndex: '', transformOrigin: '', clipPath: '', transform: '', transition: '' });
+    delete film.current.dataset.lifted;
+    Object.assign(film.current.style, { zIndex: '', clipPath: '', transform: '', transition: '' });
   }, [film]);
 
   const fall = useCallback(() => {
@@ -109,6 +114,8 @@ export function useEvening({ sheet, place, film }) {
     const seen = new ResizeObserver(again);
     [sheet.current, place.current, film.current].forEach((el) => seen.observe(el));
     window.addEventListener('scroll', again, { passive: true });
+    const box = film.current;
+    box.addEventListener('filmrests', again);
     const room = window.visualViewport;
     const keyboard = () => {
       const has = room.scale < 1.01 && window.innerHeight - room.height > KEYBOARD;
@@ -122,6 +129,7 @@ export function useEvening({ sheet, place, film }) {
     return () => {
       seen.disconnect();
       window.removeEventListener('scroll', again);
+      box.removeEventListener('filmrests', again);
       room?.removeEventListener('resize', keyboard);
       room?.removeEventListener('scroll', keyboard);
     };
@@ -136,6 +144,7 @@ export function useEvening({ sheet, place, film }) {
         held.current.scroll();
       }
       now.current = 'day';
+      delete box.dataset.lifted;
       box.removeAttribute('style');
     };
   }, [film]);
@@ -145,14 +154,14 @@ export function useEvening({ sheet, place, film }) {
 
 const itself = (el) => (motion) => motion.effect.target === el && !motion.effect.pseudoElement;
 
-/** Where an element lies on the screen without its transform. */
+/** Where the film lies on the screen without its transform: the middle of its top, how wide it is laid out, and its scale. */
 function restOf(el) {
   let [x, y] = [-window.scrollX, -window.scrollY];
   for (let at = el; at; at = at.offsetParent) {
     x += at.offsetLeft;
     y += at.offsetTop;
   }
-  return { x, y, w: el.offsetWidth };
+  return { middle: x + el.offsetWidth / 2, y, w: el.offsetWidth, scale: Number(getComputedStyle(el).scale) || 1 };
 }
 
 /** How much of something that begins at y lies under the header. */

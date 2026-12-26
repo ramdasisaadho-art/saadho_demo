@@ -8,6 +8,14 @@
   transition: color var(--dur) var(--ease-tone);
 }
 
+.every-word > .pen-icon {
+  transition: rotate var(--dur-draw) var(--ease-calm);
+}
+
+.every-word[aria-expanded='true'] > .pen-icon {
+  rotate: 180deg;
+}
+
 .every-word.is-set {
   color: var(--clay-600);
 }

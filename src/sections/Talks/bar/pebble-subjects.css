@@ -1,13 +1,22 @@
 /* The pebble grown into every subject (PebbleSubjects.jsx) */
 .pebble-subjects {
-  --subject-names: 242px;
+  --opens: var(--pace);
+}
+
+.pebble-subjects > .pebble-subjects__places {
+  flex: none;
+  margin: var(--head) 0 0;
+  padding-inline: calc(var(--pad) - var(--gap) / 2);
 }
 
 .pebble-subjects__rows {
+  --line-name: var(--ink);
+  --line-word: var(--ink-2);
+  --line-on: var(--clay-600);
+  --after: 16px;
   flex: 1;
   min-height: 0;
-  margin-top: var(--head);
-  padding: 0 var(--pad) 6px;
+  padding-inline: var(--pad);
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -28,8 +37,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 28px;
-  padding: 0 var(--pad) 8px;
+  gap: 0 32px;
+  padding: 6px var(--pad) 8px;
 }
 
 .pebble-subjects__foot > * {
@@ -40,18 +49,4 @@
   align-items: center;
   min-height: 44px;
   margin-left: auto;
-}
-
-/* A window of a laptop's height has all of it under the header */
-@media (max-height: 859px) and (pointer: fine) {
-  .pebble-subjects .pebble-subjects__list {
-    --row: 28px;
-    --between: 9px;
-  }
-}
-
-@media (min-width: 700px) {
-  .pebble-subjects__foot > :first-child {
-    --way-name: 242px;
-  }
 }

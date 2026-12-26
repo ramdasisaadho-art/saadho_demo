@@ -59,6 +59,7 @@ import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
+import { CardsDrawer } from './talks/CardsDrawer.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -160,6 +161,9 @@ export const STUDIES = {
     },
     // How a talk stands in the list: { Cards }
     card: {
+      // Each film whole, by turns on the left and on the right, on a sheet of paper that slides out from under it with
+      // what is asked in the talk
+      drawer: { Cards: CardsDrawer },
       // Rows that open where they stand, as many as one likes: the film and all that is told of it
       opens: { Cards: CardsOpens },
       // What it is about leads; its film stands whole beside it, growing out of the paper

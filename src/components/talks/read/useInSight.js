@@ -15,7 +15,7 @@ import { useReadAlong } from './useReadAlong.js';
 export function useInSight(list, { text, film, find }, { isOpen = true, begins = false, pace } = {}) {
   const { lines } = text;
   const { now } = film;
-  const along = useReadAlong({ list, now, isOn: film.isOn && isOpen, key: lines, pace });
+  const along = useReadAlong({ list, now, isOn: film.isOn && isOpen, stays: film.stays, key: lines, pace });
 
   // Opened by a search, the page is there at once; and again when the letters have come, which move it
   const isArriving = useRef(true);

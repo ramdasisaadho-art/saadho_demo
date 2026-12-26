@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { Button } from '#components/Button.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { bring, isInSight, lineIn } from '#components/talks/read/readingRoom.js';
+import { ToNow } from '#components/talks/read/ToNow.jsx';
 import { useInSight } from '#components/talks/read/useInSight.js';
 import { cx } from '#lib/cx.js';
 import { BeadPassage } from './BeadPassage.jsx';
@@ -212,21 +213,17 @@ export function ReadBeads({ words, text, film, find, asked, share, page }) {
         <Ornament name="rudraksha-tassel" className="read-beads__tassel" />
         {text.isRaw && <p className="read-beads__raw t-meta">{words.raw}</p>}
       </div>
-      {isElsewhere && (
-        <button
-          type="button"
-          className="read-beads__back t-body-s arrive"
-          onClick={() => {
-            if (open.has(now)) return back();
-            aim.current = { line: film.now };
-            hold();
-            setShut(false);
-          }}
-        >
-          <Ornament name="flame" />
-          {words.toNow}
-        </button>
-      )}
+      <ToNow
+        isOn={isElsewhere}
+        words={words}
+        page={page}
+        onClick={() => {
+          if (open.has(now)) return back();
+          aim.current = { line: film.now };
+          hold();
+          setShut(false);
+        }}
+      />
     </section>
   );
 }

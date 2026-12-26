@@ -68,7 +68,8 @@
 /* ---------- The sky ---------- */
 .find-daybreak__sky {
   position: absolute;
-  inset: 0;
+  /* While lines fold away (useRoomOpens) it reaches as far as one still sees them */
+  inset: 0 0 calc(-1 * var(--folds, 0px));
   overflow: hidden;
   background: var(--night);
   mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
@@ -80,7 +81,7 @@
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it */
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
-  translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
+  translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift) + var(--unfolds, 0px));
   transition: translate var(--sky);
 }
 
@@ -100,7 +101,7 @@
   inset: calc(var(--search) + var(--field-h) - 16px) 0 -400px;
   background: linear-gradient(transparent, var(--paper) 90px);
   opacity: 0;
-  translate: 0 calc(-1 * var(--lift));
+  translate: 0 calc(var(--unfolds, 0px) - var(--lift));
   transition:
     opacity var(--dur-slow) var(--ease-tone),
     translate var(--sky);
@@ -148,7 +149,7 @@
 .find-daybreak__night {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--sun) - 20px);
+  height: calc(var(--sun) - 20px + var(--unfolds, 0px));
   background: linear-gradient(var(--night) 40%, transparent);
   opacity: 0;
   transition: opacity var(--dur-settle) var(--ease-tone);
@@ -305,7 +306,7 @@
 
 /* …and the header stands over the night no further down than to the field */
 .keeps-tags.is-found .find-daybreak__night {
-  height: calc(var(--search) + var(--field-h) - var(--risen));
+  height: calc(var(--search) + var(--field-h) - var(--risen) + var(--unfolds, 0px));
 }
 
 .keeps-tags.is-found .find-daybreak__sky {
