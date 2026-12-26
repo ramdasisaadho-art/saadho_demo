@@ -1,0 +1,16 @@
+/* The piece at work: alone, large, or side by side in all it is asked for (Stages.jsx) */
+.stages {
+  --stage-least: 15rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--stage-least), 100%), 1fr));
+  gap: 1px;
+  min-height: var(--stages-h, 100dvh);
+}
+
+.stages[data-wide] {
+  --stage-least: 22rem;
+}
+
+.stages .stage {
+  min-height: 13rem;
+}

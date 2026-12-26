@@ -1,0 +1,59 @@
+/* One piece's page (PiecePlay.jsx) */
+.piece-play {
+  --stages-h: min(56dvh, 34rem);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 20px var(--gutter) 56px;
+}
+
+.piece-play__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+}
+
+.piece-play__back {
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .piece-play__back:hover {
+    color: var(--clay-600);
+  }
+}
+
+.piece-play__stage {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.piece-play__room {
+  display: block;
+  height: 75dvh;
+  margin-inline: auto;
+  border: 0;
+}
+
+.piece-play__wrong {
+  padding: var(--gutter);
+  color: var(--clay-600);
+}
+
+/* A phone keeps the piece in sight while the tools are used */
+@media (max-width: 640px) {
+  .piece-play {
+    --stages-h: 40dvh;
+    padding-inline: 16px;
+  }
+
+  .piece-play__stage {
+    position: sticky;
+    z-index: 1;
+    top: 8px;
+  }
+}
