@@ -20,6 +20,9 @@ const PEN = {
 /** Each stroke of the pen is a path of its own, so that one may move. */
 const strokesOf = (path) => path.split(/(?=M)/);
 
+/** The names of all the signs. */
+export const PEN_NAMES = Object.keys(PEN);
+
 /** name: one of PEN. Its size is the parent's to set (--pen, 20px without). */
 export function PenIcon({ name, className }) {
   const [box, path] = PEN[name];

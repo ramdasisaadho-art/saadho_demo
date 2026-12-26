@@ -11,7 +11,7 @@ const MOST_GUESSED = 0.5;
  *   film       the props of its <Film> (useTalkFilm)
  *   second     where it is, or will begin; null at its beginning
  *   isPlaying  it runs just now
- *   play(at), pause()
+ *   play(at), pause(), subtitles(shown): useFilm's
  *   clock()    the exact second, for what moves with it: to be asked in each frame
  */
 export function usePlaying(talk, at) {
@@ -32,7 +32,7 @@ export function usePlaying(talk, at) {
       setPlaying(runs);
     },
   });
-  const { on, play: start, pause } = film.film;
+  const { on, play: start, pause, subtitles } = film.film;
   useEffect(() => {
     if (!on) hear(null);
   }, [on]);
@@ -46,5 +46,5 @@ export function usePlaying(talk, at) {
     },
     [start],
   );
-  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, play, pause, clock };
+  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, play, pause, subtitles, clock };
 }

@@ -1,0 +1,130 @@
+/* The subjects a line each (SubjectList.jsx, `rows`): the names in one straight column, to be read down, and
+   beside each its tags. Only room parts one place from the next. On a low screen it makes itself lower, so that
+   all of it is in sight at once. --subject-names: how wide the names' column is, its room included */
+.subject-list--rows {
+  --subject-rule: 0px;
+  --row: clamp(26px, 26px + (100vh - 640px) * 0.025, 36px);
+  --between: clamp(8px, 8px + (100vh - 640px) * 0.03, 22px);
+  /* Between one tag and the next, all of it to press */
+  --word-gap: 22px;
+  /* As quiet as can still be read (4.5:1) */
+  --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  --subject-words: var(--quiet);
+  /* No larger than the films' own titles, which are what the page is for */
+  --type-highlight-size: var(--type-statement-s-size);
+  --type-highlight-lh: var(--type-statement-s-lh);
+}
+
+.subject-list--rows .subject-list__item {
+  display: grid;
+  grid-template-columns: var(--subject-names, 250px) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.subject-list--rows .subject-list__item.begins {
+  padding-top: var(--between);
+}
+
+.subject-list--rows .subject-list__row {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--row);
+  padding: 0;
+}
+
+.subject-list--rows .subject-list__row.is-among .subject-list__name {
+  color: var(--clay-600);
+}
+
+.subject-list--rows .subject-list__words {
+  --word: var(--row);
+  column-gap: 0;
+  margin-inline: calc(var(--word-gap) / -2);
+  padding: 0;
+}
+
+.subject-list--rows .subject-list__words li:not(:last-child)::after {
+  content: none;
+}
+
+.subject-list--rows .subject-list__word {
+  position: relative;
+  padding-inline: calc(var(--word-gap) / 2);
+}
+
+.subject-list--rows .subject-list__word[aria-current] span {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+/* On show: the brush's line under it, close to the letters however high the line is */
+.subject-list--rows .subject-list__row::before {
+  content: none;
+}
+
+.subject-list--rows :is(.subject-list__row, .subject-list__word)[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(50% - var(--type-statement-s-size) * var(--type-statement-s-lh) / 2 - 2px);
+  height: 5px;
+  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
+}
+
+.subject-list--rows .subject-list__word[aria-current]::after {
+  inset: auto calc(var(--word-gap) / 2) calc(50% - var(--type-body-s-size) * var(--type-body-s-lh) / 2 - 2px);
+}
+
+/* How many there are: beside the name, in no one's way, and only of what one is at; of everything always.
+   It is read aloud all the same */
+.subject-list--rows .subject-list__count {
+  position: absolute;
+  left: calc(100% + 10px);
+  color: var(--quiet);
+}
+
+@media (hover: hover) {
+  .subject-list--rows .subject-list__item:has(.subject-list__words) .subject-list__count {
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+
+  .subject-list--rows .subject-list__item:is(:hover, :has(:focus-visible)) .subject-list__count {
+    opacity: 1;
+  }
+
+  .subject-list--rows .subject-list__item:is(:hover, :has(:focus-visible)) {
+    --subject-words: var(--ink-2);
+  }
+}
+
+/* A narrow page keeps nearly all of them to one line */
+@media (max-width: 1023px) {
+  .subject-list--rows {
+    --word-gap: 16px;
+  }
+}
+
+/* A finger's: each reaches a little into the lines over it and under it */
+@media (pointer: coarse) {
+  .subject-list--rows {
+    --row: 35px;
+  }
+
+  .subject-list--rows .subject-list__row > .subject-list__name::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .subject-list--rows .subject-list__word > span::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .subject-list--rows .subject-list__word:not([aria-current])::after {
+    content: none;
+  }
+}

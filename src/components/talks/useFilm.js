@@ -19,7 +19,7 @@ let stopOther = null;
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
- * onEnd:   () => void, at its end, instead of taking the player away: then that is to be done with stop()
+ * onEnd:   (stop) => void, at its end: what is to go with it calls stop() itself (may be left out)
  * Returns:
  *   on           the player is there (draw its frame)
  *   begun        there is something to see in it: until then its still may stay in sight
@@ -27,6 +27,7 @@ let stopOther = null;
  *   pause()      holds it where it is
  *   isPlaying()  whether it plays right now
  *   stop()       takes the player away
+ *   subtitles(shown)  false: YouTube's own subtitles are kept off the film, true: they are as its viewer has them
  *   frame        the <iframe>'s props
  */
 export function useFilm({ talk, onTime, onPlaying, onEnd }) {
@@ -36,6 +37,7 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
   // What it last said it was doing
   const doing = useRef(null);
   const tell = useRef({});
+  const isBare = useRef(false);
   useEffect(() => {
     tell.current = { onTime, onPlaying, onEnd };
   });
@@ -67,13 +69,26 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
     asked.current.push(setTimeout(() => setBegun(true), PATIENCE));
   };
 
+  // YouTube documents no way to do this. Its player lets go of what draws subtitles, and takes it back with the choice
+  // its viewer had made, on or off (tried December 2026). Should it stop listening, the subtitles just stay
+  const subtitles = useCallback(
+    (shown) => {
+      isBare.current = !shown;
+      command(shown ? 'loadModule' : 'unloadModule', ['captions']);
+    },
+    [command],
+  );
+
   useEffect(() => {
     if (!on) return;
     const heard = (e) => {
       if (e.source !== frame.current?.contentWindow) return;
       let info;
       try {
-        info = JSON.parse(e.data)?.info;
+        const told = JSON.parse(e.data);
+        info = told?.info;
+        // Its subtitles are there only a moment after it has begun
+        if (told?.event === 'apiInfoDelivery' && isBare.current) subtitles(false);
       } catch {
         return;
       }
@@ -84,7 +99,9 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
         // While it waits for more of the film it goes on as it was
         if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
       }
-      if (info?.playerState === ENDED) (tell.current.onEnd ?? stop)();
+      if (info?.playerState !== ENDED) return;
+      if (tell.current.onEnd) tell.current.onEnd(stop);
+      else stop();
     };
     window.addEventListener('message', heard);
     return () => {
@@ -95,7 +112,7 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
       tell.current.onPlaying?.(false);
       if (stopOther === stop) stopOther = null;
     };
-  }, [on, stop]);
+  }, [on, stop, subtitles]);
 
   return {
     on,
@@ -104,6 +121,7 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
     pause,
     isPlaying: () => doing.current === PLAYING,
     stop,
+    subtitles,
     frame: on && {
       ref: frame,
       title: talk.title,
