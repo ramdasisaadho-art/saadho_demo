@@ -21,7 +21,7 @@ import './find-poem.css';
  * The words are `poem` in content/site/talks.yaml.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindPoem({ words, subject, everything, saved, topics, among, ways, choose, count, search, tools, list }) {
+export function FindPoem({ words, subject, everything, saved, topics, among, ways, choose, count, search, list }) {
   const topic = topics.find((t) => t.open);
   const lines = linesOf(words.poem.lines, topics);
   const hydrated = useHydrated();
@@ -45,7 +45,6 @@ export function FindPoem({ words, subject, everything, saved, topics, among, way
   return (
     <div className="find-poem container">
       <div className="find-poem__head" data-part="find" ref={head}>
-        {tools}
         {finding && <h1 className="visually-hidden">{words.heads.title}</h1>}
         {!finding && !one && (
           <div className="find-poem__whole">
@@ -112,6 +111,7 @@ export function FindPoem({ words, subject, everything, saved, topics, among, way
     </div>
   );
 }
+FindPoem.takesBarSearch = true;
 
 /** The lines, each word with the subject it leads to; a subject with no talk just now is left out. */
 function linesOf(lines, topics) {

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { useStroke } from '#sections/Talks/find/useStroke.js';
 import { useWordsGlide } from './useWordsGlide.js';
-import { useWordsThatFit } from './useWordsThatFit.js';
+import { useWordsThatFit } from '#sections/Talks/find/useWordsThatFit.js';
 import './word-line.css';
 
 /**
@@ -17,12 +17,11 @@ import './word-line.css';
  *        line where one is too narrow. Empty or left out: the line is as ever
  * quiet: the words step back: they aren't what is looked for
  * stroke: a ref to the line one writes on, which the brush's line becomes while isWriting (useStroke.js)
- * away: the words are in the index (carryWords.js); only the first of `words` stays, and says how many there are
- * carried: a ref, true while they are brought there or back
+ * away: the five places stand in its place (FindLine)
  * list: a ref to the words' list
  * label: what the line is, read aloud
  */
-export function WordLine({ words, other, found, quiet, stroke, isWriting, away, carried, list, label, className }) {
+export function WordLine({ words, other, found, quiet, stroke, isWriting, away, list, label, className }) {
   const own = useRef(null);
   const line = list ?? own;
   const on = other ? { ...other, on: true } : words.find((word) => word.on);
@@ -40,29 +39,25 @@ export function WordLine({ words, other, found, quiet, stroke, isWriting, away, 
 
   const shown = fit ? fit.keys.map((key) => told.find((word) => word.key === key)).filter(Boolean) : told;
   const out = [...told.filter((word) => !shown.includes(word)), ...[...met.values()].filter(({ key }) => !told.some((word) => word.key === key))];
-  useWordsGlide(line, fit, carried);
-  const bare = useStroke(line, on?.key, fit, stroke, isWriting, carried);
+  useWordsGlide(line, fit);
+  const bare = useStroke(line, on?.key, fit, stroke, isWriting);
 
   return (
-    <nav className={cx('word-line', quiet && 'is-quiet', answers && 'is-found', bare && 'is-bare', away && 'is-away', className)} aria-label={label}>
+    <nav className={cx('word-line', quiet && 'is-quiet', answers && 'is-found', bare && 'is-bare', className)} aria-label={label} data-away={away || undefined} inert={away}>
       <ul className="word-line__words t-body-s" ref={line} data-measured={fit ? '' : undefined} data-lines={fit?.lines}>
         {[...shown, ...out].map((word) => {
           const Tag = word.link ? 'a' : 'span';
           const { isAnswer, counted } = met.get(word.key) ?? {};
-          const stays = word === words[0];
-          const count = stays && !isAnswer ? word.count : counted;
           return (
             <li
               key={word.key}
               data-key={word.key}
               className={cx('word-line__item', word.key === on?.key && 'is-on')}
-              data-stays={stays || undefined}
               data-out={out.includes(word) || undefined}
-              inert={away && !stays}
             >
               <Tag className="word-line__word" {...word.link} aria-current={word.on ? 'true' : undefined}>
                 <span className="word-line__name">{word.name}</span>
-                {count !== undefined && <span className={cx('word-line__count', (isAnswer || (stays && away)) && 'is-told')}>{count}</span>}
+                {counted !== undefined && <span className={cx('word-line__count', isAnswer && 'is-told')}>{counted}</span>}
               </Tag>
             </li>
           );

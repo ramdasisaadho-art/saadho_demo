@@ -1,0 +1,146 @@
+/* The topics as films (FacesDoors.jsx) */
+.faces-doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  padding-top: 10px;
+}
+
+@media (min-width: 700px) {
+  .faces-doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 24px;
+  }
+}
+
+@media (min-width: 900px) {
+  .faces-doors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .faces-doors {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.faces-doors__one {
+  position: relative;
+  color: var(--ink);
+}
+
+.faces-doors__picture {
+  position: relative;
+}
+
+.faces-doors__name {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0 4px;
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* The picture is the name's too, until its words lie on it */
+.faces-doors__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.is-open > .faces-doors__name::after {
+  content: none;
+}
+
+.faces-doors__one:is(.is-on, .is-open) > .faces-doors__name {
+  color: var(--clay-600);
+}
+
+.faces-doors__words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--shade) 74%, transparent);
+  color: var(--on-dark);
+  opacity: 0;
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+.is-open .faces-doors__words {
+  opacity: 1;
+}
+
+.faces-doors__words button {
+  min-height: 32px;
+  padding-inline: 8px;
+}
+
+.faces-doors__words.is-long button {
+  min-height: 21px;
+}
+
+.faces-doors__words button[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .faces-doors__words button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .faces-doors__one:hover > .faces-doors__name {
+    color: var(--clay-600);
+  }
+}
+
+/* A phone's small still has no room for five words: the open one takes the whole row */
+@media (max-width: 699px) {
+  .faces-doors {
+    grid-auto-flow: dense;
+  }
+
+  .faces-doors__one.is-open {
+    grid-column: 1 / -1;
+  }
+
+  .faces-doors__words.faces-doors__words button {
+    min-height: 35px;
+    padding-inline: 12px;
+  }
+}
+
+/* On the pebble's paper all fifteen are in sight, and the open one takes two places in its row */
+@media (min-width: 700px) {
+  .pebble-home .faces-doors {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+
+  .pebble-home .faces-doors__one.is-open {
+    grid-column: span 2;
+  }
+
+  .pebble-home .faces-doors__words.is-long {
+    padding-inline: 0;
+  }
+
+  .pebble-home .faces-doors__words.is-long button {
+    padding-inline: 3px;
+  }
+
+  /* As high as the others in its row */
+  .pebble-home .is-open > .faces-doors__picture > .talk-still {
+    aspect-ratio: auto;
+    height: 84px;
+  }
+}

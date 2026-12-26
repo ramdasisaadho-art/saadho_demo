@@ -44,32 +44,14 @@
   display: none;
 }
 
-/* The page around it: the film and what is said, then what it is about */
+/* The page around it: under the film what is said, then what it is about */
 .read-dusk-page {
-  --page-w: var(--container);
-  --page-areas: 'film' 'read' 'about' 'asked';
+  --page-areas: 'read' 'about' 'asked';
 }
 
 @media (min-width: 700px) {
   .read-dusk__rest {
     --lines: 2;
-  }
-}
-
-/* In a low window too, or the film would push the sentence under the bottom bar */
-@media (min-width: 1024px), (min-width: 800px) and (orientation: landscape) {
-  .read-dusk-page {
-    --page-areas: 'film about' 'read about' 'asked about';
-    --page-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
-    --page-rows: auto auto 1fr;
-    --page-gap: clamp(28px, 4vw, 48px);
-  }
-}
-
-/* The column under the film is narrow there */
-@media (min-width: 1024px) and (max-width: 1199px), (min-width: 800px) and (max-width: 1199px) and (orientation: landscape) {
-  .read-dusk__rest {
-    --lines: 3;
   }
 }
 
@@ -353,9 +335,7 @@
    All that is said is there to read, in both languages; there is no evening */
 @media (scripting: none) {
   .read-dusk-page {
-    --page-areas: 'film' 'about' 'read' 'asked';
-    --page-columns: minmax(0, 1fr);
-    --page-rows: none;
+    --page-areas: 'about' 'read' 'asked';
   }
 
   .read-dusk__rest {

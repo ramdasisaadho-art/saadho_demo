@@ -1,0 +1,84 @@
+/* The first film of the talks, two ways that were not chosen (FirstQuestion.jsx, FirstWide.jsx). The third is the
+   site's own (src/sections/Talks/CardsDetails.jsx) */
+.first-film {
+  --type-strong-weight: var(--type-meta-weight);
+  --quiet: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
+  display: grid;
+  gap: 15px 28px;
+  min-width: 0;
+}
+
+.first-film__film {
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.first-film__words {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+
+.first-film__title a {
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+.first-film__title a:lang(hi) {
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .first-film__title a:hover {
+    color: var(--clay-600);
+  }
+}
+
+.first-film__meta {
+  margin-top: 6px;
+  color: var(--quiet);
+}
+
+.first-film__asked {
+  --type-statement-s-size: var(--type-statement-m-size);
+  --type-statement-s-lh: var(--type-statement-m-lh);
+  --question-ink: var(--ink-2);
+  --lines: 5;
+  margin-block: 22px 14px;
+  color: var(--ink-2);
+}
+
+.first-film__asked .talk-question__flame {
+  top: 9px;
+}
+
+.first-film--wide .first-film__meta {
+  margin-top: 0;
+}
+
+.first-film--wide .first-film__title {
+  margin-top: 8px;
+}
+
+.first-film__said {
+  margin-block: 12px 10px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .first-film {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .first-film--wide {
+    grid-template-columns: 1.85fr 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .first-film__asked {
+    --type-statement-s-size: var(--type-highlight-size);
+    --lines: 4;
+  }
+}

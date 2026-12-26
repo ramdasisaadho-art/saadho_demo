@@ -7,11 +7,11 @@
   }
 }
 
-.talk-page__film {
+.talk-page__screen {
   view-transition-name: film;
 }
 
-:root[data-way-over] .talk-page__film {
+:root[data-way-over] .talk-page__screen {
   view-transition-name: none;
 }
 

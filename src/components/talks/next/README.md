@@ -7,8 +7,8 @@ of it is one React component; `NextRows.jsx` is the one the page has.
 
     STUDIES.talk.next = { light: { Next: NextLight } }
 
-It is then in the menu `next: rows ⌄` on `/study/talks/<slug>`, and `?next=light` shows it. The menu is the page's to
-draw. **Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
+It is then in the Studies panel of `/study/talks/<slug>`, and `?next=light` shows it.
+**Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
 
 | Prop | What it is |
 |---|---|
@@ -25,6 +25,11 @@ Which they are, and why, is worked out as the site is built (`src/lib/talks/next
 (`related`, `fullTalk`, `copyOf`: `src/lib/talks/talk.js`), then the subjects and the words that talks share. `nextOf(id,
 { most, fits })` gives more of them, or only some.
 
+**At the film's end.** A design may bring `AtEnd` too, or that alone (then the page's own `Next` stays):
+`{ AtEnd: HushMoon }`. It is drawn on the film's still once the film is over and YouTube's player is gone, never over
+it, and is given the same, with `onAgain()`: the film once more, from its beginning. The still's own sign to play is
+put away meanwhile, so it has a button for that, the first in it: the keyboard goes there from the player.
+
 **Something only a design being tried needs** is made in `src/studies/StudyTalk.astro`, in `forNext`: each thing in it is a
 prop. So no finished page carries it. When the design is picked it moves to `talkPages.js`.
 
@@ -32,8 +37,8 @@ prop. So no finished page carries it. When the design is picked it moves to `tal
 say which picture: `data-next` on what holds the link and its picture, and `data-becomes-film` on the picture, if it isn't
 the only `TalkStill` there. That one is shown as it is at the moment the page is left.
 
-**Its room** is as wide as the page's column, which the design of `read` decides. One that needs more takes it itself. The
-room over it is the design's own too.
+**Its room** is as wide as the page, which is as wide as its film. One that needs more takes it itself. The room over it is
+the design's own too. While the film still plays it stays in sight over this too (`../useStayingFilm.js`).
 
 **The rules a design keeps:** those of AGENTS.md. It draws the same in the built page and as the browser takes over; each
 talk is one link; with script off all of them can be reached.

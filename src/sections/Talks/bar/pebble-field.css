@@ -1,0 +1,79 @@
+/* The search on the pebble's paper (PebbleField.jsx). The magnifier goes before it to its beginning, and what is
+   written stands right after that wherever it goes (usePebbleShape: --sign-x, --field-w, --stop-x) */
+.pebble-field {
+  --field-ink: var(--ink);
+  --field-quiet: var(--ink-2);
+  --pen: 19px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--field-w, 200px);
+  height: var(--high);
+  translate: calc(var(--sign-x, 0px) + 12px) var(--line-y, 0);
+  opacity: 0;
+  transition:
+    translate var(--pace),
+    opacity 100ms var(--ease-tone);
+}
+
+.pebble-field__field {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Folded, words that are too long are seen to go on */
+.pebble-field__field input {
+  text-overflow: ellipsis;
+}
+
+.pebble-field__stop {
+  --pen: 14px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: var(--high);
+  color: var(--ink-2);
+  translate: var(--stop-x, 0) var(--line-y, 0);
+  opacity: 0;
+  transition:
+    translate var(--pace),
+    opacity 120ms var(--ease-tone);
+}
+
+.pebble[data-field] .pebble-field {
+  opacity: 1;
+  transition:
+    translate var(--pace),
+    opacity var(--dur) var(--ease-tone) 160ms;
+}
+
+.pebble[data-field] .pebble-field__stop {
+  opacity: 1;
+  transition:
+    translate var(--pace),
+    color var(--dur) var(--ease-tone),
+    opacity var(--dur-draw) var(--ease-tone) 200ms;
+}
+
+.pebble-field__stop .pen-icon {
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.pebble-field__measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+}
+
+@media (hover: hover) {
+  .pebble-field__stop:hover {
+    color: var(--clay-600);
+  }
+
+  .pebble-field__stop:hover .pen-icon {
+    rotate: calc(90deg * var(--motion));
+  }
+}

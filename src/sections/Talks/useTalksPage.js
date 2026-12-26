@@ -7,7 +7,7 @@ import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.j
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
 import { partOf, startAt, timesOf } from '#lib/talks/times.js';
-import { useReturn } from './useReturn.js';
+import { keepPlace, useReturn } from './useReturn.js';
 import { fetched, useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
@@ -20,7 +20,8 @@ const follow = (tell) => {
     window.removeEventListener('popstate', tell);
   };
 };
-/** push: a step of its own, which Back undoes;  state: { topic, searching, begun, more, newer, y }, kept with the step */
+/** push: a step of its own, which Back undoes;  state: { topic, searching, fromBar, begun, more, newer }, kept with the step
+    (and what useReturn keeps there) */
 function write(address, push, state) {
   if (push) window.history.pushState(state, '', address);
   else window.history.replaceState({ ...window.history.state, ...state }, '', address);
@@ -68,6 +69,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   // finds them there
   const more = useSyncExternalStore(follow, () => window.history.state?.more ?? 0, () => 0);
   const newer = useSyncExternalStore(follow, () => window.history.state?.newer ?? 0, () => 0);
+  // …and that the search it stands for began in the bar that stays, deep in the list
+  const fromBar = useSyncExternalStore(follow, () => Boolean(window.history.state?.fromBar), () => false);
   useReturn();
   const written = useMemo(() => {
     const [pathname, search = ''] = where.split('?');
@@ -118,7 +121,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
   const listed = (on ?? built.talks).slice(part.first, part.end);
   const times = useMemo(() => (jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [jumps, on]);
-  const texts = useTexts(built.talks, Cards.needsTexts && listed);
+  const texts = useTexts(built, Cards.needsTexts && listed);
 
   useEffect(() => {
     const now = chosen ? say(words.titleOn, { subject: names[chosen] }) : title;
@@ -137,13 +140,14 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       setTyped(null);
       asked.current = Object.keys(change).some((key) => key !== 'q' && key !== 'place');
       // An empty search over the list is no step to come back to: the choice takes its place
-      const instead = Find.keepsList && moves && choice.q === '';
+      const instead = (Find.keepsList || fromBar) && moves && choice.q === '';
       // For the way back, as for a time (`begin`)
-      if (Tags.stays && moves && !instead) window.history.replaceState({ ...window.history.state, y: Math.round(window.scrollY) }, '');
-      write(addressOf(next, base, window.location.search), moves && !instead, { topic: next.topic, more: 0, newer: 0, ...(instead && { searching: false }) });
-      if (moves && !Tags.stays) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (moves && !instead) keepPlace(fromBar);
+      write(addressOf(next, base, window.location.search), moves && !instead, { topic: next.topic, more: 0, newer: 0, ...(instead && { searching: false, fromBar: false }) });
+      // From the bar's finds the list turns first, and then begins under the header (ListOrFound)
+      if (moves && !Tags.stays && !fromBar) window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    [Find, Tags, choice, base, language, length],
+    [Find, Tags, choice, base, language, length, fromBar],
   );
 
   /** Begins the list at a time (times.js), a step that Back undoes; with none, at its newest. */
@@ -151,7 +155,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     (time) => {
       const address = addressOf({ ...choice, from: time }, base, window.location.search);
       const goes = address !== window.location.pathname + window.location.search;
-      if (goes) window.history.replaceState({ ...window.history.state, y: Math.round(window.scrollY) }, '');
+      if (goes) keepPlace();
       write(address, goes, { topic, more: 0, newer: 0 });
     },
     [choice, base, topic],
@@ -210,14 +214,14 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     ...(chosen ? [chosen] : (among ?? [])).map((key) => names[key]),
     ...ways.filter(({ value }) => value).map(({ value, options }) => options.find((option) => option.value === value).label),
   ];
-  const type = (q) => (q || Find.keepsList || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
+  const type = (q) => (q || Find.keepsList || fromBar || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
   // Opened as a step, it closes as Back would. Where the list stood there all the while and the reader has
   // moved on through it, they stay where they are
   const close = () => {
     const { searching, begun = window.scrollY } = window.history.state ?? {};
-    if (Find.keepsList && !q?.trim() && Math.abs(window.scrollY - begun) > 2) {
+    if ((Find.keepsList || fromBar) && !q?.trim() && Math.abs(window.scrollY - begun) > 2) {
       setTyped(null);
-      write(addressOf({ ...choice, q: null }, base, window.location.search), false, { topic, searching: false });
+      write(addressOf({ ...choice, q: null }, base, window.location.search), false, { topic, searching: false, fromBar: false });
     } else if (searching) window.history.back();
     else choose({ q: null });
   };
@@ -245,18 +249,20 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       goOn: left && { talk: left, ...placeIn(kept, left) },
       search: {
         q,
+        fromBar,
         wake: () => {
           importFound().catch(() => {});
           ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
         },
         // What useFound is given of the page, for a search that shows an answer of its own
         scope: { talks, topics, chosen: within, narrowed: told.length > 0, inFilms: words.features.said },
-        // atTop: also where the list stays, the page goes to its top
-        open: ({ atTop = !Find.keepsList } = {}) => {
-          const stays = Find.keepsList && { more, newer, begun: atTop ? 0 : Math.round(window.scrollY) };
+        // atTop: also where the list stays, the page goes to its top;  fromBar: nothing changes, whatever the head,
+        // until there is an answer (ListOrFound)
+        open: ({ fromBar = false, atTop = !Find.keepsList && !fromBar } = {}) => {
+          const stays = (Find.keepsList || fromBar) && { more, newer, begun: atTop ? 0 : Math.round(window.scrollY) };
           // For the way back, as for a time (`begin`)
-          if (atTop) window.history.replaceState({ ...window.history.state, y: Math.round(window.scrollY) }, '');
-          write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true, ...stays });
+          if (atTop || fromBar) keepPlace(fromBar);
+          write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true, ...(fromBar && { fromBar }), ...stays });
           if (atTop) window.scrollTo({ top: 0, behavior: 'instant' });
         },
         type,

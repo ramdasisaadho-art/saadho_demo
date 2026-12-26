@@ -6,6 +6,7 @@
   /* The page's own paper, its grain as faint (base.css), for what the words go up under */
   --sheet: linear-gradient(color-mix(in srgb, var(--paper) 65%, transparent) 0 0), var(--paper-grain), var(--paper);
   position: relative;
+  margin-top: 40px;
 }
 
 /* ---------- All of it at once: as the FAQ's own control stands and looks ---------- */
@@ -57,146 +58,26 @@
   padding-block: 10px;
 }
 
-/* The way back to what is being said, over the foot of the screen */
-.read-beads__back {
-  position: sticky;
-  bottom: calc(var(--said-foot, 0px) + 14px);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  min-height: 44px;
-  margin: 12px auto 0;
-  padding: 0 20px 0 16px;
-  border-radius: var(--r-pill);
-  background: var(--paper-grain), var(--paper-sheet);
-  box-shadow: var(--shadow-pop);
-  color: var(--clay-600);
-}
-
 /* ---------- The page around it ---------- */
 .read-beads-page {
   --said-head: 52px;
-  --bar: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
-  --said-top: var(--nav-h);
-  --said-foot: calc(var(--bar) + 26px);
-  /* What stands over the mala goes by with the page; while a word is looked for its field stays */
-  --head-top: calc(var(--said-top) - var(--said-head));
-  /* The name of the passage one reads in stays over its words, and takes so much of the room */
+  /* What stands over the mala goes by with the page, up behind the header. The name of the passage one reads in stays over
+     its words, and takes so much of the room */
+  --head-top: calc(var(--nav-h) - var(--said-head));
   --name-place: sticky;
-  --name-top: var(--said-top);
+  --name-top: var(--film-foot);
   --name-room: 76px;
   /* Script holds the reader's place (Glide.jsx), in every browser alike */
   overflow-anchor: none;
 }
 
+/* While a word is looked for its field stays instead */
 .read-beads-page:has(.read-beads.is-finding) {
-  --said-top: calc(var(--nav-h) + var(--said-head));
-}
-
-/* The bottom bar steps aside (lib/breakpoints.js, TABBAR_HIDDEN) */
-@media (max-height: 520px) {
-  .read-beads-page {
-    --bar: 0px;
-  }
-}
-
-/* An upright screen: the film stays on top, whole, playing or not, and leaves with the talk. Under it stays one thing:
-   the name of the passage one reads in, or the field while a word is looked for */
-@media (max-width: 859px) and (max-aspect-ratio: 5/6) {
-  .read-beads-page {
-    --film-place: sticky;
-    --film-z: 3;
-    --film-top: var(--nav-h);
-    --film-paper: '';
-    --said-top: calc(var(--nav-h) + var(--film-h));
-  }
-
-  .read-beads-page:has(.read-beads.is-finding) {
-    --said-top: calc(var(--nav-h) + var(--film-h) + var(--said-head));
-    --name-place: relative;
-    --name-top: auto;
-    --name-room: 0px;
-  }
-}
-
-@media (max-width: 859px) {
-  .read-beads {
-    margin-top: 44px;
-  }
-}
-
-/* A little wider than a phone the film has the words' own edges, which leaves more of the height for them */
-@media (min-width: 560px) {
-  .read-beads-page {
-    --film-bleed: 0px;
-    --film-r: var(--r-md);
-  }
-}
-
-/* A screen that lies on its side has no room over the words, but beside them. What the film is about goes by under it */
-@media (min-width: 860px), (min-width: 540px) and (min-aspect-ratio: 5/6) {
-  .read-beads-page {
-    --page-w: var(--container);
-    --page-areas: 'film read' 'about read' '. asked';
-    --page-columns: repeat(2, minmax(0, 1fr));
-    --page-rows: auto 1fr auto;
-    --page-gap: 28px;
-    --asked-space: 56px;
-    --film-bleed: 0px;
-    --film-r: var(--r-md);
-    --film-place: sticky;
-    --film-z: 3;
-    --film-top: var(--nav-h);
-    --film-paper: '';
-  }
-
-  .read-beads {
-    margin-top: 0;
-  }
-}
-
-/* …and where it is high enough, what stands over the mala stays too */
-@media (min-width: 860px) and (min-height: 521px), (min-width: 540px) and (min-aspect-ratio: 5/6) and (min-height: 521px) {
-  .read-beads-page {
-    --head-top: var(--nav-h);
-    --said-top: calc(var(--nav-h) + var(--said-head) + 8px);
-  }
-}
-
-@media (min-width: 860px) {
-  .read-beads-page {
-    --page-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
-    --page-gap: 32px;
-  }
-}
-
-/* The film stays with what it is about, where the screen has room for both */
-@media (min-width: 860px) and (min-height: 760px) {
-  .read-beads-page {
-    --main: block;
-    --page-areas: 'main read' 'asked asked';
-    --page-rows: none;
-    --main-place: sticky;
-    --film-place: static;
-    --film-top: calc(var(--nav-h) + 12px);
-    --film-paper: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .read-beads-page {
-    --page-columns: minmax(0, 1.5fr) minmax(400px, 1fr);
-    --page-gap: 64px;
-    --bar: 0px;
-  }
-}
-
-@media (min-width: 1024px) and (min-height: 760px) {
-  .read-beads-page {
-    --film-top: calc(var(--nav-h) + 20px);
-  }
+  --head-top: var(--film-foot);
+  --said-top: calc(var(--film-foot) + var(--said-head));
+  --name-place: relative;
+  --name-top: auto;
+  --name-room: 0px;
 }
 
 /* Without script all of it lies open, in every language there is */

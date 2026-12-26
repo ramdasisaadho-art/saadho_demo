@@ -1,0 +1,240 @@
+/* A found talk whose film draws back into its corner (CardCorner.jsx) */
+.finds-corner {
+  /* The cards of a row share its lines; the room under each is its own */
+  --films-apart: 0px;
+}
+
+.finds-corner .found-films__list {
+  align-items: stretch;
+}
+
+.card-corner {
+  /* The film in its corner, how far the paper reaches past the card, and how far inside the card its words keep */
+  --small: 104px;
+  --out: 12px;
+  --in: 6px;
+  --pace: var(--dur-slow) var(--ease-unfold);
+  --told-wait: var(--dur-quick);
+  --told-ink: var(--ink-2);
+  --told-quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  margin-bottom: 40px;
+}
+
+.card-corner__sheet {
+  position: absolute;
+  inset: calc(var(--out) * -1);
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  /* Coming back, the film covers the words before their paper goes */
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-press);
+}
+
+.card-corner__film {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  transform-origin: 0 0;
+  transition: transform var(--pace), border-radius var(--pace);
+}
+
+.card-corner__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.card-corner__text {
+  min-width: 0;
+  margin-top: 14px;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
+}
+
+.card-corner__text--why {
+  margin-top: 9px;
+}
+
+.card-corner__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.card-corner__meta {
+  color: var(--told-quiet);
+  transition: translate var(--pace);
+}
+
+.card-corner .more-sign {
+  transition: color var(--dur) var(--ease-tone), translate var(--pace);
+}
+
+/* ---------- Opened ---------- */
+.card-corner__about {
+  position: absolute;
+  z-index: 1;
+  inset: var(--in);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+/* Beside the film, as high as it is there */
+.card-corner__name {
+  display: grid;
+  align-items: center;
+  min-height: calc(var(--small) * 9 / 16);
+  padding-left: calc(var(--small) + 16px);
+}
+
+.card-corner .card-corner__name a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.card-corner__told {
+  --soft-line-out: 8px;
+  flex: 1;
+  margin-bottom: 42px;
+}
+
+.card-corner__told .soft-scroll__view {
+  margin-inline: -10px;
+  padding-inline: 10px;
+}
+
+.card-corner.is-open {
+  z-index: 1;
+}
+
+.is-open > .card-corner__sheet {
+  opacity: 1;
+  transition: opacity var(--dur-unfold) var(--ease-tone);
+}
+
+.is-open > .card-corner__film {
+  --sign-light: 0;
+  border-radius: calc(var(--r-sm) / var(--k));
+  transform: translate(var(--in), var(--in)) scale(var(--k));
+  transition-duration: var(--dur-unfold);
+}
+
+.is-open > .card-corner__text {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.is-open > .card-corner__about {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-press);
+}
+
+/* The foot stands on the paper too, and draws in from its edge */
+.is-open > .card-corner__foot > .card-corner__meta {
+  translate: var(--in) 0;
+}
+
+.is-open > .card-corner__foot > .more-sign {
+  translate: calc(var(--in) * -1) 0;
+}
+
+/* ---------- A phone: the film beside its title ----------
+   The paper is as high as reading wants, and stays so while it comes and goes by light */
+@container found-films (max-width: 639px) {
+  .card-corner {
+    --film-grows: 1;
+    --tall: 420px;
+    --sign: 38px;
+    --sail: 12px;
+    --sign-left: 8px;
+    --sign-bottom: 8px;
+    grid-template-rows: auto auto 1fr;
+    margin-bottom: 26px;
+  }
+
+  .card-corner.has-film {
+    grid-template-rows: none;
+  }
+
+  .card-corner:not(.has-film) {
+    grid-template-columns: 36% minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .card-corner:not(.has-film) > .card-corner__text {
+    margin-top: 0;
+  }
+
+  .card-corner:not(.has-film) > :is(.card-corner__text--why, .card-corner__foot) {
+    grid-column: 1 / -1;
+  }
+
+  .card-corner:not(.has-film) > .card-corner__text--why {
+    margin-top: 10px;
+  }
+
+  .card-corner.is-open {
+    min-height: var(--tall);
+  }
+
+  .card-corner__foot {
+    align-self: end;
+  }
+
+  .card-corner__sheet {
+    bottom: auto;
+    height: calc(var(--tall) + 2 * var(--out));
+  }
+
+  .card-corner__about {
+    bottom: auto;
+    height: calc(var(--tall) - 2 * var(--in));
+  }
+}
+
+/* Reduced motion: the film doesn't travel; it is in its other place at once, and comes up there by light */
+@media (prefers-reduced-motion: reduce) {
+  .card-corner__film,
+  .is-open > .card-corner__film {
+    animation: card-corner-light var(--dur-slow) var(--ease-tone);
+    transition: none;
+  }
+
+  .is-open > .card-corner__film {
+    animation-name: card-corner-there;
+  }
+
+  .card-corner :is(.card-corner__meta, .more-sign) {
+    transition: none;
+  }
+}
+
+@keyframes card-corner-light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes card-corner-there {
+  from {
+    opacity: 0;
+  }
+}

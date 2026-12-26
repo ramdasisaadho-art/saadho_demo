@@ -354,7 +354,8 @@ strong,
    stay still. A change of light, so it stays under reduced motion. */
 
 .arrive {
-  transition: opacity var(--dur-slow) var(--ease-tone);
+  /* --arrive-after: how long it waits for what comes before it */
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--arrive-after, 0s);
 }
 
 @starting-style {

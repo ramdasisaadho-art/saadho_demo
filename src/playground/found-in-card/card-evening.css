@@ -1,0 +1,159 @@
+/* A found talk on whose film evening falls (CardEvening.jsx) */
+.finds-evening {
+  --films-apart: 0px;
+}
+
+.finds-evening .found-films__list {
+  align-items: stretch;
+}
+
+.card-evening {
+  --sign: 44px;
+  --sign-left: 14px;
+  --sign-bottom: 14px;
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  margin-bottom: 40px;
+}
+
+/* ---------- On the film: why it is here ---------- */
+.card-evening__band {
+  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-ink: var(--ochre-soft);
+  --why-ink: var(--cream-light);
+  --why-quiet: var(--on-dark-2);
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  align-items: center;
+  min-height: 72px;
+  padding: 56px 18px 12px 74px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shade) 90%, transparent),
+    color-mix(in srgb, var(--shade) 82%, transparent) 62%,
+    color-mix(in srgb, var(--shade) 40%, transparent) 80%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.card-evening .film__play {
+  z-index: 1;
+}
+
+.card-evening__title {
+  margin-top: 14px;
+}
+
+.card-evening__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.card-evening__meta {
+  color: var(--ink-2);
+  transition: color var(--dur-slow) var(--ease-tone), translate var(--unfold);
+}
+
+.card-evening .more-sign {
+  transition: color var(--dur-slow) var(--ease-tone), translate var(--unfold);
+}
+
+/* ---------- The evening ---------- */
+.card-evening__night {
+  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-ink: var(--ochre-soft);
+  --told-wait: var(--dur-quick);
+  --told-ink: var(--on-dark);
+  --told-quiet: var(--on-dark-2);
+  --told-press: var(--ochre-soft);
+  --edge: 20px;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px var(--edge) 48px;
+  clip-path: inset(0 0 var(--under) round var(--r-md));
+  background: var(--shade);
+  color: var(--cream-light);
+  opacity: 0;
+  transition: clip-path var(--unfold), opacity var(--dur-fold) var(--ease-tone) var(--dur-quick);
+}
+
+/* The film's own colours, in the last light */
+.card-evening__sky {
+  position: absolute;
+  z-index: -1;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.24) saturate(1.2);
+}
+
+.card-evening__night .found-title a:hover {
+  color: var(--ochre-soft);
+}
+
+.card-evening__told {
+  --soft-line-out: 10px;
+  flex: 1;
+}
+
+.card-evening .card-evening__told::after {
+  background: var(--cream-light);
+}
+
+.card-evening__told .soft-scroll__view {
+  margin-inline: -10px;
+  padding-inline: 10px;
+}
+
+.card-evening__night :is(.more-link, .more-link .t-strong) {
+  color: var(--ochre-soft);
+}
+
+.is-open > .card-evening__night {
+  clip-path: inset(0 round var(--r-md));
+  opacity: 1;
+  transition: clip-path var(--unfold), opacity var(--dur-fold) var(--ease-tone);
+}
+
+.is-open > .card-evening__foot {
+  --sign-word: var(--ochre-soft);
+  --sign-near: var(--cream-light);
+}
+
+.is-open > .card-evening__foot > .card-evening__meta {
+  color: var(--on-dark-2);
+  translate: 20px -4px;
+}
+
+.is-open > .card-evening__foot > .more-sign {
+  translate: -20px -4px;
+}
+
+/* Reduced motion: the evening is over the whole card at once, and only its light changes */
+@media (prefers-reduced-motion: reduce) {
+  .card-evening__night,
+  .is-open > .card-evening__night {
+    clip-path: inset(0 round var(--r-md));
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .card-evening :is(.card-evening__meta, .more-sign) {
+    transition: color var(--dur-slow) var(--ease-tone);
+  }
+}

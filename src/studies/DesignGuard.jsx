@@ -1,7 +1,7 @@
 import { Component } from 'react';
 
 /**
- * Holds a design that fails, so its section's menu is still there to choose another by: a design
+ * Holds a design that fails, so that another can still be chosen: a design
  * made for one page may not be ready for another's words. What went wrong is in the console.
  * The next design (`name`) starts afresh.
  */

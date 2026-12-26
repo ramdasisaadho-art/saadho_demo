@@ -1,0 +1,173 @@
+/* Questions, of which one is answered (AskedVoice.jsx) */
+.asked-voice {
+  container: asked / inline-size;
+}
+
+.asked-voice__all {
+  --flame-room: 28px;
+}
+
+.asked-voice__question button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 0 12px var(--flame-room);
+  color: var(--ink-2);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  scroll-margin-block: calc(var(--nav-h) + 16px) calc(var(--tabbar-h) + 16px);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.asked-voice__question:lang(hi) button {
+  line-height: 1.5;
+}
+
+/* The flame goes from question to question: high on the one he answers, low on the others */
+.asked-voice__flame {
+  position: absolute;
+  top: calc(12px + 0.2em);
+  left: 1px;
+  width: 13px;
+  height: auto;
+  opacity: 0.42;
+  scale: calc(1 - 0.24 * var(--motion));
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    scale var(--unfold);
+}
+
+.is-open .asked-voice__question button {
+  color: var(--ink);
+  cursor: default;
+}
+
+.is-open .asked-voice__flame {
+  opacity: 1;
+  scale: 1.1;
+}
+
+@media (hover: hover) {
+  .asked-voice__one:not(.is-open) .asked-voice__question button:hover {
+    color: var(--clay-600);
+  }
+
+  .asked-voice__question button:hover .asked-voice__flame {
+    opacity: 1;
+  }
+}
+
+/* On a phone the questions are long columns: in the small line there */
+@container asked (max-width: 639px) {
+  .asked-voice__all {
+    --type-heading-size: var(--type-statement-s-size);
+    --type-heading-lh: var(--type-statement-s-lh);
+  }
+}
+
+/* ---------- Under it: its length unfolds, and what is on it is only covered while it is shut ---------- */
+.asked-voice__film {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur-fold) var(--ease-tone),
+    visibility 0s var(--dur-fold);
+}
+
+.is-open .asked-voice__film {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-press);
+}
+
+.asked-voice__in {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.asked-voice__in > * {
+  padding-block: 8px 18px;
+}
+
+/* ---------- Beside them: one window ---------- */
+@container asked (min-width: 640px) {
+  .asked-voice__all {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(var(--count), auto) 1fr;
+    column-gap: clamp(28px, 5cqi, 48px);
+  }
+
+  .asked-voice__one {
+    display: contents;
+  }
+
+  .asked-voice__question {
+    grid-column: 1;
+    grid-row: calc(var(--i) + 2);
+  }
+
+  /* The new film comes to light over the one before, which is gone only then */
+  .asked-voice__film,
+  .is-open .asked-voice__film {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+    grid-template-rows: auto;
+  }
+
+  .asked-voice__film {
+    transition:
+      opacity 0s var(--dur-bloom),
+      visibility 0s var(--dur-bloom);
+  }
+
+  .is-open .asked-voice__film {
+    z-index: 1;
+    transition: opacity var(--dur-bloom) var(--ease-tone);
+  }
+
+  .asked-voice__in {
+    overflow: visible;
+  }
+
+  .asked-voice__in > * {
+    padding-block: 0;
+  }
+
+  /* Its words don't cross with the others: they go first */
+  .asked-voice__one .asked-film__words {
+    opacity: 0;
+    transition: opacity var(--dur-quick) var(--ease-tone);
+  }
+
+  .asked-voice__one.is-open .asked-film__words {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  }
+}
+
+/* Reduced motion: nothing unfolds, the film is there or not, and its light comes up */
+@media (prefers-reduced-motion: reduce) {
+  .asked-voice__film,
+  .is-open .asked-voice__film {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}
+
+@media (scripting: none) {
+  .asked-voice__one .asked-voice__film {
+    grid-area: auto;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}
