@@ -8,7 +8,12 @@ import './why.css';
 /** What was found at a place, as { text, marks }. */
 function foundAt({ kind, where, which, marks, also, text }, talk, texts, subject) {
   if (kind === 'said') return { text, marks };
-  if (kind === 'subject') return also ?? { text: subject(which).name, marks };
+  if (kind === 'subject') {
+    const { name } = subject(which);
+    // Found by another word for it: both, or the word found says nothing ("who", of Identity)
+    const before = `${name} · `;
+    return also ? { text: before + also.text, marks: also.marks.map((mark) => mark.map((at) => at + before.length)) } : { text: name, marks };
+  }
   if (where === 'question') return { text: texts.questions[which], marks };
   if (where === 'summary') return { text: texts.summary, marks };
   if (where === 'subtitle') return { text: talk.subtitle, marks };

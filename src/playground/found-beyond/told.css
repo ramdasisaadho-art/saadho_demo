@@ -5,7 +5,7 @@
 .told {
   --quiet: var(--told-quiet, var(--ink-2));
   --act: var(--told-act, var(--clay-600));
-  --wash: var(--told-wash, color-mix(in srgb, var(--clay-600) 7%, transparent));
+  --moment-wash: var(--told-wash, color-mix(in srgb, var(--clay-600) 7%, transparent));
   --marked: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
   --marked-edge: none;
   --in: 12px;
@@ -80,12 +80,12 @@
 }
 
 .told__moment.is-now {
-  background: var(--wash);
+  background: var(--moment-wash);
 }
 
 @media (hover: hover) {
   .told__moment:hover {
-    background: var(--wash);
+    background: var(--moment-wash);
   }
 }
 

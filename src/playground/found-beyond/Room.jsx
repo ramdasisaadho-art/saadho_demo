@@ -123,18 +123,22 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
         <p>
           “{asked}” <span className="room__at">{say(moment.which, { n: at + 1, all: total })}</span>
         </p>
-        <button type="button" className="room__step" disabled={!at} aria-label={opened.before} onClick={() => go(at - 1, stillAt(at - 1))}>
-          <PenIcon name="down" />
-        </button>
-        <button type="button" className="room__step room__step--next" disabled={at === list.length - 1} aria-label={opened.next} onClick={() => go(at + 1, stillAt(at + 1))}>
-          <PenIcon name="down" />
-        </button>
+        {list.length > 1 && (
+          <>
+            <button type="button" className="room__step" aria-disabled={!at || undefined} aria-label={opened.before} onClick={() => go(at - 1, stillAt(at - 1))}>
+              <PenIcon name="down" />
+            </button>
+            <button type="button" className="room__step room__step--next" aria-disabled={at === list.length - 1 || undefined} aria-label={opened.next} onClick={() => go(at + 1, stillAt(at + 1))}>
+              <PenIcon name="down" />
+            </button>
+          </>
+        )}
         <button type="button" className="room__close" aria-label={words.subjects.close} onClick={leave}>
           <PenIcon name="close" />
         </button>
       </header>
       <InRoom key={id} hit={list[at]} talk={talk(id)} asked={asked} plays={plays} from={from} before={before} />
-      <div className="room__row" ref={row} data-comes>
+      <div className="room__row" ref={row} data-comes hidden={list.length === 1}>
         {list.map((hit, n) => (
           <button
             key={hit.id}

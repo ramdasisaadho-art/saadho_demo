@@ -150,7 +150,8 @@ function FoundOnPaper({ hit, talk, asked, row, edge, isOpen, left, turn }) {
           aria-controls={isThere ? `${id}paper` : undefined}
           onClick={(e) => {
             byKeys.current = !e.detail;
-            turn(isOpen ? null : hit.id);
+            if (isOpen) close();
+            else turn(hit.id);
           }}
         >
           <Why place={finds.best} talk={talk} text={hit.text} id={`${id}why`} />

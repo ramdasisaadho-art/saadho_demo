@@ -75,7 +75,7 @@
   rotate: -90deg;
 }
 
-.room__step:disabled {
+.room__step[aria-disabled] {
   opacity: 0.35;
   cursor: default;
 }
@@ -144,6 +144,10 @@
   padding: 4px var(--pad);
   overflow: auto hidden;
   scrollbar-width: none;
+}
+
+.room__row[hidden] {
+  display: none;
 }
 
 .room__row::-webkit-scrollbar {
