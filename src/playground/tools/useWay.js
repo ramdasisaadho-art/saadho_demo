@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { begin, done, frames, settle } from './time.js';
+import { begin, done, frames, settleAll } from './time.js';
 
-/** How long it stands before it sets out, and once it is there, before it goes again (ms). */
-const BEFORE = 260;
+/** How long it stands once it is there, before it goes again (ms). */
 const AFTER = 900;
 const pause = (time) => new Promise((then) => setTimeout(then, time));
 
@@ -29,14 +28,8 @@ export function useWay({ way, isOver, isStopped }) {
         if (isLeft) return;
         begin();
         flushSync(() => setState(from));
-        // Twice, for what only sets out when the first is there
-        for (let i = 0; i < 2; i++) {
-          settle();
-          await frames(1);
-        }
-        if (!isStopped) await pause(BEFORE);
+        await settleAll();
         if (isLeft) return;
-        settle();
         begin();
         flushSync(() => setState(to));
         if (isStopped) return;

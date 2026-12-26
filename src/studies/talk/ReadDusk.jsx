@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
+import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { FindIn } from '#components/talks/read/FindIn.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
@@ -192,10 +193,7 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
             <p className="read-dusk__time t-meta">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</p>
           </div>
           <div className="read-dusk__place" ref={place} />
-          <button type="button" className={cx('read-dusk__hold', film.isPlaying && 'is-playing')} ref={hold} aria-label={film.isPlaying ? words.pause : words.play} onClick={goOn}>
-            <PlayIcon />
-            <PenIcon name="pause" />
-          </button>
+          <PlayRing ref={hold} className="read-dusk__hold" film={film} of={talk.seconds} words={words} onPress={goOn} />
           <div className="read-dusk__tools">
             {find.isOpen ? (
               <FindIn words={words} find={{ ...find, close: stopFinding }} line />

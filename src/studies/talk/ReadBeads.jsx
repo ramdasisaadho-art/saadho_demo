@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Button } from '#components/Button.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { bring, isInSight, lineIn } from '#components/talks/read/readingRoom.js';
 import { useInSight } from '#components/talks/read/useInSight.js';
 import { cx } from '#lib/cx.js';
-import { prefersReducedMotion, ms, token } from '#lib/motion.js';
 import { BeadPassage } from './BeadPassage.jsx';
 import { BeadsHead } from './BeadsHead.jsx';
 import { Glide } from './Glide.jsx';
@@ -27,7 +27,6 @@ export function ReadBeads({ words, text, film, find, asked, share, page }) {
   useLayoutEffect(() => void wake(), [wake]);
   const passages = useMemo(() => lines && passagesOf(lines), [lines]);
 
-  const head = useRef(null);
   const list = useRef(null);
   // Where the next change of the mala is to leave the reader (Glide); the passage they pressed to play
   const aim = useRef({});
@@ -152,11 +151,10 @@ export function ReadBeads({ words, text, film, find, asked, share, page }) {
   const onTurn = useCallback((i) => latest.current(i), []);
 
   useThread(list, passages?.[now], now, film);
-  useFilmComes(page.film, film.isOn);
 
   return (
     <section
-      className={cx('read-beads', (film.isOn || asked) && 'is-by', find.isOpen && 'is-finding', film.isPlaying && !isElsewhere && !isFinding && 'is-along')}
+      className={cx('read-beads', find.isOpen && 'is-finding', film.isPlaying && !isElsewhere && !isFinding && 'is-along')}
       aria-labelledby={`${id}-title`}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !find.isOpen || e.defaultPrevented) return;
@@ -164,9 +162,26 @@ export function ReadBeads({ words, text, film, find, asked, share, page }) {
         finding.close();
       }}
     >
-      <BeadsHead titleId={`${id}-title`} words={words} text={text} find={finding} ref={head} />
+      <BeadsHead titleId={`${id}-title`} words={words} text={text} find={finding} />
+      {/* As the FAQ lays out all of its answers: a quiet control right under the head */}
+      <div className="read-beads__all">
+        <Button
+          variant="text"
+          size="sm"
+          className="read-beads__toggle"
+          disabled={!passages || isFinding}
+          onClick={() => {
+            setKept(isAll ? [] : passages.map(({ at }) => at));
+            setShut(isAll);
+          }}
+        >
+          <span key={isAll ? 'close' : 'open'} className="arrive">
+            {isAll ? words.closeAll : words.openAll}
+          </span>
+        </Button>
+      </div>
       {passages ? (
-        <Glide view={view} list={list} head={head} film={page.film} aim={aim}>
+        <Glide view={view} list={list} film={page.film} aim={aim}>
           <ol className="read-beads__mala arrive" key={text.language} lang={text.language} ref={list}>
             {passages.map((passage, i) => (
               <BeadPassage
@@ -196,18 +211,6 @@ export function ReadBeads({ words, text, film, find, asked, share, page }) {
       <div className="read-beads__foot">
         <Ornament name="rudraksha-tassel" className="read-beads__tassel" />
         {text.isRaw && <p className="read-beads__raw t-meta">{words.raw}</p>}
-        <button
-          type="button"
-          className="read-beads__all t-meta"
-          disabled={!passages || isFinding}
-          onClick={() => {
-            if (isAll) aim.current = { foot: true };
-            setKept(isAll ? [] : passages.map(({ at }) => at));
-            if (!isAll) setShut(false);
-          }}
-        >
-          {isAll ? words.closeAll : words.openAll}
-        </button>
       </div>
       {isElsewhere && (
         <button
@@ -230,22 +233,3 @@ export function ReadBeads({ words, text, film, find, asked, share, page }) {
 
 /** The class it puts on the page, for how the page is laid out around it (read-beads.css). */
 ReadBeads.root = 'read-beads-page';
-
-/** Where the film comes back to the top of the screen to stay, from further up the page, it comes softly. */
-function useFilmComes(place, isOn) {
-  const was = useRef(isOn);
-  const from = useRef(0);
-  useLayoutEffect(() => {
-    if (isOn && !was.current && from.current < 0 && !prefersReducedMotion()) {
-      place.current.animate({ transform: ['translateY(-24px)', 'none'], opacity: [0, 1] }, { duration: ms('--dur-unfold'), easing: token('--ease-settle') });
-    }
-    was.current = isOn;
-  }, [place, isOn]);
-  // Whether it was out of sight just before
-  useEffect(() => {
-    if (isOn) return;
-    const seen = new IntersectionObserver(([e]) => (from.current = e.isIntersecting ? 0 : e.boundingClientRect.top));
-    seen.observe(place.current);
-    return () => seen.disconnect();
-  }, [place, isOn]);
-}

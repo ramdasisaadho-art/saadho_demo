@@ -2,11 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const PLAYER = 'https://www.youtube-nocookie.com';
 // YouTube's own numbers for what its player is doing
+const UNSTARTED = -1;
 const ENDED = 0;
 const PLAYING = 1;
 const BUFFERING = 3;
 /** How long after its page has come the player may take to say that it plays, in ms: one that may not begin by itself never does. */
 const PATIENCE = 1500;
+
+/** So long a press waits for an answer; after that it needs another (a phone may not let the film begin by itself). */
+const WAITS_MS = 8000;
 
 /** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
 let stopOther = null;
@@ -19,6 +23,7 @@ let stopOther = null;
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
+ * onWaiting: (boolean) => void, as it is pressed and hasn't begun, or needs more of the film before it can go on
  * onEnd:   (stop) => void, at its end: what is to go with it calls stop() itself (may be left out)
  * Returns:
  *   on           the player is there (draw its frame)
@@ -30,7 +35,7 @@ let stopOther = null;
  *   subtitles(shown)  false: YouTube's own subtitles are kept off the film, true: they are as its viewer has them
  *   frame        the <iframe>'s props
  */
-export function useFilm({ talk, onTime, onPlaying, onEnd }) {
+export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const [from, setFrom] = useState(null);
   const [begun, setBegun] = useState(false);
   const frame = useRef(null);
@@ -39,7 +44,7 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
   const tell = useRef({});
   const isBare = useRef(false);
   useEffect(() => {
-    tell.current = { onTime, onPlaying, onEnd };
+    tell.current = { onTime, onPlaying, onWaiting, onEnd };
   });
   const on = from !== null;
 
@@ -47,8 +52,18 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
   const command = useCallback((func, args = []) => say({ event: 'command', func, args }), [say]);
   const stop = useCallback(() => setFrom(null), []);
 
+  const waits = useRef(null);
+  const wait = useCallback((isWaiting) => {
+    clearTimeout(waits.current);
+    tell.current.onWaiting?.(isWaiting);
+  }, []);
+
   const play = useCallback(
     (second) => {
+      if (doing.current !== PLAYING) {
+        wait(true);
+        waits.current = setTimeout(wait, WAITS_MS, false);
+      }
       if (frame.current) {
         if (second !== undefined) command('seekTo', [second, true]);
         command('playVideo');
@@ -58,7 +73,7 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
       stopOther = stop;
       setFrom(Math.floor(second ?? 0));
     },
-    [command, stop],
+    [command, stop, wait],
   );
   const pause = useCallback(() => command('pauseVideo'), [command]);
 
@@ -98,6 +113,8 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
         if (doing.current === PLAYING) setBegun(true);
         // While it waits for more of the film it goes on as it was
         if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
+        // Before it begins it says that it hasn't: that is no answer yet
+        if (doing.current !== UNSTARTED) wait(doing.current === BUFFERING);
       }
       if (info?.playerState !== ENDED) return;
       if (tell.current.onEnd) tell.current.onEnd(stop);
@@ -110,9 +127,10 @@ export function useFilm({ talk, onTime, onPlaying, onEnd }) {
       doing.current = null;
       setBegun(false);
       tell.current.onPlaying?.(false);
+      wait(false);
       if (stopOther === stop) stopOther = null;
     };
-  }, [on, stop, subtitles]);
+  }, [on, stop, wait, subtitles]);
 
   return {
     on,

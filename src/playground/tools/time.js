@@ -6,9 +6,13 @@
     setSpeed(0.1)   everything on the stage, now and from here on;  setSpeed(0): stopped
     begin()         what starts to move from now on is one movement; said before the change that starts it
     setAt(0.4)      where in that movement things stand, while they are stopped: 0 to 1
-    settle()        whatever is on its way is there
+    settle()        whatever is on its way is there;  settleAll(): and what follows from it
     done()          once nothing is on its way any more
 */
+/** In frames: a quarter of a second, and three seconds. */
+const QUIET = 15;
+const AT_MOST = 180;
+
 let speed = 1;
 let at = 0.5;
 let frame = 0;
@@ -82,7 +86,18 @@ export function begin() {
 }
 
 export function settle() {
-  for (const a of moving()) if (!endless(a)) a.finish();
+  const last = moving().filter((a) => !endless(a));
+  for (const a of last) a.finish();
+  return last.length > 0;
+}
+
+/** Whatever is on its way is there, and so is what only sets out once that is: until nothing has begun for
+    a moment, which is how long it stands before a way is played. */
+export async function settleAll() {
+  for (let quiet = 0, all = 0; quiet < QUIET && all < AT_MOST; quiet++, all++) {
+    if (settle()) quiet = 0;
+    await frames(1);
+  }
 }
 
 export const frames = (n) => new Promise((then) => (function next(left) { if (left) requestAnimationFrame(() => next(left - 1)); else then(); })(n));

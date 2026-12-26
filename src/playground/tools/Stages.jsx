@@ -38,7 +38,12 @@ export function Stages({ piece, look }) {
   const grounds = these(look.on, look.grounds);
   const states = onWay ? [onWay] : these(look.state, look.states);
   return (
-    <div className="stages" data-wide={piece.wide}>
+    <div
+      className="stages"
+      data-wide={piece.wide}
+      data-rows={(!piece.wide && states.length > 1 && versions.length * grounds.length > 1) || undefined}
+      style={{ '--states': states.length }}
+    >
       {versions.flatMap((version) =>
         grounds.flatMap((on) =>
           states.map((state) => (
