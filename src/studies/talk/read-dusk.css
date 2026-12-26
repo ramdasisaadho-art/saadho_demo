@@ -226,33 +226,14 @@
 }
 
 .read-dusk__hold {
-  --pen: 21px;
+  --size: 52px;
+  --ring: var(--sign);
+  --mark: var(--lit);
+  --glow: var(--ochre);
+  --disc: color-mix(in srgb, var(--ground) 60%, transparent);
   z-index: 1;
   grid-area: foot;
-  display: grid;
-  place-items: center;
   justify-self: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid color-mix(in srgb, var(--sign) 55%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ground) 60%, transparent);
-  color: var(--lit);
-}
-
-.read-dusk__hold > * {
-  grid-area: 1 / 1;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.read-dusk__hold .play-icon {
-  width: 16px;
-  margin-left: 3px;
-}
-
-.read-dusk__hold:not(.is-playing) .pen-icon,
-.read-dusk__hold.is-playing .play-icon {
-  opacity: 0;
 }
 
 /* On a phone's keyboard */
@@ -284,7 +265,6 @@
     color: var(--sign-lit);
   }
 
-  .read-dusk__hold:hover,
   .read-dusk__back:hover {
     border-color: var(--sign);
   }
@@ -344,20 +324,14 @@
   }
 
   .read-dusk__hold {
-    --pen: 20px;
+    --size: 46px;
     grid-area: hold;
     align-self: start;
-    width: 46px;
-    height: 46px;
     justify-self: start;
   }
 
   .read-dusk__night.is-finding .read-dusk__hold {
-    display: grid;
-  }
-
-  .read-dusk__hold .play-icon {
-    width: 14px;
+    display: block;
   }
 
   .read-dusk__tools {
