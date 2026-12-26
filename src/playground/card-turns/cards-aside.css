@@ -1,0 +1,49 @@
+/* The film steps aside (CardsAside.jsx): it and its words are one block, as wide closed as open, so nothing in it
+   changes but its place */
+.turning-list--aside {
+  --turns-apart: 56px;
+}
+
+@media (min-width: 700px) {
+  .turning--aside {
+    --block: 58cqw;
+    --turns-gap: 36px;
+    --turns-comes: 0.58;
+    --turns-lit-from: -20px 0;
+    grid-template: 'film' auto 'words' auto / var(--block);
+    justify-content: center;
+  }
+
+  .turning--aside.is-open {
+    grid-template:
+      'film more' auto
+      'words more' auto
+      'words kept' 1fr / var(--block) minmax(0, 1fr);
+  }
+
+  .turning--aside .turning__words {
+    padding-top: 14px;
+  }
+
+  /* The two ways stand across from the month, under the film's other corner */
+  .turning--aside .turning__when {
+    margin-top: 14px;
+  }
+
+  .turning--aside .turning__foot {
+    justify-content: flex-end;
+    margin-top: -32px;
+  }
+
+  .turning--aside .turning__kept {
+    padding-top: 10px;
+  }
+}
+
+/* A tablet: what comes in at the side needs more of the width */
+@media (min-width: 700px) and (max-width: 899px) {
+  .turning--aside {
+    --block: 54cqw;
+    --turns-gap: 28px;
+  }
+}

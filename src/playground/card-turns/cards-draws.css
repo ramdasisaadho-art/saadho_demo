@@ -1,0 +1,75 @@
+/* The film draws back (CardsDraws.jsx): words, then a large film. The card is as high open as closed, unless what is
+   asked is longer, so the page hardly moves */
+.turning-list--draws {
+  --turns-apart: 48px;
+}
+
+@media (min-width: 700px) {
+  .turning--draws {
+    --film: 62cqw;
+    --film-open: 29cqw;
+    --words: calc(100cqw - var(--film) - var(--turns-gap));
+    --turns-comes: 0.56;
+    --turns-lit-from: 20px 0;
+    /* Beside a film as high as this all of it has room */
+    --lines-at-rest: 7;
+    min-height: calc(var(--film) * 9 / 16);
+    grid-template: 'words film' auto / var(--words) var(--film);
+  }
+
+  .turning--draws.is-open {
+    grid-template:
+      'words more film' auto
+      'words more kept' 1fr / var(--words) minmax(0, 1fr) var(--film-open);
+  }
+
+  /* With one thing asked it needn't go as far, and with none only as far as its subjects need under it */
+  .turning--draws.asks-one {
+    --film-open: 36cqw;
+  }
+
+  .turning--draws.is-unasked {
+    --film-open: 53cqw;
+  }
+
+  .turning--draws .turning__kept {
+    padding-top: 6px;
+  }
+
+  .turning--draws .turning__keep {
+    justify-content: space-between;
+  }
+
+  .turning--draws .turning__more {
+    padding-top: 6px;
+  }
+}
+
+/* A tablet: no room for three beside each other, so what is asked stands under the film */
+@media (min-width: 700px) and (max-width: 899px) {
+  .turning--draws {
+    --film: 56cqw;
+    --lines-at-rest: 4;
+  }
+
+  .turning--draws:is(.is-open, .asks-one.is-open) {
+    --film-open: 40cqw;
+    --turns-lit-from: 0 16px;
+    grid-template:
+      'words . film' auto
+      'words . kept' 1fr
+      'more more more' auto / var(--words) minmax(0, 1fr) var(--film-open);
+    column-gap: 0;
+  }
+
+  .turning--draws .turning__more {
+    padding-top: 22px;
+  }
+}
+
+/* A large screen: a film as high as this leaves more room under it */
+@media (min-width: 1200px) {
+  .turning--draws {
+    --film-open: 35cqw;
+  }
+}
