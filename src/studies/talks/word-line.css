@@ -74,6 +74,26 @@
   opacity: 0;
 }
 
+/* ---------- The words are in the index (carryWords.js), and the first says how many there are in all ---------- */
+/* On their way they stand over it */
+.word-line__words[data-measured] {
+  overflow: visible;
+}
+
+.is-away .word-line__words {
+  position: relative;
+  z-index: 1;
+}
+
+.is-away .word-line__item + .word-line__item {
+  visibility: hidden;
+}
+
+/* As the index has them (subject-rows.css) */
+.is-away .word-line__item:not(.is-on) + .word-line__item:not(.is-on) > .word-line__word {
+  color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+}
+
 /* ---------- Asked something: the words that answer, and how many talks each has ---------- */
 /* Not told, it takes no room, and goes by light where it stood */
 .word-line__count {
@@ -93,6 +113,11 @@
   opacity: 1;
   visibility: inherit;
   transition: opacity var(--dur-draw) var(--ease-tone) 160ms;
+}
+
+/* Beside it the line is empty: it takes no room, so the others keep their places */
+.is-away .word-line__count.is-told {
+  position: absolute;
 }
 
 @starting-style {

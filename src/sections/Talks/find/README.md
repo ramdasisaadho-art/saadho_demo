@@ -61,6 +61,8 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
 - `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. Its
   rows lie over the list, as wide as the nearest positioned element.
+- `Ways` with `plain`: the language and the length as plain words, nothing marked while nothing is chosen (`PlainWay`). `--way-gap` is the
+  room between two words, `--way-name` the width of a name that stands in a column.
 - `BrushLine` (`src/components/icons`): the brush's line under a word, drawn as one is near it. What it stands in says `--near: 1`.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
@@ -74,8 +76,9 @@ In `src/studies/talks/`, for heads being tried:
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
   `WrittenTitle`: "Talks", and "on Love" written after it.
-  `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
-  `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
+  `SubjectIndex`: every subject on the bare paper, a line to each topic, in the order of the five places (`inPlaces`).
+  `useUnfoldInPage(place, over, line)`: a `WordLine` opens into the index in the page: each word goes to its place there (`carryWords`),
+  the rest comes to light around them, and what stands under it glides down.
 
 **The rules a head keeps**
 
@@ -85,7 +88,8 @@ In `src/studies/talks/`, for heads being tried:
   width (`useMediaQuery`) is not there in the first drawing.
 - What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
   length), `SearchField`, `StayingBar` (what stays at hand once the head has gone by: below, "The bar that stays"); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
-  each topic its tags, each to press. `SubjectSheet` with `wide` lies across a laptop's page in three columns, all
+  each topic its tags, each to press. `SubjectSheet` with `rows` lies over the page's column, each topic a line with its
+  tags beside it (`SubjectList`'s `rows`; a topic's `begins` leaves room over it), all of it in one look; with `wide` it lies across a laptop's page in three columns, all
   names in one look, with everything at its head and the language and the length in one quiet row. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
   takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
 - Without script a laptop shows the list of every subject at the page's foot too (`#every-subject`): there the head can lead.
@@ -99,7 +103,7 @@ The head `daybreak` is a sky with a title in its night. What else stands in it a
 |---|---|---|
 | `tags` | how one comes to subjects quickly | `TagsPlaces`: five names in the mist; what is in one comes by light under it as a pointer or the keyboard is near |
 | `search` | the search at rest, and how it changes as it is pressed and written in | `SearchNight`: a field in the night |
-| `filters` | how every subject, language and length open | `FiltersSheet`: a sheet unfolding from what was pressed. Studied: `FiltersLeaf`, the wide one |
+| `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
 **Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchRise.jsx`, `FiltersFold.jsx`) with its stylesheet, and
 a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` least of all.
