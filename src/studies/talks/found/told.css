@@ -141,7 +141,7 @@
 .told__subjects a::after {
   content: '';
   position: absolute;
-  inset: -10px -8px;
+  inset: -11px -8px;
 }
 
 .told :is(.more-link, .more-link .t-strong) {
