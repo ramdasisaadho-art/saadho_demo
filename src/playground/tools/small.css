@@ -9,6 +9,21 @@
   transition: box-shadow var(--dur) var(--ease-tone);
 }
 
+/* Small things in a row of their own need no height */
+[data-low] > .small {
+  aspect-ratio: 2 / 1;
+}
+
+[data-span='6'] > .small {
+  aspect-ratio: 9 / 4;
+}
+
+@media (max-width: 640px) {
+  [data-span] > .small {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 @media (hover: hover) {
   :hover > .small {
     box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
@@ -18,6 +33,22 @@
 .small__ground {
   position: absolute;
   inset: 0;
+}
+
+/* A row of films under it, as on the talks' page */
+.small__films {
+  position: absolute;
+  inset: auto 6% 9%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+}
+
+.small__films > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  object-fit: cover;
 }
 
 /* Laid out at its own width, and made small as one picture round its middle */
@@ -32,6 +63,11 @@
 
 .small__drawn[data-measured] {
   opacity: 1;
+}
+
+/* What is measured in it is measured from here */
+.small__own {
+  position: relative;
 }
 
 .small__drawn .stage {

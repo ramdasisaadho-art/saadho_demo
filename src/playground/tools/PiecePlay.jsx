@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { NO_THEME } from '#studies/choiceGroups.js';
 import { cx } from '#lib/cx.js';
 import { NO_ROOM, sayState, useLook } from './look.js';
-import { byStanding, PIECE_NAMES, pieceNamed, toldOf } from './pieces.js';
+import { grouped, PIECE_NAMES, pieceNamed, toldOf } from './pieces.js';
 import { markSeen } from './seen.js';
 import { Stages } from './Stages.jsx';
 import { Status } from './Status.jsx';
@@ -63,7 +63,7 @@ function Play({ piece, came }) {
 function Head({ piece, came }) {
   const { name, title, about, group } = piece;
   const [before, after] = useMemo(() => {
-    const own = PIECE_NAMES.map(toldOf).filter((one) => one.group === group).sort(byStanding(came));
+    const [[, own]] = grouped(PIECE_NAMES.map(toldOf).filter((one) => one.group === group), came);
     const at = own.findIndex((one) => one.name === name);
     return [own[at - 1], own[at + 1]];
   }, [name, group, came]);

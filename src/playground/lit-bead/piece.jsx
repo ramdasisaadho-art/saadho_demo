@@ -47,7 +47,8 @@ export default {
   title: 'A bead that lights',
   about: 'Five ways a light may come into the subject one has chosen.',
   group: 'Finding a talk',
-  tile: { width: 640 },
+  picked: 'thread',
+  tile: { width: 560, state: 'Attachment lit' },
   on: ['paper'],
   wide: 'page',
   states: {

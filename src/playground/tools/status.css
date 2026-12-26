@@ -1,4 +1,4 @@
-/* Where a piece stands (Status.jsx): on the site (full), being tried (a ring), not picked (faint) */
+/* Where a piece stands (Status.jsx): on the site (full), picked (half full), being tried (a ring), not picked (faint) */
 .status {
   display: flex;
   flex-wrap: wrap;
@@ -17,6 +17,10 @@
 
 .status[data-status='On the site']::before {
   background: var(--ochre);
+}
+
+.status[data-status='Picked']::before {
+  background: linear-gradient(to top, var(--ochre) 50%, transparent 50%);
 }
 
 .status[data-status='Not picked']::before {

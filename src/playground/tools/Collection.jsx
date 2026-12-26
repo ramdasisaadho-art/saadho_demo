@@ -1,7 +1,7 @@
 import './asIf.js';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { BACK } from './back.js';
-import { byStanding, grouped, PIECE_NAMES, toldOf, UNSORTED } from './pieces.js';
+import { grouped, PIECE_NAMES, toldOf, UNSORTED } from './pieces.js';
 import { seenPieces } from './seen.js';
 import { Small } from './Small.jsx';
 import { Status } from './Status.jsx';
@@ -23,13 +23,15 @@ export default function Collection({ came }) {
   const sought = useDeferredValue(words.trim());
   const pieces = useMemo(() => {
     const seen = seenPieces();
-    return PIECE_NAMES.map((name) => ({ ...toldOf(name), isNew: !seen.includes(name) })).sort(byStanding(came));
-  }, [came]);
-  const groups = grouped(pieces.filter((piece) => matches(piece, sought)));
+    return PIECE_NAMES.map((name) => ({ ...toldOf(name), isNew: !seen.includes(name) }));
+  }, []);
+  const groups = grouped(pieces.filter((piece) => matches(piece, sought)), came);
   const here = useGroupInSight(groups);
 
   // Come back from a piece, one is where it stands
-  useEffect(() => document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ block: 'center', behavior: 'instant' }), []);
+  useEffect(() => {
+    document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, []);
 
   return (
     <main id="main" className="collection">
@@ -67,11 +69,11 @@ export default function Collection({ came }) {
 
 /** One of them. While the pointer or the keyboard is on a small one, it moves as it does on a page. */
 function One({ piece }) {
-  const { name, title, about, isBig, isNew } = piece;
+  const { name, title, about, size, span, isLow, isNew } = piece;
   const [isNear, near] = useState(false);
   return (
-    <li className="collection__one" id={name} onPointerEnter={() => near(true)} onPointerLeave={() => near(false)} onFocus={() => near(true)} onBlur={() => near(false)}>
-      <Small name={name} isPlaying={isNear && !isBig} />
+    <li className="collection__one" data-span={span} data-low={isLow} id={name} onPointerEnter={() => near(true)} onPointerLeave={() => near(false)} onFocus={() => near(true)} onBlur={() => near(false)}>
+      <Small name={name} isPlaying={isNear && size === 'small'} />
       <h3 className="collection__title t-highlight">
         <a className="collection__name" href={`/playground/${name}`}>{title}</a>
         {isNew && <span className="collection__new t-meta">new</span>}

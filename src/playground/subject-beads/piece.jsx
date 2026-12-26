@@ -22,8 +22,9 @@ export default {
   title: 'Subjects as beads',
   about: 'Subjects on beads of dark glass, under the talks’ search. The one that is chosen is lit.',
   group: 'Finding a talk',
+  size: 'first',
   uses: { dawn: ['/talks', '/study/talks?tags=beads'] },
-  tile: { width: 620 },
+  tile: { width: 790, state: 'Loneliness lit' },
   on: ['painting', 'night'],
   states: {
     [REST]: {},

@@ -15,6 +15,7 @@ const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...pro
 export default {
   title: 'Reading while the film plays',
   group: 'The talk’s page',
+  picked: 'sky',
   about: 'Reading what is said in a talk, with its film, over the footer’s valley. Opened from the sentence under the film.',
   tile: { state: 'playing' },
   on: ['paper'],
