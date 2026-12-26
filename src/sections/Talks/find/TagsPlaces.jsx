@@ -24,7 +24,7 @@ export function TagsPlaces({ words, places, openAll }) {
         </li>
       ))}
       <li className="tags-places__last">
-        <EveryWord onClick={openAll}>{words.subjects.every}</EveryWord>
+        <EveryWord words={words} onClick={openAll} />
       </li>
     </ul>
   );
