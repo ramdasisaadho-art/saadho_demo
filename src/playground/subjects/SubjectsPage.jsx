@@ -17,7 +17,7 @@ import { Valley } from './Valley.jsx';
 import './subjects-page.css';
 
 const FIRST = 7;
-const NOTHING = [];
+const NOTHING = { talks: [] };
 const ALL_WAYS = { language: null, length: null };
 
 /**
