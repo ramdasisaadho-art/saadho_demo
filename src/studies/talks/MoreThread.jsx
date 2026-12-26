@@ -34,7 +34,7 @@ export function MoreThread({ draw, ...way }) {
         <MoreFoot {...way} />
       </div>
       {times.length > 0 && (
-        <nav className="more-thread__lane" aria-label={words.more.years}>
+        <nav className="more-thread__lane" data-part="more" aria-label={words.more.years}>
           <ol className="more-thread__years arrive" style={{ '--years': times.length, '--here': here, '--through': (at - times[here].at) / times[here].count }}>
             {times.map(({ key, at: before }, i) => (
               <li key={key} className="more-thread__stretch">

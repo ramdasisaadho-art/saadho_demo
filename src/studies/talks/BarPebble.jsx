@@ -126,7 +126,7 @@ export function BarPebble({ head, instead, away, now, change }) {
       {Object.keys(PAGES).map((kind) => (
         <span key={kind} className="pebble__shade" data-kind={kind} data-on={open === kind || undefined} />
       ))}
-      <div className="pebble__paper">
+      <div className="pebble__paper" data-part="bar">
         <div className="pebble__line" onPointerEnter={given.search.wake}>
           <BarWords
             className="bar-words--paper pebble__words"

@@ -8,7 +8,8 @@ nothing else. `FindDaybreak.jsx` is the one the page has; three parts of it are 
 
     STUDIES.talks.find = { doors: { Find: FindDoors } }
 
-It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it.
+It is then in the Studies panel of `/study/talks`, and `?find=doors` shows it. The element that is the head has
+`data-part="find"`, for the panel's line round it.
 
 | Prop | What it is |
 |---|---|
@@ -25,7 +26,6 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }`, `{ among: ['mind', 'emotions'] }` for any of these topics. Another subject, several, or everything is a step that Back undoes, and takes the one before it off; the language and the length stay |
 | `count` | how many talks are on show |
 | `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it). `finds`: what is found stands there. `scope`: what `useFound` is given of the page ("Its parts", `Search`) |
-| `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
 | `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`../GoOn.jsx`), or `null`. The count's line says it; a head with `saysCount` may |
 | `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
@@ -41,7 +41,7 @@ nothing has the page as it is.
 | It says | What it gets |
 |---|---|
 | `wide` | the list has the page's whole width: three columns from 1024px (the rows of `opens`, narrower things, from 1220px), the newest film over two of them with its words in the third; what is found stands in threes too. Below that nothing changes |
-| `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". A study's two menus, the head's and the cards', both come in `tools` |
+| `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". |
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 | `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight. `search.open({ atTop: true })` goes to the page's top all the same |
@@ -115,8 +115,8 @@ a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` leas
 
     STUDIES.talks.search = { rise: { Search: SearchRise } }
 
-Its menu is then at its place on `/study/talks`, and `?search=rise` shows it, beside `?tags=rail&filters=leaf`. A part with one
-design has no menu.
+It is then in the Studies panel of `/study/talks`, and `?search=rise` shows it, beside `?tags=rail&filters=leaf`. A part with one
+design isn't listed there.
 
 **Each is given** all that the head is given (the table at the top: `words`, `topics`, `first`, `ways`, `choose`, `search` …), and:
 
@@ -216,7 +216,7 @@ What is at hand while one scrolls: where one is, the way to other years and subj
 | `pebble` | studied: a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years, the subjects or the search |
 
 **Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
-Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
+It is then in the Studies panel of `/study/talks`, and `?bar=header` shows it. The element that is the bar has `data-part="bar"`.
 
 **It is given**, by the head:
 
