@@ -15,6 +15,7 @@ import './staying-bar.css';
  * now, change: what is on show, and what a press does, read aloud
  * onChange: the press, given its event;  onSearch, and onNear just before it
  * every:    a word at the right for that press ("Every subject"); what is on show is then only said
+ * instead:  it takes the place of a head that has stood there, pinned, and now goes back up to its own
  * upwards:  it is there only on the way back up, and goes again on the way down
  * Before the search it leaves room for the way through the list (TalksContext, `bar`).
  * children: what lies in the bar behind the words (decoration)
@@ -27,8 +28,8 @@ export function StayingBar(props) {
 }
 
 /** A strip under the header. */
-export function BarStrip({ head, lead, sign, now, change, search, onChange, onSearch, onNear, every, upwards, className, children }) {
-  const gone = useGoneBy(head);
+export function BarStrip({ head, lead, sign, now, change, search, onChange, onSearch, onNear, every, instead, upwards, className, children }) {
+  const gone = useGoneBy(head, { goes: instead });
   const back = useWayBack(upwards);
   // The keyboard is in it
   const [held, setHeld] = useState(false);

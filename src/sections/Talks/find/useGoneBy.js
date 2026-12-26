@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react';
  * ref:  the element's
  * back: how much of it must be in sight again before it counts as back, in px, so that a page at rest at
  *       that very border doesn't turn to and fro
+ * goes: it is about to go up, so it counts as gone
  */
-export function useGoneBy(ref, back = 0) {
+export function useGoneBy(ref, { back = 0, goes = false } = {}) {
   const [gone, setGone] = useState(false);
+  if (goes && !gone) setGone(true);
   useEffect(() => {
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
     const over = (line, tell) => {

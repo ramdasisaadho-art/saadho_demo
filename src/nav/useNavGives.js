@@ -12,6 +12,7 @@ const write = () => {
  *   'all'     the header goes, and all of its line is free
  *   'middle'  its links and Donate go; the logo and Sign in stay, and presses between them go through
  *   'end'     Sign in, or one's own circle, goes
+ *   'logo'    the logo goes: with the two above, its whole line is free, over its glass
  *   'paper'   its glass turns to its sheets' paper, for what the page unfolds from its edge
  * With null it asks nothing. The last to ask is heard. The header stays while the keyboard is in it, and
  * while a menu of its own is open.

@@ -20,10 +20,10 @@ const BACK = 24;
  * the pointer is on the header; a phone has them in its bottom bar.
  * What it is given: src/sections/Talks/find/README.md, "The bar that stays"
  */
-export function BarHeader({ head, now, change, search, onChange, onSearch, onNear }) {
+export function BarHeader({ head, instead, now, change, search, onChange, onSearch, onNear }) {
   const { words } = useTalksContext();
   const place = useNavPlace();
-  const gone = useGoneBy(head, BACK);
+  const gone = useGoneBy(head, { back: BACK, goes: instead });
   const [links, lend] = useLinksBack(place, gone);
   const on = gone && !links;
   useNavGives(on ? 'middle end' : null);
@@ -43,6 +43,7 @@ export function BarHeader({ head, now, change, search, onChange, onSearch, onNea
     place,
   );
 }
+BarHeader.inHeader = true;
 BarHeader.Years = YearsFold;
 
 /** How far the page goes on before the links it was given back for are done with, in px. */
