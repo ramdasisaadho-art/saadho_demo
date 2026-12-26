@@ -5,7 +5,7 @@
 
 /* ---------- One of the list ---------- */
 .stage-row {
-  --title-lines: 4;
+  --title-lines: 6;
   position: relative;
   display: grid;
   grid-template: 'still title' auto 'why why' auto / 104px minmax(0, 1fr);
