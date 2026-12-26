@@ -69,11 +69,15 @@
      a warm umber (which warms the ink of the process path's thread); the sindoor marked down
      it; the ash of its three bands */
   --pigment-gold: #eba640;
-  /* The social networks' own logo colours, for a mark's hover (the footer) */
+  /* The networks' own colours, for a mark's hover (the footer, sharing); the envelope has none. WhatsApp's is its
+     deeper green, which is seen on paper */
   --brand-youtube: #ff0000;
   --brand-instagram: #e4405f;
   --brand-facebook: #1877f2;
   --brand-linkedin: #0a66c2;
+  --brand-whatsapp: #128c7e;
+  --brand-telegram: #229ed9;
+  --brand-x: #0f0f0f;
   --pigment-umber: #865a24;
   --pigment-sindoor: #e4612b;
   --pigment-ash: #f3e0bb;
