@@ -90,7 +90,7 @@
 }
 
 /* The name makes room for the ×, within the bead */
-.bead[data-lit] > .bead__name {
+.bead[data-lit]:has(> .bead__close) > .bead__name {
   translate: -7px 0;
 }
 

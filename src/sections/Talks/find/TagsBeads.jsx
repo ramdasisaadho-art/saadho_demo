@@ -54,6 +54,7 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
   useRowTurns(every, {
     rows: () => root.current.querySelectorAll(':scope > .bead-room'),
     partsOf,
+    chosen: one?.name,
     chosenIn: (row) => row.querySelector('.bead--one[data-lit], [data-lit] > button'),
   });
   return (

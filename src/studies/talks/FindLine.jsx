@@ -85,6 +85,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   useRowTurns(every, {
     rows: () => [wordList.current, placeRow.current],
     partsOf: (row) => [{ words: [...row.children].filter((el) => !el.hasAttribute('data-out')) }],
+    chosen: one?.key,
     chosenIn: (row) => row.querySelector('[aria-current]'),
   });
   useRoomOpens({ lines: under, follows: talks, told: `${isOpen}${every.place}` });

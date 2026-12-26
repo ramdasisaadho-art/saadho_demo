@@ -9,7 +9,7 @@ import './bead.css';
  * name, link: the subject's (src/sections/Talks/find/README.md);  isLit: it is chosen
  * isPale:     no talk on it just now, with this language and length: it leads nowhere
  * onLetGo(e): the press on it while it is lit (a link's: it keeps the browser from going there);  takeOff: what that does, read aloud
- * opens:      it is no subject but a place, which unfolds under the row: a button, lit while it is open
+ * opens:      it is no subject but a place, which unfolds under the row: a button, lit while it is open. The × is the row's own
  * light:      how it is lit: 'dawn', filled with light; or, set aside (the playground), 'ember', the glass stays dark and
  *             glows from its foot; 'lamp', a small flame stands in it
  */
@@ -22,7 +22,7 @@ export function Bead({ name, link, isLit, isPale, opens, onLetGo, takeOff, light
       {light === 'lamp' && <LampFlame className="bead__flame" />}
       <span className="bead__name">{name}</span>
       {isLit && !opens && <span className="visually-hidden">: {takeOff}</span>}
-      {light !== 'lamp' && <PenIcon name="close" className="bead__close" />}
+      {light !== 'lamp' && !opens && <PenIcon name="close" className="bead__close" />}
     </Tag>
   );
 }

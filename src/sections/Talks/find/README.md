@@ -68,6 +68,12 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
+- **Every subject in the page itself**, the five places in place of a row of words, and one of them unfolded under it: `useEverySubject()`
+  keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics; `PlaceLines` is the open one's lines, a topic to a line,
+  on any ground (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); the row is `PlaceWords` on paper, a `BeadRow` with
+  `close` on the night. `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what
+  stands under the lines glide down for them, and tells the ground how high they are (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
+  `TagsBeads`, the pebble's paper (`../bar/PebbleSubjects.jsx`) and `FindLine` are made of them.
 - `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
   `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
   field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
@@ -82,9 +88,6 @@ In `src/studies/talks/`, for heads being tried:
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
   `WrittenTitle`: "Talks", and "on Love" written after it.
-  `SubjectIndex`: every subject on the bare paper, a line to each topic, in the order of the five places (`inPlaces`).
-  `useUnfoldInPage(place, over, line)`: a `WordLine` opens into the index in the page: each word goes to its place there (`carryWords`),
-  the rest comes to light around them, and what stands under it glides down.
 
 **The rules a head keeps**
 
@@ -126,7 +129,8 @@ design has no menu.
 | `one` | what is on show, `{ name, … }`: the reader's own list, a subject or a place; `null` for everything |
 | `hint` | for `Search`: what the empty field says where the tags have what is chosen lit (`Tags.stays`): "Search in these 8 talks". `one` is then `null`, so it isn't said twice. `useHintComes` lets it come by light |
 | `places` | the five places, each `{ name, hint, topics, isOpen, open() }` (`usePlaces.js`) |
-| `openAll(e)` | opens the filters, given the event of the press |
+| `openAll(e)` | opens the filters, given the event of the press; with `Tags.opens`, the five places among the tags, and closes them |
+| `every`, `lines` | with `Tags.opens`: what is open of them (`useEverySubject`), so a word that opens them says so (`EveryWord`, `isOpen`), and the ref for their `PlaceLines`. Else `every` is `null` |
 | `finding` | the field is searched with (on a phone from the press on). Tags, count's line and films stay until there is an answer (`search.answered`), fade together, and then what is found comes (`search.finds`); the same way back. The head does all that |
 | `held`, `hold(true)` | the field is in use before anything is searched for: a design says so with `hold(true)`, where it grows or shows something at the press. It is false while `finding` is true, and ends with the search or as a subject is chosen. Emptied, the field stays in use where it was held |
 | `field` | the ref for the search's `<input>` |
@@ -148,6 +152,9 @@ design has no menu.
     and the new ones come (`useListTurn.js`), where they begin if one is further down. The count's line names the subject, and has
     "Show everything" only where the language or the length narrows it too. While something is found they stay in sight, and so does
     the sky, unless the search has their room (`Search.over`). They light what is on show, `one`, and let it go with `everything.link`.
+  - **`Tags.opens = true`** (`TagsBeads`): "Every subject", wherever it stands in the head, opens them among the tags and no sheet, on a phone too. The
+    sky sinks and the films glide by the height of `lines`, at the pace `--opens`. Writing, or another choice, closes them. The filters' sheet is
+    then only for a bar that stays and has nothing of its own to open.
   Given `everySaid`, the search holds that word, and the tags leave it out. `Tags.says = 6`: how many of `first` stand among them.
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
