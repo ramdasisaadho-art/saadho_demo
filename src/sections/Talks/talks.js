@@ -21,13 +21,13 @@ export const talks = {
     },
     // The head's own parts (find/README.md, "Its parts"). How one comes to subjects from it
     tags: {
-      // Five places, each a door to several subjects
-      places: {},
+      // Small beads of dark glass in one row under the search, in its night; "Every subject" is the last
+      beads: {},
     },
     // Its search, at rest and in use
     search: {
-      // A field in the night, under the title
-      night: {},
+      // One pill with "Every subject"; pressed, the whole dawn rises into the title's place, and more words come
+      rise: {},
     },
     // How every subject, language and length open
     filters: {
@@ -46,8 +46,8 @@ export const talks = {
     },
     // What stays at hand once the head has gone by
     bar: {
-      // A strip under the header
-      strip: {},
+      // A small pebble of paper in the header, which opens where it is: the years, the subjects, the search
+      pebble: {},
     },
     // How what a search finds is shown (found/README.md)
     found: {
@@ -68,6 +68,7 @@ export const talks = {
     const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
     const chosen = subjectOf(topics, page.subject);
     const on = all.filter((talk) => passes(talk, chosen));
+    const whole = (talk) => ({ ...talk, ...texts.get(talk.id) });
     return {
       base: `/${page.id}`,
       // With a subject its title is the subject's
@@ -80,7 +81,10 @@ export const talks = {
       // For a question no talk answers
       ask: words.features.ask ? await formNamed('ask') : null,
       built: {
-        talks: on.slice(0, FIRST).map((talk) => ({ ...talk, ...texts.get(talk.id) })),
+        talks: on.slice(0, FIRST).map(whole),
+        // The newest of all, which stands large once everything is shown, says what it is about: a page built with
+        // a subject has it too, so its words needn't be waited for
+        newest: all[0] && !on.slice(0, FIRST).includes(all[0]) ? whole(all[0]) : null,
         total: on.length,
         all: all.length,
         counts: countChoices(all, topics, tags, chosen),

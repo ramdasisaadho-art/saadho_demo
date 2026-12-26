@@ -9,7 +9,7 @@ import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
 import { piecesOf } from '#sections/Talks/more/piecesOf.js';
 import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
 import { YearsPanel } from './YearsPanel.jsx';
-import { useReading } from './useReading.js';
+import { useReading } from '#sections/Talks/bar/useReading.js';
 import './more-years.css';
 
 /**

@@ -1,0 +1,33 @@
+/* What a talk is about (StillSays.jsx). A card says how many lines there are for it at rest: --lines-at-rest */
+.still-says {
+  --lines: var(--lines-at-rest);
+  overflow: hidden;
+  max-height: calc(var(--lines) * 1lh);
+  color: var(--ink-2);
+  text-wrap: wrap;
+}
+
+.still-says.is-whole {
+  --lines: 99;
+}
+
+@property --still-says-end {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+/* The end of its last line at rest: gone, or once it is open, there */
+.still-says.is-cut {
+  --over: calc((var(--lines-at-rest) - 1) * 1lh);
+  --still-says-end: 0;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% var(--over) no-repeat,
+    linear-gradient(to right, #000 calc(var(--cut-at) - 9em), rgb(0 0 0 / var(--still-says-end)) calc(var(--cut-at) + 0.5em)) 0 var(--over) / 100% 1lh no-repeat,
+    linear-gradient(#000 0 0) 0 calc(var(--over) + 1lh) / 100% 99lh no-repeat;
+  transition: --still-says-end var(--dur-fold) var(--ease-tone);
+}
+
+.still-says.is-cut.is-whole {
+  --still-says-end: 1;
+}

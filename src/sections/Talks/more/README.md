@@ -33,7 +33,7 @@ history state), so coming back from a talk finds the same list, at the same plac
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 
 **Shared:** `MoreFoot`, the button and the count under the list; `NewerTalks`, what stands over a list that begins further on;
-`piecesOf(talks, began, byYear)`. In `src/studies/talks/`: `useReading(list, count)`, which talk is being looked at.
+`piecesOf(talks, began, byYear)`. In `../bar/`: `useReading(list, count)`, which talk is being looked at.
 The bar that stays under the header has room before its search: `createPortal(…, bar)`, `bar` from `useTalksContext()`;
 it is `null` where the head has no such bar. A bar may open the years in a way of its
 own (`Bar.Years`, find/README.md). A design that always shows where one is in time says so, `MoreThread.saysTime = true`:

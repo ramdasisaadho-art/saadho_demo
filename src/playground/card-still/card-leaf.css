@@ -1,0 +1,78 @@
+/* The leaf turns (CardLeaf.jsx) */
+.cards-leaf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 36px;
+}
+
+.card-leaf {
+  --card-open: 680ms var(--ease-calm);
+  --card-close: 500ms var(--ease-calm);
+  --leaf-pace: var(--card-close);
+  --lines-at-rest: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-leaf.is-open {
+  --leaf-pace: var(--card-open);
+}
+
+.card-leaf .still-name {
+  margin-top: 16px;
+}
+
+.card-leaf .leaves {
+  --lines: 5;
+  margin-top: 10px;
+}
+
+.card-leaf .talk-question {
+  text-wrap: wrap;
+}
+
+.card-leaf__foot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.card-leaf .talk-onward {
+  --type-strong-weight: var(--type-meta-weight);
+  flex: none;
+  margin-left: auto;
+}
+
+/* What comes to stand in the room there was: beside the month, and beside "Details" */
+.card-leaf__comes {
+  min-width: 0;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.card-leaf.is-open .card-leaf__comes {
+  opacity: 1;
+  transition: opacity var(--dur-fold) var(--ease-tone) 180ms;
+}
+
+/* A finger's height, in the line's own */
+.card-leaf__steps {
+  margin: -10px -12px -10px auto;
+}
+
+@media (min-width: 700px) {
+  .cards-leaf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-leaf {
+    --lines-at-rest: 4;
+  }
+
+  .card-leaf .leaves {
+    --lines: 4;
+  }
+}

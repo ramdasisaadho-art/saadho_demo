@@ -1,10 +1,10 @@
 import { useId, useRef } from 'react';
 import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
-import { useArrival } from '#lib/hooks.js';
 import { cx } from '#lib/cx.js';
 import { langOf, lengthInWords } from '#lib/talks/tell.js';
 import { faceOf } from './faceOf.js';
+import { useArrivalOnce } from './useArrivalOnce.js';
 import { useLit } from './useLit.js';
 import './next-light.css';
 
@@ -21,7 +21,7 @@ const SAID_AT_REST = ['goesOn', 'later'];
 export function NextLight({ next, fullTalk, words, within = false, first = false }) {
   const name = useId();
   const row = useRef(null);
-  const { arrived, still } = useArrival(row);
+  const { arrived, still } = useArrivalOnce(row);
   const { lit, touch, leave } = useLit(row, first ? 0 : null);
   const some = lit !== null;
   return (

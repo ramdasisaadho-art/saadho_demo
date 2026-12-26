@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useNavGives } from '#nav/useNavGives.js';
-import { TurningYear } from './TurningYear.jsx';
+import { TurningYear } from '#sections/Talks/bar/TurningYear.jsx';
 import { YearsPanel } from './YearsPanel.jsx';
 import { useYearsOpen } from './useYearsOpen.js';
 import './years-fold.css';
