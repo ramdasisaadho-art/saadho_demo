@@ -1,0 +1,130 @@
+/* A wall of films, and the paper that spreads under a row (CardWall.jsx) */
+.cards-wall {
+  /* How far the paper reaches out round the films */
+  --wall-out: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 36px;
+}
+
+.card-wall {
+  --card-open: 720ms var(--ease-calm);
+  --card-close: 520ms var(--ease-calm);
+  position: relative;
+  min-width: 0;
+  padding-bottom: 16px;
+  overflow-anchor: none;
+}
+
+.card-wall .still-name {
+  position: relative;
+  margin-top: 14px;
+}
+
+.card-wall .still-name__line {
+  align-items: center;
+  margin-top: 0;
+}
+
+.card-wall .still-turn {
+  margin-left: auto;
+}
+
+/* The paper behind its name: it comes down from under the film first, and the sheet spreads from it */
+.card-wall::before {
+  content: '';
+  position: absolute;
+  inset: 24px calc(-1 * var(--wall-out)) 0;
+  background: var(--paper-grain), var(--surface);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  clip-path: inset(0 0 100%);
+  transition: clip-path var(--dur-quick) var(--ease-tone) calc(var(--dur-fold) - var(--dur-quick));
+}
+
+.card-wall.is-open::before {
+  clip-path: inset(0);
+  transition: clip-path var(--dur-quick) var(--ease);
+}
+
+.wall-paper {
+  --card-open: 720ms var(--ease-calm);
+  --card-close: 520ms var(--ease-calm);
+  --lines-at-rest: 12;
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--wall-out));
+}
+
+.wall-paper .unrolls__in {
+  padding-bottom: 40px;
+}
+
+.wall-paper__sheet {
+  display: grid;
+  gap: 20px 48px;
+  padding: 12px var(--wall-out) 24px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--paper-grain), var(--surface);
+}
+
+.wall-paper .still-kept {
+  margin-block: 8px 6px;
+}
+
+.wall-paper :is(.wall-paper__about, .still-questions__asked, .still-questions__list > li, .still-questions__all) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.wall-paper.is-open :is(.wall-paper__about, .still-questions__asked, .still-questions__list > li, .still-questions__all) {
+  opacity: 1;
+  transition: opacity var(--dur-draw) var(--ease-tone) calc(220ms + var(--nth, 0) * 90ms);
+}
+
+@media (min-width: 700px) {
+  .cards-wall {
+    /* A paper after the first of a row leaves the second its place beside it */
+    grid-auto-flow: row dense;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-wall {
+    padding-bottom: 28px;
+  }
+
+  .wall-paper__sheet {
+    padding: 28px 32px 28px;
+    border-radius: var(--r-md);
+  }
+
+  /* Under its own film the paper goes on up behind the name, without a corner */
+  .card-wall:nth-child(4n + 1) + .wall-paper .wall-paper__sheet {
+    border-top-left-radius: 0;
+  }
+
+  .card-wall:nth-child(4n + 3) + .wall-paper .wall-paper__sheet {
+    border-top-right-radius: 0;
+  }
+
+  .wall-paper__sheet.is-asked {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  /* With nothing asked, what it is about has the width */
+  .wall-paper__sheet:not(.is-asked) .wall-paper__about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .wall-paper__sheet:not(.is-asked) .still-says {
+    grid-row: 1 / 3;
+  }
+
+  .wall-paper__sheet:not(.is-asked) .still-kept {
+    margin-top: -10px;
+  }
+
+  .wall-paper__sheet:not(.is-asked) .talk-open {
+    justify-self: start;
+  }
+}

@@ -8,5 +8,10 @@ export const talk = {
       // A paper that opens beside the film, or under it
       panel: {},
     },
+    // What comes after it: which talks, why, and how one goes over to them (next/README.md)
+    next: {
+      // The three closest, as rows
+      rows: {},
+    },
   },
 };

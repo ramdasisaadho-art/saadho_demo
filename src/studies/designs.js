@@ -11,6 +11,9 @@ import { RelatedSheet } from '#sections/Related/RelatedSheet.jsx';
 import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
+import { SearchNight } from '#sections/Talks/find/SearchNight.jsx';
+import { BarStrip } from '#sections/Talks/find/StayingBar.jsx';
+import { TagsPlaces } from '#sections/Talks/find/TagsPlaces.jsx';
 import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
@@ -47,11 +50,15 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { HushMoon } from './talk/HushMoon.jsx';
+import { NextAsked } from './talk/NextAsked.jsx';
+import { NextLight } from './talk/NextLight.jsx';
+import { NextOnward } from './talk/NextOnward.jsx';
+import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
-import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -67,8 +74,6 @@ import { MoreYears } from './talks/MoreYears.jsx';
 import { SearchPaper } from './talks/SearchPaper.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
 import { SearchSky } from './talks/SearchSky.jsx';
-import { TagsBeads } from './talks/TagsBeads.jsx';
-import { SearchRise } from './talks/SearchRise.jsx';
 import { TagsWords } from './talks/TagsWords.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
@@ -133,13 +138,13 @@ export const STUDIES = {
       words: { Tags: TagsWords },
       // None: the title, the search, and the films sooner. The words are the search's
       still: { Tags: TagsStill },
-      // Small beads of dark glass in one row under the search, in its night; "Every subject" is the last
-      beads: { Tags: TagsBeads },
+      // Five places, each a door to several subjects. The page's own before the beads
+      places: { Tags: TagsPlaces },
     },
     // Its search, at rest and in use: { Search }
     search: {
-      // One pill with "Every subject"; pressed, the whole dawn rises into the title's place, and more words come
-      rise: { Search: SearchRise },
+      // A field in the night, under the title. The page's own before `rise`
+      night: { Search: SearchNight },
       // The field is a folded sheet: pressed, it opens over the films, and what one can look by is on it
       paper: { Search: SearchPaper },
       // One looks up: the valley sinks, and there is only night, a line to write on, and words
@@ -170,8 +175,8 @@ export const STUDIES = {
     bar: {
       // In the header's own line, over its one pane of glass: the site's links give it their place
       header: { Bar: BarHeader },
-      // A small pebble of paper in the header, which opens where it is: the years, the subjects, the search
-      pebble: { Bar: BarPebble },
+      // A strip under the header. The page's own before the pebble
+      strip: { Bar: BarStrip },
     },
     // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
     found: {
@@ -193,6 +198,19 @@ export const STUDIES = {
       dusk: { Read: ReadDusk },
       // The same by day, over the footer's valley
       valley: { Read: ReadValley },
+    },
+    // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
+    next: {
+      // Its subject as a mala through the years, each talk a bead, pulled by a finger
+      thread: { Next: NextThread },
+      // Three tall windows of film: the one that is touched opens to the whole picture, the others step back into dusk
+      light: { Next: NextLight },
+      // One film, large, and why; a part of a longer talk shows its place in it
+      onward: { Next: NextOnward },
+      // When the film is over: its picture at dusk, one ripple, a silence, and the next one comes up like a moon
+      hush: { AtEnd: HushMoon },
+      // Questions that other talks answer; the film of the one pressed is beside them, or unfolds under it
+      asked: { Next: NextAsked },
     },
   },
   flow: {

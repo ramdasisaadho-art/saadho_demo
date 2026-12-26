@@ -1,6 +1,6 @@
 import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
 import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
-import { quickWords } from './quickWords.js';
+import { quickWords } from '#sections/Talks/find/quickWords.js';
 import './tags-words.css';
 
 /** How many of them stand there: one line on a laptop, two on a phone. */

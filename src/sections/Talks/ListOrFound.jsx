@@ -9,8 +9,9 @@ import './list-or-found.css';
  * the way back. The one that is away is kept as it was, so the films need not be drawn anew.
  * found: what is found, null while nothing is typed;  finds: it is what is in sight
  * turns: what is in sight goes, and only then does the other come (useTurn);  place: a ref to it
+ * listTurns: the list is about to be another (useListTurn)
  */
-export function ListOrFound({ list, found, finds, turns, place }) {
+export function ListOrFound({ list, found, finds, turns, listTurns, place }) {
   // Only what changes comes by light, not the page as it opens
   const [turned, setTurned] = useState(false);
   if (finds && !turned) setTurned(true);
@@ -24,7 +25,7 @@ export function ListOrFound({ list, found, finds, turns, place }) {
   }, [finds, place]);
 
   return (
-    <div className="list-or-found" ref={place} data-turns={turns || undefined} data-shows={turned ? (finds ? 'found' : 'list') : undefined}>
+    <div className="list-or-found" ref={place} data-turns={turns ? 'found' : listTurns ? 'list' : undefined} data-shows={turned ? (finds ? 'found' : 'list') : undefined}>
       <div className="list-or-found__list" inert={finds || turns}>{list}</div>
       <div className="list-or-found__found" inert={!finds || turns}>
         <Still on={!found}>{found}</Still>

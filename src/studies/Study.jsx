@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { NO_THEME, pageGroups, sectionMenus } from './choiceGroups.js';
 import { offersStudies, showMenus, useMenusShown } from './menusShown.js';
+import { keepChoices } from './keepChoices.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
 import { choose, takeBack, useChoices, useSections } from './study.js';
 import { StudyMenu } from './StudyMenu.jsx';
@@ -28,6 +29,7 @@ export default function Study({ page }) {
     else document.documentElement.dataset.theme = theme;
   }, [theme]);
   useLayoutEffect(() => showTray(tray), [tray]);
+  useEffect(keepChoices, []);
 
   useEffect(() => {
     findPlace();

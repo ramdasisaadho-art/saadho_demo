@@ -1,0 +1,12 @@
+/* A page's width for a list of cards (Among.jsx) */
+.among {
+  /* In the collection's small tile a corner of it is seen, at its size */
+  min-width: min(100vw, 640px);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 32px var(--gutter) 64px;
+}
+
+.among__list {
+  isolation: isolate;
+}

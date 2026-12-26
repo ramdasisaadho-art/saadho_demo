@@ -6,8 +6,9 @@
      --lead-round   and how round its corners are
      --lead-out     on a laptop, where the list is narrower than the page: how far the newest reaches out of
                     it (a negative margin), so it keeps its size
-     --lead-words   hidden where its words lie under something of the head's */
-.talk-list {
+     --lead-words   hidden where its words lie under something of the head's
+   In :where, so a design's own gaps win whichever stylesheet the build puts first */
+:where(.talk-list) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* The cards' layers (a film over its words) are the list's own affair: what is opened over the list
@@ -16,14 +17,14 @@
 }
 
 @media (min-width: 700px) {
-  .talk-list {
+  :where(.talk-list) {
     grid-template-columns: repeat(var(--talk-columns, 2), minmax(0, 1fr));
     column-gap: 32px;
   }
 }
 
 @media (min-width: 1024px) {
-  .talk-list {
+  :where(.talk-list) {
     row-gap: 36px;
   }
 }

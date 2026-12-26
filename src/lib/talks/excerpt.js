@@ -8,7 +8,7 @@ const FEW = 12;
 /**
  * marks: where the words found stand, [[from, to], …] (search.js, said.js);  most: letters at the most,
  * about, since a word is never cut;  before: how many of them may stand before the first word found
- * Returns [{ text, marked }], with "…" where something was left out.
+ * Returns [{ text, marked }], with "…" where something was left out, which never stands on a line alone.
  */
 export function excerpt(text, marks = [], most = Infinity, before = BEFORE) {
   const inOrder = [...marks].sort((a, b) => a[0] - b[0]);
@@ -30,7 +30,7 @@ export function excerpt(text, marks = [], most = Infinity, before = BEFORE) {
     at = end;
   }
   if (at < to) pieces.push({ text: text.slice(at, to), marked: false });
-  if (from) pieces.unshift({ text: '… ', marked: false });
-  if (to < text.length) pieces.push({ text: ' …', marked: false });
+  if (from) pieces.unshift({ text: '…\u00a0', marked: false });
+  if (to < text.length) pieces.push({ text: '\u00a0…', marked: false });
   return pieces;
 }
