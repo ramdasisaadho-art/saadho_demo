@@ -1,11 +1,10 @@
 import { talk } from '../../src/lib/talks/talk.js';
-import { splitDescription } from './description.js';
-import { captionShare, languageOf } from './language.js';
+import { captionShare } from './language.js';
 import { readRows } from './sheet.js';
 import { freeSlug, slugOf } from './slug.js';
 import { differences, readTalkFiles, renderTalk, SHEET_FIELDS, writeTalkFile } from './talkFile.js';
+import { talkOfVideo } from './talkData.js';
 import { readTaxonomy } from './taxonomy.js';
-import { splitTitle } from './title.js';
 import { askYouTube, CACHE, readFacts } from './youtube.js';
 
 /* Reads the owner's spreadsheet of videos and makes the talks' files from it.
@@ -43,9 +42,13 @@ function talkOfRow(row, taxonomy, facts, captions) {
   const keys = (names, find, what) => names.map((name) => find(name) ?? (problems.push(`${what} "${name}" is not one the site has (content/site/taxonomy.yaml)`), null));
   const topics = keys(row.topics, taxonomy.topic, 'the topic');
   const tags = keys(row.tags, taxonomy.tag, 'the tag');
-  const { title, subtitle } = splitTitle(row.title);
-  const language = languageOf({ title: row.title, youtube: facts.get(row.youtube)?.language, share: captionShare(row.youtube, captions) });
-  const data = { youtube: row.youtube, title, subtitle, published: row.published, length: row.length, language: language.language, topics, tags, ...splitDescription(row.description) };
+  const { data, language } = talkOfVideo({
+    ...row,
+    code: facts.get(row.youtube)?.language,
+    share: captionShare(row.youtube, captions),
+    topics,
+    tags,
+  });
   return { data, language, problems };
 }
 

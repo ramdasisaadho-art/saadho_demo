@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { glob } from 'astro/loaders';
 import { parse } from 'yaml';
 import { checkTalks, checkTaxonomy, checkTranscripts, stopFor } from './check.js';
+import { plainly } from './plainly.js';
 import { taxonomy } from './taxonomy.js';
 
 /* The talks' files, checked against each other as they are read (the way pageFiles() does the
@@ -10,7 +11,20 @@ import { taxonomy } from './taxonomy.js';
 const entries = (context) => [...context.store.values()].map(({ id, data }) => ({ id, data }));
 
 // The id is the file's name as it is: "slug.en" would lose its dot to the default
-const files = (folder) => glob({ base: `./content/${folder}`, pattern: '*.yaml', generateId: ({ entry }) => entry.replace(/\.yaml$/, '') });
+const files = (folder) => {
+  const loader = glob({ base: `./content/${folder}`, pattern: '*.yaml', generateId: ({ entry }) => entry.replace(/\.yaml$/, '') });
+  // Astro's complaints about a file are said as the other mistakes are (plainly.js)
+  return {
+    ...loader,
+    async load(context) {
+      try {
+        await loader.load(context);
+      } catch (error) {
+        throw plainly(error, folder);
+      }
+    },
+  };
+};
 
 /** The taxonomy as its file says it, once it is known to be whole. */
 function readTaxonomy() {

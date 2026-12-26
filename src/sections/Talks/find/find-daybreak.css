@@ -282,6 +282,46 @@
   pointer-events: auto;
 }
 
+/* Where the tags say what is chosen they stay while something is found, so one sees what is searched in, and can
+   go on from one to another; and with them the sky, and the place where the films stood */
+.keeps-tags.is-answered .find-daybreak__dawn {
+  --fall: 0px;
+}
+
+.keeps-tags.is-answered .find-daybreak__sky::after {
+  opacity: 0;
+}
+
+.keeps-tags.is-turning .find-daybreak__tags {
+  opacity: 1;
+}
+
+.keeps-tags.is-found .find-daybreak__sky {
+  bottom: 0;
+  height: auto;
+}
+
+.keeps-tags.is-found .find-daybreak__tags {
+  pointer-events: auto;
+}
+
+.keeps-tags.is-found .find-daybreak__list {
+  margin-top: calc(var(--pause) - var(--under));
+}
+
+/* A phone's keyboard leaves little: what is found stands right under the tags there, and the paper comes up to it */
+@media (max-width: 599px) {
+  .keeps-tags.is-answered .find-daybreak__sky::after {
+    top: calc(var(--search) + var(--field-h) + 20px);
+    background: linear-gradient(transparent, var(--paper) 62px);
+    opacity: 1;
+  }
+
+  .keeps-tags.is-found .find-daybreak__list {
+    margin-top: calc(var(--pause) - var(--under) - 62px);
+  }
+}
+
 /* ---------- An open place ---------- */
 .find-daybreak__room .talks-top-bar {
   justify-self: stretch;
