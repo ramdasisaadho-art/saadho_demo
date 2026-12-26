@@ -328,11 +328,11 @@
    with the end of its card. Its row is held for it by a stand-in, so that its own place is the whole card.
    A card says where that is so: --film-place, --film-top, --film-rows, --stand-in; --film-w, how wide it is there */
 .card-words:is(.is-open, .has-film) {
-  --stay: calc(var(--nav-h) + var(--bar-h, 0px));
+  --stay: calc(var(--nav-h) + var(--bar-now, 0px));
   /* What must be left to read in between it and the bottom bar, or it doesn't stay: then its place is far
      over the screen */
   --read: 230px;
-  --spare: calc(100svh - var(--stay) - var(--tabbar-room, 0px) - var(--film-w, 0px) * 9 / 16 - var(--read));
+  --spare: calc(100svh - var(--nav-h) - var(--bar-h, 0px) - var(--tabbar-room, 0px) - var(--film-w, 0px) * 9 / 16 - var(--read));
   --under-header: calc(var(--stay) + min(0px, var(--spare) * 1000));
 }
 
@@ -350,6 +350,14 @@
   z-index: var(--film-over, auto);
   grid-row: var(--film-rows, 1);
   align-self: start;
+  /* It makes room as the bar comes, and goes up under the header again with it */
+  transition: top var(--dur) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-words:is(.is-open, .has-film) .card-words__film {
+    transition: none;
+  }
 }
 
 /* The paper under it, which the words go away behind: softly, where its foot has melted (or, while it

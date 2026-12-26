@@ -77,3 +77,27 @@
     color: var(--clay-700);
   }
 }
+
+.find-in__press--before {
+  rotate: 180deg;
+}
+
+/* On the brush's line, without a box */
+.find-in--line,
+.find-in--line:focus-within {
+  position: relative;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+.find-in--line .ink-line {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  fill: currentcolor;
+  pointer-events: none;
+}
