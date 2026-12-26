@@ -1,0 +1,17 @@
+/* The film's place on a talk's study page, until the study is drawn (StudyTalk.astro) */
+.study-talk {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.page-part:has(> .study-talk) {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* The study's own, until this one goes */
+.study-talk ~ * .talk-page__film {
+  opacity: 0;
+}

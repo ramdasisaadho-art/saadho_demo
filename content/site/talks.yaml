@@ -205,6 +205,17 @@ talk:
   question: A question of your own?
   ask: Ask Gurudev
 
+# What comes after a talk (the feature "next"): why this one, over its title. The first that is true; only the
+# designs being tried say it (src/studies/talk). Drafts, all of them
+next:
+  # The full talk it was cut from goes on with this part, at once, or further on
+  goesOn: He goes on from here
+  later: Later in the same talk
+  also: Also on {subject}
+  alsoShorter: Also on {subject} · shorter
+  # The way to the full talk it was cut from, in every design, beside those that come next
+  fullTalk: The full talk, {length}
+
 # Reading what is said, beside the film (the feature "read")
 read:
   title: Read what is said

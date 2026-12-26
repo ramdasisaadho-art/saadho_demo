@@ -1,4 +1,5 @@
 import { ENGLISH_SHARE, HINDI_LETTERS_LINES, englishInHindiLetters, hindiLettersLines } from './scriptShare.js';
+import { lengthToSeconds, secondsToLength } from './length.js';
 import { lineWords } from './transcript.js';
 
 /* What no one file can say about itself: whether its topics exist, whether another file has the
@@ -69,12 +70,22 @@ export function checkTalks({ talks, taxonomy }) {
   const topicKeys = taxonomy.topics.map((t) => t.key);
   const tagKeys = taxonomy.tags.map((t) => t.key);
   const films = new Map();
+  const lengths = new Map(talks.map(({ id, data }) => [id, lengthToSeconds(data.length)]));
+  const names = [...lengths.keys()];
   for (const { id, data } of talks) {
     const said = (what) => problems.push(`content/talks/${id}.yaml, ${what}`);
     if (!SLUG.test(id) || id.length > 80) said('its name is its address: small letters, numbers and dashes, like "the-mask-has-become-your-identity"');
 
     if (films.has(data.youtube)) said(`has the film ${data.youtube}, and so has content/talks/${films.get(data.youtube)}.yaml. A film is one talk`);
     else films.set(data.youtube, id);
+
+    for (const [field, named] of [['related', data.related ?? []], ['fullTalk', data.fullTalk ? [data.fullTalk.talk] : []], ['copyOf', data.copyOf ? [data.copyOf] : []]]) {
+      for (const name of named) {
+        if (name === id) said(`${field}: names this talk itself`);
+        else if (!lengths.has(name)) said(`${field}: there is no talk "${name}".${didYouMean(name, names)} It is the name of a file in content/talks, without .yaml`);
+      }
+    }
+    if (data.fullTalk?.to > lengths.get(data.fullTalk?.talk)) said(`fullTalk: ends at ${secondsToLength(data.fullTalk.to)}, after the end of "${data.fullTalk.talk}" (${secondsToLength(lengths.get(data.fullTalk.talk))})`);
 
     for (const topic of data.topics) {
       if (topicKeys.includes(topic)) continue;
