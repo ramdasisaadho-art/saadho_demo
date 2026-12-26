@@ -103,7 +103,7 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
         <span className="search-rise__said t-body" aria-hidden="true">
           {!(finding && one) && (
             <span className="search-rise__hint" ref={said}>
-              <span className="search-rise__short">{hint ?? words.search.placeholderShort}</span>
+              <span className="search-rise__short">{hint ? words.search.within : words.search.placeholderShort}</span>
               <span className="search-rise__long">{hint ?? words.search.placeholder}</span>
             </span>
           )}

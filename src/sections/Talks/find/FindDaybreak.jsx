@@ -122,7 +122,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
           {(!finds || tagsSay) && (
             <div className={cx('find-daybreak__tags', 'container', turned && 'find-daybreak__tags--back')} data-part="tags" data-mist inert={(answered && !tagsSay) || over?.includes('tags')}>
               <Tags {...at} everySaid={Search.saysEvery} />
-              {Search.More && <Search.More {...at} said={Tags.says ?? 0} />}
+              {/* Its words go with the answer, also where the tags stay */}
+              {Search.More && <Search.More {...at} finding={finding && !answered} held={held && !answered} said={Tags.says ?? 0} />}
               {menus?.tags}
             </div>
           )}
