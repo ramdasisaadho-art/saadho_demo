@@ -1,6 +1,7 @@
 import { readSheet } from 'read-excel-file/node';
 import { dayText } from '../../src/lib/talks/day.js';
 import { lengthToSeconds, secondsToLength } from '../../src/lib/talks/length.js';
+import { youtubeId } from './videoId.js';
 
 /* The owner's spreadsheet, a row for each talk:
    Title · Description · YouTube link · Topics · Tags · Duration · Published date · Slug · Imported on
@@ -19,7 +20,7 @@ export async function readRows(path) {
     const row = i + 2;
     const at = (name) => cells[COLUMNS[name]];
     if (cells.every((c) => c == null || c === '')) return;
-    const youtube = /(?:v=|youtu\.be\/)([\w-]{11})/.exec(String(at('link') ?? ''))?.[1];
+    const youtube = youtubeId(at('link'));
     if (!youtube) return problems.push(`row ${row}: "${at('link') ?? ''}" has no YouTube film in it`);
     const seconds = lengthToSeconds(String(at('duration') ?? '').trim());
     const published = dayText(at('published') instanceof Date ? at('published') : String(at('published') ?? '').trim());

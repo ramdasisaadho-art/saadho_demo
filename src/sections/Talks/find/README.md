@@ -72,6 +72,10 @@ In `src/studies/talks/`, for heads being tried:
 - `SearchLine`: a line that is searched in. What stands in it (its children) gives way as the magnifier goes from its right
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
+- `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
+  `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
+  field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
+  open as the page came), and so without its movement.
 - `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
@@ -136,6 +140,7 @@ design has no menu.
   chosen one, pressed again) and `className`, as `SubjectWords`, which it is otherwise. If a phone has "Every subject" among
   the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there; `'always'` leaves it
   out at every width, but not once a subject is chosen. Shorter names for a few subjects are `words.short[key]` (`short` in talks.yaml).
+  Given `everySaid`, the search holds that word, and the tags leave it out. `Tags.says = 6`: how many of `first` stand among them.
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
@@ -145,6 +150,9 @@ design has no menu.
     from `search.type`, the page's own search doesn't begin.
   - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
     a subject is chosen, where the search isn't in sight.
+  - **`Search.More`**: a component of its own for more words, given what the search is given and `said`, how many of `first` the tags
+    say already. It stands with the tags, goes up with them and fades with them; placed by `position: absolute; top: 100%` it is in
+    the room that opens under them as the sky is lifted.
   - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`found/found.css`,
     `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
     height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
@@ -182,10 +190,11 @@ design has no menu.
   that went up), `--films` (how much light the count's line and the films keep under a search that lies over them, 1 by itself),
   `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
   an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`), `--sink` (how far down the sky alone stands),
-  `--wait` (how long title and tags wait before they come or go), `--comes` (how long the list, or what is found, takes to come, and after how
+  `--gives` and `--wait` (the time and easing with which the title and the tags give way and come back, and how long they wait before it), `--comes` (how long the list, or what is found, takes to come, and after how
   long). The sky follows them all.
   They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`, `--clear`
-  and `--sink` glide, by `--sky`; the search itself is the design's to move, by `translate`.
+  and `--sink` glide, by `--sky`; the search itself is the design's to move, by `translate`. With reduced motion what `--lift` lifts stands there at once,
+  for the room it opens is needed: a design's own `translate` for it isn't multiplied by `--motion`.
 - On a phone "Subjects" and "Talks" are no headings over what is found (`data-found="plain"`), so talks are to be seen over the keyboard.
 
 ## The bar that stays: `bar`
@@ -197,7 +206,7 @@ What is at hand while one scrolls: where one is, the way to other years and subj
 |---|---|
 | `strip` | a strip under the header (`BarStrip`). The page's own |
 | `header` | studied: the words stand in the header's own line, in the place of the site's links |
-| `pebble` | studied: the header steps away, and a small pebble of paper has the words |
+| `pebble` | studied: a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years, the subjects or the search |
 
 **Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
 Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
@@ -215,13 +224,20 @@ Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
 | `lead`, `sign`, `every`, `upwards`, `className`, `children` | for `strip` alone |
 
 **And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
-the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`).
+the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`). For a bar with a
+search and subjects of its own also `head`, all that the head is given (the table at the top), and `way`: the years there are, the
+way to each, every talk of the list, and `again()`, called with a choice made in the bar: its list then begins under the header.
 
 **What it says of itself**
 
 - `BarHeader.Years = YearsFold`: how the years open from it, in the place of the list's own (`more/MoreYears.jsx`). It
   leaves room for them, `ref={setBar}`.
+- `BarPebble.opensYears = true`: it opens the years itself. So the list goes to a time whatever its own way on is (`more/README.md`,
+  `jumps`), and a list that shows its years in the bar leaves that to it.
 - `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
+
+A bar that searches and shows the subjects itself needs nothing more of the heads: it lets `onSearch`, `onChange` and `onNear` be, and
+they stay as they are.
 
 **The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
 `createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.

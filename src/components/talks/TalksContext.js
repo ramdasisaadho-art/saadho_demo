@@ -19,6 +19,9 @@ export const useTalksContext = () => useContext(TalksContext);
  *             [{ key, said, off() }]: the language and the length that are set, clear(): takes all off }
  *   reading   the list as it is read, { within: a ref to it, talks }; null where the way through it says the
  *             time itself, and while what is found stands in its place
+ *   head      what the head is given (find/README.md), for a bar with a search and subjects of its own
+ *   way       { times, link } (src/sections/Talks/more/README.md), again(): called with a choice, its list then
+ *             begins under the header, all: every talk of the list, newest first
  * It is new at every turn, so it is not in TalksContext, which only changes when what it holds does.
  */
 export const BarContext = createContext(null);

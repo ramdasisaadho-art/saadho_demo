@@ -1,0 +1,202 @@
+/* What a talk is read under (ReadDusk.jsx, `sky`): the night over the valley, or its day. Each gives the same colours by
+   name, and its painting: how large it is, and how it comes.
+   --ground: what is behind everything;  --lit: the sentence being said;  --quiet: the others;  --read: all of them, while
+   someone reads elsewhere or looks for a word;  --sign, --sign-lit: what is pressed and the flame, and that under the
+   pointer;  --now: the flame's light on what is being said
+   --painted: how wide the painting is drawn;  --valley: how high it stands;  --clear: how much of the foot the layout
+   leaves to it: under what is pressed, and beside the film under the words */
+
+.read-dusk__valley {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--painted);
+  height: var(--valley);
+  opacity: 0;
+  translate: -50% calc(40px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+.read-dusk__valley img {
+  width: 100%;
+  max-width: none;
+}
+
+.is-evening > .read-dusk__valley {
+  opacity: 1;
+  translate: -50% 0;
+  transition:
+    opacity 1400ms var(--ease-tone),
+    /* The hills come slowest: they are far */
+    translate 1800ms var(--ease-settle);
+}
+
+/* ---------- Dusk ----------
+   Its ground is the dark at the painting's top (--night, given with the painting) */
+.read-dusk__night[data-sky='dusk'] {
+  --ground: var(--night);
+  --lit: var(--cream-light);
+  /* 5.7 to 1; --read 11.5 */
+  --quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
+  --read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
+  --sign: var(--ochre);
+  --sign-lit: var(--cream-light);
+  --now: color-mix(in srgb, var(--ochre) 30%, transparent);
+  /* …as the parts that are shared with the page know them (the field that finds) */
+  --clay-600: var(--sign);
+  --clay-700: var(--sign-lit);
+  --on-clay: var(--ground);
+  --ink: var(--read);
+  --ink-3: var(--quiet);
+  /* A word found is gold, and needs no wash */
+  --found-light: 0%;
+  /* As much of its height as has its sky and its far hills: what lies nearer is in the mist */
+  --painted: max(100vw, 560px);
+  --valley: calc(0.24 * var(--painted));
+  /* What is pressed stands over its glow */
+  --clear: max(50px, var(--valley) / 2 - 16px);
+}
+
+[data-sky='dusk'] .read-dusk__valley img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  /* What is pressed is to be read over its upper part */
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.16) 44%, #000 90%);
+}
+
+@media (min-width: 800px) and (orientation: landscape), (min-width: 600px) and (max-height: 520px) {
+  .read-dusk__night[data-sky='dusk'] {
+    --valley: min(30vh, 300px);
+    --clear: max(56px, 9vh);
+  }
+}
+
+/* ---------- Day ----------
+   Ink on the sheet the footer's valley is painted on, whatever the page's paper is */
+.read-dusk__night[data-sky='valley'] {
+  --ground: var(--paper-painted);
+  --lit: var(--ink);
+  --quiet: color-mix(in srgb, var(--ink-2) 88%, var(--ground));
+  --read: color-mix(in srgb, var(--ink), var(--ink-2));
+  --sign: var(--clay-600);
+  --sign-lit: var(--clay-700);
+  /* Morning light on the paper */
+  --now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  --ink-3: var(--quiet);
+  /* From its peaks to the hall's foot is in sight: the strokes under that run out below the screen, and its sky, paler,
+     reaches up behind what is pressed */
+  --painted: max(100vw, 640px);
+  --land: min(0.155 * var(--painted), 25vh);
+  --valley: calc(var(--land) + 0.073 * var(--painted));
+  --clear: var(--land);
+}
+
+[data-sky='valley'] .read-dusk__valley img {
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.45) 15%, #000 27%);
+}
+
+/* Paper over paper: were they to cross as at dusk, ink would stand in ink. The page's words go first, then these come,
+   and the same way back */
+.read-dusk__night[data-sky='valley'] {
+  background-image: var(--paper-grain);
+  transition:
+    opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) var(--dur-quick),
+    visibility 0s var(--dawns);
+}
+
+.read-dusk__night.is-evening[data-sky='valley'] {
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+[data-sky='valley']:not(.is-evening) .read-dusk__words {
+  transition-duration: var(--dur-quick);
+}
+
+/* The day comes as mist leaves a valley: two banks of the paper's own colour lie over it, and drift apart as it rises */
+[data-sky='valley'] .read-dusk__valley::before,
+[data-sky='valley'] .read-dusk__valley::after {
+  --bank: radial-gradient(closest-side, var(--ground) 45%, transparent);
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 -20%;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+/* Over the peaks */
+[data-sky='valley'] .read-dusk__valley::before {
+  background:
+    var(--bank) 4% 40% / 46% 90% no-repeat,
+    var(--bank) 52% 20% / 52% 80% no-repeat,
+    var(--bank) 98% 50% / 48% 96% no-repeat;
+}
+
+/* And low between the hills, where it stays longest */
+[data-sky='valley'] .read-dusk__valley::after {
+  background:
+    var(--bank) 0 60% / 60% 70% no-repeat,
+    var(--bank) 104% 70% / 52% 76% no-repeat,
+    linear-gradient(transparent 30%, var(--ground) 78%);
+}
+
+.is-evening[data-sky='valley'] > .read-dusk__valley {
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    translate 1800ms var(--ease-settle);
+}
+
+.is-evening[data-sky='valley'] > .read-dusk__valley::before {
+  opacity: 0;
+  translate: calc(9% * var(--motion)) 0;
+  transition:
+    opacity 1100ms var(--ease-tone) 200ms,
+    translate 1800ms var(--ease-settle);
+}
+
+.is-evening[data-sky='valley'] > .read-dusk__valley::after {
+  opacity: 0;
+  translate: calc(-9% * var(--motion)) 0;
+  transition:
+    opacity 1400ms var(--ease-tone) 400ms,
+    translate 1800ms var(--ease-settle);
+}
+
+/* The film lies on the paper, and its shadow comes as it does */
+[data-sky='valley'] .read-dusk__place {
+  border-radius: var(--film-r);
+  box-shadow: 0 20px 44px -28px color-mix(in srgb, var(--bark) 60%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-evening[data-sky='valley'] .read-dusk__place {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-bloom);
+}
+
+/* A phone shows the hall and the peaks over it */
+@media (max-width: 799px) {
+  [data-sky='valley'] .read-dusk__valley {
+    margin-left: calc((var(--painted) - 100vw) * -0.13);
+  }
+}
+
+@media (min-width: 800px) and (orientation: landscape), (min-width: 600px) and (max-height: 520px) {
+  .read-dusk__night[data-sky='valley'] {
+    /* The words end where its sky begins */
+    --clear: calc(var(--valley) - 0.03 * var(--painted));
+  }
+}
+
+/* A phone on its side: only the peaks and the first hills, so the words keep their lines */
+@media (min-width: 600px) and (max-height: 520px) {
+  .read-dusk__night[data-sky='valley'] {
+    --land: 12vh;
+    --clear: calc(var(--land) + 0.02 * var(--painted));
+  }
+}

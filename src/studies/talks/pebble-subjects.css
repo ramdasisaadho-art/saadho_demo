@@ -1,0 +1,57 @@
+/* The pebble grown into every subject (PebbleSubjects.jsx) */
+.pebble-subjects {
+  --subject-names: 242px;
+}
+
+.pebble-subjects__rows {
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--head);
+  padding: 0 var(--pad) 6px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* There is more */
+  mask-image: linear-gradient(transparent, #000 8px calc(100% - 14px), transparent);
+}
+
+.pebble-subjects__rows::-webkit-scrollbar {
+  display: none;
+}
+
+.pebble-subjects__foot {
+  /* As quiet as can still be read (4.5:1) */
+  --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  --comes: 260ms;
+  --way-gap: 20px;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+  padding: 0 var(--pad) 8px;
+}
+
+.pebble-subjects__foot > * {
+  --ink-3: var(--quiet);
+}
+
+.pebble-subjects__show {
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+/* A window of a laptop's height has all of it under the header */
+@media (max-height: 859px) and (pointer: fine) {
+  .pebble-subjects .pebble-subjects__list {
+    --row: 28px;
+    --between: 9px;
+  }
+}
+
+@media (min-width: 700px) {
+  .pebble-subjects__foot > :first-child {
+    --way-name: 242px;
+  }
+}

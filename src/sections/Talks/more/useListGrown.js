@@ -8,6 +8,7 @@ const firstLink = (article) => article?.querySelector('a, button');
  *   older()  the first of what is added at the foot
  *   newer()  the last of what is added above; the talk that stood first stays where it is on the screen
  *   begin()  the list begins at another time: its top comes under the header
+ *   again()  it is another list: the same, and the keyboard stays where it is
  * within: a ref to the list, which says by its scroll-margin how far under the header it comes
  * count:  how many articles it shows
  */
@@ -21,16 +22,17 @@ export function useListGrown(within, count) {
     if (!asked.current) return;
     const { way, had, top } = asked.current;
     const now = articles();
-    if (way !== 'begin' && had >= count) return;
+    const begins = way === 'begin' || way === 'again';
+    if (!begins && had >= count) return;
     asked.current = null;
     if (way === 'newer') window.scrollBy({ top: now[count - had].getBoundingClientRect().top - top, behavior: 'instant' });
-    if (way === 'begin') within.current.scrollIntoView({ block: 'start', behavior: 'instant' });
-    firstLink(now[{ older: had, newer: count - had - 1, begin: 0 }[way]])?.focus({ preventScroll: true });
+    if (begins) within.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (way !== 'again') firstLink(now[{ older: had, newer: count - had - 1, begin: 0 }[way]])?.focus({ preventScroll: true });
   });
 
   const ask = (way) => () => {
     asked.current = { way, had: count, top: articles()[0]?.getBoundingClientRect().top };
     tick((n) => n + 1);
   };
-  return { older: ask('older'), newer: ask('newer'), begin: ask('begin') };
+  return { older: ask('older'), newer: ask('newer'), begin: ask('begin'), again: ask('again') };
 }

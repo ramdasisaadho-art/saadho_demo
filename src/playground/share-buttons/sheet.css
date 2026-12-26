@@ -1,0 +1,16 @@
+/* The share menu's paper, for its first two buttons (piece.jsx) */
+.doors-sheet {
+  max-width: 512px;
+  margin-inline: auto;
+  padding: 24px 28px;
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+}
+
+@media (max-width: 699px) {
+  .doors-sheet {
+    margin-inline: -8px;
+    padding-inline: 20px;
+  }
+}

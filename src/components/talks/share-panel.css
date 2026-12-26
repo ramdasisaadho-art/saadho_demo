@@ -8,13 +8,10 @@
   --way: 440ms;
   --pace: calc(var(--way) * var(--motion)) var(--ease-unfold);
   --pad: 28px;
-  /* From the paper's top to its head's middle, and between a sign's round ground and its neighbours */
+  /* From the paper's top to its head's middle */
   --head-h: 58px;
-  --gap: 12px;
   /* How far it stands out over its column: on a phone as far as the paper of what is said does */
   --bleed: 0px;
-  /* The ground a sign stands on: gold, as light lies on this paper */
-  --gold: color-mix(in srgb, var(--pigment-gold) 26%, var(--paper-sheet));
   position: absolute;
   inset: auto;
   top: var(--y, 0);
@@ -239,29 +236,7 @@
   line-height: 1.65;
 }
 
-/* ---------- The signs, each on its gold ---------- */
-.share-panel__disc {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--disc);
-  height: var(--disc);
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--clay-700);
-  transition:
-    background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease),
-    transform var(--dur-release) var(--ease);
-}
-
-.share-panel__disc > * {
-  grid-area: 1 / 1;
-}
-
-/* The doors and the other places: over one another, or in one row where the paper is wide */
+/* ---------- The first two and the other places: over one another, or in one row where the paper is wide ---------- */
 .share-panel__ways {
   display: flex;
   flex-wrap: wrap;
@@ -274,89 +249,9 @@
   margin-top: 20px;
 }
 
-/* ---------- The two doors: side by side where both have room for their words ---------- */
+/* The first two (share-doors.css) */
 .share-panel__doors {
   flex: 1 1 352px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap);
-}
-
-.share-panel__doors > li {
-  flex: 1 1 calc(50% - var(--gap) / 2);
-  min-width: min-content;
-}
-
-.share-panel .share-panel__door {
-  --h: 52px;
-  --disc: 40px;
-  --brand: 25px;
-  --ring: var(--on-clay);
-  --swap-align: center;
-  --pen: 24px;
-  width: 100%;
-  gap: 0;
-  padding-inline: 5px 20px;
-}
-
-/* In the middle of what the disc leaves */
-.share-panel__door .btn__label {
-  flex: 1;
-  padding-left: 10px;
-  text-align: center;
-}
-
-/* ---------- Copied: the link's two halves give way to a tick ---------- */
-.share-panel__tick {
-  stroke-dasharray: 20 40;
-  stroke-dashoffset: calc(20 * var(--motion));
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
-}
-
-.share-panel__copy .pen-icon:first-child {
-  transition: opacity var(--dur-quick) var(--ease-tone) 100ms;
-}
-
-.share-panel__copy.is-copied .share-panel__disc {
-  background: var(--clay-600);
-  color: var(--on-clay);
-}
-
-.share-panel__copy.is-copied .pen-icon:first-child {
-  opacity: 0;
-  transition-delay: 0s;
-}
-
-.share-panel__copy.is-copied .share-panel__tick {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transition:
-    stroke-dashoffset var(--dur-draw) var(--ease-calm) 120ms,
-    opacity 80ms var(--ease-tone) 120ms;
-}
-
-/* Not copied: the address itself, in the link's place */
-.share-panel__doors > .share-panel__failed {
-  flex-basis: 100%;
-  display: grid;
-  gap: 8px;
-}
-
-.share-panel__address {
-  width: 100%;
-  min-height: 52px;
-  padding: 0 20px;
-  border: 1px solid var(--clay-outline);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--ink);
-  text-overflow: ellipsis;
-}
-
-.share-panel__address:focus-visible {
-  border-radius: var(--r-pill);
-  outline-offset: 2px;
 }
 
 /* ---------- The other places ---------- */
@@ -367,7 +262,7 @@
 }
 
 .share-panel__place {
-  --disc: 48px;
+  --sign: 48px;
   --brand: 27px;
   position: relative;
   display: grid;
@@ -384,7 +279,7 @@
   outline: none;
 }
 
-.share-panel__place:focus-visible .share-panel__disc {
+.share-panel__place:focus-visible .brand-sign {
   outline: 2px solid var(--clay-500);
   outline-offset: 3px;
 }
@@ -475,45 +370,10 @@
   transition: opacity 130ms var(--ease-tone), translate 0s 130ms;
 }
 
-/* ---------- Near, and pressed (how each brand's sign moves: icons/brand-icon.css) ---------- */
-.share-panel__copy .pen-icon path {
-  transition: translate var(--dur-slow) var(--ease-icon);
-}
-
+/* ---------- Near, and pressed (the small signs' light and movement: icons/brand-sign.css, brand-icon.css) ---------- */
 @media (hover: hover) {
-  /* A sign comes into its brand's own colour, and its gold turns to white paper with a fine edge of it */
   .share-panel__place:hover {
     color: var(--ink);
-  }
-
-  .share-panel [data-greets]:hover .share-panel__disc {
-    background: var(--surface);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 34%, transparent);
-  }
-
-  .share-panel__door:hover .share-panel__disc:has([data-mark='whatsapp']) {
-    color: var(--brand-whatsapp);
-  }
-
-  .share-panel__place:hover .share-panel__disc:has([data-mark='facebook']) {
-    color: var(--brand-facebook);
-  }
-
-  .share-panel__place:hover .share-panel__disc:has([data-mark='x']) {
-    color: var(--brand-x);
-  }
-
-  .share-panel__place:hover .share-panel__disc:has([data-mark='telegram']) {
-    color: var(--brand-telegram);
-  }
-
-  /* The link's two halves let go of each other a little */
-  .share-panel__copy:hover .pen-icon:first-child path:first-child {
-    translate: calc(1.1px * var(--motion)) calc(-1.1px * var(--motion));
-  }
-
-  .share-panel__copy:hover .pen-icon:first-child path:last-child {
-    translate: calc(-1.1px * var(--motion)) calc(1.1px * var(--motion));
   }
 
   .share-panel__close:hover,
@@ -526,46 +386,10 @@
   }
 }
 
-/* and take hold again */
-.share-panel__copy:active .pen-icon:first-child path {
-  translate: 0;
-  transition-duration: var(--dur-press);
-}
-
-.share-panel__place:active .share-panel__disc {
-  transform: scale(calc(1 - 0.07 * var(--motion)));
-  transition-duration: var(--dur-press);
-}
-
 .share-panel__close:active .pen-icon {
   scale: calc(1 - 0.12 * var(--motion));
   transition-duration: var(--dur-press);
   transition-delay: 0s;
-}
-
-/* Sent: a ring goes out from under the sign */
-.share-panel__disc::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--ring, currentColor);
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-}
-
-[data-sent] .share-panel__disc::before {
-  animation: share-ring var(--dur-slow) var(--ease-icon);
-}
-
-@keyframes share-ring {
-  from {
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(calc(1 + 0.45 * var(--motion)));
-    opacity: 0;
-  }
 }
 
 /* What has opened into it leaves its place empty. Reduced motion: it stays, and the paper comes over it */

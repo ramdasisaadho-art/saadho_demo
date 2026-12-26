@@ -1,28 +1,18 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { MoreLink } from '#components/MoreLink.jsx';
+import { useEffect, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
-import { say } from '#lib/talks/tell.js';
-import { useFetched } from '#lib/useFetched.js';
 import { useNavGives } from '#nav/useNavGives.js';
-import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
 import { Still, useAnswered } from '#sections/Talks/ListOrFound.jsx';
+import { SearchOnPaper, useFinds } from './SearchOnPaper.jsx';
 import { useArrowKeys } from './useArrowKeys.js';
 import { useLeave } from './useLeave.js';
 import { usePaperRoom } from './usePaperRoom.js';
 import './search-paper.css';
 
-// If it can't be fetched, the words say so
-const importFound = () =>
-  import('./SearchPaperFound.jsx').catch(() => ({ default: ({ words }) => <p className="t-body-s" role="status">{words.search.failed}</p> }));
-
 /** A phone, where the paper goes up to the window's top, over the header. search-paper.css asks the same. */
 const PHONE = '(max-width: 599px)';
-/** Where there is room for a fourth talk. */
-const TALL = '(min-width: 600px) and (min-height: 700px)';
 
 /**
  * The head's search as a folded sheet: at the press the dark field turns to paper and opens downwards, with
@@ -34,33 +24,23 @@ const TALL = '(min-width: 600px) and (min-height: 700px)';
  * What it is given: src/sections/Talks/find/README.md, "Its parts".
  */
 export function SearchPaper({ words, first, ways, search, choose, one, field, finding, held, hold, close, openAll }) {
-  const id = useId();
   const place = useRef(null);
   const paper = useRef(null);
   const isPhone = useMediaQuery(PHONE);
-  const most = useMediaQuery(TALL) ? 4 : 3;
   const isOpen = held || (finding && !search.q);
   const [own, setOwn] = useState('');
-  const [ofWays, setOfWays] = useState(false);
   // It opens empty, by whatever way it was closed
   const [was, setWas] = useState(isOpen);
-  const [opened, setOpened] = useState(isOpen);
+  // How often it was: each time what is on it is drawn anew
+  const [opened, setOpened] = useState(isOpen ? 1 : 0);
   if (was !== isOpen) {
     setWas(isOpen);
-    if (isOpen) setOpened(true);
-    else {
-      setOwn('');
-      setOfWays(false);
-    }
+    if (isOpen) setOpened(opened + 1);
+    else setOwn('');
   }
   const asked = own.trim();
   const { answer, answered } = useAnswered(own);
-  const total = answer?.counts?.all ?? 0;
-  const [Found, fetchFound] = useFetched(importFound);
-  // However it was opened, and written in, it is fetched
-  useEffect(() => {
-    if (isOpen) fetchFound();
-  }, [isOpen, fetchFound]);
+  const [Found, fetchFound] = useFinds(isOpen);
 
   usePaperRoom(place, paper, { isOpen, isPhone });
   useNavGives(isOpen && isPhone ? 'all' : null);
@@ -91,14 +71,10 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
   const type = (q) => {
     if (finding && !isOpen) return search.type(q);
     setOwn(q);
-    setOfWays(false);
     if (!isOpen) open();
   };
   useLeave(place, isOpen, fold);
   const onArrow = useArrowKeys(paper, field, isOpen ? null : open);
-
-  const shows = ofWays ? 'ways' : answer ? 'found' : 'words';
-  const set = ways.map((way) => way.said).filter(Boolean);
 
   return (
     <div className={cx('search-paper__place', isOpen && 'is-open', answer && 'is-written')} ref={place} onKeyDown={onArrow}>
@@ -149,48 +125,8 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
           <div className="search-paper__all" inert={!isOpen}>
             {/* It folds with what stood on it */}
             <Still on={!isOpen}>
-              {opened && (
-                <>
-                  <div className="search-paper__rows">
-                    {shows === 'words' && (
-                      <ul className="search-paper__words">
-                        {first.map(({ key, name, link }) => (
-                          <li key={key}>
-                            <a className="t-statement-m" {...link}>
-                              <span>{name}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {shows === 'ways' && (
-                      <div className="search-paper__ways arrive" id={`${id}-ways`}>
-                        <Ways ways={ways} choose={choose} />
-                      </div>
-                    )}
-                    {asked && Found && (
-                      <div hidden={shows !== 'found'}>
-                        <Found {...{ words, asked, search, choose, first }} within={one?.name} most={most} onAnswer={answered} onMeant={type} />
-                      </div>
-                    )}
-                  </div>
-                  <div className="search-paper__foot">
-                    <EveryWord words={words} onClick={openAll} />
-                    {ways.length > 0 && (
-                      <button
-                        type="button"
-                        className={cx('search-paper__narrow', 't-body-s', set.length && 'is-set')}
-                        aria-expanded={ofWays}
-                        aria-controls={`${id}-ways`}
-                        onClick={() => setOfWays(!ofWays)}
-                      >
-                        {sentence((set.length ? set : ways.map((way) => words.heads[way.key])).join(', '))}
-                        <PenIcon name="down" />
-                      </button>
-                    )}
-                    {total > most && <MoreLink className="search-paper__more arrive" label={say(words.search.all, { n: total })} onClick={showAll} />}
-                  </div>
-                </>
+              {opened > 0 && (
+                <SearchOnPaper key={opened} {...{ words, first, ways, choose, search, one, asked, answer, Found }} onAnswer={answered} onType={type} onAll={showAll} onEvery={openAll} />
               )}
             </Still>
           </div>
@@ -203,5 +139,3 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
 SearchPaper.root = 'search-paper';
 // Half covered they would be in the way
 SearchPaper.over = 'tags';
-
-const sentence = (text) => text[0].toUpperCase() + text.slice(1);

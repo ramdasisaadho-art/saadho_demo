@@ -8,6 +8,7 @@ import { ReadPanel } from '#components/talks/read/ReadPanel.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
 import Study from './Study.jsx';
+import { studyPainting } from './paintings.js';
 import StudySection from './StudySection.jsx';
 // For the film's place before the study is drawn
 import '#components/talks/film.css';
@@ -24,9 +25,13 @@ export const getStaticPaths = talkPages;
 
 const { page, said, content } = Astro.props;
 const { theme, marks } = page;
-// The valley of the talks' head and its night, for the design `dusk`
+// What a talk is read under: `dusk` has the valley of the talks' head and its night, `valley` the footer's
 const { daybreak } = (await getEntry('talksPage', 'talks')).data;
-const words = { ...content.words, daybreak: { ...daybreak, painting: await paintingNamed(daybreak.painting) } };
+const skies = {
+  dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night },
+  valley: { painting: studyPainting('valley-by-day') },
+};
+const words = { ...content.words, skies };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
 const forNext = {};
 const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));

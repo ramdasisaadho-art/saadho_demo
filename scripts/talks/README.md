@@ -3,10 +3,41 @@
 The talks are plain files: `content/talks/<slug>.yaml` (one per talk), `content/transcripts/*.yaml`
 (what is said), `assets/talks/<slug>.avif` and `<slug>-square.avif` (the pictures), and
 `content/site/taxonomy.yaml` (the topics and tags). The build checks all of them and stops, naming
-the file, at a mistake. These three scripts make the files; an editor may then change any of them.
+the file, at a mistake. These scripts make the files; an editor may then change any of them. How an editor
+adds a video, and what each field of a talk's file is: `content/talks/README.md` (not said again here).
 
 Each command is given as `make …` and as the plain `node …` it runs (`make` needs Xcode's licence
 accepted on a Mac: `sudo xcodebuild -license`).
+
+## One new video
+
+    make talk URL="https://youtu.be/…"        node scripts/talks/add.js "https://…" [more …] [--finish] [--dry] [--ask-again]
+
+For a film that is not in the spreadsheet: one command makes the talk's file (`draft: true`), its pictures and
+its transcript, and says what it made and what is left for a person. It is the three scripts below, on one film.
+
+* `askVideo.js` asks YouTube once (`yt-dlp -j`, which gives title, day, length, language, description and the
+  address of each caption), then fetches the captions the transcripts want, a second apart. What YouTube said is
+  kept in `node_modules/.cache/talks/add/<id>/`, so that a second run does not ask again; `--ask-again` forgets it.
+* `talkData.js` is what both this and the import make of a title, description and facts: a talk's fields. The
+  title is split as `title.js` does. YouTube's own description is first cut down by `description.js`
+  (`fromYouTube`): parts with links, or about Gurudev, or that every film has, go; a "Question:" part becomes the
+  questions; the first sentences of what is left (up to 500 letters) become the summary. Hashtags (apart
+  from the ones every film has) are read as words for the subjects.
+* `subjects.js` guesses the subjects. Each tag is known by its name and the `also` words of `taxonomy.yaml`, each topic by
+  its name and the tags under it. A word in the title is worth 10, in the description and questions 4, in the
+  captions 0.6 a time (to 6 times, and to 8 for one subject). A topic is its name's score plus 0.8 of its best tag's
+  and 0.2 of the others'. The best topic and tag are taken; a second topic (at most 2), and more tags (at most 3),
+  if they come to at least 60% (topics) or 50% (tags) of the best, and a least score. Where no word points anywhere the
+  most used subjects are given, so that the file is whole, and it says so. Tried on the 449 talks without
+  their captions (their title, summary and questions), the first topic is one of the file's in about 61% of them
+  and one of its topics is among those chosen in 72%; for tags 54% and 69%. It counts words: it is
+  only a guess for a person to look over.
+* The talk's file is made by `createTalkFile` (talkFile.js), which stops if the name is taken. The pictures by
+  `makeStills` (stills.js), both or neither; the transcript by `makeTranscripts` (transcripts.js), which leaves a
+  file that is there alone.
+* A film that has a file is not touched. `--finish` makes only its pictures and transcript, if they are missing.
+* `videoId.js` reads any form of YouTube address (also used for the sheet's link column).
 
 ## The spreadsheet → the talks' files
 

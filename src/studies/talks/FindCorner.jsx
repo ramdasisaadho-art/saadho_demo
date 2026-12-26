@@ -184,8 +184,6 @@ export function FindCorner({ words, subject, everything, saved, topics, index, a
       </div>
       {!finding && (
         <StayingBar
-          // It watches one element: another is the head's where the page is another
-          key={`${compact}|${narrowed}`}
           upwards
           head={compact && !narrowed ? place : top}
           className={paper.open && 'find-corner__bar--off'}

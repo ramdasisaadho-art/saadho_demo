@@ -8,16 +8,17 @@ import './beads-head.css';
  * What stands over the mala: its title, finding a word, and the other language by its own name. Finding, the
  * title gives way: the magnifier goes to the left end and draws the brush's line behind it, and the field is there.
  * All of it is there all the time, so a press halfway turns it from where it is.
- * titleId: for the section's name;  ref: the whole of it
+ * titleId: for the section's name
  * words, text, find: as a design is given them (read/README.md)
  */
-export function BeadsHead({ titleId, words, text, find, ref }) {
+export function BeadsHead({ titleId, words, text, find }) {
+  const box = useRef(null);
   const place = useRef(null);
   const other = text.languages.find(({ isOn }) => !isOn);
 
   // Where the magnifier stands before its words, whatever their length and the room there is
   useLayoutEffect(() => {
-    const head = ref.current;
+    const head = box.current;
     const put = () => {
       const on = head.getBoundingClientRect();
       const { left, top } = place.current.getBoundingClientRect();
@@ -29,14 +30,14 @@ export function BeadsHead({ titleId, words, text, find, ref }) {
     seen.observe(head);
     seen.observe(place.current.parentElement);
     return () => seen.disconnect();
-  }, [ref, text.language]);
+  }, [text.language]);
 
   // What was typed goes with the field, not before it
   const [last, setLast] = useState('');
   if (find.isOpen && last !== find.query) setLast(find.query);
 
   return (
-    <div className={cx('beads-head', find.isOpen && 'is-finding')} ref={ref}>
+    <div className={cx('beads-head', find.isOpen && 'is-finding')} ref={box}>
       <div className="beads-head__rest" inert={find.isOpen}>
         <h2 className="beads-head__title t-heading" id={titleId}>
           {words.title}
