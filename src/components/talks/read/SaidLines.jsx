@@ -39,7 +39,7 @@ export function SaidLines({ ref, words, text, language = text.language, lines = 
 const Line = memo(function Line({ at, text, isNow, marks, looked, play, playFrom, share, shareLine }) {
   const time = timeOf(at);
   return (
-    <li className={isNow ? 'said-line is-now' : 'said-line'} data-at={at} aria-current={isNow || undefined}>
+    <li className={isNow ? 'said-line is-now' : 'said-line'} data-at={at} data-yields="lines" aria-current={isNow || undefined}>
       {play ? (
         <button type="button" className="said-line__at t-meta" aria-label={say(playFrom, { time })} onClick={() => play(at)}>
           {time}
