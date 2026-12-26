@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { choose } from '#studies/study.js';
 import { useKeysOrPointer } from '#studies/useKeysOrPointer.js';
 import { cx } from '#lib/cx.js';
-import { Choices } from './Choices.jsx';
+import { Choices, isLong, Pick } from './Choices.jsx';
 import { GROUNDS } from './grounds.js';
 import { ALL, NO_ROOM, ROOMS, say } from './look.js';
+import { Versions } from './Versions.jsx';
 import './tools.css';
 
 const BY_HAND = '0';
@@ -15,7 +16,7 @@ const AT_REST = 250;
 
 /**
  * The tools a piece is looked at by, at the foot of the window however long the piece is: what moves in it, played and
- * slowed down, and how it stands. What it lies on and in is behind More. Each writes the address (look.js).
+ * slowed down, and how it stands. Its ground, its width and the site's colours are behind More. Each writes the address (look.js).
  * move(state): takes it to another state;  tell(what, detail): a word to the stage
  */
 export function Tools({ look, move, tell }) {
@@ -26,16 +27,17 @@ export function Tools({ look, move, tell }) {
   const sayAll = (names, said = (n) => n) => names.map((n) => [n, n === ALL ? 'all' : said(n)]);
   return (
     <div className="tool play-tool tool__glass play-tools" ref={root}>
+      {look.versions.length > 1 && <Versions look={look} />}
       {ways.length > 0 && <Player look={look} tell={tell} />}
-      {states.length > 1 && <Choices label="Stands" options={sayAll(states)} value={look.way ? null : look.state} onChoose={(s) => move(s)} />}
-      {isMore && grounds.length > 1 && <Choices label="Lies on" options={sayAll(grounds, (g) => GROUNDS[g].label)} value={look.on} onChoose={(g) => say('on', g, grounds[0])} />}
+      {states.length > 1 && <Choices label="State" options={sayAll(states)} value={look.way ? null : look.state} onChoose={(s) => move(s)} />}
+      {isMore && grounds.length > 1 && <Choices label="Ground" options={sayAll(grounds, (g) => GROUNDS[g].label)} value={look.on} onChoose={(g) => say('on', g, grounds[0])} />}
       {isMore && <Choices label="Width" options={WIDTHS.map((w) => [w, w === NO_ROOM ? 'this window' : w])} value={look.room} onChoose={(r) => say('room', r, NO_ROOM)} />}
       {isMore && <Choices label="Colours" options={theme.options.map((o) => [o.name, o.label])} value={theme.current} onChoose={(t) => choose(theme, t)}>
         <Check label="reduced motion" on={look.isStill} onTurn={(on) => say('motion', on ? '0' : '1', '1')} />
       </Choices>}
       {isMore && !ways.length && <Speed look={look} tell={tell} />}
       <button type="button" className="tool__press tool__quiet play-tools__more t-meta" aria-expanded={isMore} onClick={() => setMore(!isMore)}>
-        {isMore ? 'Less' : 'More: what it lies on, width, colours'}
+        {isMore ? 'Less' : 'More'}
       </button>
     </div>
   );
@@ -44,6 +46,8 @@ export function Tools({ look, move, tell }) {
 /** What moves: played by a press, and again by the next, as fast as one likes. */
 function Player({ look, tell }) {
   const { ways, way } = look;
+  const said = (one) => one.replace('.', ' → ');
+  const isList = isLong(ways.map(said));
   const play = (one) => {
     if (one === way) tell('again');
     else say('way', one);
@@ -56,9 +60,10 @@ function Player({ look, tell }) {
           {way ? 'Again' : 'Play'}
         </button>
         <div className="choices__row">
-          {ways.map((one) => (
+          {isList && <Pick options={ways.map((one) => [one, said(one)])} value={way} onChoose={play} none="a movement" aria-label="Movement" />}
+          {!isList && ways.map((one) => (
             <button key={one} type="button" className="tool__press choices__one t-meta" aria-pressed={one === way} onClick={() => play(one)}>
-              {one.replace('.', ' → ')}
+              {said(one)}
             </button>
           ))}
         </div>

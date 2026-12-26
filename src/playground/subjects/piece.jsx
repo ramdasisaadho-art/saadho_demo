@@ -9,8 +9,9 @@ const drawn = (Way) => ({ on, step, picked }) => <SubjectsPage key={on} Way={Way
 
 export default {
   title: 'Choosing a subject',
-  about: 'How one chooses a subject: the row over the films, which itself becomes what opens. On the paper it is a row of words, on the painting a row of beads, and on the sand it is what the pebble in the header grows into.',
+  about: 'Five ways the row of subjects over the films opens to all of them.',
   group: 'Finding a talk',
+  tile: { ends: '.subjects-page__films .card-details' },
   on: ['paper', 'painting', 'sand'],
   states: {
     'at rest': {},

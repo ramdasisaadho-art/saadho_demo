@@ -42,7 +42,6 @@ export function Stages({ piece, look }) {
       className="stages"
       data-wide={piece.wide}
       data-rows={(!piece.wide && states.length > 1 && versions.length * grounds.length > 1) || undefined}
-      data-pair={(piece.wide === 'page' && versions.length === 2 && states.length * grounds.length === 1) || undefined}
       style={{ '--states': states.length }}
     >
       {versions.flatMap((version) =>

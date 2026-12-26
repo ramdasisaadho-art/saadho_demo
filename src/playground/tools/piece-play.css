@@ -1,59 +1,81 @@
-/* One piece's page (PiecePlay.jsx) */
+/* One piece's page (PiecePlay.jsx): the piece first, on the site's paper */
 .piece-play {
-  --stages-h: min(56dvh, 34rem);
+  --stages-h: min(58dvh, 36rem);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-block: 14px 12px;
+  padding-bottom: 14px;
 }
 
-.piece-play__head > .choices {
-  margin-top: 10px;
+.piece-play__head {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 12px var(--gutter) 20px;
 }
 
 .piece-play__ways {
   display: flex;
-  justify-content: space-between;
-  margin-inline: calc(-1 * var(--aside));
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+  color: var(--ink-2);
 }
 
-.piece-play__head > .tool__title {
-  margin-top: 6px;
+.piece-play__ways a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.piece-play__ways a:hover {
+  color: var(--ink);
+}
+
+.piece-play__group {
+  flex: 1;
+  color: var(--ink-3);
 }
 
 .piece-play__about {
-  max-width: 46rem;
-  text-wrap: wrap;
-}
-
-.piece-play__places {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 4px;
-}
-
-.piece-play__place {
-  text-decoration: underline;
-  text-decoration-color: var(--line-dark);
-  text-underline-offset: 3px;
+  max-width: 44rem;
+  margin-block: 4px;
+  color: var(--ink-2);
 }
 
 /* A room wider than there is here is looked over sideways */
 .piece-play__stage {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--container);
+  margin: 0 auto 20px;
+  border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--line);
   overflow: auto hidden;
-  border: 1px solid var(--line-dark);
-  border-radius: var(--r-sm);
+}
+
+/* A part of a page has the whole window, as there */
+.piece-play[data-wide='page'] > .piece-play__stage {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
 }
 
 .piece-play__room {
   display: block;
-  height: 62dvh;
+  height: 66dvh;
   margin-inline: auto;
   border: 0;
 }
 
 .piece-play__wrong {
   padding: var(--gutter);
-  color: var(--ochre);
+  color: var(--clay-600);
+}
+
+/* On a narrow window the neighbours are their arrows alone */
+@media (max-width: 860px) {
+  .piece-play__near {
+    display: none;
+  }
 }

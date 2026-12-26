@@ -8,7 +8,7 @@ const drawn = (Figure) => ({ figure }) => <Figure figure={figure} />;
 export default {
   title: 'Price of a program',
   about: 'A step’s figure: what it is, the amount, and whom it is for. The first is the site’s own.',
-  group: 'Program pages',
+  group: 'A program’s page',
   uses: {
     named: '/programs/mahashivratri',
     joined: '/study/programs/mahashivratri?price=joined',

@@ -6,7 +6,7 @@ const GOLD = { '--ring': 'var(--ochre)', '--mark': 'var(--cream-light)', '--disc
 export default {
   title: 'Play and pause ring',
   about: 'Plays and pauses a talk, in gold for the night. Its bead goes round once in a talk.',
-  group: 'Films and playing',
+  group: 'The talk’s page',
   uses: '/study/talks/the-mask-has-become-your-identity?read=dusk',
   on: ['night', 'dark', 'painting'],
   states: {

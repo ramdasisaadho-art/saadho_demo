@@ -58,3 +58,44 @@
 .choices__hint {
   padding-inline: 10px;
 }
+
+/* A list to open: a word with a plain chevron */
+.pick {
+  position: relative;
+  padding: 0;
+}
+
+.pick::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  translate: 0 -2px;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.pick__list {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  min-height: var(--step);
+  padding: 0 28px 0 var(--aside);
+  border-radius: var(--r-sm);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pick__list > option {
+  background: var(--bark);
+  color: var(--on-dark);
+}
+
+.pick[data-chosen] {
+  background: var(--on-dark);
+  color: var(--bark);
+}

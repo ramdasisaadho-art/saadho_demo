@@ -23,6 +23,7 @@ export default {
   about: 'Subjects on beads of dark glass, under the talks’ search. The one that is chosen is lit.',
   group: 'Finding a talk',
   uses: { dawn: ['/talks', '/study/talks?tags=beads'] },
+  tile: { width: 620 },
   on: ['painting', 'night'],
   states: {
     [REST]: {},

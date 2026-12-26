@@ -5,7 +5,7 @@ const LINES = ['Words that move in a place too small for all of them.', 'They ar
 export default {
   title: 'Scrolling in a small place',
   about: 'Words that scroll in a small place, fading where there is more.',
-  group: 'Sheets and scrolling',
+  group: 'Movement',
   uses: '/talks',
   on: ['paper', 'sand'],
   states: { 'more than fits': { times: 4 }, 'all of it fits': { times: 1 } },

@@ -12,7 +12,7 @@ const with_ = (look) => ({ of, go: _, state: __, ...props }) => (
 );
 
 export default {
-  title: 'Next: three windows of film',
+  title: 'Three windows of film',
   about: 'What comes after a talk: three tall windows of film. Touch one and it opens, the others step back.',
   group: 'After a talk',
   uses: { under: '/study/talks/the-mask-has-become-your-identity?next=light' },

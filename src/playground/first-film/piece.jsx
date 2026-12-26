@@ -26,9 +26,9 @@ const onPage = (First) => ({ film, goOn }) => (
 );
 
 export default {
-  title: 'The newest film, large',
-  about: 'The newest film, first and large on the talks’ page: how much it says of itself. “sentence” is the one the page has.',
-  group: 'Cards',
+  title: 'The newest film',
+  about: 'The first, large film on the talks’ page, and how much it says of itself.',
+  group: 'A talk’s card',
   uses: { sentence: '/talks' },
   on: ['paper'],
   states: {

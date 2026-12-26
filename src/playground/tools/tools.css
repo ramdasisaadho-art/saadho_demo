@@ -2,18 +2,27 @@
 .play-tools {
   position: sticky;
   z-index: var(--z-studies);
-  bottom: 12px;
+  bottom: 14px;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 26px;
+  width: fit-content;
+  max-width: min(100% - 2 * var(--gutter), 66rem);
   max-height: 60dvh;
-  padding: 8px 8px 4px;
+  margin-inline: auto;
+  padding: 8px 8px 8px 14px;
   border-radius: var(--r-md);
   overflow-y: auto;
 }
 
-.play-tools__player {
-  align-items: center;
+.play-tools > .choices {
+  max-width: 100%;
+}
+
+.play-tools .choices__label {
+  width: auto;
+  margin-right: 8px;
 }
 
 /* The first thing one wants to press */
@@ -39,7 +48,7 @@
 }
 
 .play-tools__more {
-  align-self: flex-start;
+  margin-left: auto;
 }
 
 /* Beside a choice, and no part of it */
@@ -88,13 +97,20 @@
 
 /* A phone keeps the piece in sight: each choice is one line, looked over sideways */
 @media (max-width: 640px) {
+  .play-tools {
+    width: auto;
+    margin-inline: 12px;
+    max-width: none;
+  }
+
   .play-tools > .choices {
+    flex: 1 1 100%;
     flex-direction: row;
     align-items: center;
   }
 
   .play-tools .choices__label {
-    width: 3.75rem;
+    width: 3.5rem;
     padding: 0;
   }
 

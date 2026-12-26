@@ -1,6 +1,7 @@
 ---
 import { PIECE_NAMES, toldOf } from './pieces.js';
 import PiecePlay from './PiecePlay.jsx';
+import { arrivals } from './arrivals.js';
 import PlaygroundLayout from './PlaygroundLayout.astro';
 
 /** /playground/<name>: one component, with the tools to look at it by. Only while you work (astro.config.mjs). */
@@ -9,5 +10,5 @@ const { name } = Astro.params;
 ---
 
 <PlaygroundLayout title={`Playground: ${toldOf(name).title}`}>
-  <PiecePlay client:only="react" name={name} />
+  <PiecePlay client:only="react" name={name} came={arrivals()} />
 </PlaygroundLayout>

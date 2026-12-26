@@ -1,18 +1,17 @@
 import './asIf.js';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { NO_THEME } from '#studies/choiceGroups.js';
-import { useKeysOrPointer } from '#studies/useKeysOrPointer.js';
-import { BACK } from './back.js';
+import { cx } from '#lib/cx.js';
 import { NO_ROOM, sayState, useLook } from './look.js';
-import { pieceNamed } from './pieces.js';
+import { byStanding, PIECE_NAMES, pieceNamed, toldOf } from './pieces.js';
 import { markSeen } from './seen.js';
 import { Stages } from './Stages.jsx';
+import { Status } from './Status.jsx';
 import { Tools } from './Tools.jsx';
-import { Versions } from './Versions.jsx';
 import './piece-play.css';
 
-/** One piece's page: the piece, large, and the tools to look at it by. */
-export default function PiecePlay({ name }) {
+/** One piece's page: the piece, large, and the tools to look at it by. came: CollectionPage.astro's */
+export default function PiecePlay({ name, came }) {
   const [{ piece, wrong }, set] = useState({});
   useEffect(() => {
     pieceNamed(name).then((found) => set({ piece: found }), (error) => {
@@ -20,11 +19,11 @@ export default function PiecePlay({ name }) {
       set({ wrong: error.message });
     });
   }, [name]);
-  if (wrong) return <p className="tool tool-page piece-play__wrong t-body">{wrong}</p>;
-  return piece ? <Play piece={piece} /> : null;
+  if (wrong) return <p className="piece-play__wrong t-body">{wrong}</p>;
+  return piece ? <Play piece={piece} came={came} /> : null;
 }
 
-function Play({ piece }) {
+function Play({ piece, came }) {
   const look = useLook(piece);
   const frame = useRef(null);
   const [first] = look.states;
@@ -47,8 +46,8 @@ function Play({ piece }) {
 
   if (!look.hasTools) return <main id="main"><Stages piece={piece} look={look} /></main>;
   return (
-    <main id="main" className="tool-page piece-play">
-      <Head piece={piece} look={look} />
+    <main id="main" className="piece-play" data-wide={piece.wide}>
+      <Head piece={piece} came={came} />
       <div className="piece-play__stage">
         {look.room === NO_ROOM && !piece.screen ? <Stages piece={piece} look={look} /> : <Room width={look.room} frame={frame} />}
       </div>
@@ -57,34 +56,30 @@ function Play({ piece }) {
   );
 }
 
-/** What it is, where it stands, and which of its versions are on show. */
-function Head({ piece, look }) {
-  const { name, title, about, status, places } = piece;
-  const head = useRef(null);
-  useKeysOrPointer(head);
+/** What it is and where it stands; the way back to the collection, and on to its neighbours in the group. */
+function Head({ piece, came }) {
+  const { name, title, about, group } = piece;
+  const [before, after] = useMemo(() => {
+    const own = PIECE_NAMES.map(toldOf).filter((one) => one.group === group).sort(byStanding(came));
+    const at = own.findIndex((one) => one.name === name);
+    return [own[at - 1], own[at + 1]];
+  }, [name, group, came]);
   return (
-    <header className="tool play-tool piece-play__head" ref={head}>
-      <nav className="piece-play__ways">
-        <a className="tool__press tool__quiet t-meta" href={`/playground#${name}`}>
-          <span className="tool__chevron tool__chevron--back" aria-hidden="true" /> Playground
-        </a>
-        <a className="tool__press tool__quiet t-meta" href={BACK}>The site</a>
+    <header className="piece-play__head">
+      <nav className="piece-play__ways t-body-s" aria-label="Playground">
+        <a href={`/playground#${name}`}><Chevron isBack /> Playground</a>
+        <span className="piece-play__group">{group}</span>
+        {before && <a href={`/playground/${before.name}`} rel="prev" aria-label={`Before it: ${before.title}`}><Chevron isBack /> <span className="piece-play__near">{before.title}</span></a>}
+        {after && <a href={`/playground/${after.name}`} rel="next" aria-label={`After it: ${after.title}`}><span className="piece-play__near">{after.title}</span> <Chevron /></a>}
       </nav>
-      <h1 className="tool__title">{title}</h1>
-      {about && <p className="piece-play__about t-meta tool__quiet">{about}</p>}
-      <div className="piece-play__places">
-        <p className="status t-meta" data-status={status}>{status}{places.length ? ':' : status === 'Being tried' && ' here'}</p>
-        {places.map(({ version, address, isSite }) => (
-          <a key={`${version} ${address}`} className="tool__press piece-play__place t-meta" href={address}>
-            {[version, isSite ? 'on the page' : 'in its study'].filter(Boolean).join(', ')}
-            <span className="tool__chevron" aria-hidden="true" />
-          </a>
-        ))}
-      </div>
-      {look.versions.length > 1 && <Versions look={look} isOne={piece.screen} />}
+      <h1 className="t-title">{title}</h1>
+      {about && <p className="piece-play__about t-body">{about}</p>}
+      <Status piece={piece} every />
     </header>
   );
 }
+
+const Chevron = ({ isBack }) => <span className={cx('tool__chevron', isBack && 'tool__chevron--back')} aria-hidden="true" />;
 
 /** The site's theme on this page, as Study puts it on a study's. */
 function useTheme(theme) {

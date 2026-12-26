@@ -153,7 +153,7 @@ To work on a design:
 `/playground` is the collection: every component by itself, living. `/playground/<name>` is one of them, large, with the
 tools to look at it by. Like the studies it is there only in `make dev`: finished pages never import `src/playground`, and
 `make html` leaves it out. `Playground`, low in the corner of every page, leads there. The pieces stand by what they are for,
-the newest first, each with whether it is on the site, being tried, or was not picked; typing finds one.
+in the order one meets them on the site; in a group what is on the site comes first, then what is being tried.
 
 - **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
   page's look: how it stands among the page's words and beside its neighbours is half of it.
@@ -164,7 +164,7 @@ the newest first, each with whether it is on the site, being tried, or was not p
   export default {
     title: 'Play and pause ring',
     about: 'Plays and pauses a film.',
-    group: 'Films and playing',
+    group: 'The talk’s page',
     uses: '/study/talks/<slug>?read=dusk',
     on: ['night', 'paper'],
     states: { paused: {}, near: { as: 'hover' }, playing: { isPlaying: true } },
@@ -176,9 +176,12 @@ the newest first, each with whether it is on the site, being tried, or was not p
 - **Say what it is for and where it stands:** `group` (another word makes another group), and `uses`, the address it is seen
   at, or one for each version, `{ gold: '/talks' }`: a page's address says it is on the site, a study's that it is being
   tried, and none (`uses: {}`) that it was not picked. Without `uses` it is being tried. Keep it true when it moves.
+- **Its small picture** shows it whole, laid out at a page's width and made small. `tile` says it better where that isn't
+  enough: another state, another width, or of a long list what the picture ends with.
 - **States** are props. `as: 'hover'` (`active`, `focus-visible`) shows the component's real `:hover` with no pointer on it:
   write nothing for it in the CSS. The same component goes from state to state, so what is seen on a way is what a page shows.
-- **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand side by side, in the same state, and
+- **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand together, in the same state (a part of a
+  page, `wide: 'page'`, one at a time, in the same place), and
   play the same way together; `?version=ring,bead` shows two. Once one is picked the others go (to `archive/`, if they are worth keeping).
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
   `/playground/button?state=all&on=night&tools=0`, `?way=near.pressed&speed=0.1`, and stopped in the middle, `&speed=0&at=0.4`.

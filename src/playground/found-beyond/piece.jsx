@@ -57,9 +57,10 @@ const shown = (Finds) =>
   };
 
 export default {
-  title: 'Found: with more room than the card',
-  about: 'What a search finds: each film says why it is here, and opened it has more room than its card.',
+  title: 'Found, with more room',
+  about: 'Why a search found this talk, opened in more room than its card has.',
   group: 'Search results',
+  tile: { ends: '.finds-paper__list > :nth-child(2) > :last-child' },
   on: ['paper'],
   states: {
     bakti: { asked: 'bakti' },

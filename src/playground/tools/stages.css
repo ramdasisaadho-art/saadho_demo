@@ -7,23 +7,9 @@
   min-height: var(--stages-h, 100dvh);
 }
 
+/* What fills its room has all of it: one under the other, never narrowed to stand beside another */
 .stages[data-wide] {
-  --stage-least: 22rem;
-}
-
-.stages[data-wide='page'] {
   --stage-least: 100%;
-}
-
-/* Two parts of a page to compare: beside each other, each as wide as the page and made half as large */
-@media (min-width: 640px) {
-  .stages[data-pair] {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .stages[data-pair] .stage__room {
-    zoom: .5;
-  }
 }
 
 .stages .stage {
