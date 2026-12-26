@@ -81,6 +81,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   tokens.css, Type). Component CSS never sets font sizes, weights, line heights or tracking. Where a
   class can't reach, use the role's tokens.
 - z-index comes from the `--z-*` scale.
+- `@property` claims a name for the whole site, whichever file it is in: such a name begins with its component's
+  (`--brand-near`, never `--near`), or another component's value of that name silently becomes a 0.
 
 ### 4. Components: small, separate, reusable
 

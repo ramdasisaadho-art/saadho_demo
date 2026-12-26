@@ -12,11 +12,12 @@ import './search-field.css';
  *           magnifier, and the subject on show stands after the words, which so never move
  * large:    what is written has a title's letters, and begins at the edge
  * placeholder: in place of the usual one
+ * stops:    it has its × while it is open; without, the × is the head's own
  * onOpen:   it was pressed, before anything is typed
  * onClose:  its × was pressed, or Escape
  * ref:      the input
  */
-export function SearchField({ words, search, subject, choose, open, line, bare, large, placeholder, onOpen, onClose, className, ref }) {
+export function SearchField({ words, search, subject, choose, open, line, bare, large, placeholder, stops = true, onOpen, onClose, className, ref }) {
   const id = useId();
   const say = words.search;
   const within = open && subject && (
@@ -70,7 +71,7 @@ export function SearchField({ words, search, subject, choose, open, line, bare, 
         }}
       />
       {bare && within}
-      {open && !bare && (
+      {open && !bare && stops && (
         <button type="button" className="search-field__stop" aria-label={say.stop} onClick={onClose}>
           <PenIcon name="close" />
         </button>

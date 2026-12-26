@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
+import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { FindIn } from '#components/talks/read/FindIn.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
@@ -14,18 +15,19 @@ import { useEvening } from './useEvening.js';
 import { useSaying } from './useSaying.js';
 import { useWordsAlong } from './useWordsAlong.js';
 import './read-dusk.css';
+import './skies.css';
 
 /** The words rise one after another: how far, how long after the evening began, and between one and the next. */
 const RISE = { by: 22, from: 360, each: 90, most: 7 };
 
 /**
  * Reading what is said as an evening: on the page one sentence stands under the film, the one being said. A press, and
- * it is night over the valley: the film and his words alone, large, a sentence lit at a time (read/README.md says what
- * it is given). The film is moved, never taken from its place (useEvening); the words are cut from the transcript's
+ * it is night over the valley: the film and his words alone, a flame beside the sentence being said (read/README.md says
+ * what it is given). The film is moved, never taken from its place (useEvening); the words are cut from the transcript's
  * lines (piecesOf) and go along with it (useWordsAlong).
  */
-export function ReadDusk({ words, text, film, find, share, page, talk }) {
-  const { painting, night: tint } = useTalksContext().words.daybreak;
+export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, talk }) {
+  const { painting, night } = useTalksContext().words.skies[sky];
   const { lines, wake } = text;
   useEffect(() => wake(), [wake]);
   const pieces = useMemo(() => lines && piecesOf(lines, talk.seconds), [lines, talk.seconds]);
@@ -48,7 +50,7 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
   const opener = useRef(null);
   const hold = useRef(null);
   const close = useRef(null);
-  const evening = useEvening({ sheet, place, film: page.film, tint });
+  const evening = useEvening({ sheet, place, film: page.film });
   const isEvening = evening.is === 'evening';
   // The words are drawn as one comes near what opens them, and stay
   const [isDrawn, setDrawn] = useState(false);
@@ -76,6 +78,14 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
     evening.leave();
     opener.current.focus({ preventScroll: true, focusVisible: byKeys });
   };
+
+  // The same words don't stand in the film a second time
+  const { subtitles } = film;
+  useEffect(() => {
+    if (!isEvening) return;
+    subtitles(false);
+    return () => subtitles(true);
+  }, [isEvening, subtitles]);
 
   const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.second ?? 0));
   const press = useCallback((n) => { play(n); along.back(); }, [play, along.back]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -166,22 +176,24 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
 
       <div
         className={cx('read-dusk__night', isEvening && 'is-evening', find.isOpen && 'is-finding')}
-        style={{ '--night': tint }}
+        data-sky={sky}
+        style={{ '--night': night }}
         ref={sheet}
         role="dialog"
         aria-label={words.title}
         inert={!isEvening}
         onFocus={(e) => (last.current = { el: e.target, focusVisible: e.target.matches(':focus-visible') })}
       >
-        <img className="read-dusk__valley" src={painting.src} alt="" decoding="async" loading="lazy" />
+        <div className="read-dusk__valley">
+          <img src={painting.src} alt="" decoding="async" loading="lazy" />
+        </div>
         <div className="read-dusk__all">
-          <p className="read-dusk__title t-body-s" lang={langOf(talk.title)}>{talk.title}</p>
-          <p className="read-dusk__time t-meta">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</p>
+          <div className="read-dusk__what">
+            <p className="read-dusk__title t-body-s" lang={langOf(talk.title)}>{talk.title}</p>
+            <p className="read-dusk__time t-meta">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</p>
+          </div>
           <div className="read-dusk__place" ref={place} />
-          <button type="button" className={cx('read-dusk__hold', film.isPlaying && 'is-playing')} ref={hold} aria-label={film.isPlaying ? words.pause : words.play} onClick={goOn}>
-            <PlayIcon />
-            <PenIcon name="pause" />
-          </button>
+          <PlayRing ref={hold} className="read-dusk__hold" film={film} of={talk.seconds} words={words} onPress={goOn} />
           <div className="read-dusk__tools">
             {find.isOpen ? (
               <FindIn words={words} find={{ ...find, close: stopFinding }} line />
@@ -207,8 +219,9 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
               <DuskWords
                 key={text.language}
                 ref={list}
-                {...{ pieces, now, marks, looked, share, words, isFinding }}
+                {...{ pieces, now, marks, looked, share, words }}
                 language={text.language}
+                isPlaying={film.isPlaying}
                 isFull={along.isFree || isFinding}
                 play={press}
                 onReach={along.reach}
@@ -237,6 +250,10 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
 
 /** The class it puts on the page, for how the page is laid out around it. */
 ReadDusk.root = 'read-dusk-page';
+
+/** The same by day: his words in ink on the paper, over the ashram's valley as the footer has it. */
+export const ReadValley = (given) => <ReadDusk {...given} sky="valley" />;
+ReadValley.root = ReadDusk.root;
 
 const piecesSeen = (room, list) => {
   const { top, bottom } = room.getBoundingClientRect();

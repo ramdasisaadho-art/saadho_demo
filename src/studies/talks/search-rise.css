@@ -1,0 +1,283 @@
+/* One pill, with which the whole dawn rises (SearchRise.jsx) */
+.search-rise-root {
+  /* As far as the title's place */
+  --up: calc(var(--title-h) + var(--gap));
+  /* What is found begins as far under the pill as it would have, had it not risen */
+  --found: calc(34px - var(--up));
+  --clear: calc(var(--open) * 0.6);
+  /* What comes waits until the way is nearly done */
+  --rise-wait: 260ms;
+}
+
+/* A phone's keyboard leaves little to see */
+@media (max-width: 599px) {
+  .search-rise-root {
+    --found: calc(20px - var(--up));
+  }
+}
+
+/* On the way back the title comes last */
+.search-rise-root:not(.is-held, .is-finding, .is-found) {
+  --wait: var(--rise-wait);
+}
+
+.search-rise-root:is(.is-held, .is-finding, .is-found) {
+  --lift: var(--up);
+  --sky: var(--unfold);
+  --gives: var(--dur-quick) var(--ease-tone);
+}
+
+/* While what is found goes, the sky stays as far up as it was: then all comes down as one */
+.search-rise-root.is-found:not(.is-answered) {
+  --lift: calc(var(--up) + var(--clear) * var(--motion));
+}
+
+.search-rise-root:not(.is-held, .is-finding, .is-found, .is-within):has(.search-rise.is-used) {
+  --sky: var(--fold);
+}
+
+.search-rise-root:has(.search-rise[data-arrived='still']) {
+  --sky: 0s;
+  --gives: 0s;
+}
+
+/* ---------- The pill ----------
+   All in it is laid out for its open width. At rest its ends stand `--grows` further in */
+.find-daybreak__search:has(> .search-rise) {
+  container-type: inline-size;
+}
+
+.search-rise {
+  --wide: min(100cqw, 600px);
+  --rest: 480px;
+  --grows: max(0px, (var(--wide) - var(--rest)) / 2);
+  --in: var(--grows);
+  position: relative;
+  width: var(--wide);
+  height: var(--field-h);
+  margin-inline: auto;
+  translate: 0 0;
+  transition: translate var(--sky);
+  color: var(--on-dark);
+  text-align: start;
+}
+
+.search-rise.is-open {
+  --in: 0px;
+  translate: 0 calc(-1 * var(--up));
+}
+
+/* Two halves of the glass, each a whole pill cut at the middle, so the ends keep their round and their edge
+   as they draw apart */
+.search-rise__glass > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+}
+
+.search-rise__glass > :last-child {
+  left: auto;
+  right: 0;
+}
+
+.search-rise__glass > span::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 200%;
+  border: 1px solid color-mix(in srgb, var(--cream-light) 40%, transparent);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--night) 70%, transparent);
+  translate: var(--in) 0;
+  transition:
+    translate var(--sky),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.search-rise__glass > :last-child::before {
+  left: auto;
+  right: 0;
+  translate: calc(-1 * var(--in)) 0;
+}
+
+.search-rise:is(.is-open, :has(input:focus)) .search-rise__glass > span::before {
+  border-color: var(--on-dark);
+}
+
+/* The sign and what is written go with the left end. At rest nothing beyond the pill's right end is pressed */
+.search-rise__line {
+  position: relative;
+  clip-path: inset(0 calc(2 * var(--in)) 0 0);
+  translate: var(--in) 0;
+  transition: translate var(--sky);
+}
+
+.search-rise__field {
+  --field-edge: transparent;
+  --field-fill: none;
+  --field-ink: var(--on-dark);
+  --field-quiet: var(--on-dark);
+  --field-sign: var(--on-dark);
+  min-height: var(--field-h);
+  padding-right: 56px;
+  caret-color: var(--ochre);
+}
+
+.search-rise__field:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.search-rise__stop {
+  --pen: 16px;
+  position: absolute;
+  top: calc((100% - 44px) / 2);
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* Its ring keeps inside the pill's round end */
+.search-rise__stop:focus-visible {
+  border-radius: var(--r-pill);
+  outline-offset: -5px;
+}
+
+.is-in-use > .search-rise__stop {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur);
+}
+
+/* What the pill says at rest: what one may write, and "Every subject" */
+.search-rise__rest {
+  position: absolute;
+  inset: 0 var(--grows);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.search-rise__said {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  /* Where the field's words begin */
+  padding-left: 53px;
+  white-space: nowrap;
+  translate: calc(var(--in) - var(--grows)) 0;
+  transition: translate var(--sky);
+}
+
+.search-rise__said > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Other words come once those before them have gone */
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+.is-written .search-rise__hint {
+  opacity: 0;
+}
+
+.search-rise__gone {
+  opacity: 0;
+}
+
+.search-rise:not(.is-in-use) .search-rise__gone {
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-in-use .search-rise__gone {
+  opacity: 1;
+  visibility: hidden;
+}
+
+.is-in-use .search-rise__said > span {
+  transition: none;
+}
+
+.search-rise__long {
+  display: none;
+}
+
+/* A fine stroke of the brush stands before it */
+.search-rise__every {
+  --ink-2: var(--on-dark);
+  --clay-700: var(--cream-light);
+  position: relative;
+  flex: none;
+  padding-inline: 14px 16px;
+  pointer-events: auto;
+  transition: opacity var(--dur) var(--ease-tone) var(--rise-wait);
+}
+
+.search-rise__every::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 2px);
+  left: -14px;
+  width: 28px;
+  height: 4px;
+  background: color-mix(in srgb, var(--cream-light) 60%, transparent);
+  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  rotate: 90deg;
+}
+
+.is-open .search-rise__every {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+@container (min-width: 420px) {
+  .search-rise__every {
+    padding-inline: 18px;
+  }
+
+  .search-rise__short {
+    display: none;
+  }
+
+  .search-rise__long {
+    display: inline;
+  }
+}
+
+/* ---------- More words, in the room that opens ---------- */
+.search-rise-more {
+  position: absolute;
+  /* A little of the room over them, the rest under them */
+  inset: calc(100% + (var(--up) - 44px) / 4) var(--gutter) auto;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.search-rise-more[data-open] {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--rise-wait);
+}
+
+.search-rise-root:has(.search-rise[data-arrived='still']) .search-rise-more {
+  transition: none;
+}
+
+.search-rise-more__words {
+  --between: 30px;
+  flex-wrap: nowrap;
+  gap: 0;
+  justify-content: center;
+  align-items: baseline;
+  margin-inline: calc(var(--between) / -2);
+  white-space: nowrap;
+}
+
+.search-rise-more__words > li {
+  padding-inline: calc(var(--between) / 2);
+}

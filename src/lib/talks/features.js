@@ -40,7 +40,7 @@ export const talksPage = strictObject('The talks page', {
   more: words('The way through the list', 'newer toNewest newest shown goTo talks yearMonths years months monthNewer monthOlder from'),
   search: words(
     'The search',
-    'label placeholder within open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
+    'label placeholder placeholderShort within open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
   ),
   found: strictObject('Where a talk was found', {
     only: line,
@@ -55,7 +55,7 @@ export const talksPage = strictObject('The talks page', {
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
   next: words('What comes after a talk', 'goesOn later also alsoShorter fullTalk'),
   thread: words('The mala of what comes after a talk', 'own before after name'),
-  read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause'),
+  read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again'),
   sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),
   bar: words('The bar that stays', 'subjects menu'),
