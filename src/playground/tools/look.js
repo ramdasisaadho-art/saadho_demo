@@ -9,7 +9,8 @@ import { GROUNDS } from './grounds.js';
     ?state=playing      one of its states;  state=all: all of them, side by side
     ?way=playing.paused the way from one to the other, played;  over=1: again and again
     ?on=night           what it lies on, or all
-    ?version=ring       one of its versions;  all of them, unless it says so
+    ?version=ring       one of its versions, or all, as it is unless it says so (a piece with a screen
+                        of its own shows the first)
     ?speed=0.1          1, 0.25, 0.1, or 0: stopped, at=0.4 of the way through
     ?motion=0           reduced motion, as if it were asked for
     ?room=360           the width of its room, a screen of its own
@@ -29,6 +30,8 @@ export function useLook(piece) {
     const states = orAll(Object.keys(piece.states));
     const grounds = orAll(piece.on ?? Object.keys(GROUNDS));
     const versions = orAll(Object.keys(piece.versions));
+    // Side by side from the start, but on a screen of their own each would lie over the other
+    const ownVersion = piece.screen ? versions[0] : versions.at(-1);
     const ways = piece.ways.map((way) => way.join('.'));
     const of = (key, names, own) => chosen(choices, key, names, own);
     const at = Number(choices.get('at') ?? 0.5);
@@ -41,7 +44,8 @@ export function useLook(piece) {
       way: of('way', ways, null),
       isOver: choices.get('over') === '1',
       on: of('on', grounds, grounds[0]),
-      version: of('version', versions, versions.at(-1)),
+      version: of('version', versions, ownVersion),
+      ownVersion,
       speed: of('speed', SPEEDS, '1'),
       at: at >= 0 && at <= 1 ? at : 0.5,
       isStill: choices.get('motion') === '0',

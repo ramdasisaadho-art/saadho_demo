@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react';
 import { choose } from '#studies/study.js';
 import { Choices } from './Choices.jsx';
 import { GROUNDS } from './grounds.js';
-import { ALL, NO_ROOM, ROOMS, say, sayState } from './look.js';
+import { ALL, NO_ROOM, ROOMS, say } from './look.js';
 import './tools.css';
 
 const SPEED_WORDS = [['1', 'as it is'], ['0.25', '¼'], ['0.1', '¹⁄₁₀'], ['0', 'stopped']];
 /** Safari lets the address change only so often, so a hand on the slider is waited for (ms). */
 const AT_REST = 250;
 
-/** The tools a piece is looked at by; each writes the address (look.js). tell(what, detail): a word to the stage */
-export function Tools({ look, tell }) {
+/** The tools a piece is looked at by; each writes the address (look.js). move(state): takes it to another
+    state;  tell(what, detail): a word to the stage */
+export function Tools({ look, move, tell }) {
   const { states, ways, grounds, versions, theme } = look;
   const sayAll = (names, said = (n) => n) => names.map((n) => [n, n === ALL ? 'all' : said(n)]);
   const play = (way) => {
@@ -20,7 +21,7 @@ export function Tools({ look, tell }) {
   return (
     <div className="play-tools">
       {states.length > 1 && (
-        <Choices label="State" options={sayAll(states)} value={look.way ? null : look.state} onChoose={(s) => sayState(s, states[0])} />
+        <Choices label="State" options={sayAll(states)} value={look.way ? null : look.state} onChoose={(s) => move(s)} />
       )}
       {ways.length > 0 && (
         <div className="choices" role="group" aria-label="The way between two states">
@@ -35,7 +36,7 @@ export function Tools({ look, tell }) {
           </div>
         </div>
       )}
-      {versions.length > 1 && <Choices label="Version" options={sayAll(versions)} value={look.version} onChoose={(v) => say('version', v, ALL)} />}
+      {versions.length > 1 && <Choices label="Version" options={sayAll(versions)} value={look.version} onChoose={(v) => say('version', v, look.ownVersion)} />}
       {grounds.length > 1 && <Choices label="On" options={sayAll(grounds, (g) => GROUNDS[g].label)} value={look.on} onChoose={(g) => say('on', g, grounds[0])} />}
       <Choices label="Speed" options={SPEED_WORDS} value={look.speed} onChoose={(s) => say('speed', s, '1')}>
         {look.speed === '0' && <Through at={look.at} tell={tell} />}
@@ -67,8 +68,10 @@ function Through({ at, tell }) {
   useEffect(() => {
     const hear = (e) => setLength(e.detail);
     window.addEventListener('playground:length', hear);
+    // It says how long it is with every word of where to stand
+    tell('at', at);
     return () => window.removeEventListener('playground:length', hear);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const later = setTimeout(() => say('at', String(now), '0.5'), AT_REST);
     return () => clearTimeout(later);

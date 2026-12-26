@@ -16,8 +16,14 @@
   gap: 4px 18px;
 }
 
-.piece-play__back {
+.piece-play__back,
+.piece-play__about {
   color: var(--ink-2);
+}
+
+/* The way back to the site, at the end of the line */
+.piece-play__back:last-child {
+  margin-left: auto;
 }
 
 @media (hover: hover) {
@@ -34,7 +40,7 @@
 
 .piece-play__room {
   display: block;
-  height: 75dvh;
+  height: 62dvh;
   margin-inline: auto;
   border: 0;
 }
