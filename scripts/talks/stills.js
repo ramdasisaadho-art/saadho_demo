@@ -41,31 +41,39 @@ async function squareOf(wide, face) {
   return sharp(wide).extract({ left, top: 0, width: height, height }).resize(SQUARE).avif(AVIF.square).toBuffer();
 }
 
+/**
+ * Makes the two pictures of each of `talks` ([{ slug, youtube, still? }]), and returns a line of what
+ * was chosen for each. Both are written or neither: a talk that fails has no half of a pair.
+ */
+export async function makeStills(talks) {
+  mkdirSync(OUT, { recursive: true });
+  await smallFrames(talks.map((t) => t.youtube));
+  const seen = seeFaces(talks.map((t) => t.youtube));
+  const log = [];
+  for (const t of talks) {
+    const frames = await Promise.all(seen[t.youtube].map(async (s) => ({ seen: s, quality: await qualityOf(readFileSync(`${CACHE}/${t.youtube}-${s.n}.jpg`)) })));
+    const chosen = t.still ? frames.find((f) => f.seen.n === t.still) : best(frames);
+    const big = await bigFrame(t.youtube, chosen.seen.n);
+    if (!big) { log.push(`${t.slug}: no large frame`); continue; }
+    const wide = await sharp(big.bytes).resize(WIDE.width, WIDE.height, { fit: 'cover' }).toBuffer();
+    const pictures = [await sharp(wide).avif(AVIF.wide).toBuffer(), await squareOf(wide, chosen.seen.face)];
+    writeFileSync(`${OUT}/${t.slug}.avif`, pictures[0]);
+    writeFileSync(`${OUT}/${t.slug}-square.avif`, pictures[1]);
+    log.push(`${t.slug}: frame ${chosen.seen.n}${t.still ? ' (asked for)' : ''}${big.size === 'maxres' ? '' : `, only ${big.size} size`}`);
+  }
+  return log;
+}
+
 export async function run(argv) {
   const again = argv.includes('--again');
   const only = argv.filter((a) => !a.startsWith('--'));
   const talks = readdirSync('content/talks')
     .filter((f) => f.endsWith('.yaml') && (!only.length || only.includes(f.slice(0, -5))))
     .map((f) => ({ slug: f.slice(0, -5), ...parse(readFileSync(`content/talks/${f}`, 'utf8')) }));
-  mkdirSync(OUT, { recursive: true });
   const todo = talks.filter((t) => again || !existsSync(`${OUT}/${t.slug}.avif`) || !existsSync(`${OUT}/${t.slug}-square.avif`));
   if (!todo.length) return console.log('Every talk has its pictures.');
-
   console.log(`Looking at the frames of ${todo.length} talks…`);
-  await smallFrames(todo.map((t) => t.youtube));
-  const seen = seeFaces(todo.map((t) => t.youtube));
-  const log = [];
-  for (const t of todo) {
-    const frames = await Promise.all(seen[t.youtube].map(async (s) => ({ seen: s, quality: await qualityOf(readFileSync(`${CACHE}/${t.youtube}-${s.n}.jpg`)) })));
-    const chosen = t.still ? frames.find((f) => f.seen.n === t.still) : best(frames);
-    const big = await bigFrame(t.youtube, chosen.seen.n);
-    if (!big) { log.push(`${t.slug}: no large frame`); continue; }
-    const wide = await sharp(big.bytes).resize(WIDE.width, WIDE.height, { fit: 'cover' }).toBuffer();
-    writeFileSync(`${OUT}/${t.slug}.avif`, await sharp(wide).avif(AVIF.wide).toBuffer());
-    writeFileSync(`${OUT}/${t.slug}-square.avif`, await squareOf(wide, chosen.seen.face));
-    log.push(`${t.slug}: frame ${chosen.seen.n}${t.still ? ' (asked for)' : ''}${big.size === 'maxres' ? '' : `, only ${big.size} size`}`);
-  }
-  console.log(log.join('\n'));
+  console.log((await makeStills(todo)).join('\n'));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
