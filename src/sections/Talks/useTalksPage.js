@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { placeIn, useKept } from '#components/talks/kept.js';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
@@ -33,6 +33,9 @@ const REST = 400;
 /** What draws what is found, fetched as the search is first touched. */
 export const importFound = () => import('./found/Found.jsx');
 
+/** What a list is chosen by, as one word. */
+const viewOf = ({ topic, tag, among, saved, language, length }) => JSON.stringify([tag ?? topic, among, saved, language, length]);
+
 /** How many talks are shown at first, and how many "Show more talks" adds. */
 const STEP = 12;
 
@@ -46,6 +49,7 @@ const SHORT_LIST = 24;
  *
  * Find:  the head's design, which may say that it has a place among the talks (keepsCell), and that the
  *        list has the page's whole width (wide), or stays while nothing is typed (keepsList)
+ * Tags:  the head's ways to subjects, which may say that the head stays as it is with one chosen (stays)
  * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
  *        texts (needsTexts), and that the newest stands as the others do (allAlike)
  * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
@@ -53,7 +57,7 @@ const SHORT_LIST = 24;
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (TalksContext).
  */
-export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Cards, More }) {
+export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Tags, Cards, More }) {
   const where = useSyncExternalStore(
     follow,
     () => window.location.pathname + window.location.search,
@@ -120,18 +124,24 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     document.title = `${study}${now}${site}`;
   }, [chosen, names, words, title]);
 
-  /** Makes a choice. Another subject is a step that Back undoes, and starts at the top. */
+  // That the list changes by a choice made here, and not by the browser's Back or as the page wakes (useListTurn)
+  const asked = useRef(false);
+  /** Makes a choice. Another subject is a step that Back undoes, and starts at the top; where the head stays
+      (Tags.stays) the page keeps its place, and the list says where it begins. */
   const choose = useCallback(
     (change) => {
       const moves = ['topic', 'tag', 'among', 'saved'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
       setTyped(null);
+      asked.current = Object.keys(change).some((key) => key !== 'q' && key !== 'place');
       // An empty search over the list is no step to come back to: the choice takes its place
       const instead = Find.keepsList && moves && choice.q === '';
+      // For the way back, as for a time (`begin`)
+      if (Tags.stays && moves && !instead) window.history.replaceState({ ...window.history.state, y: Math.round(window.scrollY) }, '');
       write(addressOf(next, base, window.location.search), moves && !instead, { topic: next.topic, more: 0, newer: 0, ...(instead && { searching: false }) });
-      if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (moves && !Tags.stays) window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    [Find, choice, base, language, length],
+    [Find, Tags, choice, base, language, length],
   );
 
   /** Begins the list at a time (times.js), a step that Back undoes; with none, at its newest. */
@@ -163,7 +173,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     (key, under = topic) => {
       const change = subjectOf(topics, key, under);
       const isOn = key === chosen;
-      return { key, name: names[key], count: (change.tag ? counts.tags : counts.topics)[key], on: isOn, link: link(change, isOn) };
+      return { key, name: names[key], change, count: (change.tag ? counts.tags : counts.topics)[key], on: isOn, link: link(change, isOn) };
     },
     [topics, names, counts, chosen, topic, link],
   );
@@ -190,6 +200,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const left = words.features.resume && !narrowed && kept.at[kept.last] ? talks?.find(({ id }) => id === kept.last) : null;
   const { hi = 0, en = 0 } = counts.languages;
   const ways = [words.features.lang && way('language', { hi, en }, language), words.features.length && way('length', counts.lengths, length)].filter(Boolean);
+  const standing = first.map((key) => subject(key)).filter(({ key }) => built.counts.tags[key] || built.counts.topics[key]);
   const offered = first.map((key) => subject(key)).filter(({ count }) => count);
   // What a search stays in, told: "Anger, English, Under 10"
   const told = [
@@ -214,7 +225,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     head: {
       words,
       subject: chosen ? { ...subject(chosen), isTag: Boolean(tag) } : null,
-      everything: { name: words.subjects.everything, count: everything, on: isAll, link: link({ topic: null, tag: null }, isAll) },
+      everything: { name: words.subjects.everything, change: { topic: null, tag: null }, count: everything, on: isAll, link: link({ topic: null, tag: null }, isAll) },
       saved: words.features.save && (kept.saved.length || saved) ? { name: words.subjects.saved, count: kept.saved.length, on: saved, link: link({ saved: true }, saved) } : null,
       among,
       topics: topics
@@ -225,6 +236,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
         .filter((t) => built.counts.topics[t.key])
         .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => built.counts.tags[key]).map((key) => subject(key, t.key)) })),
       first: offered,
+      standing,
       ways,
       choose,
       count: total,
@@ -260,6 +272,11 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       everywhere: () => choose({ ...NOTHING, q, place }),
     },
     list: {
+      // Which list it is: another view is another list, more of the same is not
+      view: viewOf(choice),
+      // Nobody has asked for the talks it was built with, and the others haven't come
+      isAwaited: !talks && viewOf(choice) !== viewOf({ ...NOTHING, ...subjectOf(topics, builtOn) }),
+      asked,
       talks: listed.map((talk) => texts.get(talk.id) ?? talk),
       total,
       narrowed,

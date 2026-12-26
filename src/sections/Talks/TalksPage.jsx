@@ -3,6 +3,7 @@ import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { BarContext, TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
+import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
@@ -17,6 +18,7 @@ import { GoOn } from './GoOn.jsx';
 import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
 import { useWay } from './more/useWay.js';
+import { useListTurn } from './useListTurn.js';
 import { importFound, useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
 
@@ -47,9 +49,8 @@ export function TalksPage({
   Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
   Cards = CardsDetails, More = MoreButton, Bar = BarStrip, Finds, tools, ...content
 }) {
-  const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
+  const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More });
   const { words } = context;
-  const { total, narrowed } = list;
   const { answer, answered } = useAnswered(found?.q);
   const [Found, fetchFound] = useFetched(loadFound);
   const isAsked = Boolean(found);
@@ -61,13 +62,21 @@ export function TalksPage({
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
   const finds = Find.keepsList ? turn.finds : Boolean(found);
   const cards = useRef(null);
+  const listTurn = useListTurn({
+    on: Boolean(Tags.stays),
+    now: { list: chosen, subject: head.subject, topic: head.topics.find((t) => t.open), saved: head.saved },
+    place,
+    films: cards,
+  });
+  const { list, subject, topic, saved } = listTurn.shown;
+  const { total, narrowed } = list;
   const bar = {
     Bar,
     chosen: {
       subject: Boolean(head.subject || head.among || head.saved?.on),
       everything: () => head.choose({ topic: null, tag: null }),
       ways: head.ways.filter((way) => way.value).map(({ key, said }) => ({ key, said, off: () => head.choose({ [key]: null }) })),
-      clear: list.clear,
+      clear: chosen.clear,
     },
     reading: finds || More.saysTime ? null : { within: cards, talks: list.talks },
   };
@@ -78,7 +87,11 @@ export function TalksPage({
   const unsaid = Find.saysCount && total > 0;
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;
   // Where more stands on the line with it, a phone has room for how many alone
-  const crowded = total > 1 && (narrowed || head.saved);
+  const crowded = total > 1 && (narrowed || saved);
+  // Where the head stays, this line says what is on show; a phone says how many, and the rest is read aloud
+  const named = Tags.stays && subject && total > 0 && say(total === 1 ? words.list.oneOn : words.list.countOn, { n: total, subject: subject.name });
+  // …and the way out is where one came in: only what narrows it further is taken off here
+  const clears = Tags.stays && (subject || saved?.on) ? !total || head.ways.some((way) => way.value) : narrowed;
 
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
@@ -91,13 +104,18 @@ export function TalksPage({
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
         {!unsaid && head.goOn && <GoOn {...head.goOn} />}
-        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>
-          {crowded ? <PhoneWords short={say(words.more.talks, { n: total })}>{tally}</PhoneWords> : tally}
+        <span role="status" className={cx('talks__tally', head.goOn && 'visually-hidden')}>
+          {named ? (
+            <>
+              <span aria-hidden="true"><PhoneWords short={total === 1 ? words.list.one : say(words.more.talks, { n: total })}>{named}</PhoneWords></span>
+              <span className="visually-hidden">{named}</span>
+            </>
+          ) : crowded ? <PhoneWords short={say(words.more.talks, { n: total })}>{tally}</PhoneWords> : tally}
         </span>
         {!unsaid && (
           <span className="talks__end">
-            {narrowed && (
-              <button type="button" className="talks__clear" onClick={list.clear}>
+            {clears && (
+              <button type="button" className="talks__clear" onClick={chosen.clear}>
                 <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}
@@ -121,18 +139,18 @@ export function TalksPage({
           />
         )}
       </div>
-      {head.subject?.isTag && !list.showMore && <CloseTo subject={head.subject} topic={head.topics.find((t) => t.open)} />}
+      {subject?.isTag && topic && !list.showMore && <CloseTo subject={subject} topic={topic} />}
     </>
   );
   const drawn = (...own) => {
-    if (Find.keepsList) return <ListOrFound list={listed(...own)} found={found?.q.trim() ? results : null} finds={finds} turns={turn.answered !== turn.finds} place={place} />;
+    if (Find.keepsList) return <ListOrFound list={listed(...own)} found={found?.q.trim() ? results : null} finds={finds} turns={turn.answered !== turn.finds} listTurns={listTurn.turns} place={place} />;
     return results ?? listed(...own);
   };
 
   return (
     <TalksContext.Provider value={context}>
       <BarContext.Provider value={bar}>
-        <div className="talks" data-wide={Find.wide || undefined}>
+        <div className="talks" data-wide={Find.wide || undefined} data-stays={Tags.stays || undefined}>
           <Find {...head} search={{ ...head.search, finds, answered: turn.answered, answer }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
             {drawn()}
           </Find>

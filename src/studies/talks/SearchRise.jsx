@@ -4,6 +4,7 @@ import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { useHintComes } from '#sections/Talks/find/useHintComes.js';
 import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
 import { quickWords } from './quickWords.js';
 import { useOpensUnseen } from './useOpensUnseen.js';
@@ -18,8 +19,10 @@ import './search-rise.css';
  * Everything in it is there all the time, so a press halfway turns it from where it is.
  * What it is given: src/sections/Talks/find/README.md, "Its parts".
  */
-export function SearchRise({ words, search, choose, places, one, openAll, field, finding, held, hold, begin, close }) {
+export function SearchRise({ words, search, choose, places, one, hint, openAll, field, finding, held, hold, begin, close }) {
   const root = useRef(null);
+  const said = useRef(null);
+  useHintComes(said, hint);
   const inUse = held || finding;
   // What is found goes first, then the pill comes down with everything else
   const open = inUse || search.finds;
@@ -99,9 +102,9 @@ export function SearchRise({ words, search, choose, places, one, openAll, field,
       <div className="search-rise__rest">
         <span className="search-rise__said t-body" aria-hidden="true">
           {!(finding && one) && (
-            <span className="search-rise__hint">
-              <span className="search-rise__short">{words.search.placeholderShort}</span>
-              <span className="search-rise__long">{words.search.placeholder}</span>
+            <span className="search-rise__hint" ref={said}>
+              <span className="search-rise__short">{hint ?? words.search.placeholderShort}</span>
+              <span className="search-rise__long">{hint ?? words.search.placeholder}</span>
             </span>
           )}
           {!one && <span className="search-rise__gone">{last}</span>}

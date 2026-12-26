@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
+import { say } from '#lib/talks/tell.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { FiltersLine } from './FiltersLine.jsx';
 import { StayingBar } from './StayingBar.jsx';
@@ -17,13 +18,14 @@ import './find-daybreak.css';
  * down, its name stands in it and the subjects near it in the mist. The head never gets shorter than it
  * was, so no film comes under the finger that pressed. Searching, all of it stays until there is an answer;
  * then the ways to subjects and the films go by light, the sky clears, and what is found comes.
+ * With Tags that say themselves what is chosen (Tags.stays) nobody goes in: the head stays as it is.
  * Three parts of it are designs of their own: Tags, Search, Filters (`parts`; `menus`, what a study lays
  * over each). What they are given, and what the head promises them: README.md, "Its parts".
  * The rest it is given: README.md.
  */
 export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   const { Tags, Search, Filters } = parts;
-  const { words, subject, saved, search } = given;
+  const { words, subject, saved, search, count } = given;
   const { places, here, name, inside, back } = usePlaces(given);
   const hydrated = useHydrated();
   const head = useRef(null);
@@ -43,7 +45,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   if (finds && !turned) setTurned(true);
   const compact = useMediaQuery(NAV_COMPACT);
   const seek = useSeek({ ...search, open: () => search.open({ atTop: true }) }, field);
-  const within = !finding && Boolean(here);
+  const { stays } = Tags;
+  const within = !stays && !finding && Boolean(here);
   // …and as a subject is chosen: coming back, the field is as it was at rest
   if (within && pressed) hold(false);
   const held = pressed && !finding && !within;
@@ -56,6 +59,14 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
 
   const openAll = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   const one = saved?.on ? saved : (subject ?? here);
+  // …nor is the field in use any longer where the head stays
+  const [chosen, setChosen] = useState(one?.name);
+  if (chosen !== one?.name) {
+    setChosen(one?.name);
+    if (stays && !finding) hold(false);
+  }
+  // What is chosen is said once: by the tags, as long as they are in sight, else by the field
+  const tagsSay = stays && !Search.over?.includes('tags');
   const at = {
     ...given,
     // Emptied, the field ends the search where no press began it
@@ -77,12 +88,13 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   };
   // The keyboard has left the field, with Enter or for a talk that was found
   useEscape(finding, at.close);
+  const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
+      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-found={cx('plain', Search.onNight && 'night')}
       data-nav={Search.onNight && finds ? 'dark' : undefined}
@@ -99,14 +111,16 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
 
         <div className="find-daybreak__whole" inert={within}>
           <div className="find-daybreak__top container">
-            <Title is={!within} className="find-daybreak__title">{saved?.on ? saved.name : words.heads.title}</Title>
+            <Title is={!within} said={stays && subject ? say(words.titleOn, { subject: subject.name }) : null} className="find-daybreak__title">
+              {saved?.on && !stays ? saved.name : words.heads.title}
+            </Title>
             <div className="find-daybreak__search" data-part="search" data-part-in="under">
-              <Search {...at} />
+              <Search {...at} {...forSearch} />
               {menus?.search}
             </div>
           </div>
-          {!finds && (
-            <div className={cx('find-daybreak__tags', 'container', turned && 'find-daybreak__tags--back')} data-part="tags" data-mist inert={answered || over?.includes('tags')}>
+          {(!finds || tagsSay) && (
+            <div className={cx('find-daybreak__tags', 'container', turned && 'find-daybreak__tags--back')} data-part="tags" data-mist inert={(answered && !tagsSay) || over?.includes('tags')}>
               <Tags {...at} everySaid={Search.saysEvery} />
               {Search.More && <Search.More {...at} said={Tags.says ?? 0} />}
               {menus?.tags}
@@ -164,10 +178,17 @@ FindDaybreak.keepsList = true;
 FindDaybreak.takesTurns = true;
 
 /** The page's h1 is the name of what is on show (that of a place one has left is hidden with it). A
-    long one is set smaller. */
-function Title({ is, className, children }) {
+    long one is set smaller. said: what is read aloud in its place */
+function Title({ is, said, className, children }) {
   const Tag = is ? 'h1' : 'h2';
-  return <Tag className={cx(className, children.length > 16 ? 't-title' : 't-display')} tabIndex={-1}>{children}</Tag>;
+  return <Tag className={cx(className, children.length > 16 ? 't-title' : 't-display')} tabIndex={-1}>
+    {said ? (
+      <>
+        <span aria-hidden="true">{children}</span>
+        <span className="visually-hidden">{said}</span>
+      </>
+    ) : children}
+  </Tag>;
 }
 
 /** What is there, and once it is gone, what was: so it can fade as it leaves. */

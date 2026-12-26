@@ -34,7 +34,7 @@
 }
 
 /* They take turns: what is in sight goes where it stands, before anything else changes (useTurn) */
-[data-turns] > :is(.list-or-found__list, .list-or-found__found) {
+[data-turns='found'] > :is(.list-or-found__list, .list-or-found__found) {
   opacity: 0;
   transition-duration: var(--dur-quick);
 }

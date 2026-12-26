@@ -7,7 +7,7 @@ const STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 export function arrowsAlong(e) {
   const step = STEP[e.key];
   if (!step || e.metaKey || e.ctrlKey || e.altKey) return true;
-  const words = [...e.currentTarget.querySelectorAll('a, button')];
+  const words = [...e.currentTarget.querySelectorAll('a[href], button')];
   const next = words[words.indexOf(document.activeElement) + step];
   if (!next) return false;
   e.preventDefault();

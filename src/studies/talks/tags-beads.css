@@ -7,76 +7,14 @@
 }
 
 .tags-beads {
-  --bead: 38px;
-  /* A finger's room over and under each */
-  --finger: 3px;
   --off: 10px;
   position: relative;
 }
 
-.tags-beads__row {
+.tags-beads > .bead-row {
   position: absolute;
-  inset: calc(var(--off) - var(--finger) - var(--open)) calc(-1 * var(--gutter)) auto;
-  display: flex;
-  justify-content: safe center;
-  gap: 8px;
-  padding: var(--finger) var(--gutter);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: none;
-}
-
-.tags-beads__row > li {
-  flex: none;
-}
-
-.tags-beads__bead {
-  --pen: 12px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: var(--bead);
-  padding-inline: 15px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--night) 68%, transparent);
-  color: var(--on-dark);
-  white-space: nowrap;
-  transition:
-    background-color var(--dur) var(--ease-tone),
-    scale var(--dur-release) var(--ease);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.tags-beads__bead::after {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--finger)) -4px;
-}
-
-.tags-beads__bead:focus-visible {
-  outline: 2px solid var(--on-dark);
-  outline-offset: 0;
-  border-radius: var(--r-pill);
-}
-
-@media (hover: hover) {
-  .tags-beads__bead:hover {
-    background: color-mix(in srgb, var(--night) 90%, transparent);
-  }
-}
-
-.tags-beads__bead:active {
-  scale: calc(1 - 0.03 * var(--motion));
-  transition-duration: var(--dur), var(--dur-press);
-}
-
-/* Where it slides, it goes out softly at the page's edges */
-@media (max-width: 699px) {
-  .tags-beads__row {
-    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 56px), transparent);
-  }
+  inset: calc(var(--off) - var(--around) - var(--open)) calc(-1 * var(--gutter)) auto;
+  padding-inline: var(--gutter);
 }
 
 @media (min-width: 600px) {
