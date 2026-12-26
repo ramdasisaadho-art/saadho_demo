@@ -40,6 +40,13 @@
   min-height: 44px;
 }
 
+/* A finger's room round it (Button.jsx draws it) */
+.talk-open::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
 /* Words cut at a whole line, with "…" (--lines, measured by the card they are on) */
 .cut {
   display: -webkit-box;

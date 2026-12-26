@@ -1,0 +1,43 @@
+/* Three strokes for words that are folded away (LinesIcon.jsx). The control around it says when:
+     --near: 1    (hover) they draw apart, and the last goes on to its end
+     --crossed: 1 (open) the outer two cross, and the middle one goes
+   The parent sets its size (--lines-size) */
+.lines-icon {
+  flex: none;
+  width: var(--lines-size, 18px);
+  height: var(--lines-size, 18px);
+  overflow: visible;
+  fill: currentColor;
+}
+
+.lines-icon path {
+  /* How far apart they are drawn, and how long the last one is */
+  --apart: calc(var(--near, 0) * (1 - var(--crossed, 0)) * 1.1px * var(--motion));
+  --long: calc(0.58 + 0.42 * max(var(--near, 0) * var(--motion), var(--crossed, 0)));
+  transform-box: view-box;
+  transition:
+    transform var(--dur-draw) var(--ease-calm),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+.lines-icon .l-first {
+  transform-origin: 10px 4.8px;
+  transform: translateY(calc(var(--crossed, 0) * 5.2px - var(--apart))) rotate(calc(var(--crossed, 0) * 45deg));
+}
+
+.lines-icon .l-middle {
+  opacity: calc(1 - var(--crossed, 0));
+}
+
+/* Its length is told from its left end, its turn from its middle */
+.lines-icon .l-last {
+  transform-origin: 10px 15px;
+  transform: translate(calc((var(--long) - 1) * 7.7px), calc(var(--crossed, 0) * -5px + var(--apart))) rotate(calc(var(--crossed, 0) * -45deg)) scaleX(var(--long));
+}
+
+/* Reduced motion: the strokes don't travel, they are at once where they go */
+@media (prefers-reduced-motion: reduce) {
+  .lines-icon path {
+    transition: none;
+  }
+}
