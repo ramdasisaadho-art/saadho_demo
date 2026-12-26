@@ -11,6 +11,8 @@
   --page-gap: 0px;
   /* `block`: the film and what it is about are one, in the area `main` */
   --main: contents;
+  /* …and `sticky`: that place stays in sight as one, under --film-top */
+  --main-place: static;
   /* The film: in its place, or `sticky` under --film-top; how far it goes beyond the column on a phone */
   --film-place: relative;
   --film-top: auto;
@@ -20,6 +22,8 @@
   /* As high as it is just now (useSetting.js) */
   --film-h: calc(100vw * 9 / 16);
   --asked-space: 40px;
+  /* 0: what it is about and what is asked give way, softly, to what the design puts there */
+  --beside-light: 1;
 }
 
 @media (min-width: 700px) {
@@ -91,6 +95,13 @@
   grid-area: main;
 }
 
+/* It stays within its area, which is as high as what is beside it */
+.talk-page__stays {
+  position: var(--main-place);
+  top: var(--film-top);
+  display: var(--main);
+}
+
 .talk-page__film {
   position: var(--film-place);
   top: var(--film-top);
@@ -106,6 +117,16 @@
 
 .talk-page__about {
   grid-area: about;
+}
+
+.talk-page__about,
+.talk-page__asked {
+  opacity: var(--beside-light);
+  /* Between the two it is there */
+  visibility: var(--beside-seen, visible);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility var(--dur);
 }
 
 /* The whole of its area, so what is sticky in it stays as long as that is in sight */

@@ -84,8 +84,9 @@
   }
 }
 
-/* night: it stands on the night, and all of it in the night's colours */
-[data-found~='night'] .list-or-found__found {
+/* night: it stands on the night, and all of it in the night's colours, the bar that stays over it too */
+[data-found~='night'] .list-or-found__found,
+[data-found~='night'][data-nav='dark'] > .staying-bar {
   --ink: var(--on-dark);
   --ink-2: var(--on-dark-2);
   --ink-3: var(--on-dark-2);
@@ -101,4 +102,10 @@
   --surface: color-mix(in srgb, var(--on-dark) 6%, transparent);
   --paper-sheet: var(--surface);
   color: var(--ink);
+}
+
+[data-found~='night'][data-nav='dark'] > .staying-bar {
+  --paper-sheet: var(--night);
+  --glass-milky-filter: var(--glass-smoky-filter);
+  --edge-soft: var(--line);
 }
