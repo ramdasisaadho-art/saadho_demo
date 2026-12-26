@@ -46,6 +46,7 @@ nothing has the page as it is.
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 | `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight. `search.open({ atTop: true })` goes to the page's top all the same |
 | `takesTurns` | with `keepsList`: once there is an answer, all that is in sight fades where it stands, and only then is the one exchanged for the other (`useTurn`). `search.answered` turns first, `search.finds` when it has faded; what of the head goes with the list fades in between |
+| `takesBarSearch` | with `takesTurns`: a search that began in the bar goes on in the head's own field, once one scrolls up to it ("The bar that stays") |
 | `saysSubjects` | with `keepsList`: the head says the subjects a search finds, and offers some where nothing is found, so what is found leaves both out. `search.answer` is the last answer (`found/useFound.js`: its `asked`, `subjects`, `counts`), `null` until there is one |
 
 A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
@@ -214,7 +215,7 @@ What is at hand while one scrolls: where one is, the way to other years and subj
 |---|---|
 | `strip` | studied, the page's own until the pebble: a strip under the header (`BarStrip`) |
 | `header` | studied: the words stand in the header's own line, in the place of the site's links |
-| `pebble` | the page's own (`../bar/BarPebble.jsx`): a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years, the subjects or the search |
+| `pebble` | the page's own (`../bar/BarPebble.jsx`): a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years or the subjects; for the search it only gets wider, and what is found stands in the page |
 
 **Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
 It is then in the Studies panel of `/study/talks`, and `?bar=header` shows it. The element that is the bar has `data-part="bar"`.
@@ -223,7 +224,7 @@ It is then in the Studies panel of `/study/talks`, and `?bar=header` shows it. T
 
 | Prop | What it is |
 |---|---|
-| `head` | the ref of what has to go up under the header before the bar comes: `useGoneBy(head, { back, goes })` |
+| `head` | the ref of what has to go up under the header before the bar comes: `useGoneBy(head, { back, goes })`; its other options watch a part of the head, such as its field |
 | `now` | the name of what is on show |
 | `onChange(e)`, `change` | opens every subject, language and length; what a screen reader is told of it |
 | `onSearch(e)`, `search`, `onNear` | opens the search; its word; the finger is on it |
@@ -234,7 +235,8 @@ It is then in the Studies panel of `/study/talks`, and `?bar=header` shows it. T
 **And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
 the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`). For a bar with a
 search and subjects of its own also `head`, all that the head is given (the table at the top), and `way`: the years there are, the
-way to each, every talk of the list, and `again()`, called with a choice made in the bar: its list then begins under the header.
+way to each, every talk of the list, `again()`, called with a choice made in the bar: its list then begins under the header, and
+`toFinds()`, which takes the keyboard to the first of what is found.
 
 **What it says of itself**
 
@@ -242,6 +244,11 @@ way to each, every talk of the list, and `again()`, called with a choice made in
   leaves room for them, `ref={setBar}`.
 - `BarPebble.opensYears = true`: it opens the years itself. So the list goes to a time whatever its own way on is (`more/README.md`,
   `jumps`), and a list that shows its years in the bar leaves that to it.
+- `BarPebble.searches = true`: it has a field of its own and opens the search with `search.open({ fromBar: true })`. Nothing moves
+  then, whatever the head does with its own search, until there is an answer. The list fades, what is found stands in its place and
+  begins under the header, and once the search ends the film one was at is back where it was (`useFindsPlace.js`). The head knows
+  nothing of it, unless it says `takesBarSearch`: then it has the words in its own field as soon as that is in sight again, and the
+  bar gives way to it.
 - `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
 
 A bar that searches and shows the subjects itself needs nothing more of the heads: it lets `onSearch`, `onChange` and `onNear` be, and

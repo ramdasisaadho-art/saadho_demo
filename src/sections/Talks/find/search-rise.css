@@ -4,6 +4,7 @@
   --up: calc(var(--title-h) + var(--gap));
   /* What is found begins as far under the pill as it would have, had it not risen */
   --found: calc(34px - var(--up));
+  --risen: var(--up);
   --clear: calc(var(--open) * 0.6);
   /* What comes waits until the way is nearly done */
   --rise-wait: 260ms;
@@ -12,6 +13,7 @@
 /* A phone's keyboard leaves little to see */
 @media (max-width: 599px) {
   .search-rise-root {
+    --up: calc(var(--title-h) + var(--gap) + 10px);
     --found: calc(20px - var(--up));
   }
 }

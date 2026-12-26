@@ -90,6 +90,27 @@
   color: inherit;
 }
 
+/* A phone has no room for a second line of them: they slide */
+@media (max-width: 599px) {
+  .ways--quiet .ways__row {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: calc(var(--gutter) - 8px);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .ways--quiet .ways__one {
+    flex: none;
+  }
+
+  .ways--quiet .ways__one:has(:focus-visible) {
+    outline-offset: -2px;
+  }
+}
+
 @media (max-width: 380px) {
   .ways:not(.ways--quiet) .ways__one {
     padding-inline: 3px;
