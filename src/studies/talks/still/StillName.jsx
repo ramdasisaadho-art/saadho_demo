@@ -4,13 +4,14 @@ import { inHindiLetters, langOf, lengthInWords, monthOf } from '#lib/talks/tell.
 import './still-name.css';
 
 /** What a talk is called, and when it was. children: what stands on the line of its month
-    isApart: the month stands by itself, at the head of the place its card gives the two */
-export function StillName({ talk, className, isApart, children, ...rest }) {
+    isApart: the month stands by itself, at the head of the place its card gives the two
+    isLarge: a size larger, for a talk that leads the others */
+export function StillName({ talk, className, isApart, isLarge, children, ...rest }) {
   const { words } = useTalksContext();
   const inHindi = talk.language === 'hi' && !inHindiLetters(talk.title);
   return (
     <div className={cx('still-name', isApart && 'still-name--apart', className)} {...rest}>
-      <h2 className="still-name__title t-heading">
+      <h2 className={cx('still-name__title', isLarge ? 't-heading-l' : 't-heading')}>
         <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
           {talk.title}
         </a>
