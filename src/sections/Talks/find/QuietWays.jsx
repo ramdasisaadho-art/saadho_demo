@@ -44,12 +44,13 @@ export function QuietWays({ words, saved, ways, choose }) {
   );
 }
 
-/** The way to the reader's own list, once there is one and it isn't on show; a phone says it shorter. */
-export function SavedWord({ saved }) {
+/** The way to the reader's own list, once there is one and it isn't on show; a phone says it shorter.
+    gives: something else has its room on a phone */
+export function SavedWord({ saved, gives }) {
   const { words } = useTalksContext();
   if (!saved || saved.on) return null;
   return (
-    <a className="quiet-ways__saved t-body-s" {...saved.link}>
+    <a className={cx('quiet-ways__saved t-body-s', gives && 'quiet-ways__saved--gives')} {...saved.link}>
       <PhoneWords short={words.talk.saved}>{saved.name}</PhoneWords> {saved.count}
     </a>
   );

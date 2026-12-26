@@ -6,8 +6,13 @@
   initial-value: 0;
 }
 
-.daybreak {
-  --word-lit: var(--night);
+/* It has a glass of its own */
+.daybreaks .bead__glass {
+  display: none;
+}
+
+.daybreaks .bead {
+  --bead-lit: var(--night);
   --daybreak-edge: calc(var(--daybreak-up) * 128%);
   --daybreak-dome: 86% 160% at 50% 120%;
   transition:
@@ -15,7 +20,7 @@
     scale var(--dur-release) var(--ease);
 }
 
-.daybreak.lit-bead--last {
+.daybreaks .bead--last {
   transition:
     --daybreak-up var(--dur-fold) var(--ease-tone),
     width var(--dur-fold) var(--ease-calm),
@@ -23,24 +28,24 @@
     scale var(--dur-release) var(--ease);
 }
 
-.daybreak[data-lit] {
+.daybreaks .bead[data-lit] {
   --daybreak-up: 1;
   transition-duration: var(--dur-slow), var(--dur-release);
 }
 
-.daybreak.lit-bead--last[data-lit] {
+.daybreaks .bead--last[data-lit] {
   transition-duration: var(--dur-slow), var(--dur-fold), var(--dur), var(--dur-release);
 }
 
 /* A last bead that comes with its subject is lit as it comes */
 @starting-style {
-  .daybreak.lit-bead--last[data-lit] {
+  .daybreaks .bead--last[data-lit] {
     --daybreak-up: 0;
   }
 }
 
-[data-on='paper'] .daybreak {
-  --word-lit: var(--ink);
+[data-on='paper'] .daybreaks .bead {
+  --bead-lit: var(--ink);
 }
 
 .daybreak__glass,
@@ -58,7 +63,7 @@
     /* and what comes before the light is red */
     radial-gradient(var(--daybreak-dome), color-mix(in srgb, var(--pigment-ember) 90%, transparent) calc(var(--daybreak-edge) - 16%), transparent calc(var(--daybreak-edge) * 1.24)),
     linear-gradient(transparent 50%, color-mix(in srgb, var(--pigment-ember) 20%, transparent)),
-    var(--glass);
+    var(--bead-glass);
 }
 
 .daybreak__sky {
@@ -74,29 +79,29 @@
   translate: 0 calc((1 - var(--daybreak-up)) * 18px * var(--motion));
 }
 
-.daybreak > .lit-bead__word {
-  background: radial-gradient(var(--daybreak-dome), var(--word-lit) calc(var(--daybreak-edge) - 15%), var(--word) calc(var(--daybreak-edge) - 8%));
+.daybreaks .bead > .bead__name {
+  background: radial-gradient(var(--daybreak-dome), var(--bead-lit) calc(var(--daybreak-edge) - 15%), var(--bead-word) calc(var(--daybreak-edge) - 8%));
   background-clip: text;
   color: transparent;
 }
 
 @media (hover: hover) {
-  .daybreak:not([aria-disabled], [data-lit]):hover {
+  .daybreaks .bead:not([aria-disabled], [data-lit]):hover {
     --daybreak-up: 0.2;
   }
 
-  .daybreak[data-lit]:hover {
+  .daybreaks .bead[data-lit]:hover {
     --daybreak-up: 0.86;
     transition-duration: var(--dur-draw);
   }
 }
 
-.daybreak:not([aria-disabled], [data-lit]):active {
+.daybreaks .bead:not([aria-disabled], [data-lit]):active {
   --daybreak-up: 0.26;
   transition-duration: var(--dur-quick), var(--dur-press);
 }
 
-.daybreak[data-lit]:active {
+.daybreaks .bead[data-lit]:active {
   --daybreak-up: 0.76;
   transition-duration: var(--dur-quick), var(--dur-press);
 }
@@ -104,7 +109,7 @@
 /* Reduced motion: the light is where it belongs, and comes and goes there */
 @media (prefers-reduced-motion: reduce) {
   .daybreak__glass {
-    background: var(--glass);
+    background: var(--bead-glass);
   }
 
   .daybreak__sky {
@@ -113,8 +118,8 @@
   }
 
   /* The word turns while there is as much light as dark */
-  .daybreak > .lit-bead__word {
+  .daybreaks .bead > .bead__name {
     background: none;
-    color: color-mix(in srgb, var(--word-lit) calc(clamp(0, var(--daybreak-up) * 6 - 2.4, 1) * 100%), var(--word));
+    color: color-mix(in srgb, var(--bead-lit) calc(clamp(0, var(--daybreak-up) * 6 - 2.4, 1) * 100%), var(--bead-word));
   }
 }

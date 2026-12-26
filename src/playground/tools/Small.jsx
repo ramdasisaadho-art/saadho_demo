@@ -49,10 +49,11 @@ function Drawn({ piece, room, isPlaying }) {
   const rest = tile.state ?? Object.keys(states)[0];
   const state = ways.length && isPlaying ? ways[0][1] : rest;
   const on = tile.on ?? groundOf(piece);
-  const { picture, isDark } = GROUNDS[on];
+  const behind = tile.behind ?? on;
+  const { picture, isDark } = GROUNDS[behind];
   return (
     <>
-      <div className={cx('stage', `stage--${on}`, isDark && 'stage--dark', 'small__ground')} style={picture && { '--picture': `url("${picture}")` }} />
+      <div className={cx('stage', `stage--${behind}`, isDark && 'stage--dark', 'small__ground')} style={picture && { '--picture': `url("${picture}")` }} />
       {tile.films && <div className="small__films">{FILMS.map((id) => <img key={id} src={`/talks/stills/${id}.avif`} alt="" />)}</div>}
       <div
         className="small__drawn"

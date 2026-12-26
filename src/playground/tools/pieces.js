@@ -23,7 +23,7 @@
       screen,     true: it needs a screen of its own (it lies over the page, or closes at a press elsewhere)
       tile,       how it is seen small, in the collection, where its version on the site at rest and whole isn't best:
                   { state, version, on, width, height, from } (the width it is made for, px; the height of a screen of its own,
-                  and how far down it one looks);
+                  and how far down it one looks);  { behind: 'painting' }: the rest of the tile, where the piece brings its own ground;
                   of a long list { ends: '.card:nth-child(2)' }: what its picture ends with;  { films: true }: it stands
                   over a row of films, as on the talks' page
       draw,       ({ go, state, on, ...props }) => <PlayRing {...props} onClick={() => go('playing')} />

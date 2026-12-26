@@ -1,0 +1,11 @@
+/* A small × in a bead (Close.jsx) */
+.bead__close {
+  --pen: 9px;
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+
+.bead--last > .bead__close {
+  display: none;
+}
