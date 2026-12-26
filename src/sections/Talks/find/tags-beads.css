@@ -7,6 +7,8 @@
   /* The sky and the films go as one, as a place unfolds */
   --opens: var(--unfold);
   --sky: var(--opens);
+  /* All of it but the beads and the room over them */
+  --free: calc(var(--open) - 48px);
 }
 
 .tags-beads {

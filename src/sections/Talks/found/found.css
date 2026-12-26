@@ -1,4 +1,28 @@
 /* What the search of the talks finds (Found.jsx) */
+.found__subjects {
+  display: flex;
+  align-items: baseline;
+  gap: 0 18px;
+}
+
+.found__subjects > h2 {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.found__subjects + .found {
+  margin-top: 12px;
+}
+
+/* The first come one row after another, from the field down */
+.found .talk-list > :nth-child(n + 3) {
+  --arrive-after: 90ms;
+}
+
+.found .talk-list > :nth-child(n + 5) {
+  --arrive-after: 180ms;
+}
+
 .found__kinds {
   margin-top: 6px;
 }
@@ -72,6 +96,11 @@
   [data-found~='plain'] .found__name:not(:has(.found__count)) {
     position: absolute;
     clip-path: inset(50%);
+  }
+
+  [data-found~='plain'] .found__subjects + .found,
+  [data-found~='plain'] .found__kinds {
+    margin-top: 0;
   }
 
   [data-found~='plain'] .found + .found {
