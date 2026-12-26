@@ -1,0 +1,193 @@
+/* What is found as a list, and a stage that stays beside it (FindsStage.jsx) */
+.finds-stage__list {
+  display: grid;
+}
+
+/* ---------- One of the list ---------- */
+.stage-row {
+  --title-lines: 4;
+  position: relative;
+  display: grid;
+  grid-template: 'still title' auto 'why why' auto / 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px 14px 12px;
+  border-radius: var(--r-md);
+  transition: background-color var(--dur-slow) var(--ease-tone);
+}
+
+.stage-row.is-on {
+  background: color-mix(in srgb, var(--clay-600) 7%, transparent);
+}
+
+.stage-row .talk-still {
+  border-radius: var(--r-sm);
+}
+
+.stage-row .why {
+  grid-area: why;
+}
+
+.stage-row__more {
+  --pen: 13px;
+  display: inline-flex;
+  /* Across from the kind of place, on its line */
+  grid-area: why;
+  align-items: center;
+  align-self: start;
+  justify-self: end;
+  gap: 6px;
+  color: var(--clay-600);
+}
+
+.stage-row__more .pen-icon {
+  rotate: -90deg;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.stage-row.is-on .stage-row__more .pen-icon {
+  translate: calc(4px * var(--motion)) 0;
+}
+
+.stage-row__choose {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .stage-row:not(.is-on):hover {
+    background: color-mix(in srgb, var(--clay-600) 4%, transparent);
+  }
+}
+
+@media (min-width: 700px) {
+  .finds-stage__both {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: start;
+  }
+
+  .finds-stage__list {
+    gap: 6px;
+    margin-inline: -14px 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .finds-stage__both {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    column-gap: 44px;
+  }
+
+  .stage-row {
+    grid-template-columns: 144px minmax(0, 1fr);
+    column-gap: 18px;
+  }
+
+  .on-stage {
+    --film-part: 0.52;
+  }
+}
+
+/* ---------- The stage ---------- */
+.on-stage {
+  position: sticky;
+  z-index: 1;
+  top: calc(var(--nav-h) + 12px);
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: calc(100svh - var(--nav-h) - 12px - 76px);
+  max-height: 860px;
+  min-width: 0;
+}
+
+/* On a low window the film leaves room for what was found */
+.on-stage__film {
+  z-index: 1;
+  width: min(100%, (100svh - var(--nav-h) - 88px) * var(--film-part, 0.46) * 16 / 9);
+}
+
+.on-stage__words {
+  padding: 14px 0 16px;
+}
+
+/* ---------- On a phone: it opens in the list ---------- */
+.stage-find {
+  display: grid;
+  grid-template: 'film title' auto 'why why' auto / 128px minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: center;
+  padding-block: 12px;
+  scroll-margin-block: calc(var(--nav-h) + 8px) 84px;
+  overflow-anchor: none;
+}
+
+.stage-find__film {
+  --sign: 32px;
+  --sail: 10px;
+  --sign-left: 7px;
+  --sign-bottom: 7px;
+}
+
+.stage-find__film .talk-still {
+  border-radius: var(--r-sm);
+}
+
+.stage-find__film {
+  grid-area: film;
+}
+
+.stage-find:not(.is-open) .stage-find__words {
+  display: contents;
+}
+
+.stage-find .why {
+  grid-area: why;
+}
+
+.stage-find__words {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Across from the kind of place, on its line */
+.stage-find:not(.is-open) .stage-find__more {
+  grid-area: why;
+  align-self: start;
+  justify-self: end;
+  min-height: 1lh;
+}
+
+.stage-find__more {
+  --pen: 13px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 7px;
+  min-height: 30px;
+  color: var(--clay-600);
+}
+
+.stage-find__more::after {
+  content: '';
+  position: absolute;
+  inset: -7px -10px;
+}
+
+.stage-find.is-open {
+  grid-template: 'film' auto 'words' auto 'told' auto / minmax(0, 1fr);
+  row-gap: 14px;
+}
+
+.stage-find.is-open .stage-find__film {
+  --sign: 44px;
+  --sail: 14px;
+  position: sticky;
+  z-index: 2;
+  top: var(--nav-h);
+}

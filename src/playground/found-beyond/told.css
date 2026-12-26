@@ -1,0 +1,177 @@
+/* All that was found in a talk, and what it is about (Told.jsx). What it stands in may set
+     --told-quiet   the ink of the small words
+     --told-act     of what can be pressed
+     --told-wash    what lies under a moment that is pointed at, or playing */
+.told {
+  --quiet: var(--told-quiet, var(--ink-2));
+  --act: var(--told-act, var(--clay-600));
+  --wash: var(--told-wash, color-mix(in srgb, var(--clay-600) 7%, transparent));
+  --marked: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-edge: none;
+  --in: 12px;
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.told__part {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  break-inside: avoid;
+}
+
+.told__head {
+  color: var(--quiet);
+}
+
+.told__question {
+  position: relative;
+  padding-left: 24px;
+  color: var(--quiet);
+}
+
+.told__question.is-found {
+  color: inherit;
+}
+
+.told__flame {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+}
+
+/* A moment: its time, and his words there. The whole of it is pressed, and reaches out so that its words stand on the line */
+.told__moments {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 14px;
+  margin: -4px calc(var(--in) * -1) 0;
+}
+
+.told__moments > li,
+.told__moment {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.told__moment {
+  padding: 9px var(--in);
+  border-radius: var(--r-sm);
+  text-align: left;
+  transition: background-color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.told__time {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 7px;
+  color: var(--act);
+  font-variant-numeric: tabular-nums;
+}
+
+.told__time .play-icon {
+  width: 9px;
+}
+
+.told__moment.is-now {
+  background: var(--wash);
+}
+
+@media (hover: hover) {
+  .told__moment:hover {
+    background: var(--wash);
+  }
+}
+
+.told__summary,
+.told__question {
+  max-width: var(--measure);
+}
+
+.told__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.told__subjects a {
+  position: relative;
+  color: var(--act);
+}
+
+/* A finger's room round each */
+.told__subjects a::after {
+  content: '';
+  position: absolute;
+  inset: -11px -6px;
+}
+
+.told__onward {
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -4px;
+}
+
+/* ---------- On a thread: a bead at each thing found, the one he is at large ---------- */
+.told--strung {
+  --thread: 26px;
+  position: relative;
+  padding-left: var(--thread);
+}
+
+.told__thread {
+  position: absolute;
+  top: 6px;
+  bottom: 24px;
+  left: 6px;
+  width: 7px;
+  color: var(--act);
+  opacity: 0.45;
+  container-type: size;
+}
+
+.told--strung .told__question {
+  padding-left: 0;
+}
+
+.told--strung .told__flame {
+  left: calc(-1 * var(--thread) + 3px);
+  /* The thread stops for it */
+  padding-block: 4px;
+  margin-top: -4px;
+  box-sizing: content-box;
+  background: var(--paper);
+}
+
+.told--strung .told__moments {
+  margin-left: calc(-1 * var(--in));
+}
+
+.told--strung .told__moment {
+  position: relative;
+}
+
+.told--strung .told__moment::before {
+  content: '';
+  position: absolute;
+  top: calc(9px + 0.5lh);
+  left: calc(var(--in) - var(--thread) + 5px);
+  width: 9px;
+  height: 9px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: var(--act);
+  scale: 0.66;
+  transition: scale var(--dur-unfold) var(--ease-unfold);
+}
+
+.told--strung .told__moment.is-now::before {
+  scale: 1.35;
+}

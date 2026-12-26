@@ -1,0 +1,235 @@
+/* What is found as films with a slip of paper each, which grows into a paper under the row (FindsPaper.jsx) */
+.finds-paper {
+  --open: var(--unfold);
+  --close: var(--fold);
+  /* The room between two films, and from one row to the next */
+  --gap: 32px;
+  --row: 44px;
+  /* How far the paper reaches past the films over it */
+  --out: 14px;
+  /* How much nearer than a row the sheet comes */
+  --near: 20px;
+}
+
+.finds-paper__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gap);
+  isolation: isolate;
+}
+
+/* At an end of the row the slip's paper reaches as far out as the sheet's, and the two have one edge */
+.paper-card.at-start {
+  --beyond-start: calc(-1 * var(--out));
+}
+
+.paper-card.at-end {
+  --beyond-end: calc(-1 * var(--out));
+}
+
+.found-paper.at-start {
+  border-top-left-radius: 0;
+}
+
+.found-paper.at-end {
+  border-top-right-radius: 0;
+}
+
+/* The cards of a row share its lines, so their slips stand level */
+.paper-card {
+  --slip: color-mix(in srgb, var(--clay-600) 5%, transparent);
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  padding-bottom: var(--row);
+  scroll-margin-block: calc(var(--nav-h) + 16px) 84px;
+}
+
+.paper-card.is-open {
+  z-index: 1;
+}
+
+.paper-card__film {
+  scroll-margin-block: calc(var(--nav-h) + 16px) 84px;
+  --sign: 40px;
+  --sail: 13px;
+}
+
+.paper-card__words {
+  padding: 13px 0 12px;
+}
+
+/* ---------- The slip: why it is here, and that there is more ---------- */
+.paper-card__slip {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 4px;
+  align-items: start;
+  width: 100%;
+  padding: 11px 14px 6px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Its paper: a wash at rest; open, the paper itself, which reaches down to the sheet under the row */
+.paper-card__slip::before,
+.paper-card__slip::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--r-sm);
+  background: var(--slip);
+  transition: background-color var(--dur) var(--ease-tone);
+}
+
+.paper-card__slip::after {
+  inset: 0 var(--beyond-end, 0px) calc(var(--near) - var(--row) - 1px) var(--beyond-start, 0px);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  /* No shadow at its foot, where it runs into the sheet */
+  clip-path: inset(-40px -40px calc(100% - 20px));
+  opacity: 0;
+  transition:
+    clip-path calc(var(--dur-fold) * var(--motion)) var(--ease-fold),
+    opacity var(--dur-quick) var(--ease-tone) calc(var(--dur-quick) * var(--motion));
+}
+
+.is-open > .paper-card__slip::after {
+  clip-path: inset(-40px -40px 0);
+  opacity: 1;
+  transition:
+    clip-path calc(var(--dur-fold) * var(--motion)) var(--ease-unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .paper-card__slip:hover {
+    --slip: color-mix(in srgb, var(--clay-600) 10%, transparent);
+  }
+}
+
+.paper-card__more {
+  --pen: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  color: var(--clay-600);
+}
+
+.paper-card__more .pen-icon {
+  transition: rotate var(--dur-slow) var(--ease-unfold);
+}
+
+.is-open .paper-card__more .pen-icon {
+  rotate: 180deg;
+}
+
+/* ---------- The paper under the row ---------- */
+.found-paper {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  margin: calc(-1 * var(--near)) calc(-1 * var(--out)) var(--row);
+  padding: 26px 28px 20px;
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  outline: none;
+}
+
+.found-paper.is-leaving {
+  position: absolute;
+  right: 0;
+  left: 0;
+}
+
+.found-paper > * {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+@starting-style {
+  .found-paper > * {
+    opacity: 0;
+  }
+}
+
+/* On a phone: its film small beside its title, so that two finds are seen at once; played, it has the width */
+@media (max-width: 699px) {
+  .finds-paper {
+    --row: 26px;
+    --out: 12px;
+    --near: 12px;
+  }
+
+  .paper-card {
+    grid-row: auto;
+    grid-template: 'film words' auto 'slip slip' auto / 128px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .paper-card__film {
+    --sign: 32px;
+    --sail: 10px;
+    --sign-left: 7px;
+    --sign-bottom: 7px;
+    grid-area: film;
+  }
+
+  .paper-card__film .talk-still {
+    border-radius: var(--r-sm);
+  }
+
+  .paper-card__words {
+    grid-area: words;
+    align-self: center;
+    padding: 0;
+  }
+
+  .paper-card__slip {
+    grid-area: slip;
+    margin-top: 10px;
+  }
+
+  .paper-card:has(.film.is-on) {
+    grid-template: 'film' auto 'words' auto 'slip' auto / minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .paper-card:has(.film.is-on) .paper-card__slip {
+    margin-top: 0;
+  }
+
+  .found-paper {
+    padding: 20px 26px 12px;
+  }
+}
+
+@media (min-width: 700px) {
+  .finds-paper__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* What was found on the left, what the talk is about on the right */
+  .found-paper {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .found-paper > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .finds-paper__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,206 @@
+/* The room a found film comes forward in (Room.jsx) */
+.room {
+  --told-quiet: var(--on-dark-2);
+  --told-act: var(--ochre-soft);
+  --told-wash: color-mix(in srgb, var(--cream-light) 9%, transparent);
+  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-ink: var(--ochre-soft);
+  --pad: clamp(16px, 3vw, 40px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0 var(--pad) 18px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--on-dark);
+}
+
+.room[open] {
+  display: grid;
+  grid-template: 'head' 56px 'film' auto 'words' auto 'told' minmax(0, 1fr) 'row' auto / minmax(0, 1fr);
+}
+
+.room::backdrop {
+  background: none;
+}
+
+.room__dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 34% 30%, var(--bark-2), var(--night-painted) 72%);
+}
+
+.room > :not(.room__dark) {
+  position: relative;
+}
+
+/* ---------- Its head: what was asked, which of them this is, the way on and out ---------- */
+.room__head {
+  display: flex;
+  grid-area: head;
+  align-items: center;
+  color: var(--on-dark-2);
+}
+
+.room__head p {
+  flex: 1;
+  min-width: 0;
+}
+
+.room__at {
+  margin-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.room__step,
+.room__close {
+  --pen: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-dark);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.room__step .pen-icon {
+  rotate: 90deg;
+}
+
+.room__step--next .pen-icon {
+  rotate: -90deg;
+}
+
+.room__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.room__close {
+  margin: 0 -12px 0 8px;
+}
+
+@media (hover: hover) {
+  .room :is(.room__step:enabled, .room__close, .found-title a):hover {
+    color: var(--ochre-soft);
+  }
+}
+
+.room :focus-visible {
+  outline-color: var(--ochre);
+}
+
+/* ---------- The film and what was found ---------- */
+.room__film {
+  z-index: 1;
+  grid-area: film;
+}
+
+.room__words {
+  grid-area: words;
+  padding: 14px 0 12px;
+}
+
+.room .found-title {
+  --title-lines: 2;
+}
+
+.room .found-meta {
+  color: var(--on-dark-2);
+}
+
+.room__told {
+  grid-area: told;
+  min-height: 0;
+}
+
+.room__place {
+  height: 100%;
+}
+
+.room .found-title,
+.room .told {
+  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+}
+
+.room .more-link .t-strong {
+  color: var(--ochre-soft);
+}
+
+/* ---------- The others that were found ---------- */
+.room__row {
+  display: flex;
+  grid-area: row;
+  gap: 8px;
+  margin: 12px calc(var(--pad) * -1) 0;
+  padding: 4px var(--pad);
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.room__row::-webkit-scrollbar {
+  display: none;
+}
+
+.room__still {
+  flex: none;
+  width: 92px;
+  border-radius: var(--r-sm);
+  opacity: 0.55;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.room__still .talk-still {
+  border-radius: inherit;
+}
+
+.room__still.is-on {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--ochre);
+}
+
+@media (hover: hover) {
+  .room__still:hover {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 700px) {
+  .room[open] {
+    grid-template:
+      'head head' 60px
+      'film told' auto
+      'words told' minmax(0, 1fr)
+      'row row' auto / minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 36px;
+  }
+
+  .room__words {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 0;
+    padding: 18px 0 0;
+  }
+
+  .room__about {
+    margin-top: 18px;
+  }
+
+  .room__still {
+    width: 116px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .room {
+    --pad: 56px;
+  }
+
+  .room[open] {
+    column-gap: 52px;
+  }
+}
