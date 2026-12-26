@@ -3,7 +3,14 @@
   /* Room for a finger and for a bead's light, over and under them */
   --around: 18px;
   --between: 8px;
+  /* …and before the first and after the last */
+  --ends: var(--gutter);
   container-type: inline-size;
+}
+
+/* It has turned into another row (rowTurns.js, which shows how) */
+.bead-room[data-away] {
+  visibility: hidden;
 }
 
 .bead-row {
@@ -22,7 +29,7 @@
   display: flex;
   flex: none;
   gap: var(--between);
-  padding: var(--around) var(--gutter);
+  padding: var(--around) var(--ends);
 }
 
 .bead-row__one {
@@ -38,6 +45,36 @@
   position: absolute;
   z-index: -1;
   inset: 0;
+}
+
+/* What a row has turned into: the × stands beside it, and stays where the beads slide */
+.bead-room--opened {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.bead-room--opened > .bead-row {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.bead-room--opened > .bead--close {
+  flex: none;
+  pointer-events: auto;
+}
+
+/* All five places have room on a tablet */
+@container (min-width: 560px) and (max-width: 899px) {
+  .bead-room--opened .bead-row__beads {
+    --between: 8px;
+    --ends: 28px;
+  }
+
+  .bead-room--opened .bead--one {
+    --side: 10px;
+  }
 }
 
 /* Where it slides, it goes out softly at the page's edges */

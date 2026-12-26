@@ -37,8 +37,8 @@ prop. So no finished page carries it. When the design is picked it moves to `tal
 say which picture: `data-next` on what holds the link and its picture, and `data-becomes-film` on the picture, if it isn't
 the only `TalkStill` there. That one is shown as it is at the moment the page is left.
 
-**Its room** is as wide as the page's column, which the design of `read` decides. One that needs more takes it itself. The
-room over it is the design's own too.
+**Its room** is as wide as the page, which is as wide as its film. One that needs more takes it itself. The room over it is
+the design's own too. While the film still plays it stays in sight over this too (`../useStayingFilm.js`).
 
 **The rules a design keeps:** those of AGENTS.md. It draws the same in the built page and as the browser takes over; each
 talk is one link; with script off all of them can be reached.

@@ -163,6 +163,8 @@
   position: var(--name-place);
   top: var(--name-top);
   z-index: 1;
+  /* As the film comes to stay over it, or goes */
+  transition: top var(--dur-slow) var(--ease);
   background: var(--sheet);
 }
 

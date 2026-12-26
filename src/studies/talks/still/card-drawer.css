@@ -1,0 +1,412 @@
+/* A paper drawn out from under the film (CardDrawer.jsx).
+   Its three layouts: under the film, in one column (a phone) or two (a tablet, or any film that plays), and beside it */
+.cards-drawer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  margin-top: var(--list-top, 0px);
+}
+
+.card-drawer {
+  --card-open: 680ms var(--ease-unfold);
+  --card-close: 480ms var(--ease-fold);
+  --leaf-pace: 620ms var(--ease-calm);
+  /* What it says at rest is never cut */
+  --lines-at-rest: 99;
+  /* How far the paper lies in under the film, and how much narrower it is */
+  --tuck: 20px;
+  --inset: 10px;
+  /* How much of it is seen at rest */
+  --peek: 9px;
+  --pad-x: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  container-type: inline-size;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+/* The film lies on the paper, and its shadow falls on it */
+.card-drawer .still-film {
+  z-index: 1;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- What stands under the film ----------
+   The margins of what is written are lines of the grid, for the paper reaches over them. Over the film's foot nothing
+   of it is seen */
+.card-drawer__side {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: 24px auto auto auto 10px / var(--pad-x) minmax(0, 1fr) var(--pad-x);
+  min-width: 0;
+  clip-path: inset(calc(-1 * var(--tuck)) -60px -100vh);
+}
+
+/* The name and the ways lie over the paper, the summary under it */
+:is(.card-drawer__side > .still-name, .card-drawer__foot) {
+  position: relative;
+  z-index: 2;
+}
+
+.card-drawer__side > .still-name {
+  grid-area: 2 / 2;
+}
+
+.card-drawer__side > .still-says {
+  grid-area: 3 / 2;
+  margin-top: 12px;
+  text-wrap: balance;
+}
+
+.card-drawer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: 4 / 2;
+  align-items: center;
+  gap: 0 16px;
+  margin-top: 14px;
+}
+
+.card-drawer__shut {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+.card-drawer__shut .pen-icon {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .card-drawer__shut:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- The paper ----------
+   It waits under the film with an edge out, and comes all the way. Its way is told in two parts, each in a measure of
+   its own: Safari loses its place between a % with px and a 0 */
+.card-drawer__paper {
+  z-index: 1;
+  grid-area: 1 / 1 / -1 / -1;
+  height: var(--paper-h, auto);
+  margin: calc(-1 * var(--tuck)) var(--inset) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-grain), var(--surface);
+  box-shadow: var(--shadow-md);
+  translate: 0 -100%;
+  transform: translateY(calc(var(--tuck) + var(--peek)));
+  transition:
+    translate var(--card-close),
+    transform var(--card-close);
+}
+
+.is-open > * > .card-drawer__paper {
+  height: auto;
+  translate: 0 0%;
+  transform: none;
+  transition:
+    translate var(--card-open),
+    transform var(--card-open);
+}
+
+/* What is written on it comes by light under the film, once the paper is there: the name stands in its way */
+.card-drawer__written {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-area: 3 / 2;
+  min-width: 0;
+  margin-top: 14px;
+  opacity: 0;
+  transition: opacity 120ms var(--ease-tone);
+}
+
+.is-open > * > .card-drawer__written {
+  position: relative;
+  opacity: 1;
+  transition: opacity var(--dur-release) var(--ease-tone) 400ms;
+}
+
+.card-drawer__written .talk-question {
+  text-wrap: wrap;
+}
+
+.card-drawer__written .leaf-steps {
+  justify-self: start;
+  margin: 2px 0 -8px -12px;
+}
+
+.card-drawer__written .still-kept {
+  order: 1;
+}
+
+/* ---------- Beside each other under a film as wide as the list: the name with its ways, and what is said ---------- */
+@media (min-width: 700px) {
+  .cards-drawer {
+    gap: 44px;
+  }
+
+  .card-drawer {
+    --pad-x: 30px;
+    --between: 26px;
+    --inset: 14px;
+    --peek: 10px;
+  }
+
+  .card-drawer__side,
+  .card-drawer__written {
+    grid-template: 26px auto auto auto minmax(12px, 1fr) / var(--pad-x) minmax(min-content, 1fr) var(--between) minmax(0, 1fr) var(--pad-x);
+  }
+
+  .card-drawer__foot {
+    grid-area: 3 / 2;
+  }
+
+  /* The two ways are on one line, however long the first is: their column is as wide as that takes */
+  .card-drawer:not(.has-film) .card-drawer__foot {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .card-drawer__side > .still-says {
+    grid-area: 2 / 4 / span 3;
+    margin-top: 3px;
+  }
+
+  /* It is as large as the paper, and goes with it */
+  .card-drawer__written,
+  .is-open > * > .card-drawer__written {
+    grid-area: 1 / 1 / -1 / -1;
+    margin: 0;
+    opacity: 1;
+  }
+
+  .card-drawer__written {
+    min-height: calc(var(--paper-h, 0px) - var(--tuck));
+    translate: 0 -100%;
+    transform: translateY(var(--peek));
+    transition:
+      translate var(--card-close),
+      transform var(--card-close);
+  }
+
+  .is-open > * > .card-drawer__written {
+    min-height: 0;
+    translate: 0 0%;
+    transform: none;
+    transition:
+      translate var(--card-open),
+      transform var(--card-open);
+  }
+
+  .card-drawer__written .leaves {
+    grid-area: 2 / 4;
+    margin-top: 1px;
+  }
+
+  .card-drawer__written .leaf-steps {
+    grid-area: 3 / 4;
+  }
+
+  .card-drawer__written .still-kept {
+    grid-area: 4 / 4;
+    margin-top: 6px;
+  }
+}
+
+/* ---------- Beside the film ---------- */
+@media (min-width: 900px) {
+  .cards-drawer {
+    gap: 48px;
+  }
+
+  .card-drawer:not(.has-film) {
+    /* How much of the row is the film's */
+    --film: 0.57;
+    --out: -1;
+    --inset: 14px;
+    --peek: 14px;
+    --pad-in: 34px;
+    --pad-out: 28px;
+    grid-template-columns: calc(100% * var(--film)) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .card-drawer:not(.has-film) .card-drawer__side {
+    align-self: stretch;
+    grid-template: minmax(14px, 1fr) auto auto auto auto minmax(14px, 1fr) / var(--pad-in) minmax(0, 1fr) var(--pad-out);
+    clip-path: none;
+  }
+
+  .card-drawer:not(.has-film) :is(.card-drawer__side > .still-name) {
+    grid-area: 3 / 2;
+  }
+
+  .card-drawer:not(.has-film) :is(.card-drawer__side > .still-says) {
+    grid-area: 4 / 2;
+    align-self: center;
+    margin-block: 12px 0;
+  }
+
+  .card-drawer:not(.has-film) .card-drawer__foot {
+    grid-area: 5 / 2;
+  }
+
+  /* Waiting, it is lower than the film; as it comes it grows as high as what it carries. (Its height, for there is
+     nothing in it: a cut round it would take its shadow and its corners) */
+  .card-drawer:not(.has-film) .card-drawer__paper {
+    --paper-grows: 1;
+    align-self: center;
+    height: calc(100cqw * var(--film) * 9 / 16 - 2 * var(--inset));
+    margin: 0 0 0 calc(-1 * var(--tuck));
+    transition:
+      translate var(--card-close),
+      transform var(--card-close);
+  }
+
+  .card-drawer:not(.has-film) :is(.card-drawer__paper, .card-drawer__written) {
+    translate: calc(var(--out) * (100cqw * (1 - var(--film)) - var(--peek)));
+    transform: none;
+  }
+
+  /* Longer than the film is high, it isn't seen over it on its way: cut where the film ends (--hides: how much of it
+     is still under the film) */
+  .card-drawer:not(.has-film) .card-drawer__written {
+    --hides: calc(100cqw * (1 - var(--film)) - var(--peek));
+    position: relative;
+    grid-template: subgrid / subgrid;
+    min-height: 0;
+    clip-path: inset(-20px 0px -20px var(--hides));
+    transition:
+      translate var(--card-close),
+      clip-path var(--card-close);
+  }
+
+  .card-drawer.is-open:not(.has-film) :is(.card-drawer__paper, .card-drawer__written) {
+    translate: 0px;
+  }
+
+  .card-drawer.is-open:not(.has-film) .card-drawer__written {
+    clip-path: inset(-20px 0px -20px 0px);
+    transition:
+      translate var(--card-open),
+      clip-path var(--card-open);
+  }
+
+  .card-drawer.is-open:not(.has-film) .card-drawer__paper {
+    height: 100%;
+    transition:
+      translate var(--card-open),
+      transform var(--card-open);
+  }
+
+  .card-drawer:not(.has-film) .leaves {
+    grid-area: 4 / 2;
+    margin-top: 12px;
+  }
+
+  /* On the line of the month */
+  .card-drawer:not(.has-film) .leaf-steps {
+    grid-area: 3 / 2;
+    place-self: end;
+    margin: 0 -12px -10px 0;
+  }
+
+  .card-drawer:not(.has-film) .still-kept {
+    grid-area: 2 / 2;
+    margin: 0 0 -4px;
+  }
+
+  /* The newest begins right under the line over the list, however long its paper is */
+  .card-drawer--large:not(.has-film) {
+    align-items: start;
+  }
+
+  .card-drawer--large:not(.has-film) .card-drawer__paper {
+    align-self: start;
+  }
+
+  .card-drawer--large:not(.has-film, .is-open) .card-drawer__paper {
+    transform: translateY(var(--inset));
+  }
+
+  /* By turns the film stands on the right */
+  .card-drawer--right:not(.has-film) {
+    --out: 1;
+    grid-template-columns: minmax(0, 1fr) calc(100% * var(--film));
+  }
+
+  .card-drawer--right:not(.has-film) .still-film {
+    grid-area: 1 / 2;
+  }
+
+  .card-drawer--right:not(.has-film) .card-drawer__side {
+    grid-area: 1 / 1;
+    grid-template-columns: var(--pad-out) minmax(0, 1fr) var(--pad-in);
+  }
+
+  .card-drawer--right:not(.has-film) .card-drawer__paper {
+    margin: 0 calc(-1 * var(--tuck)) 0 0;
+  }
+
+  .card-drawer--right:not(.has-film, .is-open) .card-drawer__written {
+    clip-path: inset(-20px var(--hides) -20px 0px);
+  }
+}
+
+/* The newest is larger, where there is room for its words beside that */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .card-drawer--large .still-name {
+    --type-heading-l-size: var(--type-heading-size);
+    --type-heading-l-lh: var(--type-heading-lh);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-drawer--large:not(.has-film) {
+    --film: 0.61;
+  }
+}
+
+/* Near the card's words the paper's edge comes out a little, and near "Details" more */
+@media (hover: hover) {
+  .card-drawer:not(.is-open):has(.card-drawer__side:hover) {
+    --peek: calc(14px + 4px * var(--motion));
+  }
+
+  .card-drawer:not(.is-open):has(.still-turn:hover, .card-drawer__paper:hover) {
+    --peek: calc(14px + 9px * var(--motion));
+  }
+}
+
+.card-drawer:not(.is-open) .card-drawer__paper {
+  cursor: pointer;
+}
+
+/* Reduced motion: the paper isn't seen at rest, and comes up by light where it lies */
+@media (prefers-reduced-motion: reduce) {
+  .card-drawer .card-drawer__side > :is(.card-drawer__paper, .card-drawer__written) {
+    opacity: 0;
+    transition: opacity var(--dur-quick) var(--ease-tone);
+    translate: 0px;
+    transform: none;
+  }
+
+  .card-drawer.is-open .card-drawer__side > :is(.card-drawer__paper, .card-drawer__written) {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}

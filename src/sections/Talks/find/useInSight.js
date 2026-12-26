@@ -10,8 +10,9 @@ const moves = ({ transitionProperty }) => !transitionProperty || MOVES.includes(
 /**
  * A row that slides brings what is lit into sight, clear of its soft edges, and no further than it must.
  * row: a ref to what slides;  lit: which is lit, as a word: it is looked for again when that changes
+ * isMiddle: it goes to the row's middle instead
  */
-export function useInSight(row, lit) {
+export function useInSight(row, lit, { isMiddle = false } = {}) {
   const isFirst = useRef(true);
   useEffect(() => {
     const el = row.current;
@@ -21,7 +22,8 @@ export function useInSight(row, lit) {
       if (!one || el.scrollWidth <= el.clientWidth) return;
       const room = el.getBoundingClientRect();
       const { left, right } = one.getBoundingClientRect();
-      const by = left < room.left + EDGE ? left - room.left - EDGE : Math.max(0, right - room.right + EDGE);
+      const toEdge = left < room.left + EDGE ? left - room.left - EDGE : Math.max(0, right - room.right + EDGE);
+      const by = isMiddle ? (left + right - room.left - room.right) / 2 : toEdge;
       if (Math.abs(by) > 1) el.scrollBy({ left: by, behavior });
     };
     const behavior = isFirst.current || prefersReducedMotion() ? 'instant' : 'smooth';
@@ -32,5 +34,5 @@ export function useInSight(row, lit) {
     return () => {
       isLeft = true;
     };
-  }, [row, lit]);
+  }, [row, lit, isMiddle]);
 }
