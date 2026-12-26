@@ -47,15 +47,17 @@ export function useHush() {
     const how = { duration: ms('--dur-unfold'), easing: token('--ease-unfold'), fill: 'forwards' };
     const place = root.current.getBoundingClientRect();
     const picture = root.current.querySelector(fills);
-    const from = picture.getBoundingClientRect();
+    const small = picture.getBoundingClientRect();
     growing.current = [
       // Ahead of the place that opens round it, or its edge would be seen
-      picture.animate({ transform: ['none', `translate(${place.left - from.left}px, ${place.top - from.top}px) scale(${place.width / from.width})`], transformOrigin: ['0 0', '0 0'] }, { ...how, easing: token('--ease') }),
+      picture.animate({ transform: ['none', `translate(${place.left - small.left}px, ${place.top - small.top}px) scale(${place.width / small.width})`], transformOrigin: ['0 0', '0 0'] }, { ...how, easing: token('--ease') }),
       ...Object.entries(looks).flatMap(([selector, look]) =>
         [...root.current.querySelectorAll(selector)].map((el) => {
           // From where it is, on its way or not
           const now = getComputedStyle(el);
-          return el.animate([Object.fromEntries(Object.keys(look).map((name) => [name, now[name]])), look], how);
+          const from = Object.fromEntries(Object.keys(look).map((name) => [name, now[name]]));
+          // What only goes out is gone before the picture comes over it
+          return el.animate([from, look], 'opacity' in look ? { ...how, duration: ms('--dur-quick'), easing: token('--ease-tone') } : how);
         }),
       ),
     ];
