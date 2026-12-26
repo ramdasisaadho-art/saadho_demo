@@ -44,7 +44,11 @@ function Shown({ Row, go, lit: asked = null, hasLast = false, quick = false, pal
 const shown = (Row) => (props) => <Shown {...props} Row={Row} />;
 
 export default {
-  about: 'Subjects under the talks’ search, one of them lit: five ways a light may come into a bead, over the painting and on paper. The page has the thread.',
+  title: 'A bead that lights',
+  about: 'Five ways a light may come into the subject one has chosen. On the talks’ page a gold thread is wound round it.',
+  group: 'Finding a talk',
+  uses: { thread: ['/talks', '/study/talks?tags=beads'] },
+  tile: { width: 640 },
   on: ['paper'],
   wide: 'page',
   states: {

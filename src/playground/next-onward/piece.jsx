@@ -12,7 +12,10 @@ const looking = (look) => ({ of }) => (
 );
 
 export default {
+  title: 'One film, large',
   about: 'What comes after a talk: one film, large, and why. A part of a longer talk shows its place in it.',
+  group: 'After a talk',
+  uses: { melts: '/study/talks/the-mask-has-become-your-identity?next=onward' },
   on: ['paper', 'sand'],
   states: Object.fromEntries(Object.keys(cases).map((of) => [of, { of }])),
   wide: 'page',

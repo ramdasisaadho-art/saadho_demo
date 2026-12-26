@@ -13,7 +13,10 @@ const LONG = 62;
 const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...props} />;
 
 export default {
+  title: 'Reading while the film plays',
+  group: 'The talk’s page',
   about: 'Reading what is said in a talk, with its film, over the footer’s valley. Opened from the sentence under the film.',
+  tile: { state: 'playing' },
   on: ['paper'],
   states: {
     'on the page': { second: HERE },

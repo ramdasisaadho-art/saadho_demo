@@ -33,7 +33,7 @@
   width: 100%;
 }
 
-.study-panel__line.is-under {
+.tool:not([data-keys]) .study-panel__line.is-under {
   background: var(--tool-lit);
 }
 
@@ -58,6 +58,15 @@
   justify-content: space-between;
   padding: 6px;
   border-top: 1px solid var(--line-dark);
+}
+
+/* The pieces the design on show is made of */
+.study-panel__pieces {
+  justify-content: flex-start;
+}
+
+.study-panel__pieces > p {
+  padding-inline: var(--aside) 4px;
 }
 
 /* ---------- One of them opened ---------- */

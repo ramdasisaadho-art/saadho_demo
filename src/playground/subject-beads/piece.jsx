@@ -19,7 +19,11 @@ const row = (look) => ({ go, state, lit = null }) => (
 );
 
 export default {
-  about: 'Subjects on beads of dark glass, under the talks’ search, the chosen one filled with light: the page’s own until they were strung on a thread (Lit bead).',
+  title: 'Subjects as beads',
+  about: 'Subjects on beads of dark glass, the chosen one filled with light: the talks’ page had the first, until its beads were strung on a thread.',
+  group: 'Finding a talk',
+  uses: {},
+  tile: { width: 620 },
   on: ['painting', 'night'],
   states: {
     [REST]: {},

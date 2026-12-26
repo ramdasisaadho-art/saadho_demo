@@ -29,7 +29,11 @@ const drawn = (form, label) => function Sheet({ isOpen, go }) {
 };
 
 export default {
+  title: 'A form’s sheet',
   about: 'A form’s sheet, unfolding from its button and folding back into it.',
+  group: 'Movement',
+  uses: { ask: '/satsang', join: '/satsang' },
+  tile: { state: 'open', width: 1000, height: 740 },
   on: ['paper', 'sand', 'night'],
   states: { closed: { isOpen: false }, open: { isOpen: true } },
   ways: [['closed', 'open'], ['open', 'closed']],
