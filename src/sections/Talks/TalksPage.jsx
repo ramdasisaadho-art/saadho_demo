@@ -7,13 +7,13 @@ import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
+import { BarPebble } from './bar/BarPebble.jsx';
 import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FiltersSheet } from './find/FiltersSheet.jsx';
 import { FindDaybreak } from './find/FindDaybreak.jsx';
-import { SearchNight } from './find/SearchNight.jsx';
-import { BarStrip } from './find/StayingBar.jsx';
-import { TagsPlaces } from './find/TagsPlaces.jsx';
+import { SearchRise } from './find/SearchRise.jsx';
+import { TagsBeads } from './find/TagsBeads.jsx';
 import { GoOn } from './GoOn.jsx';
 import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
@@ -38,7 +38,9 @@ function Lost({ onAnswer }) {
  * Cards: how the talks stand in the list: { talks, lead, cell }, `lead` when the first is the newest of
  *        all and stands large, `cell` something of the head's own to stand among them (both are for
  *        TalkList). It may say of itself that it needs the summaries and questions
- *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
+ *        (Cards.needsTexts), how many are enough at a time on a phone (Cards.phoneStep), and that the
+ *        newest, large, says itself that it was left part way (Cards.saysGoOn): then it is given `goOn`,
+ *        { from, done }, and the count's line doesn't show the same film again
  * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
  * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
  * Finds: how what a search finds is shown (found/README.md)
@@ -46,8 +48,8 @@ function Lost({ onAnswer }) {
  * The rest is the content (talks.js).
  */
 export function TalksPage({
-  Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, Finds, tools, ...content
+  Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise, Filters = FiltersSheet,
+  Cards = CardsDetails, More = MoreButton, Bar = BarPebble, Finds, tools, ...content
 }) {
   const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;
@@ -71,6 +73,9 @@ export function TalksPage({
   const { list, subject, topic, saved } = listTurn.shown;
   const { total, narrowed } = list;
   const way = useWay(list, cards);
+  // The talk left part way stands over the list, unless it is the one right under it
+  const isFirst = Boolean(Cards.saysGoOn && list.lead && head.goOn?.talk.id === list.talks[0]?.id);
+  const goOn = isFirst ? null : head.goOn;
   const bar = {
     Bar,
     head,
@@ -106,8 +111,8 @@ export function TalksPage({
   const listed = (end, { cell } = {}) => (
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
-        {!unsaid && head.goOn && <GoOn {...head.goOn} />}
-        <span role="status" className={cx('talks__tally', head.goOn && 'visually-hidden')}>
+        {!unsaid && goOn && <GoOn {...goOn} />}
+        <span role="status" className={cx('talks__tally', goOn && 'visually-hidden')}>
           {named ? (
             <>
               <span aria-hidden="true"><PhoneWords short={total === 1 ? words.list.one : say(words.more.talks, { n: total })}>{named}</PhoneWords></span>
@@ -137,7 +142,7 @@ export function TalksPage({
             tools={tools?.more}
             draw={(talks) => {
               const begins = talks[0] === list.talks[0];
-              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} />;
+              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} goOn={isFirst && begins ? { from: head.goOn.from, done: head.goOn.done } : undefined} />;
             }}
           />
         )}

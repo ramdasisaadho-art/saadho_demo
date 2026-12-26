@@ -73,7 +73,7 @@ subjects:
 list:
   count: "{n} talks, newest first"
   one: 1 talk
-  # Drafts: the same with a subject chosen, where the head goes on saying "Talks" (src/studies/talks/TagsBeads.jsx)
+  # Drafts: the same with a subject chosen, where the head goes on saying "Talks" (src/sections/Talks/find/TagsBeads.jsx)
   countOn: "{n} talks on {subject}"
   oneOn: 1 talk on {subject}
   none: No talk is all of this yet
@@ -116,7 +116,7 @@ search:
   # The same beside the magnifier, where a phone has less room
   placeholderShort: English or हिन्दी
   within: Search in it
-  # Drafts: the same, where what is chosen is lit right under the field (src/studies/talks/TagsBeads.jsx)
+  # Drafts: the same, where what is chosen is lit right under the field (src/sections/Talks/find/TagsBeads.jsx)
   withinThese: Search in these {n} talks
   withinOne: Search in this one talk
   open: Search
@@ -211,6 +211,8 @@ card:
   backToFilm: Back to the film
   play: Play
   open: Open the talk
+  # Draft: on the small line of the talk that stands first and large: "Newest · 12 min · Dec 2026"
+  newest: Newest
   openWithQuestions: Open the talk, with all {n} questions
   asked: Asked
   closeFilm: Close the film
