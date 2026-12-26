@@ -1,23 +1,33 @@
 import { cx } from '#lib/cx.js';
 import { EveryWord } from './EveryWord.jsx';
-import { QuietWays } from './QuietWays.jsx';
+import { QuietWays, SavedWord, saidOf } from './QuietWays.jsx';
 import './filters-line.css';
 
 /**
- * The words that open the filters, at the end of the count's line: "Every subject", and "Language, length",
- * whose few choices lie over the list.
+ * One quiet word at the end of the count's line, the door to all that narrows the list: "Subjects, language,
+ * length", or what is set of the last two. Where the head says "Every subject" itself, the language and the
+ * length are all it has left to open, as a few rows over the list (QuietWays).
+ * Before it, the reader's own list, once there is one.
  * everySaid: 'phone' or 'always', where the head says "Every subject" itself
  * What else it is given: README.md, "Its parts".
  */
 export function FiltersLine({ words, saved, ways, choose, openAll, everySaid }) {
+  const isSet = ways.some((way) => way.value);
   return (
     <>
+      <SavedWord saved={saved} />
       {everySaid !== 'always' && (
-        <span className={cx('filters-line__every', everySaid && 'filters-line__every--said')}>
-          <EveryWord words={words} onClick={openAll} />
+        <span className={cx(everySaid && 'filters-line__wide')}>
+          <EveryWord onClick={openAll} isSet={isSet}>
+            {isSet || ways.length ? saidOf(ways, words, [words.bar.subjects]) : words.subjects.every}
+          </EveryWord>
         </span>
       )}
-      <QuietWays {...{ words, saved, ways, choose }} />
+      {everySaid && (
+        <span className={cx(everySaid === 'phone' && 'filters-line__phone')}>
+          <QuietWays {...{ words, ways, choose }} />
+        </span>
+      )}
     </>
   );
 }
