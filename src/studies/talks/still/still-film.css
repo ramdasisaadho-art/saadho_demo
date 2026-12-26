@@ -35,3 +35,42 @@
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
+
+/* ---------- It plays ----------
+   The sign and the length go by light with the press, as large as they were while the film grows (--from, settle.js),
+   and the player shows once there is something to see in it */
+.still-film.is-on {
+  --sign-light: 0;
+}
+
+/* (Out of reach it is by being inert, Film.jsx) */
+.still-film .film.is-on .film__play {
+  visibility: visible;
+}
+
+.still-film__length {
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+.still-film.is-on :is(.film__sign, .still-film__length) {
+  scale: calc(1 / var(--from, 1));
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.still-film.is-on .film__sign {
+  transform-origin: calc(-1 * var(--sign-left)) calc(100% + var(--sign-bottom));
+}
+
+.still-film.is-on .still-film__length {
+  transform-origin: calc(100% + 16px) calc(100% + 28px);
+  opacity: 0;
+}
+
+.still-film .film__frame {
+  z-index: 1;
+  transition-duration: var(--dur);
+}
+
+.still-film .film:not(.has-begun) .film__frame {
+  opacity: 0;
+}
