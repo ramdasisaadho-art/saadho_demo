@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { arrowsAlong } from '#studies/talks/arrowsAlong.js';
+import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
 import { cx } from '#lib/cx.js';
 import { useGoes } from './useGoes.js';
 import { useInSight } from './useInSight.js';
