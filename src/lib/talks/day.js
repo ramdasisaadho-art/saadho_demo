@@ -24,7 +24,13 @@ export const day = z
   .transform((value, ctx) => {
     const text = dayText(value);
     if (!text) {
-      ctx.addIssue({ code: 'custom', message: `is "${value}", which is not a day. A day is written like "2026-12-08"` });
+      // 15-05-2026 (the day first, as it is said in India), 2026-5-15, 2026/05/15
+      const text = String(value).trim();
+      const [, d1, m1, y1] = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(text) ?? [];
+      const [, y2, m2, d2] = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(text) ?? [];
+      const pad = (n) => String(n).padStart(2, '0');
+      const instead = y1 ? dayText(`${y1}-${pad(m1)}-${pad(d1)}`) : y2 ? dayText(`${y2}-${pad(m2)}-${pad(d2)}`) : null;
+      ctx.addIssue({ code: 'custom', message: `is "${value}", which is not a day. A day is written year first, like "2026-12-08".${instead ? ` Did you mean "${instead}"?` : ''}` });
       return z.NEVER;
     }
     if (text > lastDay()) {

@@ -36,7 +36,8 @@ const skies = {
 const words = { ...content.words, skies, thread };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
 const entries = await getCollection('talks');
-const talks = talksForPage(entries);
+// The drafts too, as every page has them while one works
+const talks = talksForPage(entries, { drafts: true });
 const byId = new Map(talks.map((one) => [one.id, one]));
 const forNext = {
   // thread: the other talks on each of its subjects, through the years

@@ -1,5 +1,6 @@
 import { ENGLISH_SHARE, HINDI_LETTERS_LINES, englishInHindiLetters, hindiLettersLines } from './scriptShare.js';
 import { lengthToSeconds, secondsToLength } from './length.js';
+import { didYouMean } from './didYouMean.js';
 import { lineWords } from './transcript.js';
 
 /* What no one file can say about itself: whether its topics exist, whether another file has the
@@ -9,26 +10,19 @@ import { lineWords } from './transcript.js';
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const TAXONOMY = 'content/site/taxonomy.yaml';
 
-/** The edit distance between two words. */
-function distance(a, b) {
-  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    row = next;
-  }
-  return row[b.length];
+/** A subject written as its name or as one of the everyday words that lead to it ("Heart & Love", "krodh"):
+    ' "heart-love" is the key of the tag called Heart & Love: write that.', or nothing. */
+function keyOf(wrong, list, what) {
+  const lower = wrong.trim().toLowerCase();
+  const found = list.find((s) => s.name.toLowerCase() === lower) ?? list.find((s) => (s.also ?? []).some((word) => word.toLowerCase() === lower));
+  return found ? ` Write its key, "${found.key}", the one of the ${what} called ${found.name}.` : '';
 }
 
-/** ' Did you mean "mind"?': the known keys nearest to a wrong one, or nothing. */
-function didYouMean(wrong, known) {
-  const reach = Math.max(2, Math.ceil(wrong.length / 3));
-  const near = known
-    .map((key) => ({ key, away: key.includes(wrong) || wrong.includes(key) ? 1 : distance(wrong, key) }))
-    .filter(({ away }) => away <= reach)
-    .sort((a, b) => a.away - b.away)
-    .slice(0, 3);
-  return near.length ? ` Did you mean ${near.map(({ key }) => `"${key}"`).join(' or ')}?` : '';
+/** What to write instead of a YouTube address where a talk's file is meant: the talk that has that film, if there is one. */
+function nameOfFilm(wrong, byFilm) {
+  const film = /(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})|^([\w-]{11})$/.exec(wrong);
+  const slug = film && byFilm.get(film[1] ?? film[2]);
+  return slug ? ` That film is the talk "${slug}": write that.` : /youtu|\//.test(wrong) ? ' That is a YouTube address; write the name of the talk\'s file instead.' : '';
 }
 
 /** The taxonomy file, against itself. */
@@ -72,6 +66,7 @@ export function checkTalks({ talks, taxonomy }) {
   const films = new Map();
   const lengths = new Map(talks.map(({ id, data }) => [id, lengthToSeconds(data.length)]));
   const names = [...lengths.keys()];
+  const byFilm = new Map(talks.map(({ id, data }) => [data.youtube, id]));
   for (const { id, data } of talks) {
     const said = (what) => problems.push(`content/talks/${id}.yaml, ${what}`);
     if (!SLUG.test(id) || id.length > 80) said('its name is its address: small letters, numbers and dashes, like "the-mask-has-become-your-identity"');
@@ -82,19 +77,19 @@ export function checkTalks({ talks, taxonomy }) {
     for (const [field, named] of [['related', data.related ?? []], ['fullTalk', data.fullTalk ? [data.fullTalk.talk] : []], ['copyOf', data.copyOf ? [data.copyOf] : []]]) {
       for (const name of named) {
         if (name === id) said(`${field}: names this talk itself`);
-        else if (!lengths.has(name)) said(`${field}: there is no talk "${name}".${didYouMean(name, names)} It is the name of a file in content/talks, without .yaml`);
+        else if (!lengths.has(name)) said(`${field}: there is no talk "${name}".${nameOfFilm(name, byFilm) || didYouMean(name, names)} It is the name of a file in content/talks, without .yaml`);
       }
     }
     if (data.fullTalk?.to > lengths.get(data.fullTalk?.talk)) said(`fullTalk: ends at ${secondsToLength(data.fullTalk.to)}, after the end of "${data.fullTalk.talk}" (${secondsToLength(lengths.get(data.fullTalk.talk))})`);
 
     for (const topic of data.topics) {
       if (topicKeys.includes(topic)) continue;
-      const tagInstead = tagKeys.includes(topic) ? ` "${topic}" is a tag: it goes under tags.` : didYouMean(topic, topicKeys);
+      const tagInstead = tagKeys.includes(topic) ? ` "${topic}" is a tag: it goes under tags.` : keyOf(topic, taxonomy.topics, 'topic') || didYouMean(topic, topicKeys);
       said(`topics: "${topic}" is not a topic.${tagInstead} The topics are in ${TAXONOMY}`);
     }
     for (const tag of data.tags) {
       if (tagKeys.includes(tag)) continue;
-      const topicInstead = topicKeys.includes(tag) ? ` "${tag}" is a topic: it goes under topics.` : didYouMean(tag, tagKeys);
+      const topicInstead = topicKeys.includes(tag) ? ` "${tag}" is a topic: it goes under topics.` : keyOf(tag, taxonomy.tags, 'tag') || didYouMean(tag, tagKeys);
       said(`tags: "${tag}" is not a tag.${topicInstead} The tags are in ${TAXONOMY}`);
     }
   }
