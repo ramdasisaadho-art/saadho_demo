@@ -7,6 +7,7 @@ const HAND = ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focusin'];
 /**
  * Whether one only listens: nothing has been touched for a while, so what is pressed may go to rest. A hand, a key or the
  * keyboard's place brings it back. A pointer on the film is the player's own: nothing is heard from there.
+ * A press while it rests only brings it back: a finger has no other way to, and nobody presses what isn't seen.
  * sheet: a ref to what is watched;  isOn: it may rest at all (the film plays)
  */
 export function useHandAtRest(sheet, isOn) {
@@ -15,21 +16,36 @@ export function useHandAtRest(sheet, isOn) {
     if (!isOn) return;
     const el = sheet.current;
     let timer;
+    let isResting = false;
+    const rest = (is) => {
+      isResting = is;
+      setAtRest(is);
+    };
     const wake = (e) => {
       // As something under a still pointer moves, the browser tells of a move that was none
       if (e?.type === 'pointermove' && !e.movementX && !e.movementY) return;
       clearTimeout(timer);
-      setAtRest(false);
+      rest(false);
       timer = setTimeout(() => {
         // Where the keyboard stands is always seen
         if (el.querySelector(':focus-visible')) wake();
-        else setAtRest(true);
+        else rest(true);
       }, REST_MS);
     };
+    let onlyWakes = false;
+    const pressed = () => (onlyWakes = isResting);
+    const clicked = (e) => {
+      if (onlyWakes) e.stopPropagation();
+      onlyWakes = false;
+    };
     wake();
+    el.addEventListener('pointerdown', pressed, true);
+    el.addEventListener('click', clicked, true);
     HAND.forEach((name) => el.addEventListener(name, wake, { passive: true }));
     return () => {
       clearTimeout(timer);
+      el.removeEventListener('pointerdown', pressed, true);
+      el.removeEventListener('click', clicked, true);
       HAND.forEach((name) => el.removeEventListener(name, wake));
       setAtRest(false);
     };

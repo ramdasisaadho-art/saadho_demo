@@ -3,7 +3,7 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { cx } from '#lib/cx.js';
 import { DuskTool } from '#studies/talk/DuskTool.jsx';
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import './read-tide.css';

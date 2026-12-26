@@ -1,6 +1,6 @@
 import { ReadLeaf } from './ReadLeaf.jsx';
 import { ReadMist } from './ReadMist.jsx';
-import { ReadSky } from './ReadSky.jsx';
+import { ReadSky } from '#studies/talk/ReadSky.jsx';
 import { ReadSun } from './ReadSun.jsx';
 import { ReadTide } from './ReadTide.jsx';
 import { StandIn } from './StandIn.jsx';

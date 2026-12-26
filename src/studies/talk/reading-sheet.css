@@ -7,15 +7,7 @@
   --falls: var(--dur-bloom);
   --dawns: calc(var(--dur-bloom) * 0.85);
   --corner: 10px;
-  /* Ink on the sheet the footer's valley is painted on, whatever the page's paper is.
-     --lit: the sentence being said (14 to 1);  --quiet: the others (5.6 to 1);  --read: all of them, while someone reads elsewhere */
-  --ground: var(--paper-painted);
-  --lit: var(--ink);
-  --quiet: color-mix(in srgb, var(--ink-2) 88%, var(--ground));
-  --read: color-mix(in srgb, var(--ink), var(--ink-2));
-  --sign: var(--clay-600);
-  --sign-lit: var(--clay-700);
-  --ink-3: var(--quiet);
+  /* Its colours: skies.css */
   /* The film's shadow on the paper: warm, and close under it */
   --lies: 0 1px 2px color-mix(in srgb, var(--pigment-umber) 22%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--pigment-umber) 55%, transparent);
   position: fixed;
@@ -23,7 +15,7 @@
   /* Over the header and the bottom bar; the film lies one above it */
   z-index: calc(var(--z-tabbar) + 1);
   overflow: hidden;
-  background: var(--paper-grain) var(--ground);
+  background: var(--ground);
   color: var(--read);
   visibility: hidden;
   opacity: 0;
@@ -32,6 +24,10 @@
   transition:
     opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) var(--dur-quick),
     visibility 0s var(--dawns);
+}
+
+.reading[data-sky='valley'] {
+  background-image: var(--paper-grain);
 }
 
 .reading.is-open {
