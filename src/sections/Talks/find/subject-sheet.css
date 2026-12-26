@@ -62,6 +62,14 @@
   margin-left: auto;
 }
 
+/* A topic to a line (`rows`): language and length stand on the last of the lines, in the same columns */
+.subject-sheet__foot--rows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+}
+
 /* Where the sheet doesn't stand at the screen's foot (lib/breakpoints.js, STACKED): columns, which
    only room parts */
 @media (min-width: 861px) {

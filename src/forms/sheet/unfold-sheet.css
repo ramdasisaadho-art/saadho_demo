@@ -237,12 +237,33 @@
   padding-top: 22px;
 }
 
+/* Its title is only read out: the first line stands level with the close button */
+.hp--wide .hp__head:has(.hp__title[hidden]) {
+  padding-top: 12px;
+}
+
 .hp--wide .hp__close {
   top: 14px;
 }
 
 .hp--wide .hp__foot {
   padding-bottom: 18px;
+}
+
+/* As wide as the page's column, the page unchanged around it */
+@media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
+  .hp--column {
+    --hp-width: var(--container);
+    padding-inline: var(--gutter);
+  }
+
+  .hp--column .hp__air {
+    background: none;
+  }
+
+  .hp--column .hp__scroll {
+    padding-bottom: 14px;
+  }
 }
 
 /* A narrow, upright screen (lib/breakpoints.js, STACKED): the sheet stands at its foot */

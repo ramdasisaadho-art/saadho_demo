@@ -9,12 +9,11 @@ export function useUnfoldSheet(parts, controllerRef, config) {
   });
 
   useLayoutEffect(() => {
-    const { bare, wide } = latest.current;
     const controller = new UnfoldMotion(
       Object.fromEntries(Object.entries(parts).map(([key, ref]) => [key, ref.current])),
       {
-        bare,
-        wide,
+        isBare: () => latest.current.bare,
+        isWide: () => latest.current.wide,
         travel: (anchor) => latest.current.travel?.(anchor) ?? [],
         swapWords: () => latest.current.swapWords?.(),
         onStateChange: (state) => latest.current.onStateChange?.(state),

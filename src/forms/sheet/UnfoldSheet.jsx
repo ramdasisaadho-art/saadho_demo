@@ -12,7 +12,8 @@ import './unfold-sheet.css';
  * footer:   what stands under the scrolling part (PanelAction)
  * list:     it holds a long list, which keeps clear of the title as it scrolls
  * wide:     it lies across the page, in its middle under the header, and not on its button: for a sheet that
- *           holds columns. On a narrow screen it stands at the foot as every other
+ *           holds columns. On a narrow screen it stands at the foot as every other.
+ *           'column': as wide as the page's own column, and no mist: the page stays as it is around it
  * busy, error: the form is on its way, or couldn't be sent
  * controllerRef: given the sheet's controls (UnfoldMotion): open(anchor), close(), change(edit)…
  * The rest is its motion:
@@ -31,7 +32,7 @@ export function UnfoldSheet({
   ), []);
   useUnfoldSheet(parts, controllerRef, { ...motion, wide });
   return (
-    <dialog className={cx('hp', list && 'hp--list', wide && 'hp--wide')} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
+    <dialog className={cx('hp', list && 'hp--list', wide && 'hp--wide', wide === 'column' && 'hp--column')} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
       <div className="hp__air" ref={parts.air} aria-hidden="true" />
       <div className="hp__lift" ref={parts.lift}>
         <div className="hp__shadow" ref={parts.shadow} />
