@@ -34,7 +34,8 @@ const QUOTED = { narrow: 62, wide: 84 };
  * topics:  the taxonomy's;  first: the subjects to offer (find/README.md)
  * ask:     the form for a question, null without the feature
  * choose({ place }), type(words), everywhere(): show one kind; search for these instead; search every talk
- * onAnswer(): the words asked for have their answer, and it stands here (may be left out)
+ * onAnswer(answer): the words asked for have their answer (useFound), and it stands here (may be left out)
+ * bare:    the head says the subjects itself, and offers some where nothing is found
  */
 export default function Found({ q, ...rest }) {
   const { words } = useTalksContext();
@@ -49,7 +50,7 @@ export default function Found({ q, ...rest }) {
   return <Results asked={asked} {...rest} />;
 }
 
-function Results({ asked, kind, talks, chosen, within, topics, first, ask, choose, type, everywhere, onAnswer }) {
+function Results({ asked, kind, talks, chosen, within, topics, first, ask, choose, type, everywhere, onAnswer, bare }) {
   const { words, features, subject, wide } = useTalksContext();
   const few = wide ? FIRST + 1 : FIRST;
   // Other words, or another kind, begin again with the first few
@@ -65,7 +66,7 @@ function Results({ asked, kind, talks, chosen, within, topics, first, ask, choos
 
   // Each time: the same words may be asked again. That one letter finds nothing is no answer
   useLayoutEffect(() => {
-    if (answer?.asked === asked && (answer.failed || answer.counts.all || asked.length > 1)) onAnswer?.();
+    if (answer?.asked === asked && (answer.failed || answer.counts.all || asked.length > 1)) onAnswer?.(answer);
   });
 
   if (!answer) return null;
@@ -103,8 +104,12 @@ function Results({ asked, kind, talks, chosen, within, topics, first, ask, choos
                 </div>
               </>
             )}
-            <h3 className="t-label">{words.search.orBegin}</h3>
-            <Subjects subjects={first} />
+            {!bare && (
+              <>
+                <h3 className="t-label">{words.search.orBegin}</h3>
+                <Subjects subjects={first} />
+              </>
+            )}
             {ask && (
               <div className="found__ask">
                 <Suspense>
@@ -122,7 +127,7 @@ function Results({ asked, kind, talks, chosen, within, topics, first, ask, choos
       <p className="visually-hidden" role="status">
         {`${words.search.talks}: ${counts.all}. ${kinds.map((one) => `${words.found.kinds[one]}: ${counts[one]}`).join('. ')}`}
       </p>
-      {!within && answer.subjects.length > 0 && (
+      {!bare && !within && answer.subjects.length > 0 && (
         <Group name={words.search.subjects}>
           <Subjects subjects={answer.subjects.slice(0, 6).map(({ key }) => subject(key))} counted />
         </Group>
