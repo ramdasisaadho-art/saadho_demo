@@ -1,4 +1,4 @@
-import { BeadRow } from '#studies/talks/BeadRow.jsx';
+import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
 
 const NAMES = ['Fear', 'Anger', 'Loneliness', 'Love', 'Attachment', 'Grief'];
 const REST = 'at rest';

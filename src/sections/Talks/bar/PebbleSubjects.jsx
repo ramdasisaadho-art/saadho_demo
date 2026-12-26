@@ -3,8 +3,8 @@ import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { say } from '#lib/talks/tell.js';
-import { inPlaces } from '#sections/Talks/find/inPlaces.js';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
+import { inPlaces } from '../find/inPlaces.js';
+import { Ways } from '../find/Ways.jsx';
 import './pebble-subjects.css';
 
 /** Where a subject has a line with its tags beside it. */

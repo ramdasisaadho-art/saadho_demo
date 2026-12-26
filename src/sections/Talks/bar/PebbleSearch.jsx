@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { useAnswered } from '#sections/Talks/ListOrFound.jsx';
+import { SearchField } from '../find/SearchField.jsx';
+import { useAnswered } from '../ListOrFound.jsx';
 import { SearchOnPaper, useFinds } from './SearchOnPaper.jsx';
 import { useArrowKeys } from './useArrowKeys.js';
 import './pebble-search.css';

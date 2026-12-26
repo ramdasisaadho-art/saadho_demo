@@ -1,0 +1,138 @@
+/* A found talk with a thread of what was found under its film (CardThread.jsx) */
+.card-thread {
+  --hang: 26px;
+  --told-apart: 24px;
+  --told-ink: var(--ink-2);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+.card-thread__film {
+  margin-bottom: 14px;
+}
+
+/* It stays in sight while its places are read */
+.is-open > .card-thread__film {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--nav-h) + var(--bar-h, 0px) + 10px);
+}
+
+.card-thread__meta {
+  margin-top: 3px;
+  color: var(--ink-2);
+}
+
+.card-thread__hung {
+  position: relative;
+  margin-top: 12px;
+  padding-left: var(--hang);
+}
+
+/* The bead stands on the middle of the line it hangs by */
+.card-thread .told__marker {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 10px;
+}
+
+.card-thread .told__marker[data-mark*='flame'] {
+  top: 4px;
+}
+
+/* From one bead to the next */
+.card-thread .told__thread {
+  position: absolute;
+  inset: 23px auto calc(var(--told-apart) * -1 - 1px) 2px;
+  width: 6px;
+  container-type: size;
+  color: var(--line-strong);
+}
+
+.card-thread .told__part .told__thread,
+.card-thread .told__part .told__marker {
+  left: calc(var(--hang) * -1);
+}
+
+.card-thread .told__part .told__thread {
+  left: calc(var(--hang) * -1 + 2px);
+}
+
+/* The first piece grows with what it leads to */
+.card-thread__first {
+  position: relative;
+}
+
+.card-thread__first > .told__thread,
+.card-thread__first > .told__marker {
+  margin-left: calc(var(--hang) * -1);
+}
+
+.card-thread__first > .told__thread {
+  scale: 1 0;
+  transform-origin: top;
+  transition: scale var(--unfold);
+}
+
+.is-open .card-thread__first > .told__thread {
+  scale: 1 1;
+}
+
+/* A phone: the film beside its title */
+@container found-films (max-width: 639px) {
+  .card-thread {
+    --film-grows: 1;
+    --sign: 38px;
+    --sail: 12px;
+    --sign-left: 8px;
+    --sign-bottom: 8px;
+  }
+
+  .card-thread:not(.has-film) {
+    grid-template: 'film name' auto 'hung hung' auto / 36% minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .card-thread:not(.has-film) > .card-thread__film {
+    position: relative;
+    top: auto;
+    margin-bottom: 0;
+  }
+
+  .card-thread:not(.has-film) > .card-thread__hung {
+    grid-area: hung;
+  }
+}
+
+/* ---------- What opens: uncovered from its top, as fast as what is under it makes room ---------- */
+.card-thread__more {
+  position: absolute;
+  inset: 100% 0 auto var(--hang);
+  padding-top: var(--told-apart);
+  clip-path: inset(0 -12px 100% calc(var(--hang) * -1));
+  transition: clip-path var(--unfold);
+}
+
+.is-open .card-thread__more {
+  position: relative;
+  inset: auto;
+  clip-path: inset(0 -12px 0 calc(var(--hang) * -1));
+}
+
+/* Folding, its words are covered, and don't leave an empty place before what is under them has come up */
+.card-thread:not(.is-open) .told__part {
+  transition-delay: calc((var(--dur-unfold) - var(--dur)) * var(--motion));
+}
+
+/* Reduced motion: it is there at once, and comes by light (told.css) */
+@media (prefers-reduced-motion: reduce) {
+  .card-thread__more {
+    transition: none;
+  }
+}

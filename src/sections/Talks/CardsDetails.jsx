@@ -8,8 +8,9 @@ import { TalkOnward, TalkQuestion, TalkSubjects } from '#components/talks/TalkWo
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
 import { afterTransitions } from '#lib/motion.js';
-import { langOf, metaOf } from '#lib/talks/tell.js';
+import { langOf, metaOf, say, timeOf } from '#lib/talks/tell.js';
 import { drawBack } from './drawBack.js';
+import { useWholeLines } from './useWholeLines.js';
 import './cards-details.css';
 
 /**
@@ -21,21 +22,26 @@ import './cards-details.css';
  * Turned, a card is as high as it was: its title and its foot stand still, and the words between them
  * scroll (SoftScroll). The cards of a row share its lines (cards-details.css), so neighbours begin and
  * end together, open or not.
+ * The newest, where it stands large, says what it is about beside its film: its summary, or where it has none
+ * the question it answers. Its title and those words stay as the card is turned, and what else was asked lies
+ * where the film had been. Where nothing is left to tell, it has no "Details".
  * talks, lead, cell: as every list of cards takes them (TalksPage)
+ * goOn: { from, done } where the newest is the film left part way: it says so itself
  */
-export function CardsDetails({ talks, lead, cell }) {
+export function CardsDetails({ talks, lead, cell, goOn }) {
   return (
     <TalkList className="cards-details" lead={lead} cell={cell}>
       {talks.map((talk, i) => (
-        <CardDetails key={talk.id} talk={talk} large={lead && !i} soon={!i} />
+        <CardDetails key={talk.id} talk={talk} large={lead && !i} soon={!i} goOn={lead && !i ? goOn : undefined} />
       ))}
     </TalkList>
   );
 }
 CardsDetails.needsTexts = true;
 CardsDetails.phoneStep = 8;
+CardsDetails.saysGoOn = true;
 
-function CardDetails({ talk, large, soon }) {
+function CardDetails({ talk, large, soon, goOn }) {
   const { words } = useTalksContext();
   const about = useId();
   const card = useRef(null);
@@ -47,7 +53,10 @@ function CardDetails({ talk, large, soon }) {
   // Reduced motion: the film is out of sight while it changes place
   const [turning, setTurning] = useState(false);
   const { film, ...place } = useTalkFilm(talk);
-  const { questions = [] } = talk;
+  const { summary, questions = [] } = talk;
+  // Once it plays here, the time it was left at is no news
+  const from = film.on ? undefined : goOn?.from;
+  useWholeLines(card, large);
 
   function show(details) {
     if (details) drawBack(card.current);
@@ -95,7 +104,7 @@ function CardDetails({ talk, large, soon }) {
 
   return (
     <article
-      className={cx('card-details', 'arrive', large && 'card-details--large', open && 'is-open')}
+      className={cx('card-details', 'arrive', large && 'card-details--large', large && questions.length < (summary ? 1 : 2) && 'card-details--told', open && 'is-open')}
       data-turning={turning || undefined}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !open) return;
@@ -103,28 +112,33 @@ function CardDetails({ talk, large, soon }) {
         show(false);
       }}
     >
-      <div className="card-details__in" ref={card}>
+      <div className="card-details__in" ref={card} data-told={large ? 'whole' : undefined}>
         <span className="card-details__sheet" />
         <div className="card-details__film" inert={open}>
-          <Film film={film} {...place} soon={soon} />
+          <Film film={film} {...place} {...goOn} soon={soon} />
         </div>
-        <h2 className={cx(heading, 'card-details__name')} inert={open}>
-          {title}
-        </h2>
-        <p className="card-details__meta t-meta" inert={open}>
+        <h2 className={cx(heading, 'card-details__name')}>{title}</h2>
+        <p className="card-details__meta t-meta">
+          {large && `${words.card.newest} · `}
           {metaOf(talk, words.list)}
         </p>
+        {large && (
+          <div className="card-details__lead">
+            {summary ? <p className="t-body cut" lang={langOf(summary)}>{summary}</p> : questions[0] && <TalkQuestion question={questions[0]} />}
+          </div>
+        )}
         <div className="card-details__about" id={about} inert={!open}>
           <h2 className={heading}>{title}</h2>
           <SoftScroll className="card-details__words" on={open} label={words.card.aboutTalk} ref={told}>
             <div className="card-details__tells">
-              {talk.summary && (
-                <p className="card-details__summary t-body-s" lang={langOf(talk.summary)}>
-                  {talk.summary}
+              {summary && (
+                <p className="card-details__summary t-body-s" lang={langOf(summary)}>
+                  {summary}
                 </p>
               )}
               {questions.length > 0 && (
                 <div className="card-details__asked">
+                  {large && <p className="card-details__heading t-body-s" aria-hidden="true">{words.talk.asked}</p>}
                   {questions.map((question) => (
                     <TalkQuestion key={question} question={question} />
                   ))}
@@ -135,7 +149,11 @@ function CardDetails({ talk, large, soon }) {
           </SoftScroll>
         </div>
         <div className="card-details__open">
-          <TalkOnward talk={talk} label={words.card.open} second />
+          <TalkOnward
+            talk={talk}
+            label={<span className="card-details__way" key={from}>{from ? say(words.talk.goOnFrom, { time: timeOf(from) }) : words.card.open}</span>}
+            second={!from}
+          />
         </div>
         <button
           type="button"

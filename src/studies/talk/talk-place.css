@@ -1,0 +1,63 @@
+/* A line, and where in the full talk this one is (TalkPlace.jsx) */
+.talk-place {
+  position: relative;
+  flex: 1;
+  color: color-mix(in srgb, var(--clay-600) 60%, transparent);
+}
+
+.talk-place .ornament {
+  display: block;
+  width: 100%;
+  height: 7px;
+}
+
+/* The full talk is paler than its parts, and there is room under it for a name */
+.talk-place--parts {
+  height: 34px;
+  color: color-mix(in srgb, var(--clay-600) 30%, transparent);
+}
+
+/* A stroke for each part, a breath between two; they come one after another, once the line is there */
+.talk-place__part {
+  --high: 7px;
+  position: absolute;
+  top: calc(3.5px - var(--high) / 2);
+  left: calc(var(--from) + 2px);
+  width: max(calc(var(--long) - 4px), 5px);
+  height: var(--high);
+  background: color-mix(in srgb, var(--clay-600) 50%, var(--paper));
+  mask: var(--clay-stroke) 50% 50% / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(300ms + var(--i) * 90ms);
+}
+
+.talk-place__part.is-own,
+.talk-place__part.is-next {
+  --high: 19px;
+  background: var(--clay-600);
+}
+
+.talk-place__part.is-next {
+  background: var(--ochre);
+}
+
+/* Under its beginning, as far as there is room for it */
+.talk-place__name {
+  position: absolute;
+  top: 13px;
+  left: min(var(--from) + 2px, 100% - 5em);
+  color: var(--clay-600);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone) 600ms;
+}
+
+.is-drawn :is(.talk-place__part, .talk-place__name) {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .talk-place__part,
+  .talk-place__name {
+    opacity: 1;
+  }
+}
