@@ -1,0 +1,38 @@
+/* A talk's name (StillName.jsx) */
+.still-name__title a {
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+/* Hindi's letters reach higher and lower; what that puts over and under them is taken back */
+.still-name__title a:lang(hi) {
+  line-height: 1.5;
+}
+
+.still-name__title:has(a:lang(hi)) {
+  margin-block: -0.1em;
+}
+
+@media (hover: hover) {
+  .still-name__title a:hover {
+    color: var(--clay-600);
+  }
+}
+
+.still-name__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 4px;
+}
+
+/* The card is what it is placed in */
+.still-name--apart .still-name__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.still-name__when {
+  color: color-mix(in srgb, var(--ink-2) 65%, var(--ink-3));
+}

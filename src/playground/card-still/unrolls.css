@@ -1,0 +1,39 @@
+/* What unrolls in a card (Unrolls.jsx). Its paces are the card's: --card-open, --card-close (useStillCard) */
+.unrolls {
+  position: relative;
+  min-width: 0;
+}
+
+.unrolls__in {
+  /* What it may show outside itself: a shadow at its sides */
+  --out: 24px;
+  position: absolute;
+  inset: 0 0 auto;
+  clip-path: inset(0 calc(-1 * var(--out)) 100%);
+  visibility: hidden;
+  transition:
+    clip-path var(--card-close),
+    visibility var(--card-close);
+}
+
+.unrolls.is-open > .unrolls__in {
+  position: relative;
+  clip-path: inset(0 calc(-1 * var(--out)) 0);
+  visibility: visible;
+  transition:
+    clip-path var(--card-open),
+    visibility 0s;
+}
+
+/* Reduced motion: it is there at once, and comes up by light */
+@media (prefers-reduced-motion: reduce) {
+  .unrolls__in {
+    opacity: 0;
+    transition: none;
+  }
+
+  .unrolls.is-open > .unrolls__in {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}

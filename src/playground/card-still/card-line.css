@@ -1,0 +1,117 @@
+/* A line is drawn (CardLine.jsx) */
+.cards-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.card-line {
+  --card-open: 780ms var(--ease-calm);
+  --card-close: 520ms var(--ease-calm);
+  --lines-at-rest: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-anchor: none;
+}
+
+.card-line__words {
+  position: relative;
+  min-width: 0;
+  margin-top: 14px;
+  padding-top: 32px;
+}
+
+.card-line .still-says {
+  margin-top: 10px;
+}
+
+.card-line__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 14px;
+}
+
+.card-line__hangs .unrolls__in {
+  padding-top: 34px;
+}
+
+/* The brush's line, drawn from the left. The whole stroke lies there and is uncovered by a soft edge (BrushLine) */
+.card-line__stroke {
+  position: absolute;
+  inset: 16px 0 auto;
+  height: 6px;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) calc(100% * var(--motion)) 0 / 250% 100% no-repeat;
+  opacity: 0;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    mask-position 0s var(--dur-fold);
+}
+
+.card-line.is-open .card-line__stroke {
+  mask-position: 0 0;
+  opacity: 1;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    mask-position var(--card-open);
+}
+
+.card-line :is(.still-questions__asked, .still-questions__list > li, .still-questions__all, .still-kept) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* Each as the line passes over it */
+.card-line.is-open :is(.still-questions__asked, .still-questions__list > li, .still-questions__all, .still-kept) {
+  opacity: 1;
+  transition: opacity var(--dur-draw) var(--ease-tone) calc(220ms + var(--nth, 0) * 100ms);
+}
+
+.card-line .still-questions + .still-kept {
+  --nth: 3;
+  margin-top: 10px;
+}
+
+@media (min-width: 700px) {
+  .card-line {
+    --lines-at-rest: 5;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    column-gap: 36px;
+  }
+
+  .card-line .still-film {
+    grid-area: 1 / 2;
+  }
+
+  .card-line__words {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    margin: 0;
+  }
+
+  .card-line__hangs {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .card-line .still-questions {
+    --lines: 6;
+  }
+
+  .card-line .still-questions__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .card-line .still-questions__list:is([data-count='1'], [data-count='2']) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-line .still-questions__list[data-count='1'] > li {
+    grid-column: 1 / -1;
+    max-width: var(--measure);
+  }
+}
