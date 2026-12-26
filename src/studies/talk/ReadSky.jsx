@@ -18,8 +18,9 @@ const SIZES = ['t-title-s', 't-statement-m', 't-highlight', 't-statement-s'];
 
 /**
  * One sentence in the open sky: the film, and between it and the valley's peaks only what is being said, large, as a line of
- * a poem, with the flame over it. It is there whole as he begins it, and the light goes along its words with his voice. What was said before and what comes after pass through the flame, a few words of each: they
- * are there with the hand, and a press on them, the wheel, a finger or the arrows turn to them while he goes on (useSteps).
+ * a poem, with the flame over it. It is there whole as he begins it, and the light goes along its words with his voice.
+ * What was said before and what comes after pass through the flame, a few words of each: they are there with the hand, and
+ * a press on them, the wheel, a finger or the arrows turn to them while he goes on (useSteps).
  * sky: what it is read under (skies.css): `valley`, the footer's by day, or `dusk`
  */
 export function ReadSky({ sky = 'valley', ...given }) {
@@ -129,7 +130,8 @@ function Ink({ name, lang, text, isSaid, from, to, clock, marks, looked, playFro
   if (last.name !== name) setShown([last, { name, text, lang }]);
   const root = useRef(null);
   const said = useRef(null);
-  useWordLight(said, { text, isSaid, from, to, clock });
+  // With words found in it, what is lit is those
+  useWordLight(said, { text, isSaid: isSaid && !marks, from, to, clock });
 
   // As large as it can stand, and again in another room
   useLayoutEffect(() => {

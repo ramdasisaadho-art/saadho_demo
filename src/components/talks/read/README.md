@@ -26,7 +26,9 @@ It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` show
 | `talk` | the talk: its `title`, how long it is (`seconds`) |
 | `page` | `{ film, about, sill, isLow, isAlone, setAlone(true) }`: refs to the film and to what the talk is about, for a movement; the place under the film that stays, for `ToNow`; the film stays and is as small as it gets; and the film and what is said alone on the page (below) |
 
-Times are for whole lines, ten to twenty seconds each. There are none for a single word, nor for the questions.
+Times are for whole lines, ten to twenty seconds each. There are none for a sentence, a single word, nor for the questions:
+the studies reckon a sentence's by its letters (`src/studies/talk/piecesOf.js`), half of them right within a second, and a
+word's the same way (`useWordLight.js`).
 
 **Pieces**, for a design that wants them:
 
@@ -77,6 +79,23 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
   place too: `useNavGives` (`src/nav/useNavGives.js`).
 - **What the share panel comes to lie over gives way to it,** so that no line is cut in two: `data-yields="lines"` on a line of
   what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it.
+
+## Reading on a sheet over the page
+
+`src/studies/talk/` has a whole way of it that a design can stand on: `?read=sky`, one sentence in the open sky over the
+footer's valley, and `?read=sky-dusk`, the same in the evening. A design made with these decides only what lies on the sheet.
+
+- `useReadingSheet(given, …)`: opening and closing, the film's way there and back, the sentences (`pieces`, `now`), the word
+  looked for, the other language, the keyboard. It hands the keyboard on, and takes it back from YouTube's player
+  (`useKeysBack.js`). `comes`: who comes from a search finds it open.
+- `<ReadingSheet reading={reading} sky="valley">`: the sentence on the page with what opens it, and the sheet. In it the design puts an
+  empty box where the film is to lie (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and
+  pause, the field that finds, the other language, the ways back.
+- What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
+  the hand, a tap or a key.
+- The colours are the painting's: `skies.css`. The paintings are given by the page, `words.skies` (`StudyTalk.astro`); to pick
+  one of these designs, `src/pages/talks/[slug].astro` gives them too.
+- `useSteps`: from sentence to sentence by a finger, the wheel or a press; `useWordLight`: the light on the word being said.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays
