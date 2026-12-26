@@ -19,7 +19,7 @@ page's to draw. **Pick:** move it here, and give it to `TalkPage` as its `Read` 
 | `text.wake()` | asks for it: in an effect, as the design first shows the words |
 | `text.built` | the words as the page was built with them. **Draw it while `lines` is `null`**, in the first drawing too, even in something that is shut: it is where `lines` comes from, what a search engine reads, and what is there without script |
 | `text.languages` | `[{ key, name, isRaw, isOn, choose() }]`, the talk's own first. `text.language` is the key of the one chosen, for `lang`; `text.isRaw`: it was written down by machine |
-| `film` | `{ isOn, isPlaying, second, now, play(second), pause(), subtitles(shown), clock() }`. `isOn`: the player is there; `second`: where it is or will begin, `null` at its beginning; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `clock()`: the exact second, for what moves in every frame; `subtitles(false)` keeps YouTube's own off the film while the same words stand beside it, `subtitles(true)` gives them back as the viewer had them |
+| `film` | `{ isOn, isPlaying, isWaiting, isOver, second, now, play(second), pause(), subtitles(shown), clock() }`. `isOn`: the player is there; `isWaiting`: it was pressed and can't play yet; `isOver`: it was seen to its end; `second`: where it is or will begin, `null` at its beginning; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `clock()`: the exact second, for what moves in every frame; `subtitles(false)` keeps YouTube's own off the film while the same words stand beside it, `subtitles(true)` gives them back as the viewer had them |
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
@@ -35,6 +35,8 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come; `pace`: how long a way to a line takes, in ms, else as the browser does it.
+- `PlayRing` (`../PlayRing.jsx`), play and pause: `<PlayRing film={film} of={talk.seconds} words={words} onPress={…} />`; its
+  size and colours are in `play-ring.css`.
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
 - The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then
@@ -61,6 +63,7 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 | `--page-w` | how wide it all is, inside the gutters |
 | `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
 | `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |
+| `--film-paper: ''` | paper behind a film that stays, so that nothing that goes by under it is seen at its round corners |
 | `--asked-space` | the room over the questions |
 | `--beside-light` | `0`: what it is about and the questions go out softly, for something that takes their place, with `--beside-seen: hidden` they can't be come to |
 

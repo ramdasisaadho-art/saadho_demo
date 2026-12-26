@@ -45,8 +45,8 @@ function Play({ piece }) {
       <header className="piece-play__head">
         <a className="piece-play__back t-meta" href="/playground">Playground</a>
         <h1 className="t-heading">{titleOf(piece.name)}</h1>
-        {piece.about && <p className="piece-play__about t-body-s">{piece.about}</p>}
         <a className="piece-play__back t-meta" href={BACK}>Back to the site</a>
+        {piece.about && <p className="piece-play__about t-body-s">{piece.about}</p>}
       </header>
       <div className="piece-play__stage">
         {look.room === NO_ROOM && !piece.screen ? <Stages piece={piece} look={look} /> : <Room width={look.room} frame={frame} />}

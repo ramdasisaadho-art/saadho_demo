@@ -9,7 +9,8 @@ the props below and nothing else. `MoreButton.jsx` is the one the page has.
     STUDIES.talks.more = { years: { More: MoreYears } }
 
 It is then in the menu at the foot of the list on `/study/talks`, and `?more=years` shows it. One that goes
-to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty.
+to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
+years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
 **The list has a beginning.** At first that is the newest talk, and "Show more talks" adds older ones. Gone to a
 time, the list begins there: a step's worth of talks from it on, older ones added after them and newer ones before
@@ -32,8 +33,8 @@ history state), so coming back from a talk finds the same list, at the same plac
 
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 
-**Shared:** `MoreFoot`, the button and the count under the list. In `src/studies/talks/`: `NewerTalks`, what stands over a
-list that begins further on; `piecesOf(talks, began, byYear)`; `useReading(list, count)`, which talk is being looked at.
+**Shared:** `MoreFoot`, the button and the count under the list; `NewerTalks`, what stands over a list that begins further on;
+`piecesOf(talks, began, byYear)`. In `src/studies/talks/`: `useReading(list, count)`, which talk is being looked at.
 The bar that stays under the header has room before its search: `createPortal(…, bar)`, `bar` from `useTalksContext()`;
 it is `null` where the head has no such bar. A bar may open the years in a way of its
 own (`Bar.Years`, find/README.md). A design that always shows where one is in time says so, `MoreThread.saysTime = true`:

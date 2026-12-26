@@ -49,7 +49,7 @@ export function TalksPage({
   Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
   Cards = CardsDetails, More = MoreButton, Bar = BarStrip, Finds, tools, ...content
 }) {
-  const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More });
+  const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;
   const { answer, answered } = useAnswered(found?.q);
   const [Found, fetchFound] = useFetched(loadFound);
@@ -70,8 +70,12 @@ export function TalksPage({
   });
   const { list, subject, topic, saved } = listTurn.shown;
   const { total, narrowed } = list;
+  const way = useWay(list, cards);
   const bar = {
     Bar,
+    head,
+    // A list that turns by itself goes by itself to where it begins
+    way: { times: way.times, link: way.link, again: Tags.stays ? () => {} : way.again, all: list.all },
     chosen: {
       subject: Boolean(head.subject || head.among || head.saved?.on),
       everything: () => head.choose({ topic: null, tag: null }),
@@ -82,7 +86,6 @@ export function TalksPage({
   };
   // The menus of what has no place of its own in the page
   const loose = tools && <>{tools.card}{tools.bar}</>;
-  const way = useWay(list, cards);
   // How many there are is the head's to say, if it asks; that there are none is said here
   const unsaid = Find.saysCount && total > 0;
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;

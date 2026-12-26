@@ -19,7 +19,9 @@ export function useListTurn({ on, now, place, films }) {
   const turns = on && seen !== view;
   const last = useRef(now);
   useEffect(() => {
-    if (!turns) last.current = now;
+    if (turns) return;
+    last.current = now;
+    asked.current = false;
   });
 
   useLayoutEffect(() => {
@@ -47,7 +49,6 @@ export function useListTurn({ on, now, place, films }) {
     if (drawn.current === seen) return;
     drawn.current = seen;
     if (!asked.current) return;
-    asked.current = false;
     const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + parseFloat(getComputedStyle(films.current).scrollMarginTop);
     if (films.current.getBoundingClientRect().top < top - 1) films.current.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [seen, asked, films]);

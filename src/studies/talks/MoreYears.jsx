@@ -6,8 +6,8 @@ import { useBarContext, useTalksContext } from '#components/talks/TalksContext.j
 import { useDismiss } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
-import { piecesOf } from './piecesOf.js';
-import { NewerTalks } from './NewerTalks.jsx';
+import { piecesOf } from '#sections/Talks/more/piecesOf.js';
+import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
 import { YearsPanel } from './YearsPanel.jsx';
 import { useReading } from './useReading.js';
 import './more-years.css';
@@ -23,7 +23,7 @@ export function MoreYears({ draw, ...way }) {
   const { words, talks, times, began, link } = way;
   const { bar } = useTalksContext();
   const { Bar } = useBarContext();
-  // How they open from the bar is the bar's own, if it says so
+  // How they open from the bar is the bar's own, if it says so; or the bar has them by itself
   const Here = Bar.Years ?? Years;
   const list = useRef(null);
   const at = useReading(list, talks.length);
@@ -31,7 +31,7 @@ export function MoreYears({ draw, ...way }) {
   const years = { words, times, link, read };
 
   return (
-    <div className="more-years" ref={list} data-stays={bar ? 'bar' : 'names'}>
+    <div className="more-years" ref={list} data-stays={bar || Bar.opensYears ? 'bar' : 'names'}>
       <NewerTalks {...way} />
       {piecesOf(talks, began, times.length > 0).map(({ key, time, talks: own }) => (
         <section className="more-years__year" key={key} aria-label={time ? timeInWords(time) : undefined}>
