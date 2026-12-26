@@ -188,3 +188,11 @@
     --clear: calc(var(--valley) - 0.03 * var(--painted));
   }
 }
+
+/* A phone on its side: only the peaks and the first hills, so the words keep their lines */
+@media (min-width: 600px) and (max-height: 520px) {
+  .read-dusk__night[data-sky='valley'] {
+    --land: 12vh;
+    --clear: calc(var(--land) + 0.02 * var(--painted));
+  }
+}
