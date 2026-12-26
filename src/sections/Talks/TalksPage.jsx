@@ -7,13 +7,13 @@ import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
+import { BarPebble } from './bar/BarPebble.jsx';
 import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FiltersSheet } from './find/FiltersSheet.jsx';
 import { FindDaybreak } from './find/FindDaybreak.jsx';
-import { SearchNight } from './find/SearchNight.jsx';
-import { BarStrip } from './find/StayingBar.jsx';
-import { TagsPlaces } from './find/TagsPlaces.jsx';
+import { SearchRise } from './find/SearchRise.jsx';
+import { TagsBeads } from './find/TagsBeads.jsx';
 import { GoOn } from './GoOn.jsx';
 import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
@@ -48,8 +48,8 @@ function Lost({ onAnswer }) {
  * The rest is the content (talks.js).
  */
 export function TalksPage({
-  Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, Finds, tools, ...content
+  Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise, Filters = FiltersSheet,
+  Cards = CardsDetails, More = MoreButton, Bar = BarPebble, Finds, tools, ...content
 }) {
   const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;
