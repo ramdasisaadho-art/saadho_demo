@@ -1,0 +1,66 @@
+/* One of a few (Choices.jsx): plain words, the chosen one on a darker paper */
+.choices {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.choices__label {
+  color: var(--ink-3);
+}
+
+.choices__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.choices__one {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: 12px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.choices__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices__one:has(:checked),
+.choices__one[aria-pressed='true'] {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.choices__one:has(:focus-visible) {
+  outline: 2px solid var(--clay-500);
+}
+
+@media (hover: hover) {
+  .choices__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (max-width: 640px) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choices__label {
+    padding-block: 6px 2px;
+  }
+
+  .choices__row {
+    margin-inline: -12px;
+  }
+}

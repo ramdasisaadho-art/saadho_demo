@@ -1,0 +1,30 @@
+---
+// First, so every component's own styles come after them
+import '#styles/theme.css';
+import '#styles/tokens.css';
+import '#styles/base.css';
+import '#styles/motion.css';
+import '#studies/theme-studies.css';
+import favicon from '#assets/brand/favicon.svg?url';
+import Fonts from '#layouts/Fonts.astro';
+
+/** The frame of the playground's pages: the site's colours, type and paper, and nothing else of it. */
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>{title} · Saadho</title>
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <Fonts />
+  </head>
+  <body>
+    <div class="site">
+      <slot />
+    </div>
+  </body>
+</html>
