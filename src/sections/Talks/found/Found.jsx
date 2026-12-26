@@ -25,7 +25,8 @@ const FormButton = lazy(() => import('#forms/FormButton.jsx').then((m) => ({ def
  * ask:     the form for a question, null without the feature
  * choose({ place }), type(words), everywhere(): show one kind; search for these instead; search every talk
  * Finds:   the design;  tools: a study's menu for it
- * onAnswer(): the words asked for have their answer, and it stands here (may be left out)
+ * onAnswer(answer): the words asked for have their answer (useFound), and it stands here (may be left out)
+ * bare:    the head says the subjects itself, and offers some where nothing is found
  */
 export default function Found({ q, ...rest }) {
   const { words } = useTalksContext();
@@ -40,7 +41,7 @@ export default function Found({ q, ...rest }) {
   return <Results asked={asked} {...rest} />;
 }
 
-function Results({ asked, kind, talks, chosen, within, topics, first, Finds = FindsRows, tools, ask, choose, type, everywhere, onAnswer }) {
+function Results({ asked, kind, talks, chosen, within, topics, first, Finds = FindsRows, tools, ask, choose, type, everywhere, onAnswer, bare }) {
   const { words, features, subject, wide } = useTalksContext();
   // Other words, or another kind, begin again with the first few
   const of = `${kind}|${asked}|${Finds.name}`;
@@ -51,7 +52,7 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
 
   // Each time: the same words may be asked again. That one letter finds nothing is no answer
   useLayoutEffect(() => {
-    if (answer?.asked === asked && (answer.failed || answer.counts.all || asked.length > 1)) onAnswer?.();
+    if (answer?.asked === asked && (answer.failed || answer.counts.all || asked.length > 1)) onAnswer?.(answer);
   });
 
   if (!answer) return null;
@@ -88,8 +89,12 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
                 </div>
               </>
             )}
-            <h3 className="t-label">{words.search.orBegin}</h3>
-            <Subjects subjects={first} />
+            {!bare && (
+              <>
+                <h3 className="t-label">{words.search.orBegin}</h3>
+                <Subjects subjects={first} />
+              </>
+            )}
             {ask && (
               <div className="found__ask">
                 <Suspense>
@@ -108,7 +113,7 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
         {`${words.search.talks}: ${counts.all}. ${kinds.map((one) => `${words.found.kinds[one]}: ${counts[one]}`).join('. ')}`}
       </p>
       {tools && <div className="found__tools" data-part="found" data-part-in="line">{tools}</div>}
-      {!Finds.saysSubjects && !within && answer.subjects.length > 0 && (
+      {!bare && !Finds.saysSubjects && !within && answer.subjects.length > 0 && (
         <FoundGroup name={words.search.subjects}>
           <Subjects subjects={answer.subjects.slice(0, 6).map(({ key }) => subject(key))} counted />
         </FoundGroup>
