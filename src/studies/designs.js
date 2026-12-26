@@ -12,6 +12,7 @@ import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
 import { TalksPage } from '#sections/Talks/TalksPage.jsx';
+import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
@@ -51,7 +52,7 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindCorner } from './talks/FindCorner.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
-import { FindLine } from './talks/FindLine.jsx';
+import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
@@ -91,6 +92,7 @@ export const PICKED = {
   closing: ProgramClosing,
   satsanghero: SatsangHero,
   talks: TalksPage,
+  talk: TalkPage,
 };
 
 /** The designs under study, by kind and name: [what draws it, the props that make its look]. Of a
@@ -108,6 +110,8 @@ export const STUDIES = {
       poem: { Find: FindPoem },
       // One small line of words over the films; every subject unfolds under it, in the page
       line: { Find: FindLine },
+      // The same; what is looked for is written where the title stood, in its letters
+      'line-title': { Find: FindLineTitle },
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
@@ -135,6 +139,10 @@ export const STUDIES = {
       // A mala of the months at the list's head and foot, drawn along with a finger
       mala: { More: MoreMala },
     },
+  },
+  talk: {
+    // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
+    read: {},
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

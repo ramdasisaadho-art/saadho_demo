@@ -1,0 +1,21 @@
+/* Something to do with a talk: Save, Share (TalkTool.jsx) */
+.talk-tool {
+  --pen: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .talk-tool:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (scripting: none) {
+  .talk-tool {
+    display: none;
+  }
+}

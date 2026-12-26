@@ -1,0 +1,140 @@
+/* A small sheet to share a talk with (SharePanel.jsx): at the foot of a phone, elsewhere by its button */
+.share-panel {
+  position: fixed;
+  inset: auto 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur-fold) var(--ease);
+}
+
+.share-panel::backdrop {
+  background: color-mix(in srgb, var(--mist) 50%, transparent);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@starting-style {
+  .share-panel[open] {
+    opacity: 0;
+    translate: 0 calc(8px * var(--motion));
+  }
+
+  .share-panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.share-panel__in {
+  position: relative;
+  padding: 26px 24px 22px;
+}
+
+.share-panel__title {
+  padding-right: 36px;
+  color: var(--clay-600);
+}
+
+.share-panel__close {
+  --pen: 16px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-2);
+}
+
+/* As much of a long line as tells which one it is */
+.share-panel__line {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.share-panel__copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  margin: 18px 0;
+  padding: 0 18px;
+  border: 1px solid var(--clay-outline);
+  border-radius: var(--r-pill);
+  background: var(--clay-tint);
+  color: var(--clay-600);
+}
+
+.share-panel__places {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-inline: -8px;
+}
+
+/* A name under each mark, small, so that five stand in a row on a phone */
+.share-panel__place {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font: var(--type-body-weight) var(--fs-2xs) / var(--type-label-lh) var(--font-sans);
+}
+
+.share-panel__mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 50%;
+}
+
+.share-panel__mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.share-panel__from {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+.share-panel__from input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .share-panel__copy:hover {
+    border-color: var(--clay-500);
+  }
+
+  .share-panel__place:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 700px) {
+  .share-panel {
+    inset: var(--at-y, 0) auto auto var(--at-x, 0);
+    width: 364px;
+  }
+}

@@ -1,0 +1,81 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { useTalksContext } from '../TalksContext.js';
+import { lineAt } from './lineAt.js';
+import { linesIn } from './SaidLines.jsx';
+import { useFindIn } from './useFindIn.js';
+
+/**
+ * All that a design of "Read what is said" is given (README.md), whatever it looks like.
+ * said:  the languages there are: [{ language, isRaw }];  built: their lines, as the page was built with them
+ * film:  { isOn, isPlaying, second, play, pause, clock }
+ * asked: { q, at } from a search, or null;  share: see useShare, or undefined
+ */
+export function useReading({ said, built, film, asked, share }) {
+  const { words } = useTalksContext();
+
+  // The words are in the page once, in its HTML: they are read from there when a design first wants them
+  const holder = useRef(null);
+  const [texts, setTexts] = useState(null);
+  const wake = useCallback(() => holder.current && setTexts(linesIn(holder.current)), []);
+  const [language, setLanguage] = useState(said[0]?.language);
+  const which = said.findIndex((one) => one.language === language);
+  const lines = texts?.[which] ?? null;
+
+  // undefined: the reader has asked for nothing yet, and what they searched for is what they look at
+  const [typed, setTyped] = useState(undefined);
+  const query = typed === undefined ? (asked?.q ?? null) : typed;
+  const found = useFindIn(lines, query, asked ? lineAt(lines, asked.at) : 0);
+  const field = useRef(null);
+  const button = useRef(null);
+
+  return {
+    words: { ...words.read, playFrom: words.talk.playFrom, shareLine: words.sharing.line },
+    text: {
+      languages: said.map((one) => ({
+        key: one.language,
+        name: words.subjects[one.language],
+        isRaw: one.isRaw,
+        isOn: one.language === language,
+        choose: () => setLanguage(one.language),
+      })),
+      language,
+      isRaw: Boolean(said[which]?.isRaw),
+      lines,
+      built: (
+        <div className="said-built" ref={holder}>
+          {built}
+        </div>
+      ),
+      wake,
+    },
+    film: { ...film, now: lineAt(lines, film.second) },
+    find: {
+      isOpen: query !== null,
+      isOwn: typed !== undefined,
+      query: query ?? '',
+      count: found?.count ?? null,
+      at: found?.at ?? 0,
+      marks: found?.found,
+      looked: found?.looked,
+      field,
+      button,
+      type: setTyped,
+      step(by) {
+        // Going on from the word one arrived at is one's own step
+        if (typed === undefined) setTyped(query);
+        found?.next(by);
+      },
+      open() {
+        flushSync(() => setTyped(''));
+        field.current?.focus({ preventScroll: true });
+      },
+      close() {
+        flushSync(() => setTyped(null));
+        button.current?.focus({ preventScroll: true });
+      },
+    },
+    asked,
+    share,
+  };
+}

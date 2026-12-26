@@ -4,6 +4,7 @@ const PLAYER = 'https://www.youtube-nocookie.com';
 // YouTube's own numbers for what its player is doing
 const ENDED = 0;
 const PLAYING = 1;
+const BUFFERING = 3;
 
 /** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
 let stopOther = null;
@@ -15,6 +16,7 @@ let stopOther = null;
  *
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
+ * onPlaying: (boolean) => void, as it begins to play, and is paused or over
  * Returns:
  *   on           the player is there (draw its frame)
  *   play(from)   starts it at a second, or goes on with one that was paused
@@ -23,14 +25,14 @@ let stopOther = null;
  *   stop()       takes the player away
  *   frame        the <iframe>'s props
  */
-export function useFilm({ talk, onTime }) {
+export function useFilm({ talk, onTime, onPlaying }) {
   const [from, setFrom] = useState(null);
   const frame = useRef(null);
   // What it last said it was doing
   const doing = useRef(null);
-  const tell = useRef(onTime);
+  const tell = useRef({});
   useEffect(() => {
-    tell.current = onTime;
+    tell.current = { onTime, onPlaying };
   });
   const on = from !== null;
 
@@ -63,14 +65,19 @@ export function useFilm({ talk, onTime }) {
       } catch {
         return;
       }
-      if (info?.currentTime) tell.current?.(info.currentTime);
-      if (info?.playerState !== undefined) doing.current = info.playerState;
+      if (info?.currentTime) tell.current.onTime?.(info.currentTime);
+      if (info?.playerState !== undefined) {
+        doing.current = info.playerState;
+        // While it waits for more of the film it goes on as it was
+        if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
+      }
       if (info?.playerState === ENDED) stop();
     };
     window.addEventListener('message', heard);
     return () => {
       window.removeEventListener('message', heard);
       doing.current = null;
+      tell.current.onPlaying?.(false);
       if (stopOther === stop) stopOther = null;
     };
   }, [on, stop]);

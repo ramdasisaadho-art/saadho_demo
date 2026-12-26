@@ -4,24 +4,21 @@ import './find-in.css';
 
 /**
  * The field that finds a word in what is said in a talk. Enter goes on to the next, with Shift to the one before.
- * words: the group `read` of content/site/talks.yaml
- * query, type(query), close(): what is asked for
- * find:  what was found (useFindIn);  step(by): on to another
- * ref:   the input
+ * words, find: as a design is given them (README.md)
  */
-export function FindIn({ words, query, find, type, step, close, ref }) {
+export function FindIn({ words, find }) {
   return (
     <form
       role="search"
       className="find-in"
       onSubmit={(e) => {
         e.preventDefault();
-        step(1);
+        find.step(1);
       }}
     >
       <PenIcon name="search" />
       <input
-        ref={ref}
+        ref={find.field}
         className="find-in__words t-body"
         type="search"
         enterKeyHint="next"
@@ -30,26 +27,26 @@ export function FindIn({ words, query, find, type, step, close, ref }) {
         spellCheck={false}
         aria-label={words.findIn}
         placeholder={words.findIn}
-        value={query}
-        onChange={(e) => type(e.target.value)}
+        value={find.query}
+        onChange={(e) => find.type(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             e.preventDefault();
-            close();
+            find.close();
           }
           if (e.key === 'Enter' && e.shiftKey) {
             e.preventDefault();
-            step(-1);
+            find.step(-1);
           }
         }}
       />
-      <output className="find-in__count t-meta">{find && (find.count ? say(words.at, { n: find.at + 1, all: find.count }) : words.none)}</output>
-      {find?.count > 1 && (
+      <output className="find-in__count t-meta">{find.count !== null && (find.count ? say(words.at, { n: find.at + 1, all: find.count }) : words.none)}</output>
+      {find.count > 1 && (
         <button type="submit" className="find-in__press" aria-label={words.next}>
           <PenIcon name="down" />
         </button>
       )}
-      <button type="button" className="find-in__press" aria-label={words.stopFinding} onClick={close}>
+      <button type="button" className="find-in__press" aria-label={words.stopFinding} onClick={find.close}>
         <PenIcon name="close" />
       </button>
     </form>

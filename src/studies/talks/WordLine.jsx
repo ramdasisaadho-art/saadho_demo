@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
+import { useStroke } from './useStroke.js';
 import { useWordsThatFit } from './useWordsThatFit.js';
 import './word-line.css';
 
@@ -16,6 +17,7 @@ export function WordLine({ words, other, label, className }) {
   const on = other ? { ...other, on: true } : words.find((word) => word.on);
   const all = other ? [...words.slice(0, -1), on] : words;
   const fit = useWordsThatFit(line, all, on?.key);
+  useStroke(line, on?.key, fit);
   const shown = fit ? fit.map((key) => all.find((word) => word.key === key)).filter(Boolean) : all;
   const out = all.filter((word) => !shown.includes(word));
   return (

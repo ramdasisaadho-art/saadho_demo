@@ -14,6 +14,7 @@ const studies = () => ({
     'astro:config:setup': ({ command, injectRoute, injectScript }) => {
       if (command !== 'dev') return;
       injectRoute({ pattern: '/study/[...slug]', entrypoint: './src/studies/StudyPage.astro' });
+      injectRoute({ pattern: '/study/talks/[slug]', entrypoint: './src/studies/StudyTalk.astro' });
       injectScript('page', "import '/src/studies/finishedPage.js';");
     },
   },

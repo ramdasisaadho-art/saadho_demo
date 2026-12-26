@@ -89,3 +89,34 @@
 .search-field--line:focus-within {
   box-shadow: none;
 }
+
+/* Only what is written. Where the head's magnifier stands, a press goes to the words all the same */
+.search-field--bare {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.search-field--bare:focus-within {
+  box-shadow: none;
+}
+
+.search-field--bare label {
+  align-self: stretch;
+  width: var(--pen, 20px);
+}
+
+.search-field--large label {
+  position: absolute;
+  width: 0;
+}
+
+/* A title's lines are close, and Safari cuts what stands out of one: Hindi does */
+.search-field--large .search-field__words {
+  line-height: var(--type-body-lh);
+}
+
+.search-field--large .search-field__words::placeholder {
+  font: var(--font-body);
+}
