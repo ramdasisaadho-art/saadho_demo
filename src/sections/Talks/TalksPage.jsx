@@ -18,6 +18,7 @@ import { GoOn } from './GoOn.jsx';
 import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
 import { useWay } from './more/useWay.js';
+import { useFindsPlace } from './useFindsPlace.js';
 import { useListTurn } from './useListTurn.js';
 import { importFound, useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
@@ -60,10 +61,18 @@ export function TalksPage({
     if (isAsked) fetchFound();
   }, [isAsked, fetchFound]);
   const place = useRef(null);
-  const turn = useTurn({ on: Find.takesTurns, q: found?.q, isAnswered: Boolean(answer), place });
-  // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
-  const finds = Find.keepsList ? turn.finds : Boolean(found);
   const cards = useRef(null);
+  const { fromBar } = head.search;
+  const keep = useRef(null);
+  // A search that begins in the bar keeps the list, whatever the head does with its own
+  const keeps = Find.keepsList || fromBar;
+  const turn = useTurn({ on: Find.takesTurns || Boolean(Bar.searches), q: found?.q, isAnswered: Boolean(answer), place, onTurn: () => keep.current() });
+  // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
+  const finds = keeps ? turn.finds : Boolean(found);
+  const keepFilm = useFindsPlace({ finds, fromBar, view: chosen.view, asked: answer?.asked, place, films: cards });
+  useEffect(() => {
+    keep.current = keepFilm;
+  });
   const listTurn = useListTurn({
     on: Boolean(Tags.stays),
     now: { list: chosen, subject: head.subject, topic: head.topics.find((t) => t.open), saved: head.saved },
@@ -78,9 +87,9 @@ export function TalksPage({
   const goOn = isFirst ? null : head.goOn;
   const bar = {
     Bar,
-    head,
+    head: { ...head, search: { ...head.search, finds, isBars: fromBar && !Find.takesBarSearch } },
     // A list that turns by itself goes by itself to where it begins
-    way: { times: way.times, link: way.link, again: Tags.stays ? () => {} : way.again, all: list.all },
+    way: { times: way.times, link: way.link, again: Tags.stays ? () => {} : way.again, all: list.all, toFinds: () => place.current.querySelector('.list-or-found__found article a')?.focus({ preventScroll: true }) },
     chosen: {
       subject: Boolean(head.subject || head.among || head.saved?.on),
       everything: () => head.choose({ topic: null, tag: null }),
@@ -103,7 +112,7 @@ export function TalksPage({
   // is found
   const results = found && (
     <div className="talks__found" data-part="found">
-      {Found && <Found {...found} Finds={Finds} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} bare={Find.saysSubjects} />}
+      {Found && <Found {...found} Finds={Finds} ask={content.ask} onAnswer={Find.keepsList || Bar.searches ? answered : undefined} bare={Find.saysSubjects && !fromBar} />}
     </div>
   );
   const listed = (end, { cell } = {}) => (
@@ -147,15 +156,30 @@ export function TalksPage({
     </>
   );
   const drawn = (...own) => {
-    if (Find.keepsList) return <ListOrFound list={listed(...own)} found={found?.q.trim() ? results : null} finds={finds} turns={turn.answered !== turn.finds} listTurns={listTurn.turns} place={place} />;
-    return results ?? listed(...own);
+    if (!Find.keepsList && !Bar.searches) return results ?? listed(...own);
+    return (
+      <ListOrFound
+        list={listed(...own)}
+        found={!keeps || found?.q.trim() ? results : null}
+        finds={finds}
+        fromBar={fromBar}
+        turns={keeps && turn.answered !== turn.finds}
+        listTurns={listTurn.turns}
+        place={place}
+      />
+    );
   };
+
+  // The head knows nothing of a search in the bar until what is found stands there: it is out of sight, and rests. Then
+  // it has the words in its own field, if it says so
+  const rests = fromBar && !(finds && Find.takesBarSearch);
+  const ofHead = { ...head.search, ...(rests ? { q: null, finds: false, answered: false, answer: null } : { finds, answer, answered: turn.answered }) };
 
   return (
     <TalksContext.Provider value={context}>
       <BarContext.Provider value={bar}>
         <div className="talks" data-wide={Find.wide || undefined} data-stays={Tags.stays || undefined}>
-          <Find {...head} search={{ ...head.search, finds, answered: turn.answered, answer }} parts={{ Tags, Search, Filters }} list={drawn}>
+          <Find {...head} search={ofHead} parts={{ Tags, Search, Filters }} list={drawn}>
             {drawn()}
           </Find>
           {!narrowed && !finds && (

@@ -111,6 +111,7 @@ export function FindPoem({ words, subject, everything, saved, topics, among, way
     </div>
   );
 }
+FindPoem.takesBarSearch = true;
 
 /** The lines, each word with the subject it leads to; a subject with no talk just now is left out. */
 function linesOf(lines, topics) {
