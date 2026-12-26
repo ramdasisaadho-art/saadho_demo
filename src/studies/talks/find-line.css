@@ -1,8 +1,9 @@
 /* The head of the talks as one small line of words (FindLine.jsx) */
 .find-line {
   --found-lead: 28px;
-  /* The index's two columns: the topics' names, and their words, over which the language stands */
-  --subject-names: 250px;
+  /* As a place unfolds under the line */
+  --opens: var(--unfold);
+  position: relative;
   padding-top: calc(var(--nav-h) + 8px);
   padding-bottom: var(--section-y);
 }
@@ -168,47 +169,11 @@
   flex: 1;
 }
 
-/* Open, the words are in the index, and where they were stand the language and the length. They come once the
-   words have left, and go before those are back. With less room they have the line under it */
-.find-line__ways {
+/* Every subject open, the five places stand where the words were */
+.find-line__places {
   position: absolute;
-  z-index: 1;
-  /* They stand in the column of the subjects' words */
-  left: var(--subject-names);
-  display: flex;
-  gap: 0 36px;
-  transition: opacity var(--dur-draw) var(--ease-tone) 240ms;
-}
-
-@starting-style {
-  .find-line__ways {
-    opacity: 0;
-  }
-}
-
-.find-line__ways[inert] {
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
-}
-
-@media (max-width: 1023px) {
-  .find-line__ways {
-    --way-gap: 16px;
-    column-gap: 20px;
-  }
-}
-
-@media (max-width: 879px) {
-  .find-line {
-    --subject-names: 236px;
-  }
-
-  .find-line__ways {
-    --way-gap: 26px;
-    column-gap: 36px;
-    top: 100%;
-    left: 0;
-  }
+  /* Beside them is the × */
+  inset-inline: 0 80px;
 }
 
 /* Its two words lie in one place, so the line keeps its room when one turns into the other */
@@ -263,6 +228,19 @@
   }
 }
 
+@media (max-width: 899px) {
+  /* The × alone; the word is read aloud */
+  .find-line__close {
+    position: absolute;
+    right: 0;
+    clip-path: inset(50%);
+  }
+
+  .find-line__places {
+    right: 36px;
+  }
+}
+
 @media (min-width: 600px) {
   .find-line__every-word--short {
     display: none;
@@ -270,31 +248,39 @@
 }
 
 /* ---------- Every subject, in the page ---------- */
-.find-line__index {
-  --unfold-open: 560ms var(--ease-unfold);
-  --unfold-close: 480ms var(--ease-fold);
+.find-line__under {
+  --line-name: var(--ink);
+  --line-word: var(--ink-2);
+  --line-on: var(--clay-600);
+  --after: 10px;
   position: relative;
 }
 
-.find-line__index[data-fold='closed'] {
-  display: none;
+.find-line__foot {
+  --way-gap: 20px;
+  /* As quiet as can still be read (4.5:1) */
+  --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  padding-bottom: 12px;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) var(--dur-quick),
+    visibility 0s;
 }
 
-.find-line__paper {
-  padding-top: 12px;
+.find-line__foot > * {
+  --ink-3: var(--quiet);
 }
 
-/* Over it the language and the length */
-@media (max-width: 879px) {
-  .find-line__paper {
-    padding-top: 52px;
-  }
-}
-
-/* Folding away it takes no room: the films are on their way back over it */
-.find-line__index[data-fold='closing'] .find-line__paper {
+.find-line__foot[data-away] {
   position: absolute;
   inset-inline: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
 }
 
 @media (min-width: 1024px) {

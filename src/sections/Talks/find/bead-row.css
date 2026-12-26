@@ -3,6 +3,11 @@
   container-type: inline-size;
 }
 
+/* It has turned into another row (rowTurns.js, which shows how) */
+.bead-room[data-away] {
+  visibility: hidden;
+}
+
 .bead-row {
   /* Room for a finger and for a bead's light, over and under them */
   --around: 18px;
@@ -98,6 +103,25 @@
 
   [data-last='lit'] > .bead-row__last {
     z-index: 1;
+  }
+}
+
+/* What a row has turned into: all five places have room on a tablet */
+@container (max-width: 899px) {
+  .bead-room--opened .bead-row {
+    --between: 6px;
+  }
+
+  /* It is walked to the middle instead (BeadRow) */
+  .bead-room--opened .bead-row__beads > li[data-lit] {
+    position: relative;
+    inset: auto;
+  }
+}
+
+@container (min-width: 560px) and (max-width: 899px) {
+  .bead-room--opened .bead--one {
+    --side: 11px;
   }
 }
 

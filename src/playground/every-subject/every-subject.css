@@ -1,0 +1,16 @@
+/* What the head, and the pebble's paper, say of the parts they hold (EverySubject.jsx) */
+.every-subject {
+  --gutter: 24px;
+  width: min(100%, 900px);
+}
+
+.every-subject--beads {
+  --night: var(--night-painted);
+  padding-top: var(--open);
+}
+
+.every-subject--words {
+  --line-name: var(--ink);
+  --line-word: var(--ink-2);
+  --line-on: var(--clay-600);
+}

@@ -1,0 +1,264 @@
+/* A page of a book (ReadLeaf.jsx) */
+.read-leaf {
+  --edge: 62px;
+  --corner: 6px;
+  /* The valley at its foot is seen whole, with the brush's own edges */
+  --across: min(100vw - 24px, 88vh);
+  --drawn: calc(var(--across) * 840 / 2880);
+  --head: 64px;
+  --columns: 1;
+}
+
+.read-leaf__valley {
+  bottom: calc(var(--drawn) * -0.04);
+  left: calc(50% - var(--across) / 2);
+  width: var(--across);
+  /* Its two sides were cut straight, as it goes on in the footer */
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.read-leaf__room {
+  position: absolute;
+  inset: var(--head) 0 calc(var(--drawn) * 0.84 + 6px);
+}
+
+.read-leaf__page {
+  --type-highlight-lh: 1.55;
+  position: absolute;
+  inset: 0 var(--edge);
+  columns: var(--columns);
+  column-gap: 64px;
+  column-fill: auto;
+  color: var(--quiet);
+}
+
+.read-leaf__page:lang(hi) {
+  line-height: 1.75;
+}
+
+.read-leaf__page--measure {
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.read-leaf__letters {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+.read-leaf__page p + p {
+  text-indent: 1.6em;
+}
+
+.read-leaf__film {
+  float: left;
+  width: min(46%, 300px);
+  aspect-ratio: 16 / 9;
+  /* Its foot stands on a line of the words */
+  margin: 7px 26px 8px 0;
+  border-radius: var(--corner);
+}
+
+.read-leaf__film--lies {
+  box-shadow: var(--lies);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .read-leaf__film--lies {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-bloom);
+}
+
+/* ---------- The words ---------- */
+.read-leaf__said {
+  /* The brush's line in gold, under each line of the sentence */
+  background: var(--light-stroke) 0 calc(100% - 1px) / 0% 6px no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition:
+    color var(--dur-bloom) var(--ease-tone),
+    background-size 0s var(--dur-bloom);
+}
+
+.read-leaf__said.is-now {
+  background-size: 100% 6px;
+  color: var(--lit);
+  transition:
+    color var(--dur-slow) var(--ease-tone),
+    background-size calc(1.5 * var(--dur-bloom) * var(--motion)) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .read-leaf__said:hover {
+    color: var(--lit);
+    transition-duration: var(--dur);
+  }
+}
+
+.read-leaf__said:focus-visible {
+  outline: 2px solid var(--sign);
+  outline-offset: 2px;
+}
+
+.is-finding .read-leaf__page {
+  color: var(--read);
+}
+
+.read-leaf__flame {
+  position: absolute;
+  top: -11px;
+  left: -26px;
+  opacity: 0;
+  transition:
+    translate var(--dur-bloom) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.read-leaf__flame .ornament {
+  --ornament-gold: var(--sign);
+  width: 13px;
+}
+
+.read-leaf__flame.is-lit {
+  opacity: 0.7;
+}
+
+.is-playing .read-leaf__flame.is-lit {
+  opacity: 1;
+}
+
+/* Reduced motion: it is at the next sentence at once */
+@media (prefers-reduced-motion: reduce) {
+  .read-leaf__flame {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}
+
+/* ---------- The page turns ---------- */
+.read-leaf__leaf {
+  position: absolute;
+  inset: 0;
+  /* Twice and a half as long as the page: its full end lies over it once the ink has come */
+  mask: linear-gradient(#000 40%, transparent 60%) 0 0 / 100% 250% no-repeat;
+  transition:
+    mask-position calc(1.5 * var(--dur-bloom)) var(--ease-calm) var(--dur),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+@starting-style {
+  .read-leaf__leaf {
+    mask-position: 0 calc(100% * var(--motion));
+    opacity: 0;
+  }
+}
+
+.read-leaf__leaf.is-turned {
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.read-leaf__turn {
+  position: absolute;
+  /* At the valley's sides, where the hand is and no word */
+  bottom: calc(var(--drawn) * -0.44 - 22px);
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--sign);
+}
+
+.read-leaf__turn--back {
+  right: auto;
+  left: 10px;
+  scale: -1 1;
+}
+
+.read-leaf__turn .icon-arrow {
+  width: 20px;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.read-leaf .read-leaf__turn:disabled {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .read-leaf__turn:hover .icon-arrow {
+    translate: calc(3px * var(--motion)) 0;
+  }
+}
+
+/* ---------- What is pressed ---------- */
+.read-leaf__head {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 48px;
+}
+
+.read-leaf__hold {
+  --size: 44px;
+}
+
+.read-leaf__leave {
+  margin-left: auto;
+}
+
+/* An open book: two pages, the film at the head of the first */
+@media (min-width: 880px) {
+  .read-leaf {
+    --edge: clamp(64px, 8.6vw, 150px);
+    --across: min(100vw - 24px, 92vh);
+    --columns: 2;
+  }
+
+  .read-leaf__film {
+    float: none;
+    width: 100%;
+    margin: 0 0 20px;
+    break-inside: avoid;
+  }
+}
+
+/* A phone: the picture over the words */
+@media (max-width: 599px) {
+  .read-leaf {
+    --edge: 32px;
+    --across: 124vw;
+  }
+
+  .read-leaf__film {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+
+  .read-leaf__flame {
+    left: -21px;
+  }
+
+  .read-leaf__head {
+    left: 24px;
+    gap: 18px;
+  }
+
+  /* The field needs the line; Esc and its own sign lead back to it */
+  .is-finding .read-leaf__leave {
+    display: none;
+  }
+
+  /* Over the valley's sky, which is paper here */
+  .read-leaf__turn {
+    bottom: calc(var(--drawn) * -0.1 - 22px);
+  }
+}

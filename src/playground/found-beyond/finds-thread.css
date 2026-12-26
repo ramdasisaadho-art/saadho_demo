@@ -42,28 +42,6 @@
   gap: 0 20px;
 }
 
-.thread-card__more {
-  --pen: 14px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  color: var(--clay-600);
-}
-
-.thread-card__more::after {
-  content: '';
-  position: absolute;
-  inset: -6px -8px;
-}
-
-@media (hover: hover) {
-  .thread-card__more:hover {
-    color: var(--clay-700);
-  }
-}
-
 /* ---------- Open ---------- */
 .thread-card.is-open {
   grid-template: 'film' auto 'words' auto 'told' auto / minmax(0, 1fr);
@@ -156,4 +134,61 @@
   .thread-card.is-open {
     column-gap: 48px;
   }
+}
+
+/* ---------- On a thread: a bead at each moment, the one he is at large ---------- */
+.is-strung .told {
+  --thread: 26px;
+  position: relative;
+  padding-left: var(--thread);
+}
+
+.thread-card__thread {
+  position: absolute;
+  top: 6px;
+  bottom: 24px;
+  left: 6px;
+  width: 7px;
+  color: var(--clay-600);
+  opacity: 0.45;
+  container-type: size;
+}
+
+.thread-card__place:not(.is-strung) .thread-card__thread {
+  display: none;
+}
+
+.is-strung .told__question {
+  padding-left: 0;
+}
+
+/* The thread stops for the flame */
+.is-strung .told__flame {
+  left: calc(-1 * var(--thread) + 3px);
+  box-sizing: content-box;
+  margin-top: -4px;
+  padding-block: 4px;
+  background: var(--paper);
+}
+
+.is-strung .told__moment {
+  position: relative;
+}
+
+.is-strung .told__moment::before {
+  content: '';
+  position: absolute;
+  top: calc(8px + 0.5lh);
+  left: calc(var(--told-out) - var(--thread) + 5px);
+  width: 9px;
+  height: 9px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--clay-600);
+  scale: 0.66;
+  transition: scale var(--dur-unfold) var(--ease-unfold);
+}
+
+.is-strung .told__moment.is-now::before {
+  scale: 1.35;
 }

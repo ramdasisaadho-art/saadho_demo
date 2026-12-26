@@ -1,0 +1,116 @@
+/* What is found as a list, and a stage that stays beside it (FindsStage.jsx) */
+.finds-stage__list {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .finds-stage__list {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .finds-stage__both {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .finds-stage__list {
+    gap: 4px;
+    margin-inline: -14px 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .finds-stage__both {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+}
+
+/* ---------- One of the list ---------- */
+.stage-row {
+  --title-lines: 4;
+  position: relative;
+  display: grid;
+  grid-template: 'still title' auto 'why why' auto / 116px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  transition: background-color var(--dur-slow) var(--ease-tone);
+}
+
+.stage-row.is-on {
+  background: color-mix(in srgb, var(--clay-600) 7%, transparent);
+}
+
+.stage-row .talk-still {
+  border-radius: var(--r-sm);
+}
+
+.stage-row .why {
+  grid-area: why;
+}
+
+.stage-row__more {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--clay-600);
+}
+
+.stage-row__more .pen-icon {
+  rotate: -90deg;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.stage-row.is-on .stage-row__more .pen-icon {
+  translate: calc(4px * var(--motion)) 0;
+}
+
+.stage-row__choose {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .stage-row:not(.is-on):hover {
+    background: color-mix(in srgb, var(--clay-600) 4%, transparent);
+  }
+}
+
+/* ---------- The stage ---------- */
+.on-stage {
+  --over: calc(var(--nav-h) + var(--bar-h, 0px) + 8px);
+  --high: calc(100svh - var(--over) - 24px);
+  position: sticky;
+  z-index: 1;
+  top: var(--over);
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: var(--high);
+  max-height: 860px;
+  min-width: 0;
+}
+
+/* On a low window the film leaves room for what was found */
+.on-stage__film {
+  z-index: 1;
+  grid-area: 1 / 1;
+  width: min(100%, var(--high) * 0.52 * 16 / 9);
+}
+
+.on-stage__film.on-stage__before {
+  z-index: 0;
+}
+
+.on-stage__words {
+  padding: 14px 0 16px;
+}
