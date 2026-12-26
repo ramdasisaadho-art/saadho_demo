@@ -29,6 +29,8 @@ const LARGE = { most: 72, before: 18 };
  *   subject       the subject, lit in the small line; but only where there is nothing else to show
  * The strongest is shown. If it is said in the film besides, a quiet word on the picture tells how often, and
  * brings those moments.
+ * While the film plays its moments are under its words, in every form but 'small': the line with its beads, the
+ * time, his words and the way to the next. They follow the film, and it goes where they are pressed.
  *
  * hit:   { places, text } as useFound gives them
  * form:  'film' (the film over its words), 'large' (beside them), 'melt' (its words, and the film melting out of
@@ -42,6 +44,8 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
   const id = useId();
   const card = useRef(null);
   const isRow = form === 'row', isSmall = form === 'small';
+  // Its film grows to be watched, and its words make room
+  const grows = isRow || form === 'melt';
   // That a talk is on the subject is told by the subject itself: what it is found by besides tells more
   const [first] = places[0].kind === 'subject' && places[1] ? [...places.slice(1)].sort((a, b) => (b.kind === 'said') - (a.kind === 'said')) : places;
   const said = places.find(({ kind }) => kind === 'said');
@@ -49,24 +53,36 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
   const [brought, setBrought] = useState(null);
   const moments = useMoments(isSmall ? undefined : said);
   const isMoment = Boolean(moments) && (first === said || brought === said);
-  const { film, ...place } = useTalkFilm(talk, isMoment ? moments.at : undefined);
+  const { film, ...place } = useTalkFilm(talk, isMoment ? moments.at : undefined, { onTime: moments?.follow, onEnd: fold });
   const times = moments?.along.length;
   const time = moments && timeOf(moments.at);
 
   const tellTimes = (n) => (n === 2 ? tells.twice : say(tells.times, { n }));
 
-  function play(from) {
-    // Only where the film grows to be watched
-    if (!isRow && form !== 'melt') return film.play(from);
+  function play(from = 0) {
+    moments?.sent(from);
+    // Found by something else: his words are the first that come
+    if (moments && !isMoment && !from) moments.go(0);
+    if (!grows) return film.play(from);
     const other = [...card.current.parentElement.children].find((one) => one !== card.current && one.matches('.has-film'));
     settle(card.current, () => film.play(from), other ? [other] : [], { stays: true });
   }
 
-  // A film that is playing goes to the moment too
-  async function move(by) {
-    const at = await moments.move(by);
-    if (film.on && at !== undefined) film.play(at);
+  // At its end it goes back as it came, if it is in sight
+  function fold(stop) {
+    const { top } = card.current.getBoundingClientRect();
+    if (grows && top > 0 && top < window.innerHeight) settle(card.current, stop, [], { stays: true });
+    else stop();
   }
+
+  // A film that is playing goes to the moment too
+  async function goTo(moment) {
+    const at = await moment;
+    if (!film.on || at === undefined) return;
+    moments.sent(at);
+    film.play(at);
+  }
+  const move = (by) => goTo(moments.move(by, film.on));
 
   // On the sign to play the arrows go from moment to moment
   function onKeyDown(e) {
@@ -77,17 +93,28 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
     else if (times > 1) move(by);
   }
 
-  const his = isMoment && (
+  const hisIn = (room) => (
     <span key={`${moments.at} ${moments.text}`} className="arrive" lang={langOf(moments.text)}>
-      <Marked text={moments.text} marks={moments.marks} {...(leads ? LARGE : form === 'large' ? TWO_LINES : ONE_LINE)} />
+      <Marked text={moments.text} marks={moments.marks} {...room} />
     </span>
   );
-  // For the hand: the keyboard has the arrows
-  const next = isMoment && times > 1 && (
-    <button type="button" className="found-card__next t-meta" tabIndex={-1} aria-label={`${tells.next}, ${say(tells.which, { n: moments.n + 1, all: times })}`} onClick={() => move(1)}>
+  // Till the film plays it is for the hand: the keyboard has the arrows
+  const next = moments && times > 1 && (
+    <button type="button" className="found-card__next t-meta" tabIndex={film.on ? 0 : -1} aria-label={`${tells.next}, ${say(tells.which, { n: moments.n + 1, all: times })}`} onClick={() => move(1)}>
       {say(tells.which, { n: moments.n + 1, all: times })}
       <PenIcon name="down" />
     </button>
+  );
+  const isLarge = form === 'large';
+  const isHisLarge = leads && isMoment;
+  // The moments on the paper: on a phone from the first, else while the film plays, whose picture had them till then
+  const moment = moments && (
+    <div className="found-card__moment" data-settle={isRow ? 'more' : undefined}>
+      {!isHisLarge && <p className="found-card__said t-body-s" aria-hidden="true">{hisIn(isLarge ? TWO_LINES : ONE_LINE)}</p>}
+      {(film.on || !grows) && <span className="found-card__when t-meta" aria-hidden="true">{time}</span>}
+      <MomentLine moments={moments} go={(one) => goTo(moments.go(one))} />
+      {next}
+    </div>
   );
   // What was found in a text that isn't the title
   const quote = { subtitle: talk.subtitle, question: text.questions?.[first.which], summary: text.summary }[first.where];
@@ -101,7 +128,7 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
     </p>
   );
   const title = (
-    <h3 className={cx('found-card__title', leads ? 't-body-s' : form === 'large' ? 't-heading' : 't-statement-s')}>
+    <h3 className={cx('found-card__title', leads ? 't-body-s' : isLarge ? 't-heading' : 't-statement-s')}>
       <a href={`/talks/${talk.id}`} lang={langOf(talk.title)} aria-describedby={id}>
         <Marked text={talk.title} marks={inTitle?.marks} />
       </a>
@@ -123,7 +150,7 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
         <Film film={{ ...film, play }} {...place} done={isMoment ? undefined : place.done} label={isMoment ? say(words.talk.playFrom, { time }) : place.label}>
           {isMoment && !film.on && (
             <span className="found-card__over arrive">
-              {!leads && <span className="found-card__his t-body-s" aria-hidden="true">{his}</span>}
+              {!leads && <span className="found-card__his t-body-s" aria-hidden="true">{hisIn(isLarge ? TWO_LINES : ONE_LINE)}</span>}
               <span className="found-card__foot">
                 <span className="found-card__time t-meta" aria-hidden="true">{time}</span>
                 {!leads && <MomentLine moments={moments} />}
@@ -141,7 +168,7 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
       <div className="found-card__text" data-settle="words">
         {leads ? (
           <>
-            {isMoment ? <p className="found-card__quote found-card__quote--his t-heading">{his}</p> : quoted}
+            {isMoment ? <p className="found-card__quote found-card__quote--his t-heading">{hisIn(LARGE)}</p> : quoted}
             {title}
           </>
         ) : (
@@ -159,21 +186,15 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
           )}
           {metaOf(talk, words.list)}
         </p>
-        {isMoment && leads && (
-          <div className="found-card__along" aria-hidden="true">
-            <MomentLine moments={moments} />
-            {next}
+        {form === 'melt' && (isHisLarge || film.on) && moment}
+        {moments && !grows && (
+          <div className="found-card__unfolds" inert={!film.on}>
+            <div>{moment}</div>
           </div>
         )}
       </div>
       {isRow && quoted}
-      {isRow && isMoment && (
-        <div className="found-card__under" data-settle="more" aria-hidden="true">
-          <MomentLine moments={moments} />
-          <p className="found-card__said t-body-s">{his}</p>
-          {next}
-        </div>
-      )}
+      {isRow && (isMoment || film.on) && moment}
       <p className="visually-hidden" id={id}>
         {where}
         {times > 1 && `. ${tellTimes(times)}`}
