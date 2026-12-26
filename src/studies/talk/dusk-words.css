@@ -82,8 +82,10 @@
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 0;
+  width: var(--pen);
   height: 1em;
+  /* It takes no room in the line, so the words never break for it */
+  margin: 0 calc(-8px - var(--pen)) 0 8px;
   vertical-align: -0.12em;
   color: var(--clay-600);
   opacity: 0;
@@ -99,17 +101,16 @@
 
 .dusk-words__share .pen-icon {
   max-width: none;
-  translate: 13px 0;
 }
 
 .dusk-words__share::after {
   content: '';
   position: absolute;
   top: 50%;
-  left: -9px;
+  left: 50%;
   width: 44px;
   height: 44px;
-  translate: 0 -50%;
+  translate: -50% -50%;
 }
 
 .is-now .dusk-words__share,

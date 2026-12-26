@@ -1,16 +1,21 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { useBarContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
-import { afterTransitions, ms, token } from '#lib/motion.js';
+import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { Still } from '#sections/Talks/ListOrFound.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { SearchLine } from './SearchLine.jsx';
 import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
+import { WrittenTitle } from './WrittenTitle.jsx';
 import { useSeek } from '#sections/Talks/find/useSeek.js';
+import { useAnsweringWords } from './useAnsweringWords.js';
 import { useUnfoldInPage } from './useUnfoldInPage.js';
 import './find-line.css';
 
@@ -22,10 +27,13 @@ const IN_PAGE = '(min-width: 600px)';
  * on show with the brush's line under it. What is chosen elsewhere takes the line's last place, so nothing
  * else ever changes here, and "All" is the way back. At its end "Every subject" unfolds the whole index in
  * the page, and the films move down for it; on a phone, and from the bar, it is the sheet.
- * The search opens in the title's own row (SearchLine). The words and the films stay as they are until what is
- * typed has its answer; the field then stays at hand under the header. From the bar deep in the list it opens
- * there, and the page stays where it is.
- * large: what is looked for is written where the title stood, in its letters
+ * The title says what is on show too: "Talks", and "on Love" written after it.
+ * The search opens in the title's own row (SearchLine), and the line of words answers it: the subjects that are
+ * meant come forward with their counts, so they are not said again among what is found (saysSubjects). The films
+ * stay as they are until what is typed has its answer. As one reads on in what is found, the field alone stays
+ * at hand under the header. From the bar deep in the list it opens there, and the page stays where it is.
+ * large: what is looked for is written where the title stood, in its letters, and the brush's line comes for it
+ *        from under the word on show, and goes back there
  * The words are `line` in content/site/talks.yaml.
  * What it is given: src/sections/Talks/find/README.md.
  */
@@ -39,21 +47,29 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   const talks = useRef(null);
   const everyWord = useRef(null);
   const opener = useRef(null);
+  const stroke = useRef(null);
+  const line = useRef(null);
   const fold = useUnfoldInPage(place, head);
   const { drop } = fold;
   const finding = search.q !== null;
   const isOpen = fold.state === 'open';
   const pin = usePinned(head, finding, search.finds);
+  // With a bar that is the header's own line, it stands there too, on the header's paper; opened from the
+  // bar it has the words under it, on the same paper
+  const { inHeader } = useBarContext().Bar;
+  useNavGives(inHeader && finding && pin.name ? 'logo middle end paper' : null);
 
   // One thing on show: the reader's own list, a subject, or several topics together (other heads choose so)
   const several = among && topics.filter((t) => among.includes(t.key));
   const one = (saved?.on && { key: 'saved', name: saved.name }) || subject || (several && { key: among.join(), name: several.map((t) => t.name).join(', ') });
-  const all = new Map(topics.flatMap((t) => [t, ...t.tags]).map((s) => [s.key, s]));
+  const all = useMemo(() => new Map(topics.flatMap((t) => [t, ...t.tags]).map((s) => [s.key, s])), [topics]);
+  const { found, isNone } = useAnsweringWords(search, all);
   const offered = [{ ...everything, key: 'all', name: words.line.all }, ...words.line.words.map((key) => all.get(key)).filter(Boolean)];
   const set = ways.filter((way) => way.said);
 
+  useGlidesUnder(line, talks);
   useFocusHome(head, opener, finding, one?.key);
-  useLight(talks, [one?.key, ...ways.map((way) => way.value)].join());
+  const isGoing = useFilmsTurn(talks, [one?.key, ...ways.map((way) => way.value)].join(), search.finds);
   // Another list by another way (Back, the sheet), what is found, a narrow screen: the index has nothing to say there
   useLayoutEffect(() => {
     drop();
@@ -76,6 +92,10 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
     opener.current = e.currentTarget;
     goSeek();
   };
+  // Over what is found deep in the page the index would unfold out of sight: there it is the sheet
+  const unfolds = inPage && !pin.name;
+  // And as one writes, it folds away
+  const type = (q) => (isOpen ? fold.close(() => search.type(q)) : search.type(q));
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   /** A subject pressed while the index is open: it folds away as the talks change. */
   const folding = (one) => (isOpen ? { ...one, link: { ...one.link, onClick: (e) => isPlainClick(e) && fold.close(() => one.link.onClick(e)) } } : one);
@@ -93,16 +113,14 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   );
 
   return (
-    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', pin.name)}>
+    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', inHeader && 'is-in-header', pin.name)}>
       <div className="find-line__head" ref={head}>
         <div className="find-line__tools" data-part="find" data-part-in="line">{tools}</div>
-        <SearchLine ref={field} {...{ words, search, choose }} subject={one} finding={finding} large={large} onOpen={seek} className="find-line__row">
-          <h1 className="find-line__title t-title" tabIndex={-1}>
-            <span aria-hidden={one ? true : undefined}>{words.heads.title}</span>
-            {one && <span className="visually-hidden">{saved?.on ? one.name : `${words.sentence.talksOn} ${one.name}`}</span>}
-          </h1>
+        <SearchLine ref={field} {...{ words, choose }} search={{ ...search, type }} subject={one} finding={finding} large={large} stroke={stroke} onOpen={seek} className="find-line__row">
+          <WrittenTitle title={words.heads.title} of={words.sentence.talksOn} name={one?.name} className="find-line__title t-title" tabIndex={-1} />
           {set.length > 0 && (
-            <p className="find-line__set t-body-s">
+            // Another name before them: they come after it anew
+            <p className="find-line__set t-body-s arrive" key={one?.key}>
               {set.map((way) => (
                 <button key={way.key} type="button" className="find-line__way arrive" onClick={() => choose({ [way.key]: null })}>
                   {way.said}
@@ -113,17 +131,25 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
             </p>
           )}
         </SearchLine>
-        {!search.finds && (
-          <div className="find-line__line">
-            <WordLine words={offered.map(folding)} other={one && !offered.some(({ key }) => key === one.key) ? one : null} label={words.search.subjects} className="find-line__words" />
+          <div className="find-line__line" ref={line}>
+            <WordLine
+              words={offered.map(folding)}
+              other={one && !offered.some(({ key }) => key === one.key) ? one : null}
+              found={found.map(folding)}
+              quiet={isNone}
+              stroke={large ? stroke : undefined}
+              isWriting={large && finding}
+              label={words.search.subjects}
+              className="find-line__words"
+            />
             {/* Until the script is there, and without it, the word leads to the list at the page's foot */}
             {hydrated ? (
               <button
                 type="button"
                 className="find-line__every t-body-s"
                 ref={everyWord}
-                {...(inPage ? { 'aria-expanded': isOpen } : { 'aria-haspopup': 'dialog' })}
-                onClick={inPage ? () => (isOpen ? fold.close() : fold.open()) : openSheet}
+                {...(unfolds ? { 'aria-expanded': isOpen } : { 'aria-haspopup': 'dialog' })}
+                onClick={unfolds ? () => (isOpen ? fold.close() : fold.open()) : openSheet}
               >
                 {every}
                 <span className="find-line__every-word find-line__every-word--close">
@@ -135,7 +161,6 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
               <a className="find-line__every t-body-s" href={`${everything.link.href}#every-subject`}>{every}</a>
             )}
           </div>
-        )}
       </div>
       <div className="find-line__index" ref={place} data-fold={fold.state}>
         <div className="find-line__paper" inert={!isOpen}>
@@ -149,11 +174,14 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
           )}
         </div>
       </div>
-      <div className="find-line__talks" ref={talks}>{list()}</div>
+      <div className="find-line__talks" ref={talks}>
+        <Still on={isGoing}>{list()}</Still>
+      </div>
       {fold.state !== 'closing' && (
         <StayingBar
           upwards
           instead={pin.name === 'is-leaving'}
+          away={inHeader && finding}
           head={isOpen ? place : head}
           now={one?.name ?? words.heads.allTalks}
           every={words.subjects.every}
@@ -170,6 +198,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
 FindLine.wide = true;
 FindLine.keepsList = true;
 FindLine.saysCount = true;
+FindLine.saysSubjects = true;
 FindLine.tagLinks = true;
 
 /** The same, what is looked for written where the title stood. */
@@ -240,14 +269,53 @@ function useLeftEmpty(head, on, close) {
   }, [head, on]);
 }
 
-/** Another list comes up by light. ref: what it stands in;  view: what is on show, null for what has its own */
-function useLight(ref, view) {
-  const before = useRef(view);
+/** As the line takes a second row for what is found, or gives it back, what stands under it glides. */
+function useGlidesUnder(line, below) {
+  useEffect(() => {
+    let was = line.current.offsetHeight;
+    const watch = new ResizeObserver(() => {
+      const by = was - line.current.offsetHeight;
+      was -= by;
+      if (by && !prefersReducedMotion()) below.current.animate({ translate: [`0 ${by}px`, '0 0'] }, { duration: ms('--dur-draw'), easing: token('--ease-calm'), composite: 'add' });
+    });
+    watch.observe(line.current);
+    return () => watch.disconnect();
+  }, [line, below]);
+}
+
+/** So faint, the films before are taken for the others: these come by light themselves. */
+const FAINT = 0.1;
+
+/**
+ * Another list is one movement with the brush's line and the title: the films go by light as those set out, and
+ * the others are there as they arrive. Pressed on the way, it is the last one that comes.
+ * films: a ref to what they stand in;  view: what is to be on show
+ * finds: what a search finds is in sight: that and the list turn into each other by themselves (ListOrFound)
+ * Returns whether the films before are still going: they are to stay as they are.
+ */
+function useFilmsTurn(films, view, finds) {
+  const [shown, setShown] = useState({ view, finds });
+  const isGoing = shown.view !== view && !finds && !shown.finds;
+  if (!isGoing && (shown.view !== view || shown.finds !== finds)) setShown({ view, finds });
+  const last = useRef(view);
+  const light = useRef(null);
   useLayoutEffect(() => {
-    const was = before.current;
-    before.current = view;
-    if (was !== view && view !== null) ref.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
-  }, [ref, view]);
+    last.current = view;
+  });
+  useLayoutEffect(() => {
+    if (!isGoing && !light.current) return;
+    const el = films.current;
+    const seen = Number(getComputedStyle(el).opacity);
+    light.current?.cancel();
+    const easing = token('--ease-tone');
+    if (!isGoing) {
+      light.current = el.animate([{ opacity: seen, offset: 0 }], { duration: ms('--dur-draw'), easing });
+      return;
+    }
+    light.current = el.animate({ opacity: [seen, FAINT] }, { duration: ms('--dur-quick') * 0.7, easing, fill: 'forwards' });
+    light.current.finished.then(() => setShown({ view: last.current, finds: false }), () => {});
+  }, [films, isGoing]);
+  return isGoing;
 }
 
 /**

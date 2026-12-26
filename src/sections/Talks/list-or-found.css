@@ -6,7 +6,7 @@
 .list-or-found__list,
 .list-or-found__found {
   transition:
-    opacity var(--dur-draw) var(--ease-tone),
+    opacity var(--comes, var(--dur-draw)) var(--ease-tone),
     display var(--dur-draw) allow-discrete;
 }
 
@@ -24,6 +24,12 @@
   display: none;
   position: absolute;
   inset: 0 0 auto;
+  opacity: 0;
+  transition-duration: var(--dur-quick);
+}
+
+/* They take turns: what is in sight goes where it stands, before anything else changes (useTurn) */
+[data-turns] > :is(.list-or-found__list, .list-or-found__found) {
   opacity: 0;
   transition-duration: var(--dur-quick);
 }

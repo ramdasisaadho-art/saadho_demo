@@ -16,8 +16,13 @@
   /* How far the sky goes on under the count's line, fading into the page */
   --under: 40px;
 
-  /* The room under the field while something is searched for */
+  /* How far under the field what is found begins */
   --found: 34px;
+  /* How far up the sky, and the tags with it, stand; and how far more the sky goes once there is an answer */
+  --lift: 0px;
+  --clear: calc(var(--open) * 0.33);
+  /* How it goes there */
+  --sky: var(--dur-settle) var(--ease-unfold);
 
   --field-h: 52px;
   --title-h: calc(var(--type-display-size) * var(--type-display-lh));
@@ -56,12 +61,34 @@
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it */
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
-  transition: translate var(--dur-settle) var(--ease-unfold);
+  translate: 0 calc((var(--fall, 0px) - var(--lift)) * var(--motion));
+  transition: translate var(--sky);
 }
 
 .is-within .find-daybreak__dawn {
   /* Until it is measured (useNightfall), as far as it comes on most screens */
-  translate: 0 calc((var(--down, 24px) + var(--deeper)) * var(--motion));
+  --fall: calc(var(--down, 24px) + var(--deeper));
+}
+
+.is-answered .find-daybreak__dawn {
+  --fall: calc(-1 * var(--clear));
+}
+
+/* The paper comes up under the field with the answer */
+.find-daybreak__sky::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--search) + var(--field-h) - 16px) 0 -400px;
+  background: linear-gradient(transparent, var(--paper) 90px);
+  opacity: 0;
+  translate: 0 calc(-1 * var(--lift) * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--sky);
+}
+
+.is-answered .find-daybreak__sky::after {
+  opacity: 1;
 }
 
 .find-daybreak__dawn img {
@@ -178,16 +205,25 @@
 /* The title and what is in the mist give way to a search that asks for their room (Search.over) */
 .find-daybreak__title,
 .find-daybreak__tags {
-  transition: opacity var(--dur) var(--ease-tone);
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--sky);
 }
 
 [data-over~='title'] .find-daybreak__whole .find-daybreak__title,
-[data-over~='tags'] .find-daybreak__tags {
+[data-over~='tags'] .find-daybreak__tags,
+.is-turning .find-daybreak__tags {
   opacity: 0;
+}
+
+.is-turning .find-daybreak__tags {
+  transition-duration: var(--dur-quick);
 }
 
 .find-daybreak__search {
   position: relative;
+  /* Over the tags, for what it lays out */
+  z-index: 1;
   width: 100%;
   min-height: var(--field-h);
   margin-top: var(--gap);
@@ -195,16 +231,28 @@
 
 .find-daybreak__tags {
   padding-top: var(--open);
+  translate: 0 calc(-1 * var(--lift) * var(--motion));
 }
 
-/* Searching, the morning comes right under the field, and what is found on the page */
-.is-finding .find-daybreak__head {
-  padding-bottom: calc(var(--under) + var(--found));
+@starting-style {
+  .find-daybreak__tags--back {
+    opacity: 0;
+  }
 }
 
-.is-finding .find-daybreak__dawn {
-  translate: 0 calc(var(--open) * -0.33);
-  transition-duration: calc(var(--dur-settle) * var(--motion));
+/* What is found stands on the paper right under the field. The sky keeps its length, all paper at its
+   foot, so it isn't seen to be cut */
+.is-found .find-daybreak__sky {
+  bottom: auto;
+  height: calc(var(--words) + 0.1 * var(--tall) + 90px);
+}
+
+.is-found .find-daybreak__whole {
+  pointer-events: none;
+}
+
+.is-found .find-daybreak__search > * {
+  pointer-events: auto;
 }
 
 /* ---------- An open place ---------- */
@@ -222,9 +270,14 @@
 
 /* ---------- The list ---------- */
 .find-daybreak__list {
+  --comes: var(--dur-slow);
   position: relative;
   /* The first line lies on the sky's last, faint part */
   margin-top: calc(var(--under) * -1);
+}
+
+.is-found .find-daybreak__list {
+  margin-top: calc(var(--found) - var(--under));
 }
 
 .find-daybreak__spelled {

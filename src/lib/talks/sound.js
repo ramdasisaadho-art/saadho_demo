@@ -82,6 +82,9 @@ function latinSound(word, more) {
   return made.done({ extra: 0, latin: true, ...more });
 }
 
+/** Consonants without their breath, for spellings that leave it out or add it: bhakti, bakti (names.js). */
+export const unbreathed = (bones) => bones.toLowerCase().replaceAll('f', 'p');
+
 /** What English spelling hides, written out as it is said. */
 const ENGLISH = [
   [/^kn/, 'n'], [/^wr/, 'r'], [/ght/g, 't'], [/igh/g, 'i'],
