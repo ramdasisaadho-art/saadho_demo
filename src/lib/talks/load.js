@@ -5,13 +5,13 @@
 import { lengthToSeconds } from './length.js';
 import { readLine } from './transcript.js';
 
-/** The talks people may see, newest first, from the collection `talks`. */
-export const inOrder = (entries) => entries
-  .filter(({ data }) => !data.draft)
+/** The talks people may see, newest first, from the collection `talks`. `drafts`: the ones still to be let in too. */
+export const inOrder = (entries, { drafts = false } = {}) => entries
+  .filter(({ data }) => drafts || !data.draft)
   .sort((a, b) => +new Date(b.data.published) - +new Date(a.data.published) || a.id.localeCompare(b.id));
 
 /** With the page: what the list shows and the search begins with. */
-export const talksForPage = (entries) => inOrder(entries).map(({ id, data }) => ({
+export const talksForPage = (entries, options) => inOrder(entries, options).map(({ id, data }) => ({
   id,
   youtube: data.youtube,
   title: data.title,
@@ -24,7 +24,7 @@ export const talksForPage = (entries) => inOrder(entries).map(({ id, data }) => 
 }));
 
 /** On the first touch of the search: for search.addText. */
-export const textForSearch = (entries) => inOrder(entries)
+export const textForSearch = (entries, options) => inOrder(entries, options)
   .filter(({ data }) => data.summary || data.questions?.length)
   .map(({ id, data }) => ({ id, ...(data.summary && { summary: data.summary }), ...(data.questions?.length && { questions: data.questions }) }));
 

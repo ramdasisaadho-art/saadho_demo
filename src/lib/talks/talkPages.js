@@ -11,14 +11,16 @@ import { talksForPage, textForSearch, transcriptsToRead } from './load.js';
  */
 export async function talkPages() {
   const entries = await getCollection('talks');
-  const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
+  // While you work (make dev) a draft has its page, to be read before it is let into the lists; the built site has none
+  const drafts = { drafts: import.meta.env.DEV };
+  const texts = new Map(textForSearch(entries, drafts).map((text) => [text.id, text]));
   const { tags } = (await getEntry('taxonomy', 'taxonomy')).data;
   const { features, card, list, talk: own, read, sharing, subjects } = (await getEntry('talksPage', 'talks')).data;
   const transcripts = new Map(features.read ? (await getCollection('transcripts')).map(({ id, data }) => [id, data]) : []);
   const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
   const ask = features.ask ? await formNamed('ask') : null;
   const talks = talksForPage(entries);
-  return talks.map((talk) => {
+  return talksForPage(entries, drafts).map((talk) => {
     const said = transcriptsToRead(talk, transcripts, features.two);
     return {
       params: { slug: talk.id },
