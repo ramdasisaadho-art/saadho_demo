@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
-import { TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
+import { BarContext, TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { CloseTo } from './CloseTo.jsx';
@@ -51,8 +51,7 @@ export function TalksPage({
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
   const finds = Find.keepsList ? isAnswered : Boolean(found);
   const cards = useRef(null);
-  const shared = {
-    ...context,
+  const bar = {
     Bar,
     chosen: {
       subject: Boolean(head.subject || head.among || head.saved?.on),
@@ -119,20 +118,22 @@ export function TalksPage({
   };
 
   return (
-    <TalksContext.Provider value={shared}>
-      <div className="talks" data-wide={Find.wide || undefined}>
-        <Find {...head} search={{ ...head.search, finds }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
-          {drawn()}
-        </Find>
-        {!narrowed && !finds && (
-          <section className="talks__every" aria-labelledby="every-subject">
-            <div className="container">
-              <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>
-              <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="talks__subjects" />
-            </div>
-          </section>
-        )}
-      </div>
+    <TalksContext.Provider value={context}>
+      <BarContext.Provider value={bar}>
+        <div className="talks" data-wide={Find.wide || undefined}>
+          <Find {...head} search={{ ...head.search, finds }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
+            {drawn()}
+          </Find>
+          {!narrowed && !finds && (
+            <section className="talks__every" aria-labelledby="every-subject">
+              <div className="container">
+                <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>
+                <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="talks__subjects" />
+              </div>
+            </section>
+          )}
+        </div>
+      </BarContext.Provider>
     </TalksContext.Provider>
   );
 }

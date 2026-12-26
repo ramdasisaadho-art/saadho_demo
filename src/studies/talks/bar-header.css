@@ -43,6 +43,11 @@
   display: none;
 }
 
+/* The head's own magnifier goes on from the same place */
+.bar-header.is-away .bar-header__search {
+  visibility: hidden;
+}
+
 @media (hover: hover) {
   .nav:not(.nav--light) .bar-header > button:hover {
     color: var(--clay-600);
@@ -71,7 +76,7 @@
   --pen: 18px;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: auto;
   margin-right: 0;
 }
@@ -86,7 +91,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-left: 34px;
+  margin-right: 34px;
 }
 
 .bar-header__menu .wave-icon {

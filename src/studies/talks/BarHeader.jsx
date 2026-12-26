@@ -29,15 +29,16 @@ export function BarHeader({ head, instead, away, now, change, search, onChange, 
   useNavGives(on ? 'middle end' : null);
   if (!place) return null;
   return createPortal(
-    <div className={cx('bar-header', 'container', on && 'is-on')} inert={!on}>
+    <div className={cx('bar-header', 'container', on && 'is-on', away && 'is-away')} inert={!on}>
       <BarWords className="bar-header__words" now={now} change={change} onChange={onChange} />
-      <button type="button" className="bar-header__search t-body-s" aria-label={search} onPointerDown={onNear} onClick={onSearch}>
-        <PenIcon name="search" />
-        <span className="bar-header__said">{search}</span>
-      </button>
       <button type="button" className="bar-header__menu t-label" onClick={lend}>
-        {words.bar.menu}
         <WaveIcon open={false} />
+        {words.bar.menu}
+      </button>
+      {/* Last, where a head's own magnifier sets off from (SearchLine) */}
+      <button type="button" className="bar-header__search t-body-s" aria-label={search} onPointerDown={onNear} onClick={onSearch}>
+        <span className="bar-header__said">{search}</span>
+        <PenIcon name="search" />
       </button>
     </div>,
     place,

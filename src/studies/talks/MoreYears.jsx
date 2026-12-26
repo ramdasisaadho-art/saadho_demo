@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
+import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { useDismiss } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
@@ -21,7 +21,8 @@ import './more-years.css';
  */
 export function MoreYears({ draw, ...way }) {
   const { words, talks, times, began, link } = way;
-  const { bar, Bar } = useTalksContext();
+  const { bar } = useTalksContext();
+  const { Bar } = useBarContext();
   // How they open from the bar is the bar's own, if it says so
   const Here = Bar.Years ?? Years;
   const list = useRef(null);

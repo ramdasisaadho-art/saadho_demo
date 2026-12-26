@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
+import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useGoneBy } from './useGoneBy.js';
 import { useWayBack } from './useWayBack.js';
@@ -24,7 +24,7 @@ import './staying-bar.css';
  * the design that is chosen draws it.
  */
 export function StayingBar(props) {
-  const { Bar } = useTalksContext();
+  const { Bar } = useBarContext();
   return <Bar {...props} />;
 }
 

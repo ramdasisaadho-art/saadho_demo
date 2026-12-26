@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
+import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { TurningYear } from './TurningYear.jsx';
@@ -17,7 +17,8 @@ const NARROW = '(max-width: 599px)';
  * now, change, onChange: as the bar is given them (find/README.md)
  */
 export function BarWords({ now, change, onChange, className }) {
-  const { words, setBar, chosen, reading } = useTalksContext();
+  const { words, setBar } = useTalksContext();
+  const { chosen, reading } = useBarContext();
   const narrow = useMediaQuery(NARROW);
   const subject = useRef(null);
   const { ways } = chosen;
