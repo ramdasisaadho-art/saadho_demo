@@ -18,6 +18,7 @@ import { TalksContext } from './TalksContext.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
 import { useShare } from './useShare.js';
+import { useStayingFilm } from './useStayingFilm.js';
 import { watchTheWayOver } from './wayOver.js';
 import './talk-page.css';
 
@@ -73,66 +74,69 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
     if (sharing) fetchPanel();
   }, [sharing, fetchPanel]);
   const isRead = said.length > 0;
+  const place = useRef(null);
+  const screen = useRef(null);
+  const sill = useRef(null);
+  const about = useRef(null);
+  const body = useRef(null);
+  const staying = useStayingFilm({ place, screen, under: body }, { isOn: on, isPlaying, isWaiting });
   const reading = useReading({
     said,
     built: lines,
-    film: { isOn: on, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock },
+    film: { isOn: on, isPlaying, isWaiting, isOver, stays: staying.film === 'stays', second, play, pause, subtitles, clock },
     asked,
     share: features.line ? share : undefined,
   });
   const withHref = (one) => one && { ...one, href: `${base}/${one.talk.id}` };
   useEffect(watchTheWayOver, []);
-  const root = useRef(null);
-  const filmBox = useRef(null);
-  const { isAlone, setAlone } = useSetting(root, filmBox, Read);
+  const { isAlone, setAlone } = useSetting(Read);
   return (
-    <article ref={root} className={cx('talk-page container', isRead ? Read.root : talk.questions && 'talk-page--asked')}>
+    <article data-film={staying.film} data-film-low={staying.isLow || undefined} className={cx('talk-page container', isRead && Read.root)}>
       <div className="talk-page__top">
         <a className="talk-page__back t-meta" href={base} hidden={isAlone}>
           <ArrowIcon /> {words.talk.back}
         </a>
         {isRead && tools?.read && <span data-part="read" data-part-in="line">{tools.read}</span>}
       </div>
-      <div className="talk-page__body">
-        <div className="talk-page__main">
-          <div className="talk-page__stays">
-            <div className="talk-page__film" id="film" ref={filmBox}>
-              <Film {...film} soon>
-                {!on && (
-                  <span className="talk-page__from t-meta">
-                    {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
-                  </span>
-                )}
-              </Film>
+      <div className="talk-page__film" id="film" ref={place}>
+        <div className="talk-page__screen" ref={screen}>
+          <Film {...film} soon>
+            {!on && (
+              <span className="talk-page__from t-meta">
+                {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
+              </span>
+            )}
+          </Film>
+        </div>
+        <div className="talk-page__sill" ref={sill} />
+      </div>
+      <div className="talk-page__body" ref={body}>
+        <div className="talk-page__about" ref={about} data-share-in hidden={isAlone}>
+          <h1 className="talk-page__title t-title-s" data-yields lang={langOf(talk.title)}>{talk.title}</h1>
+          {talk.subtitle && <p className="talk-page__subtitle" data-yields lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
+          <div className="talk-page__meta t-meta">
+            <p data-yields>
+              {dayOf(talk.published)} · {words.card[talk.language]}
+            </p>
+            <div className="talk-page__tools">
+              {features.save && <SaveTalk talk={talk} />}
+              {features.share && (
+                <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
+                  {words.sharing.share}
+                </TalkTool>
+              )}
             </div>
-            <div className="talk-page__about" data-share-in hidden={isAlone}>
-              <h1 className="talk-page__title t-title-s" data-yields lang={langOf(talk.title)}>{talk.title}</h1>
-              {talk.subtitle && <p className="talk-page__subtitle" data-yields lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
-              <div className="talk-page__meta t-meta">
-                <p data-yields>
-                  {dayOf(talk.published)} · {words.card[talk.language]}
-                </p>
-                <div className="talk-page__tools">
-                  {features.save && <SaveTalk talk={talk} />}
-                  {features.share && (
-                    <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
-                      {words.sharing.share}
-                    </TalkTool>
-                  )}
-                </div>
-              </div>
-              {talk.summary && <p className="talk-page__summary" data-yields lang={langOf(talk.summary)}>{talk.summary}</p>}
-              <div className="talk-page__tags" data-yields>
-                {tags.map(({ key, name }) => (
-                  <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
-                ))}
-              </div>
-            </div>
+          </div>
+          {talk.summary && <p className="talk-page__summary" data-yields lang={langOf(talk.summary)}>{talk.summary}</p>}
+          <div className="talk-page__tags" data-yields>
+            {tags.map(({ key, name }) => (
+              <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
+            ))}
           </div>
         </div>
         {isRead && (
           <div className="talk-page__read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
-            <Read {...reading} talk={talk} page={{ root, film: filmBox, isAlone, setAlone }} />
+            <Read {...reading} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
           </div>
         )}
         {talk.questions && (

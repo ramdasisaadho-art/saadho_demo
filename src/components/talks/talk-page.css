@@ -1,67 +1,80 @@
-/* A talk's own page (TalkPage.jsx): one column, its film first. The design of "Read what is said" lays it out
-   (read/README.md, "The page around it"): the class it puts on the page sets these for each width. Here is the
-   page without it (:where: whatever a design says wins) */
+/* A talk's own page (TalkPage.jsx): its film first, as wide as the page, and under it, one after another, what it is about,
+   what is said and what is asked. The page is as wide as its film: so wide that the title is still in sight under it.
+   While it plays the film stays under the header, drawn smaller, and the page goes by beneath it (useStayingFilm.js).
+   A design of "Read what is said" sets what it wants otherwise on its own class (read/README.md; :where: whatever it says wins) */
 :where(.talk-page) {
-  /* How wide its column is */
-  --page-w: 720px;
-  /* Where the film, what the talk is about, what is said and what is asked stand */
-  --page-areas: 'film' 'about' 'read' 'asked';
-  --page-columns: minmax(0, 1fr);
-  --page-rows: none;
-  --page-gap: 0px;
-  /* `block`: the film and what it is about are one, in the area `main` */
-  --main: contents;
-  /* …and `sticky`: that place stays in sight as one, under --film-top */
-  --main-place: static;
-  /* The film: in its place, or `sticky` under --film-top; how far it goes beyond the column on a phone */
-  --film-place: relative;
-  --film-top: auto;
-  --film-z: auto;
+  /* What stands in the page's height with the film: what is over it, and the beginning of the title under it */
+  --film-over: calc(var(--nav-h) + 56px);
+  --film-under: 116px;
+  /* …and the bottom bar, where there is one */
+  --page-foot: 0px;
+  /* So wide may the film be. In a low window the title gives way */
+  --film-fit: calc(max(100svh - var(--film-over) - var(--film-under) - var(--page-foot), 62svh) * 16 / 9);
+  /* While it stays: with the header and the bottom bar it leaves the words more than half of the window */
+  --film-least: max(46svh - var(--nav-h) - var(--film-gap) - var(--page-foot), 140px);
+  /* How high the film is laid out (useStayingFilm.js), and how high it is as it stays */
+  --film-h: 0px;
+  --film-low: min(var(--film-h), var(--film-least));
+  /* The place under it for the way back to what is being said (read/ToNow.jsx) */
+  --sill-h: 48px;
+  --sill: 0px;
+  /* As it stays it hangs a little under the header, but on a phone, where it goes from edge to edge */
+  --film-gap: 0px;
+  /* How far down the screen what stays there reaches: the header, and the film */
+  --film-foot: var(--nav-h);
+  /* How wide what is under the film is */
+  --words-w: 100%;
+  /* The order of what is under it */
+  --page-areas: 'about' 'read' 'asked';
+  --asked-space: 48px;
+  /* On a phone the film goes to the screen's edges */
   --film-bleed: var(--gutter);
   --film-r: 0px;
-  /* '': paper behind it, so that nothing that goes by under a film that stays is seen at its corners */
-  --film-paper: none;
-  /* As high as it is just now (useSetting.js) */
-  --film-h: calc(100vw * 9 / 16);
-  --asked-space: 40px;
-  /* 0: what it is about and what is asked give way, softly, to what the design puts there */
-  --beside-light: 1;
+  /* Where a line of what is said is in sight (read/readingRoom.js) */
+  --said-top: var(--film-foot);
+  --said-foot: calc(var(--page-foot) + 26px);
 }
 
-@media (min-width: 700px) {
+@media (min-width: 560px) {
   :where(.talk-page) {
     --film-bleed: 0px;
     --film-r: var(--r-md);
+    --film-gap: 10px;
+  }
+}
+
+/* An upright phone has room for the whole film and the words */
+@media (max-width: 559px) and (orientation: portrait) {
+  :where(.talk-page) {
+    --film-least: 100svh;
   }
 }
 
 @media (min-width: 1024px) {
   :where(.talk-page) {
-    --page-w: 840px;
+    --film-over: calc(var(--nav-h) + 76px);
+    --words-w: min(100%, 720px);
   }
 }
 
-/* Nobody can read along, but there are questions: they stand beside the film */
-@media (min-width: 860px) {
-  .talk-page--asked {
-    --page-w: var(--container);
-    --main: block;
-    --page-areas: 'main asked';
-    --page-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-    --page-gap: 28px;
-    --asked-space: 0px;
+@media (min-height: 521px) {
+  :where(:root[data-nav-layout='compact'] .talk-page) {
+    --page-foot: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
   }
 }
 
-@media (min-width: 1024px) {
-  .talk-page--asked {
-    --page-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
-    --page-gap: 56px;
-  }
+.talk-page[data-film='stays'] {
+  --film-foot: calc(var(--nav-h) + var(--film-gap) + var(--film-low) + var(--film-rim) + var(--sill));
+}
+
+.talk-page:has(.to-now.is-on) {
+  --sill: var(--sill-h);
 }
 
 .talk-page {
-  max-width: calc(var(--page-w) + var(--gutter) * 2);
+  /* The paper goes on so far under the film */
+  --film-rim: 6px;
+  max-width: calc(max(720px, min(var(--container), var(--film-fit))) + var(--gutter) * 2);
   padding-top: calc(var(--nav-h) + 4px);
   padding-bottom: var(--section-y);
 }
@@ -84,61 +97,108 @@
   margin-left: auto;
 }
 
+/* ---------- The film ---------- */
+.talk-page__film {
+  margin-inline: calc(var(--film-bleed) * -1);
+  /* Where it stays */
+  scroll-margin-top: calc(var(--nav-h) + var(--film-gap));
+}
+
+.talk-page__screen {
+  position: relative;
+  max-width: var(--film-fit);
+  margin-inline: auto;
+  transform-origin: 50% 0;
+  scale: var(--film-scale, 1);
+}
+
+.talk-page__screen .film {
+  border-radius: var(--film-r);
+}
+
+/* It stays, and is drawn as large as the scroll says. Its place is as high as ever: what is under it doesn't move, and
+   through what the film leaves of it one can press what goes by there */
+.talk-page:not([data-film='home']) .talk-page__film {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--film-gap));
+  z-index: 3;
+  pointer-events: none;
+}
+
+.talk-page:not([data-film='home']) .talk-page__screen {
+  pointer-events: auto;
+  will-change: transform;
+}
+
+/* Paper behind it, as wide as the window (a border's image makes no page wider): what goes by goes by beneath it, and
+   comes out from under it softly */
+.talk-page:not([data-film='home']) .talk-page__film::before,
+.talk-page__sill {
+  border-image: conic-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+.talk-page:not([data-film='home']) .talk-page__film::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--film-low);
+  border-image-outset: var(--film-gap) 100vw 0;
+}
+
+.talk-page__sill {
+  position: absolute;
+  inset: var(--film-low) 0 auto;
+  display: none;
+  height: calc(var(--film-rim) + var(--sill));
+  pointer-events: none;
+}
+
+.talk-page[data-film-low] .talk-page__sill {
+  display: block;
+}
+
+.talk-page__sill > * {
+  pointer-events: auto;
+}
+
+.talk-page__sill::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 14px;
+  border-image: linear-gradient(var(--paper), transparent) fill 0 / 0 / 0 100vw;
+}
+
+/* A design has taken the film over the page (useEvening.js) */
+.talk-page .talk-page__film:has(> [data-lifted]) {
+  z-index: calc(var(--z-tabbar) + 2);
+}
+
+.talk-page .talk-page__film:has(> [data-lifted])::before,
+.talk-page__screen[data-lifted] ~ .talk-page__sill {
+  visibility: hidden;
+}
+
+/* Reduced motion: it goes by with the page until so much of it is left as the small one shows, which then stays */
+@media (prefers-reduced-motion: reduce) {
+  .talk-page:not([data-film='home'], [data-film-low]) .talk-page__film {
+    top: calc(var(--nav-h) + var(--film-gap) + var(--film-low) - var(--film-h));
+  }
+}
+
+/* ---------- Under it ---------- */
 .talk-page__body {
   display: grid;
   grid-template-areas: var(--page-areas);
-  grid-template-columns: var(--page-columns);
-  grid-template-rows: var(--page-rows);
-  column-gap: var(--page-gap);
-}
-
-.talk-page__main {
-  display: var(--main);
-  grid-area: main;
-}
-
-/* It stays within its area, which is as high as what is beside it */
-.talk-page__stays {
-  position: var(--main-place);
-  top: var(--film-top);
-  display: var(--main);
-}
-
-.talk-page__film {
-  position: var(--film-place);
-  top: var(--film-top);
-  z-index: var(--film-z);
-  grid-area: film;
-  align-self: start;
-  margin-inline: calc(var(--film-bleed) * -1);
-}
-
-.talk-page__film::before {
-  content: var(--film-paper);
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-}
-
-.talk-page__film .film {
-  border-radius: var(--film-r);
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--words-w);
+  margin-inline: auto;
 }
 
 .talk-page__about {
   grid-area: about;
 }
 
-.talk-page__about,
-.talk-page__asked {
-  opacity: var(--beside-light);
-  /* Between the two it is there */
-  visibility: var(--beside-seen, visible);
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    visibility var(--dur);
-}
-
-/* The whole of its area, so what is sticky in it stays as long as that is in sight */
 .talk-page__read {
   grid-area: read;
   min-width: 0;

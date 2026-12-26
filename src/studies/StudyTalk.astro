@@ -60,7 +60,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
       <div class="study-talk" aria-hidden="true">
         <div class:list={['talk-page container', ReadPanel.root]}>
           <div class="talk-page__top"><span class="talk-page__back"></span></div>
-          <div class="talk-page__body"><div class="talk-page__main"><div class="talk-page__stays"><div class="talk-page__film" id="film-waits"><TalkStill talk={content.talk} className="film" soon /></div></div></div></div>
+          <div class="talk-page__film" id="film-waits"><div class="talk-page__screen"><TalkStill talk={content.talk} className="film" soon /></div></div>
         </div>
       </div>
       <script is:inline>

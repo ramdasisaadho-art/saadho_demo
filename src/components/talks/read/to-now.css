@@ -1,0 +1,28 @@
+/* The way back to what is being said, under the film that stays (ToNow.jsx) */
+.to-now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  margin-inline: auto;
+  padding: 0 16px;
+  color: var(--clay-600);
+  opacity: 0;
+  visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.to-now.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .to-now:hover {
+    color: var(--clay-700);
+  }
+}

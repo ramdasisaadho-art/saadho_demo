@@ -1,11 +1,11 @@
-/* Reading what is said on a sheet of paper that opens under its title (ReadPanel.jsx). Whether it lies open is
-   `is-open` or `is-shut`; `is-free`, before anyone has chosen, it is shut under the film and open beside it */
+/* Reading what is said on a sheet of paper that opens under its title (ReadPanel.jsx): `is-open` or `is-shut` */
 .read-panel {
   --head-h: 64px;
   --pad: 20px;
   --open: 0;
   --rows: 0fr;
   position: relative;
+  margin-top: 28px;
   border-radius: var(--r-lg);
   background: var(--paper-grain), var(--paper-sheet);
   box-shadow:
@@ -121,32 +121,18 @@
   --tabs-place: 12px;
 }
 
-/* The way back to what is being said, over the foot of what is read */
-.read-panel__back {
+/* Its head stays under what stays at the top of the screen, as the page goes by */
+.read-panel.is-open .read-panel__head {
   position: sticky;
-  bottom: calc(var(--said-foot, 0px) + 14px);
-  z-index: 2;
-  display: block;
-  width: fit-content;
-  min-height: 44px;
-  margin: 0 auto 14px;
-  padding: 0 20px;
-  border: 1px solid var(--clay-outline);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-  color: var(--clay-600);
+  top: var(--film-foot);
+  transition: top var(--dur-slow) var(--ease);
 }
 
-/* Under the film: its head stays under the film as the page goes by */
-@media (max-width: 859px) {
-  .read-panel.is-open .read-panel__head {
-    position: sticky;
-    top: var(--panel-head-top, var(--nav-h));
-  }
+.read-panel-page {
+  --said-top: calc(var(--film-foot) + 64px);
 }
 
-@media (min-width: 700px) and (max-width: 859px) {
+@media (min-width: 700px) {
   /* A wide line, read with the page's own letters */
   .read-panel {
     --pad: 28px;
@@ -163,116 +149,9 @@
   }
 }
 
-/* Beside the film: as tall as the screen has room for, and it scrolls by itself */
-@media (min-width: 860px) {
-  .read-panel.is-free {
-    --open: 1;
-    --rows: 1fr;
-  }
-
-  .read-panel {
-    display: flex;
-    flex-direction: column;
-    max-height: var(--panel-h, 640px);
-  }
-
-  .read-panel__head {
-    flex: none;
-  }
-
-  .read-panel__paper {
-    flex: 0 1 auto;
-    min-height: 0;
-  }
-
-  .read-panel.is-free .read-panel__paper {
-    visibility: visible;
-  }
-
-  .read-panel__text {
-    overflow: hidden auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-    mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
-  }
-
-  .read-panel__back {
-    position: absolute;
-    bottom: 14px;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-  }
-}
-
-/* The page around it. Under the film the paper stands between what the talk is about and the questions */
-@media (max-width: 859px) {
-  .read-panel-page {
-    --panel-head-top: var(--nav-h);
-    --said-top: calc(var(--panel-head-top) + 64px);
-    --said-foot: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 26px);
-  }
-
-  .read-panel {
-    margin-top: 28px;
-  }
-}
-
 @media (max-width: 699px) {
   .read-panel {
     margin-inline: -8px;
-  }
-}
-
-/* Someone who reads keeps the film in sight, on a screen tall enough for both */
-@media (max-width: 859px) and (max-aspect-ratio: 3/4) {
-  .read-panel-page:has(.read-panel.is-open) {
-    --film-place: sticky;
-    --film-z: 3;
-    --film-top: var(--nav-h);
-    --panel-head-top: calc(var(--nav-h) + var(--film-h));
-  }
-}
-
-/* Beside the film it stays there as the words under the film go by */
-@media (min-width: 860px) {
-  .read-panel-page {
-    --page-w: var(--container);
-    --main: block;
-    --page-areas: 'main read' 'asked read';
-    --page-rows: auto 1fr;
-    --page-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-    --page-gap: 28px;
-    /* What the bottom bar takes, where there is one */
-    --bar: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
-    --panel-top: 16px;
-  }
-
-  .read-panel {
-    --panel-h: min(100dvh - var(--nav-h) - var(--bar) - 80px, 720px);
-    position: sticky;
-    top: calc(var(--nav-h) + var(--panel-top));
-  }
-
-  /* The paper folded away, the questions come up in its place */
-  .read-panel-page:has(.read-panel.is-shut) {
-    --page-areas: 'main read' 'main asked';
-    --asked-space: 32px;
-  }
-
-  .read-panel.is-shut {
-    position: relative;
-    top: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .read-panel-page {
-    --page-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
-    --page-gap: 56px;
-    --bar: 24px;
-    --panel-top: 24px;
   }
 }
 
@@ -294,7 +173,7 @@
 @media (scripting: none) {
   .read-panel {
     --open: 1;
-    --page-rows: 1fr;
+    --rows: 1fr;
   }
 
   .read-panel__paper {
