@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useWordsAlong } from '#studies/talk/useWordsAlong.js';
-import { useReadingSheet } from './useReadingSheet.js';
+import { useReadingSheet } from '#studies/talk/useReadingSheet.js';
 
 /**
  * useReadingSheet for a design whose sentences stand under each other in a room and go along with what is being said

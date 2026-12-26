@@ -3,7 +3,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { marksOf } from './ReadingSheet.jsx';
+import { marksOf } from '#studies/talk/ReadingSheet.jsx';
 import './sentences.css';
 
 /**

@@ -4,10 +4,10 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
+import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
 import { pageOf, usePages } from './usePages.js';
-import { useReadingSheet } from './useReadingSheet.js';
-import { useSteps } from './useSteps.js';
+import { useReadingSheet } from '#studies/talk/useReadingSheet.js';
+import { useSteps } from '#studies/talk/useSteps.js';
 import './read-leaf.css';
 
 /** A sentence as it is measured: in the paragraph it belongs to, as Leaf draws it. */

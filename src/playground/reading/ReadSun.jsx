@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import './read-sun.css';
