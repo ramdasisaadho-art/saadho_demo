@@ -48,8 +48,8 @@ export function slips(asked, vocabulary, most = asked.length < 8 ? 1 : 2) {
 }
 
 /** The words of a vocabulary that are taken for the one asked for: { fits: Map(place in the list → fit), isGuess }.
-    `isGuess`: none fits it, and these are a letter or two away. */
-export function takenFor(word, vocabulary) {
-  const fits = fitting(word, vocabulary);
+    `isGuess`: none fits it, and these are a letter or two away. fitted: how words fit where names are known (names.js). */
+export function takenFor(word, vocabulary, fitted = fitting) {
+  const fits = fitted(word, vocabulary);
   return fits.size ? { fits, isGuess: false } : { fits: slips(word, vocabulary), isGuess: true };
 }

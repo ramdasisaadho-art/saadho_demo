@@ -34,18 +34,18 @@ export function ListOrFound({ list, found, finds, turns, place }) {
 }
 
 /** While `on`, what it holds stays as it was last drawn. */
-const Still = memo(({ children }) => children, (_, { on }) => on);
+export const Still = memo(({ children }) => children, (_, { on }) => on);
 
 /**
  * Whether what is typed has had an answer since something was typed at all: other letters keep the answer
  * before them in sight, an emptied field begins anew.
- * Returns { isAnswered, answered() }
+ * Returns { answer, answered(answer) }: the last answer (found/useFound.js), null until there is one
  */
 export function useAnswered(q) {
-  const [has, setHas] = useState(false);
+  const [answer, setAnswer] = useState(null);
   const isTyped = Boolean(q?.trim());
-  if (has && !isTyped) setHas(false);
-  return { isAnswered: has && isTyped, answered: useCallback(() => setHas(true), []) };
+  if (answer && !isTyped) setAnswer(null);
+  return { answer: isTyped ? answer : null, answered: useCallback((given) => setAnswer(given), []) };
 }
 
 /**
