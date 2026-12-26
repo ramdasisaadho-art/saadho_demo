@@ -23,13 +23,13 @@ export function TalkSubjects({ talk }) {
   );
 }
 
-/** A question asked in it, by its flame. */
-export function TalkQuestion({ question }) {
+/** A question asked in it, by its flame. named: a heading over it says already what it is */
+export function TalkQuestion({ question, named = false }) {
   const { words } = useTalksContext();
   return (
     <p className="talk-question t-statement-s" lang={langOf(question)}>
       <Ornament name="flame" className="talk-question__flame" />
-      <span className="visually-hidden">{words.card.asked}: </span>
+      {!named && <span className="visually-hidden">{words.card.asked}: </span>}
       <span className="cut">{question}</span>
     </p>
   );
