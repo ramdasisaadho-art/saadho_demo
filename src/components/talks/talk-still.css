@@ -5,6 +5,7 @@
      --still-ground  what is under it, until it has come
      --still-scale   how near it is drawn
      --mist-mask     the same melt, on a sheet of its own before the picture, which can be drawn aside
+     --mist-room     how far that sheet goes on under the picture's foot, so that its melt can wait there
      --mist-to       how far that sheet is drawn, and --still-to the picture under it (a translate)
      --mist-pace     how long they take
      --done-at       how high over its foot the line of what was watched runs */
@@ -19,7 +20,7 @@
 
 .talk-still picture {
   display: block;
-  height: 100%;
+  height: calc(100% + var(--mist-room, 0px));
   mask-image: var(--mist-mask, none);
   translate: var(--mist-to, none);
   transition: translate var(--mist-pace, 0s);
@@ -27,7 +28,7 @@
 
 .talk-still img {
   width: var(--still-w, 100%);
-  height: 100%;
+  height: calc(100% - var(--mist-room, 0px));
   margin-left: auto;
   object-fit: cover;
   object-position: var(--still-at, 50% 50%);
