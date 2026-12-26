@@ -47,6 +47,49 @@
   opacity: 0.4;
 }
 
+.has-found .find-line__talks {
+  padding-top: 10px;
+}
+
+/* The field stays at hand: over what is found, and over the films where it was opened from the bar */
+.is-finding .find-line__head,
+.is-leaving .find-line__head {
+  position: sticky;
+  z-index: var(--z-page-bar);
+  top: var(--nav-h);
+}
+
+/* The page's paper from edge to edge, and a little under it */
+.is-pinned .find-line__row,
+.is-pinned .find-line__line {
+  border-image: conic-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw 10px;
+}
+
+/* In the bar's place: it comes from under the bar, whose name is said already */
+.is-deep .find-line__title,
+.is-leaving .find-line__title {
+  visibility: hidden;
+}
+
+.is-deep .find-line__line {
+  animation: find-line-in var(--dur-draw) var(--ease-tone) backwards;
+}
+
+@keyframes find-line-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.find-line__head {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-leaving .find-line__head {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- The line ---------- */
 .find-line__line {
   display: flex;

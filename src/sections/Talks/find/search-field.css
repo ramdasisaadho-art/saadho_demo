@@ -106,3 +106,17 @@
   align-self: stretch;
   width: var(--pen, 20px);
 }
+
+.search-field--large label {
+  position: absolute;
+  width: 0;
+}
+
+/* A title's lines are close, and Safari cuts what stands out of one: Hindi does */
+.search-field--large .search-field__words {
+  line-height: var(--type-body-lh);
+}
+
+.search-field--large .search-field__words::placeholder {
+  font: var(--font-body);
+}

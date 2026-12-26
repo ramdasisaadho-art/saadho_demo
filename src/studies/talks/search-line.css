@@ -4,7 +4,8 @@
    Reduced motion: --motion is 0, nothing goes along, and the one turns into the other by light. */
 .search-line {
   --sign: 20px;
-  --pace: var(--dur-slow) var(--ease-calm);
+  --slow: 480ms;
+  --pace: var(--slow) var(--ease-calm);
   /* The magnifier's way */
   --way: calc(100cqw - var(--sign));
   position: relative;
@@ -40,7 +41,8 @@
 
 .search-line__field {
   position: absolute;
-  inset: 0 0 auto;
+  /* The × has its own place */
+  inset: 0 48px auto 0;
   mask-image: linear-gradient(90deg, transparent calc(100cqw + var(--sign)), #000 calc(100cqw + var(--sign) + 12px));
   mask-position: calc(-100cqw + var(--way) * var(--motion)) 0;
   opacity: var(--motion);
@@ -65,7 +67,7 @@
     opacity var(--dur-draw) var(--ease-tone);
 }
 
-.is-open > .search-line__stroke {
+.search-line.is-open > .search-line__stroke {
   clip-path: inset(0);
   opacity: 1;
 }
@@ -110,7 +112,7 @@
 
 .search-line__glass {
   transition:
-    translate calc(var(--dur-slow) * var(--motion)) var(--ease-calm),
+    translate calc(var(--slow) * var(--motion)) var(--ease-calm),
     color var(--dur) var(--ease);
 }
 
@@ -137,10 +139,71 @@
   transition-delay: 160ms;
 }
 
+/* ---------- Written where the title stood ---------- */
+.search-line--large > .search-line__stands,
+.search-line--large > .search-line__field {
+  mask: none;
+}
+
+.search-line--large > .search-line__field {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.search-line--large.is-open > .search-line__field {
+  opacity: 1;
+  transition: opacity var(--dur-draw) var(--ease-tone) 120ms;
+}
+
+.search-line--large > .search-line__stands {
+  transition: opacity var(--dur-draw) var(--ease-tone) 120ms;
+}
+
+.search-line--large.is-open > .search-line__stands {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.search-line--large > .search-line__stroke {
+  clip-path: inset(0 calc(100% * var(--motion)) 0 0);
+}
+
+.search-line--large .search-line__glass {
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    color var(--dur) var(--ease);
+}
+
+.search-line--large.is-open .search-line__glass {
+  translate: none;
+  opacity: 0;
+}
+
+/* Near it, the brush is set down: the line's beginning, under the magnifier, which leans the way it will go */
 @media (hover: hover) {
   .search-line__press:hover {
     color: var(--clay-600);
   }
+
+  .search-line:not(.is-open, .search-line--large) > .search-line__press:hover .search-line__glass {
+    translate: calc(-4px * var(--motion)) 0;
+    transition-duration: var(--dur-release);
+  }
+
+  .search-line:not(.is-open, .search-line--large):has(> .search-line__press:hover) > .search-line__stroke {
+    clip-path: inset(0 0 0 calc((100% - 34px) * var(--motion)));
+    transition-duration: var(--dur-release);
+  }
+}
+
+/* The press sinks in */
+.search-line__signs {
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.search-line__press:active .search-line__signs {
+  scale: calc(1 - 0.12 * var(--motion));
+  transition-duration: var(--dur-press);
 }
 
 @media (min-width: 1024px) {

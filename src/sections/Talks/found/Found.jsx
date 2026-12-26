@@ -63,9 +63,9 @@ function Results({ asked, kind, talks, chosen, within, topics, first, ask, choos
   const list = useRef(null);
   const { older: more } = useListGrown(list, answer?.list?.length ?? 0);
 
-  // Each time: the same words may be asked again
+  // Each time: the same words may be asked again. That one letter finds nothing is no answer
   useLayoutEffect(() => {
-    if (answer?.asked === asked) onAnswer?.();
+    if (answer?.asked === asked && (answer.failed || answer.counts.all || asked.length > 1)) onAnswer?.();
   });
 
   if (!answer) return null;

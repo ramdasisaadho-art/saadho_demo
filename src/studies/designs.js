@@ -53,7 +53,7 @@ import { FindCorner } from './talks/FindCorner.jsx';
 import { FindHours } from './talks/FindHours.jsx';
 import { FindLands } from './talks/FindLands.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
-import { FindLine } from './talks/FindLine.jsx';
+import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
 import { FindMarks } from './talks/FindMarks.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { FindSentence } from './talks/FindSentence.jsx';
@@ -120,6 +120,8 @@ export const STUDIES = {
       hours: { Find: FindHours },
       // One small line of words over the films; every subject unfolds under it, in the page
       line: { Find: FindLine },
+      // The same; what is looked for is written where the title stood, in its letters
+      'line-title': { Find: FindLineTitle },
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }

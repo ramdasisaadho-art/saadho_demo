@@ -9,18 +9,20 @@ import './search-line.css';
  * magnifier at its right end goes to the left end and draws the brush's line behind it; over what it passes
  * the title goes and the words of the field come. Where it stood is the ×. All of it is there all the time,
  * so a press halfway turns it from where it is.
+ * large:    another way: what is looked for is written where the title stood, in its letters. The line is drawn
+ *           from under the title on, and the magnifier goes by light
  * children: what stands in it;  finding: it is being searched in
  * subject:  what the search stays in, told in the field once the head no longer tells it
  * onOpen:   the press on the magnifier (useSeek);  ref: the input
  * words, search, choose: the head's own (src/sections/Talks/find/README.md)
  * It is as wide as what it stands in, and its way is measured by that.
  */
-export function SearchLine({ words, search, choose, subject, finding, onOpen, className, children, ref }) {
+export function SearchLine({ words, search, choose, subject, finding, large, onOpen, className, children, ref }) {
   // What was typed goes with the field, not before it
   const [last, setLast] = useState('');
   if (finding && last !== search.q) setLast(search.q);
   return (
-    <div className={cx('search-line', finding && 'is-open', className)}>
+    <div className={cx('search-line', finding && 'is-open', large && 'search-line--large', className)}>
       <div className="search-line__stands" inert={finding}>{children}</div>
       <div className="search-line__field" inert={!finding}>
         <SearchField
@@ -31,6 +33,7 @@ export function SearchLine({ words, search, choose, subject, finding, onOpen, cl
           placeholder={subject ? words.search.within : undefined}
           open={finding}
           bare
+          large={large}
           onClose={search.close}
         />
       </div>

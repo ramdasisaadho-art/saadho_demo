@@ -10,12 +10,13 @@ import './search-field.css';
  * line:     no box, only the brush's line under it
  * bare:     only what is written: the line and the signs at its ends are the head's own. It leaves room for the
  *           magnifier, and the subject on show stands after the words, which so never move
+ * large:    what is written has a title's letters, and begins at the edge
  * placeholder: in place of the usual one
  * onOpen:   it was pressed, before anything is typed
  * onClose:  its × was pressed, or Escape
  * ref:      the input
  */
-export function SearchField({ words, search, subject, choose, open, line, bare, placeholder, onOpen, onClose, className, ref }) {
+export function SearchField({ words, search, subject, choose, open, line, bare, large, placeholder, onOpen, onClose, className, ref }) {
   const id = useId();
   const say = words.search;
   const within = open && subject && (
@@ -35,7 +36,7 @@ export function SearchField({ words, search, subject, choose, open, line, bare, 
   return (
     <form
       role="search"
-      className={cx('search-field', line && 'search-field--line', bare && 'search-field--bare', className)}
+      className={cx('search-field', line && 'search-field--line', bare && 'search-field--bare', large && 'search-field--large', className)}
       onSubmit={(e) => {
         e.preventDefault();
         ref.current.blur();
@@ -49,7 +50,7 @@ export function SearchField({ words, search, subject, choose, open, line, bare, 
       <input
         id={id}
         ref={ref}
-        className="search-field__words t-body"
+        className={cx('search-field__words', large ? 't-title' : 't-body')}
         type="search"
         enterKeyHint="search"
         autoComplete="off"
