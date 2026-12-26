@@ -10,18 +10,19 @@ import './talk-row.css';
  * On a narrow screen a row with a square picture; on a laptop the picture stands over the words.
  * large:    the newest, at the head of the list: the whole picture, a larger title
  * title:    the title drawn another way (the words searched for marked)
+ * href:     where it leads, if not to its page as it is
  * describedBy: the id of what is read out with the title
  * children: between the title and the small line (why the search found it)
  */
-export function TalkRow({ talk, large = false, soon = false, title, describedBy, children }) {
+export function TalkRow({ talk, large = false, soon = false, title, href = `/talks/${talk.id}`, describedBy, children, ...rest }) {
   const { words, features } = useTalksContext();
   const { done } = placeIn(useKept(), talk);
   return (
-    <article className={cx('talk-row', 'arrive', large && 'talk-row--large')}>
+    <article className={cx('talk-row', 'arrive', large && 'talk-row--large')} {...rest}>
       <TalkStill talk={talk} square={!large} done={features.resume ? done : undefined} soon={soon} />
       <div className="talk-row__text">
         <h2 className={large ? 't-heading' : 't-statement-s'}>
-          <a className="talk-row__link" href={`/talks/${talk.id}`} lang={langOf(talk.title)} aria-describedby={describedBy}>{title ?? talk.title}</a>
+          <a className="talk-row__link" href={href} lang={langOf(talk.title)} aria-describedby={describedBy}>{title ?? talk.title}</a>
         </h2>
         {children}
         <p className="talk-row__meta t-meta">{metaOf(talk, words.list)}</p>

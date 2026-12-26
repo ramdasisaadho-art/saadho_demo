@@ -185,6 +185,8 @@ export const STUDIES = {
       // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
       dusk: { Read: ReadDusk },
     },
+    // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
+    next: {},
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

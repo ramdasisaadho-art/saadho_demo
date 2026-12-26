@@ -1,0 +1,67 @@
+/* The way from one talk's page to another's (wayOver.js). Only they have this rule, and both pages need it, so
+   nowhere else on the site does a page change so.
+   Reduced motion: the page simply changes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.talk-page__film {
+  view-transition-name: film;
+}
+
+:root[data-way-over] .talk-page__film {
+  view-transition-name: none;
+}
+
+:root[data-way-over] [data-goes-over] {
+  view-transition-name: film;
+}
+
+::view-transition-group(film) {
+  z-index: 1;
+  animation-duration: var(--dur-unfold);
+  animation-timing-function: var(--ease-unfold);
+}
+
+/* One picture throughout: the pressed one stays whole, and the film with its sign comes over it. Each fills the place,
+   however it was cut (both of a browser's own would melt into each other, and be too bright between) */
+::view-transition-old(film),
+::view-transition-new(film) {
+  overflow: clip;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(film) {
+  animation: film-corners var(--dur-unfold) var(--ease-unfold) both;
+}
+
+::view-transition-new(film) {
+  animation:
+    film-corners var(--dur-unfold) var(--ease-unfold) both,
+    film-comes var(--dur-unfold) var(--ease-tone) both;
+}
+
+/* Where it is cut its corners are soft too; at the end the film has its own */
+@keyframes film-corners {
+  from {
+    border-radius: var(--r-md);
+  }
+}
+
+@keyframes film-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The one page goes as the other comes, quickly in the middle of the way, so their words are not read through each other */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur);
+  animation-delay: calc((var(--dur-unfold) - var(--dur)) / 2);
+  animation-timing-function: var(--ease-tone);
+}

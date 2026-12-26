@@ -3,10 +3,18 @@ import { getEntry } from 'astro:content';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { paintingNamed } from '#lib/images.js';
 import { talkPages } from '#lib/talks/talkPages.js';
+import { TalkStill } from '#components/talks/TalkStill.jsx';
+import { ReadPanel } from '#components/talks/read/ReadPanel.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
 import Study from './Study.jsx';
 import StudySection from './StudySection.jsx';
+// For the film's place before the study is drawn
+import '#components/talks/film.css';
+import '#components/talks/read/read-panel.css';
+import '#components/talks/talk-page.css';
+import '#components/talks/way-over.css';
+import './study-talk.css';
 
 /**
  * A talk's own page with its designs to choose between, at /study/talks/ and the talk's name (StudyPage.astro
@@ -19,13 +27,35 @@ const { theme, marks } = page;
 // The valley of the talks' head and its night, for the design `dusk`
 const { daybreak } = (await getEntry('talksPage', 'talks')).data;
 const words = { ...content.words, daybreak: { ...daybreak, painting: await paintingNamed(daybreak.painting) } };
+// What the designs of `next` being tried need besides what the page has: each a prop of theirs
+const forNext = {};
 const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 ---
 
 <SiteLayout page={{ ...page, title: `Study: ${page.title}` }} address="/talks">
+  <link slot="head" rel="expect" href="#film-waits" blocking="render" />
   <main id="main">
     <div class="page-part">
-      <StudySection client:only="react" kind="talk" picked={talk.parts} design={own} content={{ ...content, words, base: '/study/talks' }} page={{ theme, marks }}>
+      {/* The study is drawn by its script alone, later than the browser looks for the film that a pressed picture
+          becomes (components/talks/wayOver.js): until then the film's place stands here by itself */}
+      <div class="study-talk" aria-hidden="true">
+        <div class:list={['talk-page container', ReadPanel.root]}>
+          <div class="talk-page__top"><span class="talk-page__back"></span></div>
+          <div class="talk-page__body"><div class="talk-page__main"><div class="talk-page__stays"><div class="talk-page__film" id="film-waits"><TalkStill talk={content.talk} className="film" soon /></div></div></div></div>
+        </div>
+      </div>
+      <script is:inline>
+        {
+          const film = document.currentScript.previousElementSibling;
+          const drawn = async () => {
+            while (!film.parentElement.querySelector('.study-section')) await new Promise(requestAnimationFrame);
+          };
+          const go = (over) => Promise.all([drawn(), over]).then(() => film.remove());
+          if ('onpagereveal' in window) addEventListener('pagereveal', (e) => go(e.viewTransition?.finished.catch(() => {})), { once: true });
+          else go();
+        }
+      </script>
+      <StudySection client:only="react" kind="talk" picked={talk.parts} design={own} content={{ ...content, words, forNext, base: '/study/talks' }} page={{ theme, marks }}>
         {said.map(({ language, lines }) => <SaidLines slot="lines" language={language} lines={lines} />)}
       </StudySection>
     </div>
