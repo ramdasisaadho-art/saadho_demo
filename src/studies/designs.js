@@ -110,7 +110,7 @@ export const STUDIES = {
       poem: { Find: FindPoem },
       // One small line of words over the films; every subject unfolds under it, in the page
       line: { Find: FindLine },
-      // The same; what is looked for is written where the title stood, in its letters
+      // The same; what is looked for is written where the title stood, in its letters, on the words' own line
       'line-title': { Find: FindLineTitle },
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").

@@ -44,6 +44,7 @@ nothing has the page as it is.
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 | `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight |
+| `saysSubjects` | with `keepsList`: the head says the subjects a search finds, and offers some where nothing is found, so what is found leaves both out. `search.answer` is the last answer (`found/useFound.js`: its `asked`, `subjects`, `counts`), `null` until there is one |
 
 A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
 room over the talks, the newest from edge to edge on a phone, or as large as ever in a list that has closed up beside
@@ -68,6 +69,9 @@ In `src/studies/talks/`, for heads being tried:
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
 - `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
+  Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
+  after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
+  `WrittenTitle`: "Talks", and "on Love" written after it.
   `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
   `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
 

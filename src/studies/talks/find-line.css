@@ -4,13 +4,6 @@
   padding-bottom: var(--section-y);
 }
 
-.find-line__title {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  outline: none;
-}
-
 /* ---------- The language and the length, once they are set: said after the title ---------- */
 .find-line__set {
   display: flex;
@@ -63,6 +56,27 @@
   border-image: conic-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw 10px;
 }
 
+/* As one reads on in what is found, only the search stays at hand */
+.find-line__line {
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility var(--dur);
+}
+
+.has-found.is-pinned .find-line__line:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Where the words were, a press goes to what is under them */
+.has-found.is-pinned .find-line__head {
+  pointer-events: none;
+}
+
+.has-found.is-pinned .find-line__head > * {
+  pointer-events: auto;
+}
+
 /* In the bar's place: it comes from under the bar, whose name is said already */
 .is-deep .find-line__title,
 .is-leaving .find-line__title {
@@ -91,7 +105,8 @@
 /* ---------- The line ---------- */
 .find-line__line {
   display: flex;
-  align-items: center;
+  /* What is found may take two lines */
+  align-items: flex-start;
   gap: 20px;
   margin-bottom: 12px;
 }

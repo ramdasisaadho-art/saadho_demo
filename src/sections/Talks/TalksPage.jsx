@@ -20,7 +20,7 @@ import './talks-page.css';
 // If it can't be fetched, the words say so (Lost)
 const Found = lazy(() => importFound().catch(() => ({ default: Lost })));
 function Lost({ onAnswer }) {
-  useEffect(() => onAnswer?.(), [onAnswer]);
+  useEffect(() => onAnswer?.({ failed: true }), [onAnswer]);
   return <p role="status">{useTalksContext().words.search.failed}</p>;
 }
 
@@ -45,9 +45,9 @@ export function TalksPage({
   const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
   const { words } = context;
   const { total, narrowed } = list;
-  const { isAnswered, answered } = useAnswered(found?.q);
+  const { answer, answered } = useAnswered(found?.q);
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
-  const finds = Find.keepsList ? isAnswered : Boolean(found);
+  const finds = Find.keepsList ? Boolean(answer) : Boolean(found);
   const cards = useRef(null);
   const way = useWay(list, cards);
   // How many there are is the head's to say, if it asks; that there are none is said here
@@ -59,7 +59,7 @@ export function TalksPage({
   const results = found && (
     <div className="talks__found">
       <Suspense>
-        <Found {...found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} />
+        <Found {...found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} bare={Find.saysSubjects} />
       </Suspense>
     </div>
   );
@@ -106,7 +106,7 @@ export function TalksPage({
   return (
     <TalksContext.Provider value={context}>
       <div className="talks" data-wide={Find.wide || undefined}>
-        <Find {...head} search={{ ...head.search, finds }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
+        <Find {...head} search={{ ...head.search, finds, answer }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
           {drawn()}
         </Find>
         {!narrowed && !finds && (
