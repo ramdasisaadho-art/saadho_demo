@@ -103,6 +103,11 @@
     clip-path: inset(50%);
   }
 
+  [data-found~='plain'] .found__subjects + .found,
+  [data-found~='plain'] .found__kinds {
+    margin-top: 0;
+  }
+
   [data-found~='plain'] .found + .found {
     margin-top: 16px;
   }
