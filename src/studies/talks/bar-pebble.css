@@ -1,43 +1,146 @@
-/* A pebble of paper at the screen's top (BarPebble.jsx). It is paper through and through: glass over films
-   would have to be read against every one of them */
-.bar-pebble {
-  --pen: 13px;
+/* The pebble in the header (BarPebble.jsx). It is paper through and through: glass over films would have to be read
+   against every one of them. One window on that paper is all that changes shape, from the pebble's to an open
+   page's and between those (usePebbleShape.js has the numbers); so a press halfway turns it from where it is. The words
+   of the line, and what stands on a page, keep to its upper left corner, for all go at one pace. Its times and easings are those of the forms' sheet.
+   Reduced motion: the shape is there at once, and what is on it comes and goes by light. */
+
+/* The room a list that begins anew leaves under the header: some air, or what hangs there of the pebble, and air */
+:root:has(.pebble) {
+  --bar-h: 16px;
+}
+
+:root[data-nav-layout='full']:has(.pebble) {
+  --bar-h: 46px;
+}
+
+.pebble {
   --high: 46px;
+  /* The most it could ever show, in px: Safari goes wrong between two clips that are part of a height in % */
+  --whole: 2000px;
+  /* What moves the paper: folding; the words on it go first */
+  --pace: var(--fold) 40ms;
+  color: var(--ink);
+}
+
+.pebble.is-open {
+  --pace: var(--unfold);
+}
+
+.pebble__beside {
   position: fixed;
-  z-index: var(--z-page-bar);
-  top: 10px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  height: var(--high);
-  padding-inline: 8px 4px;
-  border-radius: calc(var(--high) / 2);
+  inset: 0;
+  background: color-mix(in srgb, var(--shade) 5%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+  touch-action: none;
+}
+
+.is-open > .pebble__beside {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: var(--dur-unfold);
+}
+
+/* ---------- The paper ---------- */
+.pebble__paper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--whole);
   background: var(--paper-sheet);
-  box-shadow: var(--shadow-pop);
+  clip-path: inset(var(--t, 0) var(--right, 0) calc(var(--whole) - var(--t, 0px) - var(--h, 0px)) var(--l, 0) round var(--r, 0));
   opacity: 0;
   visibility: hidden;
-  translate: -50% calc(-12px * var(--motion));
+  translate: 0 calc(-8px * var(--motion));
   transition:
+    clip-path var(--pace),
     opacity var(--dur) var(--ease-tone),
     translate var(--dur-slow) var(--ease),
     visibility 0s var(--dur);
 }
 
-.bar-pebble.is-on {
+/* It comes as the head has left, and as Sign in is nearly gone from its place on a phone */
+.pebble.is-here > .pebble__paper {
   opacity: 1;
   visibility: visible;
-  translate: -50% 0;
-  transition-delay: 0s;
+  pointer-events: auto;
+  translate: none;
+  transition:
+    clip-path var(--pace),
+    opacity var(--dur-draw) var(--ease-tone) 80ms,
+    translate var(--dur-slow) var(--ease) 80ms,
+    visibility 0s;
 }
 
-/* The header is back over it */
-.bar-pebble.is-under {
-  translate: -50% var(--nav-h);
+/* ---------- One shadow: the pebble's, or the open paper's. The window would cut one of the paper's own ---------- */
+.pebble__shade {
+  position: fixed;
+  top: var(--t, 0);
+  left: var(--l, 0);
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms var(--ease-tone);
 }
 
-.bar-pebble__search {
+.pebble__shade[data-on] {
+  opacity: 1;
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-fold);
+}
+
+.pebble__shade--rests {
+  top: var(--rt, 0);
+  left: var(--rl, 0);
+  width: var(--rw, 0);
+  height: var(--rh, 0);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-pop);
+}
+
+.pebble.is-here:not(.is-open) > .pebble__shade--rests {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-draw);
+}
+
+/* ---------- The line: the year, the subject, the magnifier ---------- */
+.pebble__line {
+  --pen: 13px;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 2 * (var(--gutter) + var(--logo-w) + 20px));
+  height: var(--high);
+  padding-inline: 8px 2px;
+  translate: var(--line-x, 0) var(--line-y, 0);
+  transition: translate var(--pace);
+}
+
+:root[data-nav-layout='full'] .pebble__line {
+  max-width: calc(100% - 2 * var(--gutter));
+}
+
+.pebble__words {
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+.pebble__year {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+.pebble__search {
   --pen: 19px;
   flex: none;
   display: grid;
@@ -47,15 +150,229 @@
   color: var(--clay-600);
 }
 
-@media (min-width: 600px) {
-  .bar-pebble {
-    padding-inline: 14px 8px;
+.pebble__search .pen-icon {
+  transition:
+    translate var(--pace),
+    rotate var(--dur) var(--ease),
+    scale var(--dur-release) var(--ease);
+}
+
+.pebble__line [aria-expanded] .pen-icon[class] {
+  transform-origin: 50% 50%;
+}
+
+/* What is open says so: its sign turns, and the others stand back */
+.pebble__line :is([data-opens='years'], [data-opens='subjects']) .pen-icon {
+  transition:
+    rotate var(--dur-release) var(--ease),
+    translate var(--dur) var(--ease);
+}
+
+.pebble__line :is([data-opens='years'], [data-opens='subjects'])[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+.pebble[data-open='years'] .bar-words__one,
+.pebble[data-open='subjects'] .pebble__year {
+  color: var(--ink-2);
+}
+
+.pebble .pebble__line [data-opens='subjects'][aria-expanded='true'] {
+  color: var(--ink);
+}
+
+/* The search: the words give way, and only the magnifier stays, on its way to the field's beginning */
+.pebble[data-open='search'] .pebble__words {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms var(--ease-tone),
+    visibility 0s 120ms;
+}
+
+.pebble[data-open='search'] .pebble__line {
+  pointer-events: none;
+}
+
+.pebble[data-open='search'] .pebble__search .pen-icon {
+  translate: calc(-1 * var(--back, 0px)) 0;
+}
+
+/* Near and pressed: one small movement each */
+@media (hover: hover) {
+  .pebble__line :is([data-opens='years'], [data-opens='subjects'])[aria-expanded='false']:hover .pen-icon {
+    translate: 0 calc(2px * var(--motion));
+  }
+
+  .pebble__search[aria-expanded='false']:hover .pen-icon {
+    rotate: calc(-10deg * var(--motion));
+  }
+
+  .pebble__year[data-opens]:hover {
+    color: var(--clay-600);
   }
 }
 
-/* Reduced motion: it is simply under the header, once that is there */
+.pebble__line button {
+  transition:
+    scale var(--dur-release) var(--ease),
+    color var(--dur) var(--ease-tone);
+}
+
+.pebble__line button:active {
+  scale: calc(1 - 0.04 * var(--motion));
+  transition-duration: var(--dur-press), var(--dur);
+}
+
+/* ---------- What it opens to ---------- */
+.pebble__page {
+  /* The paper's first line, and how far in its words stand */
+  --head: 58px;
+  --pad: 30px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 100%);
+  visibility: hidden;
+  translate: var(--l, 0) var(--t, 0);
+  /* What stood on it has gone by light */
+  transition:
+    translate var(--pace),
+    visibility 0s 120ms;
+}
+
+.pebble__page.is-open {
+  visibility: visible;
+  transition: translate var(--pace);
+}
+
+.pebble__on {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--room);
+}
+
+.pebble__on > * {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Its parts come one after another once there is room for them, and go together before the paper does */
+.pebble__comes {
+  --comes: 180ms;
+  opacity: 0;
+  translate: 0 calc(8px * var(--motion));
+  transition:
+    opacity 120ms var(--ease-tone),
+    translate 0s var(--dur-fold);
+}
+
+.is-open .pebble__comes {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) var(--comes),
+    translate var(--dur-slow) var(--ease) var(--comes);
+}
+
+@starting-style {
+  .is-open .pebble__comes {
+    opacity: 0;
+    translate: 0 calc(8px * var(--motion));
+  }
+}
+
+.pebble__close {
+  --pen: 15px;
+  position: absolute;
+  top: calc((var(--head) - 44px) / 2);
+  right: calc(var(--pad) - 14px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-2);
+  opacity: 0;
+  transition: opacity 120ms var(--ease-tone);
+}
+
+.is-open > .pebble__close {
+  opacity: 1;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) 240ms,
+    color var(--dur) var(--ease-tone);
+}
+
+.pebble__close .pen-icon {
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  .pebble__close:hover {
+    color: var(--clay-600);
+  }
+
+  .pebble__close:hover .pen-icon {
+    rotate: calc(90deg * var(--motion));
+  }
+}
+
+/* ---------- A phone: it stands at the header's end, in the place of Sign in, and says less ---------- */
+@media (max-width: 599px) {
+  .pebble {
+    --high: 44px;
+  }
+
+  .pebble__line {
+    max-width: calc(100% - var(--gutter) - var(--logo-w) - 22px);
+    padding-inline: 6px 0;
+  }
+
+  .pebble__line .bar-words .pen-icon {
+    display: none;
+  }
+
+  .pebble__line .bar-words__off .pen-icon {
+    display: block;
+  }
+
+  .pebble__year {
+    padding-inline: 10px 6px;
+  }
+
+  /* What is chosen has two short lines beside the logo */
+  .pebble__line .bar-words__one[data-chosen] {
+    --type-body-s-size: var(--type-meta-size);
+    --type-body-s-lh: 1.25;
+    margin-left: -4px;
+  }
+
+  .pebble__line .bar-words__one[data-chosen] .bar-words__off {
+    margin-inline: -14px -10px;
+  }
+
+  .pebble__page {
+    --head: 56px;
+    --pad: 22px;
+  }
+
+  .pebble :is(.pebble__on, .pebble__line) {
+    touch-action: pan-y;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bar-pebble {
-    transition-property: opacity, visibility;
+  .pebble {
+    /* Folding, the shape waits until what is on it has gone */
+    --pace: 0s linear var(--dur-quick);
+  }
+
+  .pebble.is-open {
+    --pace: 0s;
+  }
+
+  .is-open .pebble__comes {
+    --comes: 0s;
   }
 }

@@ -9,6 +9,28 @@ const LEAST = 220;
 /** The window is lower than itself by more than this: a keyboard stands in it. */
 const KEYBOARD = 120;
 
+/** How high a paper may be that stands `top` px under the window's top: down to the keyboard, or the bottom bar. */
+export function roomUnder(top, edge) {
+  const view = window.visualViewport;
+  const typing = window.innerHeight - view.height > KEYBOARD;
+  const bar = !typing && window.matchMedia(NAV_COMPACT).matches ? parseFloat(token('--tabbar-h')) : 0;
+  return Math.max(LEAST, view.offsetTop + view.height - top - edge - bar);
+}
+
+/** While `on`, a finger moves what is on the paper, where there is more of it ([data-scrolls]), and never the page. */
+export function useHeldPage(place, on) {
+  useEffect(() => {
+    if (!on) return;
+    const at = place.current;
+    const hold = (e) => {
+      const rows = e.target.closest('[data-scrolls]');
+      if (!rows || (rows.scrollHeight <= rows.clientHeight && rows.scrollWidth <= rows.clientWidth)) e.preventDefault();
+    };
+    at.addEventListener('touchmove', hold, { passive: false });
+    return () => at.removeEventListener('touchmove', hold);
+  }, [on, place]);
+}
+
 /**
  * How high the search's paper stands, and how high it may, in px, written on its place:
  *   --h     as high as what is on it, and while it is open never less than it was, so nothing breathes
@@ -30,13 +52,11 @@ export function usePaperRoom(place, paper, { isOpen, isPhone }) {
     const set = (name, px) => at.style.setProperty(name, `${Math.round(px)}px`);
 
     const measure = () => {
-      const typing = window.innerHeight - view.height > KEYBOARD;
-      const bar = !typing && window.matchMedia(NAV_COMPACT).matches ? parseFloat(token('--tabbar-h')) : 0;
       const edge = isPhone ? EDGE.phone : EDGE.else;
       const rests = at.getBoundingClientRect().top + paper.current.offsetTop;
       const top = isPhone ? view.offsetTop + edge : rests;
       set('--off', top - rests);
-      set('--room', Math.max(LEAST, view.offsetTop + view.height - top - edge - bar));
+      set('--room', roomUnder(top, edge));
     };
     const grow = () => set('--h', on.offsetHeight);
     const again = () => {
@@ -61,15 +81,5 @@ export function usePaperRoom(place, paper, { isOpen, isPhone }) {
     };
   }, [isOpen, isPhone, place, paper]);
 
-  // A finger moves what is on the paper, where there is more of it, and never the page
-  useEffect(() => {
-    if (!isOpen || !isPhone) return;
-    const at = place.current;
-    const hold = (e) => {
-      const rows = e.target.closest('.search-paper__rows');
-      if (!rows || rows.scrollHeight <= rows.clientHeight) e.preventDefault();
-    };
-    at.addEventListener('touchmove', hold, { passive: false });
-    return () => at.removeEventListener('touchmove', hold);
-  }, [isOpen, isPhone, place]);
+  useHeldPage(place, isOpen && isPhone);
 }
