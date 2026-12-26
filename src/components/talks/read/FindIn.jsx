@@ -8,18 +8,19 @@ import './find-in.css';
  * The field that finds a word in what is said in a talk. Enter goes on to the next, with Shift to the one before.
  * words, find: as a design is given them (README.md)
  * line:  without a box, on the brush's line, and with the way to the one before
+ * bare:  the words alone, for a design that draws the magnifier and the line round them itself
  */
-export function FindIn({ words, find, line }) {
+export function FindIn({ words, find, line, bare }) {
   return (
     <form
       role="search"
-      className={cx('find-in', line && 'find-in--line')}
+      className={cx('find-in', line && 'find-in--line', bare && 'find-in--bare')}
       onSubmit={(e) => {
         e.preventDefault();
         find.step(1);
       }}
     >
-      <PenIcon name="search" />
+      {!bare && <PenIcon name="search" />}
       <input
         ref={find.field}
         className="find-in__words t-body"
