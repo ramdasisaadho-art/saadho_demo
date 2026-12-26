@@ -132,7 +132,7 @@
 .is-moment {
   --sign-over: 1;
   --sign-fill: var(--cream-light);
-  --sign-ink: var(--clay-600);
+  --sign-ink: var(--shade);
   --sign: 34px;
   --sail: 11px;
   --sign-left: 12px;
@@ -172,7 +172,7 @@
   padding: 3px 12px;
   border: 1px solid var(--frost-edge);
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 66%, transparent);
+  background: color-mix(in srgb, var(--shade) 82%, transparent);
   transition: background-color var(--dur) var(--ease-tone);
 }
 
@@ -303,7 +303,7 @@
   display: block;
   padding: 0 42px 0 12px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 66%, transparent);
+  background: color-mix(in srgb, var(--shade) 82%, transparent);
   line-height: 34px;
 }
 
