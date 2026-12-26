@@ -59,6 +59,8 @@ import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
+import { SearchSky } from './talks/SearchSky.jsx';
+import { TagsBeads } from './talks/TagsBeads.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -117,9 +119,15 @@ export const STUDIES = {
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
-    tags: {},
+    tags: {
+      // Small beads of dark glass in one row under the search, in its night; "Every subject" is the last
+      beads: { Tags: TagsBeads },
+    },
     // Its search, at rest and in use: { Search }
-    search: {},
+    search: {
+      // One looks up: the valley sinks, and there is only night, a line to write on, and words
+      sky: { Search: SearchSky },
+    },
     // How every subject, language and length open: { Filters }
     filters: {
       // On a sheet across the page, every name in one look

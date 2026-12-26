@@ -44,8 +44,11 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   const compact = useMediaQuery(NAV_COMPACT);
   const seek = useSeek({ ...search, open: () => search.open({ atTop: true }) }, field);
   const within = !finding && Boolean(here);
+  if (within && pressed) hold(false);
   const held = pressed && !finding && !within;
-  const over = held || finding ? Search.over : undefined;
+  // What gives way to it, until what was found has gone again; while that stands there, there is no list
+  const over = held || finding || finds ? Search.over : undefined;
+  const listGives = Boolean(over?.includes('list')) && !finds;
   const room = useLeaving(within ? { name, inside, back, counts: Boolean(subject) } : null);
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
   useNightfall(head, within && name, finds);
@@ -79,7 +82,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
       className={cx('find-daybreak', within && 'is-within', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-found={cx('plain', Search.onNight && 'night')}
-      style={{ '--night': words.daybreak.night }}
+      data-nav={Search.onNight && finds ? 'dark' : undefined}
+      style={{ '--night': words.daybreak.night, '--valley': `url(${words.daybreak.painting.src})` }}
     >
       <div className="find-daybreak__head" data-part="find" ref={head}>
         {tools}
@@ -130,12 +134,12 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
           </div>
         )}
       </div>
-      <div className="find-daybreak__list container">
+      <div className="find-daybreak__list container" inert={listGives}>
         <Filters {...at} controllerRef={filters} />
         {list(
           <>
             {menus?.filters && <span data-part="filters" data-part-in="line">{menus.filters}</span>}
-            <Line {...at} everySaid={Search.saysEvery && !within ? 'always' : Tags.saysEvery && 'phone'} />
+            <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />
           </>,
         )}
       </div>

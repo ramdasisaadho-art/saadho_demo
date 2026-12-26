@@ -125,7 +125,8 @@ design has no menu.
   Choosing is all it does: the head then goes in by itself, whatever was pressed. What stands in the mist there is
   `Tags.Inside`, if the design has one of its own: given `subjects`, `counts` (say how many), `backTo` (the link of the
   chosen one, pressed again) and `className`, as `SubjectWords`, which it is otherwise. If a phone has "Every subject" among
-  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there.
+  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there; `'always'` leaves it
+  out at every width, but not once a subject is chosen. Shorter names for a few subjects are `words.short[key]` (`short` in talks.yaml).
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
@@ -136,7 +137,9 @@ design has no menu.
   - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
     a subject is chosen, where the search isn't in sight.
   - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`found/found.css`,
-    `data-found`). Its ground, and the sky's paper (`.find-daybreak__sky::after`), are the design's to change.
+    `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
+    height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
+    stays. `--valley` is the painting, for a background.
 - **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
   page may stand where it is. The words that open it, at the end of the count's line, are `FiltersLine`, or its own
@@ -149,9 +152,10 @@ design has no menu.
   laid over anything by measures. Over it is the title, `--title-h` high, `--gap` between them; over that `--lead`, and the
   header, `--nav-h`. So `top: calc(-1 * (var(--title-h) + var(--gap)))` is the title's top, and `calc(-1 * var(--search))` the
   head's. The words in the mist begin `--open` under its foot. What it lays out while it is in use lies over the films.
-- `Search.over = 'title tags'` (or one of them): these fade while it is in use, and keep their room.
+- `Search.over = 'title tags list'` (or some of them): these fade while it is in use, and keep their room; `list` is the count's line and
+  the films. They come back once what was found has gone.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
-  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others).
+  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others: `'foot'` is the bottom bar).
 - `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
 - The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
   lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
@@ -163,9 +167,11 @@ design has no menu.
   the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
   that went up), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
-  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`). The sky follows them all.
-  They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`
-  and `--clear` glide, by `--sky`; the search itself is the design's to move, by `translate`.
+  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`), `--sink` (how far down the sky alone stands),
+  `--wait` (how long title and tags wait before they come or go), `--comes` (how long the list, or what is found, takes to come, and after how
+  long). The sky follows them all.
+  They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`, `--clear`
+  and `--sink` glide, by `--sky`; the search itself is the design's to move, by `translate`.
 - On a phone "Subjects" and "Talks" are no headings over what is found (`data-found="plain"`), so talks are to be seen over the keyboard.
 
 ## The bar that stays: `bar`
