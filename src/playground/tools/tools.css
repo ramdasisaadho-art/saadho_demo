@@ -1,0 +1,35 @@
+/* The tools under the piece (Tools.jsx) */
+.play-tools {
+  --target: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (pointer: coarse) {
+  .play-tools {
+    --target: 44px;
+  }
+}
+
+.through {
+  display: inline-flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--target);
+  padding-inline: 12px;
+}
+
+.through__slider {
+  flex: 1;
+  min-width: 8rem;
+  max-width: 26rem;
+  accent-color: var(--clay-600);
+}
+
+.through__time {
+  min-width: 9em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}

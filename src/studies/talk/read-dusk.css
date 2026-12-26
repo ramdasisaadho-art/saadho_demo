@@ -76,39 +76,16 @@
 /* ---------- The night ---------- */
 .read-dusk__night {
   --falls: var(--dur-bloom);
-  /* …and it is day again in a little less, with the film on its way home (useEvening.js) */
+  /* …and it is the page again in a little less, with the film on its way home (useEvening.js) */
   --dawns: calc(var(--dur-bloom) * 0.85);
-  /* The hills come slowest: they are far */
-  --hills: 1800ms;
   --edge: 24px;
-  /* The painting's width, and as much of its height as has its sky and its far hills: what lies nearer is in the mist */
-  --painted: max(100vw, 560px);
-  --valley: calc(0.24 * var(--painted));
   /* Where the sentence being said rests, how far down its room, and which part of it: its first line. Every one can
      come there: there is as much room over the first, and enough under the last */
   --rest: 0.27;
   --by: 0;
   --head-room: calc(var(--rest) * 100cqh);
   --foot-room: 66cqh;
-
-  /* The sky's colours: what is behind everything; the sentence being said; the others (5.3 to 1); all of them when one
-     reads elsewhere; what is pressed, and the flame; that under the pointer; the flame's light on the words */
-  --ground: var(--night);
-  --lit: var(--cream-light);
-  --quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
-  --read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
-  --sign: var(--ochre);
-  --sign-lit: var(--cream-light);
-  --now: color-mix(in srgb, var(--ochre) 30%, transparent);
-
-  /* …as the parts that are shared with the page know them (the field that finds) */
-  --clay-600: var(--sign);
-  --clay-700: var(--sign-lit);
-  --on-clay: var(--ground);
-  --ink: var(--read);
-  --ink-3: var(--quiet);
-  /* A word found is gold, and needs no wash */
-  --found-light: 0%;
+  /* Its colours and its painting: skies.css */
   position: fixed;
   inset: 0;
   /* Over the header and the bottom bar; the film lies one above it */
@@ -131,34 +108,8 @@
   transition: opacity var(--falls) var(--ease-tone);
 }
 
-.read-dusk__valley {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: var(--painted);
-  max-width: none;
-  height: var(--valley);
-  object-fit: cover;
-  object-position: 50% 0;
-  /* What is pressed stands over its upper part, and is to be read there */
-  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.16) 44%, #000 90%);
-  opacity: 0;
-  translate: -50% calc(40px * var(--motion));
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    translate var(--dawns) var(--ease-fold);
-}
-
 .read-dusk__night :focus-visible {
   outline-color: var(--sign);
-}
-
-.is-evening > .read-dusk__valley {
-  opacity: 1;
-  translate: -50% 0;
-  transition:
-    opacity 1400ms var(--ease-tone),
-    translate var(--hills) var(--ease-settle);
 }
 
 /* What stands in the night: over a phone's keyboard, as much as it leaves (useEvening.js) */
@@ -271,7 +222,7 @@
   justify-content: space-between;
   min-height: 60px;
   /* Over the glow */
-  margin-bottom: calc(max(50px, var(--valley) / 2 - 16px) + env(safe-area-inset-bottom, 0px));
+  margin-bottom: calc(var(--clear) + env(safe-area-inset-bottom, 0px));
 }
 
 .read-dusk__hold {
@@ -359,7 +310,6 @@
     --side: max(var(--edge), (100vw - 1240px) / 2);
     /* The words keep some fifty letters to a line; the rest is the film's */
     --film-w: min(48vw - var(--edge), max(43vw, 58vw - 150px), 640px, (100dvh - 150px) * 16 / 9);
-    --valley: min(30vh, 300px);
     --rest: 0.34;
   }
 
@@ -388,7 +338,7 @@
   }
 
   .read-dusk__words {
-    margin: 0 calc(var(--edge) * -1) max(56px, 9vh) clamp(28px, 3.2vw, 40px);
+    margin: 0 calc(var(--edge) * -1) var(--clear) clamp(28px, 3.2vw, 40px);
     /* It ends over the hills, not over what is pressed */
     mask-image: linear-gradient(transparent, #000 7%, #000 84%, transparent);
   }
@@ -421,7 +371,7 @@
   }
 
   .read-dusk__back {
-    margin-bottom: max(74px, 11vh);
+    margin-bottom: calc(var(--clear) + 18px);
   }
 }
 

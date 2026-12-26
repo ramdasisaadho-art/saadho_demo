@@ -1,0 +1,60 @@
+/* A component by itself, on one of the site's grounds (Stage.jsx). --stage-pad: the room round it */
+.stage {
+  --stage-ground: var(--paper);
+  position: relative;
+  display: grid;
+  grid-template: 'all' 1fr / minmax(0, 1fr);
+  min-width: 0;
+  background: var(--stage-ground) var(--picture, none) center / cover;
+  color: var(--ink);
+}
+
+.stage--sand {
+  --stage-ground: var(--paper-2);
+}
+
+.stage--dark {
+  --stage-ground: var(--bark);
+  color: var(--on-dark);
+}
+
+.stage__room {
+  grid-area: all;
+  place-self: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--stage-pad, 44px 24px);
+}
+
+.stage--wide .stage__room {
+  width: 100%;
+}
+
+.stage__label {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 14px;
+  color: var(--ink-3);
+}
+
+.stage--dark .stage__label {
+  color: var(--on-dark-2);
+  text-shadow: var(--glow-on-photo);
+}
+
+/* A whole part of a page: from edge to edge, what is said of it over it */
+.stage--page {
+  grid-template: 'said' auto 'all' 1fr / minmax(0, 1fr);
+}
+
+.stage--page .stage__room {
+  align-self: start;
+  padding: 0;
+}
+
+.stage--page .stage__label {
+  position: static;
+  grid-area: said;
+  padding: 10px 14px;
+}

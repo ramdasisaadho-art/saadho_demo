@@ -5,8 +5,9 @@ import { satteri } from '@astrojs/markdown-satteri';
 
 /**
  * The study pages (/study/…), where other designs are tried over a page's own, and the button on
- * each page that leads to its own: there while you work (make dev, make study), and left out of
- * the generated site (make html), so no study's code or images go with it.
+ * each page that leads to its own; and the playground (/playground/…), where a component stands by
+ * itself: there while you work (make dev, make study), and left out of the generated site
+ * (make html), so none of their code or images go with it.
  */
 const studies = () => ({
   name: 'saadho-studies',
@@ -15,6 +16,8 @@ const studies = () => ({
       if (command !== 'dev') return;
       injectRoute({ pattern: '/study/[...slug]', entrypoint: './src/studies/StudyPage.astro' });
       injectRoute({ pattern: '/study/talks/[slug]', entrypoint: './src/studies/StudyTalk.astro' });
+      injectRoute({ pattern: '/playground', entrypoint: './src/playground/tools/CollectionPage.astro' });
+      injectRoute({ pattern: '/playground/[name]', entrypoint: './src/playground/tools/PiecePage.astro' });
       injectScript('page', "import '/src/studies/finishedPage.js';");
     },
   },

@@ -29,6 +29,23 @@
   translate: -50% -50%;
 }
 
+/* One that can be pressed: 24px each way of it, and as high as a finger */
+button.moment-line__bead::after {
+  content: '';
+  position: absolute;
+  inset: -20px -10px;
+}
+
+@media (hover: hover) {
+  button.moment-line__bead {
+    transition: scale var(--dur) var(--ease);
+  }
+
+  button.moment-line__bead:hover {
+    scale: 1.8;
+  }
+}
+
 .moment-line__now {
   position: absolute;
   top: 0;
@@ -38,5 +55,6 @@
   border-radius: 50%;
   background: var(--bead-ink, var(--clay-600));
   translate: calc(var(--at) * 100cqw);
+  pointer-events: none;
   transition: translate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
 }
