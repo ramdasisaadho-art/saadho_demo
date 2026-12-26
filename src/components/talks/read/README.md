@@ -31,7 +31,8 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 
 - `useInSight(list, given, { isOpen, begins })`: the text keeps up with the film, goes to the word looked at, and to
   the line one arrived at. It never takes the page from someone who reads elsewhere: then `isAway` is true, and
-  `back()` is the way back. `list` is a ref to the element whose children are the lines, one each; `begins`: go to the
+  `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
+  or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come.
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds.
 - The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then

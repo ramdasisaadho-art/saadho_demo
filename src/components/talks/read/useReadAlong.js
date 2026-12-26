@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { bring, hasPane, isInSight, watchSight } from './readingRoom.js';
+import { bring, hasPane, isInSight, watchSight, lineIn } from './readingRoom.js';
 
 /** After the reader's own hand has moved the text, it is left where it is for so long. */
 const HAND_MS = 4000;
@@ -32,7 +32,7 @@ export function useReadAlong({ list, now, isOn, key }) {
   }, []);
 
   useEffect(() => {
-    const line = list.current?.children[now];
+    const line = lineIn(list.current, now);
     const was = before.current;
     before.current = line ?? null;
     if (!isOn || !line || performance.now() - byHand.current < HAND_MS) return;
@@ -42,7 +42,7 @@ export function useReadAlong({ list, now, isOn, key }) {
   }, [list, now, isOn, key]);
 
   useEffect(() => {
-    const line = list.current?.children[now];
+    const line = lineIn(list.current, now);
     if (!isOn || !line) return;
     const ends = [watchSight(line, setSeen), watchSight(line, setReading, list.current)];
     return () => ends.forEach((end) => end());
@@ -50,7 +50,7 @@ export function useReadAlong({ list, now, isOn, key }) {
 
   const back = useCallback(() => {
     byHand.current = -Infinity;
-    bring(list.current.children[now]);
+    bring(lineIn(list.current, now));
   }, [list, now]);
   const hold = useCallback(() => (byHand.current = performance.now()), []);
   return { isAway: isOn && now >= 0 && isReading && !isSeen, back, hold };
