@@ -37,12 +37,13 @@ function Lost({ onAnswer }) {
  *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
  * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
  * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
- * tools: { find, tags, search, filters, card, more, bar }: what a study lays over each of them, its menus
+ * Finds: how what a search finds is shown (found/README.md)
+ * tools: { find, tags, search, filters, card, more, bar, found }: what a study lays over each of them, its menus
  * The rest is the content (talks.js).
  */
 export function TalksPage({
   Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, tools, ...content
+  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, Finds, tools, ...content
 }) {
   const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
   const { words } = context;
@@ -75,7 +76,7 @@ export function TalksPage({
   const results = found && (
     <div className="talks__found">
       <Suspense>
-        <Found {...found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} />
+        <Found {...found} Finds={Finds} tools={tools?.found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} />
       </Suspense>
     </div>
   );
