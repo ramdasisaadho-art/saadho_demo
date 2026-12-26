@@ -48,7 +48,7 @@ import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
-import { ReadDusk } from './talk/ReadDusk.jsx';
+import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarPebble } from './talks/BarPebble.jsx';
@@ -182,8 +182,11 @@ export const STUDIES = {
       beads: { Read: ReadBeads },
       // It runs on the paper as a page to read; the film goes along, small in the margin
       text: { Read: ReadText },
-      // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
+      // One sentence under the film; a press, and it is evening: the film and his words alone over the valley, a flame
+      // beside the sentence being said
       dusk: { Read: ReadDusk },
+      // The same by day, over the footer's valley
+      valley: { Read: ReadValley },
     },
   },
   flow: {
