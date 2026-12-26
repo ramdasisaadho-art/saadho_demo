@@ -96,6 +96,8 @@
   align-items: center;
   gap: 0 26px;
   min-height: 44px;
+  /* On the bare paper the faint ink of the field's count is too light to read */
+  --ink-3: var(--ink-2);
 }
 
 /* Next to the film, what is the film's */
@@ -291,6 +293,11 @@
     margin-inline: calc(var(--gutter) * -1);
     padding: 4px var(--gutter) 18px;
     background: linear-gradient(var(--paper) 66%, transparent);
+  }
+
+  /* No word shows through the field's line */
+  .is-open.is-finding > .read-text__tools {
+    background: linear-gradient(var(--paper) 82%, transparent);
   }
 
   .is-open > .read-text__place {
