@@ -47,6 +47,7 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { ReadDusk } from './talk/ReadDusk.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
@@ -59,6 +60,10 @@ import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
+import { SearchPaper } from './talks/SearchPaper.jsx';
+import { TagsStill } from './talks/TagsStill.jsx';
+import { SearchSky } from './talks/SearchSky.jsx';
+import { TagsBeads } from './talks/TagsBeads.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -117,9 +122,19 @@ export const STUDIES = {
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
-    tags: {},
+    tags: {
+      // None: the title, the search, and the films sooner. The words are the search's
+      still: { Tags: TagsStill },
+      // Small beads of dark glass in one row under the search, in its night; "Every subject" is the last
+      beads: { Tags: TagsBeads },
+    },
     // Its search, at rest and in use: { Search }
-    search: {},
+    search: {
+      // The field is a folded sheet: pressed, it opens over the films, and what one can look by is on it
+      paper: { Search: SearchPaper },
+      // One looks up: the valley sinks, and there is only night, a line to write on, and words
+      sky: { Search: SearchSky },
+    },
     // How every subject, language and length open: { Filters }
     filters: {
       // On a sheet across the page, every name in one look
@@ -151,7 +166,10 @@ export const STUDIES = {
   },
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
-    read: {},
+    read: {
+      // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
+      dusk: { Read: ReadDusk },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

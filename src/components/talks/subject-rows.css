@@ -99,6 +99,7 @@
   }
 }
 
+/* A narrow page keeps nearly all of them to one line */
 @media (max-width: 1023px) {
   .subject-list--rows {
     --word-gap: 16px;

@@ -1,5 +1,7 @@
 import { useCallback, useId, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { PhoneWords } from '#components/talks/PhoneWords.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useDismiss } from '#lib/hooks.js';
 import { Ways } from './Ways.jsx';
@@ -23,17 +25,13 @@ export function QuietWays({ words, saved, ways, choose }) {
     setOpen(false);
   }, []);
   useDismiss(whole, open, close);
-  const set = ways.map((way) => way.said).filter(Boolean);
+  const isSet = ways.some((way) => way.value);
   return (
     <div className="quiet-ways" ref={whole}>
-      {saved && !saved.on && (
-        <a className="quiet-ways__saved t-body-s" {...saved.link}>
-          {saved.name} {saved.count}
-        </a>
-      )}
+      <SavedWord saved={saved} />
       {ways.length > 0 && (
-        <button type="button" className={cx('quiet-ways__open t-body-s', set.length && 'is-set')} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} ref={button}>
-          {sentence((set.length ? set : ways.map((way) => words.heads[way.key])).join(', '))}
+        <button type="button" className={cx('quiet-ways__open t-body-s', isSet && 'is-set')} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} ref={button}>
+          {saidOf(ways, words)}
           <PenIcon name="down" />
         </button>
       )}
@@ -46,4 +44,20 @@ export function QuietWays({ words, saved, ways, choose }) {
   );
 }
 
-const sentence = (text) => text[0].toUpperCase() + text.slice(1);
+/** The way to the reader's own list, once there is one and it isn't on show; a phone says it shorter. */
+export function SavedWord({ saved }) {
+  const { words } = useTalksContext();
+  if (!saved || saved.on) return null;
+  return (
+    <a className="quiet-ways__saved t-body-s" {...saved.link}>
+      <PhoneWords short={words.talk.saved}>{saved.name}</PhoneWords> {saved.count}
+    </a>
+  );
+}
+
+/** What is set of the ways, "In Hindi, under 10 minutes"; while nothing is, what they are, `first` before them. */
+export function saidOf(ways, words, first = []) {
+  const set = ways.map((way) => way.said).filter(Boolean);
+  const text = (set.length ? set : [...first, ...ways.map((way) => words.heads[way.key])]).join(', ');
+  return text[0].toUpperCase() + text.slice(1);
+}

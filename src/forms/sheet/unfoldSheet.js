@@ -72,8 +72,8 @@ function unfolding(a, b, pace, bow) {
  *   touch?        pressed with a finger, so no field is focused and no keyboard comes up unasked
  */
 export class UnfoldMotion {
-  constructor(parts, { travel, bare, wide, onStateChange, onWidth, onClosed, swapWords }) {
-    Object.assign(this, parts, { travel, bare, wide, onStateChange, onWidth, onClosed, swapWords });
+  constructor(parts, { travel, isBare, isWide, onStateChange, onWidth, onClosed, swapWords }) {
+    Object.assign(this, parts, { travel, isBare, isWide, onStateChange, onWidth, onClosed, swapWords });
     this.state = 'closed';
     this.playing = [];
     this.run = 0;
@@ -171,16 +171,18 @@ export class UnfoldMotion {
     );
 
     this.set({ w, 'max-h': free.h - top - bottom });
-    if (w !== this.sheet?.w) this.onWidth?.();
+    const sameWidth = w === this.sheet?.w;
+    if (!sameWidth) this.onWidth?.();
     const h = this.card.offsetHeight;
     let x = (screenW - w) / 2;
     let y = free.y + free.h - bottom - h;
-    if (steady && !this.stacked.matches) {
+    if (steady && sameWidth && !this.stacked.matches) {
       x = this.sheet.x;
       y = Math.min(this.sheet.y, Math.max(free.y + top, y));
-    } else if (this.wide && !this.stacked.matches) {
-      // Right under the header, or as much higher as it needs
-      y = clamp(y, free.y + top, free.y + parseFloat(css.getPropertyValue('--nav-h')) + 8);
+    } else if (this.isWide() && !this.stacked.matches) {
+      // It begins at its button as far as there is room, under the header, or as much higher as it needs
+      const roof = free.y + parseFloat(css.getPropertyValue('--nav-h')) + 8;
+      y = y < roof ? Math.max(y, free.y + top) : clamp(rectOf(this.anchor.button).y, roof, y);
     } else if (!this.stacked.matches) {
       // Over the words the button closes, its own button as near as it can be to the one you pressed
       const { button, column } = this.anchor;
@@ -337,7 +339,7 @@ export class UnfoldMotion {
   /** The button's own shape, where the paper comes from and goes back to. */
   get origin() {
     const r = rectOf(this.anchor.button);
-    return { ...r, r: this.bare ? 4 : r.h / 2 };
+    return { ...r, r: this.isBare() ? 4 : r.h / 2 };
   }
 
   open(anchor) {
@@ -355,7 +357,8 @@ export class UnfoldMotion {
 
     // On touch the close control has focus until the visitor taps a field.
     const first = [...this.dialog.querySelectorAll('[data-first]')].find((el) => el.offsetParent && getComputedStyle(el).visibility === 'visible');
-    if (first && !touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
+    // (a field is ringed however it was reached; a link only after a keyboard)
+    if (first && !touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true, ...(!byKeys && first.matches('a') && { focusVisible: false }) });
     else if (!byKeys) {
       // The dialog gave it the focus itself, and Safari rings it even after a mouse: given anew, without
       this.closeButton.blur();
@@ -379,7 +382,7 @@ export class UnfoldMotion {
       ...this.rising(this.lines, at),
       ...this.words(pace, 0, false),
     ];
-    if (this.bare) parts.push(this.body(0, 160, false));
+    if (this.isBare()) parts.push(this.body(0, 160, false));
     // The button's own pill (or words) is now the sheet's
     button.dataset.hpFrom = '';
     this.play(parts, this.opened);
@@ -411,7 +414,7 @@ export class UnfoldMotion {
       ...this.travellers(pace, at, true),
       ...this.words(pace, at, true),
     ];
-    if (this.bare) parts.push(this.body(at + pace.ms - 170, 170, true));
+    if (this.isBare()) parts.push(this.body(at + pace.ms - 170, 170, true));
     if (this.pulled) {
       // Let go partway down: from there
       parts.push({

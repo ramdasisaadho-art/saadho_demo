@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
-import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { FiltersLine } from './FiltersLine.jsx';
 import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
@@ -44,8 +44,12 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   const compact = useMediaQuery(NAV_COMPACT);
   const seek = useSeek({ ...search, open: () => search.open({ atTop: true }) }, field);
   const within = !finding && Boolean(here);
+  // …and as a subject is chosen: coming back, the field is as it was at rest
+  if (within && pressed) hold(false);
   const held = pressed && !finding && !within;
-  const over = held || finding ? Search.over : undefined;
+  // What gives way to it, until what was found has gone again; while that stands there, there is no list
+  const over = held || finding || finds ? Search.over : undefined;
+  const listGives = Boolean(over?.includes('list')) && !finds;
   const room = useLeaving(within ? { name, inside, back, counts: Boolean(subject) } : null);
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
   useNightfall(head, within && name, finds);
@@ -71,6 +75,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
       if (finding) search.close();
     },
   };
+  // The keyboard has left the field, with Enter or for a talk that was found
+  useEscape(finding, at.close);
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
@@ -79,7 +85,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
       className={cx('find-daybreak', within && 'is-within', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-found={cx('plain', Search.onNight && 'night')}
-      style={{ '--night': words.daybreak.night }}
+      data-nav={Search.onNight && finds ? 'dark' : undefined}
+      style={{ '--night': words.daybreak.night, '--valley': `url(${words.daybreak.painting.src})` }}
     >
       <div className="find-daybreak__head" data-part="find" ref={head}>
         {tools}
@@ -130,12 +137,12 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
           </div>
         )}
       </div>
-      <div className="find-daybreak__list container">
+      <div className="find-daybreak__list container" inert={listGives}>
         <Filters {...at} controllerRef={filters} />
         {list(
           <>
             {menus?.filters && <span data-part="filters" data-part-in="line">{menus.filters}</span>}
-            <Line {...at} everySaid={Search.saysEvery && !within ? 'always' : Tags.saysEvery && 'phone'} />
+            <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />
           </>,
         )}
       </div>
@@ -172,8 +179,9 @@ function useLeaving(now) {
 }
 
 /**
- * Brings the night down as something is chosen: the sky follows the words in its mist, so the sun stands
- * as far above the subjects as it stood above the tags. Written on the head as `--down`.
+ * As something is chosen the sky follows the words in its mist, so the sun stands as far above the subjects
+ * as it stood above the tags: lower where they begin lower, higher where they are more lines and begin higher.
+ * Written on the head as `--down`.
  * inside: what is open, or false at the whole;  finds: what is found stands there, and no tags
  */
 function useNightfall(head, inside, finds) {
@@ -182,7 +190,7 @@ function useNightfall(head, inside, finds) {
     head.current.style.removeProperty('--down');
     if (!inside || !subjects) return;
     const top = (el) => el.firstElementChild.getBoundingClientRect().top;
-    const follow = () => head.current.style.setProperty('--down', `${Math.max(0, Math.round(top(subjects) - top(tags)))}px`);
+    const follow = () => head.current.style.setProperty('--down', `${Math.round(top(subjects) - top(tags))}px`);
     const watch = new ResizeObserver(follow);
     follow();
     [head.current, subjects].forEach((el) => watch.observe(el));

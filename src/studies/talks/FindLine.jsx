@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext } from '#components/talks/TalksContext.js';
+import { STACKED } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
-import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
 import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
@@ -14,6 +15,7 @@ import { SearchLine } from './SearchLine.jsx';
 import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
 import { WrittenTitle } from './WrittenTitle.jsx';
+import { inPlaces } from '#sections/Talks/find/inPlaces.js';
 import { Ways } from '#sections/Talks/find/Ways.jsx';
 import { useSeek } from '#sections/Talks/find/useSeek.js';
 import { useAnsweringWords } from './useAnsweringWords.js';
@@ -26,8 +28,10 @@ const IN_PAGE = '(min-width: 600px)';
 /**
  * The head of the talks as one small line of words over the films: "All, Meditation, Love, Anger …", the one
  * on show with the brush's line under it. What is chosen elsewhere takes the line's last place, so nothing
- * else ever changes here, and "All" is the way back. At its end "Every subject" unfolds the whole index in
- * the page, and the films move down for it; on a phone, and from the bar, it is the sheet.
+ * else ever changes here, and "All" is the way back. At its end "Every subject" opens the line into the whole
+ * index in the page: each word goes to its place there, and the films move down for it (useUnfoldInPage). "All" stays,
+ * and says how many talks there are, and where the words were stand the language and the length. On a phone, and from
+ * the bar, it is the sheet.
  * The title says what is on show too: "Talks", and "on Love" written after it.
  * The search opens in the title's own row (SearchLine), and the line of words answers it: the subjects that are
  * meant come forward with their counts, so they are not said again among what is found (saysSubjects). The films
@@ -41,6 +45,7 @@ const IN_PAGE = '(min-width: 600px)';
 export function FindLine({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, tools, list, large }) {
   const hydrated = useHydrated();
   const inPage = useMediaQuery(IN_PAGE);
+  const stacked = useMediaQuery(STACKED);
   const head = useRef(null);
   const field = useRef(null);
   const sheet = useRef(null);
@@ -201,7 +206,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
           onSearch={seek}
         />
       )}
-      {hydrated && createPortal(<SubjectSheet wide controllerRef={sheet} topics={index} {...{ words, everything, saved, ways, choose, count }} />, document.body)}
+      {hydrated && createPortal(<SubjectSheet wide rows={!stacked} controllerRef={sheet} topics={stacked ? index : inPlaces(index, words.places.map(({ subjects }) => subjects))} {...{ words, everything, saved, ways, choose, count }} />, document.body)}
     </div>
   );
 }
@@ -358,18 +363,4 @@ function useFocusHome(head, opener, finding, key) {
     });
     return () => cancelAnimationFrame(frame);
   }, [head, opener, finding, key]);
-}
-
-/** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. */
-function useEscape(on, act) {
-  const latest = useRef(act);
-  useEffect(() => {
-    latest.current = act;
-  });
-  useEffect(() => {
-    if (!on) return;
-    const press = (e) => e.key === 'Escape' && !e.defaultPrevented && latest.current();
-    document.addEventListener('keydown', press);
-    return () => document.removeEventListener('keydown', press);
-  }, [on]);
 }

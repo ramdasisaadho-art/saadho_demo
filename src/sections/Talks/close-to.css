@@ -1,6 +1,6 @@
 /* "Close to anger" (CloseTo.jsx) */
 .close-to {
-  margin-top: 44px;
+  margin-top: var(--section-head-gap);
 }
 
 .close-to__chips {

@@ -1,17 +1,17 @@
 /* The language, or the length, as plain words after their name (PlainWay.jsx). --way-name: how wide the name's
-   column is, where it stands in one with others; --way-gap: the room between two words, all of it to press */
+   column is, its room included, where it stands in one with others; --way-gap: the room between two words, all of it to press */
 .plain-way {
   /* The × of a chosen one has room in it */
   --word-gap: var(--way-gap, 26px);
   display: flex;
   align-items: baseline;
-  gap: calc(var(--word-gap) / 2 + 3px);
 }
 
 /* A name, not to press: quieter than the words, and dark enough to be read (4.5:1) */
 .plain-way__name {
   flex: none;
   width: var(--way-name, auto);
+  padding-right: calc(var(--word-gap) / 2 + 3px);
   color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
   white-space: nowrap;
 }

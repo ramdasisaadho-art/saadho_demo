@@ -5,6 +5,11 @@
   gap: 5px;
   min-height: 44px;
   color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.every-word.is-set {
+  color: var(--clay-600);
 }
 
 @media (hover: hover) {

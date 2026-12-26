@@ -130,7 +130,7 @@
 
 /* The minutes keep to one line, however narrow the column */
 .corner-paper__foot {
-  --way-room: clamp(4px, 4px + (100vw - 1024px) * 0.04, 9px);
+  --way-gap: clamp(14px, 14px + (100vw - 1024px) * 0.04, 22px);
   flex: none;
   padding: 4px var(--out) 12px;
 }
