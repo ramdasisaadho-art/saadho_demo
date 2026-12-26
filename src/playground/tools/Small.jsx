@@ -68,7 +68,7 @@ function OwnScreen({ piece, room }) {
   return (
     <>
       <div className={cx('stage', `stage--${groundOf(piece)}`, 'small__ground')} />
-      <iframe className="small__drawn small__screen" data-measured="" src={`/playground/${name}?${asked}`} width={width} height={height} style={{ transform: `translate(-50%, -50%) scale(${scale})` }} title={piece.title} tabIndex={-1} />
+      <iframe className="small__drawn small__screen" data-measured="" src={`/playground/${name}?${asked}`} width={width} height={height} style={{ transform: `translate(-50%, -50%) scale(${scale})` }} scrolling="no" title={piece.title} tabIndex={-1} />
     </>
   );
 }
