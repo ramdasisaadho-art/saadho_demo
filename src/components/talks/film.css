@@ -38,12 +38,18 @@
 .film__sign .play-icon {
   width: var(--sail, 15px);
   margin-left: 3px;
+  transition: translate var(--dur-release) var(--ease);
 }
 
 @media (hover: hover) {
   .film__play:hover .film__sign {
     background: var(--clay-600);
     color: var(--cream-light);
+  }
+
+  /* The sail takes the wind */
+  .film__play:hover .play-icon {
+    translate: calc(1.5px * var(--motion)) 0;
   }
 }
 

@@ -73,6 +73,8 @@ It may read `--film-h`, how high the film is just now. For a state of its own: `
 - **`page.setAlone(true)`** puts everything else away: what it is about, the questions, the talks close to it, the way
   back. `setAlone(false)` brings it back where the reader was. Give a way out, and let Esc be one. For the header's
   place too: `useNavGives` (`src/nav/useNavGives.js`).
+- **What the share panel comes to lie over gives way to it,** so that no line is cut in two: `data-yields="lines"` on a line of
+  what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays
