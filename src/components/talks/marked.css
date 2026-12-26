@@ -1,6 +1,6 @@
-/* A word that was searched for (Marked.jsx) */
+/* A word that was searched for (Marked.jsx). What it stands in may set how much of a wash it has (--found-light) */
 .marked {
-  --found-wash: color-mix(in srgb, var(--clay-600) 9%, transparent);
+  --found-wash: color-mix(in srgb, var(--clay-600) var(--found-light, 9%), transparent);
   border-radius: 4px;
   background: var(--found-wash);
   box-shadow: 0 0 0 1px var(--found-wash);

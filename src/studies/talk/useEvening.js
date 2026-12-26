@@ -1,0 +1,199 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { afterTransitions, ms, prefersReducedMotion } from '#lib/motion.js';
+
+/** A keyboard on the screen takes at least this much of it. */
+const KEYBOARD = 120;
+
+/**
+ * Evening over the page: a sheet of night with the talk's film lifted onto it, and the page back again. The film stays
+ * where it is in the page's elements, and as large as it was laid out: it is moved and drawn smaller by a transform
+ * alone, so its player is never loaded nor laid out again. Everything is a transition between two states, so a press
+ * halfway turns it from where it is. How long each takes is the stylesheet's (read-dusk.css).
+ *
+ * sheet: the night;  place: the empty room for the film on it;  film: the film's box on the page. All refs
+ * tint:  the night's colour, for the browser's own bars
+ * Returns { is: 'day' | 'evening' | 'leaving', fall(), leave() }. Meanwhile the page is held where it is and all of it but the
+ * night and the film is out of reach.
+ * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.
+ */
+export function useEvening({ sheet, place, film, tint }) {
+  const [is, set] = useState('day');
+  const now = useRef('day');
+  const held = useRef(null);
+  const aim = useRef('');
+
+  const become = useCallback((next) => {
+    now.current = next;
+    flushSync(() => set(next));
+  }, []);
+
+  /** Where the film goes, from where it lies on the page. */
+  const measured = useCallback(() => {
+    const to = place.current.getBoundingClientRect();
+    const from = restOf(film.current);
+    return `translate(${to.left - from.x}px, ${to.top - from.y}px) scale(${to.width / from.w})`;
+  }, [place, film]);
+
+  const lift = useCallback(() => {
+    const box = film.current;
+    const covered = headerOver(restOf(box).y);
+    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', transformOrigin: '0 0', clipPath: `inset(${covered}px 0 0)` });
+    box.getBoundingClientRect(); // it sets out from there
+  }, [film]);
+
+  const putDown = useCallback(() => {
+    aim.current = '';
+    Object.assign(film.current.style, { zIndex: '', transformOrigin: '', clipPath: '', transform: '', transition: '' });
+  }, [film]);
+
+  const fall = useCallback(() => {
+    if (now.current === 'evening') return;
+    const isNew = now.current === 'day';
+    const box = film.current;
+    held.current = holdPage([sheet.current, box], tint);
+    become('evening');
+    if (prefersReducedMotion()) {
+      afterTransitions(sheet.current, itself(sheet.current)).then(() => {
+        if (now.current !== 'evening') return;
+        lift();
+        aim.current = measured();
+        Object.assign(box.style, { clipPath: 'none', transform: aim.current });
+        box.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: 'ease' });
+      });
+      return;
+    }
+    if (isNew) lift();
+    aim.current = measured();
+    Object.assign(box.style, {
+      transition: 'transform var(--dur-bloom) var(--ease-unfold), clip-path var(--dur-bloom) var(--ease-unfold)',
+      transform: aim.current,
+      clipPath: 'inset(0px 0 0)',
+    });
+  }, [sheet, film, tint, become, lift, measured]);
+
+  const leave = useCallback(() => {
+    if (now.current !== 'evening') return;
+    const box = film.current;
+    held.current.reach();
+    become('leaving');
+    let gone;
+    if (prefersReducedMotion()) {
+      gone = box.style.transform ? box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: 'ease' }).finished.then(putDown) : null;
+    } else {
+      Object.assign(box.style, {
+        transition: 'transform calc(var(--dur-bloom) * 0.85) var(--ease-fold), clip-path calc(var(--dur-bloom) * 0.85) var(--ease-fold)',
+        transform: 'none',
+        clipPath: `inset(${headerOver(restOf(box).y)}px 0 0)`,
+      });
+      gone = afterTransitions(box, itself(box));
+    }
+    Promise.all([gone, afterTransitions(sheet.current, itself(sheet.current))]).then(() => {
+      if (now.current !== 'leaving') return;
+      held.current.scroll();
+      putDown();
+      become('day');
+    });
+  }, [sheet, film, become, putDown]);
+
+  // The window is given another size, a phone is turned, its keyboard comes, the page was still on its way as it was
+  // held: the film goes along at once
+  useLayoutEffect(() => {
+    if (is !== 'evening') return;
+    const again = () => {
+      const to = measured();
+      if (!aim.current || to === aim.current) return;
+      aim.current = to;
+      if (!film.current.getAnimations().length) film.current.style.transition = 'none';
+      film.current.style.transform = to;
+    };
+    const seen = new ResizeObserver(again);
+    [sheet.current, place.current, film.current].forEach((el) => seen.observe(el));
+    window.addEventListener('scroll', again, { passive: true });
+    const room = window.visualViewport;
+    const keyboard = () => {
+      const has = room.scale < 1.01 && window.innerHeight - room.height > KEYBOARD;
+      sheet.current.toggleAttribute('data-keys', has);
+      sheet.current.style.setProperty('--seen-top', has ? `${room.offsetTop}px` : null);
+      sheet.current.style.setProperty('--seen-h', has ? `${room.height}px` : null);
+      again();
+    };
+    room?.addEventListener('resize', keyboard);
+    room?.addEventListener('scroll', keyboard);
+    return () => {
+      seen.disconnect();
+      window.removeEventListener('scroll', again);
+      room?.removeEventListener('resize', keyboard);
+      room?.removeEventListener('scroll', keyboard);
+    };
+  }, [is, sheet, place, film, measured]);
+
+  // Another design is chosen, or the page is left, in the evening
+  useEffect(() => {
+    const box = film.current;
+    return () => {
+      if (now.current !== 'day') {
+        held.current.reach();
+        held.current.scroll();
+      }
+      now.current = 'day';
+      box.removeAttribute('style');
+    };
+  }, [film]);
+
+  return { is, fall, leave };
+}
+
+const itself = (el) => (motion) => motion.effect.target === el && !motion.effect.pseudoElement;
+
+/** Where an element lies on the screen without its transform. */
+function restOf(el) {
+  let [x, y] = [-window.scrollX, -window.scrollY];
+  for (let at = el; at; at = at.offsetParent) {
+    x += at.offsetLeft;
+    y += at.offsetTop;
+  }
+  return { x, y, w: el.offsetWidth };
+}
+
+/** How much of something that begins at y lies under the header. */
+const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) - y);
+
+/** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
+    scroll(), once the night is gone, as a scroll bar may come with it. */
+function holdPage(apart, tint) {
+  const root = document.documentElement;
+  const wide = root.clientWidth;
+  root.style.overflow = 'hidden';
+  // Where a scroll bar has a place of its own, the page keeps its width without it
+  const bar = root.clientWidth - wide;
+  if (bar) document.body.style.paddingRight = `${bar}px`;
+
+  const off = [];
+  const holds = (el) => apart.some((one) => el.contains(one));
+  const goThrough = (el) => {
+    for (const child of el.children) {
+      if (apart.includes(child) || child.inert || /^(SCRIPT|STYLE|TEMPLATE)$/.test(child.tagName)) continue;
+      if (holds(child)) goThrough(child);
+      else {
+        child.inert = true;
+        off.push(child);
+      }
+    }
+  };
+  goThrough(document.body);
+
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const day = theme?.content;
+  if (theme) theme.content = tint;
+  return {
+    reach() {
+      off.forEach((el) => (el.inert = false));
+      if (theme) theme.content = day;
+    },
+    scroll() {
+      root.style.overflow = '';
+      document.body.style.paddingRight = '';
+    },
+  };
+}
