@@ -5,9 +5,9 @@ import { Marked } from '#components/talks/Marked.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { langOf, say } from '#lib/talks/tell.js';
-import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
-import { Place } from '#sections/Talks/found/FoundTalk.jsx';
-import { useFound } from '#sections/Talks/found/useFound.js';
+import { SubjectWords } from '../find/SubjectWords.jsx';
+import { Place } from '../found/FoundTalk.jsx';
+import { useFound } from '../found/useFound.js';
 import './search-paper-found.css';
 
 /** How many of the subjects found stand in the one line over the talks. */
