@@ -7,7 +7,7 @@ export default {
   on: ['paper', 'sand'],
   states: { 'more than fits': { times: 4 }, 'all of it fits': { times: 1 } },
   draw: ({ times }) => (
-    <div style={{ display: 'grid', width: '17rem', height: '13rem' }}>
+    <div style={{ display: 'grid', width: '17rem', maxWidth: '100%', height: '13rem' }}>
       <SoftScroll label="Words that scroll">
         {Array.from({ length: times }, () => LINES).flat().map((line, i) => <p key={i} className="t-body-s" style={{ marginBottom: '0.8em' }}>{line}</p>)}
       </SoftScroll>

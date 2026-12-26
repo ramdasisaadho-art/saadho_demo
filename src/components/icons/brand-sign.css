@@ -1,0 +1,69 @@
+/* The round ground a brand's mark stands on (BrandSign.jsx), moved by the mark's own clock (brand-icon.css).
+     --sign  its size;  --brand  the mark's;  --rest, --near-ink  the mark's colour at rest and lit */
+.brand-sign {
+  --rest: var(--ink-2);
+  --near-ink: var(--clay-600);
+  /* A ring as the brush draws one: a little broader below than above, and not quite round */
+  --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M20 .3C31 .2 39.8 9 39.7 20.1 39.6 31 31 39.8 19.9 39.7 9 39.6 .2 30.9 .3 19.9 .4 9 9.1 .4 20 .3ZM20.2 1.2C9.7 1.2 1.3 9.5 1.3 20 1.3 30.3 9.6 38.5 20 38.5 30.4 38.5 38.7 30.3 38.8 20.1 38.9 9.7 30.6 1.2 20.2 1.2Z'/%3E%3C/svg%3E") center / 101.6% 101.6% no-repeat;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sign, 40px);
+  height: var(--sign, 40px);
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--near-ink) calc(var(--lit) * 100%), var(--rest));
+  transform: scale(calc(1 - var(--press) * 0.07 * var(--motion)));
+}
+
+.brand-sign > * {
+  grid-area: 1 / 1;
+}
+
+.brand-sign--disc {
+  --rest: var(--clay-700);
+  background: color-mix(in srgb, var(--pigment-gold) 26%, var(--paper-sheet));
+}
+
+.brand-sign--ring {
+  --ring-rest: color-mix(in srgb, var(--ink-2) 34%, transparent);
+}
+
+/* The mark takes a breath with its light, and lies over it */
+.brand-sign > .brand-icon {
+  position: relative;
+  transform: scale(calc(1 + var(--lit) * 0.05 * var(--motion)));
+}
+
+.brand-sign::before,
+.brand-sign::after,
+.brand-sign__drop {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* The light: up from the middle, as a wick takes; pressed, it gathers */
+.brand-sign::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--pigment-gold) 16%, var(--surface)) 20%, color-mix(in srgb, var(--pigment-gold) 46%, var(--surface)) 100%);
+  opacity: calc(var(--lit) * (1 - var(--press) * 0.25));
+  transform: scale(calc(1 - (1 - var(--lit)) * 0.35 * var(--motion)));
+}
+
+/* The brush, once round it, from below on the left. Reduced motion: the ring is there at once, and comes by light */
+.brand-sign::after {
+  --drawn: calc(clamp(0, max(var(--near), var(--seen), (1 - var(--go)) * var(--go) * 1000) * 1.7, 1) * var(--motion) + 1 - var(--motion));
+  --brush: color-mix(in srgb, var(--near-ink) calc(var(--lit) * 100%), var(--ring-rest, transparent));
+  background: conic-gradient(from 215deg, var(--brush) calc(var(--drawn) * 370deg), var(--ring-rest, transparent) calc(var(--drawn) * 370deg + 8deg));
+  -webkit-mask: var(--ring);
+  mask: var(--ring);
+}
+
+/* Let go: a drop's ring goes out */
+.brand-sign__drop {
+  border: 1.5px solid var(--near-ink);
+  opacity: calc(clamp(0, var(--sent) * 1.6 - 0.6, 1) * 0.6);
+  transform: scale(calc(1 + clamp(0, var(--go) * 1.7, 1) * 0.42 * var(--motion)));
+}

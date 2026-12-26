@@ -59,12 +59,14 @@ export function showStill(on) {
 }
 
 /** Shows each thing to press in `room` as if it were under the pointer (`as`: 'hover', or several with a
-    space between), and all it stands in, as a real pointer does. */
+    space between), and all it stands in, as a real pointer does; the keyboard's is on the thing alone. */
 export function showAs(room, as) {
   room.querySelectorAll('[data-as]').forEach((el) => delete el.dataset.as);
   if (!as) return;
+  const around = as.split(' ').filter((one) => one !== 'focus-visible').join(' ');
   for (const pressed of room.querySelectorAll('button, a, input, [tabindex]')) {
-    for (let el = pressed; el !== room; el = el.parentElement) el.dataset.as = as;
+    for (let el = pressed.parentElement; around && el !== room; el = el.parentElement) el.dataset.as ??= around;
+    pressed.dataset.as = as;
   }
 }
 
