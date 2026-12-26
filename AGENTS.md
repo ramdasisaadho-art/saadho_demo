@@ -175,9 +175,10 @@ in the order one meets them on the site; in a group what is on the site comes fi
 
 - **Say what it is for and where it stands:** `group` (another word makes another group), and `uses`, the address it is seen
   at, or one for each version, `{ gold: '/talks' }`: a page's address says it is on the site, a study's that it is being
-  tried, and none (`uses: {}`) that it was not picked. Without `uses` it is being tried. Keep it true when it moves.
+  tried, and none (`uses: {}`) that it was not picked. Without `uses` it is being tried; `picked: 'thread'` says
+  which version was chosen, until it is there. Keep it true when it moves.
 - **Its small picture** shows it whole, laid out at a page's width and made small. `tile` says it better where that isn't
-  enough: another state, another width, or of a long list what the picture ends with.
+  enough: another state, ground or width, or of a long list what the picture ends with; `size` makes it first in its group.
 - **States** are props. `as: 'hover'` (`active`, `focus-visible`) shows the component's real `:hover` with no pointer on it:
   write nothing for it in the CSS. The same component goes from state to state, so what is seen on a way is what a page shows.
 - **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand together, in the same state (a part of a

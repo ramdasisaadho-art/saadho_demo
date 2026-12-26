@@ -150,7 +150,9 @@ function Designs({ row, onBack }) {
     return () => clearTimeout(seen);
   }, [isThere]);
   // The one on show stays in sight in a long list
-  useEffect(() => scroller.current.querySelector(':checked')?.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' }), [group.current]);
+  useEffect(() => {
+    scroller.current.querySelector(':checked')?.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }, [group.current]);
 
   return (
     <>

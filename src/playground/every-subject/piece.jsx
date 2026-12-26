@@ -8,7 +8,7 @@ export default {
   about: 'The row of beads turns into five places, and a place unfolds its lines. On paper the same in words, as in the pebble.',
   group: 'Finding a talk',
   uses: '/talks',
-  tile: { state: 'opened' },
+  tile: { width: 640, state: 'Mind and heart', on: 'painting' },
   on: ['night', 'paper'],
   states: {
     'at rest': {},
