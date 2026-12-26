@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { bring } from './readingRoom.js';
+import { bring, lineIn } from './readingRoom.js';
 import { useReadAlong } from './useReadAlong.js';
 
 /**
  * Keeps in sight what the reader is after: the line being said as the film plays, the word they go to, the
  * line they arrived at from a search. It never takes the page from someone who reads elsewhere.
- * list:   a ref to the element whose children are the lines, one each
+ * list:   a ref to the element whose children are the lines, one each, or which holds them as data-line="{number}"
  * given:  what the design was given: { text, film, find, asked }
  * isOpen: the lines are there to read;  begins: go to the line the film begins at, as they first come
  * Returns { isAway: what is being said is out of sight, back(): to it }.
@@ -21,7 +21,7 @@ export function useInSight(list, { text, film, find }, { isOpen = true, begins =
     if (!lines || !isOpen || !isArriving.current) return;
     isArriving.current = false;
     if (now < 1 || !begins) return;
-    const go = () => list.current && bring(list.current.children[now], { atOnce: true });
+    const go = () => list.current && bring(lineIn(list.current, now), { atOnce: true });
     go();
     const y = window.scrollY;
     document.fonts.ready.then(() => Math.abs(window.scrollY - y) < 2 && go());
@@ -30,7 +30,7 @@ export function useInSight(list, { text, film, find }, { isOpen = true, begins =
   // The word looked at comes into sight, but for the first one of a search one arrives from: that is where one is
   const { looked, isOwn } = find;
   useEffect(() => {
-    const line = list.current?.children[looked?.line];
+    const line = looked && lineIn(list.current, looked.line);
     if (!line || !isOwn || !isOpen) return;
     along.hold();
     bring(line);
