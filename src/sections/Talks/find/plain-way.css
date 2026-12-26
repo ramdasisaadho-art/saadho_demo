@@ -1,0 +1,85 @@
+/* The language, or the length, as plain words after their name (PlainWay.jsx). --way-name: how wide the name's
+   column is, its room included, where it stands in one with others; --way-gap: the room between two words, all of it to press */
+.plain-way {
+  /* The × of a chosen one has room in it */
+  --word-gap: var(--way-gap, 26px);
+  display: flex;
+  align-items: baseline;
+}
+
+/* A name, not to press: quieter than the words, and dark enough to be read (4.5:1) */
+.plain-way__name {
+  flex: none;
+  width: var(--way-name, auto);
+  padding-right: calc(var(--word-gap) / 2 + 3px);
+  color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  white-space: nowrap;
+}
+
+.plain-way__row {
+  display: flex;
+  margin-inline: calc(var(--word-gap) / -2);
+  color: var(--ink-2);
+}
+
+.plain-way__one {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: calc(var(--word-gap) / 2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.plain-way__one:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.is-on > .plain-way__one {
+  color: var(--clay-600);
+}
+
+/* The brush's line, as under the subjects (word-line.css). It is drawn, and goes, by useStroke.
+   Reduced motion: it comes and goes by light */
+.plain-way__one::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--word-gap) / 2) calc(50% - var(--type-body-s-size) * var(--type-body-s-lh) / 2 - 2px);
+  height: 5px;
+  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
+  opacity: 0;
+  transform-origin: 0 50%;
+  transition: opacity calc(var(--dur-draw) * (1 - var(--motion))) var(--ease-tone);
+}
+
+.is-on > .plain-way__one::after {
+  opacity: 1;
+}
+
+/* Taken off by another press: said by a small × in the room after the word */
+.plain-way__off {
+  --pen: 9px;
+  position: absolute;
+  top: calc(50% - 4px);
+  left: calc(100% - var(--word-gap) / 2 + 4px);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-on > .plain-way__one > .plain-way__off {
+  opacity: 0.8;
+}
+
+@media (hover: hover) {
+  .plain-way__one:enabled:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (scripting: none) {
+  .plain-way {
+    display: none;
+  }
+}

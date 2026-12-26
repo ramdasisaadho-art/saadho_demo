@@ -89,7 +89,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   rather than copy. The same thing looks and behaves the same everywhere.
 - Marks, rules, arrows and icons are drawn with the logo's brush (`components/icons`), never a CSS
   hairline or a generic icon set where a brush version exists. A design names the marker (`flame`,
-  `bead`); the page's `marks` say how it is drawn.
+  `bead`); the page's `marks` say how it is drawn. The one exception is another brand's mark (WhatsApp, Facebook),
+  which keeps its own true shape: `components/icons/BrandIcon.jsx`.
 - Stateful behaviour lives in named hooks, documented at the top.
 - `block__element`, `block--variant`, `is-*` and `data-*` for state. Flat selectors. Join with `cx()`.
 

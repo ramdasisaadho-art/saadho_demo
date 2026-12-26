@@ -47,12 +47,16 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
+import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
+import { FindsMoments } from './talks/FindsMoments.jsx';
+import { FindsPlaces } from './talks/FindsPlaces.jsx';
 import { FindCorner } from './talks/FindCorner.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
@@ -163,10 +167,21 @@ export const STUDIES = {
       // The header draws aside, and only a small leaf of paper stays over the films
       pebble: { Bar: BarPebble },
     },
+    // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
+    found: {
+      // Films in one list, each with the moment it was found at on its picture, or its question under it
+      moments: { Finds: FindsMoments },
+      // A group for each kind of place, and a form for each group
+      places: { Finds: FindsPlaces },
+    },
   },
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
     read: {
+      // The whole talk at a glance, a mala of its passages: the one being said lies open, a word is shown in each
+      beads: { Read: ReadBeads },
+      // It runs on the paper as a page to read; the film goes along, small in the margin
+      text: { Read: ReadText },
       // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
       dusk: { Read: ReadDusk },
       // The same by day, over the footer's valley

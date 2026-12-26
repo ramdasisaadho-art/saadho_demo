@@ -3,7 +3,7 @@
    The words of all the talks are far too many to send, so they lie in small pieces beside the site
    (saidPieces.js says how). A search fetches the one that holds the word, and then the lines that are
    shown, a small piece for each talk. A better search, on a server for example, would replace this file
-   alone: makeSaid(…) → said(query) → { talks: [{ id, more }], isGuess, read(id) → { at, text, marks } }. */
+   alone: makeSaid(…) → said(query) → { talks: [{ id, more, along }], isGuess, read(id, n) → { at, text, marks } }. */
 
 import { FIT, known } from './match.js';
 import { takenFor } from './near.js';
@@ -14,8 +14,8 @@ import { askedIn, wordsOf } from './words.js';
 /**
  * fetchPiece(name) → a promise of what the piece holds. said(query, fitted) → a promise of { talks, isGuess, read }:
  * `talks` is every talk it is said in, the best first, with how many `more` times it is said there
- * than its best moment; read(id) → a promise of that moment, { at, text, marks }, `at` in seconds: only
- * then are its words fetched. A word of the query that nobody says finds nothing: every word must be
+ * than its best moment, and where `along` the film each is (0 its beginning, 1 its end), the best first; read(id, n) → a promise of the best moment, or the n-th of `along`, as { at, text,
+ * marks }, `at` in seconds: only then are its words fetched. A word of the query that nobody says finds nothing: every word must be
  * said, close together. `isGuess`: a word was taken for another, a letter or two away (near.js).
  * fitted: how words fit where names are known (search.js, `fits`); may be left out.
  */
@@ -77,19 +77,19 @@ export function makeSaid(fetchPiece) {
       if (!moments.length) continue;
       const [best] = moments;
       // How well it fits, then how much of the talk is about it
-      found.push({ id, talk, best, more: moments.length - 1, score: best.fit * 10 + Math.min(2, moments.length / Math.sqrt(length)) });
+      found.push({ id, talk, moments, more: moments.length - 1, along: moments.map(({ lines: [line] }) => line / length), score: best.fit * 10 + Math.min(2, moments.length / Math.sqrt(length)) });
     }
     // The talks are newest first, and stay so among equals
     found.sort((a, b) => b.score - a.score || a.talk - b.talk);
     const taken = new Set(words.flatMap((word) => [...word.taken]));
     const byId = new Map(found.map((one) => [one.id, one]));
-    const read = async (id) => {
-      const { talk, best } = byId.get(id);
-      const lines = await Promise.all(best.lines.map(async (line) => (await get(`${index.version}-t${talk}-${Math.floor(line / LINES_IN_PIECE)}`))[line % LINES_IN_PIECE]));
+    const read = async (id, n = 0) => {
+      const { talk, moments } = byId.get(id);
+      const lines = await Promise.all(moments[n].lines.map(async (line) => (await get(`${index.version}-t${talk}-${Math.floor(line / LINES_IN_PIECE)}`))[line % LINES_IN_PIECE]));
       const text = lines.map(([, line]) => line).join(' ');
       return { at: lines[0][0], text, marks: wordsOf(text).filter(({ word }) => taken.has(word)).map(({ from, to }) => [from, to]) };
     };
-    return { talks: found.map(({ id, more }) => ({ id, more })), isGuess: words.some((word) => word.isGuess), read };
+    return { talks: found.map(({ id, more, along }) => ({ id, more, along })), isGuess: words.some((word) => word.isGuess), read };
   };
 }
 
