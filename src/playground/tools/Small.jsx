@@ -119,20 +119,27 @@ function useHeight(ref, ends) {
       const whole = ref.current.offsetHeight;
       const last = ends && ref.current.querySelector(ends);
       if (!last) return set(whole);
-      // It may still grow, with its words' own letters
-      watch.observe(last);
       const { top, width } = ref.current.getBoundingClientRect();
       const scale = width / ref.current.offsetWidth;
       return set(Math.min(whole, Math.round((last.getBoundingClientRect().bottom - top) / scale) + 28));
     };
-    const watch = new ResizeObserver(() => {
+    const soon = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(measure);
-    });
+    };
+    const watch = new ResizeObserver(soon);
     watch.observe(ref.current);
+    // What it ends with may move while the whole stays as tall as it was: a page arranges itself in steps
+    const changes = new MutationObserver(soon);
+    if (ends) changes.observe(ref.current, { subtree: true, childList: true, attributes: true });
+    const drawn = ref.current;
+    for (const end of ['animationend', 'transitionend']) drawn.addEventListener(end, soon);
+    document.fonts.ready.then(soon);
     return () => {
       cancelAnimationFrame(frame);
       watch.disconnect();
+      changes.disconnect();
+      for (const end of ['animationend', 'transitionend']) drawn.removeEventListener(end, soon);
     };
   }, [ref, ends]);
   return height;

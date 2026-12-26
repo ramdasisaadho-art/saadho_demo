@@ -17,7 +17,8 @@ const studies = () => ({
       injectRoute({ pattern: '/study/[...slug]', entrypoint: './src/studies/StudyPage.astro' });
       injectRoute({ pattern: '/study/talks/[slug]', entrypoint: './src/studies/StudyTalk.astro' });
       injectRoute({ pattern: '/playground', entrypoint: './src/playground/tools/CollectionPage.astro' });
-      injectRoute({ pattern: '/playground/[name]', entrypoint: './src/playground/tools/PiecePage.astro' });
+      // Asked for by its name, not from a list made as the server starts: a new folder has its page at once
+      injectRoute({ pattern: '/playground/[name]', entrypoint: './src/playground/tools/PiecePage.astro', prerender: false });
       injectScript('page', "import '/src/studies/finishedPage.js';");
     },
   },

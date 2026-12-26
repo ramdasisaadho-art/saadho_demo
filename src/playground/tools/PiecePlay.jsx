@@ -8,6 +8,7 @@ import { markSeen } from './seen.js';
 import { Stages } from './Stages.jsx';
 import { Status } from './Status.jsx';
 import { Tools } from './Tools.jsx';
+import { useGoToWhatMoves } from './useGoToWhatMoves.js';
 import './piece-play.css';
 
 /** One piece's page: the piece, large, and the tools to look at it by. came: CollectionPage.astro's */
@@ -26,8 +27,10 @@ export default function PiecePlay({ name, came }) {
 function Play({ piece, came }) {
   const look = useLook(piece);
   const frame = useRef(null);
+  const stage = useRef(null);
   const [first] = look.states;
   useTheme(look.theme.current);
+  useGoToWhatMoves(stage, look.hasTools ? look.way : null);
   useEffect(() => {
     if (look.hasTools) markSeen(piece.name);
   }, [look.hasTools, piece.name]);
@@ -48,7 +51,7 @@ function Play({ piece, came }) {
   return (
     <main id="main" className="piece-play" data-wide={piece.wide}>
       <Head piece={piece} came={came} />
-      <div className="piece-play__stage">
+      <div className="piece-play__stage" ref={stage}>
         {look.room === NO_ROOM && !piece.screen ? <Stages piece={piece} look={look} /> : <Room width={look.room} frame={frame} />}
       </div>
       <Tools look={look} move={move} tell={tell} />

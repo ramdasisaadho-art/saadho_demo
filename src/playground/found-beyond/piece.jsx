@@ -60,7 +60,7 @@ export default {
   title: 'Found, with more room',
   about: 'Why a search found this talk, opened in more room than its card has.',
   group: 'Search results',
-  tile: { ends: '.finds-paper__list > :nth-child(2) > :last-child' },
+  tile: { height: 630 },
   on: ['paper'],
   states: {
     bakti: { asked: 'bakti' },

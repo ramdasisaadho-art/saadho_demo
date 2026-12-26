@@ -65,7 +65,7 @@ export const NOT_PICKED = 'Not picked';
 export const STATUSES = [ON_SITE, TRIED, NOT_PICKED];
 
 /** play-ring: Play ring */
-const nameOf = (name) => name[0].toUpperCase() + name.slice(1).replaceAll('-', ' ');
+export const nameOf = (name) => name[0].toUpperCase() + name.slice(1).replaceAll('-', ' ');
 
 /** What a piece's file says under `field`, without running it: a text, or a small list written out. */
 function written(name, field) {

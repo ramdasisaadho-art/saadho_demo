@@ -1,14 +1,15 @@
 ---
-import { PIECE_NAMES, toldOf } from './pieces.js';
+import { nameOf, PIECE_NAMES, toldOf } from './pieces.js';
 import PiecePlay from './PiecePlay.jsx';
 import { arrivals } from './arrivals.js';
 import PlaygroundLayout from './PlaygroundLayout.astro';
 
 /** /playground/<name>: one component, with the tools to look at it by. Only while you work (astro.config.mjs). */
-export const getStaticPaths = () => PIECE_NAMES.map((name) => ({ params: { name } }));
 const { name } = Astro.params;
+// One that isn't there says so itself (PiecePlay)
+const title = PIECE_NAMES.includes(name) ? toldOf(name).title : nameOf(name);
 ---
 
-<PlaygroundLayout title={`Playground: ${toldOf(name).title}`}>
+<PlaygroundLayout title={`Playground: ${title}`}>
   <PiecePlay client:only="react" name={name} came={arrivals()} />
 </PlaygroundLayout>
