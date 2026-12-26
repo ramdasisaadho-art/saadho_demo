@@ -167,7 +167,7 @@ export const STUDIES = {
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
     read: {
-      // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
+      // One sentence under the film; a press, and it is evening: the film and his words alone over the valley, a flame beside the one being said
       dusk: { Read: ReadDusk },
     },
   },
