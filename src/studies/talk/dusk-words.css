@@ -25,6 +25,8 @@
   /* Small letters with some air: the small statement, its lines a little further apart */
   --type-statement-s-lh: var(--type-highlight-lh);
   position: relative;
+  /* The flame's light lies under the words, and over the night */
+  isolation: isolate;
   padding: var(--head-room) 0 var(--foot-room);
   transition: --dusk-quiet var(--dur-bloom) var(--ease-tone);
 }
@@ -56,7 +58,6 @@
 
 .dusk-words__piece p {
   --dusk-light: 0;
-  position: relative;
   width: fit-content;
   color: color-mix(in srgb, var(--lit) calc(var(--dusk-light) * 100%), var(--dusk-quiet));
   cursor: pointer;
@@ -92,6 +93,7 @@
    --beside and --tall). The words are moved the other way in the same time, so it hardly leaves its place on the screen */
 .dusk-words__light {
   position: absolute;
+  z-index: -1;
   top: 0;
   left: 0;
   width: 100%;

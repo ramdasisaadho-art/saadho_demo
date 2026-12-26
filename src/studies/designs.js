@@ -182,7 +182,8 @@ export const STUDIES = {
       beads: { Read: ReadBeads },
       // It runs on the paper as a page to read; the film goes along, small in the margin
       text: { Read: ReadText },
-      // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
+      // One sentence under the film; a press, and it is evening: the film and his words alone over the valley, a flame
+      // beside the sentence being said
       dusk: { Read: ReadDusk },
       // The same by day, over the footer's valley
       valley: { Read: ReadValley },
