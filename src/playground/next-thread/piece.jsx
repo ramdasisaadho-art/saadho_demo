@@ -1,0 +1,28 @@
+import { TalksContext } from '#components/talks/TalksContext.js';
+import samples from './sample.json';
+import { NextThread } from './NextThread.jsx';
+
+/* The words, as content/site/talks.yaml has them; `thread` are drafts */
+const words = {
+  list: { seconds: 'sec', minutes: 'min', hours: 'h', inHindi: 'in Hindi' },
+  talk: { next: 'Close to this talk' },
+  thread: { own: 'This talk', before: 'The talk before', after: 'The talk after', name: 'The talks on {subject}, through the years' },
+};
+const context = { words, features: {} };
+
+const drawn = (look) => ({ go, state, ...props }) => (
+  <TalksContext.Provider value={context}>
+    <div style={{ maxWidth: 840, marginInline: 'auto' }}>
+      <NextThread key={state} {...samples[state]} words={words} base="/study/talks" look={look} />
+    </div>
+  </TalksContext.Provider>
+);
+
+export default {
+  about: 'What comes after a talk: its subject as a mala through the years.',
+  on: ['paper'],
+  states: Object.fromEntries(Object.keys(samples).map((name) => [name, {}])),
+  screen: true,
+  wide: true,
+  versions: { held: drawn('held'), across: drawn('across'), level: drawn('level') },
+};
