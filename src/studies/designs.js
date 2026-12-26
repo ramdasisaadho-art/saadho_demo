@@ -60,6 +60,8 @@ import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
+import { SearchPaper } from './talks/SearchPaper.jsx';
+import { TagsStill } from './talks/TagsStill.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -118,9 +120,15 @@ export const STUDIES = {
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
-    tags: {},
+    tags: {
+      // None: the title, the search, and the films sooner. The words are the search's
+      still: { Tags: TagsStill },
+    },
     // Its search, at rest and in use: { Search }
-    search: {},
+    search: {
+      // The field is a folded sheet: pressed, it opens over the films, and what one can look by is on it
+      paper: { Search: SearchPaper },
+    },
     // How every subject, language and length open: { Filters }
     filters: {
       // On a sheet across the page, every name in one look

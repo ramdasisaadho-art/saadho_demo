@@ -112,6 +112,8 @@ search:
   begin: Begin with a word
   subjects: Subjects
   talks: Talks
+  # Under the first few, on the search's paper (src/studies/talks/SearchPaper.jsx): all that are found
+  all: All {n} talks
   saidNote: Written down by machine, so a word may be misheard.
   everyTalk: Search every talk
   beyond: "{n} beyond {subject}"

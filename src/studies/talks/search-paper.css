@@ -1,0 +1,436 @@
+/* The search as a folded sheet (SearchPaper.jsx). One window on it, clipped to the field's shape at rest, opens
+   to the paper's; the field is its first line, so all that shows is one thing. Its times and easings are those of
+   the forms' sheet. A press halfway turns it from where it is.
+   Reduced motion: the shape is there at once, and the paper comes and goes by light. */
+
+/* On the head's root: while the paper is open, the films under it stand back */
+.search-paper:is(.is-held, .is-finding:not(.is-found)) {
+  --films: 0.35;
+}
+
+.search-paper__place {
+  /* The field at rest, and the paper it opens to */
+  --field-w: min(100%, 480px);
+  --paper-w: min(620px, 100vw - 40px);
+  --pad: 28px;
+  --round: calc(var(--field-h) / 2);
+  /* The most it could ever show, in px: Safari goes wrong between two clips that are part of a height in % */
+  --whole: 900px;
+  /* From the paper's edges to the field's: at its sides, and (a phone) at its top */
+  --side: calc((var(--paper-w) - 480px) / 2);
+  --drop: 0px;
+  /* How far the signs at the row's ends stand further in while it is a field */
+  --in: calc(var(--side) + 20px - var(--pad));
+  /* What moves the paper; and what is on it, once there is room */
+  --pace: var(--fold);
+  /* Night turns to paper as it begins to open, and back when it has folded nearly to the field */
+  --turn: var(--dur-quick) var(--ease-tone);
+  --turn-back: calc((var(--dur-unfold) - var(--dur-quick) - 140ms) * var(--motion));
+  position: relative;
+  height: var(--field-h);
+  color: var(--on-dark);
+  text-align: start;
+}
+
+.search-paper__place.is-open {
+  --pace: var(--unfold);
+  --turn-back: 0s;
+}
+
+/* It is open: what is found asks for a little more of it */
+.search-paper__place.is-written {
+  --pace: var(--dur-draw) var(--ease);
+}
+
+.search-paper__beside {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+}
+
+/* ---------- The sheet ---------- */
+.search-paper__sheet,
+.search-paper__shade {
+  position: absolute;
+  top: calc(-1 * var(--drop));
+  left: calc(50% - var(--paper-w) / 2);
+  width: var(--paper-w);
+  /* How much of it shows is the clip's to say */
+  height: var(--whole);
+}
+
+.search-paper__sheet {
+  clip-path: inset(var(--drop) var(--side) calc(var(--whole) - var(--drop) - var(--field-h)) round var(--round));
+  transition:
+    clip-path var(--pace),
+    translate var(--pace),
+    color var(--turn) var(--turn-back);
+}
+
+.is-open > .search-paper__sheet {
+  clip-path: inset(0 0 calc(var(--whole) - var(--h, var(--field-h))) round var(--round));
+  translate: 0 var(--off, 0);
+  color: var(--ink);
+  /* The words turn from light to dark in the middle of it, so they are hardly gone */
+  transition:
+    clip-path var(--pace),
+    translate var(--pace),
+    color var(--dur-press) linear 50ms;
+}
+
+.search-paper__glass,
+.search-paper__ground {
+  position: absolute;
+  inset: 0;
+}
+
+.search-paper__glass {
+  inset: var(--drop) var(--side) auto;
+  height: var(--field-h);
+  border-radius: var(--round);
+  background: color-mix(in srgb, var(--night) 58%, transparent);
+}
+
+.search-paper__ground {
+  background: var(--paper-sheet);
+  opacity: 0;
+  transition: opacity var(--turn) var(--turn-back);
+}
+
+.is-open > .search-paper__sheet > .search-paper__ground {
+  opacity: 1;
+}
+
+/* The field's fine edge. It isn't the window's, which would cut it */
+.search-paper__edge {
+  position: absolute;
+  inset: 0;
+  width: var(--field-w);
+  margin-inline: auto;
+  border: 1px solid color-mix(in srgb, var(--cream-light) 38%, transparent);
+  border-radius: var(--round);
+  pointer-events: none;
+  transition:
+    border-color var(--dur) var(--ease-tone),
+    opacity var(--dur-quick) var(--ease-tone) var(--dur-draw);
+}
+
+.is-open > .search-paper__edge {
+  opacity: 0;
+  transition-duration: var(--dur), 120ms;
+  transition-delay: 0s;
+}
+
+.search-paper__sheet:focus-within ~ .search-paper__edge {
+  border-color: var(--on-dark);
+}
+
+@media (hover: hover) {
+  .search-paper__sheet:hover ~ .search-paper__edge {
+    border-color: color-mix(in srgb, var(--cream-light) 76%, transparent);
+  }
+}
+
+/* The clip would cut a shadow of the sheet's own: this lies under it, its foot going with the sheet's */
+.search-paper__shade {
+  clip-path: inset(0 -90px -120px);
+  translate: 0 var(--off, 0);
+  pointer-events: none;
+}
+
+.search-paper__shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  translate: 0 calc(var(--h, 0px) - var(--whole));
+  transition:
+    translate var(--pace),
+    opacity 120ms var(--ease-tone);
+}
+
+.is-open > .search-paper__shade::after {
+  opacity: 1;
+  transition:
+    translate var(--pace),
+    opacity var(--dur-draw) var(--ease-tone) 300ms;
+}
+
+/* ---------- What is on it ---------- */
+.search-paper__on {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: min(var(--room), var(--whole));
+  /* Once as high as this, it stays so until it folds */
+  min-height: min(var(--h, 0px), var(--room, 0px));
+  translate: 0 var(--drop);
+  transition: translate var(--pace);
+}
+
+.is-open .search-paper__on {
+  translate: none;
+}
+
+.search-paper__row {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--field-h);
+  padding-inline: var(--pad) calc(var(--pad) - 14px);
+  cursor: text;
+}
+
+.search-paper__row > .pen-icon,
+.search-paper__field {
+  translate: var(--in) 0;
+  transition: translate var(--pace);
+}
+
+.search-paper__row > .pen-icon {
+  position: absolute;
+  pointer-events: none;
+}
+
+.search-paper__field {
+  --field-ink: currentcolor;
+  --field-quiet: color-mix(in srgb, currentcolor 86%, transparent);
+  --field-sign: currentcolor;
+  flex: 1;
+  min-width: 0;
+  /* What is written ends before the field does */
+  margin-right: calc(2 * var(--in));
+}
+
+.is-open .search-paper__field {
+  margin-right: 0;
+}
+
+.search-paper__stop {
+  --pen: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  translate: calc(-1 * var(--in)) 0;
+  opacity: 0;
+  transition:
+    translate var(--pace),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+.search-paper__stop:not([inert]) {
+  opacity: 1;
+}
+
+.is-open .search-paper__row > .pen-icon,
+.is-open .search-paper__field,
+.is-open .search-paper__stop {
+  translate: none;
+}
+
+/* The brush's line under the first line, drawn as the paper opens */
+.search-paper__stroke {
+  flex: none;
+  height: 6px;
+  margin: -3px var(--pad) 0;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 calc(100% * var(--motion)) 0 0);
+  opacity: 0;
+  transition:
+    opacity 120ms var(--ease-tone),
+    clip-path 0s var(--dur-fold);
+}
+
+.is-open .search-paper__stroke {
+  clip-path: inset(0);
+  opacity: 1;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone) 120ms,
+    clip-path var(--dur-slow) var(--ease-calm) 120ms;
+}
+
+/* The words come once there is room for them, the foot after them; and go before the paper does */
+.search-paper__all {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.search-paper__rows,
+.search-paper__foot {
+  opacity: 0;
+  translate: 0 calc(8px * var(--motion));
+  transition:
+    opacity 120ms var(--ease-tone),
+    translate 0s var(--dur-fold);
+}
+
+.is-open .search-paper__rows,
+.is-open .search-paper__foot {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) var(--comes),
+    translate var(--dur-slow) var(--ease) var(--comes);
+}
+
+/* What is on it is first drawn as it opens */
+@starting-style {
+  .is-open .search-paper__rows,
+  .is-open .search-paper__foot {
+    opacity: 0;
+    translate: 0 calc(8px * var(--motion));
+  }
+}
+
+.search-paper__rows {
+  --comes: 200ms;
+  flex: 1;
+  min-height: 0;
+  padding: 10px var(--pad) 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 10px calc(100% - 12px), transparent);
+}
+
+.search-paper__rows::-webkit-scrollbar {
+  display: none;
+}
+
+.search-paper__words {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-bottom: 6px;
+}
+
+.search-paper__words a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+}
+
+.search-paper__words span {
+  padding-bottom: 4px;
+  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
+  transition: background-size var(--dur-draw) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .search-paper__words a:hover span {
+    background-size: 100% 5px;
+  }
+}
+
+.search-paper__ways {
+  display: grid;
+  gap: 8px;
+  max-width: 440px;
+  padding-block: 12px;
+}
+
+.search-paper__foot {
+  --comes: 280ms;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 56px;
+  padding: 2px var(--pad) 6px;
+}
+
+.search-paper__narrow {
+  --pen: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--ink-2);
+}
+
+.search-paper__narrow.is-set {
+  color: var(--clay-600);
+}
+
+.search-paper__narrow .pen-icon {
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.search-paper__narrow[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .search-paper__narrow:hover {
+    color: var(--clay-700);
+  }
+}
+
+.search-paper__more {
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+/* ---------- No row with one word alone at its end ---------- */
+@media (min-width: 600px) {
+  .search-paper__words li:nth-child(3n + 1):last-child {
+    display: none;
+  }
+}
+
+/* ---------- A phone: it opens upwards too, to the window's top ---------- */
+@media (max-width: 599px) {
+  .search-paper__place {
+    --field-w: 100%;
+    --side: calc(var(--gutter) - 8px);
+    --paper-w: calc(100% + 2 * var(--side));
+    --pad: 24px;
+    --drop: calc(var(--search) - 8px);
+  }
+
+  .search-paper__words {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: clamp(20px, 8vw, 36px);
+  }
+
+  .search-paper__words li:nth-child(odd):last-child {
+    display: none;
+  }
+
+  .search-paper__rows,
+  .search-paper__foot,
+  .search-paper__row {
+    touch-action: pan-y;
+  }
+
+  /* All of them takes the place of what is seldom wanted then */
+  .search-paper__narrow:has(~ .search-paper__more):not([aria-expanded='true']) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-paper__place {
+    /* Folding, the shape waits until the paper has gone */
+    --pace: 0s linear var(--dur-quick);
+  }
+
+  .search-paper__place:is(.is-open, .is-written) {
+    --pace: 0s;
+  }
+
+  .is-open .search-paper__rows,
+  .is-open .search-paper__foot {
+    --comes: 0s;
+  }
+}
