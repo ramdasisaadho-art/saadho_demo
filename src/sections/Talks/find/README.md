@@ -45,6 +45,7 @@ nothing has the page as it is.
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 | `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight. `search.open({ atTop: true })` goes to the page's top all the same |
 | `takesTurns` | with `keepsList`: once there is an answer, all that is in sight fades where it stands, and only then is the one exchanged for the other (`useTurn`). `search.answered` turns first, `search.finds` when it has faded; what of the head goes with the list fades in between |
+| `saysSubjects` | with `keepsList`: the head says the subjects a search finds, and offers some where nothing is found, so what is found leaves both out. `search.answer` is the last answer (`found/useFound.js`: its `asked`, `subjects`, `counts`), `null` until there is one |
 
 A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
 room over the talks, the newest from edge to edge on a phone, or as large as ever in a list that has closed up beside
@@ -69,6 +70,9 @@ In `src/studies/talks/`, for heads being tried:
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
 - `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
+  Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
+  after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
+  `WrittenTitle`: "Talks", and "on Love" written after it.
   `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
   `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
 
@@ -125,7 +129,8 @@ design has no menu.
   Choosing is all it does: the head then goes in by itself, whatever was pressed. What stands in the mist there is
   `Tags.Inside`, if the design has one of its own: given `subjects`, `counts` (say how many), `backTo` (the link of the
   chosen one, pressed again) and `className`, as `SubjectWords`, which it is otherwise. If a phone has "Every subject" among
-  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there.
+  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there; `'always'` leaves it
+  out at every width, but not once a subject is chosen. Shorter names for a few subjects are `words.short[key]` (`short` in talks.yaml).
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
@@ -136,7 +141,9 @@ design has no menu.
   - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
     a subject is chosen, where the search isn't in sight.
   - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`found/found.css`,
-    `data-found`). Its ground, and the sky's paper (`.find-daybreak__sky::after`), are the design's to change.
+    `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
+    height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
+    stays. `--valley` is the painting, for a background.
 - **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
   page may stand where it is. The words that open it, at the end of the count's line, are `FiltersLine`, or its own
@@ -149,9 +156,10 @@ design has no menu.
   laid over anything by measures. Over it is the title, `--title-h` high, `--gap` between them; over that `--lead`, and the
   header, `--nav-h`. So `top: calc(-1 * (var(--title-h) + var(--gap)))` is the title's top, and `calc(-1 * var(--search))` the
   head's. The words in the mist begin `--open` under its foot. What it lays out while it is in use lies over the films.
-- `Search.over = 'title tags'` (or one of them): these fade while it is in use, and keep their room.
+- `Search.over = 'title tags list'` (or some of them): these fade while it is in use, and keep their room; `list` is the count's line and
+  the films. They come back once what was found has gone.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
-  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others).
+  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others: `'foot'` is the bottom bar).
 - `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
 - The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
   lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
@@ -162,10 +170,13 @@ design has no menu.
   stylesheet sets there, for each width, what it needs: `--lead`, `--title-h`, `--gap`, `--field-h`, `--open` (from the search to the words in
   the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
-  that went up), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
-  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`). The sky follows them all.
-  They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`
-  and `--clear` glide, by `--sky`; the search itself is the design's to move, by `translate`.
+  that went up), `--films` (how much light the count's line and the films keep under a search that lies over them, 1 by itself),
+  `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
+  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`), `--sink` (how far down the sky alone stands),
+  `--wait` (how long title and tags wait before they come or go), `--comes` (how long the list, or what is found, takes to come, and after how
+  long). The sky follows them all.
+  They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`, `--clear`
+  and `--sink` glide, by `--sky`; the search itself is the design's to move, by `translate`.
 - On a phone "Subjects" and "Talks" are no headings over what is found (`data-found="plain"`), so talks are to be seen over the keyboard.
 
 ## The bar that stays: `bar`

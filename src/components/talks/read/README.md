@@ -23,6 +23,7 @@ page's to draw. **Pick:** move it here, and give it to `TalkPage` as its `Read` 
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
+| `talk` | the talk: its `title`, how long it is (`seconds`) |
 | `page` | `{ root, film, isAlone, setAlone(true) }`: refs to the page and to the film's place, for a movement; and the film and what is said alone on the page (below) |
 
 Times are for whole lines, ten to twenty seconds each. There are none for a single word, nor for the questions.
@@ -34,7 +35,8 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come.
-- `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds.
+- `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
+  (`bare`: its words alone, without the box).
 - The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then
   `--said-top` and `--said-foot`, set on the page's class (below), say how much of the screen is taken over them and
   under them: the header, a film that stays, the bottom bar.
@@ -55,6 +57,7 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 |---|---|
 | `--page-areas`, `--page-columns`, `--page-rows`, `--page-gap` | the page's grid (`grid-template-areas` …). Its places are `film`, `about` (title, summary, tags), `read` (the design) and `asked` (the questions). As they are, one under the other |
 | `--main: block` | the film and what it is about are one place, `main`, so nothing beside them pulls them apart |
+| `--main-place: sticky` | …and stay in sight as one, under `--film-top` |
 | `--page-w` | how wide it all is, inside the gutters |
 | `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
 | `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |

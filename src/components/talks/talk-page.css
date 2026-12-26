@@ -11,6 +11,8 @@
   --page-gap: 0px;
   /* `block`: the film and what it is about are one, in the area `main` */
   --main: contents;
+  /* …and `sticky`: that place stays in sight as one, under --film-top */
+  --main-place: static;
   /* The film: in its place, or `sticky` under --film-top; how far it goes beyond the column on a phone */
   --film-place: relative;
   --film-top: auto;
@@ -89,6 +91,13 @@
 .talk-page__main {
   display: var(--main);
   grid-area: main;
+}
+
+/* It stays within its area, which is as high as what is beside it */
+.talk-page__stays {
+  position: var(--main-place);
+  top: var(--film-top);
+  display: var(--main);
 }
 
 .talk-page__film {

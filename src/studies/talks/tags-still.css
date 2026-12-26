@@ -1,0 +1,31 @@
+/* A head without tags (TagsStill.jsx): the sky ends sooner. The class is on the head's root */
+.tags-still {
+  --open: 82px;
+  --rise: 40px;
+}
+
+.tags-still__word {
+  /* The word stands in the middle of its 44px: its letters begin where the first tag's would */
+  margin-top: -6px;
+}
+
+@media (min-width: 600px) {
+  .tags-still {
+    --open: 92px;
+    --rise: 46px;
+  }
+
+  .tags-still__word {
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tags-still {
+    --open: 104px;
+    --rise: 52px;
+  }
+}
