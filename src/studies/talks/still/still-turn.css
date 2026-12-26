@@ -1,5 +1,7 @@
 /* "Details" (StillTurn.jsx): three strokes, which cross once it is open */
 .still-turn {
+  /* The icon's own (lines-icon.css): a head of the page has a --near too, a length */
+  --near: 0;
   position: relative;
   display: inline-flex;
   flex: none;
