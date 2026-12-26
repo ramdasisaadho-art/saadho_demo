@@ -6,9 +6,12 @@ import { useHush } from './useHush.js';
 import './hush.css';
 import './hush-moon.css';
 
-/** Pressed, its circle opens to the corners of the place. */
+/** Pressed, its circle opens to the corners of the place. His face stays in the middle of it, and comes closer on the way:
+ *  a picture no larger than its place would show its straight edge in the circle. */
 const GROWN = {
   fills: '.hush-moon__picture',
+  about: '.hush-moon__rim',
+  closer: { 0.2: 1.2, 0.9: 1.14 },
   looks: {
     '.hush-moon__window': { clipPath: 'circle(71% at 50% 50%)' },
     '.hush__words, .hush__again, .hush-moon__rim': { opacity: 0 },

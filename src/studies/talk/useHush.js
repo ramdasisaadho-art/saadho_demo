@@ -7,8 +7,10 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
  *   root          a ref to the whole
  *   press         the whole's own props: a press in the silence brings what is still waited for
  *   hurry()       the same, for the keyboard
- *   go(e, { fills, looks })  a press on the next film: it grows to fill the place, and then the page is left for its own.
- *                 fills: the selector of the picture that grows;  looks: { <selector>: what else changes, as el.animate takes it }
+ *   go(e, { fills, about, closer, looks })  a press on the next film: it grows to fill the place, and then the page is left
+ *                 for its own.  fills: the selector of the picture that grows;  about: of what it grows round the middle of;
+ *                 closer: { <share of the way>: how large it is there, the place being 1 }, where it is larger than on a
+ *                 straight way;  looks: { <selector>: what else changes, as el.animate takes it }
  */
 export function useHush() {
   const root = useRef(null);
@@ -40,7 +42,7 @@ export function useHush() {
     },
   };
 
-  const go = useCallback((e, { fills, looks }) => {
+  const go = useCallback((e, { fills, about = fills, closer = {}, looks }) => {
     if (!isPlainClick(e) || prefersReducedMotion()) return;
     e.preventDefault();
     const { href } = e.currentTarget;
@@ -48,9 +50,14 @@ export function useHush() {
     const place = root.current.getBoundingClientRect();
     const picture = root.current.querySelector(fills);
     const small = picture.getBoundingClientRect();
+    const round = root.current.querySelector(about).getBoundingClientRect();
+    const grow = place.width / small.width;
+    // The point that stays under the middle of `about`, in the picture, and how far it goes
+    const [x, y] = [round.left + round.width / 2 - small.left, round.top + round.height / 2 - small.top];
+    const [dx, dy] = [place.left - small.left + (grow - 1) * x, place.top - small.top + (grow - 1) * y];
+    const at = (share, size) => ({ offset: share, transform: `translate(${dx * share}px, ${dy * share}px) scale(${size * grow})`, transformOrigin: `${x}px ${y}px` });
     growing.current = [
-      // Ahead of the place that opens round it, or its edge would be seen
-      picture.animate({ transform: ['none', `translate(${place.left - small.left}px, ${place.top - small.top}px) scale(${place.width / small.width})`], transformOrigin: ['0 0', '0 0'] }, { ...how, easing: token('--ease') }),
+      picture.animate([at(0, 1 / grow), ...Object.entries(closer).map(([share, size]) => at(+share, size)), at(1, 1)], how),
       ...Object.entries(looks).flatMap(([selector, look]) =>
         [...root.current.querySelectorAll(selector)].map((el) => {
           // From where it is, on its way or not
