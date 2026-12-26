@@ -4,7 +4,6 @@
   flex: 1 1 0;
   display: flex;
   align-items: center;
-  gap: 12px;
   /* The picture and "Go on" */
   min-width: calc(var(--still) + 12px + 3em);
   color: var(--clay-600);
@@ -49,6 +48,8 @@
   flex: 1 1 0;
   min-width: 0;
   max-width: 40ch;
+  /* Its own room, so a pointer that goes on to it never leaves the link */
+  padding-left: 12px;
   pointer-events: auto;
   overflow: hidden;
   color: var(--ink-2);
