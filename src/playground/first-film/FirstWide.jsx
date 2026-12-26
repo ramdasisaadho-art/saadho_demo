@@ -18,7 +18,7 @@ export function FirstWide({ talk, goOn }) {
         <Film film={film} {...place} {...goOn} soon />
       </div>
       <div className="first-film__words">
-        <p className="first-film__meta t-meta">{words.card.newest} · {metaOf(talk, words.list)}</p>
+        <p className="first-film__meta t-meta">{metaOf(talk, words.list)}</p>
         <h2 className="first-film__title t-heading"><a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>{talk.title}</a></h2>
         <p className="first-film__said t-body-s" lang={langOf(said)}>{said}</p>
         <TalkSubjects talk={talk} />

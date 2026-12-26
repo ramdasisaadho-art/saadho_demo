@@ -8,7 +8,7 @@ the props below and nothing else. `MoreButton.jsx` is the one the page has.
 
     STUDIES.talks.more = { years: { More: MoreYears } }
 
-It is then in the menu at the foot of the list on `/study/talks`, and `?more=years` shows it. One that goes
+It is then in the Studies panel of `/study/talks`, and `?more=years` shows it. One that goes
 to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
 years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
@@ -29,7 +29,6 @@ history state), so coming back from a talk finds the same list, at the same plac
 | `goTo(time)` | the same, for a press that is no link |
 | `began` | where the reader landed: `{ at, time }`, its place among those on show; `null` where the list begins at its newest. What is drawn breaks there, or newer talks added before it would push it into the other column |
 | `words` | `content/site/talks.yaml`: `words.list`, `words.more`. New words go in that file, and their names in `src/lib/talks/features.js` |
-| `tools` | a study's menu: given to `MoreFoot`, it stands under it |
 
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 

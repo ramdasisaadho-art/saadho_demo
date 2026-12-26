@@ -19,11 +19,11 @@ import './find-daybreak.css';
  * was, so no film comes under the finger that pressed. Searching, all of it stays until there is an answer;
  * then the ways to subjects and the films go by light, the sky clears, and what is found comes.
  * With Tags that say themselves what is chosen (Tags.stays) nobody goes in: the head stays as it is.
- * Three parts of it are designs of their own: Tags, Search, Filters (`parts`; `menus`, what a study lays
- * over each). What they are given, and what the head promises them: README.md, "Its parts".
+ * Three parts of it are designs of their own: Tags, Search, Filters (`parts`). What they are given, and what
+ * the head promises them: README.md, "Its parts".
  * The rest it is given: README.md.
  */
-export function FindDaybreak({ list, tools, parts, menus, ...given }) {
+export function FindDaybreak({ list, parts, ...given }) {
   const { Tags, Search, Filters } = parts;
   const { words, subject, saved, search, count } = given;
   const { places, here, name, inside, back } = usePlaces(given);
@@ -101,7 +101,6 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
       style={{ '--night': words.daybreak.night, '--valley': `url(${words.daybreak.painting.src})` }}
     >
       <div className="find-daybreak__head" data-part="find" ref={head}>
-        {tools}
         <div className="find-daybreak__sky" aria-hidden="true">
           <div className="find-daybreak__dawn">
             <img src={words.daybreak.painting.src} alt="" decoding="async" fetchPriority="high" />
@@ -114,9 +113,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
             <Title is={!within} said={stays && subject ? say(words.titleOn, { subject: subject.name }) : null} className="find-daybreak__title">
               {saved?.on && !stays ? saved.name : words.heads.title}
             </Title>
-            <div className="find-daybreak__search" data-part="search" data-part-in="under">
+            <div className="find-daybreak__search" data-part="search">
               <Search {...at} {...forSearch} />
-              {menus?.search}
             </div>
           </div>
           {(!finds || tagsSay) && (
@@ -124,7 +122,6 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
               <Tags {...at} everySaid={Search.saysEvery} />
               {/* Its words go with the answer, also where the tags stay */}
               {Search.More && <Search.More {...at} finding={finding && !answered} held={held && !answered} said={Tags.says ?? 0} />}
-              {menus?.tags}
             </div>
           )}
         </div>
@@ -156,10 +153,7 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
       <div className="find-daybreak__list container" inert={listGives}>
         <Filters {...at} controllerRef={filters} />
         {list(
-          <>
-            {menus?.filters && <span data-part="filters" data-part-in="line">{menus.filters}</span>}
-            <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />
-          </>,
+          <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
         )}
       </div>
       <StayingBar

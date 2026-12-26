@@ -1,0 +1,125 @@
+/* What every lit bead is built on (Frame.jsx). A design sets, on its own class:
+     --word       its word's colour, and --word-lit, when it is lit
+     --word-at    how long the word waits for the light */
+.lit-bead {
+  --high: 38px;
+  --side: 15px;
+  --pen: 12px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: var(--high);
+  border-radius: var(--r-pill);
+  color: var(--word);
+  white-space: nowrap;
+  transition: scale var(--dur-release) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The word has the whole bead to itself, so a light that crosses the bead crosses it at the same place */
+.lit-bead__word {
+  display: grid;
+  align-items: center;
+  height: var(--high);
+  padding-inline: var(--side);
+}
+
+.lit-bead[aria-disabled] > .lit-bead__word {
+  opacity: 0.5;
+}
+
+/* A finger's room */
+.lit-bead--one::after,
+.lit-bead__open::after,
+.lit-bead__off::after {
+  content: '';
+  position: absolute;
+  inset: -3px -4px;
+}
+
+.lit-bead__close {
+  --pen: 9px;
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+
+/* ---------- The last ---------- */
+.lit-bead--last {
+  width: var(--all, auto);
+  color: var(--word);
+  transition:
+    width var(--dur-fold) var(--ease-calm),
+    scale var(--dur-release) var(--ease);
+}
+
+.lit-bead--last[data-lit] {
+  color: var(--word-lit);
+}
+
+.lit-bead__all {
+  display: flex;
+  width: max-content;
+}
+
+.lit-bead__open {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--high);
+  padding-inline: var(--side);
+  border-radius: var(--r-pill);
+}
+
+.lit-bead[data-lit] .lit-bead__open {
+  padding-inline-end: 7px;
+}
+
+.lit-bead__off {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: var(--high);
+  padding-inline-end: 5px;
+  border-radius: var(--r-pill);
+}
+
+/* What it says now comes by light, as the light in it does */
+.lit-bead__said,
+.lit-bead__off {
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-press);
+}
+
+@starting-style {
+  .lit-bead__said,
+  .lit-bead__off {
+    opacity: 0;
+  }
+}
+
+/* ---------- The keyboard, the press ---------- */
+.lit-row .lit-bead:focus-visible,
+.lit-row .lit-bead :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r-pill);
+}
+
+/* Two lie side by side in it: the ring goes inside */
+.lit-row .lit-bead--last[data-lit] :focus-visible {
+  outline-color: var(--word-lit);
+  outline-offset: -4px;
+}
+
+.lit-bead--one:not([aria-disabled]):active,
+.lit-bead--last:has(:active) {
+  scale: calc(1 - 0.03 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.lit-bead--last:has(:active) {
+  transition-duration: var(--dur-fold), var(--dur-press);
+}

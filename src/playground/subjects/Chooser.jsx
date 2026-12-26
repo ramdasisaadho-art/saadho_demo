@@ -4,7 +4,7 @@ import { cx } from '#lib/cx.js';
 import { useEscape } from '#lib/hooks.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { useStroke } from '#sections/Talks/find/useStroke.js';
-import { arrowsAlong } from '#studies/talks/arrowsAlong.js';
+import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
 import { useWordsMove } from './useWordsMove.js';
 import { Word } from './Word.jsx';
 import './chooser.css';
