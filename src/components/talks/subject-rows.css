@@ -99,6 +99,13 @@
   }
 }
 
+/* A narrow page keeps nearly all of them to one line */
+@media (max-width: 1023px) {
+  .subject-list--rows {
+    --word-gap: 16px;
+  }
+}
+
 /* A finger's: each reaches a little into the lines over it and under it */
 @media (pointer: coarse) {
   .subject-list--rows {

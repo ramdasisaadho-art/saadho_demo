@@ -76,6 +76,13 @@
   --ink-3: var(--quiet);
 }
 
+@media (max-width: 1023px) {
+  .subject-sheet__foot--rows {
+    --way-room: 6px;
+    column-gap: 14px;
+  }
+}
+
 /* The first name stands in the column of the subjects' names */
 .subject-sheet__foot--rows > :first-child {
   --way-name: 242px;
