@@ -1,0 +1,63 @@
+/* Every subject on one thread (Thread.jsx) */
+.thread .chooser__row {
+  --aside: 480ms var(--ease-calm);
+}
+
+.thread.is-open.is-open .chooser__row {
+  flex: 1;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 90px), transparent);
+}
+
+.thread .chooser__row > .word {
+  max-width: none;
+}
+
+/* Room before a topic, which its words follow */
+.thread.is-open .chooser__row > .word--topic:not([data-away]) {
+  padding-left: 22px;
+}
+
+.thread.is-open .chooser__row > .word:last-child {
+  padding-right: 90px;
+}
+
+.thread.chooser--beads.is-open .chooser__line {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.thread__places {
+  position: relative;
+  display: flex;
+  margin-left: calc(var(--word-gap) / -2);
+  color: var(--word-quiet);
+}
+
+.thread__places[data-away] {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.chooser--beads .thread__places {
+  justify-content: center;
+  margin: 0;
+  padding-block: 10px 34px;
+  color: var(--word);
+}
+
+@media (max-width: 599px) {
+  .thread__places {
+    overflow: auto hidden;
+    margin-right: calc(-1 * var(--gutter));
+    scrollbar-width: none;
+  }
+
+  .chooser--beads .thread__places {
+    justify-content: flex-start;
+    margin-left: calc(-1 * var(--gutter));
+    padding-left: 10px;
+  }
+}

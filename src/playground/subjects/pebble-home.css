@@ -1,0 +1,129 @@
+/* The pebble over the films, and the paper it grows into (PebbleHome.jsx) */
+.pebble-home {
+  --pad: 30px;
+  --pace: var(--fold);
+  position: absolute;
+  z-index: 1;
+  top: 72px;
+  left: 50%;
+  width: min(860px, 100% - 32px);
+  translate: -50% 0;
+  filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--shade) 16%, transparent));
+  pointer-events: none;
+}
+
+.pebble-home.is-grown {
+  --pace: var(--unfold);
+}
+
+/* One window on the paper changes its shape, and the line goes along at its left edge */
+.pebble-home__paper {
+  --side: calc((100% - var(--w)) / 2);
+  position: relative;
+  height: 2000px;
+  background: var(--paper-sheet);
+  clip-path: inset(0 var(--side) calc(100% - 46px) var(--side) round 23px);
+  pointer-events: auto;
+  transition: clip-path var(--pace);
+}
+
+.is-grown > .pebble-home__paper {
+  clip-path: inset(0 0 calc(100% - var(--h)) 0 round var(--r-lg));
+}
+
+.pebble-home:not(.is-grown) > .pebble-home__paper {
+  pointer-events: none;
+}
+
+.pebble-home__line {
+  --pen: 13px;
+  position: relative;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: max-content;
+  height: 46px;
+  padding-inline: 20px;
+  translate: -50% 0;
+  pointer-events: auto;
+  transition:
+    left var(--pace),
+    translate var(--pace);
+}
+
+.is-grown .pebble-home__line {
+  left: calc(var(--pad) - 20px);
+  translate: 0 0;
+}
+
+.pebble-home__every {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.pebble-home__every .pen-icon {
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.is-grown .pebble-home__every .pen-icon {
+  rotate: 180deg;
+}
+
+.pebble-home__search {
+  --pen: 19px;
+  color: var(--clay-600);
+}
+
+.pebble-home__close {
+  --pen: 13px;
+  position: absolute;
+  top: 1px;
+  right: calc(var(--pad) - 16px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.pebble-home__close,
+.pebble-home__on {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-grown :is(.pebble-home__close, .pebble-home__on) {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) 160ms;
+}
+
+.pebble-home__on {
+  padding: 6px var(--pad) 10px;
+}
+
+.pebble-home__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 36px;
+  padding-top: 4px;
+}
+
+/* The line over it has the way in and the way back */
+.pebble-home .chooser__every {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .pebble-home {
+    --pad: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pebble-home :is(.pebble-home__paper, .pebble-home__line) {
+    transition: none;
+  }
+}

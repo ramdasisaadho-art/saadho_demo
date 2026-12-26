@@ -9,7 +9,9 @@ import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { ReadPanel } from '#components/talks/read/ReadPanel.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
+import { COMES } from '#components/talks/wayOver.js';
 import Study from './Study.jsx';
+import { askedAfter } from './talk/askedAfter.js';
 import { studyPainting } from './paintings.js';
 import StudySection from './StudySection.jsx';
 // For the film's place before the study is drawn
@@ -40,6 +42,8 @@ const entries = await getCollection('talks');
 const talks = talksForPage(entries, { drafts: true });
 const byId = new Map(talks.map((one) => [one.id, one]));
 const forNext = {
+  // asked: questions that other talks answer
+  asked: await askedAfter(content.talk),
   // thread: the other talks on each of its subjects, through the years
   threads: threadsOf({
     talk: byId.get(content.talk.id),
@@ -53,6 +57,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
 
 <SiteLayout page={{ ...page, title: `Study: ${page.title}` }} address="/talks">
   <link slot="head" rel="expect" href="#film-waits" blocking="render" />
+  <script slot="head" is:inline set:html={COMES} />
   <main id="main">
     <div class="page-part">
       {/* The study is drawn by its script alone, later than the browser looks for the film that a pressed picture
@@ -67,7 +72,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
         {
           const film = document.currentScript.previousElementSibling;
           const drawn = async () => {
-            while (!film.parentElement.querySelector('.study-section')) await new Promise(requestAnimationFrame);
+            while (!film.parentElement.querySelector('article')) await new Promise(requestAnimationFrame);
           };
           const go = (over) => Promise.all([drawn(), over]).then(() => film.remove());
           if ('onpagereveal' in window) addEventListener('pagereveal', (e) => go(e.viewTransition?.finished.catch(() => {})), { once: true });

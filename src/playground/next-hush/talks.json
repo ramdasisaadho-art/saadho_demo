@@ -1,0 +1,186 @@
+{
+ "goes on": {
+  "talk": {
+   "id": "why-your-darkest-tendencies-disappear",
+   "youtube": "Tuyolz5KNHs",
+   "title": "Why Your Darkest Tendencies Disappear the Moment You See Them",
+   "published": "2026-03-06",
+   "seconds": 1506,
+   "language": "en",
+   "topics": [
+    "self-identity"
+   ],
+   "tags": [
+    "awareness",
+    "ego"
+   ]
+  },
+  "next": {
+   "talk": {
+    "id": "every-word-you-speak-is-rewiring-your-brain",
+    "youtube": "RGC9jBh4ia8",
+    "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+    "published": "2026-03-04",
+    "seconds": 717,
+    "language": "en",
+    "topics": [
+     "mind",
+     "surrender-devotion"
+    ],
+    "tags": [
+     "thoughts",
+     "bhakti"
+    ]
+   },
+   "reason": "He goes on from here"
+  }
+ },
+ "a plain reason": {
+  "talk": {
+   "id": "the-mask-has-become-your-identity",
+   "youtube": "wcjvAjEM0LU",
+   "title": "The Mask Has Become Your Identity. But Who Are You Really?",
+   "published": "2026-12-08",
+   "seconds": 732,
+   "language": "en",
+   "topics": [
+    "self-identity"
+   ],
+   "tags": [
+    "identity",
+    "authenticity"
+   ]
+  },
+  "next": {
+   "talk": {
+    "id": "how-do-we-end-up-limiting-our-own-possibilities",
+    "youtube": "l5OLbRCIItE",
+    "title": "How do we end up limiting our own possibilities in life ?",
+    "published": "2019-04-12",
+    "seconds": 311,
+    "language": "en",
+    "topics": [
+     "self-identity"
+    ],
+    "tags": [
+     "authenticity",
+     "identity"
+    ]
+   },
+   "reason": "Also on authenticity · shorter"
+  }
+ },
+ "in Hindi": {
+  "talk": {
+   "id": "aadaton-se-mukti-kaise-ho",
+   "youtube": "nU-24XPuSdY",
+   "title": "आदतों का रूपांतरण व आदतों से मुक्ति कैसे हो?",
+   "published": "2026-01-20",
+   "seconds": 938,
+   "language": "hi",
+   "topics": [
+    "mind",
+    "meditation-sadhana"
+   ],
+   "tags": [
+    "habits",
+    "discipline"
+   ]
+  },
+  "next": {
+   "talk": {
+    "id": "man-ki-purani-aadaton-aur-dharnaon-se-mukti",
+    "youtube": "Jv_QQAvdOFc",
+    "title": "मन की पुरानी आदतों और धारणाओं से कैसे मुक्त होए ? और मन के विचारों को कैसे शांत करें",
+    "published": "2025-07-19",
+    "seconds": 1010,
+    "language": "hi",
+    "topics": [
+     "mind",
+     "self-identity"
+    ],
+    "tags": [
+     "habits",
+     "thoughts",
+     "awareness"
+    ]
+   },
+   "reason": "Also on habits"
+  }
+ },
+ "long titles": {
+  "talk": {
+   "id": "tough-samay-mein-kya-karen",
+   "youtube": "XQCO8913w_g",
+   "title": "Tough समय में क्या करें",
+   "subtitle": "How to deal with guilt and blame?",
+   "published": "2024-04-09",
+   "seconds": 927,
+   "language": "hi",
+   "topics": [
+    "suffering-loss",
+    "emotions"
+   ],
+   "tags": [
+    "suffering",
+    "feelings"
+   ]
+  },
+  "next": {
+   "talk": {
+    "id": "bhavnaon-ka-samudra-dubane-ki-firaak-mein",
+    "youtube": "kbj18x5iVII",
+    "title": "भावनाओं का समुद्र अधिकतर डुबाने की फिराक में रहता है। इससे कैसे उबरे। सात्विक भावनाओं को कैसे जगाये?",
+    "published": "2025-08-05",
+    "seconds": 609,
+    "language": "hi",
+    "topics": [
+     "emotions",
+     "surrender-devotion"
+    ],
+    "tags": [
+     "feelings",
+     "bhakti"
+    ]
+   },
+   "reason": "Also on feelings · shorter"
+  }
+ },
+ "few near": {
+  "talk": {
+   "id": "hear-this-before-starting-a-family",
+   "youtube": "Lg_2plROYtU",
+   "title": "Hear this before Starting a Family",
+   "subtitle": "Mustard Seeds",
+   "published": "2021-02-28",
+   "seconds": 362,
+   "language": "en",
+   "topics": [
+    "family-relationships"
+   ],
+   "tags": [
+    "family",
+    "parenting"
+   ]
+  },
+  "next": {
+   "talk": {
+    "id": "why-your-child-is-addicted-to-screens",
+    "youtube": "Wd08k4PUkso",
+    "title": "Why Your Child Is Addicted to Screens (The Real Reason)",
+    "published": "2026-09-04",
+    "seconds": 862,
+    "language": "en",
+    "topics": [
+     "family-relationships",
+     "body-habits-wellbeing"
+    ],
+    "tags": [
+     "parenting",
+     "addiction"
+    ]
+   },
+   "reason": "Also on parenting"
+  }
+ }
+}
