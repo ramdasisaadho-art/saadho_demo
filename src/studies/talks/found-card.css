@@ -192,52 +192,111 @@
   }
 }
 
-/* ---------- On the paper, under what he says: the film's length, as wide as the words are ---------- */
-.found-card__along {
+/* ---------- The moments on the paper: his words, and under them the time, the film's length, the next ---------- */
+.found-card__moment {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template:
+    'said said said' auto
+    'when line next' 44px / auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  width: 76%;
-  min-height: 44px;
-}
-
-.found-card__along .found-card__next {
-  color: var(--clay-600);
-}
-
-/* ---------- On a phone, under both: what was found, and for a moment its line and his words ---------- */
-.found-card--row > .found-card__quote {
-  margin-top: 8px;
-}
-
-.found-card__under {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 10px;
+  column-gap: 12px;
   color: var(--ink-2);
 }
 
-.has-film > .found-card__under {
-  margin-top: 4px;
-}
-
-.found-card__under .moment-line {
-  grid-column: 1 / -1;
-  margin-top: 8px;
-}
-
 .found-card__said {
+  grid-area: said;
   overflow: hidden;
-  padding-block: 5px;
+  padding-bottom: 3px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.found-card__under .found-card__next {
-  margin-block: -5px;
+.found-card__when {
+  grid-area: when;
+  font-variant-numeric: tabular-nums;
+}
+
+.found-card__moment .moment-line {
+  grid-area: line;
+}
+
+.found-card__moment .found-card__next {
+  grid-area: next;
   color: var(--clay-600);
+}
+
+/* Under the title of a film that plays: they come down out of the picture, and go back into it when it stops. The
+   films beside it, and all their words, stay where they are */
+.found-card__unfolds {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -5px;
+  opacity: 0;
+  transition:
+    grid-template-rows calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold),
+    opacity var(--dur-fold) var(--ease-tone);
+}
+
+/* Cut, not hidden: what is hidden can still be scrolled sideways, by a press on "next" */
+.found-card__unfolds > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: visible clip;
+}
+
+.found-card__unfolds .found-card__moment {
+  padding-top: 10px;
+  translate: 0 calc(-28px * var(--motion));
+  transition: translate var(--dur-unfold) var(--ease-unfold);
+}
+
+.has-film .found-card__unfolds {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-duration: calc(var(--dur-unfold) * var(--motion)), var(--dur-unfold);
+}
+
+.has-film .found-card__unfolds .found-card__moment {
+  translate: none;
+}
+
+/* Two lines, whatever he says, so that nothing moves as the moments go by */
+.found-card--large .found-card__said {
+  display: -webkit-box;
+  min-height: calc(2lh + 3px);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
+/* Beside the melting film: as wide as the words are */
+.found-card--melt:not(.found-card--row, .has-film) .found-card__moment {
+  width: 76%;
+}
+
+.found-card--melt.has-film .found-card__quote--his > span {
+  --lines: 1;
+}
+
+/* On a phone, under both: the line first, as wide as the film */
+.found-card--row > .found-card__quote {
+  margin-top: 8px;
+}
+
+.found-card--row .found-card__moment {
+  grid-template:
+    'when line line' auto
+    'said said next' 34px / auto minmax(0, 1fr) auto;
+  column-gap: 10px;
+  padding-top: 8px;
+}
+
+.found-card--row .found-card__said {
+  padding-block: 5px;
+}
+
+.found-card--row .found-card__next {
+  margin-block: -5px;
 }
 
 /* ---------- The film melting out of the paper, its words beside it ---------- */
@@ -348,5 +407,13 @@
   .found-card--large > .found-card__text {
     gap: 8px;
     margin-top: 0;
+  }
+}
+
+/* The large words of a film in half the page: room for two lines, so that nothing moves as they change */
+@media (min-width: 1140px) {
+  .found-card--melt.has-film .found-card__quote--his > span {
+    --lines: 2;
+    min-height: calc(2lh + 3px);
   }
 }
