@@ -75,6 +75,9 @@ const MARKS = {
   ],
 };
 
+/** The names of all the marks. */
+export const BRAND_NAMES = Object.keys(MARKS);
+
 /** name: one of MARKS. Its size is the parent's to set (--brand, 24px without). A link with data-greets moves it. */
 export function BrandIcon({ name, className }) {
   const [box, mark] = MARKS[name];
