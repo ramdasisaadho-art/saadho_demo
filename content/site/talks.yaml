@@ -110,6 +110,8 @@ more:
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी
+  # The same beside the magnifier, where a phone has less room
+  placeholderShort: English or हिन्दी
   within: Search in it
   open: Search
   stop: Stop searching
@@ -161,6 +163,23 @@ found:
     and: and
     once: once more
     times: "{n} more times"
+  # Drafts, for the ways of showing it being tried (src/studies/talks/Finds…). The moments he says it at: how often,
+  # or when; which of them is on show; read aloud, what a press on that does; and how many talks there are
+  moment:
+    times: said {n} times
+    twice: said twice
+    once: said at {time}
+    which: "{n} of {all}"
+    next: The next time it is said
+    talks: "{n} talks"
+  # What is found, by where: the name of each group, and the way to every talk of the subject
+  groups:
+    title: In the title
+    subject: On {subject}
+    question: Asked
+    said: He speaks of it
+    description: What it is about
+    every: All {n} on {subject}
 
 card:
   details: Details
@@ -171,8 +190,6 @@ card:
   backToFilm: Back to the film
   play: Play
   open: Open the talk
-  readQuestion: Read the question
-  readQuestions: Read all {n} questions
   openWithQuestions: Open the talk, with all {n} questions
   asked: Asked
   closeFilm: Close the film
@@ -214,10 +231,14 @@ read:
   closeAll: Close them
   times: "{n} times"
   toPage: Back to the page
+  # Draft: the text folds to its beginning, and the film is large again
+  toFilm: Back to the film
   # Read aloud: to the word found before this one; the film goes on, and is held
   before: The one before
   play: Play
   pause: Pause
+  # Draft: once it has been seen to its end
+  again: Play again
 
 # Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
 sharing:

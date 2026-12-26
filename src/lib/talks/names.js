@@ -6,7 +6,7 @@
    them all the same belongs in english.js. */
 
 import { IN_HINDI } from './english.js';
-import { fitting, known } from './match.js';
+import { FIT, fitting, known } from './match.js';
 import { difference, unbreathed } from './sound.js';
 import { isHindi, isSmall } from './words.js';
 
@@ -21,6 +21,9 @@ const soundAlike = (one, other) => one.sounds.some((a) => other.sounds.some((b) 
 /** The same but for the breath of its letters, both in English letters: Hindi ones say it (क्रोध is not करोड़). */
 const isClose = (one, other) => !one.hindi && !other.hindi && one.word !== other.word && !one.sounds[0].english && !other.sounds[0].english
   && unbreathed(one.sounds[0].bones) === unbreathed(other.sounds[0].bones) && agree(one.sounds[0], other.sounds[0]);
+
+/** Written otherwise and said just the same, as a machine may write it: "bacti". */
+const isHeardAs = (asked, one) => !one.hindi && asked.sounds[0].bones === one.sounds[0].bones && difference(asked.sounds[0], one.sounds[0]) <= NEAR[2];
 
 /**
  * vocabulary: the words that are written of the talks, as match.js knows them
@@ -41,6 +44,8 @@ export function makeNames(vocabulary) {
     if (isHindi(word) || isSmall(word) || Object.hasOwn(IN_HINDI, word)) return found;
     const asked = known(word), spelled = names.filter((name) => isClose(asked, name));
     const add = (i, fit) => { if (fit > (found.get(i) ?? 0)) found.set(i, fit); };
+    // Once a name is known in it, what only shares its consonants goes: "krod" is krodh, not करोड़ nor "crowd"
+    if (spelled.length) for (const [i, fit] of found) if (fit < FIT.whole && !isHeardAs(asked, among[i])) found.delete(i);
     for (const name of spelled) for (const [i, fit] of fitting(name.word, among)) add(i, fit * CLOSE);
     if (spelled.length || isName(word)) among.forEach((one, i) => { if (isClose(asked, one)) add(i, CLOSE); });
     // As someone types: "bakt"

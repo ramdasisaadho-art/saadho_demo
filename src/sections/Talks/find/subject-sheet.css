@@ -67,7 +67,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 28px;
+  gap: 0 52px;
   /* As quiet as can still be read (4.5:1) */
   --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
 }
@@ -76,16 +76,18 @@
   --ink-3: var(--quiet);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1059px) {
   .subject-sheet__foot--rows {
     --way-gap: 20px;
-    column-gap: 14px;
+    column-gap: 30px;
   }
 }
 
-/* The first name stands in the column of the subjects' names */
-.subject-sheet__foot--rows > :first-child {
-  --way-name: 250px;
+/* The first name stands in the column of the subjects' names, where there is room for all of it in one line */
+@media (min-width: 1060px) {
+  .subject-sheet__foot--rows > :first-child {
+    --way-name: 250px;
+  }
 }
 
 /* Where the sheet doesn't stand at the screen's foot (lib/breakpoints.js, STACKED): columns, which

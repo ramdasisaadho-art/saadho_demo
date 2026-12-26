@@ -1,0 +1,124 @@
+/* A brand's mark (BrandIcon.jsx). Inside a link with data-greets it has one small movement of its own, from what it is:
+   near, once; and as it is sent (data-sent on that link), after which it needn't come back.
+   Reduced motion: every distance and turn is multiplied by --motion. */
+.brand-icon {
+  display: block;
+  flex: none;
+  width: var(--brand, 24px);
+  height: var(--brand, 24px);
+  overflow: visible;
+}
+
+.brand-icon * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.brand-icon .brand-icon__f {
+  transform-origin: 40% 100%;
+}
+
+.brand-icon .brand-icon__arm {
+  transform-origin: 0 100%;
+}
+
+.brand-icon .brand-icon__arm--low {
+  transform-origin: 100% 0;
+}
+
+.brand-icon .brand-icon__flap {
+  transform-origin: 50% 0;
+}
+
+:is(.brand-icon__plane, .brand-icon__envelope, .brand-icon__flap) {
+  transition: transform var(--dur-slow) var(--ease-icon);
+}
+
+@media (hover: hover) {
+  /* It rings twice, and rests */
+  [data-greets]:hover .brand-icon__handset {
+    animation: brand-ring 1100ms var(--ease-tone) 60ms;
+  }
+
+  /* It bows, and stands up again */
+  [data-greets]:hover .brand-icon__f {
+    animation: brand-bow var(--dur-bloom) var(--ease-tone);
+  }
+
+  /* The thin stroke is drawn once more, out from behind the broad one */
+  [data-greets]:hover .brand-icon__arm {
+    animation: brand-arm var(--dur-slow) var(--ease-calm) backwards;
+  }
+
+  [data-greets]:hover .brand-icon__arm--low {
+    animation-delay: 140ms;
+  }
+
+  /* It leans into the wind */
+  [data-greets]:hover .brand-icon__plane {
+    transform: translate(calc(5% * var(--motion)), calc(-6% * var(--motion))) rotate(calc(-9deg * var(--motion)));
+  }
+
+  /* It opens */
+  [data-greets]:hover .brand-icon__envelope {
+    transform: translateY(calc(9% * var(--motion)));
+  }
+
+  [data-greets]:hover .brand-icon__flap {
+    transform: scaleY(calc(1 - 1.8 * var(--motion)));
+  }
+}
+
+/* ---------- Sent ---------- */
+[data-greets][data-sent] .brand-icon__handset {
+  animation: brand-lift var(--dur-slow) var(--ease-icon) forwards;
+}
+
+[data-greets][data-sent] .brand-icon__f {
+  animation: brand-bow var(--dur-slow) var(--ease-tone);
+}
+
+[data-greets][data-sent] .brand-icon__arm {
+  animation: brand-arm var(--dur-draw) var(--ease-calm) backwards;
+}
+
+[data-greets][data-sent] .brand-icon__plane {
+  animation: brand-fly var(--dur-slow) var(--ease-fold) forwards;
+}
+
+/* Shut first, then on its way */
+[data-greets][data-sent] .brand-icon__flap {
+  transform: none;
+  transition-duration: var(--dur-quick);
+}
+
+[data-greets][data-sent] .brand-icon__envelope {
+  animation: brand-fly var(--dur-slow) var(--ease-fold) 90ms forwards;
+}
+
+@keyframes brand-ring {
+  0%, 38%, 50%, 88%, 100% { transform: none; }
+  8%, 58% { transform: rotate(calc(-13deg * var(--motion))); }
+  17%, 67% { transform: rotate(calc(11deg * var(--motion))); }
+  26%, 76% { transform: rotate(calc(-7deg * var(--motion))); }
+}
+
+@keyframes brand-lift {
+  to { transform: rotate(calc(-22deg * var(--motion))) scale(calc(1 + 0.12 * var(--motion))); }
+}
+
+@keyframes brand-bow {
+  45% { transform: rotate(calc(13deg * var(--motion))); }
+}
+
+@keyframes brand-arm {
+  from { transform: scale(calc(1 - var(--motion))); }
+}
+
+@keyframes brand-fly {
+  55% { opacity: 1; }
+  to {
+    transform: translate(calc(150% * var(--motion)), calc(-150% * var(--motion))) rotate(calc(-14deg * var(--motion)));
+    opacity: 0;
+  }
+}

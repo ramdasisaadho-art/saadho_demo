@@ -18,8 +18,8 @@ export function FiltersLine({ words, saved, ways, choose, openAll, everySaid }) 
       <SavedWord saved={saved} />
       {everySaid !== 'always' && (
         <span className={cx(everySaid && 'filters-line__wide')}>
-          <EveryWord onClick={openAll} isSet={isSet}>
-            {isSet || ways.length ? saidOf(ways, words, [words.bar.subjects]) : words.subjects.every}
+          <EveryWord words={words} onClick={openAll} isSet={isSet}>
+            {ways.length ? saidOf(ways, words, [words.bar.subjects]) : undefined}
           </EveryWord>
         </span>
       )}

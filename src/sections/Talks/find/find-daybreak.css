@@ -9,7 +9,7 @@
   --gap: 20px;
   --open: 96px;
   --pause: 24px;
-  --list-top: 8px;
+  --list-top: 12px;
   /* How high the sun stands over the words in the mist */
   --rise: 52px;
   /* The painting's height, three times as wide; its sun is at 49.5% 64% */
@@ -32,7 +32,9 @@
   --sink: 0px;
   /* How it goes there */
   --sky: var(--dur-settle) var(--ease-unfold);
-  /* How long the title and the tags wait before they come or go, and how the list and what is found come */
+  /* With what light the title and the tags give way to a search and come back, how long they wait before it, and
+     how the list and what is found come */
+  --gives: var(--dur) var(--ease-tone);
   --wait: 0s;
   --comes: var(--dur-slow);
 
@@ -73,7 +75,7 @@
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it */
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
-  translate: 0 calc((var(--fall, 0px) + var(--sink) - var(--lift)) * var(--motion));
+  translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
   transition: translate var(--sky);
 }
 
@@ -93,7 +95,7 @@
   inset: calc(var(--search) + var(--field-h) - 16px) 0 -400px;
   background: linear-gradient(transparent, var(--paper) 90px);
   opacity: 0;
-  translate: 0 calc(-1 * var(--lift) * var(--motion));
+  translate: 0 calc(-1 * var(--lift));
   transition:
     opacity var(--dur-slow) var(--ease-tone),
     translate var(--sky);
@@ -227,8 +229,12 @@
 .find-daybreak__title,
 .find-daybreak__tags {
   transition:
-    opacity var(--dur) var(--ease-tone) var(--wait),
+    opacity var(--gives) var(--wait),
     translate var(--sky);
+}
+
+.find-daybreak__whole .find-daybreak__title {
+  translate: 0 calc(-1 * var(--lift) * var(--motion));
 }
 
 [data-over~='title'] .find-daybreak__whole .find-daybreak__title,
@@ -252,7 +258,7 @@
 
 .find-daybreak__tags {
   padding-top: var(--open);
-  translate: 0 calc(-1 * var(--lift) * var(--motion));
+  translate: 0 calc(-1 * var(--lift));
 }
 
 @starting-style {
@@ -394,6 +400,14 @@
 @media (scripting: none) and (min-width: 1024px) {
   .find-daybreak__spelled {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion: the sky stands where a search lifts it at once, for the room that opens there is needed;
+   the words come and go by light */
+@media (prefers-reduced-motion: reduce) {
+  .find-daybreak {
+    --sky: 0s !important;
   }
 }
 

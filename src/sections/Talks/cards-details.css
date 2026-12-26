@@ -1,15 +1,21 @@
 /* The talks as cards of two faces (CardsDetails.jsx): the film, and what it is about. */
 .cards-details {
-  /* How much nearer what a head keeps among the talks may come to those under it */
-  --cell-near: 20px;
-  gap: 44px;
+  /* The room from one row of cards to the next. It is each card's own, under it, so the lines the cards
+     of a row share (below) stand close */
+  --row: 44px;
+  /* How many of the list's lines a card takes: its film, its title, its small line, its foot */
+  --lines-each: 4;
+  /* How much nearer what a head keeps among the talks may come to those under it: that it has no gap of
+     its own under it is made good here */
+  --cell-near: calc(20px - var(--row));
+  row-gap: 0;
   margin-top: var(--list-top, 14px);
+  margin-bottom: calc(var(--row) * -1);
 }
 
 @media (min-width: 700px) {
   .cards-details {
-    gap: 52px 36px;
-    align-items: start;
+    column-gap: 36px;
   }
 
   .card-details--large {
@@ -17,24 +23,38 @@
   }
 }
 
+/* A row's cards share its lines: their films, titles, dates and feet stand level, and a title has as
+   much room as the longest beside it needs, and no more */
 .card-details {
   /* The two ways, to the talk and to its details, weigh the same */
   --type-strong-weight: var(--type-meta-weight);
   position: relative;
+  display: grid;
+  grid-row: span var(--lines-each);
+  grid-template-rows: subgrid;
   min-width: 0;
-  container-type: inline-size;
+  margin-bottom: var(--row);
 }
 
 .card-details__in {
-  /* The film once it is drawn back into its corner, as wide as a row's picture */
-  --small: 104px;
-  /* How far the paper reaches past the words, so they keep the page's edge */
-  --out: 14px;
-  /* How far a finger's room for the last line reaches past the card's foot */
-  --past-foot: 10px;
+  /* The film once it is drawn back into its corner: as high as a finger needs */
+  --small: 80px;
+  /* How far the paper reaches past the card, and how far inside the card its words keep. Two papers side
+     by side stand as far apart as that leaves of the gap */
+  --out: 10px;
+  --in: 10px;
+  /* The small line, as quiet as can still be read on the page (4.5:1) */
+  --quiet: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
   position: relative;
   display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* One step for the lines of a title in either script: Hindi's need this much */
+.card-details__title {
+  --type-statement-s-lh: 1.5;
 }
 
 .card-details__title a {
@@ -42,7 +62,7 @@
   transition: color var(--dur) var(--ease);
 }
 
-.card-details__title a:lang(hi) {
+.card-details__title.t-heading a:lang(hi) {
   line-height: 1.5;
 }
 
@@ -93,15 +113,22 @@
 }
 
 .card-details__meta {
-  margin-top: 6px;
-  color: var(--ink-3);
+  margin-top: 4px;
+  color: var(--quiet);
 }
 
 /* The way to the talk's page, on the line of the turn */
 .card-details__open {
   justify-self: start;
+  position: relative;
   height: 44px;
-  margin: 2px 0 calc(var(--past-foot) * -1);
+  margin-top: 2px;
+}
+
+/* The foot stands on the paper too: as the film draws back, it draws in from the edge with it */
+.card-details__open,
+.card-details__turn {
+  transition: transform var(--dur-slow) var(--ease-unfold);
 }
 
 /* The title is the same way: pointed at, or reached with Tab, it moves this one's arrow */
@@ -116,55 +143,64 @@
 }
 
 .card-details__name,
-.card-details__meta,
-.card-details__open {
+.card-details__meta {
   transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
 }
 
-/* ---------- The details' face ---------- */
+/* ---------- The details' face ----------
+   The title and the foot stand still; between them the words scroll (SoftScroll) */
 .card-details__about {
   position: absolute;
-  inset: 0;
+  inset: var(--in);
   display: flex;
   flex-direction: column;
-  align-items: start;
   opacity: 0;
   transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
 }
 
-.card-details__about .talk-subjects {
-  margin-top: 5px;
+.card-details__words {
+  --soft-line-out: 12px;
+  flex: 1;
+  margin: 12px 0 56px;
 }
 
-.card-details__words {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  margin: 7px 0 6px;
-  overflow: hidden;
+.card-details__tells {
+  /* One ink for all that is read; the title alone is darker */
+  --question-ink: var(--ink-2);
+  /* Its last line stands clear of the foot */
+  padding-bottom: 4px;
   color: var(--ink-2);
 }
 
-.card-details__words [hidden] {
-  display: none;
+/* In as few lines as there is width for: Safari's `pretty` takes more in a narrow place */
+.card-details__tells p {
+  text-wrap: wrap;
 }
 
-.card-details__asked .talk-question {
-  margin-top: 10px;
+.card-details__asked:not(:first-child),
+.card-details__asked .talk-question + .talk-question,
+.card-details__tells .talk-subjects {
+  margin-top: 18px;
 }
 
-.card-details__asked:first-child .talk-question:first-child {
-  margin-top: 0;
+/* They come by light, one after another, once the film has begun to leave their place; and go together */
+.card-details__summary,
+.card-details__asked > *,
+.card-details__tells .talk-subjects {
+  opacity: 0;
+  transition: opacity 0s var(--dur-fold);
 }
 
-.card-details__when {
-  color: var(--ink-3);
+.is-open :is(.card-details__summary, .card-details__asked > *, .card-details__tells .talk-subjects) {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--dur-quick) + var(--nth, 0) * 90ms);
 }
 
-/* Where the way stood before the card was turned */
-.card-details__about .talk-onward {
-  margin: 2px 0 calc(var(--past-foot) * -1);
-}
+.card-details__asked > :nth-child(1) { --nth: 1; }
+.card-details__asked > :nth-child(2) { --nth: 2; }
+.card-details__asked > :nth-child(n + 3) { --nth: 3; }
+.card-details__asked ~ .talk-subjects { --nth: 3; }
+.card-details__summary + .talk-subjects { --nth: 1; }
 
 /* ---------- The one control ----------
    The word at rest; once the film has come to lie there, the film itself */
@@ -173,7 +209,7 @@
   position: absolute;
   z-index: 3;
   right: 0;
-  bottom: calc(var(--past-foot) * -1);
+  bottom: 0;
   display: grid;
   align-items: center;
   justify-items: end;
@@ -197,13 +233,7 @@
 }
 
 .card-details__back {
-  --pen: 13px;
-  gap: 5px;
-  margin: 5px;
-  padding: 1px 8px 1px 6px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 66%, transparent);
-  color: var(--cream-light);
+  margin-right: calc(var(--small) + 12px);
   opacity: 0;
 }
 
@@ -236,7 +266,7 @@
   transition-duration: var(--dur-unfold);
 }
 
-.is-open :is(.card-details__name, .card-details__meta, .card-details__open) {
+.is-open :is(.card-details__name, .card-details__meta) {
   opacity: 0;
   transition-delay: 0s;
 }
@@ -246,12 +276,14 @@
   transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-press);
 }
 
+.is-open .card-details__open {
+  transform: translate(var(--in), calc(var(--in) * -1));
+  transition-duration: var(--dur-unfold);
+}
+
 .is-open .card-details__turn {
-  bottom: 0;
-  place-items: end;
-  width: var(--small);
-  height: calc(var(--small) * 9 / 16);
-  border-radius: var(--r-sm);
+  transform: translate(calc(var(--in) * -1), calc(var(--in) * -1));
+  transition-duration: var(--dur-unfold);
 }
 
 .is-open .card-details__to {
@@ -266,10 +298,19 @@
 
 /* ---------- The newest, where there is width for it ----------
    The film on the left, its title beside it. Turned, the words have the whole width, and the
-   questions a column of their own */
+   questions a column of their own. It shares its row with no other, so its lines are its own */
+.card-details--large {
+  display: block;
+  container-type: inline-size;
+}
+
+.card-details--large .card-details__in {
+  grid-template-rows: none;
+}
+
 @container (min-width: 600px) {
   .card-details--large .card-details__in {
-    --small: 128px;
+    --in: 14px;
     grid-template-columns: 1.25fr 1fr;
     grid-template-rows: 1fr auto auto 1fr auto;
     column-gap: 28px;
@@ -295,20 +336,24 @@
   }
 
   .card-details--large .card-details__words {
+    margin: 20px 0 56px;
+  }
+
+  .card-details--large .card-details__tells {
     display: grid;
     grid-template-columns: 1fr 1.25fr;
-    gap: 28px;
-    align-items: start;
-    margin: 14px 0;
+    grid-template-rows: auto 1fr;
+    column-gap: 44px;
   }
 
-  .card-details--large .card-details__words > :only-child {
+  .card-details--large .card-details__asked {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-top: 0;
+  }
+
+  .card-details--large .card-details__summary:nth-last-child(2) {
     grid-column: 1 / -1;
     max-width: var(--measure);
-  }
-
-  .card-details--large .card-details__asked .talk-question:first-child {
-    margin-top: 0;
   }
 }
 
@@ -339,9 +384,9 @@
   }
 
   /* The head has the top of the third column: the words stand at its foot, and never under the head.
-     Turned, they keep to the other two */
+     Turned, they keep to the other two, down to the paper's foot */
   .talk-list--cell .card-details--large {
-    grid-row: 1;
+    grid-row: 1 / span var(--lines-each);
   }
 
   .talk-list--cell .card-details--large .card-details__in {
@@ -350,6 +395,10 @@
 
   .talk-list--cell .card-details--large .card-details__about {
     right: calc((100% - 72px) / 3 + 36px);
+  }
+
+  .talk-list--cell .card-details--large .card-details__words {
+    margin-bottom: 0;
   }
 }
 
@@ -361,6 +410,10 @@
       opacity var(--dur) var(--ease-tone),
       transform 0s linear var(--dur),
       border-radius 0s linear var(--dur);
+  }
+
+  .card-details__in :is(.card-details__open, .card-details__turn) {
+    transition: none;
   }
 
   .card-details[data-turning] .card-details__film {

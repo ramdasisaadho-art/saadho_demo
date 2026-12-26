@@ -54,7 +54,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   // &q=: what was searched for, by someone who comes from there
   const q = link.get('q');
   const asked = useMemo(() => (isAt && q ? { q, at } : null), [isAt, q, at]);
-  const { film, second, isPlaying, play, pause, clock } = usePlaying(talk, isAt ? at : undefined);
+  const { film, second, isPlaying, isWaiting, isOver, play, pause, subtitles, clock } = usePlaying(talk, isAt ? at : undefined);
   const { on } = film.film;
   // &play: from a press on that moment, which was the press to play. Once: not when the page is come back to
   useEffect(() => {
@@ -74,7 +74,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   const reading = useReading({
     said,
     built: lines,
-    film: { isOn: on, isPlaying, second, play, pause, clock },
+    film: { isOn: on, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock },
     asked,
     share: features.line ? share : undefined,
   });
@@ -101,11 +101,11 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
                 )}
               </Film>
             </div>
-            <div className="talk-page__about" hidden={isAlone}>
-              <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
-              {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
+            <div className="talk-page__about" data-share-in hidden={isAlone}>
+              <h1 className="talk-page__title t-title-s" data-yields lang={langOf(talk.title)}>{talk.title}</h1>
+              {talk.subtitle && <p className="talk-page__subtitle" data-yields lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
               <div className="talk-page__meta t-meta">
-                <p>
+                <p data-yields>
                   {dayOf(talk.published)} · {words.card[talk.language]}
                 </p>
                 <div className="talk-page__tools">
@@ -117,8 +117,8 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
                   )}
                 </div>
               </div>
-              {talk.summary && <p className="talk-page__summary" lang={langOf(talk.summary)}>{talk.summary}</p>}
-              <div className="talk-page__tags">
+              {talk.summary && <p className="talk-page__summary" data-yields lang={langOf(talk.summary)}>{talk.summary}</p>}
+              <div className="talk-page__tags" data-yields>
                 {tags.map(({ key, name }) => (
                   <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
                 ))}
@@ -127,16 +127,16 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
           </div>
         </div>
         {isRead && (
-          <div className="talk-page__read" onPointerEnter={features.share ? fetchPanel : undefined}>
+          <div className="talk-page__read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
             <Read {...reading} talk={talk} page={{ root, film: filmBox, isAlone, setAlone }} />
           </div>
         )}
         {talk.questions && (
           <section className="talk-page__asked" aria-labelledby="asked" hidden={isAlone}>
-            <h2 className="talk-page__name t-label" id="asked">{words.talk.asked}</h2>
+            <h2 className="talk-page__name t-label" id="asked" data-yields>{words.talk.asked}</h2>
             <ul>
               {talk.questions.map((question) => (
-                <li key={question} className="talk-page__question t-statement-s" lang={langOf(question)}>
+                <li key={question} className="talk-page__question t-statement-s" data-yields lang={langOf(question)}>
                   <Ornament name="flame" className="talk-page__flame" />
                   {question}
                 </li>

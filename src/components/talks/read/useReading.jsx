@@ -8,7 +8,7 @@ import { useFindIn } from './useFindIn.js';
 /**
  * All that a design of "Read what is said" is given (README.md), whatever it looks like.
  * said:  the languages there are: [{ language, isRaw }];  built: their lines, as the page was built with them
- * film:  { isOn, isPlaying, second, play, pause, clock }
+ * film:  { isOn, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock }
  * asked: { q, at } from a search, or null;  share: see useShare, or undefined
  */
 export function useReading({ said, built, film, asked, share }) {
