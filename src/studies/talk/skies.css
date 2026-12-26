@@ -38,7 +38,7 @@
 .read-dusk__night[data-sky='dusk'] {
   --ground: var(--night);
   --lit: var(--cream-light);
-  /* 5.3 to 1 */
+  /* 5.7 to 1; --read 11.5 */
   --quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
   --read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
   --sign: var(--ochre);
@@ -79,7 +79,7 @@
 .read-dusk__night[data-sky='valley'] {
   --ground: var(--paper-painted);
   --lit: var(--ink);
-  --quiet: color-mix(in srgb, var(--ink-2) 86%, var(--ground));
+  --quiet: color-mix(in srgb, var(--ink-2) 88%, var(--ground));
   --read: color-mix(in srgb, var(--ink), var(--ink-2));
   --sign: var(--clay-600);
   --sign-lit: var(--clay-700);
@@ -88,7 +88,7 @@
   --ink-3: var(--quiet);
   /* From its peaks to the hall's foot is in sight: the strokes under that run out below the screen, and its sky, paler,
      reaches up behind what is pressed */
-  --painted: max(100vw, 860px);
+  --painted: max(100vw, 640px);
   --land: min(0.155 * var(--painted), 25vh);
   --valley: calc(var(--land) + 0.073 * var(--painted));
   --clear: var(--land);
@@ -101,6 +101,7 @@
 /* Paper over paper: were they to cross as at dusk, ink would stand in ink. The page's words go first, then these come,
    and the same way back */
 .read-dusk__night[data-sky='valley'] {
+  background-image: var(--paper-grain);
   transition:
     opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) var(--dur-quick),
     visibility 0s var(--dawns);
