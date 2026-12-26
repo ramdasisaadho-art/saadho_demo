@@ -6,6 +6,6 @@ import './sky.css';
 export const Sky = ({ night, paper }) => (
   <div className="lit-bead-sky">
     <div className="lit-bead-sky__night" data-nav="dark" style={{ '--valley': `url("${valley}")` }}>{night}</div>
-    <div className="lit-bead-sky__paper">{paper}</div>
+    <div className="lit-bead-sky__paper" data-on="paper">{paper}</div>
   </div>
 );

@@ -1,0 +1,160 @@
+/* A bead that fills with light (Glow.jsx) */
+
+.glow__ember,
+.glow__fill,
+.glow__halo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+/* It kindles: a deep glow first, then the light. It goes the other way round and more slowly, so for a moment
+   two beads share it */
+.glow__fill,
+.bead--last > .glow__halo {
+  transition-duration: var(--dur-quick);
+}
+
+.bead[data-lit] > :is(.glow__ember, .glow__fill, .glow__halo) {
+  opacity: 1;
+}
+
+.bead[data-lit] > .glow__ember {
+  transition-duration: var(--dur-quick);
+}
+
+.bead[data-lit] > .glow__fill {
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-press);
+}
+
+.glow__ember {
+  background: radial-gradient(75% 130% at 50% 100%, var(--pigment-gold), color-mix(in srgb, var(--pigment-ember) 85%, transparent));
+}
+
+/* The name makes room for the ×, within the bead */
+.glow .bead__name {
+  transition: translate var(--dur-draw) var(--ease-calm);
+}
+
+.glow .bead[data-lit]:has(> .bead__close) > .bead__name {
+  translate: -7px 0;
+}
+
+.glow .bead__close {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.glow .bead[data-lit] > .bead__close {
+  opacity: 0.8;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-press);
+}
+
+@media (hover: hover) {
+  .glow .bead[data-lit]:hover > .bead__close {
+    opacity: 1;
+  }
+}
+
+/* The light on its way from one bead to another, behind them */
+.glow__passing {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 150px;
+  height: 74px;
+  margin: -37px 0 0 -75px;
+  background: radial-gradient(closest-side, var(--cream-light), color-mix(in srgb, var(--pigment-gold) 80%, transparent) 35%, transparent);
+  opacity: 0;
+}
+
+/* ---------- 'dawn'. The valley's morning stands in the glass, and falls a little on the sky around it ---------- */
+.glow--dawn {
+  --bead-lit: var(--ink);
+}
+
+/* Once there is light enough to read it dark */
+.glow--dawn .bead[data-lit] {
+  transition-delay: var(--dur-press);
+}
+
+.glow--dawn .glow__fill {
+  background:
+    radial-gradient(120% 130% at 50% 115%, var(--cream-light) 15%, transparent 75%),
+    linear-gradient(color-mix(in srgb, var(--pigment-gold) 78%, var(--cream-light)), color-mix(in srgb, var(--pigment-gold) 45%, var(--cream-light)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cream-light) 75%, transparent);
+}
+
+.glow--dawn .glow__halo {
+  box-shadow: 0 0 16px 1px color-mix(in srgb, var(--pigment-gold) 70%, transparent);
+}
+
+/* ---------- 'ember'. The glass stays dark; a light behind it is seen at its foot, and on its rim ---------- */
+.glow--ember .glow__ember {
+  display: none;
+}
+
+.glow--ember .glow__fill {
+  background:
+    radial-gradient(70% 90% at 50% 112%, color-mix(in srgb, var(--pigment-gold) 90%, transparent), color-mix(in srgb, var(--pigment-ember) 45%, transparent) 50%, transparent),
+    color-mix(in srgb, var(--night) 70%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--pigment-gold);
+}
+
+.glow--ember .glow__halo {
+  box-shadow: 0 3px 16px 0 color-mix(in srgb, var(--pigment-ember) 70%, transparent);
+}
+
+/* ---------- 'lamp'. A small flame stands before the name ---------- */
+.glow--lamp .glow__fill {
+  background:
+    radial-gradient(56px 40px at 14px 55%, color-mix(in srgb, var(--pigment-gold) 60%, transparent), transparent),
+    color-mix(in srgb, var(--night) 60%, transparent);
+}
+
+.glow--lamp .glow__halo {
+  inset: -16px auto -16px -21px;
+  width: 70px;
+  border-radius: 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pigment-gold) 55%, transparent), transparent);
+}
+
+.glow__flame {
+  position: absolute;
+  left: 9px;
+  width: 8px;
+  height: 12px;
+  fill: var(--pigment-gold);
+  stroke: var(--cream-light);
+  stroke-width: 1.4;
+  opacity: 0;
+  scale: 1 calc(1 - 0.5 * var(--motion));
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    scale var(--dur-draw) var(--ease-calm);
+}
+
+.bead[data-lit] > .glow__flame {
+  opacity: 1;
+  scale: 1;
+}
+
+.glow--lamp .bead[data-lit] > .bead__name {
+  translate: 6px 0;
+}
+
+.glow--lamp .bead--last[data-lit] .bead__open {
+  padding-inline-start: 23px;
+}
+
+/* Nothing travels: the name is where it belongs at once */
+@media (prefers-reduced-motion: reduce) {
+  .glow .bead__name {
+    transition: none;
+  }
+}

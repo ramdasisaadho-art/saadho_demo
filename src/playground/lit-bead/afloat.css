@@ -19,19 +19,24 @@
   initial-value: 0;
 }
 
+/* The water is what they lie on */
+.floats .bead__glass {
+  display: none;
+}
+
 .floats {
   --between: 2px;
-  --word-lit: var(--night);
+  --bead-lit: var(--night);
   --afloat-light: color-mix(in srgb, var(--pigment-gold) 42%, var(--cream-light));
   --afloat-lit: 1;
 }
 
-.floats[data-on='paper'] {
-  --word-lit: var(--ink);
+[data-on='paper'] .floats {
+  --bead-lit: var(--ink);
   --afloat-light: color-mix(in srgb, var(--pigment-gold) 66%, var(--paper-sheet));
 }
 
-.floats .lit-row__slides {
+.floats .bead-row {
   --afloat-l: var(--lit-l, 0px);
   --afloat-r: var(--lit-r, 0px);
   --afloat-from: calc(var(--afloat-l) + (1 - var(--afloat-lit)) * (var(--afloat-r) - var(--afloat-l)) / 2 * var(--motion));
@@ -49,24 +54,23 @@
   --afloat-lit: 0;
 }
 
-.floats[data-goes='right'] .lit-row__slides {
+.floats[data-goes='right'] .bead-row {
   transition-duration: var(--dur-slow), var(--dur-fold);
 }
 
-.floats[data-goes='left'] .lit-row__slides {
+.floats[data-goes='left'] .bead-row {
   transition-duration: var(--dur-fold), var(--dur-slow);
 }
 
-.floats[data-goes='up'] .lit-row__slides {
+.floats[data-goes='up'] .bead-row {
   transition-duration: 0s;
 }
 
 .afloat__water {
   position: absolute;
-  inset: calc(var(--around) - 4px) calc(var(--gutter) - 4px - var(--hang, 0px)) calc(var(--around) - 4px) calc(var(--gutter) - 4px);
+  inset: calc(var(--around) - 4px) calc(var(--gutter) - 4px);
   border-radius: var(--r-pill);
-  background: var(--glass);
-  transition: right var(--dur-fold) var(--ease-calm);
+  background: var(--bead-glass);
 }
 
 /* A light has no edge: what is cut to its shape is softened after */
@@ -85,50 +89,50 @@
   background: var(--afloat-light);
 }
 
-.floats .lit-bead {
-  color: var(--word);
+.floats .bead {
+  color: var(--bead-word);
 }
 
-.floats .lit-bead--last {
+.floats .bead--last {
   transition:
     width var(--dur-fold) var(--ease-calm),
     color var(--dur) var(--ease-tone) var(--dur-press),
     scale var(--dur-release) var(--ease);
 }
 
-.floats .lit-bead--last[data-lit] {
-  color: var(--word-lit);
+.floats .bead--last[data-lit] {
+  color: var(--bead-lit);
 }
 
-.floats .lit-bead__word {
+.floats .bead__name {
   --l: calc(var(--afloat-from) - var(--x, 0px));
   --r: calc(var(--afloat-to) - var(--x, 0px));
   /* No darker than there is light to read it by */
-  --dark: color-mix(in srgb, var(--word-lit) min(100%, var(--afloat-lit) * 250%), var(--word));
-  background: linear-gradient(90deg, var(--word) var(--l), var(--dark) calc(var(--l) + 3px) calc(var(--r) - 3px), var(--word) var(--r));
+  --dark: color-mix(in srgb, var(--bead-lit) min(100%, var(--afloat-lit) * 250%), var(--bead-word));
+  background: linear-gradient(90deg, var(--bead-word) var(--l), var(--dark) calc(var(--l) + 3px) calc(var(--r) - 3px), var(--bead-word) var(--r));
   background-clip: text;
   color: transparent;
 }
 
 /* Near, the water stirs under the word */
-.floats .lit-bead--one::before {
+.floats .bead--one::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 1px;
   border-radius: inherit;
-  background: color-mix(in srgb, var(--word) 14%, transparent);
+  background: color-mix(in srgb, var(--bead-word) 14%, transparent);
   opacity: 0;
   transition: opacity var(--dur) var(--ease-tone);
 }
 
 @media (hover: hover) {
-  .floats .lit-bead--one:not([aria-disabled], [data-lit]):hover::before {
+  .floats .bead--one:not([aria-disabled], [data-lit]):hover::before {
     opacity: 1;
   }
 }
 
-.floats .lit-bead--one:not([aria-disabled], [data-lit]):active::before {
+.floats .bead--one:not([aria-disabled], [data-lit]):active::before {
   opacity: 1;
   background: color-mix(in srgb, var(--afloat-light) 26%, transparent);
   transition-duration: var(--dur-press);
@@ -136,7 +140,7 @@
 
 /* Reduced motion: it doesn't drift. Each word has a light of its own, that comes and goes where it is */
 @media (prefers-reduced-motion: reduce) {
-  .floats .lit-row__slides {
+  .floats .bead-row {
     transition: none;
   }
 
@@ -144,7 +148,7 @@
     display: none;
   }
 
-  .floats .lit-bead::before {
+  .floats .bead::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -156,22 +160,22 @@
     transition: opacity var(--dur-fold) var(--ease-tone);
   }
 
-  .floats .lit-bead[data-lit]::before {
+  .floats .bead[data-lit]::before {
     opacity: 1;
   }
 
-  .floats .lit-bead--one:not([aria-disabled], [data-lit]):is(:hover, :active)::before {
+  .floats .bead--one:not([aria-disabled], [data-lit]):is(:hover, :active)::before {
     background: var(--afloat-light);
     opacity: 0.16;
   }
 
-  .floats .lit-bead__word {
+  .floats .bead__name {
     background: none;
-    color: var(--word);
+    color: var(--bead-word);
     transition: color var(--dur-press) var(--ease-tone) var(--dur-quick);
   }
 
-  .floats .lit-bead[data-lit] > .lit-bead__word {
-    color: var(--word-lit);
+  .floats .bead[data-lit] > .bead__name {
+    color: var(--bead-lit);
   }
 }

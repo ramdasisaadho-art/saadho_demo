@@ -1,25 +1,49 @@
-/* A bead of dark glass, and its light (Bead.jsx). It stands on the night: --night is the head's */
+/* A bead of dark glass (Bead.jsx). It stands on the night: --night is the head's. How it is lit is its row's look
+   (bead-thread.css), which may set these on the row */
+:where(.bead-room) {
+  /* Its word, and the lit one's */
+  --bead-word: var(--on-dark);
+  --bead-lit: var(--cream-light);
+  /* What it is made of, and near */
+  --bead-glass: color-mix(in srgb, var(--night) 68%, transparent);
+  --bead-glass-near: color-mix(in srgb, var(--night) 90%, transparent);
+  /* The keyboard's ring */
+  --bead-ring: var(--on-dark);
+}
+
 .bead {
   --high: 38px;
   --side: 15px;
   --pen: 12px;
-  --word: var(--on-dark);
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   min-height: var(--high);
   border-radius: var(--r-pill);
-  color: var(--word);
+  color: var(--bead-word);
   white-space: nowrap;
   transition:
-    color var(--dur-quick) var(--ease-tone),
+    color var(--dur-fold) var(--ease-tone),
     scale var(--dur-release) var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 
-.bead--one {
+.bead[data-lit] {
+  color: var(--bead-lit);
+}
+
+/* The word has the whole bead to itself, so a light that crosses the bead crosses it at the same place */
+.bead__name {
+  display: grid;
+  align-items: center;
+  height: var(--high);
   padding-inline: var(--side);
+}
+
+/* No talk on it, with this language and length */
+.bead[aria-disabled] > .bead__name {
+  opacity: 0.5;
 }
 
 /* A finger's room */
@@ -31,137 +55,83 @@
   inset: -3px -4px;
 }
 
-.bead__glass,
-.bead__glow,
-.bead__fill,
-.bead__halo {
+.bead__glass {
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  pointer-events: none;
-}
-
-.bead__glass {
-  background: color-mix(in srgb, var(--night) 68%, transparent);
-  transition: background-color var(--dur) var(--ease-tone);
-}
-
-/* It kindles: a deep glow first, then the light. It goes the other way round and more slowly, so for a moment
-   two beads share it */
-.bead__glow,
-.bead__fill,
-.bead__halo {
-  opacity: 0;
-  transition: opacity var(--dur-fold) var(--ease-tone);
-}
-
-.bead__fill,
-.bead--last > .bead__halo {
-  transition-duration: var(--dur-quick);
-}
-
-.bead[data-lit] > :is(.bead__glow, .bead__fill, .bead__halo) {
-  opacity: 1;
-}
-
-.bead[data-lit] > .bead__glow {
-  transition-duration: var(--dur-quick);
-}
-
-.bead[data-lit] > .bead__fill {
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-press);
-}
-
-.bead__glow {
-  background: radial-gradient(75% 130% at 50% 100%, var(--pigment-gold), color-mix(in srgb, var(--pigment-ember) 85%, transparent));
-}
-
-.bead__name {
-  transition: translate var(--dur-draw) var(--ease-calm);
-}
-
-.bead__close {
-  position: absolute;
-  right: 8px;
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
-}
-
-/* The name makes room for the ×, within the bead */
-.bead[data-lit] > .bead__name {
-  translate: -7px 0;
-}
-
-.bead[data-lit] > .bead__close {
-  --pen: 9px;
-  opacity: 0.8;
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-press);
-}
-
-/* No talk on it, with this language and length */
-.bead[aria-disabled] > .bead__name {
-  opacity: 0.5;
+  background: var(--bead-glass);
+  transition: background-color var(--dur-fold) var(--ease-tone);
 }
 
 /* ---------- The last ---------- */
+.bead--last {
+  width: var(--all, auto);
+  transition:
+    color var(--dur-fold) var(--ease-tone),
+    width var(--dur-fold) var(--ease-calm),
+    scale var(--dur-release) var(--ease);
+}
+
+.bead__all {
+  display: flex;
+  width: max-content;
+}
+
 .bead__open {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 7px;
-  min-height: 38px;
-  padding-inline: 15px;
+  height: var(--high);
+  padding-inline: var(--side);
   border-radius: var(--r-pill);
-  position: relative;
 }
 
-.bead__word {
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-@starting-style {
-  .bead__word,
-  .bead__off {
-    opacity: 0;
-  }
-}
-
-.bead[data-lit] > .bead__open {
-  padding-inline-end: 6px;
+.bead[data-lit] .bead__open {
+  padding-inline-end: 7px;
 }
 
 .bead__off {
   position: relative;
   display: grid;
   place-items: center;
-  width: 34px;
+  width: 36px;
   height: var(--high);
-  padding-inline-end: 4px;
+  padding-inline-end: 5px;
   border-radius: var(--r-pill);
-  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* What it says now comes by light; as the page comes it is there */
+.bead__word,
+.bead__off {
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-press);
+}
+
+@starting-style {
+  [data-goes] .bead__word,
+  [data-goes] .bead__off {
+    opacity: 0;
+  }
 }
 
 /* ---------- The keyboard, the pointer, the press ---------- */
 .bead:focus-visible,
-.bead > :focus-visible {
-  outline: 2px solid var(--on-dark);
+.bead :focus-visible {
+  outline: 2px solid var(--bead-ring);
   outline-offset: 2px;
   border-radius: var(--r-pill);
 }
 
-.bead[data-lit] > :focus-visible {
-  outline-color: var(--word);
-  outline-offset: -4px;
+/* Two lie side by side in it: the ring goes inside */
+.bead--last[data-lit] :focus-visible {
+  outline-color: var(--bead-lit);
+  outline-offset: -5px;
 }
 
 @media (hover: hover) {
   .bead:not([aria-disabled]):hover > .bead__glass {
-    background: color-mix(in srgb, var(--night) 90%, transparent);
-  }
-
-  .bead[data-lit]:hover > .bead__close,
-  .bead__off:hover {
-    opacity: 1;
+    background: var(--bead-glass-near);
   }
 }
 
@@ -171,94 +141,6 @@
   transition-duration: var(--dur-quick), var(--dur-press);
 }
 
-/* ---------- Lit: 'dawn'. The valley's morning stands in the glass, and falls a little on the sky around it ---------- */
-.bead[data-light='dawn'][data-lit] {
-  --word: var(--ink);
-  /* Once there is light enough to read it dark */
-  transition-delay: var(--dur-press), 0s;
-}
-
-.bead[data-light='dawn'] > .bead__fill {
-  background:
-    radial-gradient(120% 130% at 50% 115%, var(--cream-light) 15%, transparent 75%),
-    linear-gradient(color-mix(in srgb, var(--pigment-gold) 78%, var(--cream-light)), color-mix(in srgb, var(--pigment-gold) 45%, var(--cream-light)));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cream-light) 75%, transparent);
-}
-
-.bead[data-light='dawn'] > .bead__halo {
-  box-shadow: 0 0 16px 1px color-mix(in srgb, var(--pigment-gold) 70%, transparent);
-}
-
-/* These two are dark glass still: no glow before the light */
-.bead:is([data-light='ember'], [data-light='lamp']) > .bead__glow {
-  display: none;
-}
-
-/* ---------- Lit: 'ember'. The glass stays dark; a light behind it is seen at its foot, and on its rim ---------- */
-.bead[data-light='ember'][data-lit] {
-  --word: var(--cream-light);
-}
-
-.bead[data-light='ember'] > .bead__fill {
-  background:
-    radial-gradient(70% 90% at 50% 112%, color-mix(in srgb, var(--pigment-gold) 90%, transparent), color-mix(in srgb, var(--pigment-ember) 45%, transparent) 50%, transparent),
-    color-mix(in srgb, var(--night) 70%, transparent);
-  box-shadow: inset 0 0 0 1.5px var(--pigment-gold);
-}
-
-.bead[data-light='ember'] > .bead__halo {
-  box-shadow: 0 3px 16px 0 color-mix(in srgb, var(--pigment-ember) 70%, transparent);
-}
-
-/* ---------- Lit: 'lamp'. A small flame stands before the name ---------- */
-.bead[data-light='lamp'][data-lit] {
-  --word: var(--cream-light);
-}
-
-.bead[data-light='lamp'] > .bead__fill {
-  background:
-    radial-gradient(56px 40px at 14px 55%, color-mix(in srgb, var(--pigment-gold) 60%, transparent), transparent),
-    color-mix(in srgb, var(--night) 60%, transparent);
-}
-
-.bead[data-light='lamp'] > .bead__halo {
-  inset: -16px auto -16px -21px;
-  width: 70px;
-  border-radius: 0;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--pigment-gold) 55%, transparent), transparent);
-}
-
-.bead__flame {
-  width: 8px;
-  height: 12px;
-  fill: var(--pigment-gold);
-  stroke: var(--cream-light);
-  stroke-width: 1.4;
-}
-
-.bead--one > .bead__flame {
-  position: absolute;
-  left: 9px;
-  opacity: 0;
-  scale: 1 calc(1 - 0.5 * var(--motion));
-  transform-origin: 50% 100%;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    scale var(--dur-draw) var(--ease-calm);
-}
-
-.bead[data-lit] > .bead__flame {
-  opacity: 1;
-  scale: 1;
-}
-
-.bead[data-light='lamp'][data-lit] > .bead__name {
-  translate: 6px 0;
-}
-
-/* Nothing travels: the name is where it belongs at once */
-@media (prefers-reduced-motion: reduce) {
-  .bead__name {
-    transition: none;
-  }
+.bead--last:has(:active) {
+  transition-duration: var(--dur-quick), var(--dur-fold), var(--dur-press);
 }

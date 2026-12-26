@@ -7,37 +7,42 @@
   initial-value: 0;
 }
 
+/* It has a glass of its own */
+.diyas .bead__glass {
+  display: none;
+}
+
 .diyas {
   /* How far it opens, to each side */
   --opens: 17px;
-  --word-lit: var(--cream-light);
+  --bead-lit: var(--cream-light);
 }
 
-.diyas[data-on='paper'] {
-  --word-lit: var(--ink);
+[data-on='paper'] .diyas {
+  --bead-lit: var(--ink);
 }
 
-.diyas .lit-row__one {
+.diyas .bead-row__one {
   translate: var(--aside, 0);
   transition: translate var(--dur-fold) var(--ease-calm);
 }
 
-.diyas .lit-row__one:has(~ .lit-row__one[data-lit]:not(.lit-row__last)) {
+.diyas .bead-row__one:has(~ .bead-row__one[data-lit]:not(.bead-row__last)) {
   --aside: calc(-1 * var(--opens));
 }
 
-.diyas .lit-row__one[data-lit]:not(.lit-row__last) ~ .lit-row__one {
+.diyas .bead-row__one[data-lit]:not(.bead-row__last) ~ .bead-row__one {
   --aside: var(--opens);
 }
 
-.diya {
-  color: var(--word);
+.diyas .bead {
+  color: var(--bead-word);
   transition:
     --diya-open var(--dur-fold) var(--ease-calm),
     scale var(--dur-release) var(--ease);
 }
 
-.diya.lit-bead--last {
+.diyas .bead--last {
   --opens: 0px;
   transition:
     --diya-open var(--dur-fold) var(--ease-calm),
@@ -45,23 +50,23 @@
     scale var(--dur-release) var(--ease);
 }
 
-.diya[data-lit] {
+.diyas .bead[data-lit] {
   --diya-open: 1;
 }
 
 /* A last bead that comes with its subject is lit as it comes */
 @starting-style {
-  .diya.lit-bead--last[data-lit] {
+  .diyas .bead--last[data-lit] {
     --diya-open: 0;
   }
 }
 
-.diya > .lit-bead__word {
+.diyas .bead > .bead__name {
   transition: color var(--dur-fold) var(--ease-tone);
 }
 
-.diya[data-lit] > .lit-bead__word {
-  color: var(--word-lit);
+.diyas .bead[data-lit] > .bead__name {
+  color: var(--bead-lit);
 }
 
 .diya__glass {
@@ -98,72 +103,72 @@
   opacity: calc(var(--kindled) * 1.6);
 }
 
-.diya > .lit-bead__close {
+.diyas .bead > .bead__close {
   right: calc(14px - var(--opens));
   opacity: calc(clamp(0, (var(--diya-open) - 0.55) / 0.45, 1) * var(--close, 0.75));
 }
 
-.diya.lit-bead--last[data-lit] .lit-bead__open {
+.diyas .bead--last[data-lit] .bead__open {
   padding-inline-start: 32px;
 }
 
 /* The ring goes round what it has opened to */
-.lit-row .diya.lit-bead--one[data-lit]:focus-visible {
+.diyas .bead--one[data-lit]:focus-visible {
   outline: none;
 }
 
-.diya.lit-bead--one[data-lit]:focus-visible::after {
+.diyas .bead--one[data-lit]:focus-visible::after {
   inset: -4px calc(-4px - var(--opens));
   border-radius: inherit;
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--bead-ring);
 }
 
 @media (hover: hover) {
-  .diya:not([aria-disabled], [data-lit]):hover {
+  .diyas .bead:not([aria-disabled], [data-lit]):hover {
     --diya-open: 0.16;
   }
 
-  .diya[data-lit]:hover > .lit-bead__close {
+  .diyas .bead[data-lit]:hover > .bead__close {
     --close: 1;
   }
 }
 
-.diya:not([aria-disabled], [data-lit]):active {
+.diyas .bead:not([aria-disabled], [data-lit]):active {
   --diya-open: 0.3;
   transition-duration: var(--dur-quick), var(--dur-press);
 }
 
-.diya[data-lit]:active {
+.diyas .bead[data-lit]:active {
   --diya-open: 0.8;
   transition-duration: var(--dur-quick), var(--dur-press);
 }
 
 /* Where the row slides there is no room to the left of the first: all of it opens to the right */
 @container (max-width: 699px) {
-  .diyas .lit-row__beads {
+  .diyas .bead-row__beads {
     padding-inline-end: calc(var(--gutter) + 2 * var(--opens));
   }
 
-  .diyas .lit-row__one:has(~ .lit-row__one[data-lit]:not(.lit-row__last)) {
+  .diyas .bead-row__one:has(~ .bead-row__one[data-lit]:not(.bead-row__last)) {
     --aside: 0px;
   }
 
-  .diyas .lit-row__one[data-lit]:not(.lit-row__last) {
+  .diyas .bead-row__one[data-lit]:not(.bead-row__last) {
     --aside: var(--opens);
   }
 
-  .diyas .lit-row__one[data-lit]:not(.lit-row__last) ~ .lit-row__one {
+  .diyas .bead-row__one[data-lit]:not(.bead-row__last) ~ .bead-row__one {
     --aside: calc(2 * var(--opens));
   }
 }
 
 /* Reduced motion: the room is there at once, and the light comes into it */
 @media (prefers-reduced-motion: reduce) {
-  .diyas .lit-row__one {
+  .diyas .bead-row__one {
     transition: none;
   }
 
-  .diya:not([data-lit]) > :is(.diya__flame, .lit-bead__close) {
+  .diyas .bead:not([data-lit]) > :is(.diya__flame, .bead__close) {
     opacity: 0;
   }
 
@@ -171,7 +176,7 @@
     clip-path: inset(0 var(--opens) round 99px);
   }
 
-  .diya[data-lit] > .diya__glass {
+  .diyas .bead[data-lit] > .diya__glass {
     clip-path: inset(0 round 99px);
   }
 }

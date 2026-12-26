@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
+import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
 import { Afloat } from './Afloat.jsx';
 import { Daybreak } from './Daybreak.jsx';
 import { Diya } from './Diya.jsx';
 import { Sky } from './Sky.jsx';
 import { Stroke } from './Stroke.jsx';
-import { Thread } from './Thread.jsx';
 
 const NAMES = ['Fear', 'Anger', 'Loneliness', 'Love', 'Attachment', 'Grief'];
 const LONG = 'Karma, Dharma & Death';
@@ -37,14 +37,14 @@ function Shown({ Row, go, lit: asked = null, hasLast = false, quick = false, pal
     onLetGo: (e) => (e.preventDefault(), go(REST)),
   };
   return (
-    <Sky night={<Row {...row} />} paper={<Row {...row} on="paper" />} />
+    <Sky night={<Row {...row} />} paper={<Row {...row} />} />
   );
 }
 
 const shown = (Row) => (props) => <Shown {...props} Row={Row} />;
 
 export default {
-  about: 'Subjects under the talks’ search, one of them lit: five ways a light may come into a bead, over the painting and on paper.',
+  about: 'Subjects under the talks’ search, one of them lit: five ways a light may come into a bead, over the painting and on paper. The page has the thread.',
   on: ['paper'],
   wide: 'page',
   states: {
@@ -73,5 +73,5 @@ export default {
     ['Fear lit', 'a long name'],
     ['a long name', 'with every subject'],
   ],
-  versions: { daybreak: shown(Daybreak), stroke: shown(Stroke), thread: shown(Thread), afloat: shown(Afloat), diya: shown(Diya) },
+  versions: { thread: shown(BeadRow), daybreak: shown(Daybreak), stroke: shown(Stroke), afloat: shown(Afloat), diya: shown(Diya) },
 };

@@ -6,9 +6,14 @@
   initial-value: 0;
 }
 
-.stroke {
+/* It has a glass of its own */
+.strokes .bead__glass {
+  display: none;
+}
+
+.strokes .bead {
   --side: 24px;
-  --word-lit: var(--night);
+  --bead-lit: var(--night);
   --stroke-edge: calc(var(--stroke-on) * (100% + 40px));
   --stroke-paint: color-mix(in srgb, var(--pigment-gold) 62%, var(--cream-light));
   transition:
@@ -16,7 +21,7 @@
     scale var(--dur-release) var(--ease);
 }
 
-.stroke.lit-bead--last {
+.strokes .bead--last {
   transition:
     --stroke-on var(--dur-draw) var(--ease-calm),
     width var(--dur-fold) var(--ease-calm),
@@ -24,24 +29,24 @@
     scale var(--dur-release) var(--ease);
 }
 
-.stroke[data-lit] {
+.strokes .bead[data-lit] {
   --stroke-on: 1;
   transition-duration: var(--dur-slow), var(--dur-release);
 }
 
-.stroke.lit-bead--last[data-lit] {
+.strokes .bead--last[data-lit] {
   transition-duration: var(--dur-slow), var(--dur-fold), var(--dur), var(--dur-release);
 }
 
 /* A last one that comes with its subject is painted as it comes */
 @starting-style {
-  .stroke.lit-bead--last[data-lit] {
+  .strokes .bead--last[data-lit] {
     --stroke-on: 0;
   }
 }
 
-[data-on='paper'] .stroke {
-  --word-lit: var(--ink);
+[data-on='paper'] .strokes .bead {
+  --bead-lit: var(--ink);
 }
 
 .stroke__night,
@@ -57,7 +62,7 @@
 }
 
 [data-on='paper'] .stroke__night {
-  background: var(--glass);
+  background: var(--bead-glass);
 }
 
 .stroke__light {
@@ -71,39 +76,39 @@
   mask-composite: intersect, add;
 }
 
-.stroke > .lit-bead__word {
-  background: linear-gradient(90deg, var(--word-lit) calc(var(--stroke-edge) - 16px), var(--word) calc(var(--stroke-edge) - 8px));
+.strokes .bead > .bead__name {
+  background: linear-gradient(90deg, var(--bead-lit) calc(var(--stroke-edge) - 16px), var(--bead-word) calc(var(--stroke-edge) - 8px));
   background-clip: text;
   color: transparent;
 }
 
 /* It comes once the brush has been there */
-.stroke > .lit-bead__close {
-  color: var(--word-lit);
+.strokes .bead > .bead__close {
+  color: var(--bead-lit);
   opacity: calc(clamp(0, (var(--stroke-on) - 0.8) * 5, 1) * var(--close, 0.72));
 }
 
 @media (hover: hover) {
-  .stroke:not([aria-disabled]):hover > .stroke__night {
+  .strokes .bead:not([aria-disabled]):hover > .stroke__night {
     background: color-mix(in srgb, var(--night) 90%, transparent);
   }
 
-  [data-on='paper'] .stroke:not([aria-disabled]):hover > .stroke__night {
+  [data-on='paper'] .strokes .bead:not([aria-disabled]):hover > .stroke__night {
     background: color-mix(in srgb, var(--pigment-umber) 20%, transparent);
   }
 
-  .stroke[data-lit]:hover > .lit-bead__close {
+  .strokes .bead[data-lit]:hover > .bead__close {
     --close: 1;
   }
 }
 
 /* The brush touches down */
-.stroke:not([aria-disabled], [data-lit]):active {
+.strokes .bead:not([aria-disabled], [data-lit]):active {
   --stroke-on: 0.14;
   transition-duration: var(--dur-quick), var(--dur-press);
 }
 
-.stroke[data-lit]:active {
+.strokes .bead[data-lit]:active {
   --stroke-on: 0.84;
   transition-duration: var(--dur-quick), var(--dur-press);
 }
@@ -116,8 +121,8 @@
   }
 
   /* The word turns while there is as much light as dark */
-  .stroke > .lit-bead__word {
+  .strokes .bead > .bead__name {
     background: none;
-    color: color-mix(in srgb, var(--word-lit) calc(clamp(0, var(--stroke-on) * 6 - 2.4, 1) * 100%), var(--word));
+    color: color-mix(in srgb, var(--bead-lit) calc(clamp(0, var(--stroke-on) * 6 - 2.4, 1) * 100%), var(--bead-word));
   }
 }
