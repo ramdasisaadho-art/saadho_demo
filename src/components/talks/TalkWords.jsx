@@ -1,4 +1,6 @@
+import { Button } from '#components/Button.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
+import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { langOf } from '#lib/talks/tell.js';
 import { useTalksContext } from './TalksContext.js';
@@ -49,5 +51,15 @@ export function TalkOnward({ talk, label, second }) {
         </span>
       }
     />
+  );
+}
+
+/** The same, as a card's one button. Its card may have it answer for the title beside it (--lean, --clay-outline). */
+export function TalkOpen({ talk }) {
+  const { words } = useTalksContext();
+  return (
+    <Button className="talk-open" variant="tint" size="sm" href={`/talks/${talk.id}`} iconAfter={<ArrowIcon />} tabIndex={-1} aria-hidden="true">
+      {words.card.open}
+    </Button>
   );
 }

@@ -59,8 +59,11 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   everything). A topic that no place names stands in the first.
 - `TopBar`: the way back and the search, over what is open; given children, its name between them.
   `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
-- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks, on the count's line. Its rows lie
-  over the list, as wide as the nearest positioned element.
+- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. Its
+  rows lie over the list, as wide as the nearest positioned element.
+- `Ways` with `plain`: the language and the length as plain words, nothing marked while nothing is chosen (`PlainWay`). `--way-gap` is the
+  room between two words, `--way-name` the width of a name that stands in a column.
+- `BrushLine` (`src/components/icons`): the brush's line under a word, drawn as one is near it. What it stands in says `--near: 1`.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
@@ -73,8 +76,9 @@ In `src/studies/talks/`, for heads being tried:
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
   `WrittenTitle`: "Talks", and "on Love" written after it.
-  `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
-  `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
+  `SubjectIndex`: every subject on the bare paper, a line to each topic, in the order of the five places (`inPlaces`).
+  `useUnfoldInPage(place, over, line)`: a `WordLine` opens into the index in the page: each word goes to its place there (`carryWords`),
+  the rest comes to light around them, and what stands under it glides down.
 
 **The rules a head keeps**
 
@@ -84,7 +88,8 @@ In `src/studies/talks/`, for heads being tried:
   width (`useMediaQuery`) is not there in the first drawing.
 - What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
   length), `SearchField`, `StayingBar` (what stays at hand once the head has gone by: below, "The bar that stays"); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
-  each topic its tags, each to press. `SubjectSheet` with `wide` lies across a laptop's page in three columns, all
+  each topic its tags, each to press. `SubjectSheet` with `rows` lies over the page's column, each topic a line with its
+  tags beside it (`SubjectList`'s `rows`; a topic's `begins` leaves room over it), all of it in one look; with `wide` it lies across a laptop's page in three columns, all
   names in one look, with everything at its head and the language and the length in one quiet row. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
   takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
 - Without script a laptop shows the list of every subject at the page's foot too (`#every-subject`): there the head can lead.
@@ -96,9 +101,9 @@ The head `daybreak` is a sky with a title in its night. What else stands in it a
 
 | Part | What it is | The page's own |
 |---|---|---|
-| `tags` | how one comes to subjects quickly | `TagsPlaces`: five places in the mist |
+| `tags` | how one comes to subjects quickly | `TagsPlaces`: five names in the mist; what is in one comes by light under it as a pointer or the keyboard is near |
 | `search` | the search at rest, and how it changes as it is pressed and written in | `SearchNight`: a field in the night |
-| `filters` | how every subject, language and length open | `FiltersSheet`: a sheet unfolding from what was pressed. Studied: `FiltersLeaf`, the wide one |
+| `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
 **Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchRise.jsx`, `FiltersFold.jsx`) with its stylesheet, and
 a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` least of all.
@@ -146,12 +151,16 @@ design has no menu.
     stays. `--valley` is the painting, for a background.
 - **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
-  page may stand where it is. The words that open it, at the end of the count's line, are `FiltersLine`, or its own
-  `Filters.Line`: given all of the above, and `everySaid` (`'phone'` or `'always'`: the head says "Every subject" itself). That line is 44px
-  high, and gone while something is searched for.
+  page may stand where it is. The word that opens it, at the end of the count's line, is `FiltersLine`: one door, "Subjects,
+  language, length", or what is set of the last two; so what opens has all three. Or its own `Filters.Line`: given all of the
+  above, and `everySaid` (`'phone'` or `'always'`: the head says "Every subject" itself, and `FiltersLine` has only "Language,
+  length" there, `QuietWays`). That line is 44px high, one row at 360 too, and gone while something is searched for.
 
 **What the head promises**
 
+- The distances are one scale (the top of `find-daybreak.css`): near for what belongs together (`--gap`, and `--list-top` from the
+  count's line to its films), well apart for another thing (`--lead`, and `--pause` from the words in the mist to the line under them), and
+  the open valley (`--open`). So a design has no margin of its own over its first line or under its last. A low window has each shorter.
 - The search has a row of its own, `--field-h` high, as wide as the page's column and `position: relative`, so a design can be
   laid over anything by measures. Over it is the title, `--title-h` high, `--gap` between them; over that `--lead`, and the
   header, `--nav-h`. So `top: calc(-1 * (var(--title-h) + var(--gap)))` is the title's top, and `calc(-1 * var(--search))` the
@@ -161,14 +170,14 @@ design has no menu.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
   `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others: `'foot'` is the bottom bar).
 - `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
-- The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
-  lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
+- The sky moves by itself: as something is chosen it follows the words in the mist, down or up (measured, so they may be as many
+  lines as they like, and the sun always stands `--rise` over the first), and a little up while something is found. Night is behind the search, morning behind the tags:
   `--on-dark` over the one, `--ink` over the other.
 - The head is as high as its tags ask, and never gets shorter as one goes in. The first film should begin above 640px at
   1265 × 800, and most of it be seen at 390.
 - **A part can change its measures:** `TagsRail.root = 'tags-rail'` puts that class on the head's root, and the design's own
   stylesheet sets there, for each width, what it needs: `--lead`, `--title-h`, `--gap`, `--field-h`, `--open` (from the search to the words in
-  the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
+  the mist), `--pause`, `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
   that went up), `--films` (how much light the count's line and the films keep under a search that lies over them, 1 by itself),
   `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is

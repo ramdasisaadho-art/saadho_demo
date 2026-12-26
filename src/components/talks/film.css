@@ -1,8 +1,10 @@
 /* A talk's film (Film.jsx), over its still. A card may set the sign's light (--sign-light), its size
    (--sign), where it stands (--sign-left, --sign-right, --sign-bottom), how far it is drawn from there (--sign-to) and what it is made of
-   (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is) */
+   (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is), and lift it over what lies on the still
+   (--sign-over, a z-index) */
 .film__play {
   position: absolute;
+  z-index: var(--sign-over, auto);
   inset: 0;
   width: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -36,12 +38,18 @@
 .film__sign .play-icon {
   width: var(--sail, 15px);
   margin-left: 3px;
+  transition: translate var(--dur-release) var(--ease);
 }
 
 @media (hover: hover) {
   .film__play:hover .film__sign {
     background: var(--clay-600);
     color: var(--cream-light);
+  }
+
+  /* The sail takes the wind */
+  .film__play:hover .play-icon {
+    translate: calc(1.5px * var(--motion)) 0;
   }
 }
 
