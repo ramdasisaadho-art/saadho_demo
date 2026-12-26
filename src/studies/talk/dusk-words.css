@@ -21,9 +21,8 @@
 }
 
 .dusk-words {
-  /* What isn't being said steps back, and can still be read (7.5 to 1) */
-  --dusk-quiet: color-mix(in srgb, var(--on-dark) 68%, var(--night));
-  --dusk-lit: var(--cream-light);
+  --dusk-quiet: var(--quiet);
+  --dusk-lit: var(--lit);
   position: relative;
   padding: var(--head-room) 0 var(--foot-room);
   transition:
@@ -33,11 +32,11 @@
 
 /* Someone reads elsewhere, or looks for a word: all of it can be read alike */
 .dusk-words.is-full {
-  --dusk-quiet: var(--on-dark);
+  --dusk-quiet: var(--read);
 }
 
 .dusk-words.is-full:not(.is-finding) {
-  --dusk-lit: var(--ochre);
+  --dusk-lit: var(--sign);
 }
 
 .dusk-words__piece {
@@ -64,7 +63,7 @@
 }
 
 .dusk-words__play:focus-visible + p {
-  outline: 2px solid var(--ochre);
+  outline: 2px solid var(--sign);
   outline-offset: 6px;
   border-radius: 6px;
 }
@@ -87,7 +86,7 @@
   /* It takes no room in the line, so the words never break for it */
   margin: 0 calc(-8px - var(--pen)) 0 8px;
   vertical-align: -0.12em;
-  color: var(--clay-600);
+  color: var(--sign);
   opacity: 0;
   transition: opacity var(--dur) var(--ease-tone);
 }

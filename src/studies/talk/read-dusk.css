@@ -2,6 +2,10 @@
    The film itself is moved by useEvening.js, in the same times */
 
 /* ---------- On the page ---------- */
+.read-dusk {
+  --sign: var(--clay-600);
+}
+
 .read-dusk__rest {
   /* So many lines of a sentence have room, so nothing under it moves as he goes on */
   --lines: 4;
@@ -64,34 +68,21 @@
 /* ---------- The night ---------- */
 .read-dusk__night {
   --falls: var(--dur-bloom);
-  /* …and it is day again in a little less, with the film on its way home (useEvening.js) */
+  /* …and it is the page again in a little less, with the film on its way home (useEvening.js) */
   --dawns: calc(var(--dur-bloom) * 0.85);
-  /* The hills come slowest: they are far */
-  --hills: 1800ms;
   --edge: 24px;
-  /* The painting's width, and as much of its height as has its sky and its far hills: what lies nearer is in the mist */
-  --painted: max(100vw, 560px);
-  --valley: calc(0.24 * var(--painted));
   --rest: 0.12;
   --by: 0;
   --head-room: max(16px, 7cqh);
   --foot-room: 60cqh;
 
-  /* What is pressed is gold here, and its words night */
-  --clay-600: var(--ochre);
-  --clay-700: var(--cream-light);
-  --on-clay: var(--night);
-  /* A word found is gold, and needs no wash */
-  --found-light: 0%;
-  --ink: var(--on-dark);
-  --ink-3: color-mix(in srgb, var(--on-dark) 68%, var(--night));
   position: fixed;
   inset: 0;
   /* Over the header and the bottom bar; the film lies one above it */
   z-index: calc(var(--z-tabbar) + 1);
   overflow: hidden;
-  background: var(--night);
-  color: var(--on-dark);
+  background: var(--ground);
+  color: var(--read);
   visibility: hidden;
   opacity: 0;
   /* A finger moves the words, and nothing behind them */
@@ -107,34 +98,8 @@
   transition: opacity var(--falls) var(--ease-tone);
 }
 
-.read-dusk__valley {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: var(--painted);
-  max-width: none;
-  height: var(--valley);
-  object-fit: cover;
-  object-position: 50% 0;
-  /* What is pressed stands over its upper part, and is to be read there */
-  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.16) 44%, #000 90%);
-  opacity: 0;
-  translate: -50% calc(40px * var(--motion));
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    translate var(--dawns) var(--ease-fold);
-}
-
 .read-dusk__night :focus-visible {
-  outline-color: var(--ochre);
-}
-
-.is-evening > .read-dusk__valley {
-  opacity: 1;
-  translate: -50% 0;
-  transition:
-    opacity 1400ms var(--ease-tone),
-    translate var(--hills) var(--ease-settle);
+  outline-color: var(--sign);
 }
 
 /* What stands in the night: over a phone's keyboard, as much as it leaves (useEvening.js) */
@@ -193,7 +158,7 @@
   width: 44px;
   height: 44px;
   margin: auto -13px auto auto;
-  color: var(--ochre);
+  color: var(--sign);
 }
 
 .read-dusk__place {
@@ -253,10 +218,10 @@
   justify-self: center;
   width: 60px;
   height: 60px;
-  border: 1px solid color-mix(in srgb, var(--ochre) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sign) 60%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--night) 60%, transparent);
-  color: var(--cream-light);
+  background: color-mix(in srgb, var(--ground) 60%, transparent);
+  color: var(--sign-lit);
 }
 
 .read-dusk__hold > * {
@@ -292,20 +257,20 @@
   min-height: 44px;
   margin-bottom: 10px;
   padding: 0 20px;
-  border: 1px solid color-mix(in srgb, var(--ochre) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sign) 55%, transparent);
   border-radius: var(--r-pill);
-  background: var(--night);
-  color: var(--cream-light);
+  background: var(--ground);
+  color: var(--sign-lit);
 }
 
 @media (hover: hover) {
   .read-dusk__close:hover {
-    color: var(--cream-light);
+    color: var(--sign-lit);
   }
 
   .read-dusk__hold:hover,
   .read-dusk__back:hover {
-    border-color: var(--ochre);
+    border-color: var(--sign);
   }
 }
 
@@ -328,7 +293,6 @@
   .read-dusk__night {
     --side: max(var(--edge), (100vw - 1240px) / 2);
     --film-w: min(48vw - var(--edge), 640px, (100dvh - 150px) * 16 / 9);
-    --valley: min(34vh, 300px);
     --rest: 0.42;
     --by: 0.5;
     --head-room: 36cqh;

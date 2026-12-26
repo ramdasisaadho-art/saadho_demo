@@ -47,7 +47,7 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
-import { ReadDusk } from './talk/ReadDusk.jsx';
+import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
@@ -169,6 +169,8 @@ export const STUDIES = {
     read: {
       // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
       dusk: { Read: ReadDusk },
+      // The same by day, over the footer's valley
+      valley: { Read: ReadValley },
     },
   },
   flow: {

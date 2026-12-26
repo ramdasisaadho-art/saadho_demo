@@ -1,0 +1,86 @@
+/* What a talk is read under (ReadDusk.jsx, `sky`): the night over the valley, or its day. Each gives the same colours by
+   name, and its painting: how large it is, and how it comes.
+   --ground: what is behind everything;  --lit: the sentence being said;  --quiet: the others;  --read: all of them, while
+   someone reads elsewhere or looks for a word;  --sign, --sign-lit: what is pressed, and that under the pointer
+   --painted: how wide the painting is drawn;  --valley: how much of the foot is its, for the layout to keep to */
+
+.read-dusk__valley {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--painted);
+  height: var(--valley);
+  opacity: 0;
+  translate: -50% calc(40px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+.read-dusk__valley img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-evening > .read-dusk__valley {
+  opacity: 1;
+  translate: -50% 0;
+  transition:
+    opacity 1400ms var(--ease-tone),
+    /* The hills come slowest: they are far */
+    translate 1800ms var(--ease-settle);
+}
+
+/* ---------- Dusk ----------
+   Its ground is the dark at the painting's top (--night, given with the painting) */
+.read-dusk__night[data-sky='dusk'] {
+  --ground: var(--night);
+  --lit: var(--cream-light);
+  /* What isn't being said steps back, and can still be read (7.5 to 1) */
+  --quiet: color-mix(in srgb, var(--on-dark) 68%, var(--night));
+  --read: var(--on-dark);
+  --sign: var(--ochre);
+  --sign-lit: var(--cream-light);
+  /* The same for what is the page's own: its field, its marks. A word found is gold, and needs no wash */
+  --clay-600: var(--ochre);
+  --clay-700: var(--cream-light);
+  --on-clay: var(--night);
+  --found-light: 0%;
+  --ink: var(--on-dark);
+  --ink-3: var(--quiet);
+  /* As much of its height as has its sky and its far hills: what lies nearer is in the mist */
+  --painted: max(100vw, 560px);
+  --valley: calc(0.24 * var(--painted));
+}
+
+[data-sky='dusk'] .read-dusk__valley img {
+  object-position: 50% 0;
+  /* What is pressed stands over its upper part, and is to be read there */
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.16) 44%, #000 90%);
+}
+
+/* ---------- Day ----------
+   Ink on the sheet the footer's valley is painted on, whatever the page's paper is */
+.read-dusk__night[data-sky='valley'] {
+  --ground: var(--paper-painted);
+  --lit: var(--ink);
+  --quiet: color-mix(in srgb, var(--ink-2) 78%, var(--ground));
+  --read: var(--ink-2);
+  --sign: var(--clay-600);
+  --sign-lit: var(--clay-700);
+  --painted: max(100vw, 860px);
+  --valley: calc(0.26 * var(--painted));
+}
+
+[data-sky='valley'] .read-dusk__valley img {
+  object-position: 50% 80%;
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+
+@media (min-width: 1024px), (min-width: 600px) and (max-height: 520px) {
+  .read-dusk__night[data-sky] {
+    --valley: min(34vh, 300px);
+  }
+}
