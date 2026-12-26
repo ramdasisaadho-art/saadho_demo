@@ -16,5 +16,13 @@
 }
 
 .stages .stage {
-  min-height: 13rem;
+  min-height: min(13rem, 100dvh);
+}
+
+/* Several, each in all its states: a row for each, looked over sideways where they are many */
+@media (min-width: 900px) {
+  .stages[data-rows] {
+    grid-template-columns: repeat(var(--states), minmax(13rem, 1fr));
+    overflow-x: auto;
+  }
 }
