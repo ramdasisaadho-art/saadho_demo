@@ -162,7 +162,7 @@ design has no menu.
   stylesheet sets there, for each width, what it needs: `--lead`, `--title-h`, `--gap`, `--field-h`, `--open` (from the search to the words in
   the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
-  that went up), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
+  that went up), `--films` (how much light the count's line and the films keep under a search that lies over them, 1 by itself), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
   an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`). The sky follows them all.
   They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`
   and `--clear` glide, by `--sky`; the search itself is the design's to move, by `translate`.
