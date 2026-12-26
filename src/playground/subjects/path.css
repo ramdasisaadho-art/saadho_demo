@@ -1,0 +1,60 @@
+/* The row that goes on in its own next lines (Path.jsx) */
+.path.is-open.is-open .chooser__row {
+  flex-wrap: wrap;
+  overflow: visible;
+  mask-image: none;
+}
+
+/* What is in the place is quieter than its topics' names */
+.path.is-open .word--topic ~ .word:not(.word--topic, .is-on) {
+  color: var(--word-quiet);
+}
+
+/* On the painting the place alone is a bead: what is in it are words in the night, about as wide as the beads were */
+.path.chooser--beads.is-open .chooser__line {
+  align-items: flex-start;
+  max-width: 712px;
+  margin-inline: auto;
+}
+
+/* The mountains keep away from the last line */
+.path.chooser--beads.is-open:has(.word--topic:not([data-away])) .chooser__line {
+  padding-bottom: 26px;
+}
+
+.path.chooser--beads.is-open .chooser__row:has(.word--topic:not([data-away])) {
+  --word-gap: 20px;
+  gap: 4px 0;
+}
+
+.path.chooser--beads.is-open .word.word--topic > .word__press,
+.path.chooser--beads.is-open .word--topic ~ .word:not(.is-on) > .word__press {
+  background: none;
+  color: inherit;
+}
+
+@media (max-width: 599px) {
+  .path.chooser--beads.is-open .chooser__line {
+    margin-right: 0;
+    margin-left: calc(-1 * var(--gutter));
+  }
+
+  .path.chooser--beads.is-open .chooser__row {
+    padding-right: 0;
+  }
+
+  /* A topic has its line, and its words the next */
+  .path.is-open .chooser__row > .word--topic:not([data-away]) {
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .path.is-open .word--topic ~ .word > .word__press,
+  .path.is-open .word--topic > .word__press {
+    min-height: 36px;
+  }
+
+  .path .chooser__turn {
+    display: none;
+  }
+}

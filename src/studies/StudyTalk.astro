@@ -11,6 +11,7 @@ import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
 import { COMES } from '#components/talks/wayOver.js';
 import Study from './Study.jsx';
+import { askedAfter } from './talk/askedAfter.js';
 import { studyPainting } from './paintings.js';
 import StudySection from './StudySection.jsx';
 // For the film's place before the study is drawn
@@ -41,6 +42,8 @@ const entries = await getCollection('talks');
 const talks = talksForPage(entries, { drafts: true });
 const byId = new Map(talks.map((one) => [one.id, one]));
 const forNext = {
+  // asked: questions that other talks answer
+  asked: await askedAfter(content.talk),
   // thread: the other talks on each of its subjects, through the years
   threads: threadsOf({
     talk: byId.get(content.talk.id),
