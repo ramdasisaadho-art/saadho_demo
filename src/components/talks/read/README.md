@@ -23,18 +23,20 @@ page's to draw. **Pick:** move it here, and give it to `TalkPage` as its `Read` 
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
+| `talk` | the talk: its `title`, how long it is (`seconds`) |
 | `page` | `{ root, film, isAlone, setAlone(true) }`: refs to the page and to the film's place, for a movement; and the film and what is said alone on the page (below) |
 
 Times are for whole lines, ten to twenty seconds each. There are none for a single word, nor for the questions.
 
 **Pieces**, for a design that wants them:
 
-- `useInSight(list, given, { isOpen, begins })`: the text keeps up with the film, goes to the word looked at, and to
+- `useInSight(list, given, { isOpen, begins, pace })`: the text keeps up with the film, goes to the word looked at, and to
   the line one arrived at. It never takes the page from someone who reads elsewhere: then `isAway` is true, and
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
-  line the film begins at as they first come.
-- `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds.
+  line the film begins at as they first come; `pace`: how long a way to a line takes, in ms, else as the browser does it.
+- `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
+  (`bare`: its words alone, without the box).
 - The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then
   `--said-top` and `--said-foot`, set on the page's class (below), say how much of the screen is taken over them and
   under them: the header, a film that stays, the bottom bar.
@@ -55,10 +57,12 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 |---|---|
 | `--page-areas`, `--page-columns`, `--page-rows`, `--page-gap` | the page's grid (`grid-template-areas` …). Its places are `film`, `about` (title, summary, tags), `read` (the design) and `asked` (the questions). As they are, one under the other |
 | `--main: block` | the film and what it is about are one place, `main`, so nothing beside them pulls them apart |
+| `--main-place: sticky` | …and stay in sight as one, under `--film-top` |
 | `--page-w` | how wide it all is, inside the gutters |
 | `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
 | `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |
 | `--asked-space` | the room over the questions |
+| `--beside-light` | `0`: what it is about and the questions go out softly, for something that takes their place, with `--beside-seen: hidden` they can't be come to |
 
 It may read `--film-h`, how high the film is just now. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 
@@ -69,6 +73,8 @@ It may read `--film-h`, how high the film is just now. For a state of its own: `
 - **`page.setAlone(true)`** puts everything else away: what it is about, the questions, the talks close to it, the way
   back. `setAlone(false)` brings it back where the reader was. Give a way out, and let Esc be one. For the header's
   place too: `useNavGives` (`src/nav/useNavGives.js`).
+- **What the share panel comes to lie over gives way to it,** so that no line is cut in two: `data-yields="lines"` on a line of
+  what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays

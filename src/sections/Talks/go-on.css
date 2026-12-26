@@ -1,40 +1,109 @@
-/* "Go on with …", in place of the count (GoOn.jsx) */
+/* The talk that was left part way, in place of the count (GoOn.jsx): one row, whatever its title */
 .go-on {
-  flex: 1 1 200px;
+  --still: 64px;
+  flex: 1 1 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
-  min-height: 44px;
-  color: var(--ink-2);
+  /* The picture and "Go on" */
+  min-width: calc(var(--still) + 12px + 3em);
+  color: var(--clay-600);
+  /* Only what is seen of it is to be pressed, not the room its title comes into */
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.go-on__words {
+.go-on__press {
+  flex: 0 1 auto;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  pointer-events: auto;
+  transform-origin: 0 50%;
+  transition: transform var(--dur-release) var(--ease);
+}
+
+.go-on__still {
+  --done-rest: color-mix(in srgb, var(--cream-light) 70%, transparent);
+  flex: none;
+  width: var(--still);
+  border-radius: calc(var(--r-sm) / 2);
+}
+
+/* One line high: what has no room for "from 1:28" goes to a second, which isn't seen */
+.go-on__from {
+  position: relative;
+  height: 1lh;
+  overflow: clip;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.go-on__from > :not(.brush-line) {
+  white-space: nowrap;
+}
+
+.go-on__title {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 40ch;
+  /* Its own room, so a pointer that goes on to it never leaves the link */
+  padding-left: 12px;
+  pointer-events: auto;
   overflow: hidden;
+  color: var(--ink-2);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.go-on__title,
-.go-on .icon-arrow {
-  color: var(--clay-600);
+.go-on:active .go-on__press {
+  transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.025 * var(--motion)));
+  transition-duration: var(--dur-press);
 }
 
-.go-on__time {
-  font-variant-numeric: tabular-nums;
+.go-on:focus-visible {
+  --near: 1;
+  outline: none;
 }
 
-.go-on .icon-arrow {
-  flex: none;
+/* Round what is pressed, not round the whole row */
+.go-on:focus-visible .go-on__press {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @media (hover: hover) {
-  .go-on:hover {
-    --lean: 1;
+  .go-on__title {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease-tone);
   }
 
-  .go-on:hover .go-on__title {
+  .go-on:is(:hover, :focus-visible) .go-on__title {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-press);
+  }
+
+  .go-on:hover {
+    --near: 1;
+    --still-scale: calc(1 + 0.05 * var(--motion));
+  }
+
+  .go-on:hover .go-on__from {
     color: var(--clay-700);
+  }
+}
+
+/* A phone's row has room for the picture and the few words */
+@media (max-width: 599px) {
+  .go-on {
+    --still: 56px;
+  }
+
+  .go-on__title {
+    display: none;
   }
 }

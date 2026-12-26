@@ -127,6 +127,8 @@ export function settle(card, change, others = [], { stays = false, holds, placed
     const inSight = Math.min(box.top, box.top + y) < window.innerHeight && Math.max(box.bottom, box.bottom + y) > 0;
     if (!(x || y) || !inSight) return;
     el.animate({ transform: [`translate(${x}px, ${y}px)`, 'none'] }, { ...way, composite: 'add' });
+    // Safari would hold the page by it, and scroll after it
+    el.animate({ overflowAnchor: ['none', 'none'] }, way);
     if (cards.includes(el)) el.animate({ background: Array(2).fill('var(--paper-grain), var(--paper)'), zIndex: [1, 1] }, way);
   };
   everything.forEach((el) => {

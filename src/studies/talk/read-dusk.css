@@ -1,0 +1,427 @@
+/* Reading what is said as an evening (ReadDusk.jsx): one sentence under the film, and the night that falls from there.
+   The film itself is moved by useEvening.js, in the same times */
+
+/* ---------- On the page ---------- */
+.read-dusk__rest {
+  /* So many lines of a sentence have room, so nothing under it moves as he goes on */
+  --lines: 4;
+  padding-top: 20px;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+/* Its sentence has gone into the evening */
+.read-dusk__rest.is-gone {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.read-dusk__said {
+  min-height: calc(var(--lines) * var(--type-highlight-lh) * var(--type-highlight-size));
+  cursor: pointer;
+}
+
+.read-dusk__said p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  /* As full as its lines can be: evened out, it may need one more than there is */
+  text-wrap: wrap;
+}
+
+.read-dusk__said :lang(hi) {
+  font-family: var(--font-devanagari);
+  font-variation-settings: 'wght' 400;
+  line-height: 1.7;
+}
+
+.read-dusk__name,
+.read-dusk__built {
+  display: none;
+}
+
+/* The page around it: the film and what is said, then what it is about */
+.read-dusk-page {
+  --page-w: var(--container);
+  --page-areas: 'film' 'read' 'about' 'asked';
+}
+
+@media (min-width: 700px) {
+  .read-dusk__rest {
+    --lines: 2;
+  }
+}
+
+/* In a low window too, or the film would push the sentence under the bottom bar */
+@media (min-width: 1024px), (min-width: 800px) and (orientation: landscape) {
+  .read-dusk-page {
+    --page-areas: 'film about' 'read about' 'asked about';
+    --page-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+    --page-rows: auto auto 1fr;
+    --page-gap: clamp(28px, 4vw, 48px);
+  }
+}
+
+/* The column under the film is narrow there */
+@media (min-width: 1024px) and (max-width: 1199px), (min-width: 800px) and (max-width: 1199px) and (orientation: landscape) {
+  .read-dusk__rest {
+    --lines: 3;
+  }
+}
+
+/* ---------- The night ---------- */
+.read-dusk__night {
+  --falls: var(--dur-bloom);
+  /* …and it is day again in a little less, with the film on its way home (useEvening.js) */
+  --dawns: calc(var(--dur-bloom) * 0.85);
+  /* The hills come slowest: they are far */
+  --hills: 1800ms;
+  --edge: 24px;
+  /* The painting's width, and as much of its height as has its sky and its far hills: what lies nearer is in the mist */
+  --painted: max(100vw, 560px);
+  --valley: calc(0.24 * var(--painted));
+  --rest: 0.12;
+  --by: 0;
+  --head-room: max(16px, 7cqh);
+  --foot-room: 60cqh;
+
+  /* What is pressed is gold here, and its words night */
+  --clay-600: var(--ochre);
+  --clay-700: var(--cream-light);
+  --on-clay: var(--night);
+  /* A word found is gold, and needs no wash */
+  --found-light: 0%;
+  --ink: var(--on-dark);
+  --ink-3: color-mix(in srgb, var(--on-dark) 68%, var(--night));
+  position: fixed;
+  inset: 0;
+  /* Over the header and the bottom bar; the film lies one above it */
+  z-index: calc(var(--z-tabbar) + 1);
+  overflow: hidden;
+  background: var(--night);
+  color: var(--on-dark);
+  visibility: hidden;
+  opacity: 0;
+  /* A finger moves the words, and nothing behind them */
+  touch-action: none;
+  transition:
+    opacity var(--dawns) var(--ease-tone),
+    visibility 0s var(--dawns);
+}
+
+.read-dusk__night.is-evening {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--falls) var(--ease-tone);
+}
+
+.read-dusk__valley {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--painted);
+  max-width: none;
+  height: var(--valley);
+  object-fit: cover;
+  object-position: 50% 0;
+  /* What is pressed stands over its upper part, and is to be read there */
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.16) 44%, #000 90%);
+  opacity: 0;
+  translate: -50% calc(40px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+.read-dusk__night :focus-visible {
+  outline-color: var(--ochre);
+}
+
+.is-evening > .read-dusk__valley {
+  opacity: 1;
+  translate: -50% 0;
+  transition:
+    opacity 1400ms var(--ease-tone),
+    translate var(--hills) var(--ease-settle);
+}
+
+/* What stands in the night: over a phone's keyboard, as much as it leaves (useEvening.js) */
+.read-dusk__all {
+  position: absolute;
+  top: var(--seen-top, 0);
+  left: 50%;
+  display: grid;
+  grid-template: 'title close' 48px 'place place' auto 'words words' minmax(0, 1fr) 'foot foot' auto / minmax(0, 1fr) 44px;
+  width: min(100%, 640px + 2 * var(--edge));
+  height: var(--seen-h, 100%);
+  padding: env(safe-area-inset-top, 0px) var(--edge) 0;
+  translate: -50% 0;
+}
+
+/* The words and what is pressed come as the film finds its place, and go first */
+.read-dusk__title,
+.read-dusk__time,
+.read-dusk__hold,
+.read-dusk__tools,
+.read-dusk__close,
+.read-dusk__words {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-evening :is(.read-dusk__title, .read-dusk__time, .read-dusk__hold, .read-dusk__tools, .read-dusk__close) {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) 360ms;
+}
+
+.is-evening .read-dusk__words {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.read-dusk__title {
+  grid-area: title;
+  align-self: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.read-dusk__time {
+  display: none;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.read-dusk__close {
+  --pen: 18px;
+  grid-area: close;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: auto -13px auto auto;
+  color: var(--ochre);
+}
+
+.read-dusk__place {
+  grid-area: place;
+  aspect-ratio: 16 / 9;
+  margin-inline: calc(var(--edge) * -1);
+}
+
+/* ---------- The words' room ---------- */
+.read-dusk__words {
+  grid-area: words;
+  container-type: size;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  /* What stands after a last word lies over the margin */
+  margin-inline: calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  mask-image: linear-gradient(transparent, #000 7%, #000 74%, transparent 98%);
+}
+
+.read-dusk__words::-webkit-scrollbar {
+  display: none;
+}
+
+.is-evening .is-turning > * {
+  opacity: 0;
+}
+
+.read-dusk__words > * {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.read-dusk__note {
+  padding-bottom: 18px;
+  color: var(--ink-3);
+}
+
+/* ---------- What is pressed ---------- */
+.read-dusk__tools {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  /* Over the glow */
+  margin-bottom: calc(max(50px, var(--valley) / 2 - 16px) + env(safe-area-inset-bottom, 0px));
+}
+
+.read-dusk__hold {
+  --pen: 24px;
+  z-index: 1;
+  grid-area: foot;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid color-mix(in srgb, var(--ochre) 60%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--night) 60%, transparent);
+  color: var(--cream-light);
+}
+
+.read-dusk__hold > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.read-dusk__hold .play-icon {
+  width: 18px;
+  margin-left: 3px;
+}
+
+.read-dusk__hold:not(.is-playing) .pen-icon,
+.read-dusk__hold.is-playing .play-icon {
+  opacity: 0;
+}
+
+/* On a phone's keyboard */
+.read-dusk__night[data-keys] .read-dusk__tools {
+  margin-bottom: 4px;
+}
+
+.read-dusk__night[data-keys] .read-dusk__words {
+  mask-image: linear-gradient(transparent, #000 7%, #000 88%, transparent);
+}
+
+/* The way back to what is being said, over the foot of the words */
+.read-dusk__back {
+  grid-area: words;
+  z-index: 1;
+  align-self: end;
+  justify-self: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 20px;
+  border: 1px solid color-mix(in srgb, var(--ochre) 55%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--night);
+  color: var(--cream-light);
+}
+
+@media (hover: hover) {
+  .read-dusk__close:hover {
+    color: var(--cream-light);
+  }
+
+  .read-dusk__hold:hover,
+  .read-dusk__back:hover {
+    border-color: var(--ochre);
+  }
+}
+
+/* While a word is looked for, its field has the foot */
+.read-dusk__night.is-finding .read-dusk__hold {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .read-dusk__place {
+    margin-inline: 0;
+  }
+}
+
+/* ---------- A window that lies on its side, a phone's too ----------
+   Over one another, the film would leave the words two or three lines there; an upright tablet has room for both.
+   The film at the left, his words beside it, the lit one at the height of his eyes; what is pressed is up there with the way out */
+@media (min-width: 800px) and (orientation: landscape), (min-width: 600px) and (max-height: 520px) {
+  .read-dusk__night {
+    --edge: clamp(24px, 6.4vw - 25px, 56px);
+    --side: max(var(--edge), (100vw - 1240px) / 2);
+    /* The narrower the window, the more of it is the words' */
+    --film-w: min(48vw - var(--edge), max(39vw, 58vw - 185px), 640px, (100dvh - 150px) * 16 / 9);
+    --valley: min(30vh, 300px);
+    --rest: 0.42;
+    --by: 0.5;
+    --head-room: 36cqh;
+    --foot-room: 50cqh;
+  }
+
+  .read-dusk__all {
+    grid-template:
+      'foot foot foot close' 72px 'place place words words' auto 'hold title words words' auto
+      'hold time words words' minmax(0, 1fr) / 60px calc(var(--film-w) - 60px) minmax(0, 1fr) 44px;
+    left: 0;
+    width: 100%;
+    padding-inline: var(--side);
+    translate: none;
+  }
+
+  .read-dusk__place {
+    width: var(--film-w);
+    margin: max(0px, 44dvh - 72px - var(--film-w) * 9 / 32) 0 18px;
+  }
+
+  .read-dusk__title {
+    align-self: end;
+  }
+
+  .read-dusk__time {
+    display: block;
+    grid-area: time;
+  }
+
+  .read-dusk__words {
+    margin: 0 calc(var(--edge) * -1) max(64px, 10vh) clamp(28px, 3.2vw, 40px);
+    /* It ends over the hills, not over what is pressed */
+    mask-image: linear-gradient(transparent, #000 7%, #000 84%, transparent);
+  }
+
+  .read-dusk__hold {
+    --pen: 20px;
+    grid-area: hold;
+    align-self: start;
+    width: 46px;
+    height: 46px;
+    justify-self: start;
+  }
+
+  .read-dusk__night.is-finding .read-dusk__hold {
+    display: grid;
+  }
+
+  .read-dusk__hold .play-icon {
+    width: 14px;
+  }
+
+  .read-dusk__tools {
+    justify-content: flex-end;
+    gap: 30px;
+    margin: 0 24px 0 0;
+  }
+
+  .read-dusk__tools .find-in {
+    flex: 0 1 420px;
+  }
+
+  .read-dusk__back {
+    margin-bottom: max(74px, 11vh);
+  }
+}
+
+/* ---------- Without script ----------
+   All that is said is there to read, in both languages; there is no evening */
+@media (scripting: none) {
+  .read-dusk-page {
+    --page-areas: 'film' 'about' 'read' 'asked';
+    --page-columns: minmax(0, 1fr);
+    --page-rows: none;
+  }
+
+  .read-dusk__rest {
+    display: none;
+  }
+
+  .read-dusk__name,
+  .read-dusk__built {
+    display: block;
+    margin-top: 28px;
+  }
+}

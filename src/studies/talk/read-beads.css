@@ -1,0 +1,163 @@
+/* What is said, as a mala of its passages (ReadBeads.jsx): what stands round the mala, and the page it lies on */
+.read-beads {
+  --head-h: 52px;
+  /* What steps back is still to be read: 5.7:1 on the paper */
+  --away: color-mix(in srgb, var(--ink-2) 60%, var(--ink-3));
+  position: relative;
+}
+
+.read-beads__mala {
+  margin-top: 6px;
+}
+
+/* The words as the page was built with them, until they are taken from there: only their room is seen */
+.read-beads__built {
+  min-height: 60svh;
+}
+
+@media (scripting: enabled) {
+  .read-beads__built {
+    height: 60svh;
+    overflow: clip;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Its foot: the tassel, how it was written down, all of it ---------- */
+.read-beads__foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+  padding: 2px 0 0 34px;
+  color: var(--ink-2);
+}
+
+.read-beads__tassel {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 15px;
+  color: var(--clay-500);
+}
+
+.read-beads__raw {
+  flex: 1 1 200px;
+  padding-block: 10px;
+}
+
+.read-beads__all {
+  min-height: 44px;
+  color: var(--clay-600);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.read-beads__all:disabled {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .read-beads__all:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* The way back to what is being said, over the foot of the screen */
+.read-beads__back {
+  position: sticky;
+  bottom: calc(var(--said-foot, 0px) + 14px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  margin: 12px auto 0;
+  padding: 0 20px 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  color: var(--clay-600);
+}
+
+/* ---------- The page around it ---------- */
+.read-beads-page {
+  --said-head: 52px;
+  --bar: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  /* Script holds the reader's place (Glide.jsx), in every browser alike */
+  overflow-anchor: none;
+}
+
+@media (max-width: 859px) {
+  .read-beads-page {
+    --said-top: var(--nav-h);
+    --said-foot: calc(var(--bar) + 26px);
+  }
+
+  .read-beads {
+    margin-top: 44px;
+  }
+
+  /* While a word is looked for its field stays; over, it goes up under the film */
+  .read-beads-page:has(.read-beads.is-finding) {
+    --said-top: calc(var(--nav-h) + var(--said-head));
+  }
+}
+
+/* One who reads keeps the film in sight, on a screen tall enough for both */
+@media (max-width: 859px) and (max-aspect-ratio: 3/4) {
+  .read-beads-page:has(.read-beads.is-by) {
+    --film-place: sticky;
+    --film-z: 3;
+    --film-top: var(--nav-h);
+    --said-top: calc(var(--nav-h) + var(--film-h));
+  }
+
+  .read-beads-page:has(.read-beads.is-by.is-finding) {
+    --said-top: calc(var(--nav-h) + var(--film-h) + var(--said-head));
+  }
+}
+
+/* The mala beside the film, which stays with what it is about as the page goes by */
+@media (min-width: 860px) {
+  .read-beads-page {
+    --page-w: var(--container);
+    --main: block;
+    --page-areas: 'main read' 'asked asked';
+    --page-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    --page-gap: 32px;
+    --asked-space: 56px;
+    --film-place: sticky;
+    --film-z: 1;
+    --film-top: calc(var(--nav-h) + 12px);
+    --said-top: calc(var(--nav-h) + var(--said-head) + 8px);
+    --said-foot: calc(var(--bar) + 20px);
+  }
+}
+
+/* Where the screen has room for both */
+@media (min-width: 860px) and (min-height: 760px) {
+  .read-beads-page {
+    --main-place: sticky;
+    --film-place: static;
+  }
+}
+
+@media (min-width: 1024px) {
+  .read-beads-page {
+    --page-columns: minmax(0, 1.5fr) minmax(400px, 1fr);
+    --page-gap: 64px;
+    --bar: 0px;
+    --film-top: calc(var(--nav-h) + 20px);
+  }
+}
+
+/* Without script all of it lies open, in every language there is */
+@media (scripting: none) {
+  .read-beads__all,
+  .read-beads__tassel {
+    display: none;
+  }
+}

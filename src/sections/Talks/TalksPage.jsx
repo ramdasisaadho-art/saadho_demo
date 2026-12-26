@@ -1,9 +1,11 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { BarContext, TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
+import { useFetched } from '#lib/useFetched.js';
 import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FiltersSheet } from './find/FiltersSheet.jsx';
@@ -19,7 +21,7 @@ import { importFound, useTalksPage } from './useTalksPage.js';
 import './talks-page.css';
 
 // If it can't be fetched, the words say so (Lost)
-const Found = lazy(() => importFound().catch(() => ({ default: Lost })));
+const loadFound = () => importFound().catch(() => ({ default: Lost }));
 function Lost({ onAnswer }) {
   useEffect(() => onAnswer?.({ failed: true }), [onAnswer]);
   return <p role="status">{useTalksContext().words.search.failed}</p>;
@@ -37,17 +39,23 @@ function Lost({ onAnswer }) {
  *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
  * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
  * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
- * tools: { find, tags, search, filters, card, more, bar }: what a study lays over each of them, its menus
+ * Finds: how what a search finds is shown (found/README.md)
+ * tools: { find, tags, search, filters, card, more, bar, found }: what a study lays over each of them, its menus
  * The rest is the content (talks.js).
  */
 export function TalksPage({
   Find = FindDaybreak, Tags = TagsPlaces, Search = SearchNight, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, tools, ...content
+  Cards = CardsDetails, More = MoreButton, Bar = BarStrip, Finds, tools, ...content
 }) {
   const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
   const { words } = context;
   const { total, narrowed } = list;
   const { answer, answered } = useAnswered(found?.q);
+  const [Found, fetchFound] = useFetched(loadFound);
+  const isAsked = Boolean(found);
+  useEffect(() => {
+    if (isAsked) fetchFound();
+  }, [isAsked, fetchFound]);
   const place = useRef(null);
   const turn = useTurn({ on: Find.takesTurns, q: found?.q, isAnswered: Boolean(answer), place });
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
@@ -69,26 +77,28 @@ export function TalksPage({
   // How many there are is the head's to say, if it asks; that there are none is said here
   const unsaid = Find.saysCount && total > 0;
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;
+  // Where more stands on the line with it, a phone has room for how many alone
+  const crowded = total > 1 && (narrowed || head.saved);
 
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
   const results = found && (
     <div className="talks__found">
-      <Suspense>
-        <Found {...found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} bare={Find.saysSubjects} />
-      </Suspense>
+      {Found && <Found {...found} Finds={Finds} tools={tools?.found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} bare={Find.saysSubjects} />}
     </div>
   );
   const listed = (end, { cell } = {}) => (
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
         {!unsaid && head.goOn && <GoOn {...head.goOn} />}
-        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>{tally}</span>
+        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>
+          {crowded ? <PhoneWords short={say(words.more.talks, { n: total })}>{tally}</PhoneWords> : tally}
+        </span>
         {!unsaid && (
           <span className="talks__end">
             {narrowed && (
               <button type="button" className="talks__clear" onClick={list.clear}>
-                {words.list.everything}
+                <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}
             {!Find.saysCount && loose && <span data-part="card" data-part-in="line">{loose}</span>}

@@ -35,7 +35,7 @@ export function ReadPanel(given) {
   return (
     <section className={cx('read-panel', chosen !== null || asked ? (isOpen ? 'is-open' : 'is-shut') : 'is-free', chosen === null && 'is-at-once')} aria-labelledby={`${id}-title`}>
       <div className="read-panel__head">
-        <h2 className="read-panel__title t-heading" id={`${id}-title`} hidden={isFinding}>
+        <h2 className="read-panel__title t-heading" id={`${id}-title`} data-yields hidden={isFinding}>
           <button type="button" className="read-panel__fold" aria-expanded={isOpen} aria-controls={`${id}-text`} onClick={() => setOpen(!isOpen)}>
             <span>{words.title}</span>
             <PenIcon name="down" className="read-panel__sign" />
@@ -44,7 +44,7 @@ export function ReadPanel(given) {
         {isFinding ? (
           <FindIn words={words} find={find} />
         ) : (
-          <button type="button" className="read-panel__find t-meta" ref={find.button} onClick={find.open} inert={!isOpen}>
+          <button type="button" className="read-panel__find t-meta" data-yields ref={find.button} onClick={find.open} inert={!isOpen}>
             <PenIcon name="search" />
             <span>{words.find}</span>
           </button>
@@ -59,7 +59,7 @@ export function ReadPanel(given) {
             value={text.language}
             onChange={(key) => text.languages.find((one) => one.key === key).choose()}
           >
-            <p className="read-panel__note t-meta">
+            <p className="read-panel__note t-meta" data-yields>
               {words.press}
               {text.isRaw && ` ${words.raw}`}
             </p>

@@ -1,4 +1,9 @@
 /* What the search of the talks finds (Found.jsx) */
+.found__tools {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .found__kinds {
   margin-top: 6px;
 }
@@ -79,14 +84,16 @@
   }
 }
 
-/* night: it stands on the night, and all of it in the night's colours */
-[data-found~='night'] .list-or-found__found {
+/* night: it stands on the night, and all of it in the night's colours, the bar that stays over it too */
+[data-found~='night'] .list-or-found__found,
+[data-found~='night'][data-nav='dark'] > .staying-bar {
   --ink: var(--on-dark);
   --ink-2: var(--on-dark-2);
   --ink-3: var(--on-dark-2);
   --clay-500: var(--ochre);
   --clay-600: var(--ochre);
   --clay-700: var(--ochre-soft);
+  --clay-stroke: var(--light-stroke);
   --clay-50: color-mix(in srgb, var(--ochre) 16%, transparent);
   --clay-100: var(--clay-50);
   --clay-outline: color-mix(in srgb, var(--ochre) 50%, transparent);
@@ -95,4 +102,10 @@
   --surface: color-mix(in srgb, var(--on-dark) 6%, transparent);
   --paper-sheet: var(--surface);
   color: var(--ink);
+}
+
+[data-found~='night'][data-nav='dark'] > .staying-bar {
+  --paper-sheet: var(--night);
+  --glass-milky-filter: var(--glass-smoky-filter);
+  --edge-soft: var(--line);
 }
