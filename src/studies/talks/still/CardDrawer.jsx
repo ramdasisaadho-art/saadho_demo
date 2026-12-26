@@ -7,6 +7,7 @@ import { ms } from '#lib/motion.js';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { useGrowingFilm } from '../useGrowingFilm.js';
 import { beginOf } from './beginOf.js';
+import { holdRow, letRow } from './holdRow.js';
 import { LeafSteps } from './LeafSteps.jsx';
 import { Leaves } from './Leaves.jsx';
 import { StillFilm } from './StillFilm.jsx';
@@ -31,6 +32,7 @@ const growing = new WeakMap();
 function turnPaper(card) {
   const [paper, written, foot] = ['paper', 'written', 'foot'].map((part) => card.querySelector(`.card-drawer__${part}`));
   const seen = heightOf(paper);
+  holdRow(card);
   // From partly behind the header the film stays as it is, while it stays
   card.style.setProperty('--film-lies', `${card.querySelector('.still-film').getBoundingClientRect().top}px`);
   growing.get(paper)?.cancel();
@@ -58,16 +60,17 @@ function turnPaper(card) {
  * stay where they are.
  *
  * Beside its film (a laptop) the paper has its room from the start, and nothing else on the page moves. Under it (a phone;
- * a tablet, where the film is as wide as the list; any film that plays) it comes down, and what is under the card makes
- * room for as much as it is longer than the summary.
+ * a tablet, where two cards stand in a row; any film that plays) it comes down, and what is under the card makes room
+ * for as much as it is longer than the summary.
  *
  * At rest the card says one thing: the summary, which is short where there is a question to read; else its first
- * sentence, and all of it is on the paper.
+ * sentence, and all of it is on the paper. Two in a row it is cut at four lines, and goes on to its end on the paper.
  *
  * isRight: beside its film the words are on the left
- * isLarge: the newest: the same card, with more of the row for its film
+ * isLarge: the newest: the same card, with more of the row for its film, or all of it
+ * row, column: its place where two stand in a row
  */
-export function CardDrawer({ talk, isOpen, onTurn, soon, isRight, isLarge }) {
+export function CardDrawer({ talk, isOpen, onTurn, soon, isRight, isLarge, row, column }) {
   const { words } = useTalksContext();
   const id = useId();
   const { summary, questions = [] } = talk;
@@ -79,6 +82,13 @@ export function CardDrawer({ talk, isOpen, onTurn, soon, isRight, isLarge }) {
     if (wasOn.current !== film.on) arrive(card.current);
     wasOn.current = film.on;
   }, [film.on, card]);
+  useLayoutEffect(() => {
+    if (!isOpen && !film.on) letRow(card.current);
+  }, [isOpen, film.on, card]);
+  const play = (second) => {
+    holdRow(card.current);
+    film.play(second);
+  };
   const from = film.on ? 0 : place.from;
 
   const isAsked = questions.length > 0;
@@ -89,6 +99,8 @@ export function CardDrawer({ talk, isOpen, onTurn, soon, isRight, isLarge }) {
       className={cx('card-drawer', isLarge && 'card-drawer--large', isRight && 'card-drawer--right', isOpen && 'is-open', film.on && 'has-film')}
       ref={card}
       data-talk={talk.id}
+      data-row={row}
+      style={{ '--row': row, '--column': column }}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && !isOpen && film.on) {
           e.stopPropagation();
@@ -96,7 +108,7 @@ export function CardDrawer({ talk, isOpen, onTurn, soon, isRight, isLarge }) {
         } else onKeyDown(e);
       }}
     >
-      <StillFilm {...place} film={film} soon={soon} />
+      <StillFilm {...place} film={{ ...film, play }} soon={soon} />
       <div className="card-drawer__side" data-settle="words">
         <StillName talk={talk} isLarge={isLarge} />
         {said && <StillSays text={said} aria-hidden={isOpen || undefined} />}
@@ -114,6 +126,7 @@ export function CardDrawer({ talk, isOpen, onTurn, soon, isRight, isLarge }) {
         <div className="card-drawer__paper" aria-hidden="true" onClick={isOpen ? undefined : turn} />
         <div className="card-drawer__written" id={`${id}paper`} data-details inert={!isOpen}>
           <StillKept talk={talk} />
+          {isAsked && summary && <StillSays className="card-drawer__all" text={summary} isWhole />}
           <Leaves leaves={leaves} here={at} />
           {leaves.length > 1 && <LeafSteps at={at} all={leaves.length} onStep={setAt} />}
         </div>
