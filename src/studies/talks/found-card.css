@@ -322,6 +322,12 @@
   right: 52px;
 }
 
+/* Room for a long title in fewer lines: a phone with its keyboard up shows little */
+.found-card--row:not(.has-film) {
+  --film-w: 54%;
+  --words-w: 57%;
+}
+
 @media (min-width: 700px) {
   .found-card--melt:not(.has-film) {
     --film-w: 50%;
