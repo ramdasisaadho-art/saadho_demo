@@ -32,6 +32,13 @@
   transition-duration: var(--dur-slow), var(--dur-fold), var(--dur), var(--dur-release);
 }
 
+/* A last bead that comes with its subject is lit as it comes */
+@starting-style {
+  .daybreak.lit-bead--last[data-lit] {
+    --daybreak-up: 0;
+  }
+}
+
 [data-on='paper'] .daybreak {
   --word-lit: var(--ink);
 }

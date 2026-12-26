@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
 import { cx } from '#lib/cx.js';
 import { useGoes } from './useGoes.js';
+import { useLastComes } from './useLastComes.js';
 import { useInSight } from './useInSight.js';
 import { useWhere } from './useWhere.js';
 import './row.css';
@@ -25,6 +26,8 @@ export function Row({ Bead, Last, look, under, isMeasured, on = 'night', beads, 
   const lit = last ? beads.length : beads.findIndex(({ isLit }) => isLit);
   const { at, goes } = useGoes(lit);
   useInSight(row, `${lit}${last ?? ''}`);
+  const place = useRef(null);
+  const { isShown, isLeaving, said } = useLastComes(place, hasLast, last);
   useWhere(row, `${lit}${last ?? ''}`, isMeasured);
   // What was pressed is gone: the keyboard goes on to the word it stood on
   const letGoLast = (e) => {
@@ -42,11 +45,11 @@ export function Row({ Bead, Last, look, under, isMeasured, on = 'night', beads, 
               <Bead {...bead} {...{ onLetGo, takeOff }} />
             </li>
           ))}
-          {hasLast && (
-            <li className="lit-row__one lit-row__last" data-place="" style={{ '--i': beads.length }} data-lit={last ? '' : undefined}>
+          {isShown && (
+            <li ref={place} inert={isLeaving} className="lit-row__one lit-row__last" data-place="" style={{ '--i': beads.length }} data-lit={last ? '' : undefined}>
               {/* Its room at rest, where the row has more: so the others stay where they are, whatever it carries */}
               <span className="lit-row__room t-body-s" aria-hidden="true">{every}</span>
-              <Last {...{ every, onOpen, takeOff }} name={last} onLetGo={letGoLast} />
+              <Last {...{ every, onOpen, takeOff, isLeaving }} name={isLeaving ? said : last} onLetGo={letGoLast} />
             </li>
           )}
         </ul>

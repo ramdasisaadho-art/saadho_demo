@@ -25,8 +25,16 @@ export function useWhere(row, lit, isAsked) {
       say('--hang', one === last ? Math.max(0, wide(last) - last.offsetWidth) : 0);
     };
     measure();
-    const watch = new ResizeObserver(measure);
+    // In the next frame: what is written may change what is watched
+    let next = 0;
+    const watch = new ResizeObserver(() => {
+      cancelAnimationFrame(next);
+      next = requestAnimationFrame(measure);
+    });
     watch.observe(beads);
-    return () => watch.disconnect();
+    return () => {
+      cancelAnimationFrame(next);
+      watch.disconnect();
+    };
   }, [row, lit, isAsked]);
 }

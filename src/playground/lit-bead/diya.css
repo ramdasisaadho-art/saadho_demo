@@ -49,6 +49,13 @@
   --diya-open: 1;
 }
 
+/* A last bead that comes with its subject is lit as it comes */
+@starting-style {
+  .diya.lit-bead--last[data-lit] {
+    --diya-open: 0;
+  }
+}
+
 .diya > .lit-bead__word {
   transition: color var(--dur-fold) var(--ease-tone);
 }

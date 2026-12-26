@@ -27,20 +27,21 @@ export function Frame({ name, link, isLit, isPale, onLetGo, takeOff, look, hasCl
  * The row's last bead: "Every subject", which opens them all. A subject chosen there stands on it, lit: a press on its
  * name opens them again, the × lets it go. It is as wide as what it carries, and is seen to go there.
  * every: its word at rest;  name: the subject's, or null;  onOpen(e), onLetGo(e), takeOff, look, children: as above
+ * isLeaving: it is on its way out of the row, its light with it
  */
-export function LastFrame({ every, name, onOpen, onLetGo, takeOff, look, children }) {
+export function LastFrame({ every, name, onOpen, onLetGo, takeOff, isLeaving, look, children }) {
   const bead = useRef(null);
   const all = useRef(null);
   useLayoutEffect(() => {
     const measure = () => bead.current.style.setProperty('--all', `${all.current.offsetWidth}px`);
     measure();
-    // The site's own letters may come later
-    const watch = new ResizeObserver(measure);
+    // The site's own letters may come later. It is written in the next frame, as it changes what others watch
+    const watch = new ResizeObserver(() => requestAnimationFrame(() => bead.current && measure()));
     watch.observe(all.current);
     return () => watch.disconnect();
   }, [name]);
   return (
-    <span className={cx('lit-bead', 'lit-bead--last', look, 't-body-s')} data-wide="" data-lit={name ? '' : undefined} ref={bead}>
+    <span className={cx('lit-bead', 'lit-bead--last', look, 't-body-s')} data-wide="" data-lit={name && !isLeaving ? '' : undefined} ref={bead}>
       {children}
       <span className="lit-bead__all" ref={all}>
         <button type="button" className="lit-bead__open" aria-haspopup="dialog" aria-current={name ? 'true' : undefined} onClick={onOpen}>

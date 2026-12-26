@@ -71,6 +71,11 @@
 /* No room to spare: it takes what it needs, as softly as it opens, and the row gives way
    as one, or slides. It goes out softly at the page's edges */
 @container (max-width: 1079px) {
+  /* What lies under them is no reason to slide */
+  .lit-row__under {
+    overflow: clip;
+  }
+
   .lit-row__last[data-lit] > .lit-row__room {
     display: none;
   }
