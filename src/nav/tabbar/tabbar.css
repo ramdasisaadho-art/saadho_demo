@@ -119,6 +119,15 @@
     visibility 0s;
 }
 
+/* A page's own part has the whole screen (useNavGives.js): it goes far enough for the coin over it too */
+:root[data-nav-gives~='foot'] .tabbar.is-shown:not(.is-tray-open) {
+  transform: translateY(140%);
+  visibility: hidden;
+  transition:
+    transform 480ms var(--ease-tone),
+    visibility 0s linear 480ms;
+}
+
 /* The glass spans the screen with a fine rim along its top and only a faint shadow over the page
    above it: a deeper one would grey the cream page in a band, just where the coin rises into it.
    One pane (::before) is the glass in both tones, its blur, depth and tint changing with the bar's
@@ -334,7 +343,8 @@
    ring are keyframes, which end at once (base.css) */
 @media (prefers-reduced-motion: reduce) {
   .tabbar,
-  .tabbar.is-shown {
+  .tabbar.is-shown,
+  :root[data-nav-gives~='foot'] .tabbar.is-shown:not(.is-tray-open) {
     transform: none;
     transition: none;
   }

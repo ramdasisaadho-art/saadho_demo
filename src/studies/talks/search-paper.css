@@ -276,8 +276,8 @@
   opacity: 1;
   translate: none;
   transition:
-    opacity var(--dur-draw) var(--ease-tone) var(--comes),
-    translate var(--dur-slow) var(--ease) var(--comes);
+    opacity var(--dur-draw) var(--ease-tone) var(--paper-after),
+    translate var(--dur-slow) var(--ease) var(--paper-after);
 }
 
 /* What is on it is first drawn as it opens */
@@ -290,7 +290,7 @@
 }
 
 .search-paper__rows {
-  --comes: 200ms;
+  --paper-after: 200ms;
   flex: 1;
   min-height: 0;
   padding: 10px var(--pad) 0;
@@ -338,7 +338,7 @@
 }
 
 .search-paper__foot {
-  --comes: 280ms;
+  --paper-after: 280ms;
   flex: none;
   display: flex;
   align-items: center;
@@ -431,6 +431,6 @@
 
   .is-open .search-paper__rows,
   .is-open .search-paper__foot {
-    --comes: 0s;
+    --paper-after: 0s;
   }
 }
