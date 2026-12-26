@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * A search in the head that shows words before anything is written, while it is in use (`on`):
@@ -9,9 +9,15 @@ import { useEffect } from 'react';
  *          searched for already by the head's own doing (useEscape)
  * What is pressed on a sheet opened from it is no press elsewhere. A finger that scrolls closes nothing.
  */
-export function useSearchInUse({ field, on, close }) {
+export function useSearchInUse({ field, on, close: leave }) {
+  const latest = useRef(leave);
+  useEffect(() => {
+    latest.current = leave;
+  });
+  // Heard as long as it is in use, not anew with each drawing: the head hears Esc too, and draws before it is heard here
   useEffect(() => {
     if (!on) return;
+    const close = (how) => latest.current(how);
     const head = field.current.closest('[data-part="find"]');
     const isSheet = (el) => el.closest('dialog, [role="dialog"]');
     const words = () => [...head.querySelectorAll('[data-mist] li :is(a, button)')].filter((el) => !el.closest('[inert], [data-out]'));
@@ -49,5 +55,5 @@ export function useSearchInUse({ field, on, close }) {
     const heard = { keydown: onKey, pointerdown: onDown, pointerup: onUp, pointercancel: onUp };
     Object.entries(heard).forEach(([name, hear]) => document.addEventListener(name, hear));
     return () => Object.entries(heard).forEach(([name, hear]) => document.removeEventListener(name, hear));
-  });
+  }, [on, field]);
 }
