@@ -1,5 +1,5 @@
 /* A talk's film (Film.jsx), over its still. A card may set the sign's light (--sign-light), its size
-   (--sign), where it stands (--sign-left, --sign-right, --sign-bottom) and what it is made of
+   (--sign), where it stands (--sign-left, --sign-right, --sign-bottom), how far it is drawn from there (--sign-to) and what it is made of
    (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is) */
 .film__play {
   position: absolute;
@@ -24,7 +24,9 @@
   box-shadow: var(--sign-shadow, none);
   color: var(--sign-ink, var(--cream-light));
   opacity: var(--sign-light, 1);
+  translate: var(--sign-to, none);
   transition:
+    translate var(--mist-pace, 0s),
     background-color var(--dur) var(--ease-tone),
     color var(--dur) var(--ease-tone),
     scale var(--dur-release) var(--ease),
