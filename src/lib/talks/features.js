@@ -36,11 +36,11 @@ export const talksPage = strictObject('The talks page', {
   descriptionOn: line,
   sentence: words('The sentence', 'talksOn hi en short medium long change takeOff'),
   subjects: words('The subjects', 'every everything saved language length any hi en short medium long show showOne close'),
-  list: words('The list', 'count one none goOn goOnAt everything more shown closeTo allOf inHindi seconds minutes hours'),
+  list: words('The list', 'count one countOn oneOn none goOn goOnAt everything more shown closeTo allOf inHindi seconds minutes hours'),
   more: words('The way through the list', 'newer toNewest newest shown goTo talks yearMonths years months monthNewer monthOlder from'),
   search: words(
     'The search',
-    'label placeholder placeholderShort within open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
+    'label placeholder placeholderShort within withinThese withinOne open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
   ),
   found: strictObject('Where a talk was found', {
     only: line,
@@ -54,6 +54,7 @@ export const talksPage = strictObject('The talks page', {
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
   next: words('What comes after a talk', 'goesOn later also alsoShorter fullTalk thisPart'),
+  thread: words('The mala of what comes after a talk', 'own before after name'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again'),
   sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),

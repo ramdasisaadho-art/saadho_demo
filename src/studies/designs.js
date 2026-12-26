@@ -49,6 +49,7 @@ import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { NextLight } from './talk/NextLight.jsx';
 import { NextOnward } from './talk/NextOnward.jsx';
+import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
@@ -202,6 +203,8 @@ export const STUDIES = {
       light: { Next: NextLight },
       // One film, large, and why; a part of a longer talk shows its place in it
       onward: { Next: NextOnward },
+      // Its subject as a mala through the years, each talk a bead, pulled by a finger
+      thread: { Next: NextThread },
     },
   },
   flow: {
