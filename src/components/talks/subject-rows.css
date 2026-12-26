@@ -102,7 +102,7 @@
 /* A finger's: each reaches a little into the lines over it and under it */
 @media (pointer: coarse) {
   .subject-list--rows {
-    --row: 36px;
+    --row: 35px;
   }
 
   .subject-list--rows .subject-list__row > .subject-list__name::before {
