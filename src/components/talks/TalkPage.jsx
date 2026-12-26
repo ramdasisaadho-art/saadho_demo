@@ -102,8 +102,8 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
               </Film>
             </div>
             <div className="talk-page__about" data-share-in hidden={isAlone}>
-              <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
-              {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
+              <h1 className="talk-page__title t-title-s" data-yields lang={langOf(talk.title)}>{talk.title}</h1>
+              {talk.subtitle && <p className="talk-page__subtitle" data-yields lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
               <div className="talk-page__meta t-meta">
                 <p data-yields>
                   {dayOf(talk.published)} · {words.card[talk.language]}
