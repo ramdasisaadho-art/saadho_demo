@@ -107,7 +107,12 @@
 /* On a low window the film leaves room for what was found */
 .on-stage__film {
   z-index: 1;
+  grid-area: 1 / 1;
   width: min(100%, (100svh - var(--nav-h) - 88px) * var(--film-part, 0.46) * 16 / 9);
+}
+
+.on-stage__film.on-stage__before {
+  z-index: 0;
 }
 
 .on-stage__words {

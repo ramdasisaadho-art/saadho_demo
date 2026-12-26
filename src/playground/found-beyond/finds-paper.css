@@ -95,17 +95,18 @@
   /* No shadow at its foot, where it runs into the sheet */
   clip-path: inset(-40px -40px calc(100% - 20px));
   opacity: 0;
+  /* It goes once the sheet has folded up to it, and comes before the sheet sets out */
   transition:
-    clip-path calc(var(--dur-fold) * var(--motion)) var(--ease-fold),
-    opacity var(--dur-quick) var(--ease-tone) calc(var(--dur-quick) * var(--motion));
+    clip-path calc(var(--dur) * var(--motion)) var(--ease-tone) calc(var(--dur) * var(--motion)),
+    opacity var(--dur-quick) var(--ease-tone) calc(var(--dur-draw) * var(--motion));
 }
 
 .is-open > .paper-card__slip::after {
   clip-path: inset(-40px -40px 0);
   opacity: 1;
   transition:
-    clip-path calc(var(--dur-fold) * var(--motion)) var(--ease-unfold),
-    opacity var(--dur-quick) var(--ease-tone);
+    clip-path calc(var(--dur-quick) * var(--motion)) var(--ease-tone),
+    opacity var(--dur-press) var(--ease-tone);
 }
 
 @media (hover: hover) {

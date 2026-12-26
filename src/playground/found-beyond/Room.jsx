@@ -30,7 +30,7 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
   const { opened, moment } = words.found;
   const dialog = useRef(null);
   const row = useRef(null);
-  const [{ id, plays, from }, show] = useState(first);
+  const [{ id, plays, from, before }, show] = useState(first);
   const at = list.findIndex((hit) => hit.id === id);
   const motions = useRef([]);
   const isLeaving = useRef(false);
@@ -42,9 +42,10 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
     const box = card.getBoundingClientRect();
     room.showModal();
     card.classList.add('is-away');
-    const light = { duration: ms('--dur-slow'), easing: token('--ease-tone'), fill: 'both' };
+    const light = { duration: ms('--dur-fold'), easing: token('--ease-tone'), fill: 'both' };
     motions.current = [room.querySelector('.room__dark').animate({ opacity: [0, 1] }, light)];
-    for (const el of room.querySelectorAll('[data-comes]')) motions.current.push(el.animate({ opacity: [0, 1] }, { ...light, delay: ms('--dur-quick') }));
+    // Its words wait until those of the page are out of sight, so that they never lie over each other
+    for (const el of room.querySelectorAll('[data-comes]')) motions.current.push(el.animate({ opacity: [0, 1] }, { ...light, delay: ms('--dur-draw') }));
     const film = room.querySelector('.room__film');
     if (!prefersReducedMotion()) motions.current.push(travel(film, box, { duration: ms('--dur-unfold'), easing: token('--ease-unfold') }));
     else motions.current.push(film.animate({ opacity: [0, 1] }, light));
@@ -77,7 +78,10 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
     const away = [...room.querySelectorAll('.room__dark, [data-comes]')].map((el) => ({ el, light: getComputedStyle(el).opacity }));
     const stands = getComputedStyle(film).transform;
     motions.current.forEach((one) => one.cancel());
-    motions.current = away.map(({ el, light: now }) => el.animate({ opacity: [now, 0] }, light));
+    motions.current = away.map(({ el, light: now }) => {
+      const isDark = el.matches('.room__dark');
+      return el.animate({ opacity: [now, 0] }, { ...light, duration: isDark ? light.duration : ms('--dur-quick') });
+    });
     if (isInSight(box) && !prefersReducedMotion()) {
       const to = film.getBoundingClientRect();
       const back = `translate(${box.left - to.left}px, ${box.top - to.top}px) scale(${box.width / to.width})`;
@@ -97,7 +101,7 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
     );
   }, [id, stillOf, closed]);
 
-  const go = (n, box) => list[n] && show({ id: list[n].id, from: box });
+  const go = (n, box) => list[n] && show({ id: list[n].id, from: box, before: talk(id) });
   const stillAt = (n) => row.current.children[n]?.getBoundingClientRect();
 
   return (
@@ -129,7 +133,7 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
           <PenIcon name="close" />
         </button>
       </header>
-      <InRoom key={id} hit={list[at]} talk={talk(id)} asked={asked} plays={plays} from={from} />
+      <InRoom key={id} hit={list[at]} talk={talk(id)} asked={asked} plays={plays} from={from} before={before} />
       <div className="room__row" ref={row} data-comes>
         {list.map((hit, n) => (
           <button
@@ -148,8 +152,9 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, clo
   );
 }
 
-/** One film in it, with its finds. from: where in the window it comes from, if not from its card */
-function InRoom({ hit, talk, asked, plays, from }) {
+/** One film in it, with its finds. from: where in the window it comes from, if not from its card;  before: the talk whose
+    picture stays until this one has come over it */
+function InRoom({ hit, talk, asked, plays, from, before }) {
   const finds = findsOf(hit, asked);
   const { film, ...told } = useFoundFilm(talk, finds, true);
   const isApart = useMediaQuery('(min-width: 700px)') && hasFinds(finds);
@@ -165,6 +170,7 @@ function InRoom({ hit, talk, asked, plays, from }) {
   }, [from]);
   return (
     <>
+      {before && <TalkStill talk={before} className="room__before" />}
       <div className="room__film" ref={place}>
         <Film {...film} soon />
       </div>

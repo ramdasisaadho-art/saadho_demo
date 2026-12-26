@@ -39,6 +39,11 @@
   visibility: hidden;
 }
 
+.room-card__film.is-away .room-card__why {
+  opacity: 0;
+  transition: none;
+}
+
 /* Why it is here, beside the sign to play */
 .room-card__why {
   --why-ink: var(--cream-light);
@@ -58,6 +63,7 @@
     transparent
   );
   pointer-events: none;
+  transition: opacity var(--dur) var(--ease-tone);
 }
 
 .room-card .found-title {

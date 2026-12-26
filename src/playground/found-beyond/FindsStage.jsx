@@ -28,7 +28,7 @@ export function FindsStage(props) {
   const { list, asked } = answer;
   const isWide = useMediaQuery('(min-width: 700px)');
   const within = useRef(null);
-  // On the stage: { id, from }, from where in the window its film comes
+  // On the stage: { id, from, before }, from where in the window its film comes, and whose it comes over
   const [chosen, choose] = useState(null);
   const [open, turn] = useOpenFind(within);
   const onStage = list.find(({ id }) => id === chosen?.id) ?? list[0];
@@ -50,7 +50,7 @@ export function FindsStage(props) {
           <div className="finds-stage__list" ref={within} onKeyDown={isWide ? onKeyDown : undefined}>
             {list.map((hit) =>
               isWide ? (
-                <Row key={hit.id} hit={hit} talk={talk(hit.id)} asked={asked} isOn={hit === onStage} choose={(from) => choose({ id: hit.id, from })} />
+                <Row key={hit.id} hit={hit} talk={talk(hit.id)} asked={asked} isOn={hit === onStage} choose={(from) => choose({ id: hit.id, from, before: onStage.id })} />
               ) : (
                 <FoundInList key={hit.id} hit={hit} talk={talk(hit.id)} asked={asked} isOpen={open === hit.id} turn={turn} />
               ),
@@ -58,7 +58,7 @@ export function FindsStage(props) {
           </div>
           <FindsMore {...props} within={within} />
         </div>
-        {isWide && onStage && <OnStage key={onStage.id} hit={onStage} talk={talk(onStage.id)} asked={asked} from={chosen?.from} />}
+        {isWide && onStage && <OnStage key={onStage.id} hit={onStage} talk={talk(onStage.id)} asked={asked} from={chosen?.from} before={chosen?.before && talk(chosen.before)} />}
       </div>
     </section>
   );
@@ -93,7 +93,8 @@ function Row({ hit, talk, asked, isOn, choose }) {
   );
 }
 
-function OnStage({ hit, talk, asked, from }) {
+/** before: the talk that was on it, whose picture stays until this one has come over it */
+function OnStage({ hit, talk, asked, from, before }) {
   const finds = findsOf(hit, asked);
   const { film, ...told } = useFoundFilm(talk, finds, true);
   const place = useRef(null);
@@ -104,6 +105,7 @@ function OnStage({ hit, talk, asked, from }) {
   }, [from]);
   return (
     <div className="on-stage">
+      {before && <TalkStill talk={before} className="on-stage__film on-stage__before" />}
       <div className="on-stage__film" ref={place}>
         <Film {...film} soon />
       </div>
