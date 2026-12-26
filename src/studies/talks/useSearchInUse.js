@@ -5,7 +5,8 @@ import { useEffect } from 'react';
  * a press elsewhere closes it, and so does Esc, from a word too; the arrow down goes from the field to the
  * first word in the mist, the arrows go on from there, and up from the first back to the field.
  * field:   the ref of the input
- * close(back): `back` where the focus is to return to the field, for it was in the words
+ * close({ back, isEscape }): `back` where the focus is to return to the field, for it was in the words. Esc closes what is
+ *          searched for already by the head's own doing (useEscape)
  * What is pressed on a sheet opened from it is no press elsewhere. A finger that scrolls closes nothing.
  */
 export function useSearchInUse({ field, on, close }) {
@@ -16,9 +17,9 @@ export function useSearchInUse({ field, on, close }) {
     const words = () => [...head.querySelectorAll('[data-mist] li :is(a, button)')].filter((el) => !el.closest('[inert], [data-out]'));
 
     const onKey = (e) => {
-      if (e.defaultPrevented || isSheet(e.target)) return;
+      if (e.defaultPrevented || isSheet(e.target) || document.querySelector('dialog:modal')) return;
       if (e.key === 'Escape') {
-        close(words().includes(document.activeElement));
+        close({ back: words().includes(document.activeElement), isEscape: true });
         return;
       }
       const isField = document.activeElement === field.current;
@@ -34,7 +35,7 @@ export function useSearchInUse({ field, on, close }) {
     const isElsewhere = (el) => !isSheet(el) && !(head.contains(el) && el.closest('a, button, form'));
     const onDown = (e) => {
       if (!isElsewhere(e.target)) return;
-      if (e.pointerType === 'mouse') close();
+      if (e.pointerType === 'mouse') close({});
       else finger = e.pointerId;
     };
     const onUp = (e) => {
@@ -42,7 +43,7 @@ export function useSearchInUse({ field, on, close }) {
       finger = null;
       if (e.type === 'pointerup') {
         field.current.blur();
-        close();
+        close({});
       }
     };
     const heard = { keydown: onKey, pointerdown: onDown, pointerup: onUp, pointercancel: onUp };

@@ -17,21 +17,13 @@
 }
 
 /* On the way back the title comes last */
-.search-rise-root:not(.is-held, .is-finding) {
-  --gives: var(--dur) var(--ease-tone) var(--rise-wait);
-}
-
-/* …and what was found goes before all else */
-.search-rise-root.is-found:not(.is-held, .is-finding) {
-  --gives: var(--dur) var(--ease-tone) calc(var(--dur-quick) + var(--rise-wait));
+.search-rise-root:not(.is-held, .is-finding, .is-found) {
+  --wait: var(--rise-wait);
 }
 
 .search-rise-root:is(.is-held, .is-finding, .is-found) {
   --lift: var(--up);
   --sky: var(--unfold);
-}
-
-.search-rise-root:is(.is-held, .is-finding) {
   --gives: var(--dur-quick) var(--ease-tone);
 }
 

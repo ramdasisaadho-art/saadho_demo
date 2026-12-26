@@ -1,0 +1,21 @@
+/* Words giving way to others in one place (Passing.jsx) */
+.passing {
+  display: grid;
+  align-items: start;
+}
+
+.passing > p {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.passing > [aria-hidden] {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@starting-style {
+  .passing > p {
+    opacity: 0;
+  }
+}

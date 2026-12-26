@@ -38,8 +38,8 @@ export function SearchRise({ words, search, choose, places, one, openAll, field,
   // The focus opens it, but not as it returns, from a word, the ×, or another window. A press opens it as it
   // is let go: else the pill would leave from under the finger
   const quiet = useRef(false);
-  const leave = (back) => {
-    close();
+  const leave = ({ back, isEscape }) => {
+    if (!isEscape || held) close();
     if (!back) return;
     quiet.current = true;
     field.current.focus({ preventScroll: true });
@@ -93,7 +93,7 @@ export function SearchRise({ words, search, choose, places, one, openAll, field,
           className="search-rise__field"
         />
       </div>
-      <button type="button" className="search-rise__stop" aria-label={words.search.stop} inert={!inUse} onClick={(e) => leave(!e.detail)}>
+      <button type="button" className="search-rise__stop" aria-label={words.search.stop} inert={!inUse} onClick={(e) => leave({ back: !e.detail })}>
         <PenIcon name="close" />
       </button>
       <div className="search-rise__rest">

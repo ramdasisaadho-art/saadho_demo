@@ -1,0 +1,283 @@
+/* The search as looking up (SearchSky.jsx). The head's own sky is all there is: its box is as high as the window,
+   under the films, and only its painting goes down and up (--sink) */
+.has-sky {
+  /* From the field's place to where it is written on: near where the title's top was */
+  --up: calc((var(--title-h) + var(--gap) - 12px) * var(--motion));
+  /* Where the sun stands while one looks up: at the foot of the window */
+  --horizon: 93svh;
+  /* The window, and as far as the page may glide to its top (useLookUp) */
+  --whole: calc(100lvh + 160px);
+  /* The way back, quicker than the way in. Title, tags and films wait until the valley is nearly home */
+  --sky: var(--dur-unfold) var(--ease-calm);
+  --wait: 300ms;
+  --comes: var(--dur) var(--wait);
+  position: relative;
+  overflow-y: clip;
+}
+
+.has-sky:is(.is-held, .is-finding, .is-found) {
+  --sink: calc(var(--horizon) - var(--sun));
+  --sky: var(--dur-bloom) var(--ease-calm);
+  --wait: 0s;
+  --comes: var(--dur-slow);
+  --found: calc(34px - var(--up));
+}
+
+/* With an answer it goes on, out of sight */
+.has-sky.is-answered {
+  --sink: calc(100lvh + 0.64 * var(--tall) - var(--sun));
+  --clear: 0px;
+}
+
+/* What is found comes once the words have gone */
+.has-sky.is-found {
+  --comes: var(--dur-slow) 180ms;
+  --whole: 100lvh;
+  /* Its foot is morning again: the same valley, out of sight until one has come to it */
+  --dawn: calc(0.8 * var(--tall));
+  min-height: calc(100lvh + var(--dawn));
+  padding-bottom: calc(var(--dawn) + 24px);
+  background: var(--night);
+}
+
+.has-sky.is-found::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--dawn);
+  background:
+    linear-gradient(transparent 55%, color-mix(in srgb, var(--paper) 60%, transparent) 76%, var(--paper)),
+    var(--valley) 49.5% 0 / auto var(--tall) no-repeat;
+  mask-image: linear-gradient(transparent, #000 80px);
+}
+
+.has-sky:has(.search-sky.is-still) {
+  --sky: 0s;
+}
+
+/* The page is no longer than the night: nothing stands under it */
+.has-sky:is(.is-held, .is-finding):not(.is-found) {
+  height: var(--whole);
+}
+
+.has-sky .find-daybreak__head > .find-daybreak__sky {
+  bottom: auto;
+  height: var(--whole);
+  mask: none;
+}
+
+.has-sky .find-daybreak__sky::after {
+  display: none;
+}
+
+/* ---------- The field: glass, then a line ---------- */
+.search-sky {
+  color: var(--on-dark);
+}
+
+/* A press on the night lets go */
+.search-sky__night {
+  display: none;
+  position: absolute;
+  inset: calc(-1 * var(--search)) 50% auto;
+  width: 100vw;
+  height: var(--whole);
+  margin-left: -50vw;
+}
+
+.is-up:not(.is-asked) > .search-sky__night {
+  display: block;
+}
+
+/* Back to deep in the list: the night is over it, and goes by light (useLookUp) */
+.has-sky:has([data-far]) {
+  --wait: 0s;
+}
+
+.search-sky[data-far]:not(.is-up) > .search-sky__night {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: var(--night);
+  pointer-events: none;
+}
+
+.search-sky__line {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  transition: translate var(--dur-unfold) var(--ease-calm);
+}
+
+.is-up > .search-sky__line {
+  translate: 0 calc(-1 * var(--up));
+}
+
+.is-still > .search-sky__line {
+  transition: none;
+}
+
+.search-sky__field,
+.search-sky__field:focus-within {
+  --field-edge: transparent;
+  --field-fill: transparent;
+  --field-ink: var(--on-dark);
+  --field-quiet: var(--on-dark);
+  --field-sign: var(--on-dark);
+  border-color: transparent;
+  box-shadow: none;
+  caret-color: var(--pigment-gold);
+}
+
+.search-sky__glass {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--cream-light) 36%, transparent);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--night) 58%, transparent);
+  transition:
+    opacity var(--dur) var(--ease-tone) var(--wait),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.search-sky[data-far] .search-sky__glass {
+  transition: none;
+}
+
+.search-sky__line:is(:hover, :focus-within) > .search-sky__glass {
+  border-color: var(--on-dark);
+}
+
+.is-up > .search-sky__line > .search-sky__glass {
+  opacity: 0;
+}
+
+/* The brush's line, in gold: drawn from its middle to both ends. The stroke's own shape is thin of light, so
+   it is laid on twice */
+.search-sky__stroke {
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 7px;
+  clip-path: inset(0 calc(50% * var(--motion)));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    clip-path var(--dur-fold) var(--ease-calm),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.search-sky__stroke::before,
+.search-sky__stroke::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pigment-gold);
+  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+.is-up > .search-sky__line > .search-sky__stroke {
+  clip-path: inset(0);
+  opacity: 1;
+  transition:
+    clip-path var(--dur-slow) var(--ease-calm) 120ms,
+    opacity var(--dur-quick) var(--ease-tone) 120ms;
+}
+
+/* ---------- The words, as the first stars ---------- */
+.search-sky__stars {
+  position: absolute;
+  top: calc(var(--field-h) + 30px - var(--up));
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 34px;
+  width: min(620px, 100%);
+  translate: -50% 0;
+}
+
+.search-sky__stars > li {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.is-up:not(.is-asked) > .search-sky__stars > li {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) calc(260ms + var(--i) * 40ms),
+    /* One comes up where the field was pressed: a second press there, too quick, isn't for it */
+    visibility 0s 400ms;
+}
+
+.search-sky__star {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.search-sky__star > span {
+  position: relative;
+}
+
+.search-sky__star > span::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 5px;
+  background: var(--pigment-gold);
+  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur-draw) var(--ease-calm);
+}
+
+.search-sky__star:focus-visible > span::after {
+  clip-path: inset(0);
+}
+
+.search-sky__every {
+  color: var(--on-dark-2);
+}
+
+@media (hover: hover) {
+  .search-sky__star:hover > span::after {
+    clip-path: inset(0);
+  }
+
+  .search-sky__every:hover {
+    color: var(--on-dark);
+  }
+}
+
+@media (max-width: 599px) {
+  .search-sky__stars {
+    gap: 0 26px;
+  }
+}
+
+/* A phone's keyboard comes up over the hills: the sun stands just over it, and goes on down when it has gone */
+@media (max-width: 599px) and (pointer: coarse) {
+  .has-sky:has(.search-sky__field :focus) {
+    --horizon: 55svh;
+  }
+}
+
+/* Reduced motion: the valley stays where it is, and the night comes over it by light */
+.has-sky .find-daybreak__night {
+  transition-duration: var(--dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-sky:is(.is-held, .is-finding, .is-found) .find-daybreak__night {
+    height: 100%;
+    background: var(--night);
+    opacity: 1;
+  }
+}
