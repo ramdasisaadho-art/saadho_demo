@@ -6,8 +6,12 @@ import { under } from '../talks/settle.js';
 const topOf = (el) => el.getBoundingClientRect().top;
 /** Whether a passage's name is clear of what is taken over the lines: the header, a film that stays. */
 const isUncovered = (passage) => topOf(passage) > parseFloat(getComputedStyle(passage).scrollMarginTop) - 8;
-/** The cut over a passage's text while it unfolds: its foot only, for the signs beside it stand out of it. */
-const cut = (px) => `inset(-8px -60px ${px}px)`;
+/** The cut over a passage's text while it unfolds: its foot, for the signs beside it stand out of it; and its head, where that is up behind its name. */
+const cut = (px, head = -8) => `inset(${head}px -60px ${px}px)`;
+const textIn = (passage) => passage.querySelector('[data-text]');
+const nameIn = (passage) => passage.querySelector('[data-head]');
+/** Everything that stands over the list in its section. */
+const over = (list) => [...list.parentElement.children].slice(0, [...list.parentElement.children].indexOf(list));
 
 /**
  * Whatever passages fold and unfold in one change, it is one movement, and what the reader looks at stays where
@@ -17,11 +21,12 @@ const cut = (px) => `inset(-8px -60px ${px}px)`;
  * A class, for only a class is told before the page changes (getSnapshotBeforeUpdate).
  *
  * view: what the list's layout depends on, a new object when that changes
- * list: a ref to the list; its children are the passages, their text marked data-text, their thread data-thread
- * head: a ref to what stands over it;  film: a ref to the film's place, which stays in sight
- * aim:  a ref, where the change is to leave the reader: { passage } they pressed, { foot } it was what stands under
- *       the list, { line } to bring them to if it isn't in sight, { back } to where they were before they looked for
- *       a word. Here it becomes { gone }, the line that is done with
+ * list: a ref to the list; its children are the passages, their name marked data-head (it may stay in sight over the
+ *       text), their text data-text, their thread data-thread
+ * film: a ref to the film's place, which stays in sight
+ * aim:  a ref, where the change is to leave the reader: { passage } they pressed, { line } to bring them to if it isn't
+ *       in sight, { back } to where they were before they looked for a word. Here it becomes { gone }, the line that is
+ *       done with
  */
 export class Glide extends Component {
   running = [];
@@ -49,17 +54,18 @@ export class Glide extends Component {
     const passages = [...list.children];
     const texts = new Map(
       passages.map((passage) => {
-        const text = passage.querySelector('[data-text]');
+        const text = textIn(passage);
         const { clipPath, opacity, display } = getComputedStyle(text);
         const hidden = parseFloat(clipPath.match(/-?[\d.]+px/g)?.[2] ?? 0);
-        return [text, display === 'none' ? { seen: 0, light: 0 } : { seen: text.offsetHeight - hidden, light: Number(opacity) }];
+        return [text, display === 'none' ? { seen: 0, light: 0 } : { seen: text.offsetHeight - hidden, light: Number(opacity), top: topOf(text) }];
       }),
     );
     return {
       list,
       texts,
       // The film too: at the page's end it is pushed out of the place it stays in
-      tops: new Map([this.stays(), this.props.head.current, ...passages, ...under(list)].filter(Boolean).map((el) => [el, topOf(el)])),
+      tops: new Map([this.stays(), ...over(list), ...passages, ...under(list)].filter(Boolean).map((el) => [el, topOf(el)])),
+      names: new Map(passages.map((passage) => [passage, topOf(nameIn(passage))])),
       ends: passages.map((passage) => passage.getBoundingClientRect().bottom),
       threads: new Map(passages.map((passage) => [passage, passage.querySelector('[data-thread]').getBoundingClientRect().height])),
     };
@@ -87,12 +93,13 @@ export class Glide extends Component {
     if (line !== undefined) {
       const said = lineIn(list.current, line);
       // Its passage's first line comes with the name over it
-      const to = said?.closest('p').previousElementSibling || said?.previousElementSibling ? said : said?.closest('li');
+      const passage = said?.closest('li');
+      const to = said && said === passage.querySelector('[data-line]') ? passage : said;
       if (to && !(isInSight(to, 0.8) && (to === said || isUncovered(to)))) bring(to, { atOnce: true });
     }
     aim.current = { gone: line };
 
-    const texts = passages.map((passage) => passage.querySelector('[data-text]'));
+    const texts = passages.map(textIn);
     const opens = texts.filter((text) => text.offsetHeight && !isOther && was.texts.get(text).seen < text.offsetHeight);
     const folds = texts.filter((text) => !text.offsetHeight && !isOther && was.texts.get(text).seen > 0);
     const light = (text, to, options) => text.animate({ opacity: [was.texts.get(text).light, to] }, { easing: token('--ease-tone'), fill: 'both', ...options });
@@ -105,9 +112,16 @@ export class Glide extends Component {
     const isFold = !opens.length && folds.length > 0;
     const pace = { duration: ms(isFold ? '--dur-fold' : '--dur-unfold'), easing: token(isFold ? '--ease-fold' : '--ease-unfold'), fill: 'both' };
     const motions = [];
-    for (const [el, top] of was.tops) {
+    folds.forEach((text) => (text.dataset.folding = ''));
+    const laid = new Map(folds.map((text) => [text, topOf(text)]));
+    const moved = new Map();
+    for (const [el, before] of was.tops) {
       if (!el.isConnected) continue;
-      const now = topOf(el);
+      // One that folds goes from where its name was seen: that may have stayed over the text
+      const isFolded = was.names.has(el) && folds.includes(textIn(el));
+      const top = isFolded ? was.names.get(el) : before;
+      const now = topOf(isFolded ? nameIn(el) : el);
+      moved.set(el, top - now);
       const inSight = Math.min(now, top) < window.innerHeight && Math.max(now, top) + el.offsetHeight > 0;
       if (Math.abs(top - now) >= 0.5 && inSight) motions.push(el.animate({ transform: [`translateY(${top - now}px)`, 'none'] }, pace));
     }
@@ -116,9 +130,15 @@ export class Glide extends Component {
       motions.push(text.animate({ clipPath: [cut(text.offsetHeight - seen), cut(0)] }, pace), light(text, 1, { duration: ms('--dur-slow'), delay: from ? 0 : 80 }));
     }
     for (const text of folds) {
-      text.dataset.folding = '';
-      const { seen } = was.texts.get(text);
-      motions.push(text.animate({ clipPath: [cut(text.offsetHeight - seen), cut(text.offsetHeight)] }, pace), light(text, 0, { duration: pace.duration * 0.6 }));
+      const { seen, top } = was.texts.get(text);
+      // Read in its middle, it folds from there: what is up behind the name stays there
+      const up = Math.max(0, laid.get(text) + moved.get(text.parentElement) - top);
+      const head = up || undefined;
+      if (up) motions.push(text.animate({ transform: Array(2).fill(`translateY(${-up}px)`) }, pace));
+      motions.push(
+        text.animate({ clipPath: [cut(text.offsetHeight - seen, head), cut(text.offsetHeight - Math.min(up, seen), head)] }, pace),
+        light(text, 0, { duration: pace.duration * 0.6 }),
+      );
     }
     for (const [passage, height] of was.threads) {
       if (!passage.isConnected) continue;
@@ -160,15 +180,16 @@ export class Glide extends Component {
     // In the other language it is the passage of the same time
     const now = isOther ? passages[view.passages.findLastIndex((passage) => passage.at <= before.passages[at].at + 8)] : passages[at];
     if (!now) return;
-    // All of them fold by a press under them: so they are all seen over it
-    const foot = aim.current.foot && list.current.nextElementSibling;
-    let by = foot ? topOf(foot) - was.tops.get(foot) : topOf(now) - to;
+    let by = topOf(now) - to;
     // Not so far up that the film would leave the place it stays in
     const stays = this.stays();
     if (by < 0 && stays) {
-      const begins = topOf(stays.parentElement) - parseFloat(getComputedStyle(stays).top);
+      let around = stays.parentElement;
+      while (getComputedStyle(around).display === 'contents') around = around.parentElement;
+      const begins = topOf(around) - parseFloat(getComputedStyle(stays).top);
       by = Math.min(0, Math.max(by, begins));
     }
-    window.scrollBy({ top: by, behavior: 'instant' });
+    // Told as a place: Safari goes twice as far when it is told how far to go
+    window.scrollTo({ top: window.scrollY + by, behavior: 'instant' });
   }
 }

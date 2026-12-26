@@ -10,8 +10,9 @@ import './bead-passage.css';
 const NONE = [];
 
 /**
- * A passage on the mala: its bead, the thread to the next one, the sentence that stands for it, and under that,
- * once it is open, all that is said in it.
+ * A passage on the mala: its bead, the thread to the next one, the sentence that stands for it with its time, and under
+ * that, once it is open, all that is said in it. Shut, the whole row does one thing, and its chevron says it: it opens.
+ * Open, its name stays in sight while one reads in it, with the chevron turned: a press there shuts it from anywhere.
  * id:      of its text;  passage: as passages.js gives it;  lines: the talk's
  * isOpen, isNow: it is the one being said;  isGone: it has been said
  * found:   finding a word: null where it isn't said here, else wordIn.js's; undefined while nobody is finding
@@ -29,21 +30,29 @@ export const BeadPassage = memo(function BeadPassage({ i, id, passage, lines, is
           <Ornament name="rule-l" stretch="down" />
         </span>
       </span>
-      <span className="bead-passage__bead">
-        <Ornament name="bead" />
-      </span>
-      <h3 className="bead-passage__head">
+      <h3 className="bead-passage__head" data-head>
+        <span className="bead-passage__strand">
+          <Ornament name="rule-l" stretch="down" />
+        </span>
+        <span className="bead-passage__bead">
+          <Ornament name="bead" />
+        </span>
         <button type="button" className="bead-passage__name t-statement-s" aria-expanded={isOpen} aria-controls={id} aria-current={isNow || undefined} onClick={() => onTurn(i)}>
-          <span className="bead-passage__words arrive" key={found ? found.words : name}>
-            {found ? <Marked text={found.words} marks={found.marks} most={LONGEST} /> : name}
+          <span className="bead-passage__words">
+            <span className="arrive" key={found ? found.words : name}>
+              {found ? <Marked text={found.words} marks={found.marks} most={LONGEST} /> : name}
+            </span>{' '}
+            <span className="bead-passage__at t-meta">{time}</span>
+            {found?.count > 1 && <span className="bead-passage__times t-meta arrive">{say(words.times, { n: found.count })}</span>}
           </span>
+          <PenIcon name="down" />
         </button>
       </h3>
-      <button type="button" className="bead-passage__at t-meta" aria-label={say(words.playFrom, { time })} onClick={() => play(at)}>
-        {time}
-      </button>
-      {found?.count > 1 && <span className="bead-passage__times t-meta arrive">{say(words.times, { n: found.count })}</span>}
       <div className="bead-passage__text t-body-s" id={id} data-text inert={!isOpen}>
+        <button type="button" className="bead-passage__play t-meta" onClick={() => play(at)}>
+          <PlayIcon />
+          {say(words.playFrom, { time })}
+        </button>
         {paragraphs.map((own) => (
           <p key={own[0]}>
             {own.map((line) => (
