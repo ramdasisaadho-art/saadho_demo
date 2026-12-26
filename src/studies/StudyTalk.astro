@@ -1,8 +1,10 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { paintingNamed } from '#lib/images.js';
+import { talksForPage } from '#lib/talks/load.js';
 import { talkPages } from '#lib/talks/talkPages.js';
+import { threadsOf } from '#lib/talks/threadsOf.js';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { ReadPanel } from '#components/talks/read/ReadPanel.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
@@ -27,14 +29,28 @@ export const getStaticPaths = talkPages;
 const { page, said, content } = Astro.props;
 const { theme, marks } = page;
 // What a talk is read under: `dusk` has the valley of the talks' head and its night, `valley` the footer's
-const { daybreak } = (await getEntry('talksPage', 'talks')).data;
+const { daybreak, thread } = (await getEntry('talksPage', 'talks')).data;
 const skies = {
   dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night },
   valley: { painting: studyPainting('valley-by-day') },
 };
-const words = { ...content.words, skies };
+const words = { ...content.words, skies, thread };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
-const forNext = { asked: await askedAfter(content.talk) };
+const entries = await getCollection('talks');
+// The drafts too, as every page has them while one works
+const talks = talksForPage(entries, { drafts: true });
+const byId = new Map(talks.map((one) => [one.id, one]));
+const forNext = {
+  // asked: questions that other talks answer
+  asked: await askedAfter(content.talk),
+  // thread: the other talks on each of its subjects, through the years
+  threads: threadsOf({
+    talk: byId.get(content.talk.id),
+    talks,
+    files: new Map(entries.map(({ id, data }) => [id, data])),
+    chosen: content.next.filter(({ kind }) => kind !== 'also').map((one) => byId.get(one.talk.id)),
+  }),
+};
 const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 ---
 

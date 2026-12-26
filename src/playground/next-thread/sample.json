@@ -1,0 +1,870 @@
+{
+ "one of many": {
+  "talk": {
+   "id": "the-mask-has-become-your-identity",
+   "title": "The Mask Has Become Your Identity. But Who Are You Really?",
+   "published": "2026-12-08",
+   "seconds": 732,
+   "language": "en"
+  },
+  "tags": [
+   {
+    "key": "identity",
+    "name": "Identity"
+   },
+   {
+    "key": "authenticity",
+    "name": "Authenticity"
+   }
+  ],
+  "threads": [
+   {
+    "key": "identity",
+    "talks": [
+     {
+      "id": "how-relationships-change-with-sadhana",
+      "title": "How relationships change with Sadhana ?",
+      "published": "2019-04-02",
+      "seconds": 302,
+      "language": "en"
+     },
+     {
+      "id": "how-do-we-end-up-limiting-our-own-possibilities",
+      "title": "How do we end up limiting our own possibilities in life ?",
+      "published": "2019-04-12",
+      "seconds": 311,
+      "language": "en"
+     },
+     {
+      "id": "changing-the-act-wont-change-the-actor",
+      "title": "Changing the act won't change the actor",
+      "published": "2019-04-22",
+      "seconds": 210,
+      "language": "en"
+     },
+     {
+      "id": "understanding-feminine-and-masculine-energies",
+      "title": "Understanding Feminine and Masculine energies",
+      "published": "2021-03-11",
+      "seconds": 460,
+      "language": "en"
+     },
+     {
+      "id": "profound-story-of-sage-uddalaka",
+      "title": "Profound story of Sage Uddalaka and his son Svetaketu",
+      "published": "2021-10-27",
+      "seconds": 191,
+      "language": "en"
+     },
+     {
+      "id": "are-you-living-someone-elses-life",
+      "title": "Are you living someone else’s life",
+      "published": "2022-01-19",
+      "seconds": 583,
+      "language": "en"
+     },
+     {
+      "id": "why-do-i-feel-so-empty",
+      "title": "Why do I feel so empty?",
+      "published": "2024-01-08",
+      "seconds": 512,
+      "language": "en"
+     },
+     {
+      "id": "who-am-i",
+      "title": "Who Am I?",
+      "published": "2025-05-28",
+      "seconds": 296,
+      "language": "en"
+     },
+     {
+      "id": "when-someone-we-love-leaves",
+      "title": "When someone we love leaves - what's life’s deeper message?",
+      "published": "2025-10-17",
+      "seconds": 902,
+      "language": "en"
+     },
+     {
+      "id": "reduce-dependence-on-external-company",
+      "title": "How can one reduce dependence on external company?",
+      "published": "2026-02-09",
+      "seconds": 686,
+      "language": "en"
+     },
+     {
+      "id": "you-dont-need-to-escape-your-life",
+      "title": "You Don't Need to Escape Your Life.",
+      "published": "2026-03-08",
+      "seconds": 2821,
+      "language": "en"
+     },
+     {
+      "id": "you-came-here-for-something",
+      "title": "You Came Here for Something. Did You Forget What?",
+      "published": "2026-03-27",
+      "seconds": 803,
+      "language": "en"
+     },
+     {
+      "id": "wear-the-mask-just-do-not-become-it",
+      "title": "Wear the Mask. Just DO NOT Become It.",
+      "published": "2026-10-14",
+      "seconds": 1311,
+      "language": "en"
+     },
+     {
+      "id": "the-mask-has-become-your-identity",
+      "title": "The Mask Has Become Your Identity. But Who Are You Really?",
+      "published": "2026-12-08",
+      "seconds": 732,
+      "language": "en"
+     }
+    ]
+   },
+   {
+    "key": "authenticity",
+    "talks": [
+     {
+      "id": "how-do-we-end-up-limiting-our-own-possibilities",
+      "title": "How do we end up limiting our own possibilities in life ?",
+      "published": "2019-04-12",
+      "seconds": 311,
+      "language": "en"
+     },
+     {
+      "id": "how-can-self-acceptance-change-your-life-part-1",
+      "title": "How can Self-Acceptance change your Life - Part 1",
+      "published": "2020-03-15",
+      "seconds": 749,
+      "language": "en"
+     },
+     {
+      "id": "how-to-get-rid-of-ego",
+      "title": "How to get Rid of Ego",
+      "published": "2021-02-03",
+      "seconds": 243,
+      "language": "en"
+     },
+     {
+      "id": "7-sources-of-our-expressions",
+      "title": "7 Sources of our Expressions",
+      "published": "2022-01-12",
+      "seconds": 892,
+      "language": "en"
+     },
+     {
+      "id": "are-you-living-someone-elses-life",
+      "title": "Are you living someone else’s life",
+      "published": "2022-01-19",
+      "seconds": 583,
+      "language": "en"
+     },
+     {
+      "id": "why-we-must-express-ourself",
+      "title": "Why we must express ourself?",
+      "published": "2022-02-13",
+      "seconds": 566,
+      "language": "en"
+     },
+     {
+      "id": "how-fears-impact-our-expressions",
+      "title": "How fears impact our expressions",
+      "published": "2023-10-13",
+      "seconds": 318,
+      "language": "en"
+     },
+     {
+      "id": "vasudhaiva-kutumbakam",
+      "title": "Vasudhaiv Kutumbkam",
+      "published": "2023-10-20",
+      "seconds": 2108,
+      "language": "en"
+     },
+     {
+      "id": "art-of-authenticity",
+      "title": "Art of Authenticity",
+      "published": "2024-06-18",
+      "seconds": 250,
+      "language": "en"
+     },
+     {
+      "id": "reduce-dependence-on-external-company",
+      "title": "How can one reduce dependence on external company?",
+      "published": "2026-02-09",
+      "seconds": 686,
+      "language": "en"
+     },
+     {
+      "id": "wear-the-mask-just-do-not-become-it",
+      "title": "Wear the Mask. Just DO NOT Become It.",
+      "published": "2026-10-14",
+      "seconds": 1311,
+      "language": "en"
+     },
+     {
+      "id": "the-mask-has-become-your-identity",
+      "title": "The Mask Has Become Your Identity. But Who Are You Really?",
+      "published": "2026-12-08",
+      "seconds": 732,
+      "language": "en"
+     }
+    ]
+   }
+  ],
+  "next": [],
+  "fullTalk": null
+ },
+ "he goes on": {
+  "talk": {
+   "id": "why-your-darkest-tendencies-disappear",
+   "title": "Why Your Darkest Tendencies Disappear the Moment You See Them",
+   "published": "2026-03-06",
+   "seconds": 1506,
+   "language": "en"
+  },
+  "tags": [
+   {
+    "key": "awareness",
+    "name": "Awareness"
+   },
+   {
+    "key": "ego",
+    "name": "Ego"
+   }
+  ],
+  "threads": [
+   {
+    "key": "awareness",
+    "talks": [
+     {
+      "id": "awareness-practices-to-grow-your-consciousness",
+      "title": "Awareness practices to grow your Consciousness",
+      "published": "2019-01-02",
+      "seconds": 569,
+      "language": "en"
+     },
+     {
+      "id": "changing-the-act-wont-change-the-actor",
+      "title": "Changing the act won't change the actor",
+      "published": "2019-04-22",
+      "seconds": 210,
+      "language": "en"
+     },
+     {
+      "id": "how-can-self-acceptance-change-your-life-part-2",
+      "title": "How can Self-Acceptance change your Life - Part 2",
+      "published": "2020-03-23",
+      "seconds": 650,
+      "language": "en"
+     },
+     {
+      "id": "buddhas-teaching-on-the-power-of-observation",
+      "title": "Buddha's teaching on The Power of Observation",
+      "published": "2022-05-17",
+      "seconds": 308,
+      "language": "en"
+     },
+     {
+      "id": "keeping-faith-alive-when-all-else-fails",
+      "title": "Keeping Faith Alive When All Else Fails",
+      "published": "2025-12-29",
+      "seconds": 604,
+      "language": "en"
+     },
+     {
+      "id": "karmic-ties-or-mental-traps",
+      "title": "Karmic Ties or Mental Traps? How to Dissolve Negative Connections",
+      "published": "2026-02-17",
+      "seconds": 1057,
+      "language": "en"
+     },
+     {
+      "id": "why-your-darkest-tendencies-disappear",
+      "title": "Why Your Darkest Tendencies Disappear the Moment You See Them",
+      "published": "2026-03-06",
+      "seconds": 1506,
+      "language": "en"
+     },
+     {
+      "id": "every-word-you-speak-is-rewiring-your-brain",
+      "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+      "published": "2026-03-04",
+      "seconds": 717,
+      "language": "en"
+     },
+     {
+      "id": "how-to-step-out-of-the-drama",
+      "title": "How to Step Out of the Drama While It's Still Playing",
+      "published": "2026-04-01",
+      "seconds": 979,
+      "language": "en"
+     },
+     {
+      "id": "when-you-die-what-happens-to-consciousness",
+      "title": "When You Die, What Happens to the Consciousness?",
+      "published": "2026-04-03",
+      "seconds": 672,
+      "language": "en"
+     },
+     {
+      "id": "the-six-inner-enemies-that-keep-you-stuck",
+      "title": "The Six Inner Enemies That Keep You Stuck",
+      "published": "2026-04-22",
+      "seconds": 1548,
+      "language": "en"
+     }
+    ]
+   },
+   {
+    "key": "ego",
+    "talks": [
+     {
+      "id": "the-way-of-heartful-wisdom",
+      "title": "The Way of Heartful Wisdom",
+      "published": "2019-12-04",
+      "seconds": 949,
+      "language": "en"
+     },
+     {
+      "id": "how-to-get-rid-of-ego",
+      "title": "How to get Rid of Ego",
+      "published": "2021-02-03",
+      "seconds": 243,
+      "language": "en"
+     },
+     {
+      "id": "most-important-qualities-for-spiritual-progress",
+      "title": "Most Important Qualities for Spiritual Progress",
+      "published": "2021-05-19",
+      "seconds": 343,
+      "language": "en"
+     },
+     {
+      "id": "the-last-will-be-first-the-first-will-be-last",
+      "title": "The Last will be First; The First will be Last",
+      "published": "2021-12-29",
+      "seconds": 322,
+      "language": "en"
+     },
+     {
+      "id": "how-nature-blessed-buddhas-exit",
+      "title": "How nature blessed Buddha's exit?",
+      "published": "2024-06-25",
+      "seconds": 298,
+      "language": "en"
+     },
+     {
+      "id": "how-to-handle-the-gap-with-materialistic-people",
+      "title": "How to Handle the Gap with Materialistic People After Spiritual Progress",
+      "published": "2025-10-27",
+      "seconds": 768,
+      "language": "en"
+     },
+     {
+      "id": "why-your-darkest-tendencies-disappear",
+      "title": "Why Your Darkest Tendencies Disappear the Moment You See Them",
+      "published": "2026-03-06",
+      "seconds": 1506,
+      "language": "en"
+     },
+     {
+      "id": "every-word-you-speak-is-rewiring-your-brain",
+      "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+      "published": "2026-03-04",
+      "seconds": 717,
+      "language": "en"
+     },
+     {
+      "id": "you-came-here-for-something",
+      "title": "You Came Here for Something. Did You Forget What?",
+      "published": "2026-03-27",
+      "seconds": 803,
+      "language": "en"
+     },
+     {
+      "id": "i-left-my-corporate-life-for-12-years",
+      "title": "I Left My Corporate Life for 12 Years. Here's Why.",
+      "published": "2026-03-29",
+      "seconds": 492,
+      "language": "en"
+     },
+     {
+      "id": "the-six-inner-enemies-that-keep-you-stuck",
+      "title": "The Six Inner Enemies That Keep You Stuck",
+      "published": "2026-04-22",
+      "seconds": 1548,
+      "language": "en"
+     },
+     {
+      "id": "why-successful-people-feel-lonely-and-empty",
+      "title": "Why Successful People Feel Lonely and Empty",
+      "published": "2026-04-24",
+      "seconds": 1339,
+      "language": "en"
+     },
+     {
+      "id": "why-do-you-feel-hurt-when-someone-disrespects-you",
+      "title": "Why Do You Feel Hurt When Someone Disrespects You?",
+      "published": "2026-08-14",
+      "seconds": 1417,
+      "language": "en"
+     }
+    ]
+   }
+  ],
+  "next": [
+   {
+    "talk": {
+     "id": "every-word-you-speak-is-rewiring-your-brain",
+     "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+     "published": "2026-03-04",
+     "seconds": 717,
+     "language": "en"
+    },
+    "kind": "goesOn",
+    "reason": "He goes on from here",
+    "href": "/study/talks/every-word-you-speak-is-rewiring-your-brain"
+   }
+  ],
+  "fullTalk": {
+   "talk": {
+    "id": "you-dont-need-to-escape-your-life",
+    "title": "You Don't Need to Escape Your Life.",
+    "published": "2026-03-08",
+    "seconds": 2821,
+    "language": "en"
+   },
+   "href": "/study/talks/you-dont-need-to-escape-your-life"
+  }
+ },
+ "in Hindi": {
+  "talk": {
+   "id": "mrityu-ke-baad-priyajan-kahan-jate-hain",
+   "title": "मृत्यु के बाद प्रियजन कहाँ जाते हैं?",
+   "published": "2026-05-05",
+   "seconds": 1001,
+   "language": "hi"
+  },
+  "tags": [
+   {
+    "key": "death",
+    "name": "Death"
+   },
+   {
+    "key": "attachment",
+    "name": "Attachment"
+   }
+  ],
+  "threads": [
+   {
+    "key": "death",
+    "talks": [
+     {
+      "id": "kashi-ki-aadhyatmik-urja",
+      "title": "काशी की आध्यात्मिक ऊर्जा",
+      "published": "2023-10-24",
+      "seconds": 1801,
+      "language": "hi"
+     },
+     {
+      "id": "janm-maran-ka-dhyey-kya-hai",
+      "title": "जन्म - मरण का ध्येय क्या है?",
+      "published": "2025-04-28",
+      "seconds": 713,
+      "language": "hi"
+     },
+     {
+      "id": "pitru-paksh-ka-sadhana-mein-mahatva",
+      "title": "पितृ पक्ष का साधना में महत्व",
+      "published": "2025-09-21",
+      "seconds": 1506,
+      "language": "hi"
+     },
+     {
+      "id": "jab-mrityu-nikat-ho",
+      "title": "जब मृत्यु निकट हो, तो क्या तैयारी की जाए?",
+      "published": "2026-01-14",
+      "seconds": 779,
+      "language": "hi"
+     },
+     {
+      "id": "kya-pichhle-janmon-se-guru-se-tar-juda-hai",
+      "title": "क्या पिछले जन्मों से गुरु से तार जुड़ा है?",
+      "published": "2026-04-16",
+      "seconds": 560,
+      "language": "hi"
+     },
+     {
+      "id": "mrityu-ke-baad-priyajan-kahan-jate-hain",
+      "title": "मृत्यु के बाद प्रियजन कहाँ जाते हैं?",
+      "published": "2026-05-05",
+      "seconds": 1001,
+      "language": "hi"
+     }
+    ]
+   },
+   {
+    "key": "attachment",
+    "talks": [
+     {
+      "id": "kahani-is-sansar-ki",
+      "title": "कहानी इस संसार की",
+      "published": "2020-12-16",
+      "seconds": 451,
+      "language": "hi"
+     },
+     {
+      "id": "dukhon-se-mukti-kaise-payen",
+      "title": "दुखों से मुक्ति कैसे पायें ?",
+      "published": "2023-06-29",
+      "seconds": 721,
+      "language": "hi"
+     },
+     {
+      "id": "har-jeev-bandhan-mukt-hona-chahta-hai",
+      "title": "जीवन में हर जीव बंधन मुक्त होना चाहता है",
+      "published": "2025-06-10",
+      "seconds": 1019,
+      "language": "hi"
+     },
+     {
+      "id": "hamara-sharir-aur-man-se-tadatmya",
+      "title": "हमारा शरीर और मन से तादात्म कब और कैसे हुआ ? ध्यान मन से परे है, फिर मन से मन को कैसे देखें?",
+      "published": "2025-08-09",
+      "seconds": 1093,
+      "language": "hi"
+     },
+     {
+      "id": "mrityu-ke-baad-priyajan-kahan-jate-hain",
+      "title": "मृत्यु के बाद प्रियजन कहाँ जाते हैं?",
+      "published": "2026-05-05",
+      "seconds": 1001,
+      "language": "hi"
+     },
+     {
+      "id": "attachment-se-kaise-chhuten",
+      "title": "Attachment से कैसे छूटें? आसक्ति से मुक्ति का सही तरीका",
+      "published": "2026-11-17",
+      "seconds": 859,
+      "language": "hi"
+     },
+     {
+      "id": "kya-ashram-jane-se-sab-thik-ho-jaega",
+      "title": "क्या आश्रम जाने से सब ठीक हो जाएगा?",
+      "published": "2026-11-20",
+      "seconds": 459,
+      "language": "hi"
+     }
+    ]
+   }
+  ],
+  "next": [],
+  "fullTalk": {
+   "talk": {
+    "id": "sadhana-se-chidchidapan-kyon",
+    "title": "साधना से चिड़चिड़ापन क्यों?",
+    "published": "2026-03-03",
+    "seconds": 3078,
+    "language": "hi"
+   },
+   "href": "/study/talks/sadhana-se-chidchidapan-kyon"
+  }
+ },
+ "long titles": {
+  "talk": {
+   "id": "bhavnaon-ka-samudra-dubane-ki-firaak-mein",
+   "title": "भावनाओं का समुद्र अधिकतर डुबाने की फिराक में रहता है। इससे कैसे उबरे। सात्विक भावनाओं को कैसे जगाये?",
+   "published": "2025-08-05",
+   "seconds": 609,
+   "language": "hi"
+  },
+  "tags": [
+   {
+    "key": "feelings",
+    "name": "Feelings"
+   },
+   {
+    "key": "bhakti",
+    "name": "Bhakti"
+   }
+  ],
+  "threads": [
+   {
+    "key": "bhakti",
+    "talks": [
+     {
+      "id": "how-to-find-the-true-guru",
+      "title": "How to find the True Guru?",
+      "published": "2020-12-19",
+      "seconds": 213,
+      "language": "hi"
+     },
+     {
+      "id": "story-of-meera-and-full-moon",
+      "title": "Story of Meera & Full Moon",
+      "published": "2021-10-31",
+      "seconds": 1928,
+      "language": "hi"
+     },
+     {
+      "id": "life-changing-sutras-for-2022",
+      "title": "Life Changing Sutras for 2022",
+      "published": "2022-01-02",
+      "seconds": 346,
+      "language": "hi"
+     },
+     {
+      "id": "sarvashreshth-bhakt-kaun",
+      "title": "सर्वश्रेष्ठ भक्त कौन?",
+      "published": "2023-07-13",
+      "seconds": 447,
+      "language": "hi"
+     },
+     {
+      "id": "chandrama-ko-ahobhav",
+      "title": "चंद्रमा को अहोभाव । हर दिन पूर्णता की ओर कैसे बढ़े ?",
+      "published": "2023-09-11",
+      "seconds": 537,
+      "language": "hi"
+     },
+     {
+      "id": "kirtan-bhav-bhare-geet-ya-manovaigyanik-sadhan",
+      "title": "कीर्तन - भाव भरे गीत या गहरे मनोवैज्ञानिक साधन?",
+      "published": "2023-12-14",
+      "seconds": 528,
+      "language": "hi"
+     },
+     {
+      "id": "mandir-kyon-zaruri-hai",
+      "title": "मंदिर क्यों ज़रूरी है? - वैज्ञानिक कारण",
+      "published": "2024-05-11",
+      "seconds": 257,
+      "language": "hi"
+     },
+     {
+      "id": "shiv-manas-puja",
+      "title": "शिव मनस पूजा - शिवत्व में लीन होने का Formula",
+      "published": "2025-06-04",
+      "seconds": 720,
+      "language": "hi"
+     },
+     {
+      "id": "guru-kahan-aur-kaise-milte-hain",
+      "title": "गुरु कहाँ और कैसे मिलते हैं? Who Is My Guru? How Will I Know?",
+      "published": "2025-07-04",
+      "seconds": 834,
+      "language": "hi"
+     },
+     {
+      "id": "bhavnaon-ka-samudra-dubane-ki-firaak-mein",
+      "title": "भावनाओं का समुद्र अधिकतर डुबाने की फिराक में रहता है। इससे कैसे उबरे। सात्विक भावनाओं को कैसे जगाये?",
+      "published": "2025-08-05",
+      "seconds": 609,
+      "language": "hi"
+     },
+     {
+      "id": "sadhana-se-chidchidapan-kyon",
+      "title": "साधना से चिड़चिड़ापन क्यों?",
+      "published": "2026-03-03",
+      "seconds": 3078,
+      "language": "hi"
+     },
+     {
+      "id": "bhagwat-prem-rok-kaun-raha-hai",
+      "title": "भगवत प्रेम रोक कौन रहा है?",
+      "published": "2026-03-20",
+      "seconds": 1220,
+      "language": "hi"
+     },
+     {
+      "id": "bahari-puja-ya-antarmukhi-bhakti",
+      "title": "बाहरी पूजा या अंतर्मुखी भक्ति — सही मार्ग कौन सा?",
+      "published": "2026-04-09",
+      "seconds": 924,
+      "language": "hi"
+     },
+     {
+      "id": "shiv-bhi-hriday-mein-krishna-bhi-kisko-poojen",
+      "title": "शिव भी हृदय में, कृष्ण भी: किसको पूजें?",
+      "published": "2026-05-19",
+      "seconds": 1139,
+      "language": "hi"
+     },
+     {
+      "id": "shiv-tak-pahunchne-ka-sabse-saral-rasta",
+      "title": "शिव तक पहुँचने का सबसे सरल रास्ता",
+      "published": "2026-11-28",
+      "seconds": 1104,
+      "language": "hi"
+     }
+    ]
+   },
+   {
+    "key": "feelings",
+    "talks": [
+     {
+      "id": "anxiety-and-meditation",
+      "title": "Anxiety and Meditation",
+      "published": "2019-06-09",
+      "seconds": 251,
+      "language": "en"
+     },
+     {
+      "id": "why-we-must-express-ourself",
+      "title": "Why we must express ourself?",
+      "published": "2022-02-13",
+      "seconds": 566,
+      "language": "en"
+     },
+     {
+      "id": "tough-samay-mein-kya-karen",
+      "title": "Tough समय में क्या करें",
+      "published": "2024-04-09",
+      "seconds": 927,
+      "language": "hi"
+     },
+     {
+      "id": "bhavnaon-ka-samudra-dubane-ki-firaak-mein",
+      "title": "भावनाओं का समुद्र अधिकतर डुबाने की फिराक में रहता है। इससे कैसे उबरे। सात्विक भावनाओं को कैसे जगाये?",
+      "published": "2025-08-05",
+      "seconds": 609,
+      "language": "hi"
+     },
+     {
+      "id": "im-a-giver-but-often-feel-taken-advantage-of",
+      "title": "I’m a Giver… But Often Feel Taken Advantage Of What Should I Do",
+      "published": "2025-10-23",
+      "seconds": 660,
+      "language": "en"
+     }
+    ]
+   }
+  ],
+  "next": [],
+  "fullTalk": null
+ },
+ "few": {
+  "talk": {
+   "id": "how-to-break-spiritual-tamas-in-sadhana",
+   "title": "How to Break Spiritual Tamas in Sadhana",
+   "published": "2026-06-04",
+   "seconds": 705,
+   "language": "en"
+  },
+  "tags": [
+   {
+    "key": "willpower",
+    "name": "Willpower"
+   },
+   {
+    "key": "health",
+    "name": "Health"
+   }
+  ],
+  "threads": [
+   {
+    "key": "willpower",
+    "talks": [
+     {
+      "id": "willpower-vs-destiny",
+      "title": "Willpower vs Destiny - 19th April (English) Online Satsangh",
+      "published": "2020-05-07",
+      "seconds": 625,
+      "language": "en"
+     },
+     {
+      "id": "hum-kaam-ko-taalte-kyon-hain",
+      "title": "हम काम को टालते क्यों है?।'Procrastination' से पार पाएँ।Why do we procrastinate?",
+      "published": "2023-12-08",
+      "seconds": 266,
+      "language": "en"
+     },
+     {
+      "id": "sadhana-ki-buniyad",
+      "title": "साधना की बुनियाद? What defines our Character?",
+      "published": "2024-11-14",
+      "seconds": 971,
+      "language": "hi"
+     },
+     {
+      "id": "how-to-break-spiritual-tamas-in-sadhana",
+      "title": "How to Break Spiritual Tamas in Sadhana",
+      "published": "2026-06-04",
+      "seconds": 705,
+      "language": "en"
+     }
+    ]
+   },
+   {
+    "key": "health",
+    "talks": [
+     {
+      "id": "power-of-attention-satsang-q-and-a",
+      "title": "Q & A from the Power of Attention Satsang",
+      "published": "2022-12-06",
+      "seconds": 1572,
+      "language": "en"
+     },
+     {
+      "id": "sabhi-bimariyon-ka-sirf-ek-upchar",
+      "title": "सभी बीमारियों का सिर्फ एक उपचार",
+      "published": "2023-07-06",
+      "seconds": 1099,
+      "language": "hi"
+     },
+     {
+      "id": "kya-bhavnaon-se-judi-hain-bimariyan",
+      "title": "क्या भावनाओ से जुड़ी है बीमारियां ?",
+      "published": "2023-07-15",
+      "seconds": 1100,
+      "language": "hi"
+     },
+     {
+      "id": "vichar-ka-sehat-par-prabhav",
+      "title": "विचार का सेहत पर प्रभाव",
+      "published": "2023-07-26",
+      "seconds": 989,
+      "language": "hi"
+     },
+     {
+      "id": "seva-bhav-se-kya-fayda-hota-hai",
+      "title": "सेवा भाव से क्या फायदा होता है ?",
+      "published": "2023-07-28",
+      "seconds": 668,
+      "language": "hi"
+     },
+     {
+      "id": "aajeevan-rogon-se-kaise-mukt-hon",
+      "title": "आजीवन रोगों से कैसे मुक्त हों?।",
+      "published": "2023-09-03",
+      "seconds": 689,
+      "language": "hi"
+     },
+     {
+      "id": "hum-kaam-ko-taalte-kyon-hain",
+      "title": "हम काम को टालते क्यों है?।'Procrastination' से पार पाएँ।Why do we procrastinate?",
+      "published": "2023-12-08",
+      "seconds": 266,
+      "language": "en"
+     },
+     {
+      "id": "kyon-bane-sheshnag-rishi-patanjali",
+      "title": "क्यों बने शेषनाग, ऋषि पतंजलि?",
+      "published": "2025-06-21",
+      "seconds": 1166,
+      "language": "hi"
+     },
+     {
+      "id": "how-to-break-spiritual-tamas-in-sadhana",
+      "title": "How to Break Spiritual Tamas in Sadhana",
+      "published": "2026-06-04",
+      "seconds": 705,
+      "language": "en"
+     }
+    ]
+   }
+  ],
+  "next": [],
+  "fullTalk": null
+ }
+}

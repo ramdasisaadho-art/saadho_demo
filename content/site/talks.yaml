@@ -228,6 +228,15 @@ next:
   # On the line of the full talk, under the part that this talk is
   thisPart: This talk
 
+# The same, as a mala of the talks on one subject, being tried (src/studies/talk/NextThread.jsx). Drafts
+thread:
+  # This talk's own bead
+  own: This talk
+  # Read aloud: what stands at the sides, and the thread
+  before: The talk before
+  after: The talk after
+  name: The talks on {subject}, through the years
+
 # Reading what is said, beside the film (the feature "read")
 read:
   title: Read what is said

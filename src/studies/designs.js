@@ -51,6 +51,7 @@ import { HushMoon } from './talk/HushMoon.jsx';
 import { NextAsked } from './talk/NextAsked.jsx';
 import { NextLight } from './talk/NextLight.jsx';
 import { NextOnward } from './talk/NextOnward.jsx';
+import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
@@ -200,14 +201,16 @@ export const STUDIES = {
     },
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
     next: {
-      // When the film is over: its picture at dusk, one ripple, a silence, and the next one comes up like a moon
-      hush: { AtEnd: HushMoon },
-      // Questions that other talks answer; the film of the one pressed is beside them, or unfolds under it
-      asked: { Next: NextAsked },
+      // Its subject as a mala through the years, each talk a bead, pulled by a finger
+      thread: { Next: NextThread },
       // Three tall windows of film: the one that is touched opens to the whole picture, the others step back into dusk
       light: { Next: NextLight },
       // One film, large, and why; a part of a longer talk shows its place in it
       onward: { Next: NextOnward },
+      // When the film is over: its picture at dusk, one ripple, a silence, and the next one comes up like a moon
+      hush: { AtEnd: HushMoon },
+      // Questions that other talks answer; the film of the one pressed is beside them, or unfolds under it
+      asked: { Next: NextAsked },
     },
   },
   flow: {
