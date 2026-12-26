@@ -11,8 +11,8 @@ import './more-sign.css';
  */
 export function MoreSign({ found: { talk, more, isOpen, button }, className }) {
   const { words } = useTalksContext();
-  const { more: many, moreOne } = words.found.why;
-  const rest = more > 1 ? say(many, { n: more }) : more ? moreOne : words.card.details;
+  const { more: many, one } = words.found.opened;
+  const rest = more > 1 ? say(many, { n: more }) : more ? one : words.card.details;
   return (
     <button type="button" className={cx('more-sign', 't-meta', isOpen && 'is-open', className)} {...button}>
       <span className="more-sign__words" aria-hidden="true">

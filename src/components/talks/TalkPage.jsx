@@ -9,16 +9,16 @@ import { island } from '#lib/island.jsx';
 import { dayOf, langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
 import { Film } from './Film.jsx';
+import { NextRows } from './next/NextRows.jsx';
 import { ReadPanel } from './read/ReadPanel.jsx';
 import { useReading } from './read/useReading.jsx';
 import { SaveTalk } from './SaveTalk.jsx';
-import { TalkList } from './TalkList.jsx';
-import { TalkRow } from './TalkRow.jsx';
 import { TalkTool } from './TalkTool.jsx';
 import { TalksContext } from './TalksContext.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
 import { useShare } from './useShare.js';
+import { watchTheWayOver } from './wayOver.js';
 import './talk-page.css';
 
 // Only for someone who shares
@@ -29,9 +29,11 @@ const importPanel = () => import('./SharePanel.jsx');
  * talk:  as lib/talks/load.js gives it, with its summary and questions
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
  * Read:  the design of reading what is said, given all that read/README.md says
- * tools: { read }: a study's menu for it
+ * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
+ * tools: { read, next }: a study's menu for each
  * said:  the languages what is said can be read in: [{ language, isRaw }];  lines: the words, as Astro built them
- * next:  the talks close to it; none without the feature "next"
+ * next:  what comes after it, [{ talk, kind, reason }]; none without the feature "next"
+ * fullTalk: the longer talk it was cut from, or null
  * ask:   the form for a question, null without the feature "ask"
  */
 export function TalkPage(props) {
@@ -44,7 +46,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPanel, tools }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadPanel, Next = NextRows, forNext, tools }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -54,7 +56,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   // &q=: what was searched for, by someone who comes from there
   const q = link.get('q');
   const asked = useMemo(() => (isAt && q ? { q, at } : null), [isAt, q, at]);
-  const { film, second, isPlaying, play, pause, clock } = usePlaying(talk, isAt ? at : undefined);
+  const { film, second, isPlaying, isWaiting, isOver, play, pause, subtitles, clock } = usePlaying(talk, isAt ? at : undefined);
   const { on } = film.film;
   // &play: from a press on that moment, which was the press to play. Once: not when the page is come back to
   useEffect(() => {
@@ -74,10 +76,12 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   const reading = useReading({
     said,
     built: lines,
-    film: { isOn: on, isPlaying, second, play, pause, clock },
+    film: { isOn: on, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock },
     asked,
     share: features.line ? share : undefined,
   });
+  const withHref = (one) => one && { ...one, href: `${base}/${one.talk.id}` };
+  useEffect(watchTheWayOver, []);
   const root = useRef(null);
   const filmBox = useRef(null);
   const { isAlone, setAlone } = useSetting(root, filmBox, Read);
@@ -92,7 +96,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
       <div className="talk-page__body">
         <div className="talk-page__main">
           <div className="talk-page__stays">
-            <div className="talk-page__film" ref={filmBox}>
+            <div className="talk-page__film" id="film" ref={filmBox}>
               <Film {...film} soon>
                 {!on && (
                   <span className="talk-page__from t-meta">
@@ -146,12 +150,10 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
         )}
       </div>
       {next.length > 0 && (
-        <section className="talk-page__next" aria-labelledby="next" hidden={isAlone}>
-          <h2 className="talk-page__name t-label" id="next">{words.talk.next}</h2>
-          <TalkList>
-            {next.map((one) => <TalkRow key={one.id} talk={one} />)}
-          </TalkList>
-        </section>
+        <div className="talk-page__next" data-part="next" hidden={isAlone}>
+          {tools?.next}
+          <Next next={next.map(withHref)} fullTalk={withHref(fullTalk)} talk={talk} tags={tags} base={base} words={words} {...forNext} />
+        </div>
       )}
       {ask && (
         <section className="talk-page__ask" hidden={isAlone}>

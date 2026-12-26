@@ -19,6 +19,8 @@
   --film-z: auto;
   --film-bleed: var(--gutter);
   --film-r: 0px;
+  /* '': paper behind it, so that nothing that goes by under a film that stays is seen at its corners */
+  --film-paper: none;
   /* As high as it is just now (useSetting.js) */
   --film-h: calc(100vw * 9 / 16);
   --asked-space: 40px;
@@ -109,6 +111,13 @@
   grid-area: film;
   align-self: start;
   margin-inline: calc(var(--film-bleed) * -1);
+}
+
+.talk-page__film::before {
+  content: var(--film-paper);
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
 }
 
 .talk-page__film .film {
@@ -213,11 +222,6 @@
   gap: 18px;
 }
 
-.talk-page__next {
-  --talk-columns: 1;
-  margin-top: 56px;
-}
-
 .talk-page__ask {
   display: grid;
   justify-items: center;
@@ -240,14 +244,5 @@
 @media (min-width: 1024px) {
   .talk-page {
     padding-top: calc(var(--nav-h) + 24px);
-  }
-
-  .talk-page__next {
-    --talk-columns: 3;
-    margin-top: 72px;
-  }
-
-  .talk-page__next .talk-page__name {
-    margin-bottom: 22px;
   }
 }

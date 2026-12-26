@@ -4,18 +4,14 @@
   --sign: 18px;
   --pace: 480ms var(--ease-calm);
   position: sticky;
-  /* It stays over what is read, but on a phone only while a word is looked for: else it is up behind the film */
+  /* It stays over what is read, or only while a word is looked for: else it is up behind the film (read-beads.css) */
   top: var(--head-top, var(--nav-h));
   z-index: 2;
   container-type: inline-size;
   min-height: var(--head-h);
   margin-inline: -8px;
   padding-inline: 8px;
-  /* The page's own paper, its grain as faint (base.css) */
-  background:
-    linear-gradient(color-mix(in srgb, var(--paper) 65%, transparent) 0 0),
-    var(--paper-grain),
-    var(--paper);
+  background: var(--sheet);
   transition: top var(--fold);
 }
 
@@ -137,12 +133,6 @@
   .beads-head__tool:hover,
   .beads-head:has(.beads-head__place):has(.beads-head__tool:first-of-type:hover) > .beads-head__glass {
     color: var(--clay-700);
-  }
-}
-
-@media (max-width: 859px) {
-  .beads-head {
-    --head-top: calc(var(--said-top) - var(--said-head));
   }
 }
 

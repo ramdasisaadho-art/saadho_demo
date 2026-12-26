@@ -23,3 +23,9 @@ night-flow-daybreak-sunrise:
 
 grace-of-shiva-dawn:
   file: paintings/grace-of-shiva-dawn.webp
+
+# The footer's painting (assets/paintings/footer-painting.svg) as a picture, transparent where its paper is bare
+valley-by-day:
+  file: paintings/valley-by-day.webp
+  width: 2880
+  height: 839

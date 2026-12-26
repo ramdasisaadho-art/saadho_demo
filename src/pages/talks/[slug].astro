@@ -12,6 +12,8 @@ const { talk, words } = content;
 ---
 
 <SiteLayout page={page} address="/talks">
+  {/* The page isn't shown before its film is there, for a picture on the page before may become it (components/talks/wayOver.js) */}
+  <link slot="head" rel="expect" href="#film" blocking="render" />
   <main id="main">
     <div class="page-part">
       <TalkPage client:load {...content} base="/talks" marks={page.marks}>

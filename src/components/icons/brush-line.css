@@ -17,3 +17,10 @@
     opacity var(--dur) var(--ease-tone),
     mask-position calc(var(--dur-slow) * var(--near, 0)) var(--ease-calm) calc(var(--dur) * (1 - var(--near, 0)));
 }
+
+@starting-style {
+  .brush-line--comes {
+    opacity: 0;
+    mask-position: calc(100% * var(--motion)) 0;
+  }
+}

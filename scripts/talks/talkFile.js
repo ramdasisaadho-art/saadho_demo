@@ -5,7 +5,7 @@ import { Document, isScalar, parse } from 'yaml';
 
 export const FOLDER = 'content/talks';
 /** The fields in the order a file has them. */
-export const FIELDS = ['youtube', 'title', 'subtitle', 'published', 'length', 'language', 'topics', 'tags', 'summary', 'questions', 'still', 'draft'];
+export const FIELDS = ['youtube', 'title', 'subtitle', 'published', 'length', 'language', 'topics', 'tags', 'related', 'fullTalk', 'copyOf', 'summary', 'questions', 'still', 'draft'];
 /** The ones the import works out afresh, and so the ones --update may take from it. */
 export const SHEET_FIELDS = ['title', 'subtitle', 'published', 'length', 'language', 'topics', 'tags', 'summary', 'questions'];
 
@@ -15,7 +15,9 @@ export function renderTalk(data) {
   const doc = new Document({});
   doc.contents = doc.createNode(Object.fromEntries(FIELDS.filter((f) => data[f] !== undefined).map((f) => [f, data[f]])));
   for (const pair of doc.contents.items) {
-    if (['topics', 'tags'].includes(pair.key.value)) pair.value.flow = true;
+    if (['topics', 'tags', 'related'].includes(pair.key.value)) pair.value.flow = true;
+    // fullTalk's times in quotes, for the same reason as the length
+    if (pair.key.value === 'fullTalk' && !isScalar(pair.value)) for (const { value } of pair.value.items) if (isScalar(value) && /^\d+:\d\d/.test(value.value)) value.type = 'QUOTE_DOUBLE';
     if (pair.key.value === 'length' && isScalar(pair.value)) pair.value.type = 'QUOTE_DOUBLE';
   }
   return doc.toString({ lineWidth: 0, indentSeq: true, flowCollectionPadding: false });
@@ -36,6 +38,12 @@ export function readTalkFiles(folder = FOLDER) {
 export function writeTalkFile(slug, data, folder = FOLDER) {
   mkdirSync(folder, { recursive: true });
   writeFileSync(`${folder}/${slug}.yaml`, renderTalk(data));
+}
+
+/** A new talk's file. Unlike writeTalkFile it never writes over one: it stops if the name is taken. */
+export function createTalkFile(slug, data, folder = FOLDER) {
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(`${folder}/${slug}.yaml`, renderTalk(data), { flag: 'wx' });
 }
 
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);

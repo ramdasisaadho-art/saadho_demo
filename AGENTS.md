@@ -81,6 +81,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   tokens.css, Type). Component CSS never sets font sizes, weights, line heights or tracking. Where a
   class can't reach, use the role's tokens.
 - z-index comes from the `--z-*` scale.
+- `@property` claims a name for the whole site, whichever file it is in: such a name begins with its component's
+  (`--brand-near`, never `--near`), or another component's value of that name silently becomes a 0.
 
 ### 4. Components: small, separate, reusable
 
@@ -119,7 +121,7 @@ from `images.yaml`; decoration has none.
 ### 8. Studies
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
-A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`).
+A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`).
 While you work (`make dev`) a Studies button stands bottom left on every page, and leads there.
 
 - **The menus:** each section has one at its top right, a plain drop-down button, `gallery: cards-paper ⌄`

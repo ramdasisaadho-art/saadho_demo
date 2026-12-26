@@ -12,12 +12,11 @@ const KEYBOARD = 120;
  * halfway turns it from where it is. How long each takes is the stylesheet's (read-dusk.css).
  *
  * sheet: the night;  place: the empty room for the film on it;  film: the film's box on the page. All refs
- * tint:  the night's colour, for the browser's own bars
  * Returns { is: 'day' | 'evening' | 'leaving', fall(), leave() }. Meanwhile the page is held where it is and all of it but the
  * night and the film is out of reach.
  * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.
  */
-export function useEvening({ sheet, place, film, tint }) {
+export function useEvening({ sheet, place, film }) {
   const [is, set] = useState('day');
   const now = useRef('day');
   const held = useRef(null);
@@ -51,7 +50,7 @@ export function useEvening({ sheet, place, film, tint }) {
     if (now.current === 'evening') return;
     const isNew = now.current === 'day';
     const box = film.current;
-    held.current = holdPage([sheet.current, box], tint);
+    held.current = holdPage([sheet.current, box]);
     become('evening');
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
@@ -70,7 +69,7 @@ export function useEvening({ sheet, place, film, tint }) {
       transform: aim.current,
       clipPath: 'inset(0px 0 0)',
     });
-  }, [sheet, film, tint, become, lift, measured]);
+  }, [sheet, film, become, lift, measured]);
 
   const leave = useCallback(() => {
     if (now.current !== 'evening') return;
@@ -161,7 +160,7 @@ const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.docum
 
 /** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
     scroll(), once the night is gone, as a scroll bar may come with it. */
-function holdPage(apart, tint) {
+function holdPage(apart) {
   const root = document.documentElement;
   const wide = root.clientWidth;
   root.style.overflow = 'hidden';
@@ -185,7 +184,7 @@ function holdPage(apart, tint) {
 
   const theme = document.querySelector('meta[name="theme-color"]');
   const day = theme?.content;
-  if (theme) theme.content = tint;
+  if (theme) theme.content = getComputedStyle(apart[0]).backgroundColor;
   return {
     reach() {
       off.forEach((el) => (el.inert = false));
