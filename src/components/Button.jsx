@@ -7,6 +7,7 @@ import './button.css';
  * iconAfter: usually <ArrowIcon />, which leans forward on hover
  * faces / face: alternate contents keyed by name, with the active key in `face`.
  * size: md | sm
+ * plain: in the reading voice, not in small capitals: a name (WhatsApp), or a few words in a small paper
  * pour / poured: (tint) clay can pour into the pill from the top, its leading edge the
  *   logo's wave, turning the word cream where it reaches; `poured` fills it. Donate, in
  *   the header (as its panel opens) and the phone menu (as you tap it). Parents may set
@@ -23,6 +24,7 @@ export function Button({
   face,
   labelRef,
   lineRef,
+  plain = false,
   pour = false,
   poured = false,
   className,
@@ -30,7 +32,7 @@ export function Button({
   ...rest
 }) {
   // The label role's small capitals (.t-label), as the header's links
-  const cls = cx('btn', 't-label', `btn--${variant}`, `btn--${size}`, faces && 'btn--faces', pour && poured && 'is-poured', className);
+  const cls = cx('btn', plain ? 'btn--plain t-body-s t-strong' : 't-label', `btn--${variant}`, `btn--${size}`, faces && 'btn--faces', pour && poured && 'is-poured', className);
   const inner = (
     <>
       {faces ? Object.entries(faces).map(([key, entry]) => (

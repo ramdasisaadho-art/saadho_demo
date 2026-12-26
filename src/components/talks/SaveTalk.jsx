@@ -9,7 +9,7 @@ export function SaveTalk({ talk }) {
   const { words } = useTalksContext();
   const isSaved = useKept().saved.includes(talk.id);
   return (
-    <TalkTool icon="save" className="save-talk" aria-pressed={isSaved} aria-label={words.talk.save} onClick={() => save(talk.id)}>
+    <TalkTool icon="save" className="save-talk" data-yields aria-pressed={isSaved} aria-label={words.talk.save} onClick={() => save(talk.id)}>
       <SwapWords words={words.talk.save} others={words.talk.saved} isOther={isSaved} />
     </TalkTool>
   );
