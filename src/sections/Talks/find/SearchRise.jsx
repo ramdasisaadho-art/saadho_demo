@@ -126,12 +126,20 @@ SearchRise.More = MoreWords;
 function MoreWords({ first, words, said, openAll, finding, held }) {
   const line = useRef(null);
   const subjects = quickWords({ first: first.slice(said), words });
+  // A subject chosen on the sheet ends the search, and this word goes: the keyboard goes on to the same word in the pill
+  const open = (e) => {
+    const head = e.currentTarget.closest('[data-part="find"]');
+    openAll(e);
+    document.querySelector('dialog:modal')?.addEventListener('close', () => {
+      if (line.current?.closest('[inert]')) head.querySelector('.search-rise__every button')?.focus({ preventScroll: true });
+    }, { once: true });
+  };
   const fit = useWordsThatFit(line, [...subjects, { key: 'every' }], 'every');
   return (
     <div className="search-rise-more" data-open={held || finding || undefined} inert={!held && !finding}>
       <SubjectWords ref={line} subjects={subjects} role="t-statement-m" fit={fit?.keys ?? []} className="search-rise-more__words">
         <li data-key="every">
-          <EveryWord words={words} onClick={openAll} />
+          <EveryWord words={words} onClick={open} />
         </li>
       </SubjectWords>
     </div>
