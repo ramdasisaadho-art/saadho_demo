@@ -58,6 +58,20 @@
   height: 44px;
 }
 
+/* Its words alone, on whatever line the design draws */
+.find-in--bare,
+.find-in--bare:focus-within {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.find-in--bare .find-in__words:focus-visible {
+  outline: none;
+}
+
 @media (hover: hover) {
   .find-in__press:hover {
     color: var(--clay-700);

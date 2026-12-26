@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
-import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
 import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
@@ -348,18 +348,4 @@ function useFocusHome(head, opener, finding, key) {
     });
     return () => cancelAnimationFrame(frame);
   }, [head, opener, finding, key]);
-}
-
-/** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. */
-function useEscape(on, act) {
-  const latest = useRef(act);
-  useEffect(() => {
-    latest.current = act;
-  });
-  useEffect(() => {
-    if (!on) return;
-    const press = (e) => e.key === 'Escape' && !e.defaultPrevented && latest.current();
-    document.addEventListener('keydown', press);
-    return () => document.removeEventListener('keydown', press);
-  }, [on]);
 }

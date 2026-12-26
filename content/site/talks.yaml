@@ -34,6 +34,10 @@ features:
 # The subjects offered first, under the search: what people come with. Keys of taxonomy.yaml
 first: [fear-depression, anger, loneliness, love, attachment, grief, restlessness, karma, purpose, death]
 
+# Shorter names, where a few subjects stand in one line (words.short in the page). One that isn't here has its own
+short:
+  fear-depression: Fear
+
 # The page's name with a subject chosen, for a browser's tab, a shared link and a search engine
 titleOn: Talks on {subject}
 descriptionOn: Gurudev Sri Anish on {subject}. {n} talks to watch, in Hindi and English.
@@ -70,7 +74,9 @@ list:
   count: "{n} talks, newest first"
   one: 1 talk
   none: No talk is all of this yet
-  goOn: Go on with
+  # The film that was left part way, beside its picture: "Go on from 1:28"; the second part where there is room
+  goOn: Go on
+  goOnAt: from {time}
   everything: Show everything
   more: Show more talks
   shown: "{n} of {all}"
@@ -112,6 +118,8 @@ search:
   begin: Begin with a word
   subjects: Subjects
   talks: Talks
+  # Under the first few, on the search's paper (src/studies/talks/SearchPaper.jsx): all that are found
+  all: All {n} talks
   saidNote: Written down by machine, so a word may be misheard.
   everyTalk: Search every talk
   beyond: "{n} beyond {subject}"
@@ -206,6 +214,8 @@ read:
   closeAll: Close them
   times: "{n} times"
   toPage: Back to the page
+  # Draft: the text folds to its beginning, and the film is large again
+  toFilm: Back to the film
   # Read aloud: to the word found before this one; the film goes on, and is held
   before: The one before
   play: Play

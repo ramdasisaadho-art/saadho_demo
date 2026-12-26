@@ -31,15 +31,16 @@ const words = (thing, names) => strictObject(thing, Object.fromEntries(names.spl
 export const talksPage = strictObject('The talks page', {
   features,
   first: z.array(z.string(), { error: 'is a list of subjects, like [anger, love]: those offered first' }).min(1, 'is empty: these are the subjects offered first'),
+  short: z.record(z.string(), line, { error: 'is a list of subjects and their short names, like fear-depression: Fear' }),
   titleOn: line,
   descriptionOn: line,
   sentence: words('The sentence', 'talksOn hi en short medium long change takeOff'),
   subjects: words('The subjects', 'every everything saved language length any hi en short medium long show showOne close'),
-  list: words('The list', 'count one none goOn everything more shown closeTo allOf inHindi seconds minutes hours'),
+  list: words('The list', 'count one none goOn goOnAt everything more shown closeTo allOf inHindi seconds minutes hours'),
   more: words('The way through the list', 'newer toNewest newest shown goTo talks yearMonths years months monthNewer monthOlder from'),
   search: words(
     'The search',
-    'label placeholder within open stop leave begin subjects talks saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
+    'label placeholder within open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
   ),
   found: strictObject('Where a talk was found', {
     only: line,
@@ -50,7 +51,7 @@ export const talksPage = strictObject('The talks page', {
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open readQuestion readQuestions openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
-  read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage before play pause'),
+  read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause'),
   sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),
   bar: words('The bar that stays', 'subjects menu'),

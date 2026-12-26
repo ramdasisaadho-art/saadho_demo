@@ -18,6 +18,11 @@
   display: block;
 }
 
+/* A head may take the list's light away for a while (--list-light: 0) */
+.list-or-found__list {
+  opacity: var(--list-light, 1);
+}
+
 /* What goes is over what comes, takes no room, and is gone sooner */
 [data-shows='found'] > .list-or-found__list,
 [data-shows='list'] > .list-or-found__found {
