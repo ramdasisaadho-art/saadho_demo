@@ -121,7 +121,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
         </div>
         {isRead && (
           <div className="talk-page__read">
-            <Read {...reading} page={{ root, film: filmBox, isAlone, setAlone }} />
+            <Read {...reading} talk={talk} page={{ root, film: filmBox, isAlone, setAlone }} />
           </div>
         )}
         {talk.questions && (

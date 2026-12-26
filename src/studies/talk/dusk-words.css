@@ -1,0 +1,129 @@
+/* What is said, in the evening (DuskWords.jsx), in a room that is a size container and says how much there is over the
+   first and under the last (--head-room, --foot-room), so that each can come to where the lit one rests.
+   How much of the light a sentence has, and the colours it stands between, are registered, so the light goes over from
+   one to the next while all of them change */
+@property --dusk-light {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --dusk-quiet {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --dusk-lit {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.dusk-words {
+  /* What isn't being said steps back, and can still be read (7.5 to 1) */
+  --dusk-quiet: color-mix(in srgb, var(--on-dark) 68%, var(--night));
+  --dusk-lit: var(--cream-light);
+  position: relative;
+  padding: var(--head-room) 0 var(--foot-room);
+  transition:
+    --dusk-quiet var(--dur-bloom) var(--ease-tone),
+    --dusk-lit var(--dur-bloom) var(--ease-tone);
+}
+
+/* Someone reads elsewhere, or looks for a word: all of it can be read alike */
+.dusk-words.is-full {
+  --dusk-quiet: var(--on-dark);
+}
+
+.dusk-words.is-full:not(.is-finding) {
+  --dusk-lit: var(--ochre);
+}
+
+.dusk-words__piece {
+  margin-bottom: 0.72em;
+}
+
+.dusk-words__piece p {
+  --dusk-light: 0;
+  width: fit-content;
+  color: color-mix(in srgb, var(--dusk-lit) calc(var(--dusk-light) * 100%), var(--dusk-quiet));
+  cursor: pointer;
+  transition: --dusk-light var(--dur-bloom) var(--ease-tone);
+}
+
+.dusk-words__piece.is-now p {
+  --dusk-light: 1;
+}
+
+@media (hover: hover) {
+  .dusk-words__piece:not(.is-now) p:hover {
+    --dusk-light: 0.6;
+    transition-duration: var(--dur);
+  }
+}
+
+.dusk-words__play:focus-visible + p {
+  outline: 2px solid var(--ochre);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Hindi stands taller. Its serif is one file for every weight, asked for by the page as 300 and 700: 400 is in it */
+.dusk-words :lang(hi) {
+  font-family: var(--font-devanagari);
+  font-variation-settings: 'wght' 400;
+  line-height: 1.75;
+}
+
+/* After the last word, over the margin: it takes no room, so no line is ever broken for it */
+.dusk-words__share {
+  --pen: 17px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.12em;
+  color: var(--clay-600);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Room for the sign after a full last line, where the words reach the screen's edge */
+@media (max-width: 699px) {
+  .dusk-words__piece {
+    padding-right: 10px;
+  }
+}
+
+.dusk-words__share .pen-icon {
+  max-width: none;
+  translate: 13px 0;
+}
+
+.dusk-words__share::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 44px;
+  height: 44px;
+  translate: 0 -50%;
+}
+
+.is-now .dusk-words__share,
+.dusk-words__share:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .dusk-words__piece:hover .dusk-words__share {
+    opacity: 1;
+  }
+}
+
+/* Unseen, it can't be pressed by a finger that meant the words */
+.dusk-words__piece:not(.is-now, :hover) .dusk-words__share:not(:focus-visible) {
+  pointer-events: none;
+}
