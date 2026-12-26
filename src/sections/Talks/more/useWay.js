@@ -36,5 +36,7 @@ export function useWay({ talks, total, first, times, began, showMore, showNewer,
       grown.begin();
       begin(timeOf(time));
     },
+    // Another choice made from the bar that stays: its list begins under the header, and the keyboard stays in the bar
+    again: grown.again,
   };
 }

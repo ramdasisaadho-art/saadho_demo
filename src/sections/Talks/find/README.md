@@ -206,7 +206,7 @@ What is at hand while one scrolls: where one is, the way to other years and subj
 |---|---|
 | `strip` | a strip under the header (`BarStrip`). The page's own |
 | `header` | studied: the words stand in the header's own line, in the place of the site's links |
-| `pebble` | studied: the header steps away, and a small pebble of paper has the words |
+| `pebble` | studied: a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years, the subjects or the search |
 
 **Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
 Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
@@ -224,13 +224,20 @@ Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
 | `lead`, `sign`, `every`, `upwards`, `className`, `children` | for `strip` alone |
 
 **And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
-the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`).
+the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`). For a bar with a
+search and subjects of its own also `head`, all that the head is given (the table at the top), and `way`: the years there are, the
+way to each, every talk of the list, and `again()`, called with a choice made in the bar: its list then begins under the header.
 
 **What it says of itself**
 
 - `BarHeader.Years = YearsFold`: how the years open from it, in the place of the list's own (`more/MoreYears.jsx`). It
   leaves room for them, `ref={setBar}`.
+- `BarPebble.opensYears = true`: it opens the years itself. So the list goes to a time whatever its own way on is (`more/README.md`,
+  `jumps`), and a list that shows its years in the bar leaves that to it.
 - `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
+
+A bar that searches and shows the subjects itself needs nothing more of the heads: it lets `onSearch`, `onChange` and `onNear` be, and
+they stay as they are.
 
 **The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
 `createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.

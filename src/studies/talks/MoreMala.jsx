@@ -1,8 +1,8 @@
 import { timeInWords } from '#lib/talks/tell.js';
 import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
 import { MonthMala } from './MonthMala.jsx';
-import { NewerTalks } from './NewerTalks.jsx';
-import { piecesOf } from './piecesOf.js';
+import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
+import { piecesOf } from '#sections/Talks/more/piecesOf.js';
 import './more-mala.css';
 
 /**

@@ -49,11 +49,12 @@ const SHORT_LIST = 24;
  * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
  *        texts (needsTexts), and that the newest stands as the others do (allAlike)
  * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
+ * Bar:   what stays at hand, which may say that the years open from it (Bar.opensYears)
  * Returns { head, list, found, context }: what the head is given (find/README.md), what the list is,
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (TalksContext).
  */
-export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Cards, More }) {
+export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Cards, More, Bar }) {
   const where = useSyncExternalStore(
     follow,
     () => window.location.pathname + window.location.search,
@@ -102,7 +103,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const narrowed = Boolean(chosen || among || saved || language || length);
   const oneColumn = useMediaQuery('(max-width: 699px)');
   const step = (oneColumn && Cards.phoneStep) || STEP;
-  const from = More.jumps ? choice.from : null;
+  const jumps = More.jumps || Bar.opensYears;
+  const from = jumps ? choice.from : null;
   const at = on ? startAt(on, from) : 0;
   const total = on ? on.length : built.total;
   // One more where the newest takes a whole row, one fewer where the head has a place in it, so the rows
@@ -111,7 +113,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const large = !narrowed && !oneColumn && !Cards.allAlike;
   const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
   const listed = (on ?? built.talks).slice(part.first, part.end);
-  const times = useMemo(() => (More.jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [More, on]);
+  const times = useMemo(() => (jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [jumps, on]);
   const texts = useTexts(built.talks, Cards.needsTexts && listed);
 
   useEffect(() => {
@@ -240,6 +242,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
         // atTop: also where the list stays, the page goes to its top
         open: ({ atTop = !Find.keepsList } = {}) => {
           const stays = Find.keepsList && { more, newer, begun: atTop ? 0 : Math.round(window.scrollY) };
+          // For the way back, as for a time (`begin`)
+          if (atTop) window.history.replaceState({ ...window.history.state, y: Math.round(window.scrollY) }, '');
           write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true, ...stays });
           if (atTop) window.scrollTo({ top: 0, behavior: 'instant' });
         },
@@ -261,6 +265,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     },
     list: {
       talks: listed.map((talk) => texts.get(talk.id) ?? talk),
+      all: on ?? listed,
       total,
       narrowed,
       clear: () => choose({ topic: null, tag: null, language: null, length: null }),
