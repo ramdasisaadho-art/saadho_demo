@@ -153,12 +153,21 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding-top: calc(var(--nav-h) + var(--lead));
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
     /* At once, so the focus can go to it */
     visibility 0s;
+}
+
+/* The words of the whole stay where they are, however many lines a place has: the sky is placed by them */
+.find-daybreak__whole {
+  align-self: start;
+}
+
+/* Those of a place stand at its foot, as near the line under them as ever */
+.find-daybreak__room {
+  justify-content: space-between;
 }
 
 .is-within .find-daybreak__whole,

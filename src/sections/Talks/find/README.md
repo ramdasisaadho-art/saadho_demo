@@ -149,6 +149,9 @@ design has no menu.
 
 **What the head promises**
 
+- The distances are one scale (the top of `find-daybreak.css`): near for what belongs together (`--gap`, and `--list-top` from the
+  count's line to its films), well apart for another thing (`--lead`, and `--pause` from the words in the mist to the line under them), and
+  the open valley (`--open`). So a design has no margin of its own over its first line or under its last. A low window has each shorter.
 - The search has a row of its own, `--field-h` high, as wide as the page's column and `position: relative`, so a design can be
   laid over anything by measures. Over it is the title, `--title-h` high, `--gap` between them; over that `--lead`, and the
   header, `--nav-h`. So `top: calc(-1 * (var(--title-h) + var(--gap)))` is the title's top, and `calc(-1 * var(--search))` the
@@ -157,14 +160,14 @@ design has no menu.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
   `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others).
 - `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
-- The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
-  lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
+- The sky moves by itself: as something is chosen it follows the words in the mist, down or up (measured, so they may be as many
+  lines as they like, and the sun always stands `--rise` over the first), and a little up while something is found. Night is behind the search, morning behind the tags:
   `--on-dark` over the one, `--ink` over the other.
 - The head is as high as its tags ask, and never gets shorter as one goes in. The first film should begin above 640px at
   1265 × 800, and most of it be seen at 390.
 - **A part can change its measures:** `TagsRail.root = 'tags-rail'` puts that class on the head's root, and the design's own
   stylesheet sets there, for each width, what it needs: `--lead`, `--title-h`, `--gap`, `--field-h`, `--open` (from the search to the words in
-  the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
+  the mist), `--pause`, `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
   that went up), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
   an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`). The sky follows them all.
