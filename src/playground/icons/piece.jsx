@@ -29,7 +29,10 @@ const all = (names, Icon) => ({ drawn }) => (
 );
 
 export default {
+  title: 'Icons and drawings',
   about: 'Every sign and drawing, by the name it is asked for by.',
+  group: 'Buttons and marks',
+  uses: '/programs/mahashivratri',
   states: { drawn: { drawn: true }, 'not yet': { drawn: false } },
   ways: [['not yet', 'drawn']],
   wide: true,

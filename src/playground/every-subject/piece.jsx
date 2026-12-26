@@ -4,7 +4,11 @@ const PLACES = ['Everyday life', 'Mind and heart', 'Life’s questions', 'The in
 const drawn = (home) => (props) => <EverySubject home={home} {...props} />;
 
 export default {
-  about: 'Every subject, as the talks have it: the row of beads turns into the five places, and a place unfolds its lines. On paper the same in words, as in the pebble. The five concepts it was picked from are “subjects”.',
+  title: 'Every subject',
+  about: 'The row of beads turns into five places, and a place unfolds its lines. On paper the same in words, as in the pebble.',
+  group: 'Finding a talk',
+  uses: '/talks',
+  tile: { state: 'opened' },
   on: ['night', 'paper'],
   states: {
     'at rest': {},
