@@ -60,7 +60,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
   const piece = pieces?.[shown];
   const beside = { words, lang: text.language, isOut: isFinding };
   return (
-    <ReadingSheet reading={reading} sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
+    <ReadingSheet reading={reading} isNamed sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
       <Valley painting={painting} className="read-sky__valley" />
       <div className="read-sky__mist reading__hand" />
       <div className="read-sky__all" ref={room} data-said-room>

@@ -1,3 +1,4 @@
+import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
@@ -14,17 +15,18 @@ import './reading-sheet.css';
  * Reading what is said: on the page one sentence stands under the film, the one being said, as `dusk` has it; a press, and
  * a sheet lies over the page, on which the film finds its place. What is on it is the design's.
  * reading: useReadingSheet's;  className: the design's own;  children: what is on the sheet
+ * isNamed: on the page its name stands over the sentence, not under it: the design has its words after others (page areas)
  * sky, night: what it is read under (skies.css), and the dark at that painting's top, if it has one
  * other, isOther: a second place for the film (useFilmPlaces.js)
  */
-export function ReadingSheet({ reading, sky = 'valley', night, className, style, other, isOther, children }) {
+export function ReadingSheet({ reading, isNamed, sky = 'valley', night, className, style, other, isOther, children }) {
   const { given, pieces, now, marks, looked, sheet, place, opener, said, onFocus, isOpen, isAtRest, isWoken, draw, open } = reading;
   const { words, text } = given;
   const piece = pieces?.[now];
   useFilmPlaces({ sheet, place, other, box: given.page.film, isOther, isOpen });
   return (
     <section className="read-dusk" aria-label={words.title}>
-      <div className={cx('read-dusk__rest', isOpen && 'is-gone')}>
+      <div className={cx('read-dusk__rest', isNamed && 'read-dusk__rest--named', isOpen && 'is-gone')}>
         {/* A press on the sentence does what the button does */}
         <div className="read-dusk__said" ref={said} onClick={open} onPointerEnter={draw}>
           {piece && (
@@ -35,6 +37,7 @@ export function ReadingSheet({ reading, sky = 'valley', night, className, style,
         </div>
         <DuskTool ref={opener} aria-haspopup="dialog" onClick={open} onPointerEnter={draw} onFocus={draw}>
           {words.title}
+          {isNamed && <ArrowIcon />}
         </DuskTool>
       </div>
       <h2 className="read-dusk__name t-heading">{words.title}</h2>
