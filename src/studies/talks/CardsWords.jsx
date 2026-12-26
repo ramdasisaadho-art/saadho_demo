@@ -30,10 +30,15 @@ const FIRST = 3;
  * paper. On a phone the newest has its words under its film, the others are rows, and one of them grows
  * to the large card while its film plays.
  *
+ * One line runs through the film: on it stand the sign to play, the film's length and, beside it, the two
+ * ways on. A button leads to the talk's page, as the title does, and "Details", quieter, unfolds the card.
+ * Of the summary there are two lines at rest, and the last fades where it goes on.
+ *
  * "Details" keeps to the card's two columns. With the words: the summary goes on to its end, and under it
  * come the subjects and Save. With the film: the mist rises into its foot, and what is asked in the talk
- * comes up there, one list as wide as the film. The title stays where it is, and with a summary that was
- * whole already so does "Details". A film that plays isn't covered: the questions stand under it.
+ * comes up there, one list as wide as the film. The title stays where it is, and so does "Details" as long
+ * as the summary has room beside the film to run on in. A film that plays isn't covered: the questions
+ * stand under it.
  *
  * Where the film stands over its words (a phone, three columns) it stays under the header while they are
  * read, and goes with the end of its card. CSS alone keeps it there (--stay).
