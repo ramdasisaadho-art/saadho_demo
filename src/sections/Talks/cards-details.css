@@ -144,7 +144,27 @@
 
 .card-details__name,
 .card-details__meta {
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
+  transition:
+    opacity var(--dur) var(--ease-tone) var(--dur-release),
+    visibility 0s var(--dur-release);
+}
+
+/* "Open the talk", or where it was left: the one comes by light in place of the other */
+.card-details__way {
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .card-details__way {
+    opacity: 0;
+  }
+}
+
+/* What the newest alone says, where there is width for it (below) */
+.card-details__lead,
+.card-details__heading {
+  display: none;
 }
 
 /* ---------- The details' face ----------
@@ -268,7 +288,8 @@
 
 .is-open :is(.card-details__name, .card-details__meta) {
   opacity: 0;
-  transition-delay: 0s;
+  visibility: hidden;
+  transition-delay: 0s, var(--dur);
 }
 
 .is-open .card-details__about {
@@ -297,8 +318,10 @@
 }
 
 /* ---------- The newest, where there is width for it ----------
-   The film on the left, its title beside it. Turned, the words have the whole width, and the
-   questions a column of their own. It shares its row with no other, so its lines are its own */
+   The film on the left; beside it its title and what it is about, in as many whole lines as the film's
+   height has room for (useWholeLines: data-told says whether that is all of it, 'whole', or not, 'cut').
+   Turned, they stay, and what else there is to tell lies where the film had been.
+   It shares its row with no other, so its lines are its own */
 .card-details--large {
   display: block;
   container-type: inline-size;
@@ -310,50 +333,135 @@
 
 @container (min-width: 600px) {
   .card-details--large .card-details__in {
-    --in: 14px;
+    /* The small film keeps close to the corner: right over it stand the words that stay */
+    --in: 4px;
     grid-template-columns: 1.25fr 1fr;
-    grid-template-rows: 1fr auto auto 1fr auto;
+    grid-template-rows: 1fr auto auto auto 1fr auto;
     column-gap: 28px;
   }
 
   .card-details--large .card-details__film {
-    grid-area: 1 / 1 / 6 / 2;
+    grid-area: 1 / 1 / -1 / 2;
     align-self: start;
   }
 
+  /* They stand on the paper too */
+  .card-details--large :is(.card-details__name, .card-details__meta, .card-details__lead) {
+    position: relative;
+    grid-column: 2;
+  }
+
   .card-details--large .card-details__name {
-    grid-area: 2 / 2;
+    grid-row: 2;
     margin-top: 0;
   }
 
   .card-details--large .card-details__meta {
-    grid-area: 3 / 2;
+    grid-row: 3;
     margin-top: 8px;
   }
 
+  .card-details--large .card-details__lead {
+    /* Until they are measured */
+    --lines: 3;
+    --question-ink: var(--ink-2);
+    display: block;
+    grid-row: 4;
+    margin-top: 12px;
+    color: var(--ink-2);
+    transition: opacity var(--dur) var(--ease-tone) var(--dur-release);
+  }
+
+  /* As full as they can be: Safari's `pretty` takes more lines (.card-details__tells) */
+  .card-details--large .card-details__lead :is(p, .cut) {
+    text-wrap: wrap;
+  }
+
   .card-details--large .card-details__open {
-    grid-area: 5 / 2;
+    grid-area: 6 / 2;
+  }
+
+  /* Nothing is left to tell */
+  .card-details--told:not(.is-open) [data-told='whole'] .card-details__turn {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .card-details--large .card-details__turn {
+    transition:
+      transform var(--dur-slow) var(--ease-unfold),
+      opacity var(--dur) var(--ease-tone);
+  }
+
+  /* ---------- Turned: in the film's place ---------- */
+  .card-details--large.is-open :is(.card-details__name, .card-details__meta) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* All of it is read on the left then */
+  .card-details--large.is-open [data-told='cut'] .card-details__lead {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .card-details--large .card-details__about {
+    grid-area: 1 / 1 / -1 / 2;
+    /* On the right, room for the line of what scrolls (SoftScroll), which keeps to where the film's edge was */
+    inset: 14px 12px 14px 14px;
+  }
+
+  /* Its title stays, so this only rises */
+  .card-details--large.is-open .card-details__open {
+    transform: translateY(calc(var(--in) * -1));
+  }
+
+  .card-details--large .card-details__about > .card-details__title {
+    display: none;
   }
 
   .card-details--large .card-details__words {
-    margin: 20px 0 56px;
+    margin: 0;
   }
 
-  .card-details--large .card-details__tells {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    grid-template-rows: auto 1fr;
-    column-gap: 44px;
+  .card-details--large .card-details__heading {
+    display: block;
+    color: var(--quiet);
   }
 
-  .card-details--large .card-details__asked {
-    grid-area: 1 / 2 / 3 / 3;
+  .card-details--large .card-details__heading + .talk-question {
+    margin-top: 12px;
+  }
+
+  /* What stands beside it is not said twice */
+  .card-details--large [data-told='whole'] .card-details__summary,
+  .card-details--large [data-told='whole'] .card-details__tells > .card-details__asked:first-child > .card-details__heading + .talk-question {
+    display: none;
+  }
+
+  .card-details--large [data-told='whole'] .card-details__summary + .card-details__asked {
     margin-top: 0;
   }
+}
 
-  .card-details--large .card-details__summary:nth-last-child(2) {
-    grid-column: 1 / -1;
-    max-width: var(--measure);
+@container (min-width: 600px) and (max-width: 959.9px) {
+  .card-details--large .card-details__lead {
+    --type-body-size: var(--type-body-s-size);
+    --type-body-lh: var(--type-body-s-lh);
+  }
+}
+
+/* Room for a larger title, and for words to read at ease */
+@container (min-width: 780px) {
+  .card-details--large .card-details__name {
+    --type-heading-size: var(--type-statement-l-size);
+    --type-heading-lh: var(--type-statement-l-lh);
+  }
+}
+
+@container (min-width: 960px) {
+  .card-details--large .card-details__lead {
+    --lines: 5;
   }
 }
 
@@ -370,7 +478,7 @@
 
 /* Where the list has the page's whole width: the film over two of the three columns, its words in the third */
 @media (min-width: 1024px) {
-  [data-wide] .card-details--large {
+  .talks[data-wide] .card-details--large {
     margin-right: var(--lead-out, 0px);
   }
 
@@ -378,27 +486,23 @@
     visibility: var(--lead-words, visible);
   }
 
-  [data-wide] .card-details--large .card-details__in {
+  .talks[data-wide] .card-details--large .card-details__in {
     grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
     column-gap: 36px;
   }
 
-  /* The head has the top of the third column: the words stand at its foot, and never under the head.
-     Turned, they keep to the other two, down to the paper's foot */
+  /* The head has the top of the third column: the title stands at its foot, and never under the head.
+     What it is about is read turned, over the other two */
   .talk-list--cell .card-details--large {
     grid-row: 1 / span var(--lines-each);
   }
 
   .talk-list--cell .card-details--large .card-details__in {
-    grid-template-rows: minmax(calc(var(--cell-h, 0px) + 32px), 1fr) auto auto auto auto;
+    grid-template-rows: minmax(calc(var(--cell-h, 0px) + 32px), 1fr) auto auto 0 auto auto;
   }
 
-  .talk-list--cell .card-details--large .card-details__about {
-    right: calc((100% - 72px) / 3 + 36px);
-  }
-
-  .talk-list--cell .card-details--large .card-details__words {
-    margin-bottom: 0;
+  .talk-list--cell .card-details--large .card-details__lead {
+    display: none;
   }
 }
 

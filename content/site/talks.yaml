@@ -196,6 +196,8 @@ card:
   backToFilm: Back to the film
   play: Play
   open: Open the talk
+  # Draft: on the small line of the talk that stands first and large: "Newest · 12 min · Dec 2026"
+  newest: Newest
   openWithQuestions: Open the talk, with all {n} questions
   asked: Asked
   closeFilm: Close the film

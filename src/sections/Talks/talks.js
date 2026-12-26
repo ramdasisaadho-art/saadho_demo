@@ -68,6 +68,7 @@ export const talks = {
     const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
     const chosen = subjectOf(topics, page.subject);
     const on = all.filter((talk) => passes(talk, chosen));
+    const whole = (talk) => ({ ...talk, ...texts.get(talk.id) });
     return {
       base: `/${page.id}`,
       // With a subject its title is the subject's
@@ -80,7 +81,10 @@ export const talks = {
       // For a question no talk answers
       ask: words.features.ask ? await formNamed('ask') : null,
       built: {
-        talks: on.slice(0, FIRST).map((talk) => ({ ...talk, ...texts.get(talk.id) })),
+        talks: on.slice(0, FIRST).map(whole),
+        // The newest of all, which stands large once everything is shown, says what it is about: a page built with
+        // a subject has it too, so its words needn't be waited for
+        newest: all[0] && !on.slice(0, FIRST).includes(all[0]) ? whole(all[0]) : null,
         total: on.length,
         all: all.length,
         counts: countChoices(all, topics, tags, chosen),

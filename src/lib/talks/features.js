@@ -51,7 +51,7 @@ export const talksPage = strictObject('The talks page', {
     moment: words('The moments it is said at', 'times twice once which next talks'),
     groups: words('The groups of what is found', `${KINDS.join(' ')} every`),
   }),
-  card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),
+  card: words('The card', 'details film aboutTalk detailsOf backToFilm play open newest openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again'),
   sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
