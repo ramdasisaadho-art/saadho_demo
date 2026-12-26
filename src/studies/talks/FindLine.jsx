@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext } from '#components/talks/TalksContext.js';
+import { STACKED } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
@@ -14,6 +15,8 @@ import { SearchLine } from './SearchLine.jsx';
 import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
 import { WrittenTitle } from './WrittenTitle.jsx';
+import { inPlaces } from '#sections/Talks/find/inPlaces.js';
+import { Ways } from '#sections/Talks/find/Ways.jsx';
 import { useSeek } from '#sections/Talks/find/useSeek.js';
 import { useAnsweringWords } from './useAnsweringWords.js';
 import { useUnfoldInPage } from './useUnfoldInPage.js';
@@ -25,8 +28,10 @@ const IN_PAGE = '(min-width: 600px)';
 /**
  * The head of the talks as one small line of words over the films: "All, Meditation, Love, Anger …", the one
  * on show with the brush's line under it. What is chosen elsewhere takes the line's last place, so nothing
- * else ever changes here, and "All" is the way back. At its end "Every subject" unfolds the whole index in
- * the page, and the films move down for it; on a phone, and from the bar, it is the sheet.
+ * else ever changes here, and "All" is the way back. At its end "Every subject" opens the line into the whole
+ * index in the page: each word goes to its place there, and the films move down for it (useUnfoldInPage). "All" stays,
+ * and says how many talks there are, and where the words were stand the language and the length. On a phone, and from
+ * the bar, it is the sheet.
  * The title says what is on show too: "Talks", and "on Love" written after it.
  * The search opens in the title's own row (SearchLine), and the line of words answers it: the subjects that are
  * meant come forward with their counts, so they are not said again among what is found (saysSubjects). The films
@@ -40,6 +45,7 @@ const IN_PAGE = '(min-width: 600px)';
 export function FindLine({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, tools, list, large }) {
   const hydrated = useHydrated();
   const inPage = useMediaQuery(IN_PAGE);
+  const stacked = useMediaQuery(STACKED);
   const head = useRef(null);
   const field = useRef(null);
   const sheet = useRef(null);
@@ -49,7 +55,8 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   const opener = useRef(null);
   const stroke = useRef(null);
   const line = useRef(null);
-  const fold = useUnfoldInPage(place, head);
+  const wordList = useRef(null);
+  const fold = useUnfoldInPage(place, head, wordList);
   const { drop } = fold;
   const finding = search.q !== null;
   const isOpen = fold.state === 'open';
@@ -139,9 +146,18 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
               quiet={isNone}
               stroke={large ? stroke : undefined}
               isWriting={large && finding}
+              away={isOpen}
+              carried={fold.carried}
+              list={wordList}
               label={words.search.subjects}
               className="find-line__words"
             />
+            {/* Where the words were */}
+            {fold.state !== 'closed' && (
+              <div className="find-line__ways" inert={!isOpen}>
+                <Ways ways={ways} choose={choose} plain />
+              </div>
+            )}
             {/* Until the script is there, and without it, the word leads to the list at the page's foot */}
             {hydrated ? (
               <button
@@ -166,10 +182,9 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
         <div className="find-line__paper" inert={!isOpen}>
           {fold.state !== 'closed' && (
             <SubjectIndex
-              {...{ words, ways, choose, count }}
+              places={words.places}
               saved={saved && folding(saved)}
               topics={index.map((topic) => ({ ...folding(topic), tags: topic.tags.map(folding) }))}
-              onDone={() => fold.close()}
             />
           )}
         </div>
@@ -191,7 +206,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
           onSearch={seek}
         />
       )}
-      {hydrated && createPortal(<SubjectSheet wide controllerRef={sheet} topics={index} {...{ words, everything, saved, ways, choose, count }} />, document.body)}
+      {hydrated && createPortal(<SubjectSheet wide rows={!stacked} controllerRef={sheet} topics={stacked ? index : inPlaces(index, words.places.map(({ subjects }) => subjects))} {...{ words, everything, saved, ways, choose, count }} />, document.body)}
     </div>
   );
 }

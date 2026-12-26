@@ -15,9 +15,11 @@ import './subject-sheet.css';
  * tagLinks: the tags under each topic are to choose too
  * wide:     it lies across a laptop's page, every name in one look: in columns, the tags to choose too,
  *           everything at its head, the language and the length in one quiet row
+ * rows:     it lies so too, a topic to a line and its tags beside it; `begins` on a topic leaves room over it
+ * among:    the topics on show together, their keys, or null
  * The rest is the head's own (README.md).
  */
-export function SubjectSheet({ controllerRef, words, everything, saved, topics, ways, choose, count, wide = false, tagLinks = wide }) {
+export function SubjectSheet({ controllerRef, words, everything, saved, topics, ways, choose, among, count, rows = false, wide = rows, tagLinks = wide }) {
   const id = useId();
   const chosen = ways.some((way) => way.value);
   // The sheet folds back into what was pressed, then the page changes under it
@@ -34,19 +36,21 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
   const show = count === 1 ? words.subjects.showOne : say(words.subjects.show, { n: count });
   const close = () => controllerRef.current.close();
   const all = [everything, saved].filter(Boolean).map(closing);
+  const columns = wide && !rows;
+  const title = columns ? <Everything rows={all} name={words.subjects.every} /> : rows ? words.subjects.every : words.sentence.talksOn;
   return (
     <UnfoldSheet
       id={`${id}-sheet`}
-      wide={wide}
+      wide={rows ? 'column' : wide}
       bare={wide}
       labelledBy={`${id}-title`}
-      heading={{ id: `${id}-title`, text: wide ? <Everything rows={all} name={words.subjects.every} /> : words.sentence.talksOn }}
+      heading={{ id: `${id}-title`, text: title, hidden: rows }}
       closeLabel={words.subjects.close}
       controllerRef={controllerRef}
       list
       onSubmit={(e) => e.preventDefault()}
       footer={
-        <div className={cx('subject-sheet__foot', wide && 'subject-sheet__foot--row')} data-rise={wide || undefined}>
+        <div className={cx('subject-sheet__foot', columns && 'subject-sheet__foot--row', rows && 'subject-sheet__foot--rows')} data-rise={wide || undefined}>
           <Ways ways={ways} choose={choose} plain={wide} />
           {chosen && (wide ? <MoreLink className="subject-sheet__show" label={show} onClick={close} /> : <Button onClick={close}>{show}</Button>)}
         </div>
@@ -55,12 +59,13 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
       {/* So wide a sheet opens as bare paper, and its words come up by light */}
       <div data-stay data-rise={wide || undefined}>
         <SubjectList
-          everything={wide ? null : closing(everything)}
-          saved={!wide && saved ? closing(saved) : null}
-          topics={topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) }))}
+          everything={columns ? null : closing(everything)}
+          saved={!columns && saved ? closing(saved) : null}
+          topics={topics.map((topic) => ({ ...closing(topic), among: among?.includes(topic.key), tags: topic.tags.map(closing) }))}
           tagNames={!tagLinks}
           tagLinks={tagLinks}
-          className={wide && 'subject-sheet__columns'}
+          rows={rows}
+          className={cx(columns && 'subject-sheet__columns')}
         />
       </div>
     </UnfoldSheet>
