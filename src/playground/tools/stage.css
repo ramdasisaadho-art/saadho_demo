@@ -1,4 +1,4 @@
-/* A component by itself, on one of the site's grounds (Stage.jsx) */
+/* A component by itself, on one of the site's grounds (Stage.jsx). --stage-pad: the room round it */
 .stage {
   --stage-ground: var(--paper);
   position: relative;
@@ -23,7 +23,7 @@
   place-self: center;
   max-width: 100%;
   min-width: 0;
-  padding: 44px 24px;
+  padding: var(--stage-pad, 44px 24px);
 }
 
 .stage--wide .stage__room {
@@ -41,4 +41,20 @@
 .stage--dark .stage__label {
   color: var(--on-dark-2);
   text-shadow: var(--glow-on-photo);
+}
+
+/* A whole part of a page: from edge to edge, what is said of it over it */
+.stage--page {
+  grid-template: 'said' auto 'all' 1fr / minmax(0, 1fr);
+}
+
+.stage--page .stage__room {
+  align-self: start;
+  padding: 0;
+}
+
+.stage--page .stage__label {
+  position: static;
+  grid-area: said;
+  padding: 10px 14px;
 }

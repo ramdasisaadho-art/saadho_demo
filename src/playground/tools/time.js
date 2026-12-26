@@ -4,7 +4,7 @@
   by the clock, and its timers, go on at their own pace: nothing can reach those.
 
     setSpeed(0.1)   everything on the stage, now and from here on;  setSpeed(0): stopped
-    begin()         what starts to move from now on is one movement
+    begin()         what starts to move from now on is one movement; said before the change that starts it
     setAt(0.4)      where in that movement things stand, while they are stopped: 0 to 1
     settle()        whatever is on its way is there
     done()          once nothing is on its way any more
@@ -12,7 +12,6 @@
 let speed = 1;
 let at = 0.5;
 let frame = 0;
-let told = 0;
 /** What moves in the movement that is held. */
 let held = [];
 let before = new WeakSet();
@@ -35,8 +34,7 @@ function length() {
 function place() {
   const whole = length();
   for (const a of held) a.currentTime = endless(a) ? at * whole : Math.min(at * whole, lengthOf(a));
-  if (whole !== told) window.parent.dispatchEvent(new CustomEvent('playground:length', { detail: whole }));
-  told = whole;
+  window.parent.dispatchEvent(new CustomEvent('playground:length', { detail: whole }));
 }
 
 /** Each frame, since anything may have begun to move since the last. */
@@ -77,8 +75,10 @@ export function setAt(to) {
 }
 
 export function begin() {
+  if (speed === 0) settle();
   held = [];
   before = new WeakSet(moving());
+  if (speed === 0) place();
 }
 
 export function settle() {

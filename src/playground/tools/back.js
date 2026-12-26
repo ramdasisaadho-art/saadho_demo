@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
-
-/* Where one came to the playground from, kept for this tab, for the way back. */
+/* The way back to the page of the site one came from, kept for this tab as one goes about the
+   playground; its front door when none is known. */
 const KEY = 'saadho-playground-from';
 
-const from = () => {
+function from() {
   try {
     const { origin, pathname } = new URL(document.referrer);
     if (origin === window.location.origin && !pathname.startsWith('/playground')) sessionStorage.setItem(KEY, document.referrer);
@@ -13,13 +12,9 @@ const from = () => {
   try {
     return sessionStorage.getItem(KEY) ?? '/';
   } catch {
+    // No storage here
     return '/';
   }
-};
-
-/** The page of the site one came from; its front door when none is known. */
-export function useBack() {
-  const [back, setBack] = useState('/');
-  useEffect(() => setBack(from()), []);
-  return back;
 }
+
+export const BACK = from();

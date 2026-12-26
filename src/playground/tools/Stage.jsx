@@ -16,7 +16,7 @@ export function Stage({ Draw, name, state, props: { as, ...props }, on, wide, la
   useLayoutEffect(() => showAs(room.current, as));
   return (
     <div
-      className={cx('stage', `stage--${on}`, isDark && 'stage--dark', wide && 'stage--wide', className)}
+      className={cx('stage', `stage--${on}`, isDark && 'stage--dark', wide && 'stage--wide', wide === 'page' && 'stage--page', className)}
       data-nav={isDark ? 'dark' : undefined}
       style={picture && { '--picture': `url("${picture}")` }}
     >
