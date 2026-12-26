@@ -1,0 +1,51 @@
+/* Two rows to press (DoorsRow.jsx) */
+.doors-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.doors-row > li {
+  flex: 1 1 calc(50% - 10px);
+  display: grid;
+  min-width: min-content;
+}
+
+.doors-row__one {
+  --brand: 30px;
+  --pen: 26px;
+  --faces-at: start;
+  --faces-gap: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  color: var(--ink);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.doors-row__one svg {
+  color: var(--clay-600);
+}
+
+.doors-row__one::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 -3px;
+  height: 5px;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .doors-row__one:hover::after {
+    opacity: 1;
+  }
+}
+
+.doors-row__one:active {
+  color: var(--clay-600);
+}

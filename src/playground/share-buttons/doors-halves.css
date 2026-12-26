@@ -1,0 +1,49 @@
+/* One pill of two halves (DoorsHalves.jsx) */
+.doors-halves {
+  --gold: color-mix(in srgb, var(--pigment-gold) 26%, var(--paper-sheet));
+  display: flex;
+  border-radius: var(--r-pill);
+  background: var(--gold);
+}
+
+.doors-halves > li {
+  position: relative;
+  flex: 1 1 50%;
+}
+
+.doors-halves > li + li::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 2px);
+  left: -13px;
+  width: 26px;
+  height: 4px;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  rotate: 90deg;
+}
+
+.doors-halves__one {
+  --brand: 25px;
+  --pen: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  border-radius: var(--r-pill);
+  color: var(--clay-700);
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .doors-halves__one:hover {
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+  }
+}
+
+.doors-halves__one:active {
+  background: color-mix(in srgb, var(--pigment-gold) 26%, transparent);
+  transition-duration: var(--dur-press);
+}

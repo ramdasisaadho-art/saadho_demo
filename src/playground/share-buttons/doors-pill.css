@@ -1,0 +1,82 @@
+/* Two pills (DoorsPill.jsx) */
+.doors-pill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.doors-pill > li {
+  flex: 1 1 calc(50% - 6px);
+  display: grid;
+  min-width: min-content;
+}
+
+.doors-pill__one {
+  --brand: 25px;
+  --pen: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-inline: 10px;
+  border: 1px solid var(--clay-outline);
+  border-radius: var(--r-pill);
+  color: var(--clay-700);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur-release) var(--ease);
+}
+
+.doors-pill__one:active {
+  transform: scale(calc(1 - 0.025 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.doors-pill--clay .doors-pill__one--first {
+  border-color: transparent;
+  background: var(--clay-600);
+  color: var(--on-clay);
+}
+
+.doors-pill--clay .brand-icon {
+  color: var(--ochre-soft);
+}
+
+:is(.doors-pill--paper, .doors-pill--green) .doors-pill__one {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:is(.doors-pill--paper, .doors-pill--green) svg {
+  color: var(--clay-600);
+}
+
+.doors-pill--paper .doors-pill__one--first {
+  border-color: var(--clay-600);
+}
+
+.doors-pill--green .doors-pill__one--first {
+  border-color: color-mix(in srgb, var(--brand-whatsapp) 50%, transparent);
+}
+
+.doors-pill--green .brand-icon {
+  color: var(--brand-whatsapp);
+}
+
+@media (hover: hover) {
+  .doors-pill .doors-pill__one:hover {
+    border-color: var(--clay-500);
+  }
+
+  .doors-pill--clay .doors-pill__one--first:hover {
+    background: var(--clay-500);
+  }
+
+  .doors-pill--green .doors-pill__one--first:hover {
+    border-color: var(--brand-whatsapp);
+  }
+}
