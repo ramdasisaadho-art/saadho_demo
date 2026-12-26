@@ -1,0 +1,35 @@
+/* Why a talk is here (Why.jsx). What it stands in may set
+     --why-quiet, --why-ink   the kind of place, and what was found there
+     --why-lines              how many lines of that there may be */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: start;
+  gap: 1px 12px;
+  min-width: 0;
+}
+
+.why__name {
+  color: var(--why-quiet, var(--ink-2));
+  font-variant-numeric: tabular-nums;
+}
+
+.why__found {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  max-height: calc(var(--why-lines, 2) * 1lh + 3px);
+  color: var(--why-ink, var(--ink));
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.why__text {
+  display: block;
+  /* The brush's line lies under the letters */
+  padding-bottom: 3px;
+}
+
+.why__found:lang(hi) {
+  line-height: 1.5;
+}

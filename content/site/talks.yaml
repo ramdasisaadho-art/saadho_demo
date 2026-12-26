@@ -178,19 +178,11 @@ found:
     which: "{n} of {all}"
     next: The next time it is said
     talks: "{n} talks"
-  # A draft, for a card that opens (src/playground/found-in-card): over the other times it is said
-  why:
-    alsoSaid: Said again
-  # Drafts, for what is found in a film, opened (src/playground/found-beyond): how much more there is than what stands on
-  # its card; over the moments he says it at; and the way to the film found after this one, or before it
+  # Drafts, for what is found in a film, opened (src/studies/talks/found): how much more there is than what stands on its
+  # card, and, read aloud, the way to the film found after this one, or before it
   opened:
-    # In the line that stands under a title, not in the title itself
-    under: Under its title
     one: 1 more place
     more: "{n} more places"
-    saidOnce: He says it once
-    saidTwice: He says it twice
-    said: He says it {n} times
     next: The next talk
     before: The talk before
   # What is found, by where: the name of each group, and the way to every talk of the subject

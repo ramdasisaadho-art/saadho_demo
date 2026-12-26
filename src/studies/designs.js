@@ -58,6 +58,9 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindsMoments } from './talks/FindsMoments.jsx';
 import { FindsPlaces } from './talks/FindsPlaces.jsx';
+import { FindsCorner } from './talks/found/FindsCorner.jsx';
+import { FindsRoom } from './talks/found/FindsRoom.jsx';
+import { FindsStage } from './talks/found/FindsStage.jsx';
 import { FindCorner } from './talks/FindCorner.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
@@ -180,6 +183,12 @@ export const STUDIES = {
       moments: { Finds: FindsMoments },
       // A group for each kind of place, and a form for each group
       places: { Finds: FindsPlaces },
+      // Films that say why on their foot; pressed, the lights go down, and the film comes forward with all that was found
+      room: { Finds: FindsRoom },
+      // Films that say why under their title; opened, the film draws back into its corner and leaves a paper in its place
+      corner: { Finds: FindsCorner },
+      // A list, and beside it one film with all that was found in it, which stays; narrower, each opens in the list
+      stage: { Finds: FindsStage },
     },
   },
   talk: {

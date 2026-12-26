@@ -1,0 +1,67 @@
+/* What is found as films with their reason on them (FindsRoom.jsx) */
+.finds-room {
+  --films-apart: 26px;
+}
+
+@container found-films (min-width: 640px) {
+  .finds-room > .found-films__list {
+    row-gap: 40px;
+  }
+}
+
+/* While it is forward its place is empty */
+.finds-room [data-away] [data-settle='film'] {
+  visibility: hidden;
+}
+
+.room-card {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.room-card__film {
+  --sign: 38px;
+  --sail: 12px;
+  --sign-left: 12px;
+  --sign-bottom: 12px;
+  --sign-over: 1;
+}
+
+/* Why it is here, beside the sign to play. The dark under it is as high as the words are, and no darker than they need
+   on the lightest picture; over them it is gone in a line's height */
+.room-card__why {
+  --why-ink: var(--cream-light);
+  --why-quiet: var(--cream-light);
+  --fade: 34px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--fade) 16px 9px 62px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shade) 74%, transparent),
+    color-mix(in srgb, var(--shade) 70%, transparent) calc(100% - var(--fade)),
+    color-mix(in srgb, var(--shade) 38%, transparent) calc(100% - var(--fade) * 0.6),
+    color-mix(in srgb, var(--shade) 11%, transparent) calc(100% - var(--fade) * 0.22),
+    transparent
+  );
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+[data-away] .room-card__why {
+  opacity: 0;
+  transition: none;
+}
+
+.room-card .found-title {
+  margin-top: 12px;
+}
+
+.room-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+}
