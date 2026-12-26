@@ -126,7 +126,7 @@ function MoreWords({ first, words, said, openAll, finding, held }) {
   const fit = useWordsThatFit(line, [...subjects, { key: 'every' }], 'every');
   return (
     <div className="search-rise-more" data-open={held || finding || undefined} inert={!held && !finding}>
-      <SubjectWords ref={line} subjects={subjects} role="t-statement-m" fit={fit ?? []} className="search-rise-more__words">
+      <SubjectWords ref={line} subjects={subjects} role="t-statement-m" fit={fit?.keys ?? []} className="search-rise-more__words">
         <li data-key="every">
           <EveryWord words={words} onClick={openAll} />
         </li>
