@@ -1,0 +1,66 @@
+/* The film widens over two places (CardsWidens.jsx, placesInTwo.js). Its words keep to their own half, as wide as
+   they were, and what is asked has the other */
+.turning-list--widens {
+  --turns-apart: 44px 28px;
+}
+
+@media (min-width: 700px) {
+  .turning-list--widens .turning-list__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .turning--widens {
+    --lines-at-rest: 2;
+    --turns-opens: 800ms;
+    --turns-folds: 600ms;
+    --turns-room: 140ms;
+    --turns-sight: 1;
+    grid-row: var(--row);
+    grid-column: var(--column);
+    grid-template: 'film' auto 'words' auto / minmax(0, 1fr);
+    row-gap: 14px;
+  }
+
+  .turning--widens.is-open {
+    grid-template:
+      'film film' auto
+      'words more' auto
+      'kept more' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    padding-bottom: 14px;
+  }
+
+  .turning--widens.is-open.is-right {
+    grid-template-areas:
+      'film film'
+      'more words'
+      'more kept';
+  }
+
+  .turning--widens.is-open.is-unasked {
+    grid-template-areas:
+      'film film'
+      'words kept'
+      'words kept';
+  }
+
+  .turning--widens.is-open.is-unasked.is-right {
+    grid-template-areas:
+      'film film'
+      'kept words'
+      'kept words';
+  }
+
+  .turning--widens .turning__more {
+    padding-top: 6px;
+  }
+
+  /* No wider than lets all of it be seen between the bars, as a film that plays */
+  .turning--widens.is-open .turning__film {
+    width: min(100%, (100svh - var(--nav-h) - var(--bar-h, 0px) - 56px) * 16 / 9);
+  }
+
+  .turning--widens.is-open.is-right .turning__film {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,48 @@
+/* The film pushes (CardsPushes.jsx): film, then words. The words are as wide closed as open, so their lines never
+   change; closed, what the film will need is the page's margin */
+@media (min-width: 700px) {
+  .turning--pushes {
+    --film-open: 62cqw;
+    --words: calc(100cqw - var(--film-open) - var(--turns-gap));
+    --turns-opens: 760ms;
+    grid-template: 'film words' auto / 44cqw var(--words);
+  }
+
+  .turning--pushes.is-open {
+    grid-template:
+      'film words' auto
+      'film kept' 1fr
+      'more more' auto / var(--film-open) var(--words);
+  }
+
+  .turning--pushes .turning__kept {
+    padding-top: 10px;
+  }
+
+  .turning--pushes .turning__more {
+    padding-block: 26px 14px;
+  }
+
+  /* Beside each other, as they are asked one after another */
+  .turning--pushes .turning__questions {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 14px var(--turns-gap);
+  }
+
+  .turning--pushes .turning__all {
+    padding-left: 0;
+  }
+}
+
+/* A tablet: the words need more of the width */
+@media (min-width: 700px) and (max-width: 899px) {
+  .turning--pushes {
+    --film-open: 55cqw;
+    --lines-at-rest: 2;
+    grid-template-columns: 40cqw var(--words);
+  }
+
+  .turning--pushes .turning__questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
