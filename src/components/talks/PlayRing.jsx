@@ -26,7 +26,7 @@ export function PlayRing({ film, of, words, onPress, className, ref }) {
   const turn = useRef(0);
   const sign = useRef(null);
   const { at, isLed } = useRingPlace({ at: isOver ? 1 : (second ?? 0) / of, of, ring });
-  const { isRound, arrive } = useRounds(isWaiting);
+  const { isRound, arrive } = useRounds(isWaiting, isLed);
   const isAway = useAway(ring);
 
   // Reduced motion: the sign doesn't change its shape, it is another, and its light comes up

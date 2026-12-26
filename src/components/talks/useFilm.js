@@ -7,7 +7,7 @@ const ENDED = 0;
 const PLAYING = 1;
 const BUFFERING = 3;
 
-/** So long the film is waited for; after that it needs another press (a phone may not let it begin by itself). */
+/** So long a press waits for an answer; after that it needs another (a phone may not let the film begin by itself). */
 const WAITS_MS = 8000;
 
 /** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
@@ -51,13 +51,15 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const waits = useRef(null);
   const wait = useCallback((isWaiting) => {
     clearTimeout(waits.current);
-    if (isWaiting) waits.current = setTimeout(() => tell.current.onWaiting?.(false), WAITS_MS);
     tell.current.onWaiting?.(isWaiting);
   }, []);
 
   const play = useCallback(
     (second) => {
-      if (doing.current !== PLAYING) wait(true);
+      if (doing.current !== PLAYING) {
+        wait(true);
+        waits.current = setTimeout(wait, WAITS_MS, false);
+      }
       if (frame.current) {
         if (second !== undefined) command('seekTo', [second, true]);
         command('playVideo');

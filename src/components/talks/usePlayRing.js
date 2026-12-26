@@ -32,14 +32,15 @@ export function useRingPlace({ at, of, ring }) {
 /**
  * The light goes round the ring while the film is waited for: { isRound, arrive }. It never turns back halfway:
  * `arrive` is to be called each time it has come round, and lets it rest if the wait is over.
+ * isLed: it is on its way to another place, and sets out from there
  */
-export function useRounds(isWaiting) {
+export function useRounds(isWaiting, isLed) {
   const [isRound, setRound] = useState(false);
   useEffect(() => {
-    if (!isWaiting) return;
+    if (!isWaiting || isLed) return;
     const wait = setTimeout(() => setRound(true), SETS_OUT_MS);
     return () => clearTimeout(wait);
-  }, [isWaiting]);
+  }, [isWaiting, isLed]);
   return { isRound, arrive: () => !isWaiting && setRound(false) };
 }
 
