@@ -1,0 +1,140 @@
+/* A place unfolded, a line to each of its topics (PlaceLines.jsx). How it lies depends on the room it is given */
+.place-lines {
+  --gap: 24px;
+  --high: 40px;
+  position: relative;
+  container-type: inline-size;
+  text-align: start;
+}
+
+/* The names' column is as wide as the longest of them */
+.place-lines__place {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 20px;
+  margin-inline: calc(var(--gap) / -2);
+  padding-bottom: var(--after, 0px);
+  transition: visibility 0s;
+}
+
+.place-lines__topic {
+  display: contents;
+}
+
+.place-lines__words {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* They come from the top down, each as there is room for it */
+.place-lines__name,
+.place-lines__words {
+  transition:
+    opacity var(--dur) var(--ease-tone) calc(60ms + 50ms * var(--nth)),
+    translate var(--dur-draw) var(--ease) calc(60ms + 50ms * var(--nth));
+}
+
+@starting-style {
+  .place-lines__name,
+  .place-lines__words {
+    opacity: 0;
+    translate: 0 calc(-6px * var(--motion));
+  }
+}
+
+.place-lines__place[data-away] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  transition: visibility 0s var(--dur-quick);
+}
+
+[data-away] > .place-lines__topic > * {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.place-lines__one {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--high);
+  padding-inline: calc(var(--gap) / 2);
+  color: var(--line-word);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.place-lines__name > .place-lines__one {
+  color: var(--line-name);
+}
+
+.place-lines__one.is-on {
+  color: var(--line-on);
+}
+
+.place-lines__one[aria-disabled] > .place-lines__said {
+  opacity: 0.5;
+}
+
+/* The brush's line under the one that is chosen */
+.place-lines__one.is-on::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--gap) / 2) calc(50% - 16px);
+  height: 5px;
+  background: var(--line-on);
+  mask: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
+}
+
+.place-lines__said {
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.place-lines__one:active > .place-lines__said {
+  scale: calc(1 - 0.03 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.place-lines__one:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .place-lines__one:not([aria-disabled]):hover {
+    color: var(--line-on);
+  }
+}
+
+/* A finger's room */
+@media (pointer: coarse) {
+  .place-lines {
+    --high: 44px;
+  }
+}
+
+/* A topic's five words have one line on a tablet's paper too */
+@container (max-width: 799px) {
+  .place-lines__place {
+    --gap: 20px;
+    column-gap: 4px;
+  }
+}
+
+/* A phone: the name has its line, its words the next, and a little room before another */
+@container (max-width: 559px) {
+  .place-lines__place {
+    --high: 44px;
+    --gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .place-lines__name {
+    margin-bottom: -8px;
+  }
+
+  .place-lines__topic + .place-lines__topic > .place-lines__name {
+    margin-top: 6px;
+  }
+}

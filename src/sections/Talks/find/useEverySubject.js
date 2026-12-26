@@ -1,0 +1,44 @@
+import { useCallback, useRef, useState } from 'react';
+import { useEscape } from '#lib/hooks.js';
+
+/**
+ * Every subject, in the page itself: "Every subject" opens the five places in place of a row of words, and a place
+ * unfolds its lines (PlaceLines). isIt: whether they open so here; if not, null is all there is of it. Returns
+ *   isOpen, place: the name of the one that is unfolded, or null
+ *   opener, from: refs to what was pressed to open them, and to where the last press was, in px from the window's left
+ *   toggle(e):  the press on "Every subject": the five names alone; again, and the row is as it was
+ *   show(name): the press on a place: it unfolds instead of the one before; pressed again it folds
+ *   close(e):   all of it, by a press or without one. Esc does so too
+ */
+export function useEverySubject(isIt) {
+  const [isOpen, setOpen] = useState(false);
+  const [place, setPlace] = useState(null);
+  const opener = useRef(null);
+  const from = useRef(0);
+  const close = useCallback((e) => {
+    if (e) from.current = middleOf(e.currentTarget);
+    setOpen(false);
+    setPlace(null);
+  }, []);
+  useEscape(isOpen, () => close());
+  if (!isIt) return null;
+  return {
+    isOpen,
+    place,
+    opener,
+    from,
+    toggle: (e) => {
+      if (!isOpen) opener.current = e.currentTarget;
+      from.current = middleOf(e.currentTarget);
+      setPlace(null);
+      setOpen(!isOpen);
+    },
+    show: (name) => setPlace(name === place ? null : name),
+    close,
+  };
+}
+
+const middleOf = (el) => {
+  const { left, width } = el.getBoundingClientRect();
+  return left + width / 2;
+};

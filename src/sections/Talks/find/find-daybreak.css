@@ -63,7 +63,8 @@
 /* ---------- The sky ---------- */
 .find-daybreak__sky {
   position: absolute;
-  inset: 0;
+  /* While lines fold away (useRoomOpens) it reaches as far as one still sees them */
+  inset: 0 0 calc(-1 * var(--folds, 0px));
   overflow: hidden;
   background: var(--night);
   mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
@@ -75,7 +76,7 @@
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it */
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
-  translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
+  translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift) + var(--unfolds, 0px));
   transition: translate var(--sky);
 }
 
@@ -143,7 +144,7 @@
 .find-daybreak__night {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(var(--sun) - 20px);
+  height: calc(var(--sun) - 20px + var(--unfolds, 0px));
   background: linear-gradient(var(--night) 40%, transparent);
   opacity: 0;
   transition: opacity var(--dur-settle) var(--ease-tone);
@@ -312,7 +313,7 @@
 /* A phone's keyboard leaves little: what is found stands right under the tags there, and the paper comes up to it */
 @media (max-width: 599px) {
   .keeps-tags.is-answered .find-daybreak__sky::after {
-    top: calc(var(--search) + var(--field-h) + 20px);
+    top: calc(var(--search) + var(--field-h) + 20px + var(--unfolds, 0px));
     background: linear-gradient(transparent, var(--paper) 62px);
     opacity: 1;
   }

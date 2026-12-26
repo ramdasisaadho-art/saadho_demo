@@ -4,13 +4,30 @@
 .has-beads {
   --open: 126px;
   --rise: 34px;
+  /* The sky and the films go as one, as a place unfolds */
+  --opens: var(--unfold);
+  --sky: var(--opens);
 }
 
 .tags-beads {
   --off: 10px;
   /* Over and under the beads, for their light */
   --around: 18px;
+  display: flow-root;
   position: relative;
+}
+
+/* The lines of an open place begin right under the row, in the night: the sun sinks as far as they are high, so it stands
+   under them as it stood under the row */
+.tags-beads__lines {
+  --line-name: var(--cream-light);
+  --line-word: var(--on-dark);
+  --line-on: var(--pigment-gold);
+  /* The last line is on the night still, over the mountains */
+  --after: 40px;
+  --lead: calc(var(--open) - var(--off) - 38px - 18px);
+  width: min(100%, 720px);
+  margin: calc(-1 * var(--lead)) auto var(--lead);
 }
 
 .tags-beads > .bead-room {

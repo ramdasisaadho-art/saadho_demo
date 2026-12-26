@@ -19,7 +19,7 @@ import './search-rise.css';
  * Everything in it is there all the time, so a press halfway turns it from where it is.
  * What it is given: src/sections/Talks/find/README.md, "Its parts".
  */
-export function SearchRise({ words, search, choose, places, one, hint, openAll, field, finding, held, hold, begin, close }) {
+export function SearchRise({ words, search, choose, places, one, hint, openAll, every, field, finding, held, hold, begin, close }) {
   const root = useRef(null);
   const said = useRef(null);
   useHintComes(said, hint);
@@ -110,7 +110,7 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
           {!one && <span className="search-rise__gone">{last}</span>}
         </span>
         <span className="search-rise__every" inert={open}>
-          <EveryWord words={words} onClick={openAll} />
+          <EveryWord words={words} onClick={openAll} isOpen={every?.isOpen} />
         </span>
       </div>
     </div>
@@ -123,23 +123,26 @@ SearchRise.More = MoreWords;
 
 /** More of the words, in the room that opens under the tags: as many as stand in one line, "Every subject" last.
     said: how many of `first` the tags say already */
-function MoreWords({ first, words, said, openAll, finding, held }) {
+function MoreWords({ first, words, said, openAll, every, finding, held }) {
   const line = useRef(null);
   const subjects = quickWords({ first: first.slice(said), words });
   // A subject chosen on the sheet ends the search, and this word goes: the keyboard goes on to the same word in the pill
   const open = (e) => {
     const head = e.currentTarget.closest('[data-part="find"]');
     openAll(e);
+    if (every) return;
     document.querySelector('dialog:modal')?.addEventListener('close', () => {
       if (line.current?.closest('[inert]')) head.querySelector('.search-rise__every button')?.focus({ preventScroll: true });
     }, { once: true });
   };
   const fit = useWordsThatFit(line, [...subjects, { key: 'every' }], 'every');
+  // The room is the places', once they are open under the tags
+  const isShown = (held || finding) && !every?.isOpen;
   return (
-    <div className="search-rise-more" data-open={held || finding || undefined} inert={!held && !finding}>
+    <div className="search-rise-more" data-open={isShown || undefined} inert={!isShown}>
       <SubjectWords ref={line} subjects={subjects} role="t-statement-m" fit={fit?.keys ?? []} className="search-rise-more__words">
         <li data-key="every">
-          <EveryWord words={words} onClick={open} />
+          <EveryWord words={words} onClick={open} isOpen={every?.isOpen} />
         </li>
       </SubjectWords>
     </div>

@@ -25,7 +25,8 @@
 /* A finger's room */
 .bead--one::after,
 .bead__open::after,
-.bead__off::after {
+.bead__off::after,
+.bead__shut::after {
   content: '';
   position: absolute;
   inset: -3px -4px;
@@ -139,6 +140,15 @@
   padding-inline-end: 4px;
   border-radius: var(--r-pill);
   transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* It closes what the row has opened */
+.bead__shut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--high);
+  height: var(--high);
 }
 
 /* ---------- The keyboard, the pointer, the press ---------- */
