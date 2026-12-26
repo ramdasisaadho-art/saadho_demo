@@ -2,6 +2,7 @@
 import { readSection } from '#lib/readSection.js';
 import { talks } from './talks.js';
 import TalksPage from './TalksPage.jsx';
+import litInSight from './find/litInSight.js?raw';
 
 const { design, content, props } = await readSection(Astro, talks);
 const Study = Astro.locals.study;
@@ -14,6 +15,7 @@ const { rest, ...given } = props;
   ) : (
     <Fragment>
       <TalksPage client:load {...given} />
+      <script is:inline set:html={litInSight} />
       {rest.length > 0 && (
         <noscript>
           <ul class="container">{rest.map(({ id, title }) => <li><a href={`/talks/${id}`}>{title}</a></li>)}</ul>
