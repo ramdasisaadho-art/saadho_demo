@@ -25,3 +25,23 @@
 .lit-bead-sky__paper {
   background: var(--paper-painted);
 }
+
+/* What the beads are on paper */
+[data-on='paper'] :where(.bead-room) {
+  --bead-word: var(--ink-2);
+  --bead-lit: var(--ink);
+  --bead-glass: color-mix(in srgb, var(--pigment-umber) 11%, transparent);
+  --bead-glass-near: color-mix(in srgb, var(--pigment-umber) 20%, transparent);
+  --bead-ring: var(--clay-500);
+}
+
+[data-on='paper'] .bead-thread {
+  --gold: color-mix(in srgb, var(--pigment-umber) 82%, var(--pigment-gold));
+  --gold-light: var(--pigment-umber);
+  --bead-word: var(--ink-2);
+  --bead-glass-lit: var(--paper-sheet);
+}
+
+[data-on='paper'] .bead-thread__foot {
+  display: none;
+}

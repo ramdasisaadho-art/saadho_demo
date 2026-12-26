@@ -6,7 +6,10 @@ const drawn = (variant) => ({ go, state, ...props }) => (
 );
 
 export default {
+  title: 'Button',
   about: 'Something to do: a clay fill, a clay wash, or words alone.',
+  group: 'Buttons and marks',
+  uses: { primary: '/programs/mahashivratri', tint: '/talks', text: '/programs/mahashivratri' },
   on: ['paper', 'sand', 'night', 'bright', 'dark', 'painting'],
   states: { 'at rest': {}, near: { as: 'hover' }, pressed: { as: 'hover active' }, 'by keyboard': { as: 'focus-visible' }, 'not now': { disabled: true } },
   ways: [['at rest', 'near'], ['near', 'pressed'], ['pressed', 'near'], ['near', 'at rest']],

@@ -4,7 +4,11 @@ import { FoundStage } from './FoundStage.jsx';
 const drawn = (Finds) => ({ asked, opened, only }) => <FoundStage Finds={Finds} asked={asked} opened={opened} only={only} />;
 
 export default {
-  about: 'A talk that a search found: why it is here, in one line, and all of it once the card is opened in its own place.',
+  title: 'Found, and told in the card',
+  about: 'Why a search found this talk: a line at first, all of it once the card is opened.',
+  group: 'Search results',
+  uses: { corner: '/study/talks?found=corner' },
+  tile: { ends: '.found-films__list > :nth-child(2)' },
   on: ['paper', 'sand'],
   states: {
     bakti: { asked: 'bakti' },

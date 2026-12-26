@@ -1,35 +1,38 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
-import { prefersReducedMotion } from '#lib/motion.js';
 import { arrowsAlong } from './arrowsAlong.js';
-import { Bead, CloseBead, LastBead } from './Bead.jsx';
-import { useLightGoes } from './useLightGoes.js';
+import { Bead, CloseSign, LastBead } from './Bead.jsx';
+import { STRUNG } from './BeadThread.jsx';
+import { useGoes } from './useGoes.js';
+import { useInSight } from './useInSight.js';
+import { useLastComes } from './useLastComes.js';
 import './bead-row.css';
 
 /**
  * Subjects on one row of beads, one of them lit; the last opens every subject, and carries the one that was chosen
- * there. As the light goes from one bead to another it is seen to pass behind those between. Where there is no room
- * the row slides sideways, and the lit bead stays in sight at its edge; where that is the last, the others slide
- * beside it.
+ * there. Where there is no room the row slides sideways, and brings what is lit into sight.
  * beads:    [{ key, name, link, isLit, isPale, opens }];  last: the name on the last bead, null at rest
- * hasLast:  whether there is a last bead
- * close:    { label, onClick }: the row is what another has turned into, and the × that turns it back is its last. It stays
- *           in sight where the others slide
- * away:     it has turned into another, which stands in its place;  className, ref: the whole's
- * every, onOpen, onLetGo, takeOff, inPlace, light: Bead.jsx
+ * hasLast:  whether the last bead is there at rest too; else it comes with its subject, and goes with it
+ * close:    { label, onClick }: the row is what another has turned into, and an × beside it turns it back. It stays in sight
+ *           where the beads slide, and has no last bead
+ * away:     it has turned into another, which stands in its place;  ref: the whole's
+ * every, onOpen, onLetGo, takeOff, inPlace: Bead.jsx
+ * look:     how a bead is lit, and what the row does with it: { className, style, Light: what lies under each word,
+ *           Under: what lies under them all }. The playground has others (lit-bead, subject-beads)
+ *
+ * It says where the light is, for a light that goes from one to another: --at, the lit one's place in the row (0, 1, 2…;
+ * the last there was, once it is out), and each bead's own, --i; data-goes and --far (useGoes.js). As the page comes
+ * there is no data-goes: all is as it is to be, and nothing is played.
  */
-export function BeadRow({ beads, last, hasLast = true, every, onOpen, onLetGo, takeOff, inPlace, light, close, away, className, ref }) {
+export function BeadRow({ beads, last = null, hasLast = true, every, onOpen, onLetGo, takeOff, inPlace, close, away, look = STRUNG, ref }) {
+  const { className, style, Light, Under } = look;
   const row = useRef(null);
-  const lit = last ? 'last' : (beads.find(({ isLit }) => isLit)?.key ?? null);
-  useLightGoes(row, `${lit}|${last ?? ''}`);
-  // The open place, in a row that slides: so its neighbours are seen too, and can be pressed
-  const opened = close && !away ? lit : null;
-  useEffect(() => {
-    const one = opened && row.current.querySelector('li[data-lit]');
-    if (!one) return;
-    const slides = one.parentElement;
-    slides.scrollTo({ left: one.offsetLeft - (slides.clientWidth - one.offsetWidth) / 2, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
-  }, [opened]);
+  const place = useRef(null);
+  const lit = last ? beads.length : beads.findIndex(({ isLit }) => isLit);
+  const { at, goes, far } = useGoes(row, lit);
+  const { isShown, isLeaving, said } = useLastComes(place, !close && (hasLast || Boolean(last)), last);
+  // An open place goes to the middle, so its neighbours are seen too, and can be pressed
+  useInSight(row, `${lit}|${last ?? ''}`, { isMiddle: Boolean(close) });
   // What was pressed is gone: the keyboard goes on to the word it stood on
   const letGoLast = (e) => {
     const { currentTarget, detail } = e;
@@ -37,31 +40,23 @@ export function BeadRow({ beads, last, hasLast = true, every, onOpen, onLetGo, t
     if (!detail) currentTarget.previousElementSibling.focus({ preventScroll: true });
   };
   return (
-    <div className={cx('bead-room', close && 'bead-room--opened', className)} data-away={away || undefined} inert={away} ref={ref}>
-      <div className="bead-row" ref={row} data-last={last || close ? 'lit' : undefined} onKeyDown={arrowsAlong}>
-        <span className="bead-row__light" aria-hidden="true" />
+    <div className={cx('bead-room', close && 'bead-room--opened', className)} data-away={away || undefined} inert={away} data-goes={goes} style={{ ...style, '--at': at, '--far': far }} onKeyDown={arrowsAlong} ref={ref}>
+      <div className="bead-row" ref={row}>
         <ul className="bead-row__beads">
-          {beads.map(({ key, ...bead }) => (
-            <li key={key} data-lit={bead.isLit || undefined}>
-              <Bead {...bead} {...{ onLetGo, takeOff, light }} />
+          {Under && <li className="bead-row__under" aria-hidden="true"><Under /></li>}
+          {beads.map(({ key, ...bead }, i) => (
+            <li key={key} className="bead-row__one" style={{ '--i': i }} data-lit={bead.isLit || undefined}>
+              <Bead {...bead} {...{ onLetGo, takeOff, Light }} />
             </li>
           ))}
+          {isShown && (
+            <li ref={place} className="bead-row__one bead-row__last" style={{ '--i': beads.length }} data-lit={last ? '' : undefined} inert={isLeaving}>
+              <LastBead {...{ every, onOpen, takeOff, inPlace, isLeaving, Light }} name={isLeaving ? said : last} onLetGo={letGoLast} />
+            </li>
+          )}
         </ul>
-        {close && (
-          <div className="bead-row__last">
-            <CloseBead {...close} />
-          </div>
-        )}
-        {hasLast && !close && (
-          <div className="bead-row__last">
-            {/* Its room at rest, where the row has more: so the others stay where they are, whatever it carries */}
-            <span className="bead-row__room bead bead--last t-body-s" aria-hidden="true">
-              <span className="bead__open">{every}<span className="bead-row__sign" /></span>
-            </span>
-            <LastBead {...{ every, onOpen, takeOff, inPlace, light }} name={last} onLetGo={letGoLast} />
-          </div>
-        )}
       </div>
+      {close && <CloseSign {...close} />}
     </div>
   );
 }

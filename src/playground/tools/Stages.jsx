@@ -34,7 +34,7 @@ export function Stages({ piece, look }) {
     if (!way?.split('.').includes(state)) window.parent.dispatchEvent(new CustomEvent('playground:go', { detail: state }));
   }, [way]);
 
-  const versions = these(look.version, look.versions);
+  const versions = look.shown;
   const grounds = these(look.on, look.grounds);
   const states = onWay ? [onWay] : these(look.state, look.states);
   return (

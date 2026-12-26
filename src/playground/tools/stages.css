@@ -7,11 +7,8 @@
   min-height: var(--stages-h, 100dvh);
 }
 
+/* What fills its room has all of it: one under the other, never narrowed to stand beside another */
 .stages[data-wide] {
-  --stage-least: 22rem;
-}
-
-.stages[data-wide='page'] {
   --stage-least: 100%;
 }
 

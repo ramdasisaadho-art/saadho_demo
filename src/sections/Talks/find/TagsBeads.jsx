@@ -11,7 +11,7 @@ import './tags-beads.css';
 const BEADS = 6;
 
 /**
- * The way to subjects from the head: the first of them on small beads of dark glass, in one row right under
+ * The way to subjects from the head: the first of them on small beads of dark glass, on one thread right under
  * the search, in its night. The last is "Every subject", unless the search says it (everySaid). The head stays as
  * it is with one chosen (stays): its bead is lit, and what has none of its own stands on the last. While something is
  * searched for, a bead changes where it is looked for, and the words stay.
@@ -55,7 +55,7 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
     rows: () => root.current.querySelectorAll(':scope > .bead-room'),
     partsOf,
     chosen: one?.name,
-    chosenIn: (row) => row.querySelector('.bead--one[data-lit], [data-lit] > button'),
+    chosenIn: (row) => row.querySelector('.bead--one[data-lit], .bead--last[data-lit] button'),
   });
   return (
     // Its own top is where the first line of words would stand in the mist: the head measures by it
@@ -64,7 +64,7 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
         away={every.isOpen}
         beads={row.map((subject) => ({ key: subject.key, name: words.short[subject.key] ?? subject.name, link: linkOf(subject), isLit: subject.on, isPale: !subject.count }))}
         last={one && !inRow ? one.name : null}
-        hasLast={!everySaid || Boolean(one && !inRow)}
+        hasLast={!everySaid}
         every={words.subjects.every}
         takeOff={words.sentence.takeOff}
         onOpen={openAll}
@@ -86,9 +86,9 @@ TagsBeads.says = BEADS;
 TagsBeads.stays = true;
 TagsBeads.opens = true;
 
-/** Bead by bead: the glass, and what is in it and around it. The first of the one row becomes the first of the other. */
+/** Bead by bead: the glass, if it has one, and what is in it and around it. The first of the one row becomes the first of the other. */
 const partsOf = (room) =>
-  [...room.querySelectorAll('li > .bead, .bead-row__last > .bead:not(.bead-row__room)')].map((bead, pair) => {
+  [...room.querySelectorAll('.bead')].map((bead, pair) => {
     const glass = bead.querySelector('.bead__glass');
     return { pair, glass, words: [...bead.children].filter((el) => el !== glass) };
   });
