@@ -7,12 +7,15 @@ const HAND_MS = 4000;
 const FAR = 1.6;
 /** How much lower in the room than a sentence a word that was looked for comes to rest. */
 const LOWER = 0.12;
+/** Once what is being said comes this near to where it rests, so many rooms over and under it, the words go along again. */
+const NEAR = [0.12, 0.26];
 const KEYS = ['PageDown', 'PageUp', 'Home', 'End'];
 
 /**
  * The words go along with what is being said: the sentence that is lit rests where the stylesheet says (--rest, how far
  * down the room; --by, which part of it: its top 0, its middle 0.5). Someone who moves them by hand, or looks for a
- * word, is left where they are; the words go along again once what is being said has been in sight for a while.
+ * word, is left where they are, so one can read ahead; the words go along again once what is being said has come close to
+ * where it rests, and the hand has been still for a while.
  *
  * room, list: refs to what scrolls, and to the words in it: elements with data-piece
  * now:        the number of the sentence being said;  isOn: the words can be seen
@@ -25,6 +28,7 @@ const KEYS = ['PageDown', 'PageUp', 'Home', 'End'];
 export function useWordsAlong({ room, list, now, isOn, looked, look, isHeld, isPlaying }) {
   const [isFree, setFree] = useState(false);
   const [isSeen, setSeen] = useState(true);
+  const [isNear, setNear] = useState(true);
   const hand = useRef(-Infinity);
   const motion = useRef(null);
   const pieceOf = useCallback((n) => list.current?.querySelector(`[data-piece="${n}"]`), [list]);
@@ -92,17 +96,21 @@ export function useWordsAlong({ room, list, now, isOn, looked, look, isHeld, isP
     return () => ['wheel', 'touchmove', 'keydown'].forEach((type) => el.removeEventListener(type, moved, on));
   }, [isOn, room, halt]);
 
-  // Whether what is being said is in sight
+  // Whether what is being said is in sight, and whether it is close to its place
   useEffect(() => {
     const piece = isOn && pieceOf(now);
     if (!piece) return;
     const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { root: room.current, rootMargin: '-8% 0px -20%' });
-    watch.observe(piece);
-    return () => watch.disconnect();
+    const rest = Number(getComputedStyle(room.current).getPropertyValue('--rest'));
+    const over = Math.max(0, rest - NEAR[0]) * 100;
+    const under = Math.max(0, 1 - rest - NEAR[1]) * 100;
+    const close = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { root: room.current, rootMargin: `-${over}% 0px -${under}%` });
+    [watch, close].forEach((one) => one.observe(piece));
+    return () => [watch, close].forEach((one) => one.disconnect());
   }, [isOn, now, room, pieceOf]);
 
   useEffect(() => {
-    if (!isOn || !isFree || !isSeen || !isPlaying || isHeld) return;
+    if (!isOn || !isFree || !isNear || !isPlaying || isHeld) return;
     let wait;
     const join = () => {
       const left = hand.current + HAND_MS - performance.now();
@@ -111,7 +119,7 @@ export function useWordsAlong({ room, list, now, isOn, looked, look, isHeld, isP
     };
     join();
     return () => clearTimeout(wait);
-  }, [isOn, isFree, isSeen, isPlaying, isHeld]);
+  }, [isOn, isFree, isNear, isPlaying, isHeld]);
 
   // Another width, or the letters have come: the sentence stays where it was
   const steady = useRef({});

@@ -17,11 +17,11 @@ const PEN = {
   widen: [20, 'M11.6 3.3Q14.2 2.9 16.9 3.2 17.2 5.8 16.8 8.4M16.6 3.5Q14.2 5.7 11.9 8.2M8.4 16.7Q5.8 17.1 3.1 16.8 2.8 14.2 3.2 11.6M3.4 16.5Q5.8 14.3 8.1 11.8'],
 };
 
-/** The names of all the signs. */
-export const PEN_NAMES = Object.keys(PEN);
-
 /** Each stroke of the pen is a path of its own, so that one may move. */
 const strokesOf = (path) => path.split(/(?=M)/);
+
+/** The names of all the signs. */
+export const PEN_NAMES = Object.keys(PEN);
 
 /** name: one of PEN. Its size is the parent's to set (--pen, 20px without). */
 export function PenIcon({ name, className }) {
