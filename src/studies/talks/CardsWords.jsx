@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
@@ -7,16 +7,15 @@ import { SaveTalk } from '#components/talks/SaveTalk.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkOnward, TalkOpen, TalkQuestion, TalkSubjects } from '#components/talks/TalkWords.jsx';
-import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { inHindiLetters, langOf, lengthInWords, monthOf, say, timeOf } from '#lib/talks/tell.js';
 import { makeRoom } from './makeRoom.js';
 import { restOf } from './restOf.js';
-import { settle } from './settle.js';
 import { unroll } from './unroll.js';
 import { useColumns } from './useColumns.js';
 import { useCutAt } from './useCutAt.js';
+import { useGrowingFilm } from './useGrowingFilm.js';
 import { useOpenTalks } from './useOpenTalks.js';
 import './cards-words.css';
 
@@ -27,8 +26,10 @@ const FIRST = 3;
 /**
  * The talks with what they are about before anything is pressed. The words lead, and the film stands
  * whole beside them: three of its sides are a film's, and the one its words stand by grows out of the
- * paper. On a phone the newest has its words under its film, the others are rows, and one of them grows
- * to the large card while its film plays.
+ * paper. On a phone the newest has its words under its film, the others are rows.
+ *
+ * A film that is played has room: its card grows where it stands, as wide as the list, or over two of its three
+ * columns, with its words under the film (useGrowingFilm). The newest, large already, stays as it is there.
  *
  * One line runs through the film: on it stand the sign to play, the film's length and, beside it, the two
  * ways on. A button leads to the talk's page, as the title does, and "Details", quieter, unfolds the card.
@@ -47,25 +48,36 @@ const FIRST = 3;
 export function CardsWords({ talks, lead, cell }) {
   const list = useRef(null);
   const { open, turn } = useOpenTalks(talks);
-  useColumns(list);
+  const { flow, inTheWay } = useColumns(list);
+  // What is open over a card whose film grows, and in its way
+  const folds = useCallback(
+    (card) => {
+      const cards = inTheWay(card);
+      return { cards, fold: () => cards.forEach((el) => turn(el.dataset.talk)) };
+    },
+    [inTheWay, turn],
+  );
   return (
     <TalkList className="cards-words" ref={list} lead={lead} cell={cell}>
       {talks.map((talk, i) => (
-        <CardWords key={talk.id} talk={talk} large={lead && !i} soon={!i} open={open.has(talk.id)} onTurn={turn} />
+        <CardWords key={talk.id} talk={talk} large={lead && !i} soon={!i} open={open.has(talk.id)} onTurn={turn} placed={flow} folds={folds} />
       ))}
     </TalkList>
   );
 }
 CardsWords.needsTexts = true;
 
-function CardWords({ talk, large, soon, open, onTurn }) {
+function CardWords({ talk, large, soon, open, onTurn, placed, folds }) {
   const { words } = useTalksContext();
   const id = useId();
   const card = useRef(null);
   const button = useRef(null);
   const says = useRef(null);
   const cutAt = useCutAt(says);
-  const { film, ...place } = useTalkFilm(talk);
+  const { film, ...place } = useGrowingFilm(talk, card, { placed, folds });
+  // The whole still, over the one that melts, for as long as it is seen
+  const [whole, setWhole] = useState(false);
+  if (film.on && !whole) setWhole(true);
   const { summary, questions = [] } = talk;
   // The question it says at rest isn't asked twice
   const asked = summary ? questions : questions.slice(1);
@@ -76,13 +88,15 @@ function CardWords({ talk, large, soon, open, onTurn }) {
   // Open, its title and its film keep the place they had, as widths and words change
   useLayoutEffect(() => {
     if (!open) return;
-    const watch = new ResizeObserver(() => {
+    const measure = () => {
       const now = restOf(card.current);
       setRest((was) => (Object.keys(now).every((key) => now[key] === was[key]) ? was : now));
-    });
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
     watch.observe(card.current);
     return () => watch.disconnect();
-  }, [open]);
+  }, [open, film.on]);
 
   /** The card changes where it stands, and everything glides to its new place. */
   function change(apply) {
@@ -103,13 +117,6 @@ function CardWords({ talk, large, soon, open, onTurn }) {
     if (isBack) part('text').animate({ opacity: [0, 1] }, light);
   }
 
-  // On a phone the row grows to its film and folds after it; elsewhere nothing changes its place
-  function turnFilm(apply) {
-    if (large || !window.matchMedia('(max-width: 699px)').matches) return change(apply);
-    const other = card.current.parentElement.querySelector('.card-words--row.has-film');
-    settle(card.current, apply, other && other !== card.current ? [other] : []);
-  }
-
   function turn() {
     // What had the keyboard's focus may be about to go
     if (open && document.activeElement.closest('.card-words__kept, .card-words__more')) button.current.focus({ preventScroll: true });
@@ -125,21 +132,21 @@ function CardWords({ talk, large, soon, open, onTurn }) {
     <article
       className={cx('card-words', 'arrive', large ? 'card-words--large' : 'card-words--row', film.on && 'has-film', open && 'is-open', first.length > 0 && 'is-asked')}
       ref={card}
+      data-talk={talk.id}
       style={{ '--words-rest': `${rest.words}px`, '--film-rest': `${rest.film}px`, '--says-rest': `${rest.says}px`, '--cut-at': `${cutAt ?? 0}px` }}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !(open || film.on)) return;
         e.stopPropagation();
         if (open) turn();
-        else turnFilm(film.stop);
+        else film.stop();
       }}
     >
       <div className="card-words__film" data-settle="film">
-        <Film film={{ ...film, play: (from) => turnFilm(() => film.play(from)) }} {...place} soon={soon}>
-          {!film.on && (
-            <span className="card-words__length t-label" aria-hidden="true">
-              {timeOf(talk.seconds)}
-            </span>
-          )}
+        <Film film={film} {...place} soon={soon}>
+          {whole && <img className="card-words__whole" src={`/talks/stills/${talk.id}.avif`} alt="" decoding="sync" onTransitionEnd={() => setWhole(film.on)} />}
+          <span className="card-words__length t-label" aria-hidden="true">
+            {timeOf(talk.seconds)}
+          </span>
         </Film>
       </div>
       <div className="card-words__text" data-settle="words">
@@ -173,7 +180,7 @@ function CardWords({ talk, large, soon, open, onTurn }) {
             </button>
           </div>
           {film.on && (
-            <button type="button" className="card-words__shut" onClick={() => turnFilm(film.stop)}>
+            <button type="button" className="card-words__shut" onClick={film.stop}>
               <PenIcon name="close" />
               {words.card.closeFilm}
             </button>
