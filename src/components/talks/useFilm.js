@@ -5,6 +5,8 @@ const PLAYER = 'https://www.youtube-nocookie.com';
 const ENDED = 0;
 const PLAYING = 1;
 const BUFFERING = 3;
+/** How long after its page has come the player may take to say that it plays, in ms: one that may not begin by itself never does. */
+const PATIENCE = 1500;
 
 /** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
 let stopOther = null;
@@ -17,22 +19,25 @@ let stopOther = null;
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
+ * onEnd:   () => void, at its end, instead of taking the player away: then that is to be done with stop()
  * Returns:
  *   on           the player is there (draw its frame)
+ *   begun        there is something to see in it: until then its still may stay in sight
  *   play(from)   starts it at a second, or goes on with one that was paused
  *   pause()      holds it where it is
  *   isPlaying()  whether it plays right now
  *   stop()       takes the player away
  *   frame        the <iframe>'s props
  */
-export function useFilm({ talk, onTime, onPlaying }) {
+export function useFilm({ talk, onTime, onPlaying, onEnd }) {
   const [from, setFrom] = useState(null);
+  const [begun, setBegun] = useState(false);
   const frame = useRef(null);
   // What it last said it was doing
   const doing = useRef(null);
   const tell = useRef({});
   useEffect(() => {
-    tell.current = { onTime, onPlaying };
+    tell.current = { onTime, onPlaying, onEnd };
   });
   const on = from !== null;
 
@@ -55,6 +60,13 @@ export function useFilm({ talk, onTime, onPlaying }) {
   );
   const pause = useCallback(() => command('pauseVideo'), [command]);
 
+  // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
+  const asked = useRef([]);
+  const onLoad = () => {
+    asked.current = [0, 200, 600, 1200, 1800].map((wait) => setTimeout(() => say({ event: 'listening', id: 1 }), wait));
+    asked.current.push(setTimeout(() => setBegun(true), PATIENCE));
+  };
+
   useEffect(() => {
     if (!on) return;
     const heard = (e) => {
@@ -68,29 +80,26 @@ export function useFilm({ talk, onTime, onPlaying }) {
       if (info?.currentTime) tell.current.onTime?.(info.currentTime);
       if (info?.playerState !== undefined) {
         doing.current = info.playerState;
+        if (doing.current === PLAYING) setBegun(true);
         // While it waits for more of the film it goes on as it was
         if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
       }
-      if (info?.playerState === ENDED) stop();
+      if (info?.playerState === ENDED) (tell.current.onEnd ?? stop)();
     };
     window.addEventListener('message', heard);
     return () => {
       window.removeEventListener('message', heard);
+      asked.current.forEach(clearTimeout);
       doing.current = null;
+      setBegun(false);
       tell.current.onPlaying?.(false);
       if (stopOther === stop) stopOther = null;
     };
   }, [on, stop]);
 
-  // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
-  const asked = useRef([]);
-  useEffect(() => () => asked.current.forEach(clearTimeout), []);
-  const onLoad = () => {
-    asked.current = [0, 600, 1800].map((wait) => setTimeout(() => say({ event: 'listening', id: 1 }), wait));
-  };
-
   return {
     on,
+    begun: on && begun,
     play,
     pause,
     isPlaying: () => doing.current === PLAYING,

@@ -48,6 +48,81 @@
   overflow-anchor: none;
 }
 
+/* ---------- A film that is played ----------
+   It has room (useGrowingFilm.js; the places it takes are at the end of this file). Its still goes with it as
+   it grows, and becomes whole where it had melted; the player shows once there is something to see in it */
+.card-words.has-film {
+  /* As wide as lets all of it be seen between the bars; its foot may come into the light of the coin's rim */
+  --film-most: calc((100svh - var(--nav-h) - var(--bar-h, 0px) - var(--tabbar-room, 0px) + 16px) * 16 / 9);
+  --film-wide: min(100%, max(var(--film-most), 440px));
+  --sign-light: 0;
+  scroll-margin-top: calc(var(--nav-h) + var(--bar-h, 0px) + 8px);
+}
+
+.card-words .card-words__whole {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  mask-image: none;
+  translate: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.card-words.has-film .card-words__whole {
+  opacity: 1;
+}
+
+@starting-style {
+  .card-words.has-film .card-words__whole {
+    opacity: 0;
+  }
+}
+
+.card-words .film__frame {
+  z-index: 1;
+  transition-duration: var(--dur);
+}
+
+.card-words .film:not(.has-begun) .film__frame {
+  opacity: 0;
+}
+
+/* The sign and the length go at once, as large as they were; back in the row they wait until the film is near
+   its size */
+.card-words .film__sign {
+  transition:
+    translate var(--mist-pace),
+    opacity var(--dur) var(--ease-tone) var(--dur-fold),
+    background-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+}
+
+.has-film .film__play {
+  transition: visibility 0s linear var(--dur);
+}
+
+.has-film :is(.film__sign, .card-words__length) {
+  scale: calc(1 / var(--from, 1));
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.has-film .film__sign {
+  transform-origin: calc(var(--sign-left) * -1) calc(100% + var(--sign-bottom));
+}
+
+.has-film .card-words__length {
+  transform-origin: calc(100% + var(--length-right, 10px)) calc(100% + var(--length-bottom));
+  opacity: 0;
+}
+
+/* The words that go, on a sheet of their own (settle.js) */
+.card-words.leaves::before {
+  display: none !important;
+}
+
 /* Its melted side has no corners to round: Safari would draw their edge, a hair's breadth of the picture */
 .card-words:not(.has-film) .film {
   border-radius: var(--film-round, var(--r-md) var(--r-md) 0 0);
@@ -320,7 +395,9 @@
 
 .card-words__length {
   translate: var(--length-to, var(--sign-to, none));
-  transition: translate var(--mist-pace);
+  transition:
+    translate var(--mist-pace),
+    opacity var(--dur) var(--ease-tone) var(--dur-fold);
 }
 
 /* ---------- The film stays ----------
@@ -340,6 +417,7 @@
   content: '';
   display: var(--stand-in, none);
   grid-area: 1 / 1;
+  width: var(--film-wide, auto);
   aspect-ratio: 16 / 9;
   margin-inline: calc(var(--lead-bleed, 0px) * -1);
 }
@@ -513,20 +591,6 @@
     grid-area: 1 / 1;
   }
 
-  /* Under the words, which keep their place as it comes and goes with the film */
-  .card-words__foot {
-    position: relative;
-  }
-
-  .card-words__shut {
-    position: absolute;
-    top: 100%;
-  }
-
-  .has-film .card-words__kept {
-    padding-top: 58px;
-  }
-
   /* The mist that rises: a melt of its own, which waits under the film's foot (--mist-room) */
   .card-words {
     --mist: 12.5cqw;
@@ -630,14 +694,6 @@
     padding-top: 28px;
   }
 
-  [data-wide] .card-words--row .card-words__shut {
-    position: static;
-  }
-
-  [data-wide] .card-words--row.has-film .card-words__kept {
-    padding-top: 14px;
-  }
-
   [data-wide] .card-words--row:is(.is-open, .has-film) {
     --film-w: calc((100vw - 2 * var(--gutter)) / 3);
     --film-place: sticky;
@@ -661,7 +717,8 @@
   }
 
   [data-wide] [data-flows] .card-words--row {
-    grid-area: 1 / var(--column);
+    grid-row: 1;
+    grid-column-start: var(--column);
     margin-top: var(--top);
   }
 
@@ -711,6 +768,72 @@
 
   .talk-list--cell .card-words--large .card-words__text {
     padding-top: calc(var(--cell-h, 0px) + 32px);
+  }
+}
+
+/* ---------- The places a film that plays takes ----------
+   As wide as the list, its words under it, as on a phone. In three columns over two of them (useColumns.js): the
+   newest stands over two already, its words in the third */
+@media (min-width: 700px) {
+  .card-words.has-film {
+    --film-w: calc(100vw - 2 * var(--gutter));
+    --film-place: sticky;
+    --film-top: var(--under-header);
+    --film-rows: 1 / -1;
+    --film-over: 1;
+    --stand-in: flex;
+    grid-template: auto auto auto / minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .card-words.has-film .card-words__film {
+    grid-column: 1;
+    width: var(--film-wide);
+    margin-top: 0;
+  }
+
+  .card-words.has-film .card-words__text {
+    grid-area: 2 / 1;
+    margin-top: 0;
+  }
+
+  .card-words.has-film .card-words__title {
+    margin-top: 14px;
+  }
+
+  .card-words.has-film .card-words__more {
+    grid-area: 3 / 1;
+    margin-top: 0;
+    padding-top: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-wide] .card-words--row.has-film {
+    --film-w: calc((100vw - 2 * var(--gutter)) * 2 / 3);
+    grid-column-end: span 2;
+  }
+
+  [data-wide] .card-words--large.has-film {
+    --film-place: relative;
+    --film-rows: 1;
+    --film-over: auto;
+    --stand-in: none;
+    --film-wide: 100%;
+    grid-template: auto 1fr / calc((200% - 36px) / 3) minmax(0, 1fr);
+  }
+
+  [data-wide] .card-words--large.has-film .card-words__text {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+  }
+
+  [data-wide] .card-words--large.has-film .card-words__title {
+    margin-top: 0;
+  }
+
+  [data-wide] .card-words--large.has-film .card-words__more {
+    grid-area: 2 / 1;
   }
 }
 

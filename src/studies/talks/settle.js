@@ -3,24 +3,38 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 const seen = (el) => el.getBoundingClientRect();
 const part = (card, name) => card.querySelector(`[data-settle="${name}"]`);
+const FLOATS = ['fixed', 'sticky', 'absolute'];
 
-/** Everything on the page that stands under `el`, and so is moved when it grows. */
-export function under(el) {
+/** What stands on the page beside `el` and beside all it is in: before it, or after it. */
+function beside(el, next) {
   const all = [];
   for (let at = el; at && at !== document.body; at = at.parentElement) {
-    for (let next = at.nextElementSibling; next; next = next.nextElementSibling) {
-      if (!['fixed', 'sticky', 'absolute'].includes(getComputedStyle(next).position)) all.push(next);
+    for (let one = at[next]; one; one = one[next]) {
+      if (!FLOATS.includes(getComputedStyle(one).position)) all.push(one);
     }
   }
   return all;
 }
 
-/** A card's film as it is seen now, part way or not: its place on the card, its cut, its width in the layout. */
-function filmOf(card) {
-  const film = part(card, 'film');
-  const box = seen(film);
-  const on = seen(card);
-  return { film, left: box.left - on.left, top: box.top - on.top, width: box.width, laid: film.offsetWidth, clip: getComputedStyle(film).clipPath };
+/** Everything on the page that stands under `el`, and so is moved when it grows. */
+export const under = (el) => beside(el, 'nextElementSibling');
+const over = (el) => beside(el, 'previousElementSibling');
+
+/** Where an element is laid in the window, whatever glide it is on. */
+function laid(el) {
+  let [x, y] = [-window.scrollX, -window.scrollY];
+  for (let at = el; at; at = at.offsetParent) {
+    x += at.offsetLeft;
+    y += at.offsetTop;
+  }
+  return { x, y };
+}
+
+/** A part of a card as it is seen now, part way or not: its place on the card, its cut, its width in the layout. */
+function onCard(el) {
+  const box = seen(el);
+  const on = seen(el.closest('article'));
+  return { left: box.left - on.left, top: box.top - on.top, width: box.width, laid: el.offsetWidth, clip: getComputedStyle(el).clipPath };
 }
 
 /* What a card's own film and words are doing: another press on that card takes it from there */
@@ -28,7 +42,27 @@ const playing = new WeakMap();
 const play = (el, ...how) => {
   playing.get(el)?.cancel();
   playing.set(el, el.animate(...how));
+  return playing.get(el);
 };
+
+/** A card's words as they are now, to go by light where the new ones come: a sheet of the card's own, so they look the same on it. */
+function leaving(card) {
+  const words = part(card, 'words');
+  const { left, top, width } = onCard(words);
+  const sheet = card.cloneNode(false);
+  const copy = words.cloneNode(true);
+  [copy, ...copy.querySelectorAll('[id], [data-settle]')].forEach((el) => {
+    el.removeAttribute('id');
+    el.removeAttribute('data-settle');
+  });
+  sheet.append(copy);
+  sheet.inert = true;
+  sheet.ariaHidden = 'true';
+  sheet.className += ' leaves';
+  sheet.style.cssText += `position: absolute; grid-area: auto; inset: ${top}px auto auto ${left}px; width: ${width}px; display: block; margin: 0; padding: 0; border: 0; transition: none; pointer-events: none`;
+  copy.style.cssText = 'margin: 0; padding: 0';
+  return { sheet, left, top, width, opacity: getComputedStyle(words).opacity };
+}
 
 /**
  * A card grows or folds where it stands, and all that has to make room glides to its new place. Each
@@ -36,63 +70,110 @@ const play = (el, ...how) => {
  *
  * card:    the card, a child of the list
  * change:  sets the state
- * others:  cards that fold as it opens
+ * others:  cards that fold as it opens, of this list or another
  * stays:   the page is left as it is, unless a card that folds would be out of sight above. Without it
  *          the page is moved so that the card comes wholly into sight (its scroll-margin says how far
- *          from the edges that is)
+ *          from the edges that is), or with its top there, if it is too long
+ * holds:   this keeps its place on the screen instead, for a card that folds out of sight
+ * placed:  () => void, once the state is set: where script has a part in where the cards stand
+ * pace:    { duration, easing }, if not a sheet's
+ * passes:  its words pass from the old lines to the new by light, on their way with the film, where they
+ *          are laid anew. Without it they are gone at once, and come by light
  * A card's film is marked data-settle="film", its words data-settle="words", and those that stand apart
- * from them, if it has any, data-settle="more".
+ * from them, if it has any, data-settle="more". The film is given --from, the scale it begins at.
  *
  * Reduced motion: everything takes its new place at once, and the cards that changed come up by light.
  */
-export function settle(card, change, others = [], { stays = false } = {}) {
-  const list = card.parentElement;
-  const cards = [...list.children];
+export function settle(card, change, others = [], { stays = false, holds, placed, pace, passes = false } = {}) {
   const changing = [card, ...others];
-  const below = under(list);
-  // Where things are laid, whatever glide they are on
-  const measure = () => ({ tops: cards.map((el) => el.offsetTop - window.scrollY), foot: list.offsetTop + list.offsetHeight - window.scrollY });
+  const lists = [...new Set(changing.map((el) => el.parentElement))];
+  const cards = lists.flatMap((list) => [...list.children]);
+  const around = [...new Set(lists.flatMap((list) => [...over(list), ...under(list)]))].filter((el) => !lists.some((list) => el.contains(list)));
+  const everything = [...cards, ...around];
+  const measure = () => new Map(everything.map((el) => [el, laid(el)]));
   const was = measure();
-  const films = changing.map(filmOf);
-  const { top, height } = seen(card);
+  const { height } = seen(card);
+  const films = changing.map((el) => ({ el: part(el, 'film'), on: el, ...onCard(part(el, 'film')) }));
+  const isStill = prefersReducedMotion();
+  const left = passes && !isStill ? changing.map(leaving) : [];
 
   flushSync(change);
+  placed?.();
   changing.forEach((el) => ['film', 'words', 'more'].forEach((name) => playing.get(part(el, name))?.cancel()));
 
   const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(card);
-  const now = seen(card);
+  const now = { top: laid(card).y, height: seen(card).height };
   const highest = parseFloat(scrollMarginTop);
   const lowest = window.innerHeight - parseFloat(scrollMarginBottom) - now.height;
   const keeps = stays && (now.height > height || now.top >= highest);
-  if (!keeps) window.scrollTo({ top: window.scrollY + now.top - Math.max(highest, stays ? highest : Math.min(top, lowest)), behavior: 'instant' });
+  const by = holds ? laid(holds).y - was.get(holds).y : now.top - Math.max(highest, stays ? highest : Math.min(was.get(card).y, lowest));
+  if (holds || !keeps) window.scrollTo({ top: window.scrollY + by, behavior: 'instant' });
 
   const tone = token('--ease-tone');
-  if (prefersReducedMotion()) {
+  if (isStill) {
     changing.forEach((el) => play(el, { opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: tone }));
     return;
   }
-  const pace = { duration: ms('--dur-unfold'), easing: token('--ease-unfold') };
+  const way = pace ?? { duration: ms('--dur-unfold'), easing: token('--ease-unfold') };
 
   const is = measure();
+  const wayOf = (el) => ({ x: was.get(el).x - is.get(el).x, y: was.get(el).y - is.get(el).y });
+  // Beside others, a card that changes doesn't glide as a whole but part by part: its film goes over the
+  // one that makes room for it, and its words lie under that one until it has gone by
+  const inColumns = new Set(cards.map((el) => is.get(el).x)).size > 1;
   // Over what opens above it, as a sheet drawn off it: so it has the page's paper while it glides
-  const glide = (el, by) => {
+  const glide = (el, { x, y }) => {
     const box = seen(el);
-    const inSight = Math.min(box.top, box.top + by) < window.innerHeight && Math.max(box.bottom, box.bottom + by) > 0;
-    if (!by || !inSight) return;
-    el.animate({ transform: [`translateY(${by}px)`, 'none'] }, { ...pace, composite: 'add' });
-    if (cards.includes(el)) el.animate({ background: Array(2).fill('var(--paper-grain), var(--paper)') }, pace);
+    const inSight = Math.min(box.top, box.top + y) < window.innerHeight && Math.max(box.bottom, box.bottom + y) > 0;
+    if (!(x || y) || !inSight) return;
+    el.animate({ transform: [`translate(${x}px, ${y}px)`, 'none'] }, { ...way, composite: 'add' });
+    if (cards.includes(el)) el.animate({ background: Array(2).fill('var(--paper-grain), var(--paper)'), zIndex: [1, 1] }, way);
   };
-  cards.forEach((el, i) => glide(el, was.tops[i] - is.tops[i]));
-  below.forEach((el) => glide(el, was.foot - is.foot));
+  everything.forEach((el) => {
+    if (!(inColumns && changing.includes(el))) glide(el, wayOf(el));
+  });
 
-  for (const { film, left, top, width, laid, clip } of films) {
-    const to = filmOf(film.closest('article'));
-    const move = { transform: [`translate(${left - to.left}px, ${top - to.top}px) scale(${width / to.width})`, 'none'], transformOrigin: ['0 0', '0 0'] };
+  const cardWay = (el) => (inColumns ? wayOf(el) : { x: 0, y: 0 });
+  for (const film of films) {
+    const to = onCard(film.el);
+    const { x, y } = cardWay(film.on);
+    // For what lies on it and goes with the press: how much smaller it all is there at first
+    film.el.style.setProperty('--from', film.width / to.width);
+    const move = {
+      transform: [`translate(${film.left - to.left + x}px, ${film.top - to.top + y}px) scale(${film.width / to.width})`, 'none'],
+      transformOrigin: ['0 0', '0 0'],
+      zIndex: [2, 2],
+    };
     // The cut round the film is told in the film's own measure, which is scaled with it
-    if (clip !== 'none') move.clipPath = [clip.replace(/([\d.]+)px/g, (_, px) => `${(px * to.width) / laid}px`), to.clip];
-    play(film, move, pace);
+    if (film.clip !== 'none') move.clipPath = [film.clip.replace(/([\d.]+)px/g, (_, px) => `${(px * to.width) / film.laid}px`), to.clip];
+    play(film.el, move, way);
   }
-  // By light: nothing at first, while the rest is on its way
-  const words = changing.flatMap((el) => [part(el, 'words'), part(el, 'more')].filter(Boolean));
-  words.forEach((el) => play(el, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: pace.duration + 120, easing: tone }));
+
+  if (!passes) {
+    // By light: nothing at first, while the rest is on its way
+    const words = changing.flatMap((el) => [part(el, 'words'), part(el, 'more')].filter(Boolean));
+    words.forEach((el) => play(el, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: way.duration + 120, easing: tone }));
+    return;
+  }
+  changing.forEach((el, i) => {
+    const old = left[i];
+    const words = part(el, 'words');
+    const to = onCard(words);
+    const { x, y } = cardWay(el);
+    const [dx, dy] = [old.left - to.left + x, old.top - to.top + y];
+    // The same lines, only elsewhere
+    if (Math.abs(old.width - to.width) < 1) {
+      play(words, { transform: [`translate(${dx}px, ${dy}px)`, 'none'] }, way);
+      return;
+    }
+    const more = part(el, 'more');
+    for (const one of [words, more].filter(Boolean)) {
+      one.animate({ transform: [`translateY(${dy}px)`, 'none'] }, way);
+      play(one, [{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.85 }, { opacity: 1 }], { duration: way.duration, easing: 'linear' });
+    }
+    old.sheet.style.translate = `${x}px ${y}px`;
+    el.append(old.sheet);
+    old.sheet.animate({ transform: ['none', `translateY(${-dy}px)`] }, { ...way, fill: 'forwards' });
+    old.sheet.animate({ opacity: [old.opacity, 0] }, { duration: way.duration * 0.35, easing: tone, fill: 'forwards' }).finished.then(() => old.sheet.remove(), () => {});
+  });
 }
