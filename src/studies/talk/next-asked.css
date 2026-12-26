@@ -1,0 +1,15 @@
+/* Questions that lead on, at a talk's end (NextAsked.jsx) */
+.next-asked {
+  margin-top: 72px;
+}
+
+.next-asked__name {
+  margin-bottom: 14px;
+  color: var(--clay-600);
+}
+
+.next-asked__full {
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+}

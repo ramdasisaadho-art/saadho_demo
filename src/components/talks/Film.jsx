@@ -26,7 +26,7 @@ export function Film({ talk, film, label, from = 0, done, isOver = false, soon, 
   }, [film.on]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <TalkStill talk={talk} done={film.on ? undefined : done} soon={soon} className={cx('film', film.on && 'is-on', film.begun && 'has-begun', isOver && 'is-over', className)}>
+    <TalkStill talk={talk} done={film.on || isOver ? undefined : done} soon={soon} className={cx('film', film.on && 'is-on', film.begun && 'has-begun', isOver && 'is-over', className)}>
       <button type="button" className="film__play" ref={button} inert={film.on || isOver} onClick={() => film.play(from)}>
         <span className="film__sign">
           <PlayIcon />

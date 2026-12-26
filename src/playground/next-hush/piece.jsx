@@ -2,13 +2,12 @@ import { parse } from 'yaml';
 import talksWords from '/content/site/talks.yaml?raw';
 import { Film } from '#components/talks/Film.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
+import { HushMoon } from '#studies/talk/HushMoon.jsx';
 import { HushDawn } from './HushDawn.jsx';
 import { HushLeaf } from './HushLeaf.jsx';
-import { HushMoon } from './HushMoon.jsx';
 import talks from './talks.json';
 
-const all = parse(talksWords);
-const words = { ...all, talk: { again: 'Again', ...all.talk } };
+const words = parse(talksWords);
 const context = { words, features: words.features };
 const film = { on: false, play: () => {} };
 
@@ -19,7 +18,7 @@ const over = (Hush) => ({ isOver = true, of = 'goes on', go }) => {
     <TalksContext.Provider value={context}>
       <div style={{ maxWidth: '44rem', marginInline: 'auto' }}>
         <Film talk={talk} film={film} label="Play" isOver={isOver} soon>
-          {isOver && <Hush next={{ ...next, href: `/talks/${next.talk.id}` }} onAgain={() => go('at rest')} />}
+          {isOver && <Hush next={[{ ...next, href: `/talks/${next.talk.id}` }]} words={words} onAgain={() => go('at rest')} />}
         </Film>
       </div>
     </TalksContext.Provider>

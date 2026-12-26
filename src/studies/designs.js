@@ -47,6 +47,8 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { HushMoon } from './talk/HushMoon.jsx';
+import { NextAsked } from './talk/NextAsked.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
@@ -195,7 +197,12 @@ export const STUDIES = {
       valley: { Read: ReadValley },
     },
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
-    next: {},
+    next: {
+      // When the film is over: its picture at dusk, one ripple, a silence, and the next one comes up like a moon
+      hush: { AtEnd: HushMoon },
+      // Questions that other talks answer; the film of the one pressed is beside them, or unfolds under it
+      asked: { Next: NextAsked },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

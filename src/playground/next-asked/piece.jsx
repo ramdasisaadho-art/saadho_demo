@@ -1,9 +1,9 @@
 import { parse } from 'yaml';
 import talksWords from '/content/site/talks.yaml?raw';
 import { TalksContext } from '#components/talks/TalksContext.js';
+import { AskedVoice } from '#studies/talk/AskedVoice.jsx';
 import { AskedFlames } from './AskedFlames.jsx';
 import { AskedPaper } from './AskedPaper.jsx';
-import { AskedVoice } from './AskedVoice.jsx';
 import talks from './talks.json';
 
 const words = parse(talksWords);

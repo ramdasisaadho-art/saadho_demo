@@ -1,8 +1,8 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf } from '#lib/talks/tell.js';
-import { AskedFilm } from './AskedFilm.jsx';
-import { useAsked } from './useAsked.js';
+import { AskedFilm } from '#studies/talk/AskedFilm.jsx';
+import { useAsked } from '#studies/talk/useAsked.js';
 import './asked-flames.css';
 
 /**

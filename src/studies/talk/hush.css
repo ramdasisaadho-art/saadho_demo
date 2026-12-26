@@ -37,8 +37,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 70% at 50% 118%, color-mix(in srgb, var(--ochre) 46%, transparent), transparent 72%),
-    linear-gradient(color-mix(in srgb, var(--night-deep) 92%, transparent), color-mix(in srgb, var(--night-painted) 80%, transparent));
+    radial-gradient(120% 70% at 50% 118%, color-mix(in srgb, var(--clay-300) 44%, transparent), transparent 72%),
+    linear-gradient(color-mix(in srgb, var(--night-deep) 92%, transparent), color-mix(in srgb, var(--night-painted) 85%, transparent));
   transition: opacity var(--dur-settle) var(--ease-tone);
 }
 
@@ -119,6 +119,7 @@
 
 .hush__again {
   position: absolute;
+  z-index: 1;
   bottom: var(--edge);
   left: var(--edge);
   display: flex;
@@ -126,7 +127,7 @@
   gap: 10px;
   min-height: 44px;
   padding-inline: 6px 8px;
-  color: var(--on-dark-2);
+  color: var(--on-dark);
   transition:
     opacity var(--dur-bloom) var(--ease-tone) calc(var(--after) + 300ms),
     color var(--dur) var(--ease-tone);

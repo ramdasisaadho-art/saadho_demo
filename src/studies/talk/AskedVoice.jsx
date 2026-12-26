@@ -26,7 +26,7 @@ export function AskedVoice({ asked }) {
                 </button>
               </h3>
               <div className="asked-voice__film" {...paper}>
-                <div className="asked-voice__in">
+                <div className="asked-voice__in" data-next>
                   <AskedFilm asked={one} isOpen={open === i} />
                 </div>
               </div>

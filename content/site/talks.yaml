@@ -215,6 +215,8 @@ next:
   later: Later in the same talk
   also: Also on {subject}
   alsoShorter: Also on {subject} · shorter
+  # Over the questions of other talks that lead on to them
+  asked: Also asked
   # The way to the full talk it was cut from, in every design, beside those that come next
   fullTalk: The full talk, {length}
 

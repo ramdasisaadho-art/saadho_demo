@@ -8,6 +8,7 @@ import { ReadPanel } from '#components/talks/read/ReadPanel.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
 import Study from './Study.jsx';
+import { askedAfter } from './talk/askedAfter.js';
 import { studyPainting } from './paintings.js';
 import StudySection from './StudySection.jsx';
 // For the film's place before the study is drawn
@@ -33,7 +34,7 @@ const skies = {
 };
 const words = { ...content.words, skies };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
-const forNext = {};
+const forNext = { asked: await askedAfter(content.talk) };
 const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 ---
 
@@ -53,7 +54,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
         {
           const film = document.currentScript.previousElementSibling;
           const drawn = async () => {
-            while (!film.parentElement.querySelector('.study-section')) await new Promise(requestAnimationFrame);
+            while (!film.parentElement.querySelector('article')) await new Promise(requestAnimationFrame);
           };
           const go = (over) => Promise.all([drawn(), over]).then(() => film.remove());
           if ('onpagereveal' in window) addEventListener('pagereveal', (e) => go(e.viewTransition?.finished.catch(() => {})), { once: true });

@@ -1,8 +1,8 @@
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf } from '#lib/talks/tell.js';
-import { AskedFilm } from './AskedFilm.jsx';
-import { useAsked } from './useAsked.js';
+import { AskedFilm } from '#studies/talk/AskedFilm.jsx';
+import { useAsked } from '#studies/talk/useAsked.js';
 import './asked-paper.css';
 
 /** The questions as leaves of paper, each folded to its question; pressed, it unfolds to its film. As AskedFlames. */
