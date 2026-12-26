@@ -1,11 +1,12 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
 import { SaveTalk } from '#components/talks/SaveTalk.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { TalkOnward, TalkQuestion, TalkSubjects } from '#components/talks/TalkWords.jsx';
+import { TalkOnward, TalkOpen, TalkQuestion, TalkSubjects } from '#components/talks/TalkWords.jsx';
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
@@ -15,6 +16,7 @@ import { restOf } from './restOf.js';
 import { settle } from './settle.js';
 import { unroll } from './unroll.js';
 import { useColumns } from './useColumns.js';
+import { useCutAt } from './useCutAt.js';
 import { useOpenTalks } from './useOpenTalks.js';
 import './cards-words.css';
 
@@ -28,10 +30,15 @@ const FIRST = 3;
  * paper. On a phone the newest has its words under its film, the others are rows, and one of them grows
  * to the large card while its film plays.
  *
+ * One line runs through the film: on it stand the sign to play, the film's length and, beside it, the two
+ * ways on. A button leads to the talk's page, as the title does, and "Details", quieter, unfolds the card.
+ * Of the summary there are two lines at rest, and the last fades where it goes on.
+ *
  * "Details" keeps to the card's two columns. With the words: the summary goes on to its end, and under it
  * come the subjects and Save. With the film: the mist rises into its foot, and what is asked in the talk
- * comes up there, one list as wide as the film. The title stays where it is, and with a summary that was
- * whole already so does "Details". A film that plays isn't covered: the questions stand under it.
+ * comes up there, one list as wide as the film. The title stays where it is, and so does "Details" as long
+ * as the summary has room beside the film to run on in. A film that plays isn't covered: the questions
+ * stand under it.
  *
  * Where the film stands over its words (a phone, three columns) it stays under the header while they are
  * read, and goes with the end of its card. CSS alone keeps it there (--stay).
@@ -57,12 +64,13 @@ function CardWords({ talk, large, soon, open, onTurn }) {
   const card = useRef(null);
   const button = useRef(null);
   const says = useRef(null);
+  const cutAt = useCutAt(says);
   const { film, ...place } = useTalkFilm(talk);
   const { summary, questions = [] } = talk;
   // The question it says at rest isn't asked twice
   const asked = summary ? questions : questions.slice(1);
   const first = asked.length > MANY ? asked.slice(0, FIRST) : asked;
-  const [rest, setRest] = useState({ words: 0, film: 0 });
+  const [rest, setRest] = useState({ words: 0, film: 0, says: 0 });
   const inHindi = talk.language === 'hi' && !inHindiLetters(talk.title);
 
   // Open, its title and its film keep the place they had, as widths and words change
@@ -70,7 +78,7 @@ function CardWords({ talk, large, soon, open, onTurn }) {
     if (!open) return;
     const watch = new ResizeObserver(() => {
       const now = restOf(card.current);
-      setRest((was) => (now.words === was.words && now.film === was.film ? was : now));
+      setRest((was) => (Object.keys(now).every((key) => now[key] === was[key]) ? was : now));
     });
     watch.observe(card.current);
     return () => watch.disconnect();
@@ -117,7 +125,7 @@ function CardWords({ talk, large, soon, open, onTurn }) {
     <article
       className={cx('card-words', 'arrive', large ? 'card-words--large' : 'card-words--row', film.on && 'has-film', open && 'is-open', first.length > 0 && 'is-asked')}
       ref={card}
-      style={{ '--words-rest': `${rest.words}px`, '--film-rest': `${rest.film}px` }}
+      style={{ '--words-rest': `${rest.words}px`, '--film-rest': `${rest.film}px`, '--says-rest': `${rest.says}px`, '--cut-at': `${cutAt ?? 0}px` }}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !(open || film.on)) return;
         e.stopPropagation();
@@ -135,37 +143,34 @@ function CardWords({ talk, large, soon, open, onTurn }) {
         </Film>
       </div>
       <div className="card-words__text" data-settle="words">
-        <h2 className={cx('card-words__title', large ? 't-heading-l' : 't-heading')}>
-          <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
-            {talk.title}
-          </a>
-        </h2>
-        {said && (
-          <p className="card-words__says cut t-body-s" lang={langOf(said)} ref={says}>
-            {summary ?? `${words.card.asked}: ${said}`}
-          </p>
-        )}
-        <div className="card-words__foot t-meta">
-          <p>
+        <div className="card-words__head">
+          <h2 className={cx('card-words__title', large ? 't-heading-l' : 't-heading')}>
+            <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
+              {talk.title}
+            </a>
+          </h2>
+          <p className="card-words__when t-meta">
             <span className="visually-hidden">{lengthInWords(talk.seconds, words.list)} · </span>
             {monthOf(talk.published)}
             {inHindi && ` · ${words.list.inHindi}`}
           </p>
+        </div>
+        {said && (
+          <p className={cx('card-words__says', 't-body-s', cutAt !== null && 'is-cut')} lang={langOf(said)} ref={says}>
+            {endsInTwo(summary ?? `${words.card.asked}: ${said}`)}
+          </p>
+        )}
+        <div className="card-words__foot t-meta">
           <div className="card-words__ways">
+            <TalkOpen talk={talk} />
             <button type="button" className="card-words__turn" ref={button} aria-expanded={open} aria-controls={`${id}kept${first.length ? ` ${id}more` : ''}`} onClick={turn}>
-              <span className="card-words__sign">
-                <PenIcon name="lines" />
-                <PenIcon name="close" />
-              </span>
+              <LinesIcon />
               {words.card.details}
               <span className="visually-hidden">
                 {' '}
                 {words.card.detailsOf}: {talk.title}
               </span>
             </button>
-            <span className="card-words__open">
-              <TalkOnward talk={talk} label={words.card.open} second />
-            </span>
           </div>
           {film.on && (
             <button type="button" className="card-words__shut" onClick={() => turnFilm(film.stop)}>
@@ -202,6 +207,12 @@ function CardWords({ talk, large, soon, open, onTurn }) {
       )}
     </article>
   );
+}
+
+/** A text whose last word never stands on a line alone. */
+function endsInTwo(text) {
+  const at = text.lastIndexOf(' ', text.lastIndexOf(' ') - 1) + 1;
+  return at ? [text.slice(0, at), <span key="end">{text.slice(at)}</span>] : text;
 }
 
 const topOf = (el) => el.getBoundingClientRect().top;

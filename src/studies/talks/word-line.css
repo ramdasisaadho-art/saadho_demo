@@ -85,12 +85,16 @@
   z-index: 1;
 }
 
-.is-away .word-line__item + .word-line__item {
+.is-away .word-line__item:not([data-stays]) {
   visibility: hidden;
 }
 
+.is-away .word-line__item:not([data-stays]) .word-line__count {
+  opacity: 0;
+}
+
 /* As the index has them (subject-rows.css) */
-.is-away .word-line__item:not(.is-on) + .word-line__item:not(.is-on) > .word-line__word {
+.is-away .word-line__item:not([data-stays], .is-on) > .word-line__word {
   color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
 }
 
@@ -100,7 +104,8 @@
   position: absolute;
   left: calc(100% - var(--word-gap) / 2);
   margin-left: 6px;
-  color: var(--ink-3);
+  /* As quiet as can still be read (5:1) */
+  color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
   opacity: 0;
   visibility: hidden;
   transition:
