@@ -1,0 +1,55 @@
+/* What is found, by where it was found (FindsPlaces.jsx) */
+.finds-place + .finds-place {
+  margin-top: 40px;
+}
+
+.finds-place__count {
+  margin-left: 10px;
+  color: var(--ink-2);
+}
+
+.finds-place__list {
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.finds-place--small .finds-place__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.finds-place .found__note {
+  margin-top: 24px;
+}
+
+@media (min-width: 700px) {
+  .finds-place + .finds-place {
+    margin-top: 60px;
+  }
+
+  .finds-place__list {
+    gap: 40px 36px;
+    margin-top: 18px;
+  }
+
+  .finds-place__list > .found-card--large {
+    grid-column: 1 / -1;
+  }
+
+  .finds-place--small .finds-place__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .finds-place--melt .finds-place__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1140px) {
+  .finds-place--melt .finds-place__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px;
+  }
+}
