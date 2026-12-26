@@ -20,7 +20,7 @@ const follow = (tell) => {
     window.removeEventListener('popstate', tell);
   };
 };
-/** push: a step of its own, which Back undoes;  state: { topic, searching, more, newer, y }, kept with the step */
+/** push: a step of its own, which Back undoes;  state: { topic, searching, begun, more, newer, y }, kept with the step */
 function write(address, push, state) {
   if (push) window.history.pushState(state, '', address);
   else window.history.replaceState({ ...window.history.state, ...state }, '', address);
@@ -45,7 +45,7 @@ const SHORT_LIST = 24;
  * are fetched as it wakes, and from then on everything is worked out here.
  *
  * Find:  the head's design, which may say that it has a place among the talks (keepsCell), and that the
- *        list has the page's whole width (wide)
+ *        list has the page's whole width (wide), or stays while nothing is typed (keepsList)
  * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
  *        texts (needsTexts), and that the newest stands as the others do (allAlike)
  * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
@@ -126,10 +126,12 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       const moves = ['topic', 'tag', 'among', 'saved'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
       setTyped(null);
-      write(addressOf(next, base, window.location.search), moves, { topic: next.topic, more: 0, newer: 0 });
+      // An empty search over the list is no step to come back to: the choice takes its place
+      const instead = Find.keepsList && moves && choice.q === '';
+      write(addressOf(next, base, window.location.search), moves && !instead, { topic: next.topic, more: 0, newer: 0, ...(instead && { searching: false }) });
       if (moves) window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    [choice, base, language, length],
+    [Find, choice, base, language, length],
   );
 
   /** Begins the list at a time (times.js), a step that Back undoes; with none, at its newest. */
@@ -195,9 +197,17 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     ...(chosen ? [chosen] : (among ?? [])).map((key) => names[key]),
     ...ways.filter(({ value }) => value).map(({ value, options }) => options.find((option) => option.value === value).label),
   ];
-  const type = (q) => (q || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
-  // Opened as a step, it closes as Back would
-  const close = () => (window.history.state?.searching ? window.history.back() : choose({ q: null }));
+  const type = (q) => (q || Find.keepsList || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
+  // Opened as a step, it closes as Back would. Where the list stood there all the while and the reader has
+  // moved on through it, they stay where they are
+  const close = () => {
+    const { searching, begun = window.scrollY } = window.history.state ?? {};
+    if (Find.keepsList && !q?.trim() && Math.abs(window.scrollY - begun) > 2) {
+      setTyped(null);
+      write(addressOf({ ...choice, q: null }, base, window.location.search), false, { topic, searching: false });
+    } else if (searching) window.history.back();
+    else choose({ q: null });
+  };
 
   return {
     context,
@@ -226,8 +236,9 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
           ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
         },
         open: () => {
-          write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true });
-          window.scrollTo({ top: 0, behavior: 'instant' });
+          const stays = Find.keepsList && { more, newer, begun: Math.round(window.scrollY) };
+          write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true, ...stays });
+          if (!stays) window.scrollTo({ top: 0, behavior: 'instant' });
         },
         type,
         close,
