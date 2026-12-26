@@ -19,6 +19,7 @@ import Fonts from './Fonts.astro';
  * page:    { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
  * address: the page the navigation marks as this one: the content's own, so a study of a page is marked
  *          as the page is, and a page of one subject of the talks as the talks
+ * slot "head": what a page needs in its head besides
  */
 const { page, address = '/' } = Astro.props;
 const { title, description, theme, marks, section, draft } = page;
@@ -36,6 +37,7 @@ const { nav, footer } = await readNav(section);
     {draft && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <Fonts />
+    <slot name="head" />
     {/* The navigation's layout, before the first paint (nav/useNavLayout.js takes it from here) */}
     <script is:inline define:vars={{ NAV_COMPACT }}>
       document.documentElement.dataset.navLayout = matchMedia(NAV_COMPACT).matches ? 'compact' : 'full';

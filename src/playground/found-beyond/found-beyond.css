@@ -1,0 +1,8 @@
+/* The page these stand in, as far as it is needed here: the word asked for, and the site's paper (piece.jsx) */
+.found-beyond {
+  padding-block: 20px 120px;
+}
+
+.found-beyond__asked {
+  color: var(--ink-2);
+}
