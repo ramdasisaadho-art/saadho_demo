@@ -4,6 +4,8 @@
 .has-beads {
   --open: 126px;
   --rise: 34px;
+  /* All of it but the beads and the room over them */
+  --free: calc(var(--open) - 48px);
 }
 
 .tags-beads {

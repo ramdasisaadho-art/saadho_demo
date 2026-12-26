@@ -23,8 +23,8 @@ import './cards-details.css';
  * scroll (SoftScroll). The cards of a row share its lines (cards-details.css), so neighbours begin and
  * end together, open or not.
  * The newest, where it stands large, says what it is about beside its film: its summary, or where it has none
- * the question it answers. Its title and those words stay as the card is turned, and what else was asked lies
- * where the film had been. Where nothing is left to tell, it has no "Details".
+ * the question it answers. None of that moves as the card is turned: the film draws together in its own half,
+ * into its lower corner, and what else was asked stands over it. Where nothing is left to tell, it has no "Details".
  * talks, lead, cell: as every list of cards takes them (TalksPage)
  * goOn: { from, done } where the newest is the film left part way: it says so itself
  */
@@ -118,10 +118,7 @@ function CardDetails({ talk, large, soon, goOn }) {
           <Film film={film} {...place} {...goOn} soon={soon} />
         </div>
         <h2 className={cx(heading, 'card-details__name')}>{title}</h2>
-        <p className="card-details__meta t-meta">
-          {large && `${words.card.newest} · `}
-          {metaOf(talk, words.list)}
-        </p>
+        <p className="card-details__meta t-meta">{metaOf(talk, words.list)}</p>
         {large && (
           <div className="card-details__lead">
             {summary ? <p className="t-body cut" lang={langOf(summary)}>{summary}</p> : questions[0] && <TalkQuestion question={questions[0]} />}
@@ -155,6 +152,7 @@ function CardDetails({ talk, large, soon, goOn }) {
             second={!from}
           />
         </div>
+        {large && <button type="button" className="card-details__small" tabIndex={-1} aria-hidden="true" onClick={() => show(false)} />}
         <button
           type="button"
           className="card-details__turn t-meta"

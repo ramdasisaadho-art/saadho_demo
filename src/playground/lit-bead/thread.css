@@ -1,0 +1,169 @@
+/* Beads on a gold thread (Thread.jsx). Two things move, both the row's: --thread-at, how far along the row the gold is
+   (0 the first bead, 1 the second…), and --thread-up, how far it has come up from the bead's foot, where there was none.
+   Each bead shows as much of its rim as the gold has reached: so it runs through those between */
+@property --thread-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --thread-up {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.threads {
+  --between: 12px;
+  --word-lit: var(--cream-light);
+  --gold: var(--pigment-gold);
+  --gold-light: color-mix(in srgb, var(--pigment-gold) 45%, var(--cream-light));
+  --thread-at: var(--at);
+  --thread-up: 1;
+  transition:
+    --thread-at var(--dur-slow) var(--ease-calm),
+    --thread-up var(--dur-fold) var(--ease-calm);
+}
+
+.threads[data-on='paper'] {
+  --word-lit: var(--ink);
+  --gold: color-mix(in srgb, var(--pigment-umber) 82%, var(--pigment-gold));
+  --gold-light: var(--pigment-umber);
+}
+
+.threads:not(:has([data-lit])) {
+  --thread-up: 0;
+}
+
+/* Where there was none, it comes up where it is wanted */
+.threads[data-goes='up'] {
+  transition-duration: 0s, var(--dur-fold);
+}
+
+/* The thread between two, and going out at both ends */
+.threads .lit-row__one::before,
+.threads .lit-row__one:last-child:not(.lit-row__last)::after,
+.threads .lit-bead--last::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.75px);
+  right: 100%;
+  width: var(--between);
+  height: 1.5px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+.threads .lit-row__one:first-of-type::before {
+  width: 22px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.threads .lit-row__one:last-child:not(.lit-row__last)::after,
+.threads .lit-bead--last::after {
+  right: auto;
+  left: 100%;
+  width: 22px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.thread {
+  --thread-off: clamp(-1, var(--thread-at) - var(--i), 1);
+  color: var(--word);
+}
+
+.thread[data-lit] > .lit-bead__word {
+  color: var(--word-lit);
+}
+
+.thread > .lit-bead__word {
+  transition: color var(--dur-fold) var(--ease-tone);
+}
+
+.thread__glass,
+.thread__rim,
+.thread__rim::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.thread__glass {
+  background: var(--glass);
+  transition: background-color var(--dur-fold) var(--ease-tone);
+}
+
+.thread[data-lit] > .thread__glass {
+  background: color-mix(in srgb, var(--night) 86%, transparent);
+}
+
+[data-on='paper'] .thread[data-lit] > .thread__glass {
+  background: var(--paper-sheet);
+}
+
+.thread__rim {
+  opacity: 0.6;
+  mask:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--thread-off) * 116% - 16%),
+      #000 calc(var(--thread-off) * 116%),
+      #000 calc(100% + var(--thread-off) * 116%),
+      transparent calc(116% + var(--thread-off) * 116%)
+    ),
+    linear-gradient(0deg, #000 calc(var(--thread-up) * 150% - 50%), transparent calc(var(--thread-up) * 150%));
+  mask-composite: intersect;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.thread[data-lit] > .thread__rim {
+  opacity: 1;
+}
+
+/* As the dawn is under it, the gold is fullest at its foot, and its light stands in the glass there */
+.thread__rim::before {
+  content: '';
+  background: radial-gradient(60% 75% at 50% 112%, color-mix(in srgb, var(--pigment-ember) 50%, transparent), transparent);
+  box-shadow:
+    inset 0 -1.5px 0 var(--gold-light),
+    inset 0 0 0 1.25px var(--gold);
+}
+
+[data-on='paper'] .thread__rim::before {
+  background: none;
+}
+
+@media (hover: hover) {
+  .thread:not([aria-disabled]):hover > .thread__glass {
+    background: color-mix(in srgb, var(--night) 90%, transparent);
+  }
+
+  [data-on='paper'] .thread:not([aria-disabled], [data-lit]):hover > .thread__glass {
+    background: color-mix(in srgb, var(--pigment-umber) 20%, transparent);
+  }
+
+  .thread[data-lit]:hover > .thread__rim {
+    opacity: 0.75;
+  }
+}
+
+.thread[data-lit]:active > .thread__rim {
+  opacity: 0.5;
+  transition-duration: var(--dur-press);
+}
+
+/* Reduced motion: each rim comes and goes by light */
+@media (prefers-reduced-motion: reduce) {
+  .threads {
+    transition: none;
+  }
+
+  .thread__rim {
+    mask: none;
+  }
+
+  .thread:not([data-lit]) > .thread__rim {
+    opacity: 0;
+  }
+}

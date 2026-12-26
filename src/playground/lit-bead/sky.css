@@ -1,0 +1,27 @@
+/* What the lit beads are looked at on (Sky.jsx) */
+.lit-bead-sky__night,
+.lit-bead-sky__paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+/* As the talks' head measures out: its painting 400 high, the row's middle 187 down it, and the head's own dusk over that */
+.lit-bead-sky__night {
+  --night: #270f22;
+  --dusk: 45%;
+  height: 150px;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--night) calc(var(--dusk) * 0.86), transparent) -15px,
+      color-mix(in srgb, var(--night) calc(var(--dusk) * 0.4), transparent) 40px,
+      color-mix(in srgb, var(--night) calc(var(--dusk) * 0.1), transparent) 75px,
+      transparent 105px
+    ),
+    var(--valley) 49.5% -112px / auto 400px,
+    var(--night);
+}
+
+.lit-bead-sky__paper {
+  background: var(--paper-painted);
+}
