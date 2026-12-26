@@ -628,7 +628,28 @@
 
 /* Without script nothing opens: what is on the paper stands under the card's words, all of it */
 @media (scripting: none) {
-  .card-drawer :is(.card-drawer__paper, .still-turn, .leaf-steps) {
+  .card-drawer {
+    --lines-at-rest: 99 !important;
+  }
+
+  .card-drawer .card-drawer__side {
+    display: block;
+    padding: 24px var(--pad-x) 0;
+  }
+
+  .card-drawer .card-drawer__side > .card-drawer__written {
+    position: static;
+    display: block;
+    min-height: 0;
+    margin-top: 14px;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    translate: none;
+  }
+
+  /* Its first sentence isn't said twice */
+  .card-drawer :is(.card-drawer__paper, .still-turn, .leaf-steps, :has(> * > .leaves .still-says) > .still-says) {
     display: none;
   }
 }
