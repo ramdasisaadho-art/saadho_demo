@@ -50,6 +50,13 @@
   outline-offset: -4px;
 }
 
+/* All five have room on a tablet */
+@media (min-width: 600px) and (max-width: 899px) {
+  .place-words {
+    --gap: 18px;
+  }
+}
+
 /* Where they slide they go out softly: there is more */
 @media (max-width: 599px) {
   .place-words {

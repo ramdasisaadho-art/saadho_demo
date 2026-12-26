@@ -226,15 +226,18 @@
   .find-line__every-word:first-child {
     display: none;
   }
+}
 
+@media (max-width: 899px) {
   /* The × alone; the word is read aloud */
   .find-line__close {
     position: absolute;
+    right: 0;
     clip-path: inset(50%);
   }
 
   .find-line__places {
-    right: 40px;
+    right: 36px;
   }
 }
 
