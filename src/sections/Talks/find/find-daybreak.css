@@ -1,4 +1,4 @@
-/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night).
+/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night, and --valley, its painting).
    Its measures give way to a class of any of its parts (README.md, "Its parts"): so :where */
 :where(.find-daybreak) {
   /* From the header to the title, the title to the search, and the open sky under it */
@@ -23,8 +23,13 @@
   --clear: calc(var(--open) * 0.33);
   /* How much light the count's line and the films keep, for a search that lies over them */
   --films: 1;
+  /* How far down the sky alone stands */
+  --sink: 0px;
   /* How it goes there */
   --sky: var(--dur-settle) var(--ease-unfold);
+  /* How long the title and the tags wait before they come or go, and how the list and what is found come */
+  --wait: 0s;
+  --comes: var(--dur-slow);
 
   --field-h: 52px;
   --title-h: calc(var(--type-display-size) * var(--type-display-lh));
@@ -63,7 +68,7 @@
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it */
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
-  translate: 0 calc((var(--fall, 0px) - var(--lift)) * var(--motion));
+  translate: 0 calc((var(--fall, 0px) + var(--sink) - var(--lift)) * var(--motion));
   transition: translate var(--sky);
 }
 
@@ -208,7 +213,7 @@
 .find-daybreak__title,
 .find-daybreak__tags {
   transition:
-    opacity var(--dur) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone) var(--wait),
     translate var(--sky);
 }
 
@@ -272,12 +277,17 @@
 
 /* ---------- The list ---------- */
 .find-daybreak__list {
-  --comes: var(--dur-slow);
   position: relative;
   opacity: var(--films);
   transition: opacity var(--dur) var(--ease-tone);
   /* The first line lies on the sky's last, faint part */
   margin-top: calc(var(--under) * -1);
+}
+
+/* Nor the count's line and the films, where a search has the page's room */
+[data-over~='list']:not(.is-found) .find-daybreak__list {
+  --list-light: 0;
+  --comes: var(--dur-quick);
 }
 
 .is-found .find-daybreak__list {

@@ -34,6 +34,10 @@ features:
 # The subjects offered first, under the search: what people come with. Keys of taxonomy.yaml
 first: [fear-depression, anger, loneliness, love, attachment, grief, restlessness, karma, purpose, death]
 
+# Shorter names, where a few subjects stand in one line (words.short in the page). One that isn't here has its own
+short:
+  fear-depression: Fear
+
 # The page's name with a subject chosen, for a browser's tab, a shared link and a search engine
 titleOn: Talks on {subject}
 descriptionOn: Gurudev Sri Anish on {subject}. {n} talks to watch, in Hindi and English.
