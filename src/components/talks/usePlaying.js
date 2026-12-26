@@ -1,0 +1,50 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTalkFilm } from './useTalkFilm.js';
+
+/** The player tells its time about four times a second; no more than this is guessed in between. */
+const MOST_GUESSED = 0.5;
+
+/**
+ * A talk's film with where it is, for a page that goes along with it.
+ * at: the second to begin at, if not where it was left
+ * Returns:
+ *   film       the props of its <Film> (useTalkFilm)
+ *   second     where it is, or will begin; null at its beginning
+ *   isPlaying  it runs just now
+ *   play(at), pause()
+ *   clock()    the exact second, for what moves with it: to be asked in each frame
+ */
+export function usePlaying(talk, at) {
+  const [heard, hear] = useState(null);
+  const [isPlaying, setPlaying] = useState(false);
+  const told = useRef({ second: 0, when: 0, runs: false });
+  const clock = useCallback(() => {
+    const { second, when, runs } = told.current;
+    return second + (runs ? Math.min((performance.now() - when) / 1000, MOST_GUESSED) : 0);
+  }, []);
+  const film = useTalkFilm(talk, at, {
+    onTime(second) {
+      told.current = { ...told.current, second, when: performance.now() };
+      hear(Math.floor(second));
+    },
+    onPlaying(runs) {
+      told.current = { second: clock(), when: performance.now(), runs };
+      setPlaying(runs);
+    },
+  });
+  const { on, play: start, pause } = film.film;
+  useEffect(() => {
+    if (!on) hear(null);
+  }, [on]);
+  const play = useCallback(
+    (from) => {
+      if (from !== undefined) {
+        told.current = { ...told.current, second: from, when: performance.now() };
+        hear(from);
+      }
+      start(from);
+    },
+    [start],
+  );
+  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, play, pause, clock };
+}

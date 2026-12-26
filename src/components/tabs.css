@@ -11,7 +11,8 @@
      --tabs-current-glaze a sheen over that wash (none, unless the fill is a solid one)
      --tabs-line          the hairline round the row
      --tabs-focus         the keyboard's ring (a dark surface wants a lighter clay)
-     --tabs-gap           from the row to its panel */
+     --tabs-gap           from the row to its panel
+     --tabs-place         the room on either side of the row (auto, which centres it) */
 
 .tabs {
   --tabs-ink: var(--section-ink-2, var(--ink-2));
@@ -34,7 +35,7 @@
   grid-auto-columns: minmax(0, 1fr);
   width: fit-content;
   max-width: 100%;
-  margin-inline: auto;
+  margin-inline: var(--tabs-place, auto);
   padding: var(--tabs-inset);
   border: 1px solid var(--tabs-line);
   border-radius: var(--r-pill);
