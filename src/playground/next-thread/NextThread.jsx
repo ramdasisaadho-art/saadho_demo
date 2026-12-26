@@ -137,7 +137,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
           aria-valuetext={`${isOwn ? `${thisTalk}: ` : ''}${one.title}, ${metaOf(one, words.list)}`}
           onKeyDown={press}
         >
-          <Line />
+          <span className="next-thread__whole"><Line /></span>
           <span className="next-thread__way"><Line /></span>
           <Beads key={name} {...{ talks, own, at }} />
         </div>
@@ -160,6 +160,10 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
         </div>
         {beside(at + 1, talkAfter, 'after')}
       </div>
+      {/* Without script nothing can be pulled: then all of them stand here, and lead there */}
+      <ul className="next-thread__all">
+        {talks.map((film) => film.id !== talk.id && <li key={film.id}><a href={`${base}/${film.id}`} lang={langOf(film.title)}>{film.title}</a></li>)}
+      </ul>
     </section>
   );
 }
@@ -204,9 +208,18 @@ function Picture({ film, hold }) {
   );
 }
 
-/** The thread, as a hand holds it at both ends: a stroke of the brush, thin where it goes out of sight. */
+/** The thread, as hands hold it at both ends: a stroke of the brush along a hanging line (a parabola, the beads' own in
+    next-thread.css), a little thicker and thinner on its way. */
+const STEPS = 48;
+const edge = (side) => Array.from({ length: STEPS + 1 }, (_, i) => {
+  const u = (i / STEPS) * 2 - 1;
+  const half = 2 + 0.5 * Math.sin(u * 5 + 1) + 0.3 * Math.sin(u * 13);
+  return `${((u + 1) * 500).toFixed(1)} ${(100 * (1 - u * u) + side * half).toFixed(1)}`;
+});
+const STROKE = `M${[...edge(-1), ...edge(1).reverse()].join('L')}Z`;
+
 const Line = () => (
   <svg className="next-thread__line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0-1.2Q500 195.6 1000-1.2V1.2Q500 204.4 0 1.2Z" />
+    <path d={STROKE} />
   </svg>
 );
