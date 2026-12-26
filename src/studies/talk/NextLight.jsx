@@ -35,7 +35,7 @@ export function NextLight({ next, fullTalk, words, within = false, first = false
                 <span className="next-light__window" data-becomes-film>
                   <TalkStill talk={talk} />
                   <span className={cx('next-light__foot t-meta', SAID_AT_REST.includes(kind) && 'next-light__foot--stays')}>
-                    {!within && <span className="next-light__why">{reason}</span>}
+                    {!within && <span className="next-light__why">{reason}</span>}{' '}
                     <span className="next-light__long">{lengthInWords(talk.seconds, words.list)}</span>
                   </span>
                 </span>

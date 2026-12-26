@@ -182,7 +182,10 @@
   }
 
   .next-light__long {
-    transition: opacity var(--light-pace);
+    transform: translateX(calc(var(--left) + var(--open) - var(--whole)));
+    transition:
+      transform var(--unfold),
+      opacity var(--light-pace);
   }
 
   .next-light__one:not(.is-lit) .next-light__long {
@@ -191,6 +194,8 @@
 
   .next-light__one {
     height: 100%;
+    /* By the keyboard, its window comes into sight with its words */
+    scroll-margin-top: calc(var(--high) + 120px);
     padding-right: 10px;
   }
 
