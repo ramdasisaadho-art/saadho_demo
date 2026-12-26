@@ -1,0 +1,57 @@
+/* The whole collection (Collection.jsx) */
+.collection {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 32px var(--gutter) 72px;
+}
+
+.collection__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 28px;
+}
+
+.collection__back,
+.collection__name {
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .collection__back:hover,
+  .collection__name:hover {
+    color: var(--clay-600);
+  }
+}
+
+.collection__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 24px 20px;
+}
+
+.collection__one {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.collection__stage {
+  height: 14rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.collection__name {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.collection__wrong {
+  padding: 24px;
+  color: var(--clay-600);
+}
