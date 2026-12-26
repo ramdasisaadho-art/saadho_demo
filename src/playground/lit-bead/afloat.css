@@ -1,0 +1,177 @@
+/* A light afloat on dark water, under a row of words (Afloat.jsx). Its two ends move by themselves, --afloat-l and --afloat-r:
+   the one ahead sets out faster, so it is drawn out on its way and gathers again. --afloat-lit: how far it has spread, 0 to 1,
+   where there was none. Every word is coloured by the same two ends */
+@property --afloat-l {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --afloat-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --afloat-lit {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.floats {
+  --between: 2px;
+  --word-lit: var(--night);
+  --afloat-light: color-mix(in srgb, var(--pigment-gold) 42%, var(--cream-light));
+  --afloat-lit: 1;
+}
+
+.floats[data-on='paper'] {
+  --word-lit: var(--ink);
+  --afloat-light: color-mix(in srgb, var(--pigment-gold) 66%, var(--paper-sheet));
+}
+
+.floats .lit-row__slides {
+  --afloat-l: var(--lit-l, 0px);
+  --afloat-r: var(--lit-r, 0px);
+  --afloat-from: calc(var(--afloat-l) + (1 - var(--afloat-lit)) * (var(--afloat-r) - var(--afloat-l)) / 2 * var(--motion));
+  --afloat-to: calc(var(--afloat-r) - (1 - var(--afloat-lit)) * (var(--afloat-r) - var(--afloat-l)) / 2 * var(--motion));
+  transition:
+    --afloat-l var(--dur-slow) var(--ease-calm),
+    --afloat-r var(--dur-slow) var(--ease-calm);
+}
+
+.floats {
+  transition: --afloat-lit var(--dur-fold) var(--ease-calm);
+}
+
+.floats:not(:has([data-lit])) {
+  --afloat-lit: 0;
+}
+
+.floats[data-goes='right'] .lit-row__slides {
+  transition-duration: var(--dur-slow), var(--dur-fold);
+}
+
+.floats[data-goes='left'] .lit-row__slides {
+  transition-duration: var(--dur-fold), var(--dur-slow);
+}
+
+.floats[data-goes='up'] .lit-row__slides {
+  transition-duration: 0s;
+}
+
+.afloat__water {
+  position: absolute;
+  inset: calc(var(--around) - 4px) calc(var(--gutter) - 4px - var(--hang, 0px)) calc(var(--around) - 4px) calc(var(--gutter) - 4px);
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  transition: right var(--dur-fold) var(--ease-calm);
+}
+
+/* A light has no edge: what is cut to its shape is softened after */
+.afloat__glow {
+  position: absolute;
+  inset: 0 -320px 0 0;
+  filter: blur(2px);
+  opacity: clamp(0, var(--afloat-lit) * 2.5, 1);
+}
+
+.afloat__light {
+  --in: calc(var(--around) + 1px + (1 - var(--afloat-lit)) * 12px * var(--motion));
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--in) calc(100% - var(--afloat-to) + 1px) var(--in) calc(var(--afloat-from) + 1px) round 99px);
+  background: var(--afloat-light);
+}
+
+.floats .lit-bead {
+  color: var(--word);
+}
+
+.floats .lit-bead--last {
+  transition:
+    width var(--dur-fold) var(--ease-calm),
+    color var(--dur) var(--ease-tone) var(--dur-press),
+    scale var(--dur-release) var(--ease);
+}
+
+.floats .lit-bead--last[data-lit] {
+  color: var(--word-lit);
+}
+
+.floats .lit-bead__word {
+  --l: calc(var(--afloat-from) - var(--x, 0px));
+  --r: calc(var(--afloat-to) - var(--x, 0px));
+  /* No darker than there is light to read it by */
+  --dark: color-mix(in srgb, var(--word-lit) min(100%, var(--afloat-lit) * 250%), var(--word));
+  background: linear-gradient(90deg, var(--word) var(--l), var(--dark) calc(var(--l) + 3px) calc(var(--r) - 3px), var(--word) var(--r));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Near, the water stirs under the word */
+.floats .lit-bead--one::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--word) 14%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .floats .lit-bead--one:not([aria-disabled], [data-lit]):hover::before {
+    opacity: 1;
+  }
+}
+
+.floats .lit-bead--one:not([aria-disabled], [data-lit]):active::before {
+  opacity: 1;
+  background: color-mix(in srgb, var(--afloat-light) 26%, transparent);
+  transition-duration: var(--dur-press);
+}
+
+/* Reduced motion: it doesn't drift. Each word has a light of its own, that comes and goes where it is */
+@media (prefers-reduced-motion: reduce) {
+  .floats .lit-row__slides {
+    transition: none;
+  }
+
+  .afloat__glow {
+    display: none;
+  }
+
+  .floats .lit-bead::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    border-radius: inherit;
+    background: var(--afloat-light);
+    filter: blur(2px);
+    opacity: 0;
+    transition: opacity var(--dur-fold) var(--ease-tone);
+  }
+
+  .floats .lit-bead[data-lit]::before {
+    opacity: 1;
+  }
+
+  .floats .lit-bead--one:not([aria-disabled], [data-lit]):is(:hover, :active)::before {
+    background: var(--afloat-light);
+    opacity: 0.16;
+  }
+
+  .floats .lit-bead__word {
+    background: none;
+    color: var(--word);
+    transition: color var(--dur-press) var(--ease-tone) var(--dur-quick);
+  }
+
+  .floats .lit-bead[data-lit] > .lit-bead__word {
+    color: var(--word-lit);
+  }
+}

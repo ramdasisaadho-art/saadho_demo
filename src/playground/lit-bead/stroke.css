@@ -1,0 +1,116 @@
+/* A word on a stroke of the brush (Stroke.jsx). --stroke-on is all that moves: how far the gold has been laid, 0 to 1. The
+   paint and the word are turned dark by the same brush */
+@property --stroke-on {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.stroke {
+  --side: 24px;
+  --word-lit: var(--night);
+  --stroke-edge: calc(var(--stroke-on) * (100% + 40px));
+  --stroke-paint: color-mix(in srgb, var(--pigment-gold) 62%, var(--cream-light));
+  transition:
+    --stroke-on var(--dur-draw) var(--ease-calm),
+    scale var(--dur-release) var(--ease);
+}
+
+.stroke.lit-bead--last {
+  transition:
+    --stroke-on var(--dur-draw) var(--ease-calm),
+    width var(--dur-fold) var(--ease-calm),
+    color var(--dur) var(--ease-tone) var(--dur-press),
+    scale var(--dur-release) var(--ease);
+}
+
+.stroke[data-lit] {
+  --stroke-on: 1;
+  transition-duration: var(--dur-slow), var(--dur-release);
+}
+
+.stroke.lit-bead--last[data-lit] {
+  transition-duration: var(--dur-slow), var(--dur-fold), var(--dur), var(--dur-release);
+}
+
+[data-on='paper'] .stroke {
+  --word-lit: var(--ink);
+}
+
+.stroke__night,
+.stroke__light {
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+}
+
+.stroke__night {
+  background: color-mix(in srgb, var(--night) 74%, transparent);
+  mask: var(--shape) 0 0 / 100% 100% no-repeat;
+}
+
+[data-on='paper'] .stroke__night {
+  background: var(--glass);
+}
+
+.stroke__light {
+  /* Fullest where the brush was put down, and thinner as it goes */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--stroke-paint) 82%, var(--pigment-gold)), var(--stroke-paint) 35%, color-mix(in srgb, var(--stroke-paint) 72%, var(--cream-light)));
+  /* What has been painted, and the brush's front before it, within the stroke's own shape */
+  mask:
+    var(--shape) 0 0 / 100% 100% no-repeat,
+    linear-gradient(#000 0 0) 0 0 / calc(var(--stroke-edge) - 33px) 100% no-repeat,
+    var(--front) calc(var(--stroke-on) * 100% + (var(--stroke-on) * 80 - 40) * 1px) 0 / 40px 100% no-repeat;
+  mask-composite: intersect, add;
+}
+
+.stroke > .lit-bead__word {
+  background: linear-gradient(90deg, var(--word-lit) calc(var(--stroke-edge) - 16px), var(--word) calc(var(--stroke-edge) - 8px));
+  background-clip: text;
+  color: transparent;
+}
+
+/* It comes once the brush has been there */
+.stroke > .lit-bead__close {
+  color: var(--word-lit);
+  opacity: calc(clamp(0, (var(--stroke-on) - 0.8) * 5, 1) * var(--close, 0.72));
+}
+
+@media (hover: hover) {
+  .stroke:not([aria-disabled]):hover > .stroke__night {
+    background: color-mix(in srgb, var(--night) 90%, transparent);
+  }
+
+  [data-on='paper'] .stroke:not([aria-disabled]):hover > .stroke__night {
+    background: color-mix(in srgb, var(--pigment-umber) 20%, transparent);
+  }
+
+  .stroke[data-lit]:hover > .lit-bead__close {
+    --close: 1;
+  }
+}
+
+/* The brush touches down */
+.stroke:not([aria-disabled], [data-lit]):active {
+  --stroke-on: 0.14;
+  transition-duration: var(--dur-quick), var(--dur-press);
+}
+
+.stroke[data-lit]:active {
+  --stroke-on: 0.84;
+  transition-duration: var(--dur-quick), var(--dur-press);
+}
+
+/* Reduced motion: the paint is there, and comes and goes by light */
+@media (prefers-reduced-motion: reduce) {
+  .stroke__light {
+    mask: var(--shape) 0 0 / 100% 100% no-repeat;
+    opacity: var(--stroke-on);
+  }
+
+  /* The word turns while there is as much light as dark */
+  .stroke > .lit-bead__word {
+    background: none;
+    color: color-mix(in srgb, var(--word-lit) calc(clamp(0, var(--stroke-on) * 6 - 2.4, 1) * 100%), var(--word));
+  }
+}

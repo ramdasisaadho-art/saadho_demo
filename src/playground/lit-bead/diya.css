@@ -1,0 +1,170 @@
+/* A bead with a lamp in it (Diya.jsx). --diya-open is what leads, 0 to 1: how far the bead has opened; then the flame grows from
+   its wick, and the × comes. Nothing is laid out anew: the glass is as wide as it will be from the start and is cut shorter,
+   and the others are moved aside */
+@property --diya-open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.diyas {
+  /* How far it opens, to each side */
+  --opens: 17px;
+  --word-lit: var(--cream-light);
+}
+
+.diyas[data-on='paper'] {
+  --word-lit: var(--ink);
+}
+
+.diyas .lit-row__one {
+  translate: var(--aside, 0);
+  transition: translate var(--dur-fold) var(--ease-calm);
+}
+
+.diyas .lit-row__one:has(~ .lit-row__one[data-lit]:not(.lit-row__last)) {
+  --aside: calc(-1 * var(--opens));
+}
+
+.diyas .lit-row__one[data-lit]:not(.lit-row__last) ~ .lit-row__one {
+  --aside: var(--opens);
+}
+
+.diya {
+  color: var(--word);
+  transition:
+    --diya-open var(--dur-fold) var(--ease-calm),
+    scale var(--dur-release) var(--ease);
+}
+
+.diya.lit-bead--last {
+  --opens: 0px;
+  transition:
+    --diya-open var(--dur-fold) var(--ease-calm),
+    width var(--dur-fold) var(--ease-calm),
+    scale var(--dur-release) var(--ease);
+}
+
+.diya[data-lit] {
+  --diya-open: 1;
+}
+
+.diya > .lit-bead__word {
+  transition: color var(--dur-fold) var(--ease-tone);
+}
+
+.diya[data-lit] > .lit-bead__word {
+  color: var(--word-lit);
+}
+
+.diya__glass {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--opens));
+  clip-path: inset(0 calc((1 - var(--diya-open)) * var(--opens)) round 99px);
+  background:
+    radial-gradient(110px 64px at 19px 58%, color-mix(in srgb, var(--pigment-ember) calc(var(--diya-open) * 62%), transparent), color-mix(in srgb, var(--pigment-rose) calc(var(--diya-open) * 26%), transparent) 50%, transparent),
+    color-mix(in srgb, var(--night) calc(68% + 14% * var(--diya-open)), transparent);
+}
+
+[data-on='paper'] .diya__flame {
+  --ornament-gold: var(--pigment-ember);
+}
+
+[data-on='paper'] .diya__glass {
+  background:
+    radial-gradient(96px 60px at 19px 60%, color-mix(in srgb, var(--pigment-gold) calc(var(--diya-open) * 50%), transparent), transparent),
+    color-mix(in srgb, var(--pigment-umber) calc(11% + 7% * var(--diya-open)), transparent);
+}
+
+.diya__flame {
+  --kindled: clamp(0, (var(--diya-open) - 0.3) / 0.7, 1);
+  position: absolute;
+  z-index: 1;
+  left: calc(13px - var(--opens));
+  bottom: 11px;
+  width: 12px;
+  height: 17px;
+  --ornament-gold: color-mix(in srgb, var(--pigment-gold) 58%, var(--cream-light));
+  transform-origin: 50% 90%;
+  scale: calc(1 - (1 - var(--kindled)) * 0.7 * var(--motion));
+  opacity: calc(var(--kindled) * 1.6);
+}
+
+.diya > .lit-bead__close {
+  right: calc(14px - var(--opens));
+  opacity: calc(clamp(0, (var(--diya-open) - 0.55) / 0.45, 1) * var(--close, 0.75));
+}
+
+.diya.lit-bead--last[data-lit] .lit-bead__open {
+  padding-inline-start: 32px;
+}
+
+/* The ring goes round what it has opened to */
+.lit-row .diya.lit-bead--one[data-lit]:focus-visible {
+  outline: none;
+}
+
+.diya.lit-bead--one[data-lit]:focus-visible::after {
+  inset: -4px calc(-4px - var(--opens));
+  border-radius: inherit;
+  outline: 2px solid var(--ring);
+}
+
+@media (hover: hover) {
+  .diya:not([aria-disabled], [data-lit]):hover {
+    --diya-open: 0.16;
+  }
+
+  .diya[data-lit]:hover > .lit-bead__close {
+    --close: 1;
+  }
+}
+
+.diya:not([aria-disabled], [data-lit]):active {
+  --diya-open: 0.3;
+  transition-duration: var(--dur-quick), var(--dur-press);
+}
+
+.diya[data-lit]:active {
+  --diya-open: 0.8;
+  transition-duration: var(--dur-quick), var(--dur-press);
+}
+
+/* Where the row slides there is no room to the left of the first: all of it opens to the right */
+@container (max-width: 699px) {
+  .diyas .lit-row__beads {
+    padding-inline-end: calc(var(--gutter) + 2 * var(--opens));
+  }
+
+  .diyas .lit-row__one:has(~ .lit-row__one[data-lit]:not(.lit-row__last)) {
+    --aside: 0px;
+  }
+
+  .diyas .lit-row__one[data-lit]:not(.lit-row__last) {
+    --aside: var(--opens);
+  }
+
+  .diyas .lit-row__one[data-lit]:not(.lit-row__last) ~ .lit-row__one {
+    --aside: calc(2 * var(--opens));
+  }
+}
+
+/* Reduced motion: the room is there at once, and the light comes into it */
+@media (prefers-reduced-motion: reduce) {
+  .diyas .lit-row__one {
+    transition: none;
+  }
+
+  .diya:not([data-lit]) > :is(.diya__flame, .lit-bead__close) {
+    opacity: 0;
+  }
+
+  .diya__glass {
+    clip-path: inset(0 var(--opens) round 99px);
+  }
+
+  .diya[data-lit] > .diya__glass {
+    clip-path: inset(0 round 99px);
+  }
+}

@@ -1,0 +1,85 @@
+/* A row of beads (Row.jsx). How it lies depends on the room it is given, not on the window */
+.lit-row {
+  /* Room for a finger and for a light, over and under them */
+  --around: 18px;
+  --between: 8px;
+  --word: var(--on-dark);
+  --word-lit: var(--on-dark);
+  --glass: color-mix(in srgb, var(--night) 68%, transparent);
+  --ring: var(--on-dark);
+  container-type: inline-size;
+}
+
+.lit-row[data-on='paper'] {
+  --word: var(--ink-2);
+  --word-lit: var(--ink);
+  --glass: color-mix(in srgb, var(--pigment-umber) 11%, transparent);
+  --ring: var(--clay-500);
+}
+
+.lit-row__slides {
+  display: flex;
+  justify-content: safe center;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.lit-row__beads {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  gap: var(--between);
+  padding: var(--around) var(--gutter);
+}
+
+.lit-row__one {
+  position: relative;
+  flex: none;
+}
+
+.lit-row__under {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lit-row__last {
+  display: grid;
+  justify-items: start;
+}
+
+.lit-row__last > * {
+  grid-area: 1 / 1;
+}
+
+/* As wide as it is at rest: its word, the sign and the air round them */
+.lit-row__room {
+  visibility: hidden;
+  padding-inline: 15px 34px;
+  white-space: nowrap;
+}
+
+/* What it carries may be wider, and stands out to the right */
+.lit-row__last[data-lit] > .lit-bead {
+  position: absolute;
+  left: 0;
+}
+
+/* No room to spare: it takes what it needs, as softly as it opens, and the row gives way
+   as one, or slides. It goes out softly at the page's edges */
+@container (max-width: 1079px) {
+  .lit-row__last[data-lit] > .lit-row__room {
+    display: none;
+  }
+
+  .lit-row__last[data-lit] > .lit-bead {
+    position: relative;
+  }
+
+  .lit-row__slides {
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  }
+}

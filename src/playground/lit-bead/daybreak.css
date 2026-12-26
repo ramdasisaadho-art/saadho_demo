@@ -1,0 +1,113 @@
+/* A bead the sun comes up in (Daybreak.jsx). --daybreak-up is all that moves: how far up the light is, 0 to 1. The sky and
+   the word are both cut by the same soft edge, a low dome that wells up from the middle of the bead's foot */
+@property --daybreak-up {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.daybreak {
+  --word-lit: var(--night);
+  --daybreak-edge: calc(var(--daybreak-up) * 128%);
+  --daybreak-dome: 86% 160% at 50% 120%;
+  transition:
+    --daybreak-up var(--dur-fold) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+}
+
+.daybreak.lit-bead--last {
+  transition:
+    --daybreak-up var(--dur-fold) var(--ease-tone),
+    width var(--dur-fold) var(--ease-calm),
+    color var(--dur) var(--ease-tone) var(--dur-press),
+    scale var(--dur-release) var(--ease);
+}
+
+.daybreak[data-lit] {
+  --daybreak-up: 1;
+  transition-duration: var(--dur-slow), var(--dur-release);
+}
+
+.daybreak.lit-bead--last[data-lit] {
+  transition-duration: var(--dur-slow), var(--dur-fold), var(--dur), var(--dur-release);
+}
+
+[data-on='paper'] .daybreak {
+  --word-lit: var(--ink);
+}
+
+.daybreak__glass,
+.daybreak__sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* At rest the light that comes from below already lies along its foot */
+.daybreak__glass {
+  background:
+    /* and what comes before the light is red */
+    radial-gradient(var(--daybreak-dome), color-mix(in srgb, var(--pigment-ember) 90%, transparent) calc(var(--daybreak-edge) - 16%), transparent calc(var(--daybreak-edge) * 1.24)),
+    linear-gradient(transparent 50%, color-mix(in srgb, var(--pigment-ember) 20%, transparent)),
+    var(--glass);
+}
+
+.daybreak__sky {
+  mask-image: radial-gradient(var(--daybreak-dome), #000 calc(var(--daybreak-edge) - 24%), transparent var(--daybreak-edge));
+}
+
+/* The valley's own morning: the sky just over its sun, with the paint's grain in it. A long name has more of its middle */
+.daybreak__sky::before {
+  content: '';
+  position: absolute;
+  inset: -20px 0;
+  background: linear-gradient(color-mix(in srgb, var(--cream-light) 16%, transparent) 20px, transparent 66%), var(--valley) 49.5% 66% / max(860px, 780%) auto;
+  translate: 0 calc((1 - var(--daybreak-up)) * 18px * var(--motion));
+}
+
+.daybreak > .lit-bead__word {
+  background: radial-gradient(var(--daybreak-dome), var(--word-lit) calc(var(--daybreak-edge) - 15%), var(--word) calc(var(--daybreak-edge) - 8%));
+  background-clip: text;
+  color: transparent;
+}
+
+@media (hover: hover) {
+  .daybreak:not([aria-disabled], [data-lit]):hover {
+    --daybreak-up: 0.2;
+  }
+
+  .daybreak[data-lit]:hover {
+    --daybreak-up: 0.86;
+    transition-duration: var(--dur-draw);
+  }
+}
+
+.daybreak:not([aria-disabled], [data-lit]):active {
+  --daybreak-up: 0.26;
+  transition-duration: var(--dur-quick), var(--dur-press);
+}
+
+.daybreak[data-lit]:active {
+  --daybreak-up: 0.76;
+  transition-duration: var(--dur-quick), var(--dur-press);
+}
+
+/* Reduced motion: the light is where it belongs, and comes and goes there */
+@media (prefers-reduced-motion: reduce) {
+  .daybreak__glass {
+    background: var(--glass);
+  }
+
+  .daybreak__sky {
+    mask-image: none;
+    opacity: var(--daybreak-up);
+  }
+
+  /* The word turns while there is as much light as dark */
+  .daybreak > .lit-bead__word {
+    background: none;
+    color: color-mix(in srgb, var(--word-lit) calc(clamp(0, var(--daybreak-up) * 6 - 2.4, 1) * 100%), var(--word));
+  }
+}
