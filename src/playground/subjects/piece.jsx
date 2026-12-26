@@ -8,7 +8,7 @@ import { Thread } from './Thread.jsx';
 const drawn = (Way) => ({ on, step, picked }) => <SubjectsPage key={on} Way={Way} on={on} step={step} picked={picked} />;
 
 export default {
-  about: 'How one chooses a subject: the row over the films, which itself becomes what opens. On the paper it is a row of words, on the painting a row of beads, and on the sand it is what the pebble in the header grows into.',
+  about: 'Five ways to choose a subject, and the first of them is what the site has now (every-subject): the row over the films itself becomes what opens. On the paper it is a row of words, on the painting a row of beads, and on the sand it is what the pebble in the header grows into.',
   on: ['paper', 'painting', 'sand'],
   states: {
     'at rest': {},

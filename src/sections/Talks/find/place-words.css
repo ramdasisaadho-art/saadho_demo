@@ -1,0 +1,68 @@
+/* The five places as words on paper (PlaceWords.jsx). --gap: the room between two, all of it to press */
+.place-words {
+  --gap: 28px;
+  position: relative;
+  display: flex;
+  margin-inline: calc(var(--gap) / -2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  color: var(--ink);
+}
+
+.place-words[data-away] {
+  visibility: hidden;
+}
+
+.place-words > li {
+  flex: none;
+}
+
+.place-words__one {
+  position: relative;
+  min-height: 44px;
+  padding-inline: calc(var(--gap) / 2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.is-on > .place-words__one {
+  color: var(--clay-600);
+}
+
+/* The brush's line: drawn, and gone, by useStroke. Reduced motion: it comes and goes by light */
+.place-words__one::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--gap) / 2) calc(50% - var(--type-body-size) * var(--type-body-lh) / 2 - 2px);
+  height: 5px;
+  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
+  opacity: 0;
+  transform-origin: 0 50%;
+  transition: opacity calc(var(--dur-draw) * (1 - var(--motion))) var(--ease-tone);
+}
+
+.is-on > .place-words__one::after {
+  opacity: 1;
+}
+
+.place-words__one:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Where they slide they go out softly: there is more */
+@media (max-width: 599px) {
+  .place-words {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+
+  .place-words > :last-child {
+    padding-right: 28px;
+  }
+}
+
+@media (hover: hover) {
+  .place-words__one:hover {
+    color: var(--clay-600);
+  }
+}

@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { isPlainClick } from '#lib/links.js';
 import { BeadRow } from './BeadRow.jsx';
 import { byPlace } from './inPlaces.js';
 import { PlaceLines } from './PlaceLines.jsx';
-import { carryWord, turnRow } from './rowTurns.js';
+import { carryWord } from './rowTurns.js';
+import { useRowTurns } from './useRowTurns.js';
 import './tags-beads.css';
 
 /** How many of the first subjects stand in the row: as many as a small laptop has room for. */
@@ -50,7 +51,11 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
   const row = standing.slice(0, BEADS);
   const inRow = row.some(({ on }) => on);
   const places = byPlace(index, words.places).map((place) => ({ ...place, topics: place.topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
-  useRowTurns(root, every);
+  useRowTurns(every, {
+    rows: () => root.current.querySelectorAll(':scope > .bead-room'),
+    partsOf,
+    chosenIn: (row) => row.querySelector('.bead--one[data-lit], [data-lit] > button'),
+  });
   return (
     // Its own top is where the first line of words would stand in the mist: the head measures by it
     <div className="tags-beads" ref={root}>
@@ -79,26 +84,6 @@ TagsBeads.saysEvery = 'always';
 TagsBeads.says = BEADS;
 TagsBeads.stays = true;
 TagsBeads.opens = true;
-
-/** The one row turns into the other (turnRow), and the keyboard goes along: to the first place; back, to the bead that is
-    lit now, or to what opened them. */
-function useRowTurns(root, { isOpen, opener, from }) {
-  const was = useRef(isOpen);
-  const running = useRef([]);
-  useLayoutEffect(() => {
-    if (was.current === isOpen) return;
-    was.current = isOpen;
-    const rooms = [...root.current.querySelectorAll(':scope > .bead-room')];
-    const [comes, out] = isOpen ? [rooms[1], rooms[0]] : rooms;
-    running.current = turnRow({ comes: partsOf(comes), out: partsOf(out), at: from.current, running: running.current });
-
-    const had = document.activeElement;
-    const isLost = had.closest('[inert]');
-    if (!isLost) return;
-    const stands = opener.current?.isConnected && !opener.current.closest('[inert]') && opener.current;
-    (isOpen ? comes.querySelector('.bead') : (comes.querySelector('.bead--one[data-lit], [data-lit] > button') ?? stands ?? comes.querySelector('.bead')))?.focus({ preventScroll: true });
-  }, [root, isOpen, opener, from]);
-}
 
 /** Bead by bead: the glass, and what is in it and around it. The first of the one row becomes the first of the other. */
 const partsOf = (room) =>

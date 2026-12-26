@@ -12,26 +12,27 @@ import { Still } from '#sections/Talks/ListOrFound.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { SearchLine } from './SearchLine.jsx';
-import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
 import { WrittenTitle } from './WrittenTitle.jsx';
-import { inPlaces } from '#sections/Talks/find/inPlaces.js';
+import { byPlace, inPlaces } from '#sections/Talks/find/inPlaces.js';
+import { PlaceLines } from '#sections/Talks/find/PlaceLines.jsx';
+import { PlaceWords } from '#sections/Talks/find/PlaceWords.jsx';
+import { SavedWord } from '#sections/Talks/find/QuietWays.jsx';
+import { carryWord } from '#sections/Talks/find/rowTurns.js';
+import { useEverySubject } from '#sections/Talks/find/useEverySubject.js';
+import { useRoomOpens } from '#sections/Talks/find/useRoomOpens.js';
+import { useRowTurns } from '#sections/Talks/find/useRowTurns.js';
 import { Ways } from '#sections/Talks/find/Ways.jsx';
 import { useSeek } from '#sections/Talks/find/useSeek.js';
 import { useAnsweringWords } from './useAnsweringWords.js';
-import { useUnfoldInPage } from './useUnfoldInPage.js';
 import './find-line.css';
-
-/** Where every subject has room in the page itself, and is no sheet. find-line.css asks the same. */
-const IN_PAGE = '(min-width: 600px)';
 
 /**
  * The head of the talks as one small line of words over the films: "All, Meditation, Love, Anger …", the one
  * on show with the brush's line under it. What is chosen elsewhere takes the line's last place, so nothing
- * else ever changes here, and "All" is the way back. At its end "Every subject" opens the line into the whole
- * index in the page: each word goes to its place there, and the films move down for it (useUnfoldInPage). "All" stays,
- * and says how many talks there are, and where the words were stand the language and the length. On a phone, and from
- * the bar, it is the sheet.
+ * else ever changes here, and "All" is the way back. At its end "Every subject" turns the line
+ * into the five places, and a place unfolds its lines under it (PlaceLines), for which the films move down; under them the
+ * language, the length and the reader's own list. From the bar deep in the list it is the sheet.
  * The title says what is on show too: "Talks", and "on Love" written after it.
  * The search opens in the title's own row (SearchLine), and the line of words answers it: the subjects that are
  * meant come forward with their counts, so they are not said again among what is found (saysSubjects). The films
@@ -44,22 +45,23 @@ const IN_PAGE = '(min-width: 600px)';
  */
 export function FindLine({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, tools, list, large }) {
   const hydrated = useHydrated();
-  const inPage = useMediaQuery(IN_PAGE);
   const stacked = useMediaQuery(STACKED);
   const head = useRef(null);
   const field = useRef(null);
   const sheet = useRef(null);
-  const place = useRef(null);
+  const root = useRef(null);
+  const under = useRef(null);
+  const lines = useRef(null);
+  const foot = useRef(null);
+  const placeRow = useRef(null);
   const talks = useRef(null);
-  const everyWord = useRef(null);
   const opener = useRef(null);
   const stroke = useRef(null);
   const line = useRef(null);
   const wordList = useRef(null);
-  const fold = useUnfoldInPage(place, head, wordList);
-  const { drop } = fold;
+  const every = useEverySubject(true);
+  const { isOpen } = every;
   const finding = search.q !== null;
-  const isOpen = fold.state === 'open';
   const pin = usePinned(head, finding, search.finds);
   // With a bar that is the header's own line, it stands there too, on the header's paper; opened from the
   // bar it has the words under it, on the same paper
@@ -77,16 +79,18 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   useGlidesUnder(line, talks);
   useFocusHome(head, opener, finding, one?.key);
   const isGoing = useFilmsTurn(talks, [one?.key, ...ways.map((way) => way.value)].join(), search.finds);
-  // Another list by another way (Back, the sheet), what is found, a narrow screen: the index has nothing to say there
-  useLayoutEffect(() => {
-    drop();
-  }, [search.finds, inPage, one?.key, drop]);
-
-  useEscape(isOpen || finding, () => {
-    if (!isOpen) return search.close();
-    everyWord.current.focus({ preventScroll: true });
-    fold.close();
+  // Another list by another way (Back, the sheet), or what is found: they have nothing to say there
+  const { close } = every;
+  useLayoutEffect(() => close(), [search.finds, one?.key, close]);
+  useRowTurns(every, {
+    rows: () => [wordList.current, placeRow.current],
+    partsOf: (row) => [{ words: [...row.children].filter((el) => !el.hasAttribute('data-out')) }],
+    chosenIn: (row) => row.querySelector('[aria-current]'),
   });
+  useRoomOpens({ lines: under, follows: talks, told: `${isOpen}${every.place}` });
+  useRoomOpens({ lines, follows: foot, told: every.place });
+
+  useEscape(finding && !isOpen, search.close);
   useLeftEmpty(head, finding && !search.q.trim(), search.close);
 
   const begin = () => {
@@ -94,19 +98,40 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
     search.open();
   };
   // Every subject folds away as the search begins
-  const goSeek = useSeek({ ...search, open: isOpen ? () => fold.close(begin) : begin }, field);
+  const goSeek = useSeek({
+    ...search,
+    open: () => {
+      close();
+      begin();
+    },
+  }, field);
   const seek = (e) => {
     opener.current = e.currentTarget;
     goSeek();
   };
-  // Over what is found deep in the page the index would unfold out of sight: there it is the sheet
-  const unfolds = inPage && !pin.name;
-  // And as one writes, it folds away
-  const type = (q) => (isOpen ? fold.close(() => search.type(q)) : search.type(q));
+  // Over what is found deep in the page they would open out of sight: there it is the sheet
+  const unfolds = !pin.name;
+  // And as one writes, they fold away
+  const type = (q) => {
+    close();
+    search.type(q);
+  };
   const openSheet = (e) => sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
-  /** A subject pressed while the index is open: it folds away as the talks change. */
-  const folding = (one) => (isOpen ? { ...one, link: { ...one.link, onClick: (e) => isPlainClick(e) && fold.close(() => one.link.onClick(e)) } } : one);
-  const every = (
+  /** A subject in the lines: it goes to its place among the words as they come back. */
+  const closing = (subject) => ({
+    ...subject,
+    link: {
+      ...subject.link,
+      onClick: (e) => {
+        if (!isPlainClick(e)) return;
+        carryWord(e.currentTarget.firstElementChild, () => wordList.current.querySelector('.is-on:not([data-out]) .word-line__name'), root.current);
+        subject.link.onClick(e);
+        close(e);
+      },
+    },
+  });
+  const places = byPlace(index, words.places).map(({ name, topics }) => ({ name, topics: topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
+  const everyWord = (
     <>
       <span className="find-line__every-word">
         {words.subjects.every}
@@ -120,7 +145,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   );
 
   return (
-    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', inHeader && 'is-in-header', pin.name)}>
+    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', inHeader && 'is-in-header', pin.name)} ref={root}>
       <div className="find-line__head" ref={head}>
         <div className="find-line__tools" data-part="find" data-part-in="line">{tools}</div>
         <SearchLine ref={field} {...{ words, choose }} search={{ ...search, type }} subject={one} finding={finding} large={large} stroke={stroke} onOpen={seek} className="find-line__row">
@@ -140,72 +165,59 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
         </SearchLine>
           <div className="find-line__line" ref={line}>
             <WordLine
-              words={offered.map(folding)}
+              words={offered}
               other={one && !offered.some(({ key }) => key === one.key) ? one : null}
-              found={found.map(folding)}
+              found={found}
               quiet={isNone}
               stroke={large ? stroke : undefined}
               isWriting={large && finding}
               away={isOpen}
-              carried={fold.carried}
               list={wordList}
               label={words.search.subjects}
               className="find-line__words"
             />
-            {/* Where the words were */}
-            {fold.state !== 'closed' && (
-              <div className="find-line__ways" inert={!isOpen}>
-                <Ways ways={ways} choose={choose} plain />
-              </div>
-            )}
             {/* Until the script is there, and without it, the word leads to the list at the page's foot */}
             {hydrated ? (
               <button
                 type="button"
                 className="find-line__every t-body-s"
-                ref={everyWord}
                 {...(unfolds ? { 'aria-expanded': isOpen } : { 'aria-haspopup': 'dialog' })}
-                onClick={unfolds ? () => (isOpen ? fold.close() : fold.open()) : openSheet}
+                onClick={unfolds ? every.toggle : openSheet}
               >
-                {every}
+                {everyWord}
                 <span className="find-line__every-word find-line__every-word--close">
-                  {words.subjects.close}
+                  <span className="find-line__close">{words.subjects.close}</span>
                   <PenIcon name="close" />
                 </span>
               </button>
             ) : (
-              <a className="find-line__every t-body-s" href={`${everything.link.href}#every-subject`}>{every}</a>
+              <a className="find-line__every t-body-s" href={`${everything.link.href}#every-subject`}>{everyWord}</a>
             )}
+            <PlaceWords places={places} open={every.place} show={every.show} away={!isOpen} label={words.search.subjects} ref={placeRow} className="find-line__places" />
           </div>
       </div>
-      <div className="find-line__index" ref={place} data-fold={fold.state}>
-        <div className="find-line__paper" inert={!isOpen}>
-          {fold.state !== 'closed' && (
-            <SubjectIndex
-              places={words.places}
-              saved={saved && folding(saved)}
-              topics={index.map((topic) => ({ ...folding(topic), tags: topic.tags.map(folding) }))}
-            />
-          )}
+      <div className="find-line__under" ref={under}>
+        <PlaceLines places={places} open={every.place} ref={lines} />
+        <div className="find-line__foot" ref={foot} data-away={!isOpen || undefined} inert={!isOpen}>
+          <Ways ways={ways} choose={choose} plain />
+          <SavedWord saved={saved && closing(saved)} />
         </div>
       </div>
       <div className="find-line__talks" ref={talks}>
         <Still on={isGoing}>{list()}</Still>
       </div>
-      {fold.state !== 'closing' && (
-        <StayingBar
-          upwards
-          instead={pin.name === 'is-leaving'}
-          away={inHeader && finding}
-          head={isOpen ? place : head}
-          now={one?.name ?? words.heads.allTalks}
-          every={words.subjects.every}
-          search={words.search.open}
-          onChange={openSheet}
-          onNear={search.wake}
-          onSearch={seek}
-        />
-      )}
+      <StayingBar
+        upwards
+        instead={pin.name === 'is-leaving'}
+        away={inHeader && finding}
+        head={isOpen ? under : head}
+        now={one?.name ?? words.heads.allTalks}
+        every={words.subjects.every}
+        search={words.search.open}
+        onChange={openSheet}
+        onNear={search.wake}
+        onSearch={seek}
+      />
       {hydrated && createPortal(<SubjectSheet wide rows={!stacked} controllerRef={sheet} topics={stacked ? index : inPlaces(index, words.places.map(({ subjects }) => subjects))} {...{ words, everything, saved, ways, choose, count }} />, document.body)}
     </div>
   );

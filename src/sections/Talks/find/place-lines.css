@@ -117,8 +117,8 @@
 /* A topic's five words have one line on a tablet's paper too */
 @container (max-width: 799px) {
   .place-lines__place {
-    --gap: 20px;
-    column-gap: 4px;
+    --gap: 18px;
+    column-gap: 2px;
   }
 }
 
