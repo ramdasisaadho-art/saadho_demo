@@ -49,6 +49,11 @@ export const talks = {
       // A strip under the header
       strip: {},
     },
+    // How what a search finds is shown (found/README.md)
+    found: {
+      // Rows, each with a line that says where
+      rows: {},
+    },
   },
   attrs: {},
   holds: { title: false },

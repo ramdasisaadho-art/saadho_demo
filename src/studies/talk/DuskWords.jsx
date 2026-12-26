@@ -34,7 +34,7 @@ export function DuskWords({ ref, pieces, language, now, isPlaying, isFull, marks
   useBeside(flame, now);
   const left = useCallback((e) => !e.currentTarget.contains(e.relatedTarget) && setReached(null), []);
   return (
-    <div className={cx('dusk-words t-statement-s', isFull && 'is-full', isPlaying && 'is-playing')} ref={ref}>
+    <div className={cx('dusk-words t-statement-s', isFull && 'is-full', isPlaying && 'is-playing')} ref={ref} data-share-in>
       {children}
       <span className="dusk-words__light" ref={flame} aria-hidden="true">
         <span className="dusk-words__glow" />
@@ -59,7 +59,7 @@ export function DuskWords({ ref, pieces, language, now, isPlaying, isFull, marks
 const Piece = memo(function Piece({ n, at, text, opens, isNow, isStop, marks, looked, play, share, words }) {
   const tab = isStop ? 0 : -1;
   return (
-    <li className={cx('dusk-words__piece', opens && 'dusk-words__piece--opens', isNow && 'is-now')} data-piece={n} aria-current={isNow || undefined}>
+    <li className={cx('dusk-words__piece', opens && 'dusk-words__piece--opens', isNow && 'is-now')} data-piece={n} data-yields="lines" aria-current={isNow || undefined}>
       <button type="button" className="dusk-words__play visually-hidden" tabIndex={tab} aria-label={say(words.playFrom, { time: timeOf(at) })} onClick={() => play(n)} />
       {/* The button is for the keyboard and a screen reader; a press anywhere on the words does the same, unless it was
           to choose some of them */}

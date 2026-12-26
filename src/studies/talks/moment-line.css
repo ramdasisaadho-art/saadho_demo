@@ -1,0 +1,60 @@
+/* A film's length, and where in it something is said (MomentLine.jsx). --line-ink: the stroke; --bead-ink: the beads */
+.moment-line {
+  --now: 11px;
+  --bead: 5px;
+  position: relative;
+  display: block;
+  height: var(--now);
+  /* So the beads at its ends stand on it */
+  margin-inline: calc(var(--now) / 2);
+  container-type: inline-size;
+}
+
+.moment-line::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 2.5px) calc(var(--now) / -2);
+  background: var(--line-ink, var(--clay-600));
+  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+.moment-line__bead {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 100%);
+  width: var(--bead);
+  height: var(--bead);
+  border-radius: 50%;
+  background: var(--bead-ink, var(--clay-600));
+  translate: -50% -50%;
+}
+
+/* One that can be pressed: 24px each way of it, and as high as a finger */
+button.moment-line__bead::after {
+  content: '';
+  position: absolute;
+  inset: -20px -10px;
+}
+
+@media (hover: hover) {
+  button.moment-line__bead {
+    transition: scale var(--dur) var(--ease);
+  }
+
+  button.moment-line__bead:hover {
+    scale: 1.8;
+  }
+}
+
+.moment-line__now {
+  position: absolute;
+  top: 0;
+  left: calc(var(--now) / -2);
+  width: var(--now);
+  height: var(--now);
+  border-radius: 50%;
+  background: var(--bead-ink, var(--clay-600));
+  translate: calc(var(--at) * 100cqw);
+  pointer-events: none;
+  transition: translate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}

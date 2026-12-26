@@ -36,7 +36,10 @@ export function usePlaying(talk, at) {
       setPlaying(runs);
     },
     onWaiting: setWaiting,
-    onEnd: () => setOver(true),
+    onEnd(stop) {
+      setOver(true);
+      stop();
+    },
   });
   const { on, play: start, pause, subtitles } = film.film;
   useEffect(() => {

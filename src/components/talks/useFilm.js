@@ -22,7 +22,7 @@ let stopOther = null;
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
  * onWaiting: (boolean) => void, as it is pressed and hasn't begun, or needs more of the film before it can go on
- * onEnd:   () => void, at its end
+ * onEnd:   (stop) => void, at its end: what is to go with it calls stop() itself (may be left out)
  * Returns:
  *   on           the player is there (draw its frame)
  *   play(from)   starts it at a second, or goes on with one that was paused
@@ -104,10 +104,9 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
         // Before it begins it says that it hasn't: that is no answer yet
         if (doing.current !== UNSTARTED) wait(doing.current === BUFFERING);
       }
-      if (info?.playerState === ENDED) {
-        tell.current.onEnd?.();
-        stop();
-      }
+      if (info?.playerState !== ENDED) return;
+      if (tell.current.onEnd) tell.current.onEnd(stop);
+      else stop();
     };
     window.addEventListener('message', heard);
     return () => {

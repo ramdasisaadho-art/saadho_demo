@@ -1,6 +1,8 @@
 /* The head of the talks as one small line of words (FindLine.jsx) */
 .find-line {
   --found-lead: 28px;
+  /* The index's two columns: the topics' names, and their words, over which the language stands */
+  --subject-names: 250px;
   padding-top: calc(var(--nav-h) + 8px);
   padding-bottom: var(--section-y);
 }
@@ -156,6 +158,7 @@
 /* ---------- The line ---------- */
 .find-line__line {
   display: flex;
+  position: relative;
   /* What is found may take two lines */
   align-items: flex-start;
   gap: 20px;
@@ -163,6 +166,49 @@
 
 .find-line__words {
   flex: 1;
+}
+
+/* Open, the words are in the index, and where they were stand the language and the length. They come once the
+   words have left, and go before those are back. With less room they have the line under it */
+.find-line__ways {
+  position: absolute;
+  z-index: 1;
+  /* They stand in the column of the subjects' words */
+  left: var(--subject-names);
+  display: flex;
+  gap: 0 36px;
+  transition: opacity var(--dur-draw) var(--ease-tone) 240ms;
+}
+
+@starting-style {
+  .find-line__ways {
+    opacity: 0;
+  }
+}
+
+.find-line__ways[inert] {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+@media (max-width: 1023px) {
+  .find-line__ways {
+    --way-gap: 16px;
+    column-gap: 20px;
+  }
+}
+
+@media (max-width: 879px) {
+  .find-line {
+    --subject-names: 236px;
+  }
+
+  .find-line__ways {
+    --way-gap: 26px;
+    column-gap: 36px;
+    top: 100%;
+    left: 0;
+  }
 }
 
 /* Its two words lie in one place, so the line keeps its room when one turns into the other */
@@ -225,8 +271,8 @@
 
 /* ---------- Every subject, in the page ---------- */
 .find-line__index {
-  --unfold-open: 780ms var(--ease-unfold);
-  --unfold-close: 560ms var(--ease-fold);
+  --unfold-open: 560ms var(--ease-unfold);
+  --unfold-close: 480ms var(--ease-fold);
   position: relative;
 }
 
@@ -236,6 +282,13 @@
 
 .find-line__paper {
   padding-top: 12px;
+}
+
+/* Over it the language and the length */
+@media (max-width: 879px) {
+  .find-line__paper {
+    padding-top: 52px;
+  }
 }
 
 /* Folding away it takes no room: the films are on their way back over it */
