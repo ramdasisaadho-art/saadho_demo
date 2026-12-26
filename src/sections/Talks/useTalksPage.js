@@ -228,7 +228,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       ways,
       choose,
       count: total,
-      goOn: left && { talk: left, from: placeIn(kept, left).from },
+      goOn: left && { talk: left, ...placeIn(kept, left) },
       search: {
         q,
         wake: () => {
