@@ -16,6 +16,7 @@ export default {
   title: 'Reading while the film plays',
   group: 'The talk’s page',
   picked: 'sky',
+  uses: { sky: '/study/talks/the-mask-has-become-your-identity?read=sky' },
   about: 'Reading what is said in a talk, with its film, over the footer’s valley. Opened from the sentence under the film.',
   tile: { state: 'playing' },
   on: ['paper'],
