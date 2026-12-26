@@ -1,0 +1,30 @@
+/* A found talk's title and its small line (FoundTitle.jsx). --title-lines: how many there is room for */
+.found-title {
+  --marked: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-edge: none;
+}
+
+.found-title a {
+  position: relative;
+  display: -webkit-box;
+  overflow: hidden;
+  padding-bottom: 3px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--title-lines, 5);
+  transition: color var(--dur) var(--ease);
+}
+
+.found-title a:lang(hi) {
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .found-title a:hover {
+    color: var(--clay-600);
+  }
+}
+
+.found-meta {
+  color: var(--ink-2);
+}

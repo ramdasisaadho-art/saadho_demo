@@ -1,0 +1,27 @@
+/* Why a talk is here (Why.jsx) */
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: start;
+  gap: 0 12px;
+  min-width: 0;
+}
+
+.why__name {
+  color: var(--why-quiet, var(--ink-2));
+  font-variant-numeric: tabular-nums;
+}
+
+.why__text {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  overflow: hidden;
+  /* The brush's line under the last of them */
+  padding-bottom: 3px;
+  color: var(--why-ink, var(--ink));
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--why-lines, 2);
+}
