@@ -5,6 +5,9 @@
 }
 
 .find-line__title {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
   outline: none;
 }
 
@@ -13,7 +16,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 16px;
-  margin: 6px 0 0 14px;
+  margin: 7px 0 0 14px;
 }
 
 .find-line__way {
@@ -27,12 +30,7 @@
 
 /* On a phone both together have a line of their own */
 @media (max-width: 599px) {
-  .find-line__row:has(.find-line__way + .find-line__way) {
-    flex-wrap: wrap;
-  }
-
   .find-line__set:has(.find-line__way + .find-line__way) {
-    order: 1;
     flex-basis: 100%;
     margin: -8px 0 -4px;
   }
@@ -212,6 +210,6 @@
 
   /* On the title's own line */
   .find-line__set {
-    margin-top: 13px;
+    margin-block: 10px -2px;
   }
 }

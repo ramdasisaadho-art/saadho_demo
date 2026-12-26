@@ -272,8 +272,11 @@ function useFocusHome(head, opener, finding, key) {
     // Once the line has found the chosen word its place
     const frame = requestAnimationFrame(() => {
       if (!had.current || (had.current.isConnected && !had.current.closest('[inert]'))) return;
-      const home = before.finding ? opener.current ?? head.current.querySelector('[data-search]') : head.current.querySelector('[aria-current]');
-      home?.focus({ preventScroll: true });
+      const go = (el) => el?.focus({ preventScroll: true });
+      if (!before.finding) return go(head.current.querySelector('[aria-current]'));
+      go(opener.current);
+      // It was opened from the bar, which isn't there now
+      if (document.activeElement !== opener.current) go(head.current.querySelector('[data-search]'));
     });
     return () => cancelAnimationFrame(frame);
   }, [head, opener, finding, key]);

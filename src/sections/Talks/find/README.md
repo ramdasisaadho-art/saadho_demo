@@ -43,6 +43,7 @@ nothing has the page as it is.
 | `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". A study's two menus, the head's and the cards', both come in `tools` |
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
+| `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight |
 
 A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
 room over the talks, the newest from edge to edge on a phone, or as large as ever in a list that has closed up beside
@@ -67,7 +68,10 @@ In `src/studies/talks/`, for heads being tried:
   many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
 - For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
   it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
-- `WordLine`: a few plain words in one line, as many as fit; what is on show and isn't one of them takes the last place.
+- `SearchLine`: a line that is searched in. What stands in it (its children) gives way as the magnifier goes from its right
+  end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
+  wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
+- `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
   `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
   `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
 

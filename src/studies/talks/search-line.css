@@ -4,13 +4,14 @@
    Reduced motion: --motion is 0, nothing goes along, and the one turns into the other by light. */
 .search-line {
   --sign: 20px;
+  /* How much of the line is there as one comes near */
+  --begun: 48px;
   --slow: 480ms;
   --pace: var(--slow) var(--ease-calm);
   /* The magnifier's way */
   --way: calc(100cqw - var(--sign));
   position: relative;
   display: flex;
-  align-items: center;
   min-height: 52px;
   container-type: inline-size;
 }
@@ -28,9 +29,9 @@
 .search-line__stands {
   flex: 1;
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   min-width: 0;
-  min-height: inherit;
   mask-image: linear-gradient(90deg, #000 calc(100cqw - 50px), transparent 100cqw);
 }
 
@@ -80,8 +81,11 @@
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
+  /* On the first line, where there are two */
+  align-self: flex-start;
   min-width: 44px;
   min-height: 44px;
+  margin-block: 4px;
   padding: 0;
   color: var(--ink-2);
   transition: color var(--dur) var(--ease);
@@ -191,7 +195,7 @@
   }
 
   .search-line:not(.is-open, .search-line--large):has(> .search-line__press:hover) > .search-line__stroke {
-    clip-path: inset(0 0 0 calc((100% - 34px) * var(--motion)));
+    clip-path: inset(0 0 0 calc((100% - var(--begun)) * var(--motion)));
     transition-duration: var(--dur-release);
   }
 }
@@ -209,6 +213,7 @@
 @media (min-width: 1024px) {
   .search-line {
     --sign: 18px;
+    --begun: 96px;
   }
 
   .search-line__said {
