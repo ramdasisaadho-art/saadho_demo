@@ -1,0 +1,42 @@
+/* The flame at the sentence being said (FlameBeside.jsx). useBeside.js gives --beside and --tall. The words are moved the other
+   way in the same time, so it hardly leaves its place on the screen. --aside: how far at their side it stands */
+.flame-beside {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  transform: translateY(calc(var(--beside, 0) * 1px));
+  transition: transform var(--dur-bloom) var(--ease-tone);
+}
+
+.flame-beside.is-put {
+  transition: none;
+}
+
+.flame-beside__flame {
+  --ornament-gold: var(--sign);
+  position: absolute;
+  top: calc(0.5lh - 11px);
+  left: calc(var(--aside, 22px) * -1);
+  width: 13px;
+  transform-origin: 50% 100%;
+  scale: 0.8;
+  opacity: 0.75;
+  transition:
+    scale var(--dur-bloom) var(--ease-tone),
+    opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.is-playing .flame-beside__flame {
+  scale: 1;
+  opacity: 1;
+}
+
+/* Reduced motion: it goes out, and comes up at the next sentence (useBeside.js) */
+@media (prefers-reduced-motion: reduce) {
+  .flame-beside {
+    transition: none;
+  }
+}
