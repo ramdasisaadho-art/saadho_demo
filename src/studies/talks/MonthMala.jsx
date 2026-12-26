@@ -56,7 +56,7 @@ export function MonthMala({ times, link, goTo, here, shown }) {
   };
 
   return (
-    <div className="month-mala" style={{ '--along': along, '--years': times.length }}>
+    <div className="month-mala" data-part="more" style={{ '--along': along, '--years': times.length }}>
       <div className="month-mala__say">
         <StepButton dir={-1} label={words.more.monthNewer} disabled={at === 0} onClick={() => move(at - 1)} />
         <p className="month-mala__told">

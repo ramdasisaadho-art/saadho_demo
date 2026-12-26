@@ -82,7 +82,7 @@ import { VersePrayer } from './verse/VersePrayer.jsx';
 /*
   The designs under study, tried over a page's own on its study page (/study/…). To try a new one,
   put it in its kind's folder here (Name.jsx, name.css and its hooks, all with its own prefix) and
-  add its line to STUDIES: it shows in the section's menu, and at /study/programs/…?<kind>=<name>.
+  add its line to STUDIES: it shows in the page's Studies panel, and at /study/programs/…?<kind>=<name>.
 
   To pick one: move it to its kind's folder in src/sections, give it a default export (island) as
   the others there have, add its name to the kind's `designs` and draw it in the kind's .astro;

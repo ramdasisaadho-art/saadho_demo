@@ -142,18 +142,6 @@
   }
 }
 
-/* ---------- The studies' menus: a line of their own, or room in the row ---------- */
-.find-leaf__tools {
-  display: flex;
-  flex-basis: 100%;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.find-leaf__tools:empty {
-  display: none;
-}
-
 @media (min-width: 700px) {
   .find-leaf__set {
     order: 0;
@@ -161,18 +149,8 @@
     margin: 8px 0 0 14px;
   }
 
-  .find-leaf:not(.is-finding) .find-leaf__tools {
-    order: 1;
-    flex-basis: auto;
-    margin-left: auto;
-  }
-
   .find-leaf__words {
     order: 2;
-  }
-
-  .find-leaf__tools:not(:empty) ~ .find-leaf__words {
-    margin-left: 14px;
   }
 }
 
