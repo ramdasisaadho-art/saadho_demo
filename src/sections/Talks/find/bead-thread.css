@@ -16,13 +16,15 @@
 .bead-thread {
   --between: 12px;
   --gold: var(--pigment-gold);
-  --gold-light: color-mix(in srgb, var(--pigment-gold) 45%, var(--cream-light));
+  --gold-light: color-mix(in srgb, var(--pigment-gold) 58%, var(--cream-light));
   --bead-glass-lit: color-mix(in srgb, var(--night) 88%, transparent);
   --bead-thread-at: var(--at);
   --bead-thread-up: 1;
+  /* The gold's pace is as even as a hand's, and the farther it goes the longer it takes: so it never races through those
+     between. The one that is chosen has its own light, and its word, at once */
+  --pace: cubic-bezier(0.37, 0, 0.63, 1);
   transition:
-    /* The farther it goes the longer it takes, so it never races */
-    --bead-thread-at calc(var(--dur-fold) + (var(--far) - 1) * 2 * var(--dur-press)) var(--ease-calm),
+    --bead-thread-at calc(var(--dur-fold) + (var(--far) - 1) * var(--dur-quick)) var(--pace),
     --bead-thread-up var(--dur-fold) var(--ease-calm);
 }
 
@@ -84,6 +86,21 @@
   background: var(--bead-glass-lit);
 }
 
+/* As the dawn is under it, its light stands in the glass at the foot of the one that is chosen */
+.bead-thread .bead__glass::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: radial-gradient(62% 80% at 50% 112%, color-mix(in srgb, var(--pigment-ember) 62%, transparent), transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.bead-thread .bead[data-lit] > .bead__glass::after {
+  opacity: 1;
+}
+
 .bead-thread__rim,
 .bead-thread__rim::before {
   position: absolute;
@@ -96,7 +113,7 @@
   /* How soft the gold begins and ends on its way */
   --soft: 30%;
   --way: calc(var(--off) * (100% + var(--soft)));
-  opacity: 0.6;
+  opacity: 0.55;
   mask:
     linear-gradient(90deg, transparent calc(var(--way) - var(--soft)), #000 var(--way) calc(100% + var(--way)), transparent calc(100% + var(--soft) + var(--way))),
     linear-gradient(0deg, #000 calc(var(--bead-thread-up) * 150% - 50%), transparent calc(var(--bead-thread-up) * 150%));
@@ -108,7 +125,7 @@
   opacity: 1;
 }
 
-/* As the dawn is under it, the gold is lightest at its foot */
+/* The gold too is lightest at its foot */
 .bead-thread__rim::before {
   content: '';
   background: linear-gradient(var(--gold) 30%, var(--gold-light) 85%);
@@ -118,23 +135,13 @@
     var(--rim-right) 100% 0 / 19px 100% no-repeat;
 }
 
-/* …and its light stands in the glass there */
-.bead-thread__rim::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 1px;
-  border-radius: inherit;
-  background: radial-gradient(62% 80% at 50% 112%, color-mix(in srgb, var(--pigment-ember) 62%, transparent), transparent);
-}
-
 @media (hover: hover) {
-  .bead[data-lit]:hover > .bead-thread__rim {
+  .bead-thread .bead[data-lit]:hover > .bead-thread__rim {
     opacity: 0.75;
   }
 }
 
-.bead[data-lit]:active > .bead-thread__rim {
+.bead-thread .bead[data-lit]:active > .bead-thread__rim {
   opacity: 0.5;
   transition-duration: var(--dur-press);
 }

@@ -105,8 +105,13 @@ export function TalksPage({
   const crowded = total > 1 && (narrowed || saved);
   // Where the head stays, this line says what is on show; a phone says how many, and the rest is read aloud
   const named = Tags.stays && subject && total > 0 && say(total === 1 ? words.list.oneOn : words.list.countOn, { n: total, subject: subject.name });
-  // …and the way out is where one came in: only what narrows it further is taken off here
-  const clears = Tags.stays && (subject || saved?.on) ? !total || head.ways.some((way) => way.value) : narrowed;
+  // …and is the way back to everything: a press on the lit subject does the same, but nothing says so to a finger.
+  // The keyboard goes on to what the line says then, for the word itself is gone
+  const said = useRef(null);
+  const showAll = (e) => {
+    chosen.clear();
+    if (!e.detail) said.current.focus({ preventScroll: true });
+  };
 
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
@@ -119,7 +124,7 @@ export function TalksPage({
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
         {!unsaid && goOn && <GoOn {...goOn} />}
-        <span role="status" className={cx('talks__tally', goOn && 'visually-hidden')}>
+        <span role="status" ref={said} tabIndex={-1} className={cx('talks__tally', goOn && 'visually-hidden')}>
           {named ? (
             <>
               <span aria-hidden="true"><PhoneWords short={total === 1 ? words.list.one : say(words.more.talks, { n: total })}>{named}</PhoneWords></span>
@@ -129,8 +134,8 @@ export function TalksPage({
         </span>
         {!unsaid && (
           <span className="talks__end">
-            {clears && (
-              <button type="button" className="talks__clear" onClick={chosen.clear}>
+            {narrowed && (
+              <button type="button" className="talks__clear" onClick={showAll}>
                 <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}

@@ -51,18 +51,25 @@
 
 /* Where the head stays as a subject is chosen: how many there are and the films go by light, and the others come
    (useListTurn). What opens over them, the language and the length, stays */
-[data-stays] :is(.talks__tally, .talks__list, .close-to) {
+[data-stays] :is(.talks__tally, .talks__clear, .talks__list, .close-to) {
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-[data-turns='list'] :is(.talks__tally, .talks__list, .close-to) {
+[data-turns='list'] :is(.talks__tally, .talks__clear, .talks__list, .close-to) {
   opacity: 0;
   transition-duration: var(--dur-quick);
 }
 
-[data-turns='at-once'] :is(.talks__tally, .talks__list, .close-to) {
+[data-turns='at-once'] :is(.talks__tally, .talks__clear, .talks__list, .close-to) {
   opacity: 0;
   transition: none;
+}
+
+/* It comes with what the line says of the choice; as the page comes it is there */
+@starting-style {
+  [data-turned] .talks__clear {
+    opacity: 0;
+  }
 }
 
 /* One talk or two hundred, the footer keeps out of sight while the head is seen */

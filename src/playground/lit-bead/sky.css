@@ -42,6 +42,6 @@
   --bead-glass-lit: var(--paper-sheet);
 }
 
-[data-on='paper'] .bead-thread__rim::after {
+[data-on='paper'] .bead-thread .bead__glass::after {
   display: none;
 }

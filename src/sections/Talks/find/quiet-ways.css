@@ -19,6 +19,12 @@
   margin-right: 16px;
 }
 
+@media (max-width: 599px) {
+  .quiet-ways__saved--gives {
+    display: none;
+  }
+}
+
 .quiet-ways__saved,
 .quiet-ways__open.is-set {
   color: var(--clay-600);
