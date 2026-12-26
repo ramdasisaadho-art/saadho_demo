@@ -4,10 +4,12 @@ import { roomUnder } from './usePaperRoom.js';
 
 /** How wide each is, in px, and how narrow it may be to keep its place in the header's line, clear of the logo. */
 const WIDE = { years: 640, subjects: 860, search: 620 };
-const LEAST = { years: 540, subjects: 860, search: 460 };
+const LEAST = { years: 540, subjects: 860, search: 540 };
 /** The room between the logo and the paper, and between the header and a paper under it. */
 const CLEAR = 16;
 const UNDER = 8;
+/** A paper under the header has at least this height to grow into, in px; what is longer scrolls on it. */
+const HIGH = 420;
 /** From the window's edges to the paper's; and to the pebble's on a phone, where it stands at the header's end. */
 const EDGE = { phone: 8, else: 16 };
 const PHONE_END = 14;
@@ -23,7 +25,8 @@ const IN = 10;
  *   --rl --rt --rw --rh   the pebble at rest, for its shadow
  * and on each page --w and --room, on its shadow --l, --t, --w, --h.
  * Wide enough, it opens in the header's line, where the pebble is; else under the header, so that the logo is in
- * sight, whole, as long as there is height for it. On a phone, and where there is not, it has the window's top.
+ * sight, whole, where the window is high enough. On a phone, and where it is not, it has the window's top. None of
+ * this asks what is on the paper, so that may grow while it is open: the paper grows down with it, from where it is.
  * It follows what is on it: the words of the line, the height of a page. A search never gets lower while it is open, so
  * nothing breathes while one types.
  * whole: a ref to all of it;  open: 'years', 'subjects', 'search' or null;  place: where it is drawn, once that is there
@@ -63,16 +66,18 @@ export function usePebbleShape(whole, open, place) {
       const free = width - 2 * (logo.right + CLEAR);
       const covers = !isPhone && rests.t < nav - OVER && free < at.w;
       if (covers && free >= LEAST[open]) at.w = free;
-      put(page, { w: at.w, room: roomUnder(at.t, edge) });
-      at.h = on.offsetHeight;
+      let room = roomUnder(at.t, edge);
+      put(page, { w: at.w, room });
       if (covers && at.w !== free) {
-        if (at.h <= roomUnder(nav + UNDER, edge)) at.t = nav + UNDER;
+        const lower = roomUnder(nav + UNDER, edge);
+        if (lower >= HIGH) [at.t, room] = [nav + UNDER, lower];
         // No piece of the logo looks out from behind it
         else at.w = Math.min(width - 2 * edge, 2 * WIDE.subjects);
       }
       at.l = (width - at.w) / 2;
-      put(page, { w: at.w });
-      if (open === 'search') at.h = highest = Math.max(highest, at.h);
+      put(page, { w: at.w, room });
+      at.h = on.offsetHeight;
+      if (open === 'search') at.h = highest = Math.min(Math.max(highest, at.h), room);
       put(shade, at);
       const pad = parseFloat(getComputedStyle(page).getPropertyValue('--pad'));
       put(root, {

@@ -1,6 +1,5 @@
 import { MoreLink } from '#components/MoreLink.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
-import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { say } from '#lib/talks/tell.js';
@@ -44,7 +43,7 @@ export function PebbleSubjects({ words, given, chosen, fold }) {
           className="pebble-subjects__list"
         />
       </div>
-      <div className={cx('pebble-subjects__foot', 'pebble__comes')}>
+      <div className="pebble-subjects__foot pebble__comes">
         <Ways ways={ways} choose={(change) => chosen(() => choose(change))} plain />
         {ways.some((way) => way.value) && <MoreLink className="pebble-subjects__show" label={show} onClick={(e) => fold(e.detail ? 'press' : 'key')} />}
       </div>

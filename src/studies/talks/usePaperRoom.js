@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect } from 'react';
-import { NAV_COMPACT } from '#lib/breakpoints.js';
+import { NAV_COMPACT, TABBAR_HIDDEN } from '#lib/breakpoints.js';
 import { useScrollLock } from '#lib/hooks.js';
 import { token } from '#lib/motion.js';
 
@@ -9,11 +9,12 @@ const LEAST = 220;
 /** The window is lower than itself by more than this: a keyboard stands in it. */
 const KEYBOARD = 120;
 
-/** How high a paper may be that stands `top` px under the window's top: down to the keyboard, or the bottom bar. */
+/** How high a paper may be that stands `top` px under the window's top: down to the keyboard, or the circle on the bottom bar. */
 export function roomUnder(top, edge) {
   const view = window.visualViewport;
   const typing = window.innerHeight - view.height > KEYBOARD;
-  const bar = !typing && window.matchMedia(NAV_COMPACT).matches ? parseFloat(token('--tabbar-h')) : 0;
+  const hasBar = !typing && window.matchMedia(NAV_COMPACT).matches && !window.matchMedia(TABBAR_HIDDEN).matches;
+  const bar = hasBar ? parseFloat(token('--tabbar-h')) + parseFloat(token('--tabbar-reach')) : 0;
   return Math.max(LEAST, view.offsetTop + view.height - top - edge - bar);
 }
 

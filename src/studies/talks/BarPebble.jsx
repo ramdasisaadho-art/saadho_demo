@@ -37,6 +37,12 @@ const PAGES = { years: PebbleYears, subjects: PebbleSubjects, search: PebbleSear
  *   years     every year, its months, a few of its films (PebbleYears)
  *   subjects  every subject, the language and the length (PebbleSubjects)
  *   search    the year and the subject give way to the field, and the magnifier goes to its beginning (PebbleSearch)
+ * Each of the three is one component, exchanged in PAGES alone. The paper takes its height, whatever it is, and follows
+ * it while it grows; longer than the paper may be (--room), it scrolls in a part it marks `data-scrolls`. It is given
+ *   words, given, way, month   the words, what the head is given, the way to other times, the month one is in
+ *   chosen(press)              a choice: the list begins anew under the header
+ *   fold(by), onOther(kind)    folds the paper; the press that turns it into another of the three
+ * and marks what the keyboard begins at with `data-first`.
  * It has all this by itself (`opens`), so of what the head gives it (find/README.md, "The bar that stays") it takes only
  * where the head is, and what is on show.
  */

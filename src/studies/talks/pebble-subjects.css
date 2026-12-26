@@ -21,7 +21,7 @@
 
 .pebble-subjects__foot {
   /* As quiet as can still be read (4.5:1) */
-  --ink-3: color-mix(in srgb, var(--ink-2) 40%, #87756a);
+  --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
   --comes: 260ms;
   --way-gap: 20px;
   flex: none;
@@ -30,6 +30,10 @@
   align-items: center;
   gap: 0 28px;
   padding: 0 var(--pad) 8px;
+}
+
+.pebble-subjects__foot > * {
+  --ink-3: var(--quiet);
 }
 
 .pebble-subjects__show {
