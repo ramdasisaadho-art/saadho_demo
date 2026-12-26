@@ -49,6 +49,7 @@ import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk } from './talk/ReadDusk.jsx';
+import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
@@ -170,6 +171,8 @@ export const STUDIES = {
     read: {
       // The whole talk at a glance, a mala of its passages: the one being said lies open, a word is shown in each
       beads: { Read: ReadBeads },
+      // It runs on the paper as a page to read; the film goes along, small in the margin
+      text: { Read: ReadText },
       // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
       dusk: { Read: ReadDusk },
     },

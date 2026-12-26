@@ -30,11 +30,11 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 
 **Pieces**, for a design that wants them:
 
-- `useInSight(list, given, { isOpen, begins })`: the text keeps up with the film, goes to the word looked at, and to
+- `useInSight(list, given, { isOpen, begins, pace })`: the text keeps up with the film, goes to the word looked at, and to
   the line one arrived at. It never takes the page from someone who reads elsewhere: then `isAway` is true, and
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
-  line the film begins at as they first come.
+  line the film begins at as they first come; `pace`: how long a way to a line takes, in ms, else as the browser does it.
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
 - The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then
@@ -62,6 +62,7 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 | `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
 | `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |
 | `--asked-space` | the room over the questions |
+| `--beside-light` | `0`: what it is about and the questions go out softly, for something that takes their place, with `--beside-seen: hidden` they can't be come to |
 
 It may read `--film-h`, how high the film is just now. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 

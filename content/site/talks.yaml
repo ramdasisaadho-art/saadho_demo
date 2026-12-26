@@ -212,6 +212,8 @@ read:
   closeAll: Close them
   times: "{n} times"
   toPage: Back to the page
+  # Draft: the text folds to its beginning, and the film is large again
+  toFilm: Back to the film
   # Read aloud: to the word found before this one; the film goes on, and is held
   before: The one before
   play: Play
