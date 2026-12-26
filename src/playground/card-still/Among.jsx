@@ -45,7 +45,7 @@ export function Among({ Card, open, go }) {
       <div className="among">
         <div className={cx('among__list', Card.list)} ref={list}>
           {TALKS.map((talk, i) => (
-            <Card key={talk.id} talk={talk} isOpen={opened.has(talk.id)} onTurn={() => turn(talk.id)} soon={i < 3} isRight={i % 2 > 0} />
+            <Card key={talk.id} talk={talk} isOpen={opened.has(talk.id)} onTurn={() => turn(talk.id)} soon={i < 3} isRight={i % 2 > 0} row={Math.floor(i / 2) + 1} column={(i % 2) + 1} />
           ))}
         </div>
       </div>
