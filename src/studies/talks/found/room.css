@@ -1,0 +1,249 @@
+/* The room a found film comes forward in (Room.jsx) */
+.room {
+  --told-ink: var(--on-dark);
+  --told-quiet: var(--on-dark-2);
+  --told-act: var(--ochre-soft);
+  --told-wash: color-mix(in srgb, var(--cream-light) 9%, transparent);
+  --title-near: var(--ochre-soft);
+  --title-lines: 2;
+  --pad: clamp(16px, 3vw, 40px);
+  /* What there is over the film, and under it at the least */
+  --over: 56px;
+  --under: 78px;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0 var(--pad) 14px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--on-dark);
+  outline: none;
+}
+
+/* The page under it stays where it is, and as wide */
+:root:has(.room[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.room[open] {
+  display: grid;
+  grid-template: 'head' var(--over) 'film' auto 'words' auto 'told' minmax(0, 1fr) 'row' auto / minmax(0, 1fr);
+}
+
+.room::backdrop {
+  background: none;
+}
+
+.room__dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 34% 30%, var(--bark-2), var(--night-painted) 72%);
+}
+
+.room > :not(.room__dark) {
+  position: relative;
+}
+
+/* ---------- Its head: what was asked, which of them this is, the way on and out ---------- */
+.room__head {
+  display: flex;
+  grid-area: head;
+  align-items: center;
+  color: var(--on-dark-2);
+  /* Between its buttons it is the dark, which is pressed to go out */
+  pointer-events: none;
+}
+
+.room__head button {
+  pointer-events: auto;
+}
+
+.room__head p {
+  flex: 1;
+  min-width: 0;
+}
+
+.room__at {
+  margin-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.room__step,
+.room__close {
+  --pen: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-dark);
+  transition:
+    color var(--dur) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone);
+}
+
+.room__step .pen-icon {
+  rotate: 90deg;
+}
+
+.room__step--next .pen-icon {
+  rotate: -90deg;
+}
+
+.room__step[aria-disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.room__close {
+  margin: 0 -12px 0 8px;
+}
+
+@media (hover: hover) {
+  .room :is(.room__step:not([aria-disabled]), .room__close):hover {
+    color: var(--ochre-soft);
+  }
+}
+
+.room :focus-visible {
+  outline-color: var(--ochre);
+}
+
+/* ---------- The film and what was found ---------- */
+.room__film {
+  z-index: 1;
+  grid-area: film;
+}
+
+.room > .room__before {
+  z-index: 0;
+}
+
+.room__words {
+  grid-area: words;
+  padding: 14px 0 12px;
+}
+
+.room .found-meta {
+  margin-top: 2px;
+  color: var(--on-dark-2);
+}
+
+.room__told {
+  grid-area: told;
+  min-height: 0;
+}
+
+.room .told-place {
+  height: 100%;
+}
+
+.room .soft-scroll::after {
+  background: var(--on-dark);
+  opacity: 0.3;
+}
+
+/* ---------- The others that were found ---------- */
+.room__row {
+  display: flex;
+  grid-area: row;
+  gap: 8px;
+  margin: 10px calc(var(--pad) * -1) 0;
+  padding: 4px var(--pad);
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.room__row[hidden] {
+  display: none;
+}
+
+.room__row::-webkit-scrollbar {
+  display: none;
+}
+
+.room__still {
+  flex: none;
+  width: 92px;
+  border-radius: var(--r-sm);
+  opacity: 0.55;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    box-shadow var(--dur) var(--ease-tone);
+}
+
+.room__still .talk-still {
+  border-radius: inherit;
+}
+
+.room__still.is-on {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--ochre);
+}
+
+@media (hover: hover) {
+  .room__still:hover {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 700px) {
+  .room {
+    --over: 60px;
+    --under: 190px;
+  }
+
+  .room[open] {
+    grid-template:
+      'head head' var(--over)
+      'film told' auto
+      'words told' minmax(0, 1fr)
+      'row row' auto / minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 36px;
+  }
+
+  /* On a low window it leaves its title in sight, and the row */
+  .room__film {
+    width: min(100%, (100svh - var(--over) - var(--under)) * 16 / 9);
+  }
+
+  .room__words {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 0;
+    padding: 18px 0 0;
+  }
+
+  .room__about {
+    margin-top: 18px;
+  }
+
+  .room__still {
+    width: 116px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .room {
+    --pad: 56px;
+  }
+
+  .room[open] {
+    column-gap: 52px;
+  }
+}
+
+/* A phone on its side: the others are reached by the arrows alone */
+@media (max-height: 520px) {
+  .room {
+    --under: 84px;
+  }
+
+  .room__row {
+    display: none;
+  }
+}

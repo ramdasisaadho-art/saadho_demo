@@ -3,19 +3,20 @@ import { parse } from 'yaml';
 import talksWords from '/content/site/talks.yaml?raw';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { useMediaQuery } from '#lib/hooks.js';
+import { FindsRoom } from '#studies/talks/found/FindsRoom.jsx';
+import { FindsStage } from '#studies/talks/found/FindsStage.jsx';
 import { FindsPaper } from './FindsPaper.jsx';
-import { FindsRoom } from './FindsRoom.jsx';
-import { FindsStage } from './FindsStage.jsx';
 import { FindsThread } from './FindsThread.jsx';
 import data from './finds.json';
 import './found-beyond.css';
 
 const { features, first: _, ...words } = parse(talksWords);
+const countOf = Object.fromEntries(Object.values(data.answers).flatMap(({ subjects }) => subjects.map(({ key, count }) => [key, count])));
 const context = {
   words,
   // Nothing is kept on this device from here
   features: { ...features, resume: false },
-  subject: (key) => ({ key, ...data.subjects[key], link: { href: `/study/talks?tag=${key}` } }),
+  subject: (key) => ({ key, ...data.subjects[key], count: countOf[key], link: { href: `/study/talks?tag=${key}` } }),
 };
 
 /** An answer of the search, from finds.json (make-finds.mjs), as useFound gives it. */

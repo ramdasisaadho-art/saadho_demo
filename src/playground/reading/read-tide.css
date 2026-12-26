@@ -1,0 +1,234 @@
+/* Watching, and reading (ReadTide.jsx) */
+.read-tide {
+  --edge: 56px;
+  --film-w: min(100vw, 56vh * 16 / 9);
+  --film-h: calc(var(--film-w) * 9 / 16);
+  --small-w: min(38vw, 250px);
+  --bar: 60px;
+  --corner: 0px;
+  --column: min(100vw - 2 * var(--edge), 620px);
+  /* The valley: how much of it is seen over the window's foot */
+  --land: 17vh;
+  --across: max(100vw, calc(var(--land) / 0.5 * 2880 / 840));
+  --middle: 0.56;
+  --rest: 0.1;
+  --by: 0;
+}
+
+.read-tide.is-read {
+  --corner: 10px;
+  --rest: 0.26;
+}
+
+/* ---------- The film and its light ---------- */
+.read-tide__film {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--film-w) / 2);
+  width: var(--film-w);
+  aspect-ratio: 16 / 9;
+}
+
+.read-tide__small {
+  position: absolute;
+  top: 24px;
+  left: max(24px, 50% - var(--film-w) / 2 + 24px);
+  width: var(--small-w);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--corner);
+  box-shadow: var(--lies);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-read .read-tide__small {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-bloom);
+}
+
+/* The film's own colours, far out of focus, as its light would lie on the paper round it */
+.read-tide__light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--film-h) + 24vh);
+  overflow: hidden;
+  opacity: 0;
+  mask-image: linear-gradient(#000 calc(100% - 24vh), rgb(0 0 0 / 0.42) calc(100% - 17vh), rgb(0 0 0 / 0.12) calc(100% - 8vh), transparent);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.read-tide__light img {
+  width: 100%;
+  /* Only the upper part of it, his wall: what is darker under it would lie as a shadow under the film */
+  height: 320%;
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: blur(56px);
+  scale: 1.25 1.06;
+  transform-origin: 50% 0;
+}
+
+.is-open .read-tide__light {
+  opacity: 0.85;
+  transition: opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone) var(--dur);
+}
+
+.is-open.is-read .read-tide__light {
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* ---------- The valley ---------- */
+.read-tide__valley {
+  /* Its peaks stand as high as --land, however large the window makes it */
+  bottom: calc(var(--land) - 0.77 * var(--across) * 840 / 2880);
+  left: clamp(100vw - var(--across), 50vw - var(--middle) * var(--across), 0px);
+  width: var(--across);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.5) 16%, #000 27%);
+  translate: 0 calc(3vh * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+.reading.is-open > .read-tide__valley {
+  translate: none;
+  transition:
+    opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
+    translate calc(1.5 * var(--dur-bloom)) var(--ease-settle);
+}
+
+.reading.is-open.is-read > .read-tide__valley {
+  translate: 0 calc(var(--land) * 0.34 * var(--motion));
+}
+
+/* ---------- What is pressed ---------- */
+.read-tide__tools {
+  position: absolute;
+  top: calc(var(--film-h) + 10px);
+  left: calc(50% - var(--column) / 2);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: var(--column);
+  height: var(--bar);
+}
+
+/* It stands beside the small film; moved unseen, it comes by light */
+.is-read .read-tide__tools {
+  top: calc(24px + var(--small-w) * 9 / 32 - var(--bar) / 2);
+  left: calc(max(24px, 50% - var(--film-w) / 2 + 24px) + var(--small-w) + 24px);
+  width: auto;
+  max-width: calc(100vw - var(--small-w) - 66px);
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.read-tide__hold {
+  --size: 46px;
+}
+
+.read-tide__leave {
+  position: absolute;
+  top: calc(var(--film-h) + 18px);
+  right: max(14px, 50% - var(--column) / 2 - 13px);
+}
+
+.is-read .read-tide__leave {
+  top: 14px;
+  right: 14px;
+}
+
+/* ---------- The words ---------- */
+.read-tide__room {
+  --head-room: 10cqh;
+  --foot-room: 90cqh;
+  --others: 0;
+  /* One sentence is said larger than a page of them */
+  --type-highlight-size: var(--type-statement-m-size);
+  container-type: size;
+  position: absolute;
+  top: calc(var(--film-h) + var(--bar));
+  bottom: calc(var(--land) + 8px);
+  left: calc(50% - var(--column) / 2 - 28px);
+  width: calc(var(--column) + 56px);
+  padding-inline: 28px;
+  overflow: hidden;
+  scrollbar-width: none;
+  touch-action: none;
+  mask-image: linear-gradient(transparent, #000 12px calc(100% - 24px), transparent);
+}
+
+.is-read .read-tide__room {
+  --head-room: 26cqh;
+  --foot-room: 70cqh;
+  --others: 1;
+  --type-highlight-size: 1.25rem;
+  top: calc(24px + var(--small-w) * 9 / 16 + 14px);
+  bottom: calc(var(--land) * 0.66);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  mask-image: linear-gradient(transparent 2%, #000 14%, #000 82%, transparent);
+}
+
+.read-tide__room::-webkit-scrollbar {
+  display: none;
+}
+
+.read-tide__to-now {
+  position: absolute;
+  bottom: calc(var(--land) * 0.66 - 8px);
+  left: calc(50% - var(--column) / 2);
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--ground);
+}
+
+@media (max-width: 599px) {
+  .read-tide {
+    --edge: 32px;
+    --small-w: 42vw;
+    /* An upright screen has room for a whole valley under the sentence */
+    --land: 31vh;
+  }
+
+  .read-tide.is-read {
+    --land: 17vh;
+  }
+
+  .read-tide__tools {
+    gap: 16px;
+  }
+
+  /* Beside so small a film there is only room for what plays it and the way back; the rest is under it */
+  .is-read .read-tide__tools {
+    top: calc(24px + var(--small-w) * 9 / 16 + 6px);
+    left: 24px;
+    max-width: none;
+    width: calc(100vw - 48px);
+  }
+
+  .is-read .read-tide__room {
+    top: calc(24px + var(--small-w) * 9 / 16 + var(--bar) + 6px);
+  }
+}
+
+/* A phone on its side */
+@media (max-height: 499px) {
+  .read-tide {
+    --film-w: min(100vw, 46vh * 16 / 9);
+    --small-w: 160px;
+  }
+
+  .is-read .read-tide__tools {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 389px) {
+  .read-tide__tools,
+  .is-read .read-tide__tools {
+    gap: 9px;
+  }
+}

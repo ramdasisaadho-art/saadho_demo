@@ -1,0 +1,58 @@
+/* A talk's page for the ways of reading to open from (StandIn.jsx): the film first, as wide as leaves some words in sight
+   under it, then one column. It borrows nothing of the page's own layout, so a change of that changes nothing here */
+.stand-in {
+  --film-r: 14px;
+  min-height: 100dvh;
+  padding-block: 84px 64px;
+  background: var(--paper-painted);
+  text-align: start;
+}
+
+.stand-in__box {
+  position: relative;
+  width: min(100%, (100dvh - 300px) * 16 / 9);
+  min-width: min(100%, 420px);
+  margin-inline: auto;
+  /* As the page draws it smaller while it stays under the header */
+  transform-origin: 50% 0;
+}
+
+.stand-in__film {
+  border-radius: var(--film-r);
+}
+
+.stand-in__words {
+  display: grid;
+  gap: 32px;
+  width: min(100%, 720px);
+  margin: 20px auto 0;
+}
+
+.stand-in__summary {
+  margin-top: 12px;
+}
+
+/* YouTube's own title and line, as they lie on the film under a pointer */
+.stand-in__own {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(color-mix(in srgb, var(--shade) 60%, transparent), transparent 40%, transparent 65%, color-mix(in srgb, var(--shade) 60%, transparent));
+  color: var(--cream-light);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.stand-in__way {
+  height: 3px;
+  background: linear-gradient(var(--brand-youtube) 0 0) 0 0 / calc(var(--stand-in-at) * 100%) 100% no-repeat color-mix(in srgb, var(--cream-light) 40%, transparent);
+}
+
+@media (hover: hover) {
+  .stand-in__film:hover .stand-in__own {
+    opacity: 1;
+  }
+}

@@ -1,4 +1,4 @@
-import { FindsCorner, FindsEvening, FindsPile, FindsThread } from './finds.js';
+import { FindsCorner, FindsEvening, FindsPile, FindsThread } from './finds.jsx';
 import { FoundStage } from './FoundStage.jsx';
 
 const drawn = (Finds) => ({ asked, opened, only }) => <FoundStage Finds={Finds} asked={asked} opened={opened} only={only} />;
