@@ -72,7 +72,13 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     over.catch(() => {}).then(() => openNow.current());
   }, [asked, pieces]);
 
-  const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.isOver ? 0 : (film.second ?? 0)));
+  const goOn = () => {
+    if (film.isPlaying) return film.pause();
+    if (film.isOn) return film.play();
+    // For who comes from a search he begins with the sentence that has their word, not with the line it is in
+    const wanted = asked && find.isOpen && !find.isOwn && looked ? pieces[looked.piece].at : film.second;
+    return film.play(film.isOver ? 0 : (wanted ?? 0));
+  };
   const press = useCallback((n) => {
     play(n);
     toNow?.();

@@ -28,7 +28,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
   const { words, text, share, find } = given;
   const latest = useRef(null);
   const toNow = useCallback(() => latest.current?.back(), []);
-  const turn = (by) => () => (isFinding ? find.step(by) : latest.current.step(by));
+  const turn = (by) => () => (isLed ? find.step(by) : latest.current.step(by));
   const reading = useReadingSheet(given, {
     toNow,
     opened: toNow,
@@ -36,8 +36,11 @@ export function ReadSky({ sky = 'valley', ...given }) {
     keys: { ArrowUp: turn(-1), ArrowLeft: turn(-1), ArrowDown: turn(1), ArrowRight: turn(1) },
   });
   const { pieces, now, marks, looked, isFinding, isOpen, isDrawn, place, press } = reading;
+  // One is led to the word looked for; who comes from a search, until the film plays
+  const found = looked && (isFinding || (find.isOpen && !given.film.isOn)) ? looked.piece : null;
+  const isLed = isFinding || found !== null;
   const room = useRef(null);
-  const steps = useSteps({ room, now, most: (pieces?.length ?? 1) - 1, isOn: isOpen && !isFinding });
+  const steps = useSteps({ room, now, most: (pieces?.length ?? 1) - 1, isOn: isOpen && !isLed });
   useLayoutEffect(() => {
     latest.current = steps;
   });
@@ -49,7 +52,6 @@ export function ReadSky({ sky = 'valley', ...given }) {
     if (read && pieces && steps.isAway) steps.go(pieceAt(pieces, read[steps.at].at));
   }
   // Left finding, one stays where one was led
-  const found = isFinding && looked ? looked.piece : null;
   const [led, setLed] = useState(null);
   if (led !== found) {
     setLed(found);
@@ -60,7 +62,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
   const isNow = shown === now;
   const isAway = !isNow && !find.isOpen;
   const piece = pieces?.[shown];
-  const beside = { words, lang: text.language, isOut: isFinding };
+  const beside = { words, lang: text.language, isOut: isLed };
   return (
     <ReadingSheet reading={reading} isAway={isAway} isNamed sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
       <Valley painting={painting} className="read-sky__valley" />
@@ -133,11 +135,11 @@ function Ink({ name, lang, text, isSaid, from, to, clock, marks, looked, playFro
   // With words found in it, what is lit is those
   useWordLight(said, { text, isSaid: isSaid && !marks, from, to, clock });
 
-  // As large as it can stand, and again in another room
+  // As large as it can stand, and again in another room, or once its letters are there
   useLayoutEffect(() => {
     const room = root.current;
+    const words = room.querySelector('.read-sky__said:not(.is-gone) > .read-sky__lines');
     const fit = () => {
-      const words = room.querySelector('.read-sky__said:not(.is-gone) > .read-sky__lines');
       for (const size of SIZES) {
         words.classList.remove(...SIZES);
         words.classList.add(size);
@@ -153,7 +155,7 @@ function Ink({ name, lang, text, isSaid, from, to, clock, marks, looked, playFro
     };
     fit();
     const seen = new ResizeObserver(fit);
-    seen.observe(room);
+    [room, words].forEach((one) => seen.observe(one));
     return () => seen.disconnect();
   }, [name]);
 
