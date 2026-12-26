@@ -13,7 +13,7 @@ const MOST_GUESSED = 0.5;
  *   isPlaying  it runs just now
  *   isWaiting  it was asked to, and can't yet
  *   isOver     it was seen to its end, and hasn't begun again
- *   play(at), pause()
+ *   play(at), pause(), subtitles(shown): useFilm's
  *   clock()    the exact second, for what moves with it: to be asked in each frame
  */
 export function usePlaying(talk, at) {
@@ -38,7 +38,7 @@ export function usePlaying(talk, at) {
     onWaiting: setWaiting,
     onEnd: () => setOver(true),
   });
-  const { on, play: start, pause } = film.film;
+  const { on, play: start, pause, subtitles } = film.film;
   useEffect(() => {
     if (on) setOver(false);
     else hear(null);
@@ -53,5 +53,5 @@ export function usePlaying(talk, at) {
     },
     [start],
   );
-  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isWaiting: on && isWaiting, isOver: !on && isOver, play, pause, clock };
+  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isWaiting: on && isWaiting, isOver: !on && isOver, play, pause, subtitles, clock };
 }

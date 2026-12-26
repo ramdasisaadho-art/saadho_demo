@@ -29,7 +29,7 @@
   border-radius: 50%;
 }
 
-.play-ring span {
+:where(.play-ring) span {
   position: absolute;
   inset: 0;
   border-radius: 50%;
@@ -177,7 +177,7 @@
   stroke-dashoffset: calc(100px * (1 - var(--at)));
 }
 
-.play-ring .play-ring__bead {
+.play-ring__bead {
   rotate: calc(var(--at) * 1turn);
 }
 
@@ -247,7 +247,7 @@
 
 /* ---------- The sign ----------
    The sail parts into the two strokes, and they come together again; pressed halfway, they turn round there */
-.play-ring .play-ring__sign {
+.play-ring__sign {
   inset: 29%;
   border-radius: 0;
   transition:

@@ -1,7 +1,8 @@
 /* What is said, in the evening (DuskWords.jsx), in a room that is a size container and says how much there is over the
-   first and under the last (--head-room, --foot-room), so that each can come to where the lit one rests.
+   first and under the last (--head-room, --foot-room), so that each can come to where the lit one rests. The colours are
+   the sky's (--lit, --quiet, --read, --sign, --now, on the root of the design).
    How much of the light a sentence has, and the colours it stands between, are registered, so the light goes over from
-   one to the next while all of them change */
+   one to the next while all of them change; so are the flame's place and height, which it is moved by */
 @property --dusk-light {
   syntax: '<number>';
   inherits: false;
@@ -14,40 +15,50 @@
   initial-value: transparent;
 }
 
-@property --dusk-lit {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: transparent;
-}
-
 .dusk-words {
-  /* What isn't being said steps back, and can still be read (7.5 to 1) */
-  --dusk-quiet: color-mix(in srgb, var(--on-dark) 68%, var(--night));
-  --dusk-lit: var(--cream-light);
+  --dusk-quiet: var(--quiet);
+  /* From one sentence to the next, and from what belongs together to what comes after it */
+  --between: 0.5em;
+  --apart: 1.5em;
+  /* How far at its side the flame stands: in the margin */
+  --aside: 20px;
+  /* Small letters with some air: the small statement, its lines a little further apart */
+  --type-statement-s-lh: var(--type-highlight-lh);
   position: relative;
   padding: var(--head-room) 0 var(--foot-room);
-  transition:
-    --dusk-quiet var(--dur-bloom) var(--ease-tone),
-    --dusk-lit var(--dur-bloom) var(--ease-tone);
+  transition: --dusk-quiet var(--dur-bloom) var(--ease-tone);
 }
 
-/* Someone reads elsewhere, or looks for a word: all of it can be read alike */
+/* Someone reads elsewhere, or looks for a word: all of it can be read alike, and the flame says where he is */
 .dusk-words.is-full {
-  --dusk-quiet: var(--on-dark);
+  --dusk-quiet: var(--read);
 }
 
-.dusk-words.is-full:not(.is-finding) {
-  --dusk-lit: var(--ochre);
+/* In a wide window, and on an upright tablet, the lines are longer and the letters larger */
+@media (min-width: 1200px), (min-width: 700px) and (orientation: portrait) {
+  .dusk-words {
+    --aside: 25px;
+    --type-statement-s-size: var(--type-highlight-size);
+  }
 }
 
 .dusk-words__piece {
-  margin-bottom: 0.72em;
+  margin-top: var(--between);
+}
+
+.dusk-words__piece--opens {
+  margin-top: var(--apart);
+}
+
+.dusk-words__piece:first-child {
+  margin-top: 0;
 }
 
 .dusk-words__piece p {
   --dusk-light: 0;
+  position: relative;
   width: fit-content;
-  color: color-mix(in srgb, var(--dusk-lit) calc(var(--dusk-light) * 100%), var(--dusk-quiet));
+  color: color-mix(in srgb, var(--lit) calc(var(--dusk-light) * 100%), var(--dusk-quiet));
   cursor: pointer;
   transition: --dusk-light var(--dur-bloom) var(--ease-tone);
 }
@@ -58,14 +69,14 @@
 
 @media (hover: hover) {
   .dusk-words__piece:not(.is-now) p:hover {
-    --dusk-light: 0.6;
+    --dusk-light: 0.7;
     transition-duration: var(--dur);
   }
 }
 
 .dusk-words__play:focus-visible + p {
-  outline: 2px solid var(--ochre);
-  outline-offset: 6px;
+  outline: 2px solid var(--sign);
+  outline-offset: 4px;
   border-radius: 6px;
 }
 
@@ -76,20 +87,91 @@
   line-height: 1.75;
 }
 
-/* After the last word, over the margin: it takes no room, so no line is ever broken for it */
+/* ---------- The flame ----------
+   It stands in the margin at the first line of what is being said, and its light falls on all of it (useBeside.js gives
+   --beside and --tall). The words are moved the other way in the same time, so it hardly leaves its place on the screen */
+.dusk-words__light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  transform: translateY(calc(var(--beside, 0) * 1px));
+  transition: transform var(--dur-bloom) var(--ease-tone);
+}
+
+.dusk-words__glow {
+  /* So much further than the words the light goes, over and under them; it is drawn so high, and stretched */
+  --spill: 34;
+  --drawn: 100;
+  position: absolute;
+  top: 0;
+  left: calc(var(--aside) * -2.4);
+  width: calc(100% + var(--aside) * 2.4);
+  height: calc(var(--drawn) * 1px);
+  background: radial-gradient(84% 50% at 16% 50%, var(--now), color-mix(in srgb, var(--now) 60%, transparent) 45%, transparent);
+  /* Gone before the words' room ends */
+  mask-image: linear-gradient(90deg, transparent, #000 calc(var(--aside) * 2));
+  transform: translateY(calc(var(--spill) * -1px)) scaleY(calc((var(--tall, 0) + 2 * var(--spill)) / var(--drawn)));
+  transform-origin: 0 0;
+  opacity: 0.4;
+  transition:
+    transform var(--dur-bloom) var(--ease-tone),
+    opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.dusk-words__flame {
+  --ornament-gold: var(--sign);
+  position: absolute;
+  top: calc(0.5lh - 11px);
+  left: calc(var(--aside) * -1);
+  width: 14px;
+  color: var(--sign);
+  transform-origin: 50% 100%;
+  /* Nobody speaks: it burns low */
+  scale: 0.8;
+  opacity: 0.75;
+  transition:
+    scale var(--dur-bloom) var(--ease-tone),
+    opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.is-playing .dusk-words__glow,
+.is-playing .dusk-words__flame {
+  scale: 1;
+  opacity: 1;
+}
+
+/* Another width, or the letters have come: it is where it belongs at once */
+.dusk-words__light.is-put,
+.is-put .dusk-words__glow {
+  transition: none;
+}
+
+/* Reduced motion: it goes out, and comes up at the next sentence (useBeside.js) */
+@media (prefers-reduced-motion: reduce) {
+  .dusk-words__light,
+  .dusk-words__glow {
+    transition: opacity var(--dur-bloom) var(--ease-tone);
+  }
+}
+
+/* ---------- Sharing a sentence ----------
+   After the last word, over the margin: it takes no room, so no line is ever broken for it */
 .dusk-words__share {
-  --pen: 17px;
+  --pen: 16px;
   position: relative;
   display: inline-grid;
   place-items: center;
   width: var(--pen);
   height: 1em;
-  /* It takes no room in the line, so the words never break for it */
   margin: 0 calc(-8px - var(--pen)) 0 8px;
   vertical-align: -0.12em;
-  color: var(--clay-600);
+  color: var(--quiet);
   opacity: 0;
-  transition: opacity var(--dur) var(--ease-tone);
+  transition:
+    color var(--dur) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone);
 }
 
 /* Room for the sign after a full last line, where the words reach the screen's edge */
@@ -121,6 +203,10 @@
 @media (hover: hover) {
   .dusk-words__piece:hover .dusk-words__share {
     opacity: 1;
+  }
+
+  .dusk-words__share:hover {
+    color: var(--sign);
   }
 }
 

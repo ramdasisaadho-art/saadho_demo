@@ -5,7 +5,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: var(--clay-600);
+  color: var(--sign);
   -webkit-tap-highlight-color: transparent;
 }
 

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { pieceAt } from './piecesOf.js';
 
-/** The light takes about a second to go over to a sentence, so it sets out before the sentence begins. */
-const AHEAD = 1;
+/** The light takes about a second to go over to a sentence. The times it goes by are half a second early on the whole
+    (piecesOf), so with so many seconds more it is half there as the voice begins. */
+const AHEAD = 0.2;
 /** For so long after a press the player may still tell where it was before. */
 const SEEKS_MS = 2500;
 
@@ -11,8 +12,20 @@ const SEEKS_MS = 2500;
  * pieces: as piecesOf gives them, or null;  film: as a design is given it (read/README.md)
  */
 export function useSaying(pieces, film) {
-  const { isOn, second, play: start } = film;
-  const said = pieces ? pieceAt(pieces, second === null ? 0 : second + AHEAD) : 0;
+  const { isOn, isPlaying, second, play: start, clock } = film;
+  const heard = pieces ? pieceAt(pieces, second === null ? 0 : second + AHEAD) : 0;
+
+  // It tells whole seconds, and a sentence begins between two of them
+  const [begun, setBegun] = useState(null);
+  useEffect(() => {
+    const next = pieces?.[heard + 1];
+    if (!isPlaying || !next) return;
+    const wait = next.at - AHEAD - clock();
+    if (wait > 1) return;
+    const timer = setTimeout(() => setBegun({ pieces, second, n: heard + 1 }), Math.max(0, wait) * 1000);
+    return () => clearTimeout(timer);
+  }, [pieces, isPlaying, second, heard, clock]);
+  const said = begun?.pieces === pieces && begun.second === second ? begun.n : heard;
 
   // One that was pressed is the one, until the film is there
   const [pressed, setPressed] = useState(null);

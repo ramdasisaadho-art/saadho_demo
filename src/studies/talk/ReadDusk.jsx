@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
+import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { FindIn } from '#components/talks/read/FindIn.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
@@ -20,8 +21,8 @@ const RISE = { by: 22, from: 360, each: 90, most: 7 };
 
 /**
  * Reading what is said as an evening: on the page one sentence stands under the film, the one being said. A press, and
- * it is night over the valley: the film and his words alone, large, a sentence lit at a time (read/README.md says what
- * it is given). The film is moved, never taken from its place (useEvening); the words are cut from the transcript's
+ * it is night over the valley: the film and his words alone, a flame beside the sentence being said (read/README.md says
+ * what it is given). The film is moved, never taken from its place (useEvening); the words are cut from the transcript's
  * lines (piecesOf) and go along with it (useWordsAlong).
  */
 export function ReadDusk({ words, text, film, find, share, page, talk }) {
@@ -76,6 +77,14 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
     evening.leave();
     opener.current.focus({ preventScroll: true, focusVisible: byKeys });
   };
+
+  // The same words don't stand in the film a second time
+  const { subtitles } = film;
+  useEffect(() => {
+    if (!isEvening) return;
+    subtitles(false);
+    return () => subtitles(true);
+  }, [isEvening, subtitles]);
 
   const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.second ?? 0));
   const press = useCallback((n) => { play(n); along.back(); }, [play, along.back]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -175,13 +184,12 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
       >
         <img className="read-dusk__valley" src={painting.src} alt="" decoding="async" loading="lazy" />
         <div className="read-dusk__all">
-          <p className="read-dusk__title t-body-s" lang={langOf(talk.title)}>{talk.title}</p>
-          <p className="read-dusk__time t-meta">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</p>
+          <div className="read-dusk__what">
+            <p className="read-dusk__title t-body-s" lang={langOf(talk.title)}>{talk.title}</p>
+            <p className="read-dusk__time t-meta">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</p>
+          </div>
           <div className="read-dusk__place" ref={place} />
-          <button type="button" className={cx('read-dusk__hold', film.isPlaying && 'is-playing')} ref={hold} aria-label={film.isPlaying ? words.pause : words.play} onClick={goOn}>
-            <PlayIcon />
-            <PenIcon name="pause" />
-          </button>
+          <PlayRing ref={hold} className="read-dusk__hold" film={film} of={talk.seconds} words={words} onPress={goOn} />
           <div className="read-dusk__tools">
             {find.isOpen ? (
               <FindIn words={words} find={{ ...find, close: stopFinding }} line />
@@ -207,8 +215,9 @@ export function ReadDusk({ words, text, film, find, share, page, talk }) {
               <DuskWords
                 key={text.language}
                 ref={list}
-                {...{ pieces, now, marks, looked, share, words, isFinding }}
+                {...{ pieces, now, marks, looked, share, words }}
                 language={text.language}
+                isPlaying={film.isPlaying}
                 isFull={along.isFree || isFinding}
                 play={press}
                 onReach={along.reach}

@@ -2,6 +2,10 @@
    The film itself is moved by useEvening.js, in the same times */
 
 /* ---------- On the page ---------- */
+.read-dusk {
+  --sign: var(--clay-600);
+}
+
 .read-dusk__rest {
   /* So many lines of a sentence have room, so nothing under it moves as he goes on */
   --lines: 4;
@@ -80,26 +84,38 @@
   /* The painting's width, and as much of its height as has its sky and its far hills: what lies nearer is in the mist */
   --painted: max(100vw, 560px);
   --valley: calc(0.24 * var(--painted));
-  --rest: 0.12;
+  /* Where the sentence being said rests, how far down its room, and which part of it: its first line. Every one can
+     come there: there is as much room over the first, and enough under the last */
+  --rest: 0.27;
   --by: 0;
-  --head-room: max(16px, 7cqh);
-  --foot-room: 60cqh;
+  --head-room: calc(var(--rest) * 100cqh);
+  --foot-room: 66cqh;
 
-  /* What is pressed is gold here, and its words night */
-  --clay-600: var(--ochre);
-  --clay-700: var(--cream-light);
-  --on-clay: var(--night);
+  /* The sky's colours: what is behind everything; the sentence being said; the others (5.3 to 1); all of them when one
+     reads elsewhere; what is pressed, and the flame; that under the pointer; the flame's light on the words */
+  --ground: var(--night);
+  --lit: var(--cream-light);
+  --quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
+  --read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
+  --sign: var(--ochre);
+  --sign-lit: var(--cream-light);
+  --now: color-mix(in srgb, var(--ochre) 30%, transparent);
+
+  /* …as the parts that are shared with the page know them (the field that finds) */
+  --clay-600: var(--sign);
+  --clay-700: var(--sign-lit);
+  --on-clay: var(--ground);
+  --ink: var(--read);
+  --ink-3: var(--quiet);
   /* A word found is gold, and needs no wash */
   --found-light: 0%;
-  --ink: var(--on-dark);
-  --ink-3: color-mix(in srgb, var(--on-dark) 68%, var(--night));
   position: fixed;
   inset: 0;
   /* Over the header and the bottom bar; the film lies one above it */
   z-index: calc(var(--z-tabbar) + 1);
   overflow: hidden;
-  background: var(--night);
-  color: var(--on-dark);
+  background: var(--ground);
+  color: var(--read);
   visibility: hidden;
   opacity: 0;
   /* A finger moves the words, and nothing behind them */
@@ -134,7 +150,7 @@
 }
 
 .read-dusk__night :focus-visible {
-  outline-color: var(--ochre);
+  outline-color: var(--sign);
 }
 
 .is-evening > .read-dusk__valley {
@@ -151,7 +167,7 @@
   top: var(--seen-top, 0);
   left: 50%;
   display: grid;
-  grid-template: 'title close' 48px 'place place' auto 'words words' minmax(0, 1fr) 'foot foot' auto / minmax(0, 1fr) 44px;
+  grid-template: 'what close' 64px 'place place' auto 'words words' minmax(0, 1fr) 'foot foot' auto / minmax(0, 1fr) 44px;
   width: min(100%, 640px + 2 * var(--edge));
   height: var(--seen-h, 100%);
   padding: env(safe-area-inset-top, 0px) var(--edge) 0;
@@ -159,8 +175,7 @@
 }
 
 /* The words and what is pressed come as the film finds its place, and go first */
-.read-dusk__title,
-.read-dusk__time,
+.read-dusk__what,
 .read-dusk__hold,
 .read-dusk__tools,
 .read-dusk__close,
@@ -169,7 +184,7 @@
   transition: opacity var(--dur) var(--ease-tone);
 }
 
-.is-evening :is(.read-dusk__title, .read-dusk__time, .read-dusk__hold, .read-dusk__tools, .read-dusk__close) {
+.is-evening :is(.read-dusk__what, .read-dusk__hold, .read-dusk__tools, .read-dusk__close) {
   opacity: 1;
   transition: opacity var(--dur-bloom) var(--ease-tone) 360ms;
 }
@@ -179,17 +194,20 @@
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-.read-dusk__title {
-  grid-area: title;
+.read-dusk__what {
+  grid-area: what;
   align-self: center;
+  min-width: 0;
+}
+
+.read-dusk__title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .read-dusk__time {
-  display: none;
-  color: var(--ink-3);
+  color: var(--quiet);
   font-variant-numeric: tabular-nums;
 }
 
@@ -201,7 +219,7 @@
   width: 44px;
   height: 44px;
   margin: auto -13px auto auto;
-  color: var(--ochre);
+  color: var(--sign);
 }
 
 .read-dusk__place {
@@ -221,7 +239,8 @@
   /* What stands after a last word lies over the margin */
   margin-inline: calc(var(--edge) * -1);
   padding-inline: var(--edge);
-  mask-image: linear-gradient(transparent, #000 7%, #000 74%, transparent 98%);
+  /* Under the film the words come out of the dark, not from behind its edge */
+  mask-image: linear-gradient(transparent 10px, #000 64px, #000 78%, transparent 99%);
 }
 
 .read-dusk__words::-webkit-scrollbar {
@@ -236,9 +255,12 @@
   transition: opacity var(--dur) var(--ease-tone);
 }
 
+/* Over the first sentence, which stands where every one does */
 .read-dusk__note {
-  padding-bottom: 18px;
-  color: var(--ink-3);
+  position: absolute;
+  top: calc(var(--head-room) - 20px);
+  color: var(--quiet);
+  transform: translateY(-100%);
 }
 
 /* ---------- What is pressed ---------- */
@@ -253,33 +275,14 @@
 }
 
 .read-dusk__hold {
-  --pen: 24px;
+  --size: 52px;
+  --ring: var(--sign);
+  --mark: var(--lit);
+  --glow: var(--sign);
+  --disc: color-mix(in srgb, var(--ground) 60%, transparent);
   z-index: 1;
   grid-area: foot;
-  display: grid;
-  place-items: center;
   justify-self: center;
-  width: 60px;
-  height: 60px;
-  border: 1px solid color-mix(in srgb, var(--ochre) 60%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--night) 60%, transparent);
-  color: var(--cream-light);
-}
-
-.read-dusk__hold > * {
-  grid-area: 1 / 1;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.read-dusk__hold .play-icon {
-  width: 18px;
-  margin-left: 3px;
-}
-
-.read-dusk__hold:not(.is-playing) .pen-icon,
-.read-dusk__hold.is-playing .play-icon {
-  opacity: 0;
 }
 
 /* On a phone's keyboard */
@@ -300,20 +303,19 @@
   min-height: 44px;
   margin-bottom: 10px;
   padding: 0 20px;
-  border: 1px solid color-mix(in srgb, var(--ochre) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sign) 55%, transparent);
   border-radius: var(--r-pill);
-  background: var(--night);
-  color: var(--cream-light);
+  background: var(--ground);
+  color: var(--lit);
 }
 
 @media (hover: hover) {
   .read-dusk__close:hover {
-    color: var(--cream-light);
+    color: var(--sign-lit);
   }
 
-  .read-dusk__hold:hover,
   .read-dusk__back:hover {
-    border-color: var(--ochre);
+    border-color: var(--sign);
   }
 }
 
@@ -335,19 +337,16 @@
   .read-dusk__night {
     --edge: clamp(24px, 6.4vw - 25px, 56px);
     --side: max(var(--edge), (100vw - 1240px) / 2);
-    /* The narrower the window, the more of it is the words' */
-    --film-w: min(48vw - var(--edge), max(39vw, 58vw - 185px), 640px, (100dvh - 150px) * 16 / 9);
+    /* The words keep some fifty letters to a line; the rest is the film's */
+    --film-w: min(48vw - var(--edge), max(43vw, 58vw - 150px), 640px, (100dvh - 150px) * 16 / 9);
     --valley: min(30vh, 300px);
-    --rest: 0.42;
-    --by: 0.5;
-    --head-room: 36cqh;
-    --foot-room: 50cqh;
+    --rest: 0.34;
   }
 
   .read-dusk__all {
     grid-template:
-      'foot foot foot close' 72px 'place place words words' auto 'hold title words words' auto
-      'hold time words words' minmax(0, 1fr) / 60px calc(var(--film-w) - 60px) minmax(0, 1fr) 44px;
+      'foot foot foot close' 72px 'place place words words' auto
+      'hold what words words' minmax(0, 1fr) / 60px calc(var(--film-w) - 60px) minmax(0, 1fr) 44px;
     left: 0;
     width: 100%;
     padding-inline: var(--side);
@@ -359,36 +358,30 @@
     margin: max(0px, 44dvh - 72px - var(--film-w) * 9 / 32) 0 18px;
   }
 
-  .read-dusk__title {
-    align-self: end;
+  .read-dusk__what {
+    align-self: start;
   }
 
-  .read-dusk__time {
-    display: block;
-    grid-area: time;
+  /* Here is room for all of it */
+  .read-dusk__title {
+    white-space: normal;
   }
 
   .read-dusk__words {
-    margin: 0 calc(var(--edge) * -1) max(64px, 10vh) clamp(28px, 3.2vw, 40px);
+    margin: 0 calc(var(--edge) * -1) max(56px, 9vh) clamp(28px, 3.2vw, 40px);
     /* It ends over the hills, not over what is pressed */
     mask-image: linear-gradient(transparent, #000 7%, #000 84%, transparent);
   }
 
   .read-dusk__hold {
-    --pen: 20px;
+    --size: 46px;
     grid-area: hold;
     align-self: start;
-    width: 46px;
-    height: 46px;
     justify-self: start;
   }
 
   .read-dusk__night.is-finding .read-dusk__hold {
-    display: grid;
-  }
-
-  .read-dusk__hold .play-icon {
-    width: 14px;
+    display: block;
   }
 
   .read-dusk__tools {
