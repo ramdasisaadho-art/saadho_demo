@@ -70,5 +70,5 @@ export function BarWords({ now, change, onChange, className }) {
 function Told({ within, talks }) {
   const at = useReading(within, talks.length);
   const year = talks[Math.max(at, 0)]?.published.slice(0, 4);
-  return year && <span className="bar-words__told t-statement-s"><TurningYear year={year} /></span>;
+  return year && <span className="bar-words__told t-heading"><TurningYear year={year} /></span>;
 }

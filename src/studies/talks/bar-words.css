@@ -39,6 +39,12 @@
   padding-inline: 10px;
 }
 
+/* The year is read first; what isn't chosen stands back */
+.nav:not(.nav--light) .bar-words__one:not([data-chosen]),
+.bar-words--paper .bar-words__one:not([data-chosen]) {
+  color: var(--ink-2);
+}
+
 .bar-words__name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -83,6 +89,31 @@
   .nav:not(.nav--light) .bar-words button:hover,
   .bar-words--paper button:hover {
     color: var(--clay-600);
+  }
+}
+
+/* A phone's line is short: what is chosen has two lines, and the year leaves its sign out for it (--year-*: the
+   year's own, YearsFold.jsx and YearsLeaf.jsx) */
+@media (max-width: 599px) {
+  .bar-words:has([data-chosen]) {
+    --year-sign: none;
+    --year-end: 6px;
+  }
+
+  .bar-words__one[data-chosen] .bar-words__subject {
+    padding-left: 4px;
+    text-align: left;
+  }
+
+  .bar-words__one[data-chosen] .bar-words__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+
+  .bar-words__one[data-chosen] .bar-words__off {
+    margin-left: -10px;
   }
 }
 

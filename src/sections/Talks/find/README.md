@@ -78,8 +78,7 @@ In `src/studies/talks/`, for heads being tried:
 - It must draw the same in the built page and as the browser takes over: what depends on the screen's
   width (`useMediaQuery`) is not there in the first drawing.
 - What is shared stands beside it: `SubjectSheet` (every subject, on the forms' sheet), `Ways` (language and
-  length), `SearchField`, `StayingBar` (what is on show, under the header once the head has gone by; `upwards`: only on the way
-  back up; `every`: with a word at its right for every subject); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
+  length), `SearchField`, `StayingBar` (what stays at hand once the head has gone by: below, "The bar that stays"); in `src/components`, `Chip`, `PenIcon`, `talks/SubjectList`. `SubjectSheet` and `SubjectList` take `tagLinks`: under
   each topic its tags, each to press. `SubjectSheet` with `wide` lies across a laptop's page in three columns, all
   names in one look, with everything at its head and the language and the length in one quiet row. Columns are the `columns` of the class given to the list, and `--subject-rule: 0`
   takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
@@ -144,7 +143,7 @@ design has no menu.
   head's. The words in the mist begin `--open` under its foot. What it lays out while it is in use lies over the films.
 - `Search.over = 'title tags'` (or one of them): these fade while it is in use, and keep their room.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
-  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`).
+  `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others).
 - `is-held`, `is-finding` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
 - The sky moves by itself: down as something is chosen, as far as the words in the mist ask (measured, so they may be as many
   lines as they like), and a little up while something is found. Night is behind the search, morning behind the tags:
@@ -157,3 +156,41 @@ design has no menu.
   far the sky goes on under the tags), `--found` (the room under the field while something is found). The sky follows them all.
   A class of its state takes room away while it is in use (`.search-rise.is-finding { --title-h: 0px; }`). That is at once, so
   what is seen to move is for the design to move, by `translate`.
+
+## The bar that stays: `bar`
+
+What is at hand while one scrolls: where one is, the way to other years and subjects, and the search. A head draws
+`<StayingBar … />`, and the design that is chosen stands there. Nothing is drawn twice: the header and the bar are one.
+
+| Design | What it is |
+|---|---|
+| `strip` | a strip under the header (`BarStrip`). The page's own |
+| `header` | studied: the words stand in the header's own line, in the place of the site's links |
+| `pebble` | studied: the header steps away, and a small pebble of paper has the words |
+
+**Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
+Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
+
+**It is given**, by the head:
+
+| Prop | What it is |
+|---|---|
+| `head` | the ref of what has to go up under the header before the bar comes: `useGoneBy(head, { back, goes })` |
+| `now` | the name of what is on show |
+| `onChange(e)`, `change` | opens every subject, language and length; what a screen reader is told of it |
+| `onSearch(e)`, `search`, `onNear` | opens the search; its word; the finger is on it |
+| `instead` | the head gives the place back to the bar: the head counts as gone at once |
+| `away` | the head's search stands in the header's line: the bar steps aside |
+| `lead`, `sign`, `every`, `upwards`, `className`, `children` | for `strip` alone |
+
+**And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
+the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`).
+
+**What it says of itself**
+
+- `BarHeader.Years = YearsFold`: how the years open from it, in the place of the list's own (`more/MoreYears.jsx`). It
+  leaves room for them, `ref={setBar}`.
+- `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
+
+**The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
+`createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.

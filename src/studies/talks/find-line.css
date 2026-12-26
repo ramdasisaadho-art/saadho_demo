@@ -89,7 +89,7 @@
 }
 
 /* With a bar that is the header's own line (Bar.inHeader) the field goes up into it, the only thing there, in
-   the header's middle and over its glass. Come up by itself it leaves the words under it behind; opened from
+   the header's middle and on its paper. Come up by itself it leaves the words under it behind; opened from
    the bar it has them, on one paper with the header */
 .is-in-header:is(.is-finding, .is-leaving) .find-line__head {
   --in-header: calc((var(--nav-h) - 52px) / 2);

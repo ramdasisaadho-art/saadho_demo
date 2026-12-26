@@ -46,11 +46,10 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   const finding = search.q !== null;
   const isOpen = fold.state === 'open';
   const pin = usePinned(head, finding, search.finds);
-  // With a bar that is the header's own line, it stands there too, over the header's glass; opened from the
-  // bar it has the words under it, on one paper with the header
+  // With a bar that is the header's own line, it stands there too, on the header's paper; opened from the
+  // bar it has the words under it, on the same paper
   const { inHeader } = useBarContext().Bar;
-  const deep = pin.name?.includes('is-deep');
-  useNavGives(inHeader && finding && pin.name ? `logo middle end${deep ? ' paper' : ''}` : null);
+  useNavGives(inHeader && finding && pin.name ? 'logo middle end paper' : null);
 
   // One thing on show: the reader's own list, a subject, or several topics together (other heads choose so)
   const several = among && topics.filter((t) => among.includes(t.key));

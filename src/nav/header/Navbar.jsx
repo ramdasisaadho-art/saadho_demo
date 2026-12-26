@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Logo } from '#components/Logo.jsx';
 import { cx } from '#lib/cx.js';
 import { useNavContent } from '#nav/navContent.js';
+import { navPlace } from '#nav/useNavGives.js';
 import { useNavMenus } from './useNavMenus.js';
 import { useNavSheet } from './useNavSheet.js';
 import { useAccountSwap } from './useAccountSwap.js';
@@ -175,7 +176,7 @@ export function Navbar({
         />
       </div>
       {/* A page's own words in the header's line, while it asks for it (useNavGives.js) */}
-      <div className="nav__place" id="nav-place" />
+      <div className="nav__place" ref={navPlace} />
     </header>
   );
 }

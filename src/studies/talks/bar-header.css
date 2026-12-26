@@ -25,7 +25,7 @@
 
 .bar-header__words {
   flex: 1;
-  margin-left: calc(var(--logo-w) + 14px);
+  margin-left: calc(var(--logo-w) + 2px);
 }
 
 .bar-header__search {

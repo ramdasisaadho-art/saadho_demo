@@ -8,8 +8,8 @@ import './years-fold.css';
 
 /**
  * The year in the header's line (BarHeader), and what it opens: every year, and the months of this one, on the
- * header's own paper, which unfolds from its edge as it does for the site's sections. The glass over it is
- * paper too until it has folded away.
+ * header's own paper, which unfolds from its edge as it does for the site's sections. The header keeps its
+ * paper until it has folded away.
  * What it is given: as `Years` in MoreYears.jsx. children: the year
  */
 export function YearsFold({ words, times, link, read, said, children }) {
@@ -19,7 +19,7 @@ export function YearsFold({ words, times, link, read, said, children }) {
   useNavGives(state === 'closed' ? null : 'middle end paper');
   return (
     <span className="years-fold" ref={whole}>
-      <button type="button" className="years-fold__year t-statement-s" ref={button} aria-expanded={open} aria-controls={id} onClick={toggle}>
+      <button type="button" className="years-fold__year t-heading" ref={button} aria-expanded={open} aria-controls={id} onClick={toggle}>
         <span className="visually-hidden">{said}. </span>
         <TurningYear year={children} />
         <PenIcon name="down" />

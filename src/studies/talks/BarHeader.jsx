@@ -15,7 +15,7 @@ const BACK = 24;
 
 /**
  * What stays at hand once the head has gone by, in the header's own line: the year one is in, the subject
- * and the search stand where the site's links and Sign in stood, over the one pane of glass there is. Nothing
+ * and the search stand where the site's links and Sign in stood, on the header's own paper. Nothing
  * moves; one set of words fades as the other comes. On a laptop "Menu" gives the links back for as long as
  * the pointer is on the header; a phone has them in its bottom bar.
  * What it is given: src/sections/Talks/find/README.md, "The bar that stays"
@@ -26,7 +26,7 @@ export function BarHeader({ head, instead, away, now, change, search, onChange, 
   const gone = useGoneBy(head, { back: BACK, goes: instead }) && !away;
   const [links, lend] = useLinksBack(place, gone);
   const on = gone && !links;
-  useNavGives(on ? 'middle end' : null);
+  useNavGives(on ? 'middle end paper' : null);
   if (!place) return null;
   return createPortal(
     <div className={cx('bar-header', 'container', on && 'is-on', away && 'is-away')} inert={!on}>

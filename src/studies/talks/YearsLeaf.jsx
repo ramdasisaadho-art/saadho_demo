@@ -16,7 +16,7 @@ export function YearsLeaf({ words, times, link, read, said, children }) {
   const open = state === 'open';
   return (
     <span ref={whole}>
-      <button type="button" className="years-leaf__year t-statement-s" ref={button} aria-expanded={open} aria-controls={id} onClick={toggle}>
+      <button type="button" className="years-leaf__year t-heading" ref={button} aria-expanded={open} aria-controls={id} onClick={toggle}>
         <span className="visually-hidden">{said}. </span>
         <TurningYear year={children} />
         <PenIcon name="down" />

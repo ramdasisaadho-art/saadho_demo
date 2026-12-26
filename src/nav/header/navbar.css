@@ -374,7 +374,7 @@
   pointer-events: none;
 }
 
-:root[data-nav-gives~='middle'] .nav :is(.nav__logo, .nav__item) {
+:root[data-nav-gives~='middle'] .nav :is(.nav__logo, .nav__item, .nav__burger) {
   pointer-events: auto;
 }
 
