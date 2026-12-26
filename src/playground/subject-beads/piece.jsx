@@ -23,7 +23,7 @@ export default {
   about: 'Subjects on beads of dark glass, the chosen one filled with light: the talks’ page had the first, until its beads were strung on a thread.',
   group: 'Finding a talk',
   uses: {},
-  tile: { width: 620 },
+  tile: { width: 620, state: 'Loneliness lit' },
   on: ['painting', 'night'],
   states: {
     [REST]: {},

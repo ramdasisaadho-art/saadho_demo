@@ -47,8 +47,9 @@ export default {
   title: 'A bead that lights',
   about: 'Five ways a light may come into the subject one has chosen. On the talks’ page a gold thread is wound round it.',
   group: 'Finding a talk',
+  size: 'first',
   uses: { thread: ['/talks', '/study/talks?tags=beads'] },
-  tile: { width: 640 },
+  tile: { width: 620, state: 'Attachment lit', behind: 'painting' },
   on: ['paper'],
   wide: 'page',
   states: {

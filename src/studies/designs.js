@@ -57,6 +57,7 @@ import { NextOnward } from './talk/NextOnward.jsx';
 import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
+import { ReadSky, ReadSkyDusk } from './talk/ReadSky.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { CardsDrawer } from './talks/CardsDrawer.jsx';
@@ -209,7 +210,11 @@ export const STUDIES = {
       // One sentence under the film; a press, and it is evening: the film and his words alone over the valley, a flame
       // beside the sentence being said
       dusk: { Read: ReadDusk },
-      // The same by day, over the footer's valley
+      // The film, and in the open sky under it only the sentence being said, large as a line of a poem, over the footer's valley
+      sky: { Read: ReadSky },
+      // The same as the light goes: his words in the dark over the evening's valley
+      'sky-dusk': { Read: ReadSkyDusk },
+      // As `dusk`, by day: a list of what he says, over the footer's valley
       valley: { Read: ReadValley },
     },
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says

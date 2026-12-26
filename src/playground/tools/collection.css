@@ -31,15 +31,28 @@
   background: var(--paper);
 }
 
+/* As the site's own fields (search-field.css) */
 .collection__search {
   flex: none;
+  appearance: none;
   width: 11rem;
   min-height: 42px;
   padding-inline: 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
+}
+
+.collection__search:focus {
+  border-color: var(--clay-500);
+  border-radius: var(--r-pill);
+  outline: 0;
+  box-shadow: var(--ring-focus);
+}
+
+.collection__search::-webkit-search-cancel-button {
+  display: none;
 }
 
 .collection__search::placeholder {
@@ -54,6 +67,8 @@
   overflow-x: auto;
   scrollbar-width: none;
   mask-image: linear-gradient(to left, transparent, black 48px);
+  /* The last comes out of it */
+  padding-right: 48px;
 }
 
 .collection__to {
@@ -91,18 +106,28 @@
   color: var(--ink-2);
 }
 
-/* Two beside each other, large enough to be looked at; on a phone each has all of the width */
+/* In sixths (pieces.js, spansOf): the first of a group over all of it, a big one half, a small one a third. On a phone each
+   has all of the width */
 .collection__pieces {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 40px 28px;
   margin-top: 24px;
 }
 
 .collection__one {
+  grid-column: span 2;
   position: relative;
   min-width: 0;
   scroll-margin-top: 120px;
+}
+
+.collection__one[data-span='3'] {
+  grid-column: span 3;
+}
+
+.collection__one[data-span='6'] {
+  grid-column: 1 / -1;
 }
 
 .collection__title {
@@ -141,6 +166,10 @@
 @media (max-width: 640px) {
   .collection__pieces {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collection__pieces > .collection__one {
+    grid-column: 1 / -1;
   }
 
   .collection__nav {
@@ -183,6 +212,7 @@
 
   .collection__groups {
     mask-image: none;
+    padding-right: 0;
     flex-direction: column;
     margin-inline: -4px;
   }

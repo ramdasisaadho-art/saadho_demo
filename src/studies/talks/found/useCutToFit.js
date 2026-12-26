@@ -21,6 +21,8 @@ export function useCutToFit(text, most) {
   useEffect(() => {
     let width = ref.current.offsetWidth;
     const watch = new ResizeObserver(() => {
+      // It may be asked once more after its card is gone
+      if (!ref.current) return;
       if (ref.current.offsetWidth === width && !isTooLong()) return;
       width = ref.current.offsetWidth;
       setFit({ text, most });
