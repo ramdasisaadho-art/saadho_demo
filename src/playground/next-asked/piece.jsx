@@ -1,0 +1,26 @@
+import { parse } from 'yaml';
+import talksWords from '/content/site/talks.yaml?raw';
+import { TalksContext } from '#components/talks/TalksContext.js';
+import { AskedFlames } from './AskedFlames.jsx';
+import { AskedPaper } from './AskedPaper.jsx';
+import { AskedVoice } from './AskedVoice.jsx';
+import talks from './talks.json';
+
+const words = parse(talksWords);
+const context = { words, features: words.features };
+
+const near = (Asked) => ({ of = 'a plain reason' }) => (
+  <TalksContext.Provider value={context}>
+    <div style={{ maxWidth: '52.5rem', marginInline: 'auto' }}>
+      <Asked key={of} asked={talks[of].asked.map((one) => ({ ...one, href: `/talks/${one.talk.id}` }))} />
+    </div>
+  </TalksContext.Provider>
+);
+
+export default {
+  about: 'Questions other seekers brought. One is pressed, and the film that answers it unfolds under it.',
+  on: ['paper', 'sand'],
+  states: Object.fromEntries(['a plain reason', 'goes on', 'in Hindi', 'long titles'].map((of) => [of, { of }])),
+  wide: true,
+  versions: { flames: near(AskedFlames), paper: near(AskedPaper), voice: near(AskedVoice) },
+};

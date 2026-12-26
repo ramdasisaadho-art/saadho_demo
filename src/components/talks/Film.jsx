@@ -11,21 +11,22 @@ import './film.css';
  * label: what the press does, read aloud ("Play")
  * from:  the second to begin at
  * done:  how much of it has been watched, in %
+ * isOver: it was seen to its end, and what lies on it (children) stands for its sign
  */
-export function Film({ talk, film, label, from = 0, done, soon, className, children }) {
+export function Film({ talk, film, label, from = 0, done, isOver = false, soon, className, children }) {
   const button = useRef(null);
   const was = useRef(false);
 
-  // The keyboard goes into the player with the press, and comes back to the sign when it is taken away
+  // The keyboard goes into the player with the press, and comes back to the sign when it is taken away, or to what stands for it
   useEffect(() => {
     if (film.on) film.frame.ref.current?.focus({ preventScroll: true });
-    else if (was.current && document.activeElement === document.body) button.current?.focus({ preventScroll: true });
+    else if (was.current && document.activeElement === document.body) button.current?.parentElement.querySelector('button:not([inert])')?.focus({ preventScroll: true });
     was.current = film.on;
   }, [film.on]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <TalkStill talk={talk} done={film.on ? undefined : done} soon={soon} className={cx('film', film.on && 'is-on', className)}>
-      <button type="button" className="film__play" ref={button} inert={film.on} onClick={() => film.play(from)}>
+    <TalkStill talk={talk} done={film.on ? undefined : done} soon={soon} className={cx('film', film.on && 'is-on', isOver && 'is-over', className)}>
+      <button type="button" className="film__play" ref={button} inert={film.on || isOver} onClick={() => film.play(from)}>
         <span className="film__sign">
           <PlayIcon />
         </span>

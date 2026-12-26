@@ -1,0 +1,43 @@
+import faces from '#studies/talks/faces.json';
+import { TalkStill } from '#components/talks/TalkStill.jsx';
+import { HushWords, HushAgain } from './HushParts.jsx';
+import { useHush } from './useHush.js';
+import './hush.css';
+import './hush-moon.css';
+
+/** Pressed, its circle opens to the corners of the place. */
+const GROWN = {
+  fills: '.hush-moon__picture',
+  looks: {
+    '.hush-moon__window': { clipPath: 'circle(71% at 50% 50%)' },
+    '.hush__words, .hush__again, .hush-moon__rim': { opacity: 0 },
+  },
+};
+
+/**
+ * After a film: its picture has gone to dusk, one ripple goes out over it, and is still. Where the drop fell the next
+ * film comes up, round, like a moon. Nothing plays by itself. It lies over the film's still, in its place.
+ * next:   { talk, reason, href }
+ * onAgain: plays the film that is over once more
+ */
+export function HushMoon({ next, onAgain }) {
+  const { root, press, hurry, go } = useHush();
+  return (
+    <div className="hush" ref={root} data-next data-nav="dark" {...press}>
+      <div className="hush__all hush-moon" style={{ '--face': faces[next.talk.id] / 100 }}>
+        <span className="hush__dusk" />
+        <span className="hush__ripple" />
+        <span className="hush-moon__rim" />
+        <a className="hush__next" href={next.href} onFocus={hurry} onClick={(e) => go(e, GROWN)}>
+          <span className="hush-moon__window">
+            <span className="hush-moon__picture">
+              <TalkStill talk={next.talk} soon />
+            </span>
+          </span>
+          <HushWords next={next} />
+        </a>
+        <HushAgain onClick={onAgain} />
+      </div>
+    </div>
+  );
+}
