@@ -47,6 +47,7 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { ReadBeads } from './talk/ReadBeads.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -142,7 +143,10 @@ export const STUDIES = {
   },
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
-    read: {},
+    read: {
+      // The whole talk at a glance, a mala of its passages: the one being said lies open, a word is shown in each
+      beads: { Read: ReadBeads },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

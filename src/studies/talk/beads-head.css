@@ -1,0 +1,156 @@
+/* What stands over the mala (BeadsHead.jsx). Reduced motion: --motion is 0, nothing goes along, and the title and
+   the field turn into one another by light */
+.beads-head {
+  --sign: 18px;
+  --pace: 480ms var(--ease-calm);
+  position: sticky;
+  /* It stays over what is read, but on a phone only while a word is looked for: else it is up behind the film */
+  top: var(--head-top, var(--nav-h));
+  z-index: 2;
+  container-type: inline-size;
+  min-height: var(--head-h);
+  margin-inline: -8px;
+  padding-inline: 8px;
+  /* The page's own paper, its grain as faint (base.css) */
+  background:
+    linear-gradient(color-mix(in srgb, var(--paper) 65%, transparent) 0 0),
+    var(--paper-grain),
+    var(--paper);
+  transition: top var(--fold);
+}
+
+/* …and so does what is over it, as it comes away from under the header */
+.beads-head::before {
+  content: '';
+  position: absolute;
+  inset: -14px 0 100%;
+  background: inherit;
+  pointer-events: none;
+}
+
+/* What goes up under it goes softly */
+.beads-head::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 14px;
+  background: linear-gradient(var(--paper), transparent);
+  pointer-events: none;
+}
+
+.beads-head__rest {
+  display: flex;
+  align-items: center;
+  gap: 0 20px;
+  min-height: var(--head-h);
+  transition: opacity var(--dur-draw) var(--ease-tone) 120ms;
+}
+
+.is-finding > .beads-head__rest {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.beads-head__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.beads-head__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 24px;
+  min-height: 44px;
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.beads-head__place {
+  width: var(--sign);
+  height: var(--sign);
+}
+
+/* Where the title leaves no room for the words, the sign says it alone */
+@container (max-width: 379px) {
+  .beads-head__said {
+    display: none;
+  }
+
+  .beads-head__tool:has(.beads-head__place) {
+    justify-content: center;
+    min-width: 44px;
+    margin-right: -10px;
+  }
+}
+
+.beads-head__field {
+  position: absolute;
+  inset: 0 8px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-finding > .beads-head__field {
+  opacity: 1;
+  transition: opacity var(--dur-draw) var(--ease-tone) 160ms;
+}
+
+/* The brush's line, drawn behind the magnifier */
+.beads-head__stroke {
+  position: absolute;
+  inset: auto 8px 3px;
+  height: 6px;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 0 0 calc(100% * var(--motion)));
+  opacity: var(--motion);
+  pointer-events: none;
+  transition:
+    clip-path var(--pace),
+    opacity var(--dur-draw) var(--ease-tone);
+}
+
+.is-finding > .beads-head__stroke {
+  clip-path: inset(0);
+  opacity: 1;
+}
+
+.beads-head__glass {
+  --pen: var(--sign);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--clay-600);
+  pointer-events: none;
+  translate: var(--glass-x, 100cqw) var(--glass-y, 17px);
+  transition: translate calc(480ms * var(--motion)) var(--ease-calm);
+}
+
+.is-finding > .beads-head__glass {
+  translate: 8px var(--glass-y, 17px);
+}
+
+@media (hover: hover) {
+  .beads-head__tool:hover,
+  .beads-head:has(.beads-head__place):has(.beads-head__tool:first-of-type:hover) > .beads-head__glass {
+    color: var(--clay-700);
+  }
+}
+
+@media (max-width: 859px) {
+  .beads-head {
+    --head-top: calc(var(--said-top) - var(--said-head));
+  }
+}
+
+@media (scripting: none) {
+  .beads-head__tool,
+  .beads-head__field,
+  .beads-head__stroke,
+  .beads-head__glass {
+    display: none;
+  }
+}

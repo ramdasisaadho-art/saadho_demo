@@ -34,7 +34,8 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come.
-- `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds.
+- `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
+  (`bare`: its words alone, without the box).
 - The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then
   `--said-top` and `--said-foot`, set on the page's class (below), say how much of the screen is taken over them and
   under them: the header, a film that stays, the bottom bar.
@@ -55,6 +56,7 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 |---|---|
 | `--page-areas`, `--page-columns`, `--page-rows`, `--page-gap` | the page's grid (`grid-template-areas` …). Its places are `film`, `about` (title, summary, tags), `read` (the design) and `asked` (the questions). As they are, one under the other |
 | `--main: block` | the film and what it is about are one place, `main`, so nothing beside them pulls them apart |
+| `--main-place: sticky` | …and stay in sight as one, under `--film-top` |
 | `--page-w` | how wide it all is, inside the gutters |
 | `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
 | `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |

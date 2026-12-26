@@ -1,22 +1,24 @@
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { cx } from '#lib/cx.js';
 import { say } from '#lib/talks/tell.js';
 import './find-in.css';
 
 /**
  * The field that finds a word in what is said in a talk. Enter goes on to the next, with Shift to the one before.
  * words, find: as a design is given them (README.md)
+ * bare: the words alone, for a design that draws the magnifier and the line round them itself
  */
-export function FindIn({ words, find }) {
+export function FindIn({ words, find, bare }) {
   return (
     <form
       role="search"
-      className="find-in"
+      className={cx('find-in', bare && 'find-in--bare')}
       onSubmit={(e) => {
         e.preventDefault();
         find.step(1);
       }}
     >
-      <PenIcon name="search" />
+      {!bare && <PenIcon name="search" />}
       <input
         ref={find.field}
         className="find-in__words t-body"

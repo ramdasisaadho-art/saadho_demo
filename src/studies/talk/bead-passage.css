@@ -1,0 +1,251 @@
+/* A passage on the mala (BeadPassage.jsx) */
+.bead-passage {
+  /* The bead's lane; the bead, and where its middle stands: on the first line of the name */
+  --lane: 34px;
+  --bead: 13px;
+  --middle: 25px;
+  /* How much of its thread has been said */
+  --part: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 14px;
+  padding-left: var(--lane);
+  /* Where it comes to when it is brought into sight (readingRoom.js) */
+  scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
+}
+
+.bead-passage.is-gone {
+  --part: 1;
+}
+
+/* ---------- The bead, and the thread to the next one, in two strokes of the brush: the second is what has been said ---------- */
+.bead-passage__bead {
+  position: absolute;
+  top: calc(var(--middle) - var(--bead) / 2);
+  left: 0;
+  width: var(--bead);
+  color: var(--bead-ink, color-mix(in srgb, var(--clay-600) 34%, var(--paper)));
+  scale: var(--bead-size, 1);
+  transition:
+    color var(--dur-slow) var(--ease-tone),
+    scale calc(var(--dur-slow) * var(--motion)) var(--ease-unfold);
+}
+
+.bead-passage__bead .ornament {
+  width: 100%;
+}
+
+.is-gone > .bead-passage__bead,
+.has-it > .bead-passage__bead {
+  --bead-ink: var(--clay-500);
+}
+
+.is-now > .bead-passage__bead {
+  --bead-ink: var(--clay-600);
+  --bead-size: 1.45;
+}
+
+.lacks-it > .bead-passage__bead {
+  --bead-ink: color-mix(in srgb, var(--clay-600) 26%, var(--paper));
+}
+
+.bead-passage__thread {
+  position: absolute;
+  top: calc(var(--middle) + var(--bead) / 2 + 3px);
+  bottom: calc(var(--bead) / 2 + 3px - var(--middle));
+  left: calc(var(--bead) / 2 - 3px);
+  width: 6px;
+  container-type: size;
+  color: var(--line-strong);
+  transform-origin: 0 0;
+}
+
+/* The last one's ends in the tassel */
+.bead-passage:last-child > .bead-passage__thread {
+  bottom: 0;
+}
+
+.bead-passage__gone {
+  position: absolute;
+  inset: 0;
+  color: var(--clay-600);
+  clip-path: inset(0 0 calc(100% - 100% * var(--part)));
+  transition: clip-path var(--dur-slow) var(--ease-tone);
+}
+
+/* The film's own clock moves it */
+.is-now > .bead-passage__thread > .bead-passage__gone {
+  transition: none;
+}
+
+/* ---------- The sentence that stands for it ---------- */
+.bead-passage__name {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 0;
+  color: var(--name-ink, var(--ink));
+  text-align: start;
+  /* Not `pretty`: in a narrow column Safari's makes a line or two more of it */
+  text-wrap: wrap;
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bead-passage__words {
+  display: block;
+}
+
+/* A machine that writes no marks writes no capitals either */
+.bead-passage__words::first-letter {
+  text-transform: uppercase;
+}
+
+.lacks-it .bead-passage__name {
+  --name-ink: var(--away);
+}
+
+.bead-passage__at {
+  align-self: start;
+  min-width: 44px;
+  min-height: 50px;
+  padding: 13px 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.lacks-it .bead-passage__at {
+  color: var(--away);
+}
+
+.bead-passage__times {
+  grid-column: 1 / -1;
+  margin: -12px 0 10px;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .bead-passage__name:hover,
+  .bead-passage__at:hover {
+    --name-ink: var(--clay-600);
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- All that is said in it ---------- */
+.bead-passage__text {
+  --lines: 1.62;
+  display: none;
+  grid-column: 1 / -1;
+  padding: 0 0 22px;
+  color: var(--ink);
+  line-height: var(--lines);
+}
+
+.is-open > .bead-passage__text {
+  display: block;
+}
+
+/* Folding away it takes no room: what is under it is on its way already (Glide.jsx) */
+.bead-passage__text[data-folding] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: var(--lane);
+  display: block;
+  /* From the passage's own edges, not from its columns */
+  grid-column: auto;
+}
+
+.bead-passage__text p + p {
+  margin-top: 0.7em;
+}
+
+.bead-line {
+  /* Sent for by the film or a word it stands where a passage does */
+  scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
+  cursor: pointer;
+  transition: color 1100ms var(--ease-tone);
+}
+
+/* While one goes along with the film, what isn't being said steps back */
+.is-along .is-now .bead-line:not(.is-now) {
+  color: var(--away);
+}
+
+@media (hover: hover) {
+  .is-along .is-now .bead-line:not(.is-now):hover,
+  .bead-line:hover {
+    color: var(--clay-700);
+    transition-duration: var(--dur);
+  }
+}
+
+/* A line's two signs, on the thread beside its first words: to play it, only for the keyboard; to share it,
+   beside the one being said */
+.bead-line__sign {
+  position: absolute;
+  left: -16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: calc((1em * var(--lines) - 44px) / 2);
+  color: var(--clay-600);
+  /* Not shown it keeps its place, where the paper for sharing opens and the focus comes back to */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The thread is broken for it, as for a bead */
+.bead-line__sign::before {
+  content: '';
+  position: absolute;
+  inset: 9px 12px;
+  background: var(--paper);
+}
+
+.bead-line__sign > * {
+  position: relative;
+}
+
+.bead-line__share {
+  --pen: 17px;
+}
+
+.bead-line.is-now > .bead-line__share,
+.bead-line:has(:focus-visible) > .bead-line__share {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bead-line__play .play-icon {
+  width: 12px;
+}
+
+.bead-line__play:focus-visible {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Then the other stands under it */
+.bead-line:has(.bead-line__play:focus-visible) > .bead-line__share {
+  translate: 0 30px;
+}
+
+/* Hindi's letters reach higher and lower */
+.read-beads__mala:lang(hi) .bead-passage__name {
+  line-height: 1.6;
+}
+
+.read-beads__mala:lang(hi) .bead-passage__text {
+  --lines: 1.95;
+}
+
+[data-folding] .bead-line__sign {
+  display: none;
+}
