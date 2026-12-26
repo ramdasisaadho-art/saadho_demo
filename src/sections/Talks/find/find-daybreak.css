@@ -26,6 +26,8 @@
   /* How far up the sky, and the tags with it, stand; and how far more the sky goes once there is an answer */
   --lift: 0px;
   --clear: calc(var(--open) * 0.33);
+  /* How much light the count's line and the films keep, for a search that lies over them */
+  --films: 1;
   /* How it goes there */
   --sky: var(--dur-settle) var(--ease-unfold);
 
@@ -286,6 +288,8 @@
 .find-daybreak__list {
   --comes: var(--dur-slow);
   position: relative;
+  opacity: var(--films);
+  transition: opacity var(--dur) var(--ease-tone);
   /* The sky's last, faint part lies in the room between, and under the line where it reaches further */
   margin-top: calc(var(--pause) - var(--under));
 }
