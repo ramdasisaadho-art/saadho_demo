@@ -160,7 +160,7 @@
 }
 
 /* On a phone the place is low: a title in the small line, and how long it is isn't said */
-@container (max-width: 520px) {
+@container (max-width: 479px) {
   .hush__all {
     --type-heading-size: var(--type-statement-xs-size);
     --type-heading-lh: var(--type-statement-xs-lh);

@@ -11,13 +11,15 @@ const MOST_GUESSED = 0.5;
  *   film       the props of its <Film> (useTalkFilm)
  *   second     where it is, or will begin; null at its beginning
  *   isPlaying  it runs just now
+ *   isWaiting  it was asked to, and can't yet
  *   isOver     it was seen to its end, and hasn't begun again
- *   play(at), pause()
+ *   play(at), pause(), subtitles(shown): useFilm's
  *   clock()    the exact second, for what moves with it: to be asked in each frame
  */
 export function usePlaying(talk, at) {
   const [heard, hear] = useState(null);
   const [isPlaying, setPlaying] = useState(false);
+  const [isWaiting, setWaiting] = useState(false);
   const [isOver, setOver] = useState(false);
   const told = useRef({ second: 0, when: 0, runs: false });
   const clock = useCallback(() => {
@@ -33,12 +35,13 @@ export function usePlaying(talk, at) {
       told.current = { second: clock(), when: performance.now(), runs };
       setPlaying(runs);
     },
+    onWaiting: setWaiting,
     onEnd(stop) {
       setOver(true);
       stop();
     },
   });
-  const { on, play: start, pause } = film.film;
+  const { on, play: start, pause, subtitles } = film.film;
   useEffect(() => {
     if (on) setOver(false);
     else hear(null);
@@ -53,5 +56,5 @@ export function usePlaying(talk, at) {
     },
     [start],
   );
-  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isOver: !on && isOver, play, pause, clock };
+  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isWaiting: on && isWaiting, isOver: !on && isOver, play, pause, subtitles, clock };
 }

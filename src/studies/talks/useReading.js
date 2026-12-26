@@ -40,3 +40,12 @@ export function useReading(within, count) {
   }, [within, count]);
   return at;
 }
+
+const NOWHERE = { within: { current: null }, talks: [] };
+
+/** The month of the talk one looks at, "2021-03". reading: the bar's own (TalksContext), or null */
+export function useMonth(reading) {
+  const { within, talks } = reading ?? NOWHERE;
+  const at = useReading(within, talks.length);
+  return talks[Math.max(at, 0)]?.published.slice(0, 7);
+}

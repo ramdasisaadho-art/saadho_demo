@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { LinkGroups } from '#components/LinkGroups.jsx';
 import { LinkName } from '#components/LinkName.jsx';
 import { Logo } from '#components/Logo.jsx';
 import { Button } from '#components/Button.jsx';
-import { BrandIcon } from '#components/icons/BrandIcon.jsx';
+import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { cx } from '#lib/cx.js';
-import { useHydrated } from '#lib/hooks.js';
+import { useHydrated, useInView } from '#lib/hooks.js';
 import './footer-links.css';
 
 /** A list of links, plain (a page's note after its name: LinkName). */
@@ -31,11 +31,15 @@ const LinkList = ({ items }) => (
  * where script can open them again, so the built HTML is right at once and every link is there to
  * read without it.
  *
+ * As the marks come into sight each greets once, one after another: what a phone sees of what a pointer finds.
+ *
  * footer: { quote, social, moreLinks, fewerLinks, copyright, plain, columns } (nav/readNav.js)
  * year:   the year the page was built, until the browser says which it is now
  */
 export function FooterLinks({ footer, year }) {
   const [open, setOpen] = useState(false);
+  const marks = useRef(null);
+  const isSeen = useInView(marks, 1);
   const thisYear = useHydrated() ? new Date().getFullYear() : year;
   return (
     <>
@@ -44,16 +48,16 @@ export function FooterLinks({ footer, year }) {
           <Logo className="footer-links__logo" />
           <p className="footer-links__quote t-statement-s">{footer.quote}</p>
           {footer.social.length > 0 && (
-            <ul className="footer-links__social" aria-label="Follow Saadho">
-              {footer.social.map((s) => (
-                <li key={s.key}>
+            <ul className={cx('footer-links__social', isSeen && 'greets-seen')} aria-label="Follow Saadho" ref={marks}>
+              {footer.social.map((s, i) => (
+                <li key={s.key} style={{ '--i': i }}>
                   {s.href ? (
-                    <a href={s.href} aria-label={s.label} {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
-                      <BrandIcon name={s.key} />
+                    <a href={s.href} aria-label={s.label} data-greets="" {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+                      <BrandSign name={s.key} />
                     </a>
                   ) : (
-                    <span aria-label={s.label} role="img">
-                      <BrandIcon name={s.key} />
+                    <span aria-label={s.label} role="img" data-greets="">
+                      <BrandSign name={s.key} />
                     </span>
                   )}
                 </li>

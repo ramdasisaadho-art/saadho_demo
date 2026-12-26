@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '#components/Button.jsx';
-import { BrandIcon } from '#components/icons/BrandIcon.jsx';
+import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { afterAnimations } from '#lib/motion.js';
 import { langOf, say, timeOf } from '#lib/talks/tell.js';
-import { SwapWords } from './SwapWords.jsx';
+import { ShareDoors } from './ShareDoors.jsx';
 import { useTalksContext } from './TalksContext.js';
 import { useSharePanel } from './useSharePanel.js';
 import { linkTo, wordsFor } from './useShare.js';
@@ -21,7 +20,7 @@ const PLACES = {
   telegram: (url, text) => `https://t.me/share/url?${asked({ url, text })}`,
   email: (url, text, title) => `mailto:?${asked({ subject: title, body: `${text}\n${url}` })}`,
 };
-/* What most people here send with, and the link itself, stand first and are doors; the rest are a row of signs */
+/* What most people here send with, and the link itself, stand first (ShareDoors); the rest are a row of signs */
 const FIRST = 'whatsapp';
 const REST = Object.keys(PLACES).filter((name) => name !== FIRST);
 /** How long "Copied" stands. */
@@ -105,36 +104,12 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
         <div className="share-panel__rest" inert={!isOpen}>
           {line && <p className="share-panel__said t-statement-s" lang={langOf(line.text)}>{line.text}</p>}
           <div className="share-panel__ways">
-            <ul className="share-panel__doors">
-              <li>
-                <Button plain className="share-panel__door" icon={<Disc><BrandIcon name={FIRST} /></Disc>} data-first {...to(FIRST)}>
-                  {words.sharing[FIRST]}
-                </Button>
-              </li>
-              {copying === 'failed' ? (
-                <li className="share-panel__failed">
-                  <input className="share-panel__address t-body-s" readOnly value={url} aria-label={words.sharing.notCopied} ref={takeUp} />
-                  <p className="t-meta" role="alert">{words.sharing.notCopied}</p>
-                </li>
-              ) : (
-                <li>
-                  <Button
-                    plain
-                    variant="tint"
-                    className={cx('share-panel__door share-panel__copy', isCopied && 'is-copied')}
-                    icon={<Disc><PenIcon name="link" /><PenIcon name="tick" className="share-panel__tick" /></Disc>}
-                    onClick={copy}
-                  >
-                    <SwapWords words={words.sharing.copy} others={words.sharing.copied} isOther={isCopied} />
-                  </Button>
-                </li>
-              )}
-            </ul>
+            <ShareDoors className="share-panel__doors" words={words.sharing} whatsapp={to(FIRST)} url={url} copying={copying} onCopy={copy} />
             <ul className="share-panel__places">
               {REST.map((name) => (
                 <li key={name}>
                   <a className="share-panel__place" {...to(name)}>
-                    <Disc><BrandIcon name={name} /></Disc>
+                    <BrandSign name={name} ground="disc" />
                     <span className="t-meta">{words.sharing[name]}</span>
                   </a>
                 </li>
@@ -158,13 +133,4 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
       </div>
     </div>
   );
-}
-
-/** The gold ground a sign stands on. */
-const Disc = ({ children }) => <span className="share-panel__disc">{children}</span>;
-
-/** The address, chosen whole, so that one key or one long press takes it. */
-function takeUp(input) {
-  input?.focus({ preventScroll: true });
-  input?.select();
 }

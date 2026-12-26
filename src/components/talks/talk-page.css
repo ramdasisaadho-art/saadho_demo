@@ -19,6 +19,8 @@
   --film-z: auto;
   --film-bleed: var(--gutter);
   --film-r: 0px;
+  /* '': paper behind it, so that nothing that goes by under a film that stays is seen at its corners */
+  --film-paper: none;
   /* As high as it is just now (useSetting.js) */
   --film-h: calc(100vw * 9 / 16);
   --asked-space: 40px;
@@ -109,6 +111,13 @@
   grid-area: film;
   align-self: start;
   margin-inline: calc(var(--film-bleed) * -1);
+}
+
+.talk-page__film::before {
+  content: var(--film-paper);
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
 }
 
 .talk-page__film .film {

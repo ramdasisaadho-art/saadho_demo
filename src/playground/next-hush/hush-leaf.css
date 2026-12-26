@@ -26,7 +26,7 @@
   }
 }
 
-@container (max-width: 520px) {
+@container (max-width: 479px) {
   .hush-leaf {
     --small: 0.38;
   }

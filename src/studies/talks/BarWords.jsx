@@ -4,7 +4,7 @@ import { useBarContext, useTalksContext } from '#components/talks/TalksContext.j
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { TurningYear } from './TurningYear.jsx';
-import { useReading } from './useReading.js';
+import { useMonth } from './useReading.js';
 import './bar-words.css';
 
 /** Where there is room for one thing that is chosen, and all of it stands together. */
@@ -15,8 +15,11 @@ const NARROW = '(max-width: 599px)';
  * through the list's own, a press where it has one (TalksContext, `bar`); else it is only told. The subject
  * opens every subject; what is chosen can be taken off right there.
  * now, change, onChange: as the bar is given them (find/README.md)
+ * year:     what stands for the year in a bar that opens the years itself, in place of both
+ * expanded: whether what the subject opens is open, where it opens in the bar and is no sheet
+ * takesOff(press): what a × does, where the bar does something with it
  */
-export function BarWords({ now, change, onChange, className }) {
+export function BarWords({ now, change, onChange, year, expanded, takesOff = (press) => press(), className }) {
   const { words, setBar } = useTalksContext();
   const { chosen, reading } = useBarContext();
   const narrow = useMediaQuery(NARROW);
@@ -26,15 +29,19 @@ export function BarWords({ now, change, onChange, className }) {
   const name = [chosen.subject && now, ...(together ? ways.map(({ said }) => said) : [])].filter(Boolean).join(', ');
   // What is taken off is gone: the keyboard goes on to the subject
   const takeOff = (off) => (e) => {
-    off();
-    if (e.detail === 0) subject.current.focus({ preventScroll: true });
+    takesOff(off);
+    subject.current.focus({ preventScroll: true, focusVisible: e.detail === 0 });
   };
   return (
     <div className={cx('bar-words', className)}>
-      <span className="bar-words__year" ref={setBar} />
-      {reading && <Told {...reading} />}
+      {year ?? (
+        <>
+          <span className="bar-words__year" ref={setBar} />
+          {reading && <Told {...reading} />}
+        </>
+      )}
       <span className="bar-words__one" data-chosen={name ? '' : undefined}>
-        <button type="button" className="bar-words__subject t-body-s" ref={subject} aria-haspopup="dialog" onClick={onChange}>
+        <button type="button" className="bar-words__subject t-body-s" ref={subject} data-opens="subjects" {...(expanded === undefined ? { 'aria-haspopup': 'dialog' } : { 'aria-expanded': expanded })} onClick={onChange}>
           {name ? (
             <>
               <span className="bar-words__name">{name}</span>
@@ -68,7 +75,6 @@ export function BarWords({ now, change, onChange, className }) {
 
 /** The year of the talk one looks at, where the way through the list doesn't say it. */
 function Told({ within, talks }) {
-  const at = useReading(within, talks.length);
-  const year = talks[Math.max(at, 0)]?.published.slice(0, 4);
+  const year = useMonth({ within, talks })?.slice(0, 4);
   return year && <span className="bar-words__told t-heading"><TurningYear year={year} /></span>;
 }

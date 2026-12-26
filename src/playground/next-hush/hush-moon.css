@@ -68,7 +68,7 @@
   }
 }
 
-@container (max-width: 520px) {
+@container (max-width: 479px) {
   .hush-moon {
     --x: 20.5%;
     --y: 43%;

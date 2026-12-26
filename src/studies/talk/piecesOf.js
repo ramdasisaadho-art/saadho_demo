@@ -14,6 +14,9 @@ const REACH = 55;
 const SLOWEST = 6;
 /** A silence of so many seconds ends a sentence. */
 const SILENCE = 5;
+/** Letters: what belongs together ends with the first sentence after so many, or after at most so many where none does. */
+const PASSAGE = 280;
+const LONGEST = 460;
 
 const ENDS = /[.?!।॥…]+["”’)\]]*(?=\s|$)/g;
 /** A full stop that ends no sentence: Mr. Dr. J. */
@@ -25,8 +28,10 @@ const LEANS = /\s(?:a|an|the|to|of|in|on|at|with|for|from|and|but|or|is|are|was|
 
 /**
  * lines: [[second, words], …];  length: the talk's own, in seconds
- * Returns [{ at, text, parts: [{ line, from, to, shift }] }]: the second each begins at, guessed by its share of its
- * line's letters, and where in the lines it stands: the letters from…to of a line are at from + shift in the piece.
+ * Returns [{ at, text, opens, parts: [{ line, from, to, shift }] }]: the second each begins at, guessed by its share of
+ * its line's letters (half are within 0.8 seconds of the voice, nine in ten within 2: measured on three talks against
+ * YouTube's times of each word); whether a passage opens with it; and where in the lines it stands: the letters
+ * from…to of a line are at from + shift in the piece.
  */
 export function piecesOf(lines, length) {
   const spans = [];
@@ -39,6 +44,8 @@ export function piecesOf(lines, length) {
   });
 
   const cuts = sentenceEnds(text, spans);
+  // Where the voice begins again after one
+  const silences = new Set(spans.filter(({ isBroken }) => isBroken).map(({ to }) => to + 1));
   const pieces = [];
   let from = 0;
   for (const to of cuts) {
@@ -52,7 +59,7 @@ export function piecesOf(lines, length) {
   }
 
   let first = 0;
-  return pieces.flatMap(([a, b]) => {
+  return inPassages(pieces.flatMap(([a, b]) => {
     while (/\s/.test(text[a])) a++;
     const words = text.slice(a, b).trimEnd();
     if (!words) return [];
@@ -63,7 +70,18 @@ export function piecesOf(lines, length) {
       parts.push({ line, from: Math.max(0, a - begins), to: Math.min(to, a + words.length) - begins, shift: begins - a });
     }
     const { at, speaks, from: begins, to } = spans[first];
-    return [{ at: at + (speaks * (a - begins)) / (to - begins), text: words, parts }];
+    return [{ at: at + (speaks * (a - begins)) / (to - begins), text: words, isNew: silences.has(a), parts }];
+  }));
+}
+
+/** What belongs together: a few sentences, to the end of one; a silence ends it too. */
+function inPassages(pieces) {
+  let letters = LONGEST;
+  return pieces.map(({ isNew, ...piece }, n) => {
+    const isEnd = n > 0 && /[.?!।॥…]["”’)\]]*$/.test(pieces[n - 1].text);
+    const opens = isNew || letters >= LONGEST || (isEnd && letters >= PASSAGE);
+    letters = (opens ? 0 : letters) + piece.text.length;
+    return { ...piece, opens };
   });
 }
 
