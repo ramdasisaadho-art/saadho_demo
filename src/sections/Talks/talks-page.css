@@ -54,10 +54,11 @@
   }
 }
 
-/* What a search finds changes with each letter: the footer keeps out of sight */
+/* What a search finds changes with each letter: the footer keeps out of sight. A head may say how
+   much room it wants over it: --found-lead */
 .talks__found {
   min-height: 70vh;
-  padding-top: 12px;
+  padding-top: var(--found-lead, 12px);
 }
 
 /* Every subject, on the sand */

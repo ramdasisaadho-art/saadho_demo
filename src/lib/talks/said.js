@@ -8,14 +8,16 @@
 import { FIT, known } from './match.js';
 import { takenFor } from './near.js';
 import { LINES_IN_PIECE, readPlaces } from './saidPieces.js';
+import { unbreathed } from './sound.js';
 import { askedIn, wordsOf } from './words.js';
 
 /**
- * fetchPiece(name) → a promise of what the piece holds. said(query) → a promise of { talks, isGuess, read }:
+ * fetchPiece(name) → a promise of what the piece holds. said(query, fitted) → a promise of { talks, isGuess, read }:
  * `talks` is every talk it is said in, the best first, with how many `more` times it is said there
  * than its best moment; read(id) → a promise of that moment, { at, text, marks }, `at` in seconds: only
  * then are its words fetched. A word of the query that nobody says finds nothing: every word must be
  * said, close together. `isGuess`: a word was taken for another, a letter or two away (near.js).
+ * fitted: how words fit where names are known (search.js, `fits`); may be left out.
  */
 export function makeSaid(fetchPiece) {
   const fetched = new Map(), vocabularies = new Map();
@@ -37,11 +39,15 @@ export function makeSaid(fetchPiece) {
   }
 
   /** Where one word is said: Map(talk → Map(line → how well it fits, and OWN if in its own letters)), and the words that were taken for it. */
-  async function whereSaid(word, { version, from }) {
-    const names = new Set(known(word).sounds.map(({ bones }) => `${version}-w${Math.max(0, from.findLastIndex((first) => first <= bones))}`));
+  async function whereSaid(word, { version, from }, fitted) {
+    const names = new Set(known(word).sounds.flatMap(({ bones }) => {
+      const sound = unbreathed(bones), at = Math.max(0, from.findLastIndex((first) => first <= sound));
+      // Where a piece ends among the words that begin with it ("seek", "seekers"), the next one too
+      return [at, ...(from[at + 1]?.startsWith(sound) ? [at + 1] : [])].map((n) => `${version}-w${n}`);
+    }));
     // A word with two sounds is in two pieces, and may be in both: once is enough
     const vocabulary = [...new Map((await Promise.all([...names].map(vocabularyOf))).flat().map((one) => [one.word, one])).values()];
-    const { fits: near, isGuess } = takenFor(word, vocabulary);
+    const { fits: near, isGuess } = takenFor(word, vocabulary, fitted);
     // A word as it was typed always comes before one in the other letters, which only sounds like it
     const { hindi } = known(word);
     const fits = new Map([...near].map(([i, fit]) => [i, vocabulary[i].hindi === hindi ? fit + OWN : fit]));
@@ -57,12 +63,12 @@ export function makeSaid(fetchPiece) {
     return { talks, taken, isGuess };
   }
 
-  return async function said(query) {
+  return async function said(query, fitted) {
     const asked = askedIn(query);
     if (!asked.length) return NOWHERE;
     const index = await get('index');
     if (!index.talks.length) return NOWHERE;
-    const words = await Promise.all(asked.map((word) => whereSaid(word, index)));
+    const words = await Promise.all(asked.map((word) => whereSaid(word, index, fitted)));
 
     const found = [];
     for (const [talk, lines] of words[0].talks) {

@@ -6,11 +6,11 @@
      <version>-w<n> words, by their sound, each with the talks and lines it is said in
      <version>-t<talk>-<n>  the lines themselves, a few minutes of one talk
 
-   Words are kept by sound, so that ध्यान and "dhyan" are in the same piece. The version changes with
+   Words are kept by sound, without the breath of their letters, so that ध्यान, "dhyan" and "dyan" are in the same piece. The version changes with
    the words, so that a piece kept by the browser never meets a newer index. */
 
 import { readLine } from './transcript.js';
-import { soundsOf } from './sound.js';
+import { soundsOf, unbreathed } from './sound.js';
 import { isHindi, isSmall, wordsOf } from './words.js';
 
 /** Letters in a piece of words, before the server presses it to about half. */
@@ -43,7 +43,7 @@ function wordPieces(told) {
   const bySound = new Map();
   for (const [word, places] of placesOf(told)) {
     // A word that can be heard in two ways is kept under both
-    for (const bones of new Set(soundsOf(word).map((sound) => sound.bones))) {
+    for (const bones of new Set(soundsOf(word).map((sound) => unbreathed(sound.bones)))) {
       if (!bySound.has(bones)) bySound.set(bones, {});
       bySound.get(bones)[word] = places;
     }

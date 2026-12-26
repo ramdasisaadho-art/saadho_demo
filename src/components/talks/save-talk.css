@@ -1,7 +1,10 @@
 /* Save, on a talk's page (SaveTalk.jsx): filled once it is */
 .save-talk .pen-icon {
   fill: transparent;
-  transition: fill var(--dur) var(--ease-tone);
+  transition:
+    fill var(--dur-slow) var(--ease-tone),
+    translate var(--dur-release) var(--ease),
+    scale var(--dur-release) var(--ease);
 }
 
 .save-talk[aria-pressed='true'] .pen-icon {

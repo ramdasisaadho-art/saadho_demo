@@ -14,10 +14,11 @@ import './search-line.css';
  * children: what stands in it;  finding: it is being searched in
  * subject:  what the search stays in, told in the field once the head no longer tells it
  * onOpen:   the press on the magnifier (useSeek);  ref: the input
+ * stroke:   a ref to the line. Large, it is the head's to bring: it comes from under a word (useStroke)
  * words, search, choose: the head's own (src/sections/Talks/find/README.md)
  * It is as wide as what it stands in, and its way is measured by that.
  */
-export function SearchLine({ words, search, choose, subject, finding, large, onOpen, className, children, ref }) {
+export function SearchLine({ words, search, choose, subject, finding, large, onOpen, className, children, stroke, ref }) {
   // What was typed goes with the field, not before it
   const [last, setLast] = useState('');
   if (finding && last !== search.q) setLast(search.q);
@@ -37,7 +38,7 @@ export function SearchLine({ words, search, choose, subject, finding, large, onO
           onClose={search.close}
         />
       </div>
-      <span className="search-line__stroke" />
+      <span className="search-line__stroke" ref={stroke} />
       <button
         type="button"
         className="search-line__press t-body-s"
