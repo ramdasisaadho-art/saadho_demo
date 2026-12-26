@@ -28,9 +28,10 @@
   position: absolute;
   top: calc(var(--sun) - 0.64 * var(--tall));
   left: 50%;
-  width: calc(3 * var(--tall));
+  width: max(calc(3 * var(--tall)), 104%);
   max-width: none;
   height: var(--tall);
+  object-fit: cover;
   translate: -49.5% 0;
   mask-image: linear-gradient(transparent, #000 40px);
 }
