@@ -70,7 +70,8 @@ export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs 
   useEffect(() => {
     let isLeft = false;
     const page = root.current;
-    const press = (name) => page.querySelector(name)?.click();
+    // With a pointer: by a key, what is opened would be ringed
+    const press = (name) => page.querySelector(name)?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     setLanguage(asked);
     setQuery(null);
     // He comes to the end by his last words

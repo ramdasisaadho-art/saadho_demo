@@ -13,6 +13,21 @@
   transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
 }
 
+/* Its name over the sentence: what a short one leaves of its lines is then the room over what comes after it. The brush's arrow
+   says that it leads somewhere */
+.read-dusk__rest--named {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.read-dusk__rest--named .icon-arrow {
+  display: inline-block;
+  width: 15px;
+  margin-left: 10px;
+}
+
 /* Its sentence has gone into the evening */
 .read-dusk__rest.is-gone {
   opacity: 0;

@@ -207,27 +207,32 @@
 }
 
 /* ---------- The sentence ---------- */
+/* --read-sky-end, --read-sky-foot: where its last line ends (ReadSky.jsx) */
 .read-sky__ink {
-  display: grid;
+  position: relative;
   min-height: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
+  /* As the sheet opens, once the film is nearly there */
+  transition: opacity var(--dur-slow) var(--ease-tone) 320ms;
 }
 
 /* It goes before the sheet does, and isn't seen in the page's words */
 .reading:not(.is-open) .read-sky__ink {
   opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.read-sky__sentence {
+  display: grid;
 }
 
 .read-sky__said {
+  /* The words still to come: quieter than those that were said, and as easily read over the valley's own sky */
+  --to-come: color-mix(in srgb, var(--lit) 32%, var(--quiet));
   --type-title-s-lh: var(--air);
   grid-area: 1 / 1;
   place-self: start center;
   color: var(--read);
   text-align: center;
-}
-
-.read-sky__lines {
-  position: relative;
 }
 
 .read-sky__said p {
@@ -243,17 +248,29 @@
   line-height: 1.6;
 }
 
-.read-sky__said span {
-  transition:
-    opacity var(--dur-bloom) var(--ease-tone) calc(var(--dur) + var(--read-sky-n) * 55ms),
-    color var(--dur-settle) var(--ease-tone) calc(var(--dur) + var(--read-sky-n) * 55ms);
+/* It comes whole, as the one before it is gone */
+.read-sky__said {
+  transition: opacity var(--dur-fold) var(--ease-tone) calc(0.9 * var(--dur));
 }
 
 @starting-style {
-  .read-sky__said span {
+  .read-sky__said {
     opacity: 0;
-    color: var(--ink-gold);
   }
+}
+
+/* The light on its words (useWordLight.js): it comes to each quickly, and goes from it slowly into ink */
+.read-sky__said span {
+  transition: color var(--dur-bloom) var(--ease-tone);
+}
+
+.read-sky__said [data-light='to-come'] {
+  color: var(--to-come);
+}
+
+.read-sky__said [data-light='on'] {
+  color: var(--sign);
+  transition-duration: var(--dur);
 }
 
 /* Said, it goes up like breath */
@@ -262,8 +279,8 @@
   translate: 0 calc(-14px * var(--motion));
   pointer-events: none;
   transition:
-    opacity var(--dur-fold) var(--ease-tone),
-    translate var(--dur-fold) var(--ease-fold);
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur) var(--ease-tone);
 }
 
 .read-sky__said p {
@@ -284,16 +301,25 @@
 
 /* ---------- What is pressed ---------- */
 .read-sky__share {
-  /* It hangs at the end of the last line's height, beside the words: none of them moves for it */
+  /* It hangs at the end of the last line, beside the words: none of them moves for it */
   --pen: 17px;
   position: absolute;
-  bottom: calc(0.5lh - 22px);
-  left: var(--read-sky-end, 100%);
+  top: calc(var(--read-sky-foot, 0px) - 39px);
+  left: var(--read-sky-end, 0px);
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   color: var(--quiet);
+}
+
+/* It comes with each sentence */
+.read-sky__share .pen-icon {
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-slow);
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 @media (hover: hover) {
@@ -387,7 +413,7 @@
 
   /* No room beside them: under the last line */
   .read-sky__share {
-    bottom: -40px;
+    top: calc(var(--read-sky-foot, 0px) - 2px);
     left: calc(50% - 22px);
   }
 }

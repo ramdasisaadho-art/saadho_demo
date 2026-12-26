@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { marksIn, piecesOf } from './piecesOf.js';
 import { useEvening } from './useEvening.js';
-import { useHandAtRest } from './useHandAtRest.js';
 import { useKeysBack } from './useKeysBack.js';
 import { useSaying } from './useSaying.js';
 
@@ -47,12 +46,11 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   const [isDrawn, setDrawn] = useState(false);
   const draw = useCallback(() => setDrawn(true), []);
 
-  const open = () => {
-    const byKeys = opener.current.matches(':focus-visible');
+  const open = (e) => {
     const isNew = evening.is === 'day';
     draw();
     evening.fall();
-    hold.current.focus({ preventScroll: true, focusVisible: byKeys });
+    hold.current.focus({ preventScroll: true, focusVisible: Boolean(e) && isByKeys(e) });
     if (isNew) opened?.();
   };
   const leave = (byKeys) => {
@@ -74,7 +72,13 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     over.catch(() => {}).then(() => openNow.current());
   }, [asked, pieces]);
 
-  const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.isOver ? 0 : (film.second ?? 0)));
+  const goOn = () => {
+    if (film.isPlaying) return film.pause();
+    if (film.isOn) return film.play();
+    // For who comes from a search he begins with the sentence that has their word, not with the line it is in
+    const wanted = asked && find.isOpen && !find.isOwn && looked ? pieces[looked.piece].at : film.second;
+    return film.play(film.isOver ? 0 : (wanted ?? 0));
+  };
   const press = useCallback((n) => {
     play(n);
     toNow?.();
@@ -110,12 +114,11 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   }, [isOpen]);
 
   const onFocus = useKeysBack({ film: page.film, isOpen, isThere: film.isOn, first: (focusVisible) => hold.current.focus({ preventScroll: true, focusVisible }) });
-  const isAtRest = useHandAtRest(sheet, isOpen && film.isPlaying && !(find.isOpen && find.isOwn));
-  // The first time, what is pressed comes after his words; woken from rest, at once
-  const [isWoken, setWoken] = useState(false);
-  if (isWoken !== (isOpen && (isWoken || isAtRest))) setWoken(!isWoken);
-  return { given, pieces, now, marks, looked, isFinding, sheet, place, opener, said, hold, onFocus, evening, isOpen, isDrawn, draw, open, leave, goOn, press, isAtRest, isWoken };
+  return { given, pieces, now, marks, looked, isFinding, sheet, place, opener, said, hold, onFocus, evening, isOpen, isDrawn, draw, open, leave, goOn, press };
 }
+
+/** A button's click that a key gave: no pointer pressed it. What it hands the keyboard to is ringed then, and only then. */
+export const isByKeys = (click) => click.detail === 0;
 
 /** The pieces a sentence was cut into, together again. */
 function inSentences(pieces) {

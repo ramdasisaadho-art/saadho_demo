@@ -63,7 +63,7 @@
 .reading.is-at-rest .reading__hand {
   opacity: 0;
   pointer-events: none;
-  transition: opacity calc(2 * var(--dur-bloom)) var(--ease-tone);
+  transition: opacity var(--dur-settle) var(--ease-tone);
 }
 
 .reading.is-at-rest {
@@ -100,13 +100,6 @@
   min-height: 44px;
   padding: 0 4px;
   color: var(--sign);
-}
-
-/* A short word: a finger has more of it than is seen */
-.reading__other::after {
-  content: '';
-  position: absolute;
-  inset: 0 -9px;
 }
 
 @media (hover: hover) {

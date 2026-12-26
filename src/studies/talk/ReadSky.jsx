@@ -10,6 +10,7 @@ import { pieceAt } from './piecesOf.js';
 import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
 import { useReadingSheet } from './useReadingSheet.js';
 import { useSteps } from './useSteps.js';
+import { useWordLight } from './useWordLight.js';
 import './read-sky.css';
 
 /** From the largest: the first in which a sentence has room between the film and the hills. */
@@ -17,8 +18,9 @@ const SIZES = ['t-title-s', 't-statement-m', 't-highlight', 't-statement-s'];
 
 /**
  * One sentence in the open sky: the film, and between it and the valley's peaks only what is being said, large, as a line of
- * a poem, with the flame over it. What was said before and what comes after pass through the flame, a few words of each: they
- * are there with the hand, and a press on them, the wheel, a finger or the arrows turn to them while he goes on (useSteps).
+ * a poem, with the flame over it. It is there whole as he begins it, and the light goes along its words with his voice.
+ * What was said before and what comes after pass through the flame, a few words of each: they are there with the hand, and
+ * a press on them, the wheel, a finger or the arrows turn to them while he goes on (useSteps).
  * sky: what it is read under (skies.css): `valley`, the footer's by day, or `dusk`
  */
 export function ReadSky({ sky = 'valley', ...given }) {
@@ -26,7 +28,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
   const { words, text, share, find } = given;
   const latest = useRef(null);
   const toNow = useCallback(() => latest.current?.back(), []);
-  const turn = (by) => () => (isFinding ? find.step(by) : latest.current.step(by));
+  const turn = (by) => () => (isLed ? find.step(by) : latest.current.step(by));
   const reading = useReadingSheet(given, {
     toNow,
     opened: toNow,
@@ -34,8 +36,11 @@ export function ReadSky({ sky = 'valley', ...given }) {
     keys: { ArrowUp: turn(-1), ArrowLeft: turn(-1), ArrowDown: turn(1), ArrowRight: turn(1) },
   });
   const { pieces, now, marks, looked, isFinding, isOpen, isDrawn, place, press } = reading;
+  // One is led to the word looked for; who comes from a search, until the film plays
+  const found = looked && (isFinding || (find.isOpen && !given.film.isOn)) ? looked.piece : null;
+  const isLed = isFinding || found !== null;
   const room = useRef(null);
-  const steps = useSteps({ room, now, most: (pieces?.length ?? 1) - 1, isOn: isOpen && !isFinding });
+  const steps = useSteps({ room, now, most: (pieces?.length ?? 1) - 1, isOn: isOpen && !isLed });
   useLayoutEffect(() => {
     latest.current = steps;
   });
@@ -47,7 +52,6 @@ export function ReadSky({ sky = 'valley', ...given }) {
     if (read && pieces && steps.isAway) steps.go(pieceAt(pieces, read[steps.at].at));
   }
   // Left finding, one stays where one was led
-  const found = isFinding && looked ? looked.piece : null;
   const [led, setLed] = useState(null);
   if (led !== found) {
     setLed(found);
@@ -58,9 +62,9 @@ export function ReadSky({ sky = 'valley', ...given }) {
   const isNow = shown === now;
   const isAway = !isNow && !find.isOpen;
   const piece = pieces?.[shown];
-  const beside = { words, lang: text.language, isOut: isFinding };
+  const beside = { words, lang: text.language, isOut: isLed };
   return (
-    <ReadingSheet reading={reading} sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
+    <ReadingSheet reading={reading} isAway={isAway} isNamed sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
       <Valley painting={painting} className="read-sky__valley" />
       <div className="read-sky__mist reading__hand" />
       <div className="read-sky__all" ref={room} data-said-room>
@@ -79,6 +83,10 @@ export function ReadSky({ sky = 'valley', ...given }) {
               name={`${text.language} ${shown}`}
               lang={text.language}
               text={piece.text}
+              isSaid={isNow && given.film.isPlaying}
+              from={piece.at}
+              to={pieces[shown + 1]?.at ?? given.talk.seconds}
+              clock={given.film.clock}
               marks={marksOf(marks, shown)}
               looked={looked?.piece === shown ? looked.n : undefined}
               playFrom={say(words.playFrom, { time: timeOf(piece.at) })}
@@ -89,8 +97,8 @@ export function ReadSky({ sky = 'valley', ...given }) {
           )}
         </div>
       </div>
-      <div className={cx('read-sky__foot reading__hand', isAway && 'is-away')}>
-        {isAway ? <ToNow reading={reading} onBack={steps.back} /> : <Find reading={reading} />}
+      <div className={cx('read-sky__foot reading__hand', isAway && 'is-away')} data-yields>
+        {isAway ? <ToNow ref={find.button} reading={reading} onBack={steps.back} /> : <Find reading={reading} />}
         <Hold reading={reading} />
         {!isAway && <Other reading={reading} />}
       </div>
@@ -108,7 +116,7 @@ ReadSkyDusk.root = ReadSky.root;
 
 /** The end of what was said before, or the beginning of what comes after, on the flame's line. */
 const Beside = ({ side, label, words, lang, n, piece, isOut, onPress }) => (
-  <button type="button" className={cx(`read-sky__beside read-sky__beside--${side} reading__hand t-body-s`, (isOut || !piece) && 'is-out')} inert={isOut || !piece} onClick={onPress}>
+  <button type="button" className={cx(`read-sky__beside read-sky__beside--${side} reading__hand t-body-s`, (isOut || !piece) && 'is-out')} data-yields inert={isOut || !piece} onClick={onPress}>
     <ArrowIcon />
     <span className="visually-hidden">{label}: </span>
     <span className="read-sky__few" lang={lang}>
@@ -117,53 +125,61 @@ const Beside = ({ side, label, words, lang, n, piece, isOut, onPress }) => (
   </button>
 );
 
-/** A sentence that comes into ink word after word, as the one before it goes like breath. */
-function Ink({ name, lang, text, marks, looked, playFrom, onPlay, shareLine, onShare }) {
+/** A sentence that comes as the one before it goes up like breath; while it is said (isSaid) the light goes along its words. */
+function Ink({ name, lang, text, isSaid, from, to, clock, marks, looked, playFrom, onPlay, shareLine, onShare }) {
   const [shown, setShown] = useState([{ name, text, lang }]);
   const last = shown.at(-1);
   if (last.name !== name) setShown([last, { name, text, lang }]);
   const root = useRef(null);
+  const said = useRef(null);
+  // With words found in it, what is lit is those
+  useWordLight(said, { text, isSaid: isSaid && !marks, from, to, clock });
 
-  // As large as it can stand, and again in another room
+  // As large as it can stand, and again in another room, or once its letters are there
   useLayoutEffect(() => {
     const room = root.current;
+    const words = room.querySelector('.read-sky__said:not(.is-gone) > .read-sky__lines');
     const fit = () => {
-      const words = room.querySelector('.read-sky__said:last-child > .read-sky__lines');
       for (const size of SIZES) {
         words.classList.remove(...SIZES);
         words.classList.add(size);
         if (words.offsetHeight <= room.clientHeight) break;
       }
-      // Lines set even are narrower than the room they were given: the share sign asks where the last one ends
-      const said = document.createRange();
-      said.selectNodeContents(words.querySelector('p'));
-      const end = [...said.getClientRects()].at(-1);
-      if (end) words.style.setProperty('--read-sky-end', `${Math.round(end.right - words.getBoundingClientRect().left)}px`);
+      // Where its last line ends: the share sign stands there
+      const letters = document.createRange();
+      letters.selectNodeContents(words.querySelector('p'));
+      const end = [...letters.getClientRects()].at(-1);
+      const { left, top } = room.getBoundingClientRect();
+      room.style.setProperty('--read-sky-end', `${Math.round(end.right - left)}px`);
+      room.style.setProperty('--read-sky-foot', `${Math.round(end.bottom - top)}px`);
     };
     fit();
     const seen = new ResizeObserver(fit);
-    seen.observe(room);
+    [room, words].forEach((one) => seen.observe(one));
     return () => seen.disconnect();
   }, [name]);
 
   return (
     <div className="read-sky__ink" ref={root} aria-live="off">
-      {shown.map((one) => (
-        <div key={one.name} className={cx('read-sky__said', one.name !== name && 'is-gone')} lang={one.lang} aria-hidden={one.name !== name || undefined}>
-          {/* Its size is written on it as it is measured (above), so React must have no more to say about this one */}
-          <div className="read-sky__lines">
-            <button type="button" className="visually-hidden read-sky__play" tabIndex={one.name === name ? 0 : -1} aria-label={playFrom} onClick={onPlay} />
-            <p data-piece={one.name === name ? 'shown' : undefined} onClick={() => window.getSelection().isCollapsed && onPlay()}>
-              {one.name === name && marks ? <Marked text={one.text} marks={marks} at={looked} /> : one.text.split(' ').map((word, i) => <span key={i} style={{ '--read-sky-n': i }}>{word} </span>)}
-            </p>
-            {onShare && one.name === name && (
-              <button type="button" className="read-sky__share reading__hand" aria-label={shareLine} onClick={onShare}>
-                <PenIcon name="share" />
-              </button>
-            )}
+      <div className="read-sky__sentence" data-yields>
+        {shown.map((one) => (
+          <div key={one.name} className={cx('read-sky__said', one.name !== name && 'is-gone')} lang={one.lang} aria-hidden={one.name !== name || undefined}>
+            {/* Its size is written on it as it is measured (above), so React must have no more to say about this one */}
+            <div className="read-sky__lines">
+              <button type="button" className="visually-hidden read-sky__play" tabIndex={one.name === name ? 0 : -1} aria-label={playFrom} onClick={onPlay} />
+              <p ref={one.name === name ? said : undefined} data-piece={one.name === name ? 'shown' : undefined} onClick={() => window.getSelection().isCollapsed && onPlay()}>
+                {one.name === name && marks ? <Marked text={one.text} marks={marks} at={looked} /> : one.text.split(' ').map((word, i) => <span key={i}>{word} </span>)}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      {/* One for all of them: what was opened from it stays where it is as he goes on */}
+      {onShare && (
+        <button type="button" className="read-sky__share reading__hand" aria-label={shareLine} onClick={onShare}>
+          <PenIcon key={name} name="share" />
+        </button>
+      )}
     </div>
   );
 }
