@@ -160,7 +160,7 @@
 }
 
 .play-ring__line > path {
-  opacity: 0.66;
+  opacity: 0.75;
   /* Open at its top */
   stroke-dasharray: 91 100;
   stroke-dashoffset: -4.5;
@@ -280,13 +280,13 @@
 
 /* He hasn't begun to speak yet */
 .play-ring.is-waiting:not(.is-playing) .play-ring__sign {
-  opacity: 0.55;
+  opacity: 0.64;
   transition-delay: 300ms;
 }
 
 /* ---------- While he speaks ---------- */
 .play-ring.is-playing .play-ring__line > path {
-  opacity: 0.8;
+  opacity: 0.86;
 }
 
 /* ---------- Near, and pressed ---------- */
