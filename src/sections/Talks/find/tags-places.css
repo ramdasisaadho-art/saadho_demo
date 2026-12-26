@@ -40,6 +40,8 @@
 
 .tags-places__place:focus-visible {
   --near: 1;
+  /* Its foot stays clear of the words that come under it */
+  outline-offset: -3px;
 }
 
 @media (hover: hover) {

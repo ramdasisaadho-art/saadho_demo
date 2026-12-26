@@ -37,7 +37,6 @@
   position: relative;
   height: 1lh;
   overflow: clip;
-  overflow-clip-margin: 2px;
   font-variant-numeric: tabular-nums;
   transition: color var(--dur) var(--ease-tone);
 }
@@ -64,6 +63,14 @@
 
 .go-on:focus-visible {
   --near: 1;
+  outline: none;
+}
+
+/* Round what is pressed, not round the whole row */
+.go-on:focus-visible .go-on__press {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @media (hover: hover) {

@@ -71,7 +71,7 @@ export function TalksPage({
   const unsaid = Find.saysCount && total > 0;
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;
   // Where more stands on the line with it, a phone has room for how many alone
-  const full = total > 1 && (narrowed || head.saved);
+  const crowded = total > 1 && (narrowed || head.saved);
 
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
@@ -86,7 +86,9 @@ export function TalksPage({
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
         {!unsaid && head.goOn && <GoOn {...head.goOn} />}
-        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>{full ? <PhoneWords short={say(words.more.talks, { n: total })}>{tally}</PhoneWords> : tally}</span>
+        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>
+          {crowded ? <PhoneWords short={say(words.more.talks, { n: total })}>{tally}</PhoneWords> : tally}
+        </span>
         {!unsaid && (
           <span className="talks__end">
             {narrowed && (
