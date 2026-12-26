@@ -47,6 +47,8 @@ export const talksPage = strictObject('The talks page', {
     kinds: words('The kinds of place', KINDS.join(' ')),
     at: words('The places', KINDS.join(' ')),
     also: words('The other places', `begin ${KINDS.join(' ')} and once times`),
+    moment: words('The moments it is said at', 'times twice once which next talks'),
+    groups: words('The groups of what is found', `${KINDS.join(' ')} every`),
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open readQuestion readQuestions openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),

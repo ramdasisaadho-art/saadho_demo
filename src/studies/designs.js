@@ -52,6 +52,8 @@ import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
+import { FindsMoments } from './talks/FindsMoments.jsx';
+import { FindsPlaces } from './talks/FindsPlaces.jsx';
 import { FindCorner } from './talks/FindCorner.jsx';
 import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
@@ -147,6 +149,13 @@ export const STUDIES = {
       header: { Bar: BarHeader },
       // The header draws aside, and only a small leaf of paper stays over the films
       pebble: { Bar: BarPebble },
+    },
+    // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
+    found: {
+      // Films in one list, each with the moment it was found at on its picture, or its question under it
+      moments: { Finds: FindsMoments },
+      // A group for each kind of place, and a form for each group
+      places: { Finds: FindsPlaces },
     },
   },
   talk: {

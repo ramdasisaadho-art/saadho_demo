@@ -1,0 +1,346 @@
+/* A talk that was found, and where (FoundCard.jsx) */
+.found-card {
+  /* The words found, over the brush's line */
+  --marked: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-edge: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  /* As its film grows it keeps clear of the bars (settle.js) */
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+.found-card__title a {
+  position: relative;
+  display: block;
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+.found-card__title a:lang(hi) {
+  line-height: 1.5;
+}
+
+/* A finger's room */
+.found-card__title a::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0 -9px;
+}
+
+@media (hover: hover) {
+  .found-card__title a:hover {
+    color: var(--clay-600);
+  }
+
+  .found-card__film:hover {
+    --still-scale: calc(1 + 0.03 * var(--motion));
+  }
+}
+
+.found-card__text {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.found-card--film > .found-card__text,
+.found-card--small > .found-card__text,
+.found-card.has-film > .found-card__text {
+  margin-top: 14px;
+}
+
+.found-card__meta,
+.found-card__quote {
+  color: var(--ink-2);
+}
+
+/* Two lines of it at most */
+.found-card__quote > span {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-bottom: 3px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 2);
+}
+
+.found-card__quote--asked {
+  position: relative;
+  padding-left: 22px;
+}
+
+.found-card__quote--asked,
+.found-card__quote--his {
+  color: var(--ink);
+}
+
+.found-card__flame {
+  position: absolute;
+  top: 4px;
+  left: 0;
+}
+
+/* ---------- On the film: the moment ---------- */
+.found-card__over {
+  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-ink: var(--ochre-soft);
+  --line-ink: var(--cream-light);
+  --bead-ink: var(--ochre);
+  position: absolute;
+  inset: auto 0 0;
+  padding: 64px 14px 4px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shade) 86%, transparent),
+    color-mix(in srgb, var(--shade) 72%, transparent) 50%,
+    color-mix(in srgb, var(--shade) 30%, transparent) 78%,
+    transparent
+  );
+  color: var(--cream-light);
+  pointer-events: none;
+}
+
+.found-card__his {
+  display: block;
+  overflow: hidden;
+  padding: 0 4px 3px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.found-card--large .found-card__his {
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.found-card__foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  /* The sign to play stands there */
+  padding-left: 42px;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-moment {
+  --sign-over: 1;
+  --sign-fill: var(--cream-light);
+  --sign-ink: var(--clay-600);
+  --sign: 34px;
+  --sail: 11px;
+  --sign-left: 12px;
+  --sign-bottom: 9px;
+}
+
+.found-card__next,
+.found-card__also {
+  color: var(--cream-light);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.found-card__next {
+  --pen: 12px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: -6px;
+  padding-inline: 6px;
+}
+
+.found-card__next .pen-icon {
+  rotate: -90deg;
+}
+
+/* It is said in the film too: a quiet word in the corner across from the sign */
+.found-card__also {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 12px;
+  border: 1px solid var(--frost-edge);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 66%, transparent);
+  transition: background-color var(--dur) var(--ease-tone);
+}
+
+.found-card__also::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+@media (hover: hover) {
+  .found-card__also:hover {
+    background: var(--clay-600);
+  }
+
+  .found-card__over .found-card__next:hover {
+    color: var(--ochre-soft);
+  }
+}
+
+/* ---------- On the paper, under what he says: the film's length, as wide as the words are ---------- */
+.found-card__along {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 76%;
+  min-height: 44px;
+}
+
+.found-card__along .found-card__next {
+  color: var(--clay-600);
+}
+
+/* ---------- On a phone, under both: what was found, and for a moment its line and his words ---------- */
+.found-card--row > .found-card__quote {
+  margin-top: 8px;
+}
+
+.found-card__under {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 10px;
+  color: var(--ink-2);
+}
+
+.has-film > .found-card__under {
+  margin-top: 4px;
+}
+
+.found-card__under .moment-line {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.found-card__said {
+  overflow: hidden;
+  padding-block: 5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.found-card__under .found-card__next {
+  margin-block: -5px;
+  color: var(--clay-600);
+}
+
+/* ---------- The film melting out of the paper, its words beside it ---------- */
+.found-card--melt:not(.has-film) {
+  --film-w: 58%;
+  --words-w: 52%;
+  --round: 0 var(--r-md) var(--r-md) 0;
+  --still-ground: transparent;
+  --mist-mask: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, #000 5%, transparent) 9%,
+    color-mix(in srgb, #000 26%, transparent) 19%,
+    color-mix(in srgb, #000 74%, transparent) 32%,
+    color-mix(in srgb, #000 95%, transparent) 40%,
+    #000 46%
+  );
+}
+
+.found-card--melt:not(.has-film) > :is(.found-card__film, .found-card__text) {
+  grid-area: 1 / 1;
+}
+
+.found-card--melt:not(.has-film) > .found-card__film {
+  justify-self: end;
+  width: var(--film-w);
+}
+
+/* Again as a clip: Safari loses the corners of what moves inside */
+.found-card--melt:not(.has-film) .film {
+  border-radius: var(--round);
+  clip-path: inset(0 round var(--round));
+}
+
+.found-card--melt:not(.has-film) > .found-card__text {
+  z-index: 1;
+  align-self: center;
+  width: var(--words-w);
+}
+
+/* The time alone is on it, by the sign, in the corner that doesn't melt */
+.found-card--melt {
+  --sign: 34px;
+  --sail: 11px;
+  --sign-left: auto;
+  --sign-right: 10px;
+  --sign-bottom: 9px;
+}
+
+.found-card--melt .found-card__over {
+  inset: auto 10px 9px auto;
+  padding: 0;
+  background: none;
+}
+
+.found-card--melt .found-card__foot {
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+
+.found-card--melt .found-card__time {
+  display: block;
+  padding: 0 42px 0 12px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 66%, transparent);
+  line-height: 34px;
+}
+
+.found-card--melt :is(.found-card__his, .found-card__foot > :not(:first-child)) {
+  display: none;
+}
+
+.found-card--small {
+  --sign: 34px;
+  --sail: 11px;
+  --sign-left: 8px;
+  --sign-bottom: 8px;
+}
+
+.found-card--melt .found-card__also {
+  right: 52px;
+}
+
+@media (min-width: 700px) {
+  .found-card--melt:not(.has-film) {
+    --film-w: 50%;
+    --words-w: 53%;
+  }
+
+  .found-card--large {
+    grid-template-columns: 1.5fr 1fr;
+    column-gap: 32px;
+    align-items: center;
+  }
+
+  [data-wide] .found-card--large {
+    grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
+    column-gap: 36px;
+  }
+
+  .found-card--large > .found-card__text {
+    gap: 8px;
+    margin-top: 0;
+  }
+}

@@ -122,6 +122,8 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
         answer={answer}
         talk={(id) => byId.get(id)}
         most={most}
+        bare={bare}
+        within={within}
         showMore={(next) => setOpened({ of, most: next })}
         choose={choose}
       />
