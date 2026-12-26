@@ -20,6 +20,7 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `index` | the same, with those that have no talk just now (`count` 0, with this language and length): for a menu whose rows keep their places while the language is chosen. `SubjectList` draws them pale, not to be pressed |
 | `among` | the topics chosen together, their keys in the taxonomy's order, or `null`. `subject` is `null` then |
 | `first` | the subjects to offer first (`first:` in talks.yaml) |
+| `standing` | the same, with those that have no talk just now (`count` 0, with this language and length): for a row that keeps its places |
 | `ways` | the language and the length, those switched on: `[{ key, name, value, said, options: [{ value, label, lang, count }] }]`. `value` is `null` for any; `said` is how a sentence says it ("in Hindi") |
 | `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }`, `{ among: ['mind', 'emotions'] }` for any of these topics. Another subject, several, or everything is a step that Back undoes, and takes the one before it off; the language and the length stay |
 | `count` | how many talks are on show |
@@ -30,7 +31,7 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
 | `list(end, { cell })` | the same, with something of the head's own **among the talks**: `list(null, { cell: <Head … /> })`. From 1024px it is the last place of the first row; where the newest stands large, that is over the film's words, which keep clear of it however high it is. Below that it has a row of its own: after the newest where that stands large, else before the talks (always so with the cards `opens`, which are all alike). In the page's order it stands there too. It keeps its place where no talk is found; while the page is searched there is no list, and no cell |
 
-A **subject** is `{ key, name, count, on, link }`. `link` goes on an `<a>` as it is, `<a {...subject.link}>`:
+A **subject** is `{ key, name, count, on, link, change }`: `change` is what `choose` is given for it. `link` goes on an `<a>` as it is, `<a {...subject.link}>`:
 its address, `aria-current`, and what a plain press does. So it opens in a new tab, and works without script.
 `count` is how many talks there would be if it were chosen now, the language and length staying.
 
@@ -122,6 +123,7 @@ design has no menu.
 | Prop | What it is |
 |---|---|
 | `one` | what is on show, `{ name, … }`: the reader's own list, a subject or a place; `null` for everything |
+| `hint` | for `Search`: what the empty field says where the tags have what is chosen lit (`Tags.stays`): "Search in these 8 talks". `one` is then `null`, so it isn't said twice. `useHintComes` lets it come by light |
 | `places` | the five places, each `{ name, hint, topics, isOpen, open() }` (`usePlaces.js`) |
 | `openAll(e)` | opens the filters, given the event of the press |
 | `finding` | the field is searched with (on a phone from the press on). Tags, count's line and films stay until there is an answer (`search.answered`), fade together, and then what is found comes (`search.finds`); the same way back. The head does all that |
@@ -140,6 +142,11 @@ design has no menu.
   chosen one, pressed again) and `className`, as `SubjectWords`, which it is otherwise. If a phone has "Every subject" among
   the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there; `'always'` leaves it
   out at every width, but not once a subject is chosen. Shorter names for a few subjects are `words.short[key]` (`short` in talks.yaml).
+  - **`Tags.stays = true`** (`TagsBeads`): they say themselves what is chosen, so nobody goes in: title, search, tags and sky stay
+    as they are, only read aloud the title says "Talks on Loneliness". `choose` doesn't scroll; the count and the films go by light
+    and the new ones come (`useListTurn.js`), where they begin if one is further down. The count's line names the subject, and has
+    "Show everything" only where the language or the length narrows it too. While something is found they stay in sight, and so does
+    the sky, unless the search has their room (`Search.over`). They light what is on show, `one`, and let it go with `everything.link`.
   Given `everySaid`, the search holds that word, and the tags leave it out. `Tags.says = 6`: how many of `first` stand among them.
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
