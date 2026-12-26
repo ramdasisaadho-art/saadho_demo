@@ -11,7 +11,8 @@ import { useCallback, useLayoutEffect, useRef } from 'react';
  * don't move as it opens.
  *
  * list: a ref to the list, its children the items; `is-open` on one that is open. A cell of the head's
- *       (TalkList) keeps its place, while it has one: the last of the first row, or a row of its own over them
+ *       (TalkList) keeps its place, while it has one: the last of the first row, or a row of its own over them.
+ *       A first talk that stands large over the whole row is over them too, and a cell then stands on it
  */
 export function useColumns(list) {
   // By item: { height, width }, as it last was folded
@@ -20,7 +21,9 @@ export function useColumns(list) {
   const flow = useCallback(() => {
     // An item left in a column that is no longer there would still be counted as one
     list.current.removeAttribute('data-flows');
-    const columns = getComputedStyle(list.current).gridTemplateColumns.split(' ').length;
+    const { gridTemplateColumns, rowGap } = getComputedStyle(list.current);
+    const columns = gridTemplateColumns.split(' ').length;
+    const gap = parseFloat(rowGap) || 0;
     const items = [...list.current.children].map((el) => {
       const { height, width } = el.getBoundingClientRect();
       const open = el.classList.contains('is-open');
@@ -29,20 +32,22 @@ export function useColumns(list) {
       return { el, open, height, atRest: rest?.width === width ? rest.height : 0 };
     });
     let over = 0;
+    const large = getComputedStyle(items[0].el).gridColumnEnd === '-1';
     const cell = items.findIndex(({ el }) => el.classList.contains('talk-list__cell'));
     if (cell >= 0) {
       const [own] = items.splice(cell, 1);
       const { display, gridColumnStart } = getComputedStyle(own.el);
-      if (gridColumnStart === '1') over = own.height;
-      else if (display !== 'none') items.splice(columns - 1, 0, own);
+      if (gridColumnStart === '1') over = own.height + gap;
+      else if (display !== 'none' && !large) items.splice(columns - 1, 0, own);
     }
+    if (large) over += items.shift().height + gap;
     const down = Array(columns).fill(over);
     items.forEach(({ el, open, height }, i) => {
       const at = i % columns;
       const row = items.slice(i - at, i - at + columns);
       el.style.setProperty('--column', at + 1);
       el.style.setProperty('--top', `${down[at]}px`);
-      down[at] += open ? height : Math.max(...row.map(({ atRest }) => atRest));
+      down[at] += gap + (open ? height : Math.max(...row.map(({ atRest }) => atRest)));
     });
     list.current.setAttribute('data-flows', '');
   }, [list]);

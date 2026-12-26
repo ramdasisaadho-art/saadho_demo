@@ -40,7 +40,8 @@ const play = (el, ...how) => {
  * stays:   the page is left as it is, unless a card that folds would be out of sight above. Without it
  *          the page is moved so that the card comes wholly into sight (its scroll-margin says how far
  *          from the edges that is)
- * A card's film is marked data-settle="film", its words data-settle="words".
+ * A card's film is marked data-settle="film", its words data-settle="words", and those that stand apart
+ * from them, if it has any, data-settle="more".
  *
  * Reduced motion: everything takes its new place at once, and the cards that changed come up by light.
  */
@@ -56,7 +57,7 @@ export function settle(card, change, others = [], { stays = false } = {}) {
   const { top, height } = seen(card);
 
   flushSync(change);
-  changing.forEach((el) => ['film', 'words'].forEach((name) => playing.get(part(el, name))?.cancel()));
+  changing.forEach((el) => ['film', 'words', 'more'].forEach((name) => playing.get(part(el, name))?.cancel()));
 
   const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(card);
   const now = seen(card);
@@ -92,5 +93,6 @@ export function settle(card, change, others = [], { stays = false } = {}) {
     play(film, move, pace);
   }
   // By light: nothing at first, while the rest is on its way
-  changing.forEach((el) => play(part(el, 'words'), [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: pace.duration + 120, easing: tone }));
+  const words = changing.flatMap((el) => [part(el, 'words'), part(el, 'more')].filter(Boolean));
+  words.forEach((el) => play(el, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: pace.duration + 120, easing: tone }));
 }

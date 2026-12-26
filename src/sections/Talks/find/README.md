@@ -63,10 +63,6 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 
 In `src/studies/talks/`, for heads being tried:
 
-- `DayLine`, `HoursPainting`: the places along a brushed line with the sun at the one that is on, and one painting in as
-  many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
-- For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
-  it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
 - `WordLine`: a few plain words in one line, as many as fit; what is on show and isn't one of them takes the last place.
   `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
   `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
@@ -152,6 +148,8 @@ design has no menu.
 - The head is as high as its tags ask, and never gets shorter as one goes in. The first film should begin above 640px at
   1265 × 800, and most of it be seen at 390.
 - **A part can change its measures:** `TagsRail.root = 'tags-rail'` puts that class on the head's root, and the design's own
-  stylesheet sets there, for each width, what it needs: `--lead`, `--gap`, `--field-h`, `--open` (from the search to the words in
+  stylesheet sets there, for each width, what it needs: `--lead`, `--title-h`, `--gap`, `--field-h`, `--open` (from the search to the words in
   the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (the room under the field while something is found). The sky follows them all.
+  A class of its state takes room away while it is in use (`.search-rise.is-finding { --title-h: 0px; }`). That is at once, so
+  what is seen to move is for the design to move, by `translate`.
