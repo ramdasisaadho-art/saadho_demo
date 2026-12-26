@@ -1,0 +1,58 @@
+/* Two large round signs (DoorsRound.jsx) */
+.doors-round {
+  display: flex;
+}
+
+.doors-round > li {
+  flex: 1 1 50%;
+}
+
+.doors-round__one {
+  --brand: 36px;
+  --pen: 32px;
+  --faces-way: column;
+  --faces-gap: 8px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--ink-2);
+}
+
+.doors-round__disc,
+.doors-round__one .doors-faces__sign {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pigment-gold) 26%, var(--paper-sheet));
+  color: var(--clay-700);
+  transition:
+    background-color var(--dur) var(--ease),
+    transform var(--dur-release) var(--ease);
+}
+
+.doors-round .doors-round__disc {
+  background: var(--clay-600);
+  color: var(--on-clay);
+}
+
+@media (hover: hover) {
+  .doors-round__one:hover {
+    color: var(--ink);
+  }
+
+  .doors-round__one:hover .doors-round__disc {
+    background: var(--clay-500);
+  }
+
+  .doors-round__one:hover .doors-faces__sign {
+    background: color-mix(in srgb, var(--pigment-gold) 38%, var(--paper-sheet));
+  }
+}
+
+.doors-round__one:active :is(.doors-round__disc, .doors-faces__sign) {
+  transform: scale(calc(1 - 0.06 * var(--motion)));
+  transition-duration: var(--dur-press);
+}

@@ -1,9 +1,11 @@
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { BAR_ICONS } from '#components/icons/barIcons.js';
+import { BRAND_NAMES, BrandIcon } from '#components/icons/BrandIcon.jsx';
 import { ArrowIcon, SignOutIcon, YouIcon } from '#components/icons/BrushIcons.jsx';
 import { Emblem } from '#components/icons/Emblem.jsx';
 import { EMBLEMS } from '#components/icons/emblems.js';
 import { GOLD_MARKS } from '#components/icons/goldMarks.js';
+import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { ORNAMENTS } from '#components/icons/ornaments.js';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
@@ -12,7 +14,7 @@ import { PEN_NAMES, PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
 import './icons.css';
 
-const BRUSH = { arrow: ArrowIcon, 'sign out': SignOutIcon, you: YouIcon, play: PlayIcon, quote: QuoteIcon };
+const BRUSH = { arrow: ArrowIcon, 'sign out': SignOutIcon, you: YouIcon, lines: LinesIcon, play: PlayIcon, quote: QuoteIcon };
 
 /** All of one kind, each over its name. */
 const all = (names, Icon) => ({ drawn }) => (
@@ -34,6 +36,7 @@ export default {
   versions: {
     pen: all(PEN_NAMES, PenIcon),
     brush: all(Object.keys(BRUSH), ({ name }) => { const Icon = BRUSH[name]; return <Icon />; }),
+    brands: all(BRAND_NAMES, BrandIcon),
     ornaments: all([...Object.keys(ORNAMENTS), ...Object.keys(GOLD_MARKS)], Ornament),
     emblems: all(Object.keys(EMBLEMS), Emblem),
     'the bar’s': all(Object.keys(BAR_ICONS), BarIcon),

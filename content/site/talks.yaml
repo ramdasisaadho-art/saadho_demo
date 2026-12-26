@@ -110,6 +110,8 @@ more:
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी
+  # The same beside the magnifier, where a phone has less room
+  placeholderShort: English or हिन्दी
   within: Search in it
   open: Search
   stop: Stop searching
@@ -247,6 +249,8 @@ read:
   before: The one before
   play: Play
   pause: Pause
+  # Draft: once it has been seen to its end
+  again: Play again
 
 # Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
 sharing:

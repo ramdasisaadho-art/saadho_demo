@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
-import { NewerTalks } from './NewerTalks.jsx';
-import { piecesOf } from './piecesOf.js';
+import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
+import { piecesOf } from '#sections/Talks/more/piecesOf.js';
 import { useReading } from './useReading.js';
 import './more-thread.css';
 

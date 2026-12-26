@@ -48,7 +48,7 @@ import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
-import { ReadDusk } from './talk/ReadDusk.jsx';
+import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { BarPebble } from './talks/BarPebble.jsx';
@@ -68,6 +68,8 @@ import { SearchPaper } from './talks/SearchPaper.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
 import { SearchSky } from './talks/SearchSky.jsx';
 import { TagsBeads } from './talks/TagsBeads.jsx';
+import { SearchRise } from './talks/SearchRise.jsx';
+import { TagsWords } from './talks/TagsWords.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -127,6 +129,8 @@ export const STUDIES = {
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
     tags: {
+      // What people come with, in a few plain words
+      words: { Tags: TagsWords },
       // None: the title, the search, and the films sooner. The words are the search's
       still: { Tags: TagsStill },
       // Small beads of dark glass in one row under the search, in its night; "Every subject" is the last
@@ -134,6 +138,8 @@ export const STUDIES = {
     },
     // Its search, at rest and in use: { Search }
     search: {
+      // One pill with "Every subject"; pressed, the whole dawn rises into the title's place, and more words come
+      rise: { Search: SearchRise },
       // The field is a folded sheet: pressed, it opens over the films, and what one can look by is on it
       paper: { Search: SearchPaper },
       // One looks up: the valley sinks, and there is only night, a line to write on, and words
@@ -164,7 +170,7 @@ export const STUDIES = {
     bar: {
       // In the header's own line, over its one pane of glass: the site's links give it their place
       header: { Bar: BarHeader },
-      // The header draws aside, and only a small leaf of paper stays over the films
+      // A small pebble of paper in the header, which opens where it is: the years, the subjects, the search
       pebble: { Bar: BarPebble },
     },
     // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
@@ -182,8 +188,11 @@ export const STUDIES = {
       beads: { Read: ReadBeads },
       // It runs on the paper as a page to read; the film goes along, small in the margin
       text: { Read: ReadText },
-      // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
+      // One sentence under the film; a press, and it is evening: the film and his words alone over the valley, a flame
+      // beside the sentence being said
       dusk: { Read: ReadDusk },
+      // The same by day, over the footer's valley
+      valley: { Read: ReadValley },
     },
   },
   flow: {

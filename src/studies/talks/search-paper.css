@@ -254,137 +254,11 @@
     clip-path var(--dur-slow) var(--ease-calm) 120ms;
 }
 
-/* The words come once there is room for them, the foot after them; and go before the paper does */
 .search-paper__all {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-height: 0;
-}
-
-.search-paper__rows,
-.search-paper__foot {
-  opacity: 0;
-  translate: 0 calc(8px * var(--motion));
-  transition:
-    opacity 120ms var(--ease-tone),
-    translate 0s var(--dur-fold);
-}
-
-.is-open .search-paper__rows,
-.is-open .search-paper__foot {
-  opacity: 1;
-  translate: none;
-  transition:
-    opacity var(--dur-draw) var(--ease-tone) var(--paper-after),
-    translate var(--dur-slow) var(--ease) var(--paper-after);
-}
-
-/* What is on it is first drawn as it opens */
-@starting-style {
-  .is-open .search-paper__rows,
-  .is-open .search-paper__foot {
-    opacity: 0;
-    translate: 0 calc(8px * var(--motion));
-  }
-}
-
-.search-paper__rows {
-  --paper-after: 200ms;
-  flex: 1;
-  min-height: 0;
-  padding: 10px var(--pad) 0;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  mask-image: linear-gradient(transparent, #000 10px calc(100% - 12px), transparent);
-}
-
-.search-paper__rows::-webkit-scrollbar {
-  display: none;
-}
-
-.search-paper__words {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 0 24px;
-  padding-bottom: 6px;
-}
-
-.search-paper__words a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-}
-
-.search-paper__words span {
-  padding-bottom: 4px;
-  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
-  transition: background-size var(--dur-draw) var(--ease-calm);
-}
-
-@media (hover: hover) {
-  .search-paper__words a:hover span {
-    background-size: 100% 5px;
-  }
-}
-
-.search-paper__ways {
-  display: grid;
-  gap: 8px;
-  max-width: 440px;
-  padding-block: 12px;
-}
-
-.search-paper__foot {
-  --paper-after: 280ms;
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  min-height: 56px;
-  padding: 2px var(--pad) 6px;
-}
-
-.search-paper__narrow {
-  --pen: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  color: var(--ink-2);
-}
-
-.search-paper__narrow.is-set {
-  color: var(--clay-600);
-}
-
-.search-paper__narrow .pen-icon {
-  transition: rotate var(--dur-release) var(--ease);
-}
-
-.search-paper__narrow[aria-expanded='true'] .pen-icon {
-  rotate: 180deg;
-}
-
-@media (hover: hover) {
-  .search-paper__narrow:hover {
-    color: var(--clay-700);
-  }
-}
-
-.search-paper__more {
-  align-items: center;
-  min-height: 44px;
-  margin-left: auto;
-}
-
-/* ---------- No row with one word alone at its end ---------- */
-@media (min-width: 600px) {
-  .search-paper__words li:nth-child(3n + 1):last-child {
-    display: none;
-  }
 }
 
 /* ---------- A phone: it opens upwards too, to the window's top ---------- */
@@ -397,25 +271,8 @@
     --drop: calc(var(--search) - 8px);
   }
 
-  .search-paper__words {
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    column-gap: clamp(20px, 8vw, 36px);
-  }
-
-  .search-paper__words li:nth-child(odd):last-child {
-    display: none;
-  }
-
-  .search-paper__rows,
-  .search-paper__foot,
   .search-paper__row {
     touch-action: pan-y;
-  }
-
-  /* All of them takes the place of what is seldom wanted then */
-  .search-paper__narrow:has(~ .search-paper__more):not([aria-expanded='true']) {
-    display: none;
   }
 }
 
@@ -427,10 +284,5 @@
 
   .search-paper__place:is(.is-open, .is-written) {
     --pace: 0s;
-  }
-
-  .is-open .search-paper__rows,
-  .is-open .search-paper__foot {
-    --paper-after: 0s;
   }
 }

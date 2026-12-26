@@ -49,15 +49,16 @@ const yieldOf = (el, place) => {
 /**
  * What of the page the panel would cover a half of gives way while it is open ([data-yields]), as the words of a hero do
  * for a form: nothing is ever cut in two.
+ * button: what was pressed. What holds it stays: a design may have laid all it shows over the page from there
  * Returns yields(place, atOnce): place is where the panel lies, null once it folds; atOnce: what it covers is passing by
  */
-const makeYield = () => {
+const makeYield = (button) => {
   const given = new Map();
   return (place, atOnce) => {
     const timing = { duration: atOnce ? 0 : ms('--dur'), easing: token('--ease-tone'), fill: 'both' };
     for (const el of place ? document.querySelectorAll('[data-yields]') : given.keys()) {
       const was = given.get(el);
-      const to = place && yieldOf(el, place);
+      const to = place && !(el.contains(button) && el.dataset.yields !== 'lines') ? yieldOf(el, place) : null;
       const goal = JSON.stringify(to);
       if (goal === (was?.goal ?? 'null')) continue;
       if (to) {
@@ -91,7 +92,7 @@ const makeYield = () => {
 export function useSharePanel(panel, { button, isLine, onEnd }) {
   const [isOpen, setOpen] = useState(false);
   const now = useRef({ isOpen: false, returns: true, at: null });
-  const [yields] = useState(makeYield);
+  const [yields] = useState(() => makeYield(button));
 
   /** Writes where the button lies in the panel. stay: the panel keeps its place on the page */
   const measure = useCallback(
