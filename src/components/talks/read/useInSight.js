@@ -8,7 +8,8 @@ import { useReadAlong } from './useReadAlong.js';
  * list:   a ref to the element whose children are the lines, one each, or which holds them as data-line="{number}"
  * given:  what the design was given: { text, film, find, asked }
  * isOpen: the lines are there to read;  begins: go to the line the film begins at, as they first come
- * Returns { isAway: what is being said is out of sight, back(): to it }.
+ * Returns { isAway: what is being said is out of sight, back(): to it, hold(): the design moves the text itself just
+ * now, and it is left there for a while }.
  */
 export function useInSight(list, { text, film, find }, { isOpen = true, begins = false } = {}) {
   const { lines } = text;
@@ -36,5 +37,5 @@ export function useInSight(list, { text, film, find }, { isOpen = true, begins =
     bring(line);
   }, [looked?.line, looked?.n, isOwn, isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { isAway: along.isAway, back: along.back };
+  return along;
 }
