@@ -1,0 +1,40 @@
+/* "Details" (StillTurn.jsx): three strokes, which cross once it is open */
+.still-turn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.still-turn::after {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
+}
+
+.still-turn .lines-icon {
+  margin-top: 1px;
+  color: var(--clay-600);
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.still-turn:active .lines-icon {
+  scale: calc(1 - 0.14 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.still-turn[aria-expanded='true'] {
+  --crossed: 1;
+}
+
+@media (hover: hover) {
+  .still-turn:hover {
+    --near: 1;
+    color: var(--clay-600);
+  }
+}

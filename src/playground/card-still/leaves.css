@@ -1,0 +1,48 @@
+/* Texts that turn in one place (Leaves.jsx): one goes out at the side as the next comes in at the other, a margin
+   between them, as pages do. --leaf-pace: how long that takes */
+.leaves {
+  --margin: 48px;
+  /* They go into the paper softly, in the room at the sides of the place */
+  --soft: 18px;
+  display: grid;
+  /* A way of so many cqi and px is all px once it is computed. Safari loses its place between a % with px and a 0 */
+  container-type: inline-size;
+  min-width: 0;
+  margin-inline: calc(-1 * var(--soft));
+  padding-inline: var(--soft);
+  overflow-x: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--soft) calc(100% - var(--soft)), transparent);
+}
+
+.leaves__leaf {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  /* Reduced motion: they stay, and one goes by light before the next comes */
+  opacity: var(--motion);
+  translate: calc((100cqi + var(--margin)) * var(--side) * var(--motion));
+  transition:
+    translate var(--leaf-pace),
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility var(--leaf-pace);
+}
+
+.leaves__leaf[data-is='turned'] {
+  --side: -1;
+}
+
+.leaves__leaf[data-is='to-come'] {
+  --side: 1;
+}
+
+.leaves__leaf[data-is='here'] {
+  --side: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaves__leaf[data-is='here'] {
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  }
+}
