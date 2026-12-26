@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
+import { useGoneBy } from './useGoneBy.js';
+import { useWayBack } from './useWayBack.js';
 import './staying-bar.css';
 
 /**
@@ -16,8 +18,16 @@ import './staying-bar.css';
  * upwards:  it is there only on the way back up, and goes again on the way down
  * Before the search it leaves room for the way through the list (TalksContext, `bar`).
  * children: what lies in the bar behind the words (decoration)
+ * It is a part of its own, `bar` (README.md, "The bar that stays"): a head asks for it with these props, and
+ * the design that is chosen draws it.
  */
-export function StayingBar({ head, lead, sign, now, change, search, onChange, onSearch, onNear, every, upwards, className, children }) {
+export function StayingBar(props) {
+  const { Bar } = useTalksContext();
+  return <Bar {...props} />;
+}
+
+/** A strip under the header. */
+export function BarStrip({ head, lead, sign, now, change, search, onChange, onSearch, onNear, every, upwards, className, children }) {
   const gone = useGoneBy(head);
   const back = useWayBack(upwards);
   // The keyboard is in it
@@ -64,45 +74,4 @@ export function StayingBar({ head, lead, sign, now, change, search, onChange, on
       </div>
     </div>
   );
-}
-
-/** Whether the element's foot has gone up under the header. */
-function useGoneBy(ref) {
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
-    const watch = new IntersectionObserver(([e]) => setGone(!e.isIntersecting && e.boundingClientRect.bottom <= header + 1), { rootMargin: `${-header}px 0px 0px 0px` });
-    watch.observe(ref.current);
-    return () => watch.disconnect();
-  }, [ref]);
-  return gone;
-}
-
-/** How far up the page is moved before that means the reader is on the way back, and how far down before not, in px. */
-const BACK = 60;
-const ON = 12;
-
-/** Whether the page was last scrolled up, by more than a hand's unrest. on: whether to look at all */
-function useWayBack(on) {
-  const [back, setBack] = useState(false);
-  useEffect(() => {
-    if (!on) return;
-    let isBack = false;
-    // The furthest it went the way it is going
-    let far = window.scrollY;
-    const look = () => {
-      // Safari lets the page go past its ends, and brings it back
-      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
-      if (isBack ? y - far > ON : far - y > BACK) {
-        isBack = !isBack;
-        setBack(isBack);
-        far = y;
-      } else {
-        far = isBack ? Math.min(far, y) : Math.max(far, y);
-      }
-    };
-    window.addEventListener('scroll', look, { passive: true });
-    return () => window.removeEventListener('scroll', look);
-  }, [on]);
-  return back;
 }

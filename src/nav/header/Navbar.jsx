@@ -174,6 +174,8 @@ export function Navbar({
           closeOnly={menuInBar}
         />
       </div>
+      {/* A page's own words in the header's line, while it asks for it (useNavGives.js) */}
+      <div className="nav__place" id="nav-place" />
     </header>
   );
 }

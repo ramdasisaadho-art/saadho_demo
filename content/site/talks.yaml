@@ -197,6 +197,13 @@ heads:
   language: language
   length: length
 
+# The bar that stays, in the header's line (src/studies/talks/BarHeader.jsx)
+bar:
+  # "Every subject", where a phone has less room
+  subjects: Subjects
+  # The way back to the site's own links
+  menu: Menu
+
 # The subjects in five places, for the heads that show them so (src/studies/talks/usePlaces.js).
 # subjects: keys of topics in taxonomy.yaml, in the order they are read. One that is in no place yet
 # stands in the first

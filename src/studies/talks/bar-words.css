@@ -1,0 +1,101 @@
+/* What a bar that stays says (BarWords.jsx), in the colour around it */
+.bar-words {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bar-words__year,
+.bar-words__told {
+  flex: none;
+}
+
+.bar-words__year:empty {
+  display: none;
+}
+
+/* The way through the list says it itself */
+.bar-words__year:not(:empty) + .bar-words__told {
+  display: none;
+}
+
+.bar-words__told {
+  padding-inline: 10px;
+}
+
+.bar-words__one {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.bar-words__subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+.bar-words__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-words__every {
+  display: none;
+}
+
+/* What is chosen, and its × a finger wide close beside it */
+.bar-words__one[data-chosen] .bar-words__subject {
+  padding-right: 0;
+}
+
+.bar-words__off {
+  --pen: 11px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -7px -6px;
+}
+
+.bar-words__way {
+  --pen: 11px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+/* On paper and over milky glass, what is chosen and the signs are the logo's clay */
+.nav:not(.nav--light) .bar-words :is(.pen-icon, .bar-words__name, .bar-words__way),
+.bar-words--paper :is(.pen-icon, .bar-words__name, .bar-words__way) {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .nav:not(.nav--light) .bar-words button:hover,
+  .bar-words--paper button:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 600px) {
+  .bar-words {
+    gap: 14px;
+  }
+
+  .bar-words__every {
+    display: inline;
+  }
+
+  .bar-words__short {
+    display: none;
+  }
+}

@@ -21,7 +21,9 @@ import './more-years.css';
  */
 export function MoreYears({ draw, ...way }) {
   const { words, talks, times, began, link } = way;
-  const { bar } = useTalksContext();
+  const { bar, Bar } = useTalksContext();
+  // How they open from the bar is the bar's own, if it says so
+  const Here = Bar.Years ?? Years;
   const list = useRef(null);
   const at = useReading(list, talks.length);
   const read = talks[Math.max(at, 0)]?.published.slice(0, 7);
@@ -48,7 +50,7 @@ export function MoreYears({ draw, ...way }) {
       ))}
       <MoreFoot {...way} />
       {bar && times.length > 0 && read && createPortal(
-        <Years {...years} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>{read.slice(0, 4)}</Years>,
+        <Here {...years} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>{read.slice(0, 4)}</Here>,
         bar,
       )}
     </div>

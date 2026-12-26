@@ -1,0 +1,101 @@
+/* The page's words in the header's line (BarHeader.jsx), in the header's colour and at its pace */
+.bar-header {
+  --pen: 13px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--fg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--tone-t),
+    visibility 0s var(--tone);
+}
+
+/* They come as the links are nearly gone, so no two words are read over each other */
+.bar-header.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur) var(--ease-tone) calc(var(--tone) * 0.6);
+}
+
+.bar-header.is-on :is(button, a) {
+  pointer-events: auto;
+}
+
+.bar-header__words {
+  flex: 1;
+  margin-left: calc(var(--logo-w) + 14px);
+}
+
+.bar-header__search {
+  --pen: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+}
+
+.bar-header__said,
+.bar-header__menu {
+  display: none;
+}
+
+@media (hover: hover) {
+  .nav:not(.nav--light) .bar-header > button:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 600px) {
+  .bar-header__words {
+    margin-left: calc(var(--logo-w) + 40px);
+  }
+}
+
+/* A phone on its side keeps its ☰ at the end (lib/breakpoints.js, TABBAR_HIDDEN) */
+@media (max-height: 520px) {
+  :root[data-nav-layout='compact'] .bar-header__search {
+    margin-right: 40px;
+  }
+}
+
+/* ---------- A laptop: the search says so, and the links can be had back ---------- */
+:root[data-nav-layout='full'] .bar-header__words {
+  margin-left: calc(var(--logo-w) + 52px);
+}
+
+:root[data-nav-layout='full'] .bar-header__search {
+  --pen: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: auto;
+  margin-right: 0;
+}
+
+:root[data-nav-layout='full'] .bar-header__said {
+  display: inline;
+}
+
+:root[data-nav-layout='full'] .bar-header__menu {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: 34px;
+}
+
+.bar-header__menu .wave-icon {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.nav:not(.nav--light) .bar-header :is(.bar-header__search .pen-icon, .wave-icon) {
+  color: var(--clay-600);
+}
