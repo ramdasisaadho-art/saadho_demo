@@ -110,6 +110,8 @@ more:
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी
+  # The same beside the magnifier, where a phone has less room
+  placeholderShort: English or हिन्दी
   within: Search in it
   open: Search
   stop: Stop searching

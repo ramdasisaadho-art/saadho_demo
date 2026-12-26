@@ -13,22 +13,24 @@ export function useBeside(mark, now) {
   useLayoutEffect(() => {
     const el = mark.current;
     const list = el.parentElement;
+    // Whether anything of it is new
     const put = () => {
       const piece = list.querySelector(`[data-piece="${now}"]`);
-      if (!piece) return;
-      el.style.setProperty('--beside', piece.offsetTop);
-      el.style.setProperty('--tall', piece.offsetHeight);
+      if (!piece) return false;
+      const [beside, tall] = [String(piece.offsetTop), String(piece.offsetHeight)];
+      const is = el.style.getPropertyValue('--beside') !== beside || el.style.getPropertyValue('--tall') !== tall;
+      el.style.setProperty('--beside', beside);
+      el.style.setProperty('--tall', tall);
+      return is;
     };
     const isNew = at.current !== null && at.current !== now;
     at.current = now;
     put();
     if (isNew && prefersReducedMotion()) el.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
     // Other lines at another width, or as the letters come: it is there at once
-    let isFirst = true;
     const seen = new ResizeObserver(() => {
-      if (isFirst) return (isFirst = false);
+      if (!put()) return;
       el.classList.add('is-put');
-      put();
       el.getBoundingClientRect();
       el.classList.remove('is-put');
     });

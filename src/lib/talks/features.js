@@ -40,7 +40,7 @@ export const talksPage = strictObject('The talks page', {
   more: words('The way through the list', 'newer toNewest newest shown goTo talks yearMonths years months monthNewer monthOlder from'),
   search: words(
     'The search',
-    'label placeholder within open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
+    'label placeholder placeholderShort within open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
   ),
   found: strictObject('Where a talk was found', {
     only: line,
