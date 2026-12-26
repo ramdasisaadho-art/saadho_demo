@@ -1,0 +1,33 @@
+/* The next film fills the place, in early light (HushDawn.jsx) */
+.hush-dawn__still {
+  height: 100%;
+  border-radius: 0;
+  transition: opacity 1800ms var(--ease-tone) var(--silence);
+}
+
+.hush-dawn__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 22%, color-mix(in srgb, var(--night-deep) 88%, transparent) 74%),
+    color-mix(in srgb, var(--night-painted) 30%, transparent);
+  transition: opacity 1800ms var(--ease-tone) var(--silence);
+}
+
+.hush-dawn .hush__words {
+  right: 110px;
+  bottom: 16px;
+  left: 20px;
+}
+
+.hush-dawn .hush__again {
+  right: var(--edge);
+  left: auto;
+}
+
+@starting-style {
+  .hush-dawn__still,
+  .hush-dawn__shade {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,143 @@
+/* A found talk as a pile of leaves (CardPile.jsx) */
+.finds-pile {
+  --films-apart: 28px;
+}
+
+.card-pile {
+  --film-grows: 1;
+  --in: 20px;
+  --leaf: var(--paper-grain), var(--paper-sheet);
+  --leaf-edge: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  --told-apart: 8px;
+  --told-ink: var(--ink-2);
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+.card-pile__top {
+  --film-w: 132px;
+  /* A small sign on a small film */
+  --sign: 34px;
+  --sail: 11px;
+  --sign-left: 7px;
+  --sign-bottom: 7px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template: 'why why' auto 'film from' auto / var(--film-w) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px var(--in) var(--in);
+}
+
+.card-pile__leaf,
+.card-pile__edge {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--r-md);
+  background: var(--leaf);
+  box-shadow: var(--leaf-edge);
+}
+
+/* The edges of those under it, each a little further in */
+.card-pile__edge {
+  inset: auto 9px -6px;
+  height: 40px;
+  transition: translate var(--unfold), opacity var(--dur) var(--ease-tone);
+}
+
+.card-pile__edge--second {
+  z-index: -2;
+  inset: auto 18px -12px;
+}
+
+.card-pile__why {
+  grid-area: why;
+}
+
+/* The two roads apart: what was found is large, where it is from is small */
+.card-pile .why {
+  --why-lines: 3;
+  gap: 6px 12px;
+}
+
+.card-pile .found-title.t-highlight {
+  margin-top: 6px;
+}
+
+.card-pile__film {
+  grid-area: film;
+}
+
+.card-pile:not(.has-film) .film {
+  border-radius: var(--r-sm);
+}
+
+.card-pile__from {
+  grid-area: from;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.card-pile__meta {
+  color: var(--ink-2);
+}
+
+/* Its film is watched as wide as the leaf */
+.has-film > .card-pile__top {
+  grid-template: 'film' auto 'why' auto 'from' auto / minmax(0, 1fr);
+}
+
+.has-film > .card-pile__top > .card-pile__film {
+  margin: -8px calc(8px - var(--in)) 0;
+}
+
+/* A phone */
+@container found-films (max-width: 420px) {
+  .card-pile__top {
+    --film-w: 104px;
+    column-gap: 14px;
+  }
+}
+
+/* ---------- The other leaves ---------- */
+.card-pile__more {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto;
+  padding-top: var(--told-apart);
+}
+
+.is-open > .card-pile__more {
+  position: relative;
+  inset: auto;
+}
+
+.card-pile .told__part {
+  z-index: calc(9 - var(--nth));
+  padding: 14px var(--in) 16px;
+  border-radius: var(--r-md);
+  background: var(--leaf);
+  box-shadow: var(--leaf-edge);
+  translate: 0 calc(var(--from) * var(--motion));
+  transition: translate var(--unfold), opacity var(--dur-quick) var(--ease-tone) calc((var(--dur-unfold) - var(--dur-quick)) * var(--motion));
+}
+
+.card-pile .told__part.told__part--subject {
+  padding-bottom: 6px;
+}
+
+.is-open > .card-pile__more .told__part {
+  translate: 0 0;
+  transition: translate var(--unfold), opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* They become the leaves that slide out */
+.is-open .card-pile__edge {
+  opacity: 0;
+}

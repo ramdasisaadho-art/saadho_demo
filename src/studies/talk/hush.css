@@ -1,0 +1,173 @@
+/* After a film (Hush….jsx): its still at dusk, a silence, and the next film. What every way of it shares.
+   All of it comes by transitions, whose light is there with reduced motion too */
+.hush {
+  /* How long until the next film begins to come: the dusk, the ripple, and a silence */
+  --silence: 4200ms;
+  /* The words come after the picture */
+  --after: calc(var(--silence) + 420ms);
+  --edge: 12px;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  border-radius: inherit;
+  color: var(--on-dark);
+}
+
+.hush__all {
+  /* Where the drop falls, in its width and its height, and how wide the ring of it is: a share of the height */
+  --x: 50%;
+  --y: 50%;
+  --r: 0.32;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Without the ripple there is nothing to wait for */
+@media (prefers-reduced-motion: reduce) {
+  .hush {
+    --silence: 1200ms;
+  }
+}
+
+/* Evening over the picture that is left: the night from above, the last light low */
+.hush__dusk {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% 118%, color-mix(in srgb, var(--clay-300) 44%, transparent), transparent 72%),
+    linear-gradient(color-mix(in srgb, var(--night-deep) 92%, transparent), color-mix(in srgb, var(--night-painted) 85%, transparent));
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+/* One ring of light goes out from where the drop fell, and is gone */
+.hush__ripple {
+  position: absolute;
+  top: calc(var(--y) - var(--r) * 100%);
+  left: calc(var(--x) - var(--r) * 100% * 9 / 16);
+  width: calc(var(--r) * 200% * 9 / 16);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid var(--ochre);
+  opacity: 0;
+  animation: hush-ripple 2600ms var(--ease-bloom) 900ms;
+}
+
+@keyframes hush-ripple {
+  from {
+    opacity: 0;
+    scale: 0.04;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.1;
+  }
+}
+
+.hush__next {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hush__next:focus-visible {
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
+.hush__words {
+  position: absolute;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--after);
+}
+
+.hush__reason {
+  color: var(--on-dark-2);
+}
+
+.hush__title {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.hush__title:lang(hi) {
+  line-height: 1.4;
+}
+
+.hush__length {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--on-dark-2);
+}
+
+.hush__length .icon-arrow {
+  width: 16px;
+  color: var(--ochre);
+}
+
+.hush__again {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--edge);
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 6px 8px;
+  color: var(--on-dark);
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) calc(var(--after) + 300ms),
+    color var(--dur) var(--ease-tone);
+}
+
+.hush__again .pen-icon {
+  transition: rotate var(--dur-slow) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .hush__next:hover {
+    --lean: 1;
+  }
+
+  .hush__again:hover {
+    color: var(--cream-light);
+  }
+
+  /* It sets out on its round */
+  .hush__again:hover .pen-icon {
+    rotate: calc(80deg * var(--motion));
+  }
+}
+
+@starting-style {
+  .hush__dusk,
+  .hush__words,
+  .hush__again {
+    opacity: 0;
+  }
+}
+
+/* On a phone the place is low: a title in the small line, and how long it is isn't said */
+@container (max-width: 479px) {
+  .hush__all {
+    --type-heading-size: var(--type-statement-xs-size);
+    --type-heading-lh: var(--type-statement-xs-lh);
+  }
+
+  .hush__length {
+    display: none;
+  }
+}

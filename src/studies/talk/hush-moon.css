@@ -1,0 +1,83 @@
+/* The next film as a moon over the dusk (HushMoon.jsx). All in shares of the place, which is as wide as a film */
+.hush-moon {
+  --x: 29%;
+  --y: 47%;
+  /* How near the picture is in it, and what of it is in the middle: his face, as far as the picture reaches.
+     (Each limit is multiplied by itself: WebKit gets a clamp() that is multiplied wrong on a zoomed page) */
+  --near: 0.86;
+  --face-x: clamp(var(--r) * 100% * 9 / 16, var(--face) * var(--near) * 100%, (var(--near) - var(--r) * 9 / 16) * 100%);
+  --face-y: clamp(var(--r) * 100%, 0.38 * var(--near) * 100%, (var(--near) - var(--r)) * 100%);
+  /* A circle's own share: of the place's diagonal over √2, 1.4424 times its height */
+  --round: calc(var(--r) / 1.4424 * 100%);
+}
+
+.hush-moon__window {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--round) at var(--x) var(--y));
+  transition:
+    clip-path var(--dur-settle) var(--ease-settle) var(--silence),
+    opacity var(--dur-bloom) var(--ease-tone) var(--silence);
+}
+
+.hush-moon__picture {
+  position: absolute;
+  top: calc(var(--y) - var(--face-y));
+  left: calc(var(--x) - var(--face-x));
+  width: calc(var(--near) * 100%);
+}
+
+.hush-moon__picture .talk-still {
+  border-radius: 0;
+}
+
+.hush-moon__rim {
+  position: absolute;
+  top: calc(var(--y) - var(--r) * 100%);
+  left: calc(var(--x) - var(--r) * 100% * 9 / 16);
+  width: calc(var(--r) * 200% * 9 / 16);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* The moon's own light round it */
+.hush-moon__rim {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ochre) 60%, transparent),
+    0 0 44px 4px color-mix(in srgb, var(--ochre) 34%, transparent);
+  transition: opacity var(--dur-settle) var(--ease-tone) var(--after);
+}
+
+.hush-moon .hush__words {
+  top: 0;
+  right: 5%;
+  bottom: 6%;
+  left: calc(var(--x) + var(--r) * 100% * 9 / 16 + 5%);
+  align-content: center;
+}
+
+@starting-style {
+  .hush-moon__window {
+    clip-path: circle(calc(var(--round) * (1 - 0.94 * var(--motion))) at var(--x) var(--y));
+    opacity: 0;
+  }
+
+  .hush-moon__rim {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 479px) {
+  .hush-moon {
+    --x: 20.5%;
+    --y: 43%;
+    --r: 0.27;
+  }
+
+  .hush-moon .hush__words {
+    right: 10px;
+    bottom: 0;
+    left: calc(var(--x) + var(--r) * 100% * 9 / 16 + 14px);
+  }
+}

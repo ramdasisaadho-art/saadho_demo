@@ -1,0 +1,186 @@
+/* The page a way to choose a subject is tried on (SubjectsPage.jsx), and what its words look like in each home */
+.subjects-page {
+  --step-time: 440ms;
+  --step: var(--step-time) var(--ease-calm);
+  --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+  --word: var(--ink-2);
+  --word-name: var(--ink);
+  --word-quiet: var(--quiet);
+  --word-on: var(--clay-600);
+  --word-stroke: var(--clay-stroke);
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+  color: var(--ink);
+  padding-bottom: 80px;
+}
+
+.subjects-page__logo {
+  display: block;
+  width: 92px;
+  height: auto;
+  color: var(--clay-600);
+}
+
+.subjects-page__head {
+  position: relative;
+  padding-top: 15px;
+}
+
+.subjects-page__below {
+  position: relative;
+  --talk-columns: 2;
+}
+
+.subjects-page__films {
+  animation: subjects-page-comes var(--dur-draw) var(--ease-tone);
+}
+
+.subjects-page__films.is-given {
+  animation-delay: 60ms;
+  animation-fill-mode: backwards;
+}
+
+@keyframes subjects-page-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- On the paper ---------- */
+.subjects-page__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+  padding-top: 26px;
+}
+
+.subjects-page__title {
+  flex: 1;
+}
+
+.subjects-page__tools {
+  --pen: 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--ink-2);
+}
+
+.subjects-page__tool {
+  --pen: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--quiet);
+}
+
+.subjects-page__tool.is-set {
+  color: var(--clay-600);
+}
+
+.subjects-page__ways {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 0 36px;
+}
+
+.subjects-page--paper .subjects-page__films {
+  padding-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  .subjects-page__below {
+    --talk-columns: 3;
+  }
+
+  .subjects-page__head {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .subjects-page__top {
+    column-gap: 12px;
+    padding-top: 14px;
+  }
+
+  .subjects-page__tools {
+    gap: 14px;
+  }
+
+  /* A name needs the line for itself */
+  .subjects-page__top:has(.written-title__name) .subjects-page__tool {
+    display: none;
+  }
+}
+
+/* ---------- Under the pebble ---------- */
+.subjects-page--pebble .subjects-page__head {
+  height: 64px;
+}
+
+.subjects-page--pebble .subjects-page__films {
+  padding-top: 76px;
+}
+
+/* ---------- On the valley ---------- */
+.subjects-page--valley {
+  --open: 138px;
+  --tall: 400px;
+}
+
+.subjects-page--valley .subjects-page__head {
+  --word: var(--on-dark);
+  --word-name: var(--on-dark);
+  --word-quiet: var(--on-dark-2);
+  --word-on: var(--cream-light);
+  --word-stroke: var(--light-stroke);
+  color: var(--on-dark);
+}
+
+.subjects-page--valley .subjects-page__logo {
+  color: var(--cream-light);
+}
+
+.subjects-page--valley .t-display {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.subjects-page__field {
+  --pen: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(520px, 100%);
+  height: 52px;
+  margin: 24px auto 10px;
+  padding-inline: 22px;
+  border: 1px solid color-mix(in srgb, var(--on-dark) 40%, transparent);
+  border-radius: var(--r-pill);
+}
+
+.subjects-page--valley .subjects-page__below {
+  padding-top: var(--open);
+}
+
+.subjects-page__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: 10px;
+  color: var(--quiet);
+}
+
+@media (max-width: 599px) {
+  .subjects-page--valley {
+    --open: 104px;
+    --tall: 330px;
+  }
+}
