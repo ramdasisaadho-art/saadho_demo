@@ -4,7 +4,7 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 /** After the reader's own hand has moved the words, they are left where they are for so long. */
 const HAND_MS = 4000;
 /** Further than this many rooms away, the words don't run by: their light goes, and comes up there. */
-const FAR = 1.6;
+export const FAR = 1.6;
 /** How much lower in the room than a sentence a word that was looked for comes to rest. */
 const LOWER = 0.12;
 /** Once what is being said comes this near to where it rests, so many rooms over and under it, the words go along again. */
