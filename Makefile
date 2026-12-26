@@ -21,7 +21,7 @@ BUILT := http://localhost:$(PREVIEW_PORT)
 PAGES := $(sort $(patsubst content/pages/%.mdx,%,$(shell find content/pages -name '*.mdx')))
 
 .DEFAULT_GOAL := help
-.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies talks-import talks-stills talks-transcripts
+.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies talk talks-import talks-stills talks-transcripts
 
 help:
 	@echo "Saadho: make <name>"
@@ -33,6 +33,7 @@ help:
 	@printf '  %-16s %s\n' study 'Try other designs on a page: make study P=programs/panchakshari'
 	@echo
 	@printf '  %-16s %s\n' html 'Write the finished pages into html/, list them and open them'
+	@printf '  %-16s %s\n' talk 'Add a video: make talk URL="https://youtu.be/…" (a draft, its pictures and transcript)'
 	@printf '  %-16s %s\n' talks-import 'Make talk files from the spreadsheet: make talks-import SHEET=path/to.xlsx'
 	@printf '  %-16s %s\n' talks-stills 'Make the talks pictures from YouTube frames'
 	@printf '  %-16s %s\n' talks-transcripts 'Make the talks transcripts from their captions'
@@ -103,6 +104,12 @@ looks-save: server
 
 SHEET ?= archive/docs/Video posts import.xlsx
 ARGS  ?=
+URL   ?=
+
+# One new film (more, if URL holds several addresses): content/talks/README.md says what is left for a person
+talk: node_modules/.installed
+	@test -n "$(URL)" || { echo 'Say which video: make talk URL="https://youtu.be/wcjvAjEM0LU"'; exit 1; }
+	@node scripts/talks/add.js $(foreach u,$(URL),"$(u)") $(ARGS)
 
 talks-import: node_modules/.installed
 	@node scripts/talks/import.js "$(SHEET)" $(ARGS)
