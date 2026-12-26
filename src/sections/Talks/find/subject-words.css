@@ -22,6 +22,12 @@
   --near: 1;
 }
 
+/* No room for it in the one line (useWordsThatFit) */
+.subject-words > [data-out] {
+  position: absolute;
+  visibility: hidden;
+}
+
 @media (hover: hover) {
   .subject-words__word:hover {
     --near: 1;
