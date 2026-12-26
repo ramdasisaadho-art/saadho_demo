@@ -12,7 +12,8 @@
   inset: 0;
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
   translate: 0 var(--sinks, 0px);
-  transition: translate var(--step);
+  /* Reduced motion: the sun is there at once */
+  transition: translate calc(var(--step-time) * var(--motion)) var(--ease-calm);
 }
 
 /* The night goes on over what has sunk */

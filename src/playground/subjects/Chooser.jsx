@@ -39,6 +39,7 @@ export function Chooser({ words, row, pen, open, view = open, press, toggle, clo
     pressed.current = key;
     press(key);
   };
+  useFollow(root, pressed, isOpen);
 
   useInSight(line, isOpen && row.some(({ key }) => key === open) ? open : null, isOpen);
   useWordsMove(root, { pressed: () => pressed.current, into, told: `${view}|${[...inRow]}|${last}` });
@@ -111,4 +112,16 @@ function useInSight(line, key, isOpen) {
     if (!word || row.scrollWidth <= row.clientWidth) return;
     row.scrollTo({ left: word.offsetLeft - (row.clientWidth - word.offsetWidth) / 2, behavior: opens || prefersReducedMotion() ? 'instant' : 'smooth' });
   }, [line, key, isOpen]);
+}
+
+/** As it closes, the keyboard goes along with the word that was pressed to where it stands now, or back to what opened it. */
+function useFollow(root, pressed, isOpen) {
+  const was = useRef({ isOpen });
+  useLayoutEffect(() => {
+    const closes = was.current.isOpen && !isOpen;
+    was.current = { isOpen };
+    if (!closes || !root.current.contains(document.activeElement)) return;
+    const word = [...root.current.querySelectorAll('[data-key]')].find((el) => el.dataset.key === pressed.current && !el.closest('[data-away]'));
+    (word?.closest('button') ?? word?.querySelector('button') ?? root.current.querySelector('.chooser__every')).focus({ preventScroll: true });
+  }, [root, pressed, isOpen]);
 }

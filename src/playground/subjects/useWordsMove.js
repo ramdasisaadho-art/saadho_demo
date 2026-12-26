@@ -9,6 +9,10 @@ const FAR = 150;
 const FIRST = 110;
 const LAST = 130;
 const COMES = 12;
+/** A word that glides down through other lines has gone through them before their words come: then those wait longer. */
+const LINES = 40;
+const PASSED = 230;
+const FALLS = 360;
 /** How far a word that has no place any more leans towards the one that holds it now, in px. */
 const LEANS = 8;
 
@@ -92,6 +96,7 @@ export function useWordsMove(root, { pressed, into, told }) {
 
     const news = [];
     const glides = gliding(was, now, pressed());
+    const falls = [...glides].some((key) => Math.abs(was.get(key).at[1] - now.get(key).at[1]) > LINES);
 
     for (const [key, one] of now) {
       const old = was.get(key);
@@ -108,14 +113,17 @@ export function useWordsMove(root, { pressed, into, told }) {
       old.motions?.forEach((motion) => motion.cancel());
       one.motions = [];
       if (still) one.motions.push(one.el.animate({ opacity: [0, 1] }, { duration: ms('--dur-draw'), easing: tone }));
-      else one.motions.push(one.el.animate({ translate: [`${by[0]}px ${by[1]}px`, '0 0'] }, { duration: GOES, easing: calm }));
+      else one.motions.push(one.el.animate({ translate: [`${by[0]}px ${by[1]}px`, '0 0'] }, { duration: falls ? FALLS : GOES, easing: calm }));
       if (old.light < 0.99) one.motions.push(one.el.animate({ opacity: [old.light, 1] }, { duration: ms('--dur-quick'), easing: tone }));
     }
 
+    // The line it leaves is free at once
+    const isLeft = (one) => falls && [...glides].some((key) => was.get(key).at[1] < now.get(key).at[1] - LINES && Math.abs(was.get(key).at[1] - one.at[1]) < LINES / 2);
+    const spread = falls ? LAST / 2 : LAST;
     const far = (one) => (from ? Math.hypot(from[0] - middle(one)[0], (from[1] - one.at[1]) * 2) : 0);
     const farthest = Math.max(1, ...news.map(far));
     for (const one of news) {
-      const how = { delay: FIRST + (LAST * far(one)) / farthest, fill: 'backwards' };
+      const how = { delay: (falls && !isLeft(one) ? PASSED : FIRST) + (spread * far(one)) / farthest, fill: 'backwards' };
       one.motions = [one.el.animate({ opacity: [0, 1] }, { ...how, duration: ms('--dur'), easing: tone })];
       if (still || !from) continue;
       const way = [from[0] - middle(one)[0], from[1] - one.at[1]];

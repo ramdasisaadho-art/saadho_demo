@@ -44,7 +44,8 @@
 .chooser--beads .thread__places {
   justify-content: center;
   margin: 0;
-  padding-top: 10px;
+  padding-block: 10px 34px;
+  color: var(--word);
 }
 
 @media (max-width: 599px) {

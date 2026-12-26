@@ -15,10 +15,15 @@
   align-items: flex-start;
   max-width: 712px;
   margin-inline: auto;
-  padding-bottom: 10px;
+}
+
+/* The mountains keep away from the last line */
+.path.chooser--beads.is-open:has(.word--topic:not([data-away])) .chooser__line {
+  padding-bottom: 26px;
 }
 
 .path.chooser--beads.is-open .chooser__row:has(.word--topic:not([data-away])) {
+  --word-gap: 20px;
   gap: 4px 0;
 }
 

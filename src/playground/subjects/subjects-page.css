@@ -1,6 +1,7 @@
 /* The page a way to choose a subject is tried on (SubjectsPage.jsx), and what its words look like in each home */
 .subjects-page {
-  --step: 440ms var(--ease-calm);
+  --step-time: 440ms;
+  --step: var(--step-time) var(--ease-calm);
   --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
   --word: var(--ink-2);
   --word-name: var(--ink);

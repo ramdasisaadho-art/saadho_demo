@@ -14,7 +14,11 @@ export function PebbleHome({ name, isOpen, toggle, foot, children }) {
   const paper = useRef(null);
   const line = useRef(null);
   const on = useRef(null);
+  const every = useRef(null);
   useEscape(isOpen, toggle);
+  useLayoutEffect(() => {
+    if (!isOpen && on.current.contains(document.activeElement)) every.current.focus({ preventScroll: true });
+  }, [isOpen]);
   // The window on the paper is as large as what it shows
   useLayoutEffect(() => {
     const el = paper.current;
@@ -34,7 +38,7 @@ export function PebbleHome({ name, isOpen, toggle, foot, children }) {
       <div className="pebble-home__paper" ref={paper}>
         <div className="pebble-home__line" ref={line}>
           <span className="t-heading">2026</span>
-          <button type="button" className="pebble-home__every t-body-s" aria-expanded={isOpen} onClick={toggle}>
+          <button type="button" className="pebble-home__every t-body-s" ref={every} aria-expanded={isOpen} onClick={toggle}>
             {name ?? words.subjects.every}
             <PenIcon name="down" />
           </button>

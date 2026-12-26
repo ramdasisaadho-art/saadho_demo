@@ -66,17 +66,22 @@ Thread.steps = { opened: (data, chosen) => (chosen && data.placeOf(chosen)) || '
     place is walked to. */
 function BeginsAt({ line, open, beginning, glide }) {
   const was = useRef(null);
+  // Its words are of another length once their letters have come
+  const isOpen = open !== null;
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const row = line.current;
+    const watch = new ResizeObserver(() => (row.scrollLeft = beginning(was.current)));
+    row.querySelectorAll('.word').forEach((word) => watch.observe(word));
+    return () => watch.disconnect();
+  }, [line, isOpen, beginning]);
   useLayoutEffect(() => {
     const from = was.current;
     was.current = open;
     if (from === open) return;
     if (open === null) line.current.scrollLeft = 0;
-    else if (from === null) {
-      const begin = () => (line.current.scrollLeft = beginning(open));
-      begin();
-      // Opened before its letters have come, it is another length then
-      document.fonts.addEventListener('loadingdone', () => line.current && begin(), { once: true });
-    } else glide(beginning(open));
+    else if (from === null) line.current.scrollLeft = beginning(open);
+    else glide(beginning(open));
   });
   return null;
 }

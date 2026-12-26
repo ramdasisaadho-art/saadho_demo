@@ -130,6 +130,14 @@
     grid-column: span 2;
   }
 
+  .pebble-home .faces-doors__words.is-long {
+    padding-inline: 0;
+  }
+
+  .pebble-home .faces-doors__words.is-long button {
+    padding-inline: 3px;
+  }
+
   /* As high as the others in its row */
   .pebble-home .is-open > .faces-doors__picture > .talk-still {
     aspect-ratio: auto;
