@@ -2,9 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const PLAYER = 'https://www.youtube-nocookie.com';
 // YouTube's own numbers for what its player is doing
+const UNSTARTED = -1;
 const ENDED = 0;
 const PLAYING = 1;
 const BUFFERING = 3;
+
+/** So long the film is waited for; after that it needs another press (a phone may not let it begin by itself). */
+const WAITS_MS = 8000;
 
 /** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
 let stopOther = null;
@@ -17,6 +21,8 @@ let stopOther = null;
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
+ * onWaiting: (boolean) => void, as it is pressed and hasn't begun, or needs more of the film before it can go on
+ * onEnd:   () => void, at its end
  * Returns:
  *   on           the player is there (draw its frame)
  *   play(from)   starts it at a second, or goes on with one that was paused
@@ -25,14 +31,14 @@ let stopOther = null;
  *   stop()       takes the player away
  *   frame        the <iframe>'s props
  */
-export function useFilm({ talk, onTime, onPlaying }) {
+export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const [from, setFrom] = useState(null);
   const frame = useRef(null);
   // What it last said it was doing
   const doing = useRef(null);
   const tell = useRef({});
   useEffect(() => {
-    tell.current = { onTime, onPlaying };
+    tell.current = { onTime, onPlaying, onWaiting, onEnd };
   });
   const on = from !== null;
 
@@ -40,8 +46,16 @@ export function useFilm({ talk, onTime, onPlaying }) {
   const command = useCallback((func, args = []) => say({ event: 'command', func, args }), [say]);
   const stop = useCallback(() => setFrom(null), []);
 
+  const waits = useRef(null);
+  const wait = useCallback((isWaiting) => {
+    clearTimeout(waits.current);
+    if (isWaiting) waits.current = setTimeout(() => tell.current.onWaiting?.(false), WAITS_MS);
+    tell.current.onWaiting?.(isWaiting);
+  }, []);
+
   const play = useCallback(
     (second) => {
+      if (doing.current !== PLAYING) wait(true);
       if (frame.current) {
         if (second !== undefined) command('seekTo', [second, true]);
         command('playVideo');
@@ -51,7 +65,7 @@ export function useFilm({ talk, onTime, onPlaying }) {
       stopOther = stop;
       setFrom(Math.floor(second ?? 0));
     },
-    [command, stop],
+    [command, stop, wait],
   );
   const pause = useCallback(() => command('pauseVideo'), [command]);
 
@@ -70,17 +84,23 @@ export function useFilm({ talk, onTime, onPlaying }) {
         doing.current = info.playerState;
         // While it waits for more of the film it goes on as it was
         if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
+        // Before it begins it says that it hasn't: that is no answer yet
+        if (doing.current !== UNSTARTED) wait(doing.current === BUFFERING);
       }
-      if (info?.playerState === ENDED) stop();
+      if (info?.playerState === ENDED) {
+        tell.current.onEnd?.();
+        stop();
+      }
     };
     window.addEventListener('message', heard);
     return () => {
       window.removeEventListener('message', heard);
       doing.current = null;
       tell.current.onPlaying?.(false);
+      wait(false);
       if (stopOther === stop) stopOther = null;
     };
-  }, [on, stop]);
+  }, [on, stop, wait]);
 
   // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
   const asked = useRef([]);

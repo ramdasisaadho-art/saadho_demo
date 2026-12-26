@@ -54,7 +54,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   // &q=: what was searched for, by someone who comes from there
   const q = link.get('q');
   const asked = useMemo(() => (isAt && q ? { q, at } : null), [isAt, q, at]);
-  const { film, second, isPlaying, play, pause, clock } = usePlaying(talk, isAt ? at : undefined);
+  const { film, second, isPlaying, isWaiting, isOver, play, pause, clock } = usePlaying(talk, isAt ? at : undefined);
   const { on } = film.film;
   // &play: from a press on that moment, which was the press to play. Once: not when the page is come back to
   useEffect(() => {
@@ -74,7 +74,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   const reading = useReading({
     said,
     built: lines,
-    film: { isOn: on, isPlaying, second, play, pause, clock },
+    film: { isOn: on, isPlaying, isWaiting, isOver, second, play, pause, clock },
     asked,
     share: features.line ? share : undefined,
   });
