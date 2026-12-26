@@ -53,7 +53,7 @@ export const talksPage = strictObject('The talks page', {
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
-  next: words('What comes after a talk', 'goesOn later also alsoShorter fullTalk'),
+  next: words('What comes after a talk', 'goesOn later also alsoShorter fullTalk thisPart'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause'),
   sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),

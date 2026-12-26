@@ -1,0 +1,304 @@
+/* What comes after a talk, three windows of film (NextLight.jsx). A window is always the whole picture, laid where it
+   stands and clipped to what is open of it, so nothing is laid out again as it opens: only the clip and the place move,
+   both by the sheets' own curve, and the room between two windows stays as wide as it is. */
+.next-light {
+  /* How long the light takes to come and go */
+  --light-pace: var(--dur-slow) var(--ease-tone);
+  /* How deep the dusk is over the others */
+  --dusk: 56%;
+  margin-top: 56px;
+}
+
+.next-light__name {
+  margin-bottom: 14px;
+  color: var(--clay-600);
+}
+
+.next-light__room {
+  container-type: inline-size;
+}
+
+.next-light__one {
+  display: block;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.next-light__window {
+  display: block;
+}
+
+.next-light__window .talk-still {
+  --still-scale: calc(1 + 0.06 * var(--motion));
+  height: 100%;
+  border-radius: 0;
+}
+
+.is-here .next-light__window .talk-still {
+  --still-scale: 1;
+}
+
+/* The dusk over it */
+.next-light__window .talk-still::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: color-mix(in srgb, var(--night-painted) var(--dusk), transparent);
+  opacity: 0;
+  transition: opacity var(--light-pace);
+}
+
+.has-lit .next-light__one:not(.is-lit) .talk-still::before {
+  opacity: 1;
+}
+
+/* Why it is there, and how long it is, at the foot of what is open of it: with its light, or from the start */
+.next-light__foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 44px 16px 12px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 70%, transparent) 78%);
+  color: var(--cream-light);
+  opacity: 0;
+  transition: opacity var(--light-pace);
+}
+
+.is-lit .next-light__foot,
+:not(.has-lit) > li .next-light__foot--stays {
+  opacity: 1;
+}
+
+.next-light__long {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-light__words {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+}
+
+.next-light__title {
+  text-wrap: pretty;
+}
+
+.next-light__full {
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+}
+
+/* One under the other, from edge to edge */
+@media (max-width: 699px) {
+  .next-light {
+    --dusk: 40%;
+  }
+
+  .next-light__row {
+    display: grid;
+    gap: 32px;
+  }
+
+  .next-light__window {
+    position: relative;
+    margin-inline: calc(var(--gutter) * -1);
+    opacity: 0;
+    transition: opacity var(--dur-bloom) var(--ease-tone) calc(var(--i) * 90ms);
+  }
+
+  .is-here .next-light__window {
+    opacity: 1;
+  }
+
+  .next-light__words {
+    margin-top: 14px;
+  }
+}
+
+/* Side by side */
+@media (min-width: 700px) {
+  .next-light__row {
+    --gap: 14px;
+    /* As high as they are, and as wide as a whole picture that high */
+    --high: min(39cqw, 420px);
+    --whole: calc(var(--high) * 16 / 9);
+    --third: calc((100cqw - 2 * var(--gap)) / 3);
+    --slim: calc((100cqw - 2 * var(--gap) - var(--whole)) / 2);
+    position: relative;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-top: calc(var(--high) + 16px);
+  }
+
+  .next-light__window {
+    /* What is open of it, and what of the picture is left of that: so much that his face is in the middle */
+    --open: var(--third);
+    --left: clamp(0px, var(--face) * var(--whole) - var(--open) / 2, var(--whole) - var(--open));
+    --at: calc(var(--i) * (var(--third) + var(--gap)));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--whole);
+    height: var(--high);
+    clip-path: inset(0 calc(var(--whole) - var(--left) - var(--open)) 0 var(--left) round var(--r-md));
+    transform: translateX(calc(var(--at) - var(--left)));
+    opacity: 0;
+    transition:
+      clip-path var(--unfold),
+      transform var(--unfold),
+      opacity var(--dur-bloom) var(--ease-tone) calc(var(--i) * 90ms);
+  }
+
+  .is-here .next-light__window {
+    opacity: 1;
+  }
+
+  .next-light__window .talk-still img {
+    transition-delay: calc(var(--i) * 90ms);
+  }
+
+  .has-lit .next-light__window {
+    --open: var(--slim);
+    --at: calc(var(--i) * (var(--slim) + var(--gap)) + var(--past) * (var(--whole) - var(--slim)));
+  }
+
+  .has-lit .is-lit .next-light__window {
+    --open: var(--whole);
+  }
+
+  /* Its words go with what is open */
+  .next-light__why {
+    transform: translateX(var(--left));
+    transition: transform var(--unfold);
+  }
+
+  .next-light__long {
+    transition: opacity var(--light-pace);
+  }
+
+  .next-light__one:not(.is-lit) .next-light__long {
+    opacity: 0;
+  }
+
+  .next-light__one {
+    height: 100%;
+    padding-right: 10px;
+  }
+
+  .next-light__words {
+    transition: opacity var(--light-pace);
+  }
+
+  .has-lit .next-light__one:not(.is-lit) .next-light__words {
+    opacity: 0.72;
+  }
+}
+
+@media (min-width: 1024px) {
+  .next-light {
+    margin-top: 72px;
+  }
+
+  .next-light__name {
+    margin-bottom: 22px;
+  }
+}
+
+/* Without script they are there, a third each */
+@media (scripting: none) {
+  .next-light__window,
+  .next-light__foot {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: the windows don't open, the light alone goes from one to the other */
+@media (prefers-reduced-motion: reduce) {
+  .has-lit .next-light__window,
+  .has-lit .is-lit .next-light__window {
+    --open: var(--third);
+    --at: calc(var(--i) * (var(--third) + var(--gap)));
+  }
+}
+
+/* ---------- The words within: in the dusk at a window's foot ---------- */
+.next-light--within .talk-still::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--night-painted) 82%, transparent) 70%);
+}
+
+.next-light--within .next-light__words {
+  position: relative;
+  z-index: 2;
+  align-content: end;
+  color: var(--cream-light);
+  pointer-events: none;
+}
+
+.next-light--within .next-light__foot {
+  top: 0;
+  bottom: auto;
+  padding-block: 12px;
+  background: none;
+}
+
+@media (max-width: 699px) {
+  .next-light--within .next-light__row {
+    gap: 6px;
+  }
+
+  .next-light--within .next-light__one {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .next-light--within .next-light__one > * {
+    grid-area: 1 / 1;
+  }
+
+  .next-light--within .next-light__words {
+    margin: 0 0 14px;
+  }
+}
+
+@media (min-width: 700px) {
+  .next-light--within .next-light__row {
+    padding-top: 0;
+  }
+
+  .next-light--within .next-light__words {
+    --at: calc(var(--i) * (var(--third) + var(--gap)));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--third) - 32px);
+    height: calc(var(--high) - 18px);
+    transform: translateX(calc(var(--at) + 16px));
+    transition:
+      transform var(--unfold),
+      opacity var(--dur) var(--ease-tone);
+  }
+
+  .next-light--within .next-light__row {
+    height: var(--high);
+  }
+
+  .next-light--within .has-lit .next-light__words {
+    --at: calc(var(--i) * (var(--slim) + var(--gap)) + var(--past) * (var(--whole) - var(--slim)));
+  }
+
+  .next-light--within .has-lit .next-light__one:not(.is-lit) .next-light__words {
+    opacity: 0;
+  }
+}

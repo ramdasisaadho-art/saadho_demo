@@ -48,7 +48,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
         {
           const film = document.currentScript.previousElementSibling;
           const drawn = async () => {
-            while (!film.parentElement.querySelector('.study-section')) await new Promise(requestAnimationFrame);
+            while (!film.parentElement.querySelector('article')) await new Promise(requestAnimationFrame);
           };
           const go = (over) => Promise.all([drawn(), over]).then(() => film.remove());
           if ('onpagereveal' in window) addEventListener('pagereveal', (e) => go(e.viewTransition?.finished.catch(() => {})), { once: true });

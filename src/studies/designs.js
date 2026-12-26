@@ -47,6 +47,8 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { NextLight } from './talk/NextLight.jsx';
+import { NextOnward } from './talk/NextOnward.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
@@ -186,7 +188,12 @@ export const STUDIES = {
       dusk: { Read: ReadDusk },
     },
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
-    next: {},
+    next: {
+      // Three tall windows of film: the one that is touched opens to the whole picture, the others step back into dusk
+      light: { Next: NextLight },
+      // One film, large, and why; a part of a longer talk shows its place in it
+      onward: { Next: NextOnward },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
