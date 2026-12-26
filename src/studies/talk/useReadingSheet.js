@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { marksIn, piecesOf } from '#studies/talk/piecesOf.js';
-import { useEvening } from '#studies/talk/useEvening.js';
-import { useSaying } from '#studies/talk/useSaying.js';
+import { marksIn, piecesOf } from './piecesOf.js';
+import { useEvening } from './useEvening.js';
 import { useHandAtRest } from './useHandAtRest.js';
+import { useKeysBack } from './useKeysBack.js';
+import { useSaying } from './useSaying.js';
 
 const NONE = new Map();
 
@@ -13,10 +14,11 @@ const NONE = new Map();
  *           aren't cut where one would draw breath, to see how a very long one stands
  * opened(): the sheet has just been opened;  toNow(): one goes back to what is being said (a press on a sentence does)
  * keys:     { ArrowDown: () => … }, more keys while it is open
+ * comes:    who comes from a search (`asked`) finds it open, at the words they came for
  * Returns what ReadingSheet draws with, and the design.
  */
-export function useReadingSheet(given, { opened, toNow, keys: more } = {}) {
-  const { text, film, find, page, talk, inWhole } = given;
+export function useReadingSheet(given, { opened, toNow, keys: more, comes = false } = {}) {
+  const { text, film, find, page, talk, asked, inWhole } = given;
   const { lines, wake } = text;
   useEffect(() => wake(), [wake]);
   const pieces = useMemo(() => {
@@ -58,6 +60,20 @@ export function useReadingSheet(given, { opened, toNow, keys: more } = {}) {
     evening.leave();
     opener.current.focus({ preventScroll: true, focusVisible: byKeys });
   };
+
+  // Once the browser has carried the film over from the page before (components/talks/wayOver.js)
+  const openNow = useRef(null);
+  useLayoutEffect(() => {
+    openNow.current = open;
+  });
+  const hasCome = useRef(!comes);
+  useEffect(() => {
+    if (hasCome.current || !asked || !pieces) return;
+    hasCome.current = true;
+    const over = document.activeViewTransition?.finished ?? Promise.resolve();
+    over.catch(() => {}).then(() => openNow.current());
+  }, [asked, pieces]);
+
   const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.isOver ? 0 : (film.second ?? 0)));
   const press = useCallback((n) => {
     play(n);
@@ -93,11 +109,12 @@ export function useReadingSheet(given, { opened, toNow, keys: more } = {}) {
     return () => document.removeEventListener('keydown', heard);
   }, [isOpen]);
 
-  const isAtRest = useHandAtRest(sheet, isOpen && film.isPlaying && !find.isOpen);
+  const onFocus = useKeysBack({ film: page.film, isOpen, isThere: film.isOn, first: (focusVisible) => hold.current.focus({ preventScroll: true, focusVisible }) });
+  const isAtRest = useHandAtRest(sheet, isOpen && film.isPlaying && !(find.isOpen && find.isOwn));
   // The first time, what is pressed comes after his words; woken from rest, at once
   const [isWoken, setWoken] = useState(false);
   if (isWoken !== (isOpen && (isWoken || isAtRest))) setWoken(!isWoken);
-  return { given, pieces, now, marks, looked, isFinding, sheet, place, opener, said, hold, evening, isOpen, isDrawn, draw, open, leave, goOn, press, isAtRest, isWoken };
+  return { given, pieces, now, marks, looked, isFinding, sheet, place, opener, said, hold, onFocus, evening, isOpen, isDrawn, draw, open, leave, goOn, press, isAtRest, isWoken };
 }
 
 /** The pieces a sentence was cut into, together again. */

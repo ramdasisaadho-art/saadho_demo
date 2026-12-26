@@ -12,6 +12,7 @@ import { DuskWords } from './DuskWords.jsx';
 import { Passing } from './Passing.jsx';
 import { marksIn, pieceAt, piecesOf } from './piecesOf.js';
 import { useEvening } from './useEvening.js';
+import { useKeysBack } from './useKeysBack.js';
 import { useSaying } from './useSaying.js';
 import { useWordsAlong } from './useWordsAlong.js';
 import './read-dusk.css';
@@ -112,22 +113,7 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
     return () => document.removeEventListener('keydown', heard);
   }, [isEvening]);
 
-  // The player takes the keyboard as it starts, and as it is pressed; the evening's keys (Esc, Space) need it back
-  const box = page.film;
-  const last = useRef(null);
-  useEffect(() => {
-    if (!isEvening) return;
-    const el = box.current;
-    const takeBack = () => {
-      if (document.activeElement?.tagName !== 'IFRAME') return;
-      const { el, focusVisible } = last.current ?? {};
-      if (el?.isConnected && el.offsetParent) el.focus({ preventScroll: true, focusVisible });
-      else focusFirst(false);
-    };
-    takeBack();
-    el.addEventListener('pointerleave', takeBack);
-    return () => el.removeEventListener('pointerleave', takeBack);
-  }, [isEvening, film.isOn, box]); // eslint-disable-line react-hooks/exhaustive-deps
+  const onFocus = useKeysBack({ film: page.film, isOpen: isEvening, isThere: film.isOn, first: focusFirst });
 
   // Left finding, one stays where one was led
   const stopFinding = () => {
@@ -182,7 +168,7 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
         role="dialog"
         aria-label={words.title}
         inert={!isEvening}
-        onFocus={(e) => (last.current = { el: e.target, focusVisible: e.target.matches(':focus-visible') })}
+        onFocus={onFocus}
       >
         <div className="read-dusk__valley">
           <img src={painting.src} alt="" decoding="async" loading="lazy" />

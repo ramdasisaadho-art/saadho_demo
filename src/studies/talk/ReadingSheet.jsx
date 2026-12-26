@@ -3,20 +3,22 @@ import { Marked } from '#components/talks/Marked.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { FindIn } from '#components/talks/read/FindIn.jsx';
 import { cx } from '#lib/cx.js';
-import { DuskTool } from '#studies/talk/DuskTool.jsx';
-import { Passing } from '#studies/talk/Passing.jsx';
+import { DuskTool } from './DuskTool.jsx';
+import { Passing } from './Passing.jsx';
 import { useFilmPlaces } from './useFilmPlaces.js';
-import '#studies/talk/read-dusk.css';
+import './read-dusk.css';
+import './skies.css';
 import './reading-sheet.css';
 
 /**
  * Reading what is said: on the page one sentence stands under the film, the one being said, as `dusk` has it; a press, and
  * a sheet lies over the page, on which the film finds its place. What is on it is the design's.
  * reading: useReadingSheet's;  className: the design's own;  children: what is on the sheet
+ * sky, night: what it is read under (skies.css), and the dark at that painting's top, if it has one
  * other, isOther: a second place for the film (useFilmPlaces.js)
  */
-export function ReadingSheet({ reading, className, style, other, isOther, children }) {
-  const { given, pieces, now, marks, looked, sheet, place, opener, said, isOpen, isAtRest, isWoken, draw, open } = reading;
+export function ReadingSheet({ reading, sky = 'valley', night, className, style, other, isOther, children }) {
+  const { given, pieces, now, marks, looked, sheet, place, opener, said, onFocus, isOpen, isAtRest, isWoken, draw, open } = reading;
   const { words, text } = given;
   const piece = pieces?.[now];
   useFilmPlaces({ sheet, place, other, box: given.page.film, isOther, isOpen });
@@ -43,7 +45,9 @@ export function ReadingSheet({ reading, className, style, other, isOther, childr
         aria-label={words.title}
         inert={!isOpen}
         className={cx('reading', className, isOpen && 'is-open', isAtRest && 'is-at-rest', isWoken && 'is-woken', given.film.isPlaying && 'is-playing', given.find.isOpen && 'is-finding')}
-        style={style}
+        data-sky={sky}
+        style={{ '--night': night, ...style }}
+        onFocus={onFocus}
       >
         {children}
       </div>
@@ -109,7 +113,7 @@ export const ToNow = ({ reading, onBack, className, children }) => (
   </button>
 );
 
-/** The footer's valley, drawn as wide as the design says. */
+/** The painting it is read under, drawn as wide as the design says. */
 export const Valley = ({ painting, className }) => (
   <div className={cx('reading__valley', className)}>
     <img src={painting.src} alt="" decoding="async" />

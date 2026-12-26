@@ -1,9 +1,12 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
+import { pieceAt } from './piecesOf.js';
 import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
 import { useReadingSheet } from './useReadingSheet.js';
 import { useSteps } from './useSteps.js';
@@ -13,47 +16,67 @@ import './read-sky.css';
 const SIZES = ['t-title-s', 't-statement-m', 't-highlight', 't-statement-s'];
 
 /**
- * One sentence in the open sky. The valley has the whole window; the film stands small and high over it, and between
- * them, in the empty sky, is only what is being said, large, as a line of a poem. The hand turns to the ones before and after
- * while he goes on (useSteps).
+ * One sentence in the open sky: the film, and between it and the valley's peaks only what is being said, large, as a line of
+ * a poem, with the flame over it. What was said before and what comes after pass through the flame, a few words of each: they
+ * are there with the hand, and a press on them, the wheel, a finger or the arrows turn to them while he goes on (useSteps).
+ * sky: what it is read under (skies.css): `valley`, the footer's by day, or `dusk`
  */
-export function ReadSky(given) {
-  const back = useRef(null);
-  const toNow = useCallback(() => back.current?.(), []);
-  const by = useRef(null);
-  const step = (n) => () => by.current?.(n);
-  const reading = useReadingSheet(given, { toNow, opened: toNow, keys: { ArrowUp: step(-1), ArrowLeft: step(-1), ArrowDown: step(1), ArrowRight: step(1) } });
+export function ReadSky({ sky = 'valley', ...given }) {
+  const { painting, night } = useTalksContext().words.skies[sky];
+  const { words, text, share, find } = given;
+  const latest = useRef(null);
+  const toNow = useCallback(() => latest.current?.back(), []);
+  const turn = (by) => () => (isFinding ? find.step(by) : latest.current.step(by));
+  const reading = useReadingSheet(given, {
+    toNow,
+    opened: toNow,
+    comes: true,
+    keys: { ArrowUp: turn(-1), ArrowLeft: turn(-1), ArrowDown: turn(1), ArrowRight: turn(1) },
+  });
   const { pieces, now, marks, looked, isFinding, isOpen, isDrawn, place, press } = reading;
-  const { words, text, painting, share } = given;
   const room = useRef(null);
   const steps = useSteps({ room, now, most: (pieces?.length ?? 1) - 1, isOn: isOpen && !isFinding });
   useLayoutEffect(() => {
-    back.current = steps.back;
-    by.current = steps.step;
+    latest.current = steps;
   });
 
-  // What a very long sentence lacks of room, the valley gives: it draws back, so that its peaks begin where the words end
-  const [far, setFar] = useState(1);
-  const giveRoom = useCallback((lacks) => setFar(Math.max(0.6, 1 - lacks / (0.4 * window.innerHeight)).toFixed(3)), []);
+  // In the other language one stays where one had turned to; its sentences are others, but their times are the same
+  const [read, setRead] = useState(pieces);
+  if (read !== pieces) {
+    setRead(pieces);
+    if (read && pieces && steps.isAway) steps.go(pieceAt(pieces, read[steps.at].at));
+  }
+  // Left finding, one stays where one was led
+  const found = isFinding && looked ? looked.piece : null;
+  const [led, setLed] = useState(null);
+  if (led !== found) {
+    setLed(found);
+    if (found === null && isOpen && !find.isOpen) steps.go(led);
+  }
 
-  const shown = isFinding && looked ? looked.piece : steps.at;
+  const shown = found ?? steps.at;
   const isNow = shown === now;
-  const isAway = !isNow && !given.find.isOpen;
+  const isAway = !isNow && !find.isOpen;
   const piece = pieces?.[shown];
+  const beside = { words, lang: text.language, isOut: isFinding };
   return (
-    <ReadingSheet reading={reading} className={cx('read-sky', isNow && 'is-now')} style={{ '--read-sky-far': far }}>
+    <ReadingSheet reading={reading} sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
       <Valley painting={painting} className="read-sky__valley" />
+      <div className="read-sky__mist reading__hand" />
       <div className="read-sky__all" ref={room} data-said-room>
         <div className="read-sky__film" ref={place} />
-        <p className="read-sky__when t-meta" aria-hidden="true">
-          <Ornament name="flame" className="read-sky__flame" />
-          <span className="read-sky__time">{piece && timeOf(piece.at)}</span>
-        </p>
-        <div className="read-sky__room">
+        <div className="read-sky__words">
+          <div className="read-sky__thread">
+            <Beside {...beside} side="before" label={words.before} n={shown - 1} piece={pieces?.[shown - 1]} onPress={() => steps.step(-1)} />
+            <p className="read-sky__when t-meta" aria-hidden="true">
+              <Ornament name="flame" className="read-sky__flame" />
+              <span className="read-sky__time">{piece && timeOf(piece.at)}</span>
+            </p>
+            <Beside {...beside} side="after" label={words.next} n={shown + 1} piece={pieces?.[shown + 1]} onPress={() => steps.step(1)} />
+          </div>
           {piece && isDrawn && (
             <Ink
               name={`${text.language} ${shown}`}
-              onLack={giveRoom}
               lang={text.language}
               text={piece.text}
               marks={marksOf(marks, shown)}
@@ -65,22 +88,37 @@ export function ReadSky(given) {
             />
           )}
         </div>
-        <div className={cx('read-sky__foot reading__hand', isAway && 'is-away')}>
-          {isAway ? <ToNow reading={reading} onBack={steps.back} /> : <Find reading={reading} />}
-          <Hold reading={reading} />
-          {!isAway && <Other reading={reading} />}
-        </div>
-        <Leave reading={reading} className="read-sky__leave reading__hand" />
       </div>
+      <div className={cx('read-sky__foot reading__hand', isAway && 'is-away')}>
+        {isAway ? <ToNow reading={reading} onBack={steps.back} /> : <Find reading={reading} />}
+        <Hold reading={reading} />
+        {!isAway && <Other reading={reading} />}
+      </div>
+      <Leave reading={reading} className="read-sky__leave reading__hand" />
     </ReadingSheet>
   );
 }
 
-/** The classes it puts on the page: the page is laid out as `dusk` has it. */
-ReadSky.root = 'read-dusk-page';
+/** The class it puts on the page, for how the page is laid out around it. */
+ReadSky.root = 'read-sky-page';
 
-/** A sentence that comes into ink word after word, as one before it goes like breath. */
-function Ink({ name, onLack, lang, text, marks, looked, playFrom, onPlay, shareLine, onShare }) {
+/** The same at dusk. */
+export const ReadSkyDusk = (given) => <ReadSky {...given} sky="dusk" />;
+ReadSkyDusk.root = ReadSky.root;
+
+/** The end of what was said before, or the beginning of what comes after, on the flame's line. */
+const Beside = ({ side, label, words, lang, n, piece, isOut, onPress }) => (
+  <button type="button" className={cx(`read-sky__beside read-sky__beside--${side} reading__hand t-body-s`, (isOut || !piece) && 'is-out')} inert={isOut || !piece} onClick={onPress}>
+    <ArrowIcon />
+    <span className="visually-hidden">{label}: </span>
+    <span className="read-sky__few" lang={lang}>
+      <span key={`${lang} ${n}`}>{piece?.text}</span>
+    </span>
+  </button>
+);
+
+/** A sentence that comes into ink word after word, as the one before it goes like breath. */
+function Ink({ name, lang, text, marks, looked, playFrom, onPlay, shareLine, onShare }) {
   const [shown, setShown] = useState([{ name, text, lang }]);
   const last = shown.at(-1);
   if (last.name !== name) setShown([last, { name, text, lang }]);
@@ -96,7 +134,6 @@ function Ink({ name, onLack, lang, text, marks, looked, playFrom, onPlay, shareL
         words.classList.add(size);
         if (words.offsetHeight <= room.clientHeight) break;
       }
-      onLack(Math.max(0, words.offsetHeight - room.clientHeight));
       // Lines set even are narrower than the room they were given: the share sign asks where the last one ends
       const said = document.createRange();
       said.selectNodeContents(words.querySelector('p'));
@@ -107,7 +144,7 @@ function Ink({ name, onLack, lang, text, marks, looked, playFrom, onPlay, shareL
     const seen = new ResizeObserver(fit);
     seen.observe(room);
     return () => seen.disconnect();
-  }, [name, onLack]);
+  }, [name]);
 
   return (
     <div className="read-sky__ink" ref={root} aria-live="off">
