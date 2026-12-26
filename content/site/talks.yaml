@@ -178,6 +178,9 @@ found:
     which: "{n} of {all}"
     next: The next time it is said
     talks: "{n} talks"
+  # A draft, for a card that opens (src/playground/found-in-card): over the other times it is said
+  why:
+    alsoSaid: Said again
   # Drafts, for what is found in a film, opened (src/playground/found-beyond): how much more there is than what stands on
   # its card; over the moments he says it at; and the way to the film found after this one, or before it
   opened:
