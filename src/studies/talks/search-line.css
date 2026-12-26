@@ -17,6 +17,7 @@
 .search-line__stands,
 .search-line__field {
   mask-size: 300cqw 100%;
+  mask-position: 0 0;
   mask-repeat: no-repeat;
   transition:
     mask-position var(--pace),
@@ -40,7 +41,7 @@
 .search-line__field {
   position: absolute;
   inset: 0 0 auto;
-  mask-image: linear-gradient(90deg, transparent calc(100cqw + var(--sign) / 2), #000 calc(100cqw + var(--sign) + 12px));
+  mask-image: linear-gradient(90deg, transparent calc(100cqw + var(--sign)), #000 calc(100cqw + var(--sign) + 12px));
   mask-position: calc(-100cqw + var(--way) * var(--motion)) 0;
   opacity: var(--motion);
 }
