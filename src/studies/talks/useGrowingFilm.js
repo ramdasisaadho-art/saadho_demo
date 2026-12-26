@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { ms, token } from '#lib/motion.js';
-import { settle } from './settle.js';
+import { cardsOf, settle } from './settle.js';
 
 /** The card whose film has room now. There is one: another film that is played takes it. */
 let grown = null;
@@ -67,4 +67,4 @@ const isInSight = (el) => {
 };
 
 /** What the reader looks at while a film ends elsewhere: the first of the cards in sight. */
-const inSightBeside = (card) => [...card.parentElement.children].find((el) => el !== card && isInSight(el) && el.getBoundingClientRect().top >= 0);
+const inSightBeside = (card) => cardsOf(card.parentElement).find((el) => el !== card && isInSight(el) && el.getBoundingClientRect().top >= 0);

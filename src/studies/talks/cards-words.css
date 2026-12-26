@@ -102,8 +102,9 @@
     scale var(--dur-release) var(--ease);
 }
 
-.has-film .film__play {
-  transition: visibility 0s linear var(--dur);
+/* (Out of reach it is by being inert, Film.jsx) */
+.card-words .film.is-on .film__play {
+  visibility: visible;
 }
 
 .has-film :is(.film__sign, .card-words__length) {
@@ -307,6 +308,15 @@
 
 .card-words__shut {
   display: inline-flex;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-release),
+    color var(--dur) var(--ease);
+}
+
+@starting-style {
+  .card-words__shut {
+    opacity: 0;
+  }
 }
 
 @media (hover: hover) {
@@ -531,16 +541,19 @@
     --done-at: calc(var(--mist) + 4px);
   }
 
+  .card-words--row {
+    --row: 28px;
+    --length-right: 8px;
+    --sign: 40px;
+    --sail: 14px;
+  }
+
   .card-words--row:not(.has-film) {
     /* How much of the row is the film's */
     --part: 0.52;
     --melt: 20%;
     --melt-from: to right;
     --film-round: 0 var(--r-sm) var(--r-sm) 0;
-    --row: 28px;
-    --length-right: 8px;
-    --sign: 40px;
-    --sail: 14px;
     --done-at: 0;
   }
 
@@ -862,12 +875,19 @@
     padding-block: 14px 0;
   }
 
-  /* The way back across from the two ways on */
   .card-words.has-film .card-words__foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 12px;
+    margin-top: 14px;
+  }
+
+  /* The way back right under the film's corner */
+  .card-words.has-film .card-words__head {
+    padding-right: 160px;
+  }
+
+  .card-words.has-film .card-words__shut {
+    position: absolute;
+    top: 7px;
+    right: 0;
   }
 
   .card-words.has-film .card-words__more {
@@ -885,6 +905,7 @@
 
   [data-wide] .card-words--large.has-film {
     --film-place: relative;
+    --film-top: auto;
     --film-rows: 1;
     --film-over: auto;
     --stand-in: none;
@@ -898,15 +919,18 @@
     padding-block: 11px calc(var(--row) - 20px);
   }
 
+  [data-wide] .card-words--large.has-film .card-words__head {
+    padding-right: 0;
+  }
+
   [data-wide] .card-words--large.has-film .card-words__foot {
-    display: block;
     position: relative;
     margin-top: 18px;
   }
 
-  [data-wide] .card-words--large .card-words__shut {
-    position: absolute;
+  [data-wide] .card-words--large.has-film .card-words__shut {
     top: 100%;
+    right: auto;
   }
 
   [data-wide] .card-words--large.has-film.is-open .card-words__text {

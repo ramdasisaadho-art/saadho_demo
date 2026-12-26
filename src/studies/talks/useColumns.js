@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
+import { cardsOf } from './settle.js';
 
 /** How many columns one that has grown stands over. CSS says the same: `grid-column-end: span 2`. */
 const GROWN = 2;
@@ -38,7 +39,7 @@ export function useColumns(list) {
     const widths = gridTemplateColumns.split(' ').map(parseFloat);
     const columns = widths.length;
     const gap = parseFloat(rowGap) || 0;
-    const items = [...list.current.children].map((el) => {
+    const items = cardsOf(list.current).map((el) => {
       const { height, width } = el.getBoundingClientRect();
       const grown = columns > 1 && getComputedStyle(el).gridColumnEnd === `span ${GROWN}`;
       const open = el.classList.contains('is-open');
@@ -103,7 +104,7 @@ export function useColumns(list) {
     const watch = new ResizeObserver(flow);
     const items = () => {
       watch.disconnect();
-      [...list.current.children].forEach((el) => watch.observe(el));
+      cardsOf(list.current).forEach((el) => watch.observe(el));
     };
     items();
     const more = new MutationObserver(items);

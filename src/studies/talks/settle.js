@@ -45,10 +45,16 @@ const play = (el, ...how) => {
   return playing.get(el);
 };
 
-/** A card's words as they are now, to go by light where the new ones come: a sheet of the card's own, so they look the same on it. */
+/** How wide its title is laid: with that the lines of a card's words are the same, or others. */
+const linesOf = (words) => words.querySelector('h2').offsetWidth;
+
+/** The cards of a list, without the words that are going (leaving). */
+export const cardsOf = (list) => [...list.children].filter((el) => !el.classList.contains('leaves'));
+
+/** A card's words as they are now, to go by light where the new ones come: on an empty card like theirs, so they look the same on it. */
 function leaving(card) {
   const words = part(card, 'words');
-  const { left, top, width } = onCard(words);
+  const { left, top, width } = seen(words);
   const sheet = card.cloneNode(false);
   const copy = words.cloneNode(true);
   [copy, ...copy.querySelectorAll('[id], [data-settle]')].forEach((el) => {
@@ -59,9 +65,9 @@ function leaving(card) {
   sheet.inert = true;
   sheet.ariaHidden = 'true';
   sheet.className += ' leaves';
-  sheet.style.cssText += `position: absolute; grid-area: auto; inset: ${top}px auto auto ${left}px; width: ${width}px; display: block; margin: 0; padding: 0; border: 0; transition: none; pointer-events: none`;
+  sheet.style.cssText += `position: absolute; grid-area: auto; inset: 0 auto auto 0; width: ${width}px; display: block; margin: 0; padding: 0; border: 0; transition: none; pointer-events: none`;
   copy.style.cssText = 'margin: 0; padding: 0';
-  return { sheet, left, top, width, opacity: getComputedStyle(words).opacity };
+  return { sheet, left, top, onCard: onCard(words), lines: linesOf(words), opacity: getComputedStyle(words).opacity };
 }
 
 /**
@@ -87,7 +93,7 @@ function leaving(card) {
 export function settle(card, change, others = [], { stays = false, holds, placed, pace, passes = false } = {}) {
   const changing = [card, ...others];
   const lists = [...new Set(changing.map((el) => el.parentElement))];
-  const cards = lists.flatMap((list) => [...list.children]);
+  const cards = lists.flatMap(cardsOf);
   const around = [...new Set(lists.flatMap((list) => [...over(list), ...under(list)]))].filter((el) => !lists.some((list) => el.contains(list)));
   const everything = [...cards, ...around];
   const measure = () => new Map(everything.map((el) => [el, laid(el)]));
@@ -103,10 +109,13 @@ export function settle(card, change, others = [], { stays = false, holds, placed
 
   const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(card);
   const now = { top: laid(card).y, height: seen(card).height };
-  const highest = parseFloat(scrollMarginTop);
+  // The bar that stays goes as the page is read down, and comes as it is moved back up: only then it needs its room
+  const top = was.get(card).y;
+  const noBar = parseFloat(scrollMarginTop) - (parseFloat(token('--bar-h')) || 0) + (parseFloat(token('--bar-now')) || 0);
+  const highest = top < noBar ? parseFloat(scrollMarginTop) : noBar;
   const lowest = window.innerHeight - parseFloat(scrollMarginBottom) - now.height;
   const keeps = stays && (now.height > height || now.top >= highest);
-  const by = holds ? laid(holds).y - was.get(holds).y : now.top - Math.max(highest, stays ? highest : Math.min(was.get(card).y, lowest));
+  const by = holds ? laid(holds).y - was.get(holds).y : now.top - Math.max(highest, stays ? highest : Math.min(top, lowest));
   if (holds || !keeps) window.scrollTo({ top: window.scrollY + by, behavior: 'instant' });
 
   const tone = token('--ease-tone');
@@ -115,6 +124,9 @@ export function settle(card, change, others = [], { stays = false, holds, placed
     return;
   }
   const way = pace ?? { duration: ms('--dur-unfold'), easing: token('--ease-unfold') };
+
+  // Meanwhile the browser is not to hold the page by one of those that glide, and scroll after it
+  document.documentElement.animate({ overflowAnchor: ['none', 'none'] }, way);
 
   const is = measure();
   const wayOf = (el) => ({ x: was.get(el).x - is.get(el).x, y: was.get(el).y - is.get(el).y });
@@ -127,9 +139,7 @@ export function settle(card, change, others = [], { stays = false, holds, placed
     const inSight = Math.min(box.top, box.top + y) < window.innerHeight && Math.max(box.bottom, box.bottom + y) > 0;
     if (!(x || y) || !inSight) return;
     el.animate({ transform: [`translate(${x}px, ${y}px)`, 'none'] }, { ...way, composite: 'add' });
-    // Safari would hold the page by it, and scroll after it
-    el.animate({ overflowAnchor: ['none', 'none'] }, way);
-    if (cards.includes(el)) el.animate({ background: Array(2).fill('var(--paper-grain), var(--paper)'), zIndex: [1, 1] }, way);
+    if (cards.includes(el) && !(passes && changing.includes(el))) el.animate({ background: Array(2).fill('var(--paper-grain), var(--paper)'), zIndex: [1, 1] }, way);
   };
   everything.forEach((el) => {
     if (!(inColumns && changing.includes(el))) glide(el, wayOf(el));
@@ -162,9 +172,9 @@ export function settle(card, change, others = [], { stays = false, holds, placed
     const words = part(el, 'words');
     const to = onCard(words);
     const { x, y } = cardWay(el);
-    const [dx, dy] = [old.left - to.left + x, old.top - to.top + y];
+    const [dx, dy] = [old.onCard.left - to.left + x, old.onCard.top - to.top + y];
     // The same lines, only elsewhere
-    if (Math.abs(old.width - to.width) < 1) {
+    if (old.lines === linesOf(words)) {
       play(words, { transform: [`translate(${dx}px, ${dy}px)`, 'none'] }, way);
       return;
     }
@@ -173,9 +183,11 @@ export function settle(card, change, others = [], { stays = false, holds, placed
       one.animate({ transform: [`translateY(${dy}px)`, 'none'] }, way);
       play(one, [{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.85 }, { opacity: 1 }], { duration: way.duration, easing: 'linear' });
     }
-    old.sheet.style.translate = `${x}px ${y}px`;
-    el.append(old.sheet);
-    old.sheet.animate({ transform: ['none', `translateY(${-dy}px)`] }, { ...way, fill: 'forwards' });
+    // Beside its card, and not at an end of the list, where a card may look otherwise
+    el.parentElement.insertBefore(old.sheet, el.previousElementSibling ? el : el.nextElementSibling);
+    const at = seen(old.sheet);
+    old.sheet.style.translate = `${old.left - at.left}px ${old.top - at.top}px`;
+    old.sheet.animate({ transform: ['none', `translateY(${laid(words).y - old.top}px)`] }, { ...way, fill: 'forwards' });
     old.sheet.animate({ opacity: [old.opacity, 0] }, { duration: way.duration * 0.35, easing: tone, fill: 'forwards' }).finished.then(() => old.sheet.remove(), () => {});
   });
 }
