@@ -21,8 +21,6 @@
 
 /* ---------- On the film: why it is here ---------- */
 .card-evening__band {
-  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
-  --marked-ink: var(--ochre-soft);
   --why-ink: var(--cream-light);
   --why-quiet: var(--on-dark-2);
   position: absolute;
@@ -70,12 +68,11 @@
 
 /* ---------- The evening ---------- */
 .card-evening__night {
-  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
-  --marked-ink: var(--ochre-soft);
   --told-wait: var(--dur-quick);
   --told-ink: var(--on-dark);
   --told-quiet: var(--on-dark-2);
-  --told-press: var(--ochre-soft);
+  --told-act: var(--ochre-soft);
+  --title-near: var(--ochre-soft);
   --edge: 20px;
   position: absolute;
   z-index: 2;
@@ -103,26 +100,12 @@
   filter: blur(18px) brightness(0.24) saturate(1.2);
 }
 
-.card-evening__night .found-title a:hover {
-  color: var(--ochre-soft);
-}
-
 .card-evening__told {
-  --soft-line-out: 10px;
   flex: 1;
 }
 
 .card-evening .card-evening__told::after {
   background: var(--cream-light);
-}
-
-.card-evening__told .soft-scroll__view {
-  margin-inline: -10px;
-  padding-inline: 10px;
-}
-
-.card-evening__night :is(.more-link, .more-link .t-strong) {
-  color: var(--ochre-soft);
 }
 
 .is-open > .card-evening__night {

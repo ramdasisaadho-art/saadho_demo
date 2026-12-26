@@ -6,13 +6,15 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
-import { FindsHead, FindsMore } from './FindsHead.jsx';
-import { FoundMeta, FoundTitle } from './FoundTitle.jsx';
-import { hasFinds, Told } from './Told.jsx';
-import { useMoreSaid, Why } from './Why.jsx';
-import { findsOf } from './findsOf.js';
+import { FindsFoot, FindsHead } from '#studies/talks/found/FindsHead.jsx';
+import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
+import { useMoreSaid } from '#studies/talks/found/MoreSign.jsx';
+import { hasFinds, Told } from '#studies/talks/found/Told.jsx';
+import { useFinds } from '#studies/talks/found/useFinds.js';
+import { useFoundFilm } from '#studies/talks/found/useFoundFilm.js';
+import { useSteady } from '#studies/talks/found/useSteady.js';
+import { Why } from '#studies/talks/found/Why.jsx';
 import { glide } from './glide.js';
-import { useFoundFilm } from './useFoundFilm.js';
 import './finds-paper.css';
 
 /** How far round the paper its shadow reaches, which its cut leaves whole. */
@@ -27,7 +29,8 @@ const seenOf = (el) => el.offsetHeight - cutOf(el);
  * where it stood. The row stays as it is, and what is under it glides down. Its props: src/sections/Talks/found/README.md
  */
 export function FindsPaper(props) {
-  const { answer, talk } = props;
+  const { talk } = props;
+  const answer = useSteady(props.answer);
   const list = useRef(null);
   const columns = useColumnCount(list);
   // open: whose paper is open;  leaving: { id, top }, the one that is folding, and where it lay
@@ -80,7 +83,7 @@ export function FindsPaper(props) {
   }
 
   return (
-    <section className="finds-paper">
+    <section className="finds-paper found-ink">
       <FindsHead {...props} />
       <div className="finds-paper__list" ref={list}>
         {answer.list.map((hit, i) => (
@@ -97,11 +100,12 @@ export function FindsPaper(props) {
           />
         ))}
       </div>
-      <FindsMore {...props} within={list} />
+      <FindsFoot {...props} inside={list} />
     </section>
   );
 }
 FindsPaper.few = (wide) => (wide ? 9 : 8);
+FindsPaper.saysSubjects = true;
 
 /** A card, and after it in the page its paper, which lies under its row. */
 function FoundOnPaper({ hit, talk, asked, row, edge, isOpen, left, turn }) {
@@ -111,16 +115,16 @@ function FoundOnPaper({ hit, talk, asked, row, edge, isOpen, left, turn }) {
   const slip = useRef(null);
   const paper = useRef(null);
   const byKeys = useRef(false);
-  const finds = findsOf(hit, asked);
+  const finds = useFinds(hit, talk, asked);
   const moreSaid = useMoreSaid();
   const isThere = isOpen || Boolean(left);
-  const { film, ...told } = useFoundFilm(talk, finds, isThere);
+  const { film, ...told } = useFoundFilm(talk, finds, { isRead: isThere });
   useEffect(() => {
     if (isOpen && byKeys.current) paper.current.focus({ preventScroll: true });
   }, [isOpen]);
   // The moments are under the film: what is pressed there is to be seen
-  function goTo(n) {
-    told.goTo(n);
+  function goTo(at) {
+    told.goTo(at);
     card.current.querySelector('.paper-card__film').scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   }
   const close = () => {
@@ -154,7 +158,7 @@ function FoundOnPaper({ hit, talk, asked, row, edge, isOpen, left, turn }) {
             else turn(hit.id);
           }}
         >
-          <Why place={finds.best} talk={talk} text={hit.text} id={`${id}why`} />
+          <Why why={finds.why} role="t-statement-s" id={`${id}why`} />
           <span className="paper-card__more t-meta">
             <span>{isOpen ? words.subjects.close : moreSaid(finds.more)}</span>
             <PenIcon name="down" />

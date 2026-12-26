@@ -1,15 +1,13 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Film } from '#components/talks/Film.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
-import { metaOf } from '#lib/talks/tell.js';
-import { FoundTitle } from './FoundTitle.jsx';
-import { growFilm } from './growFilm.js';
-import { makeRoomFor } from './makeRoomFor.js';
-import { MoreSign } from './MoreSign.jsx';
-import { Thread, Told } from './Told.jsx';
-import { useFoundTalk } from './useFoundTalk.js';
-import { Why } from './Why.jsx';
+import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
+import { growFilm } from '#studies/talks/found/growFilm.js';
+import { makeRoomFor } from '#studies/talks/found/makeRoomFor.js';
+import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
+import { Told } from '#studies/talks/found/Told.jsx';
+import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
+import { Why } from '#studies/talks/found/Why.jsx';
 import './card-thread.css';
 
 /**
@@ -18,33 +16,46 @@ import './card-thread.css';
  * film stays in sight over them, so a moment that is pressed is seen at once. What stands under the card glides down.
  * On a phone the film stands small beside its title, so that more than one is in sight, and grows to be watched.
  */
-export function CardThread({ hit, talk, onTurn }) {
-  const { words } = useTalksContext();
-  const found = useFoundTalk({ hit, talk, onTurn, change: makeRoomFor, plays: growFilm });
-  const { film, card, isOpen, isHere, id, why } = found;
+export function CardThread(props) {
+  const { talk } = props;
+  const { finds: { why }, film, card, isOpen, isHere, id, title, sign, told } = useFoundTalk({ ...props, change: makeRoomFor, plays: growFilm });
   return (
     <article className={cx('card-thread', 'arrive', isOpen && 'is-open', film.film.on && 'has-film')} {...card}>
       <div className="card-thread__film" data-settle="film">
         <Film {...film} />
       </div>
       <div className="card-thread__name" data-settle="words">
-        <FoundTitle found={found} />
-        <p className="card-thread__meta t-meta">{metaOf(talk, words.list)}</p>
+        <FoundTitle {...title} />
+        <FoundMeta talk={talk} className="card-thread__meta" />
       </div>
       <div className="card-thread__hung" data-settle="more">
         <div className="card-thread__first">
           {isHere && <Thread />}
-          <Ornament name={why.kind === 'question' ? 'flame' : 'bead'} className="told__marker" />
+          <Ornament name={why.kind === 'question' ? 'flame' : 'bead'} className="card-thread__marker" />
           <Why why={why} id={`${id}why`}>
-            <MoreSign found={found} />
+            <MoreSign {...sign} />
           </Why>
         </div>
         {isHere && (
           <div className="card-thread__more" id={id} inert={!isOpen}>
-            <Told found={found} without marker="bead" />
+            <Told {...told} without comes hangs={hung} />
           </div>
         )}
       </div>
     </article>
   );
 }
+
+/** Its bead, or its flame, and the thread to the next one's, drawn with the brush. */
+const hung = ({ kind, isLast }) => (
+  <>
+    {!isLast && <Thread />}
+    <Ornament name={['question', 'others'].includes(kind) ? 'flame' : 'bead'} className="card-thread__marker" />
+  </>
+);
+
+const Thread = () => (
+  <span className="card-thread__thread" aria-hidden="true">
+    <Ornament name="rule-l" stretch="down" />
+  </span>
+);

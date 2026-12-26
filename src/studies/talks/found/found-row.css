@@ -1,0 +1,92 @@
+/* A found talk in a row (FoundRow.jsx) */
+.found-row {
+  position: relative;
+  min-width: 0;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 8px) 84px;
+  overflow-anchor: none;
+}
+
+.found-row__film {
+  min-width: 0;
+}
+
+.found-row__words {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.found-row__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 24px;
+}
+
+.found-row:not(.is-open) {
+  --sign: 32px;
+  --sail: 10px;
+  --sign-left: 7px;
+  --sign-bottom: 7px;
+  display: grid;
+  align-items: center;
+}
+
+.found-row:not(.is-open) .talk-still {
+  border-radius: var(--r-sm);
+}
+
+/* A phone: why it is here under both, and in few lines, so that there is a second one to see over the keyboard */
+@media (max-width: 639px) {
+  .found-row:not(.is-open) {
+    --why-lines: 1;
+    --title-lines: 3;
+    grid-template: 'film title' auto 'why why' auto / 124px minmax(0, 1fr);
+    gap: 9px 14px;
+  }
+
+  .found-row:not(.is-open) :is(.found-row__words, .found-row__foot) {
+    display: contents;
+  }
+
+  .found-row:not(.is-open) .why {
+    grid-area: why;
+  }
+
+  .found-row:not(.is-open) .found-meta {
+    display: none;
+  }
+
+  /* Across from the kind of place, on its line */
+  .found-row:not(.is-open) .more-sign {
+    grid-area: why;
+    align-self: start;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 640px) {
+  .found-row:not(.is-open) {
+    --sign: 40px;
+    --sail: 13px;
+    --sign-left: 10px;
+    --sign-bottom: 10px;
+    grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);
+    column-gap: 28px;
+  }
+}
+
+/* ---------- Opened ---------- */
+.found-row.is-open {
+  display: grid;
+  gap: 16px;
+}
+
+/* As large as the row, and on a low window as leaves room for what was found. Nothing shows beside it as it goes by */
+.is-open > .found-row__film {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--nav-h) + var(--bar-now, 0px));
+  width: min(100%, 54svh * 16 / 9);
+}

@@ -34,19 +34,19 @@
 }
 
 /* The bead stands on the middle of the line it hangs by */
-.card-thread .told__marker {
+.card-thread .card-thread__marker {
   position: absolute;
   top: 7px;
   left: 0;
   width: 10px;
 }
 
-.card-thread .told__marker[data-mark*='flame'] {
+.card-thread .card-thread__marker[data-mark*='flame'] {
   top: 4px;
 }
 
 /* From one bead to the next */
-.card-thread .told__thread {
+.card-thread .card-thread__thread {
   position: absolute;
   inset: 23px auto calc(var(--told-apart) * -1 - 1px) 2px;
   width: 6px;
@@ -54,12 +54,12 @@
   color: var(--line-strong);
 }
 
-.card-thread .told__part .told__thread,
-.card-thread .told__part .told__marker {
+.card-thread .told__part .card-thread__thread,
+.card-thread .told__part .card-thread__marker {
   left: calc(var(--hang) * -1);
 }
 
-.card-thread .told__part .told__thread {
+.card-thread .told__part .card-thread__thread {
   left: calc(var(--hang) * -1 + 2px);
 }
 
@@ -68,19 +68,28 @@
   position: relative;
 }
 
-.card-thread__first > .told__thread,
-.card-thread__first > .told__marker {
+.card-thread__first > .card-thread__thread,
+.card-thread__first > .card-thread__marker {
   margin-left: calc(var(--hang) * -1);
 }
 
-.card-thread__first > .told__thread {
+.card-thread__first > .card-thread__thread {
   scale: 1 0;
   transform-origin: top;
   transition: scale var(--unfold);
 }
 
-.is-open .card-thread__first > .told__thread {
+.is-open .card-thread__first > .card-thread__thread {
   scale: 1 1;
+}
+
+/* The part hangs by its flame */
+.card-thread .told__question {
+  padding-left: 0;
+}
+
+.card-thread .told__flame {
+  display: none;
 }
 
 /* A phone: the film beside its title */

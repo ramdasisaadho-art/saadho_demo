@@ -1,29 +1,23 @@
 import { Film } from '#components/talks/Film.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
-import { metaOf } from '#lib/talks/tell.js';
+import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
+import { growFilm } from '#studies/talks/found/growFilm.js';
+import { makeRoomFor } from '#studies/talks/found/makeRoomFor.js';
+import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
+import { Told } from '#studies/talks/found/Told.jsx';
+import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
+import { Why } from '#studies/talks/found/Why.jsx';
 import { atOnce } from './atOnce.js';
-import { FoundTitle } from './FoundTitle.jsx';
-import { growFilm } from './growFilm.js';
-import { makeRoomFor } from './makeRoomFor.js';
-import { MoreSign } from './MoreSign.jsx';
-import { Told } from './Told.jsx';
-import { useFoundTalk } from './useFoundTalk.js';
-import { Why } from './Why.jsx';
 import './card-pile.css';
-
-/** Large, so there is room for fewer. */
-const LARGE = { most: 66, before: 22 };
 
 /**
  * What was found leads, in large letters on a leaf of paper, and the film it is from stands small under it. The edges
  * of more leaves are seen beneath: opened, they slide out from under it, one below the other, and folded they go back
  * under. The film grows to the card's width to be watched.
  */
-export function CardPile({ hit, talk, onTurn }) {
-  const { words } = useTalksContext();
-  const found = useFoundTalk({ hit, talk, onTurn, change: spread, plays: growFilm });
-  const { film, card, isOpen, isHere, id, why, more } = found;
+export function CardPile(props) {
+  const { talk } = props;
+  const { finds: { why, more }, film, card, isOpen, isHere, id, title, sign, told } = useFoundTalk({ ...props, change: spread, plays: growFilm });
   const isTitle = why.kind === 'title';
   return (
     <article className={cx('card-pile', 'arrive', isOpen && 'is-open', film.film.on && 'has-film')} {...card}>
@@ -35,19 +29,19 @@ export function CardPile({ hit, talk, onTurn }) {
           <Film {...film} />
         </div>
         <div className="card-pile__why" data-settle="words">
-          <Why why={why} id={`${id}why`} says={!isTitle} role="t-highlight" length={LARGE}>
-            <MoreSign found={found} />
+          <Why why={why} id={`${id}why`} role="t-highlight">
+            <MoreSign {...sign} />
           </Why>
-          {isTitle && <FoundTitle found={found} role="t-highlight" />}
+          {isTitle && <FoundTitle {...title} role="t-highlight" />}
         </div>
         <div className="card-pile__from" data-settle="more">
-          {!isTitle && <FoundTitle found={found} role="t-body-s" />}
-          <p className="card-pile__meta t-meta">{metaOf(talk, words.list)}</p>
+          {!isTitle && <FoundTitle {...title} role="t-body-s" />}
+          <FoundMeta talk={talk} className="card-pile__meta" />
         </div>
       </div>
       {isHere && (
         <div className="card-pile__more" id={id} inert={!isOpen}>
-          <Told found={found} without />
+          <Told {...told} without comes />
         </div>
       )}
     </article>
