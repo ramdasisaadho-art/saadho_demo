@@ -35,7 +35,7 @@ export function LastBead({ every, name, onOpen, onLetGo, takeOff, light = 'dawn'
   return (
     <span className="bead bead--last t-body-s" data-bead="last" data-light={light} data-lit={name ? '' : undefined} ref={ref}>
       <Glass />
-      <button type="button" className="bead__open" aria-haspopup="dialog" onClick={onOpen}>
+      <button type="button" className="bead__open" aria-haspopup="dialog" aria-current={name ? 'true' : undefined} onClick={onOpen}>
         {light === 'lamp' && name && <LampFlame className="bead__flame" />}
         <span className="bead__word" key={name}>
           {name ?? every}

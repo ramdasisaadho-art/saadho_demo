@@ -1,4 +1,8 @@
-/* A row of beads (BeadRow.jsx) */
+/* A row of beads (BeadRow.jsx). How it lies depends on the room it is given, not on the window */
+.bead-room {
+  container-type: inline-size;
+}
+
 .bead-row {
   /* Room for a finger and for a bead's light, over and under them */
   --around: 18px;
@@ -10,7 +14,7 @@
   display: flex;
   justify-content: safe center;
   gap: var(--between);
-  padding-block: var(--around);
+  padding: var(--around) var(--gutter);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-padding-inline: var(--gutter);
@@ -58,6 +62,7 @@
 /* What it carries may be wider, and stands out to the right */
 [data-last='lit'] [data-bead='last'] {
   position: absolute;
+  width: max-content;
 }
 
 .bead-row__sign {
@@ -65,7 +70,7 @@
 }
 
 /* No room to spare: the last bead takes what it needs, and the others slide beside it */
-@media (max-width: 899px) {
+@container (max-width: 899px) {
   [data-last='lit'] .bead-row__room {
     display: none;
   }
@@ -110,7 +115,7 @@
 }
 
 /* Where it slides, it goes out softly at the page's edges */
-@media (max-width: 699px) {
+@container (max-width: 699px) {
   .bead-row:not([data-last]) {
     mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--out)), transparent);
   }

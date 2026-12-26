@@ -8,13 +8,14 @@
 
 .tags-beads {
   --off: 10px;
+  /* Over and under the beads, for their light */
+  --around: 18px;
   position: relative;
 }
 
-.tags-beads > .bead-row {
+.tags-beads > .bead-room {
   position: absolute;
   inset: calc(var(--off) - var(--around) - var(--open)) calc(-1 * var(--gutter)) auto;
-  padding-inline: var(--gutter);
 }
 
 @media (min-width: 600px) {

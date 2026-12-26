@@ -24,24 +24,26 @@ export function BeadRow({ beads, last, hasLast = true, every, onOpen, onLetGo, t
     if (!detail) currentTarget.previousElementSibling.focus({ preventScroll: true });
   };
   return (
-    <div className="bead-row" ref={row} data-last={last ? 'lit' : undefined} onKeyDown={arrowsAlong}>
-      <span className="bead-row__light" aria-hidden="true" />
-      <ul className="bead-row__beads">
-        {beads.map(({ key, ...bead }) => (
-          <li key={key} data-lit={bead.isLit || undefined}>
-            <Bead {...bead} {...{ onLetGo, takeOff, light }} />
-          </li>
-        ))}
-      </ul>
-      {hasLast && (
-        <div className="bead-row__last">
-          {/* Its room at rest, where the row has more: so the others stay where they are, whatever it carries */}
-          <span className="bead-row__room bead bead--last t-body-s" aria-hidden="true">
-            <span className="bead__open">{every}<span className="bead-row__sign" /></span>
-          </span>
-          <LastBead {...{ every, onOpen, takeOff, light }} name={last} onLetGo={letGoLast} />
-        </div>
-      )}
+    <div className="bead-room">
+      <div className="bead-row" ref={row} data-last={last ? 'lit' : undefined} onKeyDown={arrowsAlong}>
+        <span className="bead-row__light" aria-hidden="true" />
+        <ul className="bead-row__beads">
+          {beads.map(({ key, ...bead }) => (
+            <li key={key} data-lit={bead.isLit || undefined}>
+              <Bead {...bead} {...{ onLetGo, takeOff, light }} />
+            </li>
+          ))}
+        </ul>
+        {hasLast && (
+          <div className="bead-row__last">
+            {/* Its room at rest, where the row has more: so the others stay where they are, whatever it carries */}
+            <span className="bead-row__room bead bead--last t-body-s" aria-hidden="true">
+              <span className="bead__open">{every}<span className="bead-row__sign" /></span>
+            </span>
+            <LastBead {...{ every, onOpen, takeOff, light }} name={last} onLetGo={letGoLast} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
