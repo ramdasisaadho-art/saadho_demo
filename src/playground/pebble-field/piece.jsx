@@ -9,7 +9,7 @@ const words = parse(talks);
 
 /**
  * The pebble in the header and its search, drawn three ways. `middle` is the one the pebble has: it lives in
- * src/studies/talks (BarPebble, PebbleField); this is the drawing it was chosen by.
+ * src/sections/Talks/bar (BarPebble, PebbleField); this is the drawing it was chosen by.
  */
 const drawn = (way) => ({ go, isOpen, asked = '' }) => {
   const field = useRef(null);

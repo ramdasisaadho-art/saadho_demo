@@ -69,15 +69,16 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
+- `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
+  `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
+  field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
+  open as the page came), and so without its movement.
+
 In `src/studies/talks/`, for heads being tried:
 
 - `SearchLine`: a line that is searched in. What stands in it (its children) gives way as the magnifier goes from its right
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
-- `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
-  `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
-  field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
-  open as the page came), and so without its movement.
 - `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
@@ -103,20 +104,20 @@ In `src/studies/talks/`, for heads being tried:
 ## Its parts: `tags`, `search`, `filters`
 
 The head `daybreak` is a sky with a title in its night. What else stands in it are three parts, each chosen by itself
-(`<Talks find="daybreak" tags="places" search="night" filters="sheet" />`), so any goes with any.
+(`<Talks find="daybreak" tags="beads" search="rise" filters="sheet" />`), so any goes with any.
 
 | Part | What it is | The page's own |
 |---|---|---|
-| `tags` | how one comes to subjects quickly | `TagsPlaces`: five names in the mist; what is in one comes by light under it as a pointer or the keyboard is near |
-| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchNight`: a field in the night |
+| `tags` | how one comes to subjects quickly | `TagsBeads`: small beads of dark glass in one row under the search; the chosen one is lit. Studied, the page's own until then: `TagsPlaces`, five names in the mist |
+| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchRise`: one pill with "Every subject"; pressed, the dawn rises into the title's place. Studied, the page's own until then: `SearchNight`, a field in the night |
 | `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
-**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchRise.jsx`, `FiltersFold.jsx`) with its stylesheet, and
+**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchDeep.jsx`, `FiltersFold.jsx`) with its stylesheet, and
 a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` least of all.
 
-    STUDIES.talks.search = { rise: { Search: SearchRise } }
+    STUDIES.talks.search = { deep: { Search: SearchDeep } }
 
-Its menu is then at its place on `/study/talks`, and `?search=rise` shows it, beside `?tags=rail&filters=leaf`. A part with one
+Its menu is then at its place on `/study/talks`, and `?search=deep` shows it, beside `?tags=rail&filters=leaf`. A part with one
 design has no menu.
 
 **Each is given** all that the head is given (the table at the top: `words`, `topics`, `first`, `ways`, `choose`, `search` …), and:
@@ -212,9 +213,9 @@ What is at hand while one scrolls: where one is, the way to other years and subj
 
 | Design | What it is |
 |---|---|
-| `strip` | a strip under the header (`BarStrip`). The page's own |
+| `strip` | studied, the page's own until the pebble: a strip under the header (`BarStrip`) |
 | `header` | studied: the words stand in the header's own line, in the place of the site's links |
-| `pebble` | studied: a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years or the subjects; for the search it only gets wider, and what is found stands in the page |
+| `pebble` | the page's own (`../bar/BarPebble.jsx`): a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years or the subjects; for the search it only gets wider, and what is found stands in the page |
 
 **Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
 Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.

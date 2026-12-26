@@ -5,10 +5,10 @@ import { useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { Still, useAnswered } from '#sections/Talks/ListOrFound.jsx';
-import { SearchOnPaper, useFinds } from './SearchOnPaper.jsx';
-import { useArrowKeys } from './useArrowKeys.js';
-import { useLeave } from './useLeave.js';
-import { usePaperRoom } from './usePaperRoom.js';
+import { SearchOnPaper, useFinds } from '#sections/Talks/bar/SearchOnPaper.jsx';
+import { useArrowKeys } from '#sections/Talks/bar/useArrowKeys.js';
+import { useLeave } from '#sections/Talks/bar/useLeave.js';
+import { usePaperRoom } from '#sections/Talks/bar/usePaperRoom.js';
 import './search-paper.css';
 
 /** A phone, where the paper goes up to the window's top, over the header. search-paper.css asks the same. */
