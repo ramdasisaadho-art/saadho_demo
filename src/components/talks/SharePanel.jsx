@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
 import { BrandIcon } from '#components/icons/BrandIcon.jsx';
+import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { afterAnimations } from '#lib/motion.js';
@@ -134,7 +135,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
               {REST.map((name) => (
                 <li key={name}>
                   <a className="share-panel__place" {...to(name)}>
-                    <Disc><BrandIcon name={name} /></Disc>
+                    <BrandSign name={name} ground="disc" />
                     <span className="t-meta">{words.sharing[name]}</span>
                   </a>
                 </li>

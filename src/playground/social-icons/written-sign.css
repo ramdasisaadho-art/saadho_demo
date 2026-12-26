@@ -1,0 +1,41 @@
+/* A mark written again (WrittenSign.jsx) */
+.written-sign {
+  /* The hand's way through all its strokes: as one comes near, and once more as it is sent */
+  --hand: calc(clamp(0, max(var(--near), var(--seen)) * 1.1, 1) * (1 - clamp(0, var(--sent) * 1000, 1)) + clamp(0, var(--go) * 1.15, 1) * clamp(0, var(--sent) * 1000, 1));
+}
+
+/* Its parts keep still */
+.written-sign .brand-icon * {
+  transform: none;
+  opacity: 1;
+}
+
+.written-sign .brand-icon :is(.brand-icon__letter, .brand-icon__tick) {
+  opacity: 0;
+}
+
+.written-sign__trace,
+.written-sign__ink {
+  position: relative;
+  width: var(--brand);
+  height: var(--brand);
+}
+
+.written-sign__trace {
+  opacity: calc(1 - 0.76 * var(--lit) * var(--motion) * clamp(0, min(var(--hand) * 8, (1 - var(--hand)) * 8), 1));
+}
+
+.written-sign__ink {
+  opacity: var(--lit);
+}
+
+.written-sign__stroke {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1 - clamp(0, var(--hand) * var(--of) - var(--i), 1) * var(--motion) - 1 + var(--motion));
+}
+
+.written-sign .brand-icon__lid {
+  fill: currentColor;
+}
