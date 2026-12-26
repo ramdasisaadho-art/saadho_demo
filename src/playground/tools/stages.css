@@ -11,6 +11,10 @@
   --stage-least: 22rem;
 }
 
+.stages[data-wide='page'] {
+  --stage-least: 100%;
+}
+
 .stages .stage {
   min-height: 13rem;
 }

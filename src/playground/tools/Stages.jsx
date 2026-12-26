@@ -9,9 +9,6 @@ import './stages.css';
 
 const these = (name, all) => (name === ALL ? all.filter((n) => n !== ALL) : [name]);
 
-/** What a press on the piece itself asks for: the page that has the tools hears it (PiecePlay). */
-const ask = (state) => window.parent.dispatchEvent(new CustomEvent('playground:go', { detail: state }));
-
 /** The piece as it is looked at (look.js): in one state on one ground, or in all of them side by side. */
 export function Stages({ piece, look }) {
   const { way, isOver, isStill, speed, at } = look;
@@ -21,25 +18,27 @@ export function Stages({ piece, look }) {
   useLayoutEffect(() => setSpeed(Number(speed)), [speed]);
   const { state: onWay, again } = useWay({ way, isOver, isStopped });
 
+  // What the tools say to it (PiecePlay)
   useEffect(() => {
-    const move = (e) => setAt(e.detail);
-    window.addEventListener('playground:again', again);
-    window.addEventListener('playground:at', move);
-    return () => {
-      window.removeEventListener('playground:again', again);
-      window.removeEventListener('playground:at', move);
-    };
+    const heard = new AbortController();
+    const hear = (what, act) => window.addEventListener(`playground:${what}`, (e) => act(e.detail), { signal: heard.signal });
+    hear('again', again);
+    hear('begin', begin);
+    hear('at', setAt);
+    return () => heard.abort();
   }, [again]);
+
+  // What a press on the piece itself asks for: the page that has the tools hears it (PiecePlay). On a way
+  // it is the way that says where it goes, and a piece that tells where it has come asks for nothing
   const go = useCallback((state) => {
-    begin();
-    ask(state);
-  }, []);
+    if (!way?.split('.').includes(state)) window.parent.dispatchEvent(new CustomEvent('playground:go', { detail: state }));
+  }, [way]);
 
   const versions = these(look.version, look.versions);
   const grounds = these(look.on, look.grounds);
   const states = onWay ? [onWay] : these(look.state, look.states);
   return (
-    <div className="stages" data-wide={piece.wide || undefined}>
+    <div className="stages" data-wide={piece.wide}>
       {versions.flatMap((version) =>
         grounds.flatMap((on) =>
           states.map((state) => (
