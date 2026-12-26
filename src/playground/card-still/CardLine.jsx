@@ -1,14 +1,14 @@
 import { useId } from 'react';
 import { TalkOpen } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
+import { StillFilm } from '#studies/talks/still/StillFilm.jsx';
+import { StillKept } from '#studies/talks/still/StillKept.jsx';
+import { StillName } from '#studies/talks/still/StillName.jsx';
+import { StillSays } from '#studies/talks/still/StillSays.jsx';
+import { StillTurn } from '#studies/talks/still/StillTurn.jsx';
+import { useStillCard } from '#studies/talks/still/useStillCard.js';
 import { questionsOf, StillQuestions } from './StillQuestions.jsx';
-import { StillFilm } from './StillFilm.jsx';
-import { StillKept } from './StillKept.jsx';
-import { StillName } from './StillName.jsx';
-import { StillSays } from './StillSays.jsx';
-import { StillTurn } from './StillTurn.jsx';
 import { Unrolls } from './Unrolls.jsx';
-import { useStillCard } from './useStillCard.js';
 import './card-line.css';
 
 /**

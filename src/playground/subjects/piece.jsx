@@ -8,9 +8,10 @@ import { Thread } from './Thread.jsx';
 const drawn = (Way) => ({ on, step, picked }) => <SubjectsPage key={on} Way={Way} on={on} step={step} picked={picked} />;
 
 export default {
-  title: 'Choosing a subject',
-  about: 'Five ways the row of subjects over the films opens to all of them.',
+  title: 'Ways to choose a subject',
+  about: 'Five ways the row of subjects over the films opens to all of them. The first is what the site has now.',
   group: 'Finding a talk',
+  uses: { places: '/talks' },
   tile: { ends: '.subjects-page__films .card-details' },
   on: ['paper', 'painting', 'sand'],
   states: {

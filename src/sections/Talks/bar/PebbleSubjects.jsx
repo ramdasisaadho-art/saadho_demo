@@ -1,23 +1,27 @@
+import { useRef, useState } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
-import { SubjectList } from '#components/talks/SubjectList.jsx';
-import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { say } from '#lib/talks/tell.js';
-import { inPlaces } from '../find/inPlaces.js';
+import { byPlace } from '../find/inPlaces.js';
+import { PlaceLines } from '../find/PlaceLines.jsx';
+import { PlaceWords } from '../find/PlaceWords.jsx';
+import { SavedWord } from '../find/QuietWays.jsx';
+import { useRoomOpens } from '../find/useRoomOpens.js';
 import { Ways } from '../find/Ways.jsx';
 import './pebble-subjects.css';
 
-/** Where a subject has a line with its tags beside it. */
-const ROWS = '(min-width: 700px)';
-
 /**
- * The pebble grown into every subject, the page's own index (SubjectList), the language and the length at its foot.
+ * The pebble grown into every subject: the five places in one row, and the lines of the one that is pressed under it, for
+ * which the paper grows; the language, the length and the reader's own list at its foot.
  * A subject folds it; a way leaves it open, and the counts change.
  * What it is given: BarPebble.jsx
  */
 export function PebbleSubjects({ words, given, chosen, fold }) {
-  const { everything, saved, index, among, ways, choose, count } = given;
-  const rows = useMediaQuery(ROWS);
+  const { saved, index, ways, choose, count } = given;
+  const [place, setPlace] = useState(null);
+  const lines = useRef(null);
+  const foot = useRef(null);
+  useRoomOpens({ lines, follows: foot, told: place });
   const closing = (one) => ({
     ...one,
     link: {
@@ -29,22 +33,17 @@ export function PebbleSubjects({ words, given, chosen, fold }) {
       },
     },
   });
-  const topics = rows ? inPlaces(index, words.places.map(({ subjects }) => subjects)) : index;
+  const places = byPlace(index, words.places).map(({ name, topics }) => ({ name, topics: topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
   const show = count === 1 ? words.subjects.showOne : say(words.subjects.show, { n: count });
   return (
     <div className="pebble-subjects">
+      <PlaceWords places={places} open={place} show={(name) => setPlace(name === place ? null : name)} label={words.search.subjects} className="pebble-subjects__places pebble__comes" />
       <div className="pebble-subjects__rows pebble__comes" data-scrolls>
-        <SubjectList
-          everything={closing(everything)}
-          saved={saved && closing(saved)}
-          topics={topics.map((topic) => ({ ...closing(topic), among: among?.includes(topic.key), tags: topic.tags.map(closing) }))}
-          tagLinks
-          rows={rows}
-          className="pebble-subjects__list"
-        />
+        <PlaceLines places={places} open={place} ref={lines} />
       </div>
-      <div className="pebble-subjects__foot pebble__comes">
+      <div className="pebble-subjects__foot pebble__comes" ref={foot}>
         <Ways ways={ways} choose={(change) => chosen(() => choose(change))} plain />
+        <SavedWord saved={saved && closing(saved)} />
         {ways.some((way) => way.value) && <MoreLink className="pebble-subjects__show" label={show} onClick={(e) => fold(e.detail ? 'press' : 'key')} />}
       </div>
     </div>

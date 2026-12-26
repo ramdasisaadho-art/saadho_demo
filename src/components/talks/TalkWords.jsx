@@ -54,12 +54,21 @@ export function TalkOnward({ talk, label, second }) {
   );
 }
 
-/** The same, as a card's one button. Its card may have it answer for the title beside it (--lean, --clay-outline). */
-export function TalkOpen({ talk }) {
+/** The same, as a card's one button. Its card may have it answer for the title beside it (--lean, --clay-outline).
+    label: what it says in place of "Open the talk"; the title doesn't say that, so it is read aloud then */
+export function TalkOpen({ talk, label }) {
   const { words } = useTalksContext();
   return (
-    <Button className="talk-open" variant="tint" size="sm" href={`/talks/${talk.id}`} iconAfter={<ArrowIcon />} tabIndex={-1} aria-hidden="true">
-      {words.card.open}
+    <Button
+      className="talk-open"
+      variant="tint"
+      size="sm"
+      href={`/talks/${talk.id}`}
+      iconAfter={<ArrowIcon />}
+      {...(!label && { tabIndex: -1, 'aria-hidden': 'true' })}
+    >
+      {label ?? words.card.open}
+      {label && <span className="visually-hidden">: {talk.title}</span>}
     </Button>
   );
 }

@@ -1,5 +1,5 @@
+import { CardDrawer } from '#studies/talks/still/CardDrawer.jsx';
 import { Among } from './Among.jsx';
-import { CardDrawer } from './CardDrawer.jsx';
 import { CardLeaf } from './CardLeaf.jsx';
 import { CardLine } from './CardLine.jsx';
 import { CardParting } from './CardParting.jsx';
@@ -11,7 +11,8 @@ export default {
   title: 'Cards whose film holds still',
   about: 'Five ways a talk’s card opens while its film stays where it is.',
   group: 'A talk’s card',
-  tile: { ends: '.among__list > :nth-child(2)' },
+  uses: { drawer: '/study/talks?card=drawer' },
+  tile: { ends: '.among__list > :first-child' },
   on: ['paper', 'sand'],
   states: { closed: {}, near: { as: 'hover' }, open: { open: 'one' }, 'all open': { open: 'all' } },
   ways: [['closed', 'open'], ['open', 'closed']],

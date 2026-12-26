@@ -3,14 +3,14 @@ import { SaveTalk } from '#components/talks/SaveTalk.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkOnward, TalkQuestion, TalkSubjects } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
-import { LeafSteps } from './LeafSteps.jsx';
-import { Leaves } from './Leaves.jsx';
+import { LeafSteps } from '#studies/talks/still/LeafSteps.jsx';
+import { Leaves } from '#studies/talks/still/Leaves.jsx';
+import { StillFilm } from '#studies/talks/still/StillFilm.jsx';
+import { StillName } from '#studies/talks/still/StillName.jsx';
+import { StillSays } from '#studies/talks/still/StillSays.jsx';
+import { StillTurn } from '#studies/talks/still/StillTurn.jsx';
+import { useStillCard } from '#studies/talks/still/useStillCard.js';
 import { questionsOf } from './StillQuestions.jsx';
-import { StillFilm } from './StillFilm.jsx';
-import { StillName } from './StillName.jsx';
-import { StillSays } from './StillSays.jsx';
-import { StillTurn } from './StillTurn.jsx';
-import { useStillCard } from './useStillCard.js';
 import './card-leaf.css';
 
 /**

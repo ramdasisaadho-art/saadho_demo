@@ -23,7 +23,7 @@ const over = (list) => [...list.parentElement.children].slice(0, [...list.parent
  * view: what the list's layout depends on, a new object when that changes
  * list: a ref to the list; its children are the passages, their name marked data-head (it may stay in sight over the
  *       text), their text data-text, their thread data-thread
- * film: a ref to the film's place, which stays in sight
+ * film: a ref to the film, whose place on the page stays in sight while it plays (useStayingFilm.js)
  * aim:  a ref, where the change is to leave the reader: { passage } they pressed, { line } to bring them to if it isn't
  *       in sight, { back } to where they were before they looked for a word. Here it becomes { gone }, the line that is
  *       done with
@@ -71,10 +71,10 @@ export class Glide extends Component {
     };
   }
 
-  /** The film, or it and what it is about, where that stays in sight. */
+  /** The film's place, while that stays in sight. */
   stays() {
-    const film = this.props.film.current;
-    return [film, film.parentElement].find((el) => getComputedStyle(el).position === 'sticky');
+    const place = this.props.film.current.parentElement;
+    return getComputedStyle(place).position === 'sticky' ? place : null;
   }
 
   stop() {
@@ -181,14 +181,9 @@ export class Glide extends Component {
     const now = isOther ? passages[view.passages.findLastIndex((passage) => passage.at <= before.passages[at].at + 8)] : passages[at];
     if (!now) return;
     let by = topOf(now) - to;
-    // Not so far up that the film would leave the place it stays in
+    // Not so far up that the film which stays would be large again at once: it grows as one scrolls
     const stays = this.stays();
-    if (by < 0 && stays) {
-      let around = stays.parentElement;
-      while (getComputedStyle(around).display === 'contents') around = around.parentElement;
-      const begins = topOf(around) - parseFloat(getComputedStyle(stays).top);
-      by = Math.min(0, Math.max(by, begins));
-    }
+    if (by < 0 && stays) by = Math.min(0, Math.max(by, topOf(stays.nextElementSibling) - highest));
     // Told as a place: Safari goes twice as far when it is told how far to go
     window.scrollTo({ top: window.scrollY + by, behavior: 'instant' });
   }

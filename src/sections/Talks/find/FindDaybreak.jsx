@@ -7,8 +7,10 @@ import { FiltersLine } from './FiltersLine.jsx';
 import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
+import { useEverySubject } from './useEverySubject.js';
 import { useFocusAlong } from './useFocusAlong.js';
 import { usePlaces } from './usePlaces.js';
+import { useRoomOpens } from './useRoomOpens.js';
 import { useSeek } from './useSeek.js';
 import './find-daybreak.css';
 
@@ -19,6 +21,8 @@ import './find-daybreak.css';
  * was, so no film comes under the finger that pressed. Searching, all of it stays until there is an answer;
  * then the ways to subjects and the films go by light, the sky clears, and what is found comes.
  * With Tags that say themselves what is chosen (Tags.stays) nobody goes in: the head stays as it is.
+ * With Tags that open every subject among themselves (Tags.opens) that is no sheet either: the sun sinks as the lines
+ * unfold, and the films glide down for them.
  * Three parts of it are designs of their own: Tags, Search, Filters (`parts`). What they are given, and what
  * the head promises them: README.md, "Its parts".
  * The rest it is given: README.md.
@@ -31,6 +35,8 @@ export function FindDaybreak({ list, parts, ...given }) {
   const head = useRef(null);
   const field = useRef(null);
   const filters = useRef(null);
+  const lines = useRef(null);
+  const films = useRef(null);
   const [pressed, hold] = useState(false);
   const finding = search.q !== null;
   const { answered, finds } = search;
@@ -57,23 +63,34 @@ export function FindDaybreak({ list, parts, ...given }) {
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
   useNightfall(head, within && name, finds);
 
-  const openAll = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
+  const every = useEverySubject(Tags.opens);
+  useRoomOpens({ lines, follows: films, ground: head, told: every?.place });
+  const openSheet = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   const one = saved?.on ? saved : (subject ?? here);
   // …nor is the field in use any longer where the head stays
   const [chosen, setChosen] = useState(one?.name);
   if (chosen !== one?.name) {
     setChosen(one?.name);
     if (stays && !finding) hold(false);
+    every?.close();
   }
   // What is chosen is said once: by the tags, as long as they are in sight, else by the field
   const tagsSay = stays && !Search.over?.includes('tags');
   const at = {
     ...given,
     // Emptied, the field ends the search where no press began it
-    search: { ...search, type: (q) => (q || compact || pressed ? search.type(q) : search.close()) },
+    search: {
+      ...search,
+      type: (q) => {
+        every?.close();
+        return q || compact || pressed ? search.type(q) : search.close();
+      },
+    },
     places,
     one,
-    openAll,
+    openAll: every?.toggle ?? openSheet,
+    every,
+    lines,
     field,
     finding,
     held,
@@ -87,7 +104,7 @@ export function FindDaybreak({ list, parts, ...given }) {
     },
   };
   // The keyboard has left the field, with Enter or for a talk that was found
-  useEscape(finding, at.close);
+  useEscape(finding && !every?.isOpen, at.close);
   const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
@@ -150,7 +167,7 @@ export function FindDaybreak({ list, parts, ...given }) {
           </div>
         )}
       </div>
-      <div className="find-daybreak__list container" inert={listGives}>
+      <div className="find-daybreak__list container" inert={listGives} ref={films}>
         <Filters {...at} controllerRef={filters} />
         {list(
           <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
@@ -161,7 +178,7 @@ export function FindDaybreak({ list, parts, ...given }) {
         now={one?.name ?? words.heads.allTalks}
         change={words.sentence.change}
         search={words.search.open}
-        onChange={openAll}
+        onChange={openSheet}
         onNear={search.wake}
         onSearch={seek}
       />
