@@ -1,0 +1,53 @@
+/* The talk that answers a question (AskedFilm.jsx): its film, and beside it, or under it, what it is */
+/* --asked-film: its columns, where a design sets them side by side */
+.asked-film {
+  display: grid;
+  grid-template-columns: var(--asked-film, minmax(0, 1fr));
+  gap: 10px 28px;
+}
+
+.asked-film__words {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+
+.asked-film__title {
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.asked-film__title:lang(hi) {
+  line-height: 1.5;
+}
+
+.asked-film__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  color: var(--ink-2);
+}
+
+.asked-film__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+.asked-film__open .icon-arrow {
+  width: 16px;
+}
+
+@media (hover: hover) {
+  .asked-film__words:hover {
+    --lean: 1;
+  }
+
+  .asked-film__words:hover .asked-film__title {
+    color: var(--clay-600);
+  }
+}
+

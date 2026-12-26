@@ -4,7 +4,7 @@ import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
-import { arrowsAlong } from './arrowsAlong.js';
+import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
 import { useLookUp } from './useLookUp.js';
 import './search-sky.css';
 

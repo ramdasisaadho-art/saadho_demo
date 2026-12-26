@@ -222,11 +222,6 @@
   gap: 18px;
 }
 
-.talk-page__next {
-  --talk-columns: 1;
-  margin-top: 56px;
-}
-
 .talk-page__ask {
   display: grid;
   justify-items: center;
@@ -249,14 +244,5 @@
 @media (min-width: 1024px) {
   .talk-page {
     padding-top: calc(var(--nav-h) + 24px);
-  }
-
-  .talk-page__next {
-    --talk-columns: 3;
-    margin-top: 72px;
-  }
-
-  .talk-page__next .talk-page__name {
-    margin-bottom: 22px;
   }
 }
