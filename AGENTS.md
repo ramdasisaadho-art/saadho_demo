@@ -23,8 +23,9 @@ src/
   nav/ footer/    the header, the phone menu, the bottom bar; the footer
   forms/          the panels, their fields and the sheet they open in
   studies/        designs being tried, and the /study pages that switch between them
+  playground/     components by themselves, and the /playground pages that show them
   lib/ styles/    hooks and helpers; theme.css (colours), tokens.css (everything else), base.css
-checks/           earlier tests, no longer kept up (see 9)
+checks/           earlier tests, no longer kept up (see 10)
 archive/          the React prototype this came from, the animation studies, documents. Frozen
 ```
 
@@ -144,7 +145,41 @@ To work on a design:
   `designs`, and name it in the page's MDX.
 - **Set aside:** take its line out and move its files to `archive/`.
 
-### 9. Leave it cleaner, and check
+### 9. The playground
+
+`/playground` is the collection: every component by itself, living. `/playground/<name>` is one of them, large, with the
+tools to look at it by. Like the studies it is there only in `make dev`: finished pages never import `src/playground`, and
+`make html` leaves it out. A Studies button's page menu leads there.
+
+- **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
+  page's look: how it stands among the page's words and beside its neighbours is half of it.
+- **To add one:** a folder, `src/playground/<name>/`, with a `piece.jsx` in it. Nothing else; it is in the collection by
+  being there. What it may say is at the top of `src/playground/tools/pieces.js`.
+
+  ```jsx
+  export default {
+    about: 'Plays and pauses a film.',
+    on: ['night', 'paper'],
+    states: { paused: {}, near: { as: 'hover' }, playing: { isPlaying: true } },
+    ways: [['paused', 'playing'], ['playing', 'paused']],
+    draw: ({ go, state, ...props }) => <PlayRing {...props} onClick={() => go(props.isPlaying ? 'paused' : 'playing')} />,
+  };
+  ```
+
+- **States** are props. `as: 'hover'` (`active`, `focus-visible`) shows the component's real `:hover` with no pointer on it:
+  write nothing for it in the CSS. The same component goes from state to state, so what is seen on a way is what a page shows.
+- **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand side by side, in the same state, and
+  play the same way together. Once one is picked the others go (to `archive/`, if they are worth keeping).
+- **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
+  `/playground/button?state=all&on=night&tools=0`, `?way=near.pressed&speed=0.1`, and stopped in the middle, `&speed=0&at=0.4`.
+  Speed reaches CSS and `el.animate()`; what a script draws by the clock, and its timers, keep their own pace.
+- **Look at all of it** before it goes to a page: every state on every ground it will lie on, each way at ¹⁄₁₀, reduced
+  motion, a room of 360.
+- **Into the site:** move the component's files to `src/components` or `src/sections/…` (4), and let its `piece.jsx` import it
+  from there. It stays in the collection. There is never a second copy: until a page or a study uses it, it lives in its
+  playground folder; from then on, in the site.
+
+### 10. Leave it cleaner, and check
 
 - Remove dead code, unused CSS and images, and anything written twice. Keep comments true: they say
   why, briefly, in plain words.
