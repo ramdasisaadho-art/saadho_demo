@@ -7,13 +7,14 @@ import { linkTo, wordsFor } from './useShare.js';
 import './share-panel.css';
 
 /* Plain links to where each network takes what is shared: nothing of theirs is on the page */
+// Spaces are written out: some of these apps read a + as a +
+const asked = (words) => Object.entries(words).map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join('&');
 const PLACES = {
-  whatsapp: (url, text) => `https://wa.me/?${new URLSearchParams({ text: `${text}\n${url}` })}`,
-  facebook: (url) => `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({ u: url })}`,
-  x: (url, text) => `https://x.com/intent/tweet?${new URLSearchParams({ url, text })}`,
-  telegram: (url, text) => `https://t.me/share/url?${new URLSearchParams({ url, text })}`,
-  // A mail program reads a + as a +
-  email: (url, text, title) => `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n${url}`)}`,
+  whatsapp: (url, text) => `https://wa.me/?${asked({ text: `${text}\n${url}` })}`,
+  facebook: (url) => `https://www.facebook.com/sharer/sharer.php?${asked({ u: url })}`,
+  x: (url, text) => `https://x.com/intent/tweet?${asked({ url, text })}`,
+  telegram: (url, text) => `https://t.me/share/url?${asked({ url, text })}`,
+  email: (url, text, title) => `mailto:?${asked({ subject: title, body: `${text}\n${url}` })}`,
 };
 /** How far from the button, and from the screen's edges, it stands. */
 const GAP = 10;
@@ -63,7 +64,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
         {line && <p className="share-panel__line t-statement-s" lang={langOf(line.text)}>{line.text}</p>}
         <button type="button" className="share-panel__copy t-body-s" onClick={copy}>
           <PenIcon name="link" />
-          <span role="status">{isCopied ? words.sharing.copied : words.sharing.copy}</span>
+          <span aria-live="polite">{isCopied ? words.sharing.copied : words.sharing.copy}</span>
         </button>
         <ul className="share-panel__places">
           {Object.entries(PLACES).map(([name, to]) => (
