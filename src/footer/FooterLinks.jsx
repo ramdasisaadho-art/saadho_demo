@@ -3,9 +3,9 @@ import { LinkGroups } from '#components/LinkGroups.jsx';
 import { LinkName } from '#components/LinkName.jsx';
 import { Logo } from '#components/Logo.jsx';
 import { Button } from '#components/Button.jsx';
+import { BrandIcon } from '#components/icons/BrandIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
-import { SocialIcon } from './SocialIcon.jsx';
 import './footer-links.css';
 
 /** A list of links, plain (a page's note after its name: LinkName). */
@@ -49,11 +49,11 @@ export function FooterLinks({ footer, year }) {
                 <li key={s.key}>
                   {s.href ? (
                     <a href={s.href} aria-label={s.label} {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
-                      <SocialIcon name={s.key} />
+                      <BrandIcon name={s.key} />
                     </a>
                   ) : (
                     <span aria-label={s.label} role="img">
-                      <SocialIcon name={s.key} />
+                      <BrandIcon name={s.key} />
                     </span>
                   )}
                 </li>

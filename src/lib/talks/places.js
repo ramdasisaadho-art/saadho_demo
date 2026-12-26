@@ -32,6 +32,9 @@ export function together(found, said) {
   return { all, counts };
 }
 
+/** Each talk under its strongest kind of place only: { title: [talk, …], … }, in the order `together` gives. */
+export const byKind = ({ all }) => Object.fromEntries(KINDS.map((kind) => [kind, all.filter(({ places }) => places[0].kind === kind)]));
+
 const placeOf = ({ places }, kind) => places.find((place) => place.kind === kind);
 
 /** Only the talks with one kind of place, which then leads in each of them; without a kind, all. */
