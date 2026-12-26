@@ -170,7 +170,7 @@ export const STUDIES = {
     bar: {
       // In the header's own line, over its one pane of glass: the site's links give it their place
       header: { Bar: BarHeader },
-      // The header draws aside, and only a small leaf of paper stays over the films
+      // A small pebble of paper in the header, which opens where it is: the years, the subjects, the search
       pebble: { Bar: BarPebble },
     },
     // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says

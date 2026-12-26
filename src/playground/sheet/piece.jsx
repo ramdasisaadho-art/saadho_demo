@@ -3,7 +3,10 @@ import { parse } from 'yaml';
 import ask from '/content/forms/ask.yaml?raw';
 import join from '/content/forms/join.yaml?raw';
 import sharedWords from '/content/forms/shared.yaml?raw';
+// Here from the start, where a page fetches them: a way is played from the first press
+import '#forms/AskPanel.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
+import '#forms/JoinPanel.jsx';
 
 const { kind: _, ...shared } = parse(sharedWords);
 const formOf = (name, file) => {

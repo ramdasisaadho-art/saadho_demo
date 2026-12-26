@@ -1,8 +1,7 @@
 /* Words that others take the place of (SwapWords.jsx) */
 .swap-words {
   display: inline-grid;
-  /* Where the shorter ones stand in it: center, in the middle */
-  text-align: var(--swap-align, start);
+  text-align: start;
 }
 
 /* What goes goes first, so the two are never read over each other */

@@ -93,7 +93,7 @@
 }
 
 /* A phone's line is short: what is chosen has two lines, and the year leaves its sign out for it (--year-*: the
-   year's own, YearsFold.jsx and YearsLeaf.jsx) */
+   year's own, YearsFold.jsx) */
 @media (max-width: 599px) {
   .bar-words:has([data-chosen]) {
     --year-sign: none;

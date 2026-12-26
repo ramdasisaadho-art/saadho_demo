@@ -1,0 +1,36 @@
+/* Two faces of one button, one in the other's place (Faces.jsx) */
+.doors-faces {
+  display: grid;
+}
+
+.doors-faces__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: var(--faces-way, row);
+  align-items: center;
+  justify-content: var(--faces-at, center);
+  gap: var(--faces-gap, 10px);
+  transition: opacity var(--dur-quick) var(--ease-tone) var(--dur-quick);
+}
+
+.doors-faces__sign {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.doors-faces:not(.is-copied) > :last-child,
+.doors-faces.is-copied > :first-child {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.doors-faces .doors-faces__face:last-child path {
+  stroke-dasharray: 20 40;
+  stroke-dashoffset: calc(20 * var(--motion));
+}
+
+.doors-faces.is-copied .doors-faces__face:last-child path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-draw) var(--ease-calm) 200ms;
+}

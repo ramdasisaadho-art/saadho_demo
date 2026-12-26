@@ -6,6 +6,8 @@ const UNSTARTED = -1;
 const ENDED = 0;
 const PLAYING = 1;
 const BUFFERING = 3;
+/** How long after its page has come the player may take to say that it plays, in ms: one that may not begin by itself never does. */
+const PATIENCE = 1500;
 
 /** So long a press waits for an answer; after that it needs another (a phone may not let the film begin by itself). */
 const WAITS_MS = 8000;
@@ -25,6 +27,7 @@ let stopOther = null;
  * onEnd:   (stop) => void, at its end: what is to go with it calls stop() itself (may be left out)
  * Returns:
  *   on           the player is there (draw its frame)
+ *   begun        there is something to see in it: until then its still may stay in sight
  *   play(from)   starts it at a second, or goes on with one that was paused
  *   pause()      holds it where it is
  *   isPlaying()  whether it plays right now
@@ -34,6 +37,7 @@ let stopOther = null;
  */
 export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const [from, setFrom] = useState(null);
+  const [begun, setBegun] = useState(false);
   const frame = useRef(null);
   // What it last said it was doing
   const doing = useRef(null);
@@ -73,8 +77,17 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   );
   const pause = useCallback(() => command('pauseVideo'), [command]);
 
+  // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
+  const asked = useRef([]);
+  const onLoad = () => {
+    asked.current = [0, 200, 600, 1200, 1800].map((wait) => setTimeout(() => say({ event: 'listening', id: 1 }), wait));
+    asked.current.push(setTimeout(() => setBegun(true), PATIENCE));
+  };
+
   // YouTube documents no way to do this. Its player lets go of what draws subtitles, and takes it back with the choice
-  // its viewer had made, on or off (tried December 2026). Should it stop listening, the subtitles just stay
+  // its viewer had made, on or off (tried December 2026). Should it stop listening, the subtitles just stay.
+  // What draws them comes some time after the film has begun, on a slow line seconds later, and told before that the
+  // player doesn't hear: so it is told again with every time it tells (below)
   const subtitles = useCallback(
     (shown) => {
       isBare.current = !shown;
@@ -89,16 +102,15 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
       if (e.source !== frame.current?.contentWindow) return;
       let info;
       try {
-        const told = JSON.parse(e.data);
-        info = told?.info;
-        // Its subtitles are there only a moment after it has begun
-        if (told?.event === 'apiInfoDelivery' && isBare.current) subtitles(false);
+        info = JSON.parse(e.data)?.info;
       } catch {
         return;
       }
+      if (info?.currentTime !== undefined && isBare.current) subtitles(false);
       if (info?.currentTime) tell.current.onTime?.(info.currentTime);
       if (info?.playerState !== undefined) {
         doing.current = info.playerState;
+        if (doing.current === PLAYING) setBegun(true);
         // While it waits for more of the film it goes on as it was
         if (doing.current !== BUFFERING) tell.current.onPlaying?.(doing.current === PLAYING);
         // Before it begins it says that it hasn't: that is no answer yet
@@ -111,22 +123,18 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
     window.addEventListener('message', heard);
     return () => {
       window.removeEventListener('message', heard);
+      asked.current.forEach(clearTimeout);
       doing.current = null;
+      setBegun(false);
       tell.current.onPlaying?.(false);
       wait(false);
       if (stopOther === stop) stopOther = null;
     };
   }, [on, stop, wait, subtitles]);
 
-  // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
-  const asked = useRef([]);
-  useEffect(() => () => asked.current.forEach(clearTimeout), []);
-  const onLoad = () => {
-    asked.current = [0, 600, 1800].map((wait) => setTimeout(() => say({ event: 'listening', id: 1 }), wait));
-  };
-
   return {
     on,
+    begun: on && begun,
     play,
     pause,
     isPlaying: () => doing.current === PLAYING,
