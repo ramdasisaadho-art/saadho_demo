@@ -6,7 +6,15 @@ import { PriceSpoken } from '#studies/process/PriceSpoken.jsx';
 const drawn = (Figure) => ({ figure }) => <Figure figure={figure} />;
 
 export default {
+  title: 'Price of a program',
   about: 'A step’s figure: what it is, the amount, and whom it is for. The first is the site’s own.',
+  group: 'Program pages',
+  uses: {
+    named: '/programs/mahashivratri',
+    joined: '/study/programs/mahashivratri?price=joined',
+    beneath: '/study/programs/mahashivratri?price=beneath',
+    spoken: '/study/programs/mahashivratri?price=spoken',
+  },
   on: ['paper', 'sand'],
   states: {
     whole: { figure: { label: 'Contribution', amount: '₹13,000', unit: 'per sadhak' } },

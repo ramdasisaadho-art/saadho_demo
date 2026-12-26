@@ -18,7 +18,10 @@ const near = (Asked) => ({ of = 'a plain reason' }) => (
 );
 
 export default {
+  title: 'Next: questions others asked',
   about: 'Questions other seekers brought. One is pressed, and the film that answers it unfolds under it.',
+  group: 'After a talk',
+  uses: { voice: '/study/talks/the-mask-has-become-your-identity?next=asked' },
   on: ['paper', 'sand'],
   states: Object.fromEntries(['a plain reason', 'goes on', 'in Hindi', 'long titles'].map((of) => [of, { of }])),
   wide: true,

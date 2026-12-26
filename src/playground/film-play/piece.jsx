@@ -5,7 +5,10 @@ const talk = { id: 'authenticity-leads-to-bliss', title: 'Authenticity leads to 
 const film = { on: false, play: () => {} };
 
 export default {
+  title: 'Play sign on a film',
   about: 'The round sign to play, in the corner of a film’s still.',
+  group: 'Films and playing',
+  uses: '/talks',
   on: ['paper', 'night'],
   states: { 'at rest': {}, near: { as: 'hover' }, pressed: { as: 'hover active' }, 'by keyboard': { as: 'focus-visible' }, 'watched in part': { done: 40 } },
   ways: [['at rest', 'near'], ['near', 'pressed'], ['near', 'at rest']],

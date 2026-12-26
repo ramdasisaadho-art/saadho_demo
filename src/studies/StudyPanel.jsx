@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { bringIntoSight, useIsThere } from './onPage.js';
 import { PartOutline } from './PartOutline.jsx';
+import { usePiecesOf } from './piecesOf.js';
 import { choose } from './study.js';
 import { wordsOf } from './wordsOf.js';
 import './study-panel.css';
@@ -128,6 +129,7 @@ function Designs({ row, onBack }) {
   const [isOutlined, outline] = useState(true);
   const isThere = useIsThere(at);
   const isPart = Boolean(path);
+  const pieces = usePiecesOf(group);
   const scroller = useRef(null);
 
   // Its part comes into sight as it is opened, and stays there with a design so much shorter that one would be left behind
@@ -180,6 +182,17 @@ function Designs({ row, onBack }) {
           );
         })}
       </div>
+      {pieces.length > 0 && (
+        <div className="study-panel__foot study-panel__pieces">
+          <p className="t-meta tool__quiet">In the playground</p>
+          {pieces.map(({ title, href }) => (
+            <a key={href} className="tool__press t-meta" href={href}>
+              {title}
+              <span className="tool__chevron tool__quiet" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      )}
       {isOutlined && isThere && <PartOutline at={at} name={name} />}
     </>
   );

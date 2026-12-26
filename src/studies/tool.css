@@ -6,6 +6,8 @@
   /* What a hand presses, and its room at the sides */
   --step: 30px;
   --aside: 10px;
+  /* The theme's glass with hardly any colour left in it, whatever the theme */
+  --tool-glass: oklch(from var(--glass-smoky) l 0.006 h);
   --tool-lit: color-mix(in srgb, var(--on-dark) 10%, transparent);
   color: var(--on-dark);
   text-align: start;
@@ -25,7 +27,7 @@
 }
 
 .tool__glass {
-  background: color-mix(in srgb, var(--glass-smoky) 86%, transparent);
+  background: color-mix(in srgb, var(--tool-glass) 88%, transparent);
   backdrop-filter: var(--glass-smoky-filter);
   border: 1px solid var(--line-dark);
 }
@@ -47,8 +49,9 @@
   cursor: pointer;
 }
 
+/* Once a key is used, what the pointer happens to rest on isn't lit, until it moves again (useKeysOrPointer.js) */
 @media (hover: hover) {
-  .tool__press:hover {
+  .tool:not([data-keys]) .tool__press:hover {
     background: var(--tool-lit);
   }
 }
@@ -66,4 +69,46 @@
 .tool__chevron--back {
   margin-inline: 2px 0;
   rotate: 225deg;
+}
+
+/* A page that is all a tool's (the playground) */
+.tool-page {
+  max-width: 1280px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+body:has(.tool-page) {
+  --tool-page: oklch(from var(--glass-smoky) 0.235 0.004 h);
+  background: var(--tool-page);
+}
+
+.tool__title {
+  font: var(--font-body);
+}
+
+/* Whether a design is on the site (lit), being tried (a ring), or was not picked (a dim dot) */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--on-dark-2);
+  border-radius: 50%;
+}
+
+.status[data-status='On the site']::before {
+  border-color: var(--ochre);
+  background: var(--ochre);
+}
+
+.status[data-status='Not picked']::before {
+  border-color: transparent;
+  background: var(--line-dark);
 }

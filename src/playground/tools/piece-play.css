@@ -3,44 +3,47 @@
   --stages-h: min(56dvh, 34rem);
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 1280px;
-  margin-inline: auto;
-  padding: 20px var(--gutter) 56px;
+  gap: 14px;
+  padding-block: 14px 12px;
 }
 
-.piece-play__head {
+.piece-play__head > .choices {
+  margin-top: 10px;
+}
+
+.piece-play__ways {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc(-1 * var(--aside));
+}
+
+.piece-play__head > .tool__title {
+  margin-top: 6px;
+}
+
+.piece-play__about {
+  max-width: 46rem;
+  text-wrap: wrap;
+}
+
+.piece-play__places {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 18px;
+  align-items: center;
+  gap: 0 4px;
 }
 
-.piece-play__back,
-.piece-play__about {
-  color: var(--ink-2);
-}
-
-.piece-play__about {
-  flex-basis: 100%;
-}
-
-/* The way back to the site, at the end of the line */
-.t-heading + .piece-play__back {
-  margin-left: auto;
-}
-
-@media (hover: hover) {
-  .piece-play__back:hover {
-    color: var(--clay-600);
-  }
+.piece-play__place {
+  text-decoration: underline;
+  text-decoration-color: var(--line-dark);
+  text-underline-offset: 3px;
 }
 
 /* A room wider than there is here is looked over sideways */
 .piece-play__stage {
   overflow: auto hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-sm);
 }
 
 .piece-play__room {
@@ -52,19 +55,5 @@
 
 .piece-play__wrong {
   padding: var(--gutter);
-  color: var(--clay-600);
-}
-
-/* A phone keeps the piece in sight while the tools are used */
-@media (max-width: 640px) {
-  .piece-play {
-    --stages-h: 40dvh;
-    padding-inline: 16px;
-  }
-
-  .piece-play__stage {
-    position: sticky;
-    z-index: 1;
-    top: 8px;
-  }
+  color: var(--ochre);
 }

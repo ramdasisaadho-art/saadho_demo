@@ -1,82 +1,118 @@
 /* The whole collection (Collection.jsx) */
 .collection {
-  max-width: 1280px;
-  margin-inline: auto;
-  padding: 32px var(--gutter) 72px;
+  padding-bottom: 72px;
 }
 
+/* What finds one stays at hand */
 .collection__head {
+  position: sticky;
+  z-index: var(--z-page-bar);
+  top: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 28px;
+  align-items: center;
+  gap: 4px 12px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 14px calc(var(--gutter) - var(--aside)) 12px;
+  background: var(--tool-page);
 }
 
-.collection__back,
-.collection__name {
-  color: var(--ink-2);
+.collection__search {
+  flex: 0 1 15rem;
+  min-width: 9rem;
+  min-height: var(--step);
+  margin-left: auto;
+  padding-inline: 14px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  color-scheme: dark;
 }
 
-@media (hover: hover) {
-  .collection__back:hover,
-  .collection__name:hover {
-    color: var(--clay-600);
-  }
+.collection__search::placeholder {
+  color: var(--on-dark-2);
+}
+
+.collection__group {
+  margin-top: 26px;
+}
+
+.collection__title {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .collection__all {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(16.5rem, 100%), 1fr));
   gap: 24px 20px;
 }
 
+/* The whole of it leads on; its name says where to */
 .collection__one {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   min-width: 0;
+  scroll-margin-top: 120px;
 }
 
-.collection__stage {
-  --stage-pad: 8px 24px;
-  width: 100%;
-  height: 14rem;
+.collection__one:has(:focus-visible) {
+  outline: 2px solid var(--ochre);
+  outline-offset: 6px;
+  border-radius: var(--r-sm);
+}
+
+.collection__one :focus-visible {
+  outline: none;
+}
+
+.collection__name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.collection__told {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 12px;
+  padding-top: 9px;
+}
+
+.collection__new {
+  margin-left: 8px;
+  color: var(--ochre);
+}
+
+/* Its beginning: all of it is on its own page */
+.collection__about {
+  display: -webkit-box;
+  grid-column: 1 / -1;
+  margin-top: 2px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  text-wrap: wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.collection__name {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
+.collection__unsorted {
+  margin-bottom: 12px;
 }
 
-.collection__wrong {
-  padding: 24px;
-  color: var(--clay-600);
+.collection__none {
+  padding-block: 48px;
 }
 
-/* A phone has two beside each other, everything a little smaller, so that they are all seen soon */
 @media (max-width: 640px) {
-  .collection {
-    padding-inline: 16px;
+  .collection__search {
+    flex: 1 1 100%;
+    order: 1;
+    margin-inline: var(--aside);
   }
 
-  .collection__all {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .collection__stage {
-    --stage-pad: 8px 14px;
-    height: 8rem;
-  }
-
-  /* Not a screen of its own: Safari zooms what is in it, but not its size */
-  .collection__stage:not(iframe) {
-    zoom: 0.8;
-    height: 10rem;
+  .collection__head > .choices {
+    order: 2;
   }
 }

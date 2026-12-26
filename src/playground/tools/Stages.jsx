@@ -34,7 +34,7 @@ export function Stages({ piece, look }) {
     if (!way?.split('.').includes(state)) window.parent.dispatchEvent(new CustomEvent('playground:go', { detail: state }));
   }, [way]);
 
-  const versions = these(look.version, look.versions);
+  const versions = look.shown;
   const grounds = these(look.on, look.grounds);
   const states = onWay ? [onWay] : these(look.state, look.states);
   return (
@@ -42,6 +42,7 @@ export function Stages({ piece, look }) {
       className="stages"
       data-wide={piece.wide}
       data-rows={(!piece.wide && states.length > 1 && versions.length * grounds.length > 1) || undefined}
+      data-pair={(piece.wide === 'page' && versions.length === 2 && states.length * grounds.length === 1) || undefined}
       style={{ '--states': states.length }}
     >
       {versions.flatMap((version) =>

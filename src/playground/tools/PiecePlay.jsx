@@ -1,11 +1,14 @@
 import './asIf.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NO_THEME } from '#studies/choiceGroups.js';
+import { useKeysOrPointer } from '#studies/useKeysOrPointer.js';
 import { BACK } from './back.js';
 import { NO_ROOM, sayState, useLook } from './look.js';
-import { pieceNamed, titleOf } from './pieces.js';
+import { pieceNamed } from './pieces.js';
+import { markSeen } from './seen.js';
 import { Stages } from './Stages.jsx';
 import { Tools } from './Tools.jsx';
+import { Versions } from './Versions.jsx';
 import './piece-play.css';
 
 /** One piece's page: the piece, large, and the tools to look at it by. */
@@ -17,7 +20,7 @@ export default function PiecePlay({ name }) {
       set({ wrong: error.message });
     });
   }, [name]);
-  if (wrong) return <p className="piece-play__wrong t-body">{wrong}</p>;
+  if (wrong) return <p className="tool tool-page piece-play__wrong t-body">{wrong}</p>;
   return piece ? <Play piece={piece} /> : null;
 }
 
@@ -26,6 +29,9 @@ function Play({ piece }) {
   const frame = useRef(null);
   const [first] = look.states;
   useTheme(look.theme.current);
+  useEffect(() => {
+    if (look.hasTools) markSeen(piece.name);
+  }, [look.hasTools, piece.name]);
 
   const tell = useCallback((what, detail) => (frame.current?.contentWindow ?? window).dispatchEvent(new CustomEvent(`playground:${what}`, { detail })), []);
   const move = useCallback((state) => {
@@ -41,18 +47,42 @@ function Play({ piece }) {
 
   if (!look.hasTools) return <main id="main"><Stages piece={piece} look={look} /></main>;
   return (
-    <main id="main" className="piece-play">
-      <header className="piece-play__head">
-        <a className="piece-play__back t-meta" href="/playground">Playground</a>
-        <h1 className="t-heading">{titleOf(piece.name)}</h1>
-        <a className="piece-play__back t-meta" href={BACK}>Back to the site</a>
-        {piece.about && <p className="piece-play__about t-body-s">{piece.about}</p>}
-      </header>
+    <main id="main" className="tool-page piece-play">
+      <Head piece={piece} look={look} />
       <div className="piece-play__stage">
         {look.room === NO_ROOM && !piece.screen ? <Stages piece={piece} look={look} /> : <Room width={look.room} frame={frame} />}
       </div>
       <Tools look={look} move={move} tell={tell} />
     </main>
+  );
+}
+
+/** What it is, where it stands, and which of its versions are on show. */
+function Head({ piece, look }) {
+  const { name, title, about, status, places } = piece;
+  const head = useRef(null);
+  useKeysOrPointer(head);
+  return (
+    <header className="tool play-tool piece-play__head" ref={head}>
+      <nav className="piece-play__ways">
+        <a className="tool__press tool__quiet t-meta" href={`/playground#${name}`}>
+          <span className="tool__chevron tool__chevron--back" aria-hidden="true" /> Playground
+        </a>
+        <a className="tool__press tool__quiet t-meta" href={BACK}>The site</a>
+      </nav>
+      <h1 className="tool__title">{title}</h1>
+      {about && <p className="piece-play__about t-meta tool__quiet">{about}</p>}
+      <div className="piece-play__places">
+        <p className="status t-meta" data-status={status}>{status}{places.length ? ':' : status === 'Being tried' && ' here'}</p>
+        {places.map(({ version, address, isSite }) => (
+          <a key={`${version} ${address}`} className="tool__press piece-play__place t-meta" href={address}>
+            {[version, isSite ? 'on the page' : 'in its study'].filter(Boolean).join(', ')}
+            <span className="tool__chevron" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+      {look.versions.length > 1 && <Versions look={look} isOne={piece.screen} />}
+    </header>
   );
 }
 

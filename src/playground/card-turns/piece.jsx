@@ -49,7 +49,9 @@ const among = (Cards, first = TALKS.slice(0, 1)) =>
   };
 
 export default {
+  title: 'Card: the film leads',
   about: 'A talk’s card on a desktop, five ways to stand and to open, in all of which the film leads. On a phone they are one.',
+  group: 'Cards',
   on: ['paper'],
   states: { closed: {}, near: { as: 'hover' }, open: { open: KALI }, 'nothing asked': { open: LONELY }, 'no summary': { open: POWER } },
   ways: [['closed', 'open'], ['open', 'closed']],

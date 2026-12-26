@@ -21,7 +21,10 @@ const drawn = (look) => ({ go, state, ...props }) => (
 );
 
 export default {
+  title: 'Next: a mala through the years',
   about: 'What comes after a talk: its subject as a mala through the years.',
+  group: 'After a talk',
+  uses: { held: '/study/talks/the-mask-has-become-your-identity?next=thread' },
   on: ['paper'],
   states: Object.fromEntries(Object.keys(samples).map((name) => [name, {}])),
   screen: true,

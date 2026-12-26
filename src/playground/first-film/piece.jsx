@@ -26,7 +26,10 @@ const onPage = (First) => ({ film, goOn }) => (
 );
 
 export default {
+  title: 'The newest film, large',
   about: 'The newest film, first and large on the talks’ page: how much it says of itself. “sentence” is the one the page has.',
+  group: 'Cards',
+  uses: { sentence: '/talks' },
   on: ['paper'],
   states: {
     'the newest': { film: FILMS.newest },

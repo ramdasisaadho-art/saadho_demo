@@ -57,7 +57,9 @@ const shown = (Finds) =>
   };
 
 export default {
+  title: 'Found: with more room than the card',
   about: 'What a search finds: each film says why it is here, and opened it has more room than its card.',
+  group: 'Search results',
   on: ['paper'],
   states: {
     bakti: { asked: 'bakti' },

@@ -1,5 +1,5 @@
 ---
-import { PIECE_NAMES, titleOf } from './pieces.js';
+import { PIECE_NAMES, toldOf } from './pieces.js';
 import PiecePlay from './PiecePlay.jsx';
 import PlaygroundLayout from './PlaygroundLayout.astro';
 
@@ -8,6 +8,6 @@ export const getStaticPaths = () => PIECE_NAMES.map((name) => ({ params: { name 
 const { name } = Astro.params;
 ---
 
-<PlaygroundLayout title={`Playground: ${titleOf(name)}`}>
+<PlaygroundLayout title={`Playground: ${toldOf(name).title}`}>
   <PiecePlay client:only="react" name={name} />
 </PlaygroundLayout>

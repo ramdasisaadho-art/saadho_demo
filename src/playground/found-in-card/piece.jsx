@@ -4,7 +4,9 @@ import { FoundStage } from './FoundStage.jsx';
 const drawn = (Finds) => ({ asked, opened, only }) => <FoundStage Finds={Finds} asked={asked} opened={opened} only={only} />;
 
 export default {
+  title: 'Found: told in the card',
   about: 'A talk that a search found: why it is here, in one line, and all of it once the card is opened in its own place.',
+  group: 'Search results',
   on: ['paper', 'sand'],
   states: {
     bakti: { asked: 'bakti' },

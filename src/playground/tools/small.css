@@ -1,0 +1,27 @@
+/* A piece in its small frame (Small.jsx) */
+.small {
+  position: relative;
+  height: 11.5rem;
+  overflow: hidden;
+  contain: strict;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-sm);
+}
+
+/* Drawn as wide as it likes to be, and made small whole: what is fixed to the screen stays in here too */
+.small__room {
+  --stage-pad: 24px;
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  width: var(--natural);
+  height: calc(100% / var(--scale));
+  scale: var(--scale);
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.small__wrong {
+  padding: 16px;
+  color: var(--ochre);
+}

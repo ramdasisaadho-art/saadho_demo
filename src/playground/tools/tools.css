@@ -1,15 +1,67 @@
-/* The tools under the piece (Tools.jsx) */
+/* The tools at the foot of the window (Tools.jsx) */
 .play-tools {
-  --target: 34px;
+  position: sticky;
+  z-index: var(--z-studies);
+  bottom: 12px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-height: 60dvh;
+  padding: 8px 8px 4px;
+  border-radius: var(--r-md);
+  overflow-y: auto;
 }
 
-@media (pointer: coarse) {
-  .play-tools {
-    --target: 44px;
+.play-tools__player {
+  align-items: center;
+}
+
+/* The first thing one wants to press */
+.play-tools__play {
+  flex: none;
+  min-width: 5rem;
+  margin-right: .5rem;
+  border-radius: var(--r-pill);
+  background: var(--ochre);
+  color: var(--bark);
+}
+
+@media (hover: hover) {
+  .tool:not([data-keys]) .play-tools__play:hover {
+    background: color-mix(in srgb, var(--ochre), var(--on-dark) 25%);
   }
+}
+
+.play-tools__sign {
+  border: solid transparent;
+  border-width: 4.5px 0 4.5px 8px;
+  border-left-color: currentcolor;
+}
+
+.play-tools__more {
+  align-self: flex-start;
+}
+
+/* Beside a choice, and no part of it */
+.play-tools__check {
+  margin-left: 12px;
+}
+
+.play-tools__check::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentcolor;
+  border-radius: 3px;
+}
+
+.play-tools__check:has(:checked) {
+  background: none;
+  color: var(--on-dark);
+}
+
+.play-tools__check:has(:checked)::before {
+  background: currentcolor;
 }
 
 .through {
@@ -17,7 +69,7 @@
   flex: 1 1 16rem;
   align-items: center;
   gap: 14px;
-  min-height: var(--target);
+  min-height: var(--step);
   padding-inline: 12px;
 }
 
@@ -25,11 +77,34 @@
   flex: 1;
   min-width: 8rem;
   max-width: 26rem;
-  accent-color: var(--clay-600);
+  accent-color: var(--ochre);
+  color-scheme: dark;
 }
 
 .through__time {
-  min-width: 9em;
-  color: var(--ink-3);
+  min-width: 11em;
   font-variant-numeric: tabular-nums;
+}
+
+/* A phone keeps the piece in sight: each choice is one line, looked over sideways */
+@media (max-width: 640px) {
+  .play-tools > .choices {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .play-tools .choices__label {
+    width: 3.75rem;
+    padding: 0;
+  }
+
+  .play-tools .choices__row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .play-tools .choices__row > * {
+    flex: none;
+  }
 }

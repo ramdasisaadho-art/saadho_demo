@@ -15,6 +15,17 @@
   --stage-least: 100%;
 }
 
+/* Two parts of a page to compare: beside each other, each as wide as the page and made half as large */
+@media (min-width: 640px) {
+  .stages[data-pair] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stages[data-pair] .stage__room {
+    zoom: .5;
+  }
+}
+
 .stages .stage {
   min-height: min(13rem, 100dvh);
 }

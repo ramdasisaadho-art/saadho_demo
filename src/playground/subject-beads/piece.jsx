@@ -19,7 +19,10 @@ const row = (light) => ({ go, state, lit = null }) => (
 );
 
 export default {
+  title: 'Subjects as beads',
   about: 'Subjects on beads of dark glass, under the talks’ search. The one that is chosen is lit.',
+  group: 'Finding a talk',
+  uses: { dawn: ['/talks', '/study/talks?tags=beads'] },
   on: ['painting', 'night'],
   states: {
     [REST]: {},

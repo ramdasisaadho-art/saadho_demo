@@ -26,7 +26,10 @@ const over = (Hush) => ({ isOver = true, of = 'goes on', go }) => {
 };
 
 export default {
+  title: 'Next: a silence, then one film',
   about: 'After a film: dusk, one ripple, a silence, then the next film in its place. Nothing plays by itself.',
+  group: 'After a talk',
+  uses: { moon: '/study/talks/the-mask-has-become-your-identity?next=hush' },
   on: ['paper'],
   states: { over: {}, 'at rest': { isOver: false }, ...Object.fromEntries(Object.keys(talks).slice(1).map((of) => [of, { of }])) },
   ways: [['at rest', 'over']],
