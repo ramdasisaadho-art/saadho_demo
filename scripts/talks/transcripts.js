@@ -20,7 +20,8 @@ import { confidenceOf, whyNot } from './worth.js';
 
 const FOLDER = 'content/transcripts';
 const HELP = 'node scripts/talks/transcripts.js --auto <folder> --uploaded <folder> [slug …] [--again] [--dry]';
-const LANGUAGE_CODES = { en: ['en', 'en-IN', 'en-US', 'en-GB'], hi: ['hi'] };
+/** Which of YouTube's codes are which language, for captions put up with the film. */
+export const LANGUAGE_CODES = { en: ['en', 'en-IN', 'en-US', 'en-GB'], hi: ['hi'] };
 
 function readArguments(argv) {
   const args = { slugs: [], flags: new Set(), values: {} };
@@ -36,7 +37,7 @@ function readArguments(argv) {
 }
 
 /** The captions in a folder, by film: Map of id → { <code>: path }, for "<id>.<code>.json3". */
-function captionsIn(folder) {
+export function captionsIn(folder) {
   const films = new Map();
   for (const name of existsSync(folder) ? readdirSync(folder) : []) {
     const m = /^(.+?)\.([A-Za-z-]+)\.json3$/.exec(name);
@@ -68,35 +69,41 @@ function wanted(talk, uploaded, auto) {
   return found;
 }
 
-export async function run(argv) {
-  const args = readArguments(argv);
-  const auto = captionsIn(args.values.auto);
-  const uploaded = captionsIn(args.values.uploaded);
-  const talks = [...readTalkFiles().values()].filter((t) => !args.slugs.length || args.slugs.includes(t.slug)).map((t) => ({ slug: t.slug, ...t.data }));
-  mkdirSync(FOLDER, { recursive: true });
-
+/**
+ * Makes the transcripts of `talks` ([{ slug, language, youtube, … }]) from the captions in the two
+ * maps (see captionsIn). A file that is there is left alone (a raw one is made again with `again`).
+ * Returns { made, off, same, better, without }: lists of names, as the run below prints them.
+ */
+export function makeTranscripts({ talks, auto, uploaded, again = false, dry = false, folder = FOLDER }) {
+  if (!dry) mkdirSync(folder, { recursive: true });
   const report = { made: [], off: [], same: 0, better: [], without: [] };
   for (const talk of talks) {
     const todo = wanted(talk, uploaded.get(talk.youtube), auto.get(talk.youtube));
     if (!todo.length) report.without.push(talk.slug);
     for (const want of todo) {
-      const path = `${FOLDER}/${want.name}.yaml`;
+      const path = `${folder}/${want.name}.yaml`;
       const there = existsSync(path) ? parse(readFileSync(path, 'utf8')) : null;
-      if (there && !(args.flags.has('again') && there.state === 'raw')) {
+      if (there && !(again && there.state === 'raw')) {
         report.same++;
         if (there.source !== want.source) report.better.push(`${want.name} (has ${there.source}, ${want.source} captions are there now)`);
         continue;
       }
-      const cues = readCaptions(want.path);
-      const lines = linesOf(cues);
+      const lines = linesOf(readCaptions(want.path));
       const reason = lines.length
         ? whyNot({ lines, language: want.language, confidence: want.source === 'youtube-auto' ? confidenceOf(want.path) : null })
         : 'There are no words in these captions.';
       const data = { state: reason ? 'off' : 'raw', language: want.language, source: want.source, fetched: dayOf(want.path), ...(reason ? { note: reason } : { lines }) };
-      if (!args.flags.has('dry')) writeFileSync(path, new Document(data).toString({ lineWidth: 0, indentSeq: true }));
+      if (!dry) writeFileSync(path, new Document(data).toString({ lineWidth: 0, indentSeq: true }));
       (reason ? report.off : report.made).push(reason ? `${want.name}: ${reason}` : want.name);
     }
   }
+  return report;
+}
+
+export async function run(argv) {
+  const args = readArguments(argv);
+  const talks = [...readTalkFiles().values()].filter((t) => !args.slugs.length || args.slugs.includes(t.slug)).map((t) => ({ slug: t.slug, ...t.data }));
+  const report = makeTranscripts({ talks, auto: captionsIn(args.values.auto), uploaded: captionsIn(args.values.uploaded), again: args.flags.has('again'), dry: args.flags.has('dry') });
 
   const out = (text) => console.log(text);
   out(`${talks.length} talks. Made ${report.made.length} transcripts and ${report.off.length} that are state: off. ${report.same} files were there already and are as they are. ${report.without.length} talks have no captions.`);

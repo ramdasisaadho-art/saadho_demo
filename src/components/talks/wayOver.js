@@ -29,9 +29,10 @@ export function watchTheWayOver() {
     // Back and forward go to where one was, which may be far down the page
     if (e.activation?.navigationType === 'traverse') return e.viewTransition.skipTransition();
     picture = pictureOf(new URL(e.activation.entry.url).pathname);
-    if (!picture || !onScreen(picture)) return;
+    if (picture && onScreen(picture)) picture.dataset.goesOver = '';
+    // With no picture to go over, the one film melts into the other where it stands, if it is in sight
+    else if (onScreen(document.querySelector('.talk-page__film'))) return;
     page.dataset.wayOver = '';
-    picture.dataset.goesOver = '';
   };
   // The page may be come back to as it was left
   const come = () => {

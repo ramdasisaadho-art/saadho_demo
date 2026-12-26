@@ -219,6 +219,8 @@ next:
   asked: Also asked
   # The way to the full talk it was cut from, in every design, beside those that come next
   fullTalk: The full talk, {length}
+  # On the line of the full talk, under the part that this talk is
+  thisPart: This talk
 
 # Reading what is said, beside the film (the feature "read")
 read:

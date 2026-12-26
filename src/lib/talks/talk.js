@@ -10,7 +10,7 @@ const words = (what) => z.string().trim().min(1, `is empty. ${what}`);
 const keys = (name, min, max) =>
   z
     .array(z.string().min(1, 'has an empty place'), {
-      error: (issue) => (issue.code === 'invalid_type' ? `is a list, like [${name === 'topics' ? 'mind, emotions' : 'anger, peace'}]` : undefined),
+      error: (issue) => (issue.code === 'invalid_type' ? `${issue.input === undefined ? 'is missing' : 'is not a list'}: write it like ${name}: [${name === 'topics' ? 'mind, emotions' : 'anger, peace'}]` : undefined),
     })
     .min(min, `has none: a talk has at least ${min} of them`)
     .max(max, { error: (issue) => `has ${issue.input.length}, and a talk has at most ${max}. Keep the ones that say most` })
@@ -31,7 +31,12 @@ const fullTalk = z.preprocess(
 );
 
 export const talk = strictObject('A talk', {
-  youtube: z.string().regex(/^[\w-]{11}$/, 'is the 11 letters after v= in the YouTube address, like "wcjvAjEM0LU"'),
+  youtube: z.string({ error: 'is the 11 letters after v= in the YouTube address, like wcjvAjEM0LU' }).regex(/^[\w-]{11}$/, {
+    error: (issue) => {
+      const given = /(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/.exec(issue.input)?.[1];
+      return given ? `is the whole address. Write only the 11 letters: youtube: ${given}` : 'is the 11 letters after v= in the YouTube address, like "wcjvAjEM0LU"';
+    },
+  }),
   title: words('Every talk needs its title'),
   // What the title's tail said that a reader would miss: "ASK #59", "Part 2"
   subtitle: words('Leave it out if there is none').optional(),
@@ -54,6 +59,6 @@ export const talk = strictObject('A talk', {
   questions: z.array(words('Leave a question out rather than empty')).min(1, 'is empty: leave it out if there are none').optional(),
   // Which of YouTube's three still frames of the film to use, when the picked one is a poor one
   still: z.union([z.literal(1), z.literal(2), z.literal(3)], { error: "is 1, 2 or 3: which of YouTube's three frames" }).optional(),
-  // Reachable, but left out of lists and search engines until it is ready
+  // Left out of the lists, the search and the built site until it is ready; while you work (make dev) it has its page
   draft: z.boolean().optional(),
 });

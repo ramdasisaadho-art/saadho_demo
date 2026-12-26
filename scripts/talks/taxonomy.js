@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
-/* The sheet names topics and tags as words; the files use their keys (content/site/taxonomy.yaml). */
+/* The sheet names topics and tags as words; the files use their keys (content/site/taxonomy.yaml).
+   `readSubjects` gives the file whole, for what has to look through every subject (subjects.js). */
 
 // Names the sheet used that the site has changed
 const RENAMED_TAGS = { Emotions: 'Feelings', 'Fear-Depression': 'Fear & Depression' };
@@ -18,4 +19,10 @@ export function readTaxonomy(path = 'content/site/taxonomy.yaml') {
     topic: (name) => topicKeys.get(lower(name)),
     tag: (name) => tagKeys.get(lower(RENAMED_TAGS[name.trim()] ?? name)),
   };
+}
+
+/** { topics: [{ key, name, tags }], tags: [{ key, name, also }] }, as the file has them. */
+export function readSubjects(path = 'content/site/taxonomy.yaml') {
+  const { topics, tags } = parse(readFileSync(path, 'utf8'));
+  return { topics, tags: tags.map((tag) => ({ ...tag, also: tag.also ?? [] })) };
 }
