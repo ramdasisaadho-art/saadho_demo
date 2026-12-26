@@ -1,5 +1,7 @@
 import { cx } from '#lib/cx.js';
+import { moveByArrows } from './moveByArrows.js';
 import './subject-list.css';
+import './subject-rows.css';
 
 const linkOf = ({ count, on, link }) => (count || on ? link : { 'aria-disabled': true });
 
@@ -15,24 +17,29 @@ const linkOf = ({ count, on, link }) => (count || on ? link : { 'aria-disabled':
  * tagLinks:   the same, each to choose
  * tags:       under the open topic, its tags to choose
  * small:      closer rows, for a margin
+ * rows:       a line to each, its tags beside it (subject-rows.css), and the arrow keys go through them. A topic
+ *             may say `begins`: room before it, and `among`: on show with others
+ * What is on show says so (data-first), for a sheet that is opened by the keyboard.
  */
-export function SubjectList({ everything, saved, topics, tagNames = false, tagLinks = false, tags = false, small = false, className }) {
-  const name = cx('subject-list__name', small ? 't-highlight' : 't-heading');
+export function SubjectList({ everything, saved, topics, tagNames = false, tagLinks = false, tags = false, small = false, rows = false, className }) {
+  const name = cx('subject-list__name', small || rows ? 't-highlight' : 't-heading');
   return (
-    <ul className={cx('subject-list', small && 'subject-list--small', className)}>
+    <ul className={cx('subject-list', small && 'subject-list--small', rows && 'subject-list--rows', className)} onKeyDown={rows ? moveByArrows : undefined}>
       {[everything, saved].filter(Boolean).map((row) => (
         <li key={row.name} className="subject-list__item">
-          <a className="subject-list__row" {...row.link}>
+          <a className="subject-list__row" data-first={row.on || undefined} {...row.link}>
             <span className={name}>{row.name}</span>
             <span className="subject-list__count t-body-s">{row.count}</span>
           </a>
         </li>
       ))}
       {topics.map((topic) => (
-        <li key={topic.key} className="subject-list__item">
+        <li key={topic.key} className={cx('subject-list__item', topic.begins && 'begins')}>
           <a
-            className={cx('subject-list__row', topic.open && 'is-open', tagLinks && topic.tags.length > 0 && 'has-words')}
+            className={cx('subject-list__row', topic.open && 'is-open', topic.among && 'is-among', tagLinks && topic.tags.length > 0 && 'has-words')}
+            data-key={topic.key}
             data-in-sight={topic.open || undefined}
+            data-first={topic.on || topic.among || (topic.open && !tagLinks) || undefined}
             {...linkOf(topic)}
           >
             <span className={name}>{topic.name}</span>
@@ -43,7 +50,7 @@ export function SubjectList({ everything, saved, topics, tagNames = false, tagLi
             <ul className="subject-list__words t-body-s">
               {topic.tags.map((tag) => (
                 <li key={tag.key}>
-                  <a className="subject-list__word" {...linkOf(tag)}>
+                  <a className="subject-list__word" data-key={tag.key} data-first={tag.on || undefined} {...linkOf(tag)}>
                     <span>{tag.name}</span>
                   </a>
                 </li>
