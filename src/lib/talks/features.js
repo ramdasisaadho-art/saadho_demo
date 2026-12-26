@@ -31,6 +31,7 @@ const words = (thing, names) => strictObject(thing, Object.fromEntries(names.spl
 export const talksPage = strictObject('The talks page', {
   features,
   first: z.array(z.string(), { error: 'is a list of subjects, like [anger, love]: those offered first' }).min(1, 'is empty: these are the subjects offered first'),
+  short: z.record(z.string(), line, { error: 'is a list of subjects and their short names, like fear-depression: Fear' }),
   titleOn: line,
   descriptionOn: line,
   sentence: words('The sentence', 'talksOn hi en short medium long change takeOff'),
