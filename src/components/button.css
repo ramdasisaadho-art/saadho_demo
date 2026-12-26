@@ -131,6 +131,64 @@
   background-color: color-mix(in srgb, var(--clay-600) 9%, transparent);
 }
 
+/* Gold, and a fine line beside it: what is wanted first in a small paper that has its signs on gold (sharing). Flat, as
+   those are. Near, a light comes up in the gold from its middle, as in a lamp, and a fine clay line round it; pressed, the
+   light goes and the gold is deeper. The one in a line fills with a breath of the same gold */
+.btn--gold,
+.btn--line {
+  color: var(--clay-700);
+}
+
+.btn--gold {
+  background-color: color-mix(in srgb, var(--pigment-gold) 38%, var(--paper-sheet));
+}
+
+.btn--gold::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(56% 120% at 50% 50%, color-mix(in srgb, var(--surface) 62%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+.btn--line {
+  border-color: color-mix(in srgb, var(--pigment-umber) 34%, transparent);
+}
+
+@media (hover: hover) {
+  .btn--gold:hover {
+    border-color: var(--clay-outline);
+    color: var(--clay-600);
+  }
+
+  .btn--gold:hover::before {
+    opacity: 1;
+  }
+
+  .btn--line:hover {
+    border-color: var(--clay-outline);
+    background-color: color-mix(in srgb, var(--pigment-gold) 12%, transparent);
+    color: var(--clay-600);
+  }
+}
+
+.btn--gold:active {
+  background-color: color-mix(in srgb, var(--pigment-gold) 50%, var(--paper-sheet));
+}
+
+.btn--gold:active::before {
+  opacity: 0;
+  transition-duration: var(--dur-press);
+}
+
+.btn--line:active {
+  background-color: color-mix(in srgb, var(--pigment-gold) 26%, transparent);
+}
+
 /* ---------- Pour (pour, poured): clay pours in from the top ----------
    As designed in saadho-animations/buttons. A clay layer carrying its own cream word,
    held still while the layer moves, so where the clay has reached, the word is cream.
@@ -288,7 +346,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: inherit;
   opacity: 0;
   visibility: hidden;
   transform: translateY(calc(7px * var(--motion)));

@@ -24,58 +24,29 @@
   max-width: 30ch;
 }
 
-/* The marks under the quote, each in its own hairline tile, in ink; the tile and the mark turn
-   clay under the pointer */
+/* The marks under the quote, each a sign on a fine ring (icons/brand-sign.css: how it looks near, pressed and gone) */
 .footer-links__social {
+  --brand: 22px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.footer-links__social a,
-.footer-links__social span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+.footer-links__social [data-greets] {
+  position: relative;
+  display: block;
   border-radius: 50%;
-  color: var(--ink-2);
-  transition:
-    color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.footer-links__social svg {
-  width: 22px;
-  height: 22px;
-}
-
-.footer-links__social :is(a, span):hover {
-  color: var(--clay-600);
-  border-color: currentColor;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-}
-
-/* Under the pointer a mark takes its own logo's colour (the email has none, and keeps the hover) */
-.footer-links__social :is(a, span):has([data-mark='youtube']):hover {
-  color: var(--brand-youtube);
-}
-
-.footer-links__social :is(a, span):has([data-mark='instagram']):hover {
-  color: var(--brand-instagram);
-}
-
-.footer-links__social :is(a, span):has([data-mark='facebook']):hover {
-  color: var(--brand-facebook);
-}
-
-.footer-links__social :is(a, span):has([data-mark='linkedin']):hover {
-  color: var(--brand-linkedin);
+/* 44px for a finger */
+.footer-links__social [data-greets]::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
 }
 
 /* The quote, in the serif and the brand's own colour */
