@@ -5,6 +5,8 @@ import { bring, isInSight, isUnderFilm, watchSight, lineIn } from './readingRoom
 const HAND_MS = 4000;
 /** While what is being said is in this much of the room, nothing moves. */
 const EASY = 0.7;
+/** Once the lines have come up into this much of the room, someone reads them. */
+const READS = 0.3;
 
 /**
  * The text keeps up with the film. It never takes the page from its reader: it moves only while the line
@@ -49,7 +51,7 @@ export function useReadAlong({ list, now, isOn, stays, key, pace }) {
   useEffect(() => {
     const line = lineIn(list.current, now);
     if (!isOn || !line) return;
-    const ends = [watchSight(line, setSeen), watchSight(line, setReading, list.current)];
+    const ends = [watchSight(line, setSeen), watchSight(line, setReading, list.current, READS)];
     return () => ends.forEach((end) => end());
   }, [list, now, isOn, stays, key]);
 

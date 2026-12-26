@@ -67,9 +67,11 @@ export function bring(line, { atOnce = false, pace } = {}) {
   window.scrollTo({ top: at + by, behavior: isStep ? 'instant' : 'smooth' });
 }
 
-/** Watches whether a line is in sight, or `what` in the room of that line: tell(boolean). Returns what ends it. */
-export function watchSight(line, tell, what = line) {
-  const { top, bottom } = roomOf(line);
+/** Watches whether a line is in sight, or `what` in the first `part` of the room of that line: tell(boolean). Returns what ends it. */
+export function watchSight(line, tell, what = line, part = 1) {
+  const room = roomOf(line);
+  const { top } = room;
+  const bottom = top + (room.bottom - top) * part;
   const io = new IntersectionObserver(([e]) => tell(e.isIntersecting), {
     rootMargin: `${-Math.round(top)}px 0px ${-Math.round(window.innerHeight - bottom)}px 0px`,
   });
