@@ -2,8 +2,8 @@
 
 A talk's own page (`../TalkPage.jsx`) has its film, what it is about, what is said in it and what is asked. How what is
 said is read is a part that can be exchanged: `read`. A design of it is one React component. It decides how the words
-stand and are lit, its tools, where it stands on the page at each width, and whether the film stays with one who
-reads. What it does not make again it is given. `ReadPanel.jsx` is the one the page has.
+stand and are lit, and its tools. The film is the page's: it comes first, as wide as the page, and stays in sight over
+the words while it plays. What a design does not make again it is given. `ReadPanel.jsx` is the one the page has.
 
 **Try another:** a file in `src/studies/talk/` with its stylesheet, and a line in `src/studies/designs.js`:
 
@@ -24,7 +24,7 @@ page's to draw. **Pick:** move it here, and give it to `TalkPage` as its `Read` 
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
 | `talk` | the talk: its `title`, how long it is (`seconds`) |
-| `page` | `{ root, film, isAlone, setAlone(true) }`: refs to the page and to the film's place, for a movement; and the film and what is said alone on the page (below) |
+| `page` | `{ film, about, sill, isLow, isAlone, setAlone(true) }`: refs to the film and to what the talk is about, for a movement; the place under the film that stays, for `ToNow`; the film stays and is as small as it gets; and the film and what is said alone on the page (below) |
 
 Times are for whole lines, ten to twenty seconds each. There are none for a single word, nor for the questions.
 
@@ -39,40 +39,39 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
   size and colours are in `play-ring.css`.
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
-- The lines scroll in an element with `data-reading-pane`, where that has `overflow-y: auto`, else with the page. Then
-  `--said-top` and `--said-foot`, set on the page's class (below), say how much of the screen is taken over them and
-  under them: the header, a film that stays, the bottom bar.
+- `ToNow`, the way back to what is being said, `<ToNow isOn={isAway} words={words} page={page} onClick={back} />`. It stands
+  under the film that stays, and the words make room for it. A design has none of its own over the words.
+- The lines scroll with the page. `--said-top` and `--said-foot`, on the page's class (below), say how much of the screen
+  is taken over them and under them: the header or the film that stays, the bottom bar. They are there already; a
+  design with something of its own that stays over the lines adds it.
 
 ## The page around it
 
-`ReadBelow.root = 'read-below-page'` puts that class on the page, and the design's own stylesheet lays the page out by it:
+The film is over all of it, and as wide as leaves the title in sight under it; the page is as wide as the film. Under it
+is one column: `about` (title, summary, tags), `read` (the design), `asked` (the questions).
 
-    .read-below-page {
-      --page-areas: 'film' 'read' 'about' 'asked';
-      --film-place: sticky;
-      --film-top: var(--nav-h);
-      --film-z: 3;
-      --said-top: calc(var(--nav-h) + var(--film-h));
-    }
+**The film stays while it plays** (`../useStayingFilm.js`), under the header, for every design alike, and the page goes by
+beneath it. It is drawn smaller by the scroll, down to 46% of the window less what is over and under it, and on an
+upright phone stays whole. Paused, it stays until its reader has gone on by half a window. Nothing under it moves for it.
+
+`ReadBelow.root = 'read-below-page'` puts that class on the page, and the design's own stylesheet can set there
 
 | It sets | For |
 |---|---|
-| `--page-areas`, `--page-columns`, `--page-rows`, `--page-gap` | the page's grid (`grid-template-areas` …). Its places are `film`, `about` (title, summary, tags), `read` (the design) and `asked` (the questions). As they are, one under the other |
-| `--main: block` | the film and what it is about are one place, `main`, so nothing beside them pulls them apart |
-| `--main-place: sticky` | …and stay in sight as one, under `--film-top` |
-| `--page-w` | how wide it all is, inside the gutters |
-| `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
-| `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |
-| `--film-paper: ''` | paper behind a film that stays, so that nothing that goes by under it is seen at its round corners |
+| `--page-areas` | the order of what is under the film: `'about' 'read' 'asked'` |
+| `--words-w` | how wide that is |
 | `--asked-space` | the room over the questions |
-| `--beside-light` | `0`: what it is about and the questions go out softly, for something that takes their place, with `--beside-seen: hidden` they can't be come to |
+| `--said-top`, `--said-foot` | see above: `--said-top: calc(var(--film-foot) + 56px)` with a row of tools that stays |
 
-It may read `--film-h`, how high the film is just now. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
+It reads `--film-foot`, how far down the screen the header reaches, or the film that stays with what is under it: what is to
+stay over the words has `top: var(--film-foot)`, and `transition: top var(--dur-slow) var(--ease)`, for the film comes and
+goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 
-- **Over the film, or on a darkened page:** give `read` and `film` the same area, or let the design draw a fixed sheet
-  under the film (`--film-z` over the sheet's `z-index`). Its root then makes no layer of its own.
-- **The film never changes its place in the page's elements**, or YouTube's player begins again. It is moved and sized by
-  these, or by a movement of `page.film` that comes to rest where they put it.
+- **On a darkened page:** the design draws a fixed sheet, and lifts `page.film` over it, with `data-lifted` on it meanwhile
+  (`useEvening.js` in `src/studies/talk/`). The page leaves a lifted film alone, and tells it by the event `filmrests` when
+  the place it comes back to has changed.
+- **The film never changes its place in the page's elements**, or YouTube's player begins again, and it keeps the size it is
+  laid out in: it is moved and drawn smaller by a transform.
 - **`page.setAlone(true)`** puts everything else away: what it is about, the questions, the talks close to it, the way
   back. `setAlone(false)` brings it back where the reader was. Give a way out, and let Esc be one. For the header's
   place too: `useNavGives` (`src/nav/useNavGives.js`).

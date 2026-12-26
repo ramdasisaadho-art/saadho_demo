@@ -15,8 +15,7 @@
   /* How high the film is laid out (useStayingFilm.js), and how high it is as it stays */
   --film-h: 0px;
   --film-low: min(var(--film-h), var(--film-least));
-  /* The place under it for the way back to what is being said (read/ToNow.jsx) */
-  --sill-h: 48px;
+  /* The place under it for the way back to what is being said (read/ToNow.jsx), while it is there */
   --sill: 0px;
   /* As it stays it hangs a little under the header, but on a phone, where it goes from edge to edge */
   --film-gap: 0px;
@@ -68,7 +67,7 @@
 }
 
 .talk-page:has(.to-now.is-on) {
-  --sill: var(--sill-h);
+  --sill: 48px;
 }
 
 .talk-page {
@@ -149,16 +148,11 @@
   position: absolute;
   inset: var(--film-low) 0 auto;
   display: none;
-  height: calc(var(--film-rim) + var(--sill));
-  pointer-events: none;
+  height: var(--film-rim);
 }
 
 .talk-page[data-film-low] .talk-page__sill {
   display: block;
-}
-
-.talk-page__sill > * {
-  pointer-events: auto;
 }
 
 .talk-page__sill::after {

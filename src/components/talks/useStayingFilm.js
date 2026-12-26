@@ -22,7 +22,7 @@ const IN_SIGHT = { opacity: 1, translate: '0 0' };
  * place:  ref to its place on the page, `sticky` while it stays;  screen: ref to what is drawn smaller in it
  * under:  ref to what comes right under it on the page
  * film:   { isOn, isPlaying, isWaiting }
- * Returns { film, isLow }: `home`, `stays` or `leaves` (it is on its way out); isLow, it stays and is as small as it gets.
+ * Returns { film, isLow }: `home`, `stays` or `leaves` (it is on its way out); isLow: it is as small as it gets.
  * On the page itself it keeps --film-h, how high the film is laid out.
  * What a design lifts over the page (data-lifted on the screen: useEvening.js) is left alone; it is told by the event
  * `filmrests` that the place it comes back to has changed.
@@ -38,9 +38,9 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
   const draw = useCallback(() => {
     const { film, high, low, top } = now.current;
     if (film === 'home') return;
-    const seen = Math.min(high, Math.max(low, under.current.getBoundingClientRect().top - top));
-    const isLow = seen <= low;
-    const height = prefersReducedMotion() && !isLow ? high : seen;
+    const room = under.current.getBoundingClientRect().top - top;
+    const isLow = room <= low;
+    const height = isLow ? low : prefersReducedMotion() ? high : Math.min(high, room);
     place.current.style.setProperty('--film-scale', height / high);
     setLow(isLow);
   }, [place, under]);
@@ -152,5 +152,5 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
     return () => (style.scrollPaddingTop = '');
   }, [film]);
 
-  return { film, isLow: isLow && film === 'stays' };
+  return { film, isLow };
 }

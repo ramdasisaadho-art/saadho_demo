@@ -61,9 +61,9 @@
 /* ---------- The page around it ---------- */
 .read-beads-page {
   --said-head: 52px;
-  /* What stands over the mala goes by with the page. The name of the passage one reads in stays over its words, and takes
-     so much of the room */
-  --head-top: calc(var(--film-foot) - var(--said-head));
+  /* What stands over the mala goes by with the page, up behind the header. The name of the passage one reads in stays over
+     its words, and takes so much of the room */
+  --head-top: calc(var(--nav-h) - var(--said-head));
   --name-place: sticky;
   --name-top: var(--film-foot);
   --name-room: 76px;

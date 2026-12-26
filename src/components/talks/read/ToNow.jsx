@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import './to-now.css';
+
+/** Out of sight for less than this, in ms, what is being said is only on its way to its place. */
+const ON_ITS_WAY = 500;
 
 /**
  * The way back to what is being said, for a design whose reader is elsewhere in the words. It stands under the film that
@@ -12,7 +16,13 @@ import './to-now.css';
  * words, page: as the design is given them (README.md)
  */
 export function ToNow({ isOn, words, page, onClick }) {
-  const isShown = isOn && page.isLow;
+  const isAway = isOn && page.isLow;
+  const [isShown, show] = useState(false);
+  useEffect(() => {
+    if (!isAway) return show(false);
+    const shown = setTimeout(show, ON_ITS_WAY, true);
+    return () => clearTimeout(shown);
+  }, [isAway]);
   return (
     useHydrated() &&
     page.sill.current &&

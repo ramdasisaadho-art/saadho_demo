@@ -1,11 +1,17 @@
-/* The way back to what is being said, under the film that stays (ToNow.jsx) */
+/* The way back to what is being said, under the film that stays (ToNow.jsx): it comes with its paper, as wide as the
+   window, under which the words go by as they do under the film (talk-page.css) */
 .to-now {
+  position: absolute;
+  top: 100%;
+  left: 50%;
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 100%;
-  margin-inline: auto;
+  height: 48px;
   padding: 0 16px;
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: auto;
   color: var(--clay-600);
   opacity: 0;
   visibility: hidden;
@@ -19,6 +25,22 @@
   opacity: 1;
   visibility: visible;
   transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.to-now::before,
+.to-now::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-image: conic-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw;
+  pointer-events: none;
+}
+
+.to-now::after {
+  inset: 100% 0 auto;
+  height: 14px;
+  border-image-source: linear-gradient(var(--paper), transparent);
 }
 
 @media (hover: hover) {
