@@ -49,6 +49,27 @@
   scroll-margin-top: calc(var(--bar-h, 0px) - 12px);
 }
 
+/* Where the head stays as a subject is chosen: how many there are and the films go by light, and the others come
+   (useListTurn). What opens over them, the language and the length, stays */
+[data-stays] :is(.talks__tally, .talks__list, .close-to) {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+[data-turns='list'] :is(.talks__tally, .talks__list, .close-to) {
+  opacity: 0;
+  transition-duration: var(--dur-quick);
+}
+
+[data-turns='at-once'] :is(.talks__tally, .talks__list, .close-to) {
+  opacity: 0;
+  transition: none;
+}
+
+/* One talk or two hundred, the footer keeps out of sight while the head is seen */
+[data-stays] .list-or-found {
+  min-height: 60svh;
+}
+
 /* A link to a time: the page was built with the newest talks, which are kept out of sight until the
    others have come, or are not to be had */
 .talks__list[aria-busy] {
