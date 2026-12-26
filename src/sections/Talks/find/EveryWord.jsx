@@ -8,7 +8,7 @@ import './every-word.css';
  */
 export function EveryWord({ words, onClick, isSet = false, className, children = words.subjects.every }) {
   return (
-    <button type="button" className={cx('every-word t-body-s', isSet && 'is-set', className)} aria-haspopup="dialog" onClick={onClick}>
+    <button type="button" className={cx('every-word', 't-body-s', isSet && 'is-set', className)} aria-haspopup="dialog" onClick={onClick}>
       {children}
       <PenIcon name="down" />
     </button>

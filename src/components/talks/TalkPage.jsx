@@ -91,36 +91,38 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
       </div>
       <div className="talk-page__body">
         <div className="talk-page__main">
-          <div className="talk-page__film" ref={filmBox}>
-            <Film {...film} soon>
-              {!on && (
-                <span className="talk-page__from t-meta">
-                  {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
-                </span>
-              )}
-            </Film>
-          </div>
-          <div className="talk-page__about" hidden={isAlone}>
-            <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
-            {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
-            <div className="talk-page__meta t-meta">
-              <p>
-                {dayOf(talk.published)} · {words.card[talk.language]}
-              </p>
-              <div className="talk-page__tools">
-                {features.save && <SaveTalk talk={talk} />}
-                {features.share && (
-                  <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
-                    {words.sharing.share}
-                  </TalkTool>
+          <div className="talk-page__stays">
+            <div className="talk-page__film" ref={filmBox}>
+              <Film {...film} soon>
+                {!on && (
+                  <span className="talk-page__from t-meta">
+                    {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
+                  </span>
                 )}
-              </div>
+              </Film>
             </div>
-            {talk.summary && <p className="talk-page__summary" lang={langOf(talk.summary)}>{talk.summary}</p>}
-            <div className="talk-page__tags">
-              {tags.map(({ key, name }) => (
-                <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
-              ))}
+            <div className="talk-page__about" hidden={isAlone}>
+              <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
+              {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
+              <div className="talk-page__meta t-meta">
+                <p>
+                  {dayOf(talk.published)} · {words.card[talk.language]}
+                </p>
+                <div className="talk-page__tools">
+                  {features.save && <SaveTalk talk={talk} />}
+                  {features.share && (
+                    <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
+                      {words.sharing.share}
+                    </TalkTool>
+                  )}
+                </div>
+              </div>
+              {talk.summary && <p className="talk-page__summary" lang={langOf(talk.summary)}>{talk.summary}</p>}
+              <div className="talk-page__tags">
+                {tags.map(({ key, name }) => (
+                  <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
+                ))}
+              </div>
             </div>
           </div>
         </div>
