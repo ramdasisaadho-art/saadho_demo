@@ -199,6 +199,13 @@ read:
   none: Not said here
   # The way back, for someone who has read on while the film plays
   toNow: Back to what is being said
+  # Drafts, for the ways of reading being tried (src/studies/talk): all of a long text; its passages, and how
+  # often a word is said in one; read aloud, the way out of the film and the words alone
+  readOn: Read on
+  openAll: Open all of it
+  closeAll: Close them
+  times: "{n} times"
+  toPage: Back to the page
 
 # Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
 sharing:
