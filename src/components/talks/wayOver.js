@@ -9,6 +9,13 @@ import './way-over.css';
   or the talk's still (TalkStill).
 */
 
+/** A way over that is skipped, here or by the browser, says so by its promises: nobody need hear of it. */
+const hush = (over) => [over?.ready, over?.finished].forEach((promise) => promise?.catch(() => {}));
+
+/** The same on the page that comes, in its head: a browser that waited too long for the page skips it before it is
+    ever shown, so not only as it is shown. */
+export const COMES = `{ const hush = ${hush}; hush(document.activeViewTransition); addEventListener('pagereveal', (e) => hush(e.viewTransition), { once: true }); }`;
+
 const pictureOf = (pathname) => {
   const link = [...document.querySelectorAll('[data-next] a, a[data-next]')].find((a) => a.pathname === pathname);
   const next = link?.closest('[data-next]');
@@ -26,6 +33,7 @@ export function watchTheWayOver() {
   let picture = null;
   const leave = (e) => {
     if (!e.viewTransition) return;
+    hush(e.viewTransition);
     // Back and forward go to where one was, which may be far down the page
     if (e.activation?.navigationType === 'traverse') return e.viewTransition.skipTransition();
     picture = pictureOf(new URL(e.activation.entry.url).pathname);

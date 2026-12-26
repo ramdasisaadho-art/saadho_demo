@@ -9,6 +9,7 @@ import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { ReadPanel } from '#components/talks/read/ReadPanel.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
+import { COMES } from '#components/talks/wayOver.js';
 import Study from './Study.jsx';
 import { askedAfter } from './talk/askedAfter.js';
 import { studyPainting } from './paintings.js';
@@ -56,6 +57,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
 
 <SiteLayout page={{ ...page, title: `Study: ${page.title}` }} address="/talks">
   <link slot="head" rel="expect" href="#film-waits" blocking="render" />
+  <script slot="head" is:inline set:html={COMES} />
   <main id="main">
     <div class="page-part">
       {/* The study is drawn by its script alone, later than the browser looks for the film that a pressed picture
