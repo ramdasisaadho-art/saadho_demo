@@ -8,7 +8,7 @@ const OVER = 12;
 
 /**
  * What the newest talk says of itself beside its film (CardsDetails) is cut at a whole line, so that the
- * film's height leads. Tells the words how many lines there is room for (--lines), and the card whether
+ * film's height leads; one line more is given where that is all it lacks. Tells the words how many lines there is room for (--lines), and the card whether
  * that is all of them (data-told): 'whole', 'cut', or 'apart' where they aren't shown beside the film.
  * card: a ref to what holds them
  */
@@ -28,8 +28,10 @@ export function useWholeLines(card, on) {
       const others = [of('name'), of('meta'), of('open')].reduce((sum, el) => sum + el.offsetHeight + parseFloat(getComputedStyle(el).marginTop), 0);
       const room = of('film').offsetHeight + OVER - others - parseFloat(getComputedStyle(lead).marginTop);
       const lines = Math.min(MOST, Math.max(LEAST, Math.floor(room / line)));
-      lead.style.setProperty('--lines', lines);
-      card.current.dataset.told = Math.round(words.scrollHeight / line) > lines ? 'cut' : 'whole';
+      const all = Math.round(words.scrollHeight / line);
+      const isWhole = all <= lines + 1;
+      lead.style.setProperty('--lines', isWhole ? all : lines);
+      card.current.dataset.told = isWhole ? 'whole' : 'cut';
     };
     const watch = new ResizeObserver(tell);
     [of('film'), of('name'), words].forEach((el) => watch.observe(el));

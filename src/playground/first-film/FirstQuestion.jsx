@@ -19,7 +19,7 @@ export function FirstQuestion({ talk, goOn }) {
       </div>
       <div className="first-film__words">
         <h2 className="first-film__title t-heading"><a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>{talk.title}</a></h2>
-        <p className="first-film__meta t-meta">{words.card.newest} · {metaOf(talk, words.list)}</p>
+        <p className="first-film__meta t-meta">{metaOf(talk, words.list)}</p>
         <div className="first-film__asked">
           {asked ? <TalkQuestion question={asked} /> : <p className="t-body-s" lang={langOf(summary)}>{summary}</p>}
         </div>

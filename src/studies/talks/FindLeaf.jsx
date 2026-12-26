@@ -20,7 +20,7 @@ const LONG = 16;
  * the list there are only films; the row comes back, as a thin bar, on the way up.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindLeaf({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, tools, list }) {
+export function FindLeaf({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, list }) {
   const hydrated = useHydrated();
   const head = useRef(null);
   const field = useRef(null);
@@ -45,10 +45,7 @@ export function FindLeaf({ words, subject, everything, saved, topics, index, amo
 
   return (
     <div className={cx('find-leaf', 'container', finding && 'is-finding')}>
-      <div className="find-leaf__head" ref={head}>
-        <div className="find-leaf__tools" data-part="find" data-part-in="line">
-          {tools}
-        </div>
+      <div className="find-leaf__head" data-part="find" ref={head}>
         <div className={cx('find-leaf__name', name.length > LONG && 'is-long')}>
           <h1 className={cx('find-leaf__title', 't-title', finding && 'visually-hidden')} tabIndex={-1}>
             <span className="arrive" key={name}>{name}</span>

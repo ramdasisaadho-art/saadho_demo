@@ -29,7 +29,7 @@ export function BarHeader({ head, instead, away, now, change, search, onChange, 
   useNavGives(on ? 'middle end paper' : null);
   if (!place) return null;
   return createPortal(
-    <div className={cx('bar-header', 'container', on && 'is-on', away && 'is-away')} inert={!on}>
+    <div className={cx('bar-header', 'container', on && 'is-on', away && 'is-away')} data-part="bar" inert={!on}>
       <BarWords className="bar-header__words" now={now} change={change} onChange={onChange} />
       <button type="button" className="bar-header__menu t-label" onClick={lend}>
         <WaveIcon open={false} />

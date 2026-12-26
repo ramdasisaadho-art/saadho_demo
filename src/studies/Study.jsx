@@ -1,24 +1,31 @@
-import { useEffect, useLayoutEffect } from 'react';
-import { NO_THEME, pageGroups, sectionMenus } from './choiceGroups.js';
-import { offersStudies, showMenus, useMenusShown } from './menusShown.js';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { NO_THEME, pageGroups } from './choiceGroups.js';
 import { keepChoices } from './keepChoices.js';
+import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
+import { panelRows } from './parts.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
-import { choose, takeBack, useChoices, useSections } from './study.js';
-import { StudyMenu } from './StudyMenu.jsx';
+import { takeBack, useChoices, useSections } from './study.js';
+import { StudyPanel } from './StudyPanel.jsx';
 import { showTray } from './trays/trays.js';
-import './study-bar.css';
+import './tool.css';
+import './tool-bar.css';
 import './theme-studies.css';
 
 /**
- * A study page's own controls, bottom left: the Studies button, which shows and hides every
- * menu, and beside it the menu of what is chosen for the whole page. Puts the theme
+ * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
+ * be changed on the page, and the way to the playground. On the page itself there is nothing. Puts the theme
  * the address asks for on <html>, as a page's layout does, and its card in the bar.
  * page: { theme, marks }: the page's own look
  */
 export default function Study({ page }) {
   const choices = useChoices();
   const sections = useSections();
-  const shown = useMenusShown();
+  const isOpen = usePanelOpen();
+  const side = useSide();
+  const id = useId();
+  const button = useRef(null);
+  // Which line of the panel is opened: kept while the panel is closed to see the page
+  const [at, setAt] = useState(null);
   const looks = pageGroups(choices, page);
   const theme = looks.theme.current;
   const tray = looks.tray.current;
@@ -39,38 +46,34 @@ export default function Study({ page }) {
     return () => window.removeEventListener('pagehide', leaving);
   }, []);
 
+  const groups = useMemo(() => panelRows(choices, sections, looks), [choices, sections]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!offersStudies()) return null;
-  const all = [...new Set([...Object.values(looks), ...sections.flatMap((s) => sectionMenus(choices, s, looks, sections)).flatMap((m) => m.groups)])];
-  const changed = all.some((g) => g.current !== g.own);
+  const all = groups.flatMap((g) => g.rows.map((row) => row.group));
+  const isChanged = all.some((g) => g.current !== g.own);
   const finished = otherAddress(all.flatMap((g) => g.keys));
+  const close = () => {
+    openPanel(false);
+    button.current.focus();
+  };
   return (
-    <div className="study-bar">
-      <button type="button" className="study-bar__switch t-label" aria-pressed={shown} onClick={() => showMenus(!shown)}>
-        Studies
-      </button>
-      {shown && (
-        <StudyMenu name="theme" groups={[looks.theme, looks.marks, looks.tray]} onChoose={choose}>
-          {changed && (
-            <button
-              type="button"
-              className="study-bar__way t-meta"
-              onClick={(e) => {
-                // It goes, with nothing left to take back, so focus moves on to the link after it
-                e.currentTarget.nextElementSibling.focus();
-                takeBack(all);
-              }}
-            >
-              Back to the page’s own looks
-            </button>
-          )}
-          <a className="study-bar__way t-meta" href={finished} onClick={() => markPlace(finished)}>
-            The finished page <span className="study-bar__go" aria-hidden="true" />
+    <div className="study-bar tool" data-side={side}>
+      {isOpen && (
+        <StudyPanel id={id} groups={groups} at={at} onAt={setAt} onClose={close}>
+          <a className="tool__press t-meta" href={finished} onClick={() => markPlace(finished)}>
+            Finished page
           </a>
-          <a className="study-bar__way t-meta" href="/playground">
-            The playground <span className="study-bar__go" aria-hidden="true" />
-          </a>
-        </StudyMenu>
+          {isChanged && <button type="button" className="tool__press t-meta" onClick={(e) => { e.currentTarget.previousElementSibling.focus(); takeBack(all); }}>Reset all</button>}
+          <button type="button" className="tool__press study-bar__side tool__quiet" aria-label="Move this to the other side" onClick={() => toSide(side === 'left' ? 'right' : 'left')}>
+            <span className="tool__chevron" aria-hidden="true" />
+          </button>
+        </StudyPanel>
       )}
+      <div className="study-bar__pill tool__glass">
+        <button type="button" ref={button} className="tool__press study-bar__studies t-meta" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} data-changed={isChanged || undefined} onClick={() => openPanel(!isOpen)}>
+          Studies
+        </button>
+        <a className="tool__press t-meta" href="/playground">Playground</a>
+      </div>
     </div>
   );
 }

@@ -122,19 +122,19 @@ from `images.yaml`; decoration has none.
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`).
-While you work (`make dev`) a Studies button stands bottom left on every page, and leads there.
+While you work (`make dev`) two words stand low in a corner of every page, `Studies` and `Playground`: the ways there.
 
-- **The menus:** each section has one at its top right, a plain drop-down button, `gallery: cards-paper ⌄`
-  (a tool, so a plain chevron and no brush), that opens the list of designs, with whatever else can be tried
-  there (a painting, the daybreak, a time zone). A section with nothing to choose has none. Beside the
-  Studies button is the whole page's, `theme: nightfall ⌄`, with Marks and the bar's card under their own
-  headings and the way back to the page's own looks. The button hides and shows them all; what is chosen stays.
+- **The panel:** Studies opens it: one line for everything that can be changed on this page, in the page's order and in
+  plain words (`src/studies/parts.js` has the names), with what is chosen, in gold where it isn't the page's own. On the
+  page itself there is nothing. Going over a line draws a line round its part of the page; a press opens its designs, which
+  the arrow keys go through. The other way round, the line is lit whose part is under the pointer. What has one choice isn't
+  listed. A tool, so a plain chevron and no brush (`src/studies/tool.css` is the look of every tool).
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
-- **A section of several parts** (the talks: how one is found, how each stands in the list) has a menu for each,
-  `card: details ⌄`, and `?card=opens`. Its `<kind>.js` gives its designs by part (`parts`), as `STUDIES` does; the
-  section is drawn once and puts each menu, given in `tools`, where its part is.
-- **For a screenshot,** `?studies=0` leaves the button and the menus out, on any page.
+- **A section of several parts** (the talks: how one is found, how each stands in the list) has a line for each, and
+  `?card=opens`. Its `<kind>.js` gives its designs by part (`parts`), as `STUDIES` does. The element that is a part says so,
+  `data-part="card"`: that is all the page's own code knows of the panel. A new part has its name in `parts.js` too.
+- **For a screenshot,** `?studies=0` leaves all of it out, on any page.
 - Finished pages never import `src/studies`, and `make html` leaves all of it out.
 
 To work on a design:
@@ -142,7 +142,7 @@ To work on a design:
 - **Try:** a new file in `src/studies/<kind>/` (a component, named like `FaqQuiet.jsx`, exported by name) and, in
   `src/studies/designs.js`, its import and a line in the kind's list of `STUDIES` (`quiet: [FaqQuiet],`, or
   `[FaqAsk, { surface: 'sand' }]` to try props of a design that is there). It takes the content the kind's
-  `read` gives, and is in the section's menu by its name, after the page's own. Nothing else. Never change a picked
+  `read` gives, and is in the panel by its name, after the page's own; the comment over its line is what the panel says of it. Nothing else. Never change a picked
   design to try something: add one beside it.
 - **Pick:** move it to `src/sections/<Kind>/`, give it its island, add its name to the kind's
   `designs`, and name it in the page's MDX.
@@ -152,7 +152,7 @@ To work on a design:
 
 `/playground` is the collection: every component by itself, living. `/playground/<name>` is one of them, large, with the
 tools to look at it by. Like the studies it is there only in `make dev`: finished pages never import `src/playground`, and
-`make html` leaves it out. A Studies button's page menu leads there.
+`make html` leaves it out. `Playground`, low in the corner of every page, leads there.
 
 - **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
   page's look: how it stands among the page's words and beside its neighbours is half of it.

@@ -1,0 +1,12 @@
+/* From one question to the next (LeafSteps.jsx) */
+.leaf-steps {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--clay-600);
+}
+
+.leaf-steps__at {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,9 +1,4 @@
 /* What the search of the talks finds (Found.jsx) */
-.found__tools {
-  display: flex;
-  justify-content: flex-end;
-}
-
 .found__kinds {
   margin-top: 6px;
 }

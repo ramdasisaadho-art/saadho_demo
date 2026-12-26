@@ -1,0 +1,63 @@
+/* The way to the tools, low in a corner of every page while one works: the Studies button and the way to
+   the playground in one pill, and over it the studies' panel (Study.jsx; finishedPage.js). Above the
+   phone's bottom bar (--tabbar-room, 0 where there is none), in its layer, so nothing of the page covers it */
+.study-bar {
+  --below: calc(8px + var(--tabbar-room, 0px) + var(--step) + 8px);
+  position: fixed;
+  z-index: var(--z-tabbar);
+  left: var(--gutter);
+  /* Clear of a hero's facts */
+  bottom: calc(4px + var(--tabbar-room, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.study-bar[data-side='right'] {
+  right: var(--gutter);
+  left: auto;
+  align-items: flex-end;
+}
+
+.study-bar__pill {
+  display: flex;
+  border-radius: var(--r-pill);
+}
+
+.study-bar__pill > * {
+  --aside: 14px;
+  border-radius: var(--r-pill);
+}
+
+
+/* A small lamp: lit while something isn't the page's own */
+.study-bar__studies::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--on-dark-2);
+  border-radius: 50%;
+}
+
+.study-bar__studies[data-changed]::before {
+  border-color: var(--ochre);
+  background: var(--ochre);
+}
+
+.study-bar__studies[aria-expanded='true'] {
+  background: var(--tool-lit);
+}
+
+/* To the other side: an edge, and a chevron that points at it */
+.study-bar__side::after {
+  content: '';
+  width: 1.5px;
+  height: 11px;
+  margin-left: -5px;
+  background: currentcolor;
+}
+
+[data-side='right'] .study-bar__side {
+  rotate: 180deg;
+}
