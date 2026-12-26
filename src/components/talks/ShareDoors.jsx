@@ -17,7 +17,7 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
   return (
     <ul className={cx('share-doors', className)}>
       <li>
-        <Button plain variant="gold" className="share-doors__door" icon={<span className="share-doors__sign"><BrandIcon name="whatsapp" /></span>} data-first {...whatsapp}>
+        <Button plain variant="gold" className="share-doors__door" icon={<Sign><BrandIcon name="whatsapp" /></Sign>} data-first {...whatsapp}>
           {words.whatsapp}
         </Button>
       </li>
@@ -35,8 +35,8 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
             aria-label={words.copy}
             face={isCopied ? 'copied' : 'copy'}
             faces={{
-              copy: { sign: <PenIcon name="link" />, label: words.copy },
-              copied: { sign: <PenIcon name="tick" className="share-doors__tick" />, label: words.copied },
+              copy: { sign: <Sign><PenIcon name="link" /></Sign>, label: words.copy },
+              copied: { sign: <Sign><PenIcon name="tick" className="share-doors__tick" /></Sign>, label: words.copied },
             }}
             onClick={onCopy}
           />
@@ -45,6 +45,9 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
     </ul>
   );
 }
+
+/** The place of a sign, as wide for each. */
+const Sign = ({ children }) => <span className="share-doors__sign">{children}</span>;
 
 /** The address, chosen whole, so that one key or one long press takes it. */
 function takeUp(input) {

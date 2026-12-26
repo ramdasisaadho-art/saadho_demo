@@ -23,7 +23,7 @@
   min-height: 56px;
   color: var(--ink);
   text-align: start;
-  white-space: nowrap;
+  text-wrap: nowrap;
 }
 
 .doors-row__one svg {

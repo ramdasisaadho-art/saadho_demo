@@ -31,10 +31,14 @@
   gap: 10px;
   width: 100%;
   min-height: 50px;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-pill) 0 0 var(--r-pill);
   color: var(--clay-700);
   white-space: nowrap;
   transition: background-color var(--dur) var(--ease);
+}
+
+.doors-halves > li + li .doors-halves__one {
+  border-radius: 0 var(--r-pill) var(--r-pill) 0;
 }
 
 @media (hover: hover) {

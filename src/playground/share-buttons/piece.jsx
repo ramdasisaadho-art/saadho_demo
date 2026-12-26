@@ -13,7 +13,7 @@ const words = {
   notCopied: 'It could not be copied. Here is the link',
 };
 
-/** On the share menu's paper. Pressed, WhatsApp is sent and goes nowhere. */
+/** On the share menu's paper. Pressed, WhatsApp is sent and goes nowhere. Only the site's own has “not copied”. */
 const drawn = (Doors, given) => ({ go, state, isSent, ...props }) => (
   <div className="doors-sheet">
     <Doors

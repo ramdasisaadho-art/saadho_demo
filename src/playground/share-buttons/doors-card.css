@@ -29,6 +29,10 @@
   transition: background-color var(--dur) var(--ease);
 }
 
+.doors-card__one:focus-visible {
+  border-radius: var(--r-md);
+}
+
 .doors-card__disc,
 .doors-card__one .doors-faces__sign {
   display: grid;

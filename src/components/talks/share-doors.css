@@ -7,10 +7,11 @@
   gap: var(--door-gap);
 }
 
-/* A grid, so each fills it: a button of width 100% would tell no width of its own */
+/* A place is never less wide than its sign and word (a button that hides what overflows it would tell no width) */
 .share-doors > li {
   flex: 1 1 calc(50% - var(--door-gap) / 2);
   display: grid;
+  grid-template-columns: minmax(min-content, 1fr);
   min-width: min-content;
 }
 
@@ -24,7 +25,10 @@
 
 .share-doors__sign {
   position: relative;
+  display: grid;
   flex: none;
+  place-items: center;
+  width: var(--brand);
 }
 
 /* Sent: a ring goes out from the sign */

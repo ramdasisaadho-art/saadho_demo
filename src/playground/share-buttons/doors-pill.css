@@ -35,6 +35,10 @@
   transition-duration: var(--dur-press);
 }
 
+.doors-pill__one:focus-visible {
+  border-radius: var(--r-pill);
+}
+
 .doors-pill--clay .doors-pill__one--first {
   border-color: transparent;
   background: var(--clay-600);
@@ -79,4 +83,8 @@
   .doors-pill--green .doors-pill__one--first:hover {
     border-color: var(--brand-whatsapp);
   }
+}
+
+.doors-pill--clay .doors-pill__one--first:active {
+  background: var(--clay-700);
 }
