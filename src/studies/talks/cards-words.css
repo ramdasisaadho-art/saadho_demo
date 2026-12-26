@@ -25,20 +25,22 @@
   --melt-from: to top;
   --still-ground: transparent;
   --mist-mask: var(--melted);
+  /* One line runs through a card's film, this far over its foot: on it stand the sign to play, how long
+     the film is, and beside it the two ways */
+  --row: 48px;
   /* The sign to play: a bright disc, with the sail in clay */
-  --sign: 56px;
-  --sail: 20px;
+  --sign: 48px;
+  --sail: 17px;
   --sign-fill: var(--cream-light);
   --sign-ink: var(--clay-600);
   --sign-shadow: var(--shadow-md);
   --sign-left: 14px;
-  --sign-bottom: 24px;
+  --sign-bottom: calc(var(--row) - var(--sign) / 2);
   --done-at: 12px;
-  --length-bottom: 40px;
-  --lines-at-rest: 3;
+  --lines-at-rest: 2;
   --mist: 7cqw;
-  /* The words beside the film: in the middle of its height (restOf.js) */
-  --rests: 0.5;
+  /* Beside the film, the words begin at its head and the two ways stand at its foot (restOf.js) */
+  --rests: 0;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -56,9 +58,9 @@
   transition: clip-path var(--mist-pace);
 }
 
-/* The film comes a little nearer */
+/* Near any of it, the film comes a little nearer */
 @media (hover: hover) {
-  .card-words__film:hover {
+  .card-words:hover {
     --still-scale: calc(1 + 0.03 * var(--motion));
   }
 }
@@ -67,9 +69,10 @@
 .card-words__length {
   --type-label-track: 0.04em;
   position: absolute;
-  right: var(--length-right, 10px);
-  bottom: var(--length-bottom);
-  padding: 4px 8px;
+  right: var(--length-right, 14px);
+  bottom: calc(var(--row) - 12px);
+  height: 24px;
+  padding: 4px 9px;
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--shade) 62%, transparent);
   color: var(--cream-light);
@@ -77,11 +80,9 @@
   pointer-events: none;
 }
 
-.card-words__title {
-  margin-top: 4px;
-}
-
-.has-film .card-words__title {
+/* Three things, each a step from the next: what it is called and when it was, what it is about, and the
+   two ways on */
+.has-film .card-words__head {
   margin-top: 12px;
 }
 
@@ -94,114 +95,148 @@
   line-height: 1.5;
 }
 
+/* …and what that puts over it and under it is taken back, so that it stands on its neighbours' line */
+.card-words__title:has(a:lang(hi)) {
+  margin-block: -0.1em;
+}
+
 @media (hover: hover) {
   .card-words__title a:hover {
     color: var(--clay-600);
   }
 }
 
+.card-words__when {
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--ink-2) 65%, var(--ink-3));
+}
+
+/* Its lines at rest, whole ones; where there is more of it the last fades, as the film does into the paper.
+   (useCutAt.js: --cut-at, where its letters end) */
 .card-words__says {
   --lines: var(--lines-at-rest);
-  margin-top: 8px;
+  overflow: hidden;
+  max-height: calc(var(--lines) * 1lh);
+  margin-top: 12px;
   color: var(--ink-2);
+  text-wrap: wrap;
+}
+
+.card-words__says > span {
+  white-space: nowrap;
 }
 
 .is-open .card-words__says {
   --lines: 99;
 }
 
+/* How much of the last line's end is there: none, or once it is open, all of it */
+@property --says-end {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.card-words__says.is-cut {
+  --over: calc((var(--lines-at-rest) - 1) * 1lh);
+  --says-end: 0;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% var(--over) no-repeat,
+    linear-gradient(to right, #000 calc(var(--cut-at) - 9em), rgb(0 0 0 / var(--says-end)) calc(var(--cut-at) + 0.5em)) 0 var(--over) / 100% 1lh no-repeat,
+    linear-gradient(#000 0 0) 0 calc(var(--over) + 1lh) / 100% 99lh no-repeat;
+  /* Folded, it fades once the lines under it have gone (unroll.js) */
+  transition: --says-end var(--dur-slow) var(--ease-tone) calc((var(--dur-settle) - var(--dur-slow)) * var(--motion));
+}
+
+.is-open .card-words__says.is-cut {
+  --says-end: 1;
+  transition: --says-end var(--dur-fold) var(--ease-tone);
+}
+
 .card-words__foot {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 16px;
-  min-height: 34px;
+  margin-top: 18px;
   color: var(--ink-2);
 }
 
-/* The two ways stand together: on a line of their own where the month leaves them no room */
+/* The way to the talk's page is a button; what unfolds here is as quiet as the words it brings */
 .card-words__ways {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
 }
 
 .card-words__turn {
-  --pen: 18px;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  margin-block: -5px;
-  color: var(--clay-600);
+  gap: 9px;
+  height: 40px;
+  transition: color var(--dur) var(--ease);
   -webkit-tap-highlight-color: transparent;
+}
+
+/* A finger's room */
+.card-words__turn::after {
+  content: '';
+  position: absolute;
+  inset: -4px -10px;
+}
+
+.card-words__turn .lines-icon {
+  /* On the middle of the word's capital */
+  margin-top: 1px;
+  color: var(--clay-600);
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.card-words__turn:active .lines-icon {
+  scale: calc(1 - 0.14 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.is-open .card-words__turn {
+  --crossed: 1;
 }
 
 @media (hover: hover) {
   .card-words__turn:hover {
-    color: var(--clay-700);
+    --near: 1;
+    color: var(--clay-600);
   }
 }
 
-/* Its lines, or once they show, the cross that takes them away */
-.card-words__sign {
-  display: grid;
-  place-items: center;
-}
-
-.card-words__sign > * {
-  grid-area: 1 / 1;
-  transition: opacity var(--dur-fold) var(--ease-tone);
-}
-
-.card-words__sign > :last-child {
-  --pen: 13px;
-  opacity: 0;
-}
-
-.is-open .card-words__sign > :first-child {
-  opacity: 0;
-}
-
-.is-open .card-words__sign > :last-child {
-  opacity: 1;
-}
-
-/* The way to the talk's page, as quiet as the words beside it */
-.card-words__open {
-  --type-strong-weight: var(--type-meta-weight);
-  height: 44px;
-  margin-block: -5px;
-}
-
-/* The title is the same way: pointed at, or reached with Tab, it moves this one's arrow */
-.card-words:has(.card-words__title a:focus-visible) .card-words__open {
+/* The title is the same way as the button: pointed at, or reached with Tab, it has it answer */
+.card-words:has(.card-words__title a:focus-visible) .talk-open {
   --lean: 1;
+  --clay-outline: var(--clay-600);
 }
 
 @media (hover: hover) {
-  .card-words:has(.card-words__title a:hover) .card-words__open {
+  .card-words:has(.card-words__title a:hover) .talk-open {
     --lean: 1;
+    --clay-outline: var(--clay-600);
   }
 }
 
 :is(.card-words__shut, .card-words__fold) {
   --pen: 13px;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-height: 44px;
+  color: var(--ink-2);
+}
+
+:is(.card-words__shut, .card-words__fold) .pen-icon {
   color: var(--clay-600);
 }
 
 .card-words__shut {
   display: inline-flex;
-  margin-block: -5px;
 }
 
 @media (hover: hover) {
   :is(.card-words__shut, .card-words__fold):hover {
-    color: var(--clay-700);
+    color: var(--clay-600);
   }
 }
 
@@ -381,7 +416,7 @@
 /* ---------- A phone: the newest large, the rest as rows ---------- */
 @media (max-width: 699px) {
   .card-words {
-    padding-block: 14px;
+    padding-block: 18px;
   }
 
   /* The line between two is the lower one's, so that it goes with it as the upper one opens */
@@ -424,12 +459,11 @@
     --melt: 20%;
     --melt-from: to right;
     --film-round: 0 var(--r-sm) var(--r-sm) 0;
+    --row: 28px;
+    --length-right: 8px;
     --sign: 40px;
-    --sail: 15px;
-    --sign-bottom: 8px;
+    --sail: 14px;
     --done-at: 0;
-    --length-bottom: 8px;
-    --lines-at-rest: 2;
   }
 
   .card-words--row.is-open:not(.has-film) {
@@ -456,23 +490,21 @@
   }
 
   /* As tall as the film beside it, or taller with a long one */
-  .card-words--row:not(.has-film) .card-words__title {
+  .card-words--row:not(.has-film) .card-words__head {
     display: grid;
-    align-content: center;
+    /* safe: Safari counts only the film's height, and would push a longer title up over it */
+    align-content: safe center;
     aspect-ratio: calc(16 / (9 * var(--part)));
-    margin: 0;
     padding-right: calc(var(--part) * 100% + 10px);
+  }
+
+  .card-words--row:not(.has-film) .card-words__title {
     font-size: var(--type-statement-s-size);
     line-height: var(--type-statement-s-lh);
   }
 
   .card-words--row:not(.has-film) :is(.card-words__title a, .card-words__says, .card-words__foot, .is-open .card-words__kept) {
     pointer-events: auto;
-  }
-
-  .card-words--row:not(.has-film) .card-words__foot {
-    min-height: 0;
-    margin-top: 2px;
   }
 }
 
@@ -489,33 +521,43 @@
     --melt-from: to right;
     --still-mask: var(--melted);
     --film-round: 0 var(--r-md) var(--r-md) 0;
+    --row: 40px;
     --sign-left: 34px;
-    --sign-bottom: 16px;
     --done-at: 0;
-    --length-bottom: 12px;
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--part));
     column-gap: 24px;
-    align-items: center;
   }
 
   .card-words--large {
     --part: 1.8fr;
-    --sign: 68px;
-    --sail: 24px;
-    --lines-at-rest: 5;
+    --row: 48px;
+    --sign: 64px;
+    --sail: 23px;
+    --lines-at-rest: 3;
   }
 
   .card-words__film {
     grid-column: 2;
   }
 
+  /* From the film's head to its row: the summary has the room between its title and the two ways */
   .card-words__text {
+    display: grid;
     grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(var(--says-room, auto), 1fr) auto;
+    padding-block: 11px calc(var(--row) - 20px);
+  }
+
+  .card-words__says {
+    grid-row: 2;
+    align-self: start;
   }
 
   /* Under the words, which keep their place as it comes and goes with the film */
   .card-words__foot {
     position: relative;
+    grid-row: 3;
   }
 
   .card-words__shut {
@@ -549,6 +591,7 @@
   }
 
   .is-open .card-words__text {
+    --says-room: var(--says-rest);
     grid-row: 1 / -1;
     margin-top: var(--words-rest);
   }
@@ -577,8 +620,30 @@
     --done-at: calc(var(--mist) + 4px);
   }
 
-  .card-words .card-words__title {
+  .card-words .card-words__head {
     margin-top: 0;
+  }
+}
+
+/* A tablet: the newest needs the width for its two ways */
+@media (min-width: 700px) and (max-width: 879px) {
+  .card-words--large {
+    --part: 1.15fr;
+    --row: 40px;
+    --sign: 56px;
+    --sail: 20px;
+    --lines-at-rest: 2;
+  }
+}
+
+/* Beside a film as large as this the words stand together at its foot, not far from their ways */
+@media (min-width: 1100px) {
+  .card-words {
+    --rests: 1;
+  }
+
+  .card-words:not(.is-open) {
+    align-items: end;
   }
 }
 
@@ -594,10 +659,9 @@
     --melt: 34%;
     --melt-from: to top;
     --film-round: var(--r-md) var(--r-md) 0 0;
+    --row: 48px;
     --sign-left: 14px;
-    --sign-bottom: 24px;
     --done-at: 12px;
-    --length-bottom: 40px;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
@@ -620,8 +684,10 @@
   }
 
   [data-wide] .card-words--row .card-words__text {
+    --says-room: auto;
     grid-row: 2;
     margin-top: 0;
+    padding-block: 4px 0;
   }
 
   [data-wide] .card-words--row .card-words__more {
@@ -669,23 +735,23 @@
     grid-row: 1;
   }
 
-  [data-wide] .card-words--row .card-words__title {
-    margin-top: 4px;
-  }
-
   [data-wide] .card-words--large {
     margin-right: var(--lead-out, 0px);
     --melt: 18%;
     --melt-from: to left;
     --film-round: var(--r-md) 0 0 var(--r-md);
-    --sign-bottom: 16px;
     --done-at: 0;
-    --length-bottom: 12px;
+    /* Its words stand together at the film's foot */
+    --rests: 1;
     /* Clear of the melt */
     --length-right: calc(18% + 6px);
     grid-column: 1 / -1;
     grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
     column-gap: 36px;
+  }
+
+  [data-wide] .card-words--large:not(.is-open) {
+    align-items: end;
   }
 
   [data-wide] .card-words--large .card-words__text {
@@ -697,12 +763,7 @@
   }
 
   .talk-list--cell .card-words--large {
-    --rests: 1;
     grid-row: 1;
-  }
-
-  .talk-list--cell .card-words--large:not(.is-open) {
-    align-items: end;
   }
 
   .card-words--large .card-words__text {
