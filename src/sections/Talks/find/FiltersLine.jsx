@@ -17,14 +17,14 @@ export function FiltersLine({ words, saved, ways, choose, openAll, everySaid }) 
     <>
       <SavedWord saved={saved} />
       {everySaid !== 'always' && (
-        <span className={cx(everySaid && 'filters-line__wide')}>
+        <span className={cx(everySaid && 'filters-line__wide')} data-part="filters">
           <EveryWord words={words} onClick={openAll} isSet={isSet}>
             {ways.length ? saidOf(ways, words, [words.bar.subjects]) : undefined}
           </EveryWord>
         </span>
       )}
       {everySaid && (
-        <span className={cx(everySaid === 'phone' && 'filters-line__phone')}>
+        <span className={cx(everySaid === 'phone' && 'filters-line__phone')} data-part="filters">
           <QuietWays {...{ words, ways, choose }} />
         </span>
       )}

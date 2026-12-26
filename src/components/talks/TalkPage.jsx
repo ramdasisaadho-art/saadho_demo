@@ -30,7 +30,7 @@ const importPanel = () => import('./SharePanel.jsx');
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
  * Read:  the design of reading what is said, given all that read/README.md says
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
- * tools: { read, next }: a study's menu for each
+ * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; without one the still is as before
  * said:  the languages what is said can be read in: [{ language, isRaw }];  lines: the words, as Astro built them
  * next:  what comes after it, [{ talk, kind, reason }]; none without the feature "next"
  * fullTalk: the longer talk it was cut from, or null
@@ -46,7 +46,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadPanel, Next = NextRows, forNext, tools }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadPanel, Next = NextRows, AtEnd, forNext }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -81,6 +81,8 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
     share: features.line ? share : undefined,
   });
   const withHref = (one) => one && { ...one, href: `${base}/${one.talk.id}` };
+  const given = { next: next.map(withHref), fullTalk: withHref(fullTalk), talk, tags, base, words, ...forNext };
+  const isGiven = isOver && Boolean(AtEnd) && next.length > 0;
   useEffect(watchTheWayOver, []);
   const root = useRef(null);
   const filmBox = useRef(null);
@@ -91,14 +93,14 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
         <a className="talk-page__back t-meta" href={base} hidden={isAlone}>
           <ArrowIcon /> {words.talk.back}
         </a>
-        {isRead && tools?.read && <span data-part="read" data-part-in="line">{tools.read}</span>}
       </div>
       <div className="talk-page__body">
         <div className="talk-page__main">
           <div className="talk-page__stays">
             <div className="talk-page__film" id="film" ref={filmBox}>
-              <Film {...film} soon>
-                {!on && (
+              <Film {...film} isOver={isGiven} soon>
+                {isGiven && <AtEnd {...given} onAgain={() => play(0)} />}
+                {!on && !isGiven && (
                   <span className="talk-page__from t-meta">
                     {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
                   </span>
@@ -131,7 +133,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
           </div>
         </div>
         {isRead && (
-          <div className="talk-page__read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
+          <div className="talk-page__read" data-part="read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
             <Read {...reading} talk={talk} page={{ root, film: filmBox, isAlone, setAlone }} />
           </div>
         )}
@@ -151,8 +153,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
       </div>
       {next.length > 0 && (
         <div className="talk-page__next" data-part="next" hidden={isAlone}>
-          {tools?.next}
-          <Next next={next.map(withHref)} fullTalk={withHref(fullTalk)} talk={talk} tags={tags} base={base} words={words} {...forNext} />
+          <Next {...given} />
         </div>
       )}
       {ask && (

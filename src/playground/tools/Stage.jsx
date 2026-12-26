@@ -23,7 +23,7 @@ export function Stage({ Draw, name, state, props: { as, ...props }, on, wide, la
       {label && <p className="stage__label t-meta">{label}</p>}
       <div className="stage__room" ref={room}>
         <DesignGuard name={name}>
-          <Draw {...props} state={state} go={go} />
+          <Draw {...props} state={state} on={on} go={go} />
         </DesignGuard>
       </div>
     </div>

@@ -21,8 +21,13 @@
   /* How far the sky goes on under the words in the mist, fading into the page */
   --under: 40px;
 
-  /* How far under the field what is found begins */
+  /* How far under the field what is found begins; under tags that stay, how far under them */
   --found: 34px;
+  --near: 6px;
+  /* How much of the valley is free then: what is found comes up through it, and through the room of a title that
+     has gone (--risen, of a search that rises) */
+  --free: 0px;
+  --risen: 0px;
   /* How far up the sky, and the tags with it, stand; and how far more the sky goes once there is an answer */
   --lift: 0px;
   --clear: calc(var(--open) * 0.33);
@@ -288,12 +293,19 @@
   --fall: 0px;
 }
 
-.keeps-tags.is-answered .find-daybreak__sky::after {
-  opacity: 0;
+/* …though what is found stands right under the tags, and the paper comes up to it */
+.keeps-tags .find-daybreak__sky::after {
+  top: calc(var(--search) + var(--field-h) + 14px);
+  background: linear-gradient(transparent, var(--paper) 62px);
 }
 
 .keeps-tags.is-turning .find-daybreak__tags {
   opacity: 1;
+}
+
+/* …and the header stands over the night no further down than to the field */
+.keeps-tags.is-found .find-daybreak__night {
+  height: calc(var(--search) + var(--field-h) - var(--risen));
 }
 
 .keeps-tags.is-found .find-daybreak__sky {
@@ -301,25 +313,12 @@
   height: auto;
 }
 
-.keeps-tags.is-found .find-daybreak__tags {
+.keeps-tags.is-found .find-daybreak__tags > * {
   pointer-events: auto;
 }
 
 .keeps-tags.is-found .find-daybreak__list {
-  margin-top: calc(var(--pause) - var(--under));
-}
-
-/* A phone's keyboard leaves little: what is found stands right under the tags there, and the paper comes up to it */
-@media (max-width: 599px) {
-  .keeps-tags.is-answered .find-daybreak__sky::after {
-    top: calc(var(--search) + var(--field-h) + 20px);
-    background: linear-gradient(transparent, var(--paper) 62px);
-    opacity: 1;
-  }
-
-  .keeps-tags.is-found .find-daybreak__list {
-    margin-top: calc(var(--pause) - var(--under) - 62px);
-  }
+  margin-top: calc(var(--near) - var(--under) - var(--free) - var(--risen));
 }
 
 /* ---------- An open place ---------- */
@@ -354,6 +353,12 @@
   margin-top: calc(var(--found) - var(--under));
 }
 
+/* Found from the bar, it begins under the header: there is paper behind that, and none of the night or of the tags */
+.is-from-bar.is-found {
+  --found: calc(34px + var(--nav-h));
+  --near: calc(var(--nav-h) + 40px);
+}
+
 .find-daybreak__spelled {
   position: relative;
   display: none;
@@ -361,6 +366,7 @@
 
 @media (min-width: 600px) {
   :where(.find-daybreak) {
+    --near: 20px;
     --lead: 28px;
     --gap: 24px;
     --open: 112px;
@@ -448,12 +454,5 @@
 @media (prefers-reduced-motion: reduce) {
   .find-daybreak {
     --sky: 0s !important;
-  }
-}
-
-/* On a study page, a phone's title stands under the head's menu, not beneath it */
-@media (max-width: 599px) {
-  .find-daybreak:has(> .find-daybreak__head > .study-section) {
-    --lead: 42px;
   }
 }

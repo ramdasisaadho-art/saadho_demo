@@ -8,7 +8,8 @@ nothing else. `FindDaybreak.jsx` is the one the page has; three parts of it are 
 
     STUDIES.talks.find = { doors: { Find: FindDoors } }
 
-It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it.
+It is then in the Studies panel of `/study/talks`, and `?find=doors` shows it. The element that is the head has
+`data-part="find"`, for the panel's line round it.
 
 | Prop | What it is |
 |---|---|
@@ -25,9 +26,8 @@ It is then in the menu at the head of `/study/talks`, and `?find=doors` shows it
 | `choose(change)` | makes a choice: `{ language: 'hi' }`, `{ length: null }`, `{ topic: null, tag: null }`, `{ among: ['mind', 'emotions'] }` for any of these topics. Another subject, several, or everything is a step that Back undoes, and takes the one before it off; the language and the length stay |
 | `count` | how many talks are on show |
 | `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it). `finds`: what is found stands there. `scope`: what `useFound` is given of the page ("Its parts", `Search`) |
-| `tools` | a study's menu. Draw it as it is, first in the element it belongs to, which is `position: relative` or sticky and has `data-part="find"` |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
-| `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`../GoOn.jsx`), or `null`. The count's line says it; a head with `saysCount` may |
+| `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`../GoOn.jsx`), or `null`. The count's line says it, unless that talk stands right under it and says so itself (`Cards.saysGoOn`); a head with `saysCount` may |
 | `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
 | `list(end, { cell })` | the same, with something of the head's own **among the talks**: `list(null, { cell: <Head … /> })`. From 1024px it is the last place of the first row; where the newest stands large, that is over the film's words, which keep clear of it however high it is. Below that it has a row of its own: after the newest where that stands large, else before the talks (always so with the cards `opens`, which are all alike). In the page's order it stands there too. It keeps its place where no talk is found; while the page is searched there is no list, and no cell |
 
@@ -41,11 +41,12 @@ nothing has the page as it is.
 | It says | What it gets |
 |---|---|
 | `wide` | the list has the page's whole width: three columns from 1024px (the rows of `opens`, narrower things, from 1220px), the newest film over two of them with its words in the third; what is found stands in threes too. Below that nothing changes |
-| `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". A study's two menus, the head's and the cards', both come in `tools` |
+| `saysCount` | the count's line is left out: it is only read aloud (`role="status"`), and the head says what it likes of it (`count`, `ways`, `everything.link`, `goOn`). Where no talk is found the line stands all the same, with "Show everything". |
 | `tagLinks` | in the list of every subject at the page's foot each tag is a link of its own |
 | `keepsCell` | it gives the list a `cell`: as many talks are shown as make whole rows with it |
 | `keepsList` | a search opens over the list and changes nothing under it: the page isn't moved, and the list stays, as the head likes to show it, until what is typed has its answer. Then the list goes by light as what is found comes, at the page's top, and the same back once the field is empty, which doesn't end the search (`ListOrFound.jsx`). `search.finds` tells the head which of the two is in sight. `search.open({ atTop: true })` goes to the page's top all the same |
 | `takesTurns` | with `keepsList`: once there is an answer, all that is in sight fades where it stands, and only then is the one exchanged for the other (`useTurn`). `search.answered` turns first, `search.finds` when it has faded; what of the head goes with the list fades in between |
+| `takesBarSearch` | with `takesTurns`: a search that began in the bar goes on in the head's own field, once one scrolls up to it ("The bar that stays") |
 | `saysSubjects` | with `keepsList`: the head says the subjects a search finds, and offers some where nothing is found, so what is found leaves both out. `search.answer` is the last answer (`found/useFound.js`: its `asked`, `subjects`, `counts`), `null` until there is one |
 
 A head may also set a few things of the list by custom properties on its own root: no place for the cell just now, no
@@ -68,15 +69,16 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
+- `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
+  `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
+  field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
+  open as the page came), and so without its movement.
+
 In `src/studies/talks/`, for heads being tried:
 
 - `SearchLine`: a line that is searched in. What stands in it (its children) gives way as the magnifier goes from its right
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
-- `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
-  `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
-  field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
-  open as the page came), and so without its movement.
 - `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
@@ -102,21 +104,21 @@ In `src/studies/talks/`, for heads being tried:
 ## Its parts: `tags`, `search`, `filters`
 
 The head `daybreak` is a sky with a title in its night. What else stands in it are three parts, each chosen by itself
-(`<Talks find="daybreak" tags="places" search="night" filters="sheet" />`), so any goes with any.
+(`<Talks find="daybreak" tags="beads" search="rise" filters="sheet" />`), so any goes with any.
 
 | Part | What it is | The page's own |
 |---|---|---|
-| `tags` | how one comes to subjects quickly | `TagsPlaces`: five names in the mist; what is in one comes by light under it as a pointer or the keyboard is near |
-| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchNight`: a field in the night |
+| `tags` | how one comes to subjects quickly | `TagsBeads`: small beads of dark glass in one row under the search; the chosen one is lit. Studied, the page's own until then: `TagsPlaces`, five names in the mist |
+| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchRise`: one pill with "Every subject"; pressed, the dawn rises into the title's place. Studied, the page's own until then: `SearchNight`, a field in the night |
 | `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
-**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchRise.jsx`, `FiltersFold.jsx`) with its stylesheet, and
+**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchDeep.jsx`, `FiltersFold.jsx`) with its stylesheet, and
 a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` least of all.
 
-    STUDIES.talks.search = { rise: { Search: SearchRise } }
+    STUDIES.talks.search = { deep: { Search: SearchDeep } }
 
-Its menu is then at its place on `/study/talks`, and `?search=rise` shows it, beside `?tags=rail&filters=leaf`. A part with one
-design has no menu.
+It is then in the Studies panel of `/study/talks`, and `?search=deep` shows it, beside `?tags=rail&filters=leaf`. A part with one
+design isn't listed there.
 
 **Each is given** all that the head is given (the table at the top: `words`, `topics`, `first`, `ways`, `choose`, `search` …), and:
 
@@ -211,18 +213,18 @@ What is at hand while one scrolls: where one is, the way to other years and subj
 
 | Design | What it is |
 |---|---|
-| `strip` | a strip under the header (`BarStrip`). The page's own |
+| `strip` | studied, the page's own until the pebble: a strip under the header (`BarStrip`) |
 | `header` | studied: the words stand in the header's own line, in the place of the site's links |
-| `pebble` | studied: a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years, the subjects or the search |
+| `pebble` | the page's own (`../bar/BarPebble.jsx`): a small pebble of paper in the header's own line, or on its lower edge where the site's links have the line. It opens itself, in place, into the years or the subjects; for the search it only gets wider, and what is found stands in the page |
 
 **Another:** a file in `src/studies/talks/` and a line in `src/studies/designs.js`, `STUDIES.talks.bar = { header: { Bar: BarHeader } }`.
-Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
+It is then in the Studies panel of `/study/talks`, and `?bar=header` shows it. The element that is the bar has `data-part="bar"`.
 
 **It is given**, by the head:
 
 | Prop | What it is |
 |---|---|
-| `head` | the ref of what has to go up under the header before the bar comes: `useGoneBy(head, { back, goes })` |
+| `head` | the ref of what has to go up under the header before the bar comes: `useGoneBy(head, { back, goes })`; its other options watch a part of the head, such as its field |
 | `now` | the name of what is on show |
 | `onChange(e)`, `change` | opens every subject, language and length; what a screen reader is told of it |
 | `onSearch(e)`, `search`, `onNear` | opens the search; its word; the finger is on it |
@@ -233,7 +235,8 @@ Its menu is beside the cards' on `/study/talks`, and `?bar=header` shows it.
 **And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
 the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`). For a bar with a
 search and subjects of its own also `head`, all that the head is given (the table at the top), and `way`: the years there are, the
-way to each, every talk of the list, and `again()`, called with a choice made in the bar: its list then begins under the header.
+way to each, every talk of the list, `again()`, called with a choice made in the bar: its list then begins under the header, and
+`toFinds()`, which takes the keyboard to the first of what is found.
 
 **What it says of itself**
 
@@ -241,6 +244,11 @@ way to each, every talk of the list, and `again()`, called with a choice made in
   leaves room for them, `ref={setBar}`.
 - `BarPebble.opensYears = true`: it opens the years itself. So the list goes to a time whatever its own way on is (`more/README.md`,
   `jumps`), and a list that shows its years in the bar leaves that to it.
+- `BarPebble.searches = true`: it has a field of its own and opens the search with `search.open({ fromBar: true })`. Nothing moves
+  then, whatever the head does with its own search, until there is an answer. The list fades, what is found stands in its place and
+  begins under the header, and once the search ends the film one was at is back where it was (`useFindsPlace.js`). The head knows
+  nothing of it, unless it says `takesBarSearch`: then it has the words in its own field as soon as that is in sight again, and the
+  bar gives way to it.
 - `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
 
 A bar that searches and shows the subjects itself needs nothing more of the heads: it lets `onSearch`, `onChange` and `onNear` be, and

@@ -9,7 +9,7 @@ import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
 import { piecesOf } from '#sections/Talks/more/piecesOf.js';
 import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
 import { YearsPanel } from './YearsPanel.jsx';
-import { useReading } from './useReading.js';
+import { useReading } from '#sections/Talks/bar/useReading.js';
 import './more-years.css';
 
 /**
@@ -36,7 +36,7 @@ export function MoreYears({ draw, ...way }) {
       {piecesOf(talks, began, times.length > 0).map(({ key, time, talks: own }) => (
         <section className="more-years__year" key={key} aria-label={time ? timeInWords(time) : undefined}>
           {time && times.length > 0 && (
-            <h2 className="more-years__name">
+            <h2 className="more-years__name" data-part="more">
               <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)} className="t-title">
                 {timeInWords(time)}
               </Years>

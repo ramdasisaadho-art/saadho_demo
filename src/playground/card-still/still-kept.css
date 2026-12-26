@@ -1,0 +1,12 @@
+/* A talk's subjects, and Save (StillKept.jsx) */
+.still-kept {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  min-height: 44px;
+}
+
+.still-kept .save-talk {
+  flex: none;
+}

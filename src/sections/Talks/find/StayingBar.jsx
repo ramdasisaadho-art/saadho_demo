@@ -48,6 +48,7 @@ export function BarStrip({ head, lead, sign, now, change, search, onChange, onSe
   return (
     <div
       className={cx('staying-bar', on && 'is-on', className)}
+      data-part="bar"
       inert={!on}
       onFocus={(e) => setHeld(e.target.matches(':focus-visible'))}
       onBlur={() => setHeld(false)}

@@ -63,7 +63,7 @@
   border-radius: inherit;
 }
 
-.film.is-on .film__play {
+.film:is(.is-on, .is-over) .film__play {
   visibility: hidden;
 }
 

@@ -1,0 +1,25 @@
+/* What is asked in a talk (StillQuestions.jsx). A long one is cut at --lines, and is whole on the talk's page */
+.still-questions {
+  --lines: 5;
+}
+
+.still-questions__asked {
+  color: var(--clay-600);
+}
+
+.still-questions__list {
+  display: grid;
+  gap: 14px 32px;
+  max-width: var(--measure);
+  margin-top: 14px;
+}
+
+.still-questions__list .talk-question {
+  text-wrap: wrap;
+}
+
+.still-questions__all {
+  --type-strong-weight: var(--type-meta-weight);
+  margin-top: 6px;
+  padding-left: 22px;
+}

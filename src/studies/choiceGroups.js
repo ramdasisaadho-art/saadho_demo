@@ -8,14 +8,14 @@ import { chosen } from './study.js';
 import { TRAYS } from './trays/trays.js';
 
 /*
-  Everything a study page lets you choose, as groups of choices: what a menu (StudyMenu) lists
+  Everything a study page lets you choose, as groups of choices: what the panel (StudyPanel) lists
   and what the page is drawn by. A group:
     label     what is chosen ('Design', 'Time zone')
     options   [{ name, label, note, preview? }]: the name in the address and how it is listed
     current   the name on show;  own: the page's own
     keys      where the address may say it, the narrowest first
     key       where a choice is written;  unsaid: the name on show without it there
-    low       it changes what stands low in its section, so the list is kept short, clear of it
+    part      of a section of several parts, the one it is for
 */
 
 const OWN = 'page’s own';
@@ -51,14 +51,14 @@ const ZONES = {
 
 /**
  * What is chosen once for the whole page, by its key in the address. The first three are the
- * page's own menu; the others are listed on the section they show in (sectionGroups).
+ * whole page's; the others are listed with the section they show in (sectionGroups).
  * page: { theme, marks }: the page's own look
  */
 export function pageGroups(choices, page) {
   const one = (key, label, names, own, more) => group(choices, { label, keys: [key], names, own, ...more });
   const zone = choices.get('tz');
   return {
-    theme: page.theme ? one('theme', 'Theme', THEMES, page.theme) : one('theme', 'Theme', [NO_THEME, ...THEMES], NO_THEME),
+    theme: page.theme ? one('theme', 'Theme', THEMES, page.theme) : one('theme', 'Theme', [NO_THEME, ...THEMES], NO_THEME, { labels: { [NO_THEME]: 'the site’s' } }),
     marks: one('marks', 'Marks', MARK_SET_NAMES, page.marks),
     tray: one('tray', 'Bar card', TRAYS, SITE_TRAY.name),
     // The passage over Ardhanarishvara, over the Shivalinga instead
@@ -66,35 +66,25 @@ export function pageGroups(choices, page) {
     // How the night's flow ends
     daybreak: one('daybreak', 'Daybreak', DAYBREAKS, DAYBREAKS[0]),
     // How a step's figure, the contribution's amount, is set
-    price: { ...one('price', 'Price', PRICES, PRICES[0]), low: true },
+    price: one('price', 'Price', PRICES, PRICES[0]),
     tz: one('tz', 'Time zone', [...new Set([...Object.keys(ZONES), ...(isZone(zone) ? [zone] : [])])], OWN_ZONE, { labels: ZONES, note: null }),
   };
-}
-
-/**
- * The menus of one section: [{ part?, name, groups }]. Most have one, named by the kind. One of several
- * parts has one for each, named by the part (?card=opens), as its designs are given by part.
- */
-export function sectionMenus(choices, section, page, sections) {
-  const { kind, design, designs } = section;
-  if (Array.isArray(designs)) return [{ name: kind, groups: sectionGroups(choices, section, page, sections) }];
-  return Object.entries(designs).map(([part, names]) => ({
-    part,
-    name: part,
-    groups: [group(choices, { label: 'Design', keys: [part], names, own: design[part] })],
-  }));
 }
 
 const DRAWN = { diya: 'Diya', lotus: 'Lotus', flame: 'Flame' };
 
 /**
- * What can be tried on one section: its designs first, then whatever else shows in it.
+ * What can be tried on one section: its designs first, then whatever else shows in it. Of one of several
+ * parts, whose designs are given by part, the designs of each (?card=opens).
  * section:  as the page's sections are kept (study.js)
  * page:     the page's groups (pageGroups)
  * sections: all of the page's, since a choice made on one of two of a kind is that one's alone
  */
-function sectionGroups(choices, section, page, sections) {
+export function sectionGroups(choices, section, page, sections) {
   const { kind, id, design, designs, content } = section;
+  if (!Array.isArray(designs)) {
+    return Object.entries(designs).map(([part, names]) => ({ part, ...group(choices, { label: 'Design', keys: [part], names, own: design[part] }) }));
+  }
   const mine = `${kind}.${id}`;
   const alone = sections.filter((s) => s.kind === kind).length < 2 && !choices.has(mine);
   return [

@@ -26,7 +26,7 @@ const wordsOf = ({ title, subtitle = '', summary = '', questions = [] }) =>
  *       reason: the finished line; null for one that was chosen and has no subject in common
  *       fits:   (talk) => whether it may be one
  *     What is chosen by hand first. Then in its own language, unless there are too few; never the same words again, nor
- *     two with the same words.
+ *     two with the same words. A draft has others after it, and comes after none.
  *   fullTalkOf(id)  the longer talk it was cut from: { talk, parts: [{ talk, from, to }] }, the parts whose place in it is
  *     known, in its order and in seconds; or null
  */
@@ -80,7 +80,7 @@ export function nextTalks({ talks, files, names, words }) {
     for (const { talk: one, kind, reason } of [...chosen, ...partAfter(id), ...found]) {
       if (list.length === most) break;
       const isAgain = [talk, ...list.map((had) => had.talk)].some((had) => had === one || same.has(pair(had.id, one.id)));
-      if (fits(one) && (!isAgain || kind === 'related')) list.push({ talk: one, kind, reason: reason ?? subjectOf(talk, one) });
+      if (!files.get(one.id).draft && fits(one) && (!isAgain || kind === 'related')) list.push({ talk: one, kind, reason: reason ?? subjectOf(talk, one) });
     }
     return list;
   }

@@ -4,6 +4,7 @@ import { Chip } from '#components/Chip.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { KINDS } from '#lib/talks/places.js';
 import { langOf, say } from '#lib/talks/tell.js';
+import { SubjectWords } from '../find/SubjectWords.jsx';
 import { FindsRows } from './FindsRows.jsx';
 import { FoundGroup } from './FoundGroup.jsx';
 import { useFound } from './useFound.js';
@@ -24,7 +25,7 @@ const FormButton = lazy(() => import('#forms/FormButton.jsx').then((m) => ({ def
  * topics:  the taxonomy's;  first: the subjects to offer (find/README.md)
  * ask:     the form for a question, null without the feature
  * choose({ place }), type(words), everywhere(): show one kind; search for these instead; search every talk
- * Finds:   the design;  tools: a study's menu for it
+ * Finds:   the design
  * onAnswer(answer): the words asked for have their answer (useFound), and it stands here (may be left out)
  * bare:    the head says the subjects itself, and offers some where nothing is found
  */
@@ -41,7 +42,7 @@ export default function Found({ q, ...rest }) {
   return <Results asked={asked} {...rest} />;
 }
 
-function Results({ asked, kind, talks, chosen, within, topics, first, Finds = FindsRows, tools, ask, choose, type, everywhere, onAnswer, bare }) {
+function Results({ asked, kind, talks, chosen, within, topics, first, Finds = FindsRows, ask, choose, type, everywhere, onAnswer, bare }) {
   const { words, features, subject, wide } = useTalksContext();
   // Other words, or another kind, begin again with the first few
   const of = `${kind}|${asked}|${Finds.name}`;
@@ -112,11 +113,11 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
       <p className="visually-hidden" role="status">
         {`${words.search.talks}: ${counts.all}. ${kinds.map((one) => `${words.found.kinds[one]}: ${counts[one]}`).join('. ')}`}
       </p>
-      {tools && <div className="found__tools" data-part="found" data-part-in="line">{tools}</div>}
       {!bare && !Finds.saysSubjects && !within && answer.subjects.length > 0 && (
-        <FoundGroup name={words.search.subjects}>
-          <Subjects subjects={answer.subjects.slice(0, 6).map(({ key }) => subject(key))} counted />
-        </FoundGroup>
+        <div className="found__subjects arrive">
+          <h2 className="t-body-s">{answer.subjects.length > 1 ? words.search.subjects : words.found.kinds.subject}</h2>
+          <Subjects subjects={answer.subjects.slice(0, 6).map(({ key }) => subject(key))} counts />
+        </div>
       )}
       <Finds
         answer={answer}
@@ -137,12 +138,4 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
   );
 }
 
-const Subjects = ({ subjects, counted }) => (
-  <div className="found__chips">
-    {subjects.map(({ key, name, count, link }) => (
-      <Chip key={key} {...link} count={counted ? count : undefined}>
-        {name}
-      </Chip>
-    ))}
-  </div>
-);
+const Subjects = (props) => <SubjectWords role="t-statement-s" {...props} />;

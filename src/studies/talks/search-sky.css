@@ -13,6 +13,8 @@
   --comes: var(--dur) var(--wait);
   position: relative;
   overflow-y: clip;
+  /* From the bar, deep in the list, there is no sky in sight: the paper itself turns to night */
+  transition: background-color var(--dur-slow) var(--ease-tone);
 }
 
 .has-sky:is(.is-held, .is-finding, .is-found) {

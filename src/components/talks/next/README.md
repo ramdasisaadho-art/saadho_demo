@@ -7,8 +7,8 @@ of it is one React component; `NextRows.jsx` is the one the page has.
 
     STUDIES.talk.next = { light: { Next: NextLight } }
 
-It is then in the menu `next: rows ⌄` on `/study/talks/<slug>`, and `?next=light` shows it. The menu is the page's to
-draw. **Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
+It is then in the Studies panel of `/study/talks/<slug>`, and `?next=light` shows it.
+**Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
 
 | Prop | What it is |
 |---|---|
@@ -24,6 +24,11 @@ draw. **Pick:** move it here, and give it to `TalkPage` as its `Next` and to `..
 Which they are, and why, is worked out as the site is built (`src/lib/talks/next.js`): what a talk's own file says
 (`related`, `fullTalk`, `copyOf`: `src/lib/talks/talk.js`), then the subjects and the words that talks share. `nextOf(id,
 { most, fits })` gives more of them, or only some.
+
+**At the film's end.** A design may bring `AtEnd` too, or that alone (then the page's own `Next` stays):
+`{ AtEnd: HushMoon }`. It is drawn on the film's still once the film is over and YouTube's player is gone, never over
+it, and is given the same, with `onAgain()`: the film once more, from its beginning. The still's own sign to play is
+put away meanwhile, so it has a button for that, the first in it: the keyboard goes there from the player.
 
 **Something only a design being tried needs** is made in `src/studies/StudyTalk.astro`, in `forNext`: each thing in it is a
 prop. So no finished page carries it. When the design is picked it moves to `talkPages.js`.

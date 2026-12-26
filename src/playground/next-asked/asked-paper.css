@@ -1,0 +1,98 @@
+/* The questions as leaves of paper (AskedPaper.jsx) */
+.asked-paper {
+  display: grid;
+  gap: 10px;
+  container: asked / inline-size;
+}
+
+.asked-paper__leaf {
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  transition:
+    background-color var(--dur-unfold) var(--ease-tone),
+    box-shadow var(--dur-unfold) var(--ease-tone);
+}
+
+.asked-paper__leaf.is-open {
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+}
+
+.asked-paper__question button {
+  --pen: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  scroll-margin-block: calc(var(--nav-h) + 16px) calc(var(--tabbar-h) + 16px);
+}
+
+.asked-paper__question .pen-icon {
+  flex: none;
+  color: var(--clay-600);
+  transition: rotate var(--unfold);
+}
+
+.is-open .asked-paper__question .pen-icon {
+  rotate: 180deg;
+}
+
+/* Its length unfolds; what is on it is only covered while it is shut */
+.asked-paper__paper {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur-fold) var(--ease-tone),
+    visibility 0s var(--dur-fold);
+}
+
+.is-open .asked-paper__paper {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-press);
+}
+
+.asked-paper__in {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 20px;
+  /* The keyboard's ring round the film isn't cut */
+  clip-path: inset(-6px);
+}
+
+.asked-paper__in > * {
+  padding-block: 6px 22px;
+}
+
+@container asked (min-width: 600px) {
+  .asked-paper__in {
+    --asked-film: minmax(0, 420px) minmax(0, 1fr);
+  }
+}
+
+/* Reduced motion: the paper doesn't unfold, it is there or not, and its light comes up */
+@media (prefers-reduced-motion: reduce) {
+  .asked-paper__paper,
+  .is-open .asked-paper__paper {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}
+
+@media (scripting: none) {
+  .asked-paper__paper {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}

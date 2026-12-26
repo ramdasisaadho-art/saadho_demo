@@ -1,0 +1,149 @@
+/* Everything that can be changed on a page (StudyPanel.jsx), over the Studies button */
+.study-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(18.5rem, 100vw - 2 * var(--gutter));
+  max-height: calc(100dvh - var(--nav-h) - var(--below) - 20px);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+/* A phone keeps half of the page to look at */
+@media (max-width: 640px) {
+  .study-panel {
+    max-height: 48dvh;
+  }
+}
+
+/* A long list scrolls inside itself, and never passes its scroll on to the page */
+.study-panel__scrolls {
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-dark) transparent;
+}
+
+.study-panel__title {
+  padding: 8px var(--aside) 2px;
+}
+
+.study-panel__line {
+  width: 100%;
+}
+
+.study-panel__line.is-under {
+  background: var(--tool-lit);
+}
+
+.study-panel__name {
+  flex: 1;
+}
+
+.study-panel__name[data-short] {
+  padding-left: 14px;
+}
+
+/* What is no more the page's own */
+.study-panel__now[data-changed] {
+  color: var(--ochre);
+}
+
+.study-panel__foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  border-top: 1px solid var(--line-dark);
+}
+
+/* ---------- One of them opened ---------- */
+.study-panel__head {
+  flex: none;
+  padding: 6px 6px 0;
+}
+
+.study-panel__back {
+  width: 100%;
+}
+
+.study-panel__about,
+.study-panel__away > p {
+  padding: 0 var(--aside) 6px;
+}
+
+.study-panel__away {
+  margin-inline: 6px;
+}
+
+.study-panel__show {
+  background: var(--tool-lit);
+}
+
+.study-panel__head + .study-panel__scrolls,
+.study-panel__away + .study-panel__scrolls {
+  margin-top: 6px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.study-panel__choice {
+  position: relative;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 0;
+  padding-block: 5px;
+}
+
+.study-panel__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* What is said of a design: under its name, once it is on show */
+.study-panel__words {
+  flex-basis: 100%;
+  padding-bottom: 2px;
+}
+
+.study-panel__note {
+  color: var(--on-dark-2);
+}
+
+.study-panel__choice:has(:checked) {
+  background: var(--on-dark);
+  color: var(--bark);
+}
+
+.study-panel__choice:has(:checked) .study-panel__note {
+  color: inherit;
+}
+
+.study-panel__choice:has(:focus-visible) {
+  outline: 2px solid var(--ochre);
+  outline-offset: 1px;
+}
+
+/* Drawings: three beside each other, so that a phone has them all in sight */
+.study-panel__scrolls[data-pictures] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+[data-pictures] > .study-panel__choice {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.study-panel__picture {
+  padding: 2px;
+  border-radius: var(--r-pill);
+  background: var(--night-deep);
+}
