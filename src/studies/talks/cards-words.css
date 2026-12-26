@@ -9,7 +9,7 @@
   --melt: 34%;
   --melt-from: to top;
   --still-ground: transparent;
-  --still-mask: linear-gradient(
+  --mist-mask: linear-gradient(
     var(--melt-from),
     transparent,
     color-mix(in srgb, #000 5%, transparent) calc(var(--melt) * 0.2),
@@ -29,6 +29,7 @@
   --done-at: 12px;
   --length-bottom: 40px;
   --lines: 3;
+  --mist: 7cqw;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -87,8 +88,17 @@
   }
 }
 
-.card-words__says {
+.card-words__about {
+  display: grid;
   margin-top: 8px;
+}
+
+/* One place for both */
+.card-words__about > * {
+  grid-area: 1 / 1;
+}
+
+.card-words__says {
   color: var(--ink-2);
 }
 
@@ -100,6 +110,54 @@
   column-gap: 16px;
   min-height: 34px;
   color: var(--ink-2);
+}
+
+/* The two ways stand together: on a line of their own where the month leaves them no room */
+.card-words__ways {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.card-words__turn {
+  --pen: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-block: -5px;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .card-words__turn:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* Its lines, or once they show, the cross that takes them away */
+.card-words__sign {
+  display: grid;
+  place-items: center;
+}
+
+.card-words__sign > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.card-words__sign > :last-child {
+  --pen: 13px;
+  opacity: 0;
+}
+
+.is-open .card-words__sign > :first-child {
+  opacity: 0;
+}
+
+.is-open .card-words__sign > :last-child {
+  opacity: 1;
 }
 
 /* The way to the talk's page, as quiet as the words beside it */
@@ -136,6 +194,116 @@
   }
 }
 
+/* ---------- The details ----------
+   Until they are asked for they lie in their place, out of the layout */
+.card-words__film {
+  /* The film's own width is the measure of the mist (cqw) */
+  container-type: inline-size;
+  grid-row: 1;
+}
+
+.card-words__text {
+  grid-row: 2;
+}
+
+.card-words__more {
+  --lines: 99;
+  position: absolute;
+  inset: 0 0 auto;
+  grid-row: 3;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: start;
+  padding-top: 10px;
+}
+
+.is-open .card-words__more {
+  position: relative;
+}
+
+.card-words__summary {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.card-words__asked {
+  display: grid;
+  gap: 14px;
+}
+
+.card-words__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0 16px;
+}
+
+.card-words__subjects .save-talk {
+  margin-block: -10px;
+}
+
+/* By light, one after another, once the mist has made their place; and gone together */
+.card-words :is(.card-words__summary, .talk-question, .card-words__subjects) {
+  opacity: 0;
+  transition: opacity var(--dur-release) var(--ease-tone);
+}
+
+.is-open :is(.card-words__summary, .talk-question, .card-words__subjects) {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--dur-release) + var(--nth, 0) * 120ms);
+}
+
+.card-words .card-words__summary { --nth: 1; }
+.card-words .talk-question:nth-child(1) { --nth: 2; }
+.card-words .talk-question:nth-child(2) { --nth: 3; }
+.card-words .talk-question:nth-child(3) { --nth: 4; }
+.card-words .talk-question:nth-child(n + 4) { --nth: 5; }
+
+.card-words__says {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.is-open .card-words__says {
+  opacity: 0;
+  transition: opacity var(--dur-release) var(--ease-tone);
+}
+
+/* The mist: the edge the film melts at moves into the picture (--mist: how far), and the picture under it
+   drifts so that the face stays in sight */
+.card-words {
+  --mist-pace: var(--dur-settle) var(--ease-calm);
+}
+
+.card-words.is-open:not(.has-film) {
+  --mist-to: 0 calc(var(--mist) * -1);
+  --still-to: 0 var(--mist);
+  --sign-to: 0 calc(var(--mist) * -1);
+}
+
+/* One that plays is never covered: where the details take its place it draws aside whole (--aside) */
+.card-words__film {
+  transform-origin: 100% 0;
+  transition: scale var(--mist-pace);
+}
+
+.is-open.has-film .card-words__film {
+  scale: var(--aside, none);
+}
+
+/* Reduced motion: the mist lies where it has come to at once, and the film comes up in it by light
+   (CardsWords.jsx) */
+@media (prefers-reduced-motion: reduce) {
+  .card-words {
+    --mist-pace: 0s;
+  }
+}
+
+.card-words__length {
+  translate: var(--length-to, var(--sign-to, none));
+  transition: translate var(--mist-pace);
+}
+
 /* ---------- A phone: the newest large, the rest as rows ---------- */
 @media (max-width: 699px) {
   .card-words {
@@ -166,6 +334,13 @@
     --lines: 2;
   }
 
+  .card-words--row.is-open:not(.has-film) {
+    --mist-to: var(--mist);
+    --still-to: calc(var(--mist) * -1);
+    --sign-to: var(--mist);
+    --length-to: none;
+  }
+
   .card-words--row:not(.has-film) :is(.card-words__film, .card-words__text) {
     grid-area: 1 / 1;
   }
@@ -194,7 +369,7 @@
     line-height: var(--type-statement-s-lh);
   }
 
-  .card-words--row:not(.has-film) :is(.card-words__title a, .card-words__open) {
+  .card-words--row:not(.has-film) :is(.card-words__title a, .card-words__about, .card-words__foot) {
     pointer-events: auto;
   }
 
@@ -240,6 +415,95 @@
     grid-area: 1 / 1;
   }
 
+  /* Under the words, which keep their place as it comes and goes with the film */
+  .card-words__foot {
+    position: relative;
+  }
+
+  .card-words__shut {
+    position: absolute;
+    top: 100%;
+  }
+
+  .card-words.has-film {
+    --under: 44px;
+  }
+
+  /* Where the picture was. What is longer than the film goes on under it, and moves nothing beside it */
+  .card-words {
+    --mist: 52cqw;
+    --aside: 0.43;
+    /* How far under the film the details begin that go on there */
+    --under: 24px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .card-words__more {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 53%;
+    padding-top: 0;
+  }
+
+  /* Too much for that place: the summary alone has it, and the questions the card's whole width */
+  [data-below='asked'] .card-words__more {
+    display: contents;
+  }
+
+  [data-below='asked']:not(.is-open) .card-words__more > * {
+    position: absolute;
+  }
+
+  [data-below='asked'] .card-words__summary {
+    grid-area: 1 / 2;
+    align-self: center;
+    width: 53%;
+  }
+
+  [data-below='asked'] .card-words__asked {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: start;
+    display: block;
+    width: 100%;
+    columns: 2;
+    column-gap: 40px;
+    padding-top: var(--under);
+  }
+
+  [data-below='asked'] .talk-question {
+    break-inside: avoid;
+    padding-bottom: 14px;
+  }
+
+  .card-words.is-open:not(.has-film) {
+    --mist-to: var(--mist);
+    /* The face comes to the middle of what is left */
+    --still-to: calc(clamp(0px, 81cqw - var(--face), 44cqw) - var(--mist));
+    --sign-to: var(--mist);
+    --length-to: none;
+  }
+
+  /* The summary alone is too much for it: all of it opens under the film, which keeps its picture */
+  .card-words[data-below='all'] {
+    --mist: 7cqw;
+    --aside: none;
+  }
+
+  .card-words[data-below='all'].is-open:not(.has-film) {
+    --still-to: calc(var(--mist) * -1);
+  }
+
+  [data-below='all'] .card-words__more {
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    width: auto;
+    padding-top: var(--under);
+  }
+
+  [data-below='all'] .card-words__more > :only-child {
+    grid-column: 1 / -1;
+  }
+
   .card-words .card-words__title {
     margin-top: 0;
   }
@@ -265,8 +529,49 @@
     align-content: start;
   }
 
-  [data-wide] :is(.card-words__film, .card-words__text) {
-    grid-area: auto;
+  [data-wide] .card-words__film {
+    grid-area: 1 / 1;
+  }
+
+  [data-wide] .card-words__text {
+    grid-area: 2 / 1;
+  }
+
+  [data-wide] .card-words--row {
+    --mist: 7cqw;
+    --aside: none;
+    grid-template-rows: none;
+  }
+
+  [data-wide] .card-words--row .card-words__shut {
+    position: static;
+  }
+
+  [data-wide] .card-words--row .card-words__more {
+    grid-area: 3 / 1;
+    width: auto;
+    padding-top: 10px;
+  }
+
+  [data-wide] .card-words--row.is-open:not(.has-film) {
+    --mist-to: 0 calc(var(--mist) * -1);
+    --still-to: 0 var(--mist);
+    --sign-to: 0 calc(var(--mist) * -1);
+    --length-to: var(--sign-to);
+  }
+
+  /* Each column flows on its own, so one that opens moves only what is under it (useColumns.js) */
+  [data-wide] .cards-words {
+    align-items: start;
+  }
+
+  [data-wide] [data-flows] .card-words--row {
+    grid-area: 1 / var(--column);
+    margin-top: var(--top);
+  }
+
+  [data-wide] [data-flows] :is(.card-words--large, .talk-list__cell) {
+    grid-row: 1;
   }
 
   [data-wide] .card-words--row .card-words__title {
@@ -286,6 +591,32 @@
     column-gap: 36px;
   }
 
+  /* Here the words stand on its right, and the mist comes from there */
+  [data-wide] .card-words--large .card-words__film {
+    transform-origin: 0 0;
+  }
+
+  [data-wide] .card-words--large .card-words__text {
+    grid-area: 1 / 2;
+  }
+
+  [data-wide] .card-words--large .card-words__more {
+    grid-area: 1 / 1 / 3 / 2;
+    justify-self: end;
+  }
+
+  [data-wide] [data-below='asked'].card-words--large .card-words__summary {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  [data-wide] .card-words--large.is-open:not(.has-film) {
+    --mist-to: calc(var(--mist) * -1);
+    --still-to: calc(var(--mist) - clamp(0px, var(--face) - 19cqw, 44cqw));
+    --sign-to: none;
+    --length-to: calc(var(--mist) * -1);
+  }
+
   [data-wide] .card-words--large .card-words__length {
     right: calc(var(--melt) + 6px);
   }
@@ -301,5 +632,26 @@
 
   .talk-list--cell .card-words--large .card-words__text {
     padding-top: calc(var(--cell-h, 0px) + 32px);
+  }
+}
+
+/* Without script nothing opens: the summary is whole, and the questions stand under it */
+@media (scripting: none) {
+  .card-words {
+    --lines: 99 !important;
+  }
+
+  .card-words__turn,
+  .card-words__summary,
+  .card-words .card-words__subjects {
+    display: none;
+  }
+
+  .card-words .card-words__more {
+    position: static;
+  }
+
+  .card-words .talk-question {
+    opacity: 1;
   }
 }
