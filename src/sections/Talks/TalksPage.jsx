@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
+import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { BarContext, TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
@@ -69,6 +70,8 @@ export function TalksPage({
   // How many there are is the head's to say, if it asks; that there are none is said here
   const unsaid = Find.saysCount && total > 0;
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;
+  // Where more stands on the line with it, a phone has room for how many alone
+  const full = total > 1 && (narrowed || head.saved);
 
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
@@ -83,12 +86,12 @@ export function TalksPage({
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
         {!unsaid && head.goOn && <GoOn {...head.goOn} />}
-        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>{tally}</span>
+        <span role="status" className={head.goOn ? 'visually-hidden' : undefined}>{full ? <PhoneWords short={say(words.more.talks, { n: total })}>{tally}</PhoneWords> : tally}</span>
         {!unsaid && (
           <span className="talks__end">
             {narrowed && (
               <button type="button" className="talks__clear" onClick={list.clear}>
-                {words.list.everything}
+                <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}
             {!Find.saysCount && loose && <span data-part="card" data-part-in="line">{loose}</span>}

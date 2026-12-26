@@ -12,7 +12,7 @@
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0 16px;
+  gap: 0 12px;
   min-height: 44px;
   color: var(--ink-2);
 }
@@ -22,7 +22,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 16px;
+  gap: 0 12px;
+}
+
+@media (min-width: 600px) {
+  .talks__count,
+  .talks__end {
+    column-gap: 20px;
+  }
 }
 
 .talks__clear {

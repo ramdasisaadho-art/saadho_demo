@@ -7,7 +7,8 @@
      --mist-mask     the same melt, on a sheet of its own before the picture, which can be drawn aside
      --mist-to       how far that sheet is drawn, and --still-to the picture under it (a translate)
      --mist-pace     how long they take
-     --done-at       how high over its foot the line of what was watched runs */
+     --done-at       how high over its foot the line of what was watched runs
+     --done-rest     the colour of what is still to be watched, where the line shows it */
 .talk-still {
   position: relative;
   display: block;
@@ -45,9 +46,9 @@
   position: absolute;
   bottom: var(--done-at, 0);
   left: 0;
-  width: var(--done);
+  width: 100%;
   height: 3px;
-  background: var(--clay-600);
+  background: linear-gradient(var(--clay-600) 0 0) 0 0 / var(--done) 100% no-repeat var(--done-rest, transparent);
 }
 
 @media (max-width: 1023px) {
