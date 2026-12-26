@@ -16,6 +16,7 @@ import './staying-bar.css';
  * onChange: the press, given its event;  onSearch, and onNear just before it
  * every:    a word at the right for that press ("Every subject"); what is on show is then only said
  * instead:  it takes the place of a head that has stood there, pinned, and now goes back up to its own
+ * away:     the head's search stands in its place (a bar that is the header's own line: Bar.inHeader)
  * upwards:  it is there only on the way back up, and goes again on the way down
  * Before the search it leaves room for the way through the list (TalksContext, `bar`).
  * children: what lies in the bar behind the words (decoration)

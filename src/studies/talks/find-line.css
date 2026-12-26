@@ -105,7 +105,16 @@
 }
 
 .is-in-header:is(.is-pinned, .is-leaving) .find-line__line {
+  opacity: 0;
   visibility: hidden;
+  animation: none;
+}
+
+/* A phone on its side keeps its ☰ at the end (lib/breakpoints.js, TABBAR_HIDDEN) */
+@media (max-height: 520px) {
+  :root[data-nav-layout='compact'] .is-in-header.is-pinned .find-line__row {
+    margin-right: 48px;
+  }
 }
 
 /* The phone's menu opens under the header */

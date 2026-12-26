@@ -159,6 +159,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
         <StayingBar
           upwards
           instead={pin.name === 'is-leaving'}
+          away={inHeader && finding}
           head={isOpen ? place : head}
           now={one?.name ?? words.heads.allTalks}
           every={words.subjects.every}

@@ -19,10 +19,10 @@ const BACK = 24;
  * on the way up, and the pebble makes room for it; a phone has the site in its bottom bar.
  * What it is given: src/sections/Talks/find/README.md, "The bar that stays"
  */
-export function BarPebble({ head, instead, now, change, search, onChange, onSearch, onNear }) {
+export function BarPebble({ head, instead, away, now, change, search, onChange, onSearch, onNear }) {
   const hydrated = useHydrated();
   const compact = useMediaQuery(NAV_COMPACT);
-  const on = useGoneBy(head, { back: BACK, goes: instead });
+  const on = useGoneBy(head, { back: BACK, goes: instead }) && !away;
   const under = useWayBack(!compact) && !compact;
   useNavGives(on && !under ? 'all' : null);
   if (!hydrated) return null;
