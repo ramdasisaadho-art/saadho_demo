@@ -1,6 +1,7 @@
 /* What is said in a talk, line by line (SaidLines.jsx) */
 .said-line {
   --now-wash: transparent;
+  position: relative;
   display: grid;
   grid-template-columns: var(--said-time, 44px) minmax(0, 1fr);
   gap: 0 8px;
@@ -39,6 +40,29 @@ button.said-line__at ~ .said-line__words {
   cursor: pointer;
 }
 
+/* Sharing a line: under the time of the one being said, of one under the pointer or the keyboard. It takes no
+   room, so nothing moves as it comes */
+.said-line__share {
+  --pen: 17px;
+  position: absolute;
+  top: 30px;
+  left: 0;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  color: var(--clay-600);
+}
+
+.said-line:has(.said-line__share) {
+  min-height: 74px;
+}
+
+.said-line.is-now .said-line__share,
+.said-line:focus-within .said-line__share {
+  display: grid;
+}
+
 /* The line being said */
 .said-line.is-now {
   --now-wash: color-mix(in srgb, var(--clay-600) 5%, transparent);
@@ -57,5 +81,9 @@ button.said-line__at ~ .said-line__words {
 @media (hover: hover) {
   .said-line:has(button.said-line__at):hover {
     color: var(--ink);
+  }
+
+  .said-line:hover .said-line__share {
+    display: grid;
   }
 }

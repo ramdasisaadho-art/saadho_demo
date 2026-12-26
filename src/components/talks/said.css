@@ -124,10 +124,7 @@
 
 .said__languages {
   --tabs-gap: 12px;
-}
-
-.said__languages .tabs__list {
-  margin-inline: 12px;
+  --tabs-place: 12px;
 }
 
 /* The way back to what is being said, over the foot of what is read */

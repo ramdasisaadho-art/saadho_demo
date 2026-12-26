@@ -204,6 +204,22 @@ read:
   # The way back, for someone who has read on while the film plays
   toNow: Back to what is being said
 
+# Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
+sharing:
+  share: Share
+  talk: Share this talk
+  line: Share this line
+  begin: Begin at {time}
+  copy: Copy the link
+  copied: Copied
+  whatsapp: WhatsApp
+  facebook: Facebook
+  x: X
+  telegram: Telegram
+  email: Email
+  # Read aloud
+  close: Close
+
 # ---------- Heads being tried (src/studies/talks) ----------
 
 heads:

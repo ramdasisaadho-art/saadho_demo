@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { Marked } from './Marked.jsx';
 import './said-lines.css';
@@ -15,18 +16,19 @@ const NONE = [];
  * found:   Map(line → where in it a word was found, [[from, to], …]);  looked: { line, n }, the one looked at
  * play:    (second) => void, by a press on a line. Without it the lines are words alone
  * playFrom: what that press does, read aloud ("Play from {time}")
+ * share:   (button, { at, text }) => void, a line to others; shareLine: what that does, read aloud
  */
-export function SaidLines({ language, lines, ref, now, found, looked, play, playFrom }) {
+export function SaidLines({ language, lines, ref, now, found, looked, play, playFrom, share, shareLine }) {
   return (
     <ol className="said-lines" lang={language} ref={ref}>
       {lines.map(([at, text], i) => (
-        <Line key={i} {...{ at, text, play, playFrom }} isNow={i === now} marks={found?.get(i) ?? NONE} looked={looked?.line === i ? looked.n : undefined} />
+        <Line key={i} {...{ at, text, play, playFrom, share, shareLine }} isNow={i === now} marks={found?.get(i) ?? NONE} looked={looked?.line === i ? looked.n : undefined} />
       ))}
     </ol>
   );
 }
 
-const Line = memo(function Line({ at, text, isNow, marks, looked, play, playFrom }) {
+const Line = memo(function Line({ at, text, isNow, marks, looked, play, playFrom, share, shareLine }) {
   const time = timeOf(at);
   return (
     <li className={isNow ? 'said-line is-now' : 'said-line'} data-at={at} aria-current={isNow || undefined}>
@@ -36,6 +38,11 @@ const Line = memo(function Line({ at, text, isNow, marks, looked, play, playFrom
         </button>
       ) : (
         <span className="said-line__at t-meta">{time}</span>
+      )}
+      {share && (
+        <button type="button" className="said-line__share" aria-label={shareLine} onClick={(e) => share(e.currentTarget, { at, text })}>
+          <PenIcon name="share" />
+        </button>
       )}
       {/* The time is the button; a press anywhere on the words does the same, unless it was to choose some of them */}
       <p className="said-line__words t-body-s" onClick={play && (() => window.getSelection().isCollapsed && play(at))}>

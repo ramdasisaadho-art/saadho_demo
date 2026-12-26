@@ -1,5 +1,5 @@
-import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { save, useKept } from './kept.js';
+import { TalkTool } from './TalkTool.jsx';
 import { useTalksContext } from './TalksContext.js';
 import './save-talk.css';
 
@@ -8,9 +8,8 @@ export function SaveTalk({ talk }) {
   const { words } = useTalksContext();
   const isSaved = useKept().saved.includes(talk.id);
   return (
-    <button type="button" className="save-talk" aria-pressed={isSaved} aria-label={words.talk.save} onClick={() => save(talk.id)}>
-      <PenIcon name="save" />
+    <TalkTool icon="save" className="save-talk" aria-pressed={isSaved} aria-label={words.talk.save} onClick={() => save(talk.id)}>
       {isSaved ? words.talk.saved : words.talk.save}
-    </button>
+    </TalkTool>
   );
 }

@@ -29,8 +29,9 @@ const lineAt = (lines, second) => (lines && second !== null ? lines.findLastInde
  * isOn:    the film is there;  play: (second) => void
  * asked:   { q, at } what was searched for, and the second it is said at, by someone who comes from there; the
  *          paper opens at it
+ * share:   (button, { at, text }) => void, to share a line; undefined without the feature "line"
  */
-export function Said({ built, said, second, isOn, play, asked }) {
+export function Said({ built, said, second, isOn, play, asked, share }) {
   const { words } = useTalksContext();
   const say = words.read;
   const id = useId();
@@ -135,6 +136,8 @@ export function Said({ built, said, second, isOn, play, asked }) {
                 looked={looked}
                 play={playLine}
                 playFrom={words.talk.playFrom}
+                share={share}
+                shareLine={words.sharing.line}
               />
             ) : (
               <div className="said__built" ref={holder}>
