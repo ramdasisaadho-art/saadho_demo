@@ -1,0 +1,29 @@
+---
+import SiteLayout from '#layouts/SiteLayout.astro';
+import { talkPages } from '#lib/talks/talkPages.js';
+import { SaidLines } from '#components/talks/read/SaidLines.jsx';
+import { talk } from '#components/talks/talk.js';
+import Study from './Study.jsx';
+import StudySection from './StudySection.jsx';
+
+/**
+ * A talk's own page with its designs to choose between, at /study/talks/ and the talk's name (StudyPage.astro
+ * is the same for the pages of content/pages): the page is one section, of the kind `talk`.
+ */
+export const getStaticPaths = talkPages;
+
+const { page, said, content } = Astro.props;
+const { theme, marks } = page;
+const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
+---
+
+<SiteLayout page={{ ...page, title: `Study: ${page.title}` }} address="/talks">
+  <main id="main">
+    <div class="page-part">
+      <StudySection client:only="react" kind="talk" picked={talk.parts} design={own} content={{ ...content, base: '/study/talks' }} page={{ theme, marks }}>
+        {said.map(({ language, lines }) => <SaidLines slot="lines" language={language} lines={lines} />)}
+      </StudySection>
+    </div>
+  </main>
+  <Study client:only="react" page={{ theme, marks }} />
+</SiteLayout>
