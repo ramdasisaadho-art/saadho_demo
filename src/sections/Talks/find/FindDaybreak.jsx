@@ -44,6 +44,7 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   const compact = useMediaQuery(NAV_COMPACT);
   const seek = useSeek({ ...search, open: () => search.open({ atTop: true }) }, field);
   const within = !finding && Boolean(here);
+  if (within && pressed) hold(false);
   const held = pressed && !finding && !within;
   const over = held || finding ? Search.over : undefined;
   const room = useLeaving(within ? { name, inside, back, counts: Boolean(subject) } : null);
@@ -100,7 +101,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
           </div>
           {!finds && (
             <div className={cx('find-daybreak__tags', 'container', turned && 'find-daybreak__tags--back')} data-part="tags" data-mist inert={answered || over?.includes('tags')}>
-              <Tags {...at} />
+              <Tags {...at} everySaid={Search.saysEvery} />
+              {Search.More && <Search.More {...at} said={Tags.says ?? 0} />}
               {menus?.tags}
             </div>
           )}
@@ -181,7 +183,8 @@ function useNightfall(head, inside, finds) {
     const [tags, subjects] = head.current.querySelectorAll('[data-mist]');
     head.current.style.removeProperty('--down');
     if (!inside || !subjects) return;
-    const top = (el) => el.firstElementChild.getBoundingClientRect().top;
+    // Where it stands at rest: a search may have lifted it
+    const top = (el) => el.firstElementChild.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).translate.split(' ')[1]) || 0);
     const follow = () => head.current.style.setProperty('--down', `${Math.max(0, Math.round(top(subjects) - top(tags)))}px`);
     const watch = new ResizeObserver(follow);
     follow();

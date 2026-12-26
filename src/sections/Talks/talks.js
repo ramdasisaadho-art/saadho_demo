@@ -55,7 +55,7 @@ export const talks = {
   async read(_, __, page) {
     const { first, ...words } = (await getEntry('talksPage', 'talks')).data;
     const { topics, tags } = (await getEntry('taxonomy', 'taxonomy')).data;
-    const unknown = checkFirst(first, { topics, tags });
+    const unknown = [...checkFirst(first, { topics, tags }), ...checkFirst(Object.keys(words.short), { topics, tags }, 'short')];
     if (unknown.length) throw new Error(unknown.join('\n'));
 
     const entries = await getCollection('talks');

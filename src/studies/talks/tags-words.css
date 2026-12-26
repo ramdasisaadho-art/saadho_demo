@@ -1,0 +1,26 @@
+/* A few plain words in the mist (TagsWords.jsx) */
+.tags-words {
+  --between: 30px;
+  /* Lines of like length, whatever the words */
+  display: block;
+  margin-inline: calc(var(--between) / -2);
+  text-wrap: balance;
+}
+
+.tags-words > li {
+  display: inline-block;
+  vertical-align: top;
+  padding-inline: calc(var(--between) / 2);
+}
+
+@media (min-width: 600px) {
+  .tags-words > .tags-words__last {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tags-words-root {
+    --open: 118px;
+  }
+}

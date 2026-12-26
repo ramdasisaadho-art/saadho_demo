@@ -23,6 +23,12 @@
   background-size: 100% 5px;
 }
 
+/* No room for it in the one line (useWordsThatFit) */
+.subject-words > [data-out] {
+  position: absolute;
+  visibility: hidden;
+}
+
 @media (hover: hover) {
   .subject-words__word:hover > :first-child {
     background-size: 100% 5px;

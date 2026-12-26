@@ -3,10 +3,10 @@ import './tags-places.css';
 
 /**
  * The way to subjects from the head: five places in the mist, each a door to several (usePlaces.js).
- * On a phone "Every subject" stands with them.
+ * On a phone "Every subject" stands with them, unless the search says it (everySaid).
  * What it is given: README.md, "Its parts".
  */
-export function TagsPlaces({ words, places, openAll }) {
+export function TagsPlaces({ words, places, openAll, everySaid }) {
   return (
     <ul className="tags-places">
       {places.map((place) => (
@@ -17,9 +17,11 @@ export function TagsPlaces({ words, places, openAll }) {
           </button>
         </li>
       ))}
-      <li className="tags-places__last">
-        <EveryWord words={words} onClick={openAll} />
-      </li>
+      {!everySaid && (
+        <li className="tags-places__last">
+          <EveryWord words={words} onClick={openAll} />
+        </li>
+      )}
     </ul>
   );
 }

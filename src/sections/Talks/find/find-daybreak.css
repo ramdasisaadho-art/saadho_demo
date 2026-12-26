@@ -23,6 +23,8 @@
   --clear: calc(var(--open) * 0.33);
   /* How it goes there */
   --sky: var(--dur-settle) var(--ease-unfold);
+  /* How the title and the tags give way to a search, and come back */
+  --gives: var(--dur) var(--ease-tone);
 
   --field-h: 52px;
   --title-h: calc(var(--type-display-size) * var(--type-display-lh));
@@ -61,7 +63,7 @@
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it */
   background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
-  translate: 0 calc((var(--fall, 0px) - var(--lift)) * var(--motion));
+  translate: 0 calc(var(--fall, 0px) * var(--motion) - var(--lift));
   transition: translate var(--sky);
 }
 
@@ -81,7 +83,7 @@
   inset: calc(var(--search) + var(--field-h) - 16px) 0 -400px;
   background: linear-gradient(transparent, var(--paper) 90px);
   opacity: 0;
-  translate: 0 calc(-1 * var(--lift) * var(--motion));
+  translate: 0 calc(-1 * var(--lift));
   transition:
     opacity var(--dur-slow) var(--ease-tone),
     translate var(--sky);
@@ -206,8 +208,12 @@
 .find-daybreak__title,
 .find-daybreak__tags {
   transition:
-    opacity var(--dur) var(--ease-tone),
+    opacity var(--gives),
     translate var(--sky);
+}
+
+.find-daybreak__whole .find-daybreak__title {
+  translate: 0 calc(-1 * var(--lift) * var(--motion));
 }
 
 [data-over~='title'] .find-daybreak__whole .find-daybreak__title,
@@ -231,7 +237,7 @@
 
 .find-daybreak__tags {
   padding-top: var(--open);
-  translate: 0 calc(-1 * var(--lift) * var(--motion));
+  translate: 0 calc(-1 * var(--lift));
 }
 
 @starting-style {
@@ -348,6 +354,14 @@
 @media (scripting: none) and (min-width: 1024px) {
   .find-daybreak__spelled {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion: the sky stands where a search lifts it at once, for the room that opens there is needed;
+   the words come and go by light */
+@media (prefers-reduced-motion: reduce) {
+  .find-daybreak {
+    --sky: 0s !important;
   }
 }
 

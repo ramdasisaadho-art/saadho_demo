@@ -68,6 +68,10 @@ In `src/studies/talks/`, for heads being tried:
 - `SearchLine`: a line that is searched in. What stands in it (its children) gives way as the magnifier goes from its right
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
+- `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
+  `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
+  field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
+  open as the page came), and so without its movement.
 - `WordLine`: a few plain words in one line, as many as fit, the brush's line going from the one to the next; what is on show and isn't one of them takes the last place.
   `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
   `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
@@ -125,7 +129,8 @@ design has no menu.
   Choosing is all it does: the head then goes in by itself, whatever was pressed. What stands in the mist there is
   `Tags.Inside`, if the design has one of its own: given `subjects`, `counts` (say how many), `backTo` (the link of the
   chosen one, pressed again) and `className`, as `SubjectWords`, which it is otherwise. If a phone has "Every subject" among
-  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there.
+  the tags (`EveryWord`), it says so, `Tags.saysEvery = true`, and the count's line leaves it out there. Given `everySaid`, the
+  search holds it, and the tags leave it out. `Tags.says = 6`: how many of `first` stand among them.
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
@@ -135,6 +140,9 @@ design has no menu.
     from `search.type`, the page's own search doesn't begin.
   - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
     a subject is chosen, where the search isn't in sight.
+  - **`Search.More`**: a component of its own for more words, given what the search is given and `said`, how many of `first` the tags
+    say already. It stands with the tags, goes up with them and fades with them; placed by `position: absolute; top: 100%` it is in
+    the room that opens under them as the sky is lifted.
   - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`found/found.css`,
     `data-found`). Its ground, and the sky's paper (`.find-daybreak__sky::after`), are the design's to change.
 - **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
@@ -163,9 +171,11 @@ design has no menu.
   the mist), `--rise` (how high the sun stands over them), `--dusk` (how much night lies behind title and search), `--under` (how
   far the sky goes on under the tags), `--found` (how far under the field's foot what is found begins; less than nothing for a field
   that went up), `--lift` (how far up the sky, and the tags with it, stand), `--clear` (how much further up the sky goes once there is
-  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`). The sky follows them all.
+  an answer; a third of `--open` by itself), `--sky` (the time and easing of both: `var(--dur-unfold) var(--ease-unfold)`), `--gives` (how the title and the tags give way
+  to a search and come back: time, easing, delay). The sky follows them all.
   They may be set for a state (`.search-rise:is(.is-held, .is-finding) { --lift: calc(var(--title-h) + var(--gap)); }`). Only `--lift`
-  and `--clear` glide, by `--sky`; the search itself is the design's to move, by `translate`.
+  and `--clear` glide, by `--sky`; the search itself is the design's to move, by `translate`. With reduced motion what is lifted stands
+  there at once (so a design's own `translate` for it isn't multiplied by `--motion`).
 - On a phone "Subjects" and "Talks" are no headings over what is found (`data-found="plain"`), so talks are to be seen over the keyboard.
 
 ## The bar that stays: `bar`
