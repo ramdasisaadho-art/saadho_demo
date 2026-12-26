@@ -1,6 +1,6 @@
 import './asIf.js';
 import { useEffect, useState } from 'react';
-import { useBack } from './back.js';
+import { BACK } from './back.js';
 import { GROUNDS } from './grounds.js';
 import { PIECE_NAMES, pieceNamed, titleOf } from './pieces.js';
 import { Stage } from './Stage.jsx';
@@ -8,12 +8,11 @@ import './collection.css';
 
 /** Every component there is, each living, with its name and the way to its own page. */
 export default function Collection() {
-  const back = useBack();
   return (
     <main id="main" className="collection">
       <header className="collection__head">
         <h1 className="t-title">Playground</h1>
-        <a className="collection__back t-meta" href={back}>Back to the site</a>
+        <a className="collection__back t-meta" href={BACK}>Back to the site</a>
       </header>
       <ul className="collection__all">
         {PIECE_NAMES.map((name) => <Small key={name} name={name} />)}
@@ -36,7 +35,8 @@ function Small({ name }) {
   const now = piece && (state ?? Object.keys(piece.states)[0]);
   return (
     <li className="collection__one">
-      {piece && (
+      {piece?.screen && <iframe className="collection__stage" src={`/playground/${name}?tools=0&version=${encodeURIComponent(Object.keys(piece.versions)[0])}`} title={titleOf(name)} loading="lazy" />}
+      {piece && !piece.screen && (
         <Stage
           className="collection__stage"
           Draw={Object.values(piece.versions)[0]}

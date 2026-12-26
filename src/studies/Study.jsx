@@ -64,6 +64,9 @@ export default function Study({ page }) {
           <a className="study-bar__way t-meta" href={finished} onClick={() => markPlace(finished)}>
             The finished page <span className="study-bar__go" aria-hidden="true" />
           </a>
+          <a className="study-bar__way t-meta" href="/playground">
+            The playground <span className="study-bar__go" aria-hidden="true" />
+          </a>
         </StudyMenu>
       )}
     </div>

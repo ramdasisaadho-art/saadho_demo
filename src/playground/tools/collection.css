@@ -39,6 +39,8 @@
 }
 
 .collection__stage {
+  --stage-pad: 8px 24px;
+  width: 100%;
   height: 14rem;
   overflow: hidden;
   border: 1px solid var(--line);
