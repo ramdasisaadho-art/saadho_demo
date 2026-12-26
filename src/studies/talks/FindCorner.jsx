@@ -26,7 +26,7 @@ import './find-corner.css';
  * is found.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindCorner({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, tools, list }) {
+export function FindCorner({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, list }) {
   const hydrated = useHydrated();
   const compact = useMediaQuery(NAV_COMPACT);
   const root = useRef(null);
@@ -107,12 +107,7 @@ export function FindCorner({ words, subject, everything, saved, topics, index, a
       className={cx('find-corner', 'container', narrowed && 'is-narrowed', finding && 'is-finding', paper.open && 'has-paper', paper.beside && 'is-beside')}
     >
       <div className="find-corner__side">
-        {tools && (
-          <div className="find-corner__tools" data-part="find" data-part-in="line">
-            {tools}
-          </div>
-        )}
-        <div className="find-corner__head">
+        <div className="find-corner__head" data-part="find">
           <div className="find-corner__top" ref={top}>
             <div className="find-corner__name">
               <h1 className="find-corner__title t-title" tabIndex={-1}>

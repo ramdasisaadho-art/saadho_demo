@@ -4,13 +4,13 @@ import './more-foot.css';
 
 /**
  * The foot of the list: the button that adds the next talks, and which of all are on show.
- * tools: a study's menu, in a line of its own. The rest: README.md
+ * What it is given: README.md
  */
-export function MoreFoot({ words, talks, first, total, older, tools, children }) {
-  if (!older && !tools && !children) return null;
+export function MoreFoot({ words, talks, first, total, older, children }) {
+  if (!older && !children) return null;
   const shown = { n: talks.length, first: first + 1, last: first + talks.length, all: total };
   return (
-    <div className="more-foot">
+    <div className="more-foot" data-part="more">
       {older && (
         <Button variant="tint" onClick={older}>
           {words.list.more}
@@ -18,7 +18,6 @@ export function MoreFoot({ words, talks, first, total, older, tools, children })
       )}
       {(older || first > 0) && <span className="more-foot__shown t-meta">{say(first ? words.more.shown : words.list.shown, shown)}</span>}
       {children}
-      {tools && <span data-part="more" data-part-in="line">{tools}</span>}
     </div>
   );
 }

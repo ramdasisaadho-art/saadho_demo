@@ -451,10 +451,3 @@
     --sky: 0s !important;
   }
 }
-
-/* On a study page, a phone's title stands under the head's menu, not beneath it */
-@media (max-width: 599px) {
-  .find-daybreak:has(> .find-daybreak__head > .study-section) {
-    --lead: 42px;
-  }
-}

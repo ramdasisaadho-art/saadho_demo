@@ -1,0 +1,69 @@
+/* The look of the tools one works with: the studies' panel (StudyPanel.jsx) and the playground's (src/playground/tools).
+   Smoky glass, plain letters a step smaller than the site's, cream words: clearly no part of a page */
+.tool {
+  --type-meta-size: 0.8125rem;
+  --type-meta-lh: 1.4;
+  /* What a hand presses, and its room at the sides */
+  --step: 30px;
+  --aside: 10px;
+  --tool-lit: color-mix(in srgb, var(--on-dark) 10%, transparent);
+  color: var(--on-dark);
+  text-align: start;
+}
+
+@media (pointer: coarse) {
+  .tool {
+    --type-meta-size: 0.9375rem;
+    --step: 44px;
+  }
+}
+
+.tool :focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: -2px;
+  border-radius: var(--r-sm);
+}
+
+.tool__glass {
+  background: color-mix(in srgb, var(--glass-smoky) 86%, transparent);
+  backdrop-filter: var(--glass-smoky-filter);
+  border: 1px solid var(--line-dark);
+}
+
+.tool__quiet {
+  color: var(--on-dark-2);
+}
+
+/* Words to press: a row, or one beside others */
+.tool__press {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--step);
+  padding-inline: var(--aside);
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tool__press:hover {
+    background: var(--tool-lit);
+  }
+}
+
+/* A plain chevron, a tool's and not the brush's: pointing on, or back */
+.tool__chevron {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+}
+
+.tool__chevron--back {
+  margin-inline: 2px 0;
+  rotate: 225deg;
+}

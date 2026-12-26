@@ -280,30 +280,6 @@
     visibility 0s var(--dur-quick);
 }
 
-/* ---------- The studies' menus: a line of their own ---------- */
-.find-line__tools {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.find-line__tools:empty {
-  display: none;
-}
-
-@media (min-width: 700px) {
-  .find-line__head {
-    position: relative;
-  }
-
-  /* In the middle of the title's row, where nothing else stands */
-  .find-line__tools {
-    position: absolute;
-    top: 12px;
-    right: 130px;
-  }
-}
-
 @media (min-width: 1024px) {
   .find-line {
     padding-top: calc(var(--nav-h) + 26px);

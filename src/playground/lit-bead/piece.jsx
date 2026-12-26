@@ -1,0 +1,77 @@
+import { useEffect, useState } from 'react';
+import { Afloat } from './Afloat.jsx';
+import { Daybreak } from './Daybreak.jsx';
+import { Diya } from './Diya.jsx';
+import { Sky } from './Sky.jsx';
+import { Stroke } from './Stroke.jsx';
+import { Thread } from './Thread.jsx';
+
+const NAMES = ['Fear', 'Anger', 'Loneliness', 'Love', 'Attachment', 'Grief'];
+const LONG = 'Karma, Dharma & Death';
+const REST = 'at rest';
+const QUICK = ['Fear', 'Love', 'Grief', 'Attachment'];
+
+/** Pressed quickly, one after another: which is lit just now. */
+function useQuick(isQuick) {
+  const [turn, setTurn] = useState(0);
+  useEffect(() => {
+    setTurn(0);
+    if (!isQuick) return undefined;
+    const next = setInterval(() => setTurn((n) => Math.min(n + 1, QUICK.length - 1)), 140);
+    return () => clearInterval(next);
+  }, [isQuick]);
+  return isQuick ? QUICK[turn] : null;
+}
+
+/** The row as the talks' head has it, over the same piece of the painting; and the same on paper. */
+function Shown({ Row, go, lit: asked = null, hasLast = false, quick = false, pale = null }) {
+  const pressed = useQuick(quick);
+  const lit = pressed ?? asked;
+  const row = {
+    beads: NAMES.map((name) => ({ key: name, name, isLit: name === lit, isPale: name === pale, link: { href: '#', 'aria-current': name === lit ? 'true' : undefined, onClick: (e) => (e.preventDefault(), go(`${name} lit`)) } })),
+    last: lit && !NAMES.includes(lit) ? lit : null,
+    hasLast: hasLast || Boolean(lit && !NAMES.includes(lit)),
+    every: 'Every subject',
+    takeOff: 'take off',
+    onOpen: () => go('chosen from every subject'),
+    onLetGo: (e) => (e.preventDefault(), go(REST)),
+  };
+  return (
+    <Sky night={<Row {...row} />} paper={<Row {...row} on="paper" />} />
+  );
+}
+
+const shown = (Row) => (props) => <Shown {...props} Row={Row} />;
+
+export default {
+  about: 'Subjects under the talks’ search, one of them lit: five ways a light may come into a bead, over the painting and on paper.',
+  on: ['paper'],
+  wide: 'page',
+  states: {
+    [REST]: {},
+    near: { as: 'hover' },
+    pressed: { as: 'hover active' },
+    'by keyboard': { as: 'focus-visible' },
+    ...Object.fromEntries(NAMES.map((name) => [`${name} lit`, { lit: name }])),
+    'lit, near': { lit: 'Attachment', as: 'hover' },
+    'lit, pressed': { lit: 'Attachment', as: 'hover active' },
+    'lit, by keyboard': { lit: 'Attachment', as: 'focus-visible' },
+    'one with no talk': { pale: 'Love' },
+    'with every subject': { hasLast: true },
+    'chosen from every subject': { lit: 'Suffering & Loss', hasLast: true },
+    'a long name': { lit: LONG, hasLast: true },
+    'four quick presses': { quick: true },
+  },
+  ways: [
+    [REST, 'Attachment lit'],
+    ['Attachment lit', REST],
+    ['Loneliness lit', 'Love lit'],
+    ['Fear lit', 'Attachment lit'],
+    ['Attachment lit', 'Fear lit'],
+    [REST, 'four quick presses'],
+    ['with every subject', 'a long name'],
+    ['Fear lit', 'a long name'],
+    ['a long name', 'with every subject'],
+  ],
+  versions: { daybreak: shown(Daybreak), stroke: shown(Stroke), thread: shown(Thread), afloat: shown(Afloat), diya: shown(Diya) },
+};

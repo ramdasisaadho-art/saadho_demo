@@ -43,7 +43,7 @@ import './find-line.css';
  * The words are `line` in content/site/talks.yaml.
  * What it is given: src/sections/Talks/find/README.md.
  */
-export function FindLine({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, tools, list, large }) {
+export function FindLine({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, list, large }) {
   const hydrated = useHydrated();
   const stacked = useMediaQuery(STACKED);
   const head = useRef(null);
@@ -147,8 +147,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
 
   return (
     <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', inHeader && 'is-in-header', pin.name)} ref={root}>
-      <div className="find-line__head" ref={head}>
-        <div className="find-line__tools" data-part="find" data-part-in="line">{tools}</div>
+      <div className="find-line__head" data-part="find" ref={head}>
         <SearchLine ref={field} {...{ words, choose }} search={{ ...search, type }} subject={one} finding={finding} large={large} stroke={stroke} onOpen={seek} className="find-line__row">
           <WrittenTitle title={words.heads.title} of={words.sentence.talksOn} name={one?.name} className="find-line__title t-title" tabIndex={-1} />
           {set.length > 0 && (

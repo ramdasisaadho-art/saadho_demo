@@ -38,16 +38,18 @@ function Lost({ onAnswer }) {
  * Cards: how the talks stand in the list: { talks, lead, cell }, `lead` when the first is the newest of
  *        all and stands large, `cell` something of the head's own to stand among them (both are for
  *        TalkList). It may say of itself that it needs the summaries and questions
- *        (Cards.needsTexts), and how many are enough at a time on a phone (Cards.phoneStep)
+ *        (Cards.needsTexts), how many are enough at a time on a phone (Cards.phoneStep), and that the
+ *        newest, large, says itself that it was left part way (Cards.saysGoOn): then it is given `goOn`,
+ *        { from, done }, and the count's line doesn't show the same film again
  * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
  * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
  * Finds: how what a search finds is shown (found/README.md)
- * tools: { find, tags, search, filters, card, more, bar, found }: what a study lays over each of them, its menus
+ * What each of them draws says which it is (data-part), for the studies.
  * The rest is the content (talks.js).
  */
 export function TalksPage({
   Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, Bar = BarPebble, Finds, tools, ...content
+  Cards = CardsDetails, More = MoreButton, Bar = BarPebble, Finds, ...content
 }) {
   const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;
@@ -71,6 +73,9 @@ export function TalksPage({
   const { list, subject, topic, saved } = listTurn.shown;
   const { total, narrowed } = list;
   const way = useWay(list, cards);
+  // The talk left part way stands over the list, unless it is the one right under it
+  const isFirst = Boolean(Cards.saysGoOn && list.lead && head.goOn?.talk.id === list.talks[0]?.id);
+  const goOn = isFirst ? null : head.goOn;
   const bar = {
     Bar,
     head,
@@ -84,8 +89,6 @@ export function TalksPage({
     },
     reading: finds || More.saysTime ? null : { within: cards, talks: list.talks },
   };
-  // The menus of what has no place of its own in the page
-  const loose = tools && <>{tools.card}{tools.bar}</>;
   // How many there are is the head's to say, if it asks; that there are none is said here
   const unsaid = Find.saysCount && total > 0;
   const tally = total === 1 ? words.list.one : total ? say(words.list.count, { n: total }) : words.list.none;
@@ -99,15 +102,15 @@ export function TalksPage({
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
   const results = found && (
-    <div className="talks__found">
-      {Found && <Found {...found} Finds={Finds} tools={tools?.found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} bare={Find.saysSubjects} />}
+    <div className="talks__found" data-part="found">
+      {Found && <Found {...found} Finds={Finds} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} bare={Find.saysSubjects} />}
     </div>
   );
   const listed = (end, { cell } = {}) => (
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
-        {!unsaid && head.goOn && <GoOn {...head.goOn} />}
-        <span role="status" className={cx('talks__tally', head.goOn && 'visually-hidden')}>
+        {!unsaid && goOn && <GoOn {...goOn} />}
+        <span role="status" className={cx('talks__tally', goOn && 'visually-hidden')}>
           {named ? (
             <>
               <span aria-hidden="true"><PhoneWords short={total === 1 ? words.list.one : say(words.more.talks, { n: total })}>{named}</PhoneWords></span>
@@ -122,22 +125,20 @@ export function TalksPage({
                 <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}
-            {!Find.saysCount && loose && <span data-part="card" data-part-in="line">{loose}</span>}
             {end}
           </span>
         )}
       </div>
-      <div className="talks__list" ref={cards} aria-busy={list.waiting || undefined}>
+      <div className="talks__list" data-part="card" ref={cards} aria-busy={list.waiting || undefined}>
         {cell && !total ? (
           <TalkList cell={cell} />
         ) : (
           <More
             {...way}
             words={words}
-            tools={tools?.more}
             draw={(talks) => {
               const begins = talks[0] === list.talks[0];
-              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} />;
+              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} goOn={isFirst && begins ? { from: head.goOn.from, done: head.goOn.done } : undefined} />;
             }}
           />
         )}
@@ -154,7 +155,7 @@ export function TalksPage({
     <TalksContext.Provider value={context}>
       <BarContext.Provider value={bar}>
         <div className="talks" data-wide={Find.wide || undefined} data-stays={Tags.stays || undefined}>
-          <Find {...head} search={{ ...head.search, finds, answered: turn.answered, answer }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
+          <Find {...head} search={{ ...head.search, finds, answered: turn.answered, answer }} parts={{ Tags, Search, Filters }} list={drawn}>
             {drawn()}
           </Find>
           {!narrowed && !finds && (

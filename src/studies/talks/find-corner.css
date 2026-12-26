@@ -124,14 +124,6 @@
   }
 }
 
-/* ---------- The studies' menus: over the film beside, so the cell is as it will be ---------- */
-.find-corner__tools {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  pointer-events: auto;
-}
-
 /* ---------- A narrow screen: the newest, and after it the name and the two words in one row. Once something is
    chosen no film stands large, and the row is at the page's top ---------- */
 @media (max-width: 1023px) {
@@ -184,13 +176,6 @@
   .find-corner:not(.is-narrowed, .is-finding) .find-corner__title {
     visibility: visible;
   }
-
-  .find-corner:not(.is-narrowed, .is-finding) .find-corner__tools {
-    position: absolute;
-    z-index: 2;
-    top: calc(var(--nav-h) + 12px);
-    right: var(--gutter);
-  }
 }
 
 @media (max-width: 699px) {
@@ -226,13 +211,6 @@
     right: calc(var(--gutter) + var(--side-r, 0px));
     width: var(--side-w, calc((100% - 2 * var(--gutter) - 2 * var(--corner-gap)) / 3));
     pointer-events: none;
-  }
-
-  .find-corner__tools {
-    position: absolute;
-    z-index: 1;
-    top: 12px;
-    right: calc(100% + var(--corner-gap) + 12px);
   }
 
   .find-corner__head {
