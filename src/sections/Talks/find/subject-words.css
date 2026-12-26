@@ -13,14 +13,13 @@
   padding-block: 7px;
 }
 
-.subject-words__word > :first-child {
+.subject-words__name {
+  position: relative;
   padding-bottom: 5px;
-  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
-  transition: background-size var(--dur-draw) var(--ease-calm);
 }
 
-.subject-words__word.is-on > :first-child {
-  background-size: 100% 5px;
+.subject-words__word:is(.is-on, :focus-visible) {
+  --near: 1;
 }
 
 /* No room for it in the one line (useWordsThatFit) */
@@ -30,7 +29,7 @@
 }
 
 @media (hover: hover) {
-  .subject-words__word:hover > :first-child {
-    background-size: 100% 5px;
+  .subject-words__word:hover {
+    --near: 1;
   }
 }

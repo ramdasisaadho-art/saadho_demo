@@ -1,3 +1,4 @@
+import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import './subject-words.css';
@@ -17,7 +18,10 @@ export function SubjectWords({ subjects, counts = false, backTo, role = 't-headi
       {subjects.map(({ key, name, count, on, link }) => (
         <li key={key} data-key={key} data-out={(fit && !fit.includes(key)) || undefined}>
           <a className={cx('subject-words__word', role, on && 'is-on')} {...link} {...(on && backTo && { ...backTo, 'aria-current': 'true' })}>
-            <span>{name}</span>
+            <span className="subject-words__name">
+              {name}
+              <BrushLine />
+            </span>
             {counts && <span className="subject-words__count t-body-s">{count}</span>}
             {closes && on && <PenIcon name="close" />}
           </a>

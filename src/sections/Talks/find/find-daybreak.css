@@ -1,19 +1,24 @@
 /* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night, and --valley, its painting).
    Its measures give way to a class of any of its parts (README.md, "Its parts"): so :where */
 :where(.find-daybreak) {
-  /* From the header to the title, the title to the search, and the open sky under it */
-  --lead: 8px;
-  --gap: 12px;
-  --open: 88px;
+  /* The head's distances, three kinds of them. What belongs together is near: the title and the search
+     (--gap), the count's line and its films (--list-top). Another thing begins well apart: the title under
+     the header (--lead), the line under the words in the mist (--pause). And once it is open: the valley
+     between the night and the mist (--open) */
+  --lead: 20px;
+  --gap: 20px;
+  --open: 96px;
+  --pause: 24px;
+  --list-top: 12px;
   /* How high the sun stands over the words in the mist */
-  --rise: 48px;
+  --rise: 52px;
   /* The painting's height, three times as wide; its sun is at 49.5% 64% */
   --tall: 350px;
   /* How much lower than the words ask the night comes as a place opens */
   --deeper: 0px;
   /* How much of the night lies behind the title and the search */
   --dusk: 45%;
-  /* How far the sky goes on under the count's line, fading into the page */
+  /* How far the sky goes on under the words in the mist, fading into the page */
   --under: 40px;
 
   /* How far under the field what is found begins */
@@ -157,12 +162,21 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding-top: calc(var(--nav-h) + var(--lead));
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
     /* At once, so the focus can go to it */
     visibility 0s;
+}
+
+/* The words of the whole stay where they are, however many lines a place has: the sky is placed by them */
+.find-daybreak__whole {
+  align-self: start;
+}
+
+/* Those of a place stand at its foot, as near the line under them as ever */
+.find-daybreak__room {
+  justify-content: space-between;
 }
 
 .is-within .find-daybreak__whole,
@@ -286,8 +300,8 @@
   position: relative;
   opacity: var(--films);
   transition: opacity var(--dur) var(--ease-tone);
-  /* The first line lies on the sky's last, faint part */
-  margin-top: calc(var(--under) * -1);
+  /* The sky's last, faint part lies in the room between, and under the line where it reaches further */
+  margin-top: calc(var(--pause) - var(--under));
 }
 
 /* Nor the count's line and the films, where a search has the page's room */
@@ -307,18 +321,22 @@
 
 @media (min-width: 600px) {
   :where(.find-daybreak) {
-    --open: 104px;
-    --rise: 54px;
+    --lead: 28px;
+    --gap: 24px;
+    --open: 112px;
+    --pause: 36px;
+    --rise: 58px;
     --tall: 400px;
   }
 }
 
 @media (min-width: 1024px) {
   :where(.find-daybreak) {
-    --lead: 14px;
-    --gap: 14px;
-    --open: 132px;
-    --rise: 62px;
+    --lead: 36px;
+    --gap: 28px;
+    --open: 124px;
+    --pause: 44px;
+    --rise: 64px;
     /* As wide as the screen on both sides of its sun */
     --tall: max(480px, 34.5vw);
     --deeper: 18px;
@@ -334,9 +352,23 @@
   }
 }
 
+/* A low window: the same steps, each shorter, so the first film is seen */
+@media (min-width: 1024px) and (max-height: 760px) {
+  :where(.find-daybreak) {
+    --lead: 16px;
+    --gap: 20px;
+    --open: 96px;
+    --pause: 32px;
+    --rise: 54px;
+    --tall: 34.5vw;
+  }
+}
+
 /* The painting is larger there, and its light reaches higher */
 @media (min-width: 1500px) {
   :where(.find-daybreak) {
+    --open: 148px;
+    --rise: 76px;
     --dusk: 70%;
   }
 }

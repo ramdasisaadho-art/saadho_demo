@@ -28,6 +28,5 @@ export function TagsWords({ first, words, openAll, everySaid }) {
     </SubjectWords>
   );
 }
-TagsWords.root = 'tags-words-root';
 TagsWords.saysEvery = true;
 TagsWords.says = SAID;

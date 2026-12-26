@@ -18,9 +18,3 @@
     display: none;
   }
 }
-
-@media (min-width: 1024px) {
-  .tags-words-root {
-    --open: 118px;
-  }
-}
