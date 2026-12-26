@@ -64,10 +64,6 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 
 In `src/studies/talks/`, for heads being tried:
 
-- `DayLine`, `HoursPainting`: the places along a brushed line with the sun at the one that is on, and one painting in as
-  many hours, which turns from one to the next (`hours`). `useGlide(head, view)`: what a press moves goes softly.
-- For a head whose words stay where they are: `useFocusKept(head, view)`, which moves the keyboard only when what had
-  it is gone, and `useMadeRoom(ref, view)`, for the list that makes room under them.
 - `SearchLine`: a line that is searched in. What stands in it (its children) gives way as the magnifier goes from its right
   end to its left and draws the brush's line; `large`: what is typed stands in a title's letters where the title was. It is as
   wide as its place, 52px high, and needs `words, search, choose, finding, onOpen` and a ref for the input.
