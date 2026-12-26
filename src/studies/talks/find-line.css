@@ -4,31 +4,8 @@
   padding-bottom: var(--section-y);
 }
 
-.find-line__row {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-}
-
 .find-line__title {
   outline: none;
-}
-
-.find-line__search {
-  --pen: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  margin-inline: auto -12px;
-  color: var(--ink-2);
-  transition: color var(--dur) var(--ease);
-}
-
-.find-line__said {
-  display: none;
 }
 
 /* ---------- The language and the length, once they are set: said after the title ---------- */
@@ -61,21 +38,13 @@
   }
 }
 
-/* ---------- Searching: the field draws itself along the row ---------- */
-.find-line__field {
-  flex: 1;
-  margin-bottom: 14px;
-  clip-path: inset(0);
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    clip-path var(--dur-slow) var(--ease);
+/* ---------- Searching: the films step back until something is found ---------- */
+.find-line__talks {
+  transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-@starting-style {
-  .find-line__field {
-    opacity: 0;
-    clip-path: inset(0 0 0 calc(60% * var(--motion)));
-  }
+.is-finding:not(.has-found) .find-line__talks {
+  opacity: 0.4;
 }
 
 /* ---------- The line ---------- */
@@ -123,8 +92,7 @@
 }
 
 @media (hover: hover) {
-  .find-line__every:hover,
-  .find-line__search:hover {
+  .find-line__every:hover {
     color: var(--clay-600);
   }
 
@@ -183,7 +151,7 @@
   }
 
   /* In the middle of the title's row, where nothing else stands */
-  .find-line:not(.is-finding) .find-line__tools {
+  .find-line__tools {
     position: absolute;
     top: 12px;
     right: 130px;
@@ -202,20 +170,5 @@
   /* On the title's own line */
   .find-line__set {
     margin-top: 13px;
-  }
-
-  .find-line__search {
-    --pen: 18px;
-    margin-right: 0;
-  }
-
-  .find-line__said {
-    display: inline;
-  }
-}
-
-@media (scripting: none) {
-  .find-line__search {
-    display: none;
   }
 }

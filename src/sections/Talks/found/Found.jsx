@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
 import { Chip } from '#components/Chip.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
@@ -34,6 +34,7 @@ const QUOTED = { narrow: 62, wide: 84 };
  * topics:  the taxonomy's;  first: the subjects to offer (find/README.md)
  * ask:     the form for a question, null without the feature
  * choose({ place }), type(words), everywhere(): show one kind; search for these instead; search every talk
+ * onAnswer(): the words asked for have their answer, and it stands here (may be left out)
  */
 export default function Found({ q, ...rest }) {
   const { words } = useTalksContext();
@@ -48,7 +49,7 @@ export default function Found({ q, ...rest }) {
   return <Results asked={asked} {...rest} />;
 }
 
-function Results({ asked, kind, talks, chosen, within, topics, first, ask, choose, type, everywhere }) {
+function Results({ asked, kind, talks, chosen, within, topics, first, ask, choose, type, everywhere, onAnswer }) {
   const { words, features, subject, wide } = useTalksContext();
   const few = wide ? FIRST + 1 : FIRST;
   // Other words, or another kind, begin again with the first few
@@ -61,6 +62,11 @@ function Results({ asked, kind, talks, chosen, within, topics, first, ask, choos
 
   const list = useRef(null);
   const { older: more } = useListGrown(list, answer?.list?.length ?? 0);
+
+  // Each time: the same words may be asked again
+  useLayoutEffect(() => {
+    if (answer?.asked === asked) onAnswer?.();
+  });
 
   if (!answer) return null;
   if (answer.failed) return <p className="found__note" role="status">{words.search.failed}</p>;

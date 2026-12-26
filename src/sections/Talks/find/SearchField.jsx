@@ -8,41 +8,44 @@ import './search-field.css';
  * words, search, subject, choose: the head's own (README.md)
  * open:     it is being searched with: the subject on show stands in it, and can be taken off
  * line:     no box, only the brush's line under it
+ * bare:     only what is written: the line and the signs at its ends are the head's own. It leaves room for the
+ *           magnifier, and the subject on show stands after the words, which so never move
  * placeholder: in place of the usual one
  * onOpen:   it was pressed, before anything is typed
  * onClose:  its × was pressed, or Escape
  * ref:      the input
  */
-export function SearchField({ words, search, subject, choose, open, line, placeholder, onOpen, onClose, className, ref }) {
+export function SearchField({ words, search, subject, choose, open, line, bare, placeholder, onOpen, onClose, className, ref }) {
   const id = useId();
   const say = words.search;
+  const within = open && subject && (
+    <button
+      type="button"
+      className="search-field__within t-body-s"
+      onClick={() => {
+        choose({ topic: null, tag: null, q: search.q });
+        ref.current.focus();
+      }}
+    >
+      {subject.name}
+      <PenIcon name="close" />
+      <span className="visually-hidden">: {say.leave}</span>
+    </button>
+  );
   return (
     <form
       role="search"
-      className={cx('search-field', line && 'search-field--line', className)}
+      className={cx('search-field', line && 'search-field--line', bare && 'search-field--bare', className)}
       onSubmit={(e) => {
         e.preventDefault();
         ref.current.blur();
       }}
     >
       <label htmlFor={id}>
-        <PenIcon name="search" />
+        {!bare && <PenIcon name="search" />}
         <span className="visually-hidden">{say.label}</span>
       </label>
-      {open && subject && (
-        <button
-          type="button"
-          className="search-field__within t-body-s"
-          onClick={() => {
-            choose({ topic: null, tag: null, q: search.q });
-            ref.current.focus();
-          }}
-        >
-          {subject.name}
-          <PenIcon name="close" />
-          <span className="visually-hidden">: {say.leave}</span>
-        </button>
-      )}
+      {!bare && within}
       <input
         id={id}
         ref={ref}
@@ -65,7 +68,8 @@ export function SearchField({ words, search, subject, choose, open, line, placeh
           onClose();
         }}
       />
-      {open && (
+      {bare && within}
+      {open && !bare && (
         <button type="button" className="search-field__stop" aria-label={say.stop} onClick={onClose}>
           <PenIcon name="close" />
         </button>

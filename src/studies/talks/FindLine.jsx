@@ -5,9 +5,9 @@ import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { ms, token } from '#lib/motion.js';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
+import { SearchLine } from './SearchLine.jsx';
 import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
 import { useSeek } from './useSeek.js';
@@ -47,7 +47,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   const set = ways.filter((way) => way.said);
 
   useFocusHome(head, finding, one?.key);
-  useLight(talks, finding ? null : [one?.key, ...ways.map((way) => way.value)].join());
+  useLight(talks, [one?.key, ...ways.map((way) => way.value)].join());
   // Another list by another way (Back, the sheet), a search, a narrow screen: the index has nothing to say there
   useLayoutEffect(() => {
     drop();
@@ -76,37 +76,27 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   );
 
   return (
-    <div className={cx('find-line', 'container', finding && 'is-finding')}>
+    <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found')}>
       <div className="find-line__head" ref={head}>
         <div className="find-line__tools" data-part="find" data-part-in="line">{tools}</div>
-        <div className="find-line__row">
-          <h1 className={cx('find-line__title', 't-title', finding ? 'visually-hidden' : 'arrive')} tabIndex={-1}>
+        <SearchLine ref={field} {...{ words, search, choose }} subject={one} finding={finding} onOpen={seek} className="find-line__row">
+          <h1 className="find-line__title t-title" tabIndex={-1}>
             <span aria-hidden={one ? true : undefined}>{words.heads.title}</span>
             {one && <span className="visually-hidden">{saved?.on ? one.name : `${words.sentence.talksOn} ${one.name}`}</span>}
           </h1>
-          {finding ? (
-            <SearchField ref={field} {...{ words, search, choose }} subject={one} open line onClose={search.close} className="find-line__field" />
-          ) : (
-            <>
-              {set.length > 0 && (
-                <p className="find-line__set t-body-s">
-                  {set.map((way) => (
-                    <button key={way.key} type="button" className="find-line__way arrive" onClick={() => choose({ [way.key]: null })}>
-                      {way.said}
-                      <PenIcon name="close" />
-                      <span className="visually-hidden">: {words.sentence.takeOff}</span>
-                    </button>
-                  ))}
-                </p>
-              )}
-              <button type="button" className="find-line__search t-body-s" data-search aria-label={words.search.open} onPointerDown={search.wake} onClick={seek}>
-                <PenIcon name="search" />
-                <span className="find-line__said">{words.search.open}</span>
-              </button>
-            </>
+          {set.length > 0 && (
+            <p className="find-line__set t-body-s">
+              {set.map((way) => (
+                <button key={way.key} type="button" className="find-line__way arrive" onClick={() => choose({ [way.key]: null })}>
+                  {way.said}
+                  <PenIcon name="close" />
+                  <span className="visually-hidden">: {words.sentence.takeOff}</span>
+                </button>
+              ))}
+            </p>
           )}
-        </div>
-        {!finding && (
+        </SearchLine>
+        {!search.finds && (
           <div className="find-line__line">
             <WordLine words={offered.map(folding)} other={one && !offered.some(({ key }) => key === one.key) ? one : null} label={words.search.subjects} className="find-line__words" />
             {/* Until the script is there, and without it, the word leads to the list at the page's foot */}
@@ -160,6 +150,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   );
 }
 FindLine.wide = true;
+FindLine.keepsList = true;
 FindLine.saysCount = true;
 FindLine.tagLinks = true;
 

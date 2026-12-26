@@ -1,4 +1,4 @@
-import { Suspense, lazy, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
@@ -8,6 +8,7 @@ import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
 import { FindSentence } from './find/FindSentence.jsx';
 import { GoOn } from './GoOn.jsx';
+import { ListOrFound, useAnswered } from './ListOrFound.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
 import { useWay } from './more/useWay.js';
 import { importFound, useTalksPage } from './useTalksPage.js';
@@ -15,7 +16,10 @@ import './talks-page.css';
 
 // If it can't be fetched, the words say so (Lost)
 const Found = lazy(() => importFound().catch(() => ({ default: Lost })));
-const Lost = () => <p role="status">{useTalksContext().words.search.failed}</p>;
+function Lost({ onAnswer }) {
+  useEffect(() => onAnswer?.(), [onAnswer]);
+  return <p role="status">{useTalksContext().words.search.failed}</p>;
+}
 
 /**
  * The talks: a head that says what is on show and finds a talk (`Find`), the list under it, or
@@ -34,6 +38,9 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, More = Mo
   const { context, head, list, found } = useTalksPage(content, { Find, Cards, More });
   const { words } = context;
   const { total, narrowed } = list;
+  const { isAnswered, answered } = useAnswered(found?.q);
+  // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
+  const finds = Find.keepsList ? isAnswered : Boolean(found);
   const cards = useRef(null);
   const way = useWay(list, cards);
   // How many there are is the head's to say, if it asks; that there are none is said here
@@ -42,13 +49,14 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, More = Mo
 
   // The list, with something of the head's own at the end of its first line, or among the talks; or what
   // is found
-  const drawn = (end, { cell } = {}) => found ? (
+  const results = found && (
     <div className="talks__found">
       <Suspense>
-        <Found {...found} ask={content.ask} />
+        <Found {...found} ask={content.ask} onAnswer={Find.keepsList ? answered : undefined} />
       </Suspense>
     </div>
-  ) : (
+  );
+  const listed = (end, { cell } = {}) => (
     <>
       <div className={unsaid ? 'visually-hidden' : 'talks__count t-body-s'}>
         {!unsaid && head.goOn && <GoOn {...head.goOn} />}
@@ -83,14 +91,18 @@ export function TalksPage({ Find = FindSentence, Cards = CardsDetails, More = Mo
       {head.subject?.isTag && !list.showMore && <CloseTo subject={head.subject} topic={head.topics.find((t) => t.open)} />}
     </>
   );
+  const drawn = (...own) => {
+    if (Find.keepsList) return <ListOrFound list={listed(...own)} found={found?.q.trim() ? results : null} finds={finds} />;
+    return results ?? listed(...own);
+  };
 
   return (
     <TalksContext.Provider value={context}>
       <div className="talks" data-wide={Find.wide || undefined}>
-        <Find {...head} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
+        <Find {...head} search={{ ...head.search, finds }} tools={Find.saysCount ? <>{tools?.find}{tools?.card}</> : tools?.find} list={drawn}>
           {drawn()}
         </Find>
-        {!narrowed && !found && (
+        {!narrowed && !finds && (
           <section className="talks__every" aria-labelledby="every-subject">
             <div className="container">
               <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>

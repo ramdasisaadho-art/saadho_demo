@@ -1,0 +1,40 @@
+/* The list and what is found, in one place (ListOrFound.jsx) */
+.list-or-found {
+  position: relative;
+}
+
+.list-or-found__list,
+.list-or-found__found {
+  transition:
+    opacity var(--dur-draw) var(--ease-tone),
+    display var(--dur-draw) allow-discrete;
+}
+
+.list-or-found__found {
+  display: none;
+}
+
+[data-shows='found'] > .list-or-found__found {
+  display: block;
+}
+
+/* What goes is over what comes, takes no room, and is gone sooner */
+[data-shows='found'] > .list-or-found__list,
+[data-shows='list'] > .list-or-found__found {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transition-duration: var(--dur-quick);
+}
+
+[data-shows='found'] > .list-or-found__list {
+  top: var(--gone-up);
+}
+
+@starting-style {
+  [data-shows='found'] > .list-or-found__found,
+  [data-shows='list'] > .list-or-found__list {
+    opacity: 0;
+  }
+}
