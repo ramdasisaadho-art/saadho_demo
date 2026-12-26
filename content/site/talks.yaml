@@ -195,6 +195,8 @@ read:
   findIn: Find a word in this talk
   stopFinding: Stop finding
   next: The next one
+  # Draft: read aloud
+  before: The one before
   at: "{n} of {all}"
   none: Not said here
   # The way back, for someone who has read on while the film plays
@@ -206,6 +208,8 @@ read:
   closeAll: Close them
   times: "{n} times"
   toPage: Back to the page
+  # Draft: the text folds to its beginning, and the film is large again
+  toFilm: Back to the film
 
 # Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
 sharing:

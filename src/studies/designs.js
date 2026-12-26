@@ -47,6 +47,7 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { ReadText } from './talk/ReadText.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -142,7 +143,10 @@ export const STUDIES = {
   },
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
-    read: {},
+    read: {
+      // It runs on the paper as a page to read; the film goes along, small in the margin
+      text: { Read: ReadText },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

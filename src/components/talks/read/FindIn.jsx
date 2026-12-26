@@ -1,16 +1,18 @@
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { cx } from '#lib/cx.js';
 import { say } from '#lib/talks/tell.js';
 import './find-in.css';
 
 /**
  * The field that finds a word in what is said in a talk. Enter goes on to the next, with Shift to the one before.
  * words, find: as a design is given them (README.md)
+ * line: it stands on a line of the brush, not in a box, and has a way back to the one before
  */
-export function FindIn({ words, find }) {
+export function FindIn({ words, find, line }) {
   return (
     <form
       role="search"
-      className="find-in"
+      className={cx('find-in', line && 'find-in--line')}
       onSubmit={(e) => {
         e.preventDefault();
         find.step(1);
@@ -41,6 +43,11 @@ export function FindIn({ words, find }) {
         }}
       />
       <output className="find-in__count t-meta">{find.count !== null && (find.count ? say(words.at, { n: find.at + 1, all: find.count }) : words.none)}</output>
+      {line && find.count > 1 && (
+        <button type="button" className="find-in__press find-in__press--up" aria-label={words.before} onClick={() => find.step(-1)}>
+          <PenIcon name="down" />
+        </button>
+      )}
       {find.count > 1 && (
         <button type="submit" className="find-in__press" aria-label={words.next}>
           <PenIcon name="down" />

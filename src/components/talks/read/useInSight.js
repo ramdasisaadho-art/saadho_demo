@@ -7,13 +7,14 @@ import { useReadAlong } from './useReadAlong.js';
  * line they arrived at from a search. It never takes the page from someone who reads elsewhere.
  * list:   a ref to the element whose children are the lines, one each, or which holds them as data-line="{number}"
  * given:  what the design was given: { text, film, find, asked }
+ * pace:   how long it takes to go to one, in ms; else the browser's own way
  * isOpen: the lines are there to read;  begins: go to the line the film begins at, as they first come
  * Returns { isAway: what is being said is out of sight, back(): to it }.
  */
-export function useInSight(list, { text, film, find }, { isOpen = true, begins = false } = {}) {
+export function useInSight(list, { text, film, find }, { isOpen = true, begins = false, pace } = {}) {
   const { lines } = text;
   const { now } = film;
-  const along = useReadAlong({ list, now, isOn: film.isOn && isOpen, key: lines });
+  const along = useReadAlong({ list, now, isOn: film.isOn && isOpen, key: lines, pace });
 
   // Opened by a search, the page is there at once; and again when the letters have come, which move it
   const isArriving = useRef(true);
@@ -33,7 +34,7 @@ export function useInSight(list, { text, film, find }, { isOpen = true, begins =
     const line = looked && lineIn(list.current, looked.line);
     if (!line || !isOwn || !isOpen) return;
     along.hold();
-    bring(line);
+    bring(line, { pace });
   }, [looked?.line, looked?.n, isOwn, isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return { isAway: along.isAway, back: along.back };

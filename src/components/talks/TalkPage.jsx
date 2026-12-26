@@ -69,7 +69,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   const reading = useReading({
     said,
     built: lines,
-    film: { isOn: on, isPlaying, second, play, pause, clock },
+    film: { isOn: on, isPlaying, second, length: talk.seconds, play, pause, clock },
     asked,
     share: features.line ? share : undefined,
   });

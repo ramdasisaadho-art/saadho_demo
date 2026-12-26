@@ -1,0 +1,391 @@
+/* Reading what is said as a page (ReadText.jsx): on the paper, without a box. `is-shut`, its beginning, or `is-open`;
+   `is-beside`: the film is in the margin; `is-over`: on a phone, it stays over the words */
+@property --soft {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.read-text {
+  /* How much of it is seen while it is shut, at the least */
+  --rest: 232px;
+  /* The room at the left of the words, for what hangs by a line */
+  --margin: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.read-text__top {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.read-text__head {
+  margin-left: var(--margin);
+}
+
+.read-text__note {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+/* ---------- The words ---------- */
+.read-text__place {
+  margin-top: 30px;
+  /* What hangs by a line is outside of the words */
+  padding-left: var(--margin);
+}
+
+.is-shut > .read-text__place {
+  --soft: 0px;
+  flex: 1 0 var(--rest);
+  height: 0;
+  /* Beside a long list of questions it is still a beginning, and Read on is near */
+  max-height: 460px;
+  /* Room for the flame, which the edge would cut */
+  margin-left: -24px;
+  padding-left: calc(var(--margin) + 24px);
+  overflow: clip;
+  /* It dissolves into the paper, and at its head too once it has begun to move up */
+  mask-image: linear-gradient(transparent, #000 var(--soft), #000 40%, transparent);
+  transition: --soft var(--dur-bloom) var(--ease-tone);
+}
+
+.is-shut > .is-within {
+  --soft: 10px;
+}
+
+.read-text__runs {
+  translate: 0 var(--from, 0);
+}
+
+/* The next line comes to the top of the window as he says it */
+.is-shut .read-text__runs {
+  transition: translate calc(1100ms * var(--motion)) var(--ease-unfold);
+}
+
+/* As the page was built with it, before there is a word of script: the same words run on, without their times.
+   Without script all of it is there */
+.read-text .said-built {
+  max-width: var(--measure);
+  line-height: 1.65;
+}
+
+.read-text .said-built :is(.said-line, .said-line__words) {
+  display: inline;
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+}
+
+.read-text .said-built .said-line__at {
+  display: none;
+}
+
+.read-text .said-built .said-line::after {
+  content: ' ';
+}
+
+/* ---------- The tools: words, no boxes ---------- */
+.read-text__row {
+  display: flex;
+  align-items: center;
+  gap: 0 26px;
+  min-height: 44px;
+}
+
+/* Next to the film, what is the film's */
+.read-text__row--film {
+  order: -1;
+}
+
+.read-text__row .find-in {
+  flex: 1;
+}
+
+.read-text__tool {
+  --pen: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--clay-600);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.read-text__tool > span,
+.read-text__on > span {
+  position: relative;
+}
+
+:is(.read-text__tool, .read-text__on) .ink-line {
+  opacity: 0.6;
+  clip-path: inset(-12px 100% -12px 0);
+  transition: clip-path var(--dur-draw) var(--ease-calm);
+}
+
+:is(.read-text__tool, .read-text__on):focus-visible .ink-line {
+  clip-path: inset(-12px 0);
+}
+
+.read-text__where {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.read-text__home {
+  margin-left: auto;
+}
+
+/* ---------- Read on, and the way back ---------- */
+.read-text__on {
+  --pen: 16px;
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: var(--margin);
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.read-text__on .pen-icon {
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.read-text__back {
+  position: sticky;
+  bottom: calc(var(--said-foot, 0px) + 16px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 0 22px 0 18px;
+  border-radius: var(--r-pill);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  color: var(--clay-600);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(10px * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dur-slow) var(--ease),
+    visibility 0s var(--dur-slow);
+}
+
+.read-text__back.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  :is(.read-text__tool, .read-text__on):hover {
+    color: var(--clay-700);
+  }
+
+  :is(.read-text__tool, .read-text__on):hover .ink-line {
+    clip-path: inset(-12px 0);
+  }
+
+  .read-text__on:hover .pen-icon {
+    translate: 0 calc(3px * var(--motion));
+  }
+}
+
+@media (scripting: none) {
+  .is-shut > .read-text__place {
+    height: auto;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .read-text__tools,
+  .read-text__on {
+    display: none;
+  }
+}
+
+/* =========================================================
+   The page around it
+   ========================================================= */
+
+/* One column: the film, what it is about, the words, the questions */
+.read-text-page {
+  --page-gap: 0px;
+  --said-top: calc(var(--nav-h) + 20px);
+  --said-foot: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 26px);
+}
+
+@media (max-width: 859px) {
+  .read-text {
+    padding-top: 44px;
+  }
+
+  .read-text__tools {
+    margin-top: 6px;
+  }
+
+  /* One row: where it is, the way back (its sign alone, beside the time), and the tools (theirs too, where it is narrow); or the field */
+  .is-open > .read-text__tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .is-finding > .read-text__tools .read-text__row {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .is-finding > .read-text__tools .read-text__row--film {
+    display: none;
+  }
+
+  .read-text__row {
+    gap: 0 18px;
+  }
+
+  .read-text__home {
+    margin: 0;
+  }
+
+  .is-over .read-text__home {
+    justify-content: center;
+  }
+
+  .is-over .read-text__home > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .read-text-page {
+    --asked-space: 48px;
+  }
+
+  .read-text-page:has(.read-text.is-open) {
+    --tools-top: var(--nav-h);
+    --said-top: calc(var(--tools-top) + 56px);
+  }
+
+  /* And under it, or under the header, the one row stays, which comes out of the paper: no strip, no edge */
+  .is-open > .read-text__tools {
+    position: sticky;
+    top: calc(var(--tools-top) - 1px);
+    z-index: 2;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 18px;
+    background: linear-gradient(var(--paper) 66%, transparent);
+  }
+
+  .is-open > .read-text__place {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 430px) {
+  .is-over .read-text__find {
+    justify-content: center;
+  }
+
+  .is-over .read-text__find > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* The film stays over the words, on a screen tall enough for both */
+@media (max-width: 859px) and (max-aspect-ratio: 3/4) {
+  .read-text-page:has(.read-text.is-over) {
+    --film-place: sticky;
+    --film-top: var(--nav-h);
+    --film-z: 3;
+    --tools-top: calc(var(--nav-h) + var(--film-h));
+  }
+}
+
+/* A margin at the right, where what it is about stands, and what is asked; the film goes there, and they give way */
+@media (min-width: 860px) {
+  .read-text-page {
+    --page-w: var(--container);
+    --main: contents;
+    --page-areas: 'film film' 'read about' 'read asked';
+    --page-columns: minmax(0, 1fr) 356px;
+    --page-rows: minmax(var(--film-row, 0px), auto) auto 1fr;
+    --page-gap: 32px;
+    --asked-space: 36px;
+    --beside-w: 356px;
+    --beside-h: 200px;
+  }
+
+  .read-text-page:has(.read-text.is-beside) {
+    --film-place: sticky;
+    --film-top: calc(var(--nav-h) + 20px);
+    --film-z: 3;
+    --beside-light: 0;
+    --beside-seen: hidden;
+  }
+
+  .read-text {
+    padding-top: 28px;
+  }
+
+  /* On the title's row; and under the film, when that is in the margin. They take no room, so no word moves */
+  .read-text__tools {
+    position: absolute;
+    top: 20px;
+    right: 0;
+  }
+
+  .is-finding > .read-text__tools {
+    left: var(--margin);
+  }
+
+  .is-shut.is-finding > .read-text__head h2,
+  .is-open.is-finding:not(.is-beside) > .read-text__head h2 {
+    opacity: 0;
+  }
+
+  .is-beside > .read-text__tools {
+    position: sticky;
+    top: calc(var(--nav-h) + 20px + var(--beside-h) + 6px);
+    left: auto;
+    right: auto;
+    z-index: 2;
+    width: var(--beside-w);
+    display: flex;
+    flex-direction: column;
+    height: 90px;
+    margin: 0 0 -90px calc(100% + var(--page-gap));
+  }
+}
+
+@media (min-width: 1024px) {
+  .read-text-page {
+    --page-areas: 'film about' 'read asked';
+    --page-rows: minmax(var(--film-row, 0px), auto) 1fr;
+    --page-gap: 48px;
+    --said-foot: 24px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .read-text {
+    --margin: 88px;
+  }
+}
