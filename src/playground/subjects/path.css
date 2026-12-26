@@ -1,0 +1,28 @@
+/* The row that goes on in its own next lines (Path.jsx) */
+.path.is-open .chooser__row {
+  flex-wrap: wrap;
+}
+
+/* What is in the place is quieter than its topics' names */
+.path.is-open .word--topic ~ .word:not(.word--topic, .is-on) {
+  color: var(--word-quiet);
+}
+
+.path.chooser--beads.is-open .chooser__row {
+  justify-content: center;
+}
+
+.path.chooser--beads.is-open .chooser__line {
+  align-items: flex-start;
+}
+
+.path.chooser--beads.is-open .word--topic > .word__press {
+  background: color-mix(in srgb, var(--night) 94%, transparent);
+}
+
+@media (max-width: 599px) {
+  .path.is-open.is-open .chooser__row {
+    overflow: visible;
+    mask-image: none;
+  }
+}

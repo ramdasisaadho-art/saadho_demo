@@ -1,0 +1,254 @@
+/* The row of words and what it opens into (Chooser.jsx, Word.jsx). Its home says the colours: --word, --word-name,
+   --word-quiet, --word-on, --word-stroke */
+.chooser {
+  --word-gap: 24px;
+  position: relative;
+  color: var(--word);
+}
+
+.chooser__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.chooser__row {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin-left: calc(var(--word-gap) / -2);
+}
+
+.word {
+  flex: none;
+  max-width: 100%;
+}
+
+/* The five places and the way back have one line, from a tablet on */
+@media (min-width: 600px) and (max-width: 799px) {
+  .chooser:not(.chooser--beads).is-open .chooser__row {
+    --word-gap: 20px;
+  }
+}
+
+/* The next word begins a line */
+.chooser__turn {
+  flex: 0 0 100%;
+}
+
+/* What has no place just now takes no room */
+.word[data-away] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.word[data-away],
+[data-away] .word {
+  visibility: hidden;
+}
+
+.word__press {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: calc(var(--word-gap) / 2);
+  white-space: nowrap;
+  transition: color var(--dur-draw) var(--ease-tone);
+}
+
+.word--topic {
+  color: var(--word-name);
+}
+
+/* The brush's line under the one on show (useStroke.js draws it from one to the next) */
+.word__press::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--word-gap) / 2) 7px;
+  height: 5px;
+  background: var(--word-stroke) 0 100% / 100% 100% no-repeat;
+  opacity: 0;
+  transform-origin: 0 50%;
+}
+
+.word.is-on {
+  color: var(--word-on);
+}
+
+.word.is-on > .word__press::after {
+  opacity: 1;
+}
+
+.word__name {
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.word__press:active > .word__name {
+  scale: calc(1 - 0.03 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.word__press:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .word__press:hover {
+    color: var(--word-on);
+  }
+}
+
+/* ---------- The last word: it opens the row, and is the × then ---------- */
+.chooser__every {
+  --pen: 13px;
+  position: relative;
+  display: grid;
+  flex: none;
+  justify-items: end;
+  align-items: center;
+  min-width: 24px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.chooser__every::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
+}
+
+.chooser__every-word,
+.chooser__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chooser__every-word[data-away] {
+  position: absolute;
+  right: 0;
+  visibility: hidden;
+}
+
+.chooser__close {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-open .chooser__close {
+  opacity: 1;
+}
+
+.chooser__short {
+  display: none;
+}
+
+@media (hover: hover) {
+  .chooser__every:hover {
+    color: var(--word-on);
+  }
+}
+
+/* A phone draws the row aside, and it goes out softly where there is more */
+@media (max-width: 599px) {
+  .chooser__row {
+    overflow: auto hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .chooser.is-open .chooser__row {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+
+  .chooser:not(.chooser--beads) .chooser__long {
+    display: none;
+  }
+
+  .chooser:not(.chooser--beads) .chooser__short {
+    display: inline;
+  }
+}
+
+/* ---------- Beads of dark glass, on the painting ---------- */
+.chooser--beads {
+  --word-gap: 30px;
+}
+
+.chooser--beads .chooser__line {
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.chooser--beads .chooser__row {
+  flex: 0 1 auto;
+  gap: 8px;
+  margin: 0;
+}
+
+.chooser--beads .chooser__row .word__press,
+.chooser--beads .chooser__every {
+  min-height: 38px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--night) 68%, transparent);
+  color: var(--on-dark);
+  transition:
+    background-color var(--dur-draw) var(--ease-tone),
+    color var(--dur-draw) var(--ease-tone);
+}
+
+.chooser--beads .chooser__row .word__press::before {
+  content: '';
+  position: absolute;
+  inset: -3px -4px;
+}
+
+.chooser--beads .chooser__row .word__press::after {
+  content: none;
+}
+
+.chooser--beads .chooser__every {
+  min-width: 38px;
+  padding-inline: 15px;
+}
+
+.chooser--beads .chooser__every-word[data-away],
+.chooser--beads .chooser__close {
+  right: 12px;
+}
+
+/* The one on show is lit */
+.chooser--beads .chooser__row .word.is-on > .word__press,
+.chooser--beads .chooser__every.is-on {
+  background: var(--on-dark);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .chooser--beads :is(.chooser__row .word:not(.is-on) > .word__press, .chooser__every:not(.is-on)):hover {
+    background: color-mix(in srgb, var(--night) 92%, transparent);
+  }
+}
+
+@media (max-width: 599px) {
+  .chooser--beads .chooser__line {
+    margin-left: calc(-1 * var(--gutter));
+  }
+
+  .chooser--beads .chooser__row {
+    flex: 1;
+    padding: 3px 24px 3px var(--gutter);
+  }
+
+  .chooser--beads .chooser__row,
+  .chooser--beads.is-open .chooser__row {
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 40px), transparent);
+  }
+}

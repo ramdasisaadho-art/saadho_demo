@@ -1,0 +1,44 @@
+/* The night, the sun and the mist (Valley.jsx). --sun: how far down the sun stands at rest */
+.valley {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--sun) + var(--tall) + 400px);
+  overflow: hidden;
+  background: linear-gradient(var(--night) 50%, var(--paper) 0);
+}
+
+.valley__dawn {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
+  translate: 0 var(--sinks, 0px);
+  transition: translate var(--step);
+}
+
+/* The night goes on over what has sunk */
+.valley__dawn::before {
+  content: '';
+  position: absolute;
+  inset: -600px 0 100%;
+  background: var(--night);
+}
+
+.valley__dawn img {
+  position: absolute;
+  top: calc(var(--sun) - 0.64 * var(--tall));
+  left: 50%;
+  width: calc(3 * var(--tall));
+  max-width: none;
+  height: var(--tall);
+  translate: -49.5% 0;
+  mask-image: linear-gradient(transparent, #000 40px);
+}
+
+.valley__dawn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(color-mix(in srgb, var(--night) 60%, transparent) calc(var(--sun) - 150px), color-mix(in srgb, var(--night) 26%, transparent) calc(var(--sun) - 60px), transparent calc(var(--sun) - 10px)),
+    linear-gradient(transparent calc(var(--sun) + 10px), color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--sun) + 100px), var(--paper) calc(var(--sun) + 130px));
+}
