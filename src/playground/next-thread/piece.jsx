@@ -1,11 +1,13 @@
 import { TalksContext } from '#components/talks/TalksContext.js';
+import { NextThread } from '#studies/talk/NextThread.jsx';
 import samples from './sample.json';
-import { NextThread } from './NextThread.jsx';
+
 
 /* The words, as content/site/talks.yaml has them; `thread` are drafts */
 const words = {
   list: { seconds: 'sec', minutes: 'min', hours: 'h', inHindi: 'in Hindi' },
   talk: { next: 'Close to this talk' },
+  next: { fullTalk: 'The full talk, {length}' },
   thread: { own: 'This talk', before: 'The talk before', after: 'The talk after', name: 'The talks on {subject}, through the years' },
 };
 const context = { words, features: {} };

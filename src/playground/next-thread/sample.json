@@ -167,13 +167,6 @@
       "language": "en"
      },
      {
-      "id": "authenticity-leads-to-bliss",
-      "title": "Authenticity leads to Bliss",
-      "published": "2023-10-11",
-      "seconds": 546,
-      "language": "en"
-     },
-     {
       "id": "how-fears-impact-our-expressions",
       "title": "How fears impact our expressions",
       "published": "2023-10-13",
@@ -217,7 +210,9 @@
      }
     ]
    }
-  ]
+  ],
+  "next": [],
+  "fullTalk": null
  },
  "he goes on": {
   "talk": {
@@ -291,10 +286,10 @@
       "language": "en"
      },
      {
-      "id": "you-dont-need-to-escape-your-life",
-      "title": "You Don't Need to Escape Your Life.",
-      "published": "2026-03-08",
-      "seconds": 2821,
+      "id": "every-word-you-speak-is-rewiring-your-brain",
+      "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+      "published": "2026-03-04",
+      "seconds": 717,
       "language": "en"
      },
      {
@@ -373,6 +368,13 @@
       "language": "en"
      },
      {
+      "id": "every-word-you-speak-is-rewiring-your-brain",
+      "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+      "published": "2026-03-04",
+      "seconds": 717,
+      "language": "en"
+     },
+     {
       "id": "you-came-here-for-something",
       "title": "You Came Here for Something. Did You Forget What?",
       "published": "2026-03-27",
@@ -409,7 +411,31 @@
      }
     ]
    }
-  ]
+  ],
+  "next": [
+   {
+    "talk": {
+     "id": "every-word-you-speak-is-rewiring-your-brain",
+     "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+     "published": "2026-03-04",
+     "seconds": 717,
+     "language": "en"
+    },
+    "kind": "goesOn",
+    "reason": "He goes on from here",
+    "href": "/study/talks/every-word-you-speak-is-rewiring-your-brain"
+   }
+  ],
+  "fullTalk": {
+   "talk": {
+    "id": "you-dont-need-to-escape-your-life",
+    "title": "You Don't Need to Escape Your Life.",
+    "published": "2026-03-08",
+    "seconds": 2821,
+    "language": "en"
+   },
+   "href": "/study/talks/you-dont-need-to-escape-your-life"
+  }
  },
  "in Hindi": {
   "talk": {
@@ -531,7 +557,18 @@
      }
     ]
    }
-  ]
+  ],
+  "next": [],
+  "fullTalk": {
+   "talk": {
+    "id": "sadhana-se-chidchidapan-kyon",
+    "title": "साधना से चिड़चिड़ापन क्यों?",
+    "published": "2026-03-03",
+    "seconds": 3078,
+    "language": "hi"
+   },
+   "href": "/study/talks/sadhana-se-chidchidapan-kyon"
+  }
  },
  "long titles": {
   "talk": {
@@ -702,7 +739,9 @@
      }
     ]
    }
-  ]
+  ],
+  "next": [],
+  "fullTalk": null
  },
  "few": {
   "talk": {
@@ -824,6 +863,8 @@
      }
     ]
    }
-  ]
+  ],
+  "next": [],
+  "fullTalk": null
  }
 }

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
+import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import { placeIn, useKept } from '#components/talks/kept.js';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
@@ -15,20 +16,29 @@ import './next-thread.css';
 /** Pictures are fetched this many beads ahead of the hand. */
 const AHEAD = 2;
 
-/** The bead one meets first: the talk after this one, or for the newest the one before it. */
-const besideOf = (talks, own) => (own + 1 < talks.length ? own + 1 : own - 1);
+/** Why a talk comes next, where that is more than the subject the whole thread is of: he goes on in it, or it was chosen. */
+const reasonFor = (next, id) => {
+  const one = next.find(({ talk, kind }) => talk.id === id && kind !== 'also');
+  return one && { ...one, says: one.kind === 'related' ? null : one.reason };
+};
+
+/** The bead one meets first: the one with a reason, else the talk after this one, or for the newest the one before it. */
+const firstOf = (talks, own, next) => {
+  const reasoned = talks.findIndex(({ id }) => reasonFor(next, id));
+  if (reasoned >= 0) return reasoned;
+  return own + 1 < talks.length ? own + 1 : own - 1;
+};
 
 /**
  * What comes after a talk: its subject as a mala through the years, each talk a bead, this one the lit one. The thread
  * is pulled, and beads pass under the picture one by one; the picture is the film of the bead in the middle. The talk
  * before it and the one after it stand at its sides, and lead there.
- * talk:    this one;  tags: [{ key, name }];  base: the address of the talks
+ * Given what components/talks/next/README.md says, and
  * threads: as lib/talks/threadsOf.js gives them
- * words:   { list, talk, thread } of content/site/talks.yaml
  * look:    held (the thread hangs, and beads pass) | across (the same, over the foot of the picture) | level (the whole
  *          thread stands, and the light goes along it)
  */
-export function NextThread({ talk, tags, threads, words, base, look = 'held' }) {
+export function NextThread({ talk, tags, threads, next, fullTalk, words, base, look = 'held' }) {
   const [key, choose] = useState(threads[0].key);
   // The thread one sees. Another is strung once the beads of this are let go
   const [name, string] = useState(key);
@@ -40,7 +50,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
   const { talks } = threads.find((one) => one.key === name);
   const last = talks.length - 1;
   const own = talks.findIndex(({ id }) => id === talk.id);
-  const start = besideOf(talks, own);
+  const start = firstOf(talks, own, next);
   const { hold, bring, isLate, there } = useLight(talks[start].id);
   const draw = useMemo(() => Object.assign(
     ({ pos, from, to, part, dt }) => {
@@ -53,6 +63,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
   const one = talks[at];
   const { own: thisTalk, before: talkBefore, after: talkAfter, name: slider } = words.thread;
   const isOwn = at === own;
+  const meta = isOwn ? thisTalk : [reasonFor(next, one.id)?.says, metaOf(one, words.list)].filter(Boolean).join(' · ');
   const href = isOwn ? '#main' : `${base}/${one.id}`;
 
   const isLetGo = key !== name;
@@ -98,7 +109,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
           <>
             <ArrowIcon />
             <span className="visually-hidden">{label}: </span>
-            <span key={other.id} className="arrive" lang={i === own ? undefined : langOf(other.title)}>{i === own ? thisTalk : other.title}</span>
+            <span key={other.id} className="next-thread__other arrive" lang={i === own ? undefined : langOf(other.title)}>{i === own ? thisTalk : other.title}</span>
           </>
         )}
       </button>
@@ -134,7 +145,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
           aria-valuemin={1}
           aria-valuemax={talks.length}
           aria-valuenow={at + 1}
-          aria-valuetext={`${isOwn ? `${thisTalk}: ` : ''}${one.title}, ${metaOf(one, words.list)}`}
+          aria-valuetext={`${isOwn ? `${thisTalk}: ` : ''}${one.title}${isOwn ? '' : `, ${meta}`}`}
           onKeyDown={press}
         >
           <span className="next-thread__whole"><Line /></span>
@@ -149,7 +160,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
             <h3 className="t-heading">
               <a className="next-thread__title" href={href} lang={langOf(one.title)}>{one.title}</a>
             </h3>
-            <p className="next-thread__meta t-meta">{isOwn ? thisTalk : metaOf(one, words.list)}</p>
+            <p className="next-thread__meta t-meta">{meta}</p>
           </div>
           {longest.map((film) => (
             <div key={film.id} className="next-thread__room" aria-hidden="true">
@@ -160,6 +171,7 @@ export function NextThread({ talk, tags, threads, words, base, look = 'held' }) 
         </div>
         {beside(at + 1, talkAfter, 'after')}
       </div>
+      <FullTalk className="next-thread__full" fullTalk={fullTalk} words={words} />
       {/* Without script nothing can be pulled: then all of them stand here, and lead there */}
       <ul className="next-thread__all">
         {talks.map((film) => film.id !== talk.id && <li key={film.id}><a href={`${base}/${film.id}`} lang={langOf(film.title)}>{film.title}</a></li>)}
@@ -189,7 +201,7 @@ function Beads({ talks, own, at }) {
               <Ornament name="bead" />
               {done > 0 && i !== own && <span className="next-thread__done" style={{ '--done': `${done}%` }}><Ornament name="bead" /></span>}
             </span>
-            {(!i || yearOf(talks[i - 1]) !== yearOf(film)) && <span className="next-thread__year t-meta">{yearOf(film)}</span>}
+            {talks.slice(0, i).every((other) => yearOf(other) < yearOf(film)) && <span className="next-thread__year t-meta">{yearOf(film)}</span>}
           </span>
         );
       })}

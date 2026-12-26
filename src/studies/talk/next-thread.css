@@ -13,6 +13,7 @@
   --film-w: 100%;
   --bleed: var(--gutter);
   --stagger: 55ms;
+  margin-top: 64px;
 }
 
 /* All of it about one middle, the bead's */
@@ -39,7 +40,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.next-thread__subject:is([aria-pressed='true'], span) {
+.next-thread__subject:not([aria-pressed='false']) {
   color: var(--ink);
 }
 
@@ -134,9 +135,10 @@
   container-type: inline-size;
   /* The beads out of sight make the page no wider */
   overflow-x: clip;
+  /* The keyboard brings the picture into sight with it, and what is said under it */
+  scroll-margin: calc(min(100vw, 560px) * 9 / 16 + var(--nav-h) + 20px) 0 220px;
   height: var(--string-h);
   margin-inline: calc(var(--gutter) * -1);
-  outline-offset: -4px;
   cursor: grab;
   -webkit-tap-highlight-color: transparent;
 }
@@ -160,7 +162,7 @@
   top: var(--over);
   left: 0;
   width: 100%;
-  height: max(var(--sag), 3px);
+  height: var(--sag);
   overflow: visible;
   fill: color-mix(in srgb, var(--clay-600) 34%, var(--paper));
 }
@@ -227,6 +229,17 @@
 
 .next-thread__bead.is-at {
   --bead-ink: var(--clay-600);
+}
+
+/* The keyboard is on the thread: the ring is round the bead it is on */
+.next-thread__string:focus-visible {
+  outline: none;
+}
+
+.next-thread__string:focus-visible .is-at .next-thread__seed {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 5px;
+  border-radius: var(--r-pill);
 }
 
 /* As much of it as was watched, on this device */
@@ -307,7 +320,8 @@
   display: grid;
   align-content: start;
   gap: 4px;
-  min-height: 44px;
+  /* The arrow, and three lines: so high from the first, so what is under it never moves */
+  min-height: calc(22px + 3 * var(--type-meta-lh) * var(--type-meta-size));
   color: var(--ink-2);
   text-align: start;
   text-wrap: pretty;
@@ -322,6 +336,13 @@
   grid-area: after;
   justify-items: end;
   text-align: end;
+}
+
+.next-thread__other {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .next-thread__beside .icon-arrow {
@@ -355,6 +376,15 @@
 /* The picture settles nearer to one who is near */
 .next-thread__film:is(:hover, :focus-visible) {
   --still-scale: calc(1 + 0.018 * var(--motion));
+}
+
+/* Easy to meet with a finger */
+.next-thread__full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 16px;
 }
 
 .next-thread__all {
@@ -425,6 +455,14 @@
   }
 }
 
+/* As close together where there is more room */
+@media (min-width: 1100px) {
+  .next-thread {
+    --half: 11;
+    --sag: 54px;
+  }
+}
+
 /* ---------- across: the beads over the foot of the picture ---------- */
 .next-thread--across .next-thread__string {
   position: absolute;
@@ -432,13 +470,26 @@
   bottom: 0;
   left: 0;
   z-index: 1;
-  color: var(--cream-light);
+}
+
+/* Over a film nothing small can be read */
+.next-thread--across .next-thread__year {
+  display: none;
 }
 
 /* ---------- level: the whole thread stands, and the light goes along it ---------- */
 .next-thread--level {
   --sag: 0px;
   --over: 24px;
+}
+
+.next-thread--level .next-thread__line {
+  height: 2px;
+  background: color-mix(in srgb, var(--clay-600) 34%, var(--paper));
+}
+
+.next-thread--level .next-thread__way .next-thread__line {
+  background: var(--ochre);
 }
 
 .next-thread--level .next-thread__string {
