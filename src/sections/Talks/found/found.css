@@ -64,3 +64,35 @@
     margin-top: 16px;
   }
 }
+
+/* ---------- As the head asks (data-found, find/README.md) ---------- */
+
+/* plain: a phone shows no heading that only names what follows, so there is a talk to see over the keyboard */
+@media (max-width: 599px) {
+  [data-found~='plain'] .found__name:not(:has(.found__count)) {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  [data-found~='plain'] .found + .found {
+    margin-top: 16px;
+  }
+}
+
+/* night: it stands on the night, and all of it in the night's colours */
+[data-found~='night'] .list-or-found__found {
+  --ink: var(--on-dark);
+  --ink-2: var(--on-dark-2);
+  --ink-3: var(--on-dark-2);
+  --clay-500: var(--ochre);
+  --clay-600: var(--ochre);
+  --clay-700: var(--ochre-soft);
+  --clay-50: color-mix(in srgb, var(--ochre) 16%, transparent);
+  --clay-100: var(--clay-50);
+  --clay-outline: color-mix(in srgb, var(--ochre) 50%, transparent);
+  --line: var(--line-dark);
+  --line-strong: color-mix(in srgb, var(--on-dark) 28%, transparent);
+  --surface: color-mix(in srgb, var(--on-dark) 6%, transparent);
+  --paper-sheet: var(--surface);
+  color: var(--ink);
+}

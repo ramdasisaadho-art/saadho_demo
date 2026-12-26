@@ -12,7 +12,7 @@ import { SearchNight } from './find/SearchNight.jsx';
 import { BarStrip } from './find/StayingBar.jsx';
 import { TagsPlaces } from './find/TagsPlaces.jsx';
 import { GoOn } from './GoOn.jsx';
-import { ListOrFound, useAnswered } from './ListOrFound.jsx';
+import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
 import { MoreButton } from './more/MoreButton.jsx';
 import { useWay } from './more/useWay.js';
 import { importFound, useTalksPage } from './useTalksPage.js';
@@ -48,8 +48,10 @@ export function TalksPage({
   const { words } = context;
   const { total, narrowed } = list;
   const { isAnswered, answered } = useAnswered(found?.q);
+  const place = useRef(null);
+  const turn = useTurn({ on: Find.takesTurns, q: found?.q, isAnswered, place });
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
-  const finds = Find.keepsList ? isAnswered : Boolean(found);
+  const finds = Find.keepsList ? turn.finds : Boolean(found);
   const cards = useRef(null);
   const bar = {
     Bar,
@@ -113,7 +115,7 @@ export function TalksPage({
     </>
   );
   const drawn = (...own) => {
-    if (Find.keepsList) return <ListOrFound list={listed(...own)} found={found?.q.trim() ? results : null} finds={finds} />;
+    if (Find.keepsList) return <ListOrFound list={listed(...own)} found={found?.q.trim() ? results : null} finds={finds} turns={turn.answered !== turn.finds} place={place} />;
     return results ?? listed(...own);
   };
 
@@ -121,7 +123,7 @@ export function TalksPage({
     <TalksContext.Provider value={context}>
       <BarContext.Provider value={bar}>
         <div className="talks" data-wide={Find.wide || undefined}>
-          <Find {...head} search={{ ...head.search, finds }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
+          <Find {...head} search={{ ...head.search, finds, answered: turn.answered }} parts={{ Tags, Search, Filters }} menus={tools} tools={Find.saysCount ? <>{tools?.find}{loose}</> : tools?.find} list={drawn}>
             {drawn()}
           </Find>
           {!narrowed && !finds && (
