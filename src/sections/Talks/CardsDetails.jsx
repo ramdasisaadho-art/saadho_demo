@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { SoftScroll } from '#components/SoftScroll.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
@@ -7,8 +8,8 @@ import { TalkOnward, TalkQuestion, TalkSubjects } from '#components/talks/TalkWo
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
 import { afterTransitions } from '#lib/motion.js';
-import { inHindiLetters, langOf, metaOf, say } from '#lib/talks/tell.js';
-import { fitDetails } from './fitDetails.js';
+import { langOf, metaOf } from '#lib/talks/tell.js';
+import { drawBack } from './drawBack.js';
 import './cards-details.css';
 
 /**
@@ -16,7 +17,10 @@ import './cards-details.css';
  * "Details" draws the film back into the corner where the word was, and what the talk is about lies
  * where it had been; the small film is the way back. A film that plays is held while the details are
  * read, and goes on from the same second. The way to the talk's page stands across from "Details", and
- * in the same place once the card is turned.
+ * stays there once the card is turned.
+ * Turned, a card is as high as it was: its title and its foot stand still, and the words between them
+ * scroll (SoftScroll). The cards of a row share its lines (cards-details.css), so neighbours begin and
+ * end together, open or not.
  * talks, lead, cell: as every list of cards takes them (TalksPage)
  */
 export function CardsDetails({ talks, lead, cell }) {
@@ -36,17 +40,17 @@ function CardDetails({ talk, large, soon }) {
   const about = useId();
   const card = useRef(null);
   const turn = useRef(null);
+  const told = useRef(null);
   const held = useRef(false);
+  const byKeys = useRef(false);
   const [open, setOpen] = useState(false);
-  // A question there was no room for
-  const [unread, setUnread] = useState(false);
   // Reduced motion: the film is out of sight while it changes place
   const [turning, setTurning] = useState(false);
   const { film, ...place } = useTalkFilm(talk);
   const { questions = [] } = talk;
 
   function show(details) {
-    if (details) setUnread(fitDetails(card.current));
+    if (details) drawBack(card.current);
     // Whatever had the keyboard's focus is about to be out of reach
     if (card.current.contains(document.activeElement)) turn.current.focus({ preventScroll: true });
     if (details) {
@@ -69,13 +73,18 @@ function CardDetails({ talk, large, soon }) {
     };
   }, [turning, open]);
 
-  // While the details show, they keep to the room there is: as the window changes, as the words come
+  // Opened by keys, its words are what the keys move next; Esc leads back
+  useEffect(() => {
+    if (open && byKeys.current) told.current.focus({ preventScroll: true });
+  }, [open]);
+
+  // While the details show, the film keeps to its corner as the window changes
   useLayoutEffect(() => {
     if (!open) return;
-    const watch = new ResizeObserver(() => setUnread(fitDetails(card.current)));
+    const watch = new ResizeObserver(() => drawBack(card.current));
     watch.observe(card.current);
     return () => watch.disconnect();
-  }, [open, talk]);
+  }, [open]);
 
   const title = (
     <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
@@ -83,10 +92,6 @@ function CardDetails({ talk, large, soon }) {
     </a>
   );
   const heading = cx('card-details__title', large ? 't-heading' : 't-statement-s');
-  const meta = metaOf(talk, words.list);
-  // The language, where the small line hasn't said it
-  const language = talk.language === 'hi' && !inHindiLetters(talk.title) ? '' : ` · ${words.card[talk.language]}`;
-  const onward = !unread ? words.card.open : questions.length > 1 ? say(words.card.readQuestions, { n: questions.length }) : words.card.readQuestion;
 
   return (
     <article
@@ -106,42 +111,48 @@ function CardDetails({ talk, large, soon }) {
         <h2 className={cx(heading, 'card-details__name')} inert={open}>
           {title}
         </h2>
-        <div className="card-details__about" id={about} role="group" aria-label={words.card.aboutTalk} inert={!open}>
-          <h2 className={heading}>{title}</h2>
-          <TalkSubjects talk={talk} />
-          <div className="card-details__words">
-            {talk.summary && (
-              <p className="card-details__summary cut t-body-s" lang={langOf(talk.summary)}>
-                {talk.summary}
-              </p>
-            )}
-            {questions.length > 0 && (
-              <div className="card-details__asked">
-                {questions.map((question) => (
-                  <TalkQuestion key={question} question={question} />
-                ))}
-              </div>
-            )}
-          </div>
-          <p className="card-details__when t-meta">
-            {meta}
-            {language}
-          </p>
-          <TalkOnward talk={talk} label={onward} />
-        </div>
         <p className="card-details__meta t-meta" inert={open}>
-          {meta}
+          {metaOf(talk, words.list)}
         </p>
-        <div className="card-details__open" inert={open}>
+        <div className="card-details__about" id={about} inert={!open}>
+          <h2 className={heading}>{title}</h2>
+          <SoftScroll className="card-details__words" on={open} label={words.card.aboutTalk} ref={told}>
+            <div className="card-details__tells">
+              {talk.summary && (
+                <p className="card-details__summary t-body-s" lang={langOf(talk.summary)}>
+                  {talk.summary}
+                </p>
+              )}
+              {questions.length > 0 && (
+                <div className="card-details__asked">
+                  {questions.map((question) => (
+                    <TalkQuestion key={question} question={question} />
+                  ))}
+                </div>
+              )}
+              <TalkSubjects talk={talk} />
+            </div>
+          </SoftScroll>
+        </div>
+        <div className="card-details__open">
           <TalkOnward talk={talk} label={words.card.open} second />
         </div>
-        <button type="button" className="card-details__turn t-meta" ref={turn} aria-controls={about} onClick={() => show(!open)}>
+        <button
+          type="button"
+          className="card-details__turn t-meta"
+          ref={turn}
+          aria-controls={about}
+          onClick={(e) => {
+            // The keyboard's press is a click of no hand: its detail is 0
+            byKeys.current = !e.detail;
+            show(!open);
+          }}
+        >
           <span className="card-details__to" aria-hidden="true">
             <PenIcon name="lines" />
             {words.card.details}
           </span>
           <span className="card-details__back" aria-hidden="true">
-            <PenIcon name="widen" />
             {words.card.film}
           </span>
           <span className="visually-hidden">

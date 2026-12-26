@@ -1,0 +1,50 @@
+/* Words that move in their place (SoftScroll.jsx). The script says how near each end is (--above, --below:
+   how much is out of sight, as far as it matters to the fade) and what part is seen (--part, --at: 0 to 1).
+   A parent may set:
+     --soft-line-out   how far beside the words the line stands */
+.soft-scroll {
+  position: relative;
+  min-height: 0;
+}
+
+/* No `overscroll-behavior`: at the end of the words the page goes on */
+.soft-scroll__view {
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  outline: none;
+  mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+}
+
+.soft-scroll__view::-webkit-scrollbar {
+  display: none;
+}
+
+/* The fade would take the ring too, so it is drawn round what holds the words */
+.soft-scroll:has(> :focus-visible) {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* The line */
+.soft-scroll.is-long::after {
+  --line-h: max(20px, 100% * var(--part, 1));
+  content: '';
+  position: absolute;
+  top: calc((100% - var(--line-h)) * var(--at, 0));
+  right: calc(var(--soft-line-out, 10px) * -1);
+  width: 3px;
+  height: var(--line-h);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  opacity: 0.14;
+  transition: opacity var(--dur) var(--ease-tone);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .soft-scroll.is-long:hover::after {
+    opacity: 0.3;
+  }
+}
