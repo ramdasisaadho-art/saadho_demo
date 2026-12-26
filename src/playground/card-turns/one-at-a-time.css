@@ -1,0 +1,38 @@
+/* Questions one at a time (OneAtATime.jsx) */
+.one-at-a-time {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.one-at-a-time__all {
+  display: grid;
+  align-items: center;
+  max-width: 30em;
+}
+
+/* One over the other: the last goes by light, and then the next comes */
+.one-at-a-time__one {
+  grid-area: 1 / 1;
+  opacity: 0;
+  text-wrap: balance;
+  visibility: hidden;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.one-at-a-time__one.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.one-at-a-time__steps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
