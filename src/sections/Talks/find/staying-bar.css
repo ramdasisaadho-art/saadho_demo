@@ -1,6 +1,11 @@
-/* What stays at hand under the header (StayingBar.jsx). What is brought into sight keeps clear of it */
+/* What stays at hand under the header (StayingBar.jsx). What is brought into sight keeps clear of it.
+   --bar-now: its height while it is there, for what stands right under it */
 :root:has(.staying-bar) {
   --bar-h: 52px;
+}
+
+:root:has(.staying-bar.is-on) {
+  --bar-now: var(--bar-h);
 }
 
 .staying-bar {

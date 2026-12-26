@@ -1,0 +1,139 @@
+/* The first of what is found, on the search's paper (SearchPaperFound.jsx) */
+.paper-found {
+  padding-bottom: 6px;
+}
+
+.paper-found__subjects {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  /* One line of them; the ring round one has its room */
+  height: 52px;
+  margin: -4px -6px 0;
+  padding: 4px 6px;
+  overflow: hidden;
+}
+
+.paper-found__subjects > h2 {
+  color: var(--ink-2);
+}
+
+.paper-found__talk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding-block: 8px;
+  transition:
+    opacity var(--dur-draw) var(--ease-tone),
+    translate var(--dur-slow) var(--ease);
+}
+
+.paper-found__subjects {
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+/* Only the first that come do so softly, one after another */
+[data-comes] .paper-found__talk {
+  transition-delay: calc(60ms + 40ms * var(--i, 0));
+}
+
+[data-comes] .paper-found__talk:nth-child(2) {
+  --i: 1;
+}
+
+[data-comes] .paper-found__talk:nth-child(3) {
+  --i: 2;
+}
+
+[data-comes] .paper-found__talk:nth-child(4) {
+  --i: 3;
+}
+
+@starting-style {
+  [data-comes] :is(.paper-found__talk, .paper-found__subjects) {
+    opacity: 0;
+  }
+
+  [data-comes] .paper-found__talk {
+    translate: 0 calc(8px * var(--motion));
+  }
+}
+
+.paper-found__talk .talk-still {
+  border-radius: var(--r-sm);
+}
+
+.paper-found__words {
+  overflow-wrap: anywhere;
+}
+
+.paper-found__link {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  /* Few words in a narrow column: each line filled */
+  text-wrap: wrap;
+  transition: color var(--dur) var(--ease);
+}
+
+.paper-found__link:lang(hi) {
+  line-height: 1.5;
+}
+
+/* The link is the whole row */
+.paper-found__talk h3 {
+  position: static;
+}
+
+.paper-found__link::after {
+  content: '';
+  position: absolute;
+  inset: 0 -10px;
+  border-radius: var(--r-sm);
+}
+
+.paper-found__link:focus-visible {
+  outline: none;
+}
+
+.paper-found__link:focus-visible::after {
+  outline: 2px solid var(--clay-500);
+  outline-offset: -2px;
+}
+
+/* One line; what was found is in it, for only so much is quoted */
+.paper-found__place > p {
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .paper-found__talk:hover .paper-found__link {
+    color: var(--clay-600);
+  }
+}
+
+.paper-found__nothing {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-block: 12px 14px;
+}
+
+.paper-found__nothing > p,
+.paper-found__note {
+  color: var(--ink-2);
+}
+
+@media (max-width: 599px) {
+  .paper-found__talk {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 6px;
+  }
+}

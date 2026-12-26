@@ -16,7 +16,7 @@ talk where the search stays in one subject.
 | `answer` | what was found (`useFound.js`): `list`, the talks to draw, the likeliest first; `total`, how many there are; `counts`, by kind; `led`, how many each kind has when a talk is counted once, where it is found best; `subjects`; `asked`, the words |
 | `talk(id)` | a talk, as the rest of the page has it |
 | `most`, `showMore(most)` | how many are asked for, and the way to ask for more: a number, or with `byKind` one for each kind, `{ title: 4, said: 6 }` |
-| `kind`, `choose({ place })` | the one kind on show, or `null`, and the way to another; not with `byKind` |
+| `choose({ place })` | shows only what is found in one kind of place, or all with `null` (`answer.kind` says which it is); not with `byKind` |
 | `within` | the name of the subject the search stays in, or `null` |
 | `bare` | the head says the subjects found itself, so the design leaves them out |
 

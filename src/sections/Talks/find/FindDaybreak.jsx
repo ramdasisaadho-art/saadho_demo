@@ -44,6 +44,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   const compact = useMediaQuery(NAV_COMPACT);
   const seek = useSeek({ ...search, open: () => search.open({ atTop: true }) }, field);
   const within = !finding && Boolean(here);
+  // …and as a subject is chosen: coming back, the field is as it was at rest
+  if (within && pressed) hold(false);
   const held = pressed && !finding && !within;
   const over = held || finding ? Search.over : undefined;
   const room = useLeaving(within ? { name, inside, back, counts: Boolean(subject) } : null);

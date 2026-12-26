@@ -1,7 +1,7 @@
-/* A word that was searched for (Marked.jsx). Where it stands may have it marked another way: --marked, what is under
-   the word (a background), and --marked-ink */
+/* A word that was searched for (Marked.jsx). What it stands in may set how much of a wash it has (--found-light), or
+   have it marked another way: --marked, what is under the word (a background), --marked-edge and --marked-ink */
 .marked {
-  --found-wash: color-mix(in srgb, var(--clay-600) 9%, transparent);
+  --found-wash: color-mix(in srgb, var(--clay-600) var(--found-light, 9%), transparent);
   border-radius: 4px;
   background: var(--marked, var(--found-wash));
   box-shadow: var(--marked-edge, 0 0 0 1px var(--found-wash));
