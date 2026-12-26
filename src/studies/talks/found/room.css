@@ -55,6 +55,12 @@
   grid-area: head;
   align-items: center;
   color: var(--on-dark-2);
+  /* Between its buttons it is the dark, which is pressed to go out */
+  pointer-events: none;
+}
+
+.room__head button {
+  pointer-events: auto;
 }
 
 .room__head p {

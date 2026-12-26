@@ -23,6 +23,7 @@
   grid-template-rows: subgrid;
   min-width: 0;
   margin-bottom: 40px;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 12px) 24px;
 }
 
 .card-corner__sheet {

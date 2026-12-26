@@ -45,6 +45,8 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, sho
     const room = dialog.current;
     const box = stillOf(id).getBoundingClientRect();
     room.showModal();
+    // The focus begins on the room itself, so there is no ring round its first button after a press
+    room.focus({ preventScroll: true });
     const film = room.querySelector('.room__film');
     motions.current = [
       room.querySelector('.room__dark').animate({ opacity: [0, 1] }, lightOf()),
@@ -69,6 +71,8 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, sho
   useLayoutEffect(() => {
     row.current.children[at]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
     if (at >= list.length - 2 && list.length < total) more?.();
+    // The film that had the focus may have gone
+    if (!dialog.current.contains(document.activeElement)) dialog.current.focus({ preventScroll: true });
   }, [at, list.length, total]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function leave(byKeys) {
@@ -112,8 +116,6 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, sho
       className="room found-ink--gold"
       ref={dialog}
       aria-label={talk(id).title}
-      // The focus begins on the room itself: no ring round its first button after a press
-      autoFocus
       tabIndex={-1}
       onCancel={(e) => {
         e.preventDefault();

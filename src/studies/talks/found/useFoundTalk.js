@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, prefersReducedMotion } from '#lib/motion.js';
 import { useFinds } from './useFinds.js';
 import { useFoundFilm } from './useFoundFilm.js';
 
@@ -77,6 +77,8 @@ export function useFoundTalk({ hit, talk, asked, onTurn, onFilm, change = straig
     if (covers && isOpen) set(false);
     if (on) goTo(second);
     else plays(card.current, () => together(() => goTo(second)));
+    // It was read further down than its film stands
+    if (covers) card.current.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   }
 
   return {

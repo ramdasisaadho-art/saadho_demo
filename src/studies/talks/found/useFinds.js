@@ -8,7 +8,7 @@ import { say, timeOf } from '#lib/talks/tell.js';
 
 /** What tells most of why it is here comes first. That its title has the word is seen in the title itself, and that it
     is on the subject tells least of what is in it. */
-const TELLS = ['question', 'subtitle', 'said', 'description', 'subject', 'title'];
+const TELLS = ['question', 'subtitle', 'said', 'description', 'title', 'subject'];
 
 /** A moment he says it at, in that form. at: words.found.at */
 export const saidAt = ({ at, text, marks }, { said }) => ({ kind: 'said', at, text, marks, name: say(said, { time: timeOf(at) }) });

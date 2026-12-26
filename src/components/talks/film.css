@@ -67,9 +67,21 @@
   visibility: hidden;
 }
 
+/* The player lies on the still in one cell, and not by position: absolute. Safari's engine often gives an absolute frame
+   that is added after a press no size at all: the film is heard and not seen (December 2026) */
+.film.is-on {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.film.is-on > :is(picture, .film__frame) {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+
 .film__frame {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
   height: 100%;
   border: 0;

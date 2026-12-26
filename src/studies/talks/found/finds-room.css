@@ -39,9 +39,9 @@
   padding: var(--fade) 16px 9px 62px;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--shade) 74%, transparent),
-    color-mix(in srgb, var(--shade) 70%, transparent) calc(100% - var(--fade)),
-    color-mix(in srgb, var(--shade) 38%, transparent) calc(100% - var(--fade) * 0.6),
+    color-mix(in srgb, var(--shade) 70%, transparent),
+    color-mix(in srgb, var(--shade) 66%, transparent) calc(100% - var(--fade)),
+    color-mix(in srgb, var(--shade) 36%, transparent) calc(100% - var(--fade) * 0.6),
     color-mix(in srgb, var(--shade) 11%, transparent) calc(100% - var(--fade) * 0.22),
     transparent
   );

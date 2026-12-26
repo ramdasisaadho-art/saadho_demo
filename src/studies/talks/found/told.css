@@ -1,11 +1,12 @@
 /* Everything a talk was found by, and what it is about (Told.jsx). What it stands in may set
      --told-ink, --told-quiet   its words, and the names of its parts
      --told-act                 what can be pressed
-     --told-wash                what lies under a moment that is pointed at, or playing
+     --told-wash                what lies under the moment the film is at; half of it under one that is pointed at
      --told-apart               the room between its parts
      --told-wait                how long its first part waits as it opens (comes) */
 .told {
   --act: var(--told-act, var(--clay-600));
+  --told-lit: var(--told-wash, color-mix(in srgb, var(--act) 9%, transparent));
   /* How far the wash under a moment reaches out, so that its words stand on the line */
   --told-out: 10px;
   display: grid;
@@ -105,12 +106,12 @@
 }
 
 .told__moment.is-now {
-  background: var(--told-wash, color-mix(in srgb, var(--act) 9%, transparent));
+  background: var(--told-lit);
 }
 
 @media (hover: hover) {
-  .told__moment:hover {
-    background: var(--told-wash, color-mix(in srgb, var(--act) 7%, transparent));
+  .told__moment:not(.is-now):hover {
+    background: color-mix(in srgb, var(--told-lit) 55%, transparent);
   }
 
   .told__moment:hover .play-icon {
