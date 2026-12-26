@@ -1,0 +1,206 @@
+/* His words in the valley's mist (ReadMist.jsx). The painting is drawn twice: its peaks far over the words, its hall near
+   under them */
+.read-mist {
+  --edge: 60px;
+  --film-w: min(42vw, 27vh * 16 / 9);
+  --top: 40px;
+  /* How large each is drawn, and what of it stands at the window's middle */
+  --far-across: 165vh;
+  --far-middle: 0.45;
+  --near-across: 185vh;
+  --near-middle: 0.6;
+  --rest: 0.3;
+  --by: 0;
+  --drifts: 48s;
+}
+
+.read-mist__far,
+.read-mist__near {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+/* From the peaks to the first blue hills; what is lower is in the mist */
+.read-mist__far {
+  --w: max(100vw, var(--far-across));
+  top: calc(var(--top) + 2vh - var(--w) * 0.055);
+  left: clamp(100vw - var(--w), 50vw - var(--far-middle) * var(--w), 0px);
+  width: var(--w);
+  mask-image: linear-gradient(transparent 4%, #000 24%, #000 36%, transparent 64%);
+  translate: 0 calc(-14px * var(--motion));
+}
+
+/* From the wooded slopes down; what is further is in the mist */
+.read-mist__near {
+  --w: max(100vw, var(--near-across));
+  bottom: calc(var(--w) * -0.052);
+  left: clamp(100vw - var(--w), 50vw - var(--near-middle) * var(--w), 0px);
+  width: var(--w);
+  mask-image: linear-gradient(transparent 34%, #000 62%);
+  translate: 0 calc(6vh * var(--motion));
+}
+
+/* The near comes from below, the far from above: the mist parts them */
+.is-open > :is(.read-mist__far, .read-mist__near) {
+  translate: none;
+  transition:
+    opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
+    translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+}
+
+/* ---------- The mist ---------- */
+.read-mist__bank {
+  --puff: radial-gradient(closest-side, var(--ground) 35%, color-mix(in srgb, var(--ground) 60%, transparent) 62%, transparent);
+  position: absolute;
+  inset-inline: -20%;
+  pointer-events: none;
+  animation: read-mist-drift var(--drifts) ease-in-out infinite alternate paused;
+}
+
+/* Along the far hills' foot */
+.read-mist__bank--far {
+  top: calc(var(--top) + var(--film-w) * 0.38);
+  height: 24vh;
+  background:
+    var(--puff) 2% 40% / 40% 80% no-repeat,
+    var(--puff) 44% 90% / 26% 60% no-repeat,
+    var(--puff) 62% 24% / 22% 62% no-repeat,
+    var(--puff) 98% 80% / 34% 90% no-repeat;
+}
+
+/* Between the trees */
+.read-mist__bank--near {
+  bottom: 9vh;
+  height: 26vh;
+  background:
+    var(--puff) 12% 20% / 42% 84% no-repeat,
+    var(--puff) 58% 0 / 38% 62% no-repeat,
+    var(--puff) 96% 30% / 34% 90% no-repeat;
+  animation-direction: alternate-reverse;
+}
+
+.is-playing.is-open .read-mist__bank {
+  animation-play-state: running;
+}
+
+@keyframes read-mist-drift {
+  from {
+    transform: translateX(-5%);
+  }
+  to {
+    transform: translateX(5%);
+  }
+}
+
+/* Reduced motion: it lies where it is */
+@media (prefers-reduced-motion: reduce) {
+  .read-mist__bank {
+    animation: none;
+  }
+}
+
+/* ---------- The film and the words ---------- */
+.read-mist__all {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 'film .' auto 'words words' minmax(0, 1fr) 'tools tools' 60px / var(--film-w) minmax(0, 1fr);
+  padding: var(--top) var(--edge) 18.5vh;
+}
+
+.read-mist__film {
+  grid-area: film;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--corner);
+  box-shadow: var(--lies);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .read-mist__film {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-bloom);
+}
+
+.read-mist__room {
+  --head-room: calc(var(--rest) * 100cqh);
+  --foot-room: 66cqh;
+  container-type: size;
+  grid-area: words;
+  width: min(100% + 56px, 640px + 56px);
+  margin: 14px -28px 0;
+  padding-inline: 28px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  /* They come up out of the mist, and go into it */
+  mask-image: linear-gradient(transparent 5%, #000 24%, #000 76%, transparent 97%);
+}
+
+.read-mist__room::-webkit-scrollbar {
+  display: none;
+}
+
+.read-mist__tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.read-mist__hold {
+  --size: 46px;
+}
+
+.read-mist__leave {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+/* A phone: the film hangs in the sky, and the peaks stand under it */
+@media (max-width: 599px) {
+  .read-mist {
+    --edge: 24px;
+    --top: 60px;
+    --film-w: calc(100vw - 48px);
+    --far-across: 120vh;
+    --near-across: 130vh;
+    --near-middle: 0.665;
+  }
+
+  .read-mist__far {
+    top: calc(var(--top) + var(--film-w) * 9 / 16 - var(--w) * 0.05);
+  }
+
+  .read-mist__bank--far {
+    top: calc(var(--top) + var(--film-w) * 9 / 16 + 5vh);
+  }
+
+  .read-mist__all {
+    grid-template: 'film' auto 'words' minmax(0, 1fr) 'tools' 60px / minmax(0, 1fr);
+    padding-bottom: 14vh;
+  }
+
+  .read-mist__room {
+    margin-top: 11.5vh;
+  }
+}
+
+/* Wide: his words stand beside the film, further in, so the peaks have the sky over them */
+@media (min-width: 1100px) {
+  .read-mist {
+    --edge: 88px;
+    --far-middle: 0.5;
+  }
+
+  .read-mist__all {
+    grid-template: 'film .' auto '. words' minmax(0, 1fr) '. tools' 60px / calc(var(--film-w) * 0.62) minmax(0, 1fr);
+  }
+
+  .read-mist__film {
+    width: var(--film-w);
+  }
+}

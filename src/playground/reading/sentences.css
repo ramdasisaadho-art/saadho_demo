@@ -1,0 +1,125 @@
+/* What is said, sentence by sentence (Sentences.jsx), in a room that is a size container and says how much there is over
+   the first and under the last (--head-room, --foot-room), so that each can come to where the lit one rests. Its colours
+   are the sheet's (reading-sheet.css). A design may set
+     --between, --apart   from one sentence to the next, and from what belongs together to what comes after it
+     --others             how much is seen of those that aren't being said: 1, or 0 for none
+   How much of the light a sentence has is registered, so it goes over from one to the next */
+@property --sentences-light {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --sentences-quiet {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.sentences {
+  --sentences-quiet: var(--quiet);
+  position: relative;
+  isolation: isolate;
+  padding: var(--head-room, 0px) 0 var(--foot-room, 0px);
+  transition: --sentences-quiet var(--dur-bloom) var(--ease-tone);
+}
+
+/* Someone reads elsewhere, or looks for a word: all of it can be read alike, and the flame says where he is */
+.sentences.is-full {
+  --sentences-quiet: var(--read);
+}
+
+.sentences :lang(hi) {
+  line-height: 1.7;
+}
+
+.sentences__one {
+  margin-top: var(--between, 0.55em);
+}
+
+.sentences__one--opens {
+  margin-top: var(--apart, 1.4em);
+}
+
+.sentences__one:first-child {
+  margin-top: 0;
+}
+
+.sentences__one p {
+  --sentences-light: 0;
+  width: fit-content;
+  color: color-mix(in srgb, var(--lit) calc(var(--sentences-light) * 100%), var(--sentences-quiet));
+  opacity: var(--others, 1);
+  cursor: pointer;
+  transition:
+    --sentences-light var(--dur-bloom) var(--ease-tone),
+    opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.sentences__one.is-now p {
+  --sentences-light: 1;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sentences__one:not(.is-now):hover p {
+    --sentences-light: 0.8;
+    transition-duration: var(--dur);
+  }
+}
+
+.sentences__play:focus-visible + p {
+  outline: 2px solid var(--sign);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---------- Sharing a sentence ----------
+   After the last word: it takes no room, so no line is ever broken for it. It comes with the hand */
+.sentences__share {
+  --pen: 16px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--pen);
+  height: 1em;
+  margin: 0 calc(-10px - var(--pen)) 0 10px;
+  vertical-align: -0.12em;
+  color: var(--quiet);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    color var(--dur) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.sentences__share .pen-icon {
+  max-width: none;
+}
+
+.sentences__share::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+}
+
+.reading:not(.is-at-rest) .is-now .sentences__share,
+.sentences__share:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .sentences__one:hover .sentences__share {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sentences__share:hover {
+    color: var(--sign);
+  }
+}
