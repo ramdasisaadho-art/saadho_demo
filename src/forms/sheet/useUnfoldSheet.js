@@ -27,4 +27,8 @@ export function useUnfoldSheet(parts, controllerRef, config) {
       controllerRef.current = null;
     };
   }, [parts, controllerRef]);
+
+  // Lying otherwise, it goes to where it rests now
+  const { wide } = config;
+  useLayoutEffect(() => controllerRef.current?.refit(), [wide, controllerRef]);
 }

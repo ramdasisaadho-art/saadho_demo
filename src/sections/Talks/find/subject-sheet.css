@@ -68,6 +68,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 28px;
+  /* As quiet as can still be read (4.5:1) */
+  --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+}
+
+.subject-sheet__foot--rows > * {
+  --ink-3: var(--quiet);
+}
+
+/* The first name stands in the column of the subjects' names */
+.subject-sheet__foot--rows > :first-child {
+  --way-name: 242px;
 }
 
 /* Where the sheet doesn't stand at the screen's foot (lib/breakpoints.js, STACKED): columns, which

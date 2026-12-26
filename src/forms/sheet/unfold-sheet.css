@@ -228,40 +228,45 @@
 }
 
 /* One that lies across the page (`wide`) */
-.hp--wide {
+.hp:where([data-wide]) {
   --hp-width: 1120px;
   padding: 16px 30px 14px;
 }
 
-.hp--wide .hp__head {
+.hp:where([data-wide]) .hp__head {
   padding-top: 22px;
 }
 
 /* Its title is only read out: the first line stands level with the close button */
-.hp--wide .hp__head:has(.hp__title[hidden]) {
+.hp:where([data-wide]) .hp__head:has(.hp__title[hidden]) {
   padding-top: 12px;
 }
 
-.hp--wide .hp__close {
+.hp:where([data-wide]) .hp__close {
   top: 14px;
 }
 
-.hp--wide .hp__foot {
+.hp:where([data-wide]) .hp__foot {
   padding-bottom: 18px;
 }
 
 /* As wide as the page's column, the page unchanged around it */
 @media (min-width: 861px), (min-width: 601px) and (max-height: 520px) {
-  .hp--column {
+  .hp:where([data-wide='column']) {
     --hp-width: var(--container);
+    /* So large a sheet lies flatter, and is never seen blank: its words come up as it opens over them, and
+       are still there as it folds */
+    --hp-bow: 0.4;
+    --hp-rise-at: 200ms;
+    --hp-leave: 320ms var(--ease-tone);
     padding-inline: var(--gutter);
   }
 
-  .hp--column .hp__air {
+  .hp:where([data-wide='column']) .hp__air {
     background: none;
   }
 
-  .hp--column .hp__scroll {
+  .hp:where([data-wide='column']) .hp__scroll {
     padding-bottom: 14px;
   }
 }
