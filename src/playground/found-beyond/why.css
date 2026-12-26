@@ -1,0 +1,31 @@
+/* Why a talk is here (Why.jsx). What it stands in may set --why-ink and --why-kind, the colours of its two parts */
+.why {
+  /* The words found, over the brush's line */
+  --marked: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-edge: none;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.why__kind {
+  color: var(--why-kind, var(--ink-2));
+  font-variant-numeric: tabular-nums;
+}
+
+.why__found {
+  overflow: hidden;
+  max-height: calc(var(--why-lines, 2) * 1lh + 3px);
+  color: var(--why-ink, var(--ink));
+  overflow-wrap: anywhere;
+}
+
+.why__text {
+  display: block;
+  /* The brush's line lies under the letters */
+  padding-bottom: 3px;
+}
+
+.why__found:lang(hi) {
+  line-height: 1.5;
+}

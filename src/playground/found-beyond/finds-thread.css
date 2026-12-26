@@ -1,0 +1,159 @@
+/* What is found one under another, each opening into its film and a thread of finds (FindsThread.jsx) */
+.finds-thread__list {
+  display: grid;
+  gap: 26px;
+}
+
+.thread-card {
+  position: relative;
+  display: grid;
+  grid-template: 'film words' auto / 40% minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: center;
+  scroll-margin-block: calc(var(--nav-h) + 16px) 84px;
+  overflow-anchor: none;
+}
+
+.thread-card__film {
+  --sign: 34px;
+  --sail: 11px;
+  --sign-left: 8px;
+  --sign-bottom: 8px;
+  grid-area: film;
+}
+
+.thread-card__words {
+  --why-lines: 3;
+  display: grid;
+  grid-area: words;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.thread-card:not(.is-open) .found-title {
+  color: var(--ink-2);
+}
+
+.thread-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
+.thread-card__more {
+  --pen: 14px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--clay-600);
+}
+
+.thread-card__more::after {
+  content: '';
+  position: absolute;
+  inset: -6px -8px;
+}
+
+@media (hover: hover) {
+  .thread-card__more:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* ---------- Open ---------- */
+.thread-card.is-open {
+  grid-template: 'film' auto 'words' auto 'told' auto / minmax(0, 1fr);
+  row-gap: 14px;
+}
+
+.thread-card__told {
+  grid-area: told;
+  min-width: 0;
+  padding-right: 4px;
+}
+
+/* On a phone the film stays under the header while its finds go by */
+@media (max-width: 699px) {
+  .thread-card {
+    grid-template: 'film title' auto 'why why' auto / 128px minmax(0, 1fr);
+    row-gap: 10px;
+    column-gap: 14px;
+  }
+
+  .thread-card:not(.is-open) .thread-card__words {
+    display: contents;
+  }
+
+  .thread-card:not(.is-open) .why {
+    grid-area: why;
+  }
+
+  .thread-card:not(.is-open) .found-title {
+    grid-area: title;
+  }
+
+  .thread-card:not(.is-open) .thread-card__foot {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: -8px;
+  }
+
+  .thread-card.is-open .thread-card__film {
+    position: sticky;
+    z-index: 2;
+    top: var(--nav-h);
+  }
+
+  .thread-card__film .talk-still {
+    border-radius: var(--r-sm);
+  }
+}
+
+@media (min-width: 700px) {
+  .finds-thread__list {
+    gap: 40px;
+  }
+
+  .thread-card {
+    column-gap: 32px;
+  }
+
+  .thread-card__words {
+    gap: 12px;
+  }
+
+  .thread-card.is-open {
+    --sign: 48px;
+    --sail: 15px;
+    --sign-left: 12px;
+    --sign-bottom: 12px;
+    grid-template: 'film told' auto 'words told' 1fr / minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* As high as the film and its words are, and never too low to read in: it scrolls there */
+  .thread-card__told {
+    position: relative;
+    align-self: stretch;
+    min-height: 420px;
+  }
+
+  .thread-card__place {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .thread-card {
+    grid-template-columns: 33% minmax(0, 1fr);
+    column-gap: 40px;
+  }
+
+  .thread-card.is-open {
+    column-gap: 48px;
+  }
+}
