@@ -56,12 +56,20 @@
   }
 }
 
-@media (min-width: 1024px) {
+/* In a low window too, or the film would push the sentence under the bottom bar */
+@media (min-width: 1024px), (min-width: 800px) and (orientation: landscape) {
   .read-dusk-page {
     --page-areas: 'film about' 'read about' 'asked about';
-    --page-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+    --page-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
     --page-rows: auto auto 1fr;
-    --page-gap: 48px;
+    --page-gap: clamp(28px, 4vw, 48px);
+  }
+}
+
+/* The column under the film is narrow there */
+@media (min-width: 1024px) and (max-width: 1199px), (min-width: 800px) and (max-width: 1199px) and (orientation: landscape) {
+  .read-dusk__rest {
+    --lines: 3;
   }
 }
 
@@ -206,7 +214,7 @@
   justify-content: space-between;
   min-height: 60px;
   /* Over the glow */
-  margin-bottom: calc(max(50px, var(--valley) / 2 - 16px) + env(safe-area-inset-bottom, 0px));
+  margin-bottom: calc(var(--clear) + env(safe-area-inset-bottom, 0px));
 }
 
 .read-dusk__hold {
@@ -275,24 +283,25 @@
 }
 
 /* While a word is looked for, its field has the foot */
-@media (max-width: 1023px) {
-  .read-dusk__night.is-finding .read-dusk__hold {
-    display: none;
-  }
+.read-dusk__night.is-finding .read-dusk__hold {
+  display: none;
 }
 
-@media (min-width: 700px) and (max-width: 1023px) {
+@media (min-width: 700px) {
   .read-dusk__place {
     margin-inline: 0;
   }
 }
 
-/* ---------- A laptop, or a phone on its side ----------
+/* ---------- A window that lies on its side, a phone's too ----------
+   Over one another, the film would leave the words two or three lines there; an upright tablet has room for both.
    The film at the left, his words beside it, the lit one at the height of his eyes; what is pressed is up there with the way out */
-@media (min-width: 1024px), (min-width: 600px) and (max-height: 520px) {
+@media (min-width: 800px) and (orientation: landscape), (min-width: 600px) and (max-height: 520px) {
   .read-dusk__night {
+    --edge: clamp(24px, 6.4vw - 25px, 56px);
     --side: max(var(--edge), (100vw - 1240px) / 2);
-    --film-w: min(48vw - var(--edge), 640px, (100dvh - 150px) * 16 / 9);
+    /* The narrower the window, the more of it is the words' */
+    --film-w: min(48vw - var(--edge), max(39vw, 58vw - 185px), 640px, (100dvh - 150px) * 16 / 9);
     --rest: 0.42;
     --by: 0.5;
     --head-room: 36cqh;
@@ -324,7 +333,9 @@
   }
 
   .read-dusk__words {
-    margin: 0 calc(var(--edge) * -1) max(80px, 14vh) 40px;
+    margin: 0 calc(var(--edge) * -1) var(--clear) clamp(28px, 3.2vw, 40px);
+    /* It ends over the hills, not over what is pressed */
+    mask-image: linear-gradient(transparent, #000 7%, #000 84%, transparent);
   }
 
   .read-dusk__hold {
@@ -334,6 +345,10 @@
     width: 46px;
     height: 46px;
     justify-self: start;
+  }
+
+  .read-dusk__night.is-finding .read-dusk__hold {
+    display: grid;
   }
 
   .read-dusk__hold .play-icon {
@@ -351,13 +366,7 @@
   }
 
   .read-dusk__back {
-    margin-bottom: max(90px, 15vh);
-  }
-}
-
-@media (min-width: 1024px) {
-  .read-dusk__night {
-    --edge: 56px;
+    margin-bottom: calc(var(--clear) + 10px);
   }
 }
 
