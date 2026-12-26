@@ -70,7 +70,9 @@ list:
   count: "{n} talks, newest first"
   one: 1 talk
   none: No talk is all of this yet
-  goOn: Go on with
+  # The film that was left part way, beside its picture: "Go on from 1:28"; the second part where there is room
+  goOn: Go on
+  goOnAt: from {time}
   everything: Show everything
   more: Show more talks
   shown: "{n} of {all}"

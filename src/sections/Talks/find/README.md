@@ -59,8 +59,9 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   everything). A topic that no place names stands in the first.
 - `TopBar`: the way back and the search, over what is open; given children, its name between them.
   `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
-- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks, on the count's line. Its rows lie
-  over the list, as wide as the nearest positioned element.
+- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. Its
+  rows lie over the list, as wide as the nearest positioned element.
+- `BrushLine` (`src/components/icons`): the brush's line under a word, drawn as one is near it. What it stands in says `--near: 1`.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
@@ -96,7 +97,7 @@ The head `daybreak` is a sky with a title in its night. What else stands in it a
 
 | Part | What it is | The page's own |
 |---|---|---|
-| `tags` | how one comes to subjects quickly | `TagsPlaces`: five places in the mist |
+| `tags` | how one comes to subjects quickly | `TagsPlaces`: five names in the mist; what is in one comes by light under it as a pointer or the keyboard is near |
 | `search` | the search at rest, and how it changes as it is pressed and written in | `SearchNight`: a field in the night |
 | `filters` | how every subject, language and length open | `FiltersSheet`: a sheet unfolding from what was pressed. Studied: `FiltersLeaf`, the wide one |
 
@@ -143,9 +144,10 @@ design has no menu.
     `data-found`). Its ground, and the sky's paper (`.find-daybreak__sky::after`), are the design's to change.
 - **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
-  page may stand where it is. The words that open it, at the end of the count's line, are `FiltersLine`, or its own
-  `Filters.Line`: given all of the above, and `everySaid` (`'phone'` or `'always'`: the head says "Every subject" itself). That line is 44px
-  high, and gone while something is searched for.
+  page may stand where it is. The word that opens it, at the end of the count's line, is `FiltersLine`: one door, "Subjects,
+  language, length", or what is set of the last two; so what opens has all three. Or its own `Filters.Line`: given all of the
+  above, and `everySaid` (`'phone'` or `'always'`: the head says "Every subject" itself, and `FiltersLine` has only "Language,
+  length" there, `QuietWays`). That line is 44px high, one row at 360 too, and gone while something is searched for.
 
 **What the head promises**
 

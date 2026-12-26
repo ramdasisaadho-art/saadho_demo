@@ -1,0 +1,14 @@
+/* Shorter on a phone (PhoneWords.jsx) */
+.phone-words__short {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .phone-words__whole {
+    display: none;
+  }
+
+  .phone-words__short {
+    display: inline;
+  }
+}

@@ -11,7 +11,11 @@
 .quiet-ways__saved {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   min-height: 44px;
+}
+
+.quiet-ways > .quiet-ways__saved {
   margin-right: 16px;
 }
 
