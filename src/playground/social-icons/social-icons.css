@@ -1,0 +1,40 @@
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-block: 20px;
+}
+
+.social-icons--ring {
+  --brand: 22px;
+}
+
+.social-icons--disc {
+  --sign: 48px;
+  --brand: 27px;
+}
+
+/* Tried, and not chosen: each brand in its own colour when it is near */
+.social-icons-brands .brand-sign:has([data-mark='youtube']) { --near-ink: var(--brand-youtube); }
+.social-icons-brands .brand-sign:has([data-mark='instagram']) { --near-ink: var(--brand-instagram); }
+.social-icons-brands .brand-sign:has([data-mark='facebook']) { --near-ink: var(--brand-facebook); }
+.social-icons-brands .brand-sign:has([data-mark='linkedin']) { --near-ink: var(--brand-linkedin); }
+.social-icons-brands .brand-sign:has([data-mark='whatsapp']) { --near-ink: var(--brand-whatsapp); }
+.social-icons-brands .brand-sign:has([data-mark='telegram']) { --near-ink: var(--brand-telegram); }
+.social-icons-brands .brand-sign:has([data-mark='x']) { --near-ink: var(--brand-x); }
+
+/* The envelope's other drawings (Envelopes.jsx) */
+.envelope-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.envelope-line .brand-icon__lid {
+  fill: none;
+}
+
+.envelope-tone .brand-icon__lid {
+  fill: color-mix(in srgb, currentColor 62%, var(--surface));
+}
