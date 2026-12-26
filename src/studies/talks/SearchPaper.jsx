@@ -1,22 +1,23 @@
-import { Suspense, lazy, memo, useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
+import { useFetched } from '#lib/useFetched.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { Ways } from '#sections/Talks/find/Ways.jsx';
-import { useAnswered } from '#sections/Talks/ListOrFound.jsx';
+import { Still, useAnswered } from '#sections/Talks/ListOrFound.jsx';
 import { useArrowKeys } from './useArrowKeys.js';
 import { useLeave } from './useLeave.js';
 import { usePaperRoom } from './usePaperRoom.js';
 import './search-paper.css';
 
-const importFound = () => import('./SearchPaperFound.jsx');
 // If it can't be fetched, the words say so
-const Found = lazy(() => importFound().catch(() => ({ default: ({ words }) => <p role="status">{words.search.failed}</p> })));
+const importFound = () =>
+  import('./SearchPaperFound.jsx').catch(() => ({ default: ({ words }) => <p className="t-body-s" role="status">{words.search.failed}</p> }));
 
 /** A phone, where the paper goes up to the window's top, over the header. search-paper.css asks the same. */
 const PHONE = '(max-width: 599px)';
@@ -40,7 +41,6 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
   const most = useMediaQuery(TALL) ? 4 : 3;
   const isOpen = held || (finding && !search.q);
   const [own, setOwn] = useState('');
-  const [total, setTotal] = useState(0);
   const [ofWays, setOfWays] = useState(false);
   // It opens empty, by whatever way it was closed
   const [was, setWas] = useState(isOpen);
@@ -54,11 +54,13 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
     }
   }
   const asked = own.trim();
-  const { isAnswered, answered } = useAnswered(own);
-  const onAnswer = useCallback((n) => {
-    setTotal(n);
-    answered();
-  }, [answered]);
+  const { answer, answered } = useAnswered(own);
+  const total = answer?.counts?.all ?? 0;
+  const [Found, fetchFound] = useFetched(importFound);
+  // However it was opened, and written in, it is fetched
+  useEffect(() => {
+    if (isOpen) fetchFound();
+  }, [isOpen, fetchFound]);
 
   usePaperRoom(place, paper, { isOpen, isPhone });
   useNavGives(isOpen && isPhone ? 'all' : null);
@@ -95,11 +97,11 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
   useLeave(place, isOpen, fold);
   const onArrow = useArrowKeys(paper, field, isOpen ? null : open);
 
-  const shows = ofWays ? 'ways' : isAnswered ? 'found' : 'words';
+  const shows = ofWays ? 'ways' : answer ? 'found' : 'words';
   const set = ways.map((way) => way.said).filter(Boolean);
 
   return (
-    <div className={cx('search-paper__place', isOpen && 'is-open', isAnswered && 'is-written')} ref={place} onKeyDown={onArrow}>
+    <div className={cx('search-paper__place', isOpen && 'is-open', answer && 'is-written')} ref={place} onKeyDown={onArrow}>
       {/* A press beside it only folds it. It goes with the press, not before, or a finger would open the film under it */}
       {isOpen && <div className="search-paper__beside" onClick={() => fold('press')} />}
       <span className="search-paper__shade" />
@@ -120,7 +122,7 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
             <SearchField
               ref={field}
               words={words}
-              search={{ ...search, q: isOpen ? own : search.q, type, wake: () => (search.wake(), importFound().catch(() => {})) }}
+              search={{ ...search, q: isOpen ? own : search.q, type, wake: () => (search.wake(), fetchFound()) }}
               // Every talk instead of a subject's: the paper stays open
               choose={(change) => choose(isOpen ? { ...change, q: search.q } : change)}
               subject={one}
@@ -145,7 +147,8 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
           </div>
           <span className="search-paper__stroke" />
           <div className="search-paper__all" inert={!isOpen}>
-            <Kept while={!isOpen}>
+            {/* It folds with what stood on it */}
+            <Still on={!isOpen}>
               {opened && (
                 <>
                   <div className="search-paper__rows">
@@ -165,11 +168,9 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
                         <Ways ways={ways} choose={choose} />
                       </div>
                     )}
-                    {asked && (
+                    {asked && Found && (
                       <div hidden={shows !== 'found'}>
-                        <Suspense>
-                          <Found {...{ words, asked, search, choose, first, onAnswer }} within={one?.name} most={most} onMeant={type} />
-                        </Suspense>
+                        <Found {...{ words, asked, search, choose, first }} within={one?.name} most={most} onAnswer={answered} onMeant={type} />
                       </div>
                     )}
                   </div>
@@ -187,11 +188,11 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
                         <PenIcon name="down" />
                       </button>
                     )}
-                    {isAnswered && total > most && <MoreLink className="search-paper__more arrive" label={say(words.search.all, { n: total })} onClick={showAll} />}
+                    {total > most && <MoreLink className="search-paper__more arrive" label={say(words.search.all, { n: total })} onClick={showAll} />}
                   </div>
                 </>
               )}
-            </Kept>
+            </Still>
           </div>
         </div>
       </div>
@@ -202,8 +203,5 @@ export function SearchPaper({ words, first, ways, search, choose, one, field, fi
 SearchPaper.root = 'search-paper';
 // Half covered they would be in the way
 SearchPaper.over = 'tags';
-
-/** While `while`, what it holds stays as it was last drawn: the paper folds with what stood on it. */
-const Kept = memo(({ children }) => children, (_, props) => props.while);
 
 const sentence = (text) => text[0].toUpperCase() + text.slice(1);

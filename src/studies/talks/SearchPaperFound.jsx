@@ -20,7 +20,7 @@ const QUOTED = { narrow: 24, wide: 48 };
  * picture, its title and, in the words of the page's own list (Place), where it was found. What comes first
  * comes softly, one after another; with the next letters it changes in its place.
  * asked: the words;  most: how many talks
- * onAnswer(n): the answer to them stands here, n talks in all;  onMeant(words): search for these instead
+ * onAnswer(answer): the answer to them stands here (useFound);  onMeant(words): search for these instead
  * within: the name of what the search stays in, if it has one;  search, choose, first: the head's own
  */
 export default function SearchPaperFound({ words, asked, search, choose, first, within, most, onAnswer, onMeant }) {
@@ -34,7 +34,7 @@ export default function SearchPaperFound({ words, asked, search, choose, first, 
   useLayoutEffect(() => {
     if (answer?.asked !== asked || !(answer.failed || answer.counts.all || asked.length > 1)) return;
     begun.current ??= asked;
-    onAnswer(answer.counts?.all ?? 0);
+    onAnswer(answer);
   }, [answer, asked, onAnswer]);
 
   if (!answer) return null;
