@@ -9,8 +9,8 @@ the words while it plays. What a design does not make again it is given. `ReadPa
 
     STUDIES.talk.read = { below: { Read: ReadBelow } }
 
-It is then in the menu `read: panel ⌄` over the film on `/study/talks/<slug>`, and `?read=below` shows it. The menu is the
-page's to draw. **Pick:** move it here, and give it to `TalkPage` as its `Read` and to `../talk.js` as the first name.
+It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` shows it.
+**Pick:** move it here, and give it to `TalkPage` as its `Read` and to `../talk.js` as the first name.
 
 | Prop | What it is |
 |---|---|

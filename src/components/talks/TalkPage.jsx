@@ -32,7 +32,6 @@ const importPanel = () => import('./SharePanel.jsx');
  * Read:  the design of reading what is said, given all that read/README.md says
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
  * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; without one the still is as before
- * tools: { read, next }: a study's menu for each
  * said:  the languages what is said can be read in: [{ language, isRaw }];  lines: the words, as Astro built them
  * next:  what comes after it, [{ talk, kind, reason }]; none without the feature "next"
  * fullTalk: the longer talk it was cut from, or null
@@ -48,7 +47,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadPanel, Next = NextRows, AtEnd, forNext, tools }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadPanel, Next = NextRows, AtEnd, forNext }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -99,7 +98,6 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
         <a className="talk-page__back t-meta" href={base} hidden={isAlone}>
           <ArrowIcon /> {words.talk.back}
         </a>
-        {isRead && tools?.read && <span data-part="read" data-part-in="line">{tools.read}</span>}
       </div>
       <div className="talk-page__film" id="film" ref={place}>
         <div className="talk-page__screen" ref={screen}>
@@ -139,7 +137,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
           </div>
         </div>
         {isRead && (
-          <div className="talk-page__read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
+          <div className="talk-page__read" data-part="read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
             <Read {...reading} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
           </div>
         )}
@@ -159,7 +157,6 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
       </div>
       {next.length > 0 && (
         <div className="talk-page__next" data-part="next" hidden={isAlone}>
-          {tools?.next}
           <Next {...given} />
         </div>
       )}

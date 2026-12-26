@@ -1,0 +1,30 @@
+/* The line round a part of the page (PartOutline.jsx): gold between two fine dark ones, so it is seen
+   on the paper and on the night. Over the page and its header, under the panel */
+.part-outline {
+  position: fixed;
+  z-index: calc(var(--z-tabbar) - 1);
+  inset: 0 auto auto 0;
+  border: 1.5px solid var(--ochre);
+  border-radius: var(--r-sm);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--glass-smoky) 50%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--glass-smoky) 50%, transparent);
+  pointer-events: none;
+  animation: part-outline-in var(--dur-quick) var(--ease-tone) backwards;
+}
+
+/* At the far corner from the panel, which may lie over the other */
+.part-outline__name {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2px 10px;
+  border-radius: 0 var(--r-sm);
+  background: var(--glass-smoky);
+}
+
+@keyframes part-outline-in {
+  from {
+    opacity: 0;
+  }
+}

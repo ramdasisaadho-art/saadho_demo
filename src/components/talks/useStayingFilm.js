@@ -144,11 +144,11 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
     return () => window.removeEventListener('scroll', draw);
   }, [film, draw]);
 
-  // What the keyboard comes to isn't left behind the film
+  // What the keyboard comes to isn't left behind the film, nor where the words fade under it
   useEffect(() => {
     if (film !== 'stays') return;
     const { style } = document.documentElement;
-    style.scrollPaddingTop = `${now.current.top + now.current.low + 12}px`;
+    style.scrollPaddingTop = `${now.current.top + now.current.low + 40}px`;
     return () => (style.scrollPaddingTop = '');
   }, [film]);
 

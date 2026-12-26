@@ -1,22 +1,31 @@
 import { findPlace, markPlace, onStudyPage, otherAddress } from './place.js';
-import { offersStudies, showMenus } from './menusShown.js';
-import './study-bar.css';
+import { offersStudies, openPanel } from './panelState.js';
+import './tool.css';
+import './tool-bar.css';
 
 /*
-  The Studies button on the finished pages, where it is on their study pages (Study.jsx), and off:
-  pressing it opens this page's study page at the same place, with the menus on. Only while you
+  The way to the tools on the finished pages, where it is on their study pages (Study.jsx): Studies opens
+  this page's study page at the same place, with its panel open; Playground, the playground. Only while you
   work: astro.config.mjs puts this script on every page in `make dev`, so no page knows of it.
 */
-if (!onStudyPage() && offersStudies() && document.querySelector('#main .page-part')) {
-  findPlace();
+if (!onStudyPage() && !window.location.pathname.startsWith('/playground') && offersStudies()) {
+  // A page of no sections (one that isn't found) has no study page
+  const hasStudy = document.querySelector('#main .page-part');
   const bar = document.createElement('div');
-  bar.className = 'study-bar';
-  bar.innerHTML = '<button type="button" class="study-bar__switch t-label" aria-pressed="false">Studies</button>';
-  bar.firstChild.addEventListener('click', () => {
-    showMenus(true);
-    const study = otherAddress();
-    markPlace(study);
-    window.location.assign(study);
-  });
+  bar.className = 'study-bar tool';
+  bar.innerHTML = `<div class="study-bar__pill tool__glass">
+    ${hasStudy ? '<button type="button" class="tool__press study-bar__studies t-meta">Studies</button>' : ''}
+    <a class="tool__press t-meta" href="/playground">Playground</a>
+  </div>`;
+  if (hasStudy) {
+    findPlace();
+    bar.querySelector('button').addEventListener('click', () => {
+      openPanel(true);
+      const study = otherAddress();
+      markPlace(study);
+      window.location.assign(study);
+    });
+  }
+  bar.querySelector('a').addEventListener('click', () => hasStudy && markPlace(window.location.href));
   document.body.append(bar);
 }

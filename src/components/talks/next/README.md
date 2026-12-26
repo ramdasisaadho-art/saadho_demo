@@ -7,8 +7,8 @@ of it is one React component; `NextRows.jsx` is the one the page has.
 
     STUDIES.talk.next = { light: { Next: NextLight } }
 
-It is then in the menu `next: rows ⌄` on `/study/talks/<slug>`, and `?next=light` shows it. The menu is the page's to
-draw. **Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
+It is then in the Studies panel of `/study/talks/<slug>`, and `?next=light` shows it.
+**Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
 
 | Prop | What it is |
 |---|---|
