@@ -15,7 +15,8 @@ import './find-daybreak.css';
  * The head of the talks as one sky from night to morning: the title and the search in the night, the
  * ways to subjects in the mist, which becomes the page. Choosing one is going in: the night comes
  * down, its name stands in it and the subjects near it in the mist. The head never gets shorter than it
- * was, so no film comes under the finger that pressed.
+ * was, so no film comes under the finger that pressed. Searching, all of it stays until there is an answer;
+ * then the ways to subjects and the films go by light, the sky clears, and what is found comes.
  * Three parts of it are designs of their own: Tags, Search, Filters (`parts`; `menus`, what a study lays
  * over each). What they are given, and what the head promises them: README.md, "Its parts".
  * The rest it is given: README.md.
@@ -30,19 +31,33 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
   const filters = useRef(null);
   const [pressed, hold] = useState(false);
   const finding = search.q !== null;
+  const { answered, finds } = search;
+  // However a search ends, by Back too, what the press began ends with it
+  const [found, setFound] = useState(finding);
+  if (found !== finding) {
+    setFound(finding);
+    if (!finding) hold(false);
+  }
+  // What comes back comes by light; what the page opens with is there
+  const [turned, setTurned] = useState(false);
+  if (finds && !turned) setTurned(true);
   const compact = useMediaQuery(NAV_COMPACT);
-  const seek = useSeek(search, field);
+  const seek = useSeek({ ...search, open: () => search.open({ atTop: true }) }, field);
   const within = !finding && Boolean(here);
+  // …and as a subject is chosen: coming back, the field is as it was at rest
+  if (within && pressed) hold(false);
   const held = pressed && !finding && !within;
   const over = held || finding ? Search.over : undefined;
   const room = useLeaving(within ? { name, inside, back, counts: Boolean(subject) } : null);
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
-  useNightfall(head, within && name);
+  useNightfall(head, within && name, finds);
 
   const openAll = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   const one = saved?.on ? saved : (subject ?? here);
   const at = {
     ...given,
+    // Emptied, the field ends the search where no press began it
+    search: { ...search, type: (q) => (q || compact || pressed ? search.type(q) : search.close()) },
     places,
     one,
     openAll,
@@ -63,8 +78,9 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', held && 'is-held', finding && 'is-finding', Tags.root, Search.root, Filters.root)}
+      className={cx('find-daybreak', within && 'is-within', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
       data-over={over}
+      data-found={cx('plain', Search.onNight && 'night')}
       style={{ '--night': words.daybreak.night }}
     >
       <div className="find-daybreak__head" data-part="find" ref={head}>
@@ -84,8 +100,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
               {menus?.search}
             </div>
           </div>
-          {!finding && (
-            <div className="find-daybreak__tags container" data-part="tags" data-mist inert={over?.includes('tags')}>
+          {!finds && (
+            <div className={cx('find-daybreak__tags', 'container', turned && 'find-daybreak__tags--back')} data-part="tags" data-mist inert={answered || over?.includes('tags')}>
               <Tags {...at} />
               {menus?.tags}
             </div>
@@ -121,7 +137,7 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
         {list(
           <>
             {menus?.filters && <span data-part="filters" data-part-in="line">{menus.filters}</span>}
-            <Line {...at} everySaid={Boolean(Tags.saysEvery)} />
+            <Line {...at} everySaid={Search.saysEvery && !within ? 'always' : Tags.saysEvery && 'phone'} />
           </>,
         )}
       </div>
@@ -137,6 +153,9 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
     </div>
   );
 }
+
+FindDaybreak.keepsList = true;
+FindDaybreak.takesTurns = true;
 
 /** The page's h1 is the name of what is on show (that of a place one has left is hidden with it). A
     long one is set smaller. */
@@ -157,9 +176,9 @@ function useLeaving(now) {
 /**
  * Brings the night down as something is chosen: the sky follows the words in its mist, so the sun stands
  * as far above the subjects as it stood above the tags. Written on the head as `--down`.
- * inside: what is open, or false at the whole
+ * inside: what is open, or false at the whole;  finds: what is found stands there, and no tags
  */
-function useNightfall(head, inside) {
+function useNightfall(head, inside, finds) {
   useLayoutEffect(() => {
     const [tags, subjects] = head.current.querySelectorAll('[data-mist]');
     head.current.style.removeProperty('--down');
@@ -170,5 +189,5 @@ function useNightfall(head, inside) {
     follow();
     [head.current, subjects].forEach((el) => watch.observe(el));
     return () => watch.disconnect();
-  }, [head, inside]);
+  }, [head, inside, finds]);
 }

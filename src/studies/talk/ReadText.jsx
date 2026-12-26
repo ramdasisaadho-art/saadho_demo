@@ -42,7 +42,7 @@ const goOut = async (parts) => {
  * src/components/talks/read says what it is given).
  */
 export function ReadText(given) {
-  const { words, text, film, find, asked, share, page } = given;
+  const { talk, words, text, film, find, asked, share, page } = given;
   const id = useId();
   const { wake, lines, language } = text;
   useEffect(() => wake(), [wake]);
@@ -182,7 +182,7 @@ export function ReadText(given) {
         </div>
         {isOpen && (isBeside || !hasMargin) && (
           <div className="read-text__row read-text__row--film t-body-s">
-            {film.isOn && <span className="read-text__where">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(film.length) })}</span>}
+            {film.isOn && <span className="read-text__where">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</span>}
             <Tool className="read-text__home" onClick={fold} icon="widen">{words.toFilm}</Tool>
           </div>
         )}

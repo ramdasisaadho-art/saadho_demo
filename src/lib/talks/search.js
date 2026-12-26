@@ -5,8 +5,9 @@
    well they fit). Then every talk's words are read through, and a talk that has them all is found.
    What is said in the talks is another search: said.js. */
 
-import { FIT, fitting, known } from './match.js';
+import { FIT, known } from './match.js';
 import { countChoices, passes } from './filters.js';
+import { makeNames } from './names.js';
 import { slips } from './near.js';
 import { isHindi, isSmall, wordsOf } from './words.js';
 
@@ -24,7 +25,7 @@ const COMMON = 0.3;
 
 export function makeSearch({ talks, topics, tags }) {
   const vocabulary = [], places = new Map();
-  let looked = new Map(), common = new Set();
+  let looked = new Map(), common = new Set(), fits;
 
   const placeOf = (word) => {
     if (!places.has(word)) { places.set(word, vocabulary.length); vocabulary.push({ ...known(word), count: 0 }); }
@@ -64,6 +65,7 @@ export function makeSearch({ talks, topics, tags }) {
     }
     looked = new Map();
     common = commonWords();
+    fits = makeNames(vocabulary);
   }
 
   function commonWords() {
@@ -84,7 +86,7 @@ export function makeSearch({ talks, topics, tags }) {
    */
   function lookUp(word) {
     if (!looked.has(word)) {
-      let found = fitting(word, vocabulary);
+      let found = fits(word, vocabulary);
       const isGuess = !found.size && !isSmall(word);
       if (isGuess) found = slips(word, vocabulary);
       looked.set(word, { word, isGuess, ...table(found), everywhere: [...found].some(([at, fit]) => fit >= FIT.sound - 0.05 && common.has(at)) });
@@ -230,5 +232,7 @@ export function makeSearch({ talks, topics, tags }) {
     filter: (chosen = {}) => newest.filter((talk) => passes(talk, chosen)).map(({ id }) => id),
     counts: (chosen = {}) => countChoices(talks, topics, tags, chosen),
     addText,
+    /** How a word fits those of another vocabulary, the names in the talks known (names.js): for said.js. */
+    fits: (word, among) => fits(word, among),
   };
 }

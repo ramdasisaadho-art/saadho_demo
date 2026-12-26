@@ -64,52 +64,26 @@
   }
 }
 
-/* On a line of the brush, which is drawn as it comes, and no box */
-.find-in--line {
-  position: relative;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
+.find-in__press--before {
+  rotate: 180deg;
 }
 
-.find-in--line::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 6px;
-  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
-  pointer-events: none;
-  transition:
-    clip-path var(--dur-slow) var(--ease-calm),
-    opacity var(--dur) var(--ease-tone);
-}
-
-@starting-style {
-  .find-in--line::after {
-    clip-path: inset(0 calc(100% * var(--motion)) 0 0);
-    opacity: var(--motion);
-  }
-}
-
+/* On the brush's line, without a box */
+.find-in--line,
 .find-in--line:focus-within {
+  position: relative;
+  padding: 0;
+  border-color: transparent;
+  background: none;
   box-shadow: none;
 }
 
-.find-in--line .find-in__words::placeholder,
-.find-in--line .find-in__count {
-  color: var(--ink-2);
-}
-
-.find-in--line .find-in__press {
-  width: 34px;
-}
-
-.find-in--line .find-in__press:last-child {
-  margin-right: -9px;
-}
-
-.find-in__press--up {
-  rotate: 180deg;
+.find-in--line .ink-line {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  fill: currentcolor;
+  pointer-events: none;
 }

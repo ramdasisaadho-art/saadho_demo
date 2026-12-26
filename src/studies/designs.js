@@ -47,7 +47,10 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { ReadDusk } from './talk/ReadDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
+import { BarHeader } from './talks/BarHeader.jsx';
+import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -58,6 +61,8 @@ import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { MoreYears } from './talks/MoreYears.jsx';
+import { SearchPaper } from './talks/SearchPaper.jsx';
+import { TagsStill } from './talks/TagsStill.jsx';
 import { VerseHymn } from './verse/VerseHymn.jsx';
 import { VersePillar } from './verse/VersePillar.jsx';
 import { VersePrayer } from './verse/VersePrayer.jsx';
@@ -111,14 +116,20 @@ export const STUDIES = {
       poem: { Find: FindPoem },
       // One small line of words over the films; every subject unfolds under it, in the page
       line: { Find: FindLine },
-      // The same; what is looked for is written where the title stood, in its letters
+      // The same; what is looked for is written where the title stood, in its letters, on the words' own line
       'line-title': { Find: FindLineTitle },
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
-    tags: {},
+    tags: {
+      // None: the title, the search, and the films sooner. The words are the search's
+      still: { Tags: TagsStill },
+    },
     // Its search, at rest and in use: { Search }
-    search: {},
+    search: {
+      // The field is a folded sheet: pressed, it opens over the films, and what one can look by is on it
+      paper: { Search: SearchPaper },
+    },
     // How every subject, language and length open: { Filters }
     filters: {
       // On a sheet across the page, every name in one look
@@ -140,12 +151,21 @@ export const STUDIES = {
       // A mala of the months at the list's head and foot, drawn along with a finger
       mala: { More: MoreMala },
     },
+    // What stays at hand once the head has gone by: { Bar }
+    bar: {
+      // In the header's own line, over its one pane of glass: the site's links give it their place
+      header: { Bar: BarHeader },
+      // The header draws aside, and only a small leaf of paper stays over the films
+      pebble: { Bar: BarPebble },
+    },
   },
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
     read: {
       // It runs on the paper as a page to read; the film goes along, small in the margin
       text: { Read: ReadText },
+      // One sentence under the film; a press, and it is evening: the film and his words alone, large, over the valley
+      dusk: { Read: ReadDusk },
     },
   },
   flow: {

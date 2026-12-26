@@ -69,7 +69,8 @@
   transition: opacity var(--dur) var(--ease-tone);
 }
 
-.text-line:is(.is-now, :hover, :focus-within) > .text-line__by {
+.text-line:is(.is-now, :hover, :focus-within) > .text-line__by,
+.text-line__by:has([aria-expanded='true']) {
   opacity: 1;
   pointer-events: auto;
 }

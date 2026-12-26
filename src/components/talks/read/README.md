@@ -19,10 +19,11 @@ page's to draw. **Pick:** move it here, and give it to `TalkPage` as its `Read` 
 | `text.wake()` | asks for it: in an effect, as the design first shows the words |
 | `text.built` | the words as the page was built with them. **Draw it while `lines` is `null`**, in the first drawing too, even in something that is shut: it is where `lines` comes from, what a search engine reads, and what is there without script |
 | `text.languages` | `[{ key, name, isRaw, isOn, choose() }]`, the talk's own first. `text.language` is the key of the one chosen, for `lang`; `text.isRaw`: it was written down by machine |
-| `film` | `{ isOn, isPlaying, second, length, now, play(second), pause(), clock() }`. `isOn`: the player is there; `second`: where it is or will begin, `null` at its beginning; `length`: how long all of it is; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `clock()`: the exact second, for what moves in every frame |
+| `film` | `{ isOn, isPlaying, second, now, play(second), pause(), clock() }`. `isOn`: the player is there; `second`: where it is or will begin, `null` at its beginning; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `clock()`: the exact second, for what moves in every frame |
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
+| `talk` | the talk: its `title`, how long it is (`seconds`) |
 | `page` | `{ root, film, isAlone, setAlone(true) }`: refs to the page and to the film's place, for a movement; and the film and what is said alone on the page (below) |
 
 Times are for whole lines, ten to twenty seconds each. There are none for a single word, nor for the questions.

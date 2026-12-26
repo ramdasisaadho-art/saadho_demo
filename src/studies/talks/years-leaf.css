@@ -1,0 +1,90 @@
+/* The pebble grown into a leaf with the years (YearsLeaf.jsx) */
+.years-leaf__year {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px var(--year-end, 10px);
+}
+
+.years-leaf__year .pen-icon {
+  display: var(--year-sign, block);
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+.years-leaf__year[aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+/* As wide as the pebble, whose width the leaf begins with (100cqw) */
+.years-leaf {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  container-type: inline-size;
+  visibility: hidden;
+  filter: drop-shadow(0 18px 26px color-mix(in srgb, var(--shade) 22%, transparent));
+  transition: visibility 0s var(--dur-fold);
+}
+
+.years-leaf[data-open] {
+  visibility: visible;
+  transition: none;
+}
+
+.years-leaf__paper {
+  --month-min: 50px;
+  --wide: min(560px, 100vw - 32px);
+  position: absolute;
+  top: 0;
+  left: calc(50cqw - var(--wide) / 2);
+  width: var(--wide);
+  max-height: calc(100dvh - 20px - var(--tabbar-room, 0px));
+  padding: calc(var(--high) + 6px) 14px 18px;
+  overflow-y: auto;
+  background: var(--paper-sheet);
+  clip-path: inset(0 calc((100% - 100cqw) / 2) calc(100% - var(--high)) round calc(var(--high) / 2));
+  transition: clip-path var(--fold);
+}
+
+.years-leaf[data-open] .years-leaf__paper {
+  clip-path: inset(0 round calc(var(--high) / 2));
+  transition: clip-path var(--unfold);
+}
+
+.years-leaf__paper > * {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.years-leaf[data-open] .years-leaf__paper > * {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) 220ms;
+}
+
+@media (min-width: 600px) {
+  .years-leaf__paper {
+    --year-min: 62px;
+    --month-min: 43px;
+  }
+}
+
+/* Reduced motion: it fades in and out where it is */
+@media (prefers-reduced-motion: reduce) {
+  .years-leaf {
+    opacity: 0;
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      visibility 0s var(--dur);
+  }
+
+  .years-leaf[data-open] {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+
+  .years-leaf .years-leaf__paper {
+    clip-path: inset(0 round calc(var(--high) / 2));
+    transition: none;
+  }
+}

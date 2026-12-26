@@ -1,5 +1,6 @@
 /* Every year, and the months of the one being read (YearsPanel.jsx): a leaf of the sheet's paper laid
-   over the talks. It stands under what opened it, which places it */
+   over the talks. It stands under what opened it, which places it, and may say how narrow a year and a
+   month may be, so that a row is whole */
 .years-panel {
   padding: 10px 12px 14px;
   /* Clear of the phone's bottom bar */
@@ -9,9 +10,16 @@
   box-shadow: var(--shadow-pop);
 }
 
+.years-panel--bare {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
 .years-panel__years {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--year-min, 70px), 1fr));
 }
 
 .years-panel__year {
@@ -37,7 +45,7 @@
 
 .years-panel__months {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--month-min, 48px), 1fr));
 }
 
 .years-panel__month {

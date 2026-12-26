@@ -1,5 +1,7 @@
 ---
+import { getEntry } from 'astro:content';
 import SiteLayout from '#layouts/SiteLayout.astro';
+import { paintingNamed } from '#lib/images.js';
 import { talkPages } from '#lib/talks/talkPages.js';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
@@ -14,13 +16,16 @@ export const getStaticPaths = talkPages;
 
 const { page, said, content } = Astro.props;
 const { theme, marks } = page;
+// The valley of the talks' head and its night, for the design `dusk`
+const { daybreak } = (await getEntry('talksPage', 'talks')).data;
+const words = { ...content.words, daybreak: { ...daybreak, painting: await paintingNamed(daybreak.painting) } };
 const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 ---
 
 <SiteLayout page={{ ...page, title: `Study: ${page.title}` }} address="/talks">
   <main id="main">
     <div class="page-part">
-      <StudySection client:only="react" kind="talk" picked={talk.parts} design={own} content={{ ...content, base: '/study/talks' }} page={{ theme, marks }}>
+      <StudySection client:only="react" kind="talk" picked={talk.parts} design={own} content={{ ...content, words, base: '/study/talks' }} page={{ theme, marks }}>
         {said.map(({ language, lines }) => <SaidLines slot="lines" language={language} lines={lines} />)}
       </StudySection>
     </div>

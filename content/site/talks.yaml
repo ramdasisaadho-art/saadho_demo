@@ -112,6 +112,8 @@ search:
   begin: Begin with a word
   subjects: Subjects
   talks: Talks
+  # Under the first few, on the search's paper (src/studies/talks/SearchPaper.jsx): all that are found
+  all: All {n} talks
   saidNote: Written down by machine, so a word may be misheard.
   everyTalk: Search every talk
   beyond: "{n} beyond {subject}"
@@ -195,8 +197,6 @@ read:
   findIn: Find a word in this talk
   stopFinding: Stop finding
   next: The next one
-  # Draft: read aloud
-  before: The one before
   at: "{n} of {all}"
   none: Not said here
   # The way back, for someone who has read on while the film plays
@@ -210,6 +210,10 @@ read:
   toPage: Back to the page
   # Draft: the text folds to its beginning, and the film is large again
   toFilm: Back to the film
+  # Read aloud: to the word found before this one; the film goes on, and is held
+  before: The one before
+  play: Play
+  pause: Pause
 
 # Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
 sharing:
@@ -219,6 +223,8 @@ sharing:
   begin: Begin at {time}
   copy: Copy the link
   copied: Copied
+  # Where the browser didn't let it be copied: under the address, which can be taken by hand
+  notCopied: It could not be copied. Here is the link
   whatsapp: WhatsApp
   facebook: Facebook
   x: X
@@ -237,6 +243,13 @@ heads:
   # The quiet line that opens them: "Language, length"
   language: language
   length: length
+
+# The bar that stays, in the header's line (src/studies/talks/BarHeader.jsx)
+bar:
+  # "Every subject", where a phone has less room
+  subjects: Subjects
+  # The way back to the site's own links
+  menu: Menu
 
 # The subjects in five places, for the heads that show them so (src/studies/talks/usePlaces.js).
 # subjects: keys of topics in taxonomy.yaml, in the order they are read. One that is in no place yet
