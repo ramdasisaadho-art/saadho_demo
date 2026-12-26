@@ -6,6 +6,7 @@ import { panelRows } from './parts.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
 import { takeBack, useChoices, useSections } from './study.js';
 import { StudyPanel } from './StudyPanel.jsx';
+import { useKeysOrPointer } from './useKeysOrPointer.js';
 import { showTray } from './trays/trays.js';
 import './tool.css';
 import './tool-bar.css';
@@ -23,6 +24,7 @@ export default function Study({ page }) {
   const isOpen = usePanelOpen();
   const side = useSide();
   const id = useId();
+  const bar = useRef(null);
   const button = useRef(null);
   // Which line of the panel is opened: kept while the panel is closed to see the page
   const [at, setAt] = useState(null);
@@ -37,6 +39,7 @@ export default function Study({ page }) {
   }, [theme]);
   useLayoutEffect(() => showTray(tray), [tray]);
   useEffect(keepChoices, []);
+  useKeysOrPointer(bar);
 
   useEffect(() => {
     findPlace();
@@ -56,7 +59,7 @@ export default function Study({ page }) {
     button.current.focus();
   };
   return (
-    <div className="study-bar tool" data-side={side}>
+    <div className="study-bar tool" ref={bar} data-side={side}>
       {isOpen && (
         <StudyPanel id={id} groups={groups} at={at} onAt={setAt} onClose={close}>
           <a className="tool__press t-meta" href={finished} onClick={() => markPlace(finished)}>

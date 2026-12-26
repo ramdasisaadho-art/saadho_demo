@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
+import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
 import { Afloat } from './Afloat.jsx';
 import { Daybreak } from './Daybreak.jsx';
 import { Diya } from './Diya.jsx';
 import { Sky } from './Sky.jsx';
 import { Stroke } from './Stroke.jsx';
-import { Thread } from './Thread.jsx';
 
 const NAMES = ['Fear', 'Anger', 'Loneliness', 'Love', 'Attachment', 'Grief'];
 const LONG = 'Karma, Dharma & Death';
@@ -30,21 +30,26 @@ function Shown({ Row, go, lit: asked = null, hasLast = false, quick = false, pal
   const row = {
     beads: NAMES.map((name) => ({ key: name, name, isLit: name === lit, isPale: name === pale, link: { href: '#', 'aria-current': name === lit ? 'true' : undefined, onClick: (e) => (e.preventDefault(), go(`${name} lit`)) } })),
     last: lit && !NAMES.includes(lit) ? lit : null,
-    hasLast: hasLast || Boolean(lit && !NAMES.includes(lit)),
+    hasLast,
     every: 'Every subject',
     takeOff: 'take off',
     onOpen: () => go('chosen from every subject'),
     onLetGo: (e) => (e.preventDefault(), go(REST)),
   };
   return (
-    <Sky night={<Row {...row} />} paper={<Row {...row} on="paper" />} />
+    <Sky night={<Row {...row} />} paper={<Row {...row} />} />
   );
 }
 
 const shown = (Row) => (props) => <Shown {...props} Row={Row} />;
 
 export default {
-  about: 'Subjects under the talks’ search, one of them lit: five ways a light may come into a bead, over the painting and on paper.',
+  title: 'A bead that lights',
+  about: 'Five ways a light may come into the subject one has chosen. On the talks’ page a gold thread is wound round it.',
+  group: 'Finding a talk',
+  size: 'first',
+  uses: { thread: ['/talks', '/study/talks?tags=beads'] },
+  tile: { width: 620, state: 'Attachment lit', behind: 'painting' },
   on: ['paper'],
   wide: 'page',
   states: {
@@ -73,5 +78,5 @@ export default {
     ['Fear lit', 'a long name'],
     ['a long name', 'with every subject'],
   ],
-  versions: { daybreak: shown(Daybreak), stroke: shown(Stroke), thread: shown(Thread), afloat: shown(Afloat), diya: shown(Diya) },
+  versions: { thread: shown(BeadRow), daybreak: shown(Daybreak), stroke: shown(Stroke), afloat: shown(Afloat), diya: shown(Diya) },
 };

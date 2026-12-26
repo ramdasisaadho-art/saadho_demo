@@ -21,7 +21,7 @@ export const talks = {
     },
     // The head's own parts (find/README.md, "Its parts"). How one comes to subjects from it
     tags: {
-      // Small beads of dark glass in one row under the search, in its night; "Every subject" is the last
+      // Small beads of dark glass on a gold thread under the search, in its night; it is wound round the chosen one
       beads: {},
     },
     // Its search, at rest and in use

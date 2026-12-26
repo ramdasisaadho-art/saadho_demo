@@ -37,6 +37,11 @@
   inset: calc(var(--off) - var(--around) - var(--open)) calc(-1 * var(--gutter)) auto;
 }
 
+/* As one row turns into the other, the words that go are seen over the glass that comes */
+.tags-beads > .bead-room[data-away] {
+  z-index: 1;
+}
+
 @media (min-width: 600px) {
   .has-beads {
     --open: 138px;

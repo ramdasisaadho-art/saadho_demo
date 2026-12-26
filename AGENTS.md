@@ -128,7 +128,7 @@ While you work (`make dev`) two words stand low in a corner of every page, `Stud
   plain words (`src/studies/parts.js` has the names), with what is chosen, in gold where it isn't the page's own. On the
   page itself there is nothing. Going over a line draws a line round its part of the page; a press opens its designs, which
   the arrow keys go through. The other way round, the line is lit whose part is under the pointer. What has one choice isn't
-  listed. A tool, so a plain chevron and no brush (`src/studies/tool.css` is the look of every tool).
+  listed. What a design is made of in the playground (9, `uses`) is linked under its designs. A tool, so a plain chevron and no brush (`src/studies/tool.css` is the look of every tool).
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
 - **A section of several parts** (the talks: how one is found, how each stands in the list) has a line for each, and
@@ -142,8 +142,8 @@ To work on a design:
 - **Try:** a new file in `src/studies/<kind>/` (a component, named like `FaqQuiet.jsx`, exported by name) and, in
   `src/studies/designs.js`, its import and a line in the kind's list of `STUDIES` (`quiet: [FaqQuiet],`, or
   `[FaqAsk, { surface: 'sand' }]` to try props of a design that is there). It takes the content the kind's
-  `read` gives, and is in the panel by its name, after the page's own; the comment over its line is what the panel says of it. Nothing else. Never change a picked
-  design to try something: add one beside it.
+  `read` gives, and is in the panel by its name, after the page's own; the comment over its line is what the panel says of it. Nothing
+  else. Never change a picked design to try something: add one beside it.
 - **Pick:** move it to `src/sections/<Kind>/`, give it its island, add its name to the kind's
   `designs`, and name it in the page's MDX.
 - **Set aside:** take its line out and move its files to `archive/`.
@@ -152,7 +152,8 @@ To work on a design:
 
 `/playground` is the collection: every component by itself, living. `/playground/<name>` is one of them, large, with the
 tools to look at it by. Like the studies it is there only in `make dev`: finished pages never import `src/playground`, and
-`make html` leaves it out. `Playground`, low in the corner of every page, leads there.
+`make html` leaves it out. `Playground`, low in the corner of every page, leads there. The pieces stand by what they are for,
+in the order one meets them on the site; in a group what is on the site comes first, then what is being tried.
 
 - **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
   page's look: how it stands among the page's words and beside its neighbours is half of it.
@@ -161,7 +162,10 @@ tools to look at it by. Like the studies it is there only in `make dev`: finishe
 
   ```jsx
   export default {
+    title: 'Play and pause ring',
     about: 'Plays and pauses a film.',
+    group: 'The talk’s page',
+    uses: '/study/talks/<slug>?read=dusk',
     on: ['night', 'paper'],
     states: { paused: {}, near: { as: 'hover' }, playing: { isPlaying: true } },
     ways: [['paused', 'playing'], ['playing', 'paused']],
@@ -169,10 +173,17 @@ tools to look at it by. Like the studies it is there only in `make dev`: finishe
   };
   ```
 
+- **Say what it is for and where it stands:** `group` (another word makes another group), and `uses`, the address it is seen
+  at, or one for each version, `{ gold: '/talks' }`: a page's address says it is on the site, a study's that it is being
+  tried, and none (`uses: {}`) that it was not picked. Without `uses` it is being tried; `picked: 'thread'` says
+  which version was chosen, until it is there. Keep it true when it moves.
+- **Its small picture** shows it whole, laid out at a page's width and made small. `tile` says it better where that isn't
+  enough: another state, ground or width, or of a long list what the picture ends with; `size` makes it first in its group.
 - **States** are props. `as: 'hover'` (`active`, `focus-visible`) shows the component's real `:hover` with no pointer on it:
   write nothing for it in the CSS. The same component goes from state to state, so what is seen on a way is what a page shows.
-- **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand side by side, in the same state, and
-  play the same way together. Once one is picked the others go (to `archive/`, if they are worth keeping).
+- **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand together, in the same state (a part of a
+  page, `wide: 'page'`, one at a time, in the same place), and
+  play the same way together; `?version=ring,bead` shows two. Once one is picked the others go (to `archive/`, if they are worth keeping).
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
   `/playground/button?state=all&on=night&tools=0`, `?way=near.pressed&speed=0.1`, and stopped in the middle, `&speed=0&at=0.4`.
   Speed reaches CSS and `el.animate()`; what a script draws by the clock, and its timers, keep their own pace.

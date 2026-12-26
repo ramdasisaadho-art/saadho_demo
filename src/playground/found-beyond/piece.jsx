@@ -58,7 +58,11 @@ const shown = (Finds) =>
   };
 
 export default {
-  about: 'What a search finds: each film says why it is here, and opened it has more room than its card.',
+  title: 'Found, with more room',
+  about: 'Why a search found this talk, opened in more room than its card has.',
+  group: 'Search results',
+  uses: { room: '/study/talks?found=room', stage: '/study/talks?found=stage' },
+  tile: { height: 485 },
   on: ['paper'],
   states: {
     bakti: { asked: 'bakti' },

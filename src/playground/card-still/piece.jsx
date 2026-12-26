@@ -8,7 +8,11 @@ import { CardWall } from './CardWall.jsx';
 const drawn = (Card) => ({ open, go }) => <Among Card={Card} open={open} go={go} />;
 
 export default {
-  about: 'A talk’s card on a desktop, five ways. The film holds still, and everything else finds its place round it.',
+  title: 'Cards whose film holds still',
+  about: 'Five ways a talk’s card opens while its film stays where it is.',
+  group: 'A talk’s card',
+  uses: { drawer: '/study/talks?card=drawer' },
+  tile: { ends: '.among__list > :first-child' },
   on: ['paper', 'sand'],
   states: { closed: {}, near: { as: 'hover' }, open: { open: 'one' }, 'all open': { open: 'all' } },
   ways: [['closed', 'open'], ['open', 'closed']],

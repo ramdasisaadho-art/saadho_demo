@@ -12,7 +12,10 @@ const with_ = (look) => ({ of, go: _, state: __, ...props }) => (
 );
 
 export default {
+  title: 'Three windows of film',
   about: 'What comes after a talk: three tall windows of film. Touch one and it opens, the others step back.',
+  group: 'After a talk',
+  uses: { under: '/study/talks/the-mask-has-become-your-identity?next=light' },
   on: ['paper', 'sand'],
   states: Object.fromEntries(Object.keys(cases).map((of) => [of, { of }])),
   wide: 'page',

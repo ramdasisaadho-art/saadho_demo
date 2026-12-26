@@ -33,7 +33,12 @@ const drawn = (Doors, given) => ({ go, state, isSent, ...props }) => (
 );
 
 export default {
+  title: 'Share buttons',
   about: 'The first two ways to share a talk, on the share menu’s paper. The site has “gold”.',
+  group: 'Sharing',
+  tile: { width: 400 },
+  size: 'small',
+  uses: { gold: '/talks/the-mask-has-become-your-identity' },
   on: ['paper', 'sand'],
   states: {
     'at rest': {},

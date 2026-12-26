@@ -1,13 +1,13 @@
-import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
+import { Glow } from './Glow.jsx';
 
 const NAMES = ['Fear', 'Anger', 'Loneliness', 'Love', 'Attachment', 'Grief'];
 const REST = 'at rest';
 
 /** The row by itself: lit is the name of a bead, or of a subject chosen from "Every subject". */
-const row = (light) => ({ go, state, lit = null }) => (
+const row = (look) => ({ go, state, lit = null }) => (
   <div style={{ '--night': 'var(--night-painted)', '--gutter': '24px' }}>
-    <BeadRow
-      light={light}
+    <Glow
+      look={look}
       beads={NAMES.map((name) => ({ key: name, name, isLit: name === lit, link: { href: '#', 'aria-current': name === lit ? 'true' : undefined, onClick: (e) => (e.preventDefault(), go(`${name} lit`)) } }))}
       last={lit && !NAMES.includes(lit) ? lit : null}
       every="Every subject"
@@ -19,7 +19,11 @@ const row = (light) => ({ go, state, lit = null }) => (
 );
 
 export default {
-  about: 'Subjects on beads of dark glass, under the talks’ search. The one that is chosen is lit.',
+  title: 'Subjects as beads',
+  about: 'Subjects on beads of dark glass, the chosen one filled with light: the talks’ page had the first, until its beads were strung on a thread.',
+  group: 'Finding a talk',
+  uses: {},
+  tile: { width: 620, state: 'Loneliness lit' },
   on: ['painting', 'night'],
   states: {
     [REST]: {},

@@ -25,7 +25,10 @@ export function useListTurn({ on, now, place, films }) {
   });
 
   useLayoutEffect(() => {
-    if (!turns || isAwaited || asked.current) return;
+    if (!turns) return;
+    // From now on what is new in it comes by light, not as the page opens
+    place.current.dataset.turned = '';
+    if (isAwaited || asked.current) return;
     // By the browser's Back the page goes to where it was at once, and needs its length: the films only come by light
     place.current.dataset.turns = 'at-once';
     void getComputedStyle(films.current).opacity;

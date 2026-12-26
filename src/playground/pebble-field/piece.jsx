@@ -39,7 +39,11 @@ const drawn = (way) => ({ go, isOpen, asked = '' }) => {
 };
 
 export default {
+  title: 'The pebble’s search',
   about: 'The search of the pebble that stands in the talks’ header: it widens into one slim field, and folds back to what is searched for.',
+  group: 'Finding a talk',
+  uses: { middle: ['/talks', '/study/talks?bar=pebble'] },
+  tile: { width: 380, films: true },
   on: ['paper', 'sand'],
   states: {
     'at rest': {},

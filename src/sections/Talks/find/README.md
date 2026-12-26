@@ -72,9 +72,14 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 - **Every subject in the page itself**, the five places in place of a row of words, and one of them unfolded under it: `useEverySubject()`
   keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics; `PlaceLines` is the open one's lines, a topic to a line,
   on any ground (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); the row is `PlaceWords` on paper, a `BeadRow` with
-  `close` on the night. `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what
+  `close` on the night, on the same thread, the open place lit as a subject is. `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what
   stands under the lines glide down for them, and tells the ground how high they are (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
   `TagsBeads`, the pebble's paper (`../bar/PebbleSubjects.jsx`) and `FindLine` are made of them.
+- **`BeadRow`**: subjects strung on one gold thread, which is wound round the lit one. It says where the light is (`--at`, `--i`, `data-goes`, `--far`:
+  `useGoes`), brings a lit bead into sight where the row slides (`useInSight`; before the first paint `litInSight.js`, which Talks.astro writes into the page),
+  and has a last bead for a subject with none of its own, which comes and goes with it (`useLastComes`). How a bead is lit is its `look`:
+  the page's own, `STRUNG` (`BeadThread.jsx`), or another to try, as the playground's `lit-bead` and `subject-beads` do. Another place's colours are set
+  on the row: `--bead-word`, `--bead-lit`, `--bead-glass`, `--bead-glass-near`, `--bead-ring` (`bead.css`).
 - `quickWords(props)`: `first` by the short names in `short` of talks.yaml ("Fear" for "Fear & Depression"), for a few words together.
   `useSearchInUse`: for a search that shows words before anything is written: a press elsewhere, Esc, and the arrows from the
   field through the words in the mist. `useOpensUnseen`: whether it opens without having been in sight (called from the bar, or
@@ -111,7 +116,7 @@ The head `daybreak` is a sky with a title in its night. What else stands in it a
 
 | Part | What it is | The page's own |
 |---|---|---|
-| `tags` | how one comes to subjects quickly | `TagsBeads`: small beads of dark glass in one row under the search; the chosen one is lit. Studied, the page's own until then: `TagsPlaces`, five names in the mist |
+| `tags` | how one comes to subjects quickly | `TagsBeads`: small beads of dark glass on a gold thread, in one row under the search; the thread is wound round the chosen one. Studied, the page's own until then: `TagsPlaces`, five names in the mist |
 | `search` | the search at rest, and how it changes as it is pressed and written in | `SearchRise`: one pill with "Every subject"; pressed, the dawn rises into the title's place. Studied, the page's own until then: `SearchNight`, a field in the night |
 | `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
@@ -151,7 +156,7 @@ design isn't listed there.
   - **`Tags.stays = true`** (`TagsBeads`): they say themselves what is chosen, so nobody goes in: title, search, tags and sky stay
     as they are, only read aloud the title says "Talks on Loneliness". `choose` doesn't scroll; the count and the films go by light
     and the new ones come (`useListTurn.js`), where they begin if one is further down. The count's line names the subject, and has
-    "Show everything" only where the language or the length narrows it too. While something is found they stay in sight, and so does
+    "Show everything" beside it: that is how a finger takes a subject off (a press on the lit one does it too, but nothing on it says so). While something is found they stay in sight, and so does
     the sky, unless the search has their room (`Search.over`). They light what is on show, `one`, and let it go with `everything.link`.
   - **`Tags.opens = true`** (`TagsBeads`): "Every subject", wherever it stands in the head, opens them among the tags and no sheet, on a phone too. The
     sky sinks and the films glide by the height of `lines`, at the pace `--opens`. Writing, or another choice, closes them. The filters' sheet is
