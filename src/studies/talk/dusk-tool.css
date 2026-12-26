@@ -5,6 +5,9 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  /* The keyboard's ring has room at the words' sides; they stand where they would without it */
+  margin-inline: -9px;
+  padding-inline: 9px;
   color: var(--sign);
   -webkit-tap-highlight-color: transparent;
 }
