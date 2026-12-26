@@ -78,14 +78,14 @@
 
 @media (max-width: 1023px) {
   .subject-sheet__foot--rows {
-    --way-room: 6px;
+    --way-gap: 20px;
     column-gap: 14px;
   }
 }
 
 /* The first name stands in the column of the subjects' names */
 .subject-sheet__foot--rows > :first-child {
-  --way-name: 242px;
+  --way-name: 250px;
 }
 
 /* Where the sheet doesn't stand at the screen's foot (lib/breakpoints.js, STACKED): columns, which

@@ -61,6 +61,8 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
 - `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. Its
   rows lie over the list, as wide as the nearest positioned element.
+- `Ways` with `plain`: the language and the length as plain words, nothing marked while nothing is chosen (`PlainWay`). `--way-gap` is the
+  room between two words, `--way-name` the width of a name that stands in a column.
 - `BrushLine` (`src/components/icons`): the brush's line under a word, drawn as one is near it. What it stands in says `--near: 1`.
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
@@ -74,8 +76,9 @@ In `src/studies/talks/`, for heads being tried:
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
   `WrittenTitle`: "Talks", and "on Love" written after it.
-  `SubjectIndex`: every subject on the bare paper, in columns, the language and the length at its foot.
-  `useUnfoldInPage(place, over)`: something unfolds in the page, and what stands under it glides down.
+  `SubjectIndex`: every subject on the bare paper, a line to each topic, in the order of the five places (`inPlaces`).
+  `useUnfoldInPage(place, over, line)`: a `WordLine` opens into the index in the page: each word goes to its place there (`carryWords`),
+  the rest comes to light around them, and what stands under it glides down.
 
 **The rules a head keeps**
 
