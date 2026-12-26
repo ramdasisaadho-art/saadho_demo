@@ -61,7 +61,8 @@ export default {
   title: 'Found, with more room',
   about: 'Why a search found this talk, opened in more room than its card has.',
   group: 'Search results',
-  tile: { height: 630 },
+  uses: { room: '/study/talks?found=room', stage: '/study/talks?found=stage' },
+  tile: { height: 660 },
   on: ['paper'],
   states: {
     bakti: { asked: 'bakti' },

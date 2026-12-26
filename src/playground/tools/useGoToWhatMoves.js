@@ -23,7 +23,8 @@ export function useGoToWhatMoves(stage, way) {
       }
       const top = Math.min(...seen.map((r) => r.top));
       const foot = document.querySelector('.play-tools').getBoundingClientRect().top;
-      if (top < 0 || top > foot - 2 * ABOVE) window.scrollBy({ top: top - ABOVE, behavior: 'smooth' });
+      // At once: its beginning is to be seen. Not scrollBy: while things move, Safari draws the page twice as far
+      if (top < 0 || top > foot - 2 * ABOVE) window.scrollTo({ top: window.scrollY + top - ABOVE, behavior: 'instant' });
     };
     frame = requestAnimationFrame(look);
     return () => cancelAnimationFrame(frame);

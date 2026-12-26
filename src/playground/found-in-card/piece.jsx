@@ -7,6 +7,7 @@ export default {
   title: 'Found, and told in the card',
   about: 'Why a search found this talk: a line at first, all of it once the card is opened.',
   group: 'Search results',
+  uses: { corner: '/study/talks?found=corner' },
   tile: { ends: '.found-films__list > :nth-child(2)' },
   on: ['paper', 'sand'],
   states: {
