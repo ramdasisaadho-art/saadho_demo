@@ -18,7 +18,6 @@
 /* As high as the round signs beside them */
 .share-doors .share-doors__door {
   --brand: 26px;
-  --pen: 23px;
   gap: 10px;
   padding-inline: 10px;
 }
@@ -56,41 +55,10 @@
   }
 }
 
-/* The link's two halves let go of each other a little, and take hold again as it is pressed */
-.share-doors__copy .pen-icon path {
-  transition: translate var(--dur-slow) var(--ease-icon);
-}
-
-@media (hover: hover) {
-  .share-doors__copy:hover .pen-icon:not(.share-doors__tick) path:first-child {
-    translate: calc(1.1px * var(--motion)) calc(-1.1px * var(--motion));
-  }
-
-  .share-doors__copy:hover .pen-icon:not(.share-doors__tick) path:last-child {
-    translate: calc(-1.1px * var(--motion)) calc(1.1px * var(--motion));
-  }
-}
-
-.share-doors__copy:active .pen-icon:not(.share-doors__tick) path {
-  translate: 0;
-  transition-duration: var(--dur-press);
-}
-
-/* Copied: it is on gold too, and the tick is drawn */
-.share-doors .share-doors__copy.is-copied {
+/* Copied: it is on gold too */
+.share-doors .share-doors__door.is-copied {
   border-color: transparent;
   background-color: color-mix(in srgb, var(--pigment-gold) 26%, var(--paper-sheet));
-}
-
-.share-doors__tick {
-  stroke-dasharray: 20 40;
-  stroke-dashoffset: calc(20 * var(--motion));
-  transition: stroke-dashoffset 0s var(--dur-quick);
-}
-
-.is-copied .share-doors__tick {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset var(--dur-draw) var(--ease-calm) 220ms;
 }
 
 /* Not copied: the address itself, in the link's place */

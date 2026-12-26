@@ -1,6 +1,5 @@
 import { Button } from '#components/Button.jsx';
 import { BrandIcon } from '#components/icons/BrandIcon.jsx';
-import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import './share-doors.css';
 
@@ -17,7 +16,7 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
   return (
     <ul className={cx('share-doors', className)}>
       <li>
-        <Button plain variant="gold" className="share-doors__door" icon={<Sign><BrandIcon name="whatsapp" /></Sign>} data-first {...whatsapp}>
+        <Button plain variant="gold" className="share-doors__door" icon={<Sign name="whatsapp" />} data-first {...whatsapp}>
           {words.whatsapp}
         </Button>
       </li>
@@ -31,12 +30,14 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
           <Button
             plain
             variant="line"
-            className={cx('share-doors__door share-doors__copy', isCopied && 'is-copied')}
+            className={cx('share-doors__door', isCopied && 'is-copied')}
+            data-greets=""
+            data-done={isCopied ? '' : undefined}
             aria-label={words.copy}
             face={isCopied ? 'copied' : 'copy'}
             faces={{
-              copy: { sign: <Sign><PenIcon name="link" /></Sign>, label: words.copy },
-              copied: { sign: <Sign><PenIcon name="tick" className="share-doors__tick" /></Sign>, label: words.copied },
+              copy: { sign: <Sign name="link" />, label: words.copy },
+              copied: { sign: <Sign name="link" />, label: words.copied },
             }}
             onClick={onCopy}
           />
@@ -46,8 +47,8 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
   );
 }
 
-/** The place of a sign, as wide for each. */
-const Sign = ({ children }) => <span className="share-doors__sign">{children}</span>;
+/** A sign in its place, as wide for each. */
+const Sign = ({ name }) => <span className="share-doors__sign"><BrandIcon name={name} /></span>;
 
 /** The address, chosen whole, so that one key or one long press takes it. */
 function takeUp(input) {

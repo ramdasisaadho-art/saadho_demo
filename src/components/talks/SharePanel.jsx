@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrandIcon } from '#components/icons/BrandIcon.jsx';
+import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { afterAnimations } from '#lib/motion.js';
@@ -109,7 +109,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
               {REST.map((name) => (
                 <li key={name}>
                   <a className="share-panel__place" {...to(name)}>
-                    <Disc><BrandIcon name={name} /></Disc>
+                    <BrandSign name={name} ground="disc" />
                     <span className="t-meta">{words.sharing[name]}</span>
                   </a>
                 </li>
@@ -134,6 +134,3 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
     </div>
   );
 }
-
-/** The gold ground a sign stands on. */
-const Disc = ({ children }) => <span className="share-panel__disc">{children}</span>;
