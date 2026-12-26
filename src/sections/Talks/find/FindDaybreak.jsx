@@ -179,8 +179,9 @@ function useLeaving(now) {
 }
 
 /**
- * Brings the night down as something is chosen: the sky follows the words in its mist, so the sun stands
- * as far above the subjects as it stood above the tags. Written on the head as `--down`.
+ * As something is chosen the sky follows the words in its mist, so the sun stands as far above the subjects
+ * as it stood above the tags: lower where they begin lower, higher where they are more lines and begin higher.
+ * Written on the head as `--down`.
  * inside: what is open, or false at the whole;  finds: what is found stands there, and no tags
  */
 function useNightfall(head, inside, finds) {
@@ -189,7 +190,7 @@ function useNightfall(head, inside, finds) {
     head.current.style.removeProperty('--down');
     if (!inside || !subjects) return;
     const top = (el) => el.firstElementChild.getBoundingClientRect().top;
-    const follow = () => head.current.style.setProperty('--down', `${Math.max(0, Math.round(top(subjects) - top(tags)))}px`);
+    const follow = () => head.current.style.setProperty('--down', `${Math.round(top(subjects) - top(tags))}px`);
     const watch = new ResizeObserver(follow);
     follow();
     [head.current, subjects].forEach((el) => watch.observe(el));

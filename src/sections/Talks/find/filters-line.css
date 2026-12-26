@@ -1,6 +1,12 @@
 /* On a phone "Every subject" is said with the tags already (FiltersLine.jsx) */
 @media (max-width: 599px) {
-  .filters-line__every--said {
+  .filters-line__wide {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .filters-line__phone {
     display: none;
   }
 }
