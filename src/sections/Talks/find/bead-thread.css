@@ -100,9 +100,9 @@
 }
 
 /* As the dawn is under it, its light stands in the glass at the foot of the one that is chosen */
-.bead-thread .bead__glass::after {
-  content: '';
+.bead-thread__foot {
   position: absolute;
+  z-index: -1;
   inset: 1px;
   border-radius: inherit;
   background: radial-gradient(62% 80% at 50% 112%, color-mix(in srgb, var(--pigment-ember) 62%, transparent), transparent);
@@ -110,7 +110,7 @@
   transition: opacity var(--dur-fold) var(--ease-tone);
 }
 
-.bead-thread .bead[data-lit] > .bead__glass::after {
+.bead[data-lit] > .bead-thread__foot {
   opacity: 1;
 }
 

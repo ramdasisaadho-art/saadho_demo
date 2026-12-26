@@ -5,7 +5,12 @@ import threadEnd from '#assets/marks/bead-thread-end.svg?url';
 import thread from '#assets/marks/bead-thread.svg?url';
 import './bead-thread.css';
 
-const Rim = () => <span className="bead-thread__rim" aria-hidden="true" />;
+const Gold = () => (
+  <>
+    <span className="bead-thread__foot" aria-hidden="true" />
+    <span className="bead-thread__rim" aria-hidden="true" />
+  </>
+);
 
 const shape = (url) => `url("${url}")`;
 
@@ -23,5 +28,5 @@ export const STRUNG = {
     '--thread': shape(thread),
     '--thread-end': shape(threadEnd),
   },
-  Light: Rim,
+  Light: Gold,
 };

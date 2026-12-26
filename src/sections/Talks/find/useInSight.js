@@ -1,14 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '#lib/motion.js';
 
-/** How far from the row's ends it is to stand: clear of where the row goes out softly (px). */
-const EDGE = 56;
 /** What may still make a bead wider, or move it, once it is lit: these of its transitions, and its coming (useLastComes). */
 const MOVES = ['width', 'translate'];
 const moves = ({ transitionProperty }) => !transitionProperty || MOVES.includes(transitionProperty);
 
 /**
- * A row that slides brings what is lit into sight, clear of its soft edges, and no further than it must.
+ * A row that slides brings what is lit into sight, clear of its soft edges (its scroll-padding), and no further than it
+ * must. In the built page it is there before this is (litInSight.js).
  * row: a ref to what slides;  lit: which is lit, as a word: it is looked for again when that changes
  * isMiddle: it goes to the row's middle instead
  */
@@ -22,7 +21,8 @@ export function useInSight(row, lit, { isMiddle = false } = {}) {
       if (!one || el.scrollWidth <= el.clientWidth) return;
       const room = el.getBoundingClientRect();
       const { left, right } = one.getBoundingClientRect();
-      const toEdge = left < room.left + EDGE ? left - room.left - EDGE : Math.max(0, right - room.right + EDGE);
+      const edge = parseFloat(getComputedStyle(el).scrollPaddingInlineStart);
+      const toEdge = left < room.left + edge ? left - room.left - edge : Math.max(0, right - room.right + edge);
       const by = isMiddle ? (left + right - room.left - room.right) / 2 : toEdge;
       if (Math.abs(by) > 1) el.scrollBy({ left: by, behavior });
     };

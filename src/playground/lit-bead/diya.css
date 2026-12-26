@@ -146,7 +146,7 @@
 /* Where the row slides there is no room to the left of the first: all of it opens to the right */
 @container (max-width: 699px) {
   .diyas .bead-row__beads {
-    padding-inline-end: calc(var(--gutter) + 2 * var(--opens));
+    padding-inline-end: calc(var(--ends) + 2 * var(--opens));
   }
 
   .diyas .bead-row__one:has(~ .bead-row__one[data-lit]:not(.bead-row__last)) {

@@ -67,6 +67,7 @@ export function LastBead({ every, name, onOpen, onLetGo, takeOff, inPlace, isLea
 /** The × that closes a row that has opened, at its end: no bead, so it hangs on nothing. label: what it does, read aloud */
 export const CloseSign = ({ label, onClick }) => (
   <button type="button" className="bead bead--close" aria-label={label} onClick={onClick}>
+    <span className="bead__shade" aria-hidden="true" />
     <PenIcon name="close" />
   </button>
 );

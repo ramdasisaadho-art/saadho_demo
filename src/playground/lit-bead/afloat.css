@@ -68,7 +68,7 @@
 
 .afloat__water {
   position: absolute;
-  inset: calc(var(--around) - 4px) calc(var(--gutter) - 4px);
+  inset: calc(var(--around) - 4px) calc(var(--ends) - 4px);
   border-radius: var(--r-pill);
   background: var(--bead-glass);
 }

@@ -115,12 +115,19 @@
   }
 }
 
-/* ---------- The × beside a row that has opened: no glass ---------- */
+/* ---------- The × beside a row that has opened: no glass, only a soft shade it is read on ---------- */
 .bead--close {
   --pen: 14px;
   justify-content: center;
   width: 44px;
   color: var(--bead-lit);
+}
+
+.bead__shade {
+  position: absolute;
+  z-index: -1;
+  inset: -14px -11px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--night) 58%, transparent), color-mix(in srgb, var(--night) 34%, transparent) 40%, transparent);
 }
 
 /* ---------- The keyboard, the pointer, the press ---------- */

@@ -64,7 +64,7 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
         away={every.isOpen}
         beads={row.map((subject) => ({ key: subject.key, name: words.short[subject.key] ?? subject.name, link: linkOf(subject), isLit: subject.on, isPale: !subject.count }))}
         last={one && !inRow ? one.name : null}
-        hasLast={!everySaid || Boolean(one && !inRow)}
+        hasLast={!everySaid}
         every={words.subjects.every}
         takeOff={words.sentence.takeOff}
         onOpen={openAll}
