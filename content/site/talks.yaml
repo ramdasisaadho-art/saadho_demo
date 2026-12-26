@@ -215,6 +215,8 @@ sharing:
   begin: Begin at {time}
   copy: Copy the link
   copied: Copied
+  # Where the browser didn't let it be copied: under the address, which can be taken by hand
+  notCopied: It could not be copied. Here is the link
   whatsapp: WhatsApp
   facebook: Facebook
   x: X

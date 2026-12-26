@@ -27,7 +27,7 @@ async function wakeTexts() {
 async function searchSaid(words) {
   const { makeSaid } = await import('#lib/talks/said.js');
   said ??= makeSaid((piece) => fetched(`/talks/said/${piece}.json`));
-  return said(words);
+  return said(words, search.fits);
 }
 
 /** How many talks two answers have together. */
