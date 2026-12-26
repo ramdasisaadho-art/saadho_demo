@@ -235,10 +235,13 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
           importFound().catch(() => {});
           ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
         },
-        open: () => {
-          const stays = Find.keepsList && { more, newer, begun: Math.round(window.scrollY) };
+        // What useFound is given of the page, for a search that shows an answer of its own
+        scope: { talks, topics, chosen: within, narrowed: told.length > 0, inFilms: words.features.said },
+        // atTop: also where the list stays, the page goes to its top
+        open: ({ atTop = !Find.keepsList } = {}) => {
+          const stays = Find.keepsList && { more, newer, begun: atTop ? 0 : Math.round(window.scrollY) };
           write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true, ...stays });
-          if (!stays) window.scrollTo({ top: 0, behavior: 'instant' });
+          if (atTop) window.scrollTo({ top: 0, behavior: 'instant' });
         },
         type,
         close,

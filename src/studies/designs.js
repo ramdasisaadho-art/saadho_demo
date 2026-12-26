@@ -47,6 +47,8 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
+import { BarHeader } from './talks/BarHeader.jsx';
+import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -138,6 +140,13 @@ export const STUDIES = {
       thread: { More: MoreThread },
       // A mala of the months at the list's head and foot, drawn along with a finger
       mala: { More: MoreMala },
+    },
+    // What stays at hand once the head has gone by: { Bar }
+    bar: {
+      // In the header's own line, over its one pane of glass: the site's links give it their place
+      header: { Bar: BarHeader },
+      // The header draws aside, and only a small leaf of paper stays over the films
+      pebble: { Bar: BarPebble },
     },
   },
   talk: {
