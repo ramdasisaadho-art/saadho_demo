@@ -7,9 +7,6 @@
   /* How much of its thread has been said */
   --part: 0;
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 14px;
   padding-left: var(--lane);
   /* Where it comes to when it is brought into sight (readingRoom.js) */
   scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
@@ -36,17 +33,18 @@
   width: 100%;
 }
 
-.is-gone > .bead-passage__bead,
-.has-it > .bead-passage__bead {
+.is-open .bead-passage__bead,
+.is-gone .bead-passage__bead,
+.has-it .bead-passage__bead {
   --bead-ink: var(--clay-500);
 }
 
-.is-now > .bead-passage__bead {
+.is-now .bead-passage__bead {
   --bead-ink: var(--clay-600);
   --bead-size: 1.45;
 }
 
-.lacks-it > .bead-passage__bead {
+.lacks-it:not(.is-open) .bead-passage__bead {
   --bead-ink: color-mix(in srgb, var(--clay-600) 26%, var(--paper));
 }
 
@@ -79,9 +77,23 @@
   transition: none;
 }
 
-/* ---------- The sentence that stands for it ---------- */
+/* ---------- The sentence that stands for it: the whole row is one press ---------- */
+.bead-passage__head {
+  position: relative;
+  /* Over the lane too, and a little further, as far as a sign on the thread reaches */
+  margin: 0 -8px 0 calc((var(--lane) + 8px) * -1);
+  padding: 0 8px 0 calc(var(--lane) + 8px);
+}
+
+.bead-passage__bead {
+  left: 8px;
+}
+
 .bead-passage__name {
-  display: block;
+  --pen: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   width: 100%;
   min-height: 50px;
   padding: 13px 0;
@@ -94,7 +106,8 @@
 }
 
 .bead-passage__words {
-  display: block;
+  flex: 1;
+  min-width: 0;
 }
 
 /* A machine that writes no marks writes no capitals either */
@@ -106,15 +119,11 @@
   --name-ink: var(--away);
 }
 
+/* Its time runs on from the last word, and never stands on a line without one */
 .bead-passage__at {
-  align-self: start;
-  min-width: 44px;
-  min-height: 50px;
-  padding: 13px 0;
+  margin-left: 6px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
-  text-align: end;
-  transition: color var(--dur) var(--ease-tone);
 }
 
 .lacks-it .bead-passage__at {
@@ -122,24 +131,113 @@
 }
 
 .bead-passage__times {
-  grid-column: 1 / -1;
-  margin: -12px 0 10px;
+  display: block;
   color: var(--clay-600);
 }
 
+/* The chevron, in the middle of the first line. It turns in the movement in which the words unfold (Glide.jsx) */
+.bead-passage__name .pen-icon {
+  margin-top: 3px;
+  color: var(--clay-600);
+  transition: rotate calc(var(--dur-fold) * var(--motion)) var(--ease-fold);
+}
+
+.is-open .bead-passage__name .pen-icon {
+  rotate: 180deg;
+  transition: rotate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
 @media (hover: hover) {
-  .bead-passage__name:hover,
-  .bead-passage__at:hover {
+  .bead-passage__name:hover {
     --name-ink: var(--clay-600);
-    color: var(--clay-600);
   }
 }
 
+.bead-passage__name:active {
+  --name-ink: var(--clay-600);
+  transition-duration: var(--dur-press);
+}
+
+/* While one reads in it, it stays over the words, on the page's paper, and the bead with it on its thread */
+.is-open > .bead-passage__head {
+  position: var(--name-place);
+  top: var(--name-top);
+  z-index: 1;
+  background: var(--sheet);
+}
+
+/* Nothing is seen between it and what it stands under, and the words go up under it softly */
+.is-open > .bead-passage__head::before,
+.is-open > .bead-passage__head::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.is-open > .bead-passage__head::before {
+  inset: -14px 0 100%;
+  background: inherit;
+}
+
+/* …but not the thread */
+.is-open > .bead-passage__head::after {
+  inset: 100% 0 auto calc(var(--lane) + 4px);
+  height: 8px;
+  background: linear-gradient(var(--paper), transparent);
+}
+
+/* The piece of the thread that this paper covers. It goes on a little under and over it, for a stroke ends thin */
+.bead-passage__strand {
+  --out: 14px;
+  position: absolute;
+  inset-block: calc(var(--out) * -1);
+  left: calc(8px + var(--bead) / 2 - 3px);
+  display: none;
+  width: 6px;
+  container-type: size;
+  color: var(--line-strong);
+  mask-image: linear-gradient(#000 calc(var(--out) + var(--middle) - var(--bead) / 2 - 3px), transparent 0 calc(var(--out) + var(--middle) + var(--bead) / 2 + 3px), #000 0);
+}
+
+.is-open > .bead-passage__head > .bead-passage__strand {
+  display: block;
+}
+
+/* Over the first bead there is no thread */
+.bead-passage:first-child .bead-passage__strand {
+  clip-path: inset(calc(var(--out) + var(--middle)) 0 0);
+}
+
+/* Up to a passage that has been said, or is, the thread has been too */
+:is(.is-gone, .is-now) > .bead-passage__head > .bead-passage__strand {
+  color: var(--clay-600);
+}
+
 /* ---------- All that is said in it ---------- */
+/* To hear it from its beginning */
+.bead-passage__play {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: -8px;
+  padding-right: 12px;
+  color: var(--clay-600);
+}
+
+.bead-passage__play .play-icon {
+  width: 11px;
+}
+
+@media (hover: hover) {
+  .bead-passage__play:hover {
+    color: var(--clay-700);
+  }
+}
+
 .bead-passage__text {
   --lines: 1.62;
   display: none;
-  grid-column: 1 / -1;
   padding: 0 0 22px;
   color: var(--ink);
   line-height: var(--lines);
@@ -156,8 +254,6 @@
   right: 0;
   left: var(--lane);
   display: block;
-  /* From the passage's own edges, not from its columns */
-  grid-column: auto;
 }
 
 .bead-passage__text p + p {
@@ -165,8 +261,8 @@
 }
 
 .bead-line {
-  /* Sent for by the film or a word it stands where a passage does */
-  scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
+  /* Sent for by the film or a word it stands where a passage does, under its name */
+  scroll-margin: calc(var(--said-top, 0px) + var(--name-room, 0px)) 0 var(--said-foot, 0px);
   cursor: pointer;
   transition: color 1100ms var(--ease-tone);
 }
