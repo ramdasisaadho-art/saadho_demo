@@ -168,8 +168,12 @@
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
+/* It is brought by script, from under a word */
 .search-line--large > .search-line__stroke {
-  clip-path: inset(0 calc(100% * var(--motion)) 0 0);
+  clip-path: none;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: none;
 }
 
 .search-line--large .search-line__glass {

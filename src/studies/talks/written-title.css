@@ -1,0 +1,86 @@
+/* A title and what is written after it (WrittenTitle.jsx) */
+.written-title {
+  --line: 52px;
+  position: relative;
+  min-width: 0;
+  outline: none;
+}
+
+/* Where the name has no room beside the first words it stands on the next line, and that is the one seen */
+.written-title__said {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  column-gap: 0.2em;
+  height: var(--line);
+  overflow: hidden;
+  line-height: var(--line);
+}
+
+.written-title__lead {
+  white-space: pre;
+}
+
+.written-title__name {
+  max-width: 100%;
+  font-size: calc(var(--type-title-size) * var(--fit, 1));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Written: it comes into sight from the left, soft at the pen's end, once what stood there is all but gone.
+   Reduced motion: it comes by light */
+.is-written {
+  --wait: 130ms;
+}
+
+.is-written .written-title__name {
+  mask: linear-gradient(90deg, #000 50%, transparent calc(50% + 20px)) 0 0 / calc(200% + 40px) 100% no-repeat;
+  animation: written calc(var(--dur-slow) - var(--wait)) var(--ease-calm) var(--wait) backwards;
+}
+
+.is-written .written-title__on.is-new {
+  animation: written-on var(--dur-draw) var(--ease-tone) backwards;
+}
+
+@keyframes written {
+  from {
+    mask-position: calc(100% * var(--motion)) 0;
+    opacity: var(--motion);
+  }
+}
+
+@keyframes written-on {
+  from {
+    opacity: 0;
+  }
+}
+
+.written-title__said.is-gone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  /* As wide as there is room for (the line it stands in is the container) */
+  max-width: calc(100cqw - 44px);
+  opacity: 0;
+  visibility: hidden;
+  animation: written-gone var(--dur-quick) var(--ease-tone);
+}
+
+.is-gone > .written-title__name {
+  mask: none;
+  animation: none;
+}
+
+.written-title__unseen {
+  visibility: hidden;
+}
+
+@keyframes written-gone {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+}
