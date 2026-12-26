@@ -86,8 +86,10 @@
   background: var(--paper-grain), var(--paper);
 }
 
-/* The words that go, on a sheet of their own (settle.js) */
-.card-drawer.leaves::before {
+/* The words that go, on a sheet of their own (settle.js), which is only as wide as they are: a folded paper would be part
+   way out on it */
+.card-drawer.leaves::before,
+.card-drawer.leaves:not(.is-open) .card-drawer__paper {
   display: none;
 }
 
@@ -98,8 +100,8 @@
   --ways: 132px;
   --film-most: calc((100svh - var(--nav-h) - var(--bar-h, 0px) - var(--tabbar-room, 0px) - var(--ways)) * 16 / 9);
   --film-w: min(100cqw, max(var(--film-most), 440px));
-  justify-self: center;
-  width: var(--film-w);
+  grid-template-columns: minmax(0, var(--film-w));
+  justify-content: center;
   scroll-margin-top: calc(var(--nav-h) + var(--bar-h, 0px) + 8px);
 }
 
@@ -383,6 +385,12 @@
     transition:
       translate var(--card-open),
       transform var(--card-open);
+  }
+
+  /* As a film begins or ends, nothing of it is seen, and it is at once where it belongs: on its way from beside the film
+     it would make the page too wide for a moment */
+  .card-drawer.has-film:not([data-turns]) :is(.card-drawer__paper, .card-drawer__written) {
+    transition: transform var(--card-close);
   }
 
   .card-drawer:is(.card-drawer--large, .has-film) .leaves {
