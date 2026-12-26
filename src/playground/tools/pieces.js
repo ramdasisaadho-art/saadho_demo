@@ -9,7 +9,8 @@
                   ('active', 'focus-visible', or several: 'hover active') shows each thing to press in it as
                   if the pointer or the keyboard were on it: its CSS stays the real :hover
       ways,       [['playing', 'paused'], …]: the ways between two states, to be played
-      wide,       it fills the room it is given, so its room can be made as narrow as a phone's
+      wide,       true: it fills the room it is given;  'page': from edge to edge, as a part of a page does
+      screen,     true: it needs a screen of its own (it lies over the page, or closes at a press elsewhere)
       draw,       ({ go, state, ...props }) => <PlayRing {...props} onClick={() => go('playing')} />
                   go('playing') takes it to another state, as a press on the page would
       versions,   in place of draw, several to compare: { ring: draw, bead: draw }

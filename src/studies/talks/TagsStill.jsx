@@ -6,11 +6,11 @@ import './tags-still.css';
  * search's to offer. On a phone one quiet word stands in the mist, "Every subject"; elsewhere it is in the count's line.
  * What it is given: src/sections/Talks/find/README.md, "Its parts".
  */
-export function TagsStill({ words, openAll }) {
+export function TagsStill({ words, openAll, everySaid }) {
   return (
     <div>
       <div className="tags-still__word">
-        <EveryWord words={words} onClick={openAll} />
+        {!everySaid && <EveryWord words={words} onClick={openAll} />}
       </div>
     </div>
   );

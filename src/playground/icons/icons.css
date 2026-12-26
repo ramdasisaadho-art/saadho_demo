@@ -1,0 +1,29 @@
+/* All the icons of a kind, each over its name (piece.jsx) */
+.icons-piece {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+  gap: 24px 8px;
+}
+
+.icons-piece__one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.icons-piece__icon {
+  display: grid;
+  place-items: center;
+  height: 64px;
+}
+
+/* Those that take the size of what they stand in */
+.icons-piece__icon > :is(.icon-arrow, .icon-signout, .icon-you, .play-icon, [viewBox='0 0 32 24']) {
+  width: 28px;
+}
+
+.icons-piece__icon > .painted-icon {
+  width: 64px;
+}

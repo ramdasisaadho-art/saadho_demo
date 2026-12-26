@@ -1,7 +1,7 @@
 import './asIf.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NO_THEME } from '#studies/choiceGroups.js';
-import { useBack } from './back.js';
+import { BACK } from './back.js';
 import { NO_ROOM, sayState, useLook } from './look.js';
 import { pieceNamed, titleOf } from './pieces.js';
 import { Stages } from './Stages.jsx';
@@ -26,15 +26,18 @@ function Play({ piece }) {
   const frame = useRef(null);
   const [first] = look.states;
   useTheme(look.theme.current);
-  useBack();
-
-  useEffect(() => {
-    const go = (e) => sayState(e.detail, first);
-    window.addEventListener('playground:go', go);
-    return () => window.removeEventListener('playground:go', go);
-  }, [first]);
 
   const tell = useCallback((what, detail) => (frame.current?.contentWindow ?? window).dispatchEvent(new CustomEvent(`playground:${what}`, { detail })), []);
+  const move = useCallback((state) => {
+    tell('begin');
+    sayState(state, first);
+  }, [tell, first]);
+  // A press on the piece itself
+  useEffect(() => {
+    const go = (e) => move(e.detail);
+    window.addEventListener('playground:go', go);
+    return () => window.removeEventListener('playground:go', go);
+  }, [move]);
 
   if (!look.hasTools) return <main id="main"><Stages piece={piece} look={look} /></main>;
   return (
@@ -42,12 +45,13 @@ function Play({ piece }) {
       <header className="piece-play__head">
         <a className="piece-play__back t-meta" href="/playground">Playground</a>
         <h1 className="t-heading">{titleOf(piece.name)}</h1>
-        {piece.about && <p className="muted t-body-s">{piece.about}</p>}
+        {piece.about && <p className="piece-play__about t-body-s">{piece.about}</p>}
+        <a className="piece-play__back t-meta" href={BACK}>Back to the site</a>
       </header>
       <div className="piece-play__stage">
-        {look.room === NO_ROOM ? <Stages piece={piece} look={look} /> : <Room width={look.room} frame={frame} />}
+        {look.room === NO_ROOM && !piece.screen ? <Stages piece={piece} look={look} /> : <Room width={look.room} frame={frame} />}
       </div>
-      <Tools look={look} tell={tell} />
+      <Tools look={look} move={move} tell={tell} />
     </main>
   );
 }
@@ -60,22 +64,24 @@ function useTheme(theme) {
   }, [theme]);
 }
 
-/** A room of another width: this same page without its tools, in a screen of its own, so that the
-    piece's media queries and what it measures are a screen's of that width. It follows the address. */
+/** A room of its own, of whatever width: this same page without its tools, on a screen of its own, so
+    that the piece's media queries and what it measures are that screen's. It follows the address. */
 function Room({ width, frame }) {
-  const search = window.location.search;
-  const address = () => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('room');
-    url.searchParams.set('tools', '0');
-    return url.href;
-  };
-  const [src] = useState(address);
-  useEffect(() => {
-    const inside = frame.current.contentWindow;
-    if (!inside || inside.location.href === 'about:blank') return;
-    inside.history.replaceState(null, '', address());
-    inside.dispatchEvent(new PopStateEvent('popstate'));
-  }, [search, frame]);
-  return <iframe className="piece-play__room" ref={frame} src={src} width={width} title={`${width} wide`} />;
+  const { search } = window.location;
+  const [src] = useState(insideAddress);
+  const follow = useCallback(() => {
+    const { location, history, dispatchEvent } = frame.current.contentWindow;
+    if (location.href === 'about:blank' || location.href === insideAddress()) return;
+    history.replaceState(null, '', insideAddress());
+    dispatchEvent(new PopStateEvent('popstate'));
+  }, [frame]);
+  useEffect(follow, [follow, search]);
+  return <iframe className="piece-play__room" ref={frame} src={src} width={width === NO_ROOM ? '100%' : width} title="The component, on a screen of its own" onLoad={follow} />;
 }
+
+const insideAddress = () => {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('room');
+  url.searchParams.set('tools', '0');
+  return url.href;
+};

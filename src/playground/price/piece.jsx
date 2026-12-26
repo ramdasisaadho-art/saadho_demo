@@ -1,0 +1,16 @@
+import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
+import { PriceBeneath } from '#studies/process/PriceBeneath.jsx';
+import { PriceJoined } from '#studies/process/PriceJoined.jsx';
+import { PriceSpoken } from '#studies/process/PriceSpoken.jsx';
+
+const drawn = (Figure) => ({ figure }) => <Figure figure={figure} />;
+
+export default {
+  about: 'A step’s figure: what it is, the amount, and whom it is for. The first is the site’s own.',
+  on: ['paper', 'sand'],
+  states: {
+    whole: { figure: { label: 'Contribution', amount: '₹13,000', unit: 'per sadhak' } },
+    'the amount alone': { figure: { amount: '₹13,000' } },
+  },
+  versions: { named: drawn(ProcessFigure), joined: drawn(PriceJoined), beneath: drawn(PriceBeneath), spoken: drawn(PriceSpoken) },
+};
