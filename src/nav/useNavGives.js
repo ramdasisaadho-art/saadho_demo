@@ -13,6 +13,7 @@ const write = () => {
  *   'middle'  its links and Donate go; the logo, Sign in and the ☰ stay, and presses between them go through
  *   'end'     Sign in, or one's own circle, goes
  *   'logo'    the logo goes: with the two above, its whole line is free, and its pane stays
+ *   'foot'    the bottom bar steps away, where the page has the whole screen (tabbar.css)
  *   'paper'   its glass turns to its sheets' paper: even under words that stay over photographs, and one with
  *             what the page unfolds from its edge
  * With null it asks nothing. The last to ask is heard. The header stays while the keyboard is in it, and
