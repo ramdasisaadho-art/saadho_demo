@@ -170,6 +170,12 @@ found:
     which: "{n} of {all}"
     next: The next time it is said
     talks: "{n} talks"
+  # Drafts, for a card that says why it is here and opens (src/playground/found-in-card): in how many more places it was
+  # found; the other times it is said, under the first
+  why:
+    more: "{n} more places"
+    moreOne: 1 more place
+    alsoSaid: Said again
   # What is found, by where: the name of each group, and the way to every talk of the subject
   groups:
     title: In the title

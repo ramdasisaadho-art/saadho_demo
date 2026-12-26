@@ -1,0 +1,58 @@
+/* That there is more, and the way to it (MoreSign.jsx). --sign-word: its colour */
+.more-sign {
+  --pen: 13px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sign-word, var(--clay-600));
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A finger's room */
+.more-sign::after {
+  content: '';
+  position: absolute;
+  inset: -11px -10px;
+}
+
+.more-sign__words {
+  display: grid;
+  justify-items: end;
+}
+
+.more-sign__words > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.more-sign__close,
+.is-open > .more-sign__words > .more-sign__rest {
+  opacity: 0;
+}
+
+.is-open > .more-sign__words > .more-sign__close {
+  opacity: 1;
+}
+
+/* It turns over as what is under it opens */
+.more-sign .pen-icon {
+  margin-top: 1px;
+  transition: rotate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.more-sign.is-open .pen-icon {
+  rotate: x 180deg;
+}
+
+@media (hover: hover) {
+  .more-sign:hover {
+    color: var(--sign-near, var(--clay-700));
+  }
+
+  .more-sign:not(.is-open):hover .pen-icon {
+    translate: 0 calc(2px * var(--motion));
+  }
+}
