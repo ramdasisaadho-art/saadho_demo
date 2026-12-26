@@ -51,7 +51,7 @@ export const talksPage = strictObject('The talks page', {
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open readQuestion readQuestions openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow'),
-  sharing: words('Sharing', 'share talk line begin copy copied whatsapp facebook x telegram email close'),
+  sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),
   places: z
     .array(strictObject('A place', { name: line, hint: line, subjects: z.array(z.string()).min(1, 'is empty: these are the subjects that stand in the place') }))
