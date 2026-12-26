@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
+import { prefersReducedMotion } from '#lib/motion.js';
 import { useStroke } from '#sections/Talks/find/useStroke.js';
 import { Chooser } from './Chooser.jsx';
 import { useGlideAside } from './useGlideAside.js';
@@ -22,6 +23,12 @@ export function Thread({ data, rest, open, show, chosen, choose, ...given }) {
   const beginning = useCallback((key) => line.current.querySelector(`[data-key="${data.places.find((place) => place.key === key).topics[0].key}"]`).offsetLeft + ROOM[given.beads ? 'bead' : 'word'], [data, given.beads]);
   const here = useHere(line, isOpen, data.places, beginning);
   useStroke(marks, here ?? 'none', STANDS);
+  // On a phone the places are drawn aside too: the one that is walked through stays in sight
+  useEffect(() => {
+    const row = marks.current;
+    const mark = here && row.querySelector(`[data-key="${here}"]`);
+    if (mark && row.scrollWidth > row.clientWidth) row.scrollTo({ left: mark.offsetLeft - (row.clientWidth - mark.offsetWidth) / 2, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+  }, [here]);
 
   return (
     <Chooser
@@ -68,7 +75,7 @@ function BeginsAt({ line, open, beginning, glide }) {
       const begin = () => (line.current.scrollLeft = beginning(open));
       begin();
       // Opened before its letters have come, it is another length then
-      if (document.fonts.status === 'loading') document.fonts.ready.then(() => line.current && begin());
+      document.fonts.addEventListener('loadingdone', () => line.current && begin(), { once: true });
     } else glide(beginning(open));
   });
   return null;

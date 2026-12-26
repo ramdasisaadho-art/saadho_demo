@@ -117,6 +117,15 @@
   }
 }
 
+/* ---------- Under the pebble ---------- */
+.subjects-page--pebble .subjects-page__head {
+  height: 64px;
+}
+
+.subjects-page--pebble .subjects-page__films {
+  padding-top: 76px;
+}
+
 /* ---------- On the valley ---------- */
 .subjects-page--valley {
   --open: 138px;

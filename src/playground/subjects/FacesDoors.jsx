@@ -28,7 +28,7 @@ export function FacesDoors({ data, open, show, chosen, choose }) {
           <li key={topic.key} className={cx('faces-doors__one', isOpen && 'is-open', (topic.key === chosen || topic.tags.some(({ key }) => key === chosen)) && 'is-on')}>
             <div className="faces-doors__picture">
               {film && <TalkStill talk={film} />}
-              <ul className="faces-doors__words t-body-s" inert={!isOpen}>
+              <ul className={cx('faces-doors__words t-body-s', topic.tags.some(({ name }) => name.length > 20) && 'is-long')} inert={!isOpen}>
                 {topic.tags.map((tag) => (
                   <li key={tag.key}>
                     <button type="button" aria-current={tag.key === chosen ? 'true' : undefined} onClick={() => choose(tag.key)}>{tag.name}</button>

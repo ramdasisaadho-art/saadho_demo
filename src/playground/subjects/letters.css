@@ -56,13 +56,18 @@
     width: 14.28%;
   }
 
+  .letters.chooser--beads.is-open .chooser__line {
+    align-items: flex-start;
+  }
+
   .letters.chooser--beads.is-open .chooser__row {
-    gap: 6px;
+    gap: 4px;
+    padding-right: 0;
   }
 
   .letters.chooser--beads.is-open .chooser__row > .word:not([data-away]),
   .letters.chooser--beads.is-open .chooser__row > .word:not([data-away]) .word__press {
-    width: 40px;
+    width: 38px;
     min-height: 40px;
   }
 }

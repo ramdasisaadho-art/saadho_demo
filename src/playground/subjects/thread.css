@@ -11,6 +11,10 @@
   mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 90px), transparent);
 }
 
+.thread .chooser__row > .word {
+  max-width: none;
+}
+
 /* Room before a topic, which its words follow */
 .thread.is-open .chooser__row > .word--topic:not([data-away]) {
   padding-left: 22px;

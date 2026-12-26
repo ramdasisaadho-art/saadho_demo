@@ -2,6 +2,7 @@ import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useEscape } from '#lib/hooks.js';
+import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { useStroke } from '#sections/Talks/find/useStroke.js';
 import { arrowsAlong } from '#studies/talks/arrowsAlong.js';
 import { useWordsMove } from './useWordsMove.js';
@@ -39,9 +40,10 @@ export function Chooser({ words, row, pen, open, view = open, press, toggle, clo
     press(key);
   };
 
+  useInSight(line, isOpen && row.some(({ key }) => key === open) ? open : null, isOpen);
   useWordsMove(root, { pressed: () => pressed.current, into, told: `${view}|${[...inRow]}|${last}` });
   // The brush's line comes along with a word that is brought here from elsewhere
-  useBrought(carried, stood, inRow, pen);
+  useBrought(carried, stood, inRow, line, pen);
   useStroke(line, pen, STANDS, undefined, false, carried);
   useEscape(isOpen, close);
 
@@ -81,10 +83,32 @@ export function Chooser({ words, row, pen, open, view = open, press, toggle, clo
   );
 }
 
-/** Says of `carried` whether the word the pen is under has only now come into the row. */
-function useBrought(carried, stood, inRow, pen) {
+/**
+ * Says of `carried` whether the word the pen is under is itself on its way, or has only now come into the row: the
+ * brush's line comes to light under it then and goes along, instead of being drawn there from another word.
+ */
+function useBrought(carried, stood, inRow, line, pen) {
   useLayoutEffect(() => {
-    carried.current = Boolean(stood.current) && !stood.current.has(pen);
-    stood.current = inRow;
+    const before = stood.current;
+    stood.current = { inRow, pen };
+    const word = pen && line.current.querySelector(`[data-key="${CSS.escape(pen)}"]:not([data-away])`);
+    carried.current = Boolean(before && word) && before.pen !== pen && (!before.inRow.has(pen) || !['none', '0px'].includes(getComputedStyle(word).translate));
+    if (carried.current) word.firstElementChild.animate({ opacity: [0, 1] }, { duration: ms('--dur-quick'), easing: token('--ease-tone'), pseudoElement: '::after' });
   });
+}
+
+/** Where the row is drawn aside, the open word stands in the middle of it: at once as the row opens, else it is walked
+    to. Closed, the row is at its beginning. */
+function useInSight(line, key, isOpen) {
+  const was = useRef(isOpen);
+  useLayoutEffect(() => {
+    const opens = isOpen && !was.current;
+    const closes = !isOpen && was.current;
+    was.current = isOpen;
+    const row = line.current;
+    if (closes) row.scrollTo({ left: 0, behavior: 'instant' });
+    const word = key && row.querySelector(`[data-key="${CSS.escape(key)}"]`);
+    if (!word || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: word.offsetLeft - (row.clientWidth - word.offsetWidth) / 2, behavior: opens || prefersReducedMotion() ? 'instant' : 'smooth' });
+  }, [line, key, isOpen]);
 }

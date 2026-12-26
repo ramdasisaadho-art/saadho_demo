@@ -31,6 +31,14 @@
   color: var(--word-quiet);
 }
 
+/* A topic's five words have one line, from a tablet on */
+@media (min-width: 600px) and (max-width: 899px) {
+  .places__one {
+    --word-gap: 20px;
+    column-gap: 4px;
+  }
+}
+
 @media (max-width: 599px) {
   .places__one {
     grid-template-columns: minmax(0, 1fr);
