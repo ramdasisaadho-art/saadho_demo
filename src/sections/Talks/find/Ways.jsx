@@ -6,7 +6,7 @@ import './ways.css';
 /**
  * How the list is narrowed: the language, the length. Each a row of a few words, one of them chosen;
  * what would leave no talk can't be.
- * quiet: with how many there are of each, no frame, and as many lines as it needs; the name is only read out
+ * quiet: with how many there are of each, no frame, and as many lines as it needs (on a phone one, which slides); the name is only read out
  * plain: words only, no frame, no counts and no "any" (PlainWay.jsx)
  * ways: [{ key, name, value, options: [{ value, label, lang, count }] }];  choose({ [key]: value })
  */

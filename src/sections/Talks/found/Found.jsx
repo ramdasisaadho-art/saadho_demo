@@ -4,6 +4,7 @@ import { Chip } from '#components/Chip.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { KINDS } from '#lib/talks/places.js';
 import { langOf, say } from '#lib/talks/tell.js';
+import { SubjectWords } from '../find/SubjectWords.jsx';
 import { FindsRows } from './FindsRows.jsx';
 import { FoundGroup } from './FoundGroup.jsx';
 import { useFound } from './useFound.js';
@@ -113,9 +114,10 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
         {`${words.search.talks}: ${counts.all}. ${kinds.map((one) => `${words.found.kinds[one]}: ${counts[one]}`).join('. ')}`}
       </p>
       {!bare && !Finds.saysSubjects && !within && answer.subjects.length > 0 && (
-        <FoundGroup name={words.search.subjects}>
-          <Subjects subjects={answer.subjects.slice(0, 6).map(({ key }) => subject(key))} counted />
-        </FoundGroup>
+        <div className="found__subjects arrive">
+          <h2 className="t-body-s">{answer.subjects.length > 1 ? words.search.subjects : words.found.kinds.subject}</h2>
+          <Subjects subjects={answer.subjects.slice(0, 6).map(({ key }) => subject(key))} counts />
+        </div>
       )}
       <Finds
         answer={answer}
@@ -136,12 +138,4 @@ function Results({ asked, kind, talks, chosen, within, topics, first, Finds = Fi
   );
 }
 
-const Subjects = ({ subjects, counted }) => (
-  <div className="found__chips">
-    {subjects.map(({ key, name, count, link }) => (
-      <Chip key={key} {...link} count={counted ? count : undefined}>
-        {name}
-      </Chip>
-    ))}
-  </div>
-);
+const Subjects = (props) => <SubjectWords role="t-statement-s" {...props} />;

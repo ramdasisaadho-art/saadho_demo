@@ -1,0 +1,93 @@
+/* The films turn into what is found, three ways (piece.jsx):
+     light      the films go by light where they stand; then what is found comes
+     downward   the same, and what comes does so row after row, from the field down
+     sheet      what is found stands on a paper that unrolls from under the header, over the films */
+.list-to-finds {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.list-to-finds__bar {
+  --pen: 17px;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 120px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+}
+
+.list-to-finds__place {
+  display: grid;
+  overflow: clip;
+}
+
+.list-to-finds__place > * {
+  grid-area: 1 / 1;
+}
+
+.list-to-finds__count {
+  color: var(--ink-2);
+  padding-bottom: 8px;
+}
+
+.list-to-finds__films {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 20px;
+}
+
+/* In the middle of a list: a row is cut by the header */
+.list-to-finds__films--list {
+  margin-top: -60px;
+}
+
+.list-to-finds__films > li {
+  --after: 0ms;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  transition: opacity var(--dur-quick) var(--ease-tone) var(--after);
+}
+
+[data-way='downward'] .list-to-finds__films--found > li {
+  --after: calc(var(--row) * 90ms);
+}
+
+.list-to-finds__sheet,
+.list-to-finds:not([data-finds]) .list-to-finds__films--found {
+  pointer-events: none;
+}
+
+/* What goes goes first, what comes comes after it */
+.list-to-finds:not([data-way='sheet']):not([data-finds]) :is(.list-to-finds__films--found > li, .list-to-finds__count),
+.list-to-finds:not([data-way='sheet'])[data-finds] .list-to-finds__films--list > li {
+  --after: 0ms;
+  opacity: 0;
+}
+
+.list-to-finds:not([data-way='sheet'])[data-finds] .list-to-finds__films--found > li,
+.list-to-finds:not([data-way='sheet']):not([data-finds]) .list-to-finds__films--list > li {
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--dur-quick) + var(--after));
+}
+
+.list-to-finds__count {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+[data-way='sheet'] .list-to-finds__sheet {
+  background: var(--paper);
+  clip-path: inset(0 0 100%);
+  transition: clip-path var(--fold);
+}
+
+[data-way='sheet'][data-finds] .list-to-finds__sheet {
+  clip-path: inset(0);
+  transition: clip-path var(--unfold);
+}

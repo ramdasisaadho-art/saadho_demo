@@ -1,0 +1,143 @@
+/* The pebble's search, drawn three ways (piece.jsx):
+     middle   the paper widens from its middle, the magnifier goes to its beginning
+     line     the same, and the magnifier draws the brush's line behind it, to write on
+     within   the paper stays as it is; only what stands on it changes */
+.pebble-field {
+  --all: 460px;
+  --shown: 298px;
+  --pace: var(--fold) 40ms;
+  /* Where the magnifier stands, from the left */
+  --sign: calc(50% + var(--shown) / 2 - 23px);
+  position: relative;
+  width: min(var(--all), 100%);
+  height: 46px;
+  margin-inline: auto;
+}
+
+.pebble-field[data-open] {
+  --shown: 100%;
+  --pace: var(--unfold);
+}
+
+.pebble-field[data-asked]:not([data-open]) {
+  --shown: 132px;
+}
+
+.pebble-field[data-way='within'][data-open] {
+  --shown: 298px;
+}
+
+.pebble-field:is([data-open], [data-asked]) {
+  --sign: calc(50% - var(--shown) / 2 + 26px);
+}
+
+.pebble-field__paper {
+  position: absolute;
+  inset: 0 calc((100% - var(--shown)) / 2);
+  border-radius: var(--r-pill);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-pop);
+  transition: inset var(--pace);
+}
+
+.pebble-field__rests {
+  --pen: 13px;
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 149px);
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-left: 18px;
+  white-space: nowrap;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-draw);
+}
+
+.pebble-field:is([data-open], [data-asked]) .pebble-field__rests {
+  opacity: 0;
+  transition: opacity 120ms var(--ease-tone);
+}
+
+.pebble-field__rests > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pebble-field__sign {
+  --pen: 19px;
+  position: absolute;
+  inset: 1px auto auto var(--sign);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  color: var(--clay-600);
+  transition: left var(--pace);
+}
+
+.pebble-field__row {
+  position: absolute;
+  inset: 0 calc((100% - var(--shown)) / 2 + 44px) 0 calc((100% - var(--shown)) / 2 + 46px);
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    inset var(--pace),
+    opacity 100ms var(--ease-tone);
+}
+
+.pebble-field:is([data-open], [data-asked]) .pebble-field__row {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    inset var(--pace),
+    opacity var(--dur) var(--ease-tone) 160ms;
+}
+
+.pebble-field__row input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.pebble-field__row input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.pebble-field .brush-line {
+  --line-at: -7px;
+  --line-h: 4px;
+}
+
+.pebble-field[data-open] .brush-line {
+  --near: 1;
+}
+
+.pebble-field__stop {
+  --pen: 14px;
+  position: absolute;
+  top: 1px;
+  right: calc((100% - var(--shown)) / 2 + 2px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-2);
+  opacity: 0;
+  transition:
+    right var(--pace),
+    opacity 120ms var(--ease-tone);
+}
+
+.pebble-field:is([data-open], [data-asked]) .pebble-field__stop {
+  opacity: 1;
+  transition:
+    right var(--pace),
+    opacity var(--dur-draw) var(--ease-tone) 200ms;
+}
