@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
-import { useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { FiltersLine } from './FiltersLine.jsx';
 import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
@@ -73,6 +73,8 @@ export function FindDaybreak({ list, tools, parts, menus, ...given }) {
       if (finding) search.close();
     },
   };
+  // The keyboard has left the field, with Enter or for a talk that was found
+  useEscape(finding, at.close);
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
