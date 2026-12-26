@@ -87,8 +87,8 @@
   padding: 13px 0;
   color: var(--name-ink, var(--ink));
   text-align: start;
-  /* Not `pretty`: in a narrow column Safari's makes a line or two more of it */
-  text-wrap: wrap;
+  /* Not `pretty`: in a narrow column Safari's makes a line or two more of it, and this never does */
+  text-wrap: balance;
   transition: color var(--dur) var(--ease-tone);
   -webkit-tap-highlight-color: transparent;
 }

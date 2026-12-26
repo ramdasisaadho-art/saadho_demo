@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
@@ -9,13 +9,18 @@ import { TalkOnward, TalkQuestion, TalkSubjects } from '#components/talks/TalkWo
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
-import { inHindiLetters, langOf, lengthInWords, monthOf, timeOf } from '#lib/talks/tell.js';
-import faces from './faces.json';
+import { inHindiLetters, langOf, lengthInWords, monthOf, say, timeOf } from '#lib/talks/tell.js';
 import { makeRoom } from './makeRoom.js';
+import { restOf } from './restOf.js';
 import { settle } from './settle.js';
+import { unroll } from './unroll.js';
 import { useColumns } from './useColumns.js';
 import { useOpenTalks } from './useOpenTalks.js';
 import './cards-words.css';
+
+// More than this many questions, and the card shows the first of them and the way to all
+const MANY = 4;
+const FIRST = 3;
 
 /**
  * The talks with what they are about before anything is pressed. The words lead, and the film stands
@@ -23,10 +28,13 @@ import './cards-words.css';
  * paper. On a phone the newest has its words under its film, the others are rows, and one of them grows
  * to the large card while its film plays.
  *
- * "Details" lets the paper spread, like mist, from the words over the film, until only the part with the
- * face is left; what is told of the talk comes up by light where the picture was. Where the film stands
- * over its words, the mist rises a little way into it and the details open under them. The title and the
- * line with "Details" never move. A film that plays isn't covered: it draws aside whole, and plays on.
+ * "Details" keeps to the card's two columns. With the words: the summary goes on to its end, and under it
+ * come the subjects and Save. With the film: the mist rises into its foot, and what is asked in the talk
+ * comes up there, one list as wide as the film. The title stays where it is, and with a summary that was
+ * whole already so does "Details". A film that plays isn't covered: the questions stand under it.
+ *
+ * Where the film stands over its words (a phone, three columns) it stays under the header while they are
+ * read, and goes with the end of its card. CSS alone keeps it there (--stay).
  * talks, lead, cell: as every list of cards takes them (TalksPage)
  */
 export function CardsWords({ talks, lead, cell }) {
@@ -48,62 +56,68 @@ function CardWords({ talk, large, soon, open, onTurn }) {
   const id = useId();
   const card = useRef(null);
   const button = useRef(null);
-  const subjects = useRef(null);
-  const more = useRef(null);
+  const says = useRef(null);
   const { film, ...place } = useTalkFilm(talk);
   const { summary, questions = [] } = talk;
-  const says = summary ?? questions[0];
+  // The question it says at rest isn't asked twice
+  const asked = summary ? questions : questions.slice(1);
+  const first = asked.length > MANY ? asked.slice(0, FIRST) : asked;
+  const [rest, setRest] = useState({ words: 0, film: 0 });
   const inHindi = talk.language === 'hi' && !inHindiLetters(talk.title);
 
-  // On a phone the row grows to its film and folds after it; elsewhere nothing changes its place
-  const grows = () => !large && window.matchMedia('(max-width: 699px)').matches;
-  const turnFilm = (change) => {
-    if (!grows()) return change();
-    const other = card.current.parentElement.querySelector('.card-words--row.has-film');
-    settle(card.current, change, other && other !== card.current ? [other] : []);
-  };
-
-  // The details stand where the picture was. Too long for that, the questions go under the film, and with
-  // a summary that is too long by itself, all of them
+  // Open, its title and its film keep the place they had, as widths and words change
   useLayoutEffect(() => {
     if (!open) return;
-    const fit = () => {
-      const { offsetHeight: room } = card.current.querySelector('.card-words__film');
-      const { dataset } = card.current;
-      delete dataset.below;
-      if (!onFilm() || more.current.offsetHeight <= room * 1.12) return;
-      dataset.below = 'asked';
-      if (more.current.firstElementChild.offsetHeight > room) dataset.below = 'all';
-    };
-    fit();
-    const watch = new ResizeObserver(fit);
+    const watch = new ResizeObserver(() => {
+      const now = restOf(card.current);
+      setRest((was) => (now.words === was.words && now.film === was.film ? was : now));
+    });
     watch.observe(card.current);
     return () => watch.disconnect();
-  }, [open, talk]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open]);
 
-  // Whether the details lie over the film, as they do where the film stands beside the words
-  const onFilm = () => getComputedStyle(more.current).gridRowStart === '1';
+  /** The card changes where it stands, and everything glides to its new place. */
+  function change(apply) {
+    const el = card.current;
+    const part = (name) => el.querySelector(`.card-words__${name}`);
+    const glide = makeRoom(el, ['film', 'foot', 'kept', 'more'].map(part).filter(Boolean));
+    const roll = says.current && unroll(says.current);
+    flushSync(apply);
+    const still = prefersReducedMotion();
+    const pace = { duration: ms('--dur-settle'), easing: token('--ease-calm') };
+    const light = { duration: ms('--dur-slow'), easing: token('--ease-tone') };
+    uncover(part);
+    const isBack = comeBack(el, button.current);
+    roll?.(still || isBack ? { ...pace, duration: 0 } : pace);
+    if (still) part('film').animate({ opacity: [0, 1] }, light);
+    else glide(pace, { stays: isBack });
+    // Its words were far over the screen: they come by light, and don't travel through the film
+    if (isBack) part('text').animate({ opacity: [0, 1] }, light);
+  }
+
+  // On a phone the row grows to its film and folds after it; elsewhere nothing changes its place
+  function turnFilm(apply) {
+    if (large || !window.matchMedia('(max-width: 699px)').matches) return change(apply);
+    const other = card.current.parentElement.querySelector('.card-words--row.has-film');
+    settle(card.current, apply, other && other !== card.current ? [other] : []);
+  }
 
   function turn() {
     // What had the keyboard's focus may be about to go
-    if (open && subjects.current.contains(document.activeElement)) button.current.focus({ preventScroll: true });
-    const glide = makeRoom(card.current.parentElement);
-    flushSync(() => onTurn(talk.id));
-    if (prefersReducedMotion()) card.current.querySelector('.card-words__film').animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
-    else glide({ duration: ms('--dur-settle'), easing: token('--ease-calm') });
+    if (open && document.activeElement.closest('.card-words__kept, .card-words__more')) button.current.focus({ preventScroll: true });
+    const now = !open && restOf(card.current);
+    change(() => {
+      if (now) setRest(now);
+      onTurn(talk.id);
+    });
   }
 
-  function play(from) {
-    // Its details lie where the film was: it comes back whole to be watched
-    if (open && onFilm()) turn();
-    turnFilm(() => film.play(from));
-  }
-
+  const said = summary ?? questions[0];
   return (
     <article
-      className={cx('card-words', 'arrive', large ? 'card-words--large' : 'card-words--row', film.on && 'has-film', open && 'is-open')}
+      className={cx('card-words', 'arrive', large ? 'card-words--large' : 'card-words--row', film.on && 'has-film', open && 'is-open', first.length > 0 && 'is-asked')}
       ref={card}
-      style={{ '--face': `${faces[talk.id] ?? 50}cqw` }}
+      style={{ '--words-rest': `${rest.words}px`, '--film-rest': `${rest.film}px` }}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !(open || film.on)) return;
         e.stopPropagation();
@@ -112,7 +126,7 @@ function CardWords({ talk, large, soon, open, onTurn }) {
       }}
     >
       <div className="card-words__film" data-settle="film">
-        <Film film={{ ...film, play }} {...place} soon={soon}>
+        <Film film={{ ...film, play: (from) => turnFilm(() => film.play(from)) }} {...place} soon={soon}>
           {!film.on && (
             <span className="card-words__length t-label" aria-hidden="true">
               {timeOf(talk.seconds)}
@@ -126,19 +140,11 @@ function CardWords({ talk, large, soon, open, onTurn }) {
             {talk.title}
           </a>
         </h2>
-        {/* What it says at rest, and in the same place, once its details show, its subjects and Save */}
-        <div className="card-words__about">
-          {says && (
-            <p className="card-words__says cut t-body-s" lang={langOf(says)} inert={open}>
-              {!summary && `${words.card.asked}: `}
-              {says}
-            </p>
-          )}
-          <div className="card-words__subjects t-body-s" id={`${id}subjects`} ref={subjects} inert={!open}>
-            <TalkSubjects talk={talk} />
-            {words.features.save && <SaveTalk talk={talk} />}
-          </div>
-        </div>
+        {said && (
+          <p className="card-words__says cut t-body-s" lang={langOf(said)} ref={says}>
+            {summary ?? `${words.card.asked}: ${said}`}
+          </p>
+        )}
         <div className="card-words__foot t-meta">
           <p>
             <span className="visually-hidden">{lengthInWords(talk.seconds, words.list)} · </span>
@@ -146,7 +152,7 @@ function CardWords({ talk, large, soon, open, onTurn }) {
             {inHindi && ` · ${words.list.inHindi}`}
           </p>
           <div className="card-words__ways">
-            <button type="button" className="card-words__turn" ref={button} aria-expanded={open} aria-controls={`${id}subjects ${id}more`} onClick={turn}>
+            <button type="button" className="card-words__turn" ref={button} aria-expanded={open} aria-controls={`${id}kept${first.length ? ` ${id}more` : ''}`} onClick={turn}>
               <span className="card-words__sign">
                 <PenIcon name="lines" />
                 <PenIcon name="close" />
@@ -168,21 +174,50 @@ function CardWords({ talk, large, soon, open, onTurn }) {
             </button>
           )}
         </div>
+        <div className="card-words__kept t-body-s" id={`${id}kept`} role="group" aria-label={words.card.aboutTalk} inert={!open}>
+          <TalkSubjects talk={talk} />
+          {words.features.save && <SaveTalk talk={talk} />}
+        </div>
       </div>
-      <div className="card-words__more" id={`${id}more`} data-settle="more" role="group" aria-label={words.card.aboutTalk} ref={more} inert={!open}>
-        {summary && (
-          <p className="card-words__summary t-body-s" lang={langOf(summary)}>
-            {summary}
-          </p>
-        )}
-        {questions.length > 0 && (
-          <div className="card-words__asked">
-            {questions.map((question) => (
-              <TalkQuestion key={question} question={question} />
+      {first.length > 0 && (
+        <section className="card-words__more" id={`${id}more`} data-settle="more" aria-labelledby={`${id}asked`} inert={!open}>
+          <h3 className="card-words__asked t-label" id={`${id}asked`}>
+            {words.talk.asked}
+          </h3>
+          <ul className="card-words__questions">
+            {first.map((question) => (
+              <li key={question}>
+                <TalkQuestion question={question} named />
+              </li>
             ))}
+          </ul>
+          <div className="card-words__end t-meta">
+            {first.length < asked.length && <TalkOnward talk={talk} label={say(words.card.openWithQuestions, { n: questions.length })} />}
+            <button type="button" className="card-words__fold" onClick={turn}>
+              <PenIcon name="close" />
+              {words.subjects.close}
+            </button>
           </div>
-        )}
-      </div>
+        </section>
+      )}
     </article>
   );
+}
+
+const topOf = (el) => el.getBoundingClientRect().top;
+// Told as a place: Safari can take a way (scrollBy) twice, when the page has just grown or shrunk
+const scrollOn = (by) => window.scrollTo({ top: window.scrollY + by, behavior: 'instant' });
+
+/** A film that has just come to stay under the header, from partly behind it, doesn't lie on its words. */
+function uncover(part) {
+  const over = part('film').getBoundingClientRect().bottom - topOf(part('text'));
+  if (over > 1 && getComputedStyle(part('film')).position === 'sticky') scrollOn(-over);
+}
+
+/** Folded from deep in its details, the card is come back to. Returns whether that was needed. */
+function comeBack(card, button) {
+  const least = parseFloat(getComputedStyle(card).scrollMarginTop);
+  const isAway = !card.classList.contains('is-open') && (topOf(button) < least || topOf(button) > window.innerHeight);
+  if (isAway) scrollOn(topOf(card) - least);
+  return isAway;
 }

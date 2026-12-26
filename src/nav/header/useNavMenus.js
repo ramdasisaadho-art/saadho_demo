@@ -56,8 +56,21 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
 
   const panelOpen = panelKeys.includes(openKey);
 
+  // An item that came under a pointer at rest, as when a page gives the header its line back (useNavGives):
+  // it wasn't reached for, so it waits until the pointer moves
+  const resting = useRef(null);
   const hoverOpen = (key) => (e) => {
     if (e.pointerType !== 'mouse' || compact) return;
+    const [x, y] = [e.screenX, e.screenY];
+    if (e.type === 'pointerenter' && !e.movementX && !e.movementY) {
+      resting.current = { x, y };
+      return;
+    }
+    if (e.type === 'pointermove') {
+      const from = resting.current;
+      if (!from || (from.x === x && from.y === y)) return;
+    }
+    resting.current = null;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setShown(key), panelOpen ? 0 : HOVER_OPEN_MS);
   };
@@ -93,6 +106,7 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
   const itemProps = (key, { className, form = false, holdOpen } = {}) => ({
     className: cx('nav__item', className, openKey === key && 'is-open'),
     onPointerEnter: hoverOpen(key),
+    onPointerMove: hoverOpen(key),
     onPointerLeave: holdOpen
       ? (e) => {
           if (!holdOpen()) hoverClose(e);

@@ -1,4 +1,5 @@
 import { save, useKept } from './kept.js';
+import { SwapWords } from './SwapWords.jsx';
 import { TalkTool } from './TalkTool.jsx';
 import { useTalksContext } from './TalksContext.js';
 import './save-talk.css';
@@ -9,7 +10,7 @@ export function SaveTalk({ talk }) {
   const isSaved = useKept().saved.includes(talk.id);
   return (
     <TalkTool icon="save" className="save-talk" aria-pressed={isSaved} aria-label={words.talk.save} onClick={() => save(talk.id)}>
-      {isSaved ? words.talk.saved : words.talk.save}
+      <SwapWords words={words.talk.save} others={words.talk.saved} isOther={isSaved} />
     </TalkTool>
   );
 }

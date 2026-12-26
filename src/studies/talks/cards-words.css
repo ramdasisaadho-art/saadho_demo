@@ -1,15 +1,14 @@
 /* The talks with their words first (CardsWords.jsx). The film is whole, and melts into the paper only
-   at the edge its words stand by: its foot where they are under it, its left where they are beside it */
+   at the edge its words stand by: its foot where they are under it, its left where they are beside it.
+   Beside it, its foot melts too once the details are open, and what is asked comes up there */
 .cards-words {
   margin-top: var(--list-top, 8px);
 }
 
-.card-words {
-  /* The melt, light at first, so no edge shows where the picture begins: how far it reaches in */
-  --melt: 34%;
-  --melt-from: to top;
-  --still-ground: transparent;
-  --mist-mask: linear-gradient(
+/* One melt for whatever sets how far it reaches: the card, and the film for a melt of its own */
+.card-words,
+.card-words__film {
+  --melted: linear-gradient(
     var(--melt-from),
     transparent,
     color-mix(in srgb, #000 5%, transparent) calc(var(--melt) * 0.2),
@@ -18,6 +17,14 @@
     color-mix(in srgb, #000 95%, transparent) calc(var(--melt) * 0.88),
     #000 var(--melt)
   );
+}
+
+.card-words {
+  /* The melt, light at first, so no edge shows where the picture begins: how far it reaches in */
+  --melt: 34%;
+  --melt-from: to top;
+  --still-ground: transparent;
+  --mist-mask: var(--melted);
   /* The sign to play: a bright disc, with the sail in clay */
   --sign: 56px;
   --sail: 20px;
@@ -28,8 +35,10 @@
   --sign-bottom: 24px;
   --done-at: 12px;
   --length-bottom: 40px;
-  --lines: 3;
+  --lines-at-rest: 3;
   --mist: 7cqw;
+  /* The words beside the film: in the middle of its height (restOf.js) */
+  --rests: 0.5;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -42,6 +51,9 @@
 /* Its melted side has no corners to round: Safari would draw their edge, a hair's breadth of the picture */
 .card-words:not(.has-film) .film {
   border-radius: var(--film-round, var(--r-md) var(--r-md) 0 0);
+  /* Again as a clip: while what is inside moves, Safari loses the corners of the one above */
+  clip-path: inset(0 0 var(--film-cut, 0px) 0 round var(--film-round, var(--r-md) var(--r-md) 0 0));
+  transition: clip-path var(--mist-pace);
 }
 
 /* The film comes a little nearer */
@@ -55,7 +67,7 @@
 .card-words__length {
   --type-label-track: 0.04em;
   position: absolute;
-  right: 10px;
+  right: var(--length-right, 10px);
   bottom: var(--length-bottom);
   padding: 4px 8px;
   border-radius: var(--r-pill);
@@ -88,18 +100,14 @@
   }
 }
 
-.card-words__about {
-  display: grid;
-  margin-top: 8px;
-}
-
-/* One place for both */
-.card-words__about > * {
-  grid-area: 1 / 1;
-}
-
 .card-words__says {
+  --lines: var(--lines-at-rest);
+  margin-top: 8px;
   color: var(--ink-2);
+}
+
+.is-open .card-words__says {
+  --lines: 99;
 }
 
 .card-words__foot {
@@ -178,18 +186,21 @@
   }
 }
 
-.card-words__shut {
+:is(.card-words__shut, .card-words__fold) {
   --pen: 13px;
-  display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-block: -5px;
   color: var(--clay-600);
 }
 
+.card-words__shut {
+  display: inline-flex;
+  margin-block: -5px;
+}
+
 @media (hover: hover) {
-  .card-words__shut:hover {
+  :is(.card-words__shut, .card-words__fold):hover {
     color: var(--clay-700);
   }
 }
@@ -199,78 +210,96 @@
 .card-words__film {
   /* The film's own width is the measure of the mist (cqw) */
   container-type: inline-size;
-  grid-row: 1;
+  grid-area: 1 / 1;
 }
 
 .card-words__text {
-  grid-row: 2;
+  position: relative;
+  grid-area: 2 / 1;
+}
+
+/* What is kept of the talk beside its words: its subjects, and across from them, Save */
+.card-words__kept {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.card-words__kept .save-talk {
+  flex: none;
+  align-self: start;
+  margin-block: -11px;
 }
 
 .card-words__more {
-  --lines: 99;
   position: absolute;
   inset: 0 0 auto;
-  grid-row: 3;
-  display: grid;
-  gap: 14px;
-  align-content: start;
-  justify-items: start;
-  padding-top: 10px;
+  grid-area: 3 / 1;
+  padding-top: 28px;
 }
 
-.is-open .card-words__more {
+.is-open :is(.card-words__kept, .card-words__more) {
   position: relative;
-}
-
-.card-words__summary {
-  max-width: var(--measure);
-  color: var(--ink-2);
+  inset: auto;
 }
 
 .card-words__asked {
+  color: var(--clay-600);
+}
+
+.card-words__questions {
   display: grid;
   gap: 14px;
+  max-width: var(--measure);
+  margin-top: 14px;
 }
 
-.card-words__subjects {
+/* In as few lines as there is width for: Safari's `pretty` takes nearly twice as many in a narrow place */
+.card-words__questions .talk-question {
+  text-wrap: wrap;
+}
+
+/* On to all of them, in line with their words; and where the film stays, "Details" is far up by now, so
+   they can be closed from here */
+.card-words__end {
+  --type-strong-weight: var(--type-meta-weight);
   display: flex;
   flex-wrap: wrap;
-  align-content: start;
-  gap: 0 16px;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-left: 22px;
 }
 
-.card-words__subjects .save-talk {
-  margin-block: -10px;
+.card-words__fold {
+  display: var(--stand-in, none);
 }
+
 
 /* By light, one after another, once the mist has made their place; and gone together */
-.card-words :is(.card-words__summary, .talk-question, .card-words__subjects) {
+.card-words :is(.card-words__kept, .card-words__asked, .card-words__questions > li, .card-words__end) {
   opacity: 0;
   transition: opacity var(--dur-release) var(--ease-tone);
 }
 
-.is-open :is(.card-words__summary, .talk-question, .card-words__subjects) {
+.is-open :is(.card-words__kept, .card-words__asked, .card-words__questions > li, .card-words__end) {
   opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--dur-release) + var(--nth, 0) * 120ms);
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--dur-release) + var(--nth, 1) * 90ms);
 }
 
-.card-words .card-words__summary { --nth: 1; }
-.card-words .talk-question:nth-child(1) { --nth: 2; }
-.card-words .talk-question:nth-child(2) { --nth: 3; }
-.card-words .talk-question:nth-child(3) { --nth: 4; }
-.card-words .talk-question:nth-child(n + 4) { --nth: 5; }
-
-.card-words__says {
-  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
-}
-
-.is-open .card-words__says {
-  opacity: 0;
-  transition: opacity var(--dur-release) var(--ease-tone);
-}
+.card-words__kept { --nth: 0; }
+.card-words__questions > :nth-child(1) { --nth: 2; }
+.card-words__questions > :nth-child(2) { --nth: 3; }
+.card-words__questions > :nth-child(3) { --nth: 4; }
+.card-words__questions > :nth-child(4) { --nth: 5; }
+.card-words__end { --nth: 5; }
 
 /* The mist: the edge the film melts at moves into the picture (--mist: how far), and the picture under it
-   drifts so that the face stays in sight */
+   stays */
 .card-words {
   --mist-pace: var(--dur-settle) var(--ease-calm);
 }
@@ -279,16 +308,6 @@
   --mist-to: 0 calc(var(--mist) * -1);
   --still-to: 0 var(--mist);
   --sign-to: 0 calc(var(--mist) * -1);
-}
-
-/* One that plays is never covered: where the details take its place it draws aside whole (--aside) */
-.card-words__film {
-  transform-origin: 100% 0;
-  transition: scale var(--mist-pace);
-}
-
-.is-open.has-film .card-words__film {
-  scale: var(--aside, none);
 }
 
 /* Reduced motion: the mist lies where it has come to at once, and the film comes up in it by light
@@ -304,10 +323,65 @@
   transition: translate var(--mist-pace);
 }
 
+/* ---------- The film stays ----------
+   Where it stands over its words it keeps under the header while they are read, or while it plays, and goes
+   with the end of its card. Its row is held for it by a stand-in, so that its own place is the whole card.
+   A card says where that is so: --film-place, --film-top, --film-rows, --stand-in; --film-w, how wide it is there */
+.card-words:is(.is-open, .has-film) {
+  --stay: calc(var(--nav-h) + var(--bar-h, 0px));
+  /* What must be left to read in between it and the bottom bar, or it doesn't stay: then its place is far
+     over the screen */
+  --read: 230px;
+  --spare: calc(100svh - var(--stay) - var(--tabbar-room, 0px) - var(--film-w, 0px) * 9 / 16 - var(--read));
+  --under-header: calc(var(--stay) + min(0px, var(--spare) * 1000));
+}
+
+.card-words:is(.is-open, .has-film)::before {
+  content: '';
+  display: var(--stand-in, none);
+  grid-area: 1 / 1;
+  aspect-ratio: 16 / 9;
+  margin-inline: calc(var(--lead-bleed, 0px) * -1);
+}
+
+.card-words:is(.is-open, .has-film) .card-words__film {
+  position: var(--film-place, relative);
+  top: var(--film-top, auto);
+  z-index: var(--film-over, auto);
+  grid-row: var(--film-rows, 1);
+  align-self: start;
+}
+
+/* The paper under it, which the words go away behind: softly, where its foot has melted (or, while it
+   plays, right under it) */
+.card-words:is(.is-open, .has-film) .card-words__film::before {
+  --soft: 30px;
+  content: '';
+  display: var(--stand-in, none);
+  position: absolute;
+  inset: 0 0 var(--mist);
+  background: var(--paper-grain), var(--paper);
+  mask-image: linear-gradient(to top, transparent, #000 var(--soft));
+  pointer-events: none;
+}
+
+.card-words.has-film .card-words__film::before {
+  --soft: 14px;
+  bottom: calc(var(--soft) * -1);
+}
+
 /* ---------- A phone: the newest large, the rest as rows ---------- */
 @media (max-width: 699px) {
   .card-words {
     padding-block: 14px;
+  }
+
+  /* The line between two is the lower one's, so that it goes with it as the upper one opens */
+  * + .card-words {
+    border-top: 1px solid var(--line);
+  }
+
+  .card-words:last-child {
     border-bottom: 1px solid var(--line);
   }
 
@@ -318,6 +392,22 @@
 
   .card-words--large .card-words__film {
     margin-inline: calc(var(--lead-bleed, 0px) * -1);
+  }
+
+  .card-words--large:is(.is-open, .has-film),
+  .card-words--row.has-film {
+    --film-w: calc(100vw - 2 * var(--gutter) + 2 * var(--lead-bleed, 0px));
+    --film-place: sticky;
+    --film-top: var(--under-header);
+    --film-rows: 1 / -1;
+    --film-over: 1;
+    --stand-in: flex;
+    grid-template-rows: auto auto auto;
+  }
+
+  .card-words--large.is-open:not(.has-film) {
+    --film-cut: var(--mist);
+    --done-at: calc(var(--mist) + 4px);
   }
 
   .card-words--row:not(.has-film) {
@@ -331,7 +421,7 @@
     --sign-bottom: 8px;
     --done-at: 0;
     --length-bottom: 8px;
-    --lines: 2;
+    --lines-at-rest: 2;
   }
 
   .card-words--row.is-open:not(.has-film) {
@@ -353,7 +443,6 @@
 
   /* Over the film, which is pressed through it */
   .card-words--row:not(.has-film) .card-words__text {
-    position: relative;
     z-index: 1;
     pointer-events: none;
   }
@@ -369,7 +458,7 @@
     line-height: var(--type-statement-s-lh);
   }
 
-  .card-words--row:not(.has-film) :is(.card-words__title a, .card-words__about, .card-words__foot) {
+  .card-words--row:not(.has-film) :is(.card-words__title a, .card-words__says, .card-words__foot, .is-open .card-words__kept) {
     pointer-events: auto;
   }
 
@@ -390,6 +479,7 @@
     --part: 1.1fr;
     --melt: 18%;
     --melt-from: to right;
+    --still-mask: var(--melted);
     --film-round: 0 var(--r-md) var(--r-md) 0;
     --sign-left: 34px;
     --sign-bottom: 16px;
@@ -404,11 +494,11 @@
     --part: 1.8fr;
     --sign: 68px;
     --sail: 24px;
-    --lines: 5;
+    --lines-at-rest: 5;
   }
 
   .card-words__film {
-    grid-area: 1 / 2;
+    grid-column: 2;
   }
 
   .card-words__text {
@@ -425,83 +515,58 @@
     top: 100%;
   }
 
-  .card-words.has-film {
-    --under: 44px;
+  .has-film .card-words__kept {
+    padding-top: 58px;
   }
 
-  /* Where the picture was. What is longer than the film goes on under it, and moves nothing beside it */
+  /* The mist that rises: a melt of its own, which waits under the film's foot (--mist-room) */
   .card-words {
-    --mist: 52cqw;
-    --aside: 0.43;
-    /* How far under the film the details begin that go on there */
-    --under: 24px;
-    grid-template-rows: auto minmax(0, 1fr);
+    --mist: 12.5cqw;
+    --mist-room: 24cqw;
+    grid-template-rows: auto 1fr;
+  }
+
+  .card-words__film {
+    --melt: 24cqw;
+    --melt-from: to top;
+    --mist-mask: var(--melted);
   }
 
   .card-words__more {
-    grid-area: 1 / 2 / 3 / 3;
-    width: 53%;
+    grid-area: 2 / 2;
+  }
+
+  .card-words.is-open {
+    align-items: start;
+  }
+
+  .is-open .card-words__text {
+    grid-row: 1 / -1;
+    margin-top: var(--words-rest);
+  }
+
+  .is-open .card-words__film {
+    margin-top: var(--film-rest);
+  }
+
+  /* Up in the mist's room (a margin in % is of the film's width, as the mist is) */
+  .is-open:not(.has-film) .card-words__more {
+    margin-top: -12.5%;
     padding-top: 0;
   }
 
-  /* Too much for that place: the summary alone has it, and the questions the card's whole width */
-  [data-below='asked'] .card-words__more {
-    display: contents;
-  }
-
-  [data-below='asked']:not(.is-open) .card-words__more > * {
-    position: absolute;
-  }
-
-  [data-below='asked'] .card-words__summary {
-    grid-area: 1 / 2;
-    align-self: center;
-    width: 53%;
-  }
-
-  [data-below='asked'] .card-words__asked {
-    grid-area: 2 / 1 / 3 / -1;
-    align-self: start;
-    display: block;
-    width: 100%;
-    columns: 2;
-    column-gap: 40px;
-    padding-top: var(--under);
-  }
-
-  [data-below='asked'] .talk-question {
-    break-inside: avoid;
-    padding-bottom: 14px;
-  }
-
+  /* With nothing asked nothing needs the film's place: it stays as it is */
   .card-words.is-open:not(.has-film) {
-    --mist-to: var(--mist);
-    /* The face comes to the middle of what is left */
-    --still-to: calc(clamp(0px, 81cqw - var(--face), 44cqw) - var(--mist));
-    --sign-to: var(--mist);
-    --length-to: none;
+    --mist-to: none;
+    --still-to: none;
+    --sign-to: none;
   }
 
-  /* The summary alone is too much for it: all of it opens under the film, which keeps its picture */
-  .card-words[data-below='all'] {
-    --mist: 7cqw;
-    --aside: none;
-  }
-
-  .card-words[data-below='all'].is-open:not(.has-film) {
-    --still-to: calc(var(--mist) * -1);
-  }
-
-  [data-below='all'] .card-words__more {
-    grid-area: 2 / 1 / 3 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
-    width: auto;
-    padding-top: var(--under);
-  }
-
-  [data-below='all'] .card-words__more > :only-child {
-    grid-column: 1 / -1;
+  .card-words.is-open.is-asked:not(.has-film) {
+    --mist-to: 0 calc(var(--mist) * -1 - var(--mist-room));
+    --still-to: 0 calc(var(--mist) + var(--mist-room));
+    --sign-to: 0 calc(var(--mist) * -1 - 3cqw);
+    --done-at: calc(var(--mist) + 4px);
   }
 
   .card-words .card-words__title {
@@ -530,34 +595,56 @@
   }
 
   [data-wide] .card-words__film {
-    grid-area: 1 / 1;
+    grid-column: 1;
   }
 
-  [data-wide] .card-words__text {
-    grid-area: 2 / 1;
-  }
-
+  /* A row's film stands over its words: one melt, at its foot, and it stays while they are read */
   [data-wide] .card-words--row {
     --mist: 7cqw;
-    --aside: none;
-    grid-template-rows: none;
+    --mist-room: 0px;
+    --still-mask: none;
+    grid-template-rows: auto auto auto;
+  }
+
+  [data-wide] .card-words--row .card-words__film {
+    --melt: 34%;
+    margin-top: 0;
+  }
+
+  [data-wide] .card-words--row .card-words__text {
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  [data-wide] .card-words--row .card-words__more {
+    grid-area: 3 / 1;
+    margin-top: 0;
+    padding-top: 28px;
   }
 
   [data-wide] .card-words--row .card-words__shut {
     position: static;
   }
 
-  [data-wide] .card-words--row .card-words__more {
-    grid-area: 3 / 1;
-    width: auto;
-    padding-top: 10px;
+  [data-wide] .card-words--row.has-film .card-words__kept {
+    padding-top: 14px;
+  }
+
+  [data-wide] .card-words--row:is(.is-open, .has-film) {
+    --film-w: calc((100vw - 2 * var(--gutter)) / 3);
+    --film-place: sticky;
+    --film-top: var(--under-header);
+    --film-rows: 1 / -1;
+    --film-over: 1;
+    --stand-in: flex;
   }
 
   [data-wide] .card-words--row.is-open:not(.has-film) {
+    --film-cut: var(--mist);
+    --done-at: calc(var(--mist) + 4px);
     --mist-to: 0 calc(var(--mist) * -1);
     --still-to: 0 var(--mist);
     --sign-to: 0 calc(var(--mist) * -1);
-    --length-to: var(--sign-to);
   }
 
   /* Each column flows on its own, so one that opens moves only what is under it (useColumns.js) */
@@ -586,43 +673,27 @@
     --sign-bottom: 16px;
     --done-at: 0;
     --length-bottom: 12px;
+    /* Clear of the melt */
+    --length-right: calc(18% + 6px);
     grid-column: 1 / -1;
     grid-template-columns: calc((200% - 36px) / 3) minmax(0, 1fr);
     column-gap: 36px;
   }
 
-  /* Here the words stand on its right, and the mist comes from there */
-  [data-wide] .card-words--large .card-words__film {
-    transform-origin: 0 0;
-  }
-
   [data-wide] .card-words--large .card-words__text {
-    grid-area: 1 / 2;
+    grid-column: 2;
   }
 
   [data-wide] .card-words--large .card-words__more {
-    grid-area: 1 / 1 / 3 / 2;
-    justify-self: end;
-  }
-
-  [data-wide] [data-below='asked'].card-words--large .card-words__summary {
     grid-column: 1;
-    justify-self: end;
-  }
-
-  [data-wide] .card-words--large.is-open:not(.has-film) {
-    --mist-to: calc(var(--mist) * -1);
-    --still-to: calc(var(--mist) - clamp(0px, var(--face) - 19cqw, 44cqw));
-    --sign-to: none;
-    --length-to: calc(var(--mist) * -1);
-  }
-
-  [data-wide] .card-words--large .card-words__length {
-    right: calc(var(--melt) + 6px);
   }
 
   .talk-list--cell .card-words--large {
+    --rests: 1;
     grid-row: 1;
+  }
+
+  .talk-list--cell .card-words--large:not(.is-open) {
     align-items: end;
   }
 
@@ -635,23 +706,22 @@
   }
 }
 
-/* Without script nothing opens: the summary is whole, and the questions stand under it */
+/* Without script nothing opens: the summary is whole, and the subjects and questions stand under it */
 @media (scripting: none) {
   .card-words {
-    --lines: 99 !important;
+    --lines-at-rest: 99 !important;
   }
 
-  .card-words__turn,
-  .card-words__summary,
-  .card-words .card-words__subjects {
+  .card-words__turn {
     display: none;
   }
 
-  .card-words .card-words__more {
-    position: static;
+  .card-words :is(.card-words__kept, .card-words__more) {
+    position: relative;
+    inset: auto;
   }
 
-  .card-words .talk-question {
+  .card-words :is(.card-words__kept, .card-words__asked, .card-words__questions > li, .card-words__end) {
     opacity: 1;
   }
 }

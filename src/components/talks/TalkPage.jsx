@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { Chip } from '#components/Chip.jsx';
@@ -7,6 +7,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { dayOf, langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
+import { useFetched } from '#lib/useFetched.js';
 import { Film } from './Film.jsx';
 import { ReadPanel } from './read/ReadPanel.jsx';
 import { useReading } from './read/useReading.jsx';
@@ -21,7 +22,7 @@ import { useShare } from './useShare.js';
 import './talk-page.css';
 
 // Only for someone who shares
-const SharePanel = lazy(() => import('./SharePanel.jsx'));
+const importPanel = () => import('./SharePanel.jsx');
 
 /**
  * A talk's own page: its film, its title, what it is about and what is asked in it.
@@ -65,6 +66,10 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
   }, [isAt, at, play]);
   const { features } = words;
   const { share, asked: sharing, end } = useShare(talk);
+  const [SharePanel, fetchPanel] = useFetched(importPanel);
+  useEffect(() => {
+    if (sharing) fetchPanel();
+  }, [sharing, fetchPanel]);
   const isRead = said.length > 0;
   const reading = useReading({
     said,
@@ -106,7 +111,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
                 <div className="talk-page__tools">
                   {features.save && <SaveTalk talk={talk} />}
                   {features.share && (
-                    <TalkTool icon="share" aria-haspopup="dialog" onClick={(e) => share(e.currentTarget)}>
+                    <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
                       {words.sharing.share}
                     </TalkTool>
                   )}
@@ -122,7 +127,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
           </div>
         </div>
         {isRead && (
-          <div className="talk-page__read">
+          <div className="talk-page__read" onPointerEnter={features.share ? fetchPanel : undefined}>
             <Read {...reading} page={{ root, film: filmBox, isAlone, setAlone }} />
           </div>
         )}
@@ -155,10 +160,8 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
           <FormButton form={ask} label={words.talk.ask} />
         </section>
       )}
-      {sharing && (
-        <Suspense>
-          <SharePanel talk={talk} {...sharing} second={second} onEnd={end} />
-        </Suspense>
+      {sharing && SharePanel && (
+        <SharePanel key={sharing.line?.at ?? 'talk'} talk={talk} {...sharing} second={second} onEnd={end} />
       )}
     </article>
   );

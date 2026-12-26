@@ -36,9 +36,10 @@
   }
 }
 
-/* Begun at another time, its top comes under the header and what stays there */
+/* Begun at another time, its top comes right under the header (base.css keeps room for it, and 12px more)
+   and what stays there */
 .talks__list {
-  scroll-margin-top: calc(var(--nav-h) + var(--bar-h, 0px) - 12px);
+  scroll-margin-top: calc(var(--bar-h, 0px) - 12px);
 }
 
 /* A link to a time: the page was built with the newest talks, which are kept out of sight until the
@@ -53,10 +54,11 @@
   }
 }
 
-/* What a search finds changes with each letter: the footer keeps out of sight */
+/* What a search finds changes with each letter: the footer keeps out of sight. A head may say how
+   much room it wants over it: --found-lead */
 .talks__found {
   min-height: 70vh;
-  padding-top: 12px;
+  padding-top: var(--found-lead, 12px);
 }
 
 /* Every subject, on the sand */

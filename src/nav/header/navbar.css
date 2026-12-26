@@ -24,6 +24,7 @@
   --tone: var(--dur-quick);
   --tone-delay: 0ms;
   --tone-t: var(--tone) var(--ease-tone) var(--tone-delay);
+  --logo-w: 108px;
   --panel-h: 280px;   /* the open panel's height, measured (useNavSheet) */
   --list-w: 400px;
   /* When a panel's list and photo begin to arrive: on first opening, just behind the
@@ -293,11 +294,13 @@
 .nav__logo {
   position: relative;
   flex: none;
-  width: 108px;
+  width: var(--logo-w);
   margin-right: auto;
   color: var(--clay-600);
   border-radius: 6px;
-  transition: color var(--tone-t);
+  transition:
+    color var(--tone-t),
+    opacity var(--tone-t);
 }
 
 .nav__logo svg {
@@ -340,15 +343,25 @@
   position: relative;
 }
 
-:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__logo {
-  width: 92px;
+:root[data-nav-layout='compact'] .nav {
+  --logo-w: 92px;
+}
+
+:root[data-nav-layout='compact'] .nav__inner[data-measuring] {
+  --logo-w: 108px;
 }
 
 /* ---------- A page's own part asks for its place (useNavGives.js) ----------
-   All of it, its middle, its end. It stays while the keyboard is in it or a menu of its own is open */
-:root[data-nav-gives~='all'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible)),
-:root[data-nav-gives~='middle'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible)) :is(.nav__links, .nav__item--donate),
-:root[data-nav-gives~='end'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible)) :is(.nav__item--signin, .nav__item--account) {
+   All of it, its middle, its end, its logo. It stays while the keyboard is in it (not in the page's own words)
+   or a menu of its own is open */
+.nav :is(.nav__links, .nav__item--donate) {
+  transition: opacity var(--tone-t);
+}
+
+:root[data-nav-gives~='all'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible:not(.nav__place *))),
+:root[data-nav-gives~='middle'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible:not(.nav__place *))) :is(.nav__links, .nav__item--donate),
+:root[data-nav-gives~='end'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible:not(.nav__place *))) :is(.nav__item--signin, .nav__item--account),
+:root[data-nav-gives~='logo'] .nav:not(.nav--panel, .nav--menu, :has(:focus-visible:not(.nav__place *))) .nav__logo {
   opacity: 0;
   visibility: hidden;
   transition:
@@ -361,8 +374,35 @@
   pointer-events: none;
 }
 
-:root[data-nav-gives~='middle'] .nav :is(.nav__logo, .nav__item) {
+:root[data-nav-gives~='middle'] .nav :is(.nav__logo, .nav__item, .nav__burger) {
   pointer-events: auto;
+}
+
+/* Where the page's words stand (useNavPlace) */
+.nav__place {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity var(--tone-t);
+}
+
+.nav:is(.nav--panel, .nav--menu) .nav__place {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Paper, for what the page unfolds from the header's edge */
+:root[data-nav-gives~='paper'] .nav:not(.nav--menu) {
+  --fg: var(--ink);
+  --tone: var(--tone-sheet-open);
+}
+
+:root[data-nav-gives~='paper'] .nav:not(.nav--menu) .nav__sheet {
+  opacity: 1;
+}
+
+:root[data-nav-gives~='paper'] .nav:not(.nav--menu) .nav__logo {
+  color: var(--clay-600);
 }
 
 /* Reduced motion: the sheet fades in and out with the bar instead of unfolding

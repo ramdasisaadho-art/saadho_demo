@@ -1,14 +1,8 @@
 /* The head of the talks as one small line of words (FindLine.jsx) */
 .find-line {
+  --found-lead: 28px;
   padding-top: calc(var(--nav-h) + 8px);
   padding-bottom: var(--section-y);
-}
-
-.find-line__title {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  outline: none;
 }
 
 /* ---------- The language and the length, once they are set: said after the title ---------- */
@@ -37,16 +31,15 @@
 }
 
 /* ---------- Searching: the films step back until something is found ---------- */
+/* The list's own room over it stays within, so its films stand where they are as it gives its place to what is
+   found (list-or-found.css), and go by light alone */
 .find-line__talks {
+  display: flow-root;
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
 .is-finding:not(.has-found) .find-line__talks {
   opacity: 0.4;
-}
-
-.has-found .find-line__talks {
-  padding-top: 10px;
 }
 
 /* The field stays at hand: over what is found, and over the films where it was opened from the bar */
@@ -61,6 +54,27 @@
 .is-pinned .find-line__row,
 .is-pinned .find-line__line {
   border-image: conic-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vw 10px;
+}
+
+/* As one reads on in what is found, only the search stays at hand */
+.find-line__line {
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility var(--dur);
+}
+
+.has-found.is-pinned .find-line__line:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Where the words were, a press goes to what is under them */
+.has-found.is-pinned .find-line__head {
+  pointer-events: none;
+}
+
+.has-found.is-pinned .find-line__head > * {
+  pointer-events: auto;
 }
 
 /* In the bar's place: it comes from under the bar, whose name is said already */
@@ -88,12 +102,63 @@
   pointer-events: none;
 }
 
+/* With a bar that is the header's own line (Bar.inHeader) the field goes up into it, the only thing there, in
+   the header's middle and on its paper. Come up by itself it leaves the words under it behind; opened from
+   the bar it has them, on one paper with the header */
+.is-in-header:is(.is-finding, .is-leaving) .find-line__head {
+  --in-header: calc((var(--nav-h) - 52px) / 2);
+  z-index: calc(var(--z-header) + 1);
+  top: var(--in-header);
+}
+
+.is-in-header:is(.is-pinned, .is-leaving) .find-line__head {
+  pointer-events: none;
+}
+
+.is-in-header.is-pinned .find-line__row {
+  border-image: none;
+  pointer-events: auto;
+}
+
+.is-in-header:is(.is-pinned, .is-leaving) .find-line__line {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+.is-in-header.is-deep .find-line__line {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  /* It begins at the header's edge */
+  padding-top: calc(var(--in-header) / 2);
+  border-image: linear-gradient(var(--paper-sheet) calc(100% - 1px), var(--line) 0) fill 0 / 0 / 0 100vw 6px;
+  animation: find-line-in var(--dur-draw) var(--ease-tone) backwards;
+}
+
+/* The phone's menu opens under the header */
+:root:has(.nav--menu) .is-in-header.is-pinned .find-line__head {
+  visibility: hidden;
+}
+
+/* A phone on its side keeps its ☰ at the end (lib/breakpoints.js, TABBAR_HIDDEN) */
+@media (max-height: 520px) {
+  :root[data-nav-layout='compact'] .is-in-header.is-pinned .find-line__row {
+    margin-right: 48px;
+  }
+}
+
+/* The phone's menu opens under the header */
+:root:has(.nav--menu) .is-in-header.is-pinned .find-line__head {
+  visibility: hidden;
+}
+
 /* ---------- The line ---------- */
 .find-line__line {
   display: flex;
-  align-items: center;
+  /* What is found may take two lines */
+  align-items: flex-start;
   gap: 20px;
-  margin-bottom: 12px;
 }
 
 .find-line__words {
@@ -169,6 +234,10 @@
   display: none;
 }
 
+.find-line__paper {
+  padding-top: 12px;
+}
+
 /* Folding away it takes no room: the films are on their way back over it */
 .find-line__index[data-fold='closing'] .find-line__paper {
   position: absolute;
@@ -205,7 +274,7 @@
   }
 
   .find-line__line {
-    margin-bottom: 18px;
+    margin-bottom: 4px;
   }
 
   /* On the title's own line */

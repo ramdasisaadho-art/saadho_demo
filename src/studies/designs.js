@@ -48,6 +48,8 @@ import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
+import { BarHeader } from './talks/BarHeader.jsx';
+import { BarPebble } from './talks/BarPebble.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
@@ -111,7 +113,7 @@ export const STUDIES = {
       poem: { Find: FindPoem },
       // One small line of words over the films; every subject unfolds under it, in the page
       line: { Find: FindLine },
-      // The same; what is looked for is written where the title stood, in its letters
+      // The same; what is looked for is written where the title stood, in its letters, on the words' own line
       'line-title': { Find: FindLineTitle },
     },
     // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
@@ -139,6 +141,13 @@ export const STUDIES = {
       thread: { More: MoreThread },
       // A mala of the months at the list's head and foot, drawn along with a finger
       mala: { More: MoreMala },
+    },
+    // What stays at hand once the head has gone by: { Bar }
+    bar: {
+      // In the header's own line, over its one pane of glass: the site's links give it their place
+      header: { Bar: BarHeader },
+      // The header draws aside, and only a small leaf of paper stays over the films
+      pebble: { Bar: BarPebble },
     },
   },
   talk: {
