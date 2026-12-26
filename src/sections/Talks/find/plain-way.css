@@ -68,7 +68,7 @@
   transition: opacity var(--dur) var(--ease-tone);
 }
 
-.is-on .plain-way__off {
+.is-on > .plain-way__one > .plain-way__off {
   opacity: 0.8;
 }
 
