@@ -1,0 +1,35 @@
+/* What is found, as cards that stand alike (FoundFilms.jsx) */
+.found-films {
+  container: found-films / inline-size;
+}
+
+/* As many as there is room for, wherever it stands */
+.found-films__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--films-apart, 40px) 36px;
+  align-items: start;
+}
+
+@container found-films (min-width: 640px) {
+  .found-films__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* One alone is as large as a film wants to be */
+  .found-films__list > :only-child {
+    grid-column: 1 / -1;
+    width: min(100%, 560px);
+  }
+}
+
+@container found-films (min-width: 1080px) {
+  .found-films__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Its columns flow each on its own (useColumns.js) */
+.found-films__list[data-flows] > :not(:only-child) {
+  grid-area: 1 / var(--column);
+  margin-top: var(--top);
+}

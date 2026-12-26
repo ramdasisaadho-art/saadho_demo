@@ -1,0 +1,161 @@
+/* Everything a talk was found by, and what it is about (Told.jsx). What it stands in may set
+     --told-ink, --told-quiet   its words, and the names of its parts
+     --told-act                 what can be pressed
+     --told-wash                what lies under the moment the film is at; half of it under one that is pointed at
+     --told-apart               the room between its parts
+     --told-wait                how long its first part waits as it opens (comes) */
+.told {
+  --act: var(--told-act, var(--clay-600));
+  --told-lit: var(--told-wash, color-mix(in srgb, var(--act) 9%, transparent));
+  /* How far the wash under a moment reaches out, so that its words stand on the line */
+  --told-out: 10px;
+  display: grid;
+  align-content: start;
+  gap: var(--told-apart, 22px);
+  min-width: 0;
+  color: var(--told-ink, var(--ink));
+}
+
+.told__part {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.told :is(p, li, .told__his) {
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.told__name {
+  color: var(--told-quiet, var(--ink-2));
+}
+
+.told__count {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.told__words,
+.told__questions {
+  max-width: var(--measure);
+}
+
+.told__questions {
+  display: grid;
+  gap: 12px;
+}
+
+.told__question {
+  position: relative;
+  padding-left: 22px;
+}
+
+.told__question:lang(hi) {
+  line-height: 1.5;
+}
+
+.told__flame {
+  position: absolute;
+  top: 4px;
+  left: 1px;
+}
+
+/* ---------- The places he says it: the whole of one is pressed ---------- */
+.told__moments {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 14px;
+  margin: -3px calc(var(--told-out) * -1) 0;
+}
+
+.told__moments > li,
+.told__moment {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.told__moment {
+  align-items: baseline;
+  align-content: center;
+  min-height: 44px;
+  padding: 8px var(--told-out);
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-align: start;
+  transition: background-color var(--dur-slow) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.told__at {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--act);
+  font-variant-numeric: tabular-nums;
+}
+
+.told__at .play-icon {
+  flex: none;
+  width: 9px;
+  translate: 0 1px;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.told__moment.is-now {
+  background: var(--told-lit);
+}
+
+@media (hover: hover) {
+  .told__moment:not(.is-now):hover {
+    background: color-mix(in srgb, var(--told-lit) 55%, transparent);
+  }
+
+  .told__moment:hover .play-icon {
+    translate: calc(1.5px * var(--motion)) 1px;
+  }
+}
+
+.told__rest {
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -6px -12px;
+}
+
+/* ---------- Its subjects, and the way to its page ---------- */
+.told__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.told__subjects a {
+  position: relative;
+  color: var(--act);
+}
+
+.told__subjects a::after {
+  content: '';
+  position: absolute;
+  inset: -11px -8px;
+}
+
+.told :is(.more-link, .more-link .t-strong) {
+  justify-self: start;
+  color: var(--act);
+}
+
+/* ---------- It comes by light, one part after another, and goes together ---------- */
+.told--comes > .told__part {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-open .told--comes > .told__part {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--told-wait, 0ms) + var(--nth) * 90ms);
+}

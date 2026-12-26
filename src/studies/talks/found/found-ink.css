@@ -1,0 +1,12 @@
+/* How the words found are lit wherever finds stand: over the brush's line, in the logo's clay on paper, and in the last
+   light's gold on what is dark */
+.found-ink {
+  --marked: var(--clay-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-edge: none;
+}
+
+.found-ink--gold {
+  --marked: var(--light-stroke) 0 100% / 100% 5px no-repeat;
+  --marked-edge: none;
+  --marked-ink: var(--ochre-soft);
+}

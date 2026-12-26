@@ -1,9 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
+import { whereFilmIs } from './found/whereFilmIs.js';
 
-/** This long (ms) the film is waited for that was sent to a moment: until then it may still tell of where it was. */
-const WAIT = 4000;
-/** How far (s) round a moment it has come to it: the player begins at whole seconds. */
-const NEAR = { before: 1.5, after: 3 };
+/** So near (s) before a moment the film has come to it: the player begins at whole seconds. */
+const NEAR = 1.5;
 
 /**
  * The moments a film was found at, one of them on show: at first the best, then the one that is asked for, or the
@@ -22,8 +21,9 @@ export function useMoments(said) {
   const [moved, setMoved] = useState(null);
   // Every moment with its second, read once the film plays
   const all = useRef({});
-  // Where the film is, and where it was sent
-  const film = useRef({ now: 0, to: null });
+  // Where the film is
+  const [where] = useState(whereFilmIs);
+  const film = useRef(0);
   if (!said) return null;
 
   // Another search begins again with its best
@@ -42,9 +42,10 @@ export function useMoments(said) {
     n,
     along: order.map(({ where }) => where),
     go,
-    move: (by, on) => go(on && by > 0 && film.current.now < at - NEAR.before ? n : (n + by + order.length) % order.length),
+    move: (by, on) => go(on && by > 0 && film.current < at - NEAR ? n : (n + by + order.length) % order.length),
     sent(second) {
-      film.current = { now: second, to: { second, since: performance.now() } };
+      film.current = second;
+      where.sent(second);
     },
     follow(second) {
       if (all.current.said !== said) {
@@ -52,14 +53,8 @@ export function useMoments(said) {
         all.current = mine;
         Promise.all(order.map(({ i }) => said.read(i))).then((reads) => (mine.reads = reads), () => {});
       }
-      const { to } = film.current;
-      if (to) {
-        const by = second - to.second;
-        const isComing = by < 0 && by > -NEAR.before;
-        const isThere = by >= 0 && by < NEAR.after;
-        if (isComing || (!isThere && performance.now() - to.since < WAIT)) return;
-      }
-      film.current = { now: second, to: null };
+      if (where.heard(second) === null) return;
+      film.current = second;
       const { reads } = all.current;
       if (!reads) return;
       const one = Math.max(0, reads.findLastIndex((read) => read.at <= second));
