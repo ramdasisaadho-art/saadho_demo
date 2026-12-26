@@ -61,6 +61,7 @@ Times are for whole lines, ten to twenty seconds each. There are none for a sing
 | `--page-w` | how wide it all is, inside the gutters |
 | `--film-place`, `--film-top`, `--film-z` | `sticky`, and where; how high it lies |
 | `--film-bleed`, `--film-r` | how far it goes beyond the column (to the screen's edges on a phone), its corners |
+| `--film-paper: ''` | paper behind a film that stays, so that nothing that goes by under it is seen at its round corners |
 | `--asked-space` | the room over the questions |
 | `--beside-light` | `0`: what it is about and the questions go out softly, for something that takes their place, with `--beside-seen: hidden` they can't be come to |
 
