@@ -121,7 +121,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
   const listed = (on ?? built.talks).slice(part.first, part.end);
   const times = useMemo(() => (jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [jumps, on]);
-  const texts = useTexts(built.talks, Cards.needsTexts && listed);
+  const texts = useTexts(built, Cards.needsTexts && listed);
 
   useEffect(() => {
     const now = chosen ? say(words.titleOn, { subject: names[chosen] }) : title;

@@ -178,6 +178,21 @@ found:
     which: "{n} of {all}"
     next: The next time it is said
     talks: "{n} talks"
+  # A draft, for a card that opens (src/playground/found-in-card): over the other times it is said
+  why:
+    alsoSaid: Said again
+  # Drafts, for what is found in a film, opened (src/playground/found-beyond): how much more there is than what stands on
+  # its card; over the moments he says it at; and the way to the film found after this one, or before it
+  opened:
+    # In the line that stands under a title, not in the title itself
+    under: Under its title
+    one: 1 more place
+    more: "{n} more places"
+    saidOnce: He says it once
+    saidTwice: He says it twice
+    said: He says it {n} times
+    next: The next talk
+    before: The talk before
   # What is found, by where: the name of each group, and the way to every talk of the subject
   groups:
     title: In the title
@@ -196,6 +211,8 @@ card:
   backToFilm: Back to the film
   play: Play
   open: Open the talk
+  # Draft: on the small line of the talk that stands first and large: "Newest · 12 min · Dec 2026"
+  newest: Newest
   openWithQuestions: Open the talk, with all {n} questions
   asked: Asked
   closeFilm: Close the film
@@ -212,6 +229,30 @@ talk:
   next: Close to this talk
   question: A question of your own?
   ask: Ask Gurudev
+
+# What comes after a talk (the feature "next"): why this one, over its title. The first that is true; only the
+# designs being tried say it (src/studies/talk). Drafts, all of them
+next:
+  # The full talk it was cut from goes on with this part, at once, or further on
+  goesOn: He goes on from here
+  later: Later in the same talk
+  also: Also on {subject}
+  alsoShorter: Also on {subject} · shorter
+  # Over the questions of other talks that lead on to them
+  asked: Also asked
+  # The way to the full talk it was cut from, in every design, beside those that come next
+  fullTalk: The full talk, {length}
+  # On the line of the full talk, under the part that this talk is
+  thisPart: This talk
+
+# The same, as a mala of the talks on one subject, being tried (src/studies/talk/NextThread.jsx). Drafts
+thread:
+  # This talk's own bead
+  own: This talk
+  # Read aloud: what stands at the sides, and the thread
+  before: The talk before
+  after: The talk after
+  name: The talks on {subject}, through the years
 
 # Reading what is said, beside the film (the feature "read")
 read:

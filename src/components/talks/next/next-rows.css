@@ -1,0 +1,28 @@
+/* What comes after a talk, as rows (NextRows.jsx) */
+.next-rows {
+  --talk-columns: 1;
+  margin-top: 56px;
+}
+
+.next-rows__name {
+  margin-bottom: 14px;
+  color: var(--clay-600);
+}
+
+/* Easy to meet with a finger */
+.next-rows__full {
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .next-rows {
+    --talk-columns: 3;
+    margin-top: 72px;
+  }
+
+  .next-rows__name {
+    margin-bottom: 22px;
+  }
+}

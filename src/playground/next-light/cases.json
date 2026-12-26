@@ -1,0 +1,482 @@
+{
+  "he goes on": {
+    "talk": {
+      "id": "every-word-you-speak-is-rewiring-your-brain",
+      "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+      "seconds": 717,
+      "published": "2026-03-04",
+      "language": "en",
+      "youtube": "RGC9jBh4ia8"
+    },
+    "next": [
+      {
+        "talk": {
+          "id": "you-dont-need-the-himalayas",
+          "title": "You Don't Need the Himalayas. You Never Did.",
+          "seconds": 733,
+          "published": "2026-03-14",
+          "language": "en",
+          "youtube": "cdWt2x0j4h4"
+        },
+        "kind": "goesOn",
+        "reason": "He goes on from here",
+        "href": "/talks/you-dont-need-the-himalayas"
+      },
+      {
+        "talk": {
+          "id": "sharpen-your-attention-to-be-life-positive",
+          "title": "Sharpen your Attention to be life-positive",
+          "seconds": 590,
+          "published": "2022-09-28",
+          "language": "en",
+          "youtube": "h1xldnG4vZ8"
+        },
+        "kind": "also",
+        "reason": "Also on Thoughts",
+        "href": "/talks/sharpen-your-attention-to-be-life-positive"
+      },
+      {
+        "talk": {
+          "id": "stuck-in-overthinking-magical-solution",
+          "title": "Stuck in Overthinking? Magical Solution",
+          "seconds": 227,
+          "published": "2023-11-08",
+          "language": "en",
+          "youtube": "U4mNdTzG8SI"
+        },
+        "kind": "also",
+        "reason": "Also on Thoughts · shorter",
+        "href": "/talks/stuck-in-overthinking-magical-solution"
+      }
+    ],
+    "fullTalk": {
+      "talk": {
+        "id": "you-dont-need-to-escape-your-life",
+        "title": "You Don't Need to Escape Your Life.",
+        "seconds": 2821,
+        "published": "2026-03-08",
+        "language": "en",
+        "youtube": "Mg1yJnRyX8c"
+      },
+      "parts": [
+        {
+          "talk": {
+            "id": "why-your-darkest-tendencies-disappear",
+            "title": "Why Your Darkest Tendencies Disappear the Moment You See Them",
+            "seconds": 1506,
+            "published": "2026-03-06",
+            "language": "en",
+            "youtube": "Tuyolz5KNHs"
+          },
+          "from": 58,
+          "to": 1519
+        },
+        {
+          "talk": {
+            "id": "every-word-you-speak-is-rewiring-your-brain",
+            "title": "Every Word You Speak Is Rewiring Your Brain — Use It Wisely",
+            "seconds": 717,
+            "published": "2026-03-04",
+            "language": "en",
+            "youtube": "RGC9jBh4ia8"
+          },
+          "from": 1523,
+          "to": 2153
+        },
+        {
+          "talk": {
+            "id": "you-dont-need-the-himalayas",
+            "title": "You Don't Need the Himalayas. You Never Did.",
+            "seconds": 733,
+            "published": "2026-03-14",
+            "language": "en",
+            "youtube": "cdWt2x0j4h4"
+          },
+          "from": 2155,
+          "to": 2818
+        }
+      ],
+      "href": "/talks/you-dont-need-to-escape-your-life"
+    }
+  },
+  "a plain reason": {
+    "talk": {
+      "id": "the-mask-has-become-your-identity",
+      "title": "The Mask Has Become Your Identity. But Who Are You Really?",
+      "seconds": 732,
+      "published": "2026-12-08",
+      "language": "en",
+      "youtube": "wcjvAjEM0LU"
+    },
+    "next": [
+      {
+        "talk": {
+          "id": "wear-the-mask-just-do-not-become-it",
+          "title": "Wear the Mask. Just DO NOT Become It.",
+          "seconds": 1311,
+          "published": "2026-10-14",
+          "language": "en",
+          "youtube": "UB7XnNyX_5c"
+        },
+        "kind": "also",
+        "reason": "Also on Authenticity",
+        "href": "/talks/wear-the-mask-just-do-not-become-it"
+      },
+      {
+        "talk": {
+          "id": "how-do-we-end-up-limiting-our-own-possibilities",
+          "title": "How do we end up limiting our own possibilities in life ?",
+          "seconds": 311,
+          "published": "2019-04-12",
+          "language": "en",
+          "youtube": "l5OLbRCIItE"
+        },
+        "kind": "also",
+        "reason": "Also on Authenticity · shorter",
+        "href": "/talks/how-do-we-end-up-limiting-our-own-possibilities"
+      },
+      {
+        "talk": {
+          "id": "are-you-living-someone-elses-life",
+          "title": "Are you living someone else’s life",
+          "seconds": 583,
+          "published": "2022-01-19",
+          "language": "en",
+          "youtube": "w6I-9xGw_9I"
+        },
+        "kind": "also",
+        "reason": "Also on Authenticity",
+        "href": "/talks/are-you-living-someone-elses-life"
+      }
+    ],
+    "fullTalk": null
+  },
+  "in Hindi": {
+    "talk": {
+      "id": "kali-maa-ki-tasveer-ghar-mein",
+      "title": "क्या घर में काली माँ की तस्वीर रख सकते हैं?",
+      "seconds": 585,
+      "published": "2026-12-04",
+      "language": "hi",
+      "youtube": "0Kiz7x6iUME"
+    },
+    "next": [
+      {
+        "talk": {
+          "id": "bina-maa-ke-shiv-nahin",
+          "title": "बिना माँ के शिव नहीं — नवरात्रि का असली रहस्य",
+          "seconds": 888,
+          "published": "2026-03-15",
+          "language": "hi",
+          "youtube": "yOYM4bIcRqM"
+        },
+        "kind": "also",
+        "reason": "Also on Shakti",
+        "href": "/talks/bina-maa-ke-shiv-nahin"
+      },
+      {
+        "talk": {
+          "id": "kya-kuldevi-kuldevta-sach-mein-jeevit-hain",
+          "title": "क्या कुलदेवी और कुलदेवता सच में जीवित हैं?",
+          "seconds": 1101,
+          "published": "2026-02-24",
+          "language": "hi",
+          "youtube": "Hp099-WxCD0"
+        },
+        "kind": "also",
+        "reason": "Also on Divine",
+        "href": "/talks/kya-kuldevi-kuldevta-sach-mein-jeevit-hain"
+      },
+      {
+        "talk": {
+          "id": "bahari-puja-ya-antarmukhi-bhakti",
+          "title": "बाहरी पूजा या अंतर्मुखी भक्ति — सही मार्ग कौन सा?",
+          "seconds": 924,
+          "published": "2026-04-09",
+          "language": "hi",
+          "youtube": "pYdRIv3gU_Y"
+        },
+        "kind": "also",
+        "reason": "Also on Divine",
+        "href": "/talks/bahari-puja-ya-antarmukhi-bhakti"
+      }
+    ],
+    "fullTalk": null
+  },
+  "long titles": {
+    "talk": {
+      "id": "satya-jante-hain-phir-dukh-kyon",
+      "title": "सत्य जानते हैं, फिर दुख क्यों?",
+      "seconds": 399,
+      "published": "2023-12-10",
+      "language": "hi",
+      "youtube": "g236IfTSHzs"
+    },
+    "next": [
+      {
+        "talk": {
+          "id": "paramatma-ke-rang-mein-kaise-range",
+          "title": "परमात्मा के रंग में कैसे रंगे ? हमारी चतुराई बस हमारे दुख के भवन (हमारे अहं) को protect कर रही है !",
+          "seconds": 610,
+          "published": "2025-06-30",
+          "language": "hi",
+          "youtube": "Lbvkgodlk9A"
+        },
+        "kind": "also",
+        "reason": "Also on Surrender",
+        "href": "/talks/paramatma-ke-rang-mein-kaise-range"
+      },
+      {
+        "talk": {
+          "id": "satya-door-ki-manzil-kyon-lagta-hai",
+          "title": "सत्य 'दूर' की 'मंज़िल' क्यों लगता है?। कहो नानक जिन हुकुम पछाता",
+          "seconds": 658,
+          "published": "2023-12-12",
+          "language": "hi",
+          "youtube": "srOUjGT6nxs"
+        },
+        "kind": "also",
+        "reason": "Also on Surrender",
+        "href": "/talks/satya-door-ki-manzil-kyon-lagta-hai"
+      },
+      {
+        "talk": {
+          "id": "asatya-se-satya-ki-yatra",
+          "title": "असत्य से सत्य की यात्रा? सत्य के मार्ग में सबसे बड़ी रुकावट कौन है?",
+          "seconds": 1152,
+          "published": "2025-05-23",
+          "language": "hi",
+          "youtube": "fjvpNKR8UTg"
+        },
+        "kind": "also",
+        "reason": "Also on Surrender",
+        "href": "/talks/asatya-se-satya-ki-yatra"
+      }
+    ],
+    "fullTalk": null
+  },
+  "few near": {
+    "talk": {
+      "id": "invoking-indic-wisdom",
+      "title": "Invoking Indic Wisdom - From Board Room to the Himalayas",
+      "seconds": 1971,
+      "published": "2023-10-18",
+      "language": "hi",
+      "youtube": "zP0IBAd7a2U"
+    },
+    "next": [
+      {
+        "talk": {
+          "id": "stop-chasing-external-validation",
+          "title": "Stop Chasing External Validation",
+          "seconds": 349,
+          "published": "2025-04-01",
+          "language": "hi",
+          "youtube": "M3-k0ieMFCU"
+        },
+        "kind": "also",
+        "reason": "Also on Nation & New Yuga · shorter",
+        "href": "/talks/stop-chasing-external-validation"
+      },
+      {
+        "talk": {
+          "id": "sanatan-dharm-prithvi-ki-ekmatra-aas",
+          "title": "सनातन धर्म - पृथ्वी की एकमात्र आस",
+          "seconds": 255,
+          "published": "2024-05-16",
+          "language": "hi",
+          "youtube": "00dXovQJm2Y"
+        },
+        "kind": "also",
+        "reason": "Also on Nation & New Yuga · shorter",
+        "href": "/talks/sanatan-dharm-prithvi-ki-ekmatra-aas"
+      },
+      {
+        "talk": {
+          "id": "indias-brand-identity-wisdom",
+          "title": "India's Brand Identity - Wisdom",
+          "seconds": 305,
+          "published": "2022-03-09",
+          "language": "en",
+          "youtube": "OuzDkR3U8Z4"
+        },
+        "kind": "also",
+        "reason": "Also on Nation & New Yuga · shorter",
+        "href": "/talks/indias-brand-identity-wisdom"
+      }
+    ],
+    "fullTalk": null
+  },
+  "many parts": {
+    "talk": {
+      "id": "the-fall-and-the-rise-of-sanatan-dharma",
+      "title": "The Fall and The Rise of Sanatan Dharma",
+      "seconds": 346,
+      "published": "2023-08-14",
+      "language": "en",
+      "youtube": "ybPb27H0QYs"
+    },
+    "next": [
+      {
+        "talk": {
+          "id": "the-world-is-changing",
+          "title": "The World is Changing",
+          "seconds": 295,
+          "published": "2022-03-20",
+          "language": "en",
+          "youtube": "y9MinYxXI9c"
+        },
+        "kind": "later",
+        "reason": "Later in the same talk",
+        "href": "/talks/the-world-is-changing"
+      },
+      {
+        "talk": {
+          "id": "dharmic-and-adharmic-actions-and-thoughts",
+          "title": "Difference between Dharmic and Adharmic Actions and Thoughts",
+          "seconds": 941,
+          "published": "2025-04-30",
+          "language": "en",
+          "youtube": "5zzi6uX4yD0"
+        },
+        "kind": "also",
+        "reason": "Also on Dharma",
+        "href": "/talks/dharmic-and-adharmic-actions-and-thoughts"
+      },
+      {
+        "talk": {
+          "id": "the-whole-world-feels-so-anxious",
+          "title": "The Real Reason the Whole World Feels So Anxious",
+          "seconds": 964,
+          "published": "2026-06-05",
+          "language": "en",
+          "youtube": "URYoBnx4U_w"
+        },
+        "kind": "also",
+        "reason": "Also on Society",
+        "href": "/talks/the-whole-world-feels-so-anxious"
+      }
+    ],
+    "fullTalk": {
+      "talk": {
+        "id": "vision-for-new-humanity",
+        "title": "Vision for New Humanity",
+        "seconds": 4062,
+        "published": "2021-11-07",
+        "language": "en",
+        "youtube": "zSUGCJaitQw"
+      },
+      "parts": [
+        {
+          "talk": {
+            "id": "indias-brand-identity-wisdom",
+            "title": "India's Brand Identity - Wisdom",
+            "seconds": 305,
+            "published": "2022-03-09",
+            "language": "en",
+            "youtube": "OuzDkR3U8Z4"
+          },
+          "from": 278,
+          "to": 568
+        },
+        {
+          "talk": {
+            "id": "indias-new-narrative",
+            "title": "India’s new narrative",
+            "seconds": 235,
+            "published": "2022-03-16",
+            "language": "en",
+            "youtube": "arWP8etf5b8"
+          },
+          "from": 619,
+          "to": 840
+        },
+        {
+          "talk": {
+            "id": "borrowed-education-system",
+            "title": "Borrwed education system - Failing Bharat's Youth",
+            "seconds": 165,
+            "published": "2024-05-09",
+            "language": "en",
+            "youtube": "1LNG2NLRV8k"
+          },
+          "from": 1498,
+          "to": 1645
+        },
+        {
+          "talk": {
+            "id": "woman-power",
+            "title": "Woman Power",
+            "seconds": 207,
+            "published": "2023-06-26",
+            "language": "en",
+            "youtube": "Mbto2iNmg-A"
+          },
+          "from": 1912,
+          "to": 2098
+        },
+        {
+          "talk": {
+            "id": "the-fall-and-the-rise-of-sanatan-dharma",
+            "title": "The Fall and The Rise of Sanatan Dharma",
+            "seconds": 346,
+            "published": "2023-08-14",
+            "language": "en",
+            "youtube": "ybPb27H0QYs"
+          },
+          "from": 2177,
+          "to": 2452
+        },
+        {
+          "talk": {
+            "id": "the-world-is-changing",
+            "title": "The World is Changing",
+            "seconds": 295,
+            "published": "2022-03-20",
+            "language": "en",
+            "youtube": "y9MinYxXI9c"
+          },
+          "from": 2690,
+          "to": 2965
+        },
+        {
+          "talk": {
+            "id": "how-naren-became-vivekananda",
+            "title": "How Naren got transformed into Sw Vivekananda ?",
+            "seconds": 118,
+            "published": "2024-01-13",
+            "language": "en",
+            "youtube": "k8XgFLXnhcU"
+          },
+          "from": 3225,
+          "to": 3331
+        },
+        {
+          "talk": {
+            "id": "mantra-for-a-joyful-career",
+            "title": "Mantra for a Joyful Career",
+            "seconds": 122,
+            "published": "2024-05-02",
+            "language": "en",
+            "youtube": "ppQIO6T1zOY"
+          },
+          "from": 3350,
+          "to": 3458
+        },
+        {
+          "talk": {
+            "id": "what-decides-enlightenment-effort-or-grace",
+            "title": "What decides enlightenment - Effort OR Grace",
+            "seconds": 88,
+            "published": "2024-05-07",
+            "language": "en",
+            "youtube": "xbBUn7ITMv4"
+          },
+          "from": 3637,
+          "to": 3710
+        }
+      ],
+      "href": "/talks/vision-for-new-humanity"
+    }
+  }
+}
