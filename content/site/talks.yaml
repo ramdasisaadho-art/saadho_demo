@@ -186,6 +186,24 @@ talk:
   question: A question of your own?
   ask: Ask Gurudev
 
+# Reading what is said, beside the film (the feature "read")
+read:
+  title: Read what is said
+  # Where the words are a machine's (state: raw in the transcript)
+  raw: Written down by machine, so a word may be misheard.
+  press: Press a line to hear it.
+  # Read aloud, over the two languages
+  readIn: Read in
+  find: Find a word
+  # In the empty field, and read aloud
+  findIn: Find a word in this talk
+  stopFinding: Stop finding
+  next: The next one
+  at: "{n} of {all}"
+  none: Not said here
+  # The way back, for someone who has read on while the film plays
+  toNow: Back to what is being said
+
 # ---------- Heads being tried (src/studies/talks) ----------
 
 heads:
@@ -224,8 +242,8 @@ lands:
 # The head `daybreak`: its one painting (assets/images.yaml), and the dark at the painting's top, from
 # which the night over it goes on
 daybreak:
-  painting: night-flow-daybreak-wide
-  night: '#1c0e1e'
+  painting: valley-at-dusk
+  night: '#270f22'
 
 # The head `marks`: a gold-leaf sign for each of the places, in their order (src/studies/assets/images.yaml)
 marks:
