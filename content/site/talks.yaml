@@ -171,8 +171,6 @@ card:
   backToFilm: Back to the film
   play: Play
   open: Open the talk
-  readQuestion: Read the question
-  readQuestions: Read all {n} questions
   openWithQuestions: Open the talk, with all {n} questions
   asked: Asked
   closeFilm: Close the film
