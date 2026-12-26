@@ -17,7 +17,7 @@ import './word-line.css';
  *        line where one is too narrow. Empty or left out: the line is as ever
  * quiet: the words step back: they aren't what is looked for
  * stroke: a ref to the line one writes on, which the brush's line becomes while isWriting (useStroke.js)
- * away: the words are in the index (carryWords.js); only the first of them stays, and says how many there are
+ * away: the words are in the index (carryWords.js); only the first of `words` stays, and says how many there are
  * carried: a ref, true while they are brought there or back
  * list: a ref to the words' list
  * label: what the line is, read aloud
@@ -56,6 +56,7 @@ export function WordLine({ words, other, found, quiet, stroke, isWriting, away, 
               key={word.key}
               data-key={word.key}
               className={cx('word-line__item', word.key === on?.key && 'is-on')}
+              data-stays={stays || undefined}
               data-out={out.includes(word) || undefined}
               inert={away && !stays}
             >

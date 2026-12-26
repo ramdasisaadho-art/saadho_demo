@@ -14,8 +14,8 @@ const LIGHTS = [0.48, 0.7];
 
 const middle = ({ top, height }) => top + height / 2;
 const nameIn = (li) => li.querySelector('.word-line__name');
-/** The words that stand in the line, but the first: it stays where it is, open or not. */
-const wordsOf = (line) => [...line.children].slice(1).filter((li) => !li.hasAttribute('data-out'));
+/** The words that stand in the line and leave it. */
+const wordsOf = (line) => [...line.querySelectorAll(':scope > :not([data-stays], [data-out])')];
 const linesOf = (index) => [...index.querySelectorAll('.subject-list__item')];
 /** From one value to another while the way is `from` to `to` of its time done (0…1), still before and after. */
 const between = (values, from, to) => [{ opacity: values[0] }, { opacity: values[0], offset: from }, { opacity: values[1], offset: to }, { opacity: values[1] }];
