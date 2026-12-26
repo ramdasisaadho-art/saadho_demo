@@ -118,6 +118,7 @@ from `images.yaml`; decoration has none.
 ### 8. Studies
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
+A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`).
 While you work (`make dev`) a Studies button stands bottom left on every page, and leads there.
 
 - **The menus:** each section has one at its top right, a plain drop-down button, `gallery: cards-paper ⌄`

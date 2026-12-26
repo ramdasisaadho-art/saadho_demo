@@ -1,28 +1,36 @@
 import { memo } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { Marked } from './Marked.jsx';
+import { Marked } from '../Marked.jsx';
 import './said-lines.css';
 
 const NONE = [];
 
 /**
- * What is said in a talk, line by line, each with its time. The page is built with it, words alone, so
- * that it is there without script and for a search engine; the paper it lies on (Said.jsx) takes it from
- * there (linesIn) and draws it again with what can be done with it.
- * language, lines: [[second, words], …]
- * ref:     the list
- * now:     which line is being said, by its number
- * found:   Map(line → where in it a word was found, [[from, to], …]);  looked: { line, n }, the one looked at
- * play:    (second) => void, by a press on a line. Without it the lines are words alone
- * playFrom: what that press does, read aloud ("Play from {time}")
- * share:   (button, { at, text }) => void, a line to others; shareLine: what that does, read aloud
+ * What is said in a talk, line by line, each with its time. The page is built with it, words alone
+ * ({ language, lines }), so that it is there without script and for a search engine; the design that shows it
+ * takes it from there (linesIn) and draws it again, given what it was given itself (README.md):
+ * ref:   the list, for useInSight
+ * film:  the line being said is lit; a press on a line plays from there
+ * find:  the word found is marked, the one looked at more
+ * share: a line has its sign to share it
  */
-export function SaidLines({ language, lines, ref, now, found, looked, play, playFrom, share, shareLine }) {
+export function SaidLines({ ref, words, text, language = text.language, lines = text.lines, film, find, share }) {
   return (
     <ol className="said-lines" lang={language} ref={ref}>
-      {lines.map(([at, text], i) => (
-        <Line key={i} {...{ at, text, play, playFrom, share, shareLine }} isNow={i === now} marks={found?.get(i) ?? NONE} looked={looked?.line === i ? looked.n : undefined} />
+      {lines.map(([at, said], i) => (
+        <Line
+          key={i}
+          at={at}
+          text={said}
+          isNow={i === film?.now}
+          marks={find?.marks?.get(i) ?? NONE}
+          looked={find?.looked?.line === i ? find.looked.n : undefined}
+          play={film?.play}
+          playFrom={words?.playFrom}
+          share={share}
+          shareLine={words?.shareLine}
+        />
       ))}
     </ol>
   );

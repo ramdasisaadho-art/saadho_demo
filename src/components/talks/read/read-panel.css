@@ -1,7 +1,6 @@
-/* Reading what is said in a talk (Said.jsx): a sheet of paper that opens under its title. Whether it lies open
-   is `is-open` or `is-shut`; `is-free`, before anyone has chosen, it is shut under the film and open beside it.
-   The page it stands on says what stays over it: --said-top, how far down the screen the head comes to rest */
-.said {
+/* Reading what is said on a sheet of paper that opens under its title (ReadPanel.jsx). Whether it lies open is
+   `is-open` or `is-shut`; `is-free`, before anyone has chosen, it is shut under the film and open beside it */
+.read-panel {
   --head-h: 64px;
   --pad: 20px;
   --open: 0;
@@ -14,12 +13,12 @@
     var(--shadow-sm);
 }
 
-.said.is-open {
+.read-panel.is-open {
   --open: 1;
   --rows: 1fr;
 }
 
-.said__head {
+.read-panel__head {
   position: relative;
   z-index: 1;
   display: flex;
@@ -32,12 +31,12 @@
   background: inherit;
 }
 
-.said__title {
+.read-panel__title {
   flex: 1;
   min-width: 0;
 }
 
-.said__fold {
+.read-panel__fold {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,14 +48,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.said__sign {
+.read-panel__sign {
   --pen: 17px;
   color: var(--clay-600);
   rotate: calc(var(--open) * 180deg);
   transition: rotate var(--dur-unfold) var(--ease-unfold);
 }
 
-.said__find {
+.read-panel__find {
   --pen: 17px;
   position: absolute;
   right: 46px;
@@ -72,21 +71,21 @@
 
 /* Where the title leaves no room for the words, the sign says it alone */
 @container (max-width: 339px) {
-  .said__find span {
+  .read-panel__find span {
     position: absolute;
     clip-path: inset(50%);
   }
 }
 
 @media (hover: hover) {
-  .said__fold:hover,
-  .said__find:hover {
+  .read-panel__fold:hover,
+  .read-panel__find:hover {
     color: var(--clay-700);
   }
 }
 
 /* The paper's length unfolds; its words are only covered while it is shut */
-.said__paper {
+.read-panel__paper {
   display: grid;
   grid-template-rows: var(--rows);
   visibility: hidden;
@@ -95,40 +94,35 @@
     visibility 0s var(--dur-fold);
 }
 
-.said.is-open .said__paper {
+.read-panel.is-open .read-panel__paper {
   visibility: visible;
   transition: grid-template-rows var(--unfold);
 }
 
-.said__text {
+.read-panel__text {
   min-height: 0;
   overflow: clip;
   padding: 0 calc(var(--pad) - 12px);
 }
 
-.said__text::after {
+.read-panel__text::after {
   content: '';
   display: block;
   height: 20px;
 }
 
-.said__note {
+.read-panel__note {
   padding: 2px 12px 12px;
   color: var(--ink-3);
 }
 
-/* The second language waits for its press */
-.said__built .said-lines ~ .said-lines {
-  display: none;
-}
-
-.said__languages {
+.read-panel__languages {
   --tabs-gap: 12px;
   --tabs-place: 12px;
 }
 
 /* The way back to what is being said, over the foot of what is read */
-.said__back {
+.read-panel__back {
   position: sticky;
   bottom: calc(var(--said-foot, 0px) + 14px);
   z-index: 2;
@@ -146,56 +140,56 @@
 
 /* Under the film: its head stays under the film as the page goes by */
 @media (max-width: 859px) {
-  .said.is-open .said__head {
+  .read-panel.is-open .read-panel__head {
     position: sticky;
-    top: var(--said-head-top, var(--nav-h));
+    top: var(--panel-head-top, var(--nav-h));
   }
 }
 
 @media (min-width: 700px) and (max-width: 859px) {
   /* A wide line, read with the page's own letters */
-  .said {
+  .read-panel {
     --pad: 28px;
     --said-time: 56px;
     --type-body-s-size: var(--type-body-size);
   }
 
-  .said__head {
+  .read-panel__head {
     padding-inline: 20px;
   }
 
-  .said__find {
+  .read-panel__find {
     right: 54px;
   }
 }
 
 /* Beside the film: as tall as the screen has room for, and it scrolls by itself */
 @media (min-width: 860px) {
-  .said.is-free {
+  .read-panel.is-free {
     --open: 1;
     --rows: 1fr;
   }
 
-  .said {
+  .read-panel {
     display: flex;
     flex-direction: column;
-    max-height: var(--said-h, 640px);
+    max-height: var(--panel-h, 640px);
   }
 
-  .said__head {
+  .read-panel__head {
     flex: none;
   }
 
-  .said__paper {
+  .read-panel__paper {
     flex: 0 1 auto;
     min-height: 0;
   }
 
-  .said.is-free .said__paper {
+  .read-panel.is-free .read-panel__paper {
     visibility: visible;
   }
 
-  .said__text {
+  .read-panel__text {
     overflow: hidden auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -203,7 +197,7 @@
     mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
   }
 
-  .said__back {
+  .read-panel__back {
     position: absolute;
     bottom: 14px;
     left: 0;
@@ -212,34 +206,104 @@
   }
 }
 
+/* The page around it. Under the film the paper stands between what the talk is about and the questions */
+@media (max-width: 859px) {
+  .read-panel-page {
+    --panel-head-top: var(--nav-h);
+    --said-top: calc(var(--panel-head-top) + 64px);
+    --said-foot: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 26px);
+  }
+
+  .read-panel {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 699px) {
+  .read-panel {
+    margin-inline: -8px;
+  }
+}
+
+/* Someone who reads keeps the film in sight, on a screen tall enough for both */
+@media (max-width: 859px) and (max-aspect-ratio: 3/4) {
+  .read-panel-page:has(.read-panel.is-open) {
+    --film-place: sticky;
+    --film-z: 3;
+    --film-top: var(--nav-h);
+    --panel-head-top: calc(var(--nav-h) + var(--film-h));
+  }
+}
+
+/* Beside the film it stays there as the words under the film go by */
+@media (min-width: 860px) {
+  .read-panel-page {
+    --page-w: var(--container);
+    --main: block;
+    --page-areas: 'main read' 'asked read';
+    --page-rows: auto 1fr;
+    --page-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    --page-gap: 28px;
+    /* What the bottom bar takes, where there is one */
+    --bar: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    --panel-top: 16px;
+  }
+
+  .read-panel {
+    --panel-h: min(100dvh - var(--nav-h) - var(--bar) - 80px, 720px);
+    position: sticky;
+    top: calc(var(--nav-h) + var(--panel-top));
+  }
+
+  /* The paper folded away, the questions come up in its place */
+  .read-panel-page:has(.read-panel.is-shut) {
+    --page-areas: 'main read' 'main asked';
+    --asked-space: 32px;
+  }
+
+  .read-panel.is-shut {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .read-panel-page {
+    --page-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+    --page-gap: 56px;
+    --bar: 24px;
+    --panel-top: 24px;
+  }
+}
+
+/* Opened by a search it is there at once, so the page can go to its line */
+.read-panel.is-at-once .read-panel__paper {
+  transition: none;
+}
+
 /* Reduced motion: the paper doesn't unfold, it is there or not */
 @media (prefers-reduced-motion: reduce) {
-  .said__paper,
-  .said.is-open .said__paper,
-  .said__sign {
+  .read-panel__paper,
+  .read-panel.is-open .read-panel__paper,
+  .read-panel__sign {
     transition: none;
   }
 }
 
 /* Without script all of it lies open, in every language there is */
 @media (scripting: none) {
-  .said {
+  .read-panel {
     --open: 1;
-    --rows: 1fr;
+    --page-rows: 1fr;
   }
 
-  .said__paper {
+  .read-panel__paper {
     visibility: visible;
   }
 
-  .said__find,
-  .said__sign,
-  .said__note {
+  .read-panel__find,
+  .read-panel__sign,
+  .read-panel__note {
     display: none;
-  }
-
-  .said__built .said-lines ~ .said-lines {
-    display: block;
-    margin-top: 20px;
   }
 }

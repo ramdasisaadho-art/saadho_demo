@@ -12,6 +12,7 @@ import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
 import { TalksPage } from '#sections/Talks/TalksPage.jsx';
+import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
@@ -95,6 +96,7 @@ export const PICKED = {
   closing: ProgramClosing,
   satsanghero: SatsangHero,
   talks: TalksPage,
+  talk: TalkPage,
 };
 
 /** The designs under study, by kind and name: [what draws it, the props that make its look]. Of a
@@ -147,6 +149,10 @@ export const STUDIES = {
       // A mala of the months at the list's head and foot, drawn along with a finger
       mala: { More: MoreMala },
     },
+  },
+  talk: {
+    // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
+    read: {},
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

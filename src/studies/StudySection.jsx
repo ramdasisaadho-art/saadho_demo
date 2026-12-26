@@ -22,8 +22,9 @@ const namesOf = (picked, studied = {}) => [...new Set([...Object.keys(picked), .
  *                   part's look is props to it, and it places each part's menu itself (`tools`)
  * content:          its content, the same for every design
  * page:             { theme, marks }: the page's own look
+ * built:            what Astro built for it to hold (its slots), by name
  */
-export default function StudySection({ kind, picked, design, content, page }) {
+export default function StudySection({ kind, picked, design, content, page, ...built }) {
   const choices = useChoices();
   const sections = useSections();
   const studied = STUDIES[kind] ?? {};
@@ -64,7 +65,7 @@ export default function StudySection({ kind, picked, design, content, page }) {
           {/* Drawn anew with each design, as the page would draw it; of a section in parts, only the
               part that changes, so what was chosen and opened on it stays */}
           <DesignGuard key={inParts ? kind : name} name={name}>
-            <Design {...drawn} {...look} />
+            <Design {...drawn} {...built} {...look} />
           </DesignGuard>
         </ViewerZoneContext.Provider>
       </MarkSetContext.Provider>

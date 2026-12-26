@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { Chip } from '#components/Chip.jsx';
@@ -8,14 +8,16 @@ import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { dayOf, langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { Film } from './Film.jsx';
-import { Said } from './Said.jsx';
+import { ReadPanel } from './read/ReadPanel.jsx';
+import { useReading } from './read/useReading.jsx';
 import { SaveTalk } from './SaveTalk.jsx';
 import { TalkList } from './TalkList.jsx';
 import { TalkRow } from './TalkRow.jsx';
 import { TalkTool } from './TalkTool.jsx';
 import { TalksContext } from './TalksContext.js';
+import { usePlaying } from './usePlaying.js';
+import { useSetting } from './useSetting.js';
 import { useShare } from './useShare.js';
-import { useTalkFilm } from './useTalkFilm.js';
 import './talk-page.css';
 
 // Only for someone who shares
@@ -25,6 +27,8 @@ const SharePanel = lazy(() => import('./SharePanel.jsx'));
  * A talk's own page: its film, its title, what it is about and what is asked in it.
  * talk:  as lib/talks/load.js gives it, with its summary and questions
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
+ * Read:  the design of reading what is said, given all that read/README.md says
+ * tools: { read }: a study's menu for it
  * said:  the languages what is said can be read in: [{ language, isRaw }];  lines: the words, as Astro built them
  * next:  the talks close to it; none without the feature "next"
  * ask:   the form for a question, null without the feature "ask"
@@ -39,7 +43,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, ask, base, words }) {
+function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPanel, tools }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -49,16 +53,9 @@ function Talk({ talk, tags, said, lines, next, ask, base, words }) {
   // &q=: what was searched for, by someone who comes from there
   const q = link.get('q');
   const asked = useMemo(() => (isAt && q ? { q, at } : null), [isAt, q, at]);
-  // The second the film is at while it is there, else where it will begin
-  const [heard, hear] = useState(null);
-  const film = useTalkFilm(talk, isAt ? at : undefined, (second) => hear(Math.floor(second)));
+  const { film, second, isPlaying, play, pause, clock } = usePlaying(talk, isAt ? at : undefined);
   const { on } = film.film;
-  useEffect(() => {
-    if (!on) hear(null);
-  }, [on]);
-  const second = (on ? heard : null) ?? (film.from || null);
   // &play: from a press on that moment, which was the press to play. Once: not when the page is come back to
-  const { play } = film.film;
   useEffect(() => {
     const address = new URL(window.location);
     if (!isAt || !address.searchParams.has('play')) return;
@@ -66,23 +63,30 @@ function Talk({ talk, tags, said, lines, next, ask, base, words }) {
     window.history.replaceState(window.history.state, '', address);
     play(at);
   }, [isAt, at, play]);
-  const playFrom = useCallback(
-    (from) => {
-      hear(from);
-      play(from);
-    },
-    [play],
-  );
   const { features } = words;
   const { share, asked: sharing, end } = useShare(talk);
+  const isRead = said.length > 0;
+  const reading = useReading({
+    said,
+    built: lines,
+    film: { isOn: on, isPlaying, second, play, pause, clock },
+    asked,
+    share: features.line ? share : undefined,
+  });
+  const root = useRef(null);
+  const filmBox = useRef(null);
+  const { isAlone, setAlone } = useSetting(root, filmBox, Read);
   return (
-    <article className={cx('talk-page container', (said.length > 0 || talk.questions) && 'talk-page--beside')}>
-      <a className="talk-page__back t-meta" href={base}>
-        <ArrowIcon /> {words.talk.back}
-      </a>
+    <article ref={root} className={cx('talk-page container', isRead ? Read.root : talk.questions && 'talk-page--asked')}>
+      <div className="talk-page__top">
+        <a className="talk-page__back t-meta" href={base} hidden={isAlone}>
+          <ArrowIcon /> {words.talk.back}
+        </a>
+        {isRead && tools?.read && <span data-part="read" data-part-in="line">{tools.read}</span>}
+      </div>
       <div className="talk-page__body">
         <div className="talk-page__main">
-          <div className="talk-page__film">
+          <div className="talk-page__film" ref={filmBox}>
             <Film {...film} soon>
               {!on && (
                 <span className="talk-page__from t-meta">
@@ -91,31 +95,37 @@ function Talk({ talk, tags, said, lines, next, ask, base, words }) {
               )}
             </Film>
           </div>
-          <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
-          {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
-          <div className="talk-page__meta t-meta">
-            <p>
-              {dayOf(talk.published)} · {words.card[talk.language]}
-            </p>
-            <div className="talk-page__tools">
-              {features.save && <SaveTalk talk={talk} />}
-              {features.share && (
-                <TalkTool icon="share" aria-haspopup="dialog" onClick={(e) => share(e.currentTarget)}>
-                  {words.sharing.share}
-                </TalkTool>
-              )}
+          <div className="talk-page__about" hidden={isAlone}>
+            <h1 className="talk-page__title t-title-s" lang={langOf(talk.title)}>{talk.title}</h1>
+            {talk.subtitle && <p className="talk-page__subtitle" lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
+            <div className="talk-page__meta t-meta">
+              <p>
+                {dayOf(talk.published)} · {words.card[talk.language]}
+              </p>
+              <div className="talk-page__tools">
+                {features.save && <SaveTalk talk={talk} />}
+                {features.share && (
+                  <TalkTool icon="share" aria-haspopup="dialog" onClick={(e) => share(e.currentTarget)}>
+                    {words.sharing.share}
+                  </TalkTool>
+                )}
+              </div>
+            </div>
+            {talk.summary && <p className="talk-page__summary" lang={langOf(talk.summary)}>{talk.summary}</p>}
+            <div className="talk-page__tags">
+              {tags.map(({ key, name }) => (
+                <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
+              ))}
             </div>
           </div>
-          {talk.summary && <p className="talk-page__summary" lang={langOf(talk.summary)}>{talk.summary}</p>}
-          <div className="talk-page__tags">
-            {tags.map(({ key, name }) => (
-              <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
-            ))}
-          </div>
         </div>
-        {said.length > 0 && <Said {...{ said, second, asked }} built={lines} isOn={on} play={playFrom} share={features.line ? share : undefined} />}
+        {isRead && (
+          <div className="talk-page__read">
+            <Read {...reading} page={{ root, film: filmBox, isAlone, setAlone }} />
+          </div>
+        )}
         {talk.questions && (
-          <section className="talk-page__asked" aria-labelledby="asked">
+          <section className="talk-page__asked" aria-labelledby="asked" hidden={isAlone}>
             <h2 className="talk-page__name t-label" id="asked">{words.talk.asked}</h2>
             <ul>
               {talk.questions.map((question) => (
@@ -129,7 +139,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words }) {
         )}
       </div>
       {next.length > 0 && (
-        <section className="talk-page__next" aria-labelledby="next">
+        <section className="talk-page__next" aria-labelledby="next" hidden={isAlone}>
           <h2 className="talk-page__name t-label" id="next">{words.talk.next}</h2>
           <TalkList>
             {next.map((one) => <TalkRow key={one.id} talk={one} />)}
@@ -137,7 +147,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words }) {
         </section>
       )}
       {ask && (
-        <section className="talk-page__ask">
+        <section className="talk-page__ask" hidden={isAlone}>
           <Ornament name="flame" />
           <h2 className="t-heading">{words.talk.question}</h2>
           <FormButton form={ask} label={words.talk.ask} />

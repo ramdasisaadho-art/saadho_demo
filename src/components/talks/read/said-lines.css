@@ -1,4 +1,17 @@
 /* What is said in a talk, line by line (SaidLines.jsx) */
+
+/* As the page was built with it: a second language waits for its press, and without script is there too */
+.said-built .said-lines ~ .said-lines {
+  display: none;
+}
+
+@media (scripting: none) {
+  .said-built .said-lines ~ .said-lines {
+    display: block;
+    margin-top: 20px;
+  }
+}
+
 .said-line {
   --now-wash: transparent;
   position: relative;
