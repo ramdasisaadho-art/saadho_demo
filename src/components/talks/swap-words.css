@@ -1,0 +1,17 @@
+/* Words that others take the place of (SwapWords.jsx) */
+.swap-words {
+  display: inline-grid;
+  text-align: start;
+}
+
+/* What goes goes first, so the two are never read over each other */
+.swap-words > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-quick) var(--ease-tone) var(--dur-quick);
+}
+
+.swap-words:not(.is-other) > :last-child,
+.swap-words.is-other > :first-child {
+  opacity: 0;
+  transition-delay: 0s;
+}

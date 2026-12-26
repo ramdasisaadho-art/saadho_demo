@@ -21,7 +21,8 @@ import { useShare } from './useShare.js';
 import './talk-page.css';
 
 // Only for someone who shares
-const SharePanel = lazy(() => import('./SharePanel.jsx'));
+const fetchPanel = () => import('./SharePanel.jsx');
+const SharePanel = lazy(fetchPanel);
 
 /**
  * A talk's own page: its film, its title, what it is about and what is asked in it.
@@ -105,7 +106,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
               <div className="talk-page__tools">
                 {features.save && <SaveTalk talk={talk} />}
                 {features.share && (
-                  <TalkTool icon="share" aria-haspopup="dialog" onClick={(e) => share(e.currentTarget)}>
+                  <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
                     {words.sharing.share}
                   </TalkTool>
                 )}
@@ -155,7 +156,7 @@ function Talk({ talk, tags, said, lines, next, ask, base, words, Read = ReadPane
       )}
       {sharing && (
         <Suspense>
-          <SharePanel talk={talk} {...sharing} second={second} onEnd={end} />
+          <SharePanel key={sharing.line?.at ?? 'talk'} talk={talk} {...sharing} second={second} onEnd={end} />
         </Suspense>
       )}
     </article>
