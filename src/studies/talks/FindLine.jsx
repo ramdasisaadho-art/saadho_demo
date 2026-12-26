@@ -14,6 +14,7 @@ import { SearchLine } from './SearchLine.jsx';
 import { SubjectIndex } from './SubjectIndex.jsx';
 import { WordLine } from './WordLine.jsx';
 import { WrittenTitle } from './WrittenTitle.jsx';
+import { Ways } from '#sections/Talks/find/Ways.jsx';
 import { useSeek } from '#sections/Talks/find/useSeek.js';
 import { useAnsweringWords } from './useAnsweringWords.js';
 import { useUnfoldInPage } from './useUnfoldInPage.js';
@@ -49,7 +50,8 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
   const opener = useRef(null);
   const stroke = useRef(null);
   const line = useRef(null);
-  const fold = useUnfoldInPage(place, head);
+  const wordList = useRef(null);
+  const fold = useUnfoldInPage(place, head, wordList);
   const { drop } = fold;
   const finding = search.q !== null;
   const isOpen = fold.state === 'open';
@@ -139,9 +141,18 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
               quiet={isNone}
               stroke={large ? stroke : undefined}
               isWriting={large && finding}
+              away={isOpen}
+              carried={fold.carried}
+              list={wordList}
               label={words.search.subjects}
               className="find-line__words"
             />
+            {/* Where the words were */}
+            {fold.state !== 'closed' && (
+              <div className="find-line__ways" inert={!isOpen}>
+                <Ways ways={ways} choose={choose} plain />
+              </div>
+            )}
             {/* Until the script is there, and without it, the word leads to the list at the page's foot */}
             {hydrated ? (
               <button
@@ -166,10 +177,9 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
         <div className="find-line__paper" inert={!isOpen}>
           {fold.state !== 'closed' && (
             <SubjectIndex
-              {...{ words, ways, choose, count }}
+              places={words.places}
               saved={saved && folding(saved)}
               topics={index.map((topic) => ({ ...folding(topic), tags: topic.tags.map(folding) }))}
-              onDone={() => fold.close()}
             />
           )}
         </div>

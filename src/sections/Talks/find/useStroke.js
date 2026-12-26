@@ -17,10 +17,12 @@ const BOW = 3;
  * line: a ref to the list, whose words are marked with data-key; the line is the ::after of each word's link
  * key:  the chosen one's;  fit: which words stand there (useWordsThatFit). It is told where they are after they
  *       have begun to glide to their places (useWordsGlide), and goes along
+ *       Without a chosen one there is no line: it is drawn under the first that is chosen, and goes the way it came
  * up:   a ref to the line one writes on;  isUp: it is there. Without them it stays with the words
+ * carried: a ref, true while something else brings the words to their places, and their line with them
  * Returns whether the words are without it just now.
  */
-export function useStroke(line, key, fit, up, isUp = false) {
+export function useStroke(line, key, fit, up, isUp = false, carried) {
   const last = useRef(null);
   const isNow = fit?.isNow;
   const [away, setAway] = useState(isUp);
@@ -35,7 +37,7 @@ export function useStroke(line, key, fit, up, isUp = false) {
     }
     const word = line.current.querySelector(`[data-key="${key}"]:not([data-out])`)?.firstElementChild;
     last.current = { key, word: word ?? before?.word, isUp, of: fit.of, motion: before?.motion };
-    if (!before) return;
+    if (!before || carried?.current) return;
 
     const running = before.rise?.motions[0].playState === 'running';
     // Another word may be chosen while it is coming down: it comes down there
@@ -76,7 +78,15 @@ export function useStroke(line, key, fit, up, isUp = false) {
       return;
     }
     last.current.rise = before.rise;
-    if (isUp || !word || !before.word?.isConnected || prefersReducedMotion()) return;
+    if (isUp || !before.word?.isConnected && before.key || prefersReducedMotion()) return;
+    const draw = { duration: ms('--dur-draw'), easing: token('--ease-calm'), pseudoElement: '::after' };
+    if (!key || !before.key) {
+      before.motion?.cancel();
+      const way = { clipPath: ['inset(0 100% 0 0)', 'inset(0)'] };
+      last.current.motion = key ? word?.animate(way, draw) : before.word.animate({ ...way, opacity: [1, 1] }, { ...draw, direction: 'reverse' });
+      return;
+    }
+    if (!word) return;
 
     const box = markOf(word);
     const from = markOf(before.word);
@@ -95,7 +105,7 @@ export function useStroke(line, key, fit, up, isUp = false) {
       { transform: [at(way, from.width), at(middle - longest / 2, longest), at(0, box.width)] },
       { duration: ms('--dur-slow'), easing: token('--ease-calm'), pseudoElement: '::after' },
     );
-  }, [line, key, isNow, fit?.of, up, isUp]);
+  }, [line, key, isNow, fit?.of, up, isUp, carried]);
 
   // Under the word again: the one line for the other, in one picture
   useLayoutEffect(() => {

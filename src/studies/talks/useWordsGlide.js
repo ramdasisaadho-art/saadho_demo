@@ -16,10 +16,11 @@ const PASSED = 170;
  * line: a ref to the list, the offset parent of its words, each marked with data-key, and with data-out while it
  *       is unseen
  * fit:  which of them stand there (useWordsThatFit)
+ * carried: a ref, true while something else brings them to their places
  * Only another choice moves them: a narrower window has them in their places at once.
  * Reduced motion: they take their places at once, and what changed comes by light.
  */
-export function useWordsGlide(line, fit) {
+export function useWordsGlide(line, fit, carried) {
   const last = useRef(null);
   const keys = fit?.isNow ? fit.keys.join() : null;
   const of = fit?.of;
@@ -31,7 +32,7 @@ export function useWordsGlide(line, fit) {
       words.set(li.dataset.key, { li, x: li.offsetLeft, y: li.offsetTop, isOut: li.hasAttribute('data-out'), motion: before?.words.get(li.dataset.key)?.motion });
     }
     last.current = { words, of };
-    if (!before || before.of === of) return;
+    if (!before || before.of === of || carried?.current) return;
 
     const still = prefersReducedMotion();
     const glide = { duration: ms('--dur-slow'), easing: token('--ease-calm'), fill: 'backwards' };
@@ -80,5 +81,5 @@ export function useWordsGlide(line, fit) {
         ];
       }
     }
-  }, [line, keys, of]);
+  }, [line, keys, of, carried]);
 }
