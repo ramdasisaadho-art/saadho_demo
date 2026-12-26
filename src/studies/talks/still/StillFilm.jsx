@@ -12,7 +12,7 @@ const NOT_BEGUN = { on: false, play: () => {} };
 export function StillFilm({ talk, film = NOT_BEGUN, soon, className, ...rest }) {
   const { words } = useTalksContext();
   return (
-    <div className={cx('still-film', className)} data-settle="film">
+    <div className={cx('still-film', film.on && 'is-on', className)} data-settle="film">
       <Film talk={talk} film={film} label={words.card.play} {...rest} soon={soon}>
         <span className="still-film__length t-label" aria-hidden="true">
           {timeOf(talk.seconds)}

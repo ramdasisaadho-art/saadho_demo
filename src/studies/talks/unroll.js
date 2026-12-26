@@ -2,6 +2,8 @@
 const rolling = new WeakMap();
 
 const heightOf = (el) => el.getBoundingClientRect().height;
+/** Only what is set here: a text may have more in its style. */
+const clear = ({ style }) => ['--lines', 'margin-bottom'].forEach((name) => style.removeProperty(name));
 const clippedOf = (el) => parseFloat(getComputedStyle(el).clipPath.match(/inset\(\S+ \S+ ([-\d.]+)px/)?.[1]) || 0;
 
 /**
@@ -15,18 +17,18 @@ export function unroll(el) {
   const seen = laid - clippedOf(el);
   return ({ duration, easing }) => {
     rolling.get(el)?.cancel();
-    el.style.cssText = '';
+    clear(el);
     const to = heightOf(el);
     if (Math.abs(to - seen) < 0.5) return;
     let high = to;
     if (to < seen) {
-      el.style.cssText = '--lines: 99';
+      el.style.setProperty('--lines', 99);
       high = heightOf(el);
       el.style.marginBottom = `${to - high}px`;
     }
     const part = Math.min(1, Math.abs((seen - to) / (laid - to)) || 1);
     const roll = el.animate({ clipPath: [`inset(0px 0px ${high - seen}px 0px)`, `inset(0px 0px ${high - to}px 0px)`] }, { duration: duration * part, easing });
     rolling.set(el, roll);
-    roll.onfinish = () => (el.style.cssText = '');
+    roll.onfinish = () => clear(el);
   };
 }

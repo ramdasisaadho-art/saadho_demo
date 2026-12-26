@@ -46,3 +46,17 @@
     transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
   }
 }
+
+/* Without script none is turned: they stand one under another */
+@media (scripting: none) {
+  .leaves {
+    gap: 14px;
+  }
+
+  .leaves .leaves__leaf {
+    grid-area: auto;
+    opacity: 1;
+    translate: none;
+    visibility: visible;
+  }
+}
