@@ -23,6 +23,7 @@ let stopOther = null;
  *   pause()      holds it where it is
  *   isPlaying()  whether it plays right now
  *   stop()       takes the player away
+ *   subtitles(shown)  false: YouTube's own subtitles are kept off the film, true: they are as its viewer has them
  *   frame        the <iframe>'s props
  */
 export function useFilm({ talk, onTime, onPlaying }) {
@@ -31,6 +32,7 @@ export function useFilm({ talk, onTime, onPlaying }) {
   // What it last said it was doing
   const doing = useRef(null);
   const tell = useRef({});
+  const isBare = useRef(false);
   useEffect(() => {
     tell.current = { onTime, onPlaying };
   });
@@ -55,13 +57,26 @@ export function useFilm({ talk, onTime, onPlaying }) {
   );
   const pause = useCallback(() => command('pauseVideo'), [command]);
 
+  // YouTube documents no way to do this. Its player lets go of what draws subtitles, and takes it back with the choice
+  // its viewer had made, on or off (tried December 2026). Should it stop listening, the subtitles just stay
+  const subtitles = useCallback(
+    (shown) => {
+      isBare.current = !shown;
+      command(shown ? 'loadModule' : 'unloadModule', ['captions']);
+    },
+    [command],
+  );
+
   useEffect(() => {
     if (!on) return;
     const heard = (e) => {
       if (e.source !== frame.current?.contentWindow) return;
       let info;
       try {
-        info = JSON.parse(e.data)?.info;
+        const told = JSON.parse(e.data);
+        info = told?.info;
+        // Its subtitles are there only a moment after it has begun
+        if (told?.event === 'apiInfoDelivery' && isBare.current) subtitles(false);
       } catch {
         return;
       }
@@ -80,7 +95,7 @@ export function useFilm({ talk, onTime, onPlaying }) {
       tell.current.onPlaying?.(false);
       if (stopOther === stop) stopOther = null;
     };
-  }, [on, stop]);
+  }, [on, stop, subtitles]);
 
   // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
   const asked = useRef([]);
@@ -95,6 +110,7 @@ export function useFilm({ talk, onTime, onPlaying }) {
     pause,
     isPlaying: () => doing.current === PLAYING,
     stop,
+    subtitles,
     frame: on && {
       ref: frame,
       title: talk.title,
