@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { showStill } from './asIf.js';
 import { GROUNDS } from './grounds.js';
-import { ALL, LARGE } from './look.js';
+import { hush } from './hush.js';
+import { ALL } from './look.js';
 import { Stage } from './Stage.jsx';
 import { begin, setAt, setSpeed, settleAll } from './time.js';
-import { useGoToWhatMoves } from './useGoToWhatMoves.js';
 import { useWay } from './useWay.js';
 import './stages.css';
 
@@ -20,14 +20,13 @@ export function Stages({ piece, look, go }) {
   useLayoutEffect(() => showStill(isStill), [isStill]);
   useLayoutEffect(() => setAt(at), [at]);
   useLayoutEffect(() => setSpeed(Number(speed)), [speed]);
-  // Beside others it is there at once, whatever way it has of coming
+  // It is there at once, whatever way it has of coming
   useEffect(() => {
-    if (!hasCome && window.name !== LARGE && !way) settleAll();
+    if (!hasCome && !way) settleAll();
     hasCome = true;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const { state: onWay, again, isGoing } = useWay({ way, isOver, isStopped });
+  const { state: onWay, again, isGoing } = useWay({ way, isOver, isStopped, of: look.shown.join() });
   const root = useRef(null);
-  useGoToWhatMoves(root, window.name === LARGE ? way : null);
   // While it is on a way, a piece that tells where it has come asks for nothing
   const press = useCallback((state) => isGoing.current || go(state), [go, isGoing]);
 
@@ -37,11 +36,15 @@ export function Stages({ piece, look, go }) {
     const hear = (what, act) => window.addEventListener(`playground:${what}`, (e) => act(e.detail), { signal: heard.signal });
     hear('again', again);
     hear('begin', begin);
+    hear('settle', settleAll);
     hear('at', setAt);
     return () => heard.abort();
   }, [again]);
 
   const versions = look.shown;
+  const shows = typeof piece.shows === 'object' ? piece.shows[versions[0]] : piece.shows;
+  const isAlone = versions.length === 1 && look.state !== ALL && look.on !== ALL;
+  useLayoutEffect(() => (shows && isAlone && window.parent !== window ? hush(root.current, shows) : undefined), [shows, isAlone]);
   const grounds = these(look.on, look.grounds);
   const states = onWay ? [onWay] : these(look.state, look.states);
   return (

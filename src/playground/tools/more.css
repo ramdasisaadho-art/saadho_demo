@@ -1,0 +1,73 @@
+/* What is behind "More about it" (More.jsx) */
+.more {
+  padding-bottom: 14px;
+}
+
+.more__door {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--step);
+  color: var(--ink-3);
+}
+
+.more__door:hover {
+  color: var(--ink);
+}
+
+.more .more__door > .chevron {
+  translate: 0 -2px;
+  rotate: 135deg;
+}
+
+.more .more__door[aria-expanded='true'] > .chevron {
+  translate: 0 2px;
+  rotate: -45deg;
+}
+
+.more__all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-block: 10px 12px;
+}
+
+.more__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  width: 100%;
+}
+
+.more__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--step);
+  accent-color: var(--clay-600);
+  color: var(--ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.through {
+  display: inline-flex;
+  flex: 1 1 18rem;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--step);
+}
+
+.through__slider {
+  flex: 1;
+  min-width: 8rem;
+  max-width: 26rem;
+  accent-color: var(--clay-600);
+}
+
+.through__time {
+  min-width: 11em;
+  font-variant-numeric: tabular-nums;
+}
+

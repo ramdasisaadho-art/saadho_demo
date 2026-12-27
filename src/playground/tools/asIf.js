@@ -40,7 +40,11 @@ function rewriteAll() {
 
 const real = window.matchMedia.bind(window);
 const answers = new Set();
+/** The widths script asks for, px, each the first at which the answer is another (changes.js). */
+window.askedWidths = [];
+const WIDTH = /\((min|max)-width:\s*([\d.]+)(px|r?em)\)/g;
 window.matchMedia = (query) => {
+  for (const [, end, n, unit] of query.matchAll(WIDTH)) window.askedWidths.push(Math.floor(n * (unit === 'px' ? 1 : 16)) + (end === 'max' ? 1 : 0));
   if (!asksOfMotion(query)) return real(query);
   const answer = Object.defineProperties(new EventTarget(), {
     media: { value: query },

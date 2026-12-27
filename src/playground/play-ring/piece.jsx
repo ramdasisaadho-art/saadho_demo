@@ -7,6 +7,7 @@ export default {
   part: ['talk/play-ring'],
   tab: 'The ring',
   names: { own: 'Gold ring with a bead' },
+  notes: 'The bead goes round once in a talk and leaves its gold thread behind it. Press it: a ripple goes out, and the ring breathes as long as he speaks.',
   tile: { state: 'playing' },
   uses: '/study/talks/the-mask-has-become-your-identity?read=dusk',
   on: ['night', 'dark', 'painting'],

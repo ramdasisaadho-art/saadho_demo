@@ -13,6 +13,13 @@ export default {
     first: 'Topics first, subjects under the hand',
     alone: 'The others step back',
   },
+  notes: {
+    index: 'Like the index of a book: the topic at the left, its subjects after it on the same line. The eye goes straight down.',
+    brush: 'The same, moved in a little, with a brush line at its side that holds together what is open.',
+    columns: 'The topics stand beside each other with their subjects below. Everything is seen at once, but the eye has to go up and down four times.',
+    first: 'Only the topics at first; rest on one and its subjects come beside it. The least to read, and it needs one step more.',
+    alone: 'The one that is open becomes larger, and the others grow pale and lose their hints. Watch how the rest steps back.',
+  },
   shows: '.on-paper',
   uses: { index: '/talks' },
   tile: { width: 860, state: 'Everyday life', on: 'paper' },

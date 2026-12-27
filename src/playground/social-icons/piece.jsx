@@ -57,6 +57,12 @@ export default {
     written: 'Written again by the brush',
     envelopes: 'Three envelopes for email',
   },
+  notes: {
+    lamp: 'Each lights up in gold as you come near, and makes one small movement of its own: the envelope opens, the plane sets off. Go over them one by one.',
+    'brand colours': 'As you come near, each takes its company’s own colour. Known at once, but they are the loudest colours on the page.',
+    written: 'As you come near, the sign is written again as if by a brush. The calmest of the movements; look whether it is quick enough.',
+    envelopes: 'Only the envelope, in three ways: how the letter in it shows as you come near.',
+  },
   tile: { state: 'near' },
   about: 'The brands’ marks, as in the footer (a ring) and in the share menu (gold). Each is a small lamp, with one movement that tells what it is.',
   uses: { lamp: '/talks/the-mask-has-become-your-identity' },

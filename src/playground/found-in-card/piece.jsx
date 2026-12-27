@@ -12,6 +12,12 @@ export default {
     evening: 'Film goes dark, finds on it',
     pile: 'Finds first, on slips of paper',
   },
+  notes: {
+    corner: 'The film goes small into the corner, and the places where the word is said take its room. The card keeps its height, so nothing round it moves.',
+    thread: 'The film stays as it is, and the places hang on a thread under it, one below the other. Easy to follow, and the longest of the four.',
+    evening: 'The film goes dark over the whole card, and what was found stands on it as light. The card keeps its size: nothing round it moves.',
+    pile: 'The words come first, large, on a leaf of paper; the film is small under them. Watch the other leaves slide out from beneath.',
+  },
   shows: '.found-films__list > :nth-child(2)',
   tile: { state: 'bakti, opened' },
   uses: { corner: '/study/talks?found=corner' },

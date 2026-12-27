@@ -1,8 +1,4 @@
 /* A page of the site (PageParts.jsx): its picture, and beside it its parts */
-.page-head__back {
-  display: none;
-}
-
 .page-head__says {
   margin-top: 2px;
   color: var(--ink-2);
@@ -22,7 +18,7 @@
 
 .page-part-row {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto;
+  grid-template-columns: 116px minmax(0, 1fr);
   align-items: center;
   gap: 14px;
   padding: 6px 10px 6px 6px;
@@ -30,7 +26,9 @@
 }
 
 .page-part-row__picture {
-  height: 64px;
+  height: 76px;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .page-part-row:is(:hover, [data-lit]) {

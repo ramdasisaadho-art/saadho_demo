@@ -17,6 +17,13 @@ export default {
     beads: 'Moments along the film',
     over: 'Words on the darkened film',
   },
+  notes: {
+    leaf: 'The film shrinks into the corner, and every place where the word is said stands where it was. The card keeps its size, so its neighbours don’t move.',
+    row: 'A sheet opens under all the films of the row, as wide as the page. The most room for words; look whether its small corner is enough to say which film it is of.',
+    ways: 'What was found is sorted: what it is about, what is said, its subject, one at a time. Tidy, but you see only one kind until you press another.',
+    beads: 'Points of light along the film show where in the talk the word is said. Press one and read it; watch the light glide to the next.',
+    over: 'The film goes dark and the words stand on it, large, one at a time. Nothing else moves, but you go through them with the arrows.',
+  },
   shows: {
     leaf: '.found-films__list > :nth-child(1)',
     row: '.found-films__list > :nth-child(-n + 3)',

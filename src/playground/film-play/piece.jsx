@@ -8,10 +8,11 @@ export default {
   part: ['talks/play-sign', 'talk/play-sign'],
   tab: 'The sign',
   names: { own: 'Dark glass, cream sign' },
+  notes: 'The same on every film of the site. Go near it: the dark glass turns to clay, and the sign leans on a little.',
   uses: '/talks',
   on: ['paper', 'night'],
   states: { 'at rest': {}, near: { as: 'hover' }, pressed: { as: 'hover active' }, 'by keyboard': { as: 'focus-visible' }, 'watched in part': { done: 40 } },
   ways: [['at rest', 'near'], ['near', 'pressed'], ['near', 'at rest']],
   wide: true,
-  draw: ({ done }) => <div style={{ maxWidth: '36rem', marginInline: 'auto' }}><Film talk={talk} film={film} label="Play" done={done} soon /></div>,
+  draw: ({ done }) => <div style={{ maxWidth: '19rem', marginInline: 'auto' }}><Film talk={talk} film={film} label="Play" done={done} soon /></div>,
 };

@@ -42,6 +42,11 @@ export default {
   part: ['talks/pill'],
   tab: 'The field that opens',
   names: { middle: 'Grows wide from the middle', line: 'With the brush’s line', within: 'Stays as wide as the pill' },
+  notes: {
+    middle: 'Press the pill: it grows to both sides from its middle until there is room to write. Watch that the lens and the × arrive calmly.',
+    line: 'It grows the same way, and a brush line is drawn under the words: it says that one writes here.',
+    within: 'It opens without growing, so nothing in the header moves. Look whether longer words have enough room.',
+  },
   tile: { width: 560, state: 'open' },
   uses: { middle: ['/talks', '/study/talks?bar=pebble'] },
   on: ['paper', 'sand'],

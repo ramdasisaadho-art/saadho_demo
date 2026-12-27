@@ -1,0 +1,103 @@
+/* A version on a screen of some width, or on three beside each other (OnScreen.jsx) */
+.screens {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.screen {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.screen__glass {
+  position: relative;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-sm);
+}
+
+.screen__clip {
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.screen__window {
+  display: block;
+  max-width: none;
+  border: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.screen__window[data-ready] {
+  opacity: 1;
+}
+
+/* The hand that pulls doesn't fall into it */
+.screen__window[data-pulled] {
+  pointer-events: none;
+}
+
+.screen__edge {
+  position: absolute;
+  top: 0;
+  right: -18px;
+  bottom: 0;
+  width: 26px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.screen__edge::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 22px);
+  right: 5px;
+  width: 5px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--clay-300);
+}
+
+.screen__edge:is(:hover, :active)::after {
+  background: var(--clay-600);
+}
+
+.screen__change {
+  position: absolute;
+  inset-block: -6px;
+  border-left: 1.5px dashed var(--clay-300);
+  pointer-events: none;
+}
+
+.screen__change.is-near {
+  border-left: 2px solid var(--clay-600);
+}
+
+.screen__words {
+  min-height: 34px;
+  padding-top: 11px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.screen__wide {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.screen__to {
+  color: var(--ink);
+}
+
+.screen__to:hover {
+  color: var(--clay-600);
+}

@@ -22,6 +22,11 @@ export default {
   part: ['talks/subjects'],
   tab: 'Earlier ones',
   names: { dawn: 'Filled with dawn light', ember: 'Dark, with a gold rim', lamp: 'A flame and its glow' },
+  notes: {
+    dawn: 'The chosen one is filled with light from inside. Choose another and watch the light pass behind the row.',
+    ember: 'It stays dark and only its rim is gold: quieter, but harder to find at a glance.',
+    lamp: 'A small flame stands before the word, and its glow lies on the glass.',
+  },
   tile: { width: 620, state: 'Loneliness lit' },
   about: 'Subjects on beads of dark glass, the chosen one filled with light: the talks’ page had the first, until its beads were strung on a thread.',
   uses: {},
