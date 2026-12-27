@@ -75,14 +75,17 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
     stand in the middle; as one opens the names glide to the left, at their own heights, and its topics with their subjects come beside them, on the place's own
     line. Under 620px of room they unfold under it. Its home gives it the width of the second shape from the first, `PLACES_WIDE.open` less its own room at the
     sides (`placesWide.js`), stands still, and shows the middle of it, `PLACES_WIDE.closed` wide, while none is open: only its two sides move, at the pace `--opens`.
-    So the names go one straight way, and nothing on it has to be told of the home. On any ground (`--door-name`, `--door-hint`, `--door-on`). `TagsBeads` and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
+    So the names go one straight way, and nothing on it has to be told of the home. On any ground (`--door-name`, `--door-hint`, `--door-on`). The search's own glass (`SearchMenu`) and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
   - `PlaceTopics` is what is in one place: a line to each topic (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); under 440px a
     topic is one more step, and `subjects.all` before its subjects leads to all of its talks. `PlaceLines` is that by itself, for a head whose line of
     words turns into the places: there they are one row, `PlaceWords` (`FindLine`).
   - `useOpenPlace` says which of it is there to be seen, and `useUnfolds` moves it: what stands under what opens glides down, a line comes once there is room for it, and
     what folds goes by light. Its markup says what is what, `data-shifts` (to the side), `data-glides`, `data-unfolds`, `data-comes`; where it slides (`data-scrolls`) what opens is brought into sight.
   - `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what stands under
-    all of it glide down, and tells the ground how high it is (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
+    all of it glide down. `carryWord` takes the pressed word to its place in the row, or to its bead.
+- **A glass that grows into what it opens:** `useMenuRoom` says how high that is and may be, `useFoldsAsOneGoes` folds it as one scrolls on, `useUntilFolded` says
+  whether it is folding still. `useFromSeen` moves the parts of something that got another shape from where they are seen: for what the page's
+  scroll draws together too, which no CSS transition moves.
 - **`BeadRow`**: subjects strung on one gold thread, which is wound round the lit one. It says where the light is (`--at`, `--i`, `data-goes`, `--far`:
   `useGoes`), brings a lit bead into sight where the row slides (`useInSight`; before the first paint `litInSight.js`, which Talks.astro writes into the page),
   and has a last bead for a subject with none of its own, which comes and goes with it (`useLastComes`). How a bead is lit is its `look`:
@@ -125,7 +128,7 @@ The head `daybreak` is a sky with a title in its night. What else stands in it a
 | Part | What it is | The page's own |
 |---|---|---|
 | `tags` | how one comes to subjects quickly | `TagsBeads`: small beads of dark glass on a gold thread, in one row under the search; the thread is wound round the chosen one. Studied, the page's own until then: `TagsPlaces`, five names in the mist |
-| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchRise`: one pill with "Every subject"; pressed, the dawn rises into the title's place. Studied, the page's own until then: `SearchNight`, a field in the night |
+| `search` | the search at rest, and how it changes as it is pressed and written in | `SearchRise`: one pill with "Every subject", for which its glass grows; pressed, the dawn rises into the title's place. Studied, the page's own until then: `SearchNight`, a field in the night |
 | `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
 **Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchDeep.jsx`, `FiltersFold.jsx`) with its stylesheet, and
@@ -143,8 +146,9 @@ design isn't listed there.
 | `one` | what is on show, `{ name, … }`: the reader's own list, a subject or a place; `null` for everything |
 | `hint` | for `Search`: what the empty field says where the tags have what is chosen lit (`Tags.stays`): "Search in these 8 talks". `one` is then `null`, so it isn't said twice. `useHintComes` lets it come by light |
 | `places` | the five places, each `{ name, hint, topics, isOpen, open() }` (`usePlaces.js`) |
-| `openAll(e)` | opens the filters, given the event of the press; with `Tags.opens`, the five places among the tags, and closes them |
-| `every`, `lines` | with `Tags.opens`: what is open of them (`useEverySubject`), so a word that opens them says so (`EveryWord`, `isOpen`), and the ref for the room they stand in. Else `every` is `null` |
+| `openAll(e)` | opens the filters, given the event of the press; with `Search.opens`, the menu in the search's own glass, and closes it |
+| `every` | with `Search.opens`: what is open of the menu (`useEverySubject`), so a word that opens it says so (`EveryWord`, `isOpen`), with `isShown`, it is open or folding still, and `chosen`, the name of what is on show. Else `null` |
+| `carry(word, layer)` | takes a word that was pressed to where the tags say it (`Tags.lit`), drawn in `layer` on the way; nothing where they don't |
 | `finding` | the field is searched with (on a phone from the press on). Tags, count's line and films stay until there is an answer (`search.answered`), fade together, and then what is found comes (`search.finds`); the same way back. The head does all that |
 | `held`, `hold(true)` | the field is in use before anything is searched for: a design says so with `hold(true)`, where it grows or shows something at the press. It is false while `finding` is true, and ends with the search or as a subject is chosen. Emptied, the field stays in use where it was held |
 | `field` | the ref for the search's `<input>` |
@@ -166,9 +170,7 @@ design isn't listed there.
     and the new ones come (`useListTurn.js`), where they begin if one is further down. The count's line names the subject, and has
     "Show everything" beside it: that is how a finger takes a subject off (a press on the lit one does it too, but nothing on it says so). While something is found they stay in sight, and so does
     the sky, unless the search has their room (`Search.over`). They light what is on show, `one`, and let it go with `everything.link`.
-  - **`Tags.opens = true`** (`TagsBeads`): "Every subject", wherever it stands in the head, opens them among the tags and no sheet, on a phone too. The
-    sky sinks and the films glide by the height of `lines`, at the pace `--opens`. Writing, or another choice, closes them. The filters' sheet is
-    then only for a bar that stays and has nothing of its own to open.
+  - **`Tags.lit`** (`TagsBeads`): a selector of the word in them that says what is chosen, for `carry`.
   Given `everySaid`, the search holds that word, and the tags leave it out. `Tags.says = 6`: how many of `first` stand among them.
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
@@ -179,6 +181,11 @@ design isn't listed there.
     from `search.type`, the page's own search doesn't begin.
   - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
     a subject is chosen, where the search isn't in sight.
+  - **`Search.opens = true`** (`SearchRise`): "Every subject", wherever it stands in the head, opens in the search's own glass and no sheet, on a phone too. The
+    glass grows down out of the pill (`SearchMenu`), gets wider for the place that is open, and goes back the same way: by "Every subject" again, Esc, a press
+    beside it, a choice, or as one scrolls on. It lies over the page, and nothing there moves; the head has `is-choosing` meanwhile, and the bar waits
+    until it has folded. The field and the menu are two uses of one glass: writing folds the menu, and "Every subject" gives back the field that was pressed. What was
+    searched for stays, and a subject chosen then is searched in. The filters' sheet is then only for a bar that stays and has nothing of its own to open.
   - **`Search.More`**: a component of its own for more words, given what the search is given and `said`, how many of `first` the tags
     say already. It stands with the tags, goes up with them and fades with them; placed by `position: absolute; top: 100%` it is in
     the room that opens under them as the sky is lifted.

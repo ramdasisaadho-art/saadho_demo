@@ -44,8 +44,14 @@
   --gives: 0s;
 }
 
+/* From the title's place it comes down as the menu opens in it */
+.search-rise-root:has(.search-rise.is-used.has-menu) {
+  --sky: var(--unfold);
+}
+
 /* ---------- The pill ----------
-   All in it is laid out for its open width. At rest its ends stand `--grows` further in */
+   All in it is laid out for its open width; the glass for the widest it ever is, with a place open in its menu (SearchMenu.jsx).
+   How far its ends stand in from there is --ends, whatever it is just now */
 .find-daybreak__search:has(> .search-rise) {
   container-type: inline-size;
 }
@@ -54,24 +60,83 @@
   --wide: min(100cqw, 600px);
   --rest: 480px;
   --grows: max(0px, (var(--wide) - var(--rest)) / 2);
-  --in: var(--grows);
+  /* On a narrow screen it comes nearer to its edges for that */
+  --most: min(100cqw + 2 * (var(--gutter) - 8px), var(--places-wide));
+  /* The widest is wider than the open pill by so much at each end, and than the pill at rest */
+  --beyond: calc((var(--most) - var(--wide)) / 2);
+  --rests: calc(var(--beyond) + var(--grows));
+  --ends: var(--rests);
+  /* How the glass gets higher and lower with its menu, and how its ends and what goes with them move (useFromSeen) */
+  --pace: var(--fold);
+  --moves: var(--sky);
+  /* What the bar doesn't say has gone before the ends come to it; it comes back with them */
+  --lights: var(--dur-quick) var(--ease-tone);
+  /* …and how the places in it do (PlaceDoors) */
+  --opens: var(--unfold);
+  --round: calc(var(--field-h) / 2);
+  --dark: 70%;
   position: relative;
   width: var(--wide);
   height: var(--field-h);
   margin-inline: auto;
   translate: 0 0;
-  transition: translate var(--sky);
   color: var(--on-dark);
   text-align: start;
 }
 
 .search-rise.is-open {
-  --in: 0px;
+  --ends: var(--beyond);
   translate: 0 calc(-1 * var(--up));
 }
 
+.search-rise.has-menu {
+  --pace: var(--unfold);
+  --dark: 100%;
+  pointer-events: none;
+}
+
+.search-rise.is-wide {
+  --ends: 0px;
+}
+
+.search-rise:is(.has-menu, .is-open) {
+  --lights: var(--moves);
+}
+
+/* The glass gets wider and narrower with its menu; as the field is written in instead, with the sky */
+.search-rise.shows-menu:not(.is-open) {
+  --moves: var(--pace);
+}
+
+.search-rise.is-open {
+  --pace: var(--unfold);
+}
+
+/* With room at the side the places go a long way as it gets wider for one, and back: as slowly as in the bar's pebble */
+@container (min-width: 620px) {
+  .search-rise.widens {
+    --pace: var(--widen);
+    --moves: var(--pace);
+    --opens: var(--widen);
+  }
+}
+
 /* Two halves of the glass, each a whole pill cut at the middle, so the ends keep their round and their edge
-   as they draw apart */
+   as they draw apart; and as it grows down its corners are the pill's own */
+.search-rise__glass {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--beyond));
+  width: var(--most);
+  height: var(--field-h);
+  transform-origin: 50% calc(var(--field-h) / 2);
+  transition: height var(--pace);
+}
+
+.has-menu > .search-rise__glass {
+  height: calc(var(--field-h) + var(--menu-h, 0px));
+}
+
 .search-rise__glass > span {
   position: absolute;
   inset-block: 0;
@@ -92,18 +157,18 @@
   left: 0;
   width: 200%;
   border: 1px solid color-mix(in srgb, var(--cream-light) 40%, transparent);
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--night) 70%, transparent);
-  translate: var(--in) 0;
+  border-radius: var(--round);
+  background: color-mix(in srgb, var(--night) var(--dark), transparent);
+  translate: var(--ends) 0;
   transition:
-    translate var(--sky),
+    background-color var(--pace),
     border-color var(--dur) var(--ease-tone);
 }
 
 .search-rise__glass > :last-child::before {
   left: auto;
   right: 0;
-  translate: calc(-1 * var(--in)) 0;
+  translate: calc(-1 * var(--ends)) 0;
 }
 
 .search-rise:is(.is-open, :has(input:focus)) .search-rise__glass > span::before {
@@ -122,7 +187,7 @@
          before it comes to its place */
       --drawn: calc(var(--stands) - (var(--nav-h) + 7px - var(--bar-mid)) * 1.2);
       --from: max(0px, var(--drawn) - 150px);
-      --narrow: calc((var(--wide) - var(--bar-w, 200px)) / 2);
+      --narrow: calc((var(--most) - var(--bar-w, 200px)) / 2);
     }
 
     .goes-up .search-rise,
@@ -150,9 +215,12 @@
       animation-name: search-rise-in;
     }
 
-    .goes-up .search-rise__glass > :last-child::before,
-    .goes-up .search-rise__stop {
+    .goes-up .search-rise__glass > :last-child::before {
       animation-name: search-rise-back;
+    }
+
+    .goes-up .search-rise__stop {
+      animation-name: search-rise-stop;
     }
 
     .goes-up .search-rise__line {
@@ -170,6 +238,17 @@
 
     .goes-up .search-rise__said {
       animation-name: search-rise-goes, search-rise-hint;
+    }
+
+    /* With its menu open it is as wide as that, wherever the page is (useFromSeen) */
+    .goes-up .search-rise.has-menu,
+    .goes-up .has-menu > .search-rise__glass,
+    .goes-up .has-menu > .search-rise__glass > span::before,
+    .goes-up .has-menu > :is(.search-rise__line, .search-rise__stop),
+    .goes-up .has-menu > .search-rise__rest > *,
+    .goes-up .has-menu > .search-rise__rest > .search-rise__every::before,
+    .goes-up .has-menu > .search-rise__rest > .search-rise__every .pen-icon {
+      animation-name: none;
     }
   }
 }
@@ -199,6 +278,12 @@
   }
 }
 
+@keyframes search-rise-stop {
+  to {
+    translate: calc(var(--beyond) - var(--narrow)) 0;
+  }
+}
+
 /* The field's own magnifier stands 4px further in than the bar's */
 @keyframes search-rise-sign {
   to {
@@ -207,10 +292,10 @@
   }
 }
 
-/* What is said in it stands in what is laid out for its rest: `--grows` further in than its ends */
+/* What is said in it stands in what is laid out for its rest: `--rests` further in than its ends */
 @keyframes search-rise-hint {
   to {
-    translate: calc(var(--narrow) - var(--grows)) 0;
+    translate: calc(var(--narrow) - var(--rests)) 0;
   }
 }
 
@@ -230,9 +315,11 @@
 /* The sign and what is written go with the left end. At rest nothing beyond the pill's right end is pressed */
 .search-rise__line {
   position: relative;
-  clip-path: inset(0 calc(2 * var(--in)) 0 0);
-  translate: var(--in) 0;
-  transition: translate var(--sky);
+  left: calc(-1 * var(--beyond));
+  width: var(--most);
+  clip-path: inset(0 calc(2 * var(--ends)) 0 0);
+  translate: var(--ends) 0;
+  pointer-events: auto;
 }
 
 .search-rise__field {
@@ -241,6 +328,7 @@
   --field-ink: var(--on-dark);
   --field-quiet: var(--on-dark);
   --field-sign: var(--on-dark);
+  width: var(--wide);
   min-height: var(--field-h);
   padding-right: 56px;
   caret-color: var(--ochre);
@@ -261,6 +349,8 @@
   width: 44px;
   height: 44px;
   opacity: 0;
+  pointer-events: auto;
+  translate: calc(var(--beyond) - var(--ends)) 0;
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
@@ -291,8 +381,7 @@
   /* Where the field's words begin */
   padding-left: 53px;
   white-space: nowrap;
-  translate: calc(var(--in) - var(--grows)) 0;
-  transition: translate var(--sky);
+  translate: calc(var(--ends) - var(--rests)) 0;
 }
 
 .search-rise__said > span {
@@ -337,6 +426,10 @@
   padding-inline: 14px 16px;
   pointer-events: auto;
   transition: opacity var(--dur) var(--ease-tone) var(--rise-wait);
+}
+
+.is-wide .search-rise__every {
+  translate: var(--rests) 0;
 }
 
 .search-rise__every::before {
@@ -400,4 +493,11 @@
 
 .search-rise-more__words > li {
   padding-inline: calc(var(--between) / 2);
+}
+
+/* Reduced motion: the glass has its new shape at once */
+@media (prefers-reduced-motion: reduce) {
+  .search-rise-root .search-rise {
+    --pace: 0s;
+  }
 }

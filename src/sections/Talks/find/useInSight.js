@@ -9,9 +9,8 @@ const moves = ({ transitionProperty }) => !transitionProperty || MOVES.includes(
  * A row that slides brings what is lit into sight, clear of its soft edges (its scroll-padding), and no further than it
  * must. In the built page it is there before this is (litInSight.js).
  * row: a ref to what slides;  lit: which is lit, as a word: it is looked for again when that changes
- * isMiddle: it goes to the row's middle instead
  */
-export function useInSight(row, lit, { isMiddle = false } = {}) {
+export function useInSight(row, lit) {
   const isFirst = useRef(true);
   useEffect(() => {
     const el = row.current;
@@ -22,11 +21,12 @@ export function useInSight(row, lit, { isMiddle = false } = {}) {
       const room = el.getBoundingClientRect();
       const { left, right } = one.getBoundingClientRect();
       const edge = parseFloat(getComputedStyle(el).scrollPaddingInlineStart);
-      const toEdge = left < room.left + edge ? left - room.left - edge : Math.max(0, right - room.right + edge);
-      const by = isMiddle ? (left + right - room.left - room.right) / 2 : toEdge;
+      const by = left < room.left + edge ? left - room.left - edge : Math.max(0, right - room.right + edge);
       if (Math.abs(by) > 1) el.scrollBy({ left: by, behavior });
     };
-    const behavior = isFirst.current || prefersReducedMotion() ? 'instant' : 'smooth';
+    // While something lies over the row (BeadRow, `away`) it is brought there unseen, so a word that is on its way to it finds it
+    const isUnseen = getComputedStyle(el).opacity === '0';
+    const behavior = isFirst.current || isUnseen || prefersReducedMotion() ? 'instant' : 'smooth';
     isFirst.current = false;
     bring(behavior);
     // and again where it has opened further than there was row
@@ -34,5 +34,5 @@ export function useInSight(row, lit, { isMiddle = false } = {}) {
     return () => {
       isLeft = true;
     };
-  }, [row, lit, isMiddle]);
+  }, [row, lit]);
 }

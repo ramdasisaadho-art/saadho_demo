@@ -3,7 +3,10 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { EveryWord } from './EveryWord.jsx';
+import { PLACES_WIDE } from './placesWide.js';
 import { SearchField } from './SearchField.jsx';
+import { SearchMenu } from './SearchMenu.jsx';
+import { useFromSeen } from './useFromSeen.js';
 import { useHintComes } from './useHintComes.js';
 import { SubjectWords } from './SubjectWords.jsx';
 import { quickWords } from './quickWords.js';
@@ -12,14 +15,29 @@ import { useSearchInUse } from './useSearchInUse.js';
 import { useWordsThatFit } from './useWordsThatFit.js';
 import './search-rise.css';
 
+/** What moves as the pill gets another width, or goes up; and what the scroll draws together as it goes into the bar (search-rise.css). */
+const MOVES = {
+  ':scope': ['translate'],
+  '.search-rise__glass': ['scale'],
+  '.search-rise__glass > span::before': ['translate'],
+  '.search-rise__line': ['translate', 'clipPath'],
+  '.search-rise__stop': ['translate'],
+  '.search-rise__said': ['translate', 'opacity'],
+  '.search-rise__every': ['translate'],
+  '.search-rise__every::before': ['opacity'],
+  '.search-rise__every .pen-icon': ['opacity'],
+};
+
 /**
  * The head's search: one pill, which holds the field and "Every subject". At the press the title goes, and
  * the whole dawn, the pill and the words in the mist with it, rises into its place as one; in the room that opens
  * under the words, more of them come (SearchRise.More). The films stay where they are.
+ * "Every subject" lets the pill's own glass grow down into a menu of them, and get wider for what is in one of the five places
+ * (SearchMenu). Its first line stays the pill's: what is typed there folds the menu.
  * Everything in it is there all the time, so a press halfway turns it from where it is.
  * What it is given: src/sections/Talks/find/README.md, "Its parts".
  */
-export function SearchRise({ words, search, choose, places, one, hint, openAll, every, field, finding, held, hold, begin, close }) {
+export function SearchRise({ words, index, search, choose, places, one, hint, openAll, every, carry, field, finding, held, hold, begin, close }) {
   const root = useRef(null);
   const said = useRef(null);
   useHintComes(said, hint);
@@ -27,6 +45,12 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
   // What is found goes first, then the pill comes down with everything else
   const open = inUse || search.finds;
   const still = useOpensUnseen(root, open);
+  const hasMenu = Boolean(every?.isOpen);
+  const isWide = hasMenu && Boolean(every.place);
+  // Open already, it gets wider or narrower: another pace than as it opens or folds
+  const [shape, setShape] = useState({ hasMenu, isWide, widens: false });
+  if (shape.hasMenu !== hasMenu || shape.isWide !== isWide) setShape({ hasMenu, isWide, widens: hasMenu && shape.hasMenu });
+  useFromSeen(root, MOVES, `${open} ${hasMenu} ${isWide}`);
 
   // How far from its middle "Every subject" begins: from there it goes to where the bar has it (search-rise.css)
   useLayoutEffect(() => {
@@ -72,7 +96,9 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
   return (
     <div
       ref={root}
-      className={cx('search-rise', open && 'is-open', inUse && 'is-in-use', used && 'is-used', search.q && 'is-written')}
+      className={cx('search-rise', open && 'is-open', inUse && 'is-in-use', used && 'is-used', every?.isShown && 'shows-menu', hasMenu && 'has-menu', isWide && 'is-wide', shape.widens && 'widens', search.q && 'is-written')}
+      style={{ '--places-wide': `${PLACES_WIDE.open}px` }}
+      data-grows=""
       data-arrived={still ? 'still' : undefined}
       onFocus={(e) => {
         if (e.target !== field.current) return;
@@ -125,6 +151,7 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
           <EveryWord words={words} onClick={openAll} isOpen={every?.isOpen} />
         </span>
       </div>
+      {every?.isShown && <SearchMenu bar={root} {...{ every, carry, words, index, search, choose }} />}
     </div>
   );
 }
@@ -132,6 +159,7 @@ SearchRise.over = 'title';
 SearchRise.root = 'search-rise-root';
 SearchRise.saysEvery = true;
 SearchRise.goesUp = true;
+SearchRise.opens = true;
 SearchRise.More = MoreWords;
 
 /** More of the words, in the room that opens under the tags: as many as stand in one line, "Every subject" last.
