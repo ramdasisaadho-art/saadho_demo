@@ -118,9 +118,8 @@
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .goes-up .search-rise {
-      /* How far the page is scrolled as it stands in the bar's place, and as it is as narrow: in a header that
-         has the bar in its own line, before it comes to it */
-      --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
+      /* How far the page is scrolled as it is as narrow as the bar: in a header that has the bar in its own line,
+         before it comes to its place */
       --drawn: calc(var(--stands) - (var(--nav-h) + 7px - var(--bar-mid)) * 1.2);
       --from: max(0px, var(--drawn) - 150px);
       --narrow: calc((var(--wide) - var(--bar-w, 200px)) / 2);

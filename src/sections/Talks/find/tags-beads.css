@@ -94,7 +94,6 @@
 /* The bar comes to stand over them as the search goes up into it: the row goes by light before it is under that */
 @supports (animation-timeline: scroll()) {
   .goes-up .tags-beads > .bead-room {
-    --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
     /* Each by itself: see search-rise.css */
     animation-name: tags-beads-go;
     animation-timing-function: linear;

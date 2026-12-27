@@ -274,6 +274,11 @@
   outline-color: currentcolor;
 }
 
+.goes-up {
+  /* How far the page is scrolled as the field comes to the bar's place */
+  --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
+}
+
 .goes-up .find-daybreak__dock {
   transition: opacity var(--dur) var(--ease-tone);
 }
