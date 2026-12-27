@@ -10,6 +10,7 @@ import { PAGES } from '../../playground/tools/places.js';
     state: review                               review, progress or done
     area: Talks
     part: talks/found                           the part of the site it is about, as places.js has them; of one about none, left out
+    on: found-card/quiet                        which of the part's versions it is about, piece/version; of one about all of them, left out
     changed: 2026-12-27 10:59
     links:
       - { name: Search for "anger", to: "/talks?q=anger" }
@@ -107,7 +108,7 @@ function partOf(said, isKnown) {
 
 /**
  * What a file says, as far as it can be read, and what can't be: { mistakes: ['Its state is …'], title, state, area, part, oddPart: what is
- * wrong with its part, changed, links, pictures, references, ask, answers, words, feedback: [{ who, when, on, words }] }
+ * wrong with its part, on, changed, links, pictures, references, ask, answers, words, feedback: [{ who, when, on, words }] }
  * isKnown(part): whether there is such a part, where more are known than those of places.js
  */
 export function readLoosely(source, isKnown = isPart) {
@@ -145,6 +146,7 @@ export function readLoosely(source, isKnown = isPart) {
     state: STATES.includes(data.state) ? data.state : lines.state,
     area: text(data.area),
     ...partOf(text(data.part), isKnown),
+    on: text(data.on),
     changed: text(data.changed),
     links: each('links', (link) => {
       const [name, to] = [text(link.name), text(link.to)];
@@ -310,7 +312,7 @@ export function withoutLastEntry(source) {
 }
 
 /** A new file, of a title. words: what stands under its front matter */
-export function newFile(title, { state = 'progress', area = YOUR_OWN, part, words } = {}) {
-  const lines = { title: JSON.stringify(title), state, area: area && (area === YOUR_OWN ? area : inYaml(area)), part: part && inYaml(part), changed: now() };
+export function newFile(title, { state = 'progress', area = YOUR_OWN, part, on, words } = {}) {
+  const lines = { title: JSON.stringify(title), state, area: area && (area === YOUR_OWN ? area : inYaml(area)), part: part && inYaml(part), on: on && inYaml(on), changed: now() };
   return `---\n${Object.entries(lines).filter(([, value]) => value).map(([key, value]) => `${key}: ${value}\n`).join('')}---\n${words ? `${guarded(words)}\n` : ''}`;
 }

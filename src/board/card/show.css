@@ -1,7 +1,24 @@
 /* The version on show (Show.jsx), and what it is made of: one component in its frames (Layer.jsx), its screens (Screens.jsx, Screen.jsx) */
 .show {
   position: relative;
+}
+
+/* How high it may be, and how high it is close up: measured, never seen */
+.show__most {
+  position: absolute;
+  inset: 0 0 auto;
   height: var(--show-h);
+  pointer-events: none;
+}
+
+.show__most--close {
+  height: var(--close-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .show {
+    transition: height var(--dur-slow) var(--ease-calm);
+  }
 }
 
 .layer {
@@ -24,8 +41,17 @@
 .layer__close {
   height: 100%;
   border-radius: var(--r-md);
-  box-shadow: inset 0 0 0 1px var(--line);
   transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* Over what is in it, which would cover it */
+.layer__close::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
 }
 
 /* A window of a screen's own size, made small: its edge and its corners are as those of all else */

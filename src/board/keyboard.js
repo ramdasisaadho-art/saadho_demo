@@ -9,6 +9,8 @@ let holder = window;
 let had = null;
 
 function giveBack() {
+  // The frame that had it may be gone
+  if (holder?.closed) holder = window;
   if (holder !== window) {
     holder.focus();
     return;

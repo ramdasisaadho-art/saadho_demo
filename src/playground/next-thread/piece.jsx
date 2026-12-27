@@ -23,10 +23,10 @@ const drawn = (look) => ({ go, state, ...props }) => (
 export default {
   part: ['talk/after'],
   tab: 'Through the years',
-  names: { held: 'Thread hangs under the film', across: 'Thread crosses the film', level: 'Thread runs straight' },
+  names: { held: 'Thread hangs under the video', across: 'Thread crosses the video', level: 'Thread runs straight' },
   notes: {
-    held: 'The talks of one subject are beads on a thread, by year, and it hangs under the film. Pull the thread, or press a bead, to go through the years.',
-    across: 'The thread crosses the foot of the picture, so film and beads are one thing. It takes less height; look whether the beads can be seen on the picture.',
+    held: 'The talks of one subject are beads on a thread, by year, and it hangs under the video. Pull the thread, or press a bead, to go through the years.',
+    across: 'The thread crosses the foot of the picture, so video and beads are one thing. It takes less height; look whether the beads can be seen on the picture.',
     level: 'The thread is straight and stands still, with every bead and year in sight; only the light goes along it. The easiest to read, the least like a mala.',
   },
   about: 'What comes after a talk: its subject as a mala through the years.',

@@ -20,13 +20,13 @@ const near = (Asked) => ({ of = 'a plain reason' }) => (
 export default {
   part: ['talk/after'],
   tab: 'Questions',
-  names: { voice: 'Questions left, film right', flames: 'Film unfolds under its question', paper: 'Folded papers' },
+  names: { voice: 'Questions left, video right', flames: 'Video unfolds under its question', paper: 'Folded papers' },
   notes: {
-    voice: 'The questions stay at the left, and the film at the right changes with the one you press. Nothing moves up or down.',
-    flames: 'The film opens under its own question, and the others make room. Watch the small flames: the one that is open burns.',
+    voice: 'The questions stay at the left, and the video at the right changes with the one you press. Nothing moves up or down.',
+    flames: 'The video opens under its own question, and the others make room. Watch the small flames: the one that is open burns.',
     paper: 'Each question is a folded paper. The clearest that it can be opened, and the heaviest to look at.',
   },
-  about: 'Questions other seekers brought. One is pressed, and the film that answers it unfolds under it.',
+  about: 'Questions other seekers brought. One is pressed, and the video that answers it unfolds under it.',
   uses: { voice: '/study/talks/the-mask-has-become-your-identity?next=asked' },
   tile: { width: 900 },
   on: ['paper', 'sand'],

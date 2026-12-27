@@ -1,14 +1,19 @@
-/* What is said on a card (Talk.jsx): one narrow column, whatever room it is given */
+/* One task of a card (Talk.jsx): narrow, whatever room it is given */
 .talk {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
   max-width: var(--measure);
   overflow-wrap: anywhere;
 }
 
+.talk--said {
+  gap: 20px;
+}
+
 .talk__title {
+  margin-bottom: -6px;
   text-wrap: balance;
 }
 
@@ -47,14 +52,27 @@
   rotate: 135deg;
 }
 
+.talk__small {
+  color: var(--ink-3);
+}
+
 .talk__others {
-  padding-top: 8px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
+.talk__others > ul {
+  list-style: none;
+}
+
 .talk__other {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 14px;
-  padding: 4px 0 18px 16px;
+  margin-top: 8px;
+}
+
+.talk__other > .talk__small {
+  flex: none;
 }

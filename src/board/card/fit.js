@@ -45,7 +45,7 @@ const areaOf = (screens, { places }) => places.reduce((sum, { room, scale, tall 
 
 /**
  * screens: [{ room, wide, tall, isWhole: a window with an end, always seen whole }], the narrowest first
- * Returns { phone: { x, y, scale, tall: how much of it is seen } }. Three that are flat stand in two rows, the laptop's under the others: they are larger so.
+ * Returns { places: { phone: { x, y, scale, tall: how much of it is seen } }, high: what all of it takes }. Three that are flat stand in two rows, the laptop's under the others: they are larger so.
  */
 export function fit(screens, { width, height }) {
   const one = height - NAME;
@@ -59,6 +59,5 @@ export function fit(screens, { width, height }) {
     ways.push({ places: [...first.places, ...second.places.map((place) => ({ ...place, y: place.y + first.high }))], high: first.high + second.high });
   }
   const best = ways.reduce((a, b) => (areaOf(screens, b) > areaOf(screens, a) ? b : a));
-  const top = Math.max(0, (height - best.high) / 2);
-  return Object.fromEntries(best.places.map(({ room, ...place }) => [room, { ...place, y: place.y + top }]));
+  return { places: Object.fromEntries(best.places.map(({ room, ...place }) => [room, place])), high: best.high };
 }

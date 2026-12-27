@@ -24,7 +24,7 @@ const hadHand = (win) => performance.now() - (hands.get(win) ?? -COMES) < COMES;
  * One component, in its frames, close up or on screens. Another of its versions comes in the same frames: they fade, change, and come back.
  * id: useLayers' name of it;  isOn: it is seen;  isLeaving: another has come in its place;  onReady(id): it has been measured, and can be seen
  */
-export function Layer({ id, piece, version, look, address, size, stage, hrefOf, isOn, isLeaving, onReady: onCome, onHear }) {
+export function Layer({ id, piece, version, look, address, size, high, stage, hrefOf, isOn, isLeaving, onReady: onCome, onHear }) {
   const root = useRef(null);
   const onReady = useCallback(() => onCome(id), [onCome, id]);
   // While it changes it stays as it was
@@ -78,7 +78,7 @@ export function Layer({ id, piece, version, look, address, size, stage, hrefOf, 
       {isWrong && <LastPicture piece={piece.name} version={shown} />}
       {look.view === CLOSE
         ? <CloseUp {...own} address={address} to={chooses} onShape={onReady} className="layer__close" />
-        : <Screens {...own} {...{ size, hrefOf }} onSettled={onReady} />}
+        : <Screens {...own} {...{ size, high, hrefOf }} onSettled={onReady} />}
     </div>
   );
 }

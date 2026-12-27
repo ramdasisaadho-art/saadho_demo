@@ -17,7 +17,7 @@ function roundsOf(entries) {
 }
 
 /** What was said and what was done about it. The last of it is seen, down to an answer; what came before opens at a press. */
-export function Said({ entries, card }) {
+export function Said({ entries, card, task }) {
   const [isWhole, setWhole] = useState(false);
   const rounds = roundsOf(entries).reverse();
   const last = rounds[0].some(({ who }) => who !== YOU) ? 1 : 2;
@@ -26,7 +26,7 @@ export function Said({ entries, card }) {
     <div className="said-on">
       {shown.map((round) => (
         <ol key={round[0].i} className="said-on__round">
-          {round.map(({ i, ...entry }) => <Entry key={i} entry={entry} card={card} />)}
+          {round.map(({ i, ...entry }) => <Entry key={i} entry={entry} card={card} task={task} />)}
         </ol>
       ))}
       {rounds.length > last && <button type="button" className="talk__more t-meta" aria-expanded={isWhole} onClick={() => setWhole(!isWhole)}><span className="chevron" aria-hidden="true" />{isWhole ? 'Only the last' : 'Earlier'}</button>}
@@ -34,11 +34,11 @@ export function Said({ entries, card }) {
   );
 }
 
-function Entry({ entry: { who, when, on, words, tree }, card }) {
+function Entry({ entry: { who, when, on, words, tree }, card, task }) {
   return (
     <li className="said-on__one t-body-s">
       <p className="said-on__who t-meta">
-        <span className="t-strong">{who}</span> {when && sayWhen(when)}{on && (card.versions.length > 1 || !card.versions.some(({ id }) => id === on)) && <>, <OnVersion id={on} card={card} /></>}
+        <span className="t-strong">{who}</span> {when && sayWhen(when)}{on && (card.versions.length > 1 || !card.versions.some(({ id }) => id === on)) && <>, <OnVersion id={on} card={card} task={task} /></>}
       </p>
       {tree ? <Words tree={tree} /> : <AsWritten words={words} />}
     </li>
@@ -46,7 +46,7 @@ function Entry({ entry: { who, when, on, words, tree }, card }) {
 }
 
 /** The version something was said about: a press shows it, if it is there still. */
-function OnVersion({ id, card }) {
+function OnVersion({ id, card, task }) {
   const version = card.versions.find((one) => one.id === id);
-  return version ? <a className="said-on__which" {...chooses(cardAt(card.key, id))}>about “{version.name}”</a> : <>about a version that is gone</>;
+  return version ? <a className="said-on__which" {...chooses(cardAt(card.key, { task: task.name, version: id }))}>about “{version.name}”</a> : <>about a version that is gone</>;
 }
