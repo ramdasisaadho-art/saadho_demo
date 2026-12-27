@@ -1,0 +1,38 @@
+/* Tried: the five doors in a column, and at its right the lines of the open one, the first from the beginning
+   (EverySubject.jsx, 'beside'). Where they have no room for it they lie as on the site */
+@container (min-width: 730px) {
+  .lies-beside .place-doors__all {
+    display: grid;
+    --names: max-content;
+    --names-gap: 8px;
+    grid-template: repeat(var(--places), auto) 1fr / 160px minmax(0, 1fr);
+    column-gap: 26px;
+  }
+
+  .lies-beside .place-doors__one {
+    display: contents;
+  }
+
+  .lies-beside .place-doors__door {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .lies-beside .place-doors__door .pen-icon {
+    grid-area: 1 / 2;
+  }
+
+  /* It points to what it opens */
+  .lies-beside .place-doors__door .pen-icon[class] {
+    rotate: -90deg;
+  }
+
+  .lies-beside .place-doors__hint {
+    display: none;
+  }
+
+  .lies-beside .place-doors__lines {
+    grid-area: 1 / 2 / -1 / auto;
+    padding-top: 4px;
+  }
+}
