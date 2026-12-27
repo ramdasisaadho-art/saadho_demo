@@ -1,7 +1,7 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { TABBAR_HIDDEN } from '#lib/breakpoints.js';
-import { useHydrated, useMediaQuery, useScrollState, useSurfaceUnder } from '#lib/hooks.js';
+import { useMediaQuery, useScrollState, useSurfaceUnder } from '#lib/hooks.js';
 import { island } from '#lib/island.jsx';
 import { usePreviewNow, usePreviewPerson } from '#lib/preview.js';
 import { sessionStatus, upcomingSatsangs } from '#lib/satsang.js';
@@ -11,6 +11,14 @@ import { headerCoveredAt, originOf } from './menu/ripple.js';
 import { NavContentContext, completed } from './navContent.js';
 import { TabBar } from './tabbar/TabBar.jsx';
 import { useNavLayout } from './useNavLayout.js';
+
+// Whether all of the page has arrived. The header's script may start before it has, on a slow line, and what stands at the
+// page's end isn't there to be found until then
+const onArrival = (tell) => {
+  document.addEventListener('readystatechange', tell);
+  return () => document.removeEventListener('readystatechange', tell);
+};
+const usePageArrived = () => useSyncExternalStore(onArrival, () => document.readyState !== 'loading', () => false);
 
 /**
  * Everything that stands round a page and moves together: the header, the phone menu and the bottom
@@ -27,7 +35,7 @@ import { useNavLayout } from './useNavLayout.js';
  */
 export function SiteChrome({ nav: content, section, address }) {
   const nav = useMemo(() => completed(content), [content]);
-  const hydrated = useHydrated();
+  const arrived = usePageArrived();
   const { user, signIn, signOut } = usePreviewPerson();
   const now = usePreviewNow();
   // From Sunday 7:30 AM IST, as the doors open, until the Satsang ends
@@ -71,8 +79,8 @@ export function SiteChrome({ nav: content, section, address }) {
   );
 
   useLayoutEffect(() => {
-    document.getElementById('page').inert = menuOpen;
-  }, [menuOpen]);
+    if (arrived) document.getElementById('page').inert = menuOpen;
+  }, [arrived, menuOpen]);
   // Closed with the ×, which then goes out of sight: focus moves on to the bar's Menu
   useLayoutEffect(() => {
     if (!menuOpen && menuInBar && document.activeElement === burgerRef.current) {
@@ -98,7 +106,7 @@ export function SiteChrome({ nav: content, section, address }) {
         menuInBar={menuInBar}
         pulse={menuOpen ? menuPulse : null}
       />
-      {hydrated &&
+      {arrived &&
         createPortal(
           <>
             <MenuOverlay
