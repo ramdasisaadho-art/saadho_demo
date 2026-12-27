@@ -210,7 +210,7 @@
   --type-hindi-lh: 1.7;
   --type-hindi-weight: 300;
   /* A name or a question in Hindi, set in a role of the page's: a line or two at that role's own size. Its letters reach higher and
-     lower than the serif's, so it takes this line height, on `:lang(hi)`. These two are all there are */
+     lower than the serif's, so it takes this line height, on `:lang(hi)`. There is no third, but the reading sheet's own (flow-sheet.css) */
   --type-hindi-line-lh: 1.5;
 
   /* The sans at its strong weight: a small word you act on, a field's name (.t-strong) */

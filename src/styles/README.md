@@ -21,7 +21,8 @@ The class goes in the JSX. The serif names and speaks; the sans is read and pres
 | a note under a call, a hint, a field's name | `t-body-s`, `t-meta` | 15 |
 
 Hindi: a passage is `t-hindi` beside its role, with a line height of `--type-hindi-lh` (1.7). A name or a question in Hindi keeps its
-role and takes `--type-hindi-line-lh` (1.5), on `:lang(hi)`. There is no third. A colour is never part of a role.
+role and takes `--type-hindi-line-lh` (1.5), on `:lang(hi)`. There is no third, but the reading
+sheet's own, which is read for many minutes. A colour is never part of a role.
 
 ## What lies between what
 
