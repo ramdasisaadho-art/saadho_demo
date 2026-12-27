@@ -1,0 +1,78 @@
+/* index: the few words of a place give way to its topics, which stand where they stood, on the place's own line; the subjects
+   have the third edge. Read as a book's index is. The topics come from the top down, their subjects after them from the left */
+.menu-index {
+  --names: 154px;
+  --between: 14px;
+  /* The few words have gone from their place */
+  --comes-wait: 90ms;
+  --comes-step: 26ms;
+}
+
+/* What goes on in a second line stands closer to its first than to the next topic */
+.menu-index .subject-menu__one {
+  min-height: 30px;
+}
+
+.menu-index .subject-menu__words > li {
+  --comes-from: -8px 0;
+}
+
+.menu-index .subject-menu__topic {
+  display: grid;
+  grid-template-columns: var(--third, 204px) minmax(0, 1fr);
+  padding-block: 3px;
+}
+
+/* While one is open, the others' few words are a little paler than what is in it */
+.menu-index[data-opened] .subject-menu__place:not([data-open]) .subject-menu__hint {
+  opacity: 0.8;
+}
+
+@container (min-width: 700px) {
+  /* It begins on the place's own line */
+  .menu-index .subject-menu__place {
+    display: flow-root;
+    min-height: var(--row);
+  }
+
+  .menu-index .subject-menu__room {
+    margin: calc(-1 * var(--row)) 0 0 var(--names);
+    pointer-events: none;
+  }
+
+  .menu-index .subject-menu__one {
+    pointer-events: auto;
+  }
+
+  .menu-index .subject-menu__topics {
+    padding-top: calc((var(--row) - var(--line)) / 2 - 0.5px);
+  }
+}
+
+/* On a narrow paper they stand under the place's name; the places' few words keep to the subjects' edge */
+@container (min-width: 440px) and (max-width: 699px) {
+  .menu-index .subject-menu__all {
+    --names: 198px;
+    --third: 198px;
+    --between: 12px;
+  }
+}
+
+@container (min-width: 900px) {
+  .menu-index .subject-menu__all {
+    --names: 190px;
+    --third: 224px;
+    --between: 22px;
+  }
+}
+
+@container (max-width: 439px) {
+  .menu-index .subject-menu__all {
+    --one-by-one: 1;
+  }
+
+  .menu-index .subject-menu__topic {
+    display: block;
+    padding-block: 0;
+  }
+}

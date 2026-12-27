@@ -1,0 +1,60 @@
+/* first: a place opens to its topics alone, which stand where its few words stood; the one under the hand has its subjects at its
+   right. Where there is no room for that, or no hand, a press on a topic unfolds them under it */
+.menu-first {
+  --names: 204px;
+  /* The few words have gone from their place */
+  --comes-wait: 90ms;
+  --comes-step: 24ms;
+}
+
+.menu-first .subject-menu__words > li {
+  --comes-from: -8px 0;
+}
+
+@container (max-width: 659px) {
+  .menu-first .subject-menu__all {
+    --one-by-one: 1;
+  }
+}
+
+@container (min-width: 660px) {
+  /* It begins on the place's own line */
+  .menu-first .subject-menu__place {
+    display: flow-root;
+    min-height: var(--row);
+  }
+
+  .menu-first .subject-menu__room {
+    margin: calc(-1 * var(--row)) 0 0 var(--names);
+    pointer-events: none;
+  }
+
+  .menu-first .subject-menu__topics {
+    padding-top: calc((var(--row) - var(--line)) / 2 + 1px);
+    /* The longest list has room, so nothing moves as another is shown */
+    min-height: calc(var(--row) + 4 * var(--line) + var(--after));
+  }
+
+  .menu-first .subject-menu__one {
+    pointer-events: auto;
+  }
+
+  .menu-first .subject-menu__heading {
+    display: flex;
+    width: 230px;
+  }
+
+  .menu-first .subject-menu__in {
+    position: absolute;
+    top: calc((var(--row) - var(--line)) / 2 + 1px);
+    left: 230px;
+  }
+
+  .menu-first .subject-menu__words {
+    flex-direction: column;
+  }
+
+  .menu-first [data-shown] > .subject-menu__heading {
+    color: var(--line-on);
+  }
+}

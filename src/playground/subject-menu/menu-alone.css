@@ -1,0 +1,62 @@
+/* alone: while one is open the others step back: paler, closer together, and without their few words. What is in it has the whole
+   width, each topic over its subjects, and comes by light, word after word */
+.menu-alone {
+  --between: 15px;
+  --comes-from: 0 0;
+  --comes-step: 38ms;
+  --comes: var(--dur-slow) var(--ease-tone);
+}
+
+.menu-alone[data-opened] .subject-menu__place:not([data-open]) > .subject-menu__door {
+  min-height: 38px;
+}
+
+.menu-alone[data-opened] .subject-menu__place:not([data-open]) .subject-menu__said {
+  opacity: 0.62;
+}
+
+.menu-alone[data-opened] .subject-menu__hint {
+  opacity: 0;
+  transition: opacity 120ms var(--ease-tone);
+}
+
+.menu-alone [data-open] .subject-menu__name > .subject-menu__said {
+  scale: 1.16;
+  transition-duration: var(--dur), var(--dur-slow), var(--dur-unfold);
+}
+
+.menu-alone .subject-menu__topics {
+  display: grid;
+  gap: 10px 16px;
+  padding-block: 4px 18px;
+}
+
+.menu-alone .subject-menu__one {
+  min-height: 30px;
+}
+
+@media (hover: hover) {
+  .menu-alone[data-opened] .subject-menu__door:is(:hover, :focus-visible) .subject-menu__said {
+    opacity: 1;
+  }
+}
+
+@container (min-width: 440px) {
+  .menu-alone .subject-menu__topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 439px) {
+  .menu-alone[data-opened] .subject-menu__place:not([data-open]) > .subject-menu__door {
+    min-height: 44px;
+  }
+
+  .menu-alone[data-opened] .subject-menu__hint {
+    display: none;
+  }
+
+  .menu-alone .subject-menu__one {
+    min-height: 38px;
+  }
+}

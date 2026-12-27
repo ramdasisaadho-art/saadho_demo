@@ -1,0 +1,54 @@
+/* brush: a line of the brush is drawn down at the left of what is open, and holds it together; its topics and subjects stand
+   a little further in. They come as the brush passes them */
+.menu-brush {
+  --in: 22px;
+  /* The subjects stand under the places' few words */
+  --names: 222px;
+  --comes-from: 0 0;
+}
+
+.menu-brush .subject-menu__room {
+  padding-left: var(--in);
+}
+
+.menu-brush .subject-menu__topics[data-away] {
+  left: var(--in);
+}
+
+.menu-brush .subject-menu__topic {
+  display: grid;
+  grid-template-columns: calc(var(--names) - var(--in)) minmax(0, 1fr);
+}
+
+.menu-brush .subject-menu__room::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto calc(var(--after) + 4px) 1px;
+  width: 3px;
+  background: var(--line-on);
+  opacity: 0;
+  /* The brush: it sets down with some ink, and lifts */
+  clip-path: polygon(20% 0, 80% 1%, 100% 22%, 78% 55%, 88% 80%, 55% 100%, 30% 82%, 0 45%, 18% 20%);
+  transform: scaleY(calc(1 - var(--motion)));
+  transform-origin: 0 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.menu-brush [data-open] > .subject-menu__room::before {
+  opacity: 0.55;
+  transform: none;
+  transition:
+    transform var(--opens),
+    opacity var(--dur) var(--ease-tone);
+}
+
+@container (max-width: 439px) {
+  .menu-brush .subject-menu__all {
+    --in: 18px;
+  }
+
+  .menu-brush .subject-menu__topic {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 6px;
+  }
+}
