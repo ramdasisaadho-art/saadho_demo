@@ -14,7 +14,7 @@ const LEAST = 170;
 
 /**
  * A version in a window as wide as that screen's, made small to fit its place. It is seen where it comes to first, so that there is room for it from the
- * beginning, and plays what it is about once all the screens are there (isSettled).
+ * beginning, and plays what it is about once all the screens one sees are there (isSettled).
  * isHidden: it isn't to be seen yet;  place: { x, y, scale, tall } (fit.js);  onTell(room, { of: the version, tall }): it stands, and needs so much
  */
 export function Screen({ room, piece, version, look, place, isShown, isSettled, isHidden, join, rank, onTell, onHear }) {

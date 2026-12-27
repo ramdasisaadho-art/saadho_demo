@@ -8,10 +8,12 @@ import { repeatFrom } from './repeat.js';
 import { Screen } from './Screen.jsx';
 
 const ROOMS = Object.keys(SCREENS);
+/** What was asked for has played by then (ms). */
+const LATER = 1200;
 
 /**
  * A version on a phone, a tablet and a laptop beside each other, or on the one that was asked for, large. What a hand does on one happens on the
- * others (repeat.js). One that was on show stays alive behind the others, in the same state, and is there at once when it is asked for again.
+ * others (repeat.js). Of one alone the others come after it, and stay alive behind it: they do the same, and are there at once when they are asked for.
  * size: the room there may be;  high: how high it is (Show.jsx): they stand in its middle;  hrefOf(view): the address of a screen;  onSettled(): all are loaded and measured
  */
 export function Screens({ piece, version, look, size, high, join, rank, onHear, hrefOf, onSettled }) {
@@ -33,6 +35,12 @@ export function Screens({ piece, version, look, size, high, join, rank, onHear, 
     if (look.state === look.ownState) rooms.forEach((room) => rememberTall(piece, version, room, told[room].tall));
     onSettled();
   }, [isSettled, version, onSettled]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!isSettled || been.length === ROOMS.length) return undefined;
+    const later = setTimeout(() => setBeen(ROOMS), LATER);
+    return () => clearTimeout(later);
+  }, [isSettled, been]);
 
   const windows = useRef(new Map());
   const heard = useRef(new WeakSet());
@@ -61,7 +69,7 @@ export function Screens({ piece, version, look, size, high, join, rank, onHear, 
   return (
     <>
       {ROOMS.filter((room) => been.includes(room)).map((room) => (
-        <Screen key={room} {...{ room, piece, version, look, join, rank }} isShown={rooms.includes(room)} isSettled={isSettled} isHidden={seen !== version || told[room]?.of !== version} place={last.current[room]} onTell={tell} onHear={(what, detail) => hear(room, what, detail)} />
+        <Screen key={room} {...{ room, piece, version, look, join, rank }} isShown={rooms.includes(room)} isSettled={isSettled && told[room]?.of === version} isHidden={seen !== version || told[room]?.of !== version} place={last.current[room]} onTell={tell} onHear={(what, detail) => hear(room, what, detail)} />
       ))}
       <nav className="screen-names t-meta" aria-label="Screens" style={line === null ? undefined : { top: line }} data-row={line === null ? undefined : ''}>
         {ROOMS.map((room) => {
