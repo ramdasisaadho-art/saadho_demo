@@ -3,7 +3,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
-import { TurningYear } from '#sections/Talks/bar/TurningYear.jsx';
+import { Turns } from '#sections/Talks/bar/Turns.jsx';
 import { useMonth } from '#sections/Talks/bar/useReading.js';
 import './bar-words.css';
 
@@ -69,5 +69,5 @@ export function BarWords({ now, change, onChange, className }) {
 /** The year of the talk one looks at, where the way through the list doesn't say it. */
 function Told({ within, talks }) {
   const year = useMonth({ within, talks })?.slice(0, 4);
-  return year && <span className="bar-words__told t-heading"><TurningYear year={year} /></span>;
+  return year && <span className="bar-words__told t-heading"><Turns is={year}>{year}</Turns></span>;
 }

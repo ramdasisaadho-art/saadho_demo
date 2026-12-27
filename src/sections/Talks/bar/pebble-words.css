@@ -16,11 +16,25 @@
   translate: var(--x, 0) var(--line-y, 0);
   opacity: 0;
   --pen: 13px;
-  transition: translate var(--pace);
+  transition:
+    translate var(--pace),
+    opacity var(--word-goes);
 }
 
 .pebble__one[data-has] {
   opacity: 1;
+  transition:
+    translate var(--pace),
+    opacity var(--word-comes);
+}
+
+.pebble__one[data-kind='years'] {
+  font-variant-numeric: tabular-nums;
+}
+
+.pebble__said {
+  display: flex;
+  align-items: center;
 }
 
 .pebble__word {
@@ -37,7 +51,7 @@
 }
 
 /* The year is read first; what isn't chosen stands back */
-.pebble__one:not([data-kind='years'], [data-chosen]) {
+.pebble__one:not([data-kind='years']) .pebble__said:not([data-chosen]) {
   color: var(--quiet);
 }
 
@@ -82,7 +96,7 @@
 }
 
 /* ---------- Less room ---------- */
-[data-signs]:not([data-signs='0']) .pebble__one[data-kind='ways']:not([data-chosen]) {
+[data-signs]:not([data-signs='0']) .pebble__one[data-kind='ways'] .pebble__said:not([data-chosen]) {
   & .pebble__names {
     position: absolute;
     right: 0;
@@ -113,7 +127,7 @@
     display: none;
   }
 
-  & .pebble__one[data-chosen] {
+  & .pebble__said[data-chosen] {
     --type-body-s-size: var(--type-meta-size);
     --type-body-s-lh: 1.25;
   }

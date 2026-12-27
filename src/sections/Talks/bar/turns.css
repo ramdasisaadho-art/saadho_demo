@@ -1,0 +1,23 @@
+/* What turns into the next (Turns.jsx): light only. In the pebble it has the pebble's times for a word */
+.turns {
+  position: relative;
+  display: inline-flex;
+}
+
+.turns__one {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--word-comes, var(--dur-slow) var(--ease-tone) var(--dur-quick));
+}
+
+@starting-style {
+  .turns__one {
+    opacity: 0;
+  }
+}
+
+.turns__one[data-goes] {
+  position: absolute;
+  opacity: 0;
+  transition: opacity var(--word-goes, var(--dur) var(--ease-tone));
+}
