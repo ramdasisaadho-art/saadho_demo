@@ -1,0 +1,84 @@
+/* It wakes as one comes near (CardWakes.jsx) */
+.card-wakes .face__in {
+  --disc: 48px;
+}
+
+.card-wakes .face__length {
+  display: none;
+}
+
+.card-wakes__when {
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
+}
+
+.card-wakes__door {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--film-h) - var(--disc) - 12px);
+  right: 12px;
+  left: calc(var(--disc) + 20px);
+  height: var(--disc);
+  color: var(--cream-light);
+  text-align: left;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+/* The sign to play's own glass, across from it */
+.card-wakes__disc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border: 1px solid var(--frost-edge);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  pointer-events: auto;
+}
+
+/* As long as it can be from the start, and at rest seen only as far as the disc, which lies on its end */
+.card-wakes__ribbon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--disc) + 10px) 0 20px;
+  background: color-mix(in srgb, var(--shade) 62%, transparent);
+  backdrop-filter: var(--frost-filter);
+  clip-path: inset(0 0 0 calc((100% - var(--disc)) * (1 - var(--face-near, 0))) round var(--r-pill));
+  opacity: var(--face-near, 0);
+  transition:
+    clip-path var(--dur-slow) var(--ease-unfold),
+    opacity var(--dur) var(--ease-tone) calc((1 - var(--face-near, 0)) * var(--dur-release));
+}
+
+.card-wakes__asked {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 50px), transparent);
+}
+
+.card-wakes.is-open .card-wakes__door {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.card-wakes .face-rises__slot {
+  margin-top: 14px;
+}
+
+@media (hover: hover) {
+  .card-wakes__door:hover {
+    --near: 1;
+  }
+}

@@ -1,0 +1,33 @@
+/* Its door says what lies behind it (CardNamed.jsx) */
+.card-named__door {
+  --lines-size: 16px;
+  --line-at: 1px;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 9px;
+  min-height: 44px;
+  margin-block: -4px -8px;
+  color: var(--clay-600);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-named__name {
+  position: relative;
+}
+
+.card-named.is-open .card-named__door {
+  --crossed: 1;
+}
+
+.card-named .face-rises__slot {
+  margin-top: 14px;
+}
+
+@media (hover: hover) {
+  .card-named__door:hover {
+    --near: 1;
+    color: var(--clay-700);
+  }
+}

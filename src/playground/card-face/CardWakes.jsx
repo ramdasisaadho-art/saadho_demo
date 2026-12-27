@@ -1,0 +1,40 @@
+import { LinesIcon } from '#components/icons/LinesIcon.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
+import { langOf, monthOf, lengthInWords } from '#lib/talks/tell.js';
+import { FaceCard, FaceTitle } from './FaceCard.jsx';
+import { FaceRises } from './FaceRises.jsx';
+import { beginsWith } from './FaceTells.jsx';
+import { useFace } from './useFace.js';
+import './card-wakes.css';
+
+/**
+ * It wakes. At rest a picture and its name, and on the picture two round signs: one plays it, the other tells what it is
+ * about. As one comes near, the second draws out along the picture's foot, and on it stands what was asked.
+ */
+export function CardWakes(props) {
+  const { words } = useTalksContext();
+  const face = useFace(props);
+  const { talk, isOpen, turn, door } = face;
+  const first = beginsWith(talk);
+  return (
+    <FaceCard design="wakes" face={face} soon={props.soon}>
+      <button type="button" className="card-wakes__door t-meta" ref={door} inert={isOpen} aria-expanded={isOpen} onClick={turn}>
+        <span className="card-wakes__ribbon">
+          <span className="card-wakes__asked" lang={langOf(first)}>
+            {first}
+          </span>
+        </span>
+        <span className="card-wakes__disc">
+          <LinesIcon />
+        </span>
+        <span className="visually-hidden">: {talk.title}</span>
+      </button>
+      <FaceRises face={face}>
+        <FaceTitle talk={talk} />
+        <p className="card-wakes__when t-meta">
+          {lengthInWords(talk.seconds, words.list)} · {monthOf(talk.published)}
+        </p>
+      </FaceRises>
+    </FaceCard>
+  );
+}

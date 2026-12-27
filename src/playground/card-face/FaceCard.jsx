@@ -1,0 +1,61 @@
+import { Film } from '#components/talks/Film.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
+import { TalkOnward } from '#components/talks/TalkWords.jsx';
+import { cx } from '#lib/cx.js';
+import { langOf, lengthInWords } from '#lib/talks/tell.js';
+import './face-card.css';
+
+/**
+ * What the ways a talk's card stands closed have in common: its film, and how it opens. The film draws back into the
+ * corner and is the way back from there; the paper comes up under what is read. What stands under the film, or on it,
+ * is the design's own (children), and in its CSS where that goes as the card is opened.
+ * design: its name;  face: useFace's
+ * foot:   what stands at the foot of the open card, across from the small film; its way to the talk's page if not said
+ */
+export function FaceCard({ design, face, foot, soon, children }) {
+  const { words } = useTalksContext();
+  const { talk, card, isOpen, isTurning, film, turn } = face;
+  return (
+    <article
+      className={cx('face', `card-${design}`, isOpen && 'is-open')}
+      ref={card}
+      data-talk={talk.id}
+      data-turning={isTurning || undefined}
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !isOpen) return;
+        e.stopPropagation();
+        turn();
+      }}
+    >
+      <div className="face__in">
+        <span className="face__sheet" />
+        <div className="face__film" inert={isOpen}>
+          <Film {...film} soon={soon}>
+            <span className="face__length t-meta">{lengthInWords(talk.seconds, words.list)}</span>
+          </Film>
+        </div>
+        {children}
+        <div className="face__foot" inert={!isOpen}>
+          {foot ?? <TalkOnward talk={talk} label={words.card.open} second />}
+        </div>
+        <button type="button" className="face__rest t-meta" inert={!isOpen} onClick={turn}>
+          <span aria-hidden="true">{words.card.film}</span>
+          <span className="visually-hidden">
+            {words.card.backToFilm}: {talk.title}
+          </span>
+        </button>
+      </div>
+    </article>
+  );
+}
+
+/** Its title, which leads to its page. */
+export function FaceTitle({ talk, className }) {
+  return (
+    <h2 className={cx('face__title', 't-highlight', className)}>
+      <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
+        {talk.title}
+      </a>
+    </h2>
+  );
+}

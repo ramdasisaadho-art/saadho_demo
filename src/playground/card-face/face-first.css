@@ -1,0 +1,47 @@
+/* The first lines of what a talk tells (FaceFirst.jsx) */
+.face-first {
+  --question-ink: var(--ink-2);
+  position: relative;
+  color: var(--ink-2);
+}
+
+.face-first__says {
+  --lines: 2;
+  /* "Read on" stands beside them. The open card's words keep the same room, so every line begins with the same word */
+  padding-right: var(--first-room);
+  transition: visibility 0s var(--dur-unfold);
+}
+
+.is-open .face-first__says {
+  visibility: hidden;
+  transition-delay: 0s;
+}
+
+.face-first__door {
+  position: absolute;
+  inset: -4px 0 -10px;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+.is-open .face-first__door {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.face-first__on {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+}
+
+@media (hover: hover) {
+  .face-first__door:hover {
+    --near: 1;
+    color: var(--clay-700);
+  }
+}
