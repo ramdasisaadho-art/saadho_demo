@@ -22,13 +22,22 @@ export const newestFirst = (a, b) => (b.changed ?? '').localeCompare(a.changed ?
 /** Its tasks as one takes them up: what waits for the owner, what is being made, what is done, what was put away. */
 const inTurn = (tasks) => tasks.toSorted((a, b) => placeOf(a) - placeOf(b) || newestFirst(a, b));
 
-/** An open task decides. With none, a component is done once it is on the site, and a task alone once it is found good. */
+const turnOf = ({ state, isArchived }) => (isArchived ? undefined : TURN[state]);
+export const isOnSite = ({ standing }) => standing.status === ON_SITE;
+
+/**
+ * An open task decides. With none, what is on the site is done; else what was last decided counts, and where nothing was, a component is
+ * still being tried, unless all of it was turned down.
+ */
 function columnOf([first], versions) {
-  const turn = first && !first.isArchived && TURN[first.state];
-  if (turn) return turn;
-  const isDone = versions.length ? versions.some(({ standing }) => standing.status === ON_SITE) : !first.isArchived;
-  return isDone ? 'done' : 'aside';
+  if (first && turnOf(first)) return turnOf(first);
+  if (versions.some(isOnSite)) return 'done';
+  if (first) return first.isArchived ? 'aside' : 'done';
+  return versions.every(({ standing }) => standing.status === NOT_PICKED) ? 'aside' : 'making';
 }
+
+/** Where one task of a card stands, among the columns. */
+export const columnOfTask = (task, { versions }) => columnOf([task], versions);
 
 const rankOf = ({ standing: { status } }) => (status === ON_SITE ? 0 : status === NOT_PICKED ? 2 : 1);
 
@@ -83,6 +92,22 @@ export function cardsOf(pieces, tasks) {
   const alone = tasks.filter(({ part }) => !part).sort(newestFirst)
     .map((task) => cardOf({ key: `task/${task.name}`, name: task.title, about: '', page: pageCalled(task.area), parts: [] }, [], [task]));
   return [...parts, ...alone];
+}
+
+/**
+ * What lies on the board: each open task in its own column, and a card with nothing open once.
+ * Returns [{ key, card, task: or null, column, changed }]
+ */
+export const tilesOf = (cards) => cards.flatMap((card) => {
+  const open = card.tasks.filter(turnOf);
+  if (!open.length) return [{ key: card.key, card, task: null, column: card.column, changed: card.changed }];
+  return open.map((task) => ({ key: `task/${task.name}`, card, task, column: turnOf(task), changed: task.changed }));
+});
+
+/** The version a task is about: the one it names, or the one something was last said of; null where it is about all of them. */
+export function versionAbout(task, { versions }) {
+  const said = [task?.on, ...(task?.feedback ?? []).map(({ on }) => on).reverse()];
+  return said.map((id) => id && versions.find((version) => version.id === id)).find(Boolean) ?? null;
 }
 
 /** Whether a card is seen on a page of the site; null: on any. */

@@ -19,14 +19,14 @@ import { waitingIn } from '../tasks/server/waiting.js';
 const HELP = `node src/board/card-file.js …
 
   (nothing)                                         what the owner said that has no answer yet
-  new "Title" [--part talk/share] [--area Talks] [--state progress] [--words "…"]
+  new "Title" [--part talk/share [--on piece/version]] [--area Talks] [--state progress] [--words "…"]
   say <card> "What was done" [--as Codex] [--on piece/version] [--state review]
   state <card> progress | review | done | archive   done only once the owner has said so
   words <card> "What it is about"
   picture <card> shot.png "What it shows" [--instead-of old.jpg] [--idea]
   link <card> "Open the talks" /talks
   ask <card> "One question?" ["An answer" "Another"]
-  part <card> talk/share
+  part <card> talk/share [piece/version]            the component it is about, and which of its versions
 
   <card>   its file's name without .md, or the part of the site it is about (src/playground/tools/places.js)
   "…"      a - in its place takes the words from what is piped in: for several lines
@@ -41,7 +41,7 @@ const tasks = tasksIn(folder, { isKnown });
 
 const OPTIONS = Object.fromEntries(['part', 'area', 'state', 'words', 'as', 'on', 'instead-of'].map((name) => [name, { type: 'string' }]));
 /** Which of them each takes; one that would do nothing is said. */
-const TAKES = { new: ['part', 'area', 'state', 'words'], say: ['as', 'on', 'state'], state: [], words: [], picture: ['instead-of', 'idea'], link: [], ask: [], part: [] };
+const TAKES = { new: ['part', 'on', 'area', 'state', 'words'], say: ['as', 'on', 'state'], state: [], words: [], picture: ['instead-of', 'idea'], link: [], ask: [], part: [] };
 const TURN = { review: 'It waits for the owner now.', progress: 'It is being made.', done: 'It is done.', [ARCHIVE]: 'It is set aside.' };
 
 const wordsOf = (said, what) => {
@@ -50,6 +50,11 @@ const wordsOf = (said, what) => {
   return words;
 };
 const lineOf = (said, what) => wordsOf(said, what).replace(/\s+/g, ' ');
+
+function versionOf(said) {
+  if (said && !/^[^/\s]+\/[^/\r\n]+$/.test(said)) throw new Refused('A version is said as piece/version: play-button/strings.');
+  return said;
+}
 
 /** The card that is meant, by its file's name or its part. */
 async function cardOf(said) {
@@ -95,14 +100,14 @@ async function small(path) {
 }
 
 const DOES = {
-  async new([title], { part, area = '', state = 'progress', words }) {
+  async new([title], { part, on, area = '', state = 'progress', words }) {
     const called = lineOf(title, 'The title');
-    return [tasks.begin(called, newFile(called, { part, area, state: stateOf(state), words: words && wordsOf(words, 'The words') })), 'Made.', TURN[state]];
+    return [tasks.begin(called, newFile(called, { part, on: versionOf(on), area, state: stateOf(state), words: words && wordsOf(words, 'The words') })), 'Made.', TURN[state]];
   },
   async say([card, words], { as = 'Claude', on = '', state }) {
     const name = await cardOf(card);
     if (!isName(as)) throw new Refused(`“${as}” can’t be a name here.`);
-    if (on && !/^[^/\s]+\/[^/\r\n]+$/.test(on)) throw new Refused('A version is said as piece/version: play-button/strings.');
+    versionOf(on);
     const said = wordsOf(words, 'What was said');
     if (state) stateOf(state);
     tasks.edit(name, (source) => withEntry(state ? withState(source, state) : withLine(source, 'changed', now()), as, said, on));
@@ -138,11 +143,15 @@ const DOES = {
     tasks.edit(name, (source) => withLine(withLine(withLine(source, 'ask', inYaml(ask)), 'answers', all), 'changed', now()));
     return [name, 'The question is there.'];
   },
-  async part([card, part]) {
+  async part([card, part, version]) {
     const name = await cardOf(card);
     const about = lineOf(part, 'The part');
-    tasks.edit(name, (source) => withLine(source, 'part', inYaml(about)));
-    return [name, `It is about ${about}.`];
+    const on = versionOf(version);
+    tasks.edit(name, (source) => {
+      const changed = withLine(source, 'part', inYaml(about));
+      return on ? withLine(changed, 'on', inYaml(on)) : changed;
+    });
+    return [name, `It is about ${on ? `${on}, of ` : ''}${about}.`];
   },
 };
 

@@ -37,9 +37,9 @@ export default {
   tab: 'The movement',
   names: { downward: 'Fades, row after row', light: 'Fades, all at once', sheet: 'A paper unrolls over it' },
   notes: {
-    downward: 'The films fade one row after another, from the top down, and what was found comes the same way. Watch the last row: it waits for the first.',
+    downward: 'The videos fade one row after another, from the top down, and what was found comes the same way. Watch the last row: it waits for the first.',
     light: 'All of them fade together, and all that was found comes together. The quickest and the plainest; for a moment the page is empty.',
-    sheet: 'What was found is on a paper that is rolled down over the films. Watch its lower edge: the page is never empty, but it is the most to look at.',
+    sheet: 'What was found is on a paper that is rolled down over the videos. Watch its lower edge: the page is never empty, but it is the most to look at.',
   },
   uses: { downward: '/talks' },
   plays: ['list', 'finds'],

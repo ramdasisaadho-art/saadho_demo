@@ -15,6 +15,9 @@ export const NARROW = '(max-width: 859px)';
 
 export const isSmall = ({ wide, screen, tile = {} }) => wide !== 'page' && (tile.width ? tile.width <= SMALL : !wide && !screen);
 
+/** The screens that are seen in a view. */
+export const roomsOf = (view) => (view === ALL ? Object.keys(SCREENS) : [view]);
+
 const firstOf = (piece, isNarrow) => {
   if (isSmall(piece)) return CLOSE;
   if (!isNarrow) return ALL;
@@ -36,12 +39,12 @@ export function seenOf(address, piece, version, isNarrow) {
 }
 
 /**
- * The address of a version, from where one is: on the same screen, and in the state one has chosen if it is of the same component. Else it
+ * The address of a version, from where one is: with the same task beside it, on the same screen, and in the state one has chosen if it is of the same component. Else it
  * plays what it is about.
  */
 export function hrefOf(card, id, address, from) {
   const params = new URLSearchParams(address.split('?')[1]);
   const isAlike = id.split('/')[0] === from.piece;
-  const kept = Object.fromEntries(['room', ...(isAlike ? ['state', 'on', 'speed'] : [])].map((key) => [key, params.get(key)]));
-  return withChanges(cardAt(card.key, id), kept);
+  const kept = Object.fromEntries(['task', 'room', ...(isAlike ? ['state', 'on', 'speed'] : [])].map((key) => [key, params.get(key)]));
+  return withChanges(cardAt(card.key, { version: id }), kept);
 }

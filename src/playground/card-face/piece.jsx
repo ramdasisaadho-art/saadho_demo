@@ -14,9 +14,9 @@ export default {
   names: {
     begins: 'First lines, then “Read on”',
     beneath: 'Question peeks out above',
-    light: 'Words in the film’s own light',
+    light: 'Words in the video’s own light',
     named: 'Only its subjects',
-    wakes: 'Small sign on the film',
+    wakes: 'Small sign on the video',
     plain: '“Open the talk” and “Details”',
   },
   notes: {

@@ -10,10 +10,10 @@ const NOTHING = { you: 'Nothing waits for you.', making: 'Nothing is being made.
 /** What is over grows for ever. */
 const GROWS = ['done', 'aside'];
 
-/** The cards that stand alike, the newest first. seen: whether it is seen in a narrow window, 'open' or 'beside' (Board.jsx) */
-export function Column({ column, cards, place: { page, whole }, seen }) {
+/** What stands alike (cards.js, tilesOf), the newest first. seen: whether it is seen in a narrow window, 'open' or 'beside' (Board.jsx) */
+export function Column({ column, tiles, place: { page, whole }, seen }) {
   const list = useRef(null);
-  const isLong = !page && GROWS.includes(column) && cards.length > NEWEST;
+  const isLong = !page && GROWS.includes(column) && tiles.length > NEWEST;
   const isWhole = whole === column;
   const wasWhole = useRef(isWhole);
   useLayoutEffect(() => {
@@ -23,10 +23,10 @@ export function Column({ column, cards, place: { page, whole }, seen }) {
   }, [isWhole]);
   return (
     <section className="column" data-first={column === 'you' || undefined} data-seen={seen} aria-label={COLUMNS[column]} ref={list}>
-      <h2 className="column__name t-highlight">{COLUMNS[column]}</h2>
-      {!cards.length && <p className="column__none t-meta">{NOTHING[column]}</p>}
-      {(isLong && !isWhole ? cards.slice(0, NEWEST) : cards).map((card) => <Tile key={card.key} card={card} />)}
-      {isLong && <a className="column__more playground__link t-meta" {...chooses(boardAt({ page, column, whole: isWhole ? null : column }))}>{isWhole ? 'Only the newest' : 'All the others'}</a>}
+      <h2 className="column__name t-highlight">{COLUMNS[column]}{tiles.length > 0 && <span className="column__many t-meta">{tiles.length}</span>}</h2>
+      {!tiles.length && <p className="column__none t-meta">{NOTHING[column]}</p>}
+      {(isLong && !isWhole ? tiles.slice(0, NEWEST) : tiles).map(({ key, card, task }) => <Tile key={key} card={card} task={task} />)}
+      {isLong && <a className="column__more playground__link t-meta" {...chooses(boardAt({ page, column, whole: isWhole ? null : column }))}>{isWhole ? 'Only the newest' : `Show all ${tiles.length}`}</a>}
     </section>
   );
 }

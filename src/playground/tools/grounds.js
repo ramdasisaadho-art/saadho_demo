@@ -10,7 +10,7 @@ export const GROUNDS = {
   paper: { label: 'paper' },
   sand: { label: 'sand' },
   night: { label: 'night', isDark: true },
-  bright: { label: 'bright film', isDark: true, picture: '/talks/stills/authenticity-leads-to-bliss.avif' },
-  dark: { label: 'dark film', isDark: true, picture: '/talks/stills/kali-maa-ki-tasveer-ghar-mein.avif' },
+  bright: { label: 'bright video', isDark: true, picture: '/talks/stills/authenticity-leads-to-bliss.avif' },
+  dark: { label: 'dark video', isDark: true, picture: '/talks/stills/kali-maa-ki-tasveer-ghar-mein.avif' },
   painting: { label: 'painting', isDark: true, picture: valley },
 };

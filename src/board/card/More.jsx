@@ -15,7 +15,7 @@ const allOf = (names) => names.filter((name) => name !== ALL);
 export function More({ look: { states, grounds, state, way, speed }, on }) {
   const all = allOf(states).map((one) => [one, SAID[one] ?? one]);
   const State = all.length > FEW ? Pick : Choices;
-  const lies = allOf(grounds).map((one) => [one, GROUNDS[one].label.replace('film', 'video')]);
+  const lies = allOf(grounds).map((one) => [one, GROUNDS[one].label]);
   return (
     <div className="about-version__all">
       {all.length > 1 && <State label="Shown" options={all} value={way ? way.split('.')[1] : state} onChoose={(one) => write({ state: one, way: null })} />}

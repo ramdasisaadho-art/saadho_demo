@@ -1,43 +1,26 @@
-/* A component's versions as a gallery (Versions.jsx). What was made together is held together by a line over it */
+/* A component's versions as a gallery (Versions.jsx) */
 .versions {
   --gap: 16px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  align-content: start;
-  gap: 18px var(--gap);
-  /* Room for the line round the one on show */
-  margin: -3px;
-  padding: 3px;
-  overflow: clip;
+  gap: 22px;
+  /* Under what stays in sight over it */
+  scroll-margin-top: calc(var(--show-h) + 24px);
 }
 
-.versions__group {
-  display: contents;
+.versions__of {
+  margin-bottom: 8px;
+  color: var(--ink-3);
+}
+
+.versions__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px var(--gap);
   list-style: none;
 }
 
 .versions__one {
   min-width: 0;
-}
-
-.versions__of {
-  position: relative;
-  height: 1.7em;
-  margin-bottom: 6px;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-
-/* The line goes on over the gap to the next of the same */
-.versions__of::after {
-  content: '';
-  position: absolute;
-  inset: auto calc(-1 * var(--gap)) 0 0;
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.versions__one.is-last > .versions__of::after {
-  right: 0;
 }
 
 .versions__to {
@@ -54,20 +37,6 @@
 
 .versions__name {
   margin-top: 6px;
-}
-
-.versions__status {
-  color: var(--ink-3);
-}
-
-.versions__status[data-site]::before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: var(--ochre);
 }
 
 .versions__note {
@@ -87,16 +56,25 @@
   color: var(--ink-3);
 }
 
-/* One row, gone through sideways, so that what is said about them isn't far below */
+/* One row, gone through sideways, so that what is under them isn't far below */
 @media (max-width: 859px) {
   .versions {
     --gap: 12px;
     position: relative;
     display: flex;
     margin-inline: calc(-1 * var(--side));
-    padding-inline: var(--side);
+    /* Room for the line round the one on show */
+    padding: 3px var(--side);
     overflow: auto hidden;
     scrollbar-width: none;
+  }
+
+  .versions__group {
+    flex: none;
+  }
+
+  .versions__all {
+    display: flex;
   }
 
   .versions__one {

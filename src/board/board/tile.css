@@ -42,8 +42,13 @@
   color: var(--ink-3);
 }
 
-.tile__wrong {
+.tile__line--wrong {
   color: var(--clay-600);
+}
+
+.tile__next {
+  margin-top: 3px;
+  color: var(--ink-2);
 }
 
 .tile__picture {
@@ -97,6 +102,6 @@
   color: var(--ink-2);
 }
 
-.tile__says[data-first] {
+.tile__says--you {
   color: var(--clay-600);
 }

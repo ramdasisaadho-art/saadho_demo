@@ -12,21 +12,6 @@
   gap: 2px 18px;
 }
 
-.about-version__standing {
-  color: var(--ink-3);
-}
-
-/* The bead of what is on the site, as its small picture has it (versions.css) */
-.about-version__standing[data-site]::before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--ochre);
-}
-
 .about-version__note {
   max-width: 46em;
   color: var(--ink-2);

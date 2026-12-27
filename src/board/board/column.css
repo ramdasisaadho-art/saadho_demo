@@ -6,9 +6,16 @@
 
 .column__name {
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
   min-height: var(--step);
   color: var(--ink);
+}
+
+.column__many {
+  color: var(--ink-3);
 }
 
 .column__none {

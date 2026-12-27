@@ -2,6 +2,7 @@
 .card-page {
   /* The component has what the window's height leaves it, so that its versions begin in sight under it */
   --show-h: clamp(250px, 100dvh - 376px, 680px);
+  --close-h: clamp(200px, 100dvh - 456px, 480px);
 }
 
 .card-page__head {
@@ -35,19 +36,6 @@
   top: 0;
   margin-inline: calc(-1 * var(--side));
   padding: 10px var(--side) 6px;
-  background: var(--paper);
-}
-
-/* Its paper has the page's grain (base.css) */
-.card-page__show::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image: var(--paper-grain);
-  pointer-events: none;
 }
 
 /* One screen, large: it has the window but for the name of what it is */
@@ -56,37 +44,48 @@
   position: relative;
 }
 
+/* What is asked and what was said stand in one column; the versions begin under what is said of the one on show, however long that column is */
 .card-page__under {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 380px);
-  gap: 32px;
+  grid-template: 'version asked' auto 'all asked' auto 'all said' auto 'all .' 1fr / minmax(0, 1fr) clamp(280px, 28vw, 380px);
+  gap: 14px 32px;
   padding-top: 8px;
 }
 
-.card-page__versions {
-  display: grid;
-  align-content: start;
-  gap: 14px;
-  min-width: 0;
+.card-page__under > .about-version {
+  grid-area: version;
 }
 
-.card-page__talk {
-  min-width: 0;
+.card-page__under > .talk--asked {
+  grid-area: asked;
 }
 
-.card-page[data-alone] > .card-page__talk {
-  max-width: var(--measure);
+.card-page__under > .versions {
+  grid-area: all;
+}
+
+.card-page__under > .talk--said {
+  grid-area: said;
+}
+
+/* A task alone: its pictures and what was said have the other half */
+.card-page[data-alone] > .card-page__under {
+  grid-template: 'asked said' / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
   padding-top: 18px;
 }
 
 @media (max-width: 859px) {
   .card-page {
-    --show-h: clamp(230px, 100dvh - 440px, 520px);
+    --show-h: clamp(230px, 100dvh - 470px, 520px);
+    --close-h: clamp(200px, 100dvh - 540px, 420px);
   }
 
-  .card-page__under {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+  .card-page > .card-page__under,
+  .card-page[data-alone] > .card-page__under {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
   }
 }
 
