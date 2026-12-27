@@ -43,6 +43,8 @@
   right: 0;
   z-index: var(--z-header);
   height: var(--h);
+  /* The page's scroll bar, while a form holds the page without it (forms/sheet/unfoldSheet.js) */
+  padding-right: var(--page-bar, 0px);
   /* The header's text colour, as a variable: anything with its own colour transition
      takes var(--fg) rather than inheriting. (Inheriting from a parent that is itself
      transitioning makes the browser restart the child's transition every frame, so
