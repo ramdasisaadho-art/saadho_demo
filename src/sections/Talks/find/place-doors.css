@@ -1,0 +1,103 @@
+/* The five places, each a door (PlaceDoors.jsx). How they lie depends on the room they are given */
+.place-doors {
+  --pen: 13px;
+  container-type: inline-size;
+  text-align: start;
+}
+
+/* What unfolds in it is measured from its top (useGlides) */
+.place-doors__one {
+  position: relative;
+}
+
+.place-doors__door {
+  /* As far as its ring stands out beside its words */
+  --beside: 12px;
+  --near: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  width: calc(100% + 2 * var(--beside));
+  min-height: 60px;
+  margin-inline: calc(-1 * var(--beside));
+  padding-inline: var(--beside);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.place-doors__name {
+  color: var(--door-name);
+}
+
+.place-doors__said {
+  --line-at: -1px;
+  position: relative;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.place-doors__door .pen-icon {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  color: var(--door-on);
+  transform-origin: 50% 50%;
+  transition:
+    rotate var(--dur-release) var(--ease),
+    translate var(--dur) var(--ease);
+}
+
+.place-doors__hint {
+  grid-area: 2 / 1;
+  color: var(--door-hint);
+}
+
+[data-open] > .place-doors__door {
+  --near: 1;
+}
+
+[data-open] > .place-doors__door .place-doors__said {
+  color: var(--door-on);
+}
+
+[data-open] > .place-doors__door .pen-icon {
+  rotate: 180deg;
+}
+
+.place-doors__door:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .place-doors__door:hover .place-doors__said {
+    color: var(--door-on);
+  }
+
+  .place-doors__door[aria-expanded='false']:hover .pen-icon {
+    translate: 0 calc(2px * var(--motion));
+  }
+}
+
+/* What is in it has room beside the name */
+@container (min-width: 440px) {
+  .place-doors__door {
+    grid-template-columns: var(--names, 170px) minmax(0, 1fr) auto;
+    align-items: baseline;
+    min-height: 48px;
+  }
+
+  .place-doors__door .pen-icon {
+    grid-area: 1 / 3;
+  }
+
+  .place-doors__hint {
+    grid-area: 1 / 2;
+  }
+}
+
+/* …and the subjects beside their topics, in the same column */
+@container (min-width: 560px) {
+  .place-doors__all {
+    --names: 250px;
+    --names-gap: 0px;
+  }
+}

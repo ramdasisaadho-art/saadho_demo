@@ -96,10 +96,16 @@
   padding-top: var(--found-lead, 12px);
 }
 
-/* Every subject, on the sand */
+/* Every subject, on the sand, which comes up out of the page under the list as softly as it goes at its foot */
 .talks__every {
-  padding-block: var(--section-y);
-  background: var(--paper-2);
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.1) calc(var(--section-y) * 0.2),
+    rgb(0 0 0 / 0.35) calc(var(--section-y) * 0.4),
+    rgb(0 0 0 / 0.65) calc(var(--section-y) * 0.6),
+    rgb(0 0 0 / 0.9) calc(var(--section-y) * 0.8),
+    #000 var(--section-y)
+  );
 }
 
 .talks__subjects {
