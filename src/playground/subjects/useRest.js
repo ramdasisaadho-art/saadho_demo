@@ -1,5 +1,5 @@
 import { useMediaQuery } from '#lib/hooks.js';
-import { words } from './useSubjects.js';
+import { words } from '../tools/shared/useSubjects.js';
 
 const BEADS = 6;
 

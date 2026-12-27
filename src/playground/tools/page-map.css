@@ -1,0 +1,83 @@
+/* A page of the site, made small, with its parts outlined (PageMap.jsx). It lies over the place left for it */
+.page-map {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.page-map__view {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.page-map[data-small] > .page-map__view {
+  position: static;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-map__all {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-map__page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  border: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.page-map__page[data-ready] {
+  opacity: 1;
+}
+
+.page-map__spot {
+  position: absolute;
+  border: 1.5px solid color-mix(in srgb, var(--clay-600) 75%, transparent);
+  border-radius: 5px;
+}
+
+.page-map__spot--study {
+  border: 1px dashed var(--clay-300);
+}
+
+.page-map__spot.is-lit {
+  z-index: 1;
+  border: 2px solid var(--clay-600);
+  background: color-mix(in srgb, var(--clay-600) 12%, transparent);
+}
+
+/* On the small map all but the part is pale */
+.page-map[data-small] .page-map__spot {
+  background: none;
+  box-shadow: 0 0 0 999px color-mix(in srgb, var(--paper) 62%, transparent);
+}
+
+.page-map__name {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--clay-600);
+  color: var(--on-clay);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.page-map__spot.is-lit > .page-map__name {
+  opacity: 1;
+}

@@ -1,5 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
-import { DesignGuard } from '#studies/DesignGuard.jsx';
+import { Component, useLayoutEffect, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { showAs } from './asIf.js';
 import { GROUNDS } from './grounds.js';
@@ -22,10 +21,24 @@ export function Stage({ Draw, name, state, props: { as, ...props }, on, wide, la
     >
       {label && <p className="stage__label t-meta">{label}</p>}
       <div className="stage__room" ref={room}>
-        <DesignGuard name={name}>
+        <Guard name={name}>
           <Draw {...props} state={state} on={on} go={go} />
-        </DesignGuard>
+        </Guard>
       </div>
     </div>
   );
+}
+
+/** One that fails says so in its own place, and the others go on. */
+class Guard extends Component {
+  state = { error: null };
+
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+
+  render() {
+    const { error } = this.state;
+    return error ? <p className="stage__wrong t-meta">“{this.props.name}” can’t be shown: {error.message}</p> : this.props.children;
+  }
 }

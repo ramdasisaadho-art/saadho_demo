@@ -4,7 +4,7 @@ import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
 import { PlaceLines } from '#sections/Talks/find/PlaceLines.jsx';
 import { PlaceWords } from '#sections/Talks/find/PlaceWords.jsx';
 import { TagsBeads } from '#sections/Talks/find/TagsBeads.jsx';
-import { useSubjects, words } from '../subjects/useSubjects.js';
+import { useSubjects, words } from '../tools/shared/useSubjects.js';
 import './every-subject.css';
 import './lies-row.css';
 import './lies-beside.css';

@@ -58,3 +58,7 @@
   grid-area: said;
   padding: 10px 14px;
 }
+
+.stage__wrong {
+  color: var(--clay-600);
+}

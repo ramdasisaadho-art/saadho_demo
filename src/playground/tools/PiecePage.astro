@@ -1,15 +1,13 @@
 ---
-import { nameOf, PIECE_NAMES, toldOf } from './pieces.js';
-import PiecePlay from './PiecePlay.jsx';
-import { arrivals } from './arrivals.js';
+import Alone from './Alone.jsx';
+import Playground from './Playground.jsx';
 import PlaygroundLayout from './PlaygroundLayout.astro';
 
-/** /playground/<name>: one component, with the tools to look at it by. Only while you work (astro.config.mjs). */
+/** /playground/<name>: one component among the others of its part; with ?tools=0 it alone. Only while you work (astro.config.mjs). */
 const { name } = Astro.params;
-// One that isn't there says so itself (PiecePlay)
-const title = PIECE_NAMES.includes(name) ? toldOf(name).title : nameOf(name);
+const isAlone = Astro.url.searchParams.get('tools') === '0';
 ---
 
-<PlaygroundLayout title={`Playground: ${title}`}>
-  <PiecePlay client:only="react" name={name} came={arrivals()} />
+<PlaygroundLayout title={`Playground: ${name}`}>
+  {isAlone ? <Alone client:only="react" name={name} /> : <Playground client:only="react" />}
 </PlaygroundLayout>

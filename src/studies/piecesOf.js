@@ -7,20 +7,24 @@ import { useEffect, useState } from 'react';
 
 /** The pieces of the design `current` of a group: [{ title, href }]. */
 export function usePiecesOf({ keys, current }) {
-  const [all, set] = useState([]);
+  const [playground, set] = useState(null);
   useEffect(() => {
     let isLeft = false;
-    import('../playground/tools/pieces.js').then(({ PIECE_NAMES, toldOf }) => isLeft || set(PIECE_NAMES.map(toldOf)));
+    import('../playground/tools/pieces.js').then((all) => isLeft || set(all));
     return () => {
       isLeft = true;
     };
   }, []);
+  if (!playground) return [];
+  const { PIECES, partOf, placesOf, nameOfVersion } = playground;
   const isOf = ({ address }) => {
     const asked = new URLSearchParams(address.split('?')[1]);
     return keys.some((key) => asked.get(key) === current);
   };
-  return all.flatMap(({ name, title, places }) => {
-    const place = places.find(isOf);
-    return place ? [{ title, href: `/playground/${name}${place.version ? `?version=${place.version}` : ''}` }] : [];
+  return Object.values(PIECES).flatMap((piece) => {
+    const place = placesOf(piece.uses).find(isOf);
+    if (!place) return [];
+    const { version } = place;
+    return [{ title: `${partOf(piece).name}: ${version ? nameOfVersion(piece, version) : piece.tab}`, href: `/playground/${piece.name}${version ? `?version=${version}` : ''}` }];
   });
 }

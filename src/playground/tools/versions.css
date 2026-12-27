@@ -1,0 +1,113 @@
+/* A piece's versions (Versions.jsx): beside each other, or one large under small pictures of all of them */
+.beside {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--least), 100%), 1fr));
+  align-items: start;
+  gap: 26px 20px;
+}
+
+.beside__one {
+  min-width: 0;
+}
+
+.beside__picture {
+  position: relative;
+}
+
+.beside__over {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-sm);
+}
+
+.beside__name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.beside__to:hover {
+  color: var(--clay-600);
+}
+
+.beside__said {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--ink-3);
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(6.5rem, 8rem);
+  gap: 12px;
+  /* Room for the line round one */
+  margin: -4px -4px 14px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.row__to {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.row__picture {
+  height: 76px;
+}
+
+.row__to:hover > .row__picture {
+  box-shadow: 0 0 0 1px var(--clay-300);
+}
+
+.row__to[aria-current] {
+  color: var(--ink);
+}
+
+.row__to[aria-current] > .row__picture {
+  box-shadow: 0 0 0 2px var(--clay-600);
+}
+
+.one-large {
+  min-width: 0;
+}
+
+.one-large__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 10px;
+}
+
+.one-large__size {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+/* The piece alone in the window */
+.one-large--fills {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.one-large--fills > .one-large__head {
+  margin: 0;
+  padding: 8px 20px;
+}
+
+.one-large--fills > .large {
+  flex: 1;
+  border-radius: 0;
+}
+
+.leads {
+  margin-top: 8px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}

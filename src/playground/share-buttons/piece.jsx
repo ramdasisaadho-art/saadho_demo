@@ -33,11 +33,19 @@ const drawn = (Doors, given) => ({ go, state, isSent, ...props }) => (
 );
 
 export default {
-  title: 'Share buttons',
-  about: 'The first two ways to share a talk, on the share menu’s paper. The site has “gold”.',
-  group: 'Sharing',
-  tile: { width: 400 },
-  size: 'small',
+  part: ['talk/share'],
+  tab: 'Its first two buttons',
+  names: {
+    gold: 'Gold, and an outline',
+    clay: 'Clay, and an outline',
+    paper: 'Two outlines',
+    green: 'WhatsApp’s own green',
+    halves: 'One pill in two halves',
+    row: 'Words on a line',
+    round: 'Round signs, words under',
+    card: 'Two small cards',
+  },
+  tile: { width: 440 },
   uses: { gold: '/talks/the-mask-has-become-your-identity' },
   on: ['paper', 'sand'],
   states: {

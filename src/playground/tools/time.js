@@ -22,8 +22,7 @@ let before = new WeakSet();
 const own = new WeakMap(); // each animation's own rate
 
 const endless = (a) => a.effect.getComputedTiming().endTime === Infinity;
-/** What is on the stage; the tools have a time of their own. */
-const moving = () => document.getAnimations().filter((a) => a.effect?.target && !a.effect.target.closest('.play-tool'));
+const moving = () => document.getAnimations().filter((a) => a.effect?.target);
 /** How long an animation takes, from the start: an endless one, once through. */
 const lengthOf = (a) => {
   const { delay, duration, endTime } = a.effect.getComputedTiming();

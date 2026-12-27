@@ -1,0 +1,61 @@
+/* A page of the site (PageParts.jsx): its picture, and beside it its parts */
+.page-head__back {
+  display: none;
+}
+
+.page-head__says {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.page-head__to:hover {
+  color: var(--clay-600);
+}
+
+.page-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 10fr) minmax(0, 13fr);
+  align-items: start;
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.page-part-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 10px 6px 6px;
+  border-radius: var(--r-sm);
+}
+
+.page-part-row__picture {
+  height: 64px;
+}
+
+.page-part-row:is(:hover, [data-lit]) {
+  background: var(--paper-2);
+}
+
+.page-part-row__name,
+.page-part-row__said {
+  display: block;
+}
+
+.page-part-row__said {
+  color: var(--ink-3);
+}
+
+.page-parts__title {
+  margin-block: 16px 6px;
+  padding-left: 6px;
+  color: var(--ink-3);
+}
+
+.page-parts__studied {
+  padding-left: 6px;
+}
+
+.page-parts__studied > li {
+  padding-block: 3px;
+}

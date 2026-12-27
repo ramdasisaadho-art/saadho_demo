@@ -1,33 +1,11 @@
-/* A piece as a small picture of itself (Small.jsx) */
+/* One version, alive in a frame of its own and cut to the thing itself (Small.jsx) */
 .small {
   position: relative;
-  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   box-shadow: 0 0 0 1px var(--line);
-  content-visibility: auto;
-  transition: box-shadow var(--dur) var(--ease-tone);
-}
-
-/* Small things in a row of their own need no height */
-[data-low] > .small {
-  aspect-ratio: 2 / 1;
-}
-
-[data-span='6'] > .small {
-  aspect-ratio: 9 / 4;
-}
-
-@media (max-width: 640px) {
-  [data-span] > .small {
-    aspect-ratio: 3 / 2;
-  }
-}
-
-@media (hover: hover) {
-  :hover > .small {
-    box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
-  }
 }
 
 .small__ground {
@@ -35,50 +13,20 @@
   inset: 0;
 }
 
-/* A row of films under it, as on the talks' page */
-.small__films {
-  position: absolute;
-  inset: auto 6% 9%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4%;
-}
-
-.small__films > img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--r-sm);
-  object-fit: cover;
-}
-
-/* Laid out at its own width, and made small as one picture round its middle */
-.small__drawn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+.small__cut {
+  position: relative;
   overflow: hidden;
+}
+
+.small__frame {
+  display: block;
+  max-width: none;
+  border: 0;
+  transform-origin: 0 0;
   opacity: 0;
   transition: opacity var(--dur) var(--ease-tone);
 }
 
-.small__drawn[data-measured] {
+.small__frame[data-ready] {
   opacity: 1;
-}
-
-/* What is measured in it is measured from here */
-.small__own {
-  position: relative;
-}
-
-.small__drawn .stage {
-  background: none;
-}
-
-.small__screen {
-  border: 0;
-}
-
-.small__wrong {
-  padding: 16px;
-  color: var(--clay-600);
 }

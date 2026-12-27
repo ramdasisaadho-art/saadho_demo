@@ -6,7 +6,7 @@ import { lineAt } from '#components/talks/read/lineAt.js';
 import { useFindIn } from '#components/talks/read/useFindIn.js';
 import { cx } from '#lib/cx.js';
 import { ReadDoor } from '#studies/talk/about/ReadDoor.jsx';
-import { painting, pageWords, said, talk } from './sample.js';
+import { painting, pageWords, said, talk } from './talkToRead.js';
 import './stand-in.css';
 
 /** ?clock=0: the film's clock stands, for a picture. */

@@ -8,11 +8,19 @@ import { Thread } from './Thread.jsx';
 const drawn = (Way) => ({ on, step, picked }) => <SubjectsPage key={on} Way={Way} on={on} step={step} picked={picked} />;
 
 export default {
-  title: 'Ways to choose a subject',
+  part: ['talks/all-subjects'],
+  tab: 'Ways to open them',
+  names: {
+    places: 'Five groups, one unfolds',
+    path: 'Step by step',
+    thread: 'One long line to slide',
+    letters: 'A to Z',
+    faces: 'A film for each subject',
+  },
+  shows: '.subjects-page__head',
+  tile: { state: 'opened' },
   about: 'Five ways the row of subjects over the films opens to all of them. The first is what the site has now.',
-  group: 'Finding a talk',
   uses: { places: '/talks' },
-  tile: { ends: '.subjects-page__films .card-details' },
   on: ['paper', 'painting', 'sand'],
   states: {
     'at rest': {},

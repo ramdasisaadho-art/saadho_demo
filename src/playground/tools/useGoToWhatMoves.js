@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 const BEGINS = 1500;
 const ABOVE = 90;
 
-/** A movement that plays out of sight, further down a long piece or behind the tools, is brought into sight as it begins. */
+/** A movement that plays out of sight, further down a long piece, is brought into sight as it begins. */
 export function useGoToWhatMoves(stage, way) {
   useEffect(() => {
     if (!way) return undefined;
@@ -22,9 +22,8 @@ export function useGoToWhatMoves(stage, way) {
         return;
       }
       const top = Math.min(...seen.map((r) => r.top));
-      const foot = document.querySelector('.play-tools').getBoundingClientRect().top;
       // At once: its beginning is to be seen. Not scrollBy: while things move, Safari draws the page twice as far
-      if (top < 0 || top > foot - 2 * ABOVE) window.scrollTo({ top: window.scrollY + top - ABOVE, behavior: 'instant' });
+      if (top < 0 || top > window.innerHeight - 2 * ABOVE) window.scrollTo({ top: window.scrollY + top - ABOVE, behavior: 'instant' });
     };
     frame = requestAnimationFrame(look);
     return () => cancelAnimationFrame(frame);
