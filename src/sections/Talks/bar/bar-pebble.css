@@ -45,6 +45,9 @@
   --sign: var(--clay-600);
   --ground: var(--paper-sheet);
   --edge: transparent;
+  --sooner: 0ms;
+  /* How long it waits for the head to have left */
+  --late: 80ms;
   /* The most it could ever show, in px: Safari goes wrong between two clips that are part of a height in % */
   --whole: 2000px;
   /* What moves the paper: folding; the words on it go first */
@@ -116,7 +119,7 @@
   transition:
     clip-path var(--pace),
     background-color var(--dur) var(--ease-tone),
-    opacity var(--dur-draw) var(--ease-tone) 80ms,
+    opacity var(--dur-draw) var(--ease-tone) var(--late),
     visibility 0s;
 }
 
@@ -131,12 +134,17 @@
   box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 120ms var(--ease-tone);
+  transition:
+    opacity 120ms var(--ease-tone),
+    height var(--pace);
 }
 
+/* It comes once the paper is nearly there, and then its foot goes with the paper's, as a page grows */
 .pebble__shade[data-on] {
   opacity: 1;
-  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-fold);
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) var(--dur-fold),
+    height var(--pace);
 }
 
 .pebble__shade--rests {
@@ -183,8 +191,12 @@
 }
 
 /* Come to by the head's own field it is there in that moment, as that is gone from the same place */
-.pebble[data-comes='there']:is(.is-here, :not(.is-here)) > :is(.pebble__paper, .pebble__line) {
-  transition-delay: 0s;
+.pebble[data-comes='there'] {
+  --late: 0s;
+}
+
+.pebble[data-comes='there']:not(.is-here) > :is(.pebble__paper, .pebble__line) {
+  transition: 0s;
 }
 
 /* ---------- The line: the magnifier, and the words after it (pebble-words.css) ---------- */
@@ -206,7 +218,7 @@
 .pebble.is-here > .pebble__line {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--dur-draw) var(--ease-tone) 80ms;
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--late);
 }
 
 .pebble.is-here > .pebble__line :is(button, a) {
@@ -280,7 +292,14 @@
   width: var(--w, 100%);
   visibility: hidden;
   translate: var(--l, 0) var(--t, 0);
-  /* What stood on it has gone by light */
+  /* As the paper folds, its edge passes over what is on it, which goes with it */
+  transition:
+    translate var(--pace),
+    visibility 0s var(--dur-fold);
+}
+
+/* Another page comes in its place: what stood on it has gone by light before that */
+.pebble.is-open > .pebble__paper > .pebble__page:not(.is-open) {
   transition:
     translate var(--pace),
     visibility 0s 120ms;
@@ -303,26 +322,35 @@
   min-height: 0;
 }
 
-/* Its parts come one after another once there is room for them, and go together before the paper does */
+/* Its parts come one after another once there is room for them, and go together: with the paper, or for another page at once */
 .pebble__comes {
   --comes: 180ms;
   opacity: 0;
   translate: 0 calc(8px * var(--motion));
   transition:
-    opacity 120ms var(--ease-tone),
+    opacity var(--goes, calc(var(--dur-fold) * 0.85)) var(--ease-calm),
     translate 0s var(--dur-fold);
 }
 
-.is-open .pebble__comes {
+.pebble.is-open .pebble__page {
+  --goes: 120ms;
+}
+
+.is-open > .pebble__on .pebble__comes {
   opacity: 1;
   translate: none;
   transition:
-    opacity var(--dur-draw) var(--ease-tone) var(--comes),
-    translate var(--dur-slow) var(--ease) var(--comes);
+    opacity var(--dur-draw) var(--ease-tone) calc(var(--comes) - var(--sooner)),
+    translate var(--dur-slow) var(--ease) calc(var(--comes) - var(--sooner));
+}
+
+/* From one page to another there is a paper already: it is never seen empty */
+.pebble[data-turns] {
+  --sooner: 120ms;
 }
 
 @starting-style {
-  .is-open .pebble__comes {
+  .is-open > .pebble__on .pebble__comes {
     opacity: 0;
     translate: 0 calc(8px * var(--motion));
   }
@@ -389,7 +417,7 @@
     --pace: 0s;
   }
 
-  .is-open .pebble__comes {
+  .is-open > .pebble__on .pebble__comes {
     --comes: 0s;
   }
 }

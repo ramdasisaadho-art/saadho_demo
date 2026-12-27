@@ -63,6 +63,8 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const [open, setOpen] = useState(null);
   // How often each was opened: its page is drawn anew every time, and stays as it was while it folds
   const [drawn, setDrawn] = useState({});
+  // From one page to another
+  const [turns, setTurns] = useState(false);
   const { search } = given;
   const headGone = useGoneBy(head, { back: BACK, goes: instead });
   const fieldGone = useGoneBy(head, { ...FIELD, is: search.finds && !search.isBars && !takes?.isField });
@@ -102,6 +104,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
     // In the press itself, or a phone keeps its keyboard down
     flushSync(() => {
       setOpen(kind);
+      setTurns(Boolean(PAGES[open]));
       if (PAGES[kind]) setDrawn({ ...drawn, [kind]: (drawn[kind] ?? 0) + 1 });
     });
     if (kind === 'search') {
@@ -192,6 +195,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
       data-open={open ?? undefined}
       data-field={field ?? undefined}
       data-written={written || undefined}
+      data-turns={turns || undefined}
       data-from-head={takes?.isField || undefined}
       data-comes={takes?.isField ? 'there' : undefined}
       style={{ '--night-of-head': words.daybreak.night }}

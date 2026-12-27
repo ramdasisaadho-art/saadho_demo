@@ -53,6 +53,7 @@
 .pebble__short {
   position: absolute;
   opacity: 0;
+  pointer-events: none;
 }
 
 .pebble__sign,
@@ -82,6 +83,7 @@
     position: absolute;
     right: 0;
     opacity: 0;
+    pointer-events: none;
   }
 
   & .pebble__sign {
