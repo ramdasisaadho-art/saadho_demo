@@ -5,7 +5,7 @@ import { Passing } from '#components/talks/read/Passing.jsx';
 import { pieceAt } from '#components/talks/read/piecesOf.js';
 import { langOf } from '#lib/talks/tell.js';
 import { SAYS } from './talks.js';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { AtFoot } from './signs.jsx';
 import './said.css';
 

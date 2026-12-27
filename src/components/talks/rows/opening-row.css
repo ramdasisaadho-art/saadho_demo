@@ -29,8 +29,13 @@
   clip-path: inset(0px calc(var(--cut) * (1 - var(--left))) 0px calc(var(--cut) * var(--left)) round 10px);
 }
 
+/* The cut has the corners. Up in the theater the film has its own (theater/inTopLayer.js) */
 .opening-row__film .film {
-  border-radius: 0;
+  border-radius: inherit;
+}
+
+.opening-row__box[data-lifted] {
+  border-radius: 16px;
 }
 
 .opening-row__text {

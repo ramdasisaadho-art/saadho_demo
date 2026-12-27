@@ -14,7 +14,7 @@ const LOOKS = 1300;
 
 /**
  * A linked talk's row as its page has it (OpeningRow), with a way into the theater. What the way is, is the version's: a function that
- * is given what is known here and returns what the row has room for (OpeningRow, `way`):
+ * is given what is known here and returns what the row has room for (OpeningRow, `useWay`):
  *   { talk, film, pieces, isOpen, isOn, enter: onClick, way: a ref for the button that leads there }
  * One that goes in from the closed row comes back to the open one, its video playing. A talk without words has no way.
  * want: { isOpen, where: 'rest' | 'here' | 'theater', at, isHeld }: where a state of the piece wants it
@@ -124,16 +124,18 @@ export function WayRow({ talk, version, want, onGo }) {
     if (!isAsked.current) onGo?.('rest', !isOpen);
   };
   const given = { talk, film, pieces, isOpen, isOn: film.isOn, enter, way: wayIn };
+  function useWay({ box }) {
+    useLayoutEffect(() => {
+      holder.current = box.current.parentElement;
+    }, [box]);
+    return {
+      film: { talk, film: { ...film.film, play: (second) => (film.play(second), onGo?.('here', true)) }, label: words.card.play },
+      ...(!talk.isUnread && version.draw(given)),
+    };
+  }
   return (
     <>
-      <OpeningRow
-        talk={talk}
-        open={isOpen}
-        onTurn={turn}
-        soon
-        film={{ talk, film: { ...film.film, play: (second) => (film.play(second), onGo?.('here', true)) }, label: words.card.play }}
-        way={{ box: holder, ...(!talk.isUnread && version.draw(given)) }}
-      />
+      <OpeningRow talk={talk} open={isOpen} onTurn={turn} soon useWay={useWay} />
       {isUp && createPortal(<Theater {...{ talk, film, pieces, lift, sheet, place }} ref={ring} onLeave={leave} />, document.body)}
     </>
   );

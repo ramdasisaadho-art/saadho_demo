@@ -3,7 +3,7 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { cx } from '#lib/cx.js';
 import { leadOf } from '#sections/Talks/found/FoundLine.jsx';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import './lead.css';
 
 /** The small line over what is quoted, as something to press can stand in it. children: what says what the words are;  way: at its end */

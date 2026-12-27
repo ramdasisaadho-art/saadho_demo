@@ -15,6 +15,7 @@ import { makeRoomFor } from './makeRoomFor.js';
 import { bestOf } from './told.js';
 import { useFinds } from './useFinds.js';
 import { useSaid } from './useSaid.js';
+import { useWayFound } from './useWayFound.jsx';
 import { useWholeParts } from './useWholeParts.js';
 import './card-leaf.css';
 
@@ -22,7 +23,6 @@ import './card-leaf.css';
 const PATIENCE = 600;
 /** How many moments stand on an open card before "All 29 times": one more alone isn't worth a press. */
 const few = (all) => (all > 4 ? 3 : 4);
-const useNone = () => ({});
 
 /**
  * A talk that was found is the same card as in the list of talks (card/CardDetails.jsx), closed and open: where that
@@ -34,20 +34,20 @@ const useNone = () => ({});
  * kind:         only talks found in this kind of place are shown: it is what the card tells, and opens with
  * isOpen, turn: whether it is open, and turn(id), which asks for the other; left out, the card keeps it itself
  * onFilm(id, on): its film is there, or no longer
- * useWay:       a hook that adds a second way of watching. It is given { face, finds, tells } and returns any of
- *                 film            what plays in the place of the card's own;  sign, foot: FaceCard's
+ * useWay:       the hook that adds the second way of watching, the site's own if not said. It is given { face, finds, tells, asked } and returns any of
+ *                 film            what plays in the place of the card's own;  sign, isUp, foot: FaceCard's
  *                 line            what the closed card tells, another way: FoundLine's { tells, lead }
  *                 under(line)     draws the place of those lines, and what stands there while the film plays
- *                 moment({ at })  what each moment of the open card has at its end (FoundParts)
+ *                 moment({ at, marks })  what each moment of the open card has at its end (FoundParts)
  *                 theater         to be drawn within the card
  */
-export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, useWay = useNone }) {
+export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, useWay = useWayFound }) {
   const { words } = useTalksContext();
   const finds = useFinds(hit, talk, asked, kind);
   const own = useFace({ talk, isOpen: given, onTurn: turn && (() => turn(hit.id)) });
   const turned = { ...own, turn: () => grow(own.card.current, () => flushSync(own.turn)) };
   const best = bestOf(finds, kind);
-  const way = useWay({ face: turned, finds, tells: best });
+  const way = useWay({ face: turned, finds, tells: best, asked });
   const face = way.film ? { ...turned, film: { ...turned.film, film: way.film } } : turned;
   const { isOpen, film, door, card, told } = face;
   const said = useSaid(finds.said, isOpen, { few });
@@ -94,7 +94,7 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, 
     </div>
   );
   return (
-    <FaceCard design="leaf" face={face} sign={way.sign} foot={way.foot}>
+    <FaceCard design="leaf" face={face} sign={way.sign} isUp={way.isUp} foot={way.foot}>
       <FaceRises face={face} shut={way.under ? way.under(shut) : shut} read={read}>
         <h2 className="face__title t-highlight">
           <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>

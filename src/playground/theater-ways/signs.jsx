@@ -1,5 +1,5 @@
-import { TheaterSign } from '#sections/Talks/theater/TheaterSign.jsx';
-import { TheaterAtFoot, UnderFilm } from '#sections/Talks/theater/UnderFilm.jsx';
+import { TheaterSign } from '#components/talks/theater/TheaterSign.jsx';
+import { TheaterAtFoot, UnderFilm } from '#components/talks/theater/UnderFilm.jsx';
 
 /* The site's own, given what this piece's cards know of a press */
 const Sign = ({ talk, isLead, enter, way }) => <TheaterSign talk={talk} isNamed={isLead} ref={way} onClick={enter} />;

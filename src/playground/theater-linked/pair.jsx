@@ -1,8 +1,8 @@
 import { Button } from '#components/Button.jsx';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
-import { UnderFilm } from '#sections/Talks/theater/UnderFilm.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
+import { UnderFilm } from '#components/talks/theater/UnderFilm.jsx';
 import { cx } from '#lib/cx.js';
 import { SAYS } from './says.js';
 import './pair.css';

@@ -1,0 +1,11 @@
+/* A film while it lies in the theater over the page of a list (inTopLayer.js). A popover has a look of its own by the browser: none of it is wanted */
+[data-lifted][popover] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 0 0;
+}
