@@ -51,30 +51,33 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
   );
 }
 
-/** What is pressed: finding a word at the film's left edge, the other language at its right, and in the middle the ring
-    between the arrows and the times. */
+/** What is pressed, in three groups: at the film's left edge what is for the words (finding one, the other language), in the middle
+    the ring between its arrows, at the right edge how far he has come. What changes its length grows into the room between them. */
 function Row({ open: { reading, step, canStep }, labels }) {
-  const { words, film, find, talk } = reading.given;
+  const { words, find } = reading.given;
   return (
     <div className="reading-sky__row reading__hand" data-yields>
-      <WordButton className="reading-sky__find" ref={find.button} icon={<PenIcon name="search" />} aria-expanded={find.isOpen} onClick={find.isOpen ? find.close : find.open}>
-        {words.find}
-      </WordButton>
+      <div className="reading-sky__for-words">
+        <WordButton className="reading-sky__find" ref={find.button} icon={<PenIcon name="search" />} aria-expanded={find.isOpen} onClick={find.isOpen ? find.close : find.open}>
+          {words.find}
+        </WordButton>
+        <Other reading={reading} />
+      </div>
       <div className="reading-sky__hold">
-        <Time className="reading-sky__time--now" of={film.isOver ? talk.seconds : (film.second ?? 0)} />
         <Arrow by={-1} label={labels.before} isOut={!canStep(-1)} onPress={step} />
         <Hold reading={reading} />
         <Arrow by={1} label={labels.next} isOut={!canStep(1)} onPress={step} />
-        <Time of={talk.seconds} />
       </div>
-      <Other reading={reading} className="reading-sky__other" />
+      <Time {...reading.given} />
     </div>
   );
 }
 
-const Time = ({ of, className }) => (
-  <span className={cx('reading-sky__time t-meta', className)} aria-hidden="true">
-    {timeOf(of)}
+/** Where he is, and how long it all is: "10:59 / 12:12". */
+const Time = ({ film, talk }) => (
+  <span className="reading-sky__time t-meta" aria-hidden="true">
+    <span className="reading-sky__now">{timeOf(film.isOver ? talk.seconds : (film.second ?? 0))}</span>
+    <span className="reading-sky__of">{timeOf(talk.seconds)}</span>
   </span>
 );
 
