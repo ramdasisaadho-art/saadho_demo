@@ -45,6 +45,7 @@
   }
 
   .menu-first .subject-menu__in {
+    --aside: 1;
     position: absolute;
     top: calc((var(--row) - var(--line)) / 2 + 1px);
     left: 230px;

@@ -12,7 +12,7 @@ import './search-menu.css';
 /**
  * What the search's own glass grows into as "Every subject" is pressed: the five places, and what is in the one that is
  * open, for which the glass gets wider (PlaceDoors). The glass is the search's, and so is its shape (search-rise.css): here is
- * only what stands in it. It comes by light, a line as the glass has come to it, and goes before the glass does.
+ * only what stands in it, as wide as that ever is: only its ends move over it. It comes by light, a line as the glass has come to it, and goes before the glass does.
  * It folds by a press beside it, Esc, a subject chosen, or as one scrolls on.
  * bar:    a ref to the search, which grows
  * every:  useEverySubject's, with isShown, it is open, or folding still, and chosen, what the list is of, as a word
@@ -47,7 +47,7 @@ export function SearchMenu({ bar, every, carry, words, index, search, choose }) 
       <div className="search-menu__room" data-scrolls ref={room}>
         {/* Folding, it stays as it was */}
         <Still on={!isOpen}>
-          <div className="search-menu__places" data-wide={place ? '' : undefined}>
+          <div className="search-menu__places">
             <PlaceDoors places={places} open={place} show={show} label={words.search.subjects} all={words.subjects.all} />
           </div>
         </Still>

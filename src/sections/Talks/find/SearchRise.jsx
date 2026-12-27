@@ -3,6 +3,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { EveryWord } from './EveryWord.jsx';
+import { PLACES_WIDE } from './placesWide.js';
 import { SearchField } from './SearchField.jsx';
 import { SearchMenu } from './SearchMenu.jsx';
 import { useFromSeen } from './useFromSeen.js';
@@ -46,6 +47,9 @@ export function SearchRise({ words, index, search, choose, places, one, hint, op
   const still = useOpensUnseen(root, open);
   const hasMenu = Boolean(every?.isOpen);
   const isWide = hasMenu && Boolean(every.place);
+  // Open already, it gets wider or narrower: another pace than as it opens or folds
+  const [shape, setShape] = useState({ hasMenu, isWide, widens: false });
+  if (shape.hasMenu !== hasMenu || shape.isWide !== isWide) setShape({ hasMenu, isWide, widens: hasMenu && shape.hasMenu });
   useFromSeen(root, MOVES, `${open} ${hasMenu} ${isWide}`);
 
   // How far from its middle "Every subject" begins: from there it goes to where the bar has it (search-rise.css)
@@ -92,7 +96,8 @@ export function SearchRise({ words, index, search, choose, places, one, hint, op
   return (
     <div
       ref={root}
-      className={cx('search-rise', open && 'is-open', inUse && 'is-in-use', used && 'is-used', every?.isShown && 'shows-menu', hasMenu && 'has-menu', isWide && 'is-wide', search.q && 'is-written')}
+      className={cx('search-rise', open && 'is-open', inUse && 'is-in-use', used && 'is-used', every?.isShown && 'shows-menu', hasMenu && 'has-menu', isWide && 'is-wide', shape.widens && 'widens', search.q && 'is-written')}
+      style={{ '--places-wide': `${PLACES_WIDE.open}px` }}
       data-grows=""
       data-arrived={still ? 'still' : undefined}
       onFocus={(e) => {

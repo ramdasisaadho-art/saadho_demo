@@ -61,7 +61,7 @@
   --rest: 480px;
   --grows: max(0px, (var(--wide) - var(--rest)) / 2);
   /* On a narrow screen it comes nearer to its edges for that */
-  --most: min(100cqw + 2 * (var(--gutter) - 8px), 860px);
+  --most: min(100cqw + 2 * (var(--gutter) - 8px), var(--places-wide));
   /* The widest is wider than the open pill by so much at each end, and than the pill at rest */
   --beyond: calc((var(--most) - var(--wide)) / 2);
   --rests: calc(var(--beyond) + var(--grows));
@@ -71,6 +71,8 @@
   --moves: var(--sky);
   /* What the bar doesn't say has gone before the ends come to it; it comes back with them */
   --lights: var(--dur-quick) var(--ease-tone);
+  /* …and how the places in it do (PlaceDoors) */
+  --opens: var(--unfold);
   --round: calc(var(--field-h) / 2);
   --dark: 70%;
   position: relative;
@@ -108,6 +110,15 @@
 
 .search-rise.is-open {
   --pace: var(--unfold);
+}
+
+/* With room at the side the places go a long way as it gets wider for one, and back: as slowly as in the bar's pebble */
+@container (min-width: 620px) {
+  .search-rise.widens {
+    --pace: var(--widen);
+    --moves: var(--pace);
+    --opens: var(--widen);
+  }
 }
 
 /* Two halves of the glass, each a whole pill cut at the middle, so the ends keep their round and their edge

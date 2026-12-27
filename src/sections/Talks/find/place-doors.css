@@ -1,11 +1,12 @@
-/* The five places, each a door (PlaceDoors.jsx), as an index: the topics of the open one stand on the place's own line, on the edge
-   its few words had. How they lie depends on the room they are given */
+/* The five places, each a door (PlaceDoors.jsx): in the middle while none is open, then at the left, with what is in the open one
+   beside them, or under it where there is no room at the side. How they lie depends on the room they are given; useUnfolds
+   moves them from the one to the other */
 .place-doors {
-  --row: 48px;
-  /* A topic's line in it, as place-topics.css has it */
+  /* A name with its few words under it */
+  --row: 62px;
+  /* The names' column, where what is in one has another beside it; and a topic's line, as place-topics.css has it */
+  --names: 165px;
   --topic: 36px;
-  /* The places' column */
-  --names: 144px;
   --pen: 13px;
   container-type: inline-size;
   text-align: start;
@@ -21,14 +22,19 @@
   --near: 0;
   position: relative;
   display: grid;
-  grid-template-columns: var(--names) minmax(0, 1fr) auto;
-  align-items: center;
-  width: calc(100% + 2 * var(--beside));
+  align-content: center;
+  justify-items: center;
+  width: min(100%, 380px);
   min-height: var(--row);
+  margin-inline: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-opened] .place-doors__door {
+  justify-items: start;
+  width: calc(100% + 2 * var(--beside));
   margin-inline: calc(-1 * var(--beside));
   padding-inline: var(--beside);
-  text-align: start;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .place-doors__door:focus-visible {
@@ -36,6 +42,7 @@
 }
 
 .place-doors__name {
+  position: relative;
   color: var(--door-name);
 }
 
@@ -43,7 +50,7 @@
   --line-at: -1px;
   display: inline-block;
   position: relative;
-  transform-origin: 0 60%;
+  transform-origin: 50% 60%;
   transition:
     color var(--dur) var(--ease-tone),
     scale var(--dur-release) var(--ease);
@@ -54,23 +61,16 @@
   transition-duration: var(--dur), var(--dur-press);
 }
 
-/* What stood in its stead has gone before it is back */
 .place-doors__hint {
   color: var(--door-hint);
-  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-draw);
-}
-
-/* While one is open, the others' are a little paler than what is in it */
-[data-opened] .place-doors__hint {
-  opacity: 0.8;
-}
-
-[data-open] > .place-doors__door .place-doors__hint {
-  opacity: 0;
-  transition: opacity 120ms var(--ease-tone);
+  white-space: nowrap;
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur);
 }
 
 .place-doors__door .pen-icon {
+  position: absolute;
+  top: calc(50% - 6px);
+  left: calc(100% + 8px);
   color: var(--door-on);
   transform-origin: 50% 50%;
   transition:
@@ -95,7 +95,7 @@
 @media (hover: hover) {
   .place-doors__one:not([data-open]) > .place-doors__door:not(:hover, :focus-visible) .pen-icon {
     opacity: 0;
-    translate: 0 calc(-4px * var(--motion));
+    translate: calc(-4px * var(--motion)) 0;
   }
 
   .place-doors__door:hover .place-doors__said {
@@ -109,19 +109,72 @@
   }
 }
 
-/* The topics begin on the place's own line, where a topic's five words have one line there and end before the sign. What of it is
-   free is the door's still */
-@container (min-width: 790px) {
+/* No room at the side: what is in a place unfolds under it, a little further in */
+@container (min-width: 440px) and (max-width: 619px) {
+  .place-doors__room > .place-topics {
+    --topics: 206px;
+    padding-left: 14px;
+  }
+}
+
+/* Room at the side: the places stay at their heights, and what is in one stands in a column beside them. They lie in one
+   cell, each as high as all of them: so the list is as high as the fullest asks for, and the same for most */
+@container (min-width: 620px) {
+  .place-doors__all {
+    display: grid;
+    /* The last has two topics */
+    min-height: calc(var(--last) * var(--row) + 2 * var(--topic));
+  }
+
   .place-doors__one {
-    display: flow-root;
-    min-height: var(--row);
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: var(--names) minmax(0, 1fr);
+    pointer-events: none;
+  }
+
+  .place-doors__door {
+    grid-area: 1 / 1 / auto / -1;
+    align-self: start;
+    margin-top: calc(var(--nth) * var(--row));
+    pointer-events: auto;
+  }
+
+  [data-opened] .place-doors__door {
+    grid-column-end: 2;
+    width: auto;
+    margin-right: 0;
+  }
+
+  /* With what is in them beside them the names say enough; they stay where they are */
+  [data-opened] .place-doors__hint {
+    opacity: 0;
+    transition: opacity 120ms var(--ease-tone);
+  }
+
+  .place-doors__door .pen-icon,
+  [data-open] > .place-doors__door .pen-icon {
+    rotate: -90deg;
   }
 
   .place-doors__room {
-    --before: calc((var(--row) - var(--topic)) / 2);
+    --aside: 1;
     --between: 12px;
-    margin: calc(-1 * var(--row)) 0 0 var(--names);
-    pointer-events: none;
+    grid-area: 1 / 2;
+  }
+
+  /* What is in a place begins on its own line, or as far down as there is room for all of it */
+  .place-doors__room > .place-topics {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-bottom: 0;
+  }
+
+  .place-doors__room > .place-topics::before {
+    content: '';
+    flex: 1 0 0;
+    max-height: calc(var(--nth) * var(--row));
   }
 
   .place-doors__room a {
@@ -129,42 +182,25 @@
   }
 }
 
+/* …and once it stands beside them, the others need no sign */
+@media (hover: none) {
+  @container (min-width: 620px) {
+    [data-opened] .place-doors__one:not([data-open]) > .place-doors__door .pen-icon {
+      opacity: 0;
+    }
+  }
+}
+
+@container (min-width: 620px) and (max-width: 779px) {
+  .place-doors__all {
+    --names: 152px;
+    --topics: 196px;
+  }
+}
+
+/* A finger's room, as in place-topics.css */
 @media (pointer: coarse) {
   .place-doors {
     --topic: 40px;
-  }
-}
-
-/* On a narrow paper they stand under it, and the places' few words keep to the subjects' edge */
-@container (min-width: 440px) and (max-width: 789px) {
-  .place-doors__all {
-    --names: 220px;
-  }
-}
-
-/* A phone: a place's few words stand under its name, and make room as it opens */
-@container (max-width: 439px) {
-  .place-doors__all {
-    --row: 60px;
-  }
-
-  .place-doors__door {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-content: center;
-  }
-
-  .place-doors__door .pen-icon {
-    grid-area: 1 / 2 / span 2;
-  }
-
-  [data-open] > .place-doors__door {
-    min-height: 48px;
-  }
-
-  /* They go by light where they are, and take no room */
-  [data-open] > .place-doors__door .place-doors__hint {
-    position: absolute;
-    top: calc(50% + 10px);
-    left: var(--beside);
   }
 }

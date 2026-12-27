@@ -69,6 +69,11 @@
   --pace: var(--unfold);
 }
 
+/* Open already, it gets wider for what is on it: words go a long way there */
+.pebble.is-open[data-widens] {
+  --pace: 780ms var(--ease-unfold);
+}
+
 /* Over the night; and until it is there, for the head's field is dark that it takes the place of */
 .pebble[data-from-head]:not(.is-open):is(.nav--light *, :not(.is-here)) {
   --quiet: var(--on-dark);
@@ -159,6 +164,15 @@
   opacity: 1;
   transition:
     opacity var(--dur-draw) var(--ease-tone) var(--dur-fold),
+    height var(--pace);
+}
+
+/* …and to its sides, as the page that is open makes it wider */
+[data-widens] > .pebble__shade[data-on] {
+  transition:
+    opacity var(--dur-draw) var(--ease-tone) var(--dur-fold),
+    left var(--pace),
+    width var(--pace),
     height var(--pace);
 }
 
@@ -314,7 +328,7 @@
   left: 0;
   width: var(--w, 100%);
   visibility: hidden;
-  translate: var(--l, 0) var(--t, 0);
+  translate: calc(var(--l, 0px) - var(--in, 0px)) var(--t, 0);
   /* As the paper folds, its edge passes over what is on it, which goes with it */
   transition:
     translate var(--pace),
@@ -390,14 +404,22 @@
   height: 44px;
   color: var(--ink-2);
   opacity: 0;
+  translate: calc(-1 * var(--in, 0px)) 0;
   transition: opacity 120ms var(--ease-tone);
 }
 
 .is-open > .pebble__close {
+  --goes-along: 0s;
   opacity: 1;
   transition:
+    translate var(--goes-along),
     opacity var(--dur-draw) var(--ease-tone) 240ms,
     color var(--dur) var(--ease-tone);
+}
+
+/* The paper gets wider or narrower: this keeps to its corner */
+[data-widens] .pebble__close {
+  --goes-along: var(--pace);
 }
 
 .pebble__close .pen-icon {

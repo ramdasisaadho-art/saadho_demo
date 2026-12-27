@@ -1,10 +1,13 @@
 import { useLayoutEffect, useRef } from 'react';
 import { token } from '#lib/motion.js';
+import { PLACES_WIDE } from '../find/placesWide.js';
 import { roomUnder } from './usePaperRoom.js';
 
 /** How wide each is, in px, and how narrow it may be to keep its place in the header's line, clear of the logo. */
-const WIDE = { years: 640, subjects: 860, ways: 480, search: 460 };
-const LEAST = { years: 540, subjects: 860, ways: 420 };
+const WIDE = { years: 640, subjects: PLACES_WIDE.open, ways: 480, search: 460 };
+const LEAST = { years: 540, subjects: PLACES_WIDE.open, ways: 420 };
+/** …and before anything is open on it, where it has such a shape: a page that is in it says `data-small`. */
+const SMALL = { subjects: PLACES_WIDE.closed };
 /** The room between the logo and the paper, and between the header and a paper under it. */
 const CLEAR = 16;
 const PHONE_CLEAR = 8;
@@ -36,6 +39,8 @@ const MOST = 720;
  *   data-rests            it is at rest, and was: what changes is only how much it says
  *   --field-x --field-w --stop-x   where what is written begins, how wide it may be, and where its × stands
  * and on each page --w and --room, on its shadow --l, --t, --w, --h.
+ *   --in                  how far the paper's sides are within its page's, where that says `data-small`; data-widens: it is open,
+ *                         and may change from the one shape to the other. The page has its own --l then, and stands still
  * How much its words say depends on the room there is for all of them (`data-signs`), also for those it doesn't have yet:
  * so nothing it has says less as another comes to it.
  * Wide enough, it opens in the header's line, where the pebble is; else under the header, so that the logo is in
@@ -82,6 +87,9 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
       const end = Number(root.dataset.signs) && wanted.includes('ways') && !ones.at(-1).querySelector('[data-chosen]:not([data-goes] *)') ? 0 : parseFloat(paddingRight);
       return { from, w: at - parseFloat(columnGap) + end };
     };
+
+    // Once it folds, or gives way to another, a page goes with the paper's edge again
+    root.querySelectorAll('.pebble__page').forEach((one) => one !== page && one.style.removeProperty('--l'));
 
     const measure = () => {
       const width = document.documentElement.clientWidth;
@@ -144,7 +152,8 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
       const widest = width - 2 * edge;
       // While it is open its words may change; it stays where it is, and gets no narrower
       const before = kept.current?.open === open && kept.current.width === width ? kept.current : null;
-      const at = { w: Math.min(Math.max(WIDE[open], w + 2 * (pad - FIELD.in) + CLOSE, before?.w ?? 0), widest), t: isPhone ? edge : t };
+      const row = w + 2 * (pad - FIELD.in) + CLOSE;
+      const at = { w: Math.min(Math.max(WIDE[open], row, before?.w ?? 0), widest), t: isPhone ? edge : t };
       // On a narrow paper there may still be more room for them than there was beside the logo
       if (signs > WHOLE) saying(at.w - 2 * (pad - FIELD.in) - CLOSE, WHOLE);
       const covers = !isPhone && inLine && free < at.w;
@@ -157,9 +166,21 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
         // No piece of the logo looks out from behind it
         else at.w = Math.min(width - 2 * edge, 2 * WIDE.subjects);
       }
-      kept.current = { open, width, w: at.w, lower: at.t > t };
+      // Open already, it may only get wider or narrower
+      root.toggleAttribute('data-widens', Boolean(before));
+      // What is on it is as wide in both shapes, and stands still: the smaller paper shows the middle of it
+      const small = !isPhone && on.querySelector('[data-small]') ? Math.min(Math.max(SMALL[open], row, before?.small ?? 0), at.w) : null;
+      kept.current = { open, width, w: at.w, small: small ?? before?.small, lower: at.t > t };
+      const beside = small ? (at.w - small) / 2 : 0;
+      if (!before) page.style.transition = 'none';
+      put(page, { w: at.w, in: beside, room });
+      if (SMALL[open] && !isPhone) put(page, { l: (width - at.w) / 2 + beside });
+      if (!before) {
+        page.getBoundingClientRect();
+        page.style.transition = '';
+      }
+      at.w = small ?? at.w;
       at.l = (width - at.w) / 2;
-      put(page, { w: at.w, room });
       at.h = on.offsetHeight;
       put(shade, at);
       put(root, {
@@ -184,6 +205,8 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
     line.querySelectorAll('.pebble__one').forEach((one) => grown.observe(one));
     grown.observe(written);
     if (on) grown.observe(on);
+    const shape = new MutationObserver(measure);
+    if (on) shape.observe(on, { subtree: true, attributeFilter: ['data-small'] });
     // The header's own layout is decided after the window's width (useNavLayout)
     const layout = new MutationObserver(soon);
     layout.observe(document.documentElement, { attributeFilter: ['data-nav-layout'] });
@@ -193,6 +216,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
       cancelAnimationFrame(frame);
       grown.disconnect();
       layout.disconnect();
+      shape.disconnect();
       window.removeEventListener('resize', soon);
       window.visualViewport.removeEventListener('resize', soon);
     };

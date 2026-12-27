@@ -25,6 +25,8 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  /* There is more */
+  mask-image: linear-gradient(transparent, #000 12px calc(100% - 30px), transparent);
 }
 
 .search-menu__room::-webkit-scrollbar {
@@ -34,10 +36,10 @@
 /* As it gets lower (useUnfolds) the glass alone cuts off what is in it */
 .search-menu__room[data-moves] {
   overflow: visible;
+  mask-image: none;
 }
 
 .search-menu__places {
-  --opens: var(--unfold);
   --door-name: var(--cream-light);
   --door-hint: var(--on-dark-2);
   --door-on: var(--pigment-gold);
@@ -46,14 +48,7 @@
   --line-on: var(--pigment-gold);
   --clay-stroke: var(--light-stroke);
   --after: 14px;
-  box-sizing: border-box;
-  width: calc(var(--most) - 2 * var(--rests));
-  margin-inline: auto;
   padding: 4px var(--pad) 18px;
-}
-
-.search-menu__places[data-wide] {
-  width: var(--most);
 }
 
 /* They come from the top down, each as the glass has come to it, and go from the foot up before it leaves them */
