@@ -79,6 +79,9 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 - A value two components use, or that someone might change across the site, is a token. Choreography
   and geometry only one component needs are custom properties on its root.
 - A theme only sets palette values. Components never ask which theme is on.
+- The Panchakshari page is the measure for letters and room, on every page and form. Which role says what, which gap
+  lies between what, and the parts that hold them already are in `src/styles/README.md`; the values are in `tokens.css` (Type,
+  Space). Mahashivratri's own are only the weight of its name and the rooms its paintings make.
 - Type: put the role's class in the JSX (`t-display`, `t-title`, `t-heading`, `t-body`, `t-label`, …;
   tokens.css, Type). Component CSS never sets font sizes, weights, line heights or tracking. Where a
   class can't reach, use the role's tokens.
