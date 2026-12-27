@@ -1,0 +1,195 @@
+/* Two strings (PlayStrings.jsx), in the button's box of 60. The second is drawn aside by --strings-pull: 1 at rest, 0 let go;
+   --strings-apart is how far the two are tied from each other, 0 to 1 */
+@property --strings-pull {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --strings-gives {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --strings-apart {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.play-strings {
+  /* Let go, it goes past where it is still and back, less each time */
+  --rings: linear(0, 0.385, 0.785, 1.086, 1.25, 1.287, 1.229, 1.119, 1, 0.907, 0.86, 0.866, 0.912, 0.978, 1.04, 1.08, 1.088, 1.067, 1.028, 0.987, 0.956, 0.944, 0.952, 0.974, 1, 1.022, 1.033, 1.032, 1.021, 1.005, 0.991, 0.982, 0.981, 0.986, 0.994, 1.003, 1.008, 1.01, 1.008, 1.004, 1, 0.997, 0.996, 0.997, 0.998, 1, 1, 1, 1);
+  --rings-for: 1500ms;
+  --waits: 2800ms;
+  /* How far the finger holds it, by who is near */
+  --holds: 1;
+  --light-room: 30%;
+  --strings-pull: var(--holds);
+  --strings-apart: 0;
+  /* The finger takes it and draws it slowly aside */
+  transition:
+    var(--goes),
+    --strings-pull calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold),
+    --strings-apart calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.play-strings.is-playing {
+  --holds: 0;
+  --strings-apart: 1;
+  transition:
+    var(--goes),
+    --strings-pull calc(var(--rings-for) * var(--motion)) var(--rings),
+    --strings-apart calc(var(--dur-draw) * var(--motion)) var(--ease);
+}
+
+.play-strings__all {
+  --strings-now: calc(var(--strings-pull) * (1 - var(--strings-gives)));
+}
+
+.play-strings__string {
+  background: var(--drawn);
+}
+
+/* ---------- The bead ----------
+   It goes down the first string, and the string is of its colour where it has been */
+.play-strings__bead {
+  --x: calc(var(--tied) + (var(--left) - var(--tied)) * var(--strings-apart));
+  --y: calc(var(--top) + (var(--foot) - var(--top)) * var(--play-press-at));
+  translate: calc(var(--x) / 60 * 100%) calc(var(--y) / 60 * 100%);
+}
+
+.play-strings__bead::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * 5.4 / 60);
+  height: calc(100% * 5.4 / 60);
+  border-radius: 50%;
+  background: var(--light);
+  translate: -50% -50%;
+  transition: scale var(--dur-slow) var(--ease-tone);
+}
+
+/* ---------- Ringing ----------
+   What the eye keeps of a string that sounds: a spindle of its own colour, wide as it is let go and narrow as he speaks on */
+.play-strings__hum {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.play-strings.is-playing .play-strings__hum {
+  opacity: 1;
+}
+
+.play-strings__hum::before {
+  content: '';
+  position: absolute;
+  left: calc(100% * (var(--at-x) - 3) / 60);
+  top: calc(100% * var(--top) / 60);
+  width: 10%;
+  height: calc(100% * (var(--foot) - var(--top)) / 60);
+  background: linear-gradient(90deg, transparent, var(--lamp) 45%, var(--lamp) 55%, transparent);
+  clip-path: ellipse(50% 50%);
+  scale: 0.5 1;
+  opacity: 0.4;
+  animation: play-strings-hum var(--hums, 7s) var(--ease-tone) infinite paused;
+}
+
+.play-strings__hum--left {
+  --at-x: var(--left);
+}
+
+.play-strings__hum--right {
+  --at-x: var(--right);
+  --hums: 5.2s;
+}
+
+.play-strings.is-playing .play-strings__hum::before {
+  animation-play-state: var(--runs);
+}
+
+/* As a voice is: now more, now less */
+@keyframes play-strings-hum {
+  0%,
+  100% {
+    scale: 0.4 1;
+    opacity: 0.25;
+  }
+  18% {
+    scale: 1 1;
+    opacity: 0.7;
+  }
+  34% {
+    scale: 0.55 1;
+    opacity: 0.4;
+  }
+  58% {
+    scale: 0.85 1;
+    opacity: 0.6;
+  }
+  76% {
+    scale: 0.45 1;
+    opacity: 0.3;
+  }
+}
+
+/* ---------- The film is waited for ----------
+   The finger is about to let go: the hold gives a little and is taken again */
+.play-strings.is-round .play-strings__all {
+  animation: play-strings-waits var(--waits) var(--ease-tone) infinite var(--runs);
+}
+
+@keyframes play-strings-waits {
+  45% {
+    --strings-gives: calc(0.28 * var(--motion));
+  }
+}
+
+/* ---------- How it stands ---------- */
+.play-strings.is-begun {
+  --held: 0.35;
+}
+
+.play-strings.is-playing {
+  --held: 0.2;
+}
+
+.play-strings.is-waiting {
+  --held: 0.8;
+}
+
+.play-strings.is-over {
+  --held: 0.7;
+}
+
+/* A finger on it: drawn a little further, and let go it rings. Playing, it lies on the string */
+@media (hover: hover) {
+  .play-strings:hover {
+    --held: 0.8;
+  }
+
+  .play-strings:hover:not(.is-playing) {
+    --holds: calc(1 + 0.1 * var(--motion));
+  }
+
+  .play-strings:hover .play-strings__bead::after {
+    scale: calc(1 + 0.25 * var(--motion));
+  }
+}
+
+.play-strings:active {
+  --held: 1;
+}
+
+.play-strings:active:not(.is-playing) {
+  --holds: calc(1 + 0.2 * var(--motion));
+  transition-duration: calc(var(--dur-press) * var(--motion));
+}
+
+.play-strings.is-playing:active {
+  --holds: calc(0.12 * var(--motion));
+  transition-duration: calc(var(--dur-press) * var(--motion));
+}
