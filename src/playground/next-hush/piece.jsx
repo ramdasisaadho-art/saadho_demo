@@ -3,6 +3,7 @@ import talksWords from '/content/site/talks.yaml?raw';
 import { Film } from '#components/talks/Film.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { HushMoon } from '#components/talks/next/HushMoon.jsx';
+import { withFace } from '#lib/talks/faces.js';
 import { HushDawn } from './HushDawn.jsx';
 import { HushLeaf } from './HushLeaf.jsx';
 import talks from './talks.json';
@@ -18,7 +19,7 @@ const over = (Hush) => ({ isOver = true, of = 'goes on', go }) => {
     <TalksContext.Provider value={context}>
       <div style={{ maxWidth: '44rem', marginInline: 'auto' }}>
         <Film talk={talk} film={film} label="Play" isOver={isOver} soon>
-          {isOver && <Hush next={[{ ...next, href: `/talks/${next.talk.id}` }]} words={words} onAgain={() => go('at rest')} />}
+          {isOver && <Hush next={[{ ...next, talk: withFace(next.talk), href: `/talks/${next.talk.id}` }]} words={words} onAgain={() => go('at rest')} />}
         </Film>
       </div>
     </TalksContext.Provider>
@@ -29,7 +30,7 @@ export default {
   title: 'A silence, then one film',
   about: 'After a film: dusk, one ripple, a silence, then the next film in its place. Nothing plays by itself.',
   group: 'After a talk',
-  uses: { moon: '/study/talks/the-mask-has-become-your-identity?next=hush' },
+  uses: { moon: '/talks/the-mask-has-become-your-identity' },
   tile: { state: 'at rest' },
   on: ['paper'],
   states: { over: {}, 'at rest': { isOver: false }, ...Object.fromEntries(Object.keys(talks).slice(1).map((of) => [of, { of }])) },

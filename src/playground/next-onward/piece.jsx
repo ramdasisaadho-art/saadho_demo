@@ -1,7 +1,7 @@
 import { parse } from 'yaml';
 import talks from '/content/site/talks.yaml?raw';
 import { NextOnward } from '#studies/talk/NextOnward.jsx';
-import cases from '../next-light/cases.json';
+import cases from '../next-light/cases.js';
 
 const words = parse(talks);
 /** Drawn anew for each talk, as its page would. */
