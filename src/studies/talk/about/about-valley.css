@@ -88,16 +88,13 @@
 /* Clear of the clouds; or room for what opens to read, which is the same under both */
 .about-valley__what {
   padding-bottom: 28px;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur),
+    translate var(--dur-bloom) var(--ease-settle) var(--dur);
 }
 
 .about-valley__sky.has-door > .about-valley__what {
   padding-bottom: 48px;
-}
-
-.about-valley__what {
-  transition:
-    opacity var(--dur-slow) var(--ease-tone) var(--dur),
-    translate var(--dur-bloom) var(--ease-settle) var(--dur);
 }
 
 .about-valley__what > :lang(hi) {
@@ -116,6 +113,11 @@
 
 .about-valley__subtitle {
   margin-top: 6px;
+}
+
+.about-valley__day {
+  margin-top: 8px;
+  color: var(--ink-2);
 }
 
 .about-valley__summary {
@@ -159,11 +161,6 @@
     translate var(--dur-bloom) var(--ease-settle) var(--dur-fold);
 }
 
-.about-valley__day {
-  margin-top: 8px;
-  color: var(--ink-2);
-}
-
 @media (max-width: 699px) {
   .about-valley {
     --lines: 4;
@@ -176,5 +173,25 @@
   .about-valley {
     --lines: 5;
     --land: 720px;
+  }
+}
+
+/* Without script nothing takes turns: the title, the valley, what it is about, and under them all that is said */
+@media (scripting: none) {
+  .about-valley {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-valley__sky {
+    display: contents;
+  }
+
+  .about-valley__sky > :not(.about-valley__what) {
+    order: 1;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: start;
   }
 }

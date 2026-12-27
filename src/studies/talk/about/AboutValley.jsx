@@ -14,8 +14,8 @@ import './about-valley.css';
 const COMES_BACK = 1600;
 
 /** The film and its words stand in one landscape: under the film is the open sky with the title in it, and under that the
-    footer's valley, with what the talk is about at its foot. As he speaks his words are in the title's place, and when he is silent it comes back. What opens to read
-    them is the same sky, grown over the page. Given: components/talks/about/README.md */
+    footer's valley, with what the talk is about at its foot. As he speaks his words are in the title's place, and when he is
+    silent it comes back. What opens to read them is the same sky, grown over the page. Given: components/talks/about/README.md */
 export function AboutValley({ talk, tags, base, words, tools, film, read }) {
   const speaks = useSpeaks(film, COMES_BACK) && Boolean(read);
   const { painting } = words.skies.valley;
