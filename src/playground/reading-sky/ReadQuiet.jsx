@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { GivesWay } from './GivesWay.jsx';
 import { inBothLights } from './lights.jsx';
-import { Room } from './Room.jsx';
-import { Sentence, sentenceOf } from './Sentence.jsx';
+import { Room } from '#components/talks/read/sheet/Room.jsx';
+import { Sentence, sentenceOf } from '#components/talks/read/sheet/Sentence.jsx';
 import { useTurning, useTurns } from './useTurns.js';
 import './read-quiet.css';
 

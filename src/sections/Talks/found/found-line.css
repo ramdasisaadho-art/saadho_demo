@@ -1,23 +1,20 @@
 /* The words that were found, on a closed card (FoundLine.jsx). What it stands in may set
-     --lines      how many lines of them there may be
+     --lines      how many lines there may be, what they are in a word being the first
      --end-room   what is kept free at the end of the last, for what stands there */
 .found-line {
   position: relative;
-  --line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
+  --line: calc(var(--type-body-s-size) * var(--type-body-s-lh));
   /* The brush's line lies under the letters */
   --under: 3px;
   min-width: 0;
-  /* Two lines high whatever there is, so that cards side by side are alike */
-  min-height: calc(var(--lines, 2) * var(--line) + var(--under));
+  /* As high as its words, so that what stands at the end is on the last line of them */
+  min-height: calc(var(--line) + var(--under));
   color: var(--ink-2);
 }
 
-/* One step for its lines, whichever voice they are in */
 .found-line .found-line__place {
-  --type-body-s-lh: calc(var(--type-statement-s-size) * var(--type-statement-s-lh) / var(--type-body-s-size));
   overflow: hidden;
-  max-height: calc(var(--lines, 2) * var(--line) + var(--under));
-  line-height: var(--line);
+  max-height: calc(var(--lines, 3) * var(--line) + var(--under));
   text-wrap: wrap;
   overflow-wrap: anywhere;
 }
@@ -27,16 +24,17 @@
   padding-bottom: var(--under);
 }
 
+/* On a line of its own, so that nothing stands before the first word one reads */
+.found-line .found-line__lead {
+  display: block;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
 .found-line__flame {
   display: inline-block;
   margin-right: 8px;
   vertical-align: -1px;
-}
-
-.found-line .found-line__lead {
-  color: var(--ink-3);
-  line-height: inherit;
-  font-variant-numeric: tabular-nums;
 }
 
 .found-line__room {

@@ -1,18 +1,18 @@
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { FindIn } from '#components/talks/read/FindIn.jsx';
-import { Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
-import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
+import { useTalksContext } from '../../TalksContext.js';
+import { FindIn } from '../FindIn.jsx';
+import { Hold, Leave, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
+import { WordButton } from './WordButton.jsx';
 import './room.css';
 
 /**
- * The room the five designs share: the film, what is pressed in one row at its foot, the words, and the footer's valley, which
+ * The room in which a talk is read: the film, what is pressed in one row at its foot, the words, and the footer's valley, which
  * nothing lies on. The ring stands in the middle of the row and never moves; what comes and goes (the field that finds, the way
  * back) has places of its own at the head and the foot of the words, where nothing gives way to it.
- * name:     the design's
+ * name:     the design's (FlowSheet.jsx is the page's; the playground's `reading-sky` has others)
  * open:     useOpenRoom's
  * isAway:   one reads elsewhere while he goes on;  onBack(): back to him
  * room:     a ref to what the words stand in, which hears the hand
