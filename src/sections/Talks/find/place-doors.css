@@ -5,6 +5,11 @@
   text-align: start;
 }
 
+/* What unfolds in it is measured from its top (useGlides) */
+.place-doors__one {
+  position: relative;
+}
+
 .place-doors__door {
   /* As far as its ring stands out beside its words */
   --beside: 12px;

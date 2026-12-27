@@ -14,12 +14,12 @@
   flex: 1;
   min-height: 0;
   margin-top: calc(var(--head) - 8px);
-  padding: 8px var(--pad) 14px;
+  padding: 8px var(--pad) 20px;
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
   /* There is more */
-  mask-image: linear-gradient(transparent, #000 8px calc(100% - 20px), transparent);
+  mask-image: linear-gradient(transparent, #000 8px calc(100% - 32px), transparent);
 }
 
 .pebble-subjects__places::-webkit-scrollbar {

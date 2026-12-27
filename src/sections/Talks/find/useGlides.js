@@ -9,8 +9,8 @@ const CLEAR = 14;
  * As one of several parts unfolds and another folds, everything under them glides to its new place from where it is seen,
  * and what unfolds is uncovered as far as there is room for it. So nothing jumps, and nothing lies over anything,
  * turned on the way too.
- * whole:   a ref to what they stand in. What moves in it is marked `data-glides`; in the one that is open, `data-open`, what
- *          unfolds is `data-unfolds`
+ * whole:   a ref to what they stand in. What moves in it is marked `data-glides`; the one that is open says
+ *          `data-open`; what unfolds in each is `data-unfolds`
  * follows: a ref to what stands under them all, outside of it, or nothing
  * told:    what decides which is open
  * Where they slide ([data-scrolls]), the one that opens is brought into sight on the way, its beginning first.
@@ -34,23 +34,24 @@ export function useGlides(whole, { follows, told }) {
     const open = whole.current.querySelector('[data-open]');
     if (open && room) bringIntoSight(open, room);
     if (prefersReducedMotion()) return;
-    const hasRoom = room && room.scrollHeight <= room.clientHeight;
-
     const pace = paceOf(whole.current, '--opens');
     const how = { duration: pace.ms, easing: pace.css };
     const all = partsOf();
-    const by = all.map((el) => (was.has(el) ? was.get(el) - topOf(el) : 0));
+    const now = all.map(topOf);
     all.forEach((el, i) => {
-      if (Math.abs(by[i]) > 0.5) running.current.push(el.animate({ transform: [`translateY(${by[i]}px)`, 'none'] }, how));
+      const by = (was.get(el) ?? now[i]) - now[i];
+      if (Math.abs(by) > 0.5) running.current.push(el.animate({ transform: [`translateY(${by}px)`, 'none'] }, how));
+      // What unfolds, or folds, has the room between its own beginning and what stands under it
+      const lines = el.querySelector('[data-unfolds]');
+      const next = all[i + 1];
+      if (!lines?.scrollHeight || !was.has(el) || !was.has(next)) return;
+      const has = was.get(next) - was.get(el) - lines.offsetTop;
+      const covered = lines.offsetHeight - has;
+      if (covered > 0.5 || !lines.offsetHeight) running.current.push(lines.animate({ clipPath: [`inset(0 -20px ${covered}px)`, 'inset(0 -20px 0)'] }, how));
     });
-    // The room it has not yet: as far as what stands under it still lies over it
-    const at = all.indexOf(open);
-    const next = at < 0 ? all.indexOf(follows?.current) : at + 1;
-    const covered = next < 0 || next >= all.length ? 0 : (by[at] ?? 0) - by[next];
-    if (open && covered > 0.5) running.current.push(open.querySelector('[data-unfolds]').animate({ clipPath: [`inset(0 -20px ${covered}px)`, 'inset(0 -20px 0)'] }, how));
 
     // What it slides in is as low at once as it is going to be, and would cut off what is still under that
-    if (!hasRoom || !running.current.length) return;
+    if (!room || !running.current.length || whole.current.getBoundingClientRect().bottom > room.getBoundingClientRect().bottom) return;
     room.setAttribute('data-moves', '');
     Promise.all(running.current.map(({ finished }) => finished)).then(() => room.removeAttribute('data-moves'), () => {});
   }, [whole, follows, told]);
