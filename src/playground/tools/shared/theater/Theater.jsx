@@ -13,7 +13,7 @@ import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import { timeOf } from '#lib/talks/tell.js';
-import { SAYS, readWords } from './talks.js';
+import { readWords, words } from './talks.js';
 import '#components/talks/read/sheet/skies.css';
 import '#components/talks/read/sheet/reading-sheet.css';
 import '#components/talks/read/sheet/room.css';
@@ -23,7 +23,7 @@ import './theater.css';
 const NO_MARKS = new Map();
 
 /**
- * The theater as it will be, over the list of talks: the video, his words running by beside it or under it, and the valley under both,
+ * The theater as a piece shows it, over the page: the video, his words running by beside it or under it, and the valley under both,
  * which goes into the night as the video plays. It has the talk page's own room (components/talks/read/sheet/), with less to press:
  * the arrows, the ring, the time and the way out.
  * talk, film, pieces: whose it is, how it plays (useStandIn), what is said (useSaid)
@@ -77,7 +77,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
     <div
       ref={sheet}
       role="dialog"
-      aria-label={`${SAYS.theater}: ${talk.title}`}
+      aria-label={`${words.theater.name}: ${talk.title}`}
       popover="manual"
       className={cx('theater reading reading-sky reading-sky--flow', `theater--${opens}`, isOpen && 'is-open', isAtRest && 'is-at-rest', film.isPlaying && 'is-playing')}
       data-sky={sky}
@@ -119,7 +119,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
           </div>
         </div>
       </div>
-      <button type="button" className="reading__leave reading-sky__leave reading__hand" aria-label={SAYS.leave} onClick={(e) => onLeave(isByKeys(e))}>
+      <button type="button" className="reading__leave reading-sky__leave reading__hand" aria-label={readWords.toPage} onClick={(e) => onLeave(isByKeys(e))}>
         <PenIcon name="close" />
       </button>
     </div>
