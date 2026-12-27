@@ -113,7 +113,7 @@ export function FindDaybreak({ list, parts, ...given }) {
   const dock = useRef(null);
   // Gone in, the head has another top, without a field
   const isField = Boolean(Bar.takes && Search.goesUp && !within);
-  const { gone, thrown } = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, isDated: way.times.length > 0, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
+  const { gone, thrown } = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
   const from = useCallback((kind) => root.current.querySelector(`[data-up="${kind}"]`), []);
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;

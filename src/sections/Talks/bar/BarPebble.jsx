@@ -204,7 +204,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
     [way],
   );
 
-  useArrivals(whole, takes, { on, place });
+  useArrivals(whole, takes, { on, place, isOpen: Boolean(open) });
 
   if (!place) return null;
   return createPortal(
@@ -260,8 +260,9 @@ BarPebble.opensYears = true;
 BarPebble.searches = true;
 BarPebble.takes = true;
 
-/** What the head hands over sets off from where it stood, and back again from here (carry.js). */
-function useArrivals(whole, takes, { on, place }) {
+/** What the head hands over sets off from where it stood, and back again from here (carry.js). While something is open here,
+    the list begins anew with a choice, and all of that comes by light. */
+function useArrivals(whole, takes, { on, place, isOpen }) {
   const { years, ways, subject, from, thrown } = takes || {};
   const was = useRef(null);
   useLayoutEffect(() => {
@@ -276,9 +277,9 @@ function useArrivals(whole, takes, { on, place }) {
       const there = from(kind);
       const here = whole.current.querySelector(`.pebble__one[data-kind="${kind}"]`);
       if (!there || !here?.getClientRects().length) return;
-      const isThrown = thrown[name];
+      const isThrown = isOpen || thrown[name];
       if (has) carry(there, here, { isFree: kind === 'subjects', isThrown });
       else if (kind !== 'subjects') carry(here, there, { isThrown });
     });
-  }, [whole, from, place, on, years, ways, subject, thrown]);
+  }, [whole, from, place, on, years, ways, subject, thrown, isOpen]);
 }
