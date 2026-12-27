@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
@@ -7,6 +7,7 @@ import { cx } from '#lib/cx.js';
 import { afterTransitions, onceDone } from '#lib/motion.js';
 import { useLeave, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
+import { ON, useFoldsAsOneGoes } from '../find/useFoldsAsOneGoes.js';
 import { useGoneBy } from '../find/useGoneBy.js';
 import { Still } from '../ListOrFound.jsx';
 import { PebbleField } from './PebbleField.jsx';
@@ -23,9 +24,6 @@ import './bar-pebble.css';
 const BACK = 24;
 /** …and of the head's own field, while what is found stands there: the words searched for are always to be seen in one of the two. */
 const FIELD = { within: 'input[type="search"]', early: 24, back: 44 };
-/** A phone, whose header gives the pebble the place of Sign in. bar-pebble.css and usePebbleShape.js ask the same. */
-/** How far the page is scrolled before what lies open over it folds away, in px. */
-const ON = 60;
 
 const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays };
 
@@ -73,12 +71,14 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const on = gone || Boolean(open);
   // As the head's own field comes to its place this is there in that moment. Thrown past all of it, it comes by light, with
   // all it says; thrown back, it goes so
-  const [comes, setComes] = useState(null);
+  const [last, setComes] = useState(null);
+  let comes = last;
   const [wasOn, setWasOn] = useState(on);
   if (wasOn !== on) {
     setWasOn(on);
     const isThrown = takes?.thrown || (on && (takes?.ways || takes?.years));
-    setComes(!takes?.isField ? null : isThrown ? 'light' : 'there');
+    comes = !takes?.isField ? null : isThrown ? 'light' : 'there';
+    setComes(comes);
   }
   useEffect(() => {
     if (comes !== 'light') return;
@@ -92,9 +92,9 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   }
   // Ended here, it folds at once; the page's step back takes a moment longer
   const [ending, setEnding] = useState(false);
-  const [had, setHad] = useState(search.q);
-  if (had !== search.q) {
-    setHad(search.q);
+  const [sought, setSought] = useState(search.q);
+  if (sought !== search.q) {
+    setSought(search.q);
     setEnding(false);
     // …and by the browser's Back it folds too
     if (search.q === null && open === 'search') setOpen(null);
@@ -109,7 +109,12 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   // What it says already; the rest of it stands in the page still. While a page is open none of it leaves, wherever a choice takes the list
   const stood = PAGES[open] && stands;
   const has = { years: !takes || takes.years || Boolean(stood?.years), subjects: true, ways: !takes || takes.ways || Boolean(stood?.ways) };
-  usePebbleShape(whole, { open, field, place, has: Object.keys(has).filter((one) => has[one]).join(' '), isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
+  // Going by light it keeps its words, and with them its shape, until it can't be seen
+  const leaves = comes === 'light' && !on;
+  const hasNow = Object.keys(has).filter((one) => has[one]).join(' ');
+  const [had, setHad] = useState(hasNow);
+  if (!leaves && had !== hasNow) setHad(hasNow);
+  usePebbleShape(whole, { open, field, place, has: had, isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
   useNavGives(isPhone && (on || takes?.near) ? 'end' : null);
   useHeldPage(whole, Boolean(PAGES[open]) && isPhone);
 
@@ -157,21 +162,9 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const toggle = (kind) => (e) => (open === kind ? fold(e.detail ? 'press' : 'key') : show(kind, e.detail === 0));
   useLeave(whole, Boolean(open), fold);
 
-  /* TODO(code, mid): this effect is find/useFoldsAsOneGoes.js again, with the same ON = 60. Use the hook, given a way to begin anew (`from.current = null` after a choice) and
-     without `spare`; the constant then stands once. The next effect (only by the reader's own hand) is this one's alone and stays. */
   // The reader goes on: the years and the subjects fold away. What is being written stays
-  const from = useRef(0);
   const goesOn = useEffectEvent(fold);
-  useEffect(() => {
-    if (!open || open === 'search') return;
-    from.current = window.scrollY;
-    const look = () => {
-      from.current ??= window.scrollY;
-      if (Math.abs(window.scrollY - from.current) > ON) goesOn('focus');
-    };
-    window.addEventListener('scroll', look, { passive: true });
-    return () => window.removeEventListener('scroll', look);
-  }, [open]);
+  const again = useFoldsAsOneGoes(PAGES[open] ? open : null, () => fold('focus'));
 
   // From the field one goes on into what is found: only by the reader's own hand, for the page moves by itself as that comes
   useEffect(() => {
@@ -194,11 +187,19 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const chosen = useCallback(
     (press) => {
       press();
-      from.current = null;
+      again();
       way.again();
     },
-    [way],
+    [way, again],
   );
+
+  // The room a list leaves under the header goes by what hangs there (bar-pebble.css)
+  useLayoutEffect(() => {
+    if (!place) return;
+    const page = document.documentElement;
+    page.dataset.bar = 'pebble';
+    return () => delete page.dataset.bar;
+  }, [place]);
 
   if (!place) return null;
   return createPortal(
@@ -238,8 +239,8 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
           <button type="button" className="pebble__search" data-opens="search" aria-label={words.search.open} onClick={() => show('search')}>
             <PenIcon name="search" />
           </button>
-          {/* Under the field, and until the list is back, they stay as they were */}
-          <Still on={Boolean(field) || search.finds}>
+          {/* Under the field, until the list is back, and as all of it goes, they stay as they were */}
+          <Still on={Boolean(field) || search.finds || leaves}>
             <PebbleWords {...{ words, now, change, month, goesFar, has, open, toggle, given }} saysSubject={!takes || takes.subject} takesOff={chosen} />
           </Still>
         </div>
