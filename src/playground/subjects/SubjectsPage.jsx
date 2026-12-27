@@ -12,7 +12,7 @@ import { WrittenTitle } from '#studies/talks/WrittenTitle.jsx';
 import { PebbleHome } from './PebbleHome.jsx';
 import { useRest } from './useRest.js';
 import { useStep } from './useStep.js';
-import { useSubjects, words } from './useSubjects.js';
+import { useSubjects, words } from '../tools/shared/useSubjects.js';
 import { Valley } from './Valley.jsx';
 import './subjects-page.css';
 

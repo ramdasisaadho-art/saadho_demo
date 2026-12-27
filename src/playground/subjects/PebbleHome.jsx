@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useEscape } from '#lib/hooks.js';
-import { words } from './useSubjects.js';
+import { words } from '../tools/shared/useSubjects.js';
 import './pebble-home.css';
 
 /**

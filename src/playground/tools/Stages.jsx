@@ -1,24 +1,37 @@
-import { useCallback, useEffect, useLayoutEffect } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { showStill } from './asIf.js';
 import { GROUNDS } from './grounds.js';
-import { ALL } from './look.js';
+import { ALL, LARGE } from './look.js';
 import { Stage } from './Stage.jsx';
-import { begin, setAt, setSpeed } from './time.js';
+import { begin, setAt, setSpeed, settleAll } from './time.js';
+import { useGoToWhatMoves } from './useGoToWhatMoves.js';
 import { useWay } from './useWay.js';
 import './stages.css';
 
 const these = (name, all) => (name === ALL ? all.filter((n) => n !== ALL) : [name]);
 
-/** The piece as it is looked at (look.js): in one state on one ground, or in all of them side by side. */
-export function Stages({ piece, look }) {
+/** Only as the frame opens: begun again, it is seen to come. */
+let hasCome = false;
+
+/** The piece as it is looked at (look.js): in one state on one ground, or in all of them side by side. go(state): a press on it */
+export function Stages({ piece, look, go }) {
   const { way, isOver, isStill, speed, at } = look;
   const isStopped = speed === '0';
   useLayoutEffect(() => showStill(isStill), [isStill]);
   useLayoutEffect(() => setAt(at), [at]);
   useLayoutEffect(() => setSpeed(Number(speed)), [speed]);
-  const { state: onWay, again } = useWay({ way, isOver, isStopped });
+  // Beside others it is there at once, whatever way it has of coming
+  useEffect(() => {
+    if (!hasCome && window.name !== LARGE && !way) settleAll();
+    hasCome = true;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const { state: onWay, again, isGoing } = useWay({ way, isOver, isStopped });
+  const root = useRef(null);
+  useGoToWhatMoves(root, window.name === LARGE ? way : null);
+  // While it is on a way, a piece that tells where it has come asks for nothing
+  const press = useCallback((state) => isGoing.current || go(state), [go, isGoing]);
 
-  // What the tools say to it (PiecePlay)
+  // What the tools say to it (useFrame.js)
   useEffect(() => {
     const heard = new AbortController();
     const hear = (what, act) => window.addEventListener(`playground:${what}`, (e) => act(e.detail), { signal: heard.signal });
@@ -28,18 +41,13 @@ export function Stages({ piece, look }) {
     return () => heard.abort();
   }, [again]);
 
-  // What a press on the piece itself asks for: the page that has the tools hears it (PiecePlay). On a way
-  // it is the way that says where it goes, and a piece that tells where it has come asks for nothing
-  const go = useCallback((state) => {
-    if (!way?.split('.').includes(state)) window.parent.dispatchEvent(new CustomEvent('playground:go', { detail: state }));
-  }, [way]);
-
   const versions = look.shown;
   const grounds = these(look.on, look.grounds);
   const states = onWay ? [onWay] : these(look.state, look.states);
   return (
     <div
       className="stages"
+      ref={root}
       data-wide={piece.wide}
       data-rows={(!piece.wide && states.length > 1 && versions.length * grounds.length > 1) || undefined}
       style={{ '--states': states.length }}
@@ -57,7 +65,7 @@ export function Stages({ piece, look }) {
               on={on}
               wide={piece.wide}
               label={[versions.length > 1 && version, grounds.length > 1 && GROUNDS[on].label, states.length > 1 && state].filter(Boolean).join(', ')}
-              go={go}
+              go={press}
             />
           )),
         ),

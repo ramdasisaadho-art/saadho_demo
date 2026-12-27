@@ -1,39 +1,25 @@
-/* Where a piece stands (Status.jsx): on the site (full), picked (half full), being tried (a ring), not picked (faint) */
+/* How a version stands (Status.jsx): on the site, a full bead; elsewhere, a ring */
 .status {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: 2px 8px;
+  gap: 7px;
   color: var(--ink-3);
+  white-space: nowrap;
 }
 
 .status::before {
   content: '';
+  flex: none;
   width: 8px;
   height: 8px;
   border: 1.5px solid var(--ochre);
   border-radius: 50%;
 }
 
-.status[data-status='On the site']::before {
+.status[data-status='site'] {
+  color: var(--ink);
+}
+
+.status[data-status='site']::before {
   background: var(--ochre);
-}
-
-.status[data-status='Picked']::before {
-  background: linear-gradient(to top, var(--ochre) 50%, transparent 50%);
-}
-
-.status[data-status='Not picked']::before {
-  border-color: var(--line);
-}
-
-/* Over what leads to the piece itself */
-.status__place {
-  position: relative;
-  z-index: 1;
-  padding-block: 4px;
-  color: var(--clay-600);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentcolor 30%, transparent);
-  text-underline-offset: 3px;
 }

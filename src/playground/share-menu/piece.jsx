@@ -28,11 +28,11 @@ function Share({ isOpen, second, go }) {
 }
 
 export default {
-  title: 'Share menu',
-  about: 'Where to share a talk: the button, opened. With no share sheet of the phone’s own.',
-  group: 'Sharing',
-  uses: '/talks/the-mask-has-become-your-identity',
+  part: ['talk/share'],
+  tab: 'The whole menu',
+  names: { own: 'The menu, opened' },
   tile: { state: 'open', width: 420, height: 540, from: 240 },
+  uses: '/talks/the-mask-has-become-your-identity',
   on: ['paper', 'sand'],
   states: { closed: { isOpen: false }, open: { isOpen: true }, 'open, further on': { isOpen: true, second: 754 } },
   ways: [['closed', 'open'], ['open', 'closed']],

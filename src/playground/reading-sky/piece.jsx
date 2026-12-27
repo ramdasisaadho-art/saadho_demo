@@ -1,6 +1,6 @@
 import { ReadSky } from '#components/talks/read/ReadSky.jsx';
 import { ReadSkyDusk } from '#studies/talk/ReadSkyDusk.jsx';
-import { StandIn } from '../reading/StandIn.jsx';
+import { StandIn } from '../tools/shared/StandIn.jsx';
 import { ReadBeside } from './ReadBeside.jsx';
 import { ReadFlow } from './ReadFlow.jsx';
 import { ReadParagraph } from './ReadParagraph.jsx';
@@ -40,10 +40,18 @@ const LAST = 729;
 const read = (lights) => ({ go, state, sky = 'valley', ...props }) => <StandIn key={sky} Read={lights[sky]} {...props} />;
 
 export default {
-  title: 'Reading in the sky, five ways',
-  group: 'The talk’s page',
-  about: 'Reading what is said while the film plays, as it is on the page (now) and five other ways. The film and the words never part by accident.',
-  tile: { state: 'playing', version: 'flow' },
+  part: ['talk/reading'],
+  tab: 'Film and words together',
+  names: {
+    now: 'One sentence, as it is now',
+    flow: 'Sentences come up out of the sky',
+    paragraph: 'A whole paragraph, still',
+    sections: 'The talk in its parts',
+    beside: 'Film left, words right',
+    quiet: 'One sentence, all of one size',
+  },
+  uses: { now: '/talks/the-mask-has-become-your-identity' },
+  tile: { state: 'playing' },
   on: ['paper'],
   states: {
     'on the page': { second: HERE },

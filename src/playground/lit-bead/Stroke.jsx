@@ -1,5 +1,5 @@
 import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
-import { Close } from './Close.jsx';
+import { Close } from '../tools/shared/Close.jsx';
 import front from './stroke-front.svg?url';
 import light from './stroke-light.svg?url';
 import night from './stroke-night.svg?url';

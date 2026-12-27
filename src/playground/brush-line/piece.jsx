@@ -1,9 +1,9 @@
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 
 export default {
-  title: 'Brush line under a word',
-  about: 'The brush’s line under a word, drawn as one comes near.',
-  group: 'Buttons and marks',
+  part: ['every/brush-line'],
+  tab: 'The line',
+  names: { own: 'Clay, one stroke' },
   uses: '/talks',
   on: ['paper', 'sand'],
   states: { 'at rest': { near: 0 }, near: { near: 1 } },

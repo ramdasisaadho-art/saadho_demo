@@ -1,0 +1,115 @@
+/* The playground's list (List.jsx): it stays, and scrolls by itself */
+.list {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 20px 14px 24px 20px;
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper-2) 45%, transparent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.list__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding-inline: 10px;
+  color: var(--ink-2);
+}
+
+.list__back:hover {
+  color: var(--ink);
+}
+
+.list__name {
+  display: block;
+  padding-inline: 10px;
+}
+
+/* As the site's own fields (search-field.css) */
+.list__field {
+  appearance: none;
+  width: 100%;
+  min-height: 38px;
+  margin-block: 10px 14px;
+  padding-inline: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.list__field:focus {
+  border-color: var(--clay-500);
+  border-radius: var(--r-pill);
+  outline: 0;
+  box-shadow: var(--ring-focus);
+}
+
+.list__field::placeholder {
+  color: var(--ink-3);
+}
+
+.list__page {
+  padding-bottom: 4px;
+}
+
+.list__one {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px 5px 20px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+}
+
+.list__one--page {
+  padding-inline: 10px;
+  color: var(--ink);
+}
+
+.list__one:hover {
+  background: color-mix(in srgb, var(--paper-3) 45%, transparent);
+}
+
+.list__one[aria-current] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.list__one:focus-visible {
+  outline-offset: -2px;
+}
+
+.list__one--study,
+.list__title,
+.list__count {
+  color: var(--ink-3);
+}
+
+.list__title {
+  margin-top: 8px;
+  padding: 4px 10px 2px 20px;
+}
+
+.list__where {
+  display: block;
+  color: var(--ink-3);
+}
+
+.list__none {
+  padding: 6px 10px;
+  color: var(--ink-2);
+}
+
+@media (pointer: coarse) {
+  .list__one {
+    padding-block: 10px;
+  }
+}

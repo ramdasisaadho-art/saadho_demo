@@ -1,17 +1,13 @@
-import { PICKED } from './pieces.js';
+import { ON_SITE, standingOf } from './piece.js';
 import './status.css';
 
-/** Whether a piece is on the site, picked for it, being tried, or was not picked; with the version that is, and the way to where it stands. */
-export function Status({ piece: { status, places, picked }, every = false }) {
-  const shown = every ? places : places.slice(0, 1);
+/** How a version stands: on the site, picked for it, in a study, or not picked; nothing of one that is only here. isLink: it leads there. */
+export function Status({ piece, version, isLink = false }) {
+  const { status, address } = standingOf(piece, version);
+  if (!status) return null;
   return (
-    <p className="status t-meta" data-status={status}>
-      {status}{status === PICKED && `: “${picked}”, on its way to the site`}
-      {shown.map(({ version, address, isSite }) => (
-        <a key={`${version} ${address}`} className="status__place" href={address}>
-          {[version && `“${version}”`, isSite ? 'on its page' : 'in its study'].filter(Boolean).join(' ')}
-        </a>
-      ))}
-    </p>
+    <span className="status t-meta" data-status={status === ON_SITE ? 'site' : undefined}>
+      {isLink && address ? <a className="playground__link" href={address}>{status}</a> : status}
+    </span>
   );
 }

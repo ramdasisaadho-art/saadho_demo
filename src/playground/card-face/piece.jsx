@@ -9,11 +9,18 @@ import { FaceList } from './FaceList.jsx';
 const among = (Card) => (props) => <FaceList Card={Card} {...props} />;
 
 export default {
-  title: 'The closed card',
-  about: 'Ways a talk’s card stands in the list before it is opened, and what makes one curious. The first is the site’s.',
-  group: 'A talk’s card',
+  part: ['talks/card'],
+  tab: 'Closed',
+  names: {
+    begins: 'First lines, then “Read on”',
+    beneath: 'Question peeks out above',
+    light: 'Words in the film’s own light',
+    named: 'Only its subjects',
+    wakes: 'Small sign on the film',
+    plain: '“Open the talk” and “Details”',
+  },
+  shows: '.face-list > :nth-child(1)',
   uses: { begins: '/talks', plain: '/study/talks?card=plain' },
-  tile: { ends: '.face-list > :nth-child(1)' },
   on: ['paper'],
   states: { closed: {}, near: { as: 'hover' }, open: { isOpen: true }, playing: { plays: true }, 'half watched': { half: true } },
   ways: [['closed', 'open'], ['open', 'closed']],

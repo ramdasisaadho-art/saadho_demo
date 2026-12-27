@@ -1,4 +1,4 @@
-/* The look of the tools one works with: the studies' panel (StudyPanel.jsx) and the playground's (src/playground/tools).
+/* The look of the tools one works with: the studies' panel (StudyPanel.jsx) and the two words that open them.
    Smoky glass, plain letters a step smaller than the site's, cream words: clearly no part of a page */
 .tool {
   --type-meta-size: 0.8125rem;

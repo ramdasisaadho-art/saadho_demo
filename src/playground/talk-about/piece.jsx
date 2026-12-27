@@ -11,11 +11,12 @@ const LONG = 527;
 const under = (About) => ({ go, state, ...props }) => <PageStandIn About={About} {...props} />;
 
 export default {
-  title: 'What a talk is about, on a wide screen',
-  group: 'The talk’s page',
+  part: ['talk/about'],
+  tab: 'On a wide screen',
+  names: { across: 'Title on one line, words under it', leaves: 'Two leaves, title at the left', large: 'Large words in the middle' },
+  shows: '.talk-page__about',
   uses: { across: '/talks/the-mask-has-become-your-identity' },
-  about: 'What stands right under a talk’s film: its title and day, what it is about and, as he speaks, his words. The page’s own is across; the others are for windows from 700px.',
-  tile: { width: 1000, height: 1000 },
+  tile: { width: 1000, height: 1300 },
   on: ['paper'],
   states: {
     'at rest': {},
