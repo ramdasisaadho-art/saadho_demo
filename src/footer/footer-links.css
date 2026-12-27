@@ -20,7 +20,7 @@
 }
 
 .footer-links__brand p {
-  margin-top: 16px;
+  margin-top: var(--section-text-gap);
   max-width: 30ch;
 }
 
@@ -29,8 +29,8 @@
   --brand: 22px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 0;
+  gap: var(--line-gap);
+  margin: var(--section-text-gap) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -58,7 +58,7 @@
 /* The control that unfolds the columns (a phone, below), under the brand's words, from their edge */
 .footer-links__more {
   display: none;
-  margin-top: 20px;
+  margin-top: var(--section-title-gap);
 }
 
 /* However many columns the content makes (one for the plain links, one per section with
@@ -78,7 +78,7 @@
 /* A column's section, and the groups inside it (.t-label) */
 .footer-links__title,
 .footer-links__group {
-  margin-bottom: 14px;
+  margin-bottom: var(--section-eyebrow-gap);
 }
 
 .footer-links__title {
@@ -86,7 +86,7 @@
 }
 
 .footer-links__cols li + li {
-  margin-top: 8px;
+  margin-top: var(--line-gap);
 }
 
 .footer-links__cols a,
@@ -110,8 +110,8 @@
 }
 
 .footer-links__base {
-  margin-top: 32px;
-  padding-top: 14px;
+  margin-top: var(--section-item-gap);
+  padding-top: var(--section-eyebrow-gap);
   /* Hairline that respects the container's side padding */
   --hairline: color-mix(in srgb, var(--ink-2) 24%, transparent);
   background: linear-gradient(var(--hairline), var(--hairline)) center top / calc(100% - var(--gutter) * 2) 1px no-repeat;
@@ -138,7 +138,7 @@
 @media (max-width: 860px) {
   .footer-links__top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: var(--section-item-gap);
   }
 
   .footer-links__logo {
@@ -150,7 +150,7 @@
   }
 
   .footer-links__base {
-    margin-top: 24px;
+    margin-top: var(--section-flow-gap);
   }
 }
 
