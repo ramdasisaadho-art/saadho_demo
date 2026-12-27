@@ -7,7 +7,7 @@ const WIDE = { years: 640, subjects: 860, ways: 480, search: 460 };
 const LEAST = { years: 540, subjects: 860, ways: 420 };
 /** The room between the logo and the paper, and between the header and a paper under it. */
 const CLEAR = 16;
-const PHONE_CLEAR = 12;
+const PHONE_CLEAR = 8;
 const UNDER = 8;
 /** A paper under the header has at least this height to grow into, in px; what is longer scrolls on it. */
 const HIGH = 420;
