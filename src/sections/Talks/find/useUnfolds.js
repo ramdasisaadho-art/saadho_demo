@@ -69,6 +69,8 @@ export function useUnfolds(whole, { follows, told }) {
       while (room && !was.parts.has(partOf(room))) room = room.parentElement.closest('[data-unfolds]');
       return room;
     };
+    /* TODO(code, mid): in the menu of every subject the right side stays empty for about half a second after a press: its lines wait until the names are wholly clear of the room (SOONER is
+       only 16px), and --comes-wait and --comes-step come on top. Let the first line come when the names are clear of that line's own words, or raise SOONER, and look at it at a tenth of the speed. */
     /** How far the names have to have gone aside until they are clear of a room beside them: 0 to 1 */
     const clear = (room) => {
       const { left } = room.getBoundingClientRect();

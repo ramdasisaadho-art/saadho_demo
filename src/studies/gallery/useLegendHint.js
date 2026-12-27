@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 
+/* TODO(code, low): useWayHint.js is this hook under another name (one says e.target, the other e.currentTarget). Keep one of them for both galleries, and delete the other. */
 /**
  * Which way the window legend gallery's round arrows are pointing the reader
  * (GalleryWindowLegend), for the stage's `hint` (WindowStage): back (-1) or on (1) while an

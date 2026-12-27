@@ -8,6 +8,9 @@ import { initialPerson } from '#lib/person.js';
 */
 
 let draft = null;
+/* TODO(code, mid): a store for useSyncExternalStore, a Set of listeners with follow() and tell(), is made by hand in 13 files: sections/Talks/{useTalksPage.js, theater/step.js,
+   theater/useTheater.jsx}, components/talks/kept.js, lib/preview.js, studies/{study.js, panelState.js}, playground/tools/{address.js, pieces.js}, board/Still.jsx, nav/ …
+   One lib/store.js, makeStore({ events: ['popstate'] }) → { follow, tell }, does for them: some 80 lines less, and each listener is sure to be taken away. */
 const listeners = new Set();
 
 const follow = (listener) => {

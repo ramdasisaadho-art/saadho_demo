@@ -7,6 +7,8 @@ const COMES_BACK = 'calc(0.85 * var(--dur-bloom)) var(--ease-fold)';
 /** Its own movement. The evening's colours go over on it too, for many seconds: nobody waits for those. */
 const itself = (el) => (motion) => motion.effect.target === el && !motion.effect.pseudoElement && !motion.transitionProperty.startsWith('--');
 
+/* TODO(code, mid): the site has this now: read/sheet/useEvening.js with sections/Talks/theater/inTopLayer.js. putAway() and the watching of sizes are copies of what is there, to and from the top layer too.
+   One of these ways was picked (piece.jsx, `uses`): let the others use the site's, or go to archive/ with this file and Theater.jsx (280 lines). */
 /**
  * A card's film goes over into the theater, and comes back. It is not moved in the document: a player in a frame would begin anew. It is
  * shown in the browser's top layer (popover) from where it stands, over the theater's sheet, which is shown there just before it; so

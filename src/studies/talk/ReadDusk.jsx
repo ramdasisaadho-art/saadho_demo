@@ -22,6 +22,9 @@ import './skies.css';
 /** The words rise one after another: how far, how long after the evening began, and between one and the next. */
 const RISE = { by: 22, from: 360, each: 90, most: 7 };
 
+/* TODO(code, mid): about 90 of these lines are components/talks/read/sheet/useReadingSheet.js again: marks and looked, open and leave, the subtitles, the keys, goOn and press.
+   Use the hook, with a door of its own and `opened` for rise(); how it turns to the other language is this design's and stays. Until then each mend of the sheet
+   has to be made twice: goOn here knows no `isOver`, so once a talk is over the ring begins at its end and not at its beginning. */
 /**
  * Reading what is said as an evening: on the page one sentence stands under the film, the one being said. A press, and
  * it is night over the valley: the film and his words alone, a flame beside the sentence being said (read/README.md says

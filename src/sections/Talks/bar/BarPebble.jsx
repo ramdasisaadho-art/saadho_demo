@@ -158,6 +158,8 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const toggle = (kind) => (e) => (open === kind ? fold(e.detail ? 'press' : 'key') : show(kind, e.detail === 0));
   useLeave(whole, Boolean(open), fold);
 
+  /* TODO(code, mid): this effect is find/useFoldsAsOneGoes.js again, with the same ON = 60. Use the hook, given a way to begin anew (`from.current = null` after a choice) and
+     without `spare`; the constant then stands once. The next effect (only by the reader's own hand) is this one's alone and stays. */
   // The reader goes on: the years and the subjects fold away. What is being written stays
   const from = useRef(0);
   const folds = useRef(fold);

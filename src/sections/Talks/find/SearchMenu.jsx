@@ -26,6 +26,8 @@ export function SearchMenu({ bar, every, carry, words, index, search, choose }) 
   useLeave(bar, isOpen, () => close());
   useFoldsAsOneGoes(isOpen, close, hidden);
   useKeyboardAlong(bar, room, every);
+  /* TODO(code, mid): a subject whose link also closes what it stands in is made here, in bar/PebbleSubjects.jsx (with the same long line that goes over places, topics and
+     tags) and in SubjectSheet.jsx. Put pressed(subject, act) and placesWith(index, places, change) beside byPlace in inPlaces.js; each keeps only what it does at the press. */
   const closing = (subject) => {
     const link = linkWithin(subject, { q: search.q, choose });
     return {
