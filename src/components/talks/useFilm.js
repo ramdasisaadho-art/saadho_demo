@@ -6,11 +6,16 @@ const UNSTARTED = -1;
 const ENDED = 0;
 const PLAYING = 1;
 const BUFFERING = 3;
+const GREETS = { event: 'listening', id: 1 };
 /** How long after its page has come the player may take to say that it plays, in ms: one that may not begin by itself never does. */
 const PATIENCE = 1500;
 
 /** So long a press waits for an answer; after that it needs another (a phone may not let the film begin by itself). */
 const WAITS_MS = 8000;
+
+/** Safari lets a film begin with sound only at a press, and a player that is made at one knows nothing of it. But what it is told within a
+    second of the press counts as pressed (tried in its engine, December 2026): so it is told to play until it can hear, ms after the press. */
+const STILL_PRESSED = [300, 450, 600, 750, 900];
 
 /** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
 let stopOther = null;
@@ -48,10 +53,12 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   });
   const on = from !== null;
 
-  const say = useCallback((message) => frame.current?.contentWindow?.postMessage(JSON.stringify(message), PLAYER), []);
+  // to: '*' while its page is still on the way, and has no address yet
+  const say = useCallback((message, to = PLAYER) => frame.current?.contentWindow?.postMessage(JSON.stringify(message), to), []);
   const command = useCallback((func, args = []) => say({ event: 'command', func, args }), [say]);
   const stop = useCallback(() => setFrom(null), []);
 
+  const pressed = useRef([]);
   const waits = useRef(null);
   const wait = useCallback((isWaiting) => {
     clearTimeout(waits.current);
@@ -72,15 +79,25 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
       if (stopOther !== stop) stopOther?.();
       stopOther = stop;
       setFrom(Math.floor(second ?? 0));
+      const again = () => {
+        if (doing.current === PLAYING) return;
+        // It answers only to who has greeted it first
+        say(GREETS, '*');
+        say({ event: 'command', func: 'playVideo', args: [] }, '*');
+      };
+      pressed.current = STILL_PRESSED.map((wait) => setTimeout(again, wait));
     },
-    [command, stop, wait],
+    [command, say, stop, wait],
   );
-  const pause = useCallback(() => command('pauseVideo'), [command]);
+  const pause = useCallback(() => {
+    pressed.current.forEach(clearTimeout);
+    command('pauseVideo');
+  }, [command]);
 
   // It says where it is only once it is asked to, and it isn't always ready to be asked as it loads
   const asked = useRef([]);
   const onLoad = () => {
-    asked.current = [0, 200, 600, 1200, 1800].map((wait) => setTimeout(() => say({ event: 'listening', id: 1 }), wait));
+    asked.current = [0, 200, 600, 1200, 1800].map((wait) => setTimeout(() => say(GREETS), wait));
     asked.current.push(setTimeout(() => setBegun(true), PATIENCE));
   };
 
@@ -123,7 +140,7 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
     window.addEventListener('message', heard);
     return () => {
       window.removeEventListener('message', heard);
-      asked.current.forEach(clearTimeout);
+      [...pressed.current, ...asked.current].forEach(clearTimeout);
       doing.current = null;
       setBegun(false);
       tell.current.onPlaying?.(false);

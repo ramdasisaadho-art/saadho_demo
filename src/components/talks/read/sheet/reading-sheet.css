@@ -27,24 +27,26 @@
     visibility 0s var(--dawns);
 }
 
-/* The paper's grain, by day */
+/* The paper's grain, as long as there is light to see it by. A painting that is the sheet's own ground lies under it */
 .reading::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
   background-image: var(--paper-grain);
+  pointer-events: none;
+  transition: opacity calc(4 * var(--dur-bloom)) var(--ease-tone);
+}
+
+.reading:is([data-sky='violet'], [data-sky='night'])::before {
   opacity: 0;
-  transition: opacity var(--turns) var(--ease-tone);
 }
 
-.reading[data-sky='valley']::before {
-  opacity: 1;
-}
-
-/* There is one play button, the sheet's: the film's own, and what it says beside it, go while it lies there (useEvening.js) */
+/* There is one play button, the sheet's: the film's own, and what it says beside it, go while it lies there (useEvening.js). And as in a
+   hall it begins as the light goes: its picture comes up slowly out of the still */
 [data-lifted] {
   --sign-light: 0;
+  --film-waits: 0;
+  --film-comes: calc(2 * var(--dur-settle));
 }
 
 .reading.is-open {
@@ -97,7 +99,7 @@
   --ring: var(--sign);
   --mark: var(--lit);
   --glow: var(--ochre);
-  --disc: color-mix(in srgb, var(--ground) 72%, transparent);
+  --disc: transparent;
   flex: none;
 }
 

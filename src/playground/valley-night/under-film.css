@@ -1,18 +1,5 @@
-/* A film and a sentence over the valley (UnderFilm.jsx), about as they stand while one reads what is said in a talk.
-   --turns: when the ground is dark enough for the words to be light, or light enough for ink. Halfway to their new colour they are
-   hardly read, so that is when they are halfway */
-@property --under-film-word {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: black;
-}
-
-@property --under-film-sign {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: black;
-}
-
+/* A film and a sentence over the valley (UnderFilm.jsx), about as they stand while one reads what is said in a talk, and in its colours
+   (skies.css, of components/talks/read/sheet) */
 .under-film {
   --top: 24px;
   --row: 74px;
@@ -21,20 +8,10 @@
   --land: clamp(27dvh, 17vw, 33dvh);
   --film-h: min(9 / 16 * (100vw - 124px), 100dvh - var(--top) - var(--row) - var(--words) - var(--clear) - var(--land));
   --peaks: calc(100dvh - var(--top) - var(--film-h) - var(--row) - var(--words) - var(--clear));
-  --under-film-word: var(--ink);
-  --under-film-sign: var(--clay-600);
   position: relative;
   height: 100dvh;
   overflow: clip;
-  --wait: max(0ms, var(--turns) - var(--dur-slow) / 2);
-  transition:
-    --under-film-word var(--dur-slow) var(--ease-tone) var(--wait),
-    --under-film-sign var(--dur-slow) var(--ease-tone) var(--wait);
-}
-
-.under-film.is-night {
-  --under-film-word: var(--cream-light);
-  --under-film-sign: var(--ochre);
+  transition: var(--light-turns);
 }
 
 .under-film__all {
@@ -53,15 +30,15 @@
 }
 
 .under-film__ring {
-  --ring: var(--under-film-sign);
-  --mark: var(--under-film-word);
+  --ring: var(--sign);
+  --mark: var(--lit);
   --disc: transparent;
   align-self: center;
 }
 
 .under-film__said {
   max-width: min(780px, 100vw - 48px);
-  color: var(--under-film-word);
+  color: var(--lit);
   text-align: center;
   text-wrap: balance;
 }

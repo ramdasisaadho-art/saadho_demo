@@ -1,11 +1,13 @@
-/* The colours of a sheet for reading (ReadingSheet.jsx, and the study `dusk`), for both lights: all there are, and only here.
+/* The colours one reads by on the sheet (ReadingSheet.jsx, and the study `dusk`): all there are, and only here.
      ground           what is behind everything
      lit              the sentence being said
      quiet            the others, and what is pressed;  read: all of them, while someone reads elsewhere or looks for a word
      sign, sign-lit   the one accent: the word he says, the ring at rest, a way back;  under the pointer
      now              the light on what is being said;  wash: how much of one a word found has
-   data-sky (the sheet's `sky`) says which light it is. Changed while the sheet is open, they all go over together, in --turns: the
-   ground all the while, and the inks quickly, just as it passes the middle, so that words are as dark as what they stand on for a moment only.
+   There are five lights, the moments of the valley's evening (../valley/hours.js): data-sky (the sheet's `sky`) says which it is, and
+   changes as the painting's ground does. What is written is seen through, so that it is as far from its ground all the way from one to
+   the next. The nearer the ground comes to the middle between ink and cream, the more there is of what is quiet, and the less colour in the
+   accent: so all of it can be read at every hour.
    What is drawn with them has no `transition: color` of its own, which would lag behind: how lit, how near a thing is, is a number
    (sentence.css, room.css) */
 @property --reading-ground {
@@ -56,13 +58,14 @@
   initial-value: 0%;
 }
 
-/* By day: ink on the sheet the footer's valley is painted on, whatever the page's paper is */
-:where([data-sky='valley']) {
+/* ---------- Ink on paper ---------- */
+
+/* Day: the sheet the footer's valley is painted on, whatever the page's paper is. Lit 14 to 1, quiet 5.4 */
+:where([data-sky='day']) {
   --reading-ground: var(--paper-painted);
-  /* 14 to 1; quiet 5.6 */
   --reading-lit: var(--ink);
-  --reading-quiet: color-mix(in srgb, var(--ink-2) 88%, var(--paper-painted));
-  --reading-read: color-mix(in srgb, var(--ink), var(--ink-2));
+  --reading-quiet: color-mix(in srgb, var(--ink) 69%, transparent);
+  --reading-read: color-mix(in srgb, var(--ink) 89%, transparent);
   --reading-sign: var(--clay-600);
   --reading-sign-lit: var(--clay-700);
   /* Morning light on the paper */
@@ -70,13 +73,50 @@
   --reading-wash: 9%;
 }
 
-/* As the light has gone: the ground is the dark at the painting's top (--night, given with the painting) */
-:where([data-sky='dusk']) {
-  --reading-ground: var(--night);
+/* Late light. Lit 12 to 8, quiet 7 to 5 */
+:where([data-sky='late']) {
+  --reading-ground: var(--valley-late);
+  --reading-lit: var(--ink);
+  --reading-quiet: color-mix(in srgb, var(--ink) 80%, transparent);
+  --reading-read: color-mix(in srgb, var(--ink) 92%, transparent);
+  --reading-sign: var(--clay-700);
+  --reading-sign-lit: var(--ink);
+  --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  --reading-wash: 14%;
+}
+
+/* The rose hour: as dark as can be. Lit 9 to 4.6, quiet 7 to 4 */
+:where([data-sky='rose']) {
+  --reading-ground: var(--valley-rose);
+  --reading-lit: var(--shade);
+  --reading-quiet: color-mix(in srgb, var(--shade) 90%, transparent);
+  --reading-read: var(--shade);
+  --reading-sign: color-mix(in srgb, var(--clay-700) 40%, var(--shade));
+  --reading-sign-lit: var(--shade);
+  --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  --reading-wash: 18%;
+}
+
+/* ---------- Cream on the dark ---------- */
+
+/* The blue hour: as light as can be. Lit 4 to 11, quiet 3.3 to 8.5 */
+:where([data-sky='violet']) {
+  --reading-ground: var(--valley-violet);
   --reading-lit: var(--cream-light);
-  /* 5.7 to 1; read 11.5 */
-  --reading-quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
-  --reading-read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
+  --reading-quiet: color-mix(in srgb, var(--on-dark) 90%, transparent);
+  --reading-read: var(--on-dark);
+  --reading-sign: color-mix(in srgb, var(--pigment-gold) 35%, var(--cream-light));
+  --reading-sign-lit: var(--cream-light);
+  --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
+  --reading-wash: 10%;
+}
+
+/* Night. Lit 17 to 1, quiet 5.7 */
+:where([data-sky='night']) {
+  --reading-ground: var(--valley-night);
+  --reading-lit: var(--cream-light);
+  --reading-quiet: color-mix(in srgb, var(--on-dark) 57%, transparent);
+  --reading-read: color-mix(in srgb, var(--on-dark) 86%, transparent);
   --reading-sign: var(--ochre);
   --reading-sign-lit: var(--cream-light);
   --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
@@ -93,12 +133,16 @@
   --sign: var(--reading-sign);
   --sign-lit: var(--reading-sign-lit);
   --now: var(--reading-now);
-  /* From one light to the other: for the sheet's `transition` */
-  --turns: calc(4 * var(--dur-bloom));
-  --inks-turn: calc(var(--turns) / 3) var(--ease-tone) calc(var(--turns) / 5);
+  /* From one light to the next: for the sheet's `transition` */
+  --inks-turn: var(--dur-bloom) var(--ease-tone);
   --light-turns:
-    --reading-ground var(--turns) var(--ease-tone), --reading-wash var(--turns) var(--ease-tone), --reading-now var(--inks-turn), --reading-lit var(--inks-turn), --reading-quiet var(--inks-turn),
+    --reading-ground var(--inks-turn), --reading-wash var(--inks-turn), --reading-now var(--inks-turn), --reading-lit var(--inks-turn), --reading-quiet var(--inks-turn),
     --reading-read var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn);
+}
+
+/* Ink gives way to cream, and cream to ink, quickly: halfway there is nothing to be read */
+:where([data-sky='rose'], [data-sky='violet']) {
+  --inks-turn: var(--dur-draw) var(--ease-tone);
 }
 
 /* …and those by which the parts shared with the page know them (the field that finds, a word found) */

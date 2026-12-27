@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { clamp, hex, hueOf, rgb, strengthOf } from './colour.mjs';
+import { GROUNDS } from './grounds.mjs';
 import { at, HILLS, partOf, SKYLINE, strayTo, WOODS } from './places.mjs';
 
 /** The pictures' size, and how many points of the drawing one of theirs has each way */
@@ -16,7 +17,7 @@ const W = WIDTH * FINE, H = HEIGHT * FINE;
 /** The part of the painting that is in them, in its own units: the whole width, from TOP down */
 const TOP = 59, UNIT = 3600 / W;
 export const VIEW = `0 ${TOP} 3600 ${HEIGHT * FINE * UNIT}`;
-export const PAPER = hex('#fef2dc'); // --paper-painted
+export const PAPER = GROUNDS.day;
 const NONE = 65535;
 
 const drawn = (inner) =>

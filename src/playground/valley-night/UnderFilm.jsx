@@ -1,20 +1,19 @@
 import { useState } from 'react';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
+import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
-import { cx } from '#lib/cx.js';
-import { isDark } from './hours.js';
-import { ValleyNight } from './ValleyNight.jsx';
+import '#components/talks/read/sheet/skies.css';
 import './under-film.css';
 
 const TALK = { id: 'the-mask-has-become-your-identity' };
 const WORDS = { play: 'Play', pause: 'Pause', again: 'Play again' };
 
-/** The valley as it will be seen: a film stands over it, with one sentence under that. Playing, it goes into the night; paused, back into the day. */
+/** The valley as it is on the page, with little over it: a film, and one sentence. Playing, it goes into the night; paused, back into the day. */
 export function UnderFilm({ at, isNight = false, onPress }) {
-  const [out, setOut] = useState({ isNight, turns: 0 });
+  const [sky, setSky] = useState('day');
   return (
-    <div className={cx('under-film', (at === undefined ? out.isNight : isDark(at)) && 'is-night')} style={{ '--turns': `${at === undefined ? out.turns : 0}ms` }}>
-      <ValleyNight at={at} isNight={isNight} isSoon onSetOut={setOut} />
+    <div className="under-film" data-sky={sky}>
+      <ValleyNight at={at} isNight={isNight} isSoon onLight={setSky} />
       <div className="under-film__all">
         <TalkStill talk={TALK} soon className="under-film__film" />
         <PlayRing className="under-film__ring" film={{ isOn: true, isPlaying: isNight, second: 572 }} of={735} words={WORDS} onPress={onPress} />

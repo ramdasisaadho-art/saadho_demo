@@ -23,37 +23,22 @@
   /* Not even by script, as something is brought into sight, may the hills under its foot move the sheet */
   overflow: clip;
 
-  /* The painting: its shape, how far down it its peaks begin, what of it stands in the middle, and how much of it there is
-     between its peaks and the window's foot */
-  --shape: calc(840 / 2880);
-  --begins: 0.25;
+  /* What of the painting stands in the middle (../valley/valley-night.css, as --peaks is) */
   --middle: 0.52;
-  --shows: 0.72;
-  --high: max(100vw * var(--shape), var(--peaks) / var(--shows));
-  --across: calc(var(--high) / var(--shape));
 }
 
+/* The ground of it all, with its painting. It is higher than the window by as much as it is lower while it comes */
 .reading-sky__valley {
-  bottom: calc(var(--peaks) - (1 - var(--begins)) * var(--high));
-  left: clamp(100vw - var(--across), 50vw - var(--middle) * var(--across), 0px);
-  width: var(--across);
+  inset: -3vh 0 0;
+  z-index: -1;
   translate: 0 calc(3vh * var(--motion));
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    translate var(--dawns) var(--ease-fold);
-}
-
-/* Its own sky is paler, for the words; its foot runs out into the paper */
-[data-sky='valley'] > .reading-sky__valley {
-  mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
+  transition: translate var(--dawns) var(--ease-fold);
 }
 
 /* The hills come slowest: they are far */
 .reading.is-open > .reading-sky__valley {
   translate: none;
-  transition:
-    opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
-    translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+  transition: translate calc(2 * var(--dur-bloom)) var(--ease-settle);
 }
 
 .reading-sky__all {
