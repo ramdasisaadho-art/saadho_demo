@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-/** Who leaves by night goes out into the day: so soon the light has come up, ms. */
-export const LEAVES_MS = 1500;
+/** Who leaves by night goes out into the day: so soon the light has come up, ms. The page comes through it meanwhile (--lingers, reading-sheet.css). */
+export const LEAVES_MS = 1000;
 
 /**
  * The light in the room where a talk is read (Room.jsx), as in a hall before the film: it goes down from the very press that plays, before

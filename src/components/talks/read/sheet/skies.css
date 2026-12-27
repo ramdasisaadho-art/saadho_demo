@@ -1,7 +1,8 @@
 /* The colours one reads by on the sheet (ReadingSheet.jsx, and the study `dusk`): all there are, and only here.
      ground           what is behind everything
      lit              the sentence being said
-     quiet            the others, and what is pressed;  read: all of them, while someone reads elsewhere or looks for a word
+     ink              the others, and what is pressed;  quiet: how much of it they have;  read: and how much all of them have, while someone
+                      reads elsewhere or looks for a word
      sign, sign-lit   the one accent: the word he says, the ring at rest, a way back;  under the pointer
      now              the light on what is being said;  wash: how much of one a word found has
      lamp, gold       the light round the play button, in which its stroke begins;  the bead on it
@@ -23,16 +24,22 @@
   initial-value: transparent;
 }
 
-@property --reading-quiet {
+@property --reading-ink {
   syntax: '<color>';
   inherits: true;
   initial-value: transparent;
 }
 
-@property --reading-read {
-  syntax: '<color>';
+@property --reading-quiet {
+  syntax: '<percentage>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: 0%;
+}
+
+@property --reading-read {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
 }
 
 @property --reading-sign {
@@ -77,8 +84,9 @@
 :where([data-sky='day']) {
   --reading-ground: var(--paper-painted);
   --reading-lit: var(--ink);
-  --reading-quiet: color-mix(in srgb, var(--ink) 69%, transparent);
-  --reading-read: color-mix(in srgb, var(--ink) 89%, transparent);
+  --reading-ink: var(--ink);
+  --reading-quiet: 69%;
+  --reading-read: 89%;
   --reading-sign: var(--clay-600);
   --reading-sign-lit: var(--clay-700);
   --reading-lamp: var(--ochre);
@@ -88,12 +96,13 @@
   --reading-wash: 9%;
 }
 
-/* Late light. Lit 12 to 8, quiet 7 to 5 */
+/* Late light. Lit 12 to 8, quiet 8 to 5 */
 :where([data-sky='late']) {
   --reading-ground: var(--valley-late);
   --reading-lit: var(--ink);
-  --reading-quiet: color-mix(in srgb, var(--ink) 80%, transparent);
-  --reading-read: color-mix(in srgb, var(--ink) 92%, transparent);
+  --reading-ink: var(--ink);
+  --reading-quiet: 80%;
+  --reading-read: 92%;
   --reading-sign: var(--clay-700);
   --reading-sign-lit: var(--ink);
   --reading-lamp: var(--pigment-gold);
@@ -102,12 +111,13 @@
   --reading-wash: 14%;
 }
 
-/* The rose hour: as dark as can be. Lit 9 to 4.6, quiet 7 to 4 */
+/* The rose hour: as dark as can be. Lit 8 to 4.3, quiet 7 to 4 */
 :where([data-sky='rose']) {
   --reading-ground: var(--valley-rose);
   --reading-lit: var(--shade);
-  --reading-quiet: color-mix(in srgb, var(--shade) 90%, transparent);
-  --reading-read: var(--shade);
+  --reading-ink: var(--shade);
+  --reading-quiet: 90%;
+  --reading-read: 100%;
   --reading-sign: color-mix(in srgb, var(--clay-700) 40%, var(--shade));
   --reading-sign-lit: var(--shade);
   --reading-lamp: var(--ochre);
@@ -118,12 +128,13 @@
 
 /* ---------- Cream on the dark ---------- */
 
-/* The blue hour: as light as can be. Lit 4 to 11, quiet 3.3 to 8.5 */
+/* The blue hour: as light as can be. Lit 4.3 to 11, quiet 3.5 to 8.5 */
 :where([data-sky='violet']) {
   --reading-ground: var(--valley-violet);
   --reading-lit: var(--cream-light);
-  --reading-quiet: color-mix(in srgb, var(--on-dark) 90%, transparent);
-  --reading-read: var(--on-dark);
+  --reading-ink: var(--on-dark);
+  --reading-quiet: 90%;
+  --reading-read: 100%;
   --reading-sign: color-mix(in srgb, var(--pigment-gold) 35%, var(--cream-light));
   --reading-sign-lit: var(--cream-light);
   --reading-lamp: var(--ochre);
@@ -136,8 +147,9 @@
 :where([data-sky='night']) {
   --reading-ground: var(--valley-night);
   --reading-lit: var(--cream-light);
-  --reading-quiet: color-mix(in srgb, var(--on-dark) 57%, transparent);
-  --reading-read: color-mix(in srgb, var(--on-dark) 86%, transparent);
+  --reading-ink: var(--on-dark);
+  --reading-quiet: 57%;
+  --reading-read: 86%;
   --reading-sign: var(--ochre);
   --reading-sign-lit: var(--cream-light);
   --reading-lamp: var(--ochre);
@@ -151,27 +163,28 @@
 :where([data-sky]) {
   --ground: var(--reading-ground);
   --lit: var(--reading-lit);
-  --quiet: var(--reading-quiet);
-  --read: var(--reading-read);
+  --quiet: color-mix(in srgb, var(--reading-ink) var(--reading-quiet), transparent);
+  --read: color-mix(in srgb, var(--reading-ink) var(--reading-read), transparent);
   --sign: var(--reading-sign);
   --sign-lit: var(--reading-sign-lit);
   --now: var(--reading-now);
   /* From one light to the next: for the sheet's `transition` */
-  --inks-turn: var(--dur-bloom) var(--ease-tone);
+  --turns: var(--dur-bloom) var(--ease-tone);
+  --inks-turn: var(--turns);
   --light-turns:
-    --reading-ground var(--inks-turn), --reading-wash var(--inks-turn), --reading-now var(--inks-turn), --reading-lit var(--inks-turn), --reading-quiet var(--inks-turn),
-    --reading-read var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn), --reading-lamp var(--inks-turn), --reading-gold var(--inks-turn);
+    --reading-ground var(--turns), --reading-wash var(--turns), --reading-now var(--turns), --reading-quiet var(--turns), --reading-read var(--turns), --reading-lamp var(--turns),
+    --reading-gold var(--turns), --reading-lit var(--inks-turn), --reading-ink var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn);
 }
 
-/* Ink gives way to cream, and cream to ink, quickly: halfway there is nothing to be read */
+/* Ink gives way to cream, and cream to ink, quickly: halfway there is nothing to be read. How much of it there is goes on as slowly as ever */
 :where([data-sky='rose'], [data-sky='violet']) {
-  --inks-turn: var(--dur-draw) var(--ease-tone);
+  --inks-turn: var(--dur-quick) var(--ease-tone);
 }
 
 /* Reduced motion: there is only day and night, and so each time the one gives way to the other */
 @media (prefers-reduced-motion: reduce) {
   :where([data-sky]) {
-    --inks-turn: var(--dur-draw) var(--ease-tone);
+    --inks-turn: var(--dur-quick) var(--ease-tone);
   }
 }
 
