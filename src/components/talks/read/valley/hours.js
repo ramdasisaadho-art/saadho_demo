@@ -18,7 +18,7 @@ export const PLANES = Object.keys(HOURS);
 /** How far two passages run into each other. */
 const OVERLAP = 0.045;
 /** The first sets out more sharply, so that the light is seen to go at the press. */
-const SHARPLY = 0.05;
+const SHARPLY = 0.03;
 
 /** What is read over it goes along, in a light of its own for each moment (sheet/skies.css): from when on that is. At the third, ink and
     cream are read equally well on the ground: up to there the words are dark, and after it light. */
@@ -84,9 +84,9 @@ export const groundAt = (hour, grounds) =>
 const LASTS = { night: 14000, day: 9000 };
 /** A short way has more time than its share, and never less than this much of the whole. */
 const LEAST = 0.35;
-/** It answers the press: so soon it has its pace, ms, which is a little more than its own at first, by this much, and for so long. Turned
-    round, it has lost its pace after the same time. */
-const ANSWERS = { by: 400, much: 1.4, till: 2900 };
+/** It answers the press: so soon it has its pace, ms, which is more than its own at first, by this much, and for so long. Turned round, it
+    has lost its pace after the same time. Who presses play looks whether it begins; out of the dark the light comes up more softly. */
+const ANSWERS = { night: { by: 300, much: 2, till: 2300 }, day: { by: 400, much: 1.4, till: 2900 } };
 /** By night nothing is seen to change any more from here on, so this is where the way back begins. */
 const STILL = 0.97;
 
@@ -103,11 +103,14 @@ const sum = (u) => u ** 3 - u ** 4 / 2;
  */
 export function wayOf({ from: begins, pace = 0, to, whole = LASTS }) {
   const from = to < begins && !pace ? Math.min(begins, STILL) : begins;
-  const lasts = (whole[to > from ? 'night' : 'day'] ?? whole) * Math.max(LEAST, Math.abs(to - from)) ** 0.8;
-  const [rise, ease, fall] = [Math.min(ANSWERS.by, 0.2 * lasts), Math.min(ANSWERS.till, 0.4 * lasts) - Math.min(ANSWERS.by, 0.2 * lasts), 0.3 * lasts];
-  const even = (to - from - (pace * rise) / 2) / ((ANSWERS.much * rise) / 2 + ((ANSWERS.much + 1) * ease) / 2 + (lasts - rise - ease - fall) + fall / 2);
+  const goes = to > from ? 'night' : 'day';
+  const { by, much, till } = ANSWERS[goes];
+  const lasts = (whole[goes] ?? whole) * Math.max(LEAST, Math.abs(to - from)) ** 0.8;
+  const [rise, fall] = [Math.min(by, 0.2 * lasts), 0.3 * lasts];
+  const ease = Math.min(till, 0.4 * lasts) - rise;
+  const even = (to - from - (pace * rise) / 2) / ((much * rise) / 2 + ((much + 1) * ease) / 2 + (lasts - rise - ease - fall) + fall / 2);
   // Its stretches: [how long, the pace it begins with, the pace it ends with]
-  const stretches = [[rise, pace, ANSWERS.much * even], [ease, ANSWERS.much * even, even], [lasts - rise - ease - fall, even, even], [fall, even, 0]];
+  const stretches = [[rise, pace, much * even], [ease, much * even, even], [lasts - rise - ease - fall, even, even], [fall, even, 0]];
   const along = (t, read) => {
     let [left, hour] = [Math.max(0, t), from];
     for (const [long, first, last] of stretches) {
@@ -131,5 +134,3 @@ export function wayOf({ from: begins, pace = 0, to, whole = LASTS }) {
 
 /** The light it is read in at an hour. */
 export const lightAt = (hour) => MOMENTS.findLast((moment) => hour >= (LIGHTS[moment] ?? 0));
-/** The words are light in it, and not ink. */
-export const isDark = (light) => MOMENTS.indexOf(light) > 2;

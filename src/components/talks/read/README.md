@@ -92,29 +92,28 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 
 ## Reading on a sheet over the page
 
-The page's own way, and one that other designs can stand on: `?read=sky-dusk` in the studies, and those in the playground's
-`reading`. On the page is only the door, with the sentence being said. The sheet is
+The page's own way, and one that other designs can stand on: `?read=sky-times` in the studies, and those in the playground's
+`reading` and `reading-sky`. On the page is only the door, with the sentence being said. The sheet is
 drawn, its painting and its code asked for, as a hand or the keyboard comes near the door (`Doored.jsx`), so someone who only
 watches carries none of it. A design decides what lies on the sheet: `doored(MySheet)` is a `Read`.
 
 - `useReadingSheet(given, …)`: opening and closing, the film's way there and back, the sentences (`pieces`, `now`), the word
   looked for, the other language, the keyboard. It hands the keyboard on, and takes it back from YouTube's player
   (`useKeysBack.js`). `comes`: who comes from a search finds it open.
-- `<ReadingSheet reading={reading} sky="valley">`: the sheet. In it the design puts an empty box where the film is to lie
+- `<ReadingSheet reading={reading}>`: the sheet. In it the design puts an empty box where the film is to lie
   (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and pause, the field that finds, the other
   language, the ways back.
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
-  `reading-sheet.css`).
+  `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-waits`, `--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
-- The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`): the valley. Those of dusk come from
-  `src/studies/StudyTalk.astro`.
 - `useWordLight`: the light on the word being said.
 
-**The light.** Every colour on the sheet is one of eight in `sheet/skies.css`, by day (`data-sky="valley"`) and as the light has gone
-(`dusk`). The sheet's `sky` says which; changed while it is open, all of them go over together in `--turns`. So what is drawn on it
-takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and has no `transition: color` of its own, which would lag behind: how lit or how
-near a thing is, is a number, and that has the transition (`sentence.css`, `room.css`).
+**The light.** Every colour on the sheet is one of those in `sheet/skies.css`, and has a tone for each of five lights: `day`, `late`, `rose`,
+`violet`, `night`. The sheet's `sky` says which it is; changed while it is open, all of them go over together, and between ink and cream in a
+third of a second, for halfway there nothing can be read. So what is drawn on it takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and
+has no `transition: color` of its own, which would lag behind: how lit or how near a thing is, is a number, and that has the transition
+(`sentence.css`, `room.css`).
 
 ### The room
 
@@ -153,7 +152,27 @@ Space plays and pauses; Esc shuts the field, then the sheet.
   stand in the middle, each stands over its sentence, and there are more of them, for few lines are in sight. A press on one plays its sentence.
   They are hidden from a screen reader: the sentence's button says the time already.
 
-**The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
+### The evening
+
+As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 14 seconds; one
+stops, and in 9 it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what comes at
+which hour, and `/playground/valley-night` shows it by itself.
+
+- It sets out at the press itself, before the film has begun. Only a pause and the end turn it back, from where it is: not a film that waits,
+  an arrow, a sentence, the other language or the field that finds.
+- Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
+  while the film goes home, and only then the sheet goes (`--lingers`, `reading-sheet.css`).
+- Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, and let go once it is shut.
+  On a slow line the evening waits on its way for the next.
+- Reduced motion: night comes up over day, in a second and a half, and nothing travels.
+- A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
+- **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The
+  tones of each moment are in `paint/evening.mjs`, the ground they lie on in `src/styles/theme.css` (`--valley-late` …): changed there, the
+  pictures are to be painted again.
+
+## The rules a design keeps
+
+Those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays
 it. The bottom bar covers the foot of a phone and of a window up to 1023px. Look at it at 390, 660, 890, 1265 and 1440,
 in Hindi too, whose letters are taller, and with a talk of more than an hour.
