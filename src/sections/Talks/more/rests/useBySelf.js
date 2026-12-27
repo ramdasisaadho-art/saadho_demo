@@ -1,120 +1,51 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { isPassing } from './leaf.js';
-import { liesOver } from './liesOver.js';
 
 /** How often it looks where one is, in ms. */
-const OFTEN = 120;
-/** How long the page's pace is taken over, in ms: a wheel goes by jerks, each of them quick. */
-const OVER = 360;
-/** Quicker than this, in screens a second, one is on the way to somewhere, the footer perhaps: nothing is put before them. */
+const OFTEN = 200;
+/** How far under the screen the foot may be, in screens, before the next films are brought: further than a wheel that spins freely
+    goes in one throw. */
+const AHEAD = 8;
+/** …and while the page moves: whoever sets out for its very end isn't given a longer page on the way. */
+const MOVING = 5;
+/** Quicker than this, in screens a second, and for longer than that takes, one is on the way to somewhere: the footer perhaps. */
 const QUICK = 3;
-/** …and quicker than this one only passes the threshold. */
-const PASSES = 1;
-/** How far under the screen the foot may be, in screens, before the next films are brought. */
-const AHEAD = 1.5;
-/** How far down the screen the line under the name may be, its share of it: there it is drawn as one comes (useComesUp.js). */
-const COMES_UP = 0.86;
-/** How long the threshold waits for a hand that moved among the times or by the switch, in ms. */
-const HAND = 1500;
+/** A sheet, the phone's menu or the theater, open over the page. */
+const OVER = 'dialog[open], [role="dialog"]:not([inert])';
 
 /**
- * The talks come by themselves, in two ways. As long as the foot is under the screen the next ones are put before it, as often
- * as it takes: nobody sees it, and nothing in sight moves. Where one stands at the threshold itself, because a year begins
- * there or one was quicker than they come, a moment is counted (`counts`: the foot fills its line meanwhile, and says when it
- * is full), and then it opens as at a press.
- * Whoever goes on past it, or up again, isn't pulled along: the moment is over, and begins anew once one is back. It isn't
- * counted either while the hand is among the times or the keyboard at the foot, while a film stands in sight in its player,
- * while something lies over the page, or in a tab that isn't seen.
- * foot:   a ref to the foot
- * isOn:   they come by themselves;  brings(): puts the next ones before the foot, null where a year begins;  opens(): opens the threshold
- * Returns { counts, press: a ref for the threshold, line: the props of what fills by a CSS transition, hand: those of what holds the times and the switch }
+ * The talks come by themselves: as long as the foot isn't far under the screen, the next ones are put before it, the next year's
+ * as well as the next month's. So nobody sees the foot, and nothing in sight moves. Whoever comes to it all the same, because
+ * they were quicker, has it open at once, as at a press.
+ * Now and then it looks where one is, and all that could hold it back is asked anew each time; nothing of it is remembered. They
+ * don't come while one goes by quickly, while something lies over the page, while what one pressed is still opening, in a tab
+ * that isn't seen, or once one has gone on past the foot, so that its beginning is gone or the page's footer fills a third of the
+ * screen: that is what one looks at then, and it stays. Nor is it opened from under the keyboard.
+ * foot:  a ref to the foot
+ * isOn:  they come by themselves;  brings({ inSight }): brings the next ones; inSight: the foot is on the screen
  */
-export function useBySelf(foot, { isOn, brings, opens }) {
-  const [counts, setCounts] = useState(false);
-  if (counts && !isOn) setCounts(false);
-  const press = useRef(null);
-  const line = useRef(null);
-  const busy = useRef(0);
+export function useBySelf(foot, { isOn, brings }) {
   const act = useRef(brings);
   useEffect(() => {
     act.current = brings;
   });
-
-  const isAt = () => {
-    const { top, bottom } = line.current.getBoundingClientRect();
-    return top > headerHeight() && bottom < window.innerHeight * COMES_UP && isFree() && performance.now() > busy.current && !hasFilmInSight(foot.current.closest('[data-list]'));
-  };
   useEffect(() => {
     if (!isOn) return undefined;
-    // Turned on by the hand that is there: it waits for nothing more
-    busy.current = 0;
-    let been = [];
-    let goesDown = false;
-    const see = () => {
-      const [y, now] = [window.scrollY, performance.now()];
-      been.push({ y, now });
-      while (been.length > 2 && been[1].now <= now - OVER) been.shift();
-      const since = now - been[0].now;
-      if (since < OVER) return;
-      const moved = y - been[0].y;
-      const pace = ((moved / window.innerHeight) * 1000) / since;
-      if (moved) goesDown = moved > 0;
-      const is = moved >= 0 && isAt();
-      // What was filled has to be empty again before it can fill
-      const begins = is && pace < PASSES && !line.current.getAnimations().length;
-      setCounts((was) => is && (was || begins));
-      const under = foot.current.getBoundingClientRect().top - window.innerHeight;
-      if (goesDown && pace <= QUICK && under > 0 && under < AHEAD * window.innerHeight && isFree()) act.current?.();
+    let was = { y: window.scrollY, at: performance.now() };
+    const look = () => {
+      const is = { y: window.scrollY, at: performance.now() };
+      const screen = window.innerHeight;
+      const pace = ((Math.abs(is.y - was.y) / screen) * 1000) / (is.at - was.at);
+      was = is;
+      if (pace > QUICK || document.hidden || isPassing() || document.querySelector(OVER)) return;
+      const { top } = foot.current.getBoundingClientRect();
+      const isPast = top < 0 || document.querySelector('footer')?.getBoundingClientRect().top < (screen * 2) / 3;
+      if (isPast || top > (1 + (pace ? MOVING : AHEAD)) * screen) return;
+      const inSight = top < screen;
+      // Opened there, it would go away from under the keyboard: whoever has come to the switch or the years with it presses them
+      if (!inSight || !foot.current.querySelector(':focus-visible')) act.current({ inSight });
     };
-    let often = null;
-    const watch = new IntersectionObserver(([{ isIntersecting }]) => {
-      clearInterval(often);
-      been = [];
-      if (isIntersecting) often = setInterval(see, OFTEN);
-      else setCounts(false);
-    }, { root: document, rootMargin: `0px 0px ${(AHEAD + 1) * 100}% 0px` });
-    watch.observe(foot.current);
-    const leaves = () => document.hidden && setCounts(false);
-    document.addEventListener('visibilitychange', leaves);
-    return () => {
-      clearInterval(often);
-      watch.disconnect();
-      document.removeEventListener('visibilitychange', leaves);
-    };
-    // What isAt asks is all in refs
-  }, [isOn, foot]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const waits = (e) => {
-    if (!press.current.contains(e.target)) busy.current = Math.max(busy.current, performance.now() + HAND);
-  };
-  return {
-    counts,
-    press,
-    line: {
-      ref: line,
-      onTransitionEnd: () => {
-        if (!counts) return;
-        if (isAt()) opens();
-        setCounts(false);
-      },
-    },
-    hand: {
-      onPointerDown: waits,
-      // As the page goes by under a hand that rests, that is told as a move too
-      onPointerMove: (e) => (e.movementX || e.movementY) && waits(e),
-      onFocus: (e) => e.target.matches(':focus-visible') && (busy.current = Infinity),
-      onBlur: () => (busy.current = 0),
-    },
-  };
-}
-
-const headerHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
-
-/** The page is seen, and nothing moves on it or lies over it. */
-const isFree = () => !document.hidden && !isPassing() && !liesOver();
-
-/** A film plays there, or is held: it is what one looks at. */
-function hasFilmInSight(list) {
-  const film = list.querySelector('iframe')?.getBoundingClientRect();
-  return Boolean(film) && film.bottom > headerHeight() && film.top < window.innerHeight;
+    const often = setInterval(look, OFTEN);
+    return () => clearInterval(often);
+  }, [isOn, foot]);
 }
