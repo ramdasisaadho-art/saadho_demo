@@ -4,6 +4,9 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 const seen = (el) => el.getBoundingClientRect();
 const part = (card, name) => card.querySelector(`[data-settle="${name}"]`);
+/* TODO(code, mid): the same walk up the offsetParents stands in useSharePanel.js (laidAt), read/sheet/useEvening.js (restOf), sections/Talks/useFindsPlace.js (topOf) and
+   studies/trays/{useTrayMala.js, useTrayFan.js}. One laidIn(el, within) in lib/, { x, y } from `within` or from the page, does for all six;
+   what each adds (the scroll, half its height) stays with it. */
 /** Where an element is laid in the window, whatever glide it is on. */
 function laid(el) {
   let [x, y] = [-window.scrollX, -window.scrollY];

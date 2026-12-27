@@ -40,6 +40,8 @@ export function AskedInTalk({ questions, words }) {
   );
 }
 
+/* TODO(code, mid): a second useIsCut beside sections/Talks/card/useIsCut.js, without what that has learnt: it doesn't look again once the site's letters are there, which may
+   make more lines of the same box, and then the button for the rest is missing. Move that one to components/talks, let it be held while all is open, and use it here. */
 /** Whether the first question is longer than there is room for, in this width; as it was, while all of it is open. */
 function useIsCut(list, isOpen) {
   const [isCut, setCut] = useState(false);

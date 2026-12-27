@@ -35,6 +35,8 @@ export function useOpenPlace(whole, { places, open, follows }) {
 /** The topic of a place that what is chosen stands in. */
 const chosenIn = (places, name) => places.find((place) => place.name === name)?.topics.find(({ on, tags }) => on || tags.some((tag) => tag.on))?.key ?? null;
 
+/* TODO(code, low): useOneByOne of playground/subject-menu/SubjectMenu.jsx is this hook with another property, and `chosenIn` above is there too, word for word.
+   Give this the element and the name of the property, export both, and take them from here. */
 /** Whether there is so little room that a topic is one more step: the CSS says so of the room they unfold in (--steps). */
 function useSteps(whole) {
   const [is, set] = useState(false);

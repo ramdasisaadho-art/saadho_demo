@@ -6,6 +6,9 @@ import { token } from '#lib/motion.js';
 /** The paper's distance from the window's edges, and the least it may be high, in px. */
 const EDGE = { phone: 8, else: 16 };
 const LEAST = 220;
+/* TODO(code, mid): whether a keyboard stands in the window is worked out here, in components/talks/read/sheet/useEvening.js and in forms/sheet/unfoldSheet.js, each with its own 120.
+   The other two know that a page that is pinched larger has no keyboard (scale); this doesn't, so the papers get low then. One seenRoom() in lib/ → { top, height, hasKeys }
+   for all three. EDGE below stands in usePebbleShape.js too. */
 /** The window is lower than itself by more than this: a keyboard stands in it. */
 const KEYBOARD = 120;
 

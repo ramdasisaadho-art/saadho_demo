@@ -29,6 +29,9 @@ export function useRingPlace({ at, of, ring }) {
   return shown;
 }
 
+/* TODO(code, mid): with reduced motion base.css ends a keyframe play at once, so `arrive` is called only while the film is still waited for, and does nothing: isRound
+   then stays true for good, and nothing says that the film is loading. Let isRound go when the wait is over if prefersReducedMotion(), and give
+   `.open-circle[data-waiting] .open-circle__wait` (open-circle.css) a held light for it. */
 /**
  * The light goes round the ring while the film is waited for: { isRound, arrive }. It never turns back halfway:
  * `arrive` is to be called each time it has come round, and lets it rest if the wait is over.

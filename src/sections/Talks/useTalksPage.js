@@ -51,6 +51,9 @@ const STEP = 12;
 /** A list as long as this is gone through by hand: longer ones offer their years to go to. */
 const SHORT_LIST = 24;
 
+/* TODO(code, mid): 320 lines that do three things. Take out useStep.js: follow and write above, `where`, more, newer, rested, fromBar, what is typed, and the listeners to popstate;
+   and headOf.js: `way`, `told`, the subjects (`topics` and `index` below are the same four lines with other counts: one function of the counts). What stays is the choice
+   and the list, about 150 lines. No change in what it returns. */
 /**
  * What is chosen on the talks page and what follows from it. The choice is the address (address.js),
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
