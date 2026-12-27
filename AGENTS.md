@@ -25,7 +25,8 @@ src/
   studies/        designs being tried, and the /study pages that switch between them
   playground/     components by themselves, by the part of the site they are for, and the /playground pages that show them
   lib/ styles/    hooks and helpers; theme.css (colours), tokens.css (everything else), base.css
-checks/           earlier tests, no longer kept up (see 10)
+tasks/            what waits to be reviewed and what was said about it, one .md each (10). Not in git
+checks/           earlier tests, no longer kept up (see 11)
 archive/          the React prototype this came from, the animation studies, documents. Frozen
 ```
 
@@ -124,7 +125,7 @@ from `images.yaml`; decoration has none.
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`).
-While you work (`make dev`) two words stand low in a corner of every page, `Studies` and `Playground`: the ways there.
+While you work (`make dev`) three words stand low in a corner of every page, `Studies`, `Playground` and `Tasks`: the ways there.
 
 - **The panel:** Studies opens it: one line for everything that can be changed on this page, in the page's order and in
   plain words (`src/studies/parts.js` has the names), with what is chosen, in gold where it isn't the page's own. On the
@@ -208,7 +209,61 @@ it uses it, a press on its name brings it large. Like the studies it is there on
 - **Once one is picked** its component moves into the site (4) and the others go, to `archive/` if they are worth keeping. There
   is never a second copy: until a page or a study uses it, it lives in its playground folder; from then on, in the site.
 
-### 10. Leave it cleaner, and check
+### 10. The task board
+
+`/tasks` is where the owner reviews what was made: they look, press a link, and press “Looks good”, an answer, or write what they
+think. It is there only in `make dev`, and `make html` leaves it out. Each task is a file, `tasks/<name>.md`, in the main copy of the
+repository, not in a worktree. The folder is not in git: the repository is public, and these are notes.
+
+**Before you begin,** read what the owner said: `make tasks` prints all that has no answer yet, with the file it is in. Those are
+their own words; do what they say before anything else on that task.
+
+**To bring something to be reviewed,** write its file. It is on the page at once.
+
+```md
+---
+title: Search results as cards
+state: review
+area: Talks
+changed: 2026-12-27 10:59
+links:
+  - { name: Search for “anger”, to: "/talks?q=anger" }
+pictures:
+  - { file: search-open.jpg, says: "After pressing Details" }
+ask: Should this become the default?
+answers: ["Yes, make it the default", Not yet]
+---
+Each result looks like a normal video card. “Details” shows everything that matched.
+
+## Feedback
+
+### You, 2026-12-27 14:32
+
+> The word is hard to see when the photo is bright.
+
+### Claude, 2026-12-27 15:10
+
+It lies on a darker line now. Look at the second picture.
+```
+
+- **The name** of the file is letters, figures and hyphens. `title`, `state` and `changed` are always there, the rest where it helps.
+  `area` is one of those in use, if one fits. Words with a colon, a comma, a `#` or a question mark in them stand in quotation marks.
+- **Its words** are for someone who doesn’t program: two or three short sentences, what one sees and what to try. What
+  you couldn’t check is said there too.
+- **Links** lead to the very thing: an address of this site from its slash on (`/study/talks?more=rests`), or a whole one.
+- **Pictures** lie in `tasks/pictures/`, a .jpg at most 1500 wide (`sips -Z 1500 -s format jpeg -s formatOptions 80 in.png --out
+  tasks/pictures/search-open.jpg`), one to three, each cut to what it is about. A new picture has a new name, or takes the old one’s place.
+- **`ask`** is one question the owner is to decide, `answers` its choices, a few words each. Without `answers` it is answered in words.
+- **`state`** is `progress` while you work on it, `review` when it can be looked at. `done` is the owner’s to say: “Looks good” does
+  it, and is written there as their words. What is done with is moved to `tasks/archive/`. Nothing is deleted.
+- **`## Feedback`** is last in the file. The owner’s words are under `### You, <when>`, each line behind a `>`, and are never changed.
+  Once you have done what they say, add your own entry under them, `### Claude, <when>`, set `state: review` and `changed`, and bring the
+  pictures and `ask` up to date. That entry is also what takes a task off `make tasks`: write one when an approved thing has landed, too.
+- **Change only the lines you mean to,** in the file as it is at that moment: the page writes to it as well.
+- **A mistake in a file** is shown on the board in its place, with the line it is in. Look at `/tasks?task=<name>` once you have written one;
+  that is also the address to give the owner.
+
+### 11. Leave it cleaner, and check
 
 - Remove dead code, unused CSS and images, and anything written twice. Keep comments true: they say
   why, briefly, in plain words.

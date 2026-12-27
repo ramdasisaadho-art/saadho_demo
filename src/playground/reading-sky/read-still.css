@@ -1,0 +1,51 @@
+/* One time that stands still while the words go by (ReadStill.jsx) */
+.reading-sky--flow:has(.read-still) {
+  --over: 26px;
+}
+
+.read-still {
+  grid-area: over;
+  color: var(--quiet);
+  text-align: center;
+  user-select: none;
+  transition: opacity var(--dur-slow) var(--ease-tone) 320ms;
+}
+
+.read-still__time {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.read-still__time .gives-way__one::before {
+  content: '\200b';
+}
+
+.read-still__figures {
+  font-size: var(--type-meta-size);
+  font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+/* Beside the film: in the words' margin, on the line of the sentence that is read */
+@media (min-width: 1100px) and (min-height: 620px), (min-width: 600px) and (max-height: 619px) {
+  .reading-sky--flow:has(.read-still) {
+    --over: 0px;
+  }
+
+  .read-still {
+    grid-area: words;
+    place-self: start;
+    width: 0;
+    height: 0;
+    translate: -12px var(--read-still-down);
+    transition:
+      translate var(--dur-bloom) var(--ease-tone),
+      opacity var(--dur-slow) var(--ease-tone) 320ms;
+  }
+
+  .read-still__time {
+    position: absolute;
+    right: 0;
+    width: max-content;
+    text-align: right;
+  }
+}

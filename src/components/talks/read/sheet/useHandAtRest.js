@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /** The hand is at rest when it has done nothing for so long. */
 const REST_MS = 3200;
-const HAND = ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focusin'];
+const HAND = ['pointermove', 'pointerdown', 'wheel', 'focusin'];
 
 /**
  * Whether one only listens: nothing has been touched for a while, so what is pressed may go to rest. A hand, a key or the
@@ -42,11 +42,14 @@ export function useHandAtRest(sheet, isOn) {
     el.addEventListener('pointerdown', pressed, true);
     el.addEventListener('click', clicked, true);
     HAND.forEach((name) => el.addEventListener(name, wake, { passive: true }));
+    // Heard wherever the keyboard stands: in Safari a press with the mouse leaves it on the page
+    document.addEventListener('keydown', wake);
     return () => {
       clearTimeout(timer);
       el.removeEventListener('pointerdown', pressed, true);
       el.removeEventListener('click', clicked, true);
       HAND.forEach((name) => el.removeEventListener(name, wake));
+      document.removeEventListener('keydown', wake);
       setAtRest(false);
     };
   }, [sheet, isOn]);

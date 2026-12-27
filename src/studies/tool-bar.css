@@ -1,5 +1,5 @@
-/* The way to the tools, low in a corner of every page while one works: the Studies button and the way to
-   the playground in one pill, and over it the studies' panel (Study.jsx; finishedPage.js). Above the
+/* The way to the tools, low in a corner of every page while one works: the Studies button and the ways to
+   the playground and the task board in one pill, and over it the studies' panel (Study.jsx; finishedPage.js). Above the
    phone's bottom bar (--tabbar-room, 0 where there is none), in its layer, so nothing of the page covers it */
 .study-bar {
   --below: calc(8px + var(--tabbar-room, 0px) + var(--step) + 8px);
@@ -30,6 +30,15 @@
   border-radius: var(--r-pill);
 }
 
+/* How many wait to be reviewed (src/tasks/waits.js) */
+.study-bar__number {
+  color: var(--ochre);
+  font-variant-numeric: tabular-nums;
+}
+
+.study-bar__tasks {
+  gap: 6px;
+}
 
 /* A small lamp: lit while something isn't the page's own */
 .study-bar__studies::before {

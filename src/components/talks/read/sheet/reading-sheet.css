@@ -81,11 +81,14 @@
 
 .reading.is-at-rest .reading__hand {
   opacity: 0;
-  pointer-events: none;
   transition: opacity var(--dur-settle) var(--ease-tone);
 }
 
-.reading.is-at-rest {
+/* What the pointer is on stays under it, unseen, and comes back as it went: were it let go (pointer-events), its line would be wiped
+   away as it fades, and drawn once more at the next key. A press there only wakes (useHandAtRest.js) */
+.reading.is-at-rest,
+.reading.is-at-rest .reading__hand,
+.reading.is-at-rest .reading__hand * {
   cursor: none;
 }
 

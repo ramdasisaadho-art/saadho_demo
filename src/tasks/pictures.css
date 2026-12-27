@@ -1,0 +1,47 @@
+/* A task's pictures in a row (Pictures.jsx): as wide as their shapes ask, so all are equally high */
+.pictures {
+  display: flex;
+  gap: 14px;
+}
+
+.pictures > li {
+  flex: var(--shape) 1 0;
+  min-width: 0;
+}
+
+/* One alone isn't larger than it needs to be to be seen */
+.pictures[data-one] > li {
+  max-width: min(100%, calc(var(--shape) * 21rem));
+}
+
+.pictures__one {
+  display: block;
+  width: 100%;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: zoom-in;
+  transition: box-shadow var(--dur) var(--ease-tone);
+}
+
+.pictures__one > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--shape);
+}
+
+@media (hover: hover) {
+  .pictures__one:hover {
+    box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-md);
+  }
+}
+
+.pictures__one:focus-visible {
+  border-radius: var(--r-sm);
+}
+
+.pictures__says {
+  margin-top: 7px;
+  color: var(--ink-3);
+  text-wrap: balance;
+}
