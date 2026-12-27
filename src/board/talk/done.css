@@ -1,0 +1,11 @@
+/* What was done last (Done.jsx) */
+.done {
+  color: var(--ink-2);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .done {
+    opacity: 0;
+  }
+}

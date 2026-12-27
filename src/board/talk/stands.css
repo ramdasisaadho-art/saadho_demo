@@ -1,0 +1,29 @@
+/* Where a card stands (Stands.jsx) */
+.stands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  color: var(--ink-3);
+}
+
+.stands__one {
+  min-height: var(--step);
+}
+
+.stands__one:hover,
+.stands__one[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.stands__one[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--clay-500);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  cursor: default;
+}
+
+.stands__done:not(:empty) {
+  flex-basis: 100%;
+}
