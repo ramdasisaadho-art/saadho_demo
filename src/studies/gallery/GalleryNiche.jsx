@@ -12,6 +12,10 @@ import './gallery-niche.css';
 // Shown whole, a photo rests in the middle of its niche: its framing position is for a crop
 const WHOLE = { objectPosition: '50% 50%' };
 
+/* TODO(component, mid): the caption under the photos (all of them laid in one place, so that it keeps the height of the
+   longest, the one on show lit) is made again in GalleryLamp, GalleryCandle, GalleryWindow, GalleryWindowMala and
+   GalleryWindowNumeral, each with its CSS. Make Captions.jsx here, given `photos`, `at` and `isShown`. The row and its
+   items above are those of sections/Gallery/GalleryCards.jsx, and could be one Row too. */
 /**
  * The gallery as a row of lamp niches on the night, as in a temple's wall: the head centred,
  * then one row of frames all of one upright shape, spaced in one calm rhythm, with one at the

@@ -13,6 +13,10 @@ import { useDeck } from '#sections/parts/useDeck.js';
 import '#sections/parts/deck.css';
 import './list-carousel.css';
 
+/* TODO(component, mid): Voices/VoicesCarousel.jsx has the same frame: refs for the row and its slides, useDeck, the
+   `deck` <ol> that takes the keyboard, `!ready || !(atStart && atEnd)`, and CarouselControls with eight props. Make it
+   sections/parts/Deck.jsx, which is given `items`, `labels`, the row's and the slide's class and a function that draws
+   one, and imports deck.css itself. Then a third carousel is a few lines. */
 /**
  * A list as a carousel on the night: each experience its icon, brushed in gold and giving off
  * light (a soft orange halo round its strokes, gold dust drifting in it: GoldDust), with its name in

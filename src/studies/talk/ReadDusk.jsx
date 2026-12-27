@@ -22,6 +22,11 @@ import './skies.css';
 /** The words rise one after another: how far, how long after the evening began, and between one and the next. */
 const RISE = { by: 22, from: 360, each: 90, most: 7 };
 
+/* TODO(component, mid): an older copy of what the site has: marks, looked, subtitles, the keys, goOn, leave and
+   useKeysBack are components/talks/read/sheet/useReadingSheet.js, and the ring, the ×, Find, the other language and “back
+   to now” are ReadingSheet.jsx's parts, as playground/reading/ReadMist.jsx uses them. Build it on those two, and keep
+   what is its own: `rise`, `turn` and the sentence under the film. About 120 lines go, and a fix to the sheet reaches it.
+   */
 /**
  * Reading what is said as an evening: on the page one sentence stands under the film, the one being said. A press, and
  * it is night over the valley: the film and his words alone, a flame beside the sentence being said (read/README.md says

@@ -17,6 +17,11 @@ import { useSeek } from './useSeek.js';
 import { useUntilFolded } from './useUntilFolded.js';
 import './find-daybreak.css';
 
+/* TODO(component, mid): <Filters> is always drawn, and on /talks nothing can open it: SearchRise.opens gives `every`, so
+   `openAll` never is `openSheet`, and the pebble (bar/BarPebble.jsx) takes no `onChange`. So the page builds a hidden
+   dialog with every subject and tag, about 90 links, and draws it again with each choice. Draw it only where `every` is
+   null or the bar doesn't take the head (`!Bar.takes`), as in the studies; then FiltersSheet can be fetched there, too.
+   */
 /**
  * The head of the talks as one sky from night to morning: the title and the search in the night, the
  * ways to subjects in the mist, which becomes the page. Choosing one is going in: the night comes

@@ -8,6 +8,10 @@ import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { useAsk } from './useAsk.js';
 import './faq-ask.css';
 
+/* TODO(component, mid): `.faq-ask__chip` (faq-ask.css) is components/Chip.jsx written again: the same 44px, border,
+   corners, four transitions, press and focus. It differs in its colours, its padding and `is-read`. Let chip.css take its
+   colours and padding from custom properties (--chip-line, --chip-paper, --chip-ink …), use Chip here with
+   `aria-current`, and keep only those values and `is-read`: about 40 lines of CSS go. */
 /**
  * The questions asked one at a time: a sheet of paper on the sand holds the question asked and
  * its answer, and under it every question waits as a chip, its words on a pill. Asking one

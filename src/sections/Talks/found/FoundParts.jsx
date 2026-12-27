@@ -65,6 +65,10 @@ const Words = ({ text, marks }) => (
   </p>
 );
 
+/* TODO(component, low): Questions and Subject below are TalkQuestion and TalkSubjects (components/talks/TalkWords.jsx)
+   with the words found lit; found-parts.css repeats their CSS, one or two pixels apart. Give TalkQuestion the marked
+   words and TalkSubjects a `lit` subject, and use both here, so that a question and a subject look the same in the list
+   and in what is found. */
 const Questions = ({ questions }) => (
   <ul className="found-parts__questions">
     {questions.map(({ text, marks }) => (

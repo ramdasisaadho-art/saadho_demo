@@ -18,6 +18,10 @@ const OTHERS = 2;
 /** Whether there are words to show in which something was found, besides the title and the subject's name. */
 export const hasFinds = ({ said, subtitle, questions, summary }) => Boolean(said || subtitle || summary?.marks || questions.some(({ marks }) => marks));
 
+/* TODO(component, mid): its Questions, Moments, Subjects and Words are an older state of
+   sections/Talks/found/FoundParts.jsx, and told.css repeats about 25 lines of found-parts.css. Export those four there
+   and use them here, with the lengths they quote (HIS, ASKED) as props. What stays is this one's own: the order, `only`,
+   `without` and `hangs`. */
 /**
  * Everything a talk was found by, and then what else it is about, the words searched for lit in all of it: the questions
  * asked in it, the moments he says it at (pressed, the film plays from there), its description, its subjects, and the way

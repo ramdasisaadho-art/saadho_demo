@@ -14,6 +14,10 @@ import './theater.css';
 const importPanel = () => import('#components/talks/SharePanel.jsx');
 const NONE = [];
 
+/* TODO(component, mid): the share panel is brought in here just as in components/talks/TalkPage.jsx: importPanel,
+   useFetched, an effect that fetches it once something is asked for, and <SharePanel key={asked.line?.at ?? 'talk'} …>.
+   Make one component of it beside SharePanel.jsx (<Sharing talk asked second onEnd />, with its `fetch` for the pointer
+   that comes near) and use it in both, so that a change to sharing reaches the theater. */
 /**
  * The theater over the list of talks: the sheet of a talk's own page (components/talks/read/, "The room"), given a card's film. What that page has in its HTML
  * is fetched here, and the film is lifted another way (inTopLayer.js); all else is the same.

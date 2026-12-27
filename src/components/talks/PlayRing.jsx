@@ -67,6 +67,10 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face = Fine
   );
 }
 
+/* TODO(component, mid): every page gives OpenCircle as `Face`; this drawing is the default and is sent with each talk,
+   with its half of play-ring.css (line, thread, round, trail, bead, sign) and three drawings of
+   components/icons/playRing.js. Only studies/talk/ReadDusk.jsx, playground/play-ring and playground/reading (whose Hold
+   names no Face) show it. Move it to src/studies/talk with that CSS, make `Face` required, and name it in those. */
 /** The fine line and bead used by the older evening study. */
 function FineRing({ mode, arrive }) {
   const isPlaying = mode === 'playing';

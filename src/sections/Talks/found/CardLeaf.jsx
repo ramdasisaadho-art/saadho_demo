@@ -23,6 +23,10 @@ const PATIENCE = 600;
 /** How many moments stand on an open card before "All 29 times": one more alone isn't worth a press. */
 const few = (all) => (all > 4 ? 3 : 4);
 
+/* TODO(component, mid): this reaches into the card it is made of. It writes FaceCard's title by hand (`face__title`,
+   though card/FaceCard.jsx exports FaceTitle), and `grow()` below looks for `.face__sheet`, `.face__foot`, `.face__rest`
+   and SoftScroll's `.soft-scroll__view`. Give FaceTitle `children` for the marked words, and let useFace hand out refs or
+   a `grow` of its own: then the card can change its inside without breaking what is found. */
 /**
  * A talk that was found is the same card as in the list of talks (card/CardDetails.jsx), closed and open: where that
  * has the first words of what was asked, this has the words that were found, and "Details" in the place of "Read on".
