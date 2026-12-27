@@ -3,11 +3,11 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
-import { rise } from '#studies/talks/rests/rise.js';
-import { nameOf, nextOf, yearOf } from '#studies/talks/rests/steps.js';
-import { TheEnd } from '#studies/talks/rests/TheEnd.jsx';
-import { YearsRow } from '#studies/talks/rests/YearsRow.jsx';
+import { nameOf, nextOf, yearOf } from '#sections/Talks/more/rests/steps.js';
+import { TheEnd } from '#sections/Talks/more/rests/TheEnd.jsx';
+import { YearsRow } from '#sections/Talks/more/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
+import { rise } from './rise.js';
 import './foot-mist.css';
 
 /**

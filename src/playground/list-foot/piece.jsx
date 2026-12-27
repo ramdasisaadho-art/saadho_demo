@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FootRests } from '#studies/talks/rests/FootRests.jsx';
+import { FootRests } from '#sections/Talks/more/rests/FootRests.jsx';
+import { RestMarks } from '#sections/Talks/more/rests/RestMarks.jsx';
 import { FootMist } from './FootMist.jsx';
 import { FootMonths } from './FootMonths.jsx';
 import { FootOfList } from './FootOfList.jsx';
@@ -11,6 +12,8 @@ function Rests({ comes, ...way }) {
   const [isOn, set] = useState(true);
   return <FootRests {...way} bySelf={comes ? { isOn, set } : undefined} />;
 }
+
+Rests.Marks = RestMarks;
 
 const under = (Foot) => ({ go, state, on, ...props }) => <FootOfList Foot={Foot} {...props} />;
 
@@ -32,7 +35,7 @@ export default {
     vessels: 'Each year is a vessel, and gold rises in the one you are in. Go near it: it shows how much one press will bring.',
   },
   shows: '.foot-of-list__foot > *',
-  uses: { rests: '/study/talks?more=rests' },
+  uses: { rests: '/talks' },
   on: ['paper'],
   states: {
     'at rest': { shown: 13 },

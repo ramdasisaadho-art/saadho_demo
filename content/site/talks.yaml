@@ -112,7 +112,7 @@ more:
   monthOlder: A month older
   from: You are in {time}
 
-# The foot of the list that goes on by itself and then rests, being tried (src/studies/talks/MoreRests.jsx). Drafts
+# The foot of the list that goes on by itself and then rests (src/sections/Talks/more/MoreRests.jsx). Drafts
 foot:
   # Over the name of what comes next, large: "October", or "2025"
   onTo: Go on to
@@ -120,8 +120,8 @@ foot:
   # How far one is in the year
   inYear: "{n} of {all} from {year}"
   # The switch: they come by themselves, and they don't
-  bySelf: More come by themselves
-  notBySelf: Let more come by themselves
+  bySelf: Load more automatically
+  notBySelf: Load more when I ask
   # The end of all the talks, and of fewer
   began: Here it began, in {time}
   allOf: These are all {n}
