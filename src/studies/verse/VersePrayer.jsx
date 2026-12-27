@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
-import { useArrivals, useMediaQuery } from '#lib/hooks.js';
+import { useArrivals, useReducedMotion } from '#lib/hooks.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
@@ -28,7 +28,7 @@ import './verse-prayer.css';
  */
 export function VersePrayer({ id, eyebrow, title, titleEm, lines, name, backdrop, mark = 'tripundra-bindu' }) {
   const items = useRef([]);
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reducedMotion = useReducedMotion();
   const walk = useArrivals(items);
   const reached = reducedMotion ? Infinity : walk.reached;
   const body = lines.slice(0, -1);

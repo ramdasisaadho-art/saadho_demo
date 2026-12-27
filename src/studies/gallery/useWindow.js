@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { useMediaQuery } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { useReducedMotion } from '#lib/hooks.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { useStageDrag } from './useStageDrag.js';
 import { useStageWheel } from './useStageWheel.js';
 
@@ -182,7 +182,7 @@ const give = (over, d) => Math.sign(over) * (1 - 1 / ((Math.abs(over) * GIVE) / 
  */
 export function useWindow(stageRef, shapes) {
   const count = shapes.length;
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduced = useReducedMotion();
   const [size, setSize] = useState(null);
   const [layers, setLayers] = useState([{ key: 0, at: 0 }]);
   const [moving, setMoving] = useState(false);
@@ -377,9 +377,7 @@ export function useWindow(stageRef, shapes) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!moving || !stage) return;
-    let live = true;
-    afterTransitions(stage, (t) => MOVES.has(t.transitionProperty)).then(() => {
-      if (!live) return;
+    return onceDone(afterTransitions(stage, (t) => MOVES.has(t.transitionProperty)), () => {
       setMoving(false);
       if (went.current) {
         went.current = false;
@@ -387,9 +385,6 @@ export function useWindow(stageRef, shapes) {
       }
       setLayers((had) => (had.length > 1 ? had.slice(-1) : had));
     });
-    return () => {
-      live = false;
-    };
   }, [moving, moves, stageRef]);
 
   const placed = layers.map((l) => ({ ...l, places: place(l.at)?.places ?? null }));

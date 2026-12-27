@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { InkLine } from '#components/icons/BrushIcons.jsx';
 import { Photo } from '#components/Photo.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -61,11 +61,7 @@ export function GalleryStrip({ id, eyebrow, title, titleEm, intro, photos }) {
   const arriving = arrived && !settled;
   useEffect(() => {
     if (!arriving) return;
-    let live = true;
-    afterTransitions(row.current, (t) => t.transitionProperty === 'filter').then(() => live && setSettled(true));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(row.current, (t) => t.transitionProperty === 'filter'), () => setSettled(true));
   }, [arriving]);
 
   // The count's place: the first photo in view, held while a swipe passes between two

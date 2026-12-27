@@ -7,7 +7,7 @@ import { cx } from '#lib/cx.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
-import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { afterTransitions, ms, onceDone, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { Still } from '#sections/Talks/ListOrFound.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
@@ -248,23 +248,19 @@ function usePinned(head, finding, finds) {
   useEffect(() => {
     if (!finding) return;
     // Pinned, its first pixel is over the edge
-    const edge = parseFloat(token('--nav-h')) + 1;
+    const edge = px('--nav-h') + 1;
     const watch = new IntersectionObserver(([e]) => setOver(e.intersectionRatio < 1 && e.boundingClientRect.top <= edge), { rootMargin: `${-edge}px 0px 0px 0px`, threshold: 1 });
     watch.observe(head.current);
     return () => watch.disconnect();
   }, [head, finding]);
   useEffect(() => {
     if (deep !== 'out') return;
-    let here = true;
-    afterTransitions(head.current).then(() => here && setDeep(null));
-    return () => {
-      here = false;
-    };
+    return onceDone(afterTransitions(head.current), () => setDeep(null));
   }, [head, deep]);
 
   return {
     name: deep === 'out' ? 'is-leaving' : cx((over || deep) && 'is-pinned', deep && 'is-deep') || undefined,
-    look: () => setDeep(head.current.getBoundingClientRect().bottom <= parseFloat(token('--nav-h')) ? 'in' : null),
+    look: () => setDeep(head.current.getBoundingClientRect().bottom <= px('--nav-h') ? 'in' : null),
   };
 }
 

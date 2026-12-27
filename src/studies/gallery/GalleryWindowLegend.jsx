@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { cx } from '#lib/cx.js';
-import { useArrival, useMediaQuery } from '#lib/hooks.js';
+import { useArrival, useReducedMotion } from '#lib/hooks.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { StepButton } from '#components/StepButton.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -68,7 +68,7 @@ export function GalleryWindowLegend({ id, eyebrow, title, intro, photos }) {
   const count = photos.length;
   const many = count > 1;
   const shapes = useMemo(() => photos.map(shapeOf), [photos]);
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduced = useReducedMotion();
   const head = useArrival(opening);
   const { arrived, still } = useArrival(stage);
   // The band under the stage comes when it comes into view itself, so its first legend is seen

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useMediaQuery } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { useReducedMotion } from '#lib/hooks.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 // Two words share a line when their tops lie closer than this share of a line's height
 const SAME_LINE = 0.5;
@@ -50,7 +50,7 @@ function linesOf(el) {
  *   lines: the lines' texts once found (null before), so what follows can wait its turn
  */
 export function useRisingLines(ref, text, { arrived, still }) {
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduced = useReducedMotion();
   const [lines, setLines] = useState(null);
   const [risen, setRisen] = useState(false);
   // Whether it rises at all: arriving in sight, with motion allowed, and a text to split
@@ -75,11 +75,7 @@ export function useRisingLines(ref, text, { arrived, still }) {
   // Every line has risen: back to the plain text, which breaks where the lines did
   useEffect(() => {
     if (!lines || risen) return;
-    let live = true;
-    afterTransitions(ref.current).then(() => live && setRisen(true));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(ref.current), () => setRisen(true));
   }, [lines, risen, ref]);
 
   const phase = !arrived || (rises && !lines && !risen) ? 'waiting' : lines && !risen ? 'rising' : 'shown';

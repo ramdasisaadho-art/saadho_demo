@@ -7,7 +7,7 @@ import { placeIn, useKept } from '#components/talks/kept.js';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
 import { useArrival, useHydrated } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { langOf, metaOf, say } from '#lib/talks/tell.js';
 import { useLight } from './useLight.js';
 import { usePull } from './usePull.js';
@@ -69,9 +69,7 @@ export function NextThread({ talk, tags, threads, next, fullTalk, words, base, l
   const isLetGo = key !== name;
   useEffect(() => {
     if (!isLetGo) return;
-    let isOver = false;
-    afterTransitions(beads.current).then(() => !isOver && string(key));
-    return () => (isOver = true);
+    return onceDone(afterTransitions(beads.current), () => string(key));
   }, [isLetGo, key]);
   // The light goes to the bead a new thread begins with
   useLayoutEffect(() => go(start), [name]); // eslint-disable-line react-hooks/exhaustive-deps

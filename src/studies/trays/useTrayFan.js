@@ -1,18 +1,6 @@
 import { useLayoutEffect } from 'react';
+import { laidIn } from '#lib/laidIn.js';
 import { TRAY_LINES, TRAY_PAPER } from '#nav/tabbar/TabTray.jsx';
-
-/** Where a line is laid out on the paper, before anything turns or scales it: offsets from the
- *  paper's padding edge, through its scrolled content (the paper is the lines' offset parent:
- *  tray-fan.css positions it) */
-function placeOn(line, paper) {
-  let x = 0;
-  let y = 0;
-  for (let el = line; el && el !== paper; el = el.offsetParent) {
-    x += el.offsetLeft;
-    y += el.offsetTop;
-  }
-  return { x, y };
-}
 
 /**
  * fan's card (TrayFan): what its CSS (tray-fan.css) needs to know beyond open or closed.
@@ -46,7 +34,7 @@ export function useTrayFan(trayRef, tabRef, section, replaced) {
       const tabX = t.left + t.width / 2 - box.left - paper.offsetLeft + paper.scrollLeft;
       const tabY = t.top + t.height / 2 - box.top - paper.offsetTop + paper.scrollTop;
       const lines = [...paper.querySelectorAll(TRAY_LINES)].map((line) => {
-        const { x, y } = placeOn(line, paper);
+        const { x, y } = laidIn(line, paper);
         const far = Math.hypot(tabX - x - line.offsetWidth / 2, tabY - y - line.offsetHeight / 2);
         return { line, x: tabX - x, y: tabY - y, far };
       });

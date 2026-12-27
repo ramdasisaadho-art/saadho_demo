@@ -1,15 +1,12 @@
 import { useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 
 /*
   How the studies' panel stands, remembered in this browser: open or closed, and at which side of the
   window. ?studies=0 leaves the button and the panel out altogether, for a screenshot of a page.
 */
 
-const listeners = new Set();
-const follow = (l) => {
-  listeners.add(l);
-  return () => listeners.delete(l);
-};
+const { follow, tell } = followers();
 
 /** A word kept here: [its value now, how to change it, how to follow it]. Without storage, until the page is left. */
 function kept(key, first) {
@@ -29,7 +26,7 @@ function kept(key, first) {
     } catch {
       // Not remembered, then
     }
-    listeners.forEach((l) => l());
+    tell();
   };
   return { write, use: () => useSyncExternalStore(follow, read) };
 }

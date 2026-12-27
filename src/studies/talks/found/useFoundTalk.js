@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { afterTransitions, prefersReducedMotion } from '#lib/motion.js';
+import { afterTransitions, onceDone, prefersReducedMotion } from '#lib/motion.js';
 import { useFinds } from '#sections/Talks/found/useFinds.js';
 import { useFoundFilm } from './useFoundFilm.js';
 
@@ -61,11 +61,7 @@ export function useFoundTalk({ hit, talk, asked, onTurn, onFilm, change = straig
 
   useEffect(() => {
     if (isOpen || !isHere) return undefined;
-    let isStill = true;
-    afterTransitions(card.current).then(() => isStill && setHere(false));
-    return () => {
-      isStill = false;
-    };
+    return onceDone(afterTransitions(card.current), () => setHere(false));
   }, [isOpen, isHere]);
   useEffect(() => {
     if (!on) return undefined;

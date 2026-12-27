@@ -1,16 +1,9 @@
 import { useLayoutEffect } from 'react';
+import { laidIn } from '#lib/laidIn.js';
 import { TRAY_HEAD, TRAY_PAPER } from '#nav/tabbar/TabTray.jsx';
 
 // The lines strung on the thread (TrayMala's own: its pages and groups' titles)
 const LINES = '.tray-mala__line';
-
-/** Where an element is laid out down the paper's content, before any scrolling (the paper is
- *  its offset parent: tray-mala.css positions it) */
-function topOn(el, paper) {
-  let y = 0;
-  for (let n = el; n && n !== paper; n = n.offsetParent) y += n.offsetTop;
-  return y;
-}
 
 /**
  * mala's card (TrayMala): what its CSS (tray-mala.css) needs to know beyond open or closed,
@@ -49,12 +42,12 @@ export function useTrayMala(trayRef, tabRef, section) {
       // The paper's content, in the card's own coordinates as it is scrolled now
       const base = paper.offsetTop - paper.scrollTop;
       const head = paper.querySelector(TRAY_HEAD);
-      const top = head ? Math.max(0, base + topOn(head, paper) + head.offsetHeight / 2) : 0;
+      const top = head ? Math.max(0, base + laidIn(head, paper).y + head.offsetHeight / 2) : 0;
       const foot = tray.offsetHeight;
       const run = Math.max(1, foot - top);
       tray.style.setProperty('--thread-top', `${top}px`);
       for (const line of paper.querySelectorAll(LINES)) {
-        const at = base + topOn(line, paper) + line.offsetHeight / 2;
+        const at = base + laidIn(line, paper).y + line.offsetHeight / 2;
         line.style.setProperty('--rise', Math.min(1, Math.max(0, (foot - at) / run)).toFixed(3));
       }
     };

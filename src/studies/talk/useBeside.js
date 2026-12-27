@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { comesUp, prefersReducedMotion } from '#lib/motion.js';
 import { FAR } from '#components/talks/read/sheet/useWordsAlong.js';
 
 /**
@@ -35,7 +35,7 @@ export function useBeside(mark, now) {
     const isFar = Math.abs(to - from) > list.parentElement.clientHeight * FAR;
     if (isFirst || isFar) putAtOnce();
     else put();
-    if (isNew && (isFar || prefersReducedMotion())) el.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    if (isNew && (isFar || prefersReducedMotion())) comesUp(el);
     // Other lines at another width, or as the letters come: it is there at once
     const seen = new ResizeObserver(() => isPlaced() || putAtOnce());
     seen.observe(list);
