@@ -292,11 +292,8 @@
   --measure-letter: 28em;       /* paragraphs set on an axis, as a letter held in the hand */
   /* A card's margin round its words, and a small sheet's */
   --card-pad: clamp(24px, 24px + 4 * var(--type-grow), 28px);
-  /* The least that a finger finds: the height of whatever is pressed */
+  /* The least that a finger finds: the height of whatever is pressed, and the width of a sign alone. Never 44px by hand */
   --tap: 44px;
-  /* TODO(style, mid): --tap is read in 16 places, but the size of a finger is still written by hand as `min-height: 44px` or `width: 44px` about 190 times (78 outside the studies,
-     playground and board: links, close signs, the pebble's magnifier and ×, staying-bar.css, share-panel.css, talk-tool.css, reading-sheet.css, room.css …). Read --tap there:
-     one place to change the target size, and a reader sees why the number is there. Look at the ones beside it (40, 42, 48px) to see whether they are meant to differ. */
 
   /* Shape */
   --r-sm: 10px;
