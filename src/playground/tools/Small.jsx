@@ -42,7 +42,7 @@ export function Small({ piece, version, look, most = 1, tall, isUsed = false, na
   useEffect(() => {
     if (isShort) setHeight(Math.min(TALLEST, top + tallOf + UNDER));
   }, [isShort, top, tallOf]);
-  const inset = screen ? 0 : 2 * INSET;
+  const inset = screen && !piece.shows ? 0 : 2 * INSET;
   const scale = room ? Math.min(most, (room.width - inset) / wideOf, ((tall ?? room.height) - inset) / tallOf) : 0;
 
   useEffect(() => join?.({ tell, anew }), [join, tell, anew]);

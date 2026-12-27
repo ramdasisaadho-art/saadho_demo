@@ -16,7 +16,7 @@ export default {
   names: { across: 'Title on one line, words under it', leaves: 'Two leaves, title at the left', large: 'Large words in the middle' },
   shows: '.talk-page__about',
   uses: { across: '/talks/the-mask-has-become-your-identity' },
-  tile: { width: 1000, height: 1000 },
+  tile: { width: 1000, height: 1300 },
   on: ['paper'],
   states: {
     'at rest': {},
