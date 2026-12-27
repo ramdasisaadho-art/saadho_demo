@@ -7,7 +7,7 @@ export default {
   title: 'The subjects’ menu',
   about: 'Five places, each a line that unfolds to its topics and their subjects: five ways to lay that out and to move it, beside the site’s own of today.',
   group: 'Finding a talk',
-  tile: { width: 860, state: 'Everyday life', version: 'index', on: 'paper' },
+  tile: { width: 908, state: 'Everyday life', version: 'index', on: 'paper' },
   on: ['paper', 'night'],
   states: {
     'at rest': {},

@@ -15,7 +15,8 @@ const AWAY = 140;
  *   data-away      what is folding, and is no longer in the page's height
  * told:  what decides which is open
  * The CSS of `whole` says --opens, the pace; and on what comes, --comes-from, where from; --comes, how long and how;
- * --comes-wait, ms before the first; --comes-step, ms from one to the next in a line; and --comes-by, ms from one group to the next (--nth). Turned on the way, all goes on from where it is. Reduced motion: light alone.
+ * --comes-wait, ms before the first; --comes-step, ms from one to the next in a line; and --comes-by, ms from one
+ * group to the next (--nth). Turned on the way, all goes on from where it is. Reduced motion: light alone.
  */
 export function useUnfolds(whole, told) {
   const last = useRef(told);
