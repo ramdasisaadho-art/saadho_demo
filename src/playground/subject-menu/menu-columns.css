@@ -1,0 +1,50 @@
+/* columns: the topics beside each other, each with its subjects under it, so the eye goes down. The columns keep to the edges the
+   five places have. They come one after another from the left, each from its head down */
+.menu-columns {
+  --line: 30px;
+  --comes-by: 45ms;
+}
+
+.menu-columns .subject-menu__topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.menu-columns .subject-menu__words {
+  flex-direction: column;
+}
+
+.menu-columns .subject-menu__heading {
+  min-height: 36px;
+}
+
+@container (min-width: 440px) {
+  .menu-columns .subject-menu__all {
+    --names: calc((100% + 16px) / 2);
+  }
+}
+
+@container (min-width: 700px) {
+  .menu-columns .subject-menu__all {
+    --names: calc((100% + 16px) / 4);
+  }
+
+  .menu-columns .subject-menu__topics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 439px) {
+  .menu-columns .subject-menu__all {
+    --one-by-one: 1;
+  }
+
+  .menu-columns .subject-menu__topics {
+    display: block;
+  }
+
+  .menu-columns .subject-menu__words {
+    flex-direction: row;
+  }
+}

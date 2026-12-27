@@ -1,0 +1,333 @@
+/* The five places and what is in them (SubjectMenu.jsx): what every way of laying them out shares. Its home says the colours,
+   --door-name, --door-hint, --door-on, --line-name, --line-word, --line-on; and the pace, --opens */
+.subject-menu {
+  --row: 48px;
+  --line: 34px;
+  /* The second edge all of it keeps to: the few words of each place, and what comes in their stead */
+  --names: 180px;
+  --between: 18px;
+  --after: 14px;
+  --comes: var(--dur-draw) var(--ease-tone);
+  --comes-from: 0 -6px;
+  --comes-step: 0ms;
+  --comes-by: 0ms;
+  --comes-wait: 0ms;
+  container-type: inline-size;
+  text-align: start;
+}
+
+.subject-menu__place {
+  position: relative;
+}
+
+/* ---------- A place ---------- */
+.subject-menu__door {
+  --beside: 12px;
+  --near: 0;
+  --pen: 13px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--names) minmax(0, 1fr) auto;
+  align-items: center;
+  width: calc(100% + 2 * var(--beside));
+  min-height: var(--row);
+  margin-inline: calc(-1 * var(--beside));
+  padding-inline: var(--beside);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.subject-menu__name {
+  color: var(--door-name);
+}
+
+.subject-menu__said {
+  --line-at: -1px;
+  display: inline-block;
+  position: relative;
+  transform-origin: 0 60%;
+  transition:
+    color var(--dur) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+}
+
+/* What is in it, in a few words: the open one says it by itself */
+.subject-menu__hint {
+  color: var(--door-hint);
+  /* What stood in its stead has gone first */
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-draw);
+}
+
+[data-open] > .subject-menu__door .subject-menu__hint {
+  opacity: 0;
+  transition: opacity 120ms var(--ease-tone);
+}
+
+.subject-menu__door .pen-icon {
+  color: var(--door-on);
+  transform-origin: 50% 50%;
+  transition:
+    rotate var(--dur-release) var(--ease),
+    translate var(--dur-draw) var(--ease-calm),
+    opacity var(--dur) var(--ease-tone);
+}
+
+[data-open] > .subject-menu__door {
+  --near: 1;
+}
+
+[data-open] > .subject-menu__door .subject-menu__said {
+  color: var(--door-on);
+}
+
+[data-open] > .subject-menu__door .pen-icon {
+  rotate: 180deg;
+}
+
+.subject-menu__door:active .subject-menu__said {
+  scale: calc(1 - 0.02 * var(--motion));
+  transition-duration: var(--dur), var(--dur-slow), var(--dur-press);
+}
+
+.subject-menu :focus-visible {
+  outline-offset: -2px;
+}
+
+/* A hand has the sign that it opens as it is over it; a finger has it always */
+@media (hover: hover) {
+  .subject-menu__place:not([data-open]) > .subject-menu__door:not(:hover, :focus-visible) .pen-icon {
+    opacity: 0;
+    translate: 0 calc(-4px * var(--motion));
+  }
+
+  .subject-menu__door:hover .subject-menu__said {
+    color: var(--door-on);
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .subject-menu__place:not([data-open]) > .subject-menu__door .pen-icon {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- What is in it ---------- */
+.subject-menu__room {
+  position: relative;
+}
+
+.subject-menu__topics {
+  padding-bottom: var(--after);
+}
+
+.subject-menu__topics[data-away] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  transition: visibility 0s var(--dur-unfold);
+}
+
+.subject-menu__words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--between);
+}
+
+.subject-menu__in {
+  position: relative;
+}
+
+/* Where one topic at a time shows its subjects */
+.subject-menu__words[data-away] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  transition: visibility 0s var(--dur-unfold);
+}
+
+.subject-menu__one {
+  /* As far as its ring stands out beside its words */
+  --beside: 6px;
+  --near: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--line);
+  margin-inline: calc(-1 * var(--beside));
+  padding-inline: var(--beside);
+  color: var(--line-word);
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.subject-menu__heading {
+  place-self: start;
+  color: var(--line-name);
+}
+
+.subject-menu__word {
+  --line-at: 1px;
+  position: relative;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.subject-menu__one:active > .subject-menu__word {
+  scale: calc(1 - 0.03 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.subject-menu__one.is-on {
+  --near: 1;
+  color: var(--line-on);
+}
+
+.subject-menu__one[aria-disabled] > .subject-menu__word {
+  opacity: 0.5;
+}
+
+/* ---------- The arrow after a topic's name: there is none until the hand is in its row, or the keyboard on it. Then it is
+   drawn on as in the header's lists (arrow-list.css): the shaft reaches out, and the head lands ---------- */
+.subject-menu__goes {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: calc(100% + 5px);
+  color: var(--line-on);
+}
+
+.subject-menu__goes .a-shaft {
+  transform: scaleX(0.001);
+  opacity: 0;
+  transition:
+    transform var(--dur-release) var(--ease-calm),
+    opacity 0s linear var(--dur-release);
+}
+
+.subject-menu__goes .a-head {
+  opacity: 0;
+  transform: translateX(calc(-4px * var(--motion)));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    transform var(--dur-release) var(--ease-calm);
+}
+
+.subject-menu__heading:focus-visible .a-shaft {
+  transform: none;
+  opacity: 1;
+  transition: transform var(--dur-draw) var(--ease-calm);
+}
+
+.subject-menu__heading:focus-visible .a-head {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur) var(--ease-tone) var(--dur-quick),
+    transform var(--dur-draw) var(--ease-calm) var(--dur-quick);
+}
+
+@media (hover: hover) {
+  .subject-menu__topic:hover .subject-menu__heading:not([aria-disabled]) .a-shaft {
+    transform: none;
+    opacity: 1;
+    transition: transform var(--dur-draw) var(--ease-calm);
+  }
+
+  .subject-menu__topic:hover .subject-menu__heading:not([aria-disabled]) .a-head {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur) var(--ease-tone) var(--dur-quick),
+      transform var(--dur-draw) var(--ease-calm) var(--dur-quick);
+  }
+
+  .subject-menu__one:not([aria-disabled]):hover {
+    color: var(--line-on);
+  }
+}
+
+/* Reduced motion: it is simply there with the hand */
+@media (prefers-reduced-motion: reduce) {
+  .subject-menu__goes .a-shaft {
+    transform: none;
+  }
+}
+
+/* A finger has no arrow: the faint line of the brush says that the name can be pressed */
+@media (hover: none) {
+  .subject-menu__heading:not(.is-on, [aria-disabled]) .brush-line {
+    opacity: 0.4;
+    mask: none;
+  }
+}
+
+/* ---------- A phone: a place's few words stand under its name, and make room as it opens ---------- */
+@container (max-width: 439px) {
+  .subject-menu__all {
+    --row: 60px;
+  }
+
+  .subject-menu__door {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+  }
+
+  .subject-menu__door .pen-icon {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  [data-open] > .subject-menu__door {
+    min-height: 48px;
+  }
+
+  /* It goes by light where it is, and takes no room */
+  [data-open] > .subject-menu__door .subject-menu__hint {
+    position: absolute;
+    top: calc(50% + 10px);
+    left: var(--beside);
+  }
+}
+
+/* ---------- With so little room a place shows its topics alone, and a press on one unfolds its subjects under it. A way says so
+   of its own width (--one-by-one: 1, on .subject-menu__all) ---------- */
+[data-one-by-one] .subject-menu__topics {
+  padding-left: 14px;
+}
+
+[data-one-by-one] .subject-menu__heading[aria-expanded] {
+  --pen: 11px;
+  display: flex;
+  justify-content: space-between;
+  justify-self: stretch;
+  min-height: 44px;
+  margin-right: 0;
+  padding-right: 1px;
+}
+
+[data-one-by-one] .subject-menu__heading > .pen-icon {
+  color: var(--door-on);
+  opacity: 0.55;
+  transform-origin: 50% 50%;
+  transition: rotate var(--dur-release) var(--ease);
+}
+
+[data-one-by-one] .subject-menu__heading[aria-expanded='true'] {
+  color: var(--line-on);
+}
+
+[data-one-by-one] .subject-menu__heading[aria-expanded='true'] > .pen-icon {
+  rotate: 180deg;
+}
+
+[data-one-by-one] .subject-menu__heading[aria-expanded] .brush-line {
+  display: none;
+}
+
+[data-one-by-one] .subject-menu__heading[aria-expanded] + .subject-menu__in .subject-menu__one {
+  min-height: 40px;
+}
+
+[data-one-by-one] .subject-menu__heading[aria-expanded] + .subject-menu__in > :not([data-away]) {
+  padding-bottom: 8px;
+}

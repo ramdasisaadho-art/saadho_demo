@@ -69,13 +69,17 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 - `useSeek(search, field)`: begins a search in the same press as the focus. `useFocusAlong(head, view)`: the keyboard
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
-- **Every subject in the page itself**, the five places in place of a row of words, and one of them unfolded under it: `useEverySubject()`
-  keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics; `PlaceDoors` is the five of them, one under another, each with its hint
-  and a sign that turns as it opens, on any ground (`--door-name`, `--door-hint`, `--door-on`); in it `PlaceLines` is the open one's lines, a topic to a line
-  (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them), its name with the arrow of what can be chosen. `useGlides` moves what stands
-  under the one that opens. In a head whose line of words turns into the places they are one row, `PlaceWords`. `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what
-  stands under the lines glide down for them, and tells the ground how high they are (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
-  `TagsBeads` and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of `PlaceDoors`, `FindLine` of the row and the lines.
+- **Every subject in the page itself**, the five places in place of a row of words, and one of them unfolded: `useEverySubject()`
+  keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics.
+  - `PlaceDoors` is the five of them, one under another, as a book's index: a place's name, and beside it in a few words what is in it, which give way to
+    its topics and their subjects as it opens. On any ground (`--door-name`, `--door-hint`, `--door-on`). `TagsBeads` and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
+  - `PlaceTopics` is what is in one place: a line to each topic (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); under 440px a
+    topic is one more step, and `subjects.all` before its subjects leads to all of its talks. `PlaceLines` is that by itself, for a head whose line of
+    words turns into the places: there they are one row, `PlaceWords` (`FindLine`).
+  - `useOpenPlace` says which of it is there to be seen, and `useUnfolds` moves it: what stands under what opens glides down, a line comes once there is room for it, and
+    what folds goes by light. Its markup says what is what, `data-glides`, `data-unfolds`, `data-comes`; where it slides (`data-scrolls`) what opens is brought into sight.
+  - `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what stands under
+    all of it glide down, and tells the ground how high it is (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
 - **`BeadRow`**: subjects strung on one gold thread, which is wound round the lit one. It says where the light is (`--at`, `--i`, `data-goes`, `--far`:
   `useGoes`), brings a lit bead into sight where the row slides (`useInSight`; before the first paint `litInSight.js`, which Talks.astro writes into the page),
   and has a last bead for a subject with none of its own, which comes and goes with it (`useLastComes`). How a bead is lit is its `look`:
@@ -137,7 +141,7 @@ design isn't listed there.
 | `hint` | for `Search`: what the empty field says where the tags have what is chosen lit (`Tags.stays`): "Search in these 8 talks". `one` is then `null`, so it isn't said twice. `useHintComes` lets it come by light |
 | `places` | the five places, each `{ name, hint, topics, isOpen, open() }` (`usePlaces.js`) |
 | `openAll(e)` | opens the filters, given the event of the press; with `Tags.opens`, the five places among the tags, and closes them |
-| `every`, `lines` | with `Tags.opens`: what is open of them (`useEverySubject`), so a word that opens them says so (`EveryWord`, `isOpen`), and the ref for their `PlaceLines`. Else `every` is `null` |
+| `every`, `lines` | with `Tags.opens`: what is open of them (`useEverySubject`), so a word that opens them says so (`EveryWord`, `isOpen`), and the ref for the room they stand in. Else `every` is `null` |
 | `finding` | the field is searched with (on a phone from the press on). Tags, count's line and films stay until there is an answer (`search.answered`), fade together, and then what is found comes (`search.finds`); the same way back. The head does all that |
 | `held`, `hold(true)` | the field is in use before anything is searched for: a design says so with `hold(true)`, where it grows or shows something at the press. It is false while `finding` is true, and ends with the search or as a subject is chosen. Emptied, the field stays in use where it was held |
 | `field` | the ref for the search's `<input>` |
