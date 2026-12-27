@@ -373,7 +373,8 @@
   /* From one syllable of a mantra to the next, as each is written on in turn: the pace of a
      slow chant, one syllable to a breath out (the mantra section's designs) */
   --dur-syllable: 320ms;
-  /* Curves */
+  /* Curves: few, each with its use */
+  /* Things moving, arriving, coming to rest: off at once, then a long settle */
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   /* Light and colour changing (glass, shade, text): even, unhurried, no jump at the start */
   --ease-tone: cubic-bezier(0.4, 0, 0.2, 1);
@@ -381,20 +382,14 @@
   --ease-unfold: cubic-bezier(0.5, 0, 0.15, 1);
   /* …and folding away again */
   --ease-fold: cubic-bezier(0.55, 0, 0.35, 1);
-  /* TODO(style, low): twin curves: --ease-bloom (0.33, 0.1, 0.25, 1) and --ease-calm (0.37, 0.1, 0.22, 1) differ by less than an eye sees, as do --ease (0.22, 0.7, 0.2, 1),
-     --ease-settle (0.16, 0.6, 0.2, 1) and --ease-icon (0.2, 0.8, 0.2, 1). Eight curves are read ~1,500 times; fold bloom into calm and settle and icon into --ease
-     (about 100 uses to rename; check a hover, a reveal and the hero's settling by eye), so that a new component has a clear choice. */
-  /* Colour spreading: a gentle start, a long soft finish */
-  --ease-bloom: cubic-bezier(0.33, 0.1, 0.25, 1);
-  /* A slow zoom coming to rest */
-  --ease-settle: cubic-bezier(0.16, 0.6, 0.2, 1);
-  /* Small drawn marks and icons appearing */
-  --ease-icon: cubic-bezier(0.2, 0.8, 0.2, 1);
-  /* Ink being drawn, at the pace of a breath: a soft start, no snap (with --dur-draw) */
+  /* Ink being drawn, colour spreading: at the pace of a breath, a soft start, no snap */
   --ease-calm: cubic-bezier(0.37, 0.1, 0.22, 1);
-  /* TODO(style, low): the two overshooting "springs" are anonymous: cubic-bezier(0.3, 1.7, 0.5, 1) in components/avatar.css (.icon-you) and (0.3, 2, 0.45, 1) in
-     components/button.css (.btn--text .ink-line g) are one idea. Add --ease-spring here and use it in both (AGENTS.md 3). The other raw curves (avatar.css clip-paths,
-     sections/Talks/find/bead-thread.css --pace, nav/**) are one-off choreography: give them a name on their root. */
+  /* Springing back after a press, a touch past, and settling: only for small drawn things */
+  --ease-spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+  /* Older names of these, until nobody reads them (they differed by less than is seen) */
+  --ease-bloom: var(--ease-calm);
+  --ease-settle: var(--ease);
+  --ease-icon: var(--ease);
   /* A press sinking in, where it is written with its curve; where the change has one already, `transition-duration: var(--dur-press)` */
   --press: var(--dur-press) ease-out;
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
