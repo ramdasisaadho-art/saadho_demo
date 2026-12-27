@@ -275,7 +275,7 @@ function useArrivals(whole, takes, { on, place }) {
       if (Boolean(before[name]) === Boolean(has)) return;
       const there = from(kind);
       const here = whole.current.querySelector(`.pebble__one[data-kind="${kind}"]`);
-      if (!there || !here) return;
+      if (!there || !here?.getClientRects().length) return;
       const isThrown = thrown[name];
       if (has) carry(there, here, { isFree: kind === 'subjects', isThrown });
       else if (kind !== 'subjects') carry(here, there, { isThrown });

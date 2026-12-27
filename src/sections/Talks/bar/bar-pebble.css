@@ -6,9 +6,10 @@
    field is of, and turns to paper with the header.
    Reduced motion: the shape is there at once, and what is on it comes and goes by light. */
 
-/* The room a list that begins anew leaves under the header: some air, or what hangs there of the pebble, and air */
+/* The room a list that begins anew leaves under the header: as little as hides the line over it, for the pebble says
+   what that says; or what hangs there of the pebble, and air */
 :root:has(.pebble) {
-  --bar-h: 16px;
+  --bar-h: 4px;
 }
 
 :root[data-nav-layout='full']:has(.pebble) {
@@ -237,12 +238,17 @@
   pointer-events: auto;
 }
 
-.pebble:is([data-signs='2'], [data-signs='3']) .pebble__line {
+.pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__line {
   padding-right: 10px;
   column-gap: 0;
 }
 
-.pebble:is([data-signs='2'], [data-signs='3']) .pebble__search {
+/* Words, and no × after them, keep clear of its round end */
+.pebble:is([data-signs='3'], [data-signs='4']) .pebble__line {
+  padding-right: 16px;
+}
+
+.pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__search {
   margin-right: -8px;
 }
 

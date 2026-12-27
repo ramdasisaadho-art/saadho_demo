@@ -21,7 +21,9 @@ const CLOSE = 30;
 /** The magnifier in the middle of its 44px. */
 const SIGN = 12;
 /** As many ways there are to say the same with less room (pebble-words.css, `data-signs`). */
-const SIGNS = 4;
+const LAST = 4;
+/** …the last that says "Every subject", and what is chosen with its ×. */
+const WHOLE = 2;
 /** …and the widest it is ever at rest, in px: it hangs in the header's middle, and is no second row of links. */
 const MOST = 720;
 
@@ -69,7 +71,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
       let at = begins();
       const from = ones.map((one) => {
         const here = at;
-        if (wanted.includes(one.dataset.kind)) at += one.offsetWidth + parseFloat(columnGap);
+        if (one.offsetWidth && wanted.includes(one.dataset.kind)) at += one.offsetWidth + parseFloat(columnGap);
         return here;
       });
       // A sign has room of its own around it
@@ -93,13 +95,13 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
       /** The most they can say in so much room, from `least` on. */
       const saying = (room, least = 0) => {
         let signs = least;
-        for (root.dataset.signs = signs; signs < SIGNS - 1 && rowOf(ones, all).w > room; ) root.dataset.signs = ++signs;
+        for (root.dataset.signs = signs; signs < LAST && rowOf(ones, all).w > room; ) root.dataset.signs = ++signs;
         return signs;
       };
       const signs = saying(Math.min(free, MOST));
       if (head) {
         // Alone, the subject has all the room it needs
-        const alone = Math.min(signs, SIGNS - 2);
+        const alone = Math.min(signs, WHOLE);
         root.dataset.signs = alone;
         const w = field ? Math.min(own, most) : rowOf(ones, ['subjects']).w;
         const word = begins() + ones[all.indexOf('subjects')].querySelector('[data-word]').offsetLeft;
@@ -137,7 +139,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
       const before = kept.current?.open === open && kept.current.width === width ? kept.current : null;
       const at = { w: Math.min(Math.max(WIDE[open], w + 2 * (pad - FIELD.in) + CLOSE, before?.w ?? 0), widest), t: isPhone ? edge : t };
       // On a narrow paper there may still be more room for them than there was beside the logo
-      if (signs === SIGNS - 1) saying(at.w - 2 * (pad - FIELD.in) - CLOSE, SIGNS - 2);
+      if (signs > WHOLE) saying(at.w - 2 * (pad - FIELD.in) - CLOSE, WHOLE);
       const covers = !isPhone && inLine && free < at.w;
       if (covers && !before?.lower && free >= Math.max(LEAST[open], w + CLOSE + 30)) at.w = free;
       let room = roomUnder(at.t, edge);

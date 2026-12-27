@@ -136,12 +136,13 @@ export function TalksPage({
         </span>
         {!unsaid && (
           <span className="talks__end">
+            {/* The last of them: the head's own may go up into the bar, and leaves no gap then */}
+            {end}
             {narrowed && (
               <button type="button" className="talks__clear" onClick={showAll}>
                 <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}
-            {end}
           </span>
         )}
       </div>

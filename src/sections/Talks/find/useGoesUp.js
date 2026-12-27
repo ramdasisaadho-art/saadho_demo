@@ -29,9 +29,10 @@ const NONE = { gone: {}, thrown: {} };
  * root:   the head's root. What goes up says so in it, `data-up="ways"`
  * dock:   the field's place, null where the search has none that goes up
  * is:     whether the bar takes them (Bar.takes)
+ * isDated: the list has a word for the year, or will have
  * asked:  what they stand by, a string: if it changes, they are looked for anew
  */
-export function useGoesUp({ root, dock, is, goesUp, asked }) {
+export function useGoesUp({ root, dock, is, goesUp, asked, isDated }) {
   const [state, setState] = useState(NONE);
   const [layout, setLayout] = useState(0);
   // The header's height, and where in it the bar stands, go with its layout
@@ -64,9 +65,11 @@ export function useGoesUp({ root, dock, is, goesUp, asked }) {
     ['ways', 'years'].forEach((name) => {
       // What it stands in, for it isn't in its place itself while it is on its way there
       const el = root.current.querySelector(`[data-up="${name}"]`)?.parentElement;
-      watch(el, name, { line: foot + UNDER + (el?.offsetHeight ?? 0) / 2, back: BACK });
+      // Where the page doesn't say it, only the bar does. The years may still be on their way
+      if (!el) return (name === 'ways' || !isDated) && tell(name)(true, 0);
+      watch(el, name, { line: foot + UNDER + el.offsetHeight / 2, back: BACK });
     });
     return () => stops.forEach((stop) => stop());
-  }, [root, dock, is, goesUp, asked, layout]);
+  }, [root, dock, is, goesUp, asked, isDated, layout]);
   return is ? state : NONE;
 }

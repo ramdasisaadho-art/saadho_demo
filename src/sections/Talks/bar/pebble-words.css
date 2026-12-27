@@ -2,7 +2,8 @@
    where usePebbleShape puts it (--x). That also says how much room there is for all of them:
      data-signs='1'  the language and the length are a sign, until one is chosen
      data-signs='2'  no small sign after a word; what is chosen has two short lines
-     data-signs='3'  "Subjects"; and what is chosen is taken off in what it opens */
+     data-signs='3'  "Subjects"; and what is chosen is taken off in what it opens
+     data-signs='4'  no year: the list says it itself. What is chosen goes before it */
 .pebble__one {
   position: absolute;
   top: 0;
@@ -100,7 +101,7 @@
   }
 }
 
-:is([data-signs='2'], [data-signs='3']) {
+:is([data-signs='2'], [data-signs='3'], [data-signs='4']) {
   & .pebble__word {
     padding-inline: 6px;
   }
@@ -116,9 +117,26 @@
 
   & .pebble__name {
     display: grid;
-    max-width: 84px;
     white-space: normal;
     text-align: left;
+  }
+
+  & .pebble__name > span {
+    white-space: nowrap;
+  }
+
+  /* A subject: two lines, whatever its length */
+  & .pebble__one[data-kind='subjects'] .pebble__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: 96px;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+
+  & .pebble__name > :is(.pebble__long, .pebble__brief) {
+    white-space: normal;
   }
 
   & .pebble__long {
@@ -135,7 +153,7 @@
   }
 }
 
-[data-signs='3'] {
+:is([data-signs='3'], [data-signs='4']) {
   & .pebble__every {
     position: absolute;
     opacity: 0;
@@ -149,6 +167,10 @@
   & .pebble__off {
     display: none;
   }
+}
+
+[data-signs='4'] .pebble__one[data-kind='years'] {
+  display: none;
 }
 
 /* ---------- Near, pressed, open ---------- */

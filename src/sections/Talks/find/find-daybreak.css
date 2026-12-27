@@ -314,7 +314,7 @@
 [data-gone~='field'].goes-up .find-daybreak__dock,
 [data-gone~='subject'] [data-up='subjects'],
 [data-gone~='ways'] [data-up='ways'],
-[data-gone~='years'] [data-up='years'] {
+:root:not(:has(.pebble[data-signs='4'])) [data-gone~='years'] [data-up='years'] {
   opacity: 0;
   pointer-events: none;
 }
