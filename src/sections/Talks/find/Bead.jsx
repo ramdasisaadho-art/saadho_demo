@@ -17,7 +17,7 @@ export function Bead({ name, link, isLit, isPale, opens, onLetGo, takeOff, Light
     <Tag className="bead bead--one t-body-s" data-lit={isLit || undefined} {...press}>
       <span className="bead__glass" aria-hidden="true" />
       <Light />
-      <span className="bead__name">{name}</span>
+      <span className="bead__name" data-up={isLit && !opens ? 'subjects' : undefined}>{name}</span>
       {isLit && !opens && <span className="visually-hidden">: {takeOff}</span>}
     </Tag>
   );
@@ -48,7 +48,7 @@ export function LastBead({ every, name, onOpen, onLetGo, takeOff, inPlace, isLea
       <Light />
       <span className="bead__all" ref={all}>
         <button type="button" className="bead__open" {...(inPlace ? { 'aria-expanded': false } : { 'aria-haspopup': 'dialog' })} aria-current={name ? 'true' : undefined} onClick={onOpen}>
-          <span className="bead__word" key={name}>
+          <span className="bead__word" key={name} data-up={name ? 'subjects' : undefined}>
             {name ?? every}
             {name && <span className="visually-hidden">. {every}</span>}
           </span>

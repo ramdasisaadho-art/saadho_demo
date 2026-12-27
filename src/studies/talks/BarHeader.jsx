@@ -6,7 +6,7 @@ import { cx } from '#lib/cx.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
 import { WaveIcon } from '#nav/WaveIcon.jsx';
 import { useGoneBy } from '#sections/Talks/find/useGoneBy.js';
-import { BarWords } from '#sections/Talks/bar/BarWords.jsx';
+import { BarWords } from './BarWords.jsx';
 import { YearsFold } from './YearsFold.jsx';
 import './bar-header.css';
 
