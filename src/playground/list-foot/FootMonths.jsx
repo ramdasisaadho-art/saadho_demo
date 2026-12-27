@@ -3,11 +3,11 @@ import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { cx } from '#lib/cx.js';
+import { monthsTo, nameOf, nextOf, yearOf } from '#studies/talks/rests/steps.js';
+import { TheEnd } from '#studies/talks/rests/TheEnd.jsx';
+import { YearsRow } from '#studies/talks/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
-import { monthsTo, nameOf, nextOf, yearOf } from './steps.js';
-import { TheEnd } from './TheEnd.jsx';
 import { useWhenSeen } from './useWhenSeen.js';
-import { YearsRow } from './YearsRow.jsx';
 import './foot-months.css';
 
 /** How many leaves are seen after the one that is next. */
@@ -19,7 +19,7 @@ const AFTER = 3;
  * the list begins there.
  * What it is given: src/sections/Talks/more/README.md, useListHere.js
  */
-export function FootMonths({ isComing, comes, headOf, ...way }) {
+export function FootMonths({ isComing, ...way }) {
   const { words, times, link, older, end, total } = way;
   const row = useRef(null);
   const seen = useWhenSeen(row, end);
@@ -31,7 +31,7 @@ export function FootMonths({ isComing, comes, headOf, ...way }) {
           <div className="foot-months">
             <Next name={words.list.more} says={say(words.list.shown, { n: end, all: total })} isComing={isComing} onClick={() => older()} small />
           </div>
-        ) : <TheEnd {...way} isAll={times.length > 5} />}
+        ) : <TheEnd {...way} isAll={!way.narrowed} />}
       </div>
     );
   }

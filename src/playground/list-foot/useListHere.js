@@ -5,9 +5,10 @@ import { afterTransitions } from '#lib/motion.js';
 import { startAt, timesOf } from '#lib/talks/times.js';
 import { useListGrown } from '#sections/Talks/more/useListGrown.js';
 import { useAllTalks, useTexts } from '#sections/Talks/useTalksData.js';
-import { leaves } from './leaves.js';
-import { stepTo } from './steps.js';
+import { stepTo } from '#studies/talks/rests/steps.js';
 
+/** How many talks a press adds. */
+const STEP = 12;
 const NOT_BUILT = { talks: [], newest: null };
 /** A list as long as this is gone through by hand (useTalksPage.js). */
 const SHORT_LIST = 24;
@@ -23,15 +24,12 @@ const LISTS = {
  * The page's list, in small: what a foot is given (src/sections/Talks/more/README.md), and the way it goes on.
  * now: the piece's state, { of, from, shown }: which list, the time it was begun at, and how many talks of the list stand
  *      before its foot. Gone to by a way, it goes on or leaps there as by a press
- * within: a ref to what holds the talks;  foot: a ref to what holds the foot
- * Beyond the page's own it is given, which the page would have to learn:
- *   older({ to, bySelf })  to: how many are to stand before the foot then (stepTo's without);  bySelf: nobody pressed,
- *                          so the keyboard stays where it is
- *   all                    every talk of the list, for a glimpse of those that come
- *   end                    how many stand before the foot, counted from the newest
- * Returns { way, stands: how many of the list stand before the first that is drawn;  isAway: the films go, for others to come;  came: { had }, how many stood there before the last came }
+ * within: a ref to what holds the talks
+ * Beyond the page's own it is given `all`, every talk of the list, for a glimpse of those that come; and older() goes as far
+ * as stepTo says, if it isn't told how far
+ * Returns { way, stands: how many of the list stand before the first that is drawn;  came: { had }, how many stood there before the last came }
  */
-export function useListHere({ of = 'all', from = null, shown }, { within, foot }) {
+export function useListHere({ of = 'all', from = null, shown }, { within }) {
   const talks = useAllTalks();
   const all = useMemo(() => (talks ? LISTS[of](talks) : []), [talks, of]);
   const total = all.length;
@@ -50,13 +48,14 @@ export function useListHere({ of = 'all', from = null, shown }, { within, foot }
   // A state is looked at with the last two rows over its foot; what has come since stands there whole
   const first = Math.max(begins, at.cut ?? at.end - (isNarrow ? 2 : 4));
   const end = Math.min(at.end, total || at.end);
+  const moves = useRef(null);
   const texts = useTexts(NOT_BUILT, total > 0 && all.slice(first, end));
   const onShow = all.slice(first, end).map((talk) => texts.get(talk.id) ?? talk);
-  const grown = useListGrown(within, onShow.length);
+  const grown = useListGrown(within, onShow.length, moves);
 
   const older = (to, bySelf) => {
     if (!bySelf) {
-      leaves(foot.current);
+      moves.current.leaves();
       grown.older();
     }
     setAt((was) => ({ ...was, end: to, cut: first, came: { had: end - first, bySelf } }));
@@ -64,11 +63,11 @@ export function useListHere({ of = 'all', from = null, shown }, { within, foot }
   const land = useRef(null);
   useLayoutEffect(() => {
     land.current = (time) => {
-      leaves(foot.current);
+      moves.current.leaves();
       grown.begin();
       const start = startAt(all, time);
       leap(null);
-      setAt((was) => ({ ...was, from: time, end: stepTo(list, start), cut: start, came: { had: 0 } }));
+      setAt((was) => ({ ...was, from: time, end: stepTo(list, start, STEP), cut: start, came: { had: 0 } }));
     };
   });
   useEffect(() => {
@@ -88,7 +87,7 @@ export function useListHere({ of = 'all', from = null, shown }, { within, foot }
       setAt((was) => ({ ...was, asked }));
       const isSame = of === at.asked.split(',')[0];
       if (isSame && from !== at.from) leap({ time: from });
-      else if (isSame && shown === stepTo(list, end)) older(shown);
+      else if (isSame && shown === stepTo(list, end, STEP)) older(shown);
       else setAt({ asked, from, end: shown, cut: null, came: null });
     };
   });
@@ -102,8 +101,12 @@ export function useListHere({ of = 'all', from = null, shown }, { within, foot }
     total,
     times,
     all,
+    step: STEP,
+    narrowed: of !== 'all',
+    isAway: Boolean(leapt),
+    moves,
     began: at.from ? { at: 0, time: at.from } : null,
-    older: end < total ? ({ to = stepTo(list, end), bySelf = false } = {}) => older(to, bySelf) : null,
+    older: end < total ? ({ to = stepTo(list, end, STEP), bySelf = false } = {}) => older(to, bySelf) : null,
     newer: begins > 0 && first === begins ? () => setAt((was) => ({ ...was, from: null, cut: Math.max(0, begins - 12) })) : null,
     link: (time) => ({
       href: timeOf(time) ? `/talks?from=${time}` : '/talks',
@@ -115,5 +118,5 @@ export function useListHere({ of = 'all', from = null, shown }, { within, foot }
     }),
     goTo: (time) => leap({ time: timeOf(time) }),
   };
-  return { way, stands: first, isAway: Boolean(leapt), came: at.came, isHere: total > 0 };
+  return { way, stands: first, came: at.came, isHere: total > 0 };
 }

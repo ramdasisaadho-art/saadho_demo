@@ -1,0 +1,34 @@
+/* The months still to come (MonthsRow.jsx): a line of small names, close enough that eleven stand on a phone */
+.months-row {
+  display: flex;
+  justify-content: center;
+  margin-inline: calc(12px - var(--gutter));
+}
+
+.months-row > li {
+  flex: 0 1 48px;
+}
+
+.months-row__month {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--ink-3);
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.months-row__name {
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.months-row__month:active .months-row__name {
+  scale: calc(1 - 0.05 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) {
+  .months-row__month:hover {
+    color: var(--clay-600);
+  }
+}

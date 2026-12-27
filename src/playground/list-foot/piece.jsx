@@ -1,9 +1,16 @@
+import { useState } from 'react';
+import { FootRests } from '#studies/talks/rests/FootRests.jsx';
 import { FootMist } from './FootMist.jsx';
 import { FootMonths } from './FootMonths.jsx';
 import { FootOfList } from './FootOfList.jsx';
-import { FootRests } from './FootRests.jsx';
 import { FootStream } from './FootStream.jsx';
 import { FootVessels } from './FootVessels.jsx';
+
+/** Here nothing is remembered of the switch. */
+function Rests({ comes, ...way }) {
+  const [isOn, set] = useState(true);
+  return <FootRests {...way} bySelf={comes ? { isOn, set } : undefined} />;
+}
 
 const under = (Foot) => ({ go, state, on, ...props }) => <FootOfList Foot={Foot} {...props} />;
 
@@ -18,6 +25,7 @@ export default {
     vessels: 'A vessel for each year fills',
   },
   shows: '.foot-of-list__foot > *',
+  uses: { rests: '/study/talks?more=rests' },
   on: ['paper'],
   states: {
     'at rest': { shown: 13 },
@@ -42,7 +50,7 @@ export default {
   ],
   wide: 'page',
   versions: {
-    rests: under(FootRests),
+    rests: under(Rests),
     mist: under(FootMist),
     stream: under(FootStream),
     months: under(FootMonths),

@@ -106,6 +106,10 @@
   margin-top: 12px;
 }
 
+.foot-rests__months {
+  width: 100%;
+}
+
 .foot-rests__self {
   --pen: 16px;
   display: inline-flex;

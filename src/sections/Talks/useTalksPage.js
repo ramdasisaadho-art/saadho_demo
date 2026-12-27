@@ -291,12 +291,15 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       all: on ?? listed,
       total,
       narrowed,
+      step,
+      // More were asked for than are here: they are still being fetched
+      isComing: listed.length < part.end - part.first,
       clear: () => choose({ topic: null, tag: null, language: null, length: null }),
       first: part.first,
       // It stands large where nothing is chosen, at the head of the whole list
       lead: !narrowed && !part.first,
       waiting: Boolean(from && !talks),
-      showMore: part.end < total ? () => write(where, false, { more: more + step }) : null,
+      showMore: part.end < total ? (by = step) => write(where, false, { more: more + by }) : null,
       showNewer: part.first ? () => write(where, false, { newer: newer + step }) : null,
       times: times.length > 1 ? times : [],
       began: at > 0 ? { at: at - part.first, time: from } : null,

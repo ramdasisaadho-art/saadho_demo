@@ -1,0 +1,164 @@
+/* What a talk is about, as two leaves of which the right one has what is asked too (AboutLeaves.jsx) */
+.about-leaves-page {
+  --film-under: 184px;
+  --film-keeps: 46svh;
+  --page-least: 640px;
+  --words-w: 100%;
+  --part-space: 52px;
+}
+
+.about-leaves {
+  --row: 44px;
+  --lines: 5;
+  --unfolded: max(var(--dur), var(--dur-unfold) * 0.7 * var(--motion));
+  padding-top: 24px;
+}
+
+.about-leaves.has-two {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) 28px 5px 34px minmax(0, 6fr);
+}
+
+.about-leaves__title {
+  text-wrap: pretty;
+}
+
+.is-speaking .about-leaves__title {
+  color: var(--ink-2);
+}
+
+.about-leaves__title:lang(hi) {
+  line-height: 1.4;
+}
+
+.about-leaves__subtitle {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.about-leaves__day {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.about-leaves__subjects {
+  padding-block: 4px 8px;
+}
+
+.about-leaves__tools {
+  margin-left: -3px;
+}
+
+.about-leaves__fold {
+  grid-column: 3;
+  container-type: size;
+  position: relative;
+  margin-block: 6px 12px;
+  color: var(--line-strong);
+}
+
+.about-leaves__right {
+  grid-column: 5;
+}
+
+.about-leaves__words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about-leaves__words > * {
+  grid-area: 1 / 1;
+}
+
+.about-leaves__told {
+  align-self: start;
+  margin-bottom: var(--row);
+  color: var(--ink-2);
+}
+
+.about-leaves__told > p {
+  padding-top: 7px;
+}
+
+.leaves-door__place .said-now {
+  padding-top: 4px;
+}
+
+.about-leaves__told,
+.leaves-door__place {
+  display: grid;
+  grid-template: 1fr / minmax(0, 1fr);
+  transition: grid-template-rows calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.about-leaves__told > *,
+.leaves-door__place > * {
+  min-height: 0;
+  overflow: clip;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--unfolded);
+}
+
+.is-his .about-leaves__told,
+.about-leaves:not(.is-his) .leaves-door__place {
+  grid-template-rows: 0fr;
+  /* After the other has unfolded: the place goes one way, once */
+  transition-delay: calc(var(--dur-unfold) / 2 * var(--motion));
+}
+
+.is-his .about-leaves__told > *,
+.about-leaves:not(.is-his) .leaves-door__place > * {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.leaves-door {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  height: 100%;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.leaves-door.is-gone {
+  opacity: 0;
+}
+
+.leaves-door__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leaves-door__foot > button {
+  pointer-events: auto;
+}
+
+.is-his .leaves-door {
+  position: relative;
+}
+
+.is-his .leaves-door__foot {
+  position: static;
+}
+
+.leaves-door__time {
+  --ornament: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-speaking .leaves-door__time {
+  opacity: 1;
+}
+
+.about-leaves__asked {
+  margin-top: 18px;
+}
