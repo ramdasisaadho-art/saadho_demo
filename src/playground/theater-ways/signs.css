@@ -1,0 +1,84 @@
+/* The second sign on a still (signs.jsx): the play sign's glass (film.css), a little smaller */
+.signs__way {
+  --pen: 19px;
+  position: absolute;
+  bottom: 16px;
+  left: 70px;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 9.5px;
+  border: 1px solid var(--frost-edge);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  color: var(--cream-light);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+}
+
+/* A finger has more room than is seen */
+.signs__way::after {
+  content: '';
+  position: absolute;
+  inset: -8px -10px -8px -4px;
+}
+
+.signs__name {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns var(--dur-draw) var(--ease-calm);
+}
+
+.signs__name > span {
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.signs__name > span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+}
+
+.signs__name > span::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+}
+
+.signs__way:is(.signs__way--named, :focus-visible) .signs__name {
+  grid-template-columns: 1fr;
+}
+
+.signs__way:is(.signs__way--named, :focus-visible) .signs__name > span {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .signs__way:hover {
+    background: var(--clay-600);
+  }
+
+  .signs__way:hover .signs__name {
+    grid-template-columns: 1fr;
+  }
+
+  .signs__way:hover .signs__name > span {
+    opacity: 1;
+    transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-press);
+  }
+}
+
+.signs__way:active {
+  scale: calc(1 - 0.05 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.signs__way:focus-visible {
+  outline-color: var(--cream-light);
+}

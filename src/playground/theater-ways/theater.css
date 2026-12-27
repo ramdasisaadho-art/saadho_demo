@@ -1,0 +1,68 @@
+/* The theater over the list of talks (Theater.jsx). Its room is the talk page's own (room.css, flow-sheet.css); here is what is another:
+   it is shown in the browser's top layer, how it comes over the page, and when its words take the evening's colours.
+     --theater-turns   so long after the evening has set out its ground is as dark as its words are light
+     --from            what it opens out of, as a clip-path */
+.theater.reading {
+  --inks-turn: var(--dur-slow) var(--ease-tone) max(0ms, var(--theater-turns) - var(--dur-slow) / 2);
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper-painted);
+}
+
+.theater::backdrop {
+  display: none;
+}
+
+/* The grain is the paper's; the painting brings its own */
+.theater.reading::before {
+  display: none;
+}
+
+/* ---------- Out of the band under the film, or out of the card ----------
+   It is whole from the start, and what is seen of it grows. Reduced motion: nothing grows; it comes by its light alone */
+@media (prefers-reduced-motion: no-preference) {
+  .theater--strip,
+  .theater--card {
+    clip-path: var(--from);
+  }
+
+  .theater--strip.reading,
+  .theater--card.reading {
+    transition:
+      var(--light-turns),
+      clip-path calc(0.85 * var(--dur-bloom)) var(--ease-fold),
+      opacity var(--dur-fold) var(--ease-tone) calc(0.55 * var(--dur-bloom)),
+      visibility 0s var(--dur-bloom);
+  }
+
+  .theater--strip.is-open,
+  .theater--card.is-open {
+    clip-path: inset(0 round 0px);
+    transition:
+      var(--light-turns),
+      clip-path var(--dur-bloom) var(--ease-unfold),
+      opacity var(--dur-quick) var(--ease-tone);
+  }
+}
+
+/* ---------- The film, while it is over the page ----------
+   A popover has a look of its own by the browser: none of it is wanted */
+.film[data-lifted] {
+  --sign-light: 0;
+  position: fixed;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.film[data-lifted] .face__length {
+  opacity: 0;
+}

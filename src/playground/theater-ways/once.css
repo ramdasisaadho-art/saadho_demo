@@ -1,0 +1,54 @@
+/* Where the videos of a list play, said once over it (once.jsx) */
+.once__bar {
+  position: sticky;
+  z-index: var(--z-page-bar);
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin: -14px calc(-1 * var(--gutter)) 12px;
+  padding: 4px var(--gutter);
+  background: linear-gradient(var(--paper) 78%, transparent);
+  color: var(--ink-2);
+}
+
+.once__choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.once__one {
+  --pen: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+.once__one > span {
+  position: relative;
+}
+
+.once__one.is-on {
+  --near: 1;
+  color: var(--ink);
+}
+
+/* Where they go into the theater their play sign has the evening's colours */
+.once.is-there {
+  --sign-fill: color-mix(in srgb, var(--night-painted) 78%, transparent);
+  --sign-ink: var(--pigment-gold);
+}
+
+@media (max-width: 559px) {
+  .once__count {
+    display: none;
+  }
+
+  .once__choice {
+    flex: 1;
+  }
+}

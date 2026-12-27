@@ -1,0 +1,74 @@
+/* A second word beside "Read on", and his words under the video (said.jsx) */
+.way-card__first:has(> .said-way) {
+  position: relative;
+}
+
+/* It stands in the room between two rows, so the card is no higher for it */
+.said-way {
+  --pen: 16px;
+  position: absolute;
+  top: calc(var(--said-h, 100%) - 6px);
+  left: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.face.is-open .said-way {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.said-way .word-button {
+  gap: 7px;
+  color: var(--ink-3);
+}
+
+@media (hover: hover) {
+  .said-way .word-button:hover {
+    color: var(--clay-600);
+  }
+}
+
+.said-runs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+}
+
+.said-runs__sign {
+  --pen: 16px;
+  margin-top: 4px;
+  color: var(--clay-600);
+}
+
+.said-runs__words {
+  min-height: calc(2 * var(--type-statement-s-size) * var(--type-statement-s-lh));
+  color: var(--ink);
+}
+
+.said-runs__words p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.said-runs__way {
+  align-self: end;
+  padding-left: 14px;
+  color: var(--clay-600);
+}
+
+.said-runs__way::after {
+  content: '';
+  position: absolute;
+  inset: -8px -6px -12px;
+}
+
+.said-runs__way:focus-visible {
+  outline: none;
+}
+
+.said-runs__way:focus-visible::after {
+  outline: 2px solid var(--focus, var(--clay-500));
+  border-radius: 8px;
+}
