@@ -6,6 +6,7 @@ const firstLink = (article) => article?.querySelector('a, button');
  * Keeps the reader's place as the list grows at either end, or begins elsewhere, and takes the keyboard
  * on to what came. Each is called with the press, before the list changes:
  *   older()  the first of what is added at the foot
+ *   olderBySelf()  the same, but nobody pressed: the keyboard stays where it is
  *   newer()  the last of what is added above; the talk that stood first stays where it is on the screen
  *   begin()  the list begins at another time: its top comes under the header
  *   again()  it is another list: the same, and the keyboard stays where it is
@@ -21,20 +22,20 @@ export function useListGrown(within, count, moves) {
 
   useLayoutEffect(() => {
     if (!asked.current) return;
-    const { way, had, top } = asked.current;
+    const { way, had, top, bySelf } = asked.current;
     const now = articles();
     const begins = way === 'begin' || way === 'again';
     if (!begins && had >= count) return;
     asked.current = null;
     if (way === 'newer') window.scrollBy({ top: now[count - had].getBoundingClientRect().top - top, behavior: 'instant' });
     if (begins) within.current.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (way !== 'again') firstLink(now[{ older: had, newer: count - had - 1, begin: 0 }[way]])?.focus({ preventScroll: true });
+    if (way !== 'again' && !bySelf) firstLink(now[{ older: had, newer: count - had - 1, begin: 0 }[way]])?.focus({ preventScroll: true });
     if (way === 'older' || way === 'begin') moves?.current?.comes([...now].slice(way === 'older' ? had : 0), way);
   });
 
-  const ask = (way) => () => {
-    asked.current = { way, had: count, top: articles()[0]?.getBoundingClientRect().top };
+  const ask = (way, bySelf = false) => () => {
+    asked.current = { way, bySelf, had: count, top: articles()[0]?.getBoundingClientRect().top };
     tick((n) => n + 1);
   };
-  return { older: ask('older'), newer: ask('newer'), begin: ask('begin'), again: ask('again') };
+  return { older: ask('older'), olderBySelf: ask('older', true), newer: ask('newer'), begin: ask('begin'), again: ask('again') };
 }

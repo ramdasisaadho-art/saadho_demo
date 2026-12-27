@@ -24,7 +24,7 @@ history state), so coming back from a talk finds the same list, at the same plac
 | `draw(talks)` | draws talks as the cards that are chosen: all of `talks`, or a piece of them at a time, in order |
 | `talks` | those on show, newest first |
 | `first`, `end`, `total` | how many of the list stand before the first on show, how many with those on show, and how many it has in all |
-| `older()`, `newer()` | adds a step of talks after those on show, or before them; `null` where there are none. The page keeps still, and the keyboard goes to the nearest of what came. `older({ to, bySelf })`: until so many stand on show, counted as `end` is; and nobody pressed for them, so the keyboard stays where it is |
+| `older()`, `newer()` | adds a step of talks after those on show, or before them; `null` where there are none. The page keeps still, and the keyboard goes to the nearest of what came. `older({ to, bySelf, inSight })`: until so many stand on show, counted as `end` is; nobody pressed for them, so the keyboard stays where it is; and they come in sight all the same, with the motions (`moves`) and the sign (`rested`) of a press |
 | `step`, `isComing` | how many a step is (fewer on a phone); that some were asked for which are still being fetched |
 | `narrowed` | it isn't the list of all the talks: something is chosen |
 | `times` | the list's years, newest first: `[{ key: '2021', count, at, months: [{ key: '2021-12', count, at }] }]`, `at` how many talks stand before its first. Empty while there is nowhere far to go: a list of 24 or fewer, or of one year, and until every talk has come |
@@ -32,8 +32,8 @@ history state), so coming back from a talk finds the same list, at the same plac
 | `goTo(time)` | the same, for a press that is no link |
 | `began` | where the reader landed: `{ at, time }`, its place among those on show; `null` where the list begins at its newest. What is drawn breaks there, or newer talks added before it would push it into the other column |
 | `all` | the whole list, for what isn't on show yet; until every talk has come, only those on show |
-| `rested` | where one pressed to go on, each as `end` was then: a design may leave a sign there. Kept with the step, as what was added is |
-| `moves` | a ref, for a design with motions of its own: `{ leaves(way), comes(articles, way) }`, set in a layout effect and taken back as it goes. `leaves` is called at the press, before the list changes; `comes` once what came stands in its place: `articles`, those that are new. `way`: `'older'`, or `'begin'` at another time, where the list changes two frames later, so that what goes is on its way by then (`useLeap.js`; `isAway` meanwhile) |
+| `rested` | where one pressed to go on, or a threshold opened by itself, each as `end` was then: a design may leave a sign there. Kept with the step, as what was added is |
+| `moves` | a ref, for a design with motions of its own: `{ leaves(way), comes(articles, way) }`, set in a layout effect and taken back as it goes. `leaves` is called at the press, or as a threshold opens by itself, before the list changes; `comes` once what came stands in its place: `articles`, those that are new. `way`: `'older'`, or `'begin'` at another time, where the list changes two frames later, so that what goes is on its way by then (`useLeap.js`; `isAway` meanwhile) |
 | `words` | `content/site/talks.yaml`: `words.list`, `words.more`. New words go in that file, and their names in `src/lib/talks/features.js` |
 
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.

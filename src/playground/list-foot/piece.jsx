@@ -28,7 +28,7 @@ export default {
     vessels: 'A vessel for each year fills',
   },
   notes: {
-    rests: 'The next month’s name rests in the middle, large; press it and its films come over it. Then the next name stands there.',
+    rests: 'The next month’s name rests in the middle, large; press it and its films come over it. Then the next name stands there. Where they come by themselves, watch the line under it fill before it opens.',
     mist: 'The next films are there already, half hidden in mist. You see what will come; watch the mist draw away as you press.',
     stream: 'All the years as one painted stream, broad where there are many talks. A flame shows where you are; press anywhere on the stream to go there.',
     months: 'The months stand in a line like words to read, the next one large. Watch the line turn as a month is taken.',
@@ -50,6 +50,7 @@ export default {
     'short list': { of: 'short', shown: 12 },
     'short, all': { of: 'short', shown: 16 },
     'by itself': { shown: 13, comes: true },
+    'a year by itself': { shown: 112, comes: true },
   },
   ways: [
     ['at rest', '25 shown'],

@@ -1,10 +1,13 @@
-/* By itself, and then a rest (FootRests.jsx) */
+/* By itself, year after year (FootRests.jsx) */
 .foot-rests-place {
   /* What lies over the page for a moment is laid out from here (opens.js) */
   position: relative;
 }
 
 .foot-rests {
+  /* How long the threshold is left alone before it opens by itself, and how soon after one has come that begins */
+  --count: 1.5s;
+  --count-after: 0.3s;
   display: grid;
   justify-items: center;
   padding-top: var(--section-head-gap);
@@ -51,6 +54,7 @@
 }
 
 .foot-rests__rule {
+  position: relative;
   width: min(100%, 280px);
   margin-top: 10px;
   color: color-mix(in srgb, var(--ochre) 70%, transparent);
@@ -63,6 +67,53 @@
 .foot-rests__rule .ornament {
   width: 100%;
   height: 8px;
+}
+
+/* The moment before it opens by itself (useBySelf.js): the line is pale, and fills from its beginning until it is as it was;
+   behind the name the light comes up. Broken off, it is again what it was. Reduced motion: it fills by light, where it is */
+.foot-rests__rule > .ornament {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.foot-rests__fills {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-4px calc(100% * var(--motion)) -4px 0);
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    clip-path 0s var(--dur);
+}
+
+.foot-rests[data-counts] {
+  .foot-rests__rule > .ornament {
+    opacity: 0.26;
+  }
+
+  .foot-rests__fills {
+    clip-path: inset(-4px 0);
+    opacity: 1;
+    transition: clip-path var(--count) var(--ease-tone) var(--count-after);
+  }
+
+  .foot-rests__light {
+    opacity: 0.9;
+    scale: 1;
+    transition-duration: calc(var(--count-after) + var(--count));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-rests[data-counts] .foot-rests__fills {
+    transition: opacity var(--count) var(--ease-tone) var(--count-after);
+  }
+}
+
+/* A finger has no way to say that it is on its way to the switch */
+@media (hover: none) {
+  .foot-rests {
+    --count: 2.2s;
+  }
 }
 
 .foot-rests__count {

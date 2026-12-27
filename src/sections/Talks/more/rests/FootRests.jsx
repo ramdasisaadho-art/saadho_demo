@@ -6,7 +6,7 @@ import { stillOf } from '#components/talks/TalkStill.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { partOf } from './becomes.js';
 import { lands, leaves } from './leaves.js';
-import { endAll, isPassing } from './leaf.js';
+import { endAll } from './leaf.js';
 import { MonthsRow } from './MonthsRow.jsx';
 import { look, opens } from './opens.js';
 import { nameOf, nextOf, stepTo } from './steps.js';
@@ -17,17 +17,17 @@ import { useWholeRow } from './useWholeRow.js';
 import { YearsRow } from './YearsRow.jsx';
 import './foot-rests.css';
 
-/** How many steps come by themselves before the list rests. */
-const TIMES = 2;
 /** How many of the films it brings are in sight at once, at most. */
 const SOON = 6;
 
 /**
- * By itself, and then a rest. Before one comes to the foot the next films stand there, twice; then, and wherever a year
- * ends, the list rests at a threshold: the name of what comes next, large, which is what one presses. A year's name goes from
- * there to its place over its films. Under it the years, as pages are, and the months of that year that come after it: a press
- * begins there, and the name pressed goes to its place in the same way.
- * bySelf: { isOn, set(boolean) }, whether they come by themselves; left out, they don't, and nothing is said of it
+ * By itself, year after year. Before one comes to the foot the next films stand there. Where a year ends the list has a
+ * threshold: the name of what comes next, large, which is what one presses; left alone, the line under it fills, and it opens
+ * by itself. A year's name goes from there to its place over its films. Whoever is quicker than the films come, or has them come
+ * only when asked, finds a month's name there, which opens in the same way. Under it the years, as pages are, and the months of
+ * that year that come after it: a press begins there, and the name pressed goes to its place too.
+ * bySelf: { isOn, set(boolean), waits }, whether they come by themselves, and that they don't just now, for it isn't the list
+ *         that is looked at; left out, they never do, and nothing is said of it
  * What else it is given: src/sections/Talks/more/README.md
  */
 export function FootRests({ bySelf, ...way }) {
@@ -37,26 +37,23 @@ export function FootRests({ bySelf, ...way }) {
   const year = next?.year;
   const to = stepTo(way, end, step);
 
-  // How many have come by themselves since one last did something, and how many stood there before the last of them
-  const own = useRef(0);
+  // How many stood there before the last that came by themselves
   const [had, setHad] = useState(null);
-  const begins = talks[0]?.id;
-  useEffect(() => {
-    own.current = 0;
-  }, [begins, total]);
+  const comes = (how) => {
+    setHad(end);
+    older({ to, bySelf: true, ...how });
+  };
   // Not while they are still being fetched: they would come when one stands there already
   const areHere = all.length >= total;
-  useBySelf(foot, bySelf?.isOn && older && areHere && !next?.begins ? () => {
-    if (own.current >= TIMES * step || isPassing()) return;
-    own.current += to - end;
-    setHad(end);
-    older({ to, bySelf: true });
-  } : null);
+  const { counts, press, line, hand } = useBySelf(foot, {
+    isOn: Boolean(bySelf?.isOn && !bySelf.waits && older && areHere),
+    brings: next?.begins ? null : () => comes(),
+    opens: () => comes({ inSight: true }),
+  });
   const rest = next && !next.begins ? year.at + year.count - end : 0;
-  useWholeRow(foot, older && areHere && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${begins} ${end} ${areHere}`);
+  useWholeRow(foot, older && areHere && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${talks[0]?.id} ${end} ${areHere}`);
   const goOn = () => {
     if (isComing) return;
-    own.current = 0;
     setHad(null);
     older({ to });
   };
@@ -114,13 +111,16 @@ export function FootRests({ bySelf, ...way }) {
   return (
     <div ref={foot} className="foot-rests-place">
       {!older ? <TheEnd {...way} link={goes} isAll={!narrowed} /> : (
-        <div className="foot-rests" data-part="more" ref={up}>
-          <button type="button" className="foot-rests__press" onClick={goOn} aria-busy={isComing || undefined}>
+        <div className="foot-rests" data-part="more" data-counts={counts || undefined} ref={up} {...hand}>
+          <button type="button" className="foot-rests__press" ref={press} onClick={goOn} aria-busy={isComing || undefined}>
             <span className="foot-rests__light" />
             {next && <span className="foot-rests__on t-body-s"><SwapWords words={words.foot.onTo} others={words.foot.coming} isOther={isComing} centred /></span>}
             {next && <span className="foot-rests__name t-display" data-becomes="name">{nameOf(next.time)}</span>}
             {!next && <span className="t-heading-l"><SwapWords words={words.list.more} others={words.foot.coming} isOther={isComing} centred /></span>}
-            <span className="foot-rests__rule" data-becomes="rule"><Ornament name="rule-l" stretch /></span>
+            <span className="foot-rests__rule" data-becomes="rule">
+              <Ornament name="rule-l" stretch />
+              <span className="foot-rests__fills" {...line}><Ornament name="rule-l" stretch /></span>
+            </span>
             <span className="foot-rests__count t-meta">
               {!next ? say(words.list.shown, { n: end, all: total }) : next.begins ? say(words.more.talks, { n: year.count }) : say(words.foot.inYear, { n: end - year.at, all: year.count, year: year.key })}
             </span>
