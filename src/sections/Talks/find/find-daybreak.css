@@ -35,6 +35,7 @@
   --films: 1;
   /* How far down the sky alone stands */
   --sink: 0px;
+  --raised: 0px;
   /* How it goes there */
   --sky: var(--dur-settle) var(--ease-unfold);
   /* With what light the title and the tags give way to a search and come back, how long they wait before it, and
@@ -259,7 +260,68 @@
   z-index: 1;
   width: 100%;
   min-height: var(--field-h);
-  margin-top: var(--gap);
+}
+
+/* The search's own row. Where its field goes up into the bar (`goes-up`), it stays there once it has come to the bar's
+   place, over the header, until the bar takes it (useGoesUp); --raised is how far over its row the field stands */
+.find-daybreak__dock {
+  position: relative;
+  z-index: 1;
+  color: var(--on-dark);
+}
+
+.find-daybreak__dock :focus-visible {
+  outline-color: currentcolor;
+}
+
+.goes-up {
+  /* How far the page is scrolled as the field comes to the bar's place */
+  --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
+}
+
+.goes-up .find-daybreak__dock {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Reduced motion, or a browser that can't draw it together: it goes under the header, and the bar comes by light */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goes-up .find-daybreak__dock {
+      position: sticky;
+      z-index: var(--z-header);
+      top: calc(var(--bar-mid) - var(--field-h) / 2 + var(--raised));
+      transition: none;
+    }
+  }
+}
+
+:root:has(.nav:is(.nav--panel, .nav--menu)) .find-daybreak__dock {
+  z-index: 1;
+}
+
+.find-daybreak__mark {
+  height: 1px;
+  margin-top: calc(var(--gap) - 1px);
+}
+
+/* …and from far away it comes out of nothing but light */
+.goes-up[data-thrown]:not([data-gone~='field']) .find-daybreak__dock {
+  animation: find-daybreak-light var(--dur) var(--ease-tone);
+}
+
+@keyframes find-daybreak-light {
+  from {
+    opacity: 0;
+  }
+}
+
+/* What has gone up into the bar keeps its room */
+[data-gone~='field'].goes-up .find-daybreak__dock,
+[data-gone~='subject'] [data-up='subjects'],
+[data-gone~='ways'] [data-up='ways'],
+:root:not(:has(.pebble[data-signs='4'])) [data-gone~='years'] [data-up='years'] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .find-daybreak__tags {

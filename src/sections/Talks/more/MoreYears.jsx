@@ -39,7 +39,7 @@ export function MoreYears({ draw, ...way }) {
           <section className="more-years__year" key={key} aria-label={chapter ? timeInWords(chapter.time) : undefined}>
             {chapter && (
               <h2 className="more-years__name" data-part="more">
-                <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)} className="t-title">
+                <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)} className="t-title" goes={own[0] === talks[0]}>
                   {timeInWords(chapter.time)}
                 </Years>
                 <span className="more-years__rule">
@@ -75,8 +75,9 @@ function chapterOf(own, length, times, words) {
   return { time, count: count === 1 ? words.list.one : say(words.more.talks, { n: count }) };
 }
 
-/** A year's name as a button, and what it opens under it: every year. said: what is read aloud before it */
-function Years({ words, times, link, read, className, said, children }) {
+/** A year's name as a button, and what it opens under it: every year. said: what is read aloud before it;  goes: it goes up
+    into the bar as one goes past it (../find/README.md, "From the head into the bar") */
+function Years({ words, times, link, read, className, said, goes, children }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const whole = useRef(null);
@@ -92,7 +93,7 @@ function Years({ words, times, link, read, className, said, children }) {
   }, [open]);
   return (
     <span className="more-years__open" ref={whole} onBlur={(e) => e.relatedTarget && !whole.current.contains(e.relatedTarget) && setOpen(false)}>
-      <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+      <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} data-up={goes ? 'years' : undefined} onClick={() => setOpen(!open)}>
         {said && <span className="visually-hidden">{said}. </span>}
         {children}
         <PenIcon name="down" />

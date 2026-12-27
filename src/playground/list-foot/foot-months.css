@@ -1,0 +1,138 @@
+/* Pages of time (FootMonths.jsx) */
+.foot-months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-top: var(--section-head-gap);
+}
+
+.foot-months__leaves {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 26px;
+  min-width: 0;
+}
+
+.foot-months__next {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: start;
+  gap: 0 14px;
+  padding: 6px 12px 10px 0;
+  color: var(--clay-600);
+  text-align: left;
+  transform-origin: 0 50%;
+  transition: transform var(--dur-release) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.foot-months__next .down-arrow {
+  width: 24px;
+  height: 16px;
+}
+
+.foot-months__name {
+  --line-h: 7px;
+  --line-at: 4px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.foot-months__says {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+.foot-months__next:active {
+  --push: 1;
+  transform: scale(calc(1 - 0.02 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.foot-months__next[aria-busy] {
+  --near: 1;
+}
+
+.foot-months__next[aria-busy] .foot-months__says {
+  animation: foot-months-waits 1.8s var(--ease-tone) infinite alternate;
+}
+
+@keyframes foot-months-waits {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.foot-months__next--small {
+  padding-block: 10px;
+}
+
+.foot-months__leaf {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* Further off, paler */
+.foot-months__leaves > li:nth-child(3) .foot-months__leaf {
+  color: color-mix(in srgb, var(--ink-2) 76%, var(--paper));
+}
+
+.foot-months__leaves > li:nth-child(4) .foot-months__leaf {
+  color: color-mix(in srgb, var(--ink-2) 58%, var(--paper));
+}
+
+@media (hover: hover) {
+  .foot-months__next:hover {
+    --near: 1;
+    --lean: 1;
+  }
+
+  .foot-months__leaves > li .foot-months__leaf:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 1240px) {
+  .foot-months__years > .years-row > li {
+    flex: 1 0 50px;
+  }
+}
+
+/* The years on a line of their own */
+@media (max-width: 1239px) {
+  .foot-months__years {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 1239px) {
+  .foot-months__years > .years-row {
+    justify-content: start;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1239px) {
+  .foot-months__years > .years-row {
+    margin-left: -14px;
+  }
+}
+
+/* A phone: what is next has the line, and what comes after it another */
+@media (max-width: 599px) {
+  .foot-months__leaves {
+    flex-wrap: wrap;
+  }
+
+  .foot-months__first {
+    width: 100%;
+  }
+}
