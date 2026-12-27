@@ -5,8 +5,8 @@ import { FootRests } from './rests/FootRests.jsx';
 import { RestMarks } from './rests/RestMarks.jsx';
 
 /**
- * The page's chapters, and a foot that goes on by itself: the films of a year stand there before one comes to them, and the
- * next year's name opens a moment after, or at a press, over all the years and the months still to come (rests/FootRests.jsx).
+ * The page's chapters, and a foot that goes on by itself: the next films, and the next year's, stand there before one comes to
+ * them; or its name opens at a press, over all the years and the months still to come (rests/FootRests.jsx).
  * What it is given: README.md
  */
 export const MoreRests = (way) => <MoreYears {...way} Foot={Foot} />;
