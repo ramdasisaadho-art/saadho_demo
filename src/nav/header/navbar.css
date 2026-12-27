@@ -119,6 +119,9 @@
   filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--shade) 30%, transparent));
 }
 
+/* TODO(perf, mid): the header carries two full-width backdrop-filter layers at once, the milky (`.nav::before`) and the smoky (`.nav::after`), each blur(24px) saturate(1.4–1.5) (--glass-milky-filter,
+   --glass-smoky-filter), over every page and while it scrolls; the one that is not shown is only dimmed by opacity, so both blur each frame (a guess: switch the hidden one to `visibility: hidden`
+   or take its backdrop-filter away until `data-nav='dark'`, then compare the frame times scrolling /talks and a program page). */
 /* ---------- Glass ----------
    Two panes cross-fade (gradients can't animate between each other):
    ::before  milky glass, for the cream page
@@ -185,6 +188,13 @@
   opacity: 1;
 }
 
+/* TODO(perf, low): the sheet under the header grows by a transition of `height` (560ms here, 420ms in drop-card.css, `.nav__drop::before`) beside its `clip-path`: on a sheet as wide as the window,
+   with a shadow, each frame of an opening is laid out and painted anew. A guess that it can be felt on a slow machine; measure it. Keep the box at its final height (as tall as the tallest panel) and let
+   `clip-path` alone (or `scale`) do it, as `.nav--panel .nav__fold` already does for the clip. */
+/* TODO(style, mid): the header's times are raw numbers, while a sheet elsewhere goes by --unfold and --fold (620 and 440ms): 560ms (four times in this file, with --sheet-fold/--sheet-unfold beside it), 260, 400,
+   1100ms here; 380, 420, 460, 600ms in drop-card.css; 460ms and 1.4s in account-menu.css; 500, 700, 900ms in menu/menu.css and the same in nav-word.css, nav-end.css and section-panel.css. Where the number is
+   the sheet's own, name it once on `.nav` (`--fold-height: 560ms var(--ease-unfold)`) and read it in the three rules; where it is a token's (260 ≈ --dur, 400 and 420 and 440 ≈ --dur-fold, 560 ≈ --dur-slow,
+   600 ≈ --dur-unfold) take the token. Keep a number only for a wait that belongs to one design, as a property on its root: then a change of the site's tempo reaches the header too. */
 .nav__fold {
   position: absolute;
   top: 100%;

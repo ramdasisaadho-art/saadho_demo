@@ -36,6 +36,8 @@
   visibility: visible;
 }
 
+/* TODO(style, low): `inset: 0 !important` is not needed against .rest-mark in rest-marks.css, which this selector already beats on specificity; find what it fights (an inline
+   style set from script in leaves.js or RestMarks.jsx?) and either set that from script differently or drop the !important. */
 .rest-leaf--whole .rest-mark {
   position: relative;
   inset: 0 !important;

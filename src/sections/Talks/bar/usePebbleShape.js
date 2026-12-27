@@ -29,6 +29,9 @@ const WHOLE = 2;
 /** …and the widest it is ever at rest, in px: it hangs in the header's middle, and is no second row of links. */
 const MOST = 720;
 
+// TODO(perf, mid): it measures also while the pebble is out of sight, at every letter typed in the head's search: 27 ms, then 58, with 204
+// cards. `saying` is the dear part: it writes data-signs and reads widths up to five times, and each reading lays out the page. Leave it
+// be until the pebble is about to be seen, or remember the widths for each data-signs until the words, the fonts or the window change.
 /**
  * The pebble's shape, at rest and open, in px, for its CSS to move between:
  *   --l --t --h, --right  the paper as it is now: its corner, its height, and what is free at its right;  --r: its corners
@@ -58,6 +61,9 @@ const MOST = 720;
  *        data-bar-signs, as above
  * fits:  a ref, with a head: here it is given what says whether this has the field's width just now, or is on its way there
  */
+/* TODO(code, mid): one effect of 150 lines: the words' places (rowOf, saying), three shapes (at rest, with the field, open) and all that asks for them anew. Put rowOf and saying
+   in a file beside it, make each shape a function that is given the same measures and returns what to write, and write once at the end: then
+   reading and writing take turns only for the signs, and a shape can be changed without the others. */
 export function usePebbleShape(whole, { open, field, place, has, head, fits, isDated }) {
   const kept = useRef(null);
   useLayoutEffect(() => {

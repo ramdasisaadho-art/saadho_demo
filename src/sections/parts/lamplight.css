@@ -41,6 +41,9 @@
   );
 }
 
+/* TODO(perf, low): once lit, the breathing runs forever (`infinite`), also when the light is far off screen, for every Lamplight of a page (Steps, Closing, the mantra, LampVoice:
+   several), and sections/parts/gold-dust.css does the same with its motes, each with a box-shadow. The cost is small while they stay on the compositor, but nothing stops them: set
+   `animation-play-state: paused` outside the view (an in-view class on the section, or a view() timeline, as list-carousel.css does), a guess to measure on /programs/mahashivratri. */
 .lamplight.is-lit::before {
   animation: lamp-breathe var(--lamp-breath, 7s) var(--ease-tone) infinite;
 }

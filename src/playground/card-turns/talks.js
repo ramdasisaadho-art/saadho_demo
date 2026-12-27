@@ -3,6 +3,9 @@ import taxonomy from '/content/site/taxonomy.yaml?raw';
 import wordsOfTalks from '/content/site/talks.yaml?raw';
 import { lengthToSeconds } from '#lib/talks/length.js';
 
+/* TODO(component, mid): six pieces still read real talks and make a TalksContext by themselves: this, card-face, card-still and talk-about (talks.js), first-film/films.js and
+   list-foot/words.js, and the date is made text in different ways. tools/shared/theater/talks.js (`talksOf`, used by theater-ways and theater-linked) is the same thing done once:
+   make playground/tools/shared/talks.js of it, with `talkNamed(id)` and `context`; each piece then only names its talks. A new field in a talk or in the context is then added once. */
 /* Real talks for the piece: long titles and short, Hindi and English, none asked to six, one without a summary. */
 const FILES = import.meta.glob(
   [

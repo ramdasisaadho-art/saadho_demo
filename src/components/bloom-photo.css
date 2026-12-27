@@ -23,6 +23,9 @@
    --bloom-delay, reach in.)
    ========================================================= */
 
+/* TODO(perf, low): `will-change: opacity` here and `will-change: transform` on `.bloom-photo__img` are never taken away: each header drop-card and menu photo keeps two
+   layers (and their memory) on every page, shown or not. A guess; count the layers in the profiler on /talks. Set them only while `.is-shown` is changing
+   (or on `.is-shown` alone), as flow-scenes.css does with `will-change: auto` once risen. */
 .bloom-photo {
   overflow: hidden;
   opacity: 0;

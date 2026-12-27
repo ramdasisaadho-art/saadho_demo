@@ -291,6 +291,9 @@
   --card-pad: clamp(24px, 24px + 4 * var(--type-grow), 28px);
   /* The least that a finger finds: the height of whatever is pressed */
   --tap: 44px;
+  /* TODO(style, mid): --tap is read in 16 places, but the size of a finger is still written by hand as `min-height: 44px` or `width: 44px` about 190 times (78 outside the studies,
+     playground and board: links, close signs, the pebble's magnifier and ×, staying-bar.css, share-panel.css, talk-tool.css, reading-sheet.css, room.css …). Read --tap there:
+     one place to change the target size, and a reader sees why the number is there. Look at the ones beside it (40, 42, 48px) to see whether they are meant to differ. */
 
   /* Shape */
   --r-sm: 10px;
@@ -314,6 +317,9 @@
   --shadow-sm: 0 1px 2px rgba(64, 38, 22, 0.06), 0 2px 8px rgba(64, 38, 22, 0.05);
   --shadow-md: 0 2px 4px rgba(64, 38, 22, 0.05), 0 12px 32px rgba(64, 38, 22, 0.1);
   --shadow-lg: 0 4px 8px rgba(64, 38, 22, 0.06), 0 24px 64px rgba(64, 38, 22, 0.16);
+  /* TODO(style, mid): a card's fine edge and its shadow, `0 0 0 1px var(--edge-soft), var(--shadow-sm)`, is written out in sections/Talks/card/face-card.css and
+     sections/Related/related-sheet.css and in a dozen of the studies' and playground's (studies/related/*, closing/closing-card.css …), with --shadow-md on hover
+     there, and with --shadow-lg as --hp-shadow in forms/sheet/unfold-sheet.css. Add --shadow-card and --shadow-card-lift here and take them in all. */
   /* A sheet unfolding from under the header */
   --shadow-sheet: 0 30px 60px -30px rgba(30, 20, 12, 0.35);
   /* A small card popping over the page (the header's drop cards) */
@@ -358,6 +364,9 @@
   --dur-fold: 440ms;     /* a sheet folding away */
   --dur-unfold: 620ms;   /* a sheet unfolding */
   --dur-slow: 560ms;     /* reveals */
+  /* TODO(motion, low): improvement: two times that all follow have no name here. "Words give way before something comes" is 100 to 150ms by hand in sections/Talks/bar/{bar-pebble,pebble-field,
+     search-on-paper}.css, find/{place-doors,search-menu}.css and components/talks/share-panel.css: one --dur-go (120ms). And the press (--dur-press) goes by a bare `ease-out` in components/{arrow-list,avatar,
+     more-link,sign-out}.css and nav/header/nav-word.css, and by a curve of its own in components/button.css: one --press, as --unfold is. Then the site's tempo can be changed in one place. */
   --dur-draw: 340ms;     /* ink being drawn: a line under a link, an arrow, a hairline */
   --dur-release: 300ms;  /* letting go: a press coming back softly; an arrow leaning on and back */
   --dur-bloom: 900ms;    /* colour blooming into a photo */
@@ -374,6 +383,9 @@
   --ease-unfold: cubic-bezier(0.5, 0, 0.15, 1);
   /* …and folding away again */
   --ease-fold: cubic-bezier(0.55, 0, 0.35, 1);
+  /* TODO(style, low): twin curves: --ease-bloom (0.33, 0.1, 0.25, 1) and --ease-calm (0.37, 0.1, 0.22, 1) differ by less than an eye sees, as do --ease (0.22, 0.7, 0.2, 1),
+     --ease-settle (0.16, 0.6, 0.2, 1) and --ease-icon (0.2, 0.8, 0.2, 1). Eight curves are read ~1,500 times; fold bloom into calm and settle and icon into --ease
+     (about 100 uses to rename; check a hover, a reveal and the hero's settling by eye), so that a new component has a clear choice. */
   /* Colour spreading: a gentle start, a long soft finish */
   --ease-bloom: cubic-bezier(0.33, 0.1, 0.25, 1);
   /* A slow zoom coming to rest */
@@ -382,8 +394,14 @@
   --ease-icon: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Ink being drawn, at the pace of a breath: a soft start, no snap (with --dur-draw) */
   --ease-calm: cubic-bezier(0.37, 0.1, 0.22, 1);
+  /* TODO(style, low): the two overshooting "springs" are anonymous: cubic-bezier(0.3, 1.7, 0.5, 1) in components/avatar.css (.icon-you) and (0.3, 2, 0.45, 1) in
+     components/button.css (.btn--text .ink-line g) are one idea. Add --ease-spring here and use it in both (AGENTS.md 3). The other raw curves (avatar.css clip-paths,
+     sections/Talks/find/bead-thread.css --pace, nav/**) are one-off choreography: give them a name on their root. */
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
   --unfold: var(--dur-unfold) var(--ease-unfold);
+  /* TODO(style, mid): 780ms with --ease-unfold also stands as numbers in sections/Talks/bar/bar-pebble.css (`.pebble.is-open[data-widens]`, --pace) and as
+     --hp-open in forms/sheet/unfold-sheet.css; sections/Talks/find/search-rise.css reads --widen. Make one token here (--dur-open: 780ms) and let the three read it,
+     so that "the sheet opens" and "the pebble gets wider" cannot drift apart: the pebble says it keeps the forms' sheet's times. */
   --widen: 780ms var(--ease-unfold); /* the menu of every subject getting wider for a place: its words go a long way */
   --fold: var(--dur-fold) var(--ease-fold);
   /* A bar's light (glass, paper, text) as a sheet unfolds beneath it: gentler than at rest;

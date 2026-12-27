@@ -1,3 +1,6 @@
+/* TODO(style, mid): the nine Related studies repeat one skeleton: of 64 declarations here, 40 are the same in related-path.css, about 30 in related-print.css, and related-measure, related-sankalpa and related-diptych share the card's rules (the `__spread` flex with `max-width: 62rem` and `gap: var(--section-head-gap)`, `__words`, `__note`, `__body`, the card's radius,
+   `0 0 0 1px var(--edge-soft), var(--shadow-sm)` and its hover with --shadow-md, `container-type`, `--lean` and `--push`). Move them to `studies/related/related-shared.css`
+   (or to sections/Related/related-sheet.css where the site has them) and leave in each study only what makes it differ. */
 /* Related, the page as a card that is its photograph (RelatedPane.jsx): the words, then the
    card, upright, its name and link on a pane of milky glass at its foot. Under each other and
    centred on a phone; side by side with room. */

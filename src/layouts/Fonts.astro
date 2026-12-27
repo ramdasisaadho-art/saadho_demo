@@ -1,3 +1,7 @@
+{/* TODO(perf, mid): nothing is drawn until a stylesheet has come from another server, and the letters from a third: two more connections
+    before the first words. 134 to 287 KB of fonts a page, Literata's roman 108 and italic 88, for every weight from 200 to 900 and every
+    optical size. Serve the files from here, with the @font-face rules in our own CSS, only the weights tokens.css names, and preload the
+    roman. Astro's own `fonts` setting does this as the site builds. See that no line breaks otherwise than before. */}
 {/* The site's faces (--font-serif and the others: styles/tokens.css, Type) */}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

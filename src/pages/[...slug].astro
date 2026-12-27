@@ -3,6 +3,9 @@ import { render } from 'astro:content';
 import { sitePages } from '#lib/pages.js';
 import { checkTags } from '#lib/pageTags.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
+// TODO(perf, mid): one route draws every page, so each is sent the CSS of all sections, whichever it has: 176 KB (34 KB sent), of which
+// /satsang uses 4 KB and a program 40. More than half is the talks' (sections/Talks). Give the talks' list a route of its own, with its tag, and take
+// Talks out of the TAGS of this one: Astro then sends each only its own. No design changes, but the order of the sheets may: look at both.
 import { TAGS } from '#sections/tags.js';
 
 /** Every page in content/pages, at the address of its file, and those it stands for (lib/pages.js). */

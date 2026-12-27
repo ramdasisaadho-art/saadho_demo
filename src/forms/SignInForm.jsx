@@ -45,6 +45,10 @@ const prettyMobile = (raw) => {
   return `+91 ${d.slice(0, 5)} ${d.slice(5)}`;
 };
 
+/* TODO(component, low): one component of about 340 lines holds three steps, each with its own fields and focus, and draws
+   its fields itself (form.css, signin.css) beside those of the other forms (fields/InkField.jsx). A guess, not tried:
+   three small components, StartStep, CodeStep and DoneStep, with the state here, and InkField for the number and the
+   address if its line suits the card in the header. */
 /**
  * Quick sign-in, the same way people register for Satsang: a one-time code, then a quiet
  * confirmation. Used in the header's card and in the phone menu.
@@ -100,6 +104,9 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
   // Moving to another step: the current one fades where it is (signin.css), then the
   // next settles in
   const nextStep = useRef(null);
+  // TODO(motion, mid): improvement: "Send code" in the header's sign-in: the lines have gone after about 140 ms, and the next step's come from about 330 on, so the card stands empty for some 200 ms. The next
+  // step waits for the whole fade, then takes 560 ms with a soft start, and its third line waits 260 more (signin.css). Let it come as the last of the light goes: the fade in --dur-quick,
+  // the lines in --dur-slow, --stagger between them. Check at a tenth of the speed; the card still has to be as tall as the step before its last line shows.
   const goStep = (next) => {
     if (leaving) return;
     nextStep.current = next;

@@ -21,6 +21,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* TODO(perf, mid): this fixed full-screen layer is blended with `mix-blend-mode: multiply`, so on every page the browser blends the
+   whole viewport again on each scrolled frame, under the header's and the bottom bar's backdrop-filter too (a guess: measure
+   a scroll of /talks in the profiler first). The grain is a brown with a small alpha, so ordinary blending looks almost the same:
+   drop mix-blend-mode, compare by eye on the paper and on the sand sections, keep it if the scroll gets no smoother. */
 /* A faint paper grain, so flat cream feels like handmade paper */
 body::before {
   content: '';
@@ -70,6 +74,9 @@ textarea {
   font: inherit;
 }
 
+/* TODO(style, mid): `-webkit-tap-highlight-color: transparent` is written 89 times in 79 stylesheets (35 of them the site's own), and every new control
+   needs it again. Put it here once, on `a, button, summary, label, [role='button']`, and delete the other lines (grep tap-highlight):
+   about 85 lines less, and no grey flash on a phone from a control that forgot it. */
 button {
   color: inherit;
   background: none;
@@ -85,6 +92,11 @@ ol {
   list-style: none;
 }
 
+/* TODO(style, mid): where the ring has to lie round something else it is drawn again by hand, in the same 2px clay (6px radius, an offset of its own):
+   components/soft-scroll.css, components/talks/{talk-row,share-panel (two),about/door-button,read/sheet/sentence}.css, sections/Talks/{go-on,find/ways,
+   bar/pebble-years,bar/search-paper-found}.css, forms/choice-list.css, sections/Mantra/mantra-mandala.css (three, in the section's accent). A ring drawn so also misses the gold rule for dark
+   grounds below. Add `--focus-ring: 2px solid var(--clay-500)` (and a gold twin for `[data-nav='dark']`) to theme.css, use it in all of them
+   and in the rule here: one place for width, colour and radius, and the ring is found on the night too. */
 :focus-visible {
   outline: 2px solid var(--clay-500);
   outline-offset: 3px;
@@ -183,6 +195,10 @@ ol {
   text-wrap: pretty;
 }
 
+/* TODO(style, mid): Hindi needs more air between lines, and ten stylesheets each set their own `line-height` on `:lang(hi)`, from 1.4 to 1.75, with no reason for the
+   differences: components/talks/{talk-row,share-panel,about/about-book,about/said-now,next/hush,read/said-lines,rows/opening-row}.css and
+   sections/Talks/{card/card-lead,bar/search-paper-found,found/found-parts}.css. tokens.css now has `--type-hindi-lh` (1.7, for the `.t-hindi` role beside another one): give the roles a
+   `--type-<role>-lh-hi` token each (body, heading, statement) with it as their value, and one `:lang(hi)` rule here that swaps it in; delete the ten rules. */
 /* The sans roles: its face, without the serif's axes (they inherit, e.g. a label inside a name) */
 .t-heading-s,
 .t-lede,
@@ -351,6 +367,11 @@ strong,
   color: var(--ink-2);
 }
 
+/* TODO(style, mid): the "no scroll bar" pair (`scrollbar-width: none` and `::-webkit-scrollbar { display: none }`) is written 37 times (the second half in 22 sheets):
+   components/soft-scroll.css, components/talks/read/sheet/room.css, forms/{ruled-question,sheet/unfold-sheet}.css, sections/parts/deck.css, sections/Gallery/gallery-cards.css,
+   sections/Talks/bar/{pebble-subjects,pebble-years,search-on-paper}.css, sections/Talks/find/{bead-row,place-words,search-menu,ways}.css, and in the studies and the playground.
+   Three of them (bead-row, ways, place-words) have only the first half, which Safari before 18.2 ignores, so a bar shows there. Add one class here
+   (`.no-bar`) and put it on those elements in the JSX: about 60 lines less, and the Safari bars gone. */
 .visually-hidden {
   position: absolute !important;
   width: 1px;

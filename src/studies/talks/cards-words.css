@@ -1,3 +1,7 @@
+/* TODO(style, mid): three copies of one card: 90 of this sheet's declarations equal playground/card-turns/turning.css and 52 equal studies/talks/still/card-drawer.css (the length chip
+   `__length` at 24px, 4px 9px and --shade 62%, the turn button, the grid with its `scroll-margin-block`, the `top: var(--stay)` transition), and the length chip is a cousin of the site's
+   `.face__length` (sections/Talks/card/face-card.css). Move the card's parts to `studies/talks/shared/card-parts.css` (or take the site's for the chip) and keep the
+   three designs' own grids; this file is 968 lines, the largest of the studies. */
 /* The talks with their words first (CardsWords.jsx). The film is whole, and melts into the paper only
    at the edge its words stand by: its foot where they are under it, its left where they are beside it.
    Beside it, its foot melts too once the details are open, and what is asked comes up there */

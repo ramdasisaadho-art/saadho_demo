@@ -5,6 +5,11 @@ import { FactStrip } from '#components/FactStrip.jsx';
 // Keeps a line's place until there is something to say on it, so the words above don't move
 const TO_COME = '\u00a0';
 
+/* TODO(component, mid): the words of these four facts, the hours and “Link opens 7:30 AM IST” among them, are in the
+   code, so an editor can't change them (AGENTS.md 1). Put them in the content of the Satsang hero and pass them in. Words
+   are also in parts/CarouselControls.jsx (Previous, Next), Gallery/GalleryCards.jsx (Photo 1 of 9),
+   Mantra/MantraMandala.jsx (The syllables), footer/FooterLinks.jsx (Follow Saadho) and components/Avatar.jsx (Signed in).
+   */
 /**
  * The next Satsang as four facts (FactStrip):
  *   date      · countdown (or "The doors are open" / "Live now")

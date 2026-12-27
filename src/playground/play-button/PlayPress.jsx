@@ -7,6 +7,10 @@ import './play-press.css';
 /** A press sends one breath of light out, as a ripple from a drop. */
 const RIPPLE = { opacity: [0.8, 0.4, 0], scale: ['0.8', 'calc(0.8 + 0.4 * var(--motion))', 'calc(0.8 + 0.7 * var(--motion))'] };
 
+/* TODO(component, mid): this is components/talks/PlayRing.jsx as it was before it took a `Face`: the same hooks, ripples,
+   classes and names read aloud. Make the five drawings here (ink, lamp, moon, strings, water) Faces of PlayRing, as
+   OpenCircle and ClaySeal are, and drop this file and play-press.css: about 80 lines, and what is tried here behaves as
+   the button on the site does. */
 /**
  * What the five play buttons have in common: the button itself, what it is told of the film, the light behind it and
  * what a press sends out. What is drawn on it is the children's. They follow its classes (is-begun, is-playing,

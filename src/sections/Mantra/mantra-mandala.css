@@ -33,6 +33,9 @@
 /* The title is the mantra in Devanagari, larger, in the section's accent and in the face that has
    its letters (the serif has none); its name in English stands under it, a step smaller, in the
    words' ink, on a line of its own */
+/* TODO(style, low): type values still written in components, against AGENTS.md 3: here `font-size: calc(var(--type-title-size) * 1.6)` with weight 700, `font: 700 1.125rem / 1`
+   (the ring's letters) and `font-size: 1.15em` (.mantra-mandala__meaning-sa), and `font: 500 var(--type-highlight-size) / 1` for the code digits in forms/form.css (50).
+   Name the ones that stay (a role or token each in tokens.css), so a change of typeface moves them too. */
 .mantra-mandala__head .section-head__title {
   font-family: var(--font-devanagari);
   font-size: calc(var(--type-title-size) * 1.6);

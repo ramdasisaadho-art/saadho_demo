@@ -11,6 +11,10 @@ import './process-ledger.css';
 /** A step's number as a fine book sets its chapters', two figures to a place: 01, 02 */
 const numeralOf = (i) => String(i + 1).padStart(2, '0');
 
+/* TODO(component, low): a step's words with the figure in them (`(s.text || s.figure) && …`) are written in this,
+   ProcessRows, ProcessPath and ProcessSentence as in sections/Process/ProcessLine.jsx. Make StepWords.jsx in
+   sections/Process for all five. These four also draw `note` by hand after <SectionCta>, which takes it (`<SectionCta
+   cta={cta} note={note} />`). */
 /**
  * Process as a ledger, as a fine book's contents or a reservation page at Aman or Aesop sets
  * its steps: calm rows on the sand between strokes of the brush laid across the page, each

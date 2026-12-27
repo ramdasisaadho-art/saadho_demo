@@ -106,6 +106,8 @@
   transition: transform var(--dur-draw) var(--ease) var(--d);
 }
 
+/* TODO(perf, low): the face is turned from grey to colour by a 1.4s transition of `filter: grayscale()`, which paints the photo again on each frame while the card opens. Lay the
+   colour photo over the grey one and fade the top one's opacity (two images, or the avatar's own `.i-soak` way), a guess. */
 /* The face: Avatar, size md (avatar.css) */
 .nav__drop-face img {
   filter: grayscale(1);

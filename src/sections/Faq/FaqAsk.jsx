@@ -9,6 +9,10 @@ import { useAsk } from './useAsk.js';
 import '#sections/parts/section-item.css';
 import './faq-ask.css';
 
+/* TODO(component, mid): `.faq-ask__chip` (faq-ask.css) is components/Chip.jsx written again: the same 44px, border,
+   corners, four transitions, press and focus. It differs in its colours, its padding and `is-read`. Let chip.css take its
+   colours and padding from custom properties (--chip-line, --chip-paper, --chip-ink …), use Chip here with
+   `aria-current`, and keep only those values and `is-read`: about 40 lines of CSS go. */
 /**
  * The questions asked one at a time: a sheet of paper on the sand holds the question asked and
  * its answer, and under it every question waits as a chip, its words on a pill. Asking one
@@ -50,6 +54,9 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll, surface = 
           </Button>
         </div>
       )}
+      {/* TODO(motion, mid): fault: "Show all answers" (/programs/panchakshari and mahashivratri): the card and all the questions are gone in one frame, the section is empty, then the whole list comes by
+          light; what is under it jumps by the difference in height. "Hide all answers" is the same the other way. Let one become the other: the old goes first (--dur-quick), the first answer, which
+          both have, stays where it is, and the height and what is under it glide (unfold(), lib/unfold.js). Check both ways, twice quickly, at 1130 and 556px. */}
       {all ? (
         <ul className="faq-ask__list faq-ask__sheet arrive">
           {items.map((item, i) => (

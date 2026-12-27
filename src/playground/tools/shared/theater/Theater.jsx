@@ -22,6 +22,10 @@ import './theater.css';
 
 const NO_MARKS = new Map();
 
+/* TODO(component, mid): the site's theater is components/talks/theater/Theater.jsx on FlowSheet and Room
+   (components/talks/read/sheet). This one writes that room again by hand (`reading-sky__*`, `reading__hold`, its own
+   Arrow, the Esc key), so it is already another theater than the one on the page. Draw FlowSheet here with a stand-in for
+   what it is given, and keep only what is tried: how it opens. */
 /**
  * The theater as a piece shows it, over the page: the video, his words running by beside it or under it, and the valley under both,
  * which goes into the night as the video plays. It has the talk page's own room (components/talks/read/sheet/), with less to press:

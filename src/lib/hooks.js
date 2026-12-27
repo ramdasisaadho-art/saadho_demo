@@ -182,6 +182,9 @@ const above = (el) => el.getBoundingClientRect().bottom <= 0;
 
 const NOT_YET = { arrived: false, still: false };
 
+/* TODO(code, mid): what was reached in a leap keeps data-arrived="still" for good, and base.css takes every transition from it and all in it: a link in there answers
+   the hand with a jump ever after. Take `still` back once it has been drawn (two frames), here and in useArrivals below. sections/Flow/useSunrise.js reads
+   `still` as "risen": it has to remember that by itself first. The some 20 studies that use these need only a look. */
 /**
  * Whether the element in `ref` has arrived, as useInView's (once it has, it stays so), and
  * whether it arrived unseen (`still`): passed above the screen before it came into view, or
@@ -265,6 +268,9 @@ export function useArrivals(itemsRef) {
   return state;
 }
 
+/* TODO(code, mid): three hooks close what is open: this, useEscape below, and sections/Talks/bar/useLeave.js, which does most (it leaves dialogs alone, hears the keyboard
+   go on, says what closed it). This one closes even as a sheet over it takes Escape. Move useLeave here, let useDismiss's four users (find/QuietWays.jsx, more/MoreYears.jsx,
+   nav/header/useNavMenus.js, studies/talks/useYearsOpen.js) have it, and drop this. find/SearchMenu.jsx then hears Escape once, not also by useEverySubject. */
 /** Closes something on Escape and on a click outside `ref`. */
 export function useDismiss(ref, open, onClose) {
   useEffect(() => {
@@ -344,6 +350,10 @@ export function useScrollState(enter = 80, leave = 32) {
 /** Something lies over the whole page and hears the keys for itself: a sheet, or a film in the theater. */
 export const isCovered = () => Boolean(document.querySelector('dialog:modal, [data-lifted][popover]'));
 
+/* TODO(code, mid): "the newest of what was given", a ref that an effect fills after every render, is written by hand in some 35 files (search for `latest.current =`, `act.current =`,
+   `told.current =`). React 19.3, which is installed, has useEffectEvent for just this: 4 lines less at each, and no effect after every render. Only where it is
+   called from an effect or a listener set in one; begin here, then sections/Talks/{bar/useLeave.js, find/useFoldsAsOneGoes.js, find/useSearchInUse.js,
+   more/useLeap.js, more/rests/{useComesUp,useBySelf}.js}, components/talks/read/sheet/{useKeysBack,useFlow,useWordsAlong,useReadingSheet}.js, components/talks/read/valley/useNightfall.js and nav/menu/usePulseExit.js. */
 /** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. What lies over the page takes it for itself. */
 export function useEscape(on, act) {
   const latest = useRef(act);

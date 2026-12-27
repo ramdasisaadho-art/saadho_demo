@@ -45,6 +45,8 @@ export function FootStream({ isComing, ...way }) {
   );
 }
 
+/* TODO(code, low): the slider over the months (the nearest under the pointer, `yearOn`, the keys, its aria words) is that of studies/talks/MonthMala.jsx, line by line.
+   A useMonthSlider({ months, times, at, move, go }) in playground/tools/shared for both, if both are kept. */
 function Stream({ words, times, goTo, from, to, here }) {
   const { viewBox, bed, deep } = useMemo(() => streamOf(times), [times]);
   const months = useMemo(() => monthsOf(times), [times]);

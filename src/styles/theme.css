@@ -67,6 +67,9 @@
   /* Accents, used sparingly */
   --ochre: #c48a3a;
   --ochre-soft: #f1e0bf;
+  /* TODO(style, low): --moss and --moss-soft are read nowhere, and the --brand-* colours (below) only by playground/{social-icons,share-buttons,tools/shared/stand-in.css}:
+     the footer's and the share panel's marks (components/icons/brand-sign.css) do not take them on hover as the comment below says. Delete the two moss colours;
+     and either let the marks use the brand ones or move them to the playground. */
   --moss: #5e6a48;
   --moss-soft: #e1e3d1;
   /* Watercolour pigments, as each lies on white paper */
@@ -124,6 +127,10 @@
   /* A framed photograph's hairline: a light one, as the photographs are dark and a dark one
      would vanish into them; side by side, they stand apart by it */
   --photo-edge: color-mix(in srgb, var(--paper) 55%, transparent);
+  /* TODO(style, mid): the dark chip on a photograph, `background: color-mix(in srgb, var(--shade) 58%, transparent)` with `backdrop-filter: var(--frost-filter)` and cream
+     text, is written out in components/talks/film.css (.film__sign), components/talks/theater/theater-sign.css and sections/Talks/card/face-card.css (.face__length), and at
+     60 or 62% in playground/{found-card,card-face,card-turns} and studies/talks/{cards-words,still/still-film}. Add --frost-dark (58%) and --frost-dark-edge here and use them
+     everywhere, so the chips agree. (How much they cost in a list is a perf matter: see face-card.css.) */
   /* Frost: a small pane of frosted glass on a photo (light buttons, the header's pills) */
   --frost-edge: color-mix(in srgb, var(--cream-light) 40%, transparent);
   --frost-fill: color-mix(in srgb, var(--cream-light) 10%, transparent);

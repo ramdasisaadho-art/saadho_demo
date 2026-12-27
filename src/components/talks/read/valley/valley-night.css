@@ -22,6 +22,9 @@
   inset: 0;
 }
 
+/* TODO(perf, low): `will-change: opacity` on `.valley-night__ground` and on `.valley-night__painting img`, and `will-change: translate` on `.valley-night__sky`, are never taken
+   away, so the valley keeps up to eight layers (the paintings are large) for as long as the page is open, also when the reader is on the sheet and the valley is hidden.
+   Set them on the state that is changing (the day-to-night going), and `will-change: auto` after it. A guess: count the layers in the profiler on a talk page. */
 /* What each moment lies on: the bare paper of its painting (theme.css) */
 .valley-night__ground {
   position: absolute;

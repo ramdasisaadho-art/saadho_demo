@@ -59,6 +59,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
         lift();
         aim.current = measured();
         Object.assign(box.style, { clipPath: 'none', transform: aim.current });
+        // TODO(motion, low): improvement: `easing: 'ease'` here, and in leave() below, and in useFilmPlaces.js is the browser's own curve; all other light goes by --ease-tone: token('--ease-tone').
         box.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: 'ease' });
       });
       return;
@@ -186,6 +187,9 @@ const onThePage = {
 /** How much of something that begins at y lies under the header. */
 export const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) - y);
 
+/* TODO(code, mid): "the page is held still" is written three times: here (overflow, the scroll bar's width, all else inert), in playground/tools/shared/theater/useLift.js
+   (putAway, a copy of this) and in useScrollLock of lib/hooks.js, which forgets the scroll bar's width, so the page shifts under it where a bar has a place of its own.
+   One holdPage() in lib/, the inert part apart from it, for all three. */
 /** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
     scroll(), once the night is gone, as a scroll bar may come with it, and the browser's own bar is the page's again. */
 function holdPage(apart) {

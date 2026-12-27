@@ -2,6 +2,10 @@ import { ImagePlus } from 'lucide-react';
 import { cx } from '#lib/cx.js';
 import './photo.css';
 
+/* TODO(component, mid): lucide-react is in the project for two signs: ImagePlus here, which is seen only where a photo is
+   missing, and Clock in sections/Schedule/ScheduleNotes.jsx. AGENTS.md 4 asks for the pen or the brush. Draw both in
+   icons/PenIcon.jsx and take the package out of package.json: one look for all signs, and no icon library in the script
+   of the hero and the gallery. */
 /**
  * A photo, or a labelled placeholder that says which photo belongs here.
  * `photo` is a photo as photoNamed gives it (lib/images.js): its size (`width`,

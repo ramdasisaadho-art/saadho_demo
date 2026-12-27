@@ -31,6 +31,9 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
   const years = { words, times, link, read };
   let at = way.first;
 
+  // TODO(code, low): `data-stays` is 'names' only where the bar neither is given (`bar`) nor opens the years itself (Bar.opensYears); the site's own bar (BarPebble) does, so it is
+  // always 'bar' on the site. Look which of the studied bars still comes to 'names' (none of them in studies/ says opensYears); if none does, take the value out here, with its rules in
+  // more-years.css (from line 127). A guess for the last: not tried in a browser.
   return (
     <div className="more-years" ref={list} data-list="" data-stays={bar || Bar.opensYears ? 'bar' : 'names'} data-away={isAway || undefined}>
       <NewerTalks {...way} />
@@ -80,6 +83,8 @@ function chapterOf(own, length, times, words) {
   return { time, count: count === 1 ? words.list.one : say(words.more.talks, { n: count }) };
 }
 
+/* TODO(code, mid): a button that opens something under it, gives the keyboard back as it closes, and closes by Escape or a press elsewhere is written here and in
+   ../find/QuietWays.jsx with the same six lines. One useOpens() in lib/hooks.js → { whole, button, isOpen, turn, close }, on useLeave (TODO there), for both. */
 /** A year's name as a button, and what it opens under it: every year. said: what is read aloud before it */
 function Years({ words, times, link, read, className, said, children }) {
   const [open, setOpen] = useState(false);

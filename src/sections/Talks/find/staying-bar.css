@@ -4,10 +4,17 @@
   --bar-h: 52px;
 }
 
+/* TODO(perf, mid): this sets a custom property on :root (every element inherits it) through `:root:has(…)` each time the bar comes and goes as /talks is scrolled, so the browser
+   checks the style of every element again at that moment, on a page of hundreds of nodes (a guess: look for a long "Recalculate style" at the moment the bar appears).
+   No stylesheet of the site reads --bar-now (only components/talks/rows/settle.js and a study): let the bar's hook write it on the list's container instead, or read the
+   bar's height in settle.js, and delete these two rules. */
 :root:has(.staying-bar.is-on) {
   --bar-now: var(--bar-h);
 }
 
+/* TODO(perf, mid): a full-width `backdrop-filter: var(--glass-milky-filter)` (blur 24px, saturate 1.5, brightness) over the scrolling cards, with a ground that is already 88% paper:
+   the blur can hardly be seen and costs a full-width read of what is behind it on each scrolled frame while the bar is shown. Use a plain 94% paper-sheet and no
+   backdrop-filter (or a 4px blur), look at it on a photo-heavy list, and the bar needs no layer of its own. */
 .staying-bar {
   position: fixed;
   z-index: var(--z-page-bar);

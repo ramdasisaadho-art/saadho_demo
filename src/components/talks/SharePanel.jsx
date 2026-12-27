@@ -23,6 +23,8 @@ const PLACES = {
 /* What most people here send with, and the link itself, stand first (ShareDoors); the rest are a row of signs */
 const FIRST = 'whatsapp';
 const REST = Object.keys(PLACES).filter((name) => name !== FIRST);
+/* TODO(code, low): copying a link, saying so for 2400 ms and taking it back is written here and in forms/PanelResult.jsx. A useCopied() in lib/ → [state, copy(text)] holds the time,
+   the timer and what happens where the browser doesn't let one. */
 /** How long "Copied" stands. */
 const COPIED_FOR = 2400;
 

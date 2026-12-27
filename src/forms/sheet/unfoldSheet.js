@@ -636,6 +636,8 @@ export class UnfoldMotion {
       this.lastT = e.timeStamp;
       lift.style.transform = `translateY(${this.pulled}px)`;
     });
+    /* TODO(code, mid): `speed` is that of the last move, however long ago: a finger that pulls the sheet down a little, rests and lets go still closes it, as if it had flicked.
+       studies/trays/useTrayRiseDrag.js has it right (STILL: after 100 ms without a move there is no flick). Do the same here: compare e.timeStamp with lastT. */
     const letGo = (e) => {
       if (start?.id !== e.pointerId) return;
       start = null;

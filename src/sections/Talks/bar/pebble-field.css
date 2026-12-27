@@ -49,6 +49,8 @@
     opacity var(--dur) var(--ease-tone) 160ms;
 }
 
+/* TODO(motion, low): improvement: a press on the bar's magnifier (/talks, scrolled down): the words have gone after about 90 ms and the field comes after 200, so the pill is empty between.
+   Let the field and its signs begin at about 90 ms (`.pebble-field` at 160 above, too), as the last of the words goes. Check at a tenth of the speed: something can be read in it in every frame. */
 .pebble[data-field] .pebble-field__stop {
   opacity: 1;
   transition:

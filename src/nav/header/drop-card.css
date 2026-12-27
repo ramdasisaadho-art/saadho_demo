@@ -28,6 +28,8 @@
   transition-delay: 0s;
 }
 
+/* TODO(motion, low): improvement: the sign-in card (and Donate's and the account's, which have the same paper) unfolds with sharp lower corners, which turn round in the last moment. End the cut in the card's own corners:
+   `inset(… round 18px)` in the three clip-paths, less the 80px that are left for the shadow, or cut the paper itself and give the shadow to an element beside it. Check the corner in the middle of the way. */
 .nav__drop::before {
   content: '';
   position: absolute;

@@ -38,6 +38,9 @@ function keep(change) {
   listeners.forEach((tell) => tell());
 }
 
+/* TODO(code, high): the comment below promises to read again when the browser brings this page back, but only `storage` is listened to, and a page that
+   is kept aside may not hear that. So `kept` can be old, and the next keep() writes it over what the page in between remembered (read in the code, not seen).
+   Listen to `pageshow` too, as follow() of lib/preview.js does. Better: one lib/stored.js (key, what there is without it) for both: they are the same store twice. */
 const follow = (tell) => {
   // Another tab, or this page brought back by the browser
   const again = (e) => {
@@ -53,6 +56,10 @@ const follow = (tell) => {
   };
 };
 
+// TODO(perf, mid): everyone who asks is told of every change. A film that plays writes its second every 4 seconds (leftAt), and
+// the whole talks page is drawn again each time, for useTalksPage.js asks too, and so does each card (useTalkFilm.js): 22 ms of script
+// with 200 cards, and as many `storage` listeners. Let one ask for a part, useKept((kept) => kept.at[id]), which is only told when that
+// changes, with one `storage` listener for all; the page itself needs `saved`, and `at` only of the last one watched.
 /** What is remembered, as it changes; nothing in the built page. */
 export const useKept = () => useSyncExternalStore(follow, read, () => NOTHING);
 

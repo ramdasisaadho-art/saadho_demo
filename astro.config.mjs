@@ -37,6 +37,8 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   redirects: {
+    // TODO(perf, low): on a host that serves only files, `/` is an empty page that sends one on: one more trip to the server before anything is
+    // seen, for most who come. Let the server answer with a redirect, or build the program's page at `/` too, with its canonical address.
     // The newest program is the front door until there is a home page
     '/': '/programs/mahashivratri',
     // Where "Live" and "Join now" lead on a Sunday morning, until the live page is made

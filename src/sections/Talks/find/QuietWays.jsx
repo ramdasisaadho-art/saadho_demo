@@ -7,6 +7,10 @@ import { useDismiss } from '#lib/hooks.js';
 import { Ways } from './Ways.jsx';
 import './quiet-ways.css';
 
+/* TODO(component, mid): its button is EveryWord.jsx written again: the same pen of 13px, gap, 44px, inks, `is-set` and
+   turned sign (every-word.css, quiet-ways.css); only the turn's time differs. Use <EveryWord isOpen={open} isSet={isSet}>
+   with `ref` and `aria-controls` let through. The same button is written by hand in ../bar/SearchOnPaper.jsx
+   (`on-paper__narrow`) and in studies/talks/FindPoem, FindLeaf and FindCorner. */
 /**
  * The language and the length, seldom wanted, behind one quiet word at the end of the count's line.
  * A press lays them over the list, under the line, as wide as what is around it (the nearest
@@ -35,6 +39,9 @@ export function QuietWays({ words, saved, ways, choose }) {
           <PenIcon name="down" />
         </button>
       )}
+      {/* TODO(motion, mid): fault: "Language, length" over the list of /talks: its paper comes by light, but goes in one frame (`hidden`, and the key draws it anew). Let it go by light as well, --dur-quick,
+          and only then be hidden: keep it in place, `visibility` and `opacity` in quiet-ways.css, `inert` while it is shut. Then a press halfway turns it round, too. Check Esc, a press elsewhere,
+          a second press on the word. */}
       <div className="quiet-ways__all" id={id} hidden={!open}>
         <div className="quiet-ways__rows arrive" key={open}>
           <Ways ways={ways} choose={choose} />

@@ -30,6 +30,10 @@
   color: var(--clay-600);
 }
 
+/* TODO(style, mid): "a word with the brush's line under it, drawn by useStroke" is written three times with the same eight lines (the `::after` of each): here,
+   `.plain-way__one::after` in sections/Talks/find/plain-way.css and `.word-line__word::after` in studies/talks/word-line.css; only the font size they follow
+   (`--type-body-size` here, `--type-body-s-size` there) and the gap name differ. Put it into one class (`.stroked-word`, with `--stroke-size`, `--stroke-gap`) in a shared
+   file and take it in the three: ~30 lines less, and one place for the stroke's height, colour and fade. */
 /* The brush's line: drawn, and gone, by useStroke. Reduced motion: it comes and goes by light */
 .place-words__one::after {
   content: '';

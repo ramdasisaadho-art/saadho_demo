@@ -23,6 +23,8 @@ export function leaves(list) {
     if (isFilm) place.style.gridTemplateColumns = '100%';
     Object.assign(place.style, { position: 'absolute', margin: 0, top: `${top + EDGE}px`, left: `${left}px`, width: `${width}px` });
     leaf.append(place);
+    // TODO(motion, mid): improvement: a year chosen in the row at the list's foot: between about 225 and 360 ms the films that go and those that come are seen through each other. Each goes by light in --dur-slow, while the leaf that
+    // uncovers the new ones is on its way. Let what goes be gone sooner (--dur, or --dur-quick with the leaf's paper staying whole), so that nothing is read through anything. Check at a tenth of the speed.
     // It goes as the leaf goes, so that what is uncovered is soon alone
     if (travels()) move(place, { opacity: [1, 0] }, '--dur-slow', '--ease-tone', { fill: 'both' });
   }

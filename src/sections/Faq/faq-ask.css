@@ -83,6 +83,9 @@
   height: var(--ask-h, auto);
   overflow: clip;
   scroll-margin-top: var(--ask-top);
+  /* TODO(motion, low): improvement: another question: the card's `height` is animated, so for --dur-slow the browser lays out all that is under it anew in each frame; on a phone that is the questions and the
+     rest of the page. The rest of the site moves what is under by `transform` (unfold(), lib/unfold.js). A guess that it is felt on a slow phone: measure first. The same with `grid-template-rows` in
+     components/talks/about/about-book.css (.about-book__told). */
   transition: height calc(var(--dur-slow) * var(--motion)) var(--ease);
 }
 

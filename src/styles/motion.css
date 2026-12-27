@@ -3,6 +3,10 @@
   so any component can animate them no matter which stylesheets a page loads.
 */
 
+/* TODO(style, mid): AGENTS.md 3 says a registered name begins with its component's, or another component's value of that name becomes 0 without a word. These
+   are plain: --bloom (used by bloom-photo.css, nav-word.css, menu.css …), --rip, --rip-trail, --wash, and --reach, which no page reads at all (only the study
+   studies/talk/next-thread.css sets a --reach of its own, and the "transmission's steps" it names are gone): delete --reach; name the rest --bloom-radius,
+   --ripple-radius, --ripple-trail, --tray-wash (they are used in nav/**, so do it together with that; keep --brush-glass-foot, it is the bar's). */
 /* The colour bloom's radius (nav panel photos and links, menu photos): registered so
    it animates smoothly instead of jumping */
 @property --bloom {

@@ -101,6 +101,9 @@
   }
 }
 
+/* TODO(perf, low): while "more" is loading these run for as long as it takes (3.2s, infinite alternate) and one of them animates `mask-position`, which is painted again on each
+   step (the other is opacity, which is not); make the stroke `translate` inside a clipped box, as in the TODO in sections/List/list-carousel.css (mist), or stop it after
+   a few turns. A guess. */
 /* Asked for, and not there yet: the light breathes, and the line is drawn along and along */
 .foot-rests__press[aria-busy] .foot-rests__light {
   animation: foot-rests-breathes 3.2s var(--ease-tone) var(--dur-slow) infinite alternate;
