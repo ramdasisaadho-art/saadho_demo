@@ -1,7 +1,7 @@
 import { Marked } from '#components/talks/Marked.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf } from '#lib/talks/tell.js';
-import { useCutToFit } from './useCutToFit.js';
+import { useCutToFit } from '#sections/Talks/found/useCutToFit.js';
 import './why.css';
 
 /** How much of what is quoted stands before the word. */

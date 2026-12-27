@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { afterTransitions, prefersReducedMotion } from '#lib/motion.js';
-import { useFinds } from './useFinds.js';
+import { useFinds } from '#sections/Talks/found/useFinds.js';
 import { useFoundFilm } from './useFoundFilm.js';
 
 /** This long (ms) a press waits for his words to be fetched, so that they open whole. */

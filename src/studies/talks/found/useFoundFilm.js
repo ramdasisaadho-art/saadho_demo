@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
-import { useSaid } from './useSaid.js';
+import { useSaid } from '#sections/Talks/found/useSaid.js';
 import { whereFilmIs } from './whereFilmIs.js';
 
 /**
@@ -16,7 +16,7 @@ import { whereFilmIs } from './whereFilmIs.js';
  *   goTo(at)    plays from a second
  */
 export function useFoundFilm(talk, { why, said: place }, { isRead, grow } = {}) {
-  const said = useSaid(place, isRead, grow);
+  const said = useSaid(place, isRead, { grow });
   const [where] = useState(whereFilmIs);
   const [second, setSecond] = useState(null);
   const { film, done, ...rest } = useTalkFilm(talk, why.at, {

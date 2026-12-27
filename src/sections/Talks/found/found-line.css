@@ -2,16 +2,12 @@
      --lines      how many lines of them there may be
      --end-room   what is kept free at the end of the last, for what stands there */
 .found-line {
+  position: relative;
   --line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
   min-width: 0;
   /* Two lines high whatever there is, so that cards side by side are alike */
   min-height: calc(var(--lines, 2) * var(--line));
   color: var(--ink-2);
-}
-
-/* What stands at the end of the last line stands on this one */
-.found-line__in {
-  position: relative;
 }
 
 /* One step for its lines, whichever voice they are in */

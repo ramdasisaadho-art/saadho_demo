@@ -9,10 +9,10 @@ import { cx } from '#lib/cx.js';
 import { langOf, metaOf, say, timeOf } from '#lib/talks/tell.js';
 import { FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
 import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
-import { useCutToFit } from '#studies/talks/found/useCutToFit.js';
+import { useCutToFit } from '#sections/Talks/found/useCutToFit.js';
 import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
-import { nameOf, onceEach } from './FoundParts.jsx';
-import { inShort } from './told.js';
+import { nameOf } from '#sections/Talks/found/FoundParts.jsx';
+import { inShort } from './inShort.js';
 import './card-over.css';
 
 /**
@@ -103,7 +103,7 @@ function slidesOf({ why, subtitle, questions, summary, said: isSaid, subject: ke
   return [
     ...questions.filter(({ marks }) => marks).map((one) => named('question', one)),
     summary?.marks && named('description', summary),
-    ...(isSaid ? onceEach(said.list).map((one) => named('said', one)) : []),
+    ...(isSaid ? said.list.map((one) => named('said', one)) : []),
     subtitle && named('title', subtitle),
     on && named('subject', { text: on.text, marks: on.marks }),
     summary && !summary.marks && named('description', summary),

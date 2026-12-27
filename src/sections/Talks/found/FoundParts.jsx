@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
@@ -13,16 +14,16 @@ const ASKED = { most: 170, before: 80 };
 
 /**
  * Each thing a talk was found by, clearly apart, in its own words: [{ kind, count, tells }], first what the closed card
- * tells (told.js). The last is what it is
- * about, found or not, so that no card opens on nothing.
+ * tells (told.js), or the kinds in `first`, in their order. The last is what it is about, found or not, so that no card
+ * opens on nothing.
  * finds: useFinds';  said, now, goTo: useFoundFilm's
  */
-export function partsOf({ talk, finds, said, now, goTo }) {
+export function partsOf({ talk, finds, said, now, goTo, first = [] }) {
   const { subtitle, questions, summary, subject } = finds;
   const asked = questions.filter(({ marks }) => marks);
   const isAbout = Boolean(summary?.marks);
   const about = summary && { kind: 'description', tells: <Words {...summary} /> };
-  return [
+  const parts = [
     asked.length > 0 && { kind: 'question', tells: <Questions questions={asked} /> },
     subtitle && { kind: 'title', tells: <Words {...subtitle} /> },
     isAbout && about,
@@ -30,6 +31,8 @@ export function partsOf({ talk, finds, said, now, goTo }) {
     subject && { kind: 'subject', tells: <Subject lit={finds.subject} tags={talk.tags} /> },
     !isAbout && about,
   ].filter(Boolean);
+  const place = ({ kind }) => (first.includes(kind) ? first.indexOf(kind) : first.length);
+  return parts.sort((a, b) => place(a) - place(b));
 }
 
 /** The name of a part: "Asked in this talk", "Said 5 times in the talk". */
@@ -73,16 +76,26 @@ const Questions = ({ questions }) => (
   </ul>
 );
 
-/** The search may give one moment twice, where two of its lines have a word each. */
-export const onceEach = (moments) => moments.filter(({ at }, i) => moments.findIndex((one) => one.at === at) === i);
-
 /** The moments it is said at: the time, and the words there. The whole of one is pressed, and the film plays from there. */
 function Moments({ said: { list, rest, all }, count, now, goTo }) {
   const { words } = useTalksContext();
+  const moments = useRef(null);
+  // The button goes as the others come: the keyboard goes on to the first of those
+  const had = useRef(null);
+  useLayoutEffect(() => {
+    if (!had.current || had.current.length === list.length) return;
+    const n = list.findIndex(({ at }) => !had.current.includes(at));
+    had.current = null;
+    moments.current.children[n]?.firstElementChild.focus({ preventScroll: true });
+  }, [list]);
+  function showAll() {
+    had.current = list.map(({ at }) => at);
+    all();
+  }
   return (
     <>
-      <ol className="found-parts__moments">
-        {onceEach(list).map(({ at, text, marks }) => (
+      <ol className="found-parts__moments" ref={moments}>
+        {list.map(({ at, text, marks }) => (
           <li key={at}>
             <button type="button" className={cx('found-parts__moment', at === now?.at && 'is-now')} aria-current={at === now?.at || undefined} onClick={() => goTo(at)}>
               <span className="found-parts__at t-meta" aria-hidden="true">
@@ -97,7 +110,7 @@ function Moments({ said: { list, rest, all }, count, now, goTo }) {
           </li>
         ))}
       </ol>
-      {rest > 0 && <MoreLink className="found-parts__rest" label={say(words.found.card.all, { n: count })} onClick={all} />}
+      {rest > 0 && <MoreLink className="found-parts__rest" label={say(words.found.card.all, { n: count })} onClick={showAll} />}
     </>
   );
 }

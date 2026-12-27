@@ -1,5 +1,5 @@
 import { CardBeads } from './CardBeads.jsx';
-import { CardLeaf } from './CardLeaf.jsx';
+import { CardLeaf } from '#sections/Talks/found/CardLeaf.jsx';
 import { CardOver } from './CardOver.jsx';
 import { CardRow } from './CardRow.jsx';
 import { CardWays } from './CardWays.jsx';
@@ -11,6 +11,7 @@ export default {
   title: 'A talk that was found',
   about: 'The words a search found, and at a press on “Details” each thing that was found, clearly apart.',
   group: 'Search results',
+  uses: { leaf: '/talks?q=anger' },
   size: 'first',
   tile: { ends: '.found-films__list > :nth-child(2)' },
   on: ['paper', 'sand'],

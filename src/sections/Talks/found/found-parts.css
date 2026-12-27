@@ -1,10 +1,9 @@
 /* Each thing a talk was found by (FoundParts.jsx). What it stands in may set
      --parts-apart              the room between them
      --parts-ink, --parts-quiet their words, and their names
-     --parts-wait               how long the first waits as the card opens */
+     --parts-wait               how long the first waits as the card opens
+     --out                      how far the wash under a moment reaches out, so that its words stand on the line */
 .found-parts {
-  /* How far the wash under a moment reaches out, so that its words stand on the line */
-  --out: 10px;
   display: grid;
   align-content: start;
   gap: var(--parts-apart, 20px);
@@ -67,7 +66,7 @@
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0 14px;
-  margin: -4px calc(var(--out) * -1) 0;
+  margin: -4px calc(var(--out, 10px) * -1) 0;
 }
 
 .found-parts__moments > li,
@@ -81,7 +80,7 @@
   align-items: baseline;
   align-content: center;
   min-height: 44px;
-  padding: 7px var(--out);
+  padding: 5px var(--out, 10px);
   border-radius: var(--r-sm);
   color: inherit;
   text-align: start;

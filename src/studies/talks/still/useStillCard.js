@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { prefersReducedMotion } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
-import { makeRoom } from '#studies/talks/makeRoom.js';
+import { makeRoom } from '#lib/makeRoom.js';
 import { unroll } from '#studies/talks/unroll.js';
 
 const filmOf = (card) => card.querySelector('[data-settle="film"]').getBoundingClientRect().top;

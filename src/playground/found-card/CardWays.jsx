@@ -7,12 +7,12 @@ import { TalkOnward } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
 import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
 import { growFilm } from '#studies/talks/found/growFilm.js';
-import { makeRoomFor } from '#studies/talks/found/makeRoomFor.js';
+import { makeRoomFor } from '#sections/Talks/found/makeRoomFor.js';
 import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
 import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
-import { nameOf, partsOf } from './FoundParts.jsx';
+import { nameOf, partsOf } from '#sections/Talks/found/FoundParts.jsx';
 import { OneLine } from './OneLine.jsx';
-import { bestOf } from './told.js';
+import { bestOf } from '#sections/Talks/found/told.js';
 import './card-ways.css';
 
 /**

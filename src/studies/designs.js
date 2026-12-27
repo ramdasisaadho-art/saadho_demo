@@ -69,6 +69,7 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindsMoments } from './talks/FindsMoments.jsx';
 import { FindsPlaces } from './talks/FindsPlaces.jsx';
+import { FindsRows } from './talks/FindsRows.jsx';
 import { AboutFolded } from './talk/about/AboutFolded.jsx';
 import { AboutPlain } from './talk/about/AboutPlain.jsx';
 import { AboutTold } from './talk/about/AboutTold.jsx';
@@ -197,6 +198,8 @@ export const STUDIES = {
     },
     // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
     found: {
+      // Rows, each with a line that says where. The page's own before `leaf`
+      rows: { Finds: FindsRows },
       // Films in one list, each with the moment it was found at on its picture, or its question under it
       moments: { Finds: FindsMoments },
       // A group for each kind of place, and a form for each group
