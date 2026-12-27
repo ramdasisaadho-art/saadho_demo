@@ -96,8 +96,10 @@ const follow = (l) => {
 export const usePieces = () => useSyncExternalStore(follow, () => PIECES);
 
 /** Its versions, states and ways, as it says itself once a frame has loaded it (Alone.jsx). */
-export function learn({ name, versions, states, ways }) {
+export function learn({ name, ...said }) {
   if (!PIECES[name] || PIECES[name].states) return;
+  // A copy: a list that was made in the frame would keep the whole of it, long after it is gone
+  const { versions, states, ways } = structuredClone({ versions: said.versions, states: said.states, ways: said.ways });
   PIECES = { ...PIECES, [name]: { ...PIECES[name], versions: inOrder(PIECES[name], versions), states, ways } };
   listeners.forEach((l) => l());
 }
