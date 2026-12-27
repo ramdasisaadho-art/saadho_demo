@@ -31,13 +31,16 @@ history state), so coming back from a talk finds the same list, at the same plac
 | `link(time)` | the way to a time, for an `<a>` as it is: `<a {...link('2021')}>`; `link(null)` to the newest. It opens in a new tab too |
 | `goTo(time)` | the same, for a press that is no link |
 | `began` | where the reader landed: `{ at, time }`, its place among those on show; `null` where the list begins at its newest. What is drawn breaks there, or newer talks added before it would push it into the other column |
-| `moves` | a ref, for a design with motions of its own: `{ leaves(), comes(articles, way) }`, set in a layout effect and taken back as it goes. `leaves()` is called right before the list changes by a press, `comes()` once what came stands in its place: `articles`, those that are new, and `way`, `'older'`, or `'begin'` at another time. With it, a list that is to begin elsewhere first goes by light (`useLeap.js`; `isAway` meanwhile), and the page changes only then |
+| `all` | the whole list, for what isn't on show yet; until every talk has come, only those on show |
+| `rested` | where one pressed to go on, each as `end` was then: a design may leave a sign there. Kept with the step, as what was added is |
+| `moves` | a ref, for a design with motions of its own: `{ leaves(way), comes(articles, way) }`, set in a layout effect and taken back as it goes. `leaves` is called at the press, before the list changes; `comes` once what came stands in its place: `articles`, those that are new. `way`: `'older'`, or `'begin'` at another time, where the list changes two frames later, so that what goes is on its way by then (`useLeap.js`; `isAway` meanwhile) |
 | `words` | `content/site/talks.yaml`: `words.list`, `words.more`. New words go in that file, and their names in `src/lib/talks/features.js` |
 
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 
 `MoreYears` takes another foot in place of `MoreFoot`: `<MoreYears {...way} Foot={…} />`, given the same props. The parts of its
-chapters' heads are named (`data-head`, `data-becomes`), so that what stands in a foot can become them (`MoreRests`, in the studies).
+chapters' heads are named (`data-head`, `data-becomes`), so that what stands in a foot can become them (`MoreRests`, in the studies). `Foot.Marks`, if it has one, stands in each chapter,
+over its talks: `{ talks, at, times, rested }`, `at` how many of the list stand before the chapter's. `data-list` is on what holds all of it, the foot too.
 
 **Shared:** `MoreFoot`, the button and the count under the list; `NewerTalks`, what stands over a list that begins further on;
 `piecesOf(talks, began, byYear)`. In `../bar/`: `useReading(list, count)`, which talk is being looked at.

@@ -1,29 +1,57 @@
-import { ms, token } from '#lib/motion.js';
+import { layFor, likenessOf, move, travels } from './leaf.js';
 
-/** On its way it goes over the films. */
-const OVER = { transformOrigin: '0 0', zIndex: 1 };
+const middle = ({ top, height }) => top + height / 2;
+
+/** A part of what is pressed as it is now, its name for one: { likeness, was: its place on the screen, color }. */
+export function partOf(part) {
+  const likeness = likenessOf(part);
+  // The line that shows which one the hand is on
+  likeness.querySelectorAll('.brush-line').forEach((line) => line.remove());
+  return { likeness, was: part.getBoundingClientRect(), color: getComputedStyle(part).color };
+}
+/** …all of them that are named (data-becomes), by their names. */
+export const partsOf = (el) => Object.fromEntries([...el.querySelectorAll('[data-becomes]')].map((part) => [part.dataset.becomes, partOf(part)]));
 
 /**
- * One thing becomes another: each part of the new one sets out from where, and as large as, the same part of the old one was.
- * from, to: { name: { part: an element, was: its place on the screen, color } }. A part's height says how large it is, but a rule is
- * only drawn out or in; what the old one hadn't comes by light. dur, ease: the tokens of its time and its curve, the softest at
- * its start for a short way. Reduced motion: all of it comes by light, where it is
+ * What was pressed becomes what stands over its films. The name goes up first and then along, so that it is out of their way
+ * soon, and grows smaller as it goes: the large letters give way to the small ones in flight, so both are sharp. The line is
+ * drawn out from its own length to the page's; what wasn't there before comes by light.
+ * from:   the parts as they were (partsOf);  head: what they become, whose parts have the same names
+ * within: what the letters lie in on their way, a positioned element
+ * by:     how far the page was moved since
+ * Reduced motion: all of it comes by light, where it is
  */
-export function becomes(from, to, { dur, ease }) {
-  const timing = { duration: ms(dur), easing: token(ease), fill: 'backwards' };
-  const travels = token('--motion') !== '0';
-  for (const [name, { part, was }] of Object.entries(to)) {
-    const old = from[name]?.was;
-    if (!old) {
-      part.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+export function becomes(from, head, within, by = 0) {
+  // Over the leaf that uncovers the films (leaf.css)
+  move(head, { zIndex: [2, 2] }, '--dur-bloom', '--ease');
+  for (const to of head.querySelectorAll('[data-becomes]')) {
+    const name = to.dataset.becomes;
+    const is = to.getBoundingClientRect();
+    const old = from[name];
+    if (!old || !travels()) {
+      move(to, { opacity: [0, 1] }, '--dur-bloom', '--ease-tone');
       continue;
     }
-    const [x, y] = [old.left - was.left, old.top - was.top];
-    const size = name === 'rule' ? `${old.width / was.width}, 1` : old.height / was.height;
-    const { color } = from[name];
-    part.animate(
-      travels ? [{ ...OVER, transform: `translate(${x}px, ${y}px) scale(${size})`, color }, { ...OVER, transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }],
-      timing,
-    );
+    const x = old.was.left - is.left;
+    const up = { translate: [`0 ${middle(old.was) + by - middle(is)}px`, '0 0'] };
+    const along = (a, b) => ({ transformOrigin: ['0 50%', '0 50%'], transform: [`translateX(${x}px) scale(${a})`, `translateX(0) scale(${b})`] });
+    const goes = (el, a, b) => [move(el, up, '--dur-unfold', '--ease', { fill: 'both' }), move(el, along(a, b), '--dur-bloom', '--ease-unfold', { fill: 'both' })];
+    // Told otherwise there ("Mar", "March 2026"), they are only as high
+    const isSame = name !== 'name' || old.likeness.textContent === to.textContent;
+    const size = isSame ? old.was.width / is.width : old.was.height / is.height;
+    if (name !== 'name') {
+      goes(to, name === 'rule' ? `${size}, 1` : size, 1).forEach((one) => one.finished.then(() => one.cancel(), () => {}));
+      continue;
+    }
+    const large = old.likeness;
+    const { left, top } = within.getBoundingClientRect();
+    large.removeAttribute('data-goes');
+    large.classList.add('rest-letters');
+    Object.assign(large.style, { position: 'absolute', top: `${middle(is) - old.was.height / 2 - top}px`, left: `${is.left - left}px`, color: old.color });
+    within.append(large);
+    const flight = [...goes(large, 1, 1 / size), move(large, { opacity: [1, 1, 0, 0], offset: [0, 0.3, 0.6, 1] }, '--dur-bloom', '--ease-tone')];
+    layFor(within, large, flight);
+    const lands = [...goes(to, size, 1), move(to, { opacity: [0, 0, 1, 1], offset: [0, 0.25, 0.5, 1] }, '--dur-bloom', '--ease-tone', { fill: 'both' })];
+    lands.forEach((one) => one.finished.then(() => one.cancel(), () => {}));
   }
 }

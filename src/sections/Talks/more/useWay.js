@@ -7,7 +7,7 @@ import { useListGrown } from './useListGrown.js';
  * What a design of the way through the list is given (README.md), from the page's list (useTalksPage)
  * and where it stands: `within`, a ref.
  */
-export function useWay({ view, talks, total, first, times, began, step, isComing, narrowed, showMore, showNewer, begin, addressAt }, within) {
+export function useWay({ view, talks, total, first, times, began, step, isComing, rested, narrowed, all, showMore, showNewer, begin, addressAt }, within) {
   const moves = useRef(null);
   const grown = useListGrown(within, talks.length, moves);
   const end = first + talks.length;
@@ -15,16 +15,15 @@ export function useWay({ view, talks, total, first, times, began, step, isComing
   const timeOf = (time) => (time === times[0]?.key || time === times[0]?.months[0].key ? null : time);
   const { isAway, leap } = useLeap({
     view,
-    within,
     moves,
     begin: (time) => {
-      moves.current?.leaves();
       grown.begin();
       begin(timeOf(time));
     },
   });
   return {
     talks,
+    all,
     first,
     end,
     total,
@@ -32,15 +31,16 @@ export function useWay({ view, talks, total, first, times, began, step, isComing
     began,
     step,
     isComing,
+    rested,
     narrowed,
     isAway,
     moves,
     older: showMore && (({ to = end + step, bySelf = false } = {}) => {
       if (!bySelf) {
-        moves.current?.leaves();
+        moves.current?.leaves('older');
         grown.older();
       }
-      showMore(to - end);
+      showMore(to - end, bySelf ? undefined : end);
     }),
     newer: showNewer && (() => {
       grown.newer();

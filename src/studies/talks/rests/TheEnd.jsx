@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { yearOf } from './steps.js';
+import { useComesUp } from './useComesUp.js';
 import { YearsRow } from './YearsRow.jsx';
 import './the-end.css';
 
@@ -13,9 +15,11 @@ import './the-end.css';
  */
 export function TheEnd({ isAll, children, ...way }) {
   const { words, talks, total, times, link, end } = way;
+  const own = useRef(null);
+  useComesUp(own);
   const first = timeInWords(talks.at(-1).published.slice(0, 7));
   return (
-    <div className="the-end arrive" data-part="more">
+    <div className="the-end arrive" data-part="more" ref={own}>
       <Ornament name="rule-m" />
       <p className="the-end__says t-statement-m">{isAll ? say(words.foot.began, { time: first }) : say(words.foot.allOf, { n: total })}</p>
       {children === undefined && times.length > 0 && <YearsRow {...{ times, link, words }} here={yearOf(way, end)} className="the-end__years" />}

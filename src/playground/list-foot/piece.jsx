@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FootRests } from '#studies/talks/rests/FootRests.jsx';
+import { RestMarks } from '#studies/talks/rests/RestMarks.jsx';
 import { FootMist } from './FootMist.jsx';
 import { FootMonths } from './FootMonths.jsx';
 import { FootOfList } from './FootOfList.jsx';
@@ -11,6 +12,8 @@ function Rests({ comes, ...way }) {
   const [isOn, set] = useState(true);
   return <FootRests {...way} bySelf={comes ? { isOn, set } : undefined} />;
 }
+
+Rests.Marks = RestMarks;
 
 const under = (Foot) => ({ go, state, on, ...props }) => <FootOfList Foot={Foot} {...props} />;
 

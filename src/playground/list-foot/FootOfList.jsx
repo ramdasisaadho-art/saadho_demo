@@ -3,13 +3,14 @@ import paintingUrl from '#assets/paintings/footer-painting.svg?url';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import '#footer/painted-footer.css';
-import { ms, token } from '#lib/motion.js';
+import { ms } from '#lib/motion.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
 import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
 import { piecesOf } from '#sections/Talks/more/piecesOf.js';
-import { leaves } from '#studies/talks/rests/leaves.js';
-import { rise } from '#studies/talks/rests/rise.js';
+import { layFor, likenessOf, move } from '#studies/talks/rests/leaf.js';
+import { lands, leaves } from '#studies/talks/rests/leaves.js';
+import { rise } from './rise.js';
 import { useListHere } from './useListHere.js';
 import { CONTEXT, words } from './words.js';
 import './foot-of-list.css';
@@ -23,15 +24,15 @@ import './foot-of-list.css';
 export function FootOfList({ Foot, comes = false, isComing = false, of, from, shown }) {
   const list = useRef(null);
   const foot = useRef(null);
+  const whole = useRef(null);
   const { way, stands, came, isHere } = useListHere({ of, from, shown }, { within: list });
   // A foot with none of its own: it goes by light, and what is in sight of the films rises, or as it says
   useLayoutEffect(() => {
     way.moves.current ??= {
-      leaves: () => leaves(foot.current),
+      leaves: (how) => (how === 'older' ? goesByLight(foot.current) : leaves(whole.current)),
       comes: (articles, how) => {
-        (Foot.brings ?? simply)(articles.filter((el) => el.getBoundingClientRect().top < window.innerHeight * 1.2));
-        // Another time: the way back to newer ones, over them, comes too
-        if (how === 'begin') list.current.firstElementChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+        if (how === 'begin') lands(articles, null, foot.current);
+        else (Foot.brings ?? simply)(articles.filter((el) => el.getBoundingClientRect().top < window.innerHeight * 1.2));
       },
     };
   });
@@ -41,13 +42,14 @@ export function FootOfList({ Foot, comes = false, isComing = false, of, from, sh
   return (
     <TalksContext.Provider value={CONTEXT}>
       <div className="foot-of-list">
-        <div className="container">
-          <div className="foot-of-list__talks" ref={list} data-away={way.isAway || undefined}>
+        <div className="container foot-of-list__whole" ref={whole} data-list="" data-away={way.isAway || undefined}>
+          <div className="foot-of-list__talks" ref={list}>
             <NewerTalks {...way} />
             {isHere && piecesOf(talks, way.began, times.length > 0).map((piece) => (
               <section key={piece.key}>
                 {(chapterAt(piece.talks[0]) || piece.time?.length > 4) && <Head time={piece.time} count={chapterAt(piece.talks[0])?.count} />}
                 <CardsDetails talks={piece.talks} />
+                {Foot.Marks && <Foot.Marks talks={piece.talks} at={stands + talks.indexOf(piece.talks[0])} {...{ times }} rested={way.rested} />}
               </section>
             ))}
           </div>
@@ -73,4 +75,13 @@ const Head = ({ time, count }) => (
   </h2>
 );
 
-const simply = (articles) => rise(articles);
+const simply = (articles) => rise(articles, ms('--dur-quick'));
+
+/** It goes where it stood on the screen, as the films take its place. */
+function goesByLight(foot) {
+  const { top, left, width } = foot.getBoundingClientRect();
+  const likeness = likenessOf(foot);
+  Object.assign(likeness.style, { position: 'fixed', top: `${top}px`, left: `${left}px`, width: `${width}px`, pointerEvents: 'none' });
+  for (const part of likeness.querySelectorAll('[data-goes]')) part.style.visibility = 'hidden';
+  foot.parentElement.append(layFor(foot.parentElement, likeness, [move(likeness, { opacity: [1, 0] }, '--dur', '--ease-tone', { fill: 'both' })]));
+}

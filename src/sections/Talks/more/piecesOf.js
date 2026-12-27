@@ -12,7 +12,8 @@ export function piecesOf(talks, began, byYear) {
     const turns = byYear && year !== talks[i - 1]?.published.slice(0, 4);
     if (!i || landed || turns) {
       const time = landed ? began.time : turns ? year : null;
-      pieces.push({ key: time ?? 'all', time, talks: [] });
+      // The same before the years are known and after: its films stay, and the page with them
+      pieces.push({ key: time ?? year, time, talks: [] });
     }
     pieces.at(-1).talks.push(talk);
   });
