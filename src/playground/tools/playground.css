@@ -121,3 +121,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A piece with a mistake in it says so in its own frame (alone.css) */
+vite-error-overlay {
+  display: none;
+}

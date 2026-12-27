@@ -98,3 +98,14 @@
   min-width: 11em;
   font-variant-numeric: tabular-nums;
 }
+
+/* On a phone the states have a line of their own, under what one presses first */
+@media (max-width: 700px) {
+  .tools > :is(.pills, .pick) {
+    order: 1;
+  }
+
+  .tools__all {
+    order: 2;
+  }
+}

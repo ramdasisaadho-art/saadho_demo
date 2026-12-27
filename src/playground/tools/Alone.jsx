@@ -8,8 +8,9 @@ import { Stages } from './Stages.jsx';
 import { begin, frames } from './time.js';
 import './alone.css';
 
-/** What Vite says is wrong with a file: a failed import doesn't tell. */
+/** What Vite says is wrong with a file: a failed import doesn't tell, and is there a moment before it (ms). */
 let mistake = null;
+const MOMENT = 300;
 import.meta.hot?.on('vite:error', ({ err }) => (mistake = `${err.message}\n${err.loc ? `${err.loc.file.split('/src/').at(-1)}, line ${err.loc.line}` : ''}`));
 
 /** A word to the playground round this frame: told, ready, went, leads, wrong (useFrame.js). */
@@ -33,7 +34,7 @@ export default function Alone({ name }) {
       },
       (error) => {
         console.error(error);
-        set({ wrong: mistake ?? error.message });
+        setTimeout(() => set({ wrong: mistake ?? error.message }), MOMENT);
       },
     );
   }, [name]);

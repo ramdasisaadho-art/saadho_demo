@@ -9,7 +9,7 @@ import { Status } from './Status.jsx';
 import './versions.css';
 
 /** A version beside others is at least this wide, by what it is, until it is known how wide it is itself (px); and how tall at most. */
-const LEAST = { Mark: 180, Part: 214, Section: 440, 'Whole screen': 300 };
+const LEAST = { Mark: 180, Part: 214, Section: 440, 'Whole screen': 260 };
 const TALL = 640;
 /** So small it can still be read and pressed: what is wider has more of the row. */
 const READABLE = 0.46;

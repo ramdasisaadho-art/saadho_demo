@@ -24,7 +24,8 @@ import { PAGES } from './places.js';
       screen,     true: it needs a screen of its own (it lies over the page, or closes at a press elsewhere)
       tile,       how it is seen at first, where at rest on its own ground isn't best: { state, version, on, width, height, from } (the
                   width it is made for, px; the height of a screen of its own, and how far down it one looks; on: also by version)
-                  (All of these are read before the piece is loaded, so each is written out, with no name of the file's in it)
+                  (All of these are read before the piece is loaded, so each begins a line and is written out, with no name of the
+                  file's in it)
       states,     { name: its props in that state }, the first as it stands at rest. `as: 'hover'` among them
                   ('active', 'focus-visible', or several: 'hover active') shows each thing to press in it as
                   if the pointer or the keyboard were on it: its CSS stays the real :hover

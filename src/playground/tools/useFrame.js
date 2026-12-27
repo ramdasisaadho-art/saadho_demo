@@ -5,10 +5,14 @@ import { takeTurn } from './turns.js';
 /** How far from the window's edge a frame is made ready. */
 const SOON = '300px';
 
-/** Two addresses that ask for the same. */
-const isSame = (a, b) => {
+/** How a movement is looked at, not another one. */
+const TIME = ['speed', 'at'];
+
+/** Two addresses that ask for the same; but: whatever they say of these. */
+const isSame = (a, b, but = []) => {
   const [one, other] = [a, b].map((address) => {
     const { pathname, searchParams } = new URL(address, window.location.origin);
+    but.forEach((key) => searchParams.delete(key));
     searchParams.sort();
     return `${pathname}?${searchParams}`;
   });
@@ -65,8 +69,9 @@ export function useFrame({ box, address, onHear }) {
   }, []);
   const follow = useCallback(() => {
     const { location, history, PopStateEvent, dispatchEvent } = ref.current.contentWindow;
-    if (isSame(location.pathname + location.search, latest.current.address)) return;
-    tell('begin');
+    const now = location.pathname + location.search;
+    if (isSame(now, latest.current.address)) return;
+    if (!isSame(now, latest.current.address, TIME)) tell('begin');
     history.replaceState(null, '', latest.current.address);
     dispatchEvent(new PopStateEvent('popstate'));
   }, [tell]);

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useAddress } from './address.js';
+import { useAddress, write } from './address.js';
 import { List } from './List.jsx';
 import { PageMap } from './PageMap.jsx';
 import { PageParts } from './PageParts.jsx';
@@ -41,6 +41,13 @@ export default function Playground() {
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (document.activeElement === document.body) main.current.querySelector('h1')?.focus({ preventScroll: true });
   }, [place, page, part]);
+
+  useEffect(() => {
+    if (!fills) return undefined;
+    const leave = (e) => e.key === 'Escape' && !e.defaultPrevented && write({ fill: null });
+    window.addEventListener('keydown', leave);
+    return () => window.removeEventListener('keydown', leave);
+  }, [fills]);
 
   const hasMap = !fills && (part ? part.at : !name);
   const map = hasMap ? <div className="map-slot" data-small={part ? '' : undefined} ref={setSlot} /> : null;
