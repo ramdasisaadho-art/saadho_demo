@@ -2,7 +2,9 @@
 .card-beneath .face__in {
   --pad: 14px;
   /* How much of the writing shows over the film */
-  --shows: 46px;
+  --shows: 53px;
+  /* The picture's corners are a photograph's, within the paper's */
+  --r-md: var(--r-sm);
   --out: 0px;
   --film-h: calc((100cqw - 2 * var(--pad)) * 9 / 16);
   --small-h: calc(var(--small) * 9 / 16);
@@ -18,7 +20,7 @@
   margin-top: var(--shows);
   border-radius: var(--r-sm);
   box-shadow: 0 -1px 3px color-mix(in srgb, var(--shade) 16%, transparent), var(--shadow-md);
-  translate: 0 calc(var(--face-near, 0) * 12px * var(--motion));
+  translate: 0 calc(var(--face-near, 0) * 9px * var(--motion));
   transition:
     transform var(--turns),
     translate var(--dur-slow) var(--ease-unfold),
@@ -72,6 +74,7 @@
 
 .card-beneath .face__foot {
   top: calc(var(--films-foot) - var(--small-h));
+  right: calc(var(--pad) + var(--small) + 12px);
   bottom: auto;
   left: calc(var(--pad) + 4px);
 }
@@ -82,9 +85,20 @@
   bottom: auto;
 }
 
+.card-beneath__door:focus-visible {
+  --near: 1;
+}
+
 @media (hover: hover) {
   .card-beneath__door:hover {
     --near: 1;
     color: var(--clay-700);
+  }
+}
+
+/* No room for the word beside the subjects: the small picture says it */
+@container (max-width: 420px) {
+  .card-beneath .face__rest > :first-child {
+    display: none;
   }
 }

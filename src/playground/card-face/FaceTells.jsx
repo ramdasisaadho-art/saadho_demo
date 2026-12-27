@@ -2,7 +2,7 @@ import { SoftScroll } from '#components/SoftScroll.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkQuestion, TalkSubjects } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
-import { langOf } from '#lib/talks/tell.js';
+import { langOf, monthOf } from '#lib/talks/tell.js';
 import './face-tells.css';
 
 /** What a talk begins to tell of itself: what it was asked, or where nothing was, what it is about. */
@@ -12,12 +12,12 @@ export const beginsWith = ({ summary, questions = [] }) => questions[0] ?? summa
  * What a talk is about, to be read on the open card. It begins with what the closed one shows (beginsWith), so that is
  * the first line of it; the rest comes by light after that.
  * hasBegun: its first words are in sight on the closed card already
- * subjects: whether they are told here
+ * subjects, dated: whether they, and its month, are told here
  */
-export function FaceTells({ face, hasBegun = false, subjects = true }) {
+export function FaceTells({ face, hasBegun = false, subjects = true, dated = true }) {
   const { words } = useTalksContext();
   const { talk, isOpen, told } = face;
-  const { summary, questions = [] } = talk;
+  const { summary, questions = [], published } = talk;
   const [first, ...others] = questions;
   const said = summary && (
     <p className="face-tells__said t-body-s" lang={langOf(summary)}>
@@ -32,7 +32,12 @@ export function FaceTells({ face, hasBegun = false, subjects = true }) {
         {others.map((question) => (
           <TalkQuestion key={question} question={question} />
         ))}
-        {subjects && <TalkSubjects talk={talk} />}
+        {(subjects || dated) && (
+          <div className="face-tells__last t-body-s">
+            {subjects && <TalkSubjects talk={talk} />}
+            {dated && <p className="face-tells__when">{monthOf(published)}</p>}
+          </div>
+        )}
       </div>
     </SoftScroll>
   );

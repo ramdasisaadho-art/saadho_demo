@@ -16,16 +16,13 @@ export function useFace({ talk, goOn, isOpen, onTurn, plays }) {
   const door = useRef(null);
   const told = useRef(null);
   const held = useRef(false);
-  const byKeys = useRef(false);
   const hadFocus = useRef(false);
   const was = useRef(isOpen);
   // Reduced motion: what would travel is out of sight while it changes place
   const [isTurning, setTurning] = useState(false);
   const { film, ...place } = useTalkFilm(talk);
 
-  function turn(e) {
-    // The keyboard's press is a click of no hand: its detail is 0
-    byKeys.current = !e?.detail;
+  function turn() {
     hadFocus.current = card.current.contains(document.activeElement);
     onTurn();
   }
@@ -36,12 +33,12 @@ export function useFace({ talk, goOn, isOpen, onTurn, plays }) {
     if (isOpen) {
       held.current = film.isPlaying();
       film.pause();
-      if (byKeys.current) told.current.focus({ preventScroll: true });
+      // The words are what the keys move next, and Esc leads back from there. After a press by hand no ring shows round them
+      told.current.focus({ preventScroll: true });
     } else {
       if (held.current) film.play();
       if (hadFocus.current) door.current.focus({ preventScroll: true });
     }
-    byKeys.current = false;
     hadFocus.current = false;
     setTurning(true);
     return undefined;

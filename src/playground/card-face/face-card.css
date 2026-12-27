@@ -11,7 +11,7 @@
   container-type: inline-size;
 }
 
-.face[data-near] {
+.face:is([data-near], :has(:focus-visible)) {
   --face-near: 1;
 }
 
@@ -57,6 +57,8 @@
 
 /* ---------- The film ---------- */
 .face__film {
+  /* The picture draws a little nearer as one does */
+  --still-scale: calc(1 + 0.02 * var(--face-near, 0) * var(--motion));
   position: relative;
   z-index: 2;
   flex: none;
@@ -79,11 +81,11 @@
   transition-delay: 0s;
 }
 
-/* How long it is, where every place of films says it */
+/* How long it is, where every place of films says it; or where it goes on from */
 .face__length {
   position: absolute;
   right: 12px;
-  bottom: 12px;
+  bottom: var(--length-bottom, 12px);
   padding: 1px 10px;
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--shade) 58%, transparent);
@@ -99,7 +101,7 @@
 }
 
 /* ---------- Its title ---------- */
-.face__title {
+.face .face__title {
   /* One step for its lines in either script: Hindi's need this much */
   --type-highlight-lh: 1.4;
   text-wrap: balance;

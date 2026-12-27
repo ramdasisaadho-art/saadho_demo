@@ -2,7 +2,7 @@ import { Film } from '#components/talks/Film.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkOnward } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
-import { langOf, lengthInWords } from '#lib/talks/tell.js';
+import { langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import './face-card.css';
 
 /**
@@ -31,7 +31,7 @@ export function FaceCard({ design, face, foot, soon, children }) {
         <span className="face__sheet" />
         <div className="face__film" inert={isOpen}>
           <Film {...film} soon={soon}>
-            <span className="face__length t-meta">{lengthInWords(talk.seconds, words.list)}</span>
+            <span className="face__length t-meta">{film.done ? say(words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}</span>
           </Film>
         </div>
         {children}

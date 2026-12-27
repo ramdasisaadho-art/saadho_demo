@@ -3,6 +3,11 @@
   --disc: 48px;
 }
 
+/* Room for the second sign, which stands there while the film plays */
+.card-wakes .face__title {
+  padding-right: 52px;
+}
+
 .card-wakes .face__length {
   display: none;
 }
@@ -23,7 +28,25 @@
   text-align: left;
   pointer-events: none;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);
+  transition:
+    translate var(--dur-slow) var(--ease-unfold),
+    opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+/* The player has the picture's foot to itself: the sign steps down onto the paper */
+.card-wakes .face__in:has(.is-on) .card-wakes__door {
+  translate: 12px calc(var(--disc) + 14px);
+  color: var(--clay-600);
+}
+
+.face__in:has(.is-on) .card-wakes__disc {
+  border-color: var(--clay-outline);
+  background: none;
+  backdrop-filter: none;
+}
+
+.face__in:has(.is-on) .card-wakes__ribbon {
+  visibility: hidden;
 }
 
 /* The sign to play's own glass, across from it */
@@ -40,9 +63,12 @@
   background: color-mix(in srgb, var(--shade) 58%, transparent);
   backdrop-filter: var(--frost-filter);
   pointer-events: auto;
+  transition:
+    border-color var(--dur) var(--ease-tone),
+    background-color var(--dur) var(--ease-tone);
 }
 
-/* As long as it can be from the start, and at rest seen only as far as the disc, which lies on its end */
+/* As long as it can be from the start, and at rest seen, and pressed, only as far as the disc, which lies on its end */
 .card-wakes__ribbon {
   position: absolute;
   inset: 0;
@@ -53,6 +79,7 @@
   backdrop-filter: var(--frost-filter);
   clip-path: inset(0 0 0 calc((100% - var(--disc)) * (1 - var(--face-near, 0))) round var(--r-pill));
   opacity: var(--face-near, 0);
+  pointer-events: auto;
   transition:
     clip-path var(--dur-slow) var(--ease-unfold),
     opacity var(--dur) var(--ease-tone) calc((1 - var(--face-near, 0)) * var(--dur-release));
@@ -75,6 +102,10 @@
 
 .card-wakes .face-rises__slot {
   margin-top: 14px;
+}
+
+.card-wakes__door:focus-visible {
+  --near: 1;
 }
 
 @media (hover: hover) {

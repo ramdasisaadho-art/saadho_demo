@@ -1,6 +1,6 @@
 import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { langOf, monthOf, lengthInWords } from '#lib/talks/tell.js';
+import { langOf, lengthInWords, monthOf, say, timeOf } from '#lib/talks/tell.js';
 import { FaceCard, FaceTitle } from './FaceCard.jsx';
 import { FaceRises } from './FaceRises.jsx';
 import { beginsWith } from './FaceTells.jsx';
@@ -14,7 +14,7 @@ import './card-wakes.css';
 export function CardWakes(props) {
   const { words } = useTalksContext();
   const face = useFace(props);
-  const { talk, isOpen, turn, door } = face;
+  const { talk, isOpen, turn, door, film } = face;
   const first = beginsWith(talk);
   return (
     <FaceCard design="wakes" face={face} soon={props.soon}>
@@ -29,10 +29,10 @@ export function CardWakes(props) {
         </span>
         <span className="visually-hidden">: {talk.title}</span>
       </button>
-      <FaceRises face={face}>
+      <FaceRises face={face} tells={{ dated: false }}>
         <FaceTitle talk={talk} />
         <p className="card-wakes__when t-meta">
-          {lengthInWords(talk.seconds, words.list)} · {monthOf(talk.published)}
+          {film.done ? say(words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)} · {monthOf(talk.published)}
         </p>
       </FaceRises>
     </FaceCard>

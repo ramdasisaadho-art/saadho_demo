@@ -39,6 +39,10 @@
   bottom: 10px;
 }
 
+.face-first__door:focus-visible {
+  --near: 1;
+}
+
 @media (hover: hover) {
   .face-first__door:hover {
     --near: 1;

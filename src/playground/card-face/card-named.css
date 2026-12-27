@@ -3,14 +3,19 @@
   --lines-size: 16px;
   --line-at: 1px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   align-self: flex-start;
   gap: 9px;
-  min-height: 44px;
-  margin-block: -4px -8px;
+  /* A finger's height, in the room there is round it */
+  padding-block: 11px;
+  margin-block: -4px -11px;
   color: var(--clay-600);
   text-align: left;
   -webkit-tap-highlight-color: transparent;
+}
+
+.card-named__door > .lines-icon {
+  translate: 0 3px;
 }
 
 .card-named__name {
@@ -23,6 +28,10 @@
 
 .card-named .face-rises__slot {
   margin-top: 14px;
+}
+
+.card-named__door:focus-visible {
+  --near: 1;
 }
 
 @media (hover: hover) {
