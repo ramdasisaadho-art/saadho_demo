@@ -91,13 +91,21 @@ export function settle() {
   return last.length > 0;
 }
 
+let settling = null;
 /** Whatever is on its way is there, and so is what only sets out once that is: until nothing has begun for
-    a moment, which is how long it stands before a way is played. */
-export async function settleAll() {
-  for (let quiet = 0, all = 0; quiet < QUIET && all < AT_MOST; quiet++, all++) {
-    if (settle()) quiet = 0;
-    await frames(1);
-  }
+    a moment, which is how long it stands before a way is played. Asked again meanwhile, the one before leaves off and is over with the
+    last: otherwise one would end what the other lets begin. */
+export function settleAll() {
+  const isLast = () => settling === mine;
+  const mine = Promise.resolve().then(async () => {
+    for (let quiet = 0, all = 0; quiet < QUIET && all < AT_MOST && isLast(); quiet++, all++) {
+      if (settle()) quiet = 0;
+      await frames(1);
+    }
+    return isLast() ? undefined : settling;
+  });
+  settling = mine;
+  return mine;
 }
 
 export const frames = (n) => new Promise((then) => (function next(left) { if (left) requestAnimationFrame(() => next(left - 1)); else then(); })(n));
