@@ -14,22 +14,19 @@ import './more-years.css';
 
 /**
  * The list as a book with a chapter for each year. A year's name stands over its talks, and the year
- * one is in stays in sight: in the bar under the header, at the end of the line that is there already;
- * where there is no such bar (a laptop's margin says what is on show), the name itself stays at the top
- * of the list. A press on it opens the years, and the months of this one, and one more goes there.
+ * one is in stays in sight in the bar under the header, at the end of the line that is there already.
+ * A press on it opens the years, and the months of this one, and one more goes there.
  * What it is given: README.md. Foot: what stands under the list, given the same
  */
 export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
   const { words, talks, times, began, link, rested, isAway } = way;
   const { bar } = useTalksContext();
-  const { Bar } = useBarContext();
   const list = useRef(null);
   const years = { words, times, link, reading: { within: list, talks } };
   let at = way.first;
 
-  // The site's bar opens the years itself. 'names' is for a head that has no bar at all, as some of the studied ones
   return (
-    <div className="more-years" ref={list} data-list="" data-stays={bar || Bar.opensYears ? 'bar' : 'names'} data-away={isAway || undefined}>
+    <div className="more-years" ref={list} data-list="" data-away={isAway || undefined}>
       <NewerTalks {...way} />
       {piecesOf(talks, began, times.length > 0).map(({ key, time, talks: own }) => {
         const chapter = time && times.length > 0 ? chapterOf(own, time.length, times, words) : null;
