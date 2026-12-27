@@ -25,6 +25,46 @@
   user-select: none;
 }
 
+/* After the night, or a dark photograph (whose foot is the same bark), the painting's sky begins on
+   that dark: its first strokes lie on it, and its paper begins under them, its edge their own
+   (footer-sky-paper.svg, made from the painting; its size is the painting's top, 320 of 1049, and it
+   is framed as the painting is). A last section on a light ground thins out by itself (section.css) */
+#page:has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer {
+  --sky-h: calc(var(--scene-h) * 320 / 1049);
+  position: relative;
+  isolation: isolate;
+  background:
+    url('#assets/paintings/footer-sky-paper.svg') 71% 0 / auto var(--sky-h) no-repeat,
+    linear-gradient(var(--bark), var(--bark)) 0 0 / 100% calc(var(--sky-h) - 1px) no-repeat,
+    var(--paper-painted);
+  /* A pixel up under the dark's end: where a screen rounds the join between two pixels, no paper
+     shows as a hairline */
+  box-shadow: 0 -1px 0 var(--bark);
+}
+
+/* Only the sky itself: the flecks on the painting's bare paper would show on the dark, up to its straight top */
+#page:has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer__scene {
+  /* Masked, it would come over the words that rise onto its foot */
+  position: relative;
+  z-index: -1;
+  mask:
+    url('#assets/paintings/footer-sky-shape.svg') 71% 0 / auto var(--sky-h) no-repeat,
+    linear-gradient(#000, #000) 0 100% / 100% calc(100% - var(--sky-h) + 1px) no-repeat;
+}
+
+/* The part of the sky that is still dark, for the header and the bottom bar over it */
+.painted-footer__dark {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--scene-h) * 0.12);
+  pointer-events: none;
+}
+
+#page:has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer__dark {
+  display: block;
+}
+
 /* The page ends here, so the room the bottom bar takes (TabBar, --tabbar-room) is the footer's
    own, on its sheet, rather than a strip of the page beneath it */
 :root[data-nav-layout='compact'] .painted-footer {

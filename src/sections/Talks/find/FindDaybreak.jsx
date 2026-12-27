@@ -63,8 +63,8 @@ export function FindDaybreak({ list, parts, ...given }) {
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
   useNightfall(head, within && name, finds);
 
-  const every = useEverySubject(Tags.opens);
-  useRoomOpens({ lines, follows: films, ground: head, told: every?.place });
+  const every = useEverySubject(Tags.opens, here?.name);
+  useRoomOpens({ lines, follows: films, ground: head, told: `${every?.isOpen}${every?.place}` });
   const openSheet = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
   const one = saved?.on ? saved : (subject ?? here);
   // …nor is the field in use any longer where the head stays

@@ -1,13 +1,14 @@
 /**
  * The five places with their topics in them, to be opened one at a time (PlaceLines). One that no place names stands in
  * the first.
- * places: `places` in content/site/talks.yaml.  Returns [{ name, topics }]
+ * places: `places` in content/site/talks.yaml.  Returns [{ name, hint, topics }]
  */
 export function byPlace(topics, places) {
   const placed = new Set(places.flatMap(({ subjects }) => subjects));
   const all = new Map(topics.map((topic) => [topic.key, topic]));
-  return places.map(({ name, subjects }, i) => ({
+  return places.map(({ name, hint, subjects }, i) => ({
     name,
+    hint,
     topics: [...subjects.flatMap((key) => all.get(key) ?? []), ...(i ? [] : topics.filter(({ key }) => !placed.has(key)))],
   }));
 }
