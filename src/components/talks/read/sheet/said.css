@@ -4,10 +4,11 @@
 .said {
   position: relative;
   padding: var(--head-room, 0px) 0 var(--foot-room, 0px);
+  transition: --sentence-full var(--dur-bloom) var(--ease-tone);
 }
 
 .said.is-full {
-  --sentence-ink: var(--read);
+  --sentence-full: 1;
 }
 
 .said > li {

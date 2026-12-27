@@ -1,4 +1,4 @@
-/* The room of the five designs (Room.jsx): the film, the row at its foot, the words, and the valley under them all.
+/* The room in which a talk is read (Room.jsx): the film, the row at its foot, the words, and the valley under them all.
    From the window's head to its foot: --top, the film, the row (--row), the words (--words), the pale sky over the peaks
    (--clear, where the way back stands), and the valley from its peaks down (--land). The film takes what the rest leaves it.
    A design sets
@@ -23,10 +23,6 @@
   /* Not even by script, as something is brought into sight, may the hills under its foot move the sheet */
   overflow: clip;
 
-  /* What can be pressed is ink; the one colour is the ring's, and while he speaks the word's that he says */
-  --tool: var(--quiet);
-  --tool-lit: var(--lit);
-
   /* The painting: its shape, how far down it its peaks begin, what of it stands in the middle, and how much of it there is
      between its peaks and the window's foot */
   --shape: calc(840 / 2880);
@@ -35,13 +31,6 @@
   --shows: 0.72;
   --high: max(100vw * var(--shape), var(--peaks) / var(--shows));
   --across: calc(var(--high) / var(--shape));
-}
-
-.reading-sky[data-sky='dusk'] {
-  --shape: calc(724 / 2172);
-  --begins: 0.4;
-  --middle: 0.5;
-  --shows: 0.6;
 }
 
 .reading-sky__valley {
@@ -57,11 +46,6 @@
 /* Its own sky is paler, for the words; its foot runs out into the paper */
 [data-sky='valley'] > .reading-sky__valley {
   mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
-}
-
-/* The night's sky is the sheet's own ground */
-[data-sky='dusk'] > .reading-sky__valley {
-  mask-image: linear-gradient(transparent, #000 40%);
 }
 
 /* The hills come slowest: they are far */
@@ -97,7 +81,29 @@
   transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-bloom);
 }
 
-/* ---------- What is pressed ---------- */
+/* ---------- What is pressed ----------
+   It is ink, as quiet as the words around it; the one accent is the ring's, and while he speaks the word's that he says. Both go over
+   softly, by numbers (skies.css): a pointer is near (--reading-sky-near), he speaks (--reading-sky-speaks) */
+@property --reading-sky-near {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --reading-sky-speaks {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:is(.reading-sky__row .word-button, .reading-sky__arrow, .reading-sky__leave) {
+  color: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-near)), var(--quiet));
+}
+
+:is(.reading-sky__row .word-button, .reading-sky__arrow) {
+  transition: --reading-sky-near var(--dur) var(--ease-tone);
+}
+
 .reading-sky__row {
   grid-area: row;
   display: grid;
@@ -107,18 +113,13 @@
   width: var(--row-w);
 }
 
-.reading-sky__row .word-button {
-  color: var(--tool);
-  transition: color var(--dur) var(--ease-tone);
-}
-
 .reading-sky__find {
   justify-self: start;
   white-space: nowrap;
 }
 
 .reading-sky__find[aria-expanded='true'] {
-  color: var(--tool-lit);
+  --reading-sky-near: 1;
 }
 
 .reading-sky__other {
@@ -134,18 +135,20 @@
   gap: 4px;
 }
 
+/* While he speaks the accent is the word's */
 .reading-sky .reading__hold {
   --size: 48px;
+  --ring: color-mix(in srgb, color-mix(in srgb, var(--lit) 62%, var(--ground)) calc(100% * var(--reading-sky-speaks)), var(--sign));
+  --bead: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-speaks)), var(--sign));
+  transition: --reading-sky-speaks var(--dur-bloom) var(--ease-tone);
 }
 
-/* While he speaks the colour is the word's */
 .reading-sky.is-playing .reading__hold {
-  --ring: color-mix(in srgb, var(--lit) 62%, var(--ground));
-  --bead: var(--lit);
+  --reading-sky-speaks: 1;
 }
 
 .reading-sky__time {
-  color: var(--tool);
+  color: var(--quiet);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -159,14 +162,14 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  color: var(--tool);
-  transition: color var(--dur) var(--ease-tone);
   -webkit-tap-highlight-color: transparent;
 }
 
 .reading-sky__arrow .icon-arrow {
   width: 17px;
-  transition: translate var(--dur-release) var(--ease);
+  transition:
+    translate var(--dur-release) var(--ease),
+    opacity var(--dur) var(--ease-tone);
 }
 
 .reading-sky__arrow--before .icon-arrow {
@@ -175,14 +178,16 @@
 
 /* Nothing further that way: it stays where it is, paler */
 .reading-sky__arrow[aria-disabled] {
-  color: color-mix(in srgb, var(--quiet) 40%, transparent);
   cursor: default;
 }
 
+.reading-sky__arrow[aria-disabled] .icon-arrow {
+  opacity: 0.4;
+}
+
 @media (hover: hover) {
-  .reading-sky__row .word-button:hover,
-  .reading-sky__arrow:not([aria-disabled]):hover {
-    color: var(--tool-lit);
+  :is(.reading-sky__row .word-button, .reading-sky__arrow:not([aria-disabled]), .reading-sky__leave):hover {
+    --reading-sky-near: 1;
   }
 
   .reading-sky__arrow:not([aria-disabled]):hover .icon-arrow {
@@ -198,7 +203,6 @@
   position: absolute;
   top: max(14px, env(safe-area-inset-top, 0px));
   right: 14px;
-  color: var(--tool);
 }
 
 /* ---------- The words ---------- */
@@ -231,12 +235,6 @@
   margin-inline: auto;
 }
 
-/* The brush's line under it says that one writes there (for find-in.css, once a way of reading is chosen: its --line needs
-   this as its --bare has it) */
-.reading-sky__field input:focus-visible {
-  outline: none;
-}
-
 /* In the sky between the words and the peaks */
 .reading-sky__back {
   position: absolute;
@@ -263,17 +261,25 @@
   }
 }
 
-/* Words that flow through their room come up out of the valley's sky and go again under the row */
+/* Words that flow through their room come up out of the valley's sky and go again under the row.
+     --head-room   how far down the first of them begins: where the lit one rests, if a design doesn't say otherwise
+     --fades       where they have come up to full ink from its upper edge;  --gone: where they are gone at its foot
+     --holds       how far down, as a part of it, they are in full ink: the lit one, if it is so long, rests higher so as to end there */
 .reading-sky__room--flows {
   --head-room: calc(var(--rest) * 100cqh);
   --foot-room: calc((1 - var(--rest)) * 100cqh - 2.4em);
   --by: 0;
+  --goes: calc(var(--holds, 0.66) * 100%);
+  /* At their sides there is room for what hangs there: the sign that shares one, and its time */
+  --bleed: 24px;
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
   container-type: size;
   overflow: hidden auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
   scrollbar-width: none;
-  mask-image: linear-gradient(transparent 2%, #000 var(--fades, 17%), #000 var(--goes, 58%), transparent var(--gone, 92%));
+  mask-image: linear-gradient(transparent, #000 var(--fades, 17%), #000 var(--goes), transparent var(--gone, 92%));
 }
 
 /* The way back, or the field, has its own room there */
@@ -283,11 +289,23 @@
 }
 
 .is-finding .reading-sky__room--flows {
-  mask-image: linear-gradient(transparent calc(var(--field-at) + 48px), #000 calc(var(--field-at) + 64px), #000 var(--goes, 66%), transparent var(--gone, 94%));
+  mask-image: linear-gradient(transparent calc(var(--field-at) + 52px), #000 calc(var(--field-at) + 64px), #000 var(--goes), transparent var(--gone, 94%));
 }
 
 .reading-sky__room--flows::-webkit-scrollbar {
   display: none;
+}
+
+/* Where the row is short the magnifier says it alone, and the ring's bead says where he is */
+@media (max-width: 599px), (max-width: 759px) and (max-height: 619px) {
+  .reading-sky__find {
+    min-width: 44px;
+  }
+
+  .reading-sky__find .word-button__words {
+    position: absolute;
+    clip-path: inset(50%);
+  }
 }
 
 /* ---------- A phone ----------
@@ -298,7 +316,7 @@
     --top: calc(56px + env(safe-area-inset-top, 0px));
     --row-w: calc(100vw - 48px);
     --words-w: calc(100vw - 48px);
-    --land: 23dvh;
+    --land: 20dvh;
     /* All that the others leave */
     --words: calc(100dvh - var(--top) - 9 / 16 * 100vw - var(--row) - var(--over, 0px) - var(--clear) - var(--land));
     --middle: 0.655;
@@ -307,16 +325,6 @@
   .reading-sky__leave {
     top: calc(6px + env(safe-area-inset-top, 0px));
     right: 6px;
-  }
-
-  /* The magnifier says it alone, and the ring's bead says where he is */
-  .reading-sky__find .word-button__words {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-
-  .reading-sky__find {
-    min-width: 44px;
   }
 
   .reading-sky__hold {

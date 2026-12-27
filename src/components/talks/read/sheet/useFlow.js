@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
-import { useWordsAlong } from '#studies/talk/useWordsAlong.js';
+import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { pieceAt } from '../piecesOf.js';
 import { useOpenRoom } from './useOpenRoom.js';
-import { prefersReducedMotion } from '#lib/motion.js';
+import { restIn, useWordsAlong } from './useWordsAlong.js';
 
 /** Once the words have lain still for so long after a hand, they come to rest on a sentence. */
 const STILL_MS = 170;
@@ -20,6 +21,8 @@ export function useFlow(given, { opened, ...more } = {}) {
   const list = useRef(null);
   const latest = useRef(null);
   const isHand = useRef(false);
+  // The sentence that lies where the lit one would rest
+  const seen = useRef(0);
   const toNow = useCallback(() => {
     isHand.current = false;
     latest.current.along.back();
@@ -62,20 +65,19 @@ export function useFlow(given, { opened, ...more } = {}) {
     const turn = () => {
       const { here, now, isHeld } = latest.current;
       if (!isHand.current || here.runs || isHeld) return;
-      const n = atRest(el, list.current);
-      if (n !== null && n !== now) here.go(n);
+      if (seen.current !== now) here.go(seen.current);
       clearTimeout(timer);
       timer = setTimeout(settle, STILL_MS);
     };
-    const hand = () => {
-      isHand.current = true;
-      turn();
-    };
+    const hand = () => (isHand.current = true);
     on('wheel', hand);
     on('touchmove', hand);
     on('touchstart', () => (isDown = true));
     ['touchend', 'touchcancel'].forEach((name) => on(name, () => (isDown = false)));
-    on('scroll', turn);
+    on('scroll', () => {
+      seen.current = atRest(el, list.current);
+      turn();
+    });
     return () => {
       clearTimeout(timer);
       heard.abort();
@@ -87,11 +89,21 @@ export function useFlow(given, { opened, ...more } = {}) {
   const { isFree } = along;
   useEffect(() => {
     if (runs || !isFree || !isOpen || latest.current.isHeld) return;
-    const n = atRest(room.current, list.current);
-    if (n !== null) go(n);
+    go(atRest(room.current, list.current));
     const wait = setTimeout(() => !isHand.current || toNow(), 4 * STILL_MS);
     return () => clearTimeout(wait);
   }, [runs]); // eslint-disable-line react-hooks/exhaustive-deps -- only as he is stopped
+
+  // In the other language one stays where one was: its sentences are others, but their times are the same
+  const { put } = along;
+  const read = useRef(pieces);
+  useLayoutEffect(() => {
+    const before = read.current;
+    read.current = pieces;
+    if (!isOpen || !pieces || !before || before === pieces) return;
+    put(isFree ? pieceAt(pieces, before[Math.min(seen.current, before.length - 1)].at) : now);
+    list.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+  }, [isOpen, pieces, isFree, put, now]);
 
   // The word was found, and while he goes on one stays there
   const wasHeld = useRef(false);
@@ -102,10 +114,10 @@ export function useFlow(given, { opened, ...more } = {}) {
   return { open, along, room, list };
 }
 
-/** The number of the sentence that lies where the lit one rests (--rest, how far down the room). */
+/** The number of the sentence that lies where the lit one rests. */
 export function atRest(room, list) {
-  const at = room.scrollTop + room.clientHeight * Number(getComputedStyle(room).getPropertyValue('--rest'));
+  const at = restIn(room, list).resting(room.scrollTop);
   const all = [...list.querySelectorAll('[data-piece]')];
-  const one = all.find((el) => el.offsetTop + el.offsetHeight > at) ?? all.at(-1);
-  return one ? Number(one.dataset.piece) : null;
+  const n = all.findIndex((el) => el.offsetTop + el.offsetHeight > at);
+  return n < 0 ? all.length - 1 : n;
 }
