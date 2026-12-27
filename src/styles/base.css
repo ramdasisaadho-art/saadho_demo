@@ -363,11 +363,16 @@ strong,
   color: var(--ink-2);
 }
 
-/* TODO(style, mid): the "no scroll bar" pair (`scrollbar-width: none` and `::-webkit-scrollbar { display: none }`) is written 37 times (the second half in 22 sheets):
-   components/soft-scroll.css, components/talks/read/sheet/room.css, forms/{ruled-question,sheet/unfold-sheet}.css, sections/parts/deck.css, sections/Gallery/gallery-cards.css,
-   sections/Talks/bar/{pebble-subjects,pebble-years,search-on-paper}.css, sections/Talks/find/{bead-row,place-words,search-menu,ways}.css, and in the studies and the playground.
-   Three of them (bead-row, ways, place-words) have only the first half, which Safari before 18.2 ignores, so a bar shows there. Add one class here
-   (`.no-bar`) and put it on those elements in the JSX: about 60 lines less, and the Safari bars gone. */
+/* A box that is scrolled and shows no bar for it: it says in another way that there is more (a fade, a thing cut off at the
+   edge). The second rule is for Safari before 18.2 */
+.no-bar {
+  scrollbar-width: none;
+}
+
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
