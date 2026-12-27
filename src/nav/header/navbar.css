@@ -50,12 +50,12 @@
   /* The header's text colour, as a variable: anything with its own colour transition
      takes var(--fg) rather than inheriting. (Inheriting from a parent that is itself
      transitioning makes the browser restart the child's transition every frame, so
-     the links lag far behind the rest; that was the slow change while scrolling.) */
+     the links lag far behind the rest; that was the slow change while scrolling. It also
+     had all that is in the header, the closed panels too, worked out again on every frame:
+     so the header's own colour changes at once, and each thing seen changes its own.) */
   --fg: var(--ink);
   color: var(--fg);
-  transition:
-    color var(--tone-t),
-    opacity var(--tone-t);
+  transition: opacity var(--tone-t);
 }
 
 .nav--panel,
