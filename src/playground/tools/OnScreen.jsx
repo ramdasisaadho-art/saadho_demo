@@ -67,6 +67,13 @@ function Screen({ room, place, canPull, href, piece, version, look, rank, join, 
   const height = isWhole ? tallOf(wide) : Math.min(place.height / scale, whole);
 
   useEffect(() => join({ tell, anew }), [join, tell, anew]);
+  // As it is pulled its words take more lines or fewer, and it stays in its place
+  useEffect(() => {
+    if (!pulled || isWhole) return;
+    const win = ref.current.contentWindow;
+    const [thing] = thingsIn(win, piece, version);
+    if (thing) win.scrollBy({ top: thing.getBoundingClientRect().top - OVER, behavior: 'instant' });
+  }, [pulled, isWhole, piece, version, ref]);
   // As tall as it needs to be, and the thing itself in sight
   useEffect(() => {
     if (!isReady || pulled) return undefined;
@@ -99,10 +106,10 @@ function Screen({ room, place, canPull, href, piece, version, look, rank, join, 
           />
         </div>
         {canPull && <Edge wide={wide} scale={scale} onPull={setPulled} />}
-        {pulled && changes?.map((at) => <i key={at} className={cx('screen__change', Math.abs(at - wide) < NEAR && 'is-near', isDark && at < wide && 'screen__change--on-dark')} style={{ left: `calc(50% + ${(at * scale) / 2}px)` }} />)}
+        {pulled && changes?.filter((at) => at * scale <= place.width).map((at) => <i key={at} className={cx('screen__change', Math.abs(at - wide) < NEAR && 'is-near', isDark && at < wide && 'screen__change--on-dark')} style={{ left: `calc(50% + ${(at * scale) / 2}px)` }} />)}
       </div>
       <figcaption className="screen__words t-meta">
-        {href ? <a className="screen__to" {...link(href)}>{name}</a> : <>{(pulled || !name) && <span className="screen__wide">{wide} wide</span>} {saidOf(changes)}</>}
+        {href ? <a className="screen__to" {...link(href)}>{name}</a> : <>{(pulled || !name) && <><span className="screen__wide">{wide} wide.</span>{' '}</>}{saidOf(changes)}</>}
       </figcaption>
     </figure>
   );

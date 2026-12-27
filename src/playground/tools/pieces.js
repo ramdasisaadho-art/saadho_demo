@@ -22,8 +22,7 @@ import { PAGES } from './places.js';
                   it is being tried. Left out: it is being tried, here alone;  {}: it was not picked
       picked,     the version that was chosen and is on its way to the site: 'thread' (until uses says where it stands there)
       shows,      the thing itself, where that isn't all that is drawn: a selector, '.face-list > :first-child', or one for each
-                  version, { wall: '.among__list' }. It is seen cut to that, and what is round it goes pale (hush.js); in a
-                  part of a page (wide: 'page') close to it, for its neighbours begin there
+                  version, { wall: '.among__list' }. It is seen cut to that, and what is round it goes pale (hush.js)
       on,         what it lies on, the first being its own: ['night', 'paper'] (grounds.js; left out: all of them)
       wide,       true: it fills the room it is given;  'page': from edge to edge, as a part of a page does
       screen,     true: it needs a screen of its own (it lies over the page, or closes at a press elsewhere)

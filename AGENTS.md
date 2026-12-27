@@ -161,10 +161,10 @@ To work on a design:
 4. Remove: delete the folder. Nothing else names it: lists, counts and the studies' links follow.
 5. One that goes to the site moves its component there, and its `piece.jsx` takes it from the site; the site never takes from here.
 
-`/playground` shows the site's parts by the page they are on: a page with its parts outlined, and one part at a time with all
-that was made for it, `/playground/<name>`. Its alternatives stand side by side, or one large. What is shown is alive: a press on
-it uses it, a press on its name brings it large. Like the studies it is there only in `make dev`: finished pages never import
-`src/playground`, and `make html` leaves it out. `Playground`, low in the corner of every page, leads to that page's parts.
+`/playground` shows the site's parts by the page they are on, and one part at a time, `/playground/<name>`: the thing alone and alive,
+close up or on a phone, a tablet and a laptop; beside it where it stands on its page, and its alternatives, small. A press on one brings
+it large, and plays what it is about. All else (states, movements, speed, grounds) is behind “More about it”. Like the studies it is
+there only in `make dev`: finished pages never import `src/playground`, and `make html` leaves it out.
 
 - **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
   page's look: how it stands among the page's words and beside its neighbours is half of it.
@@ -175,6 +175,8 @@ it uses it, a press on its name brings it large. Like the studies it is there on
     part: ['talk/play-ring'],
     tab: 'The ring',
     names: { gold: 'Gold ring with a bead', plain: 'A plain circle' },
+    notes: { gold: 'The bead goes round once in a talk. Watch it as you press.', plain: 'Only the sign: the quietest.' },
+    plays: ['paused', 'playing'],
     uses: { gold: '/study/talks/<slug>?read=dusk' },
     on: ['night', 'paper'],
     states: { paused: {}, near: { as: 'hover' }, playing: { isPlaying: true } },
@@ -189,23 +191,26 @@ it uses it, a press on its name brings it large. Like the studies it is there on
   Each field begins a line, and those that say what it is (all but `states`, `ways`, `versions`, `draw`) are written out: they are
   read before the file is run.
 - **Its words are for someone who sees it for the first time:** `tab` and `names` say what one sees (“Film steps aside”), not what
-  it is called in the code. Several pieces of one part are tabs beside each other.
+  it is called in the code. `notes` has a sentence or two for each version: what is different in this one, and what to watch. Look at it
+  before you write that, and again when you have changed it. Several pieces of one part are tabs beside each other.
 - **Where it stands:** `uses` is the address it is seen at, or one for each version: a page's address says it is on the site, a
   study's that it is being tried, `{}` that it was not picked. Without it, it is being tried here. `picked: 'thread'` says which
   version was chosen, until it is there. Keep it true when it moves. What is on the site comes first by itself.
 - **States** are props. `as: 'hover'` (`active`, `focus-visible`) shows the component's real `:hover` with no pointer on it:
-  write nothing for it in the CSS. `go('playing')` says that a press on it has taken it there; without it, it is still used, but
-  the foot of the page doesn't know.
-- **Its picture** is cut to the thing itself. `shows`, a selector, says what that is where more is drawn (one card of a list);
-  `tile: { state, on, width }` how it is seen at first, where its first state doesn't tell the alternatives apart.
+  write nothing for it in the CSS. `go('playing')` says that a press on it has taken it there.
+- **Only the thing itself is seen.** Where more is drawn (one card of a list), `shows`, a selector, says what that is: the picture is cut
+  to it, and its neighbours go pale. A small thing is drawn larger, with its true size a press away.
+- **The first look tells the most.** `plays` is the way that shows what it is about: it is played at every press on a version. `tile:
+  { state, on, width }` is how it is seen where its first state doesn't tell the alternatives apart; `tile: { at: 0.45 }` holds the small
+  pictures in the midst of that way, where they differ in how they move.
 - **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
   and a mistake in one shows there and nowhere else.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
-  `/playground/button?state=pressed&on=night`, `?version=ring` (large), `?way=near.pressed&speed=0.1`, stopped in the middle,
-  `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and
+  `/playground/button?version=text&state=pressed&on=night`, `?room=phone` (`tablet`, `laptop`, `all`, or a width: `560`),
+  `?way=near.pressed&speed=0.1`, stopped in the middle, `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and
   its timers, keep their own pace.
 - **Look at all of it** before it goes to a page: every state on every ground it will lie on, each way at ¹⁄₁₀, reduced
-  motion, a room of 360.
+  motion, all three screens and `?room=360`.
 - **Once one is picked** its component moves into the site (4) and the others go, to `archive/` if they are worth keeping. There
   is never a second copy: until a page or a study uses it, it lives in its playground folder; from then on, in the site.
 

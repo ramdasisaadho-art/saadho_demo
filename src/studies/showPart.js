@@ -32,7 +32,9 @@ export function showPart() {
   }
   if (part?.path !== window.location.pathname) return;
   if (part.scroll) window.scrollTo({ top: part.scroll, behavior: 'instant' });
-  const find = () => [...document.querySelectorAll(part.at)].find((el) => el.getClientRects().length) ?? null;
+  // What opens is often there before, folded
+  const isOpen = (el) => !part.opens || (!el.closest('[inert]') && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  const find = () => [...document.querySelectorAll(part.at)].find((el) => el.getClientRects().length && isOpen(el)) ?? null;
   const since = performance.now();
   let pressed = 0;
   const look = setInterval(() => {
@@ -52,7 +54,7 @@ export function showPart() {
       if (!find()) return;
       if (!part.scroll) bringIntoSight(find(), 'instant');
       const root = createRoot(document.createElement('div'));
-      root.render(createElement(PartOutline, { at: find, name: part.name }));
+      root.render(createElement(PartOutline, { at: find, name: part.name, isOver: true }));
       setTimeout(() => root.unmount(), SHOWS);
     }, STANDS);
   }, 100);

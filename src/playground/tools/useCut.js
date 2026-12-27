@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ALL } from './look.js';
 
 /** How often it is looked at after something has changed, and for how long (ms): what opens takes its time. */
-const OFTEN = 60;
+const OFTEN = 30;
 const LONG = 2600;
 /** Round the thing, for the keyboard's ring (px). */
 const AIR = 10;
@@ -87,6 +87,7 @@ export function useCut({ frame, isReady, piece, version, state, on, width, isGoi
     const begin = () => {
       until = performance.now() + LONG;
       timer ||= setInterval(again, OFTEN);
+      again();
     };
     begin();
     const acts = ['pointerup', 'keyup', 'transitionend', 'playground:again'];

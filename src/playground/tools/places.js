@@ -71,7 +71,7 @@ export const PAGES = {
       signs: { name: 'Signs of YouTube, WhatsApp …', about: 'In the footer, and in the share menu.', at: '.footer-links__social' },
       icons: { name: 'Icons and drawings', about: 'Every one, with its name.', address: '/programs/mahashivratri', at: '.title-mark__sign' },
       'brush-line': { name: 'Brush line under a word', about: 'Drawn as the pointer comes near.', address: '/talks', at: '.place-doors__said', opens: '.search-rise__every button', seen: 'at a press on “Every subject”' },
-      'soft-scroll': { name: 'Scrolling in a small box', about: 'Words fade where there is more.', address: '/talks', at: '.face-tells.has-begun', opens: '.face-first__door', seen: 'at a press on “Read on”' },
+      'soft-scroll': { name: 'Scrolling in a small box', about: 'Words fade where there is more.', address: '/talks', at: '.soft-scroll.is-long', opens: '.face-first__door', seen: 'at a press on “Read on”' },
     },
   },
 };

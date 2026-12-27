@@ -35,8 +35,8 @@ export function useFrame({ box, address, rank, onHear }) {
   latest.current = { address, onHear };
 
   useEffect(() => {
-    const watch = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const watch = new IntersectionObserver((entries) => {
+      if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
       watch.disconnect();
       done.current = takeTurn(() => setSrc(latest.current.address), rank);
     }, { rootMargin: SOON });
