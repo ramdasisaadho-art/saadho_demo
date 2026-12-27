@@ -1,0 +1,82 @@
+/* A found talk as the list's own card of two faces (CardLeaf.jsx): what moves, and how, is that card's (face-card.css,
+   face-rises.css) */
+.card-leaf {
+  --end-room: 4.6rem;
+}
+
+.card-leaf .face__title .marked {
+  /* The brush's line lies closer under larger letters */
+  background-position: 0 96%;
+}
+
+.card-leaf__shut {
+  position: relative;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+/* They go before the ones that are read come in their place */
+.is-open .card-leaf__shut {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* At the end of the last line, always in the same place of a card */
+.card-leaf__sign {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+.card-leaf__door {
+  position: absolute;
+  /* A finger high */
+  inset: -6px 0 -14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-leaf__shut:has(:focus-visible) {
+  --near: 1;
+}
+
+@media (hover: hover) {
+  .card-leaf__shut:has(> .card-leaf__door:hover) {
+    --near: 1;
+  }
+
+  .card-leaf__shut:has(> .card-leaf__door:hover) .card-leaf__sign {
+    color: var(--clay-700);
+  }
+}
+
+.card-leaf__told {
+  --soft-line-out: 10px;
+  --parts-ink: var(--ink-2);
+  height: 100%;
+  /* The line beside the words that says how much there is, is the open card's alone */
+  clip-path: inset(0);
+  transition: clip-path var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .card-leaf__told {
+  clip-path: inset(-8px -16px -8px -8px);
+  transition-delay: var(--dur-slow);
+}
+
+.card-leaf__when {
+  color: var(--ink-3);
+}
+
+/* A film as small as that leaves too little room to read in: the card is taller while it is open */
+@container found-films (max-width: 899px) {
+  .card-leaf.is-open .face__in {
+    min-height: 24rem;
+  }
+}
+
+@container found-films (max-width: 639px) {
+  .card-leaf.is-open .face__in {
+    min-height: 26rem;
+  }
+}

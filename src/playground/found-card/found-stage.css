@@ -1,0 +1,17 @@
+/* The page's own margin and width, round what a search finds (FoundStage.jsx) */
+.found-card-stage {
+  /* There is no header here for anything to keep clear of */
+  --nav-h: 0px;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 20px var(--gutter) 40px;
+}
+
+/* As many beside each other as in the list of talks, and as far apart. A row's cards are of one height */
+.finds-cards .found-films__list {
+  gap: 48px 36px;
+}
+
+.finds-cards--even .found-films__list {
+  align-items: stretch;
+}
