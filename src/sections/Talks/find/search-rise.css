@@ -91,7 +91,7 @@
 
 .search-rise.has-menu {
   --pace: var(--unfold);
-  --dark: 98%;
+  --dark: 100%;
   pointer-events: none;
 }
 
