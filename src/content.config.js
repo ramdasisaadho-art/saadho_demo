@@ -27,8 +27,6 @@ function pageFiles() {
   };
 }
 
-const link = z.strictObject({ label: z.string(), href: z.string() });
-
 /** A page: content/pages/programs/mahashivratri.mdx is /programs/mahashivratri. */
 const pages = defineCollection({
   loader: pageFiles(),
@@ -45,7 +43,9 @@ const pages = defineCollection({
     // The navigation section it belongs to (content/site/navigation.yaml), marked as current
     section: z.string().optional(),
     // The page's one call: the hero's and the closing's, and every <Cta /> without words of its own
-    cta: link.optional(),
+    cta: z.strictObject({ label: z.string(), href: z.string().optional(), form: z.string().optional() })
+      .refine(({ href, form }) => !href !== !form, { error: 'is a label and either an href, where it leads, or a form, which it opens (content/forms)' })
+      .optional(),
     // Along the foot of the hero, and what they are about, for screen readers. Another page that
     // points to this one shows the first (<Related>)
     facts: z.array(z.strictObject({ label: z.string(), value: z.string(), sub: z.string().optional() })).default([]),

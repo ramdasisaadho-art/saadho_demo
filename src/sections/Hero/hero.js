@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 import { GOLD_MARKS } from '#components/icons/goldMarks.js';
 import { ORNAMENTS } from '#components/icons/ornaments.js';
 import { photoNamed } from '#lib/images.js';
+import { pageCall } from '../call.js';
 
 /** The page's opening: its title (the page's own), a line under it, a photograph and its facts. */
 export const hero = {
@@ -26,7 +27,7 @@ export const hero = {
     const [lede] = opening;
     return {
       content: { photo: await photoNamed(photo), mark, title: page.title, byline, lede: lede?.text, ledeAccent: lede?.em, ledeNarrow },
-      cta: page.cta,
+      cta: await pageCall(page),
       facts: page.facts,
       factsLabel: page.factsLabel,
     };

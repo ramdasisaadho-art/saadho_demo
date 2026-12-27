@@ -7,10 +7,10 @@ import { FootOfList } from './FootOfList.jsx';
 import { FootStream } from './FootStream.jsx';
 import { FootVessels } from './FootVessels.jsx';
 
-/** Here nothing is remembered of the switch. */
-function Rests({ comes, ...way }) {
-  const [isOn, set] = useState(true);
-  return <FootRests {...way} bySelf={comes ? { isOn, set } : undefined} />;
+/** The switch is off, as on the page; here nothing is remembered of it. */
+function Rests(way) {
+  const [isOn, set] = useState(false);
+  return <FootRests {...way} bySelf={{ isOn, set }} />;
 }
 
 Rests.Marks = RestMarks;
@@ -21,14 +21,14 @@ export default {
   part: ['talks/foot'],
   tab: 'How one goes on',
   names: {
-    rests: 'Videos come, then the next name',
+    rests: 'The next name, large, and a switch',
     mist: 'The next videos wait in mist',
     stream: 'A stream through the years',
     months: 'Months in line, the next one large',
     vessels: 'A vessel for each year fills',
   },
   notes: {
-    rests: 'The next month’s name rests in the middle, large; press it and its videos come over it. Then the next name stands there. Where they come by themselves, watch the line under it fill before it opens.',
+    rests: 'The next month’s name rests in the middle, large; press it and its videos come over it. Then the next name stands there. The switch under it is off. Turn it on, and the videos come by themselves from then on.',
     mist: 'The next videos are there already, half hidden in mist. You see what will come; watch the mist draw away as you press.',
     stream: 'All the years as one painted stream, broad where there are many talks. A flame shows where you are; press anywhere on the stream to go there.',
     months: 'The months stand in a line like words to read, the next one large. Watch the line turn as a month is taken.',
@@ -49,8 +49,6 @@ export default {
     'a subject': { of: 'subject', shown: 25 },
     'short list': { of: 'short', shown: 12 },
     'short, all': { of: 'short', shown: 16 },
-    'by itself': { shown: 13, comes: true },
-    'a year by itself': { shown: 112, comes: true },
   },
   ways: [
     ['at rest', '25 shown'],

@@ -1,12 +1,14 @@
+import { birthDate, birthFault, NO_BIRTH, tidyBirth } from './birth.js';
 import { COUNTRIES, DIAL, likelyCountry } from './countries.js';
 
+/** What a form asks of a person, unless it says otherwise. One may ask for `birth` too. */
 export const PERSON_FIELDS = ['name', 'email', 'phone', 'city', 'country'];
 const DIAL_CODES = new Set(Object.values(DIAL));
 const MAIN_COUNTRIES = { 1: 'US', 7: 'RU' };
 
 export function initialPerson() {
   const country = likelyCountry();
-  return { name: '', email: '', phone: '', city: '', country, dial: country || 'IN', ownDial: false };
+  return { name: '', email: '', phone: '', birth: NO_BIRTH, city: '', country, dial: country || 'IN', ownDial: false };
 }
 
 export function withPersonField(person, key, value) {
@@ -35,10 +37,14 @@ export function tidyPhone(person) {
   return { ...person, dial, ownDial, phone };
 }
 
-export function personErrors(person) {
+/** Everything as it is best written. */
+export const tidyPerson = (person) => ({ ...tidyPhone(person), birth: tidyBirth(person.birth) });
+
+export function personErrors(person, fields = PERSON_FIELDS) {
   const errors = {};
-  for (const key of PERSON_FIELDS) {
-    if (!person[key].trim()) errors[key] = 'missing';
+  for (const key of fields) {
+    const error = key === 'birth' ? birthFault(person.birth)?.error : !person[key].trim() && 'missing';
+    if (error) errors[key] = error;
   }
   if (person.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(person.email.trim())) errors.email = 'invalid';
   const digits = person.phone.replace(/\D/g, '');
@@ -49,9 +55,9 @@ export function personErrors(person) {
   return errors;
 }
 
-export function personAnswers(person) {
+export function personAnswers(person, fields = PERSON_FIELDS) {
   return {
-    ...Object.fromEntries(PERSON_FIELDS.map((key) => [key, person[key].trim()])),
+    ...Object.fromEntries(fields.map((key) => [key, key === 'birth' ? birthDate(person.birth) : person[key].trim()])),
     phone: `+${DIAL[person.dial]} ${person.phone.trim()}`,
   };
 }

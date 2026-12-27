@@ -59,6 +59,12 @@
   --tone: var(--tone-sheet-open);
 }
 
+/* A panel, a card or the phone menu lies over all of the page, over what goes up into the header's line too */
+:root:has(.nav--menu, .nav__item.is-open) {
+  --z-header-line: var(--z-page-bar);
+  --z-header-line-t: 0s;
+}
+
 /* The phone menu's ripple spreads under the bar: the glass clears and the logo turns to
    clay once it has (--menu-delay: quick from the ☰, later from the bottom bar) */
 .nav--menu {

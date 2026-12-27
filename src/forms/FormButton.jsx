@@ -11,6 +11,8 @@ const KINDS = {
   join: { panel: () => import('./JoinPanel.jsx').then((m) => m.JoinPanel), button: { iconAfter: <ArrowIcon /> } },
   // Words on a line, which becomes the line to write on
   ask: { panel: () => import('./AskPanel.jsx').then((m) => m.AskPanel), button: { variant: 'text' } },
+  // Clay, which becomes the button that leads on
+  apply: { panel: () => import('./ApplyPanel.jsx').then((m) => m.ApplyPanel), button: { iconAfter: <ArrowIcon /> } },
 };
 
 /**

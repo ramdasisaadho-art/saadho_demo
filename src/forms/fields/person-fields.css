@@ -8,10 +8,20 @@
   min-width: 0;
 }
 
-
 @media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
   .person-fields {
     gap: 16px 20px;
+  }
+}
+
+/* One row more than most forms have, in the same window */
+.person-fields--many {
+  row-gap: 14px;
+}
+
+@media (max-height: 760px) {
+  .person-fields--many {
+    row-gap: 12px;
   }
 }
 

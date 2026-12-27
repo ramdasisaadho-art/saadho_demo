@@ -119,9 +119,8 @@ foot:
   coming: More are coming
   # How far one is in the year
   inYear: "{n} of {all} from {year}"
-  # The switch: they come by themselves, and they don't
+  # The switch that lets them come by themselves. It is off until someone turns it on
   bySelf: Load more automatically
-  notBySelf: Load more when I ask
   # The end of all the talks, and of fewer
   began: Here it began, in {time}
   allOf: These are all {n}
