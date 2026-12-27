@@ -75,7 +75,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
         return here;
       });
       // A sign has room of its own around it
-      const end = Number(root.dataset.signs) && wanted.includes('ways') && !ones.at(-1).dataset.chosen ? 0 : parseFloat(paddingRight);
+      const end = Number(root.dataset.signs) && wanted.includes('ways') && !('chosen' in ones.at(-1).dataset) ? 0 : parseFloat(paddingRight);
       return { from, w: at - parseFloat(columnGap) + end };
     };
 

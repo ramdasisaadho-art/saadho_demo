@@ -245,7 +245,7 @@
 
 /* Words, and no × after them, keep clear of its round end */
 .pebble:is([data-signs='3'], [data-signs='4']) .pebble__line {
-  padding-right: 16px;
+  padding-right: 4px;
 }
 
 .pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__search {
