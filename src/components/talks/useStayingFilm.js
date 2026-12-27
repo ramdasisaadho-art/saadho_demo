@@ -34,6 +34,11 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
   const [isLow, setLow] = useState(false);
   const now = useRef({ film: 'home', from: null, moves: [] });
 
+  // As the film begins to stay it comes down the page to one who has scrolled. Safari would take it for what is being read, and move all the page after it
+  useLayoutEffect(() => {
+    place.current.style.overflowAnchor = 'none';
+  }, [place]);
+
   /** How high the film is just now, as its place on the page and the scroll say, and what that makes of it. */
   const draw = useCallback(() => {
     const { film, high, low, top } = now.current;
