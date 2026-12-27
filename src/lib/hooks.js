@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { holdPage } from './holdPage.js';
 import { watchMarks } from './marksUnder.js';
 
 const never = () => () => {};
@@ -361,16 +362,9 @@ export function useDismiss(ref, open, onClose) {
   }, [ref, open, onClose]);
 }
 
-/** Locks page scroll while `locked` is true (drawers, full-screen menus). */
+/** Holds the page still while `locked` is true (drawers, full-screen menus). */
 export function useScrollLock(locked) {
-  useEffect(() => {
-    if (!locked) return;
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.documentElement.style.overflow = prev;
-    };
-  }, [locked]);
+  useEffect(() => (locked ? holdPage() : undefined), [locked]);
 }
 
 /**
