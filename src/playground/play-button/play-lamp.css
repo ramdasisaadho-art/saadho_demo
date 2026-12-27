@@ -1,0 +1,163 @@
+/* A clay lamp and its flame (PlayLamp.jsx). --lamp-burns: 0 the flame lies on its side and is the sail, 1 it stands, in two */
+@property --lamp-burns {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lamp-lifts {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.play-lamp {
+  --waits: 2600ms;
+  --light-room: 44%;
+  /* A flame's colours, from its foot up: the sign's own there, and the lamp's light at its point */
+  --middle: color-mix(in oklab, var(--lamp), var(--pigment-ember) 45%);
+  --point: color-mix(in oklab, var(--lamp), var(--drawn) 14%);
+  --lamp-burns: 0;
+  transition: var(--goes), --lamp-burns calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold);
+}
+
+.play-lamp.is-playing {
+  --lamp-burns: 1;
+}
+
+.play-lamp .play-press__light::before,
+.play-lamp .play-press__breath::before {
+  translate: 0 -8%;
+}
+
+.play-lamp__turns {
+  --lamp-now: calc(var(--lamp-burns) + var(--lamp-lifts) * (1 - var(--lamp-burns)));
+  /* Upright by the time it parts */
+  rotate: calc((1 - clamp(0, var(--lamp-now) * 1.6, 1)) * 90deg);
+}
+
+.play-lamp__flame {
+  background: var(--drawn);
+}
+
+/* Lit from its foot: clay there, and gold at its point */
+.play-lamp__fire {
+  background: linear-gradient(to top, var(--drawn) 40%, var(--middle) 60%, var(--point) 86%);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.play-lamp.is-playing .play-lamp__fire {
+  opacity: 1;
+}
+
+.play-lamp__bowl {
+  position: absolute;
+  inset: 0;
+  fill: color-mix(in srgb, var(--line) 34%, transparent);
+}
+
+.play-lamp__bowl--lit {
+  --to: calc(18% + 72% * var(--play-press-at));
+  fill: var(--line);
+  mask: linear-gradient(90deg, #000 calc(var(--to) - 6%), transparent calc(var(--to) + 6%));
+}
+
+/* ---------- A flame lives ----------
+   Each by itself, from its foot: it leans and is taller, and never twice alike */
+.play-lamp__lives {
+  transform-origin: 50% 61%;
+  animation: play-lamp-lives var(--lives, 5.3s) var(--ease-tone) infinite paused;
+}
+
+.play-lamp__lives:last-child {
+  --lives: 4.1s;
+}
+
+.play-lamp.is-playing .play-lamp__lives {
+  animation-play-state: var(--runs);
+}
+
+@keyframes play-lamp-lives {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: skewX(calc(-2.5deg * var(--motion))) scaleY(calc(1 + 0.05 * var(--motion)));
+  }
+  31% {
+    transform: skewX(calc(1.5deg * var(--motion))) scaleY(calc(1 - 0.05 * var(--motion)));
+  }
+  52% {
+    transform: skewX(calc(3deg * var(--motion))) scaleY(calc(1 + 0.07 * var(--motion)));
+  }
+  70% {
+    transform: skewX(calc(-1deg * var(--motion))) scaleY(calc(1 - 0.02 * var(--motion)));
+  }
+  86% {
+    transform: skewX(calc(1deg * var(--motion))) scaleY(calc(1 + 0.04 * var(--motion)));
+  }
+}
+
+/* ---------- The film is waited for ----------
+   It catches: it lifts its point, glows, and lies down again */
+.play-lamp.is-round .play-lamp__turns {
+  --lamp-now: calc(var(--lamp-burns) + var(--lamp-lifts) * (1 - var(--lamp-burns)));
+  animation: play-lamp-waits var(--waits) var(--ease-tone) infinite var(--runs);
+}
+
+.play-lamp__fire--catches,
+.play-lamp.is-playing .play-lamp__fire--catches {
+  opacity: calc(var(--lamp-lifts) * 7);
+  transition: none;
+}
+
+@keyframes play-lamp-waits {
+  45% {
+    --lamp-lifts: 0.12;
+  }
+}
+
+/* ---------- How it stands ---------- */
+.play-lamp.is-begun {
+  --held: 0.2;
+}
+
+.play-lamp.is-playing {
+  --held: 0.5;
+}
+
+.play-lamp.is-waiting,
+.play-lamp.is-over {
+  --held: 0.6;
+}
+
+/* A hand comes near: the flame lifts its point, and takes a little fire */
+@media (hover: hover) {
+  .play-lamp:hover {
+    --held: 0.9;
+  }
+
+  .play-lamp:hover:not(.is-playing) {
+    --lamp-burns: calc(0.05 * var(--motion));
+  }
+
+  .play-lamp:hover:not(.is-playing) .play-lamp__fire:first-child {
+    opacity: 0.45;
+  }
+}
+
+.play-lamp:active {
+  --held: 1;
+}
+
+.play-lamp:active:not(.is-playing) {
+  --lamp-burns: calc(0.1 * var(--motion));
+  transition-duration: calc(var(--dur-quick) * var(--motion));
+}
+
+.play-lamp:active:not(.is-playing) .play-lamp__fire:first-child {
+  opacity: 0.8;
+  transition-duration: var(--dur-press);
+}
