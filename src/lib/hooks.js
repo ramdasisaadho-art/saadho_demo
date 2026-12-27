@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { watchMarks } from './marksUnder.js';
 
 const never = () => () => {};
@@ -285,10 +285,68 @@ export function useArrivals(itemsRef) {
   return { ...state, mark: (i) => (state.still[i] && i >= drawn ? 'still' : undefined) };
 }
 
-/* TODO(code, mid): three hooks close what is open: this, useEscape below, and sections/Talks/bar/useLeave.js, which does most (it leaves dialogs alone, hears the keyboard
-   go on, says what closed it). This one closes even as a sheet over it takes Escape. Move useLeave here, let useDismiss's four users (find/QuietWays.jsx, more/MoreYears.jsx,
-   nav/header/useNavMenus.js, studies/talks/useYearsOpen.js) have it, and drop this. find/SearchMenu.jsx then hears Escape once, not also by useEverySubject. */
-/** Closes something on Escape and on a click outside `ref`. */
+/** Something lies over the whole page and hears the keys for itself: a sheet, or a film in the theater. */
+export const isCovered = () => Boolean(document.querySelector('dialog:modal, [data-lifted][popover]'));
+
+/** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. What lies over the page takes it for itself. */
+export function useEscape(on, act) {
+  const escape = useEffectEvent(act);
+  useEffect(() => {
+    if (!on) return undefined;
+    const press = (e) => e.key === 'Escape' && !e.defaultPrevented && !isCovered() && escape();
+    document.addEventListener('keydown', press);
+    return () => document.removeEventListener('keydown', press);
+  }, [on]);
+}
+
+/**
+ * Closes what is open as one leaves it: by a press elsewhere, by the keyboard going on to something else, and on Escape
+ * wherever the keyboard is. A sheet that opens over it (a dialog) is no leaving.
+ * ref: its element, with what opens it;  leave(by): 'press', 'key' (Escape) or 'focus'
+ *
+ *   useLeave(whole, isOpen, (by) => close(by === 'key'));
+ */
+export function useLeave(ref, isOpen, leave) {
+  useEscape(isOpen, () => leave('key'));
+  const left = useEffectEvent(leave);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const within = ref.current;
+    const isElsewhere = (el) => el instanceof Element && !within.contains(el) && !el.closest('dialog');
+    const press = (e) => isElsewhere(e.target) && left('press');
+    const goOn = (e) => isElsewhere(e.relatedTarget) && left('focus');
+    document.addEventListener('pointerdown', press);
+    within.addEventListener('focusout', goOn);
+    return () => {
+      document.removeEventListener('pointerdown', press);
+      within.removeEventListener('focusout', goOn);
+    };
+  }, [ref, isOpen]);
+}
+
+/**
+ * A button, and what it opens beside it, which closes as one leaves it (useLeave). If the keyboard is in it as it closes,
+ * it goes back to the button.
+ *
+ *   const { whole, button, isOpen, turn, close } = useOpens();
+ *   <div ref={whole}>
+ *     <button ref={button} aria-expanded={isOpen} aria-controls={id} onClick={turn}>…</button>
+ *     <div id={id} hidden={!isOpen}>…</div>
+ *   </div>
+ */
+export function useOpens() {
+  const [isOpen, setOpen] = useState(false);
+  const whole = useRef(null);
+  const button = useRef(null);
+  const close = useCallback(() => {
+    if (whole.current?.contains(document.activeElement)) button.current.focus({ preventScroll: true });
+    setOpen(false);
+  }, []);
+  useLeave(whole, isOpen, close);
+  return { whole, button, isOpen, turn: () => setOpen(!isOpen), close };
+}
+
+/** The same as useLeave, for those who have not moved to it yet. It also closes by a press in a dialog over it, and by the Escape that is meant for that. */
 export function useDismiss(ref, open, onClose) {
   useEffect(() => {
     if (!open) return;
@@ -362,25 +420,4 @@ export function useScrollState(enter = 80, leave = 32) {
     };
   }, [enter, leave]);
   return on;
-}
-
-/** Something lies over the whole page and hears the keys for itself: a sheet, or a film in the theater. */
-export const isCovered = () => Boolean(document.querySelector('dialog:modal, [data-lifted][popover]'));
-
-/* TODO(code, mid): "the newest of what was given", a ref that an effect fills after every render, is written by hand in some 35 files (search for `latest.current =`, `act.current =`,
-   `told.current =`). React 19.3, which is installed, has useEffectEvent for just this: 4 lines less at each, and no effect after every render. Only where it is
-   called from an effect or a listener set in one; begin here, then sections/Talks/{bar/useLeave.js, find/useFoldsAsOneGoes.js, find/useSearchInUse.js,
-   more/useLeap.js, more/rests/{useComesUp,useBySelf}.js}, components/talks/read/sheet/{useKeysBack,useFlow,useWordsAlong,useReadingSheet}.js, components/talks/read/valley/useNightfall.js and nav/menu/usePulseExit.js. */
-/** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. What lies over the page takes it for itself. */
-export function useEscape(on, act) {
-  const latest = useRef(act);
-  useEffect(() => {
-    latest.current = act;
-  });
-  useEffect(() => {
-    if (!on) return;
-    const press = (e) => e.key === 'Escape' && !e.defaultPrevented && !isCovered() && latest.current();
-    document.addEventListener('keydown', press);
-    return () => document.removeEventListener('keydown', press);
-  }, [on]);
 }
