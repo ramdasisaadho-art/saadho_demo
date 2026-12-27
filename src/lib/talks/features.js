@@ -63,7 +63,7 @@ export const talksPage = strictObject('The talks page', {
   next: words('What comes after a talk', 'goesOn later also alsoShorter asked fullTalk thisPart'),
   thread: words('The mala of what comes after a talk', 'own before after name'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again coming lost'),
-  theater: words('The way into the theater', 'name goOn watch'),
+  theater: words('The way into the theater', 'name goOn watch watchFrom'),
   sharing: words('Sharing', 'share talk line begin copy copied notCopied whatsapp facebook x telegram email close'),
   heads: words('The heads', 'title allTalks back language length'),
   bar: words('The bar that stays', 'subjects menu'),

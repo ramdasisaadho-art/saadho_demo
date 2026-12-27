@@ -1,5 +1,5 @@
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { words } from '../tools/shared/theater/talks.js';
 import './line.css';
 

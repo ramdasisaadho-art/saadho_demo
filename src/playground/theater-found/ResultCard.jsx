@@ -2,7 +2,7 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkOnward } from '#components/talks/TalkWords.jsx';
 import { FaceSays } from '#sections/Talks/card/FaceSays.jsx';
 import { CardLeaf } from '#sections/Talks/found/CardLeaf.jsx';
-import { TheaterAtFoot } from '#sections/Talks/theater/UnderFilm.jsx';
+import { TheaterAtFoot } from '#components/talks/theater/UnderFilm.jsx';
 import { useToTheater } from './useToTheater.jsx';
 
 /**

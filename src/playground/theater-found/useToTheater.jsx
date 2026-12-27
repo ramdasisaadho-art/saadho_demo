@@ -9,7 +9,7 @@ import { marksOf } from './finds.js';
 
 /**
  * From a found talk's card into the theater and back, with a silent player in YouTube's place. On the site this is useTheater's
- * (sections/Talks/theater/).
+ * (components/talks/theater/).
  * face:  the card's (useFace);  asked: the words that were searched for: in the theater they are lit where he says them
  * want:  { where: 'rest' | 'here' | 'theater', at, isOpen }: where a state of the piece wants it;  onGo(where): a press took it there
  * Returns { film, enter(event, at), here(at), back: a ref for the button under the video, theater }.

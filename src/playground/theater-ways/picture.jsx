@@ -1,5 +1,5 @@
 import { SAYS } from './talks.js';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { AtFoot } from './signs.jsx';
 import { UnderFilm } from './UnderFilm.jsx';
 import './picture.css';

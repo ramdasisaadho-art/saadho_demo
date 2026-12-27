@@ -1,5 +1,5 @@
-import { TheaterSign } from '#sections/Talks/theater/TheaterSign.jsx';
-import { UnderFilm } from '#sections/Talks/theater/UnderFilm.jsx';
+import { TheaterSign } from '#components/talks/theater/TheaterSign.jsx';
+import { UnderFilm } from '#components/talks/theater/UnderFilm.jsx';
 import './signs.css';
 
 /** Under a video that plays, in the place of its length and day: "Go on in the theater", as in the list. For versions whose way is on the still. */

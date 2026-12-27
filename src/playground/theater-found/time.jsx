@@ -1,4 +1,4 @@
-import { TheaterSign } from '#sections/Talks/theater/TheaterSign.jsx';
+import { TheaterSign } from '#components/talks/theater/TheaterSign.jsx';
 import { MomentWay } from './MomentWay.jsx';
 import './time.css';
 

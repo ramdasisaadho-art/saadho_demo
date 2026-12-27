@@ -1,6 +1,6 @@
 import { Button } from '#components/Button.jsx';
-import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
+import { WordButton } from '../read/sheet/WordButton.jsx';
+import { useTalksContext } from '../TalksContext.js';
 import { TheaterIcon } from './TheaterIcon.jsx';
 import './under-film.css';
 

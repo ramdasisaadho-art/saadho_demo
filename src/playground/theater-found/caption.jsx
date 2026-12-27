@@ -1,6 +1,6 @@
 import { FoundLine } from '#sections/Talks/found/FoundLine.jsx';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
-import { TheaterSign } from '#sections/Talks/theater/TheaterSign.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
+import { TheaterSign } from '#components/talks/theater/TheaterSign.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
