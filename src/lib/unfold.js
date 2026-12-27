@@ -1,5 +1,5 @@
 import { under } from './around.js';
-import { ms, prefersReducedMotion, token } from './motion.js';
+import { comesUp, ms, prefersReducedMotion, token } from './motion.js';
 
 const boxOf = (el) => el.getBoundingClientRect();
 /** How much of its foot is cut off just now. */
@@ -33,7 +33,7 @@ export function unfold(el, change, { top = () => 0 } = {}) {
   const out = isLonger ? 0 : top() - boxOf(el).top;
   if (out > 0) window.scrollBy({ top: -out, behavior: 'instant' });
   if (prefersReducedMotion()) {
-    el.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    comesUp(el);
     return;
   }
   const way = { duration: ms('--dur-unfold'), easing: token('--ease-unfold') };
