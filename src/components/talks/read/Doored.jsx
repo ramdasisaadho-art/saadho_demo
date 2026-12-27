@@ -9,9 +9,10 @@ import './doored.css';
  *          door }, which useReadingSheet takes; null while its code is on the way
  * fetch(): asks for that code
  * Door:    what stands on the page, as the design of what the talk is about draws it (../about/README.md)
+ * opens:   it is found open, for the page's address says so;  onClosed(): it was open, and is closed
  * the rest is given on to the sheet
  */
-export function Doored({ Sheet, fetch, Door, ...given }) {
+export function Doored({ Sheet, fetch, Door, opens, onClosed, ...given }) {
   const { words, text, film, asked } = given;
   const sentences = useSentences(given);
   const { pieces, now } = sentences;
@@ -27,6 +28,16 @@ export function Doored({ Sheet, fetch, Door, ...given }) {
   useEffect(() => {
     if (asked) near();
   }, [asked, near]);
+  useEffect(() => {
+    if (!opens) return;
+    near();
+    press({ byKeys: false });
+  }, [opens, near]);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) onClosed?.();
+    wasOpen.current = isOpen;
+  }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps -- only as it closes
   return (
     <section className="doored" aria-label={words.title}>
       <Door

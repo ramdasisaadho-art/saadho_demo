@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { doored } from '#components/talks/read/Doored.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
+import { Valley } from './Valley.jsx';
 import './read-sun.css';
 
 /** The sun's way over the hills, in a box of 100 by 100: a parabola, so that it goes over the same ground in the same time. */

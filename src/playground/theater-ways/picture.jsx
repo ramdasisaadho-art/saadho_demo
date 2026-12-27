@@ -1,6 +1,7 @@
 import { SAYS } from './talks.js';
-import { TheaterIcon } from './TheaterIcon.jsx';
-import { AtFoot, UnderFilm } from './UnderFilm.jsx';
+import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { AtFoot } from './signs.jsx';
+import { UnderFilm } from './UnderFilm.jsx';
 import './picture.css';
 
 /** The still itself leads into the theater; only the round sign in its corner plays the video where it stands. */
@@ -23,6 +24,4 @@ function Whole({ enter, way, talk }) {
   );
 }
 
-const Quiet = (given) => <UnderFilm {...given} quiet />;
-
-export const picture = { name: 'picture', near: '.picture-way', opens: 'card', On: Whole, Under: Quiet, Foot: AtFoot };
+export const picture = { name: 'picture', near: '.picture-way', opens: 'card', On: Whole, Under: UnderFilm, Foot: AtFoot };

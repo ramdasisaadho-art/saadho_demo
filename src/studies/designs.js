@@ -61,7 +61,6 @@ import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadPanel } from './talk/ReadPanel.jsx';
-import { ReadSkyDusk } from './talk/ReadSkyDusk.jsx';
 import { ReadSkyTimes } from './talk/ReadSkyTimes.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
@@ -246,8 +245,6 @@ export const STUDIES = {
       dusk: { Read: ReadDusk },
       // The page's own, and beside his words, small, the time each thought begins at
       'sky-times': { Read: ReadSkyTimes },
-      // The page's own as the light goes: his words in the dark over the evening's valley
-      'sky-dusk': { Read: ReadSkyDusk },
       // As `dusk`, by day: a list of what he says, over the footer's valley
       valley: { Read: ReadValley },
     },

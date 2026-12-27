@@ -8,6 +8,9 @@
 .reading-sky {
   --top: max(24px, env(safe-area-inset-top, 0px));
   --row: 74px;
+  /* The ring between its arrows, and what is left of the row at each side of them */
+  --hold-w: 144px;
+  --side-w: calc((var(--row-w) - var(--hold-w)) / 2);
   --words: 176px;
   --clear: 32px;
   /* How far down their room the field that finds stands */
@@ -23,37 +26,22 @@
   /* Not even by script, as something is brought into sight, may the hills under its foot move the sheet */
   overflow: clip;
 
-  /* The painting: its shape, how far down it its peaks begin, what of it stands in the middle, and how much of it there is
-     between its peaks and the window's foot */
-  --shape: calc(840 / 2880);
-  --begins: 0.25;
+  /* What of the painting stands in the middle (../valley/valley-night.css, as --peaks is) */
   --middle: 0.52;
-  --shows: 0.72;
-  --high: max(100vw * var(--shape), var(--peaks) / var(--shows));
-  --across: calc(var(--high) / var(--shape));
 }
 
+/* The ground of it all, with its painting, under the paper's grain. It is higher than the window by as much as it is lower while it comes */
 .reading-sky__valley {
-  bottom: calc(var(--peaks) - (1 - var(--begins)) * var(--high));
-  left: clamp(100vw - var(--across), 50vw - var(--middle) * var(--across), 0px);
-  width: var(--across);
+  inset: -3vh 0 0;
+  z-index: -2;
   translate: 0 calc(3vh * var(--motion));
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    translate var(--dawns) var(--ease-fold);
-}
-
-/* Its own sky is paler, for the words; its foot runs out into the paper */
-[data-sky='valley'] > .reading-sky__valley {
-  mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
+  transition: translate var(--dawns) var(--ease-fold);
 }
 
 /* The hills come slowest: they are far */
 .reading.is-open > .reading-sky__valley {
   translate: none;
-  transition:
-    opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
-    translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+  transition: translate calc(2 * var(--dur-bloom)) var(--ease-settle);
 }
 
 .reading-sky__all {
@@ -96,11 +84,11 @@
   initial-value: 0;
 }
 
-:is(.reading-sky__row .word-button, .reading-sky__arrow, .reading-sky__leave) {
+:is(.reading-sky__share, .reading-sky__for-words .word-button, .reading-sky__arrow, .reading-sky__leave) {
   color: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-near)), var(--quiet));
 }
 
-:is(.reading-sky__row .word-button, .reading-sky__arrow) {
+:is(.reading-sky__share, .reading-sky__for-words .word-button, .reading-sky__arrow) {
   transition: --reading-sky-near var(--dur) var(--ease-tone);
 }
 
@@ -108,23 +96,51 @@
   grid-area: row;
   display: grid;
   /* Its sides are as wide as each other, whatever stands there: the ring is always in the middle */
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--hold-w) minmax(0, 1fr);
   align-items: center;
   width: var(--row-w);
   container-type: inline-size;
 }
 
 /* From the film's left edge: the letters stand on it, and their room to press goes beyond */
+.reading-sky__for-film,
 .reading-sky__for-words {
   display: flex;
   align-items: center;
-  gap: 28px;
   white-space: nowrap;
 }
 
-/* The sign itself begins at the film's edge, not its box; and once its field is open it stays as lit as under a pointer */
-.reading-sky__find {
+.reading-sky__for-film {
+  gap: 28px;
+}
+
+/* In the row, up to the film's right edge, the magnifier last: the other language's name, however long it is, grows into the room beside it.
+   A box of its own, over the row's side, so that a design may give it another place (flow-sheet.css) */
+.reading-sky__for-words {
+  grid-area: row;
+  z-index: 2;
+  justify-self: end;
+  flex-direction: row-reverse;
+  gap: 28px;
+  /* The keyboard comes to them as they are seen, where the browser knows how */
+  reading-flow: flex-visual;
+  width: var(--side-w);
+  margin-right: calc((100% - var(--row-w)) / 2);
+  container-type: inline-size;
+}
+
+/* The sign itself begins at the edge, not its box; and once its field is open it stays as lit as under a pointer */
+.reading-sky__find,
+.reading-sky__share {
+  position: relative;
   translate: -1.5px 0;
+}
+
+/* A finger has more room than is seen */
+:is(.reading-sky__find, .reading-sky__share)::after {
+  content: '';
+  position: absolute;
+  inset: 0 -5px;
 }
 
 .reading-sky__find[aria-expanded='true'] {
@@ -142,6 +158,8 @@
   --size: 48px;
   --ring: color-mix(in srgb, color-mix(in srgb, var(--lit) 62%, var(--ground)) calc(100% * var(--reading-sky-speaks)), var(--sign));
   --bead: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-speaks)), var(--sign));
+  /* The evening is to be seen through it */
+  --disc: transparent;
   transition: --reading-sky-speaks var(--dur-bloom) var(--ease-tone);
 }
 
@@ -149,9 +167,8 @@
   --reading-sky-speaks: 1;
 }
 
-/* To the film's right edge: as it counts it grows into the room at its left, and nothing moves */
+/* As it counts it grows into the room beside it, and nothing moves */
 .reading-sky__time {
-  justify-self: end;
   /* Figures stand low in their line: on one middle with the ring */
   translate: 0 -1px;
   color: var(--quiet);
@@ -203,7 +220,7 @@
 }
 
 @media (hover: hover) {
-  :is(.reading-sky__row .word-button, .reading-sky__arrow:not([aria-disabled]), .reading-sky__leave):hover {
+  :is(.reading-sky__share, .reading-sky__for-words .word-button, .reading-sky__arrow:not([aria-disabled]), .reading-sky__leave):hover {
     --reading-sky-near: 1;
   }
 
@@ -305,6 +322,11 @@
   --gone: calc(100% - var(--clear) - 8px);
 }
 
+/* …and behind it is only sky. A ground of its own would be seen by evening, when the sky is still on its way to that colour */
+.reading-sky__room--flows ~ .reading-sky__back > button {
+  background: none;
+}
+
 .is-finding .reading-sky__room--flows {
   mask-image: linear-gradient(transparent calc(var(--field-at) + 52px), #000 calc(var(--field-at) + 64px), #000 var(--goes), transparent var(--gone, 94%));
 }
@@ -313,44 +335,33 @@
   display: none;
 }
 
-/* Where the row is short the magnifier says it alone */
-@container (width < 560px) {
-  .reading-sky__find {
-    min-width: 44px;
-  }
-
+/* Where a side of the row is short the signs say it alone */
+@container (width < 228px) {
   .reading-sky__find .word-button__words {
     position: absolute;
     clip-path: inset(50%);
   }
+
+  .reading-sky__for-words .reading__other {
+    margin-right: -19px;
+  }
 }
 
-/* On a phone there is room for one thing at each side: the other language stands at the right edge, and the ring's bead alone says where he
-   is. Where there is no other language, the time does, without its end */
+@container (width < 600px) {
+  .reading-sky__for-film {
+    gap: 20px;
+  }
+
+  .reading-sky__share .word-button__words {
+    display: none;
+  }
+}
+
+/* On a phone there is room for two things at a side, close to each other, and the time stands without its end; where there are sharing
+   and another language, the ring's bead alone says where he is */
 @container (width < 440px) {
-  .reading-sky__for-words {
-    display: contents;
-  }
-
-  .reading-sky__find {
-    justify-self: start;
-  }
-
-  .reading-sky__row .reading__other {
-    grid-area: 1 / 3;
-    justify-self: end;
-  }
-
-  .reading-sky__hold {
-    grid-area: 1 / 2;
-  }
-
-  .reading-sky__time {
-    grid-area: 1 / 3;
-  }
-
-  .reading-sky__for-words:has(.reading__other) ~ .reading-sky__time,
-  .reading-sky__of {
+  .reading-sky__of,
+  .reading-sky__row:has(~ .reading-sky__for-words .reading__other) .reading-sky__share + .reading-sky__time {
     display: none;
   }
 }

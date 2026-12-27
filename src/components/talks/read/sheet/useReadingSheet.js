@@ -9,7 +9,8 @@ const NONE = new Map();
  * What every sheet for reading has in common, whatever it looks like: the talk's film lifted onto it from the page and
  * back (useEvening), the word looked for, the other language, and the keyboard. It is opened from its door on the page.
  * given:    all that a design of `read` is given (README.md), with what the door hands on (Doored.jsx): `sentences`, and
- *           `door`, { button: its button, pressed: { byKeys }, new with each press, setOpen(boolean) }
+ *           `door`, { button: its button, pressed: { byKeys }, new with each press, setOpen(boolean) }. Where the page itself
+ *           says when one leaves (the browser's Back does), also { onLeave(byKeys): it is asked to, left: { byKeys }, new each time it does }
  * opened(): the sheet has just been opened;  toNow(): one goes back to what is being said (a press on a sentence does)
  * keys:     { ArrowDown: () => … }, more keys while it is open
  * comes:    who comes from a search (`asked`) finds it open, at the words they came for
@@ -31,9 +32,9 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   const sheet = useRef(null);
   const place = useRef(null);
   const hold = useRef(null);
-  const evening = useEvening({ sheet, place, film: page.film });
+  const evening = useEvening({ sheet, place, film: page.film, lifts: page.lifts });
   const isOpen = evening.is === 'evening';
-  const { button, pressed, setOpen } = door;
+  const { button, pressed, left, setOpen, onLeave } = door;
   useLayoutEffect(() => {
     setOpen(isOpen);
     return () => setOpen(false);
@@ -42,19 +43,25 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   const open = (byKeys = false) => {
     const isNew = evening.is === 'day';
     evening.fall();
+    if (!sheet.current) return; // it has gone in the same moment (useEvening.js)
     hold.current.focus({ preventScroll: true, focusVisible: byKeys });
     if (isNew) opened?.();
   };
   const leave = (byKeys) => {
     if (find.isOpen && find.isOwn) find.close();
     evening.leave();
-    button.current.focus({ preventScroll: true, focusVisible: byKeys });
+    button.current?.focus({ preventScroll: true, focusVisible: byKeys });
   };
 
   const openNow = useRef(null);
+  const leaveNow = useRef(null);
   useLayoutEffect(() => {
     openNow.current = open;
+    leaveNow.current = leave;
   });
+  useEffect(() => {
+    if (left) queueMicrotask(() => leaveNow.current(left.byKeys));
+  }, [left]);
   // Once React has drawn it as it lies shut: it opens from there
   useEffect(() => {
     if (pressed) queueMicrotask(() => openNow.current(pressed.byKeys));
@@ -67,6 +74,8 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     const over = document.activeViewTransition?.finished ?? Promise.resolve();
     over.catch(() => {}).then(() => openNow.current());
   }, [asked, pieces]);
+
+  const askToLeave = onLeave ?? leave;
 
   const goOn = () => {
     if (film.isPlaying) return film.pause();
@@ -93,7 +102,7 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     keys.current = (e) => {
       if (e.defaultPrevented || e.target.closest('dialog')) return;
       const does = {
-        Escape: () => (find.isOpen && find.isOwn ? find.close() : leave(true)),
+        Escape: () => (find.isOpen && find.isOwn ? find.close() : askToLeave(true)),
         ...(!e.target.closest('button, input') && { ' ': goOn }),
         ...(!e.target.closest('input') && more),
       }[e.key];
@@ -110,5 +119,5 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   }, [isOpen]);
 
   const onFocus = useKeysBack({ film: page.film, isOpen, isThere: film.isOn, first: (focusVisible) => hold.current.focus({ preventScroll: true, focusVisible }) });
-  return { given, pieces, now, marks, looked, isFinding, sheet, place, hold, onFocus, evening, isOpen, leave, goOn, press };
+  return { given, pieces, now, marks, looked, isFinding, sheet, place, hold, onFocus, evening, isOpen, leave: askToLeave, goOn, press };
 }

@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { placeIn, useKept } from '#components/talks/kept.js';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
+import { fetched } from '#lib/fetched.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
 import { partOf, startAt, timesOf } from '#lib/talks/times.js';
+import { listAddress } from './theater/step.js';
 import { keepPlace, useReturn } from './useReturn.js';
-import { fetched, useAllTalks, useTexts } from './useTalksData.js';
+import { useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
 const listeners = new Set();
@@ -23,8 +25,11 @@ const follow = (tell) => {
 /** push: a step of its own, which Back undoes;  state: { topic, searching, fromBar, begun, more, newer, rested }, kept with the step
     (and what useReturn keeps there) */
 function write(address, push, state) {
+  const now = window.history.state;
   if (push) window.history.pushState(state, '', address);
-  else window.history.replaceState({ ...window.history.state, ...state }, '', address);
+  // The theater lies over the list, and the address is its own
+  else if (now?.under) window.history.replaceState({ ...now, ...state, under: address }, '');
+  else window.history.replaceState({ ...now, ...state }, '', address);
   listeners.forEach((tell) => tell());
 }
 
@@ -64,7 +69,7 @@ const SHORT_LIST = 24;
 export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Tags, Cards, More, Bar }) {
   const where = useSyncExternalStore(
     follow,
-    () => window.location.pathname + window.location.search,
+    listAddress,
     () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
   );
   // How many "Show more talks" has added, and "Show newer talks": kept with the step, so coming back

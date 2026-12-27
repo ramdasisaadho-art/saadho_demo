@@ -3,7 +3,7 @@ import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import evening from './evening.webp?url';
 import { SAYS } from './talks.js';
-import { AtFoot } from './UnderFilm.jsx';
+import { AtFoot } from './signs.jsx';
 import './valley.css';
 
 /** A band of the theater's own painting, its lamp lit: what one goes into, seen before one is there. */

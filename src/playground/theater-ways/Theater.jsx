@@ -5,12 +5,14 @@ import { OpenCircle } from '#components/talks/OpenCircle.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { Said } from '#components/talks/read/sheet/Said.jsx';
 import { useHandAtRest } from '#components/talks/read/sheet/useHandAtRest.js';
+import { LEAVES_MS } from '#components/talks/read/sheet/useRoomLight.js';
 import { useWordsAlong } from '#components/talks/read/sheet/useWordsAlong.js';
 import { useSaying } from '#components/talks/read/useSaying.js';
+import { lightAt } from '#components/talks/read/valley/hours.js';
+import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import { timeOf } from '#lib/talks/tell.js';
-import { NIGHT, ValleyNight } from './evening.js';
 import { SAYS, readWords } from './talks.js';
 import '#components/talks/read/sheet/skies.css';
 import '#components/talks/read/sheet/reading-sheet.css';
@@ -46,13 +48,14 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
     if (pieces && isOpen) put(latest.current.now);
   }, [pieces, isOpen, put]);
 
-  // It becomes evening once the video plays here. Until then it stands at the hour it begins at
+  // It becomes evening once the video plays here. Until then it stands at the hour it begins at. One leaves it into the day, as on the talk's
+  // page; but back into the band or the card it goes as it is
   const [isEvening, setEvening] = useState(false);
   const [hasSetOut, setHasSetOut] = useState(begins === 0);
-  const goesOn = isOpen ? film.isPlaying : isEvening;
+  const goesOn = isOpen ? film.isPlaying : isEvening && opens !== 'light';
   if (goesOn !== isEvening) setEvening(goesOn);
   if (goesOn && !hasSetOut) setHasSetOut(true);
-  const [out, setOut] = useState({ isNight: begins > 0.55, turns: 0 });
+  const [sky, setSky] = useState(() => lightAt(begins));
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -77,10 +80,10 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
       aria-label={`${SAYS.theater}: ${talk.title}`}
       popover="manual"
       className={cx('theater reading reading-sky reading-sky--flow', `theater--${opens}`, isOpen && 'is-open', isAtRest && 'is-at-rest', film.isPlaying && 'is-playing')}
-      data-sky={out.isNight ? 'dusk' : 'valley'}
-      style={{ '--night': NIGHT, '--theater-turns': `${out.turns}ms`, ...(from && { '--from': `inset(${from.top}px ${from.right}px ${from.bottom}px ${from.left}px round ${from.round})` }) }}
+      data-sky={sky}
+      style={from && { '--from': `inset(${from.top}px ${from.right}px ${from.bottom}px ${from.left}px round ${from.round})` }}
     >
-      <ValleyNight isNight={isEvening} isSoon onSetOut={setOut} {...(!hasSetOut && { at: begins })} />
+      <ValleyNight isNight={isEvening} isSoon lasts={isOpen ? undefined : LEAVES_MS} onLight={setSky} {...(!hasSetOut && { at: begins })} />
       <div className="reading-sky__all">
         <div className="reading-sky__film" ref={place} />
         <div className="reading-sky__row reading__hand">

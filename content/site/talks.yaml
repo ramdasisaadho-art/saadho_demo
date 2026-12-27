@@ -328,6 +328,19 @@ read:
   # Draft: once it has been seen to its end
   again: Play again
 
+  # In the theater opened from the list, in the place of his words: while they are on their way, and if they don't come
+  coming: His words are on their way.
+  lost: His words could not be fetched just now. The video goes on.
+
+# From the list of talks straight into the theater, where his words run beside the video over the valley. Drafts
+theater:
+  # On the small sign beside the one that plays
+  name: Theater
+  # Under a video that plays in the list
+  goOn: Go on in the theater
+  # Read aloud, before the talk's title
+  watch: Watch in the theater
+
 # Sharing a talk (the feature "share"), or a line of what is said in it, and the talk from a moment ("line")
 sharing:
   share: Share

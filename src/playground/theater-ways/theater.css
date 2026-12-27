@@ -1,9 +1,7 @@
 /* The theater over the list of talks (Theater.jsx). Its room is the talk page's own (room.css, flow-sheet.css); here is what is another:
-   it is shown in the browser's top layer, how it comes over the page, and when its words take the evening's colours.
-     --theater-turns   so long after the evening has set out its ground is as dark as its words are light
-     --from            what it opens out of, as a clip-path */
+   it is shown in the browser's top layer, and how it comes over the page.
+     --from   what it opens out of, as a clip-path */
 .theater.reading {
-  --inks-turn: var(--dur-slow) var(--ease-tone) max(0ms, var(--theater-turns) - var(--dur-slow) / 2);
   width: 100vw;
   height: 100dvh;
   max-width: none;
@@ -52,7 +50,7 @@
 
 /* ---------- The film, while it is over the page ----------
    A popover has a look of its own by the browser: none of it is wanted */
-.film[data-lifted] {
+.face__box[data-lifted] {
   --sign-light: 0;
   position: fixed;
   inset: 0 auto auto 0;
@@ -63,6 +61,6 @@
   transform-origin: 0 0;
 }
 
-.film[data-lifted] .face__length {
+[data-lifted] .face__length {
   opacity: 0;
 }

@@ -1,20 +1,9 @@
-import { cx } from '#lib/cx.js';
-import { SAYS } from './talks.js';
-import { TheaterIcon } from './TheaterIcon.jsx';
-import { AtFoot, UnderFilm } from './UnderFilm.jsx';
-import './signs.css';
+import { TheaterSign } from '#sections/Talks/theater/TheaterSign.jsx';
+import { TheaterAtFoot, UnderFilm } from '#sections/Talks/theater/UnderFilm.jsx';
 
-/** Beside the play sign its smaller brother, which leads into the theater. The newest talk, large, has its name written on it; on
-    the others the name comes out of it as a pointer comes near. */
-function Beside({ enter, way, isLead, talk }) {
-  return (
-    <button type="button" ref={way} className={cx('signs__way t-meta', isLead && 'signs__way--named')} aria-label={`${SAYS.watch}: ${talk.title}`} onClick={enter}>
-      <TheaterIcon />
-      <span className="signs__name">
-        <span>{SAYS.theater}</span>
-      </span>
-    </button>
-  );
-}
+/* The site's own, given what this piece's cards know of a press */
+const Sign = ({ talk, isLead, enter, way }) => <TheaterSign talk={talk} isNamed={isLead} ref={way} onClick={enter} />;
+const Under = ({ talk, enter, way, readOn }) => <UnderFilm talk={talk} way={{ ref: way, onClick: enter }} onRead={readOn} />;
+export const AtFoot = ({ talk, enter }) => <TheaterAtFoot talk={talk} way={{ onClick: enter }} />;
 
-export const signs = { name: 'signs', near: '.signs__way', On: Beside, Under: UnderFilm, Foot: AtFoot };
+export const signs = { name: 'signs', near: '.theater-sign', On: Sign, Under, Foot: AtFoot };

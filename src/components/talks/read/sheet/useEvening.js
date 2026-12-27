@@ -14,49 +14,44 @@ const KEYBOARD = 120;
  * stylesheet's (reading-sheet.css).
  *
  * sheet: the night;  place: the empty room for the film on it;  film: the film on the page. All refs
+ * lifts: how the film is taken up and moved, where its page isn't a talk's own (onThePage, below; another's: src/sections/Talks/theater/inTopLayer.js)
  * Returns { is: 'day' | 'evening' | 'leaving', fall(), leave() }. Meanwhile the page is held where it is and all of it but the
  * night and the film is out of reach.
  * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.
  */
-export function useEvening({ sheet, place, film }) {
+export function useEvening({ sheet, place, film, lifts = onThePage }) {
   const [is, set] = useState('day');
   const now = useRef('day');
   const held = useRef(null);
   const aim = useRef('');
 
+  /** Drawn at once, and with it all that was waiting to be drawn, which may take the sheet away. Returns whether it is still there. */
   const become = useCallback((next) => {
     now.current = next;
     flushSync(() => set(next));
-  }, []);
+    return Boolean(sheet.current);
+  }, [sheet]);
 
-  /** Where the film goes, from where it lies on the page. */
-  const measured = useCallback(() => {
-    const to = place.current.getBoundingClientRect();
-    const { middle, y, w, scale } = restOf(film.current);
-    // Within its own scale, and like it from the middle of its top
-    return `translate(${(to.left + to.width / 2 - middle) / scale}px, ${(to.top - y) / scale}px) scale(${to.width / w / scale})`;
-  }, [place, film]);
+  /** Where the film goes. */
+  const measured = useCallback(() => lifts.to(film.current, place.current.getBoundingClientRect()), [place, film, lifts]);
 
   const lift = useCallback(() => {
-    const box = film.current;
-    const covered = headerOver(restOf(box).y);
-    box.dataset.lifted = '';
-    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', clipPath: `inset(${covered}px 0 0)` });
-    box.getBoundingClientRect(); // it sets out from there
-  }, [film]);
+    lifts.up(film.current);
+    film.current.getBoundingClientRect(); // it sets out from there
+  }, [film, lifts]);
 
   const putDown = useCallback(() => {
     aim.current = '';
-    delete film.current.dataset.lifted;
-    Object.assign(film.current.style, { zIndex: '', clipPath: '', transform: '', transition: '' });
-  }, [film]);
+    lifts.down(film.current);
+  }, [film, lifts]);
 
   const fall = useCallback(() => {
-    if (now.current === 'evening') return;
+    // One that has gone since it was asked for would hold the page, with nobody there to let it go
+    if (now.current === 'evening' || !sheet.current) return;
     const isNew = now.current === 'day';
     const box = film.current;
     held.current = holdPage([sheet.current, box]);
-    become('evening');
+    if (!become('evening')) return;
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
         if (now.current !== 'evening') return;
@@ -80,15 +75,14 @@ export function useEvening({ sheet, place, film }) {
     if (now.current !== 'evening') return;
     const box = film.current;
     held.current.reach();
-    become('leaving');
+    if (!become('leaving')) return;
     let gone;
     if (prefersReducedMotion()) {
       gone = box.style.transform ? box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: 'ease' }).finished.then(putDown) : null;
     } else {
       Object.assign(box.style, {
         transition: 'transform calc(var(--dur-bloom) * 0.85) var(--ease-fold), clip-path calc(var(--dur-bloom) * 0.85) var(--ease-fold)',
-        transform: 'none',
-        clipPath: `inset(${headerOver(restOf(box).y)}px 0 0)`,
+        ...lifts.home(box),
       });
       gone = afterTransitions(box, itself(box));
     }
@@ -98,7 +92,7 @@ export function useEvening({ sheet, place, film }) {
       putDown();
       become('day');
     });
-  }, [sheet, film, become, putDown]);
+  }, [sheet, film, lifts, become, putDown]);
 
   // The window is given another size, a phone is turned, its keyboard comes, the page was still on its way as it was
   // held: the film goes along at once
@@ -144,10 +138,9 @@ export function useEvening({ sheet, place, film }) {
         held.current.scroll();
       }
       now.current = 'day';
-      delete box.dataset.lifted;
-      box.removeAttribute('style');
+      lifts.down(box);
     };
-  }, [film]);
+  }, [film, lifts]);
 
   return { is, fall, leave };
 }
@@ -164,11 +157,34 @@ function restOf(el) {
   return { middle: x + el.offsetWidth / 2, y, w: el.offsetWidth, scale: Number(getComputedStyle(el).scale) || 1 };
 }
 
+/**
+ * How a film is taken up from its page, and goes from there: up(box), taken over the page where it lies; to(box, rect), the transform that
+ * takes it there; home(box), what it has where it came from; down(box), the page's again. This is a talk's own page's: nothing its film stands
+ * in has layers of its own, so it lies over all of it by its z-index.
+ */
+const onThePage = {
+  up(box) {
+    const { clipPath } = this.home(box);
+    box.dataset.lifted = '';
+    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', clipPath });
+  },
+  to(box, { left, top, width }) {
+    const { middle, y, w, scale } = restOf(box);
+    // Within its own scale, and like it from the middle of its top
+    return `translate(${(left + width / 2 - middle) / scale}px, ${(top - y) / scale}px) scale(${width / w / scale})`;
+  },
+  home: (box) => ({ transform: 'none', clipPath: `inset(${headerOver(restOf(box).y)}px 0 0)` }),
+  down(box) {
+    delete box.dataset.lifted;
+    Object.assign(box.style, { zIndex: '', clipPath: '', transform: '', transition: '' });
+  },
+};
+
 /** How much of something that begins at y lies under the header. */
-const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) - y);
+export const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) - y);
 
 /** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
-    scroll(), once the night is gone, as a scroll bar may come with it. */
+    scroll(), once the night is gone, as a scroll bar may come with it, and the browser's own bar is the page's again. */
 function holdPage(apart) {
   const root = document.documentElement;
   const wide = root.clientWidth;
@@ -197,11 +213,11 @@ function holdPage(apart) {
   return {
     reach() {
       off.forEach((el) => (el.inert = false));
-      if (theme) theme.content = day;
     },
     scroll() {
       root.style.overflow = '';
       document.body.style.paddingRight = '';
+      if (theme) theme.content = day;
     },
   };
 }

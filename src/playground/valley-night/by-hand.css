@@ -1,15 +1,11 @@
-/* The valley, and under it the way through its evening (ByHand.jsx) */
+/* The valley, and under it the way through its evening (ByHand.jsx), in the colours one reads by (skies.css, of components/talks/read/sheet) */
 .by-hand {
   --peaks: 50cqh;
   position: relative;
   height: 100dvh;
   overflow: clip;
-  color: var(--ink);
-  transition: color var(--dur-slow) var(--ease-tone);
-}
-
-.by-hand.is-night {
-  color: var(--cream-light);
+  color: var(--lit);
+  transition: var(--light-turns);
 }
 
 .by-hand__way {
@@ -24,5 +20,5 @@
 .by-hand__way > input {
   width: min(420px, 60vw);
   height: 44px;
-  accent-color: var(--ochre);
+  accent-color: var(--sign);
 }

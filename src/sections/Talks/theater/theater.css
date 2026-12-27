@@ -1,0 +1,21 @@
+/* A card's film while it lies in the theater over the list (inTopLayer.js). A popover has a look of its own by the browser: none of it is wanted */
+.face__box[popover] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 0 0;
+}
+
+/* Its card keeps its room */
+.face__film:has(> [data-lifted]) {
+  aspect-ratio: 16 / 9;
+}
+
+/* What it says in its corner goes with its sign */
+[data-lifted] .face__length {
+  opacity: 0;
+}

@@ -25,6 +25,12 @@
   --paper-3: #e8dbc6;      /* deeper sand, placeholders */
   --paper-sheet: #faf6ef;  /* a sheet laid over the page: the header's open sheet, drop cards */
   --paper-painted: #fef2dc; /* the sheet the footer's valley is painted on (PAPER in saadho-animations/footer/build.py) */
+  /* …and as its evening goes on: late light, rose, the blue hour, night. Its paintings are made with these (assets/paintings/valley/paint/),
+     so a page that lies on one runs into the painting unseen */
+  --valley-late: #fcd8b4;
+  --valley-rose: #c2838b;
+  --valley-violet: #503c5f;
+  --valley-night: #19152c;
   /* The warm peach paper the dawn paintings come to: the night's daybreak at the flow's foot
      and the poem's mountains (Mahashivratri, ref/paintings), between their #FADDC3 and
      #FDDEBF; the dawn surface (Section) is this, so the two meet on it unseen */

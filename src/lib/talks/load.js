@@ -44,5 +44,11 @@ export const transcriptsToRead = ({ id, language }, transcripts, two) => [id, tw
   .filter((one) => one && one.state !== 'off')
   .map((one) => ({ language: one.language, isRaw: one.state === 'raw', lines: one.lines.map(readLine) }));
 
+/**
+ * The talks of a list, where the few with nothing to read say so (`isUnread`): they have no way into the theater.
+ * transcripts, two: as above
+ */
+export const withUnread = (talks, transcripts, two) => talks.map((talk) => (transcriptsToRead(talk, transcripts, two).length ? talk : { ...talk, isUnread: true }));
+
 /** A date as YAML gives it, a Date or its text → "2026-12-08". */
 const day = (date) => (date instanceof Date ? date.toISOString() : String(date)).slice(0, 10);

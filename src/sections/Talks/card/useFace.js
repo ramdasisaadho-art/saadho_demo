@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useTalkFilm } from '#components/talks/useTalkFilm.js';
+import { usePlaying } from '#components/talks/usePlaying.js';
 import { afterTransitions } from '#lib/motion.js';
 import { beginsWith } from '#lib/talks/tell.js';
 import { useIsCut } from './useIsCut.js';
@@ -9,12 +9,14 @@ import { useIsCut } from './useIsCut.js';
  * the details are read and goes on from the same second, and where the keyboard goes.
  * talk, goOn:      the talk, and { from, done } where its film was left part way
  * isOpen, onTurn:  which face is up, and what a press asks for, where another says so; else the card keeps it itself
- * Returns what FaceCard takes, and for the design itself: isOpen, turn (onClick), door: a ref for what opens it,
+ * Returns what FaceCard takes, and for the design itself: playing: how its film plays (usePlaying), box: a ref to what
+ * holds that, isOpen, turn (onClick), door: a ref for what opens it,
  * says, isCut: a ref to the place its first words have on the closed card, and whether they are more than that has room for;
  * told: a ref for the words that are read, and onward: for those that go on beside them, where they do.
  */
 export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   const card = useRef(null);
+  const box = useRef(null);
   const door = useRef(null);
   const told = useRef(null);
   const onward = useRef(null);
@@ -26,7 +28,8 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   // Reduced motion: what would travel is out of sight while it changes place
   const [isTurning, setTurning] = useState(false);
   const { says, isCut } = useIsCut(beginsWith(talk));
-  const { film, ...place } = useTalkFilm(talk);
+  const playing = usePlaying(talk);
+  const { film, ...place } = playing.film;
 
   function turn() {
     hadFocus.current = card.current.contains(document.activeElement);
@@ -66,7 +69,7 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   }, [isTurning, isOpen]);
 
   usePlaces(card);
-  return { talk, card, door, told, onward, says, isCut, isOpen, isTurning, turn, film: { film, ...place, ...(!film.on && goOn) } };
+  return { talk, card, box, playing, door, told, onward, says, isCut, isOpen, isTurning, turn, film: { film, ...place, ...(!film.on && goOn) } };
 }
 
 /** Where what moves goes to: the film onto what stands for it in the corner (.face__rest), told as how far (--x, --y)

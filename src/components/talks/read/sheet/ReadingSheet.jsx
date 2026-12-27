@@ -14,10 +14,10 @@ import './reading-sheet.css';
  * The sheet over the page on which what is said is read, and the film finds its place. What is on it is the design's.
  * reading: useReadingSheet's;  className: the design's own;  children: what is on the sheet
  * isAway: one reads elsewhere than where he is: what is pressed doesn't go to rest, the way back is among it
- * sky, night: what it is read under (skies.css), and the dark at that painting's top, if it has one
+ * sky: the light one reads by (skies.css)
  * other, isOther: a second place for the film (useFilmPlaces.js)
  */
-export function ReadingSheet({ reading, isAway = false, sky = 'valley', night, className, style, other, isOther, children }) {
+export function ReadingSheet({ reading, isAway = false, sky = 'day', className, style, other, isOther, children }) {
   const { given, sheet, place, onFocus, isOpen } = reading;
   const { words, film, find } = given;
   useFilmPlaces({ sheet, place, other, box: given.page.film, isOther, isOpen });
@@ -33,7 +33,7 @@ export function ReadingSheet({ reading, isAway = false, sky = 'valley', night, c
       inert={!isOpen}
       className={cx('reading', className, isOpen && 'is-open', isAtRest && 'is-at-rest', isWoken && 'is-woken', film.isPlaying && 'is-playing', find.isOpen && 'is-finding')}
       data-sky={sky}
-      style={{ '--night': night, ...style }}
+      style={style}
       onFocus={onFocus}
     >
       {children}
@@ -102,13 +102,3 @@ export const ToNow = ({ reading, onBack, className, children, ref }) => (
     {children ?? reading.given.words.toNow}
   </button>
 );
-
-/** The painting it is read under, drawn as wide as the design says. Its light waits until it is there, on a slow line too. */
-export function Valley({ painting, className }) {
-  const [isThere, setThere] = useState(false);
-  return (
-    <div className={cx('reading__valley', isThere && 'is-there', className)}>
-      <img ref={(img) => img?.complete && setThere(true)} src={painting.src} alt="" decoding="async" onLoad={() => setThere(true)} />
-    </div>
-  );
-}

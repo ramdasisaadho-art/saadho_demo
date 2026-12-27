@@ -5,14 +5,17 @@ import { say, timeOf } from '#lib/talks/tell.js';
 import { OpenCircle } from '../../OpenCircle.jsx';
 import { useTalksContext } from '../../TalksContext.js';
 import { FindIn } from '../FindIn.jsx';
-import { Hold, Leave, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
+import { ValleyNight } from '../valley/ValleyNight.jsx';
+import { Hold, Leave, Other, ReadingSheet, ToNow } from './ReadingSheet.jsx';
+import { useRoomLight } from './useRoomLight.js';
 import { WordButton } from './WordButton.jsx';
 import './room.css';
 
 /**
- * The room in which a talk is read: the film, what is pressed in one row at its foot, the words, and the footer's valley, which
- * nothing lies on. The ring stands in the middle of the row and never moves; what comes and goes (the field that finds, the way
- * back) has places of its own at the head and the foot of the words, where nothing gives way to it.
+ * The room in which a talk is read: the film, what is for it in a row at its foot, the words, with what is for them at their head, and
+ * the footer's valley, which nothing lies on. The ring stands in the middle of the row and never moves; what comes and goes (the field
+ * that finds, the way back) has places of its own at the head and the foot of the words, where nothing gives way to it.
+ * As he speaks it becomes evening over the valley, and night (useRoomLight.js).
  * name:     the design's (FlowSheet.jsx is the page's; the playground's `reading-sky` has others)
  * open:     useOpenRoom's
  * isAway:   one reads elsewhere while he goes on;  onBack(): back to him
@@ -23,24 +26,25 @@ import './room.css';
  */
 export function Room({ name, open, isAway, onBack, room, flows, labels, over, children }) {
   const { reading, here } = open;
-  const { words, find, sky = 'valley' } = reading.given;
-  const { painting, night } = useTalksContext().words.skies[sky];
+  const { words, find } = reading.given;
+  const { sky, valley } = useRoomLight(reading);
   return (
-    <ReadingSheet reading={reading} isAway={isAway} sky={sky} night={night} className={cx('reading-sky', `reading-sky--${name}`)}>
-      <Valley painting={painting} className="reading-sky__valley" />
+    <ReadingSheet reading={reading} isAway={isAway} sky={sky} className={cx('reading-sky', `reading-sky--${name}`)}>
+      <ValleyNight {...valley} className="reading-sky__valley" />
       <div className="reading-sky__all">
         <div className="reading-sky__film" ref={reading.place} />
         <Row open={open} labels={labels ?? words} />
+        <ForWords reading={reading} />
         {over}
-        <div className="reading-sky__words">
-          <div className={cx('reading-sky__room', flows && 'reading-sky__room--flows')} ref={room} data-said-room>
-            {children}
-          </div>
+        <div className="reading-sky__words" data-share-in="screen">
           {find.isOpen && (
             <div className="reading-sky__field arrive">
               <FindIn words={words} find={find} line />
             </div>
           )}
+          <div className={cx('reading-sky__room', flows && 'reading-sky__room--flows')} ref={room} data-said-room>
+            {children}
+          </div>
           <div className="reading-sky__back">
             {isAway && !find.isOpen && <ToNow reading={reading} onBack={onBack} />}
             {!isAway && here.left !== null && !find.isOpen && <GoOn reading={reading} here={here} />}
@@ -52,31 +56,52 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
   );
 }
 
-/** What is pressed, in three groups: at the film's left edge what is for the words (finding one, the other language), in the middle
-    the ring between its arrows, at the right edge how far he has come. What changes its length grows into the room between them. */
+/** What is for the film: sharing the talk, the ring between its arrows, and how far he has come. The ring is in the middle; where the rest
+    stands is the stylesheet's, and what changes its length grows into the room between. */
 function Row({ open: { reading, step, canStep }, labels }) {
-  const { words, find, PlayFace = OpenCircle } = reading.given;
+  const { shareTalk, PlayFace = OpenCircle } = reading.given;
   return (
-    <div className="reading-sky__row reading__hand" data-yields>
-      <div className="reading-sky__for-words">
-        <WordButton className="reading-sky__find" ref={find.button} icon={<PenIcon name="search" />} aria-expanded={find.isOpen} onClick={find.isOpen ? find.close : find.open}>
-          {words.find}
-        </WordButton>
-        <Other reading={reading} />
+    <div className="reading-sky__row reading__hand" data-share-in="screen">
+      <div className="reading-sky__for-film">
+        {shareTalk && <ShareTalk onPress={shareTalk} />}
+        <Time {...reading.given} />
       </div>
-      <div className="reading-sky__hold">
+      <div className="reading-sky__hold" data-yields>
         <Arrow by={-1} label={labels.before} isOut={!canStep(-1)} onPress={step} />
         <Hold reading={reading} Face={PlayFace} />
         <Arrow by={1} label={labels.next} isOut={!canStep(1)} onPress={step} />
       </div>
-      <Time {...reading.given} />
     </div>
   );
 }
 
+/** What is for his words: finding one, and the other language. Beside the film it is the head of their column, and the field opens in its
+    place; where they run under the film it stands in the row, right over them. */
+function ForWords({ reading }) {
+  const { words, find } = reading.given;
+  return (
+    <div className="reading-sky__for-words reading__hand" data-yields>
+      <WordButton className="reading-sky__find" ref={find.button} icon={<PenIcon name="search" />} aria-expanded={find.isOpen} onClick={find.isOpen ? find.close : find.open}>
+        {words.find}
+      </WordButton>
+      <Other reading={reading} />
+    </div>
+  );
+}
+
+/** Shares the talk; its panel comes out of it (../../useSharePanel.js). */
+const ShareTalk = ({ onPress }) => {
+  const { sharing } = useTalksContext().words;
+  return (
+    <WordButton className="reading-sky__share" icon={<PenIcon name="share" />} aria-label={sharing.talk} aria-expanded={false} data-yields onClick={(e) => onPress(e.currentTarget)}>
+      {sharing.share}
+    </WordButton>
+  );
+};
+
 /** Where he is, and how long it all is: "10:59 / 12:12". */
 const Time = ({ film, talk }) => (
-  <span className="reading-sky__time t-meta" aria-hidden="true">
+  <span className="reading-sky__time t-meta" aria-hidden="true" data-yields>
     <span className="reading-sky__now">{timeOf(film.isOver ? talk.seconds : (film.second ?? 0))}</span>
     <span className="reading-sky__of">{timeOf(talk.seconds)}</span>
   </span>

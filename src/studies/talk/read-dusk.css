@@ -109,6 +109,11 @@
   outline-color: var(--sign);
 }
 
+/* There is one play button, the night's: the film's own, and what it says beside it, go while it lies there (useEvening.js) */
+[data-lifted] {
+  --sign-light: 0;
+}
+
 /* What stands in the night: over a phone's keyboard, as much as it leaves (useEvening.js) */
 .read-dusk__all {
   position: absolute;

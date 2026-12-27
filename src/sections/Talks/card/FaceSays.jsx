@@ -1,0 +1,25 @@
+import { cx } from '#lib/cx.js';
+import { UnderFilm } from '../theater/UnderFilm.jsx';
+import { FaceFirst } from './FaceFirst.jsx';
+import './face-says.css';
+
+/**
+ * What stands under the title of a closed card: the first lines of what the talk tells, and while its film plays, in their place and no
+ * higher, the ways on from there. way: useTheater's; without one the first lines stay
+ */
+export function FaceSays({ face, way }) {
+  const first = <FaceFirst face={face} />;
+  if (!way) return first;
+  const { talk, isOpen, turn, playing } = face;
+  const { isOn } = playing;
+  return (
+    <div className={cx('face-says', isOn && 'is-on-film')}>
+      <div className="face-says__first" inert={isOn}>
+        {first}
+      </div>
+      <div className="face-says__ways" inert={!isOn || isOpen}>
+        <UnderFilm talk={talk} way={{ ...way, ref: isOn && !isOpen ? way.ref : undefined }} onRead={turn} />
+      </div>
+    </div>
+  );
+}

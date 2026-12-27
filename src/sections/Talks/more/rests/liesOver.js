@@ -8,8 +8,8 @@ function stays(el) {
 const isSeen = (el) => !el.closest('[inert]') && el.checkVisibility({ visibilityProperty: true });
 
 /**
- * Whether something lies open over the page: a sheet, or what was opened from something that stays on the screen (a menu, the
+ * Whether something lies open over the page: a sheet, the theater, or what was opened from something that stays on the screen (a menu, the
  * years or the subjects in the bar), or a field there that one is about to type in. What opens in its place on the page, as a
  * card or the footer's links do, doesn't.
  */
-export const liesOver = () => [...document.querySelectorAll('dialog[open], [aria-expanded="true"], input:focus')].some((el) => el.matches('dialog') || (isSeen(el) && stays(el)));
+export const liesOver = () => [...document.querySelectorAll('dialog[open], [role="dialog"], [aria-expanded="true"], input:focus')].some((el) => el.matches('dialog') || (isSeen(el) && stays(el)));

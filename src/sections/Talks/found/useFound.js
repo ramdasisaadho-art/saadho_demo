@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { fetched } from '#lib/fetched.js';
 import { passes } from '#lib/talks/filters.js';
 import { byKind, onlyIn, surer, together } from '#lib/talks/places.js';
 import { makeSearch } from '#lib/talks/search.js';
-import { fetched } from '../useTalksData.js';
 
 /* The search (lib/talks/search.js), made once from what it needs, and what is said (said.js) */
 let search = null;

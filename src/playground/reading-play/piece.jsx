@@ -8,7 +8,7 @@ import './piece.css';
 const draw = (Face) => ({ go, state, on, ...film }) => {
   const next = film.second ? (film.isPlaying ? 'held' : 'later') : (film.isPlaying ? 'paused' : 'playing');
   return (
-    <div className="reading-play" data-sky={on === 'night' ? 'dusk' : 'valley'}>
+    <div className="reading-play" data-sky={on === 'night' ? 'night' : 'day'}>
       <PlayRing Face={Face} film={film} of={talk.seconds} words={pageWords.read} onPress={() => go(next)} />
     </div>
   );

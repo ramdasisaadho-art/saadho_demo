@@ -25,6 +25,7 @@ It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` show
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
+| `shareTalk(button)` | shares the talk, on the same panel; `undefined` while that is switched off |
 | `talk` | the talk: its `title`, how long it is (`seconds`) |
 | `page` | `{ film, about, sill, isLow, isAlone, setAlone(true) }`: refs to the film and to what the talk is about, for a movement; the place under the film that stays, for `ToNow`; the film stays and is as small as it gets; and the film and what is said alone on the page (below) |
 
@@ -87,44 +88,51 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
   back. `setAlone(false)` brings it back where the reader was. Give a way out, and let Esc be one. For the header's
   place too: `useNavGives` (`src/nav/useNavGives.js`).
 - **What the share panel comes to lie over gives way to it,** so that no line is cut in two: `data-yields="lines"` on a line of
-  what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it.
+  what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it. It stands on the edges of what has
+  `data-share-in` round its button; on a sheet, which doesn't scroll, that says `data-share-in="screen"`, and it keeps within the window.
 
 ## Reading on a sheet over the page
 
-The page's own way, and one that other designs can stand on: `?read=sky-dusk` in the studies, and those in the playground's
-`reading`. On the page is only the door, with the sentence being said. The sheet is
+The page's own way, and one that other designs can stand on: `?read=sky-times` in the studies, and those in the playground's
+`reading` and `reading-sky`. On the page is only the door, with the sentence being said. The sheet is
 drawn, its painting and its code asked for, as a hand or the keyboard comes near the door (`Doored.jsx`), so someone who only
 watches carries none of it. A design decides what lies on the sheet: `doored(MySheet)` is a `Read`.
 
 - `useReadingSheet(given, …)`: opening and closing, the film's way there and back, the sentences (`pieces`, `now`), the word
   looked for, the other language, the keyboard. It hands the keyboard on, and takes it back from YouTube's player
   (`useKeysBack.js`). `comes`: who comes from a search finds it open.
-- `<ReadingSheet reading={reading} sky="valley">`: the sheet. In it the design puts an empty box where the film is to lie
+- `<ReadingSheet reading={reading}>`: the sheet. In it the design puts an empty box where the film is to lie
   (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and pause, the field that finds, the other
   language, the ways back.
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
-  `reading-sheet.css`).
+  `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-waits`, `--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
-- The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`): the valley. Those of dusk come from
-  `src/studies/StudyTalk.astro`.
 - `useWordLight`: the light on the word being said.
 
-**The light.** Every colour on the sheet is one of eight in `sheet/skies.css`, by day (`data-sky="valley"`) and as the light has gone
-(`dusk`). The sheet's `sky` says which; changed while it is open, all of them go over together in `--turns`. So what is drawn on it
-takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and has no `transition: color` of its own, which would lag behind: how lit or how
-near a thing is, is a number, and that has the transition (`sentence.css`, `room.css`).
+**The light.** Every colour on the sheet is one of those in `sheet/skies.css`, and has a tone for each of five lights: `day`, `late`, `rose`,
+`violet`, `night`. The sheet's `sky` says which it is; changed while it is open, all of them go over together, and between ink and cream in a
+third of a second, for halfway there nothing can be read. So what is drawn on it takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and
+has no `transition: color` of its own, which would lag behind: how lit or how near a thing is, is a number, and that has the transition
+(`sentence.css`, `room.css`).
 
 ### The room
 
 What the page's own way is made of (`sheet/FlowSheet.jsx`), and the playground's `reading-sky` has other designs of. The film, one row at its
 foot, the words, and the footer's valley, which nothing lies on.
 
-- `Room` draws it. The row has three groups: for the words (`find`, the other language) at the film's left edge, the ring between its arrows
-  exactly in the middle, and how far he has come at the right edge. The ring never moves: the sides are as wide as each other, and what
-  changes its length (a language's name, the time) grows into the room between them. It goes by its own width, not the window's: under
-  560px the magnifier says it alone; under 440px the language stands at the right edge, in place of the time. What comes and goes (the
-  field that finds, the ways back) has places of its own at the words' head and foot. Its measures are at the top of `room.css`.
+- `Room` draws it, with what is pressed in two groups: one for the film (sharing the talk, the ring between its arrows, how far he has come),
+  one for his words (`find`, the other language).
+  - Where the words stand beside the film each has its own place. The film's is the row at its foot: sharing at the left edge, the time at
+    the right. The words' is the head of their column, on the line of the way out; the field that finds opens in its place, out of the
+    magnifier, and the other language gives way to it.
+  - Where they run under the film the row lies right over them and holds both: sharing and the time at the left, the language and the
+    magnifier at the right, and the field opens under it.
+  - The ring is exactly in the middle and never moves: the sides are as wide as each other, and what changes its length (a language's name,
+    the time) grows into the room between them. The row goes by its own width, not the window's: under 600px its signs stand without their
+    words; under 440px the time has no end, and beside sharing and another language it isn't told.
+  - Both go to rest while one only listens. With sharing switched off the time takes its place at the left edge.
+  - What comes and goes (the field, the ways back) has places of its own at the words' head and foot. The measures are at the top of `room.css`.
 - `useFlow`: words that run through the room; `Said` and `Sentence` are those words. The lit one rests at one height (`--rest`); the first of
   them begin higher, and one too long for the room ends where it can still be read (`--holds`). How they move is `useWordsAlong`.
 - `useHere`, `useOpenRoom`: one place in the talk for the film and the words, so that they never part by accident:
@@ -145,7 +153,27 @@ Space plays and pauses; Esc shuts the field, then the sheet.
   stand in the middle, each stands over its sentence, and there are more of them, for few lines are in sight. A press on one plays its sentence.
   They are hidden from a screen reader: the sentence's button says the time already.
 
-**The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
+### The evening
+
+As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 14 seconds; one
+stops, and in 9 it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what comes at
+which hour, and `/playground/valley-night` shows it by itself.
+
+- It sets out at the press itself, before the film has begun. Only a pause and the end turn it back, from where it is: not a film that waits,
+  an arrow, a sentence, the other language or the field that finds.
+- Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
+  while the film goes home, and only then the sheet goes (`--lingers`, `reading-sheet.css`).
+- Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or at a press on play, but
+  always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
+- Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
+- A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
+- **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The
+  tones of each moment are in `paint/evening.mjs`, the ground they lie on in `src/styles/theme.css` (`--valley-late` …): changed there, the
+  pictures are to be painted again.
+
+## The rules a design keeps
+
+Those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays
 it. The bottom bar covers the foot of a phone and of a window up to 1023px. Look at it at 390, 660, 890, 1265 and 1440,
 in Hindi too, whose letters are taller, and with a talk of more than an hour.

@@ -8,25 +8,6 @@
   margin-top: 2px;
 }
 
-.under-video .btn {
-  --pen: 19px;
-  gap: 10px;
-  padding-inline: 16px 18px;
-}
-
-.under-video .word-button,
-.at-foot {
+.under-video .word-button {
   color: var(--clay-600);
-}
-
-/* Where there is no room for the word beside the small film the sign says it alone */
-@container (max-width: 439.9px) {
-  .at-foot {
-    min-width: 44px;
-  }
-
-  .at-foot .word-button__words {
-    position: absolute;
-    clip-path: inset(50%);
-  }
 }
