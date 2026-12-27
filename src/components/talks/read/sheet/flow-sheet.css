@@ -160,7 +160,7 @@
   }
 
   /* The other language isn't in the row: however short that is, the time has its room */
-  .reading-sky--flow .reading-sky__row .reading-sky__for-film > .reading-sky__share + .reading-sky__time {
+  .reading-sky--flow .reading-sky__all > .reading-sky__row .reading-sky__for-film > .reading-sky__share + .reading-sky__time {
     display: inline;
   }
 

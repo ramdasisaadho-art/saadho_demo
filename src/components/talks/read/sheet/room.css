@@ -352,11 +352,11 @@
   }
 }
 
-/* On a phone there is room for two things at a side, close to each other, and the time stands without its end; beside another language
-   the ring's bead alone says where he is */
+/* On a phone there is room for two things at a side, close to each other, and the time stands without its end; where there are sharing
+   and another language, the ring's bead alone says where he is */
 @container (width < 440px) {
   .reading-sky__of,
-  .reading-sky__row:has(~ .reading-sky__for-words .reading__other) .reading-sky__time {
+  .reading-sky__row:has(~ .reading-sky__for-words .reading__other) .reading-sky__share + .reading-sky__time {
     display: none;
   }
 }

@@ -129,7 +129,7 @@ foot, the words, and the footer's valley, which nothing lies on.
     magnifier at the right, and the field opens under it.
   - The ring is exactly in the middle and never moves: the sides are as wide as each other, and what changes its length (a language's name,
     the time) grows into the room between them. The row goes by its own width, not the window's: under 600px its signs stand without their
-    words; under 440px the time has no end, and with another language there it isn't told.
+    words; under 440px the time has no end, and beside sharing and another language it isn't told.
   - Both go to rest while one only listens. With sharing switched off the time takes its place at the left edge.
   - What comes and goes (the field, the ways back) has places of its own at the words' head and foot. The measures are at the top of `room.css`.
 - `useFlow`: words that run through the room; `Said` and `Sentence` are those words. The lit one rests at one height (`--rest`); the first of
