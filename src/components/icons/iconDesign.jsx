@@ -1,13 +1,10 @@
 import { useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 
 // A page's drawings can appear in different islands, including a footer that hydrates
 // after the choice was made. The built page always uses the original component.
 let designs = {};
-const listeners = new Set();
-const follow = (listener) => {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-};
+const { follow, tell } = followers();
 const original = () => null;
 
 export const useIconDesign = import.meta.env.DEV
@@ -16,7 +13,7 @@ export const useIconDesign = import.meta.env.DEV
 
 export function showIconDesigns(next) {
   designs = next;
-  listeners.forEach((listener) => listener());
+  tell();
 }
 
 /** A study may supply a drawing for a particular use, leaving its button and behaviour intact. */
