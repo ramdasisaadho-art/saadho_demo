@@ -1,0 +1,55 @@
+/* A thread down the words' margin, with a time on it every half a minute (ReadThread.jsx) */
+.read-thread {
+  position: relative;
+}
+
+.read-thread > .said {
+  position: static;
+}
+
+.read-thread__line {
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--read-thread-off, 29px));
+  width: 0;
+}
+
+.read-thread__time {
+  position: absolute;
+  translate: -50% 0;
+  color: var(--quiet);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+.read-thread__figures {
+  font-size: var(--type-meta-size);
+  font-variant-numeric: oldstyle-nums tabular-nums;
+}
+
+/* From each to the next, a stroke of the brush laid down once and again; it parts for the figures */
+.read-thread__time::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 1px);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: calc(var(--read-thread-to) - 100% - 2px);
+  background: color-mix(in srgb, var(--quiet) 45%, transparent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 480' preserveAspectRatio='none'%3E%3Cpath d='M2.4 0C1.6 60 2 120 2.6 180 3.2 250 2 310 1.8 380 1.7 420 2.2 450 2.4 480L3.8 480C4 440 3.4 410 3.6 370 3.8 310 4.4 250 3.8 180 3.4 120 3.2 60 3.8 0Z'/%3E%3C/svg%3E") 0 0 / 3px 480px repeat-y;
+  pointer-events: none;
+}
+
+.reading-sky--flow .reading-sky__room:has(> .read-thread) {
+  --bleed: 54px;
+}
+
+@media (max-width: 599px) {
+  .reading-sky--flow:has(.read-thread) {
+    --words-w: calc(100vw - 104px);
+  }
+
+  .read-thread__line {
+    --read-thread-off: 26px;
+  }
+}

@@ -6,31 +6,35 @@ import { langOf, say, timeOf } from '#lib/talks/tell.js';
 import { useCutToFit } from './useCutToFit.js';
 import './found-line.css';
 
-/** How much of what is quoted stands before the word. */
-const BEFORE = 0.4;
+/** How much of what is quoted stands before the word: little enough that it is on the first line of them. */
+const BEFORE = 0.3;
 
-/** What a line begins with, by the kind of what was found. */
+/** What stands over the words, by the kind of what was found. */
 export function leadOf({ kind, at }, { found: { card } }) {
   return { question: card.asked, description: card.described, said: say(card.saidAt, { time: timeOf(at ?? 0) }), subject: card.on }[kind];
 }
 
 /**
  * The words that were found, as they stand in the talk or in what is written of it: two lines, cut between two words,
- * and what they are in a word before them.
+ * and over them, in a word, what they are. Where that needs no saying they have its line too.
  * tells:    { kind, text, marks, at } (told.js)
  * children: what stands at the end of the last line there is room for, whether words reach it or not (--end-room is kept)
  */
 export function FoundLine({ tells, id, className, children }) {
   const { words } = useTalksContext();
   const { kind, text, marks } = tells;
-  const cut = useCutToFit(text, 130);
-  const isVoice = kind === 'question' || kind === 'said';
+  const lead = leadOf(tells, words);
+  const cut = useCutToFit(text, lead ? 140 : 210);
   return (
     <div className={cx('found-line', `found-line--${kind}`, className)}>
-      <p className={cx('found-line__place', isVoice ? 't-statement-s' : 't-body-s')} id={id}>
+      <p className="found-line__place t-body-s" id={id}>
         <span className="found-line__text" ref={cut.ref}>
-          {kind === 'question' && <Ornament name="flame" className="found-line__flame" />}
-          {leadOf(tells, words) && <span className="found-line__lead t-meta">{leadOf(tells, words)} </span>}
+          {lead && (
+            <span className="found-line__lead t-meta">
+              {kind === 'question' && <Ornament name="flame" className="found-line__flame" />}
+              {lead}{' '}
+            </span>
+          )}
           <span lang={langOf(text)}>
             <Marked text={text} marks={marks} most={cut.most} before={Math.round(cut.most * BEFORE)} />
           </span>

@@ -14,9 +14,8 @@ import { marksIn, pieceAt, piecesOf } from '#components/talks/read/piecesOf.js';
 import { useEvening } from '#components/talks/read/sheet/useEvening.js';
 import { useKeysBack } from '#components/talks/read/sheet/useKeysBack.js';
 import { useSaying } from '#components/talks/read/useSaying.js';
-import { useWordsAlong } from './useWordsAlong.js';
+import { useWordsAlong } from '#components/talks/read/sheet/useWordsAlong.js';
 import '#components/talks/read/sheet/skies.css';
-import './dusk.css';
 import './read-dusk.css';
 import './skies.css';
 

@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { pieceAt } from '#components/talks/read/piecesOf.js';
-import { useSteps } from '#components/talks/read/sheet/useSteps.js';
-import { useOpenRoom } from './useOpenRoom.js';
+import { useSteps } from '../reading/useSteps.js';
+import { useOpenRoom } from '#components/talks/read/sheet/useOpenRoom.js';
 
 /**
  * Words that stand still and give way to the next, a sentence or a paragraph at a time. While he speaks they go along with him,

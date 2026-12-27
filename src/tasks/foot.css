@@ -1,0 +1,91 @@
+/* What one can do with a task (Foot.jsx): at the foot of the window, as the playground's tools are, whatever is above it */
+.foot {
+  position: sticky;
+  z-index: var(--z-studies);
+  bottom: 0;
+  margin-inline: calc(-1 * var(--side));
+  padding: 11px var(--side);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.foot__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foot--writes {
+  position: fixed;
+  right: 0;
+  left: var(--beside);
+  display: grid;
+  margin-inline: 0;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.foot__field {
+  --grows-pad: 12px 18px;
+  min-height: 104px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease-tone), box-shadow var(--dur) var(--ease-tone), min-height var(--dur-slow) var(--ease);
+}
+
+@starting-style {
+  .foot__field {
+    min-height: calc(104px - 64px * var(--motion));
+  }
+}
+
+.foot__field:focus-within {
+  border-color: var(--clay-500);
+  box-shadow: var(--ring-focus);
+}
+
+.foot__quiet {
+  min-height: 40px;
+  padding-inline: 12px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+}
+
+.foot__quiet:hover {
+  color: var(--ink);
+}
+
+.foot__kept {
+  margin-left: auto;
+}
+
+.foot__held {
+  color: var(--ink-2);
+}
+
+@media (max-width: 700px) {
+  .foot--writes {
+    left: 0;
+  }
+}
+
+/* What the fixed one covers; at once as much as it is at first, so the page doesn't shrink under it for a moment */
+.foot__room {
+  min-height: 180px;
+}
+
+/* A phone: all of it in one row */
+@media (max-width: 430px) {
+  .foot__row {
+    gap: 8px;
+  }
+
+  .foot__way.btn {
+    padding-inline: 17px;
+  }
+
+  .foot__quiet {
+    padding-inline: 6px;
+  }
+}

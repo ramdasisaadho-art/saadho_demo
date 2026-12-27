@@ -18,8 +18,9 @@ const follow = (l) => {
 /** The address, '/playground/button?state=near', as it changes. */
 export const useAddress = () => useSyncExternalStore(follow, () => window.location.pathname + window.location.search);
 
-export function go(address) {
-  if (address !== window.location.pathname + window.location.search) window.history.pushState(null, '', address);
+/** isStep: false goes there in the place of where one is, with no way back to it. */
+export function go(address, { isStep = true } = {}) {
+  if (address !== window.location.pathname + window.location.search) window.history[isStep ? 'pushState' : 'replaceState'](null, '', address);
   tell();
 }
 

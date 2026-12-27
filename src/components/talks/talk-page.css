@@ -261,6 +261,9 @@
   color: var(--cream-light);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+  /* It goes with the sign (film.css) */
+  opacity: var(--sign-light, 1);
+  transition: opacity var(--dur) var(--ease-tone);
 }
 
 .talk-page__asked {

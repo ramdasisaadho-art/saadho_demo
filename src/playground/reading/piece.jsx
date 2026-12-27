@@ -1,6 +1,5 @@
 import { ReadLeaf } from './ReadLeaf.jsx';
 import { ReadMist } from './ReadMist.jsx';
-import { ReadSky } from '#components/talks/read/ReadSky.jsx';
 import { ReadSun } from './ReadSun.jsx';
 import { ReadTide } from './ReadTide.jsx';
 import { StandIn } from '../tools/shared/StandIn.jsx';
@@ -14,16 +13,14 @@ const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...pro
 
 export default {
   part: ['talk/reading'],
-  tab: 'The first five',
+  tab: 'The first ones',
   names: {
-    sky: 'One sentence in the open sky',
     sun: 'Film left, words right',
     mist: 'A list of lines in the mist',
     leaf: 'Two pages of a book',
     tide: 'Film large, one line under it',
   },
-  picked: 'sky',
-  uses: { sky: '/talks/the-mask-has-become-your-identity' },
+  uses: {},
   tile: { state: 'playing' },
   on: ['paper'],
   states: {
@@ -41,5 +38,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { sky: read(ReadSky), sun: read(ReadSun), mist: read(ReadMist), leaf: read(ReadLeaf), tide: read(ReadTide) },
+  versions: { sun: read(ReadSun), mist: read(ReadMist), leaf: read(ReadLeaf), tide: read(ReadTide) },
 };

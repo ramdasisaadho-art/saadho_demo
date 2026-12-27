@@ -1,0 +1,30 @@
+/* The tasks of a tab as lines (TaskList.jsx) */
+.task-list__area + .task-list__area {
+  margin-top: 16px;
+}
+
+.task-list__name {
+  padding: 4px 10px;
+  color: var(--ink-3);
+}
+
+.task-list__one {
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+  transition: background-color var(--dur) var(--ease-tone), color var(--dur) var(--ease-tone);
+}
+
+.task-list__unsent {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  /* It is right over it */
+  .task-list[data-one] {
+    display: none;
+  }
+
+  .task-list__one {
+    padding-block: 11px;
+  }
+}

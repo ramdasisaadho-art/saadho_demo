@@ -8,7 +8,9 @@
 
 .read-paragraph {
   --type-highlight-lh: 1.48;
-  transition: translate var(--dur-slow) var(--ease);
+  transition:
+    translate var(--dur-slow) var(--ease),
+    --sentence-full var(--dur-bloom) var(--ease-tone);
 }
 
 .read-paragraph:lang(hi) {
@@ -16,7 +18,7 @@
 }
 
 .read-paragraph.is-full {
-  --sentence-ink: var(--read);
+  --sentence-full: 1;
 }
 
 .is-finding .read-paragraph {

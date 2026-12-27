@@ -68,7 +68,8 @@
   box-shadow: none;
 }
 
-.find-in--bare .find-in__words:focus-visible {
+/* That line says that one writes there */
+:is(.find-in--bare, .find-in--line) .find-in__words:focus-visible {
   outline: none;
 }
 

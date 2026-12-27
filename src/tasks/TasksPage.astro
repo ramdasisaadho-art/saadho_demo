@@ -1,0 +1,10 @@
+---
+import PlaygroundLayout from '../playground/tools/PlaygroundLayout.astro';
+import Board from './Board.jsx';
+
+/** /tasks: what waits to be reviewed, what is being worked on and what is done (AGENTS.md, 10). Only while you work (astro.config.mjs). */
+---
+
+<PlaygroundLayout title="Tasks">
+  <Board client:only="react" />
+</PlaygroundLayout>

@@ -21,7 +21,7 @@ BUILT := http://localhost:$(PREVIEW_PORT)
 PAGES := $(sort $(patsubst content/pages/%.mdx,%,$(shell find content/pages -name '*.mdx')))
 
 .DEFAULT_GOAL := help
-.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies talk talks-import talks-stills talks-transcripts
+.PHONY: help dev open mahashivratri naad satsang study html check test looks looks-save logs stop archive-app archive-studies tasks talk talks-import talks-stills talks-transcripts
 
 help:
 	@echo "Saadho: make <name>"
@@ -30,6 +30,7 @@ help:
 	@printf '  %-16s %s\n' mahashivratri 'Open the Mahashivratri page'
 	@printf '  %-16s %s\n' naad 'Open the Panchakshari Naad Sadhana page'
 	@printf '  %-16s %s\n' satsang 'Open the Satsang page (a draft)'
+	@printf '  %-16s %s\n' tasks 'What was said on the task board (/tasks) and has no answer yet'
 	@printf '  %-16s %s\n' study 'Try other designs on a page: make study P=programs/panchakshari'
 	@echo
 	@printf '  %-16s %s\n' html 'Write the finished pages into html/, list them and open them'
@@ -74,6 +75,9 @@ mahashivratri naad satsang: open
 study: P := $(or $(P),programs/mahashivratri)
 study: server
 	@$(OPEN) $(SITE)/study/$(P)
+
+tasks:
+	@node src/tasks/server/unanswered.js
 
 # ---------- The finished pages ----------
 

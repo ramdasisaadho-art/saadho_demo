@@ -9,13 +9,23 @@
   height: var(--line-h, 5px);
   background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
   /* Two and a half times as long as the line: its clear end lies over it at rest, its full one once it is drawn */
-  mask: linear-gradient(90deg, #000 40%, transparent 60%) calc(100% * (1 - var(--near, 0)) * var(--motion)) 0 / 250% 100% no-repeat;
+  --uncovers: linear-gradient(90deg, #000 40%, transparent 60%) calc(100% * (1 - var(--near, 0)) * var(--motion)) 0 / 250% 100% no-repeat;
+  mask: var(--uncovers);
   opacity: var(--near, 0);
   pointer-events: none;
   /* It is drawn on, and goes by light where it stands */
   transition:
     opacity var(--dur) var(--ease-tone),
     mask-position calc(var(--dur-slow) * var(--near, 0)) var(--ease-calm) calc(var(--dur) * (1 - var(--near, 0)));
+}
+
+/* The same stroke, in the colour of the words */
+.brush-line--ink {
+  background: currentcolor;
+  mask:
+    var(--uncovers),
+    var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  mask-composite: intersect;
 }
 
 @starting-style {
