@@ -1,7 +1,7 @@
 /* What a talk is about, as two leaves of a small book (AboutBook.jsx), as wide as the film over them */
 .about-book-page {
   /* The first look holds the film and a whole sentence of his, in the lowest window too: the film gives way to it */
-  --film-under: 174px;
+  --film-under: 184px;
   --film-keeps: 46svh;
   --page-least: 640px;
   --words-w: 100%;
@@ -236,7 +236,7 @@
     display: grid;
     /* The words on the left end where they end, those on the right begin on one edge: with less room before the line than
        after it, it stands in the middle of what is seen between them */
-    grid-template-columns: minmax(0, 5fr) 20px 5px 36px minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) 28px 5px 34px minmax(0, 6fr);
   }
 
   .about-book__right {
