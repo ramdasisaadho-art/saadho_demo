@@ -31,6 +31,7 @@ const importPanel = () => import('./SharePanel.jsx');
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
  * About: the design of what it is about, given all that about/README.md says
  * Read:  the design of reading what is said, given all that read/README.md says
+ * PlayFace: an optional drawing for the reader's play button, so it can change while the sheet stays open
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
  * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; null: the still is as before
  * said:  the languages what is said can be read in: [{ language, isRaw, begins }];  lines: the words, as Astro built them
@@ -52,7 +53,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, Next = NextOpens, AtEnd = HushMoon, forNext }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, PlayFace, Next = NextOpens, AtEnd = HushMoon, forNext }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -102,7 +103,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const holdsRead = isRead && Boolean(Read.hasDoor);
   const drawRead = (Door) => (
     <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
-      <Read {...reading} Door={Door} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
+      <Read {...reading} Door={Door} PlayFace={PlayFace} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );
   const tools = { talk, share, nearShare: fetchPanel };

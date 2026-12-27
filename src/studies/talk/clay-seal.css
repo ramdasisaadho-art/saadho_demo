@@ -1,0 +1,176 @@
+/* A light touch leaves the seal tilted. Pressing it down squares the impression.
+   The button supplies --runs, its press and --at, the fraction already heard. */
+.clay-seal {
+  --seal-shadow: color-mix(in srgb, var(--clay-500) 58%, var(--bark));
+  --lean: calc(6 * var(--dur-settle));
+  --glint: calc(5 * var(--dur-settle));
+  --rest: calc(4 * var(--dur-settle));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.clay-seal__stamp,
+.clay-seal__play,
+.clay-seal__stop {
+  transform-origin: 50px 50px;
+}
+
+.clay-seal__stamp {
+  transition: transform var(--dur-unfold) var(--ease-calm);
+}
+
+.clay-seal[data-mode='playing'] .clay-seal__stamp {
+  transform: rotate(calc(5deg * var(--motion)));
+}
+
+.clay-seal[data-mode='paused'] .clay-seal__stamp {
+  transform: rotate(calc(2deg * var(--motion)));
+}
+
+.clay-seal:is([data-mode='ready'], [data-mode='stopped']) {
+  transform-origin: center;
+  animation: seal-lean var(--lean) var(--ease-tone) infinite var(--runs);
+}
+
+@keyframes seal-lean {
+  0%, 55%, 100% { transform: none; }
+  25% { transform: rotate(calc(1.6deg * var(--motion))) scale(calc(1 + .022 * var(--motion))); }
+}
+
+/* The cutout recedes into the clay. The two strokes open from opposite ends. */
+.clay-seal__play,
+.clay-seal__pause path {
+  transition: transform var(--dur-fold) var(--ease-calm), opacity var(--dur) var(--ease-tone);
+}
+
+.clay-seal__pause path {
+  opacity: 0;
+  transform-origin: 41px 34px;
+  transform: translateX(calc(5px * var(--motion))) scaleY(calc(1 - .8 * var(--motion)));
+}
+
+.clay-seal__pause path + path {
+  transform-origin: 59px 66px;
+  transform: translateX(calc(-5px * var(--motion))) scaleY(calc(1 - .8 * var(--motion)));
+}
+
+.clay-seal[data-mode='playing'] .clay-seal__play {
+  opacity: 0;
+  transform: scale(calc(1 - .42 * var(--motion))) rotate(calc(9deg * var(--motion)));
+}
+
+.clay-seal[data-mode='playing'] .clay-seal__pause path {
+  opacity: 1;
+  transform: none;
+}
+
+/* A wash of light passes through the pigment, leaving the paper cutouts clear. */
+.clay-seal__light {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.clay-seal__light rect {
+  animation: seal-light var(--glint) var(--ease-tone) infinite paused;
+}
+
+.clay-seal[data-mode='playing'] .clay-seal__light {
+  opacity: 1;
+}
+
+.clay-seal[data-mode='playing'] .clay-seal__light rect {
+  animation-play-state: var(--runs);
+}
+
+@keyframes seal-light {
+  0% { transform: translateX(0) skewX(-21deg); }
+  60%, 100% { transform: translateX(calc(202px * var(--motion))) skewX(-21deg); }
+}
+
+/* The fine gold edge stays at the same place through a pause. Reduced motion:
+   the edge and the fleck are put at the new time without a slide. */
+.clay-seal__progress,
+.clay-seal__ember,
+.clay-seal__wait,
+.clay-seal__stop {
+  opacity: 0;
+}
+
+.clay-seal__progress {
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.clay-seal:is([data-mode='playing'], [data-mode='paused']) .clay-seal__progress {
+  opacity: 1;
+}
+
+.clay-seal__line {
+  transform-origin: 21px 83px;
+  transform: scaleX(var(--at));
+}
+
+.clay-seal__place {
+  transform: translateX(calc(58px * var(--at)));
+}
+
+.clay-seal__line,
+.clay-seal__place {
+  transition: transform calc(var(--dur-slow) * var(--motion)) linear;
+}
+
+.clay-seal[data-seeking] :is(.clay-seal__line, .clay-seal__place) {
+  transition: transform calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold);
+}
+
+.clay-seal[data-mode='paused'] .clay-seal__ember {
+  transform-origin: 21px 83px;
+  animation: seal-pulse var(--rest) var(--ease-tone) infinite var(--runs);
+}
+
+.clay-seal[data-waiting] .clay-seal__wait {
+  transform-origin: 50px 50px;
+  animation: seal-pulse var(--dur-settle) var(--ease-tone) infinite var(--runs);
+}
+
+@keyframes seal-pulse {
+  0%, 100% { opacity: 0; }
+  45% {
+    opacity: .42;
+    transform: scale(calc(1 + .24 * var(--motion)));
+  }
+}
+
+/* The last impression holds for a moment. Lifting the stamp leaves Play ready. */
+.clay-seal[data-mode='stopped'] .clay-seal__stop {
+  animation: seal-print var(--dur-settle) var(--ease-calm);
+}
+
+.clay-seal[data-mode='stopped'] .clay-seal__play {
+  animation: seal-return var(--dur-settle) var(--ease-calm);
+}
+
+@keyframes seal-print {
+  0%, 79%, 100% {
+    opacity: 0;
+    transform: scale(calc(1 - .36 * var(--motion)));
+  }
+  23%, 49% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes seal-return {
+  0%, 51% {
+    opacity: 0;
+    transform: scale(calc(1 - .26 * var(--motion))) rotate(calc(-8deg * var(--motion)));
+  }
+  88%, 100% {
+    opacity: 1;
+    transform: none;
+  }
+}

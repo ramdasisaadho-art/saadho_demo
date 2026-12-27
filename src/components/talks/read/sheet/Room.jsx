@@ -55,7 +55,7 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
 /** What is pressed, in three groups: at the film's left edge what is for the words (finding one, the other language), in the middle
     the ring between its arrows, at the right edge how far he has come. What changes its length grows into the room between them. */
 function Row({ open: { reading, step, canStep }, labels }) {
-  const { words, find } = reading.given;
+  const { words, find, PlayFace = OpenCircle } = reading.given;
   return (
     <div className="reading-sky__row reading__hand" data-yields>
       <div className="reading-sky__for-words">
@@ -66,7 +66,7 @@ function Row({ open: { reading, step, canStep }, labels }) {
       </div>
       <div className="reading-sky__hold">
         <Arrow by={-1} label={labels.before} isOut={!canStep(-1)} onPress={step} />
-        <Hold reading={reading} Face={OpenCircle} />
+        <Hold reading={reading} Face={PlayFace} />
         <Arrow by={1} label={labels.next} isOut={!canStep(1)} onPress={step} />
       </div>
       <Time {...reading.given} />
