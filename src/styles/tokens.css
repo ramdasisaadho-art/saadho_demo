@@ -359,14 +359,12 @@
   --motion: 1;
   /* Durations */
   --dur-press: 80ms;     /* a press sinking in */
+  --dur-go: 120ms;       /* words giving way, before others come in their place */
   --dur-quick: 180ms;    /* quick fades; the header's light at rest */
   --dur: 240ms;          /* hover colour */
   --dur-fold: 440ms;     /* a sheet folding away */
   --dur-unfold: 620ms;   /* a sheet unfolding */
   --dur-slow: 560ms;     /* reveals */
-  /* TODO(motion, low): improvement: two times that all follow have no name here. "Words give way before something comes" is 100 to 150ms by hand in sections/Talks/bar/{bar-pebble,pebble-field,
-     search-on-paper}.css, find/{place-doors,search-menu}.css and components/talks/share-panel.css: one --dur-go (120ms). And the press (--dur-press) goes by a bare `ease-out` in components/{arrow-list,avatar,
-     more-link,sign-out}.css and nav/header/nav-word.css, and by a curve of its own in components/button.css: one --press, as --unfold is. Then the site's tempo can be changed in one place. */
   --dur-draw: 340ms;     /* ink being drawn: a line under a link, an arrow, a hairline */
   --dur-release: 300ms;  /* letting go: a press coming back softly; an arrow leaning on and back */
   --dur-bloom: 900ms;    /* colour blooming into a photo */
@@ -397,12 +395,11 @@
   /* TODO(style, low): the two overshooting "springs" are anonymous: cubic-bezier(0.3, 1.7, 0.5, 1) in components/avatar.css (.icon-you) and (0.3, 2, 0.45, 1) in
      components/button.css (.btn--text .ink-line g) are one idea. Add --ease-spring here and use it in both (AGENTS.md 3). The other raw curves (avatar.css clip-paths,
      sections/Talks/find/bead-thread.css --pace, nav/**) are one-off choreography: give them a name on their root. */
+  /* A press sinking in, where it is written with its curve; where the change has one already, `transition-duration: var(--dur-press)` */
+  --press: var(--dur-press) ease-out;
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
   --unfold: var(--dur-unfold) var(--ease-unfold);
-  /* TODO(style, mid): 780ms with --ease-unfold also stands as numbers in sections/Talks/bar/bar-pebble.css (`.pebble.is-open[data-widens]`, --pace) and as
-     --hp-open in forms/sheet/unfold-sheet.css; sections/Talks/find/search-rise.css reads --widen. Make one token here (--dur-open: 780ms) and let the three read it,
-     so that "the sheet opens" and "the pebble gets wider" cannot drift apart: the pebble says it keeps the forms' sheet's times. */
-  --widen: 780ms var(--ease-unfold); /* the menu of every subject getting wider for a place: its words go a long way */
+  --widen: 780ms var(--ease-unfold); /* …and where it goes a long way: a form growing out of its button, a pill getting wider for what is in it */
   --fold: var(--dur-fold) var(--ease-fold);
   /* A bar's light (glass, paper, text) as a sheet unfolds beneath it: gentler than at rest;
      and as it folds, waiting for the sheet to fold first, then clearing gentlest of all.
