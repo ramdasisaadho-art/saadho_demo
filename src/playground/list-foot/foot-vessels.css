@@ -1,0 +1,164 @@
+/* A vessel for each year (FootVessels.jsx) */
+.foot-vessels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 8px;
+  padding-top: var(--section-head-gap);
+}
+
+.foot-vessels[data-full] {
+  padding-top: 24px;
+}
+
+.foot-vessels--none {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.foot-vessels__count {
+  color: var(--ink-3);
+}
+
+.vessel {
+  --gold: color-mix(in srgb, var(--pigment-gold) 34%, transparent);
+  position: relative;
+  flex: 0 1 70px;
+  display: grid;
+  min-width: 0;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--pigment-umber) 26%, transparent);
+  border-radius: var(--r-pill);
+  isolation: isolate;
+  transition:
+    flex-basis var(--unfold),
+    height var(--unfold),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.vessel[data-now] {
+  flex-basis: 380px;
+  height: 68px;
+  border-color: var(--clay-outline);
+}
+
+/* What stands in it, and, paler, what a press would add: each with a soft end */
+.vessel__gold,
+.vessel__gold::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--gold) calc(100% - 16px), transparent) 0 0 / calc(var(--to) * 100% + 16px * min(1, var(--to) * 100)) 100% no-repeat;
+  transition: background-size calc(var(--dur-settle) * 1.4) var(--ease-bloom);
+}
+
+.vessel__gold {
+  clip-path: inset(0 0 0 calc(var(--from) * 100%));
+}
+
+.vessel__gold::after {
+  content: '';
+  --gold: color-mix(in srgb, var(--pigment-gold) 20%, transparent);
+  background-size: calc(var(--next) * 100% + 16px) 100%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.vessel__on {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 26px;
+  color: var(--clay-600);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vessel__on > :first-child {
+  text-align: left;
+}
+
+.vessel__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vessel__count {
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.vessel__year {
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vessel :is(button, a):focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-pill);
+}
+
+.vessel:active {
+  background-color: color-mix(in srgb, var(--pigment-gold) 14%, transparent);
+}
+
+.vessel__on[aria-busy] .vessel__go {
+  animation: vessel-waits 1.8s var(--ease-tone) infinite alternate;
+}
+
+@keyframes vessel-waits {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (hover: hover) {
+  .vessel:hover {
+    --lean: 1;
+    border-color: var(--clay-600);
+  }
+
+  .vessel[data-now]:hover .vessel__gold::after {
+    opacity: 1;
+  }
+
+  .vessel__year:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* A phone: the large one has the first line, the others share the second */
+@media (max-width: 799px) {
+  .vessel {
+    flex: 1 1 0;
+    height: 46px;
+  }
+
+  .vessel[data-now] {
+    order: -1;
+    flex: 0 0 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .vessel__year {
+    --type-statement-s-size: var(--fs-sm);
+  }
+
+  .foot-vessels {
+    gap: 10px 4px;
+    margin-inline: calc(12px - var(--gutter));
+  }
+
+  .vessel__on {
+    padding-inline: 20px;
+  }
+}
