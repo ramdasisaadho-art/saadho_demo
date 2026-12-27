@@ -6,17 +6,19 @@ import { isTime, lastEntry, newFile, readForm, stateSaid, STATES, Unreadable, wi
 import { treeOf } from './tree.js';
 
 /*
-  The tasks on the disk: tasks/<name>.md, those put away in tasks/archive/, and their pictures in tasks/pictures/. All that
-  the board can do to them is here: `change` takes what is asked for apart, and nothing else reaches a file. It never deletes one, and
+  The tasks on the disk: tasks/<name>.md, those put away in tasks/archive/, and their pictures in tasks/pictures/; and the small pictures
+  of components in tasks/stills/<piece>/<version>.jpg, which are only shown from here. All that the board can do to the tasks is here: `change` takes what is asked for apart, and nothing else reaches a file. It never deletes one, and
   a name is only ever one of those that are there.
 */
 
 export const ARCHIVE = 'archive';
-/** Hidden, so it is never taken for a task: a file is written here first, then takes its place in one step. */
-const HALF_WRITTEN = '.being-written';
+/** Hidden, so it is never taken for a task: a file is written here first, then takes its place in one step. Each server has its own, since
+    those of several worktrees write in one folder. */
+const HALF_WRITTEN = `.being-written-${process.pid}`;
 const PLAIN_NAME = /^[\p{L}\p{N}_-]+$/u;
 const PLAIN_PICTURE = /^[\p{L}\p{N}_-][\p{L}\p{N}._ -]*$/u;
 const PICTURES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif' };
+const STILL = '.jpg';
 const MOST_WORDS = 8000;
 const MOST_TITLE = 160;
 
@@ -195,7 +197,22 @@ export function tasksIn(folder) {
     return path && { type: PICTURES[extname(file).toLowerCase()], bytes: readFileSync(path) };
   }
 
-  return { all, waits, change, picture };
+  /** The components' small pictures there are: { stills: { 'play-button/strings': when it was made } } */
+  function stills() {
+    const root = join(folder, 'stills');
+    const pieces = existsSync(root) ? readdirSync(root).filter((name) => statSync(join(root, name)).isDirectory()) : [];
+    const made = pieces.flatMap((piece) => readdirSync(join(root, piece)).filter((file) => file.endsWith(STILL))
+      .map((file) => [`${piece}/${file.slice(0, -STILL.length)}`, Math.round(statSync(join(root, piece, file)).mtimeMs)]));
+    return { stills: Object.fromEntries(made) };
+  }
+
+  /** The bytes of one of them; null where there is none: only what is in the list is ever opened. */
+  function still(piece, version) {
+    if (!Object.hasOwn(stills().stills, `${piece}/${version}`)) return null;
+    return { type: PICTURES[STILL], bytes: readFileSync(join(folder, 'stills', piece, version + STILL)) };
+  }
+
+  return { all, waits, change, picture, stills, still };
 }
 
 /** Words someone sent: text, not too long, without what can't be seen. */

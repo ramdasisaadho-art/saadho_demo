@@ -1,0 +1,10 @@
+---
+import PlaygroundLayout from '../playground/tools/PlaygroundLayout.astro';
+import App from './App.jsx';
+
+/** /board and all under it: the tasks and the live components in one place (README.md). Only while you work (astro.config.mjs). */
+---
+
+<PlaygroundLayout title="Board">
+  <App client:only="react" />
+</PlaygroundLayout>

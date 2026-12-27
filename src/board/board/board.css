@@ -1,0 +1,56 @@
+/* Four columns beside each other, or one of them where the window is a phone's (Board.jsx) */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.column__name {
+  color: var(--ink);
+}
+
+.column__none {
+  color: var(--ink-3);
+}
+
+.columns__names {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .columns {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .columns__names {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+
+  .columns__to {
+    min-height: var(--step);
+    color: var(--ink-3);
+  }
+
+  .columns__to[aria-current] {
+    color: var(--ink);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column:not([data-open]),
+  .column__name {
+    display: none;
+  }
+}

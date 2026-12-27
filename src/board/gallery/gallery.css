@@ -1,0 +1,15 @@
+/* The components as a gallery (Gallery.jsx) */
+.gallery + .gallery {
+  margin-top: 32px;
+}
+
+.gallery__page {
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.gallery__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 40vw), 1fr));
+  gap: 22px 20px;
+}

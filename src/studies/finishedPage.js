@@ -11,7 +11,7 @@ import './tool-bar.css';
   this page's study page at the same place, with its panel open; Playground, this page in the playground, which leads back
   to a part of it (showPart.js); Tasks, the board, with how many wait to be reviewed. Only while you work: astro.config.mjs puts this script on every page in `make dev`, so no page knows of it.
 */
-if (!onStudyPage() && !/^\/(playground|tasks)(\/|$)/.test(window.location.pathname) && offersStudies()) {
+if (!onStudyPage() && !/^\/(playground|tasks|board)(\/|$)/.test(window.location.pathname) && offersStudies()) {
   // A page of no sections (one that isn't found) has no study page
   const hasStudy = document.querySelector('#main .page-part');
   const bar = document.createElement('div');

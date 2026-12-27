@@ -1,4 +1,5 @@
 import { parse } from 'yaml';
+import { PAGES } from '../../playground/tools/places.js';
 
 /*
   The form of a task's file, tasks/<name>.md: what it says, read; and the few things the board changes in it. A change takes
@@ -8,6 +9,7 @@ import { parse } from 'yaml';
     title: Search results as cards
     state: review                               review, progress or done
     area: Talks
+    part: talks/found                           the part of the site it is about, as places.js has them; of one about none, left out
     changed: 2026-12-27 10:59
     links:
       - { name: Search for "anger", to: "/talks?q=anger" }
@@ -80,7 +82,15 @@ function list(data, key) {
   return all;
 }
 
-/** What a file says: { title, state, area, changed, links, pictures, ask, answers, words, feedback: [{ who, when, words }] } */
+/** The part a task is about. One there isn't takes nothing from the task: it is shown and written on as before, and says so. */
+function partOf(said) {
+  const [page, part, ...more] = said.split('/');
+  if (!said || (!more.length && Object.hasOwn(PAGES, page) && Object.hasOwn(PAGES[page].parts, part ?? ''))) return { part: said, oddPart: '' };
+  const parts = Object.hasOwn(PAGES, page) ? Object.keys(PAGES[page].parts).map((key) => `${page}/${key}`) : [];
+  return { part: '', oddPart: `It says it is about “${said}”, and the site has no such part. ${parts.length ? `There are ${parts.join(', ')}` : `It should begin with one of ${Object.keys(PAGES).join(', ')}, and a slash`}.` };
+}
+
+/** What a file says: { title, state, area, part, oddPart: what is wrong with its part, changed, links, pictures, ask, answers, words, feedback: [{ who, when, words }] } */
 export function readForm(source) {
   const parts = source.match(PARTS);
   if (!parts) throw new Unreadable('It should begin with its title and state, between two lines of three dashes.');
@@ -104,6 +114,7 @@ export function readForm(source) {
     title,
     state: data.state,
     area: text(data.area),
+    ...partOf(text(data.part)),
     changed: text(data.changed),
     links,
     pictures,

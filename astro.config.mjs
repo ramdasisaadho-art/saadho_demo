@@ -7,9 +7,10 @@ import { taskServer } from './src/tasks/server/answer.js';
 /**
  * The study pages (/study/…), where other designs are tried over a page's own, and the button on
  * each page that leads to its own; the playground (/playground/…), where a component stands by
- * itself; and the task board (/tasks), which reads and writes the files in tasks/: there while you
- * work (make dev, make study), and left out of the generated site (make html), so none of their
- * code or images go with it.
+ * itself; the task board (/tasks), which reads and writes the files in tasks/; and the one board that
+ * is to take the place of those two (/board, src/board/README.md): there while you work (make dev,
+ * make study), and left out of the generated site (make html), so none of their code or images go
+ * with it.
  */
 const studies = () => ({
   name: 'saadho-studies',
@@ -22,6 +23,8 @@ const studies = () => ({
       // Asked for by its name, not from a list made as the server starts: a new folder has its page at once
       injectRoute({ pattern: '/playground/[name]', entrypoint: './src/playground/tools/PiecePage.astro', prerender: false });
       injectRoute({ pattern: '/tasks', entrypoint: './src/tasks/TasksPage.astro' });
+      // Asked for by its address as it comes: a new card has its page at once
+      injectRoute({ pattern: '/board/[...path]', entrypoint: './src/board/BoardPage.astro', prerender: false });
       updateConfig({ vite: { plugins: [taskServer()] } });
       injectScript('page', "import '/src/studies/finishedPage.js';");
     },

@@ -1,6 +1,7 @@
-import { join } from 'node:path';
+import { sep } from 'node:path';
 import { CHANGED } from '../waits.js';
 import { Refused, tasksIn } from './files.js';
+import { tasksFolder } from './folder.js';
 
 /*
   The board's own small address on the dev server, /tasks/api: the page reads the tasks here, and what is pressed or written
@@ -9,6 +10,8 @@ import { Refused, tasksIn } from './files.js';
     GET  /tasks/api/all              every task
     GET  /tasks/api/waits            { waits }: how many are to be reviewed
     GET  /tasks/api/pictures/<file>
+    GET  /tasks/api/stills           the small pictures of components there are: { stills: { 'play-button/strings': when it was made } }
+    GET  /tasks/api/stills/<piece>/<version>
     POST /tasks/api/change           one change (files.js, change); answers as `all`, with the task's name
 */
 
@@ -34,6 +37,14 @@ function guard({ method, headers }) {
   if (method === 'POST' && !/^application\/json\b/i.test(headers['content-type'] ?? '')) throw new Refused('Changes are sent as JSON.', 415);
 }
 
+function decoded(part) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    throw new Refused('There is nothing here.', 404);
+  }
+}
+
 async function bodyOf(req) {
   const parts = [];
   let size = 0;
@@ -57,16 +68,23 @@ export function taskServer() {
     name: 'saadho-tasks',
     apply: 'serve',
     configureServer(server) {
-      const folder = join(server.config.root, 'tasks');
+      const folder = tasksFolder(server.config.root);
       const tasks = tasksIn(folder);
+      // In a worktree it is outside of what is watched
+      if (!folder.startsWith(server.config.root + sep)) server.watcher.add(folder);
 
       async function answer(req) {
         guard(req);
-        const [what, file] = req.url.slice(AT.length).split('?')[0].split('/');
+        const [what, ...named] = req.url.slice(AT.length).split('?')[0].split('/').map(decoded);
         const asked = `${req.method} ${what}`;
         if (asked === 'GET all') return tasks.all();
         if (asked === 'GET waits') return { waits: await tasks.waits() };
-        if (asked === 'GET pictures') return tasks.picture(decodeURIComponent(file ?? '')) ?? Promise.reject(new Refused('There is no such picture.', 404));
+        if (asked === 'GET stills' && !named.length) return tasks.stills();
+        if (asked === 'GET pictures' || asked === 'GET stills') {
+          const picture = what === 'stills' ? tasks.still(...named) : tasks.picture(named[0] ?? '');
+          if (!picture) throw new Refused('There is no such picture.', 404);
+          return picture;
+        }
         if (asked === 'POST change') {
           const name = tasks.change(await bodyOf(req));
           return { name, ...(await tasks.all()) };
@@ -92,7 +110,7 @@ export function taskServer() {
 
       let soon;
       server.watcher.on('all', (event, path) => {
-        if (!path.startsWith(folder) || path.includes('/.')) return;
+        if (!path.startsWith(folder + sep) || path.slice(folder.length).includes('/.')) return;
         clearTimeout(soon);
         soon = setTimeout(async () => server.environments.client.hot.send(CHANGED, { waits: await tasks.waits() }), TOGETHER);
       });
