@@ -132,7 +132,9 @@
     .goes-up .search-rise__every::before,
     .goes-up .search-rise__every .pen-icon,
     .goes-up :is(.search-rise__line, .search-rise__stop, .search-rise__said, .search-rise__every) {
-      animation: linear both;
+      /* Each by itself: the build would put `animation` and the timeline into one, which no browser reads */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: var(--from) var(--drawn);
     }

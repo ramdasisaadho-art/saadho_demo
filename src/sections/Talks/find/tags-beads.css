@@ -95,7 +95,10 @@
 @supports (animation-timeline: scroll()) {
   .goes-up .tags-beads > .bead-room {
     --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
-    animation: tags-beads-go linear both;
+    /* Each by itself: see search-rise.css */
+    animation-name: tags-beads-go;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(root);
     animation-range: calc(var(--stands) - 10px) calc(var(--stands) + 34px);
   }
