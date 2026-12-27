@@ -153,8 +153,8 @@ which hour, and `/playground/valley-night` shows it by itself.
   an arrow, a sentence, the other language or the field that finds.
 - Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
   while the film goes home, and only then the sheet goes (`--lingers`, `reading-sheet.css`).
-- Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, and let go once it is shut.
-  On a slow line the evening waits on its way for the next.
+- Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or at a press on play, but
+  always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
 - Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
 - **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The
