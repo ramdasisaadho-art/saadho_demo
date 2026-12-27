@@ -113,6 +113,6 @@ export function versionAbout(task, { versions }) {
 /** Whether a card is seen on a page of the site; null: on any. */
 export const isOn = ({ page: own, parts }, page) => !page || own === page || parts.some((part) => part.startsWith(`${page}/`));
 
-/** The card an address names: by its part, by another part of the same, or by one of its tasks. */
+/** The card an address names: by its part, or else by another part of the same, or by one of its tasks. */
 export const cardAsked = (cards, key) =>
-  cards.find((card) => card.key === key || card.parts.includes(key) || card.tasks.some(({ name }) => key === `task/${name}`));
+  cards.find((card) => card.key === key) ?? cards.find(({ parts, tasks }) => parts.includes(key) || tasks.some(({ name }) => key === `task/${name}`));

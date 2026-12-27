@@ -18,6 +18,16 @@ const tellOut = (what, detail) => {
   if (window.parent !== window) window.parent.dispatchEvent(new CustomEvent(`playground:${what}`, { detail: { ...detail, from: window } }));
 };
 
+/** What comes into sight in a frame scrolls its own window, and would take the page round it along: that stays where it is. */
+if (window.parent !== window) {
+  const { scrollIntoView } = Element.prototype;
+  Element.prototype.scrollIntoView = function comeIntoSight(how) {
+    const { scrollX: left, scrollY: top } = window.parent;
+    scrollIntoView.call(this, how);
+    window.parent.scrollTo({ left, top, behavior: 'instant' });
+  };
+}
+
 /**
  * A piece by itself, /playground/<name>?tools=0, as the address says (look.js): what every picture in the playground shows,
  * each in a frame of its own, so it is used as on a page, at a window's true width, and nothing of it reaches the others.
