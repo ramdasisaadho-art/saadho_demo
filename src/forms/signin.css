@@ -3,7 +3,7 @@
 .signin {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--section-title-gap);
   text-align: left;
 }
 
@@ -41,13 +41,6 @@
   }
 }
 
-.signin .field input,
-.signin .field select {
-  height: 46px;
-  border-radius: 12px;
-  border-width: 1px;
-}
-
 /* Switching between them, the field settles in where the other was */
 .signin__swap {
   animation: signin-in 460ms var(--ease) backwards;
@@ -64,18 +57,18 @@
   display: flex;
   align-items: center;
   flex: none;
-  height: 46px;
+  height: var(--field-h);
   padding: 0 18px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--field-r);
   background: var(--surface);
   color: var(--ink-2);
 }
 
-/* The other way in, under the field, from its edge */
+/* The other way in, under the field, from its edge: a thing of its own, so not as close as the field's words */
 .signin__switch {
   align-self: flex-start;
-  margin-top: 2px;
+  margin-top: var(--line-gap);
 }
 
 /* The terms, under the button */
@@ -98,14 +91,7 @@
   overflow-wrap: anywhere;
 }
 
-.signin .field__otp {
-  gap: 6px;
-}
-
-/* Smaller boxes, a smaller digit (geometry: form.css) */
 .signin .field__otp input {
-  height: 50px;
-  font-size: 1.25rem;
   transition:
     border-color 320ms var(--ease-tone),
     box-shadow 320ms var(--ease-tone),

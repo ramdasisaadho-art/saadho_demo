@@ -9,12 +9,12 @@
 }
 
 .hp-done__title {
-  margin-top: 16px;
+  margin-top: var(--section-text-gap);
   outline: none;
 }
 
 .hp-done__text {
-  margin-top: 12px;
+  margin-top: var(--section-text-gap);
   color: var(--ink-2);
 }
 
@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 22px;
+  margin-top: var(--form-part-gap);
   padding: 12px 0;
   border-block: 1px solid var(--line);
 }
@@ -51,6 +51,6 @@
 }
 
 .hp-done__note {
-  margin-top: 14px;
+  margin-top: var(--section-text-gap);
   color: var(--ink-3);
 }

@@ -184,8 +184,7 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
     if (e.key === 'Backspace' && !otp[i] && i > 0) otpRefs.current[i - 1]?.focus();
   };
 
-  // The form reads in the smaller body (.t-body-s); its parts wear their own roles
-  const cls = ['signin', 't-body-s', moved && 'signin--enter', leaving && 'is-leaving'].filter(Boolean).join(' ');
+  const cls = ['signin', moved && 'signin--enter', leaving && 'is-leaving'].filter(Boolean).join(' ');
 
   if (step === 'done') {
     return (

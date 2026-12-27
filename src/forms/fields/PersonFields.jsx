@@ -1,6 +1,5 @@
 import { memo } from 'react';
 import { COUNTRIES, DIAL } from '#lib/countries.js';
-import { cx } from '#lib/cx.js';
 import { PERSON_FIELDS } from '#lib/person.js';
 import { BirthField } from './BirthField.jsx';
 import { FieldChevron, InkField } from './InkField.jsx';
@@ -18,13 +17,12 @@ const CountryOptions = memo(function CountryOptions({ withDial }) {
 });
 
 /**
- * asks: what it asks for, in that order (lib/person.js); with `birth` among it, the rows lie a little closer
+ * asks: what it asks for, in that order (lib/person.js)
  * The rest is usePersonFields', and the words: content (content/forms/shared.yaml, `fields`)
  */
 export function PersonFields({ id, content, asks = PERSON_FIELDS, fields, values, errors, onChange, onPhoneBlur, onBirthBlur, first, hidden }) {
-  const many = asks.length > PERSON_FIELDS.length;
   return (
-    <fieldset className={cx('person-fields', many && 'person-fields--many')} hidden={hidden}>
+    <fieldset className="person-fields" hidden={hidden}>
       {asks.map((key) => {
         const fieldId = `${id}-${key}`;
         const { label, missing, invalid, ...parts } = content[key];
