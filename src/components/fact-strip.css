@@ -75,6 +75,8 @@
   color: var(--value-c);
 }
 
+/* TODO(style, low): both `.fact-strip__sub { margin-top … !important }` (here and in the phone rules below) only beat `.fact-strip dd { margin: 0 }`, which is
+   more specific: write the selector as `.fact-strip dd.fact-strip__sub` and drop the two !important. */
 .fact-strip__sub {
   margin-top: 6px !important;
   color: var(--sub-c);

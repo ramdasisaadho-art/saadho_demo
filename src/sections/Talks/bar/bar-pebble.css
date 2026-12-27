@@ -113,6 +113,10 @@
   pointer-events: none;
 }
 
+/* TODO(perf, mid): the paper is a fixed layer as wide as the window and 2,000px high (`--whole`, `height: var(--whole)`) whose `clip-path` is animated, so each opening of the pebble paints a
+   layer of several megabytes, and the shade beside it (`.pebble__shade`) changes `height`, `left` and `width` with a box-shadow, so layout and paint run on each frame; `.pebble__edge`
+   moves `left` and `right` too. Guess: fine on a laptop, a drop in frames on a phone. Make the paper as high as what is open (`--h`) and move it with `transform: scale`/`translate`
+   with the shadow and edge as children that do not resize, or measure and leave it. */
 /* ---------- The paper ---------- */
 .pebble__paper {
   position: fixed;
