@@ -1,0 +1,32 @@
+/* A few sentences in the open sky, going up as he speaks (ReadFlow.jsx) */
+.reading-sky--flow {
+  --rest: 0.25;
+}
+
+@media (min-width: 600px) and (min-height: 620px) {
+  .reading-sky--flow {
+    --words: 170px;
+    --words-w: max(var(--film-w), min(100vw - 48px, 620px));
+  }
+}
+
+/* The word that is looked for lies under the field, with the line before it */
+.reading-sky--flow.is-finding {
+  --rest: 0.38;
+}
+
+.read-flow {
+  --type-heading-lh: 1.42;
+  --type-heading-track: 0;
+  --between: 0.62em;
+  --apart: 0.62em;
+  text-align: center;
+}
+
+.read-flow li {
+  text-wrap: balance;
+}
+
+.read-flow:lang(hi) {
+  --type-heading-lh: 1.6;
+}
