@@ -12,7 +12,7 @@ export function MoreFoot({ words, talks, first, total, older, children }) {
   return (
     <div className="more-foot" data-part="more">
       {older && (
-        <Button variant="tint" onClick={older}>
+        <Button variant="tint" onClick={() => older()}>
           {words.list.more}
         </Button>
       )}

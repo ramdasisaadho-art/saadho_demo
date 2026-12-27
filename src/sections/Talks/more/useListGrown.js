@@ -11,8 +11,9 @@ const firstLink = (article) => article?.querySelector('a, button');
  *   again()  it is another list: the same, and the keyboard stays where it is
  * within: a ref to the list, which says by its scroll-margin how far under the header it comes
  * count:  how many articles it shows
+ * moves:  a design's own (README.md): how what came comes, once it stands in its place
  */
-export function useListGrown(within, count) {
+export function useListGrown(within, count, moves) {
   const asked = useRef(null);
   // The list may begin again just as it was: then only this has changed
   const [, tick] = useState(0);
@@ -28,6 +29,7 @@ export function useListGrown(within, count) {
     if (way === 'newer') window.scrollBy({ top: now[count - had].getBoundingClientRect().top - top, behavior: 'instant' });
     if (begins) within.current.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (way !== 'again') firstLink(now[{ older: had, newer: count - had - 1, begin: 0 }[way]])?.focus({ preventScroll: true });
+    if (way === 'older' || way === 'begin') moves?.current?.comes([...now].slice(way === 'older' ? had : 0), way);
   });
 
   const ask = (way) => () => {
