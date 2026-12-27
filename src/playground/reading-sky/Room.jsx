@@ -21,11 +21,11 @@ import './room.css';
  * over:     what stands over the words, under the row (the talk's sections)
  */
 export function Room({ name, open, isAway, onBack, room, flows, labels, over, children }) {
-  const { painting } = useTalksContext().words.skies.valley;
   const { reading, here } = open;
-  const { words, find } = reading.given;
+  const { words, find, sky = 'valley' } = reading.given;
+  const { painting, night } = useTalksContext().words.skies[sky];
   return (
-    <ReadingSheet reading={reading} isAway={isAway} className={cx('reading-sky', `reading-sky--${name}`)}>
+    <ReadingSheet reading={reading} isAway={isAway} sky={sky} night={night} className={cx('reading-sky', `reading-sky--${name}`)}>
       <Valley painting={painting} className="reading-sky__valley" />
       <div className="reading-sky__all">
         <div className="reading-sky__film" ref={reading.place} />

@@ -37,16 +37,31 @@
   --across: calc(var(--high) / var(--shape));
 }
 
+.reading-sky[data-sky='dusk'] {
+  --shape: calc(724 / 2172);
+  --begins: 0.4;
+  --middle: 0.5;
+  --shows: 0.6;
+}
+
 .reading-sky__valley {
   bottom: calc(var(--peaks) - (1 - var(--begins)) * var(--high));
   left: clamp(100vw - var(--across), 50vw - var(--middle) * var(--across), 0px);
   width: var(--across);
-  /* Its own sky is paler, for the words; its foot runs out into the paper */
-  mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
   translate: 0 calc(3vh * var(--motion));
   transition:
     opacity var(--dur-slow) var(--ease-tone),
     translate var(--dawns) var(--ease-fold);
+}
+
+/* Its own sky is paler, for the words; its foot runs out into the paper */
+[data-sky='valley'] > .reading-sky__valley {
+  mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
+}
+
+/* The night's sky is the sheet's own ground */
+[data-sky='dusk'] > .reading-sky__valley {
+  mask-image: linear-gradient(transparent, #000 40%);
 }
 
 /* The hills come slowest: they are far */
@@ -236,7 +251,7 @@
 .reading-sky__back > button {
   min-height: 44px;
   padding: 0 18px;
-  /* It brings a little of the paper along, over whatever is behind it */
+  /* It brings a little of the ground along, over whatever is behind it */
   background: radial-gradient(closest-side, var(--ground) 45%, transparent);
   color: var(--sign);
   pointer-events: auto;
@@ -248,7 +263,7 @@
   }
 }
 
-/* Words that flow through their room come up out of the valley's sky and go into the paper under the row */
+/* Words that flow through their room come up out of the valley's sky and go again under the row */
 .reading-sky__room--flows {
   --head-room: calc(var(--rest) * 100cqh);
   --foot-room: calc((1 - var(--rest)) * 100cqh - 2.4em);
@@ -263,8 +278,8 @@
 
 /* The way back, or the field, has its own room there */
 .reading-sky__words:has(.reading-sky__back > button) > .reading-sky__room--flows {
-  --goes: 50%;
-  --gone: 80%;
+  --goes: calc(100% - var(--clear) - 70px);
+  --gone: calc(100% - var(--clear) - 8px);
 }
 
 .is-finding .reading-sky__room--flows {

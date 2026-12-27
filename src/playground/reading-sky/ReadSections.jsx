@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { InkLine } from '#components/icons/BrushIcons.jsx';
-import { doored } from '#components/talks/read/Doored.jsx';
 import { cx } from '#lib/cx.js';
 import { timeOf } from '#lib/talks/tell.js';
 import { GivesWay } from './GivesWay.jsx';
+import { inBothLights } from './lights.jsx';
 import { Room } from './Room.jsx';
 import { Said } from './Said.jsx';
 import { atRest, useFlow } from './useFlow.js';
@@ -71,7 +71,7 @@ function SectionsSheet(given) {
   );
 }
 
-export const ReadSections = doored(SectionsSheet);
+export const ReadSections = inBothLights(SectionsSheet);
 
 /** A line of the brush for each part. A press goes there; the pointer or the keyboard on one shows its name. */
 const Strokes = ({ sections, own, second, setNear, onPress, lang }) => (

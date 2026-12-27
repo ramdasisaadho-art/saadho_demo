@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { doored } from '#components/talks/read/Doored.jsx';
 import { GivesWay } from './GivesWay.jsx';
+import { inBothLights } from './lights.jsx';
 import { Room } from './Room.jsx';
 import { Sentence, sentenceOf } from './Sentence.jsx';
 import { useTurning, useTurns } from './useTurns.js';
@@ -47,7 +47,7 @@ function QuietSheet(given) {
   );
 }
 
-export const ReadQuiet = doored(QuietSheet);
+export const ReadQuiet = inBothLights(QuietSheet);
 
 /** Its last words, or its first, as many as have room; where it is longer it says so. */
 const endOf = (text, room) => {

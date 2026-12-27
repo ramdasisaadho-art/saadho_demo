@@ -1,4 +1,4 @@
-import { doored } from '#components/talks/read/Doored.jsx';
+import { inBothLights } from './lights.jsx';
 import { Room } from './Room.jsx';
 import { Said } from './Said.jsx';
 import { useFlow } from './useFlow.js';
@@ -18,4 +18,4 @@ function FlowSheet(given) {
   );
 }
 
-export const ReadFlow = doored(FlowSheet);
+export const ReadFlow = inBothLights(FlowSheet);

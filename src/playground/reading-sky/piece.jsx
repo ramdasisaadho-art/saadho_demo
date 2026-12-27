@@ -1,4 +1,5 @@
 import { ReadSky } from '#components/talks/read/ReadSky.jsx';
+import { ReadSkyDusk } from '#studies/talk/ReadSkyDusk.jsx';
 import { StandIn } from '../reading/StandIn.jsx';
 import { ReadBeside } from './ReadBeside.jsx';
 import { ReadFlow } from './ReadFlow.jsx';
@@ -35,7 +36,8 @@ const NEXT = 575;
 const LONG = 26;
 const LAST = 729;
 
-const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...props} />;
+/** A way of reading in either light: { valley, dusk } (lights.jsx). */
+const read = (lights) => ({ go, state, sky = 'valley', ...props }) => <StandIn key={sky} Read={lights[sky]} {...props} />;
 
 export default {
   title: 'Reading in the sky, five ways',
@@ -46,6 +48,9 @@ export default {
   states: {
     'on the page': { second: HERE },
     playing: { isOpen: true, second: HERE, isPlaying: true },
+    'by night': { isOpen: true, second: HERE, isPlaying: true, sky: 'dusk' },
+    'by night, paused': { isOpen: true, second: HERE, sky: 'dusk' },
+    'by night, searching': { isOpen: true, second: HERE, sky: 'dusk', find: 'love' },
     'the next sentence': { isOpen: true, second: NEXT, isPlaying: true },
     paused: { isOpen: true, second: HERE },
     'scrolled away': { isOpen: true, second: HERE, isPlaying: true, isAway: true },
@@ -59,5 +64,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { now: read(ReadSky), flow: read(ReadFlow), paragraph: read(ReadParagraph), sections: read(ReadSections), beside: read(ReadBeside), quiet: read(ReadQuiet) },
+  versions: { now: read({ valley: ReadSky, dusk: ReadSkyDusk }), flow: read(ReadFlow), paragraph: read(ReadParagraph), sections: read(ReadSections), beside: read(ReadBeside), quiet: read(ReadQuiet) },
 };
