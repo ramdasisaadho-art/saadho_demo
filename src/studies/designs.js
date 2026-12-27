@@ -52,7 +52,6 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
-import { ClaySeal } from './talk/ClaySeal.jsx';
 import { NextAsked } from './talk/NextAsked.jsx';
 import { NextLight } from './talk/NextLight.jsx';
 import { NextOnward } from './talk/NextOnward.jsx';
@@ -230,10 +229,8 @@ export const STUDIES = {
       // The film, the title and his words in one landscape: the open sky over the valley
       valley: { About: AboutValley },
     },
-    // How what is said in a talk is read, on its own page: { Read } or just its { PlayFace }
+    // How what is said in a talk is read, on its own page. The play button is chosen separately.
     read: {
-      // A tilted clay seal between the arrows. It straightens as the talk starts and keeps your place in gold along its lower edge.
-      'clay-seal': { PlayFace: ClaySeal },
       // A paper that opens under its title, with all the lines and their times. The page's own before `sky`
       panel: { Read: ReadPanel },
       // The whole talk at a glance, a mala of its passages: the one being said lies open, a word is shown in each

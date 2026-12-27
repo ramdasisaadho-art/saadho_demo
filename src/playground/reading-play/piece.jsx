@@ -25,7 +25,7 @@ export default {
   },
   uses: {
     circle: '/talks/the-mask-has-become-your-identity',
-    seal: '/study/talks/the-mask-has-become-your-identity?read=clay-seal',
+    seal: '/study/talks/the-mask-has-become-your-identity?reader=clay-seal',
   },
   on: ['paper', 'night'],
   plays: ['ready', 'playing'],

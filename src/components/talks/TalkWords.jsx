@@ -1,7 +1,7 @@
 import { Button } from '#components/Button.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from './QuestionMark.jsx';
 import { langOf } from '#lib/talks/tell.js';
 import { useTalksContext } from './TalksContext.js';
 import './talk-words.css';
@@ -30,7 +30,7 @@ export function TalkQuestion({ question, named = false, children }) {
   const { words } = useTalksContext();
   return (
     <p className="talk-question t-statement-s" lang={langOf(question)}>
-      <Ornament name="flame" className="talk-question__flame" />
+      <QuestionMark className="talk-question__flame" />
       {!named && <span className="visually-hidden">{words.card.asked}: </span>}
       <span className="cut">
         {question}

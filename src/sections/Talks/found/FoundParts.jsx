@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from '#components/talks/QuestionMark.jsx';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
@@ -69,7 +69,7 @@ const Questions = ({ questions }) => (
   <ul className="found-parts__questions">
     {questions.map(({ text, marks }) => (
       <li key={text} className="found-parts__question t-statement-s" lang={langOf(text)}>
-        <Ornament name="flame" className="found-parts__flame" />
+        <QuestionMark className="found-parts__flame" />
         <Marked text={text} marks={marks} {...ASKED} />
       </li>
     ))}

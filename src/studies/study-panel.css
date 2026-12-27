@@ -15,6 +15,14 @@
   }
 }
 
+/* The social links sit at the very foot of the page, with no more room to scroll. */
+@media (max-width: 800px), (max-height: 600px) {
+  .study-panel[data-at='social'] {
+    position: fixed;
+    top: calc(var(--nav-h) + 12px);
+  }
+}
+
 /* A long list scrolls inside itself, and never passes its scroll on to the page */
 .study-panel__scrolls {
   min-height: 0;

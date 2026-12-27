@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from '#components/talks/QuestionMark.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
@@ -121,7 +121,7 @@ export function FoundCard({ hit: { places, text }, talk, form, leads = false }) 
   const isAsked = first.kind === 'question';
   const quoted = quote && !isMoment && !isSmall && (
     <p className={cx('found-card__quote', isAsked ? cx('found-card__quote--asked', leads ? 't-heading' : 't-statement-s') : 't-body-s')} lang={langOf(quote)}>
-      {isAsked && <Ornament name="flame" className="found-card__flame" />}
+      {isAsked && <QuestionMark className="found-card__flame" />}
       <span>
         <Marked text={quote} marks={first.marks} {...(leads ? LARGE : TWO_LINES)} />
       </span>

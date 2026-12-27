@@ -1,4 +1,4 @@
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from '#components/talks/QuestionMark.jsx';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
@@ -85,7 +85,7 @@ const Questions = ({ questions, most, before }) => (
   <ul className="told__questions">
     {questions.map(({ text, marks }) => (
       <li key={text} className="told__question t-statement-s" lang={langOf(text)}>
-        <Ornament name="flame" className="told__flame" />
+        <QuestionMark className="told__flame" />
         <Marked text={text} marks={marks} most={most} before={before} />
       </li>
     ))}

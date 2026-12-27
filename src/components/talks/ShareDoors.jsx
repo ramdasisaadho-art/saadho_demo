@@ -1,5 +1,6 @@
 import { Button } from '#components/Button.jsx';
 import { BrandIcon } from '#components/icons/BrandIcon.jsx';
+import { withIconDesign } from '#components/icons/iconDesign.jsx';
 import { cx } from '#lib/cx.js';
 import './share-doors.css';
 
@@ -37,7 +38,7 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
             face={isCopied ? 'copied' : 'copy'}
             faces={{
               copy: { sign: <Sign name="link" />, label: words.copy },
-              copied: { sign: <Sign name="link" />, label: words.copied },
+              copied: { sign: <Sign name="link" copied />, label: words.copied },
             }}
             onClick={onCopy}
           />
@@ -48,7 +49,8 @@ export function ShareDoors({ words, whatsapp, url, copying, onCopy, className })
 }
 
 /** A sign in its place, as wide for each. */
-const Sign = ({ name }) => <span className="share-doors__sign"><BrandIcon name={name} /></span>;
+const DoorIcon = withIconDesign(({ name }) => <BrandIcon name={name} />, ({ name, copied }) => copied ? 'copied' : `door-${name}`);
+const Sign = (props) => <span className="share-doors__sign"><DoorIcon {...props} /></span>;
 
 /** The address, chosen whole, so that one key or one long press takes it. */
 function takeUp(input) {

@@ -1,5 +1,6 @@
 import { cx } from '#lib/cx.js';
 import { BRUSH_ICONS } from './brushIcons.js';
+import { withIconDesign } from './iconDesign.jsx';
 import './brush-icons.css';
 
 /*
@@ -24,10 +25,16 @@ function BrushIcon({ name, className, ...rest }) {
 }
 
 /** The arrow: a short wave for a shaft, and its head (a-shaft, a-head). */
-export const ArrowIcon = ({ className }) => <BrushIcon name="arrow" className={cx('icon-arrow', className)} />;
+export const ArrowIcon = withIconDesign(
+  ({ className }) => <BrushIcon name="arrow" className={cx('icon-arrow', className)} />,
+  ({ step }) => step ? 'step' : 'forward',
+);
 
 /** Sign out: a door, with an arrow stepping out of it (so-door, a-shaft, a-head). */
-export const SignOutIcon = ({ className }) => <BrushIcon name="signOut" className={cx('icon-signout', className)} />;
+export const SignOutIcon = withIconDesign(
+  ({ className }) => <BrushIcon name="signOut" className={cx('icon-signout', className)} />,
+  () => 'exit',
+);
 
 /** You: head and shoulders, the same quiet figure for everyone (i-head, i-body). */
 export const YouIcon = ({ className }) => <BrushIcon name="you" className={cx('icon-you', className)} />;

@@ -53,7 +53,7 @@ export function StudyPanel({ id, groups, at, onAt, onClose, children }) {
   const onPointerDown = (e) => e.stopPropagation();
 
   return (
-    <div className="study-panel tool__glass" id={id} ref={panel} role="group" aria-label="What can be changed on this page" {...{ onKeyDown, onPointerDown }}>
+    <div className="study-panel tool__glass" data-at={open?.group.key} id={id} ref={panel} role="group" aria-label="What can be changed on this page" {...{ onKeyDown, onPointerDown }}>
       {open ? (
         <Designs key={open.group.key} row={open} onBack={() => onAt(null)} />
       ) : (
@@ -136,10 +136,10 @@ function Designs({ row, onBack }) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
       const part = at();
-      if (part) bringIntoSight(part);
+      if (part) bringIntoSight(part, undefined, row.isIcon && scroller.current?.closest('.study-panel'));
     }));
     return () => cancelAnimationFrame(frame);
-  }, [at, group.current]);
+  }, [at, group.current, row.isIcon]);
   useEffect(() => {
     if (goes && !at()) show[1]();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps

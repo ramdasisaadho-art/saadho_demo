@@ -109,7 +109,7 @@ const Time = ({ film, talk }) => (
 
 const Arrow = ({ by, label, isOut, onPress }) => (
   <button type="button" className={cx('reading-sky__arrow', by < 0 && 'reading-sky__arrow--before')} aria-label={label} aria-disabled={isOut || undefined} onClick={() => onPress(by)}>
-    <ArrowIcon />
+    <ArrowIcon step />
   </button>
 );
 

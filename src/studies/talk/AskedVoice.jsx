@@ -1,4 +1,4 @@
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from '#components/talks/QuestionMark.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf } from '#lib/talks/tell.js';
 import { AskedFilm } from './AskedFilm.jsx';
@@ -21,7 +21,7 @@ export function AskedVoice({ asked }) {
             <li key={one.talk.id} className={cx('asked-voice__one', open === i && 'is-open')} style={{ '--i': i }}>
               <h3 className="asked-voice__question t-heading" lang={langOf(one.question)}>
                 <button {...button}>
-                  <Ornament name="flame" className="asked-voice__flame" />
+                  <QuestionMark className="asked-voice__flame" />
                   {one.question}
                 </button>
               </h3>

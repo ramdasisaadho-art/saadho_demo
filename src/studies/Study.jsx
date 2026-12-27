@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { pageGroups } from './choiceGroups.js';
+import { iconGroups, pageGroups } from './choiceGroups.js';
+import { useIconChoices } from './icons/iconChoices.jsx';
 import { playgroundOf } from '../playground/tools/places.js';
 import { keepChoices } from './keepChoices.js';
 import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
@@ -33,6 +34,8 @@ export default function Study({ page }) {
   // Which line of the panel is opened: kept while the panel is closed to see the page
   const [at, setAt] = useState(null);
   const looks = pageGroups(choices, page);
+  const icons = useMemo(() => iconGroups(choices, sections), [choices, sections]);
+  useIconChoices(icons);
   const theme = looks.theme.current;
   const tray = looks.tray.current;
 
@@ -54,7 +57,7 @@ export default function Study({ page }) {
     return () => window.removeEventListener('pagehide', leaving);
   }, []);
 
-  const groups = useMemo(() => panelRows(choices, sections, looks), [choices, sections]); // eslint-disable-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => panelRows(choices, sections, looks, icons), [choices, sections, icons]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!offersStudies()) return null;
   const all = groups.flatMap((g) => g.rows.map((row) => row.group));
   const isChanged = all.some((g) => g.current !== g.own);

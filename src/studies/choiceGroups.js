@@ -1,6 +1,7 @@
 import { isZone } from '#lib/viewerZone.js';
 import { SITE_TRAY } from '#nav/tabbar/trayDesign.js';
 import { MARK_SET_NAMES } from './marks.js';
+import { ICONS } from './icons/iconChoices.jsx';
 import { drawingsFor, placesOf } from './night/icons.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
 import { PRICES, hasFigure } from './process/prices.js';
@@ -68,6 +69,27 @@ export function pageGroups(choices, page) {
 }
 
 const DRAWN = { diya: 'Diya', lotus: 'Lotus', flame: 'Flame' };
+
+/** The icon sets can be combined. A page with no talks still has its controls and footer. */
+export function iconGroups(choices, sections) {
+  const talk = sections.find(({ kind }) => kind === 'talk')?.content;
+  const list = sections.some(({ kind }) => kind === 'talks');
+  const keys = ['icons'];
+  if (talk || list) {
+    keys.push('video');
+    if (list || talk.said?.length) keys.push('reader');
+    keys.push('share');
+    if (list || talk.talk.questions?.length || talk.forNext?.asked?.length) keys.push('questions');
+    if (talk?.ask) keys.push('invitation');
+  }
+  keys.push('social');
+  return Object.fromEntries(keys.map((key) => {
+    const { name, options } = ICONS[key];
+    const labels = { site: 'Current', ...Object.fromEntries(Object.entries(options).map(([id, [label]]) => [id, label])) };
+    const keys = key === 'reader' ? [key, 'read'] : [key];
+    return [key, group(choices, { label: name, keys, names: Object.keys(labels), labels, own: 'site' })];
+  }));
+}
 
 /**
  * What can be tried on one section: its designs first, then whatever else shows in it. Of one of several

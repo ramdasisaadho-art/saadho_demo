@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from './QuestionMark.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
@@ -148,7 +148,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
       )}
       {ask && (
         <section className="talk-page__ask" hidden={isAlone}>
-          <Ornament name="flame" />
+          <QuestionMark invitation />
           <h2 className="t-heading">{words.talk.question}</h2>
           <FormButton form={ask} label={words.talk.ask} />
         </section>

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { RING, SAIL, STROKES } from '#components/icons/playRing.js';
+import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { useAway, useRingPlace, useRounds } from './usePlayRing.js';
@@ -18,7 +19,8 @@ const RIPPLE = { opacity: [0.9, 0.5, 0], scale: ['1', 'calc(1 + 0.32 * var(--mot
  * Face:    the drawing, given playback mode and progress. Its buttonStyle may set the ground and corners.
  * Where it stands is the parent's to say, and its size and colours (play-ring.css).
  */
-export function PlayRing({ film, of, words, onPress, className, ref, Face = FineRing }) {
+export function PlayRing({ film, of, words, onPress, className, ref, Face: own = FineRing }) {
+  const Face = useIconDesign('reader') ?? own;
   const { isOn, isPlaying, isWaiting, isOver, second } = film;
   const mode = isOver ? 'stopped' : isPlaying ? 'playing' : isOn || second > 0 ? 'paused' : 'ready';
   const ring = useRef(null);

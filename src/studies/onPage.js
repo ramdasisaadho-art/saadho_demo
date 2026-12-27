@@ -16,10 +16,13 @@ export function isInSight(el) {
   return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= Math.min(ENOUGH, bottom - top);
 }
 
-/** Goes to it, if it is out of sight. */
-export function bringIntoSight(el, behavior) {
-  if (isInSight(el)) return;
-  window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - header() - AIR, behavior });
+/** Small drawings can be completely covered by the choices even when on screen. */
+export function bringIntoSight(el, behavior, panel) {
+  const part = el.getBoundingClientRect();
+  const menu = panel && panel.getBoundingClientRect();
+  const covered = menu && part.left < menu.right && part.right > menu.left && part.bottom > menu.top && part.top < menu.bottom;
+  if (isInSight(el) && !covered && (!menu || part.top >= header())) return;
+  window.scrollTo({ top: window.scrollY + part.top - header() - AIR, behavior });
 }
 
 /** Whether a part is on the page now: some come with a scroll or a search, and go. at: () => its element or null */

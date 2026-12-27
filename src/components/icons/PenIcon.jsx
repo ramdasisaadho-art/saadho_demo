@@ -1,4 +1,5 @@
 import { cx } from '#lib/cx.js';
+import { withIconDesign } from './iconDesign.jsx';
 import './pen-icon.css';
 
 /* Small signs drawn with one line of a pen, for tools the logo's brush has no drawing for: each a
@@ -26,7 +27,7 @@ const strokesOf = (path) => path.split(/(?=M)/);
 export const PEN_NAMES = Object.keys(PEN);
 
 /** name: one of PEN. Its size is the parent's to set (--pen, 20px without). */
-export function PenIcon({ name, className }) {
+export const PenIcon = withIconDesign(function PenIcon({ name, className }) {
   const [box, path] = PEN[name];
   return (
     <svg className={cx('pen-icon', className)} viewBox={`0 0 ${box} ${box}`} aria-hidden="true" focusable="false">
@@ -35,11 +36,11 @@ export function PenIcon({ name, className }) {
       ))}
     </svg>
   );
-}
+});
 
 /** Play: a sail leaning on the wind, filled. */
-export const PlayIcon = () => (
+export const PlayIcon = withIconDesign(() => (
   <svg className="play-icon" viewBox="0 0 20 24" aria-hidden="true" focusable="false">
     <path fill="currentColor" d="M3 2.4C8 4.6 14 8.6 18 12 14 15.6 8 19.6 3.2 21.8 2.2 16 2 8 3 2.4Z" />
   </svg>
-);
+), () => 'play');

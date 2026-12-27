@@ -1,4 +1,4 @@
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { QuestionMark } from '#components/talks/QuestionMark.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
@@ -32,7 +32,7 @@ export function FoundLine({ tells, lead: given, id, className, children }) {
         <span className="found-line__text" ref={cut.ref}>
           {lead && (
             <span className="found-line__lead t-meta">
-              {!given && kind === 'question' && <Ornament name="flame" className="found-line__flame" />}
+              {!given && kind === 'question' && <QuestionMark className="found-line__flame" />}
               {lead}{' '}
             </span>
           )}

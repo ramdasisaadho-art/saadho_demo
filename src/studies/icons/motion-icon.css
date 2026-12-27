@@ -1,0 +1,78 @@
+/* Only the strokes move. The parent's flip or turn of the whole sign is preserved. */
+.motion-icon {
+  --study-gold: var(--pigment-gold);
+  --study-clay: var(--clay-500);
+  display: block;
+  overflow: visible;
+  flex: none;
+  stroke: none;
+}
+
+.motion-icon.pen-icon {
+  stroke: none;
+}
+
+.motion-icon.social {
+  width: var(--sign, 40px);
+  height: var(--sign, 40px);
+  color: color-mix(in srgb, var(--ink) 65%, var(--clay-600));
+}
+
+.motion-icon[data-drawing^='seal-'] {
+  color: var(--paper-painted);
+}
+
+.motion-icon.question {
+  width: 15px;
+  height: 15px;
+}
+
+.motion-icon.invitation {
+  width: 36px;
+  height: 36px;
+}
+
+.motion-icon.door-sign {
+  width: var(--brand);
+  height: var(--brand);
+}
+
+.motion-icon [data-stroke] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.motion-icon :is([data-stroke='trace'], [data-stroke='shine'], [data-stroke='cross']) {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.motion-icon :is([data-stroke='letter'], [data-stroke='paint'], [data-stroke='bars']) {
+  opacity: 0;
+}
+
+[aria-pressed='true'] .motion-icon [data-stroke='paint'] {
+  opacity: 1;
+}
+
+.motion-icon :is([data-stroke='texture'], [data-stroke='glaze'], [data-stroke='dry']) {
+  opacity: 0.8;
+}
+
+.motion-icon :is([data-stroke='under'], [data-stroke='shaft'], [data-stroke^='line']) {
+  transform-origin: left center;
+}
+
+.motion-icon :is([data-stroke='flap'], [data-stroke='first']) {
+  transform-origin: top;
+}
+
+.motion-icon :is([data-stroke='blade'], [data-stroke='arch'], [data-stroke='paint'], [data-stroke='last']) {
+  transform-origin: bottom;
+}
+
+.motion-icon :is([data-stroke='fold'], [data-stroke='turn'], [data-stroke='husk']) {
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+}

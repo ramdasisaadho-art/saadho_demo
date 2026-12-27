@@ -26,7 +26,7 @@ export function StepButton({ dir, label, disabled = false, onClick, className, .
       aria-disabled={disabled || undefined}
       aria-label={label}
     >
-      <ArrowIcon />
+      <ArrowIcon step />
     </button>
   );
 }
