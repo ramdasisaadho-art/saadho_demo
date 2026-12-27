@@ -92,6 +92,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
     film: filmGiven,
     asked,
     share: features.line ? share : undefined,
+    shareTalk: features.share ? share : undefined,
   });
   const withHref = (one) => one && { ...one, href: `${base}/${one.talk.id}` };
   const given = { next: next.map(withHref), fullTalk: withHref(fullTalk), talk, tags, base, words, ...forNext };

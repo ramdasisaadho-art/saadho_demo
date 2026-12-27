@@ -114,7 +114,7 @@ export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs 
           </TalkStill>
         </div>
         <div className="stand-in__words">
-          <Read Door={ReadDoor} words={pageWords.read} text={text} film={{ ...film, now: lineAt(lines, film.second) }} find={find} asked={null} share={share} talk={talk} page={{ root, film: box }} painting={painting} inWhole={inWhole} hour={hour} />
+          <Read Door={ReadDoor} words={pageWords.read} text={text} film={{ ...film, now: lineAt(lines, film.second) }} find={find} asked={null} share={share} shareTalk={share} talk={talk} page={{ root, film: box }} painting={painting} inWhole={inWhole} hour={hour} />
           <div>
             <h1 className="t-title-s">{talk.title}</h1>
             <p className="stand-in__summary t-body">{talk.summary}</p>
