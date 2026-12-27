@@ -100,6 +100,9 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
   // Moving to another step: the current one fades where it is (signin.css), then the
   // next settles in
   const nextStep = useRef(null);
+  // TODO(motion, mid): improvement: "Send code" in the header's sign-in: the lines have gone after about 140 ms, and the next step's come from about 330 on, so the card stands empty for some 200 ms. The next
+  // step waits for the whole fade, then takes 560 ms with a soft start, and its third line waits 260 more (signin.css). Let it come as the last of the light goes: the fade in --dur-quick,
+  // the lines in --dur-slow, --stagger between them. Check at a tenth of the speed; the card still has to be as tall as the step before its last line shows.
   const goStep = (next) => {
     if (leaving) return;
     nextStep.current = next;

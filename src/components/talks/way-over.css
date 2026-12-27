@@ -2,6 +2,9 @@
    nowhere else on the site does a page change so.
    Reduced motion: the page simply changes. */
 @media (prefers-reduced-motion: no-preference) {
+  /* TODO(motion, high): improvement, to be asked of the owner first: from a card of /talks to its talk's page, the way most people go, the page is cut hard, while between two talks the picture that was pressed
+     becomes the film. The list could have this too: this rule on /talks as well, `data-next` on a card and `data-becomes-film` on its picture (wayOver.js), and `watchTheWayOver` there. It was kept to
+     the talks' pages on purpose (see above), and a list of 200 cards may make it slow: try it on the built site. Check from the middle of the list, from what was found, and Back. */
   @view-transition {
     navigation: auto;
   }

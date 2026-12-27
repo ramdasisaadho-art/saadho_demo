@@ -30,6 +30,9 @@
   --gives: var(--dur-quick) var(--ease-tone);
 }
 
+/* TODO(motion, high): fault: on /talks search for a word, then press the ×: the beads (Fear, Anger, Love …) fly up through the field, over the word in it and the magnifier, stay half behind its upper edge
+   for about 200 ms, and come down through it again. The beads go by the same --lift as the sky (`.find-daybreak__tags` in find-daybreak.css), and here that is made larger by --clear, which is
+   meant for the sky alone. Where the tags stay (`.keeps-tags`) let them go by --raised, without --clear. Check at 1130 and 556px, at a tenth of the speed: no bead crosses the field. */
 /* While what is found goes, the sky stays as far up as it was: then all comes down as one */
 .search-rise-root.is-found:not(.is-answered) {
   --lift: calc(var(--up) + var(--clear) * var(--motion));
@@ -130,6 +133,9 @@
   width: var(--most);
   height: var(--field-h);
   transform-origin: 50% calc(var(--field-h) / 2);
+  /* TODO(motion, mid): fault: with reduced motion "Every subject" on /talks opens as a dark, empty box in one frame, and its words come about 250 ms later. Travel is rightly off, but light should still
+     change (AGENTS.md 6): let the part of the glass that is new come by light (--dur, --ease-tone) and the words with it, without their wait, and go so too; the forms' sheet and the header's
+     cards (nav/header/drop-card.css, at its foot) do it so. Check with reduced motion, open, fold and twice quickly. */
   transition: height var(--pace);
 }
 
