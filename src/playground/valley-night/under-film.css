@@ -1,0 +1,80 @@
+/* A film and a sentence over the valley (UnderFilm.jsx), about as they stand while one reads what is said in a talk.
+   --turns: when the ground is dark enough for the words to be light, or light enough for ink. Halfway to their new colour they are
+   hardly read, so that is when they are halfway */
+@property --under-film-word {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: black;
+}
+
+@property --under-film-sign {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: black;
+}
+
+.under-film {
+  --top: 24px;
+  --row: 74px;
+  --words: 112px;
+  --clear: 18px;
+  --land: clamp(27dvh, 17vw, 33dvh);
+  --film-h: min(9 / 16 * (100vw - 124px), 100dvh - var(--top) - var(--row) - var(--words) - var(--clear) - var(--land));
+  --peaks: calc(100dvh - var(--top) - var(--film-h) - var(--row) - var(--words) - var(--clear));
+  --under-film-word: var(--ink);
+  --under-film-sign: var(--clay-600);
+  position: relative;
+  height: 100dvh;
+  overflow: clip;
+  --wait: max(0ms, var(--turns) - var(--dur-slow) / 2);
+  transition:
+    --under-film-word var(--dur-slow) var(--ease-tone) var(--wait),
+    --under-film-sign var(--dur-slow) var(--ease-tone) var(--wait);
+}
+
+.under-film.is-night {
+  --under-film-word: var(--cream-light);
+  --under-film-sign: var(--ochre);
+}
+
+.under-film__all {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--film-h) var(--row) var(--words);
+  justify-items: center;
+  padding-top: var(--top);
+}
+
+.under-film__film {
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.under-film__ring {
+  --ring: var(--under-film-sign);
+  --mark: var(--under-film-word);
+  --disc: transparent;
+  align-self: center;
+}
+
+.under-film__said {
+  max-width: min(780px, 100vw - 48px);
+  color: var(--under-film-word);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Where the window is narrow, the film is as wide as it, and the hall is in sight */
+@media (max-width: 640px) {
+  .under-film {
+    --middle: 0.655;
+    --words: 150px;
+    --film-h: calc(9 / 16 * 100vw);
+  }
+
+  .under-film__film {
+    border-radius: 0;
+  }
+}
