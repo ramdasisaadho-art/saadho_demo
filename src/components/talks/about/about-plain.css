@@ -1,0 +1,37 @@
+/* What a talk is about, as the page has it (AboutPlain.jsx): one thing under another, at one edge */
+.about-plain__title {
+  margin-top: 24px;
+}
+
+.about-plain__title:lang(hi) {
+  line-height: 1.4;
+}
+
+.about-plain__subtitle {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.about-plain__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.about-plain__summary {
+  max-width: var(--measure);
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.about-plain__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin-top: 24px;
+}

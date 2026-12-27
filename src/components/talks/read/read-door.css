@@ -119,7 +119,6 @@
 @media (max-width: 479px) {
   .read-door {
     --lines: 4;
-    --hills: 64px;
     padding-inline: 20px;
   }
 }

@@ -3,6 +3,11 @@
 export const talk = {
   name: 'Talk',
   parts: {
+    // Its title and what it is about, right under the film (about/README.md)
+    about: {
+      // One thing under another: title, day and tools, summary, subjects; the way into reading comes after it
+      plain: {},
+    },
     // How what is said is read: how one comes to it, where it stands, how its words are lit, its tools (read/README.md)
     read: {
       // A window on the page; pressed, one sentence at a time in the open sky over the footer's valley

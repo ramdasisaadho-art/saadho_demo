@@ -223,6 +223,12 @@
   min-width: 0;
 }
 
+/* A design of what it is about holds the way in, where it likes (about/README.md) */
+.talk-page__read.is-held {
+  grid-area: auto;
+  margin-top: 0;
+}
+
 .talk-page__back {
   display: inline-flex;
   align-items: center;
@@ -234,19 +240,6 @@
 .talk-page__back .icon-arrow {
   width: 16px;
   scale: -1 1;
-}
-
-.talk-page__title {
-  margin-top: 24px;
-}
-
-.talk-page__title:lang(hi) {
-  line-height: 1.4;
-}
-
-.talk-page__subtitle {
-  margin-top: 6px;
-  color: var(--ink-2);
 }
 
 /* How long the film is, or where it will begin, over its other corner */
@@ -262,38 +255,9 @@
   pointer-events: none;
 }
 
-.talk-page__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 16px;
-  min-height: 44px;
-  margin-top: 4px;
-  color: var(--ink-2);
-}
-
-.talk-page__summary {
-  max-width: var(--measure);
-  margin-top: var(--section-text-gap);
-  color: var(--ink-2);
-}
-
-.talk-page__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 8px;
-  margin-top: 24px;
-}
-
 .talk-page__asked {
   grid-area: asked;
   margin-top: var(--part-space);
-}
-
-.talk-page__tools {
-  display: flex;
-  gap: 18px;
 }
 
 .talk-page__next {

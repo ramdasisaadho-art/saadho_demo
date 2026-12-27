@@ -6,7 +6,7 @@
 
 /* Without script there is no door: all that is said is there to read, in both languages */
 @media (scripting: none) {
-  .doored > .read-door {
+  .doored > :not(.doored__name, .doored__built) {
     display: none;
   }
 
