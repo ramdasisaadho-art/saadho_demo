@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react';
-import { ms, prefersReducedMotion } from '#lib/motion.js';
+import { comesUp, prefersReducedMotion, px } from '#lib/motion.js';
 
 const WAY = 'var(--dur-bloom) var(--ease-unfold)';
 
@@ -25,7 +25,7 @@ export function useFilmPlaces({ sheet, place, other, box, isOther = false, isOpe
       const by = to.width / first.width;
       // From edge to edge it has none
       const isFree = to.width < sheet.current.clientWidth - 1;
-      const corner = (isFree && parseFloat(getComputedStyle(sheet.current).getPropertyValue('--corner'))) || 0;
+      const corner = isFree ? px('--corner', sheet.current) : 0;
       Object.assign(film.style, {
         translate: `${(to.left - first.left) / drawn}px ${(to.top - first.top) / drawn}px`,
         scale: String(by),
@@ -36,7 +36,7 @@ export function useFilmPlaces({ sheet, place, other, box, isOther = false, isOpe
     Object.assign(film.style, { transformOrigin: '0 0', transition: isStill ? '' : ['translate', 'scale', 'border-radius'].map((one) => `${one} ${WAY}`).join(', ') });
     put();
     // It doesn't travel: its light comes up in the other place
-    if (isStill && other) film.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: 'ease' });
+    if (isStill && other) comesUp(film);
     const seen = new ResizeObserver(put);
     seen.observe(place.current);
     if (other) seen.observe(other.current);

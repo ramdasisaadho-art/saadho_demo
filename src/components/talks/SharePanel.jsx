@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
-import { afterAnimations } from '#lib/motion.js';
+import { afterAnimations, onceDone } from '#lib/motion.js';
 import { langOf, say, timeOf } from '#lib/talks/tell.js';
+import { useCopied } from '#lib/useCopied.js';
 import { ShareDoors } from './ShareDoors.jsx';
 import { useTalksContext } from './TalksContext.js';
 import { useSharePanel } from './useSharePanel.js';
@@ -23,11 +24,6 @@ const PLACES = {
 /* What most people here send with, and the link itself, stand first (ShareDoors); the rest are a row of signs */
 const FIRST = 'whatsapp';
 const REST = Object.keys(PLACES).filter((name) => name !== FIRST);
-/* TODO(code, low): copying a link, saying so for 2400 ms and taking it back is written here and in forms/PanelResult.jsx. A useCopied() in lib/ → [state, copy(text)] holds the time,
-   the timer and what happens where the browser doesn't let one. */
-/** How long "Copied" stands. */
-const COPIED_FOR = 2400;
-
 /**
  * Where to share a talk, or a line of it, where there is no share sheet of the phone's own. The button opens into it:
  * its sign and its word go to the left and head the paper, the brush's line is drawn behind them, and where they
@@ -38,8 +34,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
   const { words, features } = useTalksContext();
   const panel = useRef(null);
   const [fromHere, setFromHere] = useState(false);
-  // null, 'copied' or 'failed'
-  const [copying, setCopying] = useState(null);
+  const [copying, copy] = useCopied();
   // The place it has been sent to: its sign moves once, and then the paper folds
   const [sent, setSent] = useState(null);
   // Where the film was as it was opened: it may be playing
@@ -50,27 +45,9 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
   const title = line ? words.sharing.line : words.sharing.talk;
   const isCopied = copying === 'copied';
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(line ? `${text}\n${url}` : url);
-      setCopying('copied');
-    } catch {
-      setCopying('failed');
-    }
-  };
-  useEffect(() => {
-    if (!isCopied) return undefined;
-    const later = setTimeout(() => setCopying(null), COPIED_FOR);
-    return () => clearTimeout(later);
-  }, [isCopied]);
-
   useEffect(() => {
     if (!sent) return undefined;
-    let isLeft = false;
-    afterAnimations(panel.current).then(() => !isLeft && close());
-    return () => {
-      isLeft = true;
-    };
+    return onceDone(afterAnimations(panel.current), close);
   }, [sent, close]);
 
   const to = (name) => ({
@@ -106,7 +83,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
         <div className="share-panel__rest" inert={!isOpen}>
           {line && <p className="share-panel__said t-statement-s" lang={langOf(line.text)}>{line.text}</p>}
           <div className="share-panel__ways">
-            <ShareDoors className="share-panel__doors" words={words.sharing} whatsapp={to(FIRST)} url={url} copying={copying} onCopy={copy} />
+            <ShareDoors className="share-panel__doors" words={words.sharing} whatsapp={to(FIRST)} url={url} copying={copying} onCopy={() => copy(line ? `${text}\n${url}` : url)} />
             <ul className="share-panel__places">
               {REST.map((name) => (
                 <li key={name}>

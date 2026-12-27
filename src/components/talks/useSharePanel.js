@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { afterTransitions, ms, token } from '#lib/motion.js';
+import { laidIn } from '#lib/laidIn.js';
+import { afterTransitions, ms, onceDone, token } from '#lib/motion.js';
 
 /** How near the screen's edges it comes. */
 const EDGE = 8;
@@ -19,9 +20,8 @@ const wordsIn = (button) => {
 
 /** Where the middle of a part's left edge is laid in the panel, however far it is on its way. */
 const laidAt = (part, panel) => {
-  let [x, y] = [0, part.offsetHeight / 2];
-  for (let at = part; at && at !== panel; at = at.offsetParent) [x, y] = [x + at.offsetLeft, y + at.offsetTop];
-  return [x, y];
+  const { x, y } = laidIn(part, panel);
+  return [x, y + part.offsetHeight / 2];
 };
 
 /**
@@ -191,16 +191,12 @@ export function useSharePanel(panel, { button, isLine, onEnd }) {
   // Back in the button
   useEffect(() => {
     if (isOpen || !now.current.wasOpen) return undefined;
-    let isLeft = false;
-    afterTransitions(panel.current).then(() => {
-      if (isLeft || now.current.isOpen) return;
+    return onceDone(afterTransitions(panel.current), () => {
+      if (now.current.isOpen) return;
       delete button.dataset.shares;
       if (now.current.returns) button.focus({ preventScroll: true, focusVisible: now.current.byKeys });
       onEnd();
     });
-    return () => {
-      isLeft = true;
-    };
   }, [isOpen, panel, button, onEnd]);
 
   // A press elsewhere and Esc close it; the page is free all the while

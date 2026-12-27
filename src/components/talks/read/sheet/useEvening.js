@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { afterTransitions, ms, prefersReducedMotion } from '#lib/motion.js';
+import { holdPage, putAway } from '#lib/holdPage.js';
+import { laidIn } from '#lib/laidIn.js';
+import { afterTransitions, comesUp, ms, prefersReducedMotion, px, token } from '#lib/motion.js';
+import { seenRoom } from '#lib/seenRoom.js';
 import { takeFromTheater } from './fromTheater.js';
-
-/** A keyboard on the screen takes at least this much of it. */
-const KEYBOARD = 120;
 
 /**
  * Evening over the page: a sheet of night with the talk's film lifted onto it, and the page back again. The film stays
@@ -51,7 +51,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     if (now.current === 'evening' || !sheet.current) return;
     const isNew = now.current === 'day';
     const box = film.current;
-    held.current = holdPage([sheet.current, box]);
+    held.current = holdStill([sheet.current, box]);
     if (!become('evening')) return;
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
@@ -59,8 +59,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
         lift();
         aim.current = measured();
         Object.assign(box.style, { clipPath: 'none', transform: aim.current });
-        // TODO(motion, low): improvement: `easing: 'ease'` here, and in leave() below, and in useFilmPlaces.js is the browser's own curve; all other light goes by --ease-tone: token('--ease-tone').
-        box.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: 'ease' });
+        comesUp(box);
       });
       return;
     }
@@ -80,7 +79,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     if (!become('leaving')) return;
     let gone;
     if (prefersReducedMotion()) {
-      gone = box.style.transform ? box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: 'ease' }).finished.then(putDown) : null;
+      gone = box.style.transform ? box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: token('--ease-tone') }).finished.then(putDown) : null;
     } else {
       Object.assign(box.style, {
         transition: 'transform calc(var(--dur-bloom) * 0.85) var(--ease-fold), clip-path calc(var(--dur-bloom) * 0.85) var(--ease-fold)',
@@ -114,10 +113,10 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     box.addEventListener('filmrests', again);
     const room = window.visualViewport;
     const keyboard = () => {
-      const has = room.scale < 1.01 && window.innerHeight - room.height > KEYBOARD;
-      sheet.current.toggleAttribute('data-keys', has);
-      sheet.current.style.setProperty('--seen-top', has ? `${room.offsetTop}px` : null);
-      sheet.current.style.setProperty('--seen-h', has ? `${room.height}px` : null);
+      const { top, height, hasKeys } = seenRoom();
+      sheet.current.toggleAttribute('data-keys', hasKeys);
+      sheet.current.style.setProperty('--seen-top', hasKeys ? `${top}px` : null);
+      sheet.current.style.setProperty('--seen-h', hasKeys ? `${height}px` : null);
       again();
     };
     room?.addEventListener('resize', keyboard);
@@ -151,12 +150,8 @@ const itself = (el) => (motion) => motion.effect.target === el && !motion.effect
 
 /** Where the film lies on the screen without its transform: the middle of its top, how wide it is laid out, and its scale. */
 function restOf(el) {
-  let [x, y] = [-window.scrollX, -window.scrollY];
-  for (let at = el; at; at = at.offsetParent) {
-    x += at.offsetLeft;
-    y += at.offsetTop;
-  }
-  return { middle: x + el.offsetWidth / 2, y, w: el.offsetWidth, scale: Number(getComputedStyle(el).scale) || 1 };
+  const { x, y } = laidIn(el);
+  return { middle: x - window.scrollX + el.offsetWidth / 2, y: y - window.scrollY, w: el.offsetWidth, scale: Number(getComputedStyle(el).scale) || 1 };
 }
 
 /**
@@ -185,45 +180,20 @@ const onThePage = {
 };
 
 /** How much of something that begins at y lies under the header. */
-export const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) - y);
+export const headerOver = (y) => Math.max(0, px('--nav-h') - y);
 
-/* TODO(code, mid): "the page is held still" is written three times: here (overflow, the scroll bar's width, all else inert), in playground/tools/shared/theater/useLift.js
-   (putAway, a copy of this) and in useScrollLock of lib/hooks.js, which forgets the scroll bar's width, so the page shifts under it where a bar has a place of its own.
-   One holdPage() in lib/, the inert part apart from it, for all three. */
 /** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
     scroll(), once the night is gone, as a scroll bar may come with it, and the browser's own bar is the page's again. */
-function holdPage(apart) {
-  const root = document.documentElement;
-  const wide = root.clientWidth;
-  root.style.overflow = 'hidden';
-  // Where a scroll bar has a place of its own, the page keeps its width without it
-  const bar = root.clientWidth - wide;
-  if (bar) document.body.style.paddingRight = `${bar}px`;
-
-  const off = [];
-  const holds = (el) => apart.some((one) => el.contains(one));
-  const goThrough = (el) => {
-    for (const child of el.children) {
-      if (apart.includes(child) || child.inert || /^(SCRIPT|STYLE|TEMPLATE)$/.test(child.tagName)) continue;
-      if (holds(child)) goThrough(child);
-      else {
-        child.inert = true;
-        off.push(child);
-      }
-    }
-  };
-  goThrough(document.body);
-
+function holdStill(apart) {
+  const letGo = holdPage();
+  const giveBack = putAway(apart);
   const theme = document.querySelector('meta[name="theme-color"]');
   const day = theme?.content;
   if (theme) theme.content = getComputedStyle(apart[0]).backgroundColor;
   return {
-    reach() {
-      off.forEach((el) => (el.inert = false));
-    },
+    reach: giveBack,
     scroll() {
-      root.style.overflow = '';
-      document.body.style.paddingRight = '';
+      letGo();
       if (theme) theme.content = day;
     },
   };

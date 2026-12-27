@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useMediaQuery } from '#lib/hooks.js';
+import { useReducedMotion } from '#lib/hooks.js';
 import { DARK, EVENINGS, lightAt, wayOf } from './hours.js';
 
 /** Into how many steps a way is cut for the browser, which goes evenly from one to the next: finer at first, where its pace changes most. */
@@ -34,7 +34,7 @@ const STILL = { lasts: 1400, turns: 0.35 };
  * stars are to come (valley-night.css) }
  */
 export function useNightfall({ isNight = false, at, isWhole = false, isSoon = false, lasts, onLight, onGround }) {
-  const isStill = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const isStill = useReducedMotion();
   const hours = EVENINGS[isWhole ? 'whole' : isStill ? 'still' : 'quick'];
   const root = useRef(null);
   const layers = useRef({});
