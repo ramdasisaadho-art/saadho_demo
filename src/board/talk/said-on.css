@@ -1,0 +1,41 @@
+/* What was said on a card, and the answers (Said.jsx) */
+.said-on {
+  display: grid;
+  gap: 18px;
+}
+
+.said-on__round {
+  display: grid;
+  gap: 12px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line-strong);
+}
+
+/* What is said comes by light, where it stands */
+.said-on__one {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .said-on__one {
+    opacity: 0;
+  }
+}
+
+.said-on__who {
+  color: var(--ink-3);
+}
+
+.said-on__who > .t-strong {
+  color: var(--ink);
+}
+
+.said-on__which {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.said-on__which:hover {
+  color: var(--ink);
+}

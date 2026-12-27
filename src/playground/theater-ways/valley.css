@@ -1,0 +1,119 @@
+/* A band of the evening over the valley (valley.jsx) */
+.evening-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-inline: 16px;
+  overflow: hidden;
+  color: var(--cream-light);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.evening-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--evening) 100% 68% / max(100%, 420px) auto;
+  transition: scale var(--dur-settle) var(--ease-settle);
+  transform-origin: 72% 80%;
+}
+
+.evening-band > span:first-child {
+  text-shadow: var(--glow-on-photo);
+}
+
+@media (hover: hover) {
+  .evening-band:hover::before {
+    scale: calc(1 + 0.04 * var(--motion));
+  }
+}
+
+.evening-band:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--cream-light);
+}
+
+/* ---------- At the still's foot ---------- */
+.face:has(.evening-still) {
+  --band-h: 26%;
+}
+
+.evening-still {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none !important;
+}
+
+.evening-still > .evening-band {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--band-h);
+  translate: 0 calc(100% * var(--motion));
+  opacity: calc(1 - var(--motion));
+  transition:
+    translate var(--dur-fold) var(--ease-fold),
+    opacity var(--dur-fold) var(--ease-tone);
+}
+
+.evening-still > .evening-band:focus-visible,
+.evening-still--stays > .evening-band,
+.face[data-near] .evening-still > .evening-band {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+  transition:
+    translate var(--dur-unfold) var(--ease-unfold),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* The play sign stays where it is, and what the band says stands beside it; the length makes room */
+.evening-still > .evening-band {
+  padding-left: 74px;
+}
+
+.evening-still > .evening-still__play {
+  pointer-events: auto;
+  inset: auto auto 0 0;
+  width: 72px;
+  height: 72px;
+}
+
+.face:has(.evening-still) .face__length {
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur-unfold) var(--ease-unfold);
+}
+
+.face:is([data-near], :has(.evening-still--stays), :has(.evening-band:focus-visible)) .face__length {
+  translate: 0 calc(-0.26 * var(--film-h) * var(--motion));
+}
+
+@media (hover: hover) {
+  .face:hover .evening-still > .evening-band {
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+    transition:
+      translate var(--dur-unfold) var(--ease-unfold),
+      opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  .face:hover:has(.evening-still) .face__length {
+    translate: 0 calc(-0.26 * var(--film-h) * var(--motion));
+  }
+}
+
+/* ---------- Under the video ---------- */
+.evening-band--under {
+  height: 58px;
+  /* It reaches a little into the room under the card, which is no higher for it */
+  margin-bottom: -12px;
+  border-radius: var(--r-md);
+}

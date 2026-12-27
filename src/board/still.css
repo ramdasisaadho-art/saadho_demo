@@ -1,0 +1,28 @@
+/* A version, small (Still.jsx): the photograph and the living thing take the same room, so neither moves what is round it */
+.still {
+  position: relative;
+  display: block;
+  aspect-ratio: 8 / 5;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.still > :is(.still__picture, .close-up) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.still__picture {
+  object-fit: cover;
+}
+
+/* To be photographed: 480 wide */
+.still--alone {
+  width: 480px;
+  border-radius: 0;
+  box-shadow: none;
+}

@@ -1,0 +1,31 @@
+/* Words to press in answer (Replies.jsx) */
+.reply {
+  min-height: 40px;
+  padding: 7px 18px;
+  border: 1px solid var(--clay-outline);
+  border-radius: 20px;
+  background: var(--clay-tint);
+  color: var(--clay-600);
+  text-align: start;
+  transition: border-color var(--dur) var(--ease-tone), background-color var(--dur) var(--ease-tone);
+}
+
+.reply--light {
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .reply:hover {
+    border-color: var(--clay-600);
+  }
+}
+
+.reply:active {
+  background: color-mix(in srgb, var(--clay-600) 12%, transparent);
+}
+
+.reply:focus-visible {
+  border-radius: 20px;
+}

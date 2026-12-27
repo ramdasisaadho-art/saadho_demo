@@ -51,12 +51,13 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
   const onShow = all.slice(first, end).map((talk) => texts.get(talk.id) ?? talk);
   const grown = useListGrown(within, onShow.length, moves);
 
-  const older = (to, bySelf) => {
-    if (!bySelf) {
+  const older = (to, bySelf = false, inSight = !bySelf) => {
+    if (inSight) {
       moves.current.leaves('older');
-      grown.older();
+      if (bySelf) grown.olderBySelf();
+      else grown.older();
     }
-    setAt((was) => ({ ...was, end: to, cut: first, came: { had: end - first, bySelf }, rested: bySelf ? was.rested : [...was.rested, end] }));
+    setAt((was) => ({ ...was, end: to, cut: first, came: { had: end - first, bySelf }, rested: inSight ? [...was.rested, end] : was.rested }));
   };
   const { isAway, leap } = useLeap({
     view: of,
@@ -96,7 +97,7 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
     rested: at.rested,
     moves,
     began: at.from ? { at: 0, time: at.from } : null,
-    older: end < total ? ({ to = stepTo(list, end, STEP), bySelf = false } = {}) => older(to, bySelf) : null,
+    older: end < total ? ({ to = stepTo(list, end, STEP), bySelf, inSight } = {}) => older(to, bySelf, inSight) : null,
     newer: begins > 0 && first === begins ? () => setAt((was) => ({ ...was, from: null, cut: Math.max(0, begins - 12) })) : null,
     link: (time) => ({
       href: timeOf(time) ? `/talks?from=${time}` : '/talks',

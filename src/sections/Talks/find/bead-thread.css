@@ -62,19 +62,6 @@
   mask: var(--thread) calc(var(--i) * -31px) 0 / 240px 100% no-repeat;
 }
 
-/* As the row turns into another, the one's thread goes with its words, and the other's comes once the glass stands (rowTurns.js) */
-.bead-thread :is(.bead-row__one, .bead-row__beads)::before,
-.bead-thread .bead-row__beads::after {
-  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
-}
-
-.bead-thread[data-away] :is(.bead-row__one, .bead-row__beads)::before,
-.bead-thread[data-away] .bead-row__beads::after {
-  visibility: visible;
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
-}
-
 /* At both ends it is drawn from nothing */
 .bead-thread .bead-row__beads::before,
 .bead-thread .bead-row__beads::after {

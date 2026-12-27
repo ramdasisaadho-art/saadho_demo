@@ -1,0 +1,46 @@
+/* The board's own ground (App.jsx): plain and quiet, a tool's small letters on the site's paper. Its links and chevrons are the
+   playground's (playground.css) */
+.board {
+  --type-meta-size: .8125rem;
+  --type-meta-lh: 1.4;
+  /* What a hand presses, and the air at the sides */
+  --step: 34px;
+  --side: 28px;
+  min-height: 100dvh;
+  padding: 18px var(--side) 40px;
+}
+
+@media (pointer: coarse) {
+  .board {
+    --type-meta-size: .9375rem;
+    --step: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .board {
+    --side: 20px;
+  }
+}
+
+.board .chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+}
+
+.board .chevron--back {
+  rotate: 225deg;
+}
+
+.board h1:focus {
+  outline: 0;
+}
+
+.board__none {
+  padding-top: 24px;
+  color: var(--ink-2);
+}

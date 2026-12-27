@@ -1,0 +1,89 @@
+/* Pictures of ideas (Ideas.jsx) */
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ideas__name {
+  margin-bottom: 6px;
+  color: var(--ink-3);
+}
+
+.ideas__one {
+  position: relative;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .ideas__one {
+    opacity: 0;
+  }
+}
+
+.ideas__open,
+.ideas__gone {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 58px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.ideas__open {
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: zoom-in;
+}
+
+.ideas__open:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.ideas__open:focus-visible {
+  border-radius: var(--r-sm);
+}
+
+.ideas__open > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.ideas__gone {
+  color: var(--ink-3);
+}
+
+/* Comes as one is near; where nothing can be near, it is there */
+.ideas__off {
+  --pen: 10px;
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--line);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.ideas__off:hover {
+  color: var(--clay-600);
+}
+
+.ideas__off:focus-visible {
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .ideas__one:not(:hover, :focus-within) > .ideas__off {
+    opacity: 0;
+  }
+}

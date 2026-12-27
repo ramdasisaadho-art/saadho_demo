@@ -4,7 +4,7 @@ import { nameOf } from './steps.js';
 import './rest-marks.css';
 
 /**
- * Where one pressed at a threshold to go on, the name that was pressed stays, small: over the first of its films, in the room
+ * Where a threshold was opened, by a press or by itself, its name stays, small: over the first of its films, in the room
  * there is between two rows, so nothing moves for it. Where a year begins its own head says it.
  * talks: a chapter's, as they are drawn;  at: how many of the list stand before them;  rested, times: src/sections/Talks/more/README.md
  */

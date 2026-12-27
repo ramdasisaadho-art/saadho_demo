@@ -1,6 +1,9 @@
-import { join } from 'node:path';
+import { sep } from 'node:path';
+import { MOST_PICTURE, NO_PICTURE, TOO_LARGE } from '../pictureRules.js';
 import { CHANGED } from '../waits.js';
 import { Refused, tasksIn } from './files.js';
+import { tasksFolder } from './folder.js';
+import { partsKnown } from './parts.js';
 
 /*
   The board's own small address on the dev server, /tasks/api: the page reads the tasks here, and what is pressed or written
@@ -9,7 +12,11 @@ import { Refused, tasksIn } from './files.js';
     GET  /tasks/api/all              every task
     GET  /tasks/api/waits            { waits }: how many are to be reviewed
     GET  /tasks/api/pictures/<file>
+    GET  /tasks/api/references/<file>
+    GET  /tasks/api/stills           the small pictures of components there are: { stills: { 'play-button/strings': when it was made } }
+    GET  /tasks/api/stills/<piece>/<version>
     POST /tasks/api/change           one change (files.js, change); answers as `all`, with the task's name
+    POST /tasks/api/references       a picture of an idea, itself the body: ?task=…&file=leaf.jpg&says=…, or ?part=…&title=… for a task
 */
 
 const AT = '/tasks/api/';
@@ -22,7 +29,7 @@ const isOurHost = (host = '') => /^(localhost|\d+\.\d+\.\d+\.\d+|\[[\da-f:]+\])(
 
 /**
  * Any page that is open in the same browser can send a request to this computer. Only one that comes from this very site is
- * answered, and to write it has to say where it comes from, and be JSON, which another site can't send without being let.
+ * answered, and to write it has to say where it comes from, and be JSON or a picture, which another site can't send without being let.
  */
 function guard({ method, headers }) {
   const from = headers['sec-fetch-site'];
@@ -31,24 +38,49 @@ function guard({ method, headers }) {
     && (origin === undefined ? method === 'GET' : origin === `http://${headers.host}` || origin === `https://${headers.host}`)
     && (from === undefined || from === 'same-origin' || (from === 'none' && method === 'GET'));
   if (!isOurs) throw new Refused('Only the board itself can ask for this.', 403);
-  if (method === 'POST' && !/^application\/json\b/i.test(headers['content-type'] ?? '')) throw new Refused('Changes are sent as JSON.', 415);
 }
 
-async function bodyOf(req) {
+/** What isn't sent as this is refused. A form on another site can send neither JSON nor a picture. */
+function mustBe(type, { headers }, why) {
+  if (!type.test(headers['content-type'] ?? '')) throw new Refused(why, 415);
+}
+
+function decoded(part) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    throw new Refused('There is nothing here.', 404);
+  }
+}
+
+/** What was sent. Of too much nothing is kept, but it is heard to its end: whoever sends it hears the answer only then. */
+async function bytesOf(req, most, why) {
   const parts = [];
   let size = 0;
   for await (const part of req) {
     size += part.length;
-    if (size > MOST_BYTES) throw new Refused('That is too long.', 413);
-    parts.push(part);
+    if (size <= most) parts.push(part);
+    else parts.length = 0;
   }
+  if (size > most) throw new Refused(why, 413);
+  return Buffer.concat(parts);
+}
+
+async function bodyOf(req) {
+  mustBe(/^application\/json\b/i, req, 'Changes are sent as JSON.');
+  const bytes = await bytesOf(req, MOST_BYTES, 'That is too long.');
   try {
-    const body = JSON.parse(Buffer.concat(parts).toString('utf8'));
+    const body = JSON.parse(bytes.toString('utf8'));
     if (body && typeof body === 'object') return body;
   } catch {
     // Said below
   }
   throw new Refused('That can’t be read.');
+}
+
+function pictureOf(req) {
+  mustBe(/^image\/(?!svg)/i, req, NO_PICTURE);
+  return bytesOf(req, MOST_PICTURE, TOO_LARGE);
 }
 
 /** A plugin for Vite's dev server. */
@@ -57,18 +89,30 @@ export function taskServer() {
     name: 'saadho-tasks',
     apply: 'serve',
     configureServer(server) {
-      const folder = join(server.config.root, 'tasks');
-      const tasks = tasksIn(folder);
+      const folder = tasksFolder(server.config.root);
+      const tasks = tasksIn(folder, { isKnown: partsKnown(server.config.root) });
+      // In a worktree it is outside of what is watched
+      if (!folder.startsWith(server.config.root + sep)) server.watcher.add(folder);
 
       async function answer(req) {
         guard(req);
-        const [what, file] = req.url.slice(AT.length).split('?')[0].split('/');
+        const [path, asks] = req.url.slice(AT.length).split('?');
+        const [what, ...named] = path.split('/').map(decoded);
         const asked = `${req.method} ${what}`;
         if (asked === 'GET all') return tasks.all();
         if (asked === 'GET waits') return { waits: await tasks.waits() };
-        if (asked === 'GET pictures') return tasks.picture(decodeURIComponent(file ?? '')) ?? Promise.reject(new Refused('There is no such picture.', 404));
+        if (asked === 'GET stills' && !named.length) return tasks.stills();
+        if (asked === 'GET pictures' || asked === 'GET references' || asked === 'GET stills') {
+          const picture = what === 'stills' ? tasks.still(...named) : tasks.picture(named[0] ?? '', what);
+          if (!picture) throw new Refused('There is no such picture.', 404);
+          return picture;
+        }
         if (asked === 'POST change') {
           const name = tasks.change(await bodyOf(req));
+          return { name, ...(await tasks.all()) };
+        }
+        if (asked === 'POST references') {
+          const name = await tasks.refer(Object.fromEntries(new URLSearchParams(asks)), await pictureOf(req));
           return { name, ...(await tasks.all()) };
         }
         throw new Refused('There is nothing here.', 404);
@@ -92,7 +136,7 @@ export function taskServer() {
 
       let soon;
       server.watcher.on('all', (event, path) => {
-        if (!path.startsWith(folder) || path.includes('/.')) return;
+        if (!path.startsWith(folder + sep) || path.slice(folder.length).includes('/.')) return;
         clearTimeout(soon);
         soon = setTimeout(async () => server.environments.client.hot.send(CHANGED, { waits: await tasks.waits() }), TOGETHER);
       });

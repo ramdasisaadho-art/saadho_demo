@@ -1,0 +1,50 @@
+/* The line to say something on (Say.jsx) */
+.say {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.say__field {
+  --grows-pad: 9px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease-tone), box-shadow var(--dur) var(--ease-tone);
+}
+
+.say__field:focus-within,
+.talk[data-over] .say__field {
+  border-color: var(--clay-500);
+}
+
+/* Something is held over the page: here is where it goes */
+.talk[data-over] .say__field {
+  box-shadow: var(--ring-focus);
+}
+
+.say__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.say__quiet {
+  min-height: var(--step);
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+.say__quiet:hover {
+  color: var(--ink);
+}
+
+.say__about,
+.say__notes {
+  color: var(--ink-2);
+}
+
+.say__notes:empty {
+  display: none;
+}

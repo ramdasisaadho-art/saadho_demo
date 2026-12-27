@@ -1,0 +1,67 @@
+/* A still that leads into the theater (picture.jsx). All of it is pressed but the corner with the play sign, which is the film's own */
+.picture-way {
+  --corner-w: 74px;
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--corner-w) 100%, var(--corner-w) calc(100% - var(--corner-w)), 0 calc(100% - var(--corner-w)));
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Evening falls on it from its foot */
+.picture-way__falls {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(120% 130% at 100% 100%, color-mix(in srgb, var(--shade) 84%, transparent), color-mix(in srgb, var(--shade) 40%, transparent) 46%, transparent 78%);
+  color: var(--cream-light);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.way-card__on > :is(.picture-way__falls, .picture-way__here) {
+  pointer-events: none;
+}
+
+.picture-way__says {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.picture-way__here {
+  position: absolute;
+  bottom: 24px;
+  left: 72px;
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.picture-way:focus-visible {
+  outline: none;
+}
+
+.picture-way:focus-visible + .picture-way__falls {
+  outline: 2px solid var(--cream-light);
+  outline-offset: -5px;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .picture-way:hover + .picture-way__falls {
+    opacity: 1;
+  }
+
+  .face:has(.picture-way:hover) .face__length {
+    opacity: 0;
+  }
+
+  .face:has(.film__play:hover) .picture-way__here {
+    opacity: 1;
+  }
+}

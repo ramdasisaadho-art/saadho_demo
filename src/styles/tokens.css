@@ -312,6 +312,7 @@
   --ease-calm: cubic-bezier(0.37, 0.1, 0.22, 1);
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
   --unfold: var(--dur-unfold) var(--ease-unfold);
+  --widen: 780ms var(--ease-unfold); /* the menu of every subject getting wider for a place: its words go a long way */
   --fold: var(--dur-fold) var(--ease-fold);
   /* A bar's light (glass, paper, text) as a sheet unfolds beneath it: gentler than at rest;
      and as it folds, waiting for the sheet to fold first, then clearing gentlest of all.

@@ -1,0 +1,102 @@
+/* A card, small (Tile.jsx): a sheet of its own, whether it has a picture or not */
+.tile {
+  /* How much larger a component is seen than its picture has it: small, one looks at the middle */
+  --nearer: 1.4;
+  --lines: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 9px 10px 11px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow var(--dur) var(--ease-tone);
+}
+
+.tile:hover {
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-sm);
+}
+
+.tile__words {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+/* However long it is; the whole of it is on the card's page */
+.tile__name,
+.tile__line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.tile__name {
+  color: var(--ink);
+}
+
+.tile__line {
+  color: var(--ink-3);
+}
+
+.tile__wrong {
+  color: var(--clay-600);
+}
+
+.tile__picture {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  aspect-ratio: 8 / 5;
+  border-radius: calc(var(--r-sm) / 2);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.tile__still {
+  width: calc(100% * var(--nearer));
+}
+
+.tile__shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* In the gallery */
+.tile[data-large] {
+  --nearer: 1;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0;
+  padding: 0;
+}
+
+.tile[data-large] > .tile__words {
+  flex: 1;
+  /* How it stands is at the foot, in one line with its neighbours' */
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  padding: 9px 11px 10px;
+}
+
+.tile[data-large] > .tile__picture {
+  width: 100%;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+}
+
+.tile__says {
+  grid-row: 3;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.tile__says[data-first] {
+  color: var(--clay-600);
+}

@@ -3,6 +3,7 @@ import { prefersReducedMotion } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
 import { byPlace } from '#sections/Talks/find/inPlaces.js';
 import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
+import { PLACES_WIDE } from '#sections/Talks/find/placesWide.js';
 import { SubjectMenu } from './SubjectMenu.jsx';
 import './menu-on-paper.css';
 import './menu-brush.css';
@@ -13,7 +14,8 @@ import { INDEX, words } from './subjects.js';
 
 /**
  * The menu as its two homes show it: on the paper out of the pill, which grows for it (bar/PebbleSubjects.jsx), and on the
- * night of the talks' head (find/TagsBeads.jsx).
+ * night of the talks' head (find/SearchMenu.jsx).
+ * While none is open the paper is as wide as the site's own list asks for then; the others have one width.
  * way: 'index', the site's own, or one of the four that were tried beside it;  place, chosen: the state;  go(state): a press;  on: its ground
  */
 export function MenuOnPaper({ way, place = null, chosen = null, on, go }) {
@@ -26,7 +28,7 @@ export function MenuOnPaper({ way, place = null, chosen = null, on, go }) {
   useGrows(own, paper);
 
   return (
-    <div className={`on-paper on-paper--${on === 'night' ? 'night' : 'sheet'}`} ref={own}>
+    <div className={`on-paper on-paper--${on === 'night' ? 'night' : 'sheet'}`} style={{ '--open': `${PLACES_WIDE.open}px`, '--closed': `${PLACES_WIDE.closed}px` }} data-small={(way === 'index' && !place) || undefined} ref={own}>
       {on !== 'night' && <div className="on-paper__sheet" ref={paper} />}
       {way === 'index' ? (
         <PlaceDoors places={places} open={place} show={show} label={words.search.subjects} all={words.subjects.all} />

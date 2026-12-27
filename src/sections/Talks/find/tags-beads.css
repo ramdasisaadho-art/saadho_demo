@@ -4,9 +4,6 @@
 .has-beads {
   --open: 126px;
   --rise: 34px;
-  /* The sky and the films go as one, as a place unfolds */
-  --opens: var(--unfold);
-  --sky: var(--opens);
   /* All of it but the beads and the room over them */
   --free: calc(var(--open) - 48px);
 }
@@ -19,62 +16,11 @@
   position: relative;
 }
 
-/* The five places stand where the row stood, in the night, and go on down: the sun sinks as far as they are higher than the
-   row, so it stands under them as it stood under that */
-.tags-beads__room {
-  --row: 48px;
-  --lead: calc(var(--open) - var(--off) - var(--row) + 6px);
-  display: flow-root;
-  position: relative;
-  width: min(100%, 800px);
-  margin: calc(-1 * var(--lead)) auto var(--lead);
-}
-
-.tags-beads__places {
-  --door-name: var(--cream-light);
-  --door-hint: var(--on-dark-2);
-  --door-on: var(--pigment-gold);
-  --line-name: var(--cream-light);
-  --line-word: var(--on-dark);
-  --line-on: var(--pigment-gold);
-  --clay-stroke: var(--light-stroke);
-  --after: 14px;
-  margin-top: calc(-1 * var(--row));
-  /* The last is on the night still, over the mountains */
-  padding-bottom: 30px;
-}
-
-.tags-beads__places[data-away] {
-  position: absolute;
-  inset: 0 0 auto;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity var(--dur-quick) var(--ease-tone),
-    visibility 0s var(--dur-quick);
-}
-
-/* They come from the top down, each as the night has come to it */
-.tags-beads__places .place-doors__one {
-  transition:
-    opacity var(--dur) var(--ease-tone) calc(140ms + 55ms * var(--nth)),
-    translate var(--dur-draw) var(--ease) calc(140ms + 55ms * var(--nth));
-}
-
-.tags-beads__places[data-away] .place-doors__one {
-  opacity: 0;
-  translate: 0 calc(-8px * var(--motion));
-  transition: 0s var(--dur-quick);
-}
-
 .tags-beads > .bead-room {
   position: absolute;
   inset: calc(var(--off) - var(--around) - var(--open)) calc(-1 * var(--gutter)) auto;
-}
-
-/* As one row turns into the other, the words that go are seen over the glass that comes */
-.tags-beads > .bead-room[data-away] {
-  z-index: 1;
+  /* The search's glass has gone from over them */
+  --back: calc(var(--dur-fold) * 0.7);
 }
 
 @media (min-width: 600px) {

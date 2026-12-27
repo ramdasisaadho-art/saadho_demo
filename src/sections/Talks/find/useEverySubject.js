@@ -7,6 +7,7 @@ import { useEscape } from '#lib/hooks.js';
  * begins: the name of the place that what is chosen stands in: it is open from the beginning. Returns
  *   isOpen, place: the name of the one that is unfolded, or null
  *   opener, from: refs to what was pressed to open them, and to where the last press was, in px from the window's left
+ *   byKey:      a ref: the keyboard opened them
  *   toggle(e):  the press on "Every subject"; again, and the row is as it was
  *   show(name): the press on a place: it unfolds instead of the one before; pressed again it folds
  *   close(e):   all of it, by a press or without one. Esc does so too
@@ -16,6 +17,7 @@ export function useEverySubject(isIt, begins = null) {
   const [place, setPlace] = useState(null);
   const opener = useRef(null);
   const from = useRef(0);
+  const byKey = useRef(false);
   const close = useCallback((e) => {
     if (e) from.current = middleOf(e.currentTarget);
     setOpen(false);
@@ -28,8 +30,12 @@ export function useEverySubject(isIt, begins = null) {
     place,
     opener,
     from,
+    byKey,
     toggle: (e) => {
-      if (!isOpen) opener.current = e.currentTarget;
+      if (!isOpen) {
+        opener.current = e.currentTarget;
+        byKey.current = !e.detail;
+      }
       from.current = middleOf(e.currentTarget);
       setPlace(isOpen ? null : begins);
       setOpen(!isOpen);

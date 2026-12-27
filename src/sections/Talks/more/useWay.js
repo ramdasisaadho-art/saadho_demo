@@ -35,12 +35,13 @@ export function useWay({ view, talks, total, first, times, began, step, isComing
     narrowed,
     isAway,
     moves,
-    older: showMore && (({ to = end + step, bySelf = false } = {}) => {
-      if (!bySelf) {
+    older: showMore && (({ to = end + step, bySelf = false, inSight = !bySelf } = {}) => {
+      if (inSight) {
         moves.current?.leaves('older');
-        grown.older();
+        if (bySelf) grown.olderBySelf();
+        else grown.older();
       }
-      showMore(to - end, bySelf ? undefined : end);
+      showMore(to - end, inSight ? end : undefined);
     }),
     newer: showNewer && (() => {
       grown.newer();

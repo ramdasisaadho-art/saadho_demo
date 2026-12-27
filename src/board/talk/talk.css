@@ -1,0 +1,60 @@
+/* What is said on a card (Talk.jsx): one narrow column, whatever room it is given */
+.talk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  max-width: var(--measure);
+  overflow-wrap: anywhere;
+}
+
+.talk__title {
+  text-wrap: balance;
+}
+
+.talk__wrong {
+  color: var(--clay-600);
+}
+
+.talk__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+/* A line that opens what is behind it */
+.talk__more {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: var(--step);
+  color: var(--ink-2);
+  text-align: start;
+}
+
+.talk__more:hover {
+  color: var(--ink);
+}
+
+.talk__more .chevron {
+  flex: none;
+  translate: 0 -2px;
+  transition: rotate var(--dur) var(--ease);
+}
+
+.talk__more[aria-expanded='true'] .chevron {
+  translate: 0 -4px;
+  rotate: 135deg;
+}
+
+.talk__others {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.talk__other {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 4px 0 18px 16px;
+}
