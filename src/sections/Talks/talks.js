@@ -36,7 +36,7 @@ export const talks = {
     },
     // How a talk stands in the list
     card: {
-      // Two faces: its film, played where it stands, and what it is about
+      // Under the title begins what was asked; pressed, it rises and goes on, and the film waits small (card/)
       details: {},
     },
     // How one goes on through the list

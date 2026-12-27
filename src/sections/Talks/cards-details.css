@@ -26,11 +26,16 @@
 
   .talk-list--cell .card-lead .face-rises {
     align-self: end;
-    padding-top: calc(var(--cell-h, 0px) + 32px);
+    margin-top: calc(var(--cell-h, 0px) + 32px);
+  }
+
+  /* Nothing is left under them there */
+  .talk-list--cell .card-lead .face-rises__words {
+    --shown: calc(100% - var(--rise) - var(--round));
+    height: calc(100% + var(--rise) + 2 * var(--round));
   }
 
   .talk-list--cell .card-lead__on {
     right: calc(var(--words-w) + var(--between));
-    bottom: 0;
   }
 }
