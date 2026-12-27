@@ -65,6 +65,8 @@ What stands in the four folders now is rough on purpose. Everything in it may go
 - `place` is what `placeOf` reads: `{ address, is: 'board', page: 'talks', column: null, whole: null }`.
 - **To open a card:** `<a {...opens(card)}>`, or `opens(card, id)` at one of its versions. It is a step for Back.
 - **To choose** something where one is (a version, a column): `<a {...chooses(cardAt(card.key, id))}>`. It is no step, so Back leaves the card at once.
+- **A card opens where it lies** and becomes its page, and goes back into its place (`board/useOpening.js`; `App` hands it the address). It needs nothing
+  of the two but `data-card`, from `opens`, and that the page is in `.board`.
 - **Coming back** is done in `App.jsx`: as far down as one was, the keyboard on the card that was open. It works as long as the page scrolls
   and not a column, a card has its height from the beginning, and each is drawn with `opens`. `back` (`{ is, address }`) is that list, for a link.
 - What else is chosen on a card (`room`, `state`, `way`) is said as `playground/tools/look.js` has it, with `write()`.
