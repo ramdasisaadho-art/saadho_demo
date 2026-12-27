@@ -77,11 +77,18 @@ export async function strokesOf(file) {
     s.x = s.x / s.size * UNIT; s.y = s.y / s.size * UNIT + TOP;
     s.box = s.box.map((v, k) => v * UNIT + (k % 2) * TOP);
     s.size *= UNIT * UNIT;
+    s.isBare = !s.c;
     s.plane = strayTo(s) ?? s.lies.indexOf(Math.max(...s.lies));
     delete s.lies;
+  }
+  // The line is not so exact as the brush: a sliver of paper it cuts off from the snow is the snow's own, or by night a dark rim lies along it
+  for (let x = 0; x < W; x++) {
+    const under = Math.ceil(sky[x]) * W + x, snow = strokes[map[under]], sliver = strokes[map[under - W]];
+    if (sliver.isBare && sliver.size < 100 && snow.isBare && snow.plane === 1) sliver.plane = 1;
+  }
+  for (const s of strokes) {
     // By day: its colour, how light and how strong that is, and of what hue
     s.day = colours[s.c]; s.L = s.day[0]; s.C = strengthOf(s.day); s.h = hueOf(s.day);
-    s.isBare = !s.c;
     s.isCool = !s.isBare && (s.C < .03 || (s.h > 130 && s.h < 280));
     s.hasTooth = s.c > 0 && s.c <= underTooth;
     s.up = at(SKYLINE, s.x) - s.y; // how high over the sky's end

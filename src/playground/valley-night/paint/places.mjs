@@ -87,7 +87,7 @@ const YELLOW = new Set([13, 16, 18, 21, 23, 24, 25]);
 const ON_THE_ROOF = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 17, 19, 20, 22, 26, 27, 31, 32, 33, 34, 37, 38, 42, 44, 53]);
 
 /** Pieces that lie across a line, and belong to the other side of it: [x, y, plane] */
-const STRAYS = [[427, 433, 1]];
+const STRAYS = [[427, 433, 1], [1282.8, 377.6, 1], [1692.1, 390.4, 1], [2366.4, 372, 1], [2374.7, 373.6, 1], [2406.7, 382.4, 1]];
 /** 0 the sky, 1 the peaks, 2 the hills before them, 3 what is near: how much of a stroke lies in each decides */
 export const planeAt = (x, y) => (y >= at(WOODS, x) ? 3 : y < at(SKYLINE, x) ? 0 : y < at(HILLS, x) ? 1 : 2);
 export const strayTo = (stroke) => STRAYS.find(([x, y]) => Math.abs(stroke.x - x) < 1 && Math.abs(stroke.y - y) < 1)?.[2];
