@@ -291,7 +291,8 @@ Going down, the head turns into the pebble; going up, the pebble into the head.
 
 - **The search's field is drawn together by the hand itself:** by the page's scroll (`animation-timeline: scroll()`, search-rise.css), until it has the
   pebble's shape, and it stays in the pebble's place (`position: sticky`) until the pebble takes it in one frame. So wherever the page
-  rests, it looks as if meant so. `usePebbleShape` tells the head how wide the pebble is and where it stands (`--bar-*`). A
+  rests, it looks as if meant so. `usePebbleShape` tells the head how wide the pebble is and where it stands (`--bar-*`); how wide its words are is
+  looked at once and kept, `pebbleRow.js`). A
   search that can do this says `SearchRise.goesUp = true`; with another the pebble comes by light once the head has gone by.
 - **The other words fade in.** Once the line that says one in the page has gone under the header (`useGoesUp`: the tags, the count's line,
   the year over the list), the pebble makes room for it and it comes there by light; on the way back it goes, and then its room does. In the page
