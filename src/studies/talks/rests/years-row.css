@@ -26,6 +26,8 @@
 }
 
 .years-row__year {
+  /* The line's own (brush-line.css): the page's head has a --near too, a length */
+  --near: 0;
   display: grid;
   place-items: center;
   min-height: 48px;

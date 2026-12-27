@@ -21,10 +21,11 @@
 }
 
 /* At the end of the last line, always in the same place of a card */
-.card-leaf__sign {
+.card-leaf .card-leaf__sign {
   position: absolute;
   right: 0;
-  bottom: 3px;
+  bottom: var(--under);
+  line-height: var(--line);
   color: var(--clay-600);
   transition: color var(--dur) var(--ease);
 }
@@ -51,12 +52,23 @@
 }
 
 .card-leaf__told {
-  --soft-line-out: 10px;
+  /* What scrolls is wider than its words by as much as the wash under a moment reaches out, or that would be cut */
+  --out: 8px;
+  --soft-line-out: 2px;
   --parts-ink: var(--ink-2);
   height: 100%;
+  margin-inline: calc(var(--out) * -1);
   /* The line beside the words that says how much there is, is the open card's alone */
   clip-path: inset(0);
   transition: clip-path var(--dur-quick) var(--ease-tone);
+}
+
+.card-leaf__told .found-parts {
+  padding-inline: var(--out);
+}
+
+.card-leaf__told.soft-scroll:has(> :focus-visible) {
+  outline-offset: -2px;
 }
 
 .is-open .card-leaf__told {
@@ -68,15 +80,17 @@
   color: var(--ink-3);
 }
 
-/* A film as small as that leaves too little room to read in: the card is taller while it is open */
-@container found-films (max-width: 899px) {
-  .card-leaf.is-open .face__in {
-    min-height: 24rem;
+/* Beside a card with a longer title its words stand at the row's foot, so that "Details" is at one height in a row */
+@media (min-width: 700px) {
+  .card-leaf .face-rises__slot {
+    display: grid;
+    align-items: end;
   }
 }
 
-@container found-films (max-width: 639px) {
+/* On a phone the film leaves too little room to read in: the card is taller while it is open, if its words need it */
+@media (max-width: 699px) {
   .card-leaf.is-open .face__in {
-    min-height: 26rem;
+    min-height: min(var(--needs, 22rem), 22rem);
   }
 }

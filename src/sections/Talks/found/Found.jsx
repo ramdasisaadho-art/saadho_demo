@@ -5,7 +5,7 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { KINDS } from '#lib/talks/places.js';
 import { langOf, say } from '#lib/talks/tell.js';
 import { SubjectWords } from '../find/SubjectWords.jsx';
-import { FindsRows } from './FindsRows.jsx';
+import { FindsLeaf } from './FindsLeaf.jsx';
 import { FoundGroup } from './FoundGroup.jsx';
 import { useFound } from './useFound.js';
 import './found.css';
@@ -42,7 +42,7 @@ export default function Found({ q, ...rest }) {
   return <Results asked={asked} {...rest} />;
 }
 
-function Results({ asked, kind, talks, chosen, within, topics, first, Finds = FindsRows, ask, choose, type, everywhere, onAnswer, bare }) {
+function Results({ asked, kind, talks, chosen, within, topics, first, Finds = FindsLeaf, ask, choose, type, everywhere, onAnswer, bare }) {
   const { words, features, subject, wide } = useTalksContext();
   // Other words, or another kind, begin again with the first few
   const of = `${kind}|${asked}|${Finds.name}`;

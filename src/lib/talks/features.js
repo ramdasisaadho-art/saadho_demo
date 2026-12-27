@@ -38,6 +38,7 @@ export const talksPage = strictObject('The talks page', {
   subjects: words('The subjects', 'every everything all saved language length any hi en short medium long show showOne close'),
   list: words('The list', 'count one countOn oneOn none goOn goOnAt everything more shown closeTo allOf inHindi seconds minutes hours'),
   more: words('The way through the list', 'newer toNewest newest shown goTo talks yearMonths years months monthNewer monthOlder from'),
+  foot: words('The foot of the list', 'onTo coming inYear bySelf notBySelf began allOf came'),
   search: words(
     'The search',
     'label placeholder placeholderShort within withinThese withinOne open stop leave begin subjects talks all saidNote everyTalk beyond nothing nothingIn tryOne elsewhere elsewhereOne meant orBegin failed',
@@ -50,6 +51,10 @@ export const talksPage = strictObject('The talks page', {
     also: words('The other places', `begin ${KINDS.join(' ')} and once times`),
     moment: words('The moments it is said at', 'times twice once which next talks'),
     opened: words('What is found in a film, opened', 'one more next before'),
+    card: strictObject('A talk that was found', {
+      ...Object.fromEntries('asked saidAt described on saidTimes all'.split(' ').map((name) => [name, line])),
+      parts: words('The parts of what was found', KINDS.join(' ')),
+    }),
     groups: words('The groups of what is found', `${KINDS.join(' ')} every`),
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),

@@ -17,10 +17,11 @@ import './more-years.css';
  * one is in stays in sight: in the bar under the header, at the end of the line that is there already;
  * where there is no such bar (a laptop's margin says what is on show), the name itself stays at the top
  * of the list. A press on it opens the years, and the months of this one, and one more goes there.
- * What it is given: README.md
+ * What it is given: README.md. Foot: what stands under the list, given the same. The parts of a chapter's head say what they
+ * are (data-becomes), for a foot whose own become them
  */
-export function MoreYears({ draw, ...way }) {
-  const { words, talks, times, began, link } = way;
+export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
+  const { words, talks, times, began, link, isAway } = way;
   const { bar } = useTalksContext();
   const { Bar } = useBarContext();
   // How they open from the bar is the bar's own, if it says so; or the bar has them by itself
@@ -31,28 +32,28 @@ export function MoreYears({ draw, ...way }) {
   const years = { words, times, link, read };
 
   return (
-    <div className="more-years" ref={list} data-stays={bar || Bar.opensYears ? 'bar' : 'names'}>
+    <div className="more-years" ref={list} data-stays={bar || Bar.opensYears ? 'bar' : 'names'} data-away={isAway || undefined}>
       <NewerTalks {...way} />
       {piecesOf(talks, began, times.length > 0).map(({ key, time, talks: own }) => {
         const chapter = time && times.length > 0 ? chapterOf(own, time.length, times, words) : null;
         return (
           <section className="more-years__year" key={key} aria-label={chapter ? timeInWords(chapter.time) : undefined}>
             {chapter && (
-              <h2 className="more-years__name" data-part="more">
+              <h2 className="more-years__name" data-part="more" data-head={chapter.time}>
                 <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)} className="t-title" goes={own[0] === talks[0]}>
-                  {timeInWords(chapter.time)}
+                  <span data-becomes="name">{timeInWords(chapter.time)}</span>
                 </Years>
-                <span className="more-years__rule">
+                <span className="more-years__rule" data-becomes="rule">
                   <Ornament name="rule-l" stretch />
                 </span>
-                {chapter.count && <span className="more-years__count t-meta">{chapter.count}</span>}
+                {chapter.count && <span className="more-years__count t-meta" data-becomes="count">{chapter.count}</span>}
               </h2>
             )}
             {draw(own)}
           </section>
         );
       })}
-      <MoreFoot {...way} />
+      <Foot {...way} />
       {bar && times.length > 0 && read && createPortal(
         <Here {...years} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>{read.slice(0, 4)}</Here>,
         bar,
@@ -96,7 +97,7 @@ function Years({ words, times, link, read, className, said, goes, children }) {
       <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} data-up={goes ? 'years' : undefined} onClick={() => setOpen(!open)}>
         {said && <span className="visually-hidden">{said}. </span>}
         {children}
-        <PenIcon name="down" />
+        <span data-becomes="sign"><PenIcon name="down" /></span>
         <span className="visually-hidden">. {words.more.years}</span>
       </button>
       <YearsPanel id={id} open={open} {...{ words, times, link, read }} onGone={() => setOpen(false)} />

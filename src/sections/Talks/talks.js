@@ -51,8 +51,8 @@ export const talks = {
     },
     // How what a search finds is shown (found/README.md)
     found: {
-      // Rows, each with a line that says where
-      rows: {},
+      // The list's own card with two lines of what was found; "Details" opens all of it, each kind by itself
+      leaf: {},
     },
   },
   attrs: {},

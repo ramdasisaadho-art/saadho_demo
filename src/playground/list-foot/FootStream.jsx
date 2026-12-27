@@ -2,12 +2,12 @@ import { useMemo, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
+import { nameOf, nextOf, yearOf } from '#studies/talks/rests/steps.js';
+import { TheEnd } from '#studies/talks/rests/TheEnd.jsx';
+import { YearsRow } from '#studies/talks/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
 import { alongOf, monthsOf, streamOf } from './stream.js';
-import { nameOf, nextOf, yearOf } from './steps.js';
-import { TheEnd } from './TheEnd.jsx';
 import { useWhenSeen } from './useWhenSeen.js';
-import { YearsRow } from './YearsRow.jsx';
 import './foot-stream.css';
 
 /**
@@ -17,7 +17,7 @@ import './foot-stream.css';
  * By the keyboard it is a slider: the arrows go by months, Page Up and Down by years, Enter goes there.
  * What it is given: src/sections/Talks/more/README.md, useListHere.js
  */
-export function FootStream({ isComing, comes, headOf, ...way }) {
+export function FootStream({ isComing, ...way }) {
   const { words, times, link, goTo, older, first, end, total } = way;
   const place = useRef(null);
   const seen = useWhenSeen(place, end);
@@ -33,7 +33,7 @@ export function FootStream({ isComing, comes, headOf, ...way }) {
           <span className="foot-stream__count t-meta">{count}</span>
         </div>
       ) : (
-        <TheEnd {...way} isAll={times.length > 5}>{null}</TheEnd>
+        <TheEnd {...way} isAll={!way.narrowed}>{null}</TheEnd>
       )}
       {times.length > 0 && (
         <>

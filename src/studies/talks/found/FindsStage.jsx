@@ -13,11 +13,11 @@ import { useMoreSaid } from './MoreSign.jsx';
 import { Told } from './Told.jsx';
 import { ToldInPlace } from './ToldInPlace.jsx';
 import { travel } from './travel.js';
-import { useFinds } from './useFinds.js';
+import { useFinds } from '#sections/Talks/found/useFinds.js';
 import { useFoundFilm } from './useFoundFilm.js';
 import { useOpenFind } from './useOpenFind.js';
-import { useSteady } from './useSteady.js';
-import { useStillKeys } from './useStillKeys.js';
+import { useSteady } from '#sections/Talks/found/useSteady.js';
+import { useStillKeys } from '#sections/Talks/found/useStillKeys.js';
 import { Why } from './Why.jsx';
 import './finds-stage.css';
 

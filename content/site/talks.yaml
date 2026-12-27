@@ -112,6 +112,22 @@ more:
   monthOlder: A month older
   from: You are in {time}
 
+# The foot of the list that goes on by itself and then rests, being tried (src/studies/talks/MoreRests.jsx). Drafts
+foot:
+  # Over the name of what comes next, large: "October", or "2025"
+  onTo: Go on to
+  coming: More are coming
+  # How far one is in the year
+  inYear: "{n} of {all} from {year}"
+  # The switch: they come by themselves, and they don't
+  bySelf: More come by themselves
+  notBySelf: Let more come by themselves
+  # The end of all the talks, and of fewer
+  began: Here it began, in {time}
+  allOf: These are all {n}
+  # Read aloud, as they came by themselves
+  came: "{n} more talks, down to {time}"
+
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी
@@ -187,6 +203,24 @@ found:
     more: "{n} more places"
     next: The next talk
     before: The talk before
+  # Drafts, for a talk that was found (src/sections/Talks/found/CardLeaf.jsx). "Said", and never "he says": the seeker's
+  # question is often read out in the film, and then the words are the seeker's
+  card:
+    # On the closed card, before the words that were found
+    asked: "Asked:"
+    saidAt: "Said at {time}:"
+    described: "About:"
+    on: "Subject:"
+    # On the open one, over each kind of what was found
+    parts:
+      title: Under the title
+      question: Asked in this talk
+      said: Said in the talk
+      description: What it is about
+      subject: Its subject
+    saidTimes: Said {n} times in the talk
+    # Under the best few moments of many
+    all: All {n} times
   # What is found, by where: the name of each group, and the way to every talk of the subject
   groups:
     title: In the title

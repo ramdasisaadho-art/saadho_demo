@@ -3,11 +3,11 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
+import { rise } from '#studies/talks/rests/rise.js';
+import { nameOf, nextOf, yearOf } from '#studies/talks/rests/steps.js';
+import { TheEnd } from '#studies/talks/rests/TheEnd.jsx';
+import { YearsRow } from '#studies/talks/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
-import { rise } from './rise.js';
-import { nameOf, nextOf, yearOf } from './steps.js';
-import { TheEnd } from './TheEnd.jsx';
-import { YearsRow } from './YearsRow.jsx';
 import './foot-mist.css';
 
 /**
@@ -16,10 +16,10 @@ import './foot-mist.css';
  * years lie on the clear paper under it.
  * all, end: useListHere.js
  */
-export function FootMist({ isComing, comes, headOf, all, ...way }) {
+export function FootMist({ isComing, all, ...way }) {
   const { words, times, link, older, end, total } = way;
   const next = nextOf(way, end);
-  if (!older) return <TheEnd {...way} isAll={times.length > 5} />;
+  if (!older) return <TheEnd {...way} isAll={!way.narrowed} />;
   const label = isComing ? words.foot.coming : next ? say(words.foot.goOnTo, { time: nameOf(next.time) }) : words.list.more;
   return (
     <div className="foot-mist" data-part="more" data-begins={next?.begins || undefined}>

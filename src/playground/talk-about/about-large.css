@@ -1,0 +1,120 @@
+/* What a talk is about, his words large in the middle (AboutLarge.jsx) */
+.about-large-page {
+  --film-under: 184px;
+  --film-keeps: 46svh;
+  --page-least: 640px;
+  --words-w: 100%;
+  --part-space: 52px;
+}
+
+.about-large {
+  --lines: 3;
+  --unfolded: max(var(--dur), var(--dur-unfold) * 0.7 * var(--motion));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-top: 24px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.about-large__words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.about-large__words > * {
+  grid-area: 1 / 1;
+}
+
+.about-large__told {
+  align-self: start;
+}
+
+.about-large__words:has(.large-door) .about-large__told {
+  margin-bottom: 44px;
+}
+
+.about-large__told > p {
+  max-width: 36em;
+  margin-inline: auto;
+}
+
+.about-large__told,
+.large-door__place {
+  display: grid;
+  grid-template: 1fr / minmax(0, 1fr);
+  transition: grid-template-rows calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.about-large__told > *,
+.large-door__place > * {
+  min-height: 0;
+  overflow: clip;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--unfolded);
+}
+
+.is-his .about-large__told,
+.about-large:not(.is-his) .large-door__place {
+  grid-template-rows: 0fr;
+  /* After the other has unfolded: the place goes one way, once */
+  transition-delay: calc(var(--dur-unfold) / 2 * var(--motion));
+}
+
+.is-his .about-large__told > *,
+.about-large:not(.is-his) .large-door__place > * {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+/* What a short sentence leaves is as much over it as under it */
+.large-door__place .said-now {
+  align-items: center;
+}
+
+.large-door {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  justify-items: center;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.large-door__place {
+  width: 100%;
+}
+
+.large-door.is-gone {
+  opacity: 0;
+}
+
+.large-door > button {
+  position: relative;
+  pointer-events: auto;
+}
+
+.is-his .large-door {
+  position: relative;
+}
+
+.is-his .large-door > button {
+  position: static;
+}
+
+.about-large__title {
+  margin-top: 14px;
+}
+
+.about-large__title:lang(hi) {
+  line-height: 1.4;
+}
+
+.about-large__notes {
+  margin-top: 2px;
+  color: var(--ink-2);
+}

@@ -5,7 +5,8 @@ export const talk = {
   parts: {
     // Its title and what it is about, right under the film (about/README.md)
     about: {
-      // Two leaves of a small book: title and notes on the left; on the right what it is about, and as he speaks his words
+      // One leaf: the title across it, its day and subjects, and what it is about, or, as he speaks, his words; what is pressed at the
+      // other edge. On a phone one thing under another
       book: {},
     },
     // How what is said is read: how one comes to it, where it stands, how its words are lit, its tools (read/README.md)

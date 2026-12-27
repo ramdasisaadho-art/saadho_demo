@@ -24,6 +24,11 @@ export function carry(from, to, { isFree, isThrown } = {}) {
   const start = was.getBoundingClientRect();
   const size = sizeOf(was);
   [from, to].forEach(stop);
+  // It is on its way there already, from the list's foot (more/README.md, `moves`): here it only goes
+  if (to.querySelector('[data-becomes]')?.getAnimations().length) {
+    light(from, [1, 0]);
+    return;
+  }
   const box = to.getBoundingClientRect();
   const word = is.getBoundingClientRect();
   const down = middle(start) - middle(box);

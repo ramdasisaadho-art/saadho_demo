@@ -3,7 +3,7 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { say } from '#lib/talks/tell.js';
 import { useListGrown } from '#sections/Talks/more/useListGrown.js';
 import './finds-head.css';
-import './found-ink.css';
+import '#sections/Talks/found/found-ink.css';
 
 /** How many "Show more talks" adds. */
 const MORE = 12;

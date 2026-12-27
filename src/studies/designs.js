@@ -69,6 +69,7 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindsMoments } from './talks/FindsMoments.jsx';
 import { FindsPlaces } from './talks/FindsPlaces.jsx';
+import { FindsRows } from './talks/FindsRows.jsx';
 import { AboutFolded } from './talk/about/AboutFolded.jsx';
 import { AboutPlain } from './talk/about/AboutPlain.jsx';
 import { AboutTold } from './talk/about/AboutTold.jsx';
@@ -82,6 +83,7 @@ import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
+import { MoreRests } from './talks/MoreRests.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { SearchPaper } from './talks/SearchPaper.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
@@ -181,6 +183,9 @@ export const STUDIES = {
     },
     // How one goes on through the list: { More }, given what src/sections/Talks/more/README.md says
     more: {
+      // The page's chapters, and a foot that goes on by itself and then rests, at the name of what comes next: October, or
+      // 2025. Under it every year, and the months still to come
+      rests: { More: MoreRests },
       // A button at its foot that adds the next, and how many of all are on show. The page's own before `years`
       button: { More: MoreButton },
       // The years on a thread down the list's edge, a bead on it where one is
@@ -197,6 +202,8 @@ export const STUDIES = {
     },
     // How what a search finds is shown: { Finds }, given what src/sections/Talks/found/README.md says
     found: {
+      // Rows, each with a line that says where. The page's own before `leaf`
+      rows: { Finds: FindsRows },
       // Films in one list, each with the moment it was found at on its picture, or its question under it
       moments: { Finds: FindsMoments },
       // A group for each kind of place, and a form for each group
