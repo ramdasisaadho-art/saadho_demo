@@ -9,12 +9,19 @@
   margin-inline: -9px;
   padding-inline: 9px;
   color: var(--sign);
+  --line-at: 4px;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* On one middle with the sign: Latin letters stand low in their line, Hindi's hang high in it */
 .word-button__words {
   position: relative;
+  translate: 0 -1px;
   transition: scale var(--dur-release) var(--ease);
+}
+
+.word-button__words:has(:lang(hi)) {
+  translate: 0 1px;
 }
 
 .word-button:active .word-button__words {
@@ -22,24 +29,12 @@
   transition-duration: var(--dur-press);
 }
 
-.word-button .ink-line {
-  position: absolute;
-  top: calc(100% + 1px);
-  left: 0;
-  width: 100%;
-  height: 6px;
-  fill: currentcolor;
-  clip-path: inset(0 100% 0 0);
-  /* Reduced motion: it isn't drawn along, its light comes */
-  opacity: var(--motion);
-  transition:
-    clip-path var(--dur-draw) var(--ease-calm),
-    opacity var(--dur) var(--ease-tone);
+.word-button[aria-expanded='true'] {
+  --near: 1;
 }
 
 @media (hover: hover) {
-  .word-button:hover .ink-line {
-    clip-path: inset(0);
-    opacity: 1;
+  .word-button:hover {
+    --near: 1;
   }
 }

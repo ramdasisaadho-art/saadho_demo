@@ -103,7 +103,7 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
   `reading-sheet.css`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
-  the hand, a tap or a key.
+  the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
 - The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`): the valley. Those of dusk come from
   `src/studies/StudyTalk.astro`.
 - `useWordLight`: the light on the word being said.
@@ -118,8 +118,11 @@ near a thing is, is a number, and that has the transition (`sentence.css`, `room
 What the page's own way is made of (`sheet/FlowSheet.jsx`), and the playground's `reading-sky` has other designs of. The film, one row at its
 foot, the words, and the footer's valley, which nothing lies on.
 
-- `Room` draws it. The ring stands in the middle of the row and never moves; what comes and goes (the field that finds, the ways back) has
-  places of its own at the words' head and foot. Its measures are at the top of `room.css`.
+- `Room` draws it. The row has three groups: for the words (`find`, the other language) at the film's left edge, the ring between its arrows
+  exactly in the middle, and how far he has come at the right edge. The ring never moves: the sides are as wide as each other, and what
+  changes its length (a language's name, the time) grows into the room between them. It goes by its own width, not the window's: under
+  560px the magnifier says it alone; under 440px the language stands at the right edge, in place of the time. What comes and goes (the
+  field that finds, the ways back) has places of its own at the words' head and foot. Its measures are at the top of `room.css`.
 - `useFlow`: words that run through the room; `Said` and `Sentence` are those words. The lit one rests at one height (`--rest`); the first of
   them begin higher, and one too long for the room ends where it can still be read (`--holds`). How they move is `useWordsAlong`.
 - `useHere`, `useOpenRoom`: one place in the talk for the film and the words, so that they never part by accident:
