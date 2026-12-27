@@ -20,7 +20,7 @@ const BREATHS = { duration: 17000, iterations: Infinity };
  *            out once all its paintings are ready to be seen, and if one of them doesn't come it stays as it is
  *
  * Returns { root; put(name): the ref for what changes; first: the hour it is drawn at first; isWanted: the evening's paintings are to
- * be there }
+ * be there; isThere: the painting it begins with can be seen }
  */
 export function useNightfall({ isNight = false, at, isSoon = false, lasts, onSetOut }) {
   const root = useRef(null);
@@ -33,6 +33,7 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onSet
   const [first] = useState(to);
   const [isWanted, setWanted] = useState(to > 0);
   if (to > 0 && !isWanted) setWanted(true);
+  const [isThere, setThere] = useState(false);
 
   /** Where it stands; or where it is going, on what way, and what moves it there */
   const now = useRef({ hour: first, way: null, moves: [] });
@@ -75,8 +76,13 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onSet
   }, [stand]);
 
   useEffect(() => {
+    // One that doesn't come keeps nobody waiting for the others
+    Promise.allSettled(decoded(root.current)).then(() => setThere(true));
+  }, []);
+
+  useEffect(() => {
     let isLeft = false;
-    if (isWanted) ready.current ??= Promise.all([...root.current.querySelectorAll('img')].map((img) => img.decode()));
+    if (isWanted) ready.current ??= Promise.all(decoded(root.current));
     Promise.resolve(ready.current).then(() => {
       if (isLeft) return;
       if (isLed || (!now.current.way && now.current.hour === to)) {
@@ -102,8 +108,10 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onSet
     breath.current = null;
   }, []);
 
-  return { root, put, first, isWanted };
+  return { root, put, first, isWanted, isThere };
 }
+
+const decoded = (el) => [...el.querySelectorAll('img')].map((img) => img.decode());
 
 /** Reduced motion: the light changes, and nothing travels. */
 const calm = (style) => (style.translate && prefersReducedMotion() ? { ...style, translate: 'none' } : style);

@@ -1,19 +1,54 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
-import { isDark } from './hours.js';
+import { isDark, wayOf } from './hours.js';
 import { ValleyNight } from './ValleyNight.jsx';
 import './by-hand.css';
 
-/** The evening led by a hand, to look at each of its hours. */
+/** The evening led by a hand, to look at each of its hours. Asked for another hour it goes there by itself, until a hand takes it. */
 export function ByHand({ at: asked }) {
-  const [{ at, was }, set] = useState({ at: asked, was: asked });
-  if (was !== asked) set({ at: asked, was: asked });
+  const [at, setAt] = useState(asked);
+  const slider = useRef(null);
+  const leave = useRef(null);
+  const last = useRef(asked);
+  const set = (hour) => {
+    last.current = hour;
+    setAt(hour);
+  };
+
+  useEffect(() => {
+    if (last.current === asked) return undefined;
+    const way = wayOf({ from: last.current, to: asked });
+    // It moves nothing: it is the clock, and one the playground can slow down
+    const clock = slider.current.animate([], { duration: way.lasts, fill: 'both' });
+    let frame = requestAnimationFrame(function step() {
+      set(way.at(clock.currentTime));
+      if (clock.currentTime < way.lasts) frame = requestAnimationFrame(step);
+    });
+    leave.current = () => {
+      cancelAnimationFrame(frame);
+      clock.cancel();
+    };
+    return leave.current;
+  }, [asked]);
+
   return (
     <div className={cx('by-hand', isDark(at) && 'is-night')}>
       <ValleyNight at={at} isSoon />
       <label className="by-hand__way t-meta">
         Day
-        <input type="range" min="0" max="1" step="0.002" value={at} aria-label="The hour, from day to night" onChange={(e) => set({ at: Number(e.target.value), was: asked })} />
+        <input
+          ref={slider}
+          type="range"
+          min="0"
+          max="1"
+          step="0.002"
+          value={at}
+          aria-label="The hour, from day to night"
+          onChange={(e) => {
+            leave.current?.();
+            set(Number(e.target.value));
+          }}
+        />
         Night
       </label>
     </div>

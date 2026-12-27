@@ -31,6 +31,19 @@
   left: clamp(100cqw - var(--across), 50cqw - var(--middle, 0.52) * var(--across), 0px);
   width: var(--across);
   aspect-ratio: 2880 / 840;
+  /* It comes as a whole: on a slow line its sky would be there before its hills */
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.valley-night.is-there > .valley-night__painting {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .valley-night__painting {
+    opacity: 1;
+  }
 }
 
 /* Every picture in its place, as paint/make.mjs cuts them: in 2880ths of the width, 840ths of the height */

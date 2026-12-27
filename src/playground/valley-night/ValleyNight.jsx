@@ -20,7 +20,7 @@ const PICTURES = Object.fromEntries(
  * each moment: grounds.js. Its paintings are made by paint/make.mjs.
  */
 export function ValleyNight({ className, ...evening }) {
-  const { root, put, first, isWanted } = useNightfall(evening);
+  const { root, put, first, isWanted, isThere } = useNightfall(evening);
   const layer = (name) => ({ ref: put(name), style: styleAt(name, first) });
   const picture = (name, place) => <img key={name} src={PICTURES[name]} alt="" draggable="false" className={place} {...layer(name)} />;
   const plane = (name) => (isWanted ? MOMENTS : MOMENTS.slice(0, 1)).map((moment) => picture(`${moment}-${name}`));
@@ -29,7 +29,7 @@ export function ValleyNight({ className, ...evening }) {
     return <div key={moment} className="valley-night__ground" ref={ref} style={{ ...style, backgroundColor: GROUNDS[moment] }} />;
   };
   return (
-    <div className={cx('valley-night', className)} ref={root}>
+    <div className={cx('valley-night', isThere && 'is-there', className)} ref={root}>
       {isWanted && MOMENTS.slice(1).map(ground)}
       <div className="valley-night__painting">
         {isWanted && picture('stars', 'valley-night__stars')}
