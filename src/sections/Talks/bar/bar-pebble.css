@@ -75,6 +75,9 @@
 }
 
 /* Over the night; and until it is there, for the head's field is dark that it takes the place of */
+/* TODO(motion, mid): fault: come to deep in /talks in one leap (the End key, the browser's Back), the bar begins as a dark brown pill on light paper and turns light over --dur, for `:not(.is-here)`
+   gives it the head's dark colours whatever is behind it. Those are right only where it takes the place of the head's field (data-comes='there'); with data-comes='light' let it have the
+   colours of its ground from the first frame. Check with End and with Back from a talk, 1130 and 556px, first 250 ms. */
 .pebble[data-from-head]:not(.is-open):is(.nav--light *, :not(.is-here)) {
   --quiet: var(--on-dark);
   --sign: var(--on-dark);
@@ -233,6 +236,9 @@
   transition: 0s;
 }
 
+/* TODO(motion, mid): fault: thrown back up to the head of /talks (Home, one long turn of the wheel), the bar still fades for --dur, but `--pace: 0s` gives it its next shape in the first frame: it is
+   suddenly narrow, "2026" lies over "Every subject" and the magnifier jumps by about 130px. Let it keep its shape until it can't be seen: `--pace: 0s linear var(--dur)`. Then check that it
+   still comes in its right shape where the page opens far down, and as it goes and comes again within --dur. */
 /* Not in sight, it has its shape at once: so it comes with it where the page opens far down */
 .pebble:not(.is-here) {
   --pace: 0s;

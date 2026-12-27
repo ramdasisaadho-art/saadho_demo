@@ -39,6 +39,9 @@ export function QuietWays({ words, saved, ways, choose }) {
           <PenIcon name="down" />
         </button>
       )}
+      {/* TODO(motion, mid): fault: "Language, length" over the list of /talks: its paper comes by light, but goes in one frame (`hidden`, and the key draws it anew). Let it go by light as well, --dur-quick,
+          and only then be hidden: keep it in place, `visibility` and `opacity` in quiet-ways.css, `inert` while it is shut. Then a press halfway turns it round, too. Check Esc, a press elsewhere,
+          a second press on the word. */}
       <div className="quiet-ways__all" id={id} hidden={!open}>
         <div className="quiet-ways__rows arrive" key={open}>
           <Ways ways={ways} choose={choose} />

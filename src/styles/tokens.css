@@ -364,6 +364,9 @@
   --dur-fold: 440ms;     /* a sheet folding away */
   --dur-unfold: 620ms;   /* a sheet unfolding */
   --dur-slow: 560ms;     /* reveals */
+  /* TODO(motion, low): improvement: two times that all follow have no name here. "Words give way before something comes" is 100 to 150ms by hand in sections/Talks/bar/{bar-pebble,pebble-field,
+     search-on-paper}.css, find/{place-doors,search-menu}.css and components/talks/share-panel.css: one --dur-go (120ms). And the press (--dur-press) goes by a bare `ease-out` in components/{arrow-list,avatar,
+     more-link,sign-out}.css and nav/header/nav-word.css, and by a curve of its own in components/button.css: one --press, as --unfold is. Then the site's tempo can be changed in one place. */
   --dur-draw: 340ms;     /* ink being drawn: a line under a link, an arrow, a hairline */
   --dur-release: 300ms;  /* letting go: a press coming back softly; an arrow leaning on and back */
   --dur-bloom: 900ms;    /* colour blooming into a photo */

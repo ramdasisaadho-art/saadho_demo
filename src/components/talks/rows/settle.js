@@ -138,6 +138,10 @@ export function settle(card, change, others = [], { stays = false, clears = fals
     const to = onCard(film.el);
     const { x, y } = cardWay(film.on);
     // For what lies on it and goes with the press: how much smaller it all is there at first
+    // TODO(motion, high): fault: on a talk's page, under "Close to this talk", a press on the arrow of a row that is open: the play sign jumps from 48px to about 150px in one frame and
+    // fades there, huge. The film is scaled by --from (over 3 as it folds) with all that lies on it, and no stylesheet of the site reads --from. As it opens the sign comes too small, and cut
+    // by the film's left edge. Let what lies on the film (`.film__sign` in ../film.css) scale by 1 / --from along with this motion; or let it be gone at once as it folds, and come
+    // only when the film is there. Check at 556 and 1130px, at a tenth of the speed: the sign is 48px in every frame.
     film.el.style.setProperty('--from', film.width / to.width);
     const move = {
       transform: [`translate(${film.left - to.left + x}px, ${film.top - to.top + y}px) scale(${film.width / to.width})`, 'none'],

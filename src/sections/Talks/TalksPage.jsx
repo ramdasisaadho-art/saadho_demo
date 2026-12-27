@@ -136,6 +136,9 @@ export function TalksPage({
         </span>
         {!unsaid && (
           <span className="talks__end">
+          {/* TODO(motion, high): fault: on /talks a press on a subject's bead: "Language, length" jumps to the left in one frame (137px at 1130px), as "Show everything" takes its place at the
+              line's end; back again as everything is shown. It is the only thing there that doesn't go by light. Put `talks__clear` before `{end}`, so that what stays keeps its place and
+              what comes, comes beside it; or let it glide there (--dur-draw, --ease-calm). Check both ways, and at 556px, where the shorter words stand. */}
             {end}
             {narrowed && (
               <button type="button" className="talks__clear" onClick={showAll}>
