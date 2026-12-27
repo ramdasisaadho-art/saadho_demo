@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { TimeHead } from '../TimeHead.jsx';
 import { nameOf } from './steps.js';
 import './rest-marks.css';
 
@@ -30,10 +30,7 @@ export function RestMarks({ talks, at, rested, times }) {
   return (
     <div ref={all} aria-hidden="true">
       {here.map((one) => (
-        <p key={one} className="rest-mark" data-at={one - at}>
-          <span className="rest-mark__name t-statement-s" data-becomes="name">{nameOf(talks[one - at].published.slice(0, 7))}</span>
-          <span className="rest-mark__rule" data-becomes="rule"><Ornament name="rule-l" stretch /></span>
-        </p>
+        <TimeHead key={one} name={nameOf(talks[one - at].published.slice(0, 7))} className="rest-mark" data-at={one - at} />
       ))}
     </div>
   );
