@@ -102,7 +102,8 @@
   /* As many places as it has, sharing the width equally */
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  padding: 4px 2px calc(8px + env(safe-area-inset-bottom));
+  /* (at the right also the page's scroll bar, while a form holds the page without it: forms/sheet/unfoldSheet.js) */
+  padding: 4px calc(2px + var(--page-bar, 0px)) calc(8px + env(safe-area-inset-bottom)) 2px;
   transform: translateY(100%);
   /* Hidden once it has slid away, so its shadow doesn't linger at the screen's foot */
   visibility: hidden;
@@ -144,9 +145,6 @@
   pointer-events: none;
 }
 
-/* TODO(perf, mid): in its dark tone the phone's bottom bar blurs 22px with saturate(2.8) (`--brush-glass-filter`, line 78) behind a grain image and a gradient, over the scrolling page, and its transition
-   list animates `backdrop-filter` itself, which re-blurs on each step of a change of tone. Lower the blur (8 to 12px is enough behind a 48% ground), and change the ground's
-   colour by opacity of a second layer rather than by animating the filter (a guess; check on a phone). */
 .tabbar::before {
   background:
     var(--paper-grain),

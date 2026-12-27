@@ -1,5 +1,7 @@
 /* A word to choose, on a pill of the sheet's colour, tall enough for a finger (Chip.jsx). Its state
-   changes as light does, unhurried */
+   changes as light does, unhurried.
+   A parent may set its room (--chip-pad) and its colours: --chip-line, --chip-paper and --chip-ink as it waits,
+   --chip-on-line, --chip-on-paper and --chip-on-ink as the one chosen */
 .chip {
   --pen: 14px;
   flex: none;
@@ -8,11 +10,11 @@
   gap: 8px;
   max-width: 100%;
   min-height: var(--tap);
-  padding: 8px 18px;
-  border: 1px solid var(--line-strong);
+  padding: var(--chip-pad, 8px 18px);
+  border: 1px solid var(--chip-line, var(--line-strong));
   border-radius: var(--r-lg);
-  background-color: var(--paper-sheet);
-  color: var(--ink-2);
+  background-color: var(--chip-paper, var(--paper-sheet));
+  color: var(--chip-ink, var(--ink-2));
   text-align: start;
   transition:
     background-color var(--dur-slow) var(--ease-tone),
@@ -26,9 +28,9 @@
 }
 
 .chip.is-on {
-  border-color: var(--clay-outline);
-  background-color: var(--clay-50);
-  color: var(--clay-600);
+  border-color: var(--chip-on-line, var(--clay-outline));
+  background-color: var(--chip-on-paper, var(--clay-50));
+  color: var(--chip-on-ink, var(--clay-600));
 }
 
 .chip.is-on .chip__count {
@@ -37,8 +39,8 @@
 
 @media (hover: hover) {
   .chip:hover {
-    border-color: var(--clay-outline);
-    color: var(--clay-600);
+    border-color: var(--chip-on-line, var(--clay-outline));
+    color: var(--chip-on-ink, var(--clay-600));
   }
 }
 

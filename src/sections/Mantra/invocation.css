@@ -21,12 +21,10 @@
   padding-block: 0.3em;
   margin-block: -0.3em;
   /* The mask runs two and a half lines wide: the line, a soft edge, and the blank it starts on */
-  -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat;
   mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat;
 }
 
 .invocation__line.is-written {
-  -webkit-mask-position: 0 0;
   mask-position: 0 0;
   transition:
     -webkit-mask-position var(--invocation-write) var(--delay, 0ms),
@@ -35,7 +33,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .invocation__line {
-    -webkit-mask: none;
     mask: none;
     opacity: 0;
   }

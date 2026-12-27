@@ -31,11 +31,16 @@
   text-wrap: balance;
 }
 
+/* Drawn with a pen's one line */
 .schedule-notes__icon {
   flex: none;
   width: 1.3em;
   height: 1.3em;
+  fill: none;
+  stroke: currentcolor;
   stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* A phone: the clock stands over the question, centred, so the question's lines keep their own

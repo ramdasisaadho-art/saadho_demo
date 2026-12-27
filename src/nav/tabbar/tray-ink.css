@@ -57,9 +57,6 @@
 /* ---------- The wash: the paper, and everything on it, shows only where it has painted ---------- */
 .tab-tray--ink .tab-tray__paper {
   --wash: 0%;
-  -webkit-mask:
-    url('../../../assets/icons/tabbar/stroke.svg') 50% var(--wash) / 130% var(--ink-mask-h) no-repeat,
-    linear-gradient(transparent var(--ink-wet), #000 var(--ink-solid)) 0 var(--wash) / 100% var(--ink-mask-h) no-repeat;
   mask:
     url('../../../assets/icons/tabbar/stroke.svg') 50% var(--wash) / 130% var(--ink-mask-h) no-repeat,
     linear-gradient(transparent var(--ink-wet), #000 var(--ink-solid)) 0 var(--wash) / 100% var(--ink-mask-h) no-repeat;
@@ -85,7 +82,6 @@
   border-radius: var(--tray-r);
   background: color-mix(in srgb, var(--clay-600) 55%, transparent);
   --wash: 0%;
-  -webkit-mask: url('../../../assets/icons/tabbar/stroke.svg') 50% calc(var(--wash) - var(--ink-lead)) / 130% var(--ink-mask-h) no-repeat;
   mask: url('../../../assets/icons/tabbar/stroke.svg') 50% calc(var(--wash) - var(--ink-lead)) / 130% var(--ink-mask-h) no-repeat;
   opacity: 0;
   transition:
@@ -162,7 +158,6 @@
   }
   .tab-tray--ink .tab-tray__paper,
   .tab-tray--ink.is-open .tab-tray__paper {
-    -webkit-mask: none;
     mask: none;
   }
   .tab-tray--ink .tab-tray__paper {
