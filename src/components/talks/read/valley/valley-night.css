@@ -115,7 +115,7 @@
   --h: 392;
 }
 
-.valley-night__hall {
+:is(.valley-night__flame, .valley-night__hall) {
   --x: 1704;
   --y: 500;
   --w: 372;
@@ -142,4 +142,57 @@
 
 .valley-night__sky > img {
   height: calc(384 / 360 * 100%);
+}
+
+/* ---------- By night ----------
+   Once it is dark (hours.js) it comes by itself, softly, and is all there a little after the light has gone: a flame that hardly reaches the
+   walls, the whole hall, what lies round it; the moon, which comes up by less than its own height; the stars. By day it is soon gone.
+     --comes, --after   how long it takes, and how long it waits */
+.valley-night__by-night {
+  --comes: calc(2 * var(--dur-bloom));
+  --after: 0s;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-settle) var(--ease-tone),
+    translate var(--dur-settle) var(--ease-tone),
+    visibility 0s var(--dur-settle);
+}
+
+.is-dark .valley-night__by-night {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--comes) var(--ease-tone) var(--after),
+    translate calc(1.3 * var(--comes)) var(--ease-settle) var(--after);
+}
+
+.valley-night__flame {
+  --comes: var(--dur-bloom);
+}
+
+.valley-night__hall {
+  --after: calc(0.3 * var(--dur-bloom));
+}
+
+.valley-night__glow,
+.valley-night__stars {
+  --after: calc(0.7 * var(--dur-bloom));
+}
+
+.valley-night__moon {
+  --after: calc(0.5 * var(--dur-bloom));
+  translate: 0 calc(70% * var(--motion));
+}
+
+.is-dark .valley-night__moon {
+  translate: none;
+}
+
+/* Reduced motion: with the night, which is soon there */
+@media (prefers-reduced-motion: reduce) {
+  .is-dark .valley-night__by-night {
+    --comes: var(--dur-bloom);
+    --after: 0s;
+  }
 }

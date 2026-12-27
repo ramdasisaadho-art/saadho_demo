@@ -33,7 +33,7 @@ export function ByHand({ at: asked }) {
 
   return (
     <div className="by-hand" data-sky={lightAt(at)}>
-      <ValleyNight at={at} isSoon />
+      <ValleyNight at={at} isWhole isSoon />
       <label className="by-hand__way t-meta">
         Day
         <input
