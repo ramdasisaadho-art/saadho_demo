@@ -1,0 +1,112 @@
+/* What he says, running by with the film (FlowSheet.jsx): one design in two layouts. From 1100px, where the window isn't low, his words
+   run down at the film's right (below); on a narrower one and on a phone they run under it, in its middle. A low window has the
+   room's own layout (room.css), side by side as well */
+.reading-sky--flow {
+  --rest: 0.32;
+  --holds: 0.74;
+  --gone: 93%;
+}
+
+/* One line of the sentence before stands whole over the lit one, whatever the room; what is further up is lost over that, and there the
+   first sentence begins */
+.reading-sky--flow .reading-sky__room--flows {
+  --line-over: 42px;
+  --fades: clamp(8px, var(--rest) * 100% - var(--line-over), 28px);
+  --head-room: calc(clamp(8px, var(--rest) * 100cqh - var(--line-over), 28px) - 4px);
+}
+
+/* The word that is looked for lies under the field, with the line before it */
+.reading-sky--flow.is-finding {
+  --rest: 0.5;
+}
+
+.flow-sheet {
+  --type-highlight-lh: 1.48;
+  --between: 0.5em;
+  --apart: 1.15em;
+}
+
+.flow-sheet:lang(hi) {
+  --type-highlight-lh: 1.6;
+}
+
+/* ---------- Under the film ---------- */
+@media (max-width: 599px), (max-width: 1099px) and (min-height: 620px) {
+  .reading-sky--flow {
+    /* The row leaves so much at its foot */
+    --field-at: -10px;
+  }
+}
+
+/* A low phone, or a narrow window: one line over the lit one is all there is room for */
+@media (max-width: 599px) and (max-height: 779px) {
+  .reading-sky--flow {
+    --rest: 0.27;
+    --holds: 0.8;
+    --gone: 96%;
+  }
+
+  .reading-sky--flow.is-finding {
+    --rest: 0.54;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1099px) and (min-height: 620px) {
+  .reading-sky--flow {
+    --words: 184px;
+    --words-w: max(var(--film-w), min(100vw - 48px, 620px));
+  }
+}
+
+@media (max-width: 599px), (max-width: 1099px) and (min-height: 620px) {
+  .flow-sheet {
+    --between: 0.6em;
+    --apart: 0.6em;
+    text-align: center;
+  }
+
+  .flow-sheet li {
+    text-wrap: balance;
+  }
+
+  /* A time beside a line that is in the middle would stand anywhere */
+  .flow-sheet .sentence__time {
+    display: none;
+  }
+}
+
+/* ---------- Beside it ----------
+   The film stands in the middle of the height his words go through, which end over the peaks. The first of them begins level with its
+   upper edge, and what goes on up is lost over that */
+@media (min-width: 1100px) and (min-height: 620px) {
+  .reading-sky--flow {
+    --aside: clamp(44px, 5vw, 88px);
+    --between-them: clamp(44px, 5vw, 80px);
+    --land: clamp(26dvh, 20vw, 36dvh);
+    --top: max(28px, 4dvh);
+    --words: calc(100dvh - var(--top) - var(--land) - var(--clear));
+    --film-w: min(50vw, 760px, (var(--words) - var(--row) - 24px) * 16 / 9);
+    --film-h: calc(9 / 16 * var(--film-w));
+    --words-w: min(100vw - var(--film-w) - var(--between-them) - 2 * var(--aside), 500px);
+    --peaks: var(--land);
+    --rest: 0.36;
+    --over-film: calc((var(--words) + var(--clear) - var(--film-h) - var(--row)) / 2);
+    --gone: 91%;
+    /* Under the way out */
+    --field-at: 40px;
+  }
+
+  .reading-sky--flow .reading-sky__all {
+    grid-template: '. words' 1fr 'film words' var(--film-h) 'row words' var(--row) '. words' 1fr / auto auto;
+    column-gap: var(--between-them);
+    justify-content: center;
+    align-content: stretch;
+    padding-bottom: var(--land);
+  }
+
+  .reading-sky--flow .reading-sky__room--flows {
+    --bleed: 54px;
+    --fades: var(--over-film);
+    --head-room: calc(var(--over-film) - 4px);
+  }
+}

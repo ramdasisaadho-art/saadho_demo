@@ -1,14 +1,13 @@
 import { ReadSky } from '#components/talks/read/ReadSky.jsx';
 import { ReadSkyDusk } from '#studies/talk/ReadSkyDusk.jsx';
 import { StandIn } from '../reading/StandIn.jsx';
-import { ReadBeside } from './ReadBeside.jsx';
-import { ReadFlow } from './ReadFlow.jsx';
 import { ReadParagraph } from './ReadParagraph.jsx';
 import { ReadQuiet } from './ReadQuiet.jsx';
 import { ReadSections } from './ReadSections.jsx';
 
 /*
-  Reading what is said while the film plays: the page's own way (now) and five others.
+  Reading what is said while the film plays: the page's own way (flow: the film, and his words running by under it, or beside it on a wide
+  window) and three others that were tried with it, in the same room (components/talks/read/sheet/Room.jsx).
 
   Looked at (December 2026), and what is taken from each:
     apple.com/newsroom/2024/03/apple-introduces-transcripts-for-apple-podcasts   the word he says is lit; a press on the text plays from there
@@ -18,7 +17,7 @@ import { ReadSections } from './ReadSections.jsx';
     ted.com/talks                                                                16px on 24, a column of 375px beside the film; whole paragraphs, few times
     support.pocketcasts.com/knowledge-base/episode-transcripts                   the lit line is kept in sight; a press on any line goes there
 
-  What each thing does, the same in all five:
+  What each thing does, the same in all of them:
     the ring           plays and pauses. There is one, in the middle of the row at the film's foot, and it never moves
     a sentence         a press plays it, as in everything above
     the arrows, ← →    one sentence back or on (in `sections`, one part), and the film goes too. At rest no sound begins: what is lit is
@@ -40,9 +39,10 @@ const LAST = 729;
 const read = (lights) => ({ go, state, sky = 'valley', ...props }) => <StandIn key={sky} Read={lights[sky]} {...props} />;
 
 export default {
-  title: 'Reading in the sky, five ways',
+  title: 'Reading in the sky, four ways',
   group: 'The talk’s page',
-  about: 'Reading what is said while the film plays, as it is on the page (now) and five other ways. The film and the words never part by accident.',
+  uses: { flow: '/talks/the-mask-has-become-your-identity' },
+  about: 'Reading what is said while the film plays: as it is on the page (flow), and three other ways. The film and the words never part by accident.',
   tile: { state: 'playing', version: 'flow' },
   on: ['paper'],
   states: {
@@ -64,5 +64,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { now: read({ valley: ReadSky, dusk: ReadSkyDusk }), flow: read(ReadFlow), paragraph: read(ReadParagraph), sections: read(ReadSections), beside: read(ReadBeside), quiet: read(ReadQuiet) },
+  versions: { flow: read({ valley: ReadSky, dusk: ReadSkyDusk }), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
 };

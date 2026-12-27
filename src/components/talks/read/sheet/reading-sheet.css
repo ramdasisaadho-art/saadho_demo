@@ -22,18 +22,37 @@
   touch-action: none;
   /* Paper over paper: the page's words go first, then these come, and the same way back */
   transition:
+    var(--light-turns),
     opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) var(--dur-quick),
     visibility 0s var(--dawns);
 }
 
-.reading[data-sky='valley'] {
+/* The paper's grain, by day */
+.reading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-image: var(--paper-grain);
+  opacity: 0;
+  transition: opacity var(--turns) var(--ease-tone);
+}
+
+.reading[data-sky='valley']::before {
+  opacity: 1;
+}
+
+/* There is one play button, the sheet's: the film's own, and what it says beside it, go while it lies there (useEvening.js) */
+[data-lifted] {
+  --sign-light: 0;
 }
 
 .reading.is-open {
   visibility: visible;
   opacity: 1;
-  transition: opacity var(--dur-fold) var(--ease-tone);
+  transition:
+    var(--light-turns),
+    opacity var(--dur-fold) var(--ease-tone);
 }
 
 .reading :focus-visible {

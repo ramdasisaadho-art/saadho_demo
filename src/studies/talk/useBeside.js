@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
-import { FAR } from './useWordsAlong.js';
+import { FAR } from '#components/talks/read/sheet/useWordsAlong.js';
 
 /**
  * Keeps an element beside the sentence being said: --beside is how far down its list that begins, --tall how high it is,
