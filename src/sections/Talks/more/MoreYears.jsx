@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
-import { useDismiss } from '#lib/hooks.js';
+import { useOpens } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { useReading } from '#sections/Talks/bar/useReading.js';
 import { MoreFoot } from './MoreFoot.jsx';
@@ -83,32 +83,23 @@ function chapterOf(own, length, times, words) {
   return { time, count: count === 1 ? words.list.one : say(words.more.talks, { n: count }) };
 }
 
-/* TODO(code, mid): a button that opens something under it, gives the keyboard back as it closes, and closes by Escape or a press elsewhere is written here and in
-   ../find/QuietWays.jsx with the same six lines. One useOpens() in lib/hooks.js → { whole, button, isOpen, turn, close }, on useLeave (TODO there), for both. */
 /** A year's name as a button, and what it opens under it: every year. said: what is read aloud before it */
 function Years({ words, times, link, read, className, said, children }) {
-  const [open, setOpen] = useState(false);
+  const { whole, button, isOpen, turn, close } = useOpens();
   const id = useId();
-  const whole = useRef(null);
-  const button = useRef(null);
-  const close = useCallback(() => {
-    if (whole.current?.contains(document.activeElement)) button.current.focus({ preventScroll: true });
-    setOpen(false);
-  }, []);
-  useDismiss(whole, open, close);
   // Opened low on the screen, it comes wholly into sight
   useEffect(() => {
-    if (open) whole.current.querySelector('.years-panel').scrollIntoView({ block: 'nearest' });
-  }, [open]);
+    if (isOpen) whole.current.querySelector('.years-panel').scrollIntoView({ block: 'nearest' });
+  }, [whole, isOpen]);
   return (
-    <span className="more-years__open" ref={whole} onBlur={(e) => e.relatedTarget && !whole.current.contains(e.relatedTarget) && setOpen(false)}>
-      <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+    <span className="more-years__open" ref={whole}>
+      <button type="button" className={className} ref={button} aria-expanded={isOpen} aria-controls={id} onClick={turn}>
         {said && <span className="visually-hidden">{said}. </span>}
         {children}
         <span data-becomes="sign"><PenIcon name="down" /></span>
         <span className="visually-hidden">. {words.more.years}</span>
       </button>
-      <YearsPanel id={id} open={open} {...{ words, times, link, read }} onGone={() => setOpen(false)} />
+      <YearsPanel id={id} open={isOpen} {...{ words, times, link, read }} onGone={close} />
     </span>
   );
 }

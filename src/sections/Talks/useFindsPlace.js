@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { goBack, takePlace } from '#lib/keptPlace.js';
-import { token } from '#lib/motion.js';
+import { laidIn } from '#lib/laidIn.js';
+import { px } from '#lib/motion.js';
 
 /**
  * Where the page stands as what is found takes the list's place and gives it back, for a search that began in the bar
@@ -64,7 +65,7 @@ export function useFindsPlace({ finds, fromBar, view, asked, place, films }) {
 
 /** How far under the header what is found begins, in px: near enough for nothing of the head to look out over it. */
 const UNDER = 16;
-const underHeader = () => parseFloat(token('--nav-h')) + UNDER;
+const underHeader = () => px('--nav-h') + UNDER;
 
 /** Goes there, or as soon as the page is long enough. Returns what stops it. */
 function goTo(y) {
@@ -72,7 +73,5 @@ function goTo(y) {
   return Math.abs(window.scrollY - y) > 1 ? goBack(y) : null;
 }
 
-/** Where it stands in the page, whatever moves it just now (a sky that goes down). */
-const topOf = (el) => (el ? el.offsetTop + topOf(el.offsetParent) : 0);
-
-const toLine = (el) => window.scrollTo({ top: topOf(el) - underHeader(), behavior: 'instant' });
+/** To where it is laid, whatever moves it just now (a sky that goes down). */
+const toLine = (el) => window.scrollTo({ top: laidIn(el).y - underHeader(), behavior: 'instant' });

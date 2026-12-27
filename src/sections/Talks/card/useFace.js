@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePlaying } from '#components/talks/usePlaying.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { beginsWith } from '#lib/talks/tell.js';
 import { useIsCut } from './useIsCut.js';
 
@@ -69,12 +69,8 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
 
   useEffect(() => {
     if (!isTurning) return undefined;
-    let isHere = true;
     const moves = card.current.querySelector('.face__film');
-    afterTransitions(moves, (t) => t.transitionProperty === 'opacity' && t.effect.target === moves).then(() => isHere && setTurning(false));
-    return () => {
-      isHere = false;
-    };
+    return onceDone(afterTransitions(moves, (t) => t.transitionProperty === 'opacity' && t.effect.target === moves), () => setTurning(false));
   }, [isTurning, isOpen]);
 
   usePlaces(card);

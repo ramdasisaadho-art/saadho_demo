@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 /**
  * The way to another time, where a design has motions of its own for it (README.md, `moves`): what is in sight begins to go at
@@ -11,10 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 export function useLeap({ view, moves, begin }) {
   const [asked, ask] = useState(null);
   if (asked && asked.view !== view) ask(null);
-  const land = useRef(begin);
-  useEffect(() => {
-    land.current = begin;
-  });
+  const land = useEffectEvent(begin);
   useEffect(() => {
     if (!asked) return undefined;
     const stays = () => ask(null);
@@ -23,7 +20,7 @@ export function useLeap({ view, moves, begin }) {
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         ask(null);
-        land.current(asked.time);
+        land(asked.time);
       });
     });
     return () => {
