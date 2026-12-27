@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { useDismiss } from '#lib/hooks.js';
@@ -9,6 +8,7 @@ import { useReading } from '#sections/Talks/bar/useReading.js';
 import { MoreFoot } from './MoreFoot.jsx';
 import { NewerTalks } from './NewerTalks.jsx';
 import { piecesOf } from './piecesOf.js';
+import { TimeHead } from './TimeHead.jsx';
 import { YearsPanel } from './YearsPanel.jsx';
 import './more-years.css';
 
@@ -17,8 +17,7 @@ import './more-years.css';
  * one is in stays in sight: in the bar under the header, at the end of the line that is there already;
  * where there is no such bar (a laptop's margin says what is on show), the name itself stays at the top
  * of the list. A press on it opens the years, and the months of this one, and one more goes there.
- * What it is given: README.md. Foot: what stands under the list, given the same. The parts of a chapter's head say what they
- * are (data-becomes), for a foot whose own become them
+ * What it is given: README.md. Foot: what stands under the list, given the same
  */
 export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
   const { words, talks, times, began, link, rested, isAway } = way;
@@ -40,15 +39,18 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
         return (
           <section className="more-years__year" key={key} aria-label={chapter ? timeInWords(chapter.time) : undefined}>
             {chapter && (
-              <h2 className="more-years__name" data-part="more" data-head={chapter.time}>
-                <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)} className="t-title" goes={own[0] === talks[0]}>
-                  <span data-becomes="name">{timeInWords(chapter.time)}</span>
-                </Years>
-                <span className="more-years__rule" data-becomes="rule">
-                  <Ornament name="rule-l" stretch />
-                </span>
-                {chapter.count && <span className="more-years__count t-meta" data-becomes="count">{chapter.count}</span>}
-              </h2>
+              <TimeHead
+                as="h2"
+                name={timeInWords(chapter.time)}
+                className="more-years__name"
+                data-part="more"
+                data-head={chapter.time}
+                opens={(name) => (
+                  <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)} goes={own[0] === talks[0]}>{name}</Years>
+                )}
+              >
+                {chapter.count && <span className="visually-hidden">{chapter.count}</span>}
+              </TimeHead>
             )}
             {draw(own)}
             {Foot.Marks && <Foot.Marks {...{ talks: own, times, rested }} at={(at += own.length) - own.length} />}

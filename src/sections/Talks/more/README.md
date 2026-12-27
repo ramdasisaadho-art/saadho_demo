@@ -38,8 +38,9 @@ history state), so coming back from a talk finds the same list, at the same plac
 
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 
-`MoreYears` takes another foot in place of `MoreFoot`: `<MoreYears {...way} Foot={…} />`, given the same props. The parts of its
-chapters' heads are named (`data-head`, `data-becomes`), so that what stands in a foot can become them (`MoreRests`). `Foot.Marks`, if it has one, stands in each chapter,
+`MoreYears` takes another foot in place of `MoreFoot`: `<MoreYears {...way} Foot={…} />`, given the same props. What stands
+over its chapters is `TimeHead`, a small name and the brush's line, the same for a year as for the month the foot leaves behind
+(`rests/RestMarks.jsx`). Its parts are named (`data-becomes`, the head itself `data-head`), so that what stands in a foot can become them. `Foot.Marks`, if it has one, stands in each chapter,
 over its talks: `{ talks, at, times, rested }`, `at` how many of the list stand before the chapter's. `data-list` is on what holds all of it, the foot too.
 
 **Shared:** `MoreFoot`, the button and the count under the list; `NewerTalks`, what stands over a list that begins further on;
