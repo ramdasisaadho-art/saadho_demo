@@ -2,7 +2,7 @@
 .talk-list.finds-leaf {
   row-gap: 48px;
   /* An open card's paper reaches out over it, and still keeps clear of the row of kinds */
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 @media (min-width: 700px) {
