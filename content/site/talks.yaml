@@ -212,6 +212,11 @@ card:
 talk:
   back: All talks
   asked: Asked in this talk
+  # Drafts: the way to those behind the first, to the rest of a very long one, and back
+  askedMore: "{n} more questions"
+  askedOne: 1 more question
+  askedWhole: The whole question
+  askedLess: Show less
   save: Save
   saved: Saved
   goOnFrom: Go on from {time}

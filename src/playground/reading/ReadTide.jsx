@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { cx } from '#lib/cx.js';
-import { DuskTool } from '#studies/talk/DuskTool.jsx';
+import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import './read-tide.css';
@@ -15,9 +16,9 @@ const lettersOf = (el) => parseFloat(getComputedStyle(el).fontSize);
  * the window lets it be, its own light runs out from it into the valley's sky, and one sentence stands under it. A hand on the words, and
  * the film draws back into the corner, the valley sinks, and his words are the page. "Back to the film" brings it in again.
  */
-export function ReadTide(given) {
+function TideSheet(given) {
   const { reading, along, room, list } = useAlong(given);
-  const { pieces, now, isDrawn, isFinding, isOpen, place } = reading;
+  const { pieces, now, isFinding, isOpen, place } = reading;
   const { text, talk, words, painting, find } = given;
   const small = useRef(null);
   const [wants, setReads] = useState(false);
@@ -64,21 +65,21 @@ export function ReadTide(given) {
       <div className="read-tide__tools reading__hand">
         <Hold reading={reading} className="read-tide__hold" />
         {!find.isOpen && (
-          <DuskTool
+          <WordButton
             onClick={() => {
               along.back();
               turn(!reads);
             }}
           >
             {reads ? words.toFilm : words.readOn}
-          </DuskTool>
+          </WordButton>
         )}
         <Find reading={reading} />
         {!find.isOpen && <Other reading={reading} />}
       </div>
       <Leave reading={reading} className="read-tide__leave reading__hand" />
       <div className="read-tide__room" ref={room} data-said-room>
-        {pieces && isDrawn && (
+        {pieces && (
           <Sentences key={text.language} ref={list} reading={reading} isFull={along.isFree || isFinding} onReach={along.reach}>
             <FlameBeside now={now} />
           </Sentences>
@@ -89,4 +90,4 @@ export function ReadTide(given) {
   );
 }
 
-ReadTide.root = 'read-dusk-page';
+export const ReadTide = doored(TideSheet);

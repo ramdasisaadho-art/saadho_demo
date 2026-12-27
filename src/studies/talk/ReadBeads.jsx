@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { bring, isInSight, lineIn } from '#components/talks/read/readingRoom.js';
-import { ToNow } from '#components/talks/read/ToNow.jsx';
-import { useInSight } from '#components/talks/read/useInSight.js';
+import { bring, isInSight, lineIn } from './readingRoom.js';
+import { ToNow } from './ToNow.jsx';
+import { useInSight } from './useInSight.js';
 import { cx } from '#lib/cx.js';
 import { BeadPassage } from './BeadPassage.jsx';
 import { BeadsHead } from './BeadsHead.jsx';

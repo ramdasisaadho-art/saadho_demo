@@ -9,7 +9,7 @@ import { cx } from '#lib/cx.js';
 import { excerpt } from '#lib/talks/excerpt.js';
 import { langOf, metaOf, say, timeOf } from '#lib/talks/tell.js';
 import { MomentLine } from './MomentLine.jsx';
-import { settle } from './settle.js';
+import { settle } from '#components/talks/rows/settle.js';
 import { useMoments } from './useMoments.js';
 import './found-card.css';
 

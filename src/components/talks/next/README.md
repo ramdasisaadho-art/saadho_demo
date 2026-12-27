@@ -1,19 +1,20 @@
 # What comes after a talk: what a design is given
 
 At the end of a talk's own page (`../TalkPage.jsx`), after its questions, stands what leads on to another: `next`. A design
-of it is one React component; `NextRows.jsx` is the one the page has.
+of it is one React component. The page's own is `NextOpens.jsx`: the rows of the talks' list that open where they stand
+(`../rows/OpeningRow.jsx`), the same component here and there.
 
 **Try another:** a file in `src/studies/talk/` with its stylesheet, and a line in `src/studies/designs.js`:
 
     STUDIES.talk.next = { light: { Next: NextLight } }
 
 It is then in the Studies panel of `/study/talks/<slug>`, and `?next=light` shows it.
-**Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` as the first name.
+**Pick:** move it here, and give it to `TalkPage` as its `Next` and to `../talk.js` in place of the one there.
 
 | Prop | What it is |
 |---|---|
 | `next` | the talks to come after this one, the best first, three of them: `[{ talk, kind, reason, href }]` |
-| … `talk` | as `talksForPage` gives it: `id`, `title`, `seconds`, `published`, `language`, `tags` … |
+| … `talk` | as `talksForPage` gives it: `id`, `title`, `seconds`, `published`, `language`, `tags` …, with its `summary` and `questions`, and `face`: how far across its picture his face is (`src/lib/talks/faces.js`) |
 | … `kind` | `related`: this talk's file names it; `goesOn`: the next part of the same full talk, right after this one; `later`: a part further on in it; `also`: the same subject |
 | … `reason` | why this one, a finished line in the words of `next` in `content/site/talks.yaml`; `null` for a `related` one with no subject in common |
 | … `href` | its page |
@@ -25,8 +26,8 @@ Which they are, and why, is worked out as the site is built (`src/lib/talks/next
 (`related`, `fullTalk`, `copyOf`: `src/lib/talks/talk.js`), then the subjects and the words that talks share. `nextOf(id,
 { most, fits })` gives more of them, or only some.
 
-**At the film's end.** A design may bring `AtEnd` too, or that alone (then the page's own `Next` stays):
-`{ AtEnd: HushMoon }`. It is drawn on the film's still once the film is over and YouTube's player is gone, never over
+**At the film's end** is another question, and a part of its own: `end`. A design of it is `{ AtEnd }`; the page's own is
+`HushMoon.jsx`, and `null` leaves the still as it was. It is drawn on the film's still once the film is over and YouTube's player is gone, never over
 it, and is given the same, with `onAgain()`: the film once more, from its beginning. The still's own sign to play is
 put away meanwhile, so it has a button for that, the first in it: the keyboard goes there from the player.
 
@@ -37,8 +38,9 @@ prop. So no finished page carries it. When the design is picked it moves to `tal
 say which picture: `data-next` on what holds the link and its picture, and `data-becomes-film` on the picture, if it isn't
 the only `TalkStill` there. That one is shown as it is at the moment the page is left.
 
-**Its room** is as wide as the page, which is as wide as its film. One that needs more takes it itself. The room over it is
-the design's own too. While the film still plays it stays in sight over this too (`../useStayingFilm.js`).
+**Its room** is as wide as the page, which is as wide as its film. One that wants to be on the words' edge has
+`width: var(--words-w)`, one that needs more takes it itself. The room over it is the design's own too: `--part-space`, as the
+page has between its parts. While the film still plays it stays in sight over this too (`../useStayingFilm.js`).
 
 **The rules a design keeps:** those of AGENTS.md. It draws the same in the built page and as the browser takes over; each
 talk is one link; with script off all of them can be reached.

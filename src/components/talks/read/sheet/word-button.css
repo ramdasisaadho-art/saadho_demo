@@ -1,5 +1,5 @@
-/* Words to press, with the brush's line under them (DuskTool.jsx) */
-.dusk-tool {
+/* Words to press, with the brush's line under them (WordButton.jsx) */
+.word-button {
   --pen: 17px;
   display: inline-flex;
   align-items: center;
@@ -12,17 +12,17 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.dusk-tool__words {
+.word-button__words {
   position: relative;
   transition: scale var(--dur-release) var(--ease);
 }
 
-.dusk-tool:active .dusk-tool__words {
+.word-button:active .word-button__words {
   scale: calc(1 - 0.03 * var(--motion));
   transition-duration: var(--dur-press);
 }
 
-.dusk-tool .ink-line {
+.word-button .ink-line {
   position: absolute;
   top: calc(100% + 1px);
   left: 0;
@@ -38,7 +38,7 @@
 }
 
 @media (hover: hover) {
-  .dusk-tool:hover .ink-line {
+  .word-button:hover .ink-line {
     clip-path: inset(0);
     opacity: 1;
   }

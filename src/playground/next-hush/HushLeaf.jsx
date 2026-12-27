@@ -1,7 +1,7 @@
 import { TalkStill } from '#components/talks/TalkStill.jsx';
-import { HushAgain, HushWords } from '#studies/talk/HushParts.jsx';
-import { useHush } from '#studies/talk/useHush.js';
-import '#studies/talk/hush.css';
+import { HushAgain, HushWords } from '#components/talks/next/HushParts.jsx';
+import { useHush } from '#components/talks/next/useHush.js';
+import '#components/talks/next/hush.css';
 import './hush-leaf.css';
 
 const GROWN = { fills: '.hush-leaf__still', looks: { '.hush__words, .hush__again': { opacity: 0 } } };

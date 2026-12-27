@@ -178,6 +178,18 @@ valley-at-dusk:
   width: 2172
   height: 724
 
+# The footer's painting (footer-painting.svg) as a picture, transparent where its paper is bare: what a talk's words are read
+# over. And a piece of it, from its peaks to its hall, small: the window on the talk's page that leads there
+valley-by-day:
+  file: paintings/valley-by-day.webp
+  width: 2880
+  height: 840
+
+valley-door:
+  file: paintings/valley-door.webp
+  width: 1440
+  height: 280
+
 misty-mountains:
   file: paintings/misty-mountains.webp
   width: 1600

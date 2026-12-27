@@ -1,5 +1,5 @@
 import { FullTalk } from '#components/talks/next/FullTalk.jsx';
-import { NextRows } from '#components/talks/next/NextRows.jsx';
+import { NextRows } from './NextRows.jsx';
 import { AskedVoice } from './AskedVoice.jsx';
 import './next-asked.css';
 

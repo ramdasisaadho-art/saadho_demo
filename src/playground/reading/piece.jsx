@@ -1,6 +1,6 @@
 import { ReadLeaf } from './ReadLeaf.jsx';
 import { ReadMist } from './ReadMist.jsx';
-import { ReadSky } from '#studies/talk/ReadSky.jsx';
+import { ReadSky } from '#components/talks/read/ReadSky.jsx';
 import { ReadSun } from './ReadSun.jsx';
 import { ReadTide } from './ReadTide.jsx';
 import { StandIn } from './StandIn.jsx';
@@ -16,8 +16,8 @@ export default {
   title: 'Reading while the film plays',
   group: 'The talk’s page',
   picked: 'sky',
-  uses: { sky: '/study/talks/the-mask-has-become-your-identity?read=sky' },
-  about: 'Reading what is said in a talk, with its film, over the footer’s valley. Opened from the sentence under the film.',
+  uses: { sky: '/talks/the-mask-has-become-your-identity' },
+  about: 'Reading what is said in a talk, with its film, over the footer’s valley. Opened by its door on the page.',
   tile: { state: 'playing' },
   on: ['paper'],
   states: {

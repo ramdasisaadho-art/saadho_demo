@@ -3,14 +3,15 @@
 A talk's own page (`../TalkPage.jsx`) has its film, what it is about, what is said in it and what is asked. How what is
 said is read is a part that can be exchanged: `read`. A design of it is one React component. It decides how the words
 stand and are lit, and its tools. The film is the page's: it comes first, as wide as the page, and stays in sight over
-the words while it plays. What a design does not make again it is given. `ReadPanel.jsx` is the one the page has.
+the words while it plays. What a design does not make again it is given. The page's own is `ReadSky.jsx`: a door under the words about
+the talk, and a sheet that opens from it (below).
 
 **Try another:** a file in `src/studies/talk/` with its stylesheet, and a line in `src/studies/designs.js`:
 
     STUDIES.talk.read = { below: { Read: ReadBelow } }
 
 It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` shows it.
-**Pick:** move it here, and give it to `TalkPage` as its `Read` and to `../talk.js` as the first name.
+**Pick:** move it here, and give it to `TalkPage` as its `Read` and to `../talk.js` in place of the one there.
 
 | Prop | What it is |
 |---|---|
@@ -18,6 +19,7 @@ It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` show
 | `text.lines` | what is said in the language chosen, `[[second, words], …]`; `null` until it has been asked for |
 | `text.wake()` | asks for it: in an effect, as the design first shows the words |
 | `text.built` | the words as the page was built with them. **Draw it while `lines` is `null`**, in the first drawing too, even in something that is shut: it is where `lines` comes from, what a search engine reads, and what is there without script |
+| `text.begins` | its first sentence, there from the first drawing, before `lines` |
 | `text.languages` | `[{ key, name, isRaw, isOn, choose() }]`, the talk's own first. `text.language` is the key of the one chosen, for `lang`; `text.isRaw`: it was written down by machine |
 | `film` | `{ isOn, isPlaying, isWaiting, isOver, second, now, play(second), pause(), subtitles(shown), clock() }`. `isOn`: the player is there; `isWaiting`: it was pressed and can't play yet; `isOver`: it was seen to its end; `second`: where it is or will begin, `null` at its beginning; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `clock()`: the exact second, for what moves in every frame; `subtitles(false)` keeps YouTube's own off the film while the same words stand beside it, `subtitles(true)` gives them back as the viewer had them |
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
@@ -27,8 +29,8 @@ It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` show
 | `page` | `{ film, about, sill, isLow, isAlone, setAlone(true) }`: refs to the film and to what the talk is about, for a movement; the place under the film that stays, for `ToNow`; the film stays and is as small as it gets; and the film and what is said alone on the page (below) |
 
 Times are for whole lines, ten to twenty seconds each. There are none for a sentence, a single word, nor for the questions:
-the studies reckon a sentence's by its letters (`src/studies/talk/piecesOf.js`), half of them right within a second, and a
-word's the same way (`useWordLight.js`).
+the studies reckon a sentence's by its letters (`piecesOf.js`, `useSentences.js`), half of them right within a second, and a
+word's the same way (`sheet/useWordLight.js`).
 
 **Pieces**, for a design that wants them:
 
@@ -41,7 +43,7 @@ word's the same way (`useWordLight.js`).
   size and colours are in `play-ring.css`.
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
-- `ToNow`, the way back to what is being said, `<ToNow isOn={isAway} words={words} page={page} onClick={back} />`. It stands
+- `ToNow` (`src/studies/talk/`, as `useInSight` is: no design on the page needs them now), the way back to what is being said, `<ToNow isOn={isAway} words={words} page={page} onClick={back} />`. It stands
   under the film that stays, and the words make room for it. A design has none of its own over the words.
 - The lines scroll with the page. `--said-top` and `--said-foot`, on the page's class (below), say how much of the screen
   is taken over them and under them: the header or the film that stays, the bottom bar. They are there already; a
@@ -62,7 +64,7 @@ upright phone stays whole. Paused, it stays until its reader has gone on by half
 |---|---|
 | `--page-areas` | the order of what is under the film: `'about' 'read' 'asked'` |
 | `--words-w` | how wide that is |
-| `--asked-space` | the room over the questions |
+| `--part-space` | the room over the questions, and over what comes after the talk |
 | `--said-top`, `--said-foot` | see above: `--said-top: calc(var(--film-foot) + 56px)` with a row of tools that stays |
 
 It reads `--film-foot`, how far down the screen the header reaches, or the film that stays with what is under it: what is to
@@ -70,7 +72,7 @@ stay over the words has `top: var(--film-foot)`, and `transition: top var(--dur-
 goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 
 - **On a darkened page:** the design draws a fixed sheet, and lifts `page.film` over it, with `data-lifted` on it meanwhile
-  (`useEvening.js` in `src/studies/talk/`). The page leaves a lifted film alone, and tells it by the event `filmrests` when
+  (`sheet/useEvening.js`). The page leaves a lifted film alone, and tells it by the event `filmrests` when
   the place it comes back to has changed.
 - **The film never changes its place in the page's elements**, or YouTube's player begins again, and it keeps the size it is
   laid out in: it is moved and drawn smaller by a transform.
@@ -82,19 +84,21 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 
 ## Reading on a sheet over the page
 
-`src/studies/talk/` has a whole way of it that a design can stand on: `?read=sky`, one sentence in the open sky over the
-footer's valley, and `?read=sky-dusk`, the same in the evening. A design made with these decides only what lies on the sheet.
+The page's own way, and one that other designs can stand on: `?read=sky-dusk` in the studies, and those in the playground's
+`reading`. On the page is only the door (`ReadDoor.jsx`): a window on the valley, with the sentence being said. The sheet is
+drawn, its painting and its code asked for, as a hand or the keyboard comes near the door (`Doored.jsx`), so someone who only
+watches carries none of it. A design decides what lies on the sheet: `doored(MySheet)` is a `Read`.
 
 - `useReadingSheet(given, …)`: opening and closing, the film's way there and back, the sentences (`pieces`, `now`), the word
   looked for, the other language, the keyboard. It hands the keyboard on, and takes it back from YouTube's player
   (`useKeysBack.js`). `comes`: who comes from a search finds it open.
-- `<ReadingSheet reading={reading} sky="valley">`: the sentence on the page with what opens it, and the sheet. In it the design puts an
-  empty box where the film is to lie (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and
-  pause, the field that finds, the other language, the ways back.
+- `<ReadingSheet reading={reading} sky="valley">`: the sheet. In it the design puts an empty box where the film is to lie
+  (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and pause, the field that finds, the other
+  language, the ways back.
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key.
-- The colours are the painting's: `skies.css`. The paintings are given by the page, `words.skies` (`StudyTalk.astro`); to pick
-  one of these designs, `src/pages/talks/[slug].astro` gives them too.
+- The colours are the painting's: `sheet/skies.css`. The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`):
+  the valley and, small, the piece of it in the door. Those of dusk come from `src/studies/StudyTalk.astro`.
 - `useSteps`: from sentence to sentence by a finger, the wheel or a press; `useWordLight`: the light on the word being said.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser

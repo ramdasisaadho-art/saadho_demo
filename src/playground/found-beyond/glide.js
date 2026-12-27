@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom';
 import { prefersReducedMotion } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
-import { under } from '#studies/talks/settle.js';
+import { under } from '#lib/around.js';
 
 const topOf = (el) => el.getBoundingClientRect().top;
 const gliding = new WeakMap();

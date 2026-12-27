@@ -82,7 +82,7 @@ export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs 
       await document.fonts.ready;
       if (isLeft) return;
       press('.reading__to-now');
-      if (isOpen) press('.read-dusk__rest .dusk-tool');
+      if (isOpen) press('.read-door__button');
       else press('.reading.is-open .reading__leave');
       await new Promise((then) => setTimeout(then, looksFor || isAway || near ? 1300 : isOver ? 60 : 0));
       if (isLeft) return;

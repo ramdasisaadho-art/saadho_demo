@@ -1,25 +1,9 @@
 import { flushSync } from 'react-dom';
+import { over, under } from '#lib/around.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 const seen = (el) => el.getBoundingClientRect();
 const part = (card, name) => card.querySelector(`[data-settle="${name}"]`);
-const FLOATS = ['fixed', 'sticky', 'absolute'];
-
-/** What stands on the page beside `el` and beside all it is in: before it, or after it. */
-function beside(el, next) {
-  const all = [];
-  for (let at = el; at && at !== document.body; at = at.parentElement) {
-    for (let one = at[next]; one; one = one[next]) {
-      if (!FLOATS.includes(getComputedStyle(one).position)) all.push(one);
-    }
-  }
-  return all;
-}
-
-/** Everything on the page that stands under `el`, and so is moved when it grows. */
-export const under = (el) => beside(el, 'nextElementSibling');
-const over = (el) => beside(el, 'previousElementSibling');
-
 /** Where an element is laid in the window, whatever glide it is on. */
 function laid(el) {
   let [x, y] = [-window.scrollX, -window.scrollY];
@@ -80,6 +64,7 @@ function leaving(card) {
  * stays:   the page is left as it is, unless a card that folds would be out of sight above. Without it
  *          the page is moved so that the card comes wholly into sight (its scroll-margin says how far
  *          from the edges that is), or with its top there, if it is too long
+ * clears:  with `stays`, for a page where something large stays at its head: one that opens comes out from behind it
  * holds:   this keeps its place on the screen instead, for a card that folds out of sight
  * placed:  () => void, once the state is set: where script has a part in where the cards stand
  * pace:    { duration, easing }, if not a sheet's
@@ -90,7 +75,7 @@ function leaving(card) {
  *
  * Reduced motion: everything takes its new place at once, and the cards that changed come up by light.
  */
-export function settle(card, change, others = [], { stays = false, holds, placed, pace, passes = false } = {}) {
+export function settle(card, change, others = [], { stays = false, clears = false, holds, placed, pace, passes = false } = {}) {
   const changing = [card, ...others];
   const lists = [...new Set(changing.map((el) => el.parentElement))];
   const cards = lists.flatMap(cardsOf);
@@ -114,7 +99,7 @@ export function settle(card, change, others = [], { stays = false, holds, placed
   const noBar = parseFloat(scrollMarginTop) - (parseFloat(token('--bar-h')) || 0) + (parseFloat(token('--bar-now')) || 0);
   const highest = top < noBar ? parseFloat(scrollMarginTop) : noBar;
   const lowest = window.innerHeight - parseFloat(scrollMarginBottom) - now.height;
-  const keeps = stays && (now.height > height || now.top >= highest);
+  const keeps = stays && ((now.height > height && !clears) || now.top >= highest);
   const by = holds ? laid(holds).y - was.get(holds).y : now.top - Math.max(highest, stays ? highest : Math.min(top, lowest));
   if (holds || !keeps) window.scrollTo({ top: window.scrollY + by, behavior: 'instant' });
 

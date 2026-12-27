@@ -1,4 +1,4 @@
-/* One sentence in the open sky (ReadSky.jsx).
+/* One sentence in the open sky (SkySheet.jsx).
    From the window's head to its foot: the film, the flame's line (--thread), room for a sentence (--words), and the valley,
    whose peaks begin a little under where the words end (--clear, --peaks). The film takes all that the rest leaves it: the
    valley has at least --land */
@@ -30,15 +30,6 @@
   --mist: var(--ground);
 }
 
-.read-sky[data-sky='dusk'] {
-  --shape: calc(724 / 2172);
-  --begins: 0.4;
-  --middle: 0.5;
-  --shows: 0.6;
-  /* The mist in its valley is as pale as the day's paper */
-  --mist: var(--paper-painted);
-}
-
 .read-sky__valley {
   --shift: calc(50vw - var(--middle) * var(--across));
   bottom: calc(var(--peaks) - (1 - var(--begins)) * var(--high));
@@ -53,10 +44,6 @@
 /* Its own sky is paler, for the words; its foot runs out into the paper */
 [data-sky='valley'] > .read-sky__valley {
   mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
-}
-
-[data-sky='dusk'] > .read-sky__valley {
-  mask-image: linear-gradient(transparent, #000 40%);
 }
 
 .reading.is-open > .read-sky__valley {
@@ -207,7 +194,7 @@
 }
 
 /* ---------- The sentence ---------- */
-/* --read-sky-end, --read-sky-foot: where its last line ends (ReadSky.jsx) */
+/* --read-sky-end, --read-sky-foot: where its last line ends (SkySheet.jsx) */
 .read-sky__ink {
   position: relative;
   min-height: 0;
@@ -340,21 +327,11 @@
   translate: -50% 0;
 }
 
-/* The mist at dusk is pale: ink on it */
-[data-sky='dusk'] > .read-sky__foot {
-  --ground: var(--mist);
-  --lit: var(--night);
-  --sign: var(--night);
-  --sign-lit: var(--clay-700);
-  --ink: var(--night);
-  --ink-3: var(--night);
-}
-
-.read-sky__foot > .dusk-tool:last-child {
+.read-sky__foot > .word-button:last-child {
   justify-self: start;
 }
 
-.read-sky__foot > .dusk-tool:first-child {
+.read-sky__foot > .word-button:first-child {
   justify-self: end;
 }
 
@@ -379,7 +356,7 @@
   max-width: none;
 }
 
-.is-finding > .read-sky__foot > .dusk-tool {
+.is-finding > .read-sky__foot > .word-button {
   display: none;
 }
 
@@ -393,7 +370,6 @@
    The film goes from edge to edge, as on the page, under the way out; its shorter lines have more room */
 @media (max-width: 599px) {
   .read-sky {
-    --corner: 0px;
     --aside: 0px;
     --top: calc(56px + env(safe-area-inset-top, 0px));
     --words: clamp(3 * var(--air) * var(--size), 24dvh, 5 * var(--air) * var(--size));
@@ -415,6 +391,8 @@
   .read-sky__share {
     top: calc(var(--read-sky-foot, 0px) - 2px);
     left: calc(50% - 22px);
+    /* After five lines it comes to lie on the peaks: it brings a little of the sky along */
+    background: radial-gradient(closest-side, var(--ground) 38%, transparent);
   }
 }
 

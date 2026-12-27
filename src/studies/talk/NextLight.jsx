@@ -3,7 +3,6 @@ import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf, lengthInWords } from '#lib/talks/tell.js';
-import { faceOf } from './faceOf.js';
 import { useArrivalOnce } from './useArrivalOnce.js';
 import { useLit } from './useLit.js';
 import './next-light.css';
@@ -30,7 +29,7 @@ export function NextLight({ next, fullTalk, words, within = false, first = false
       <div className="next-light__room">
         <ul className={cx('next-light__row', arrived && 'is-here', some && 'has-lit')} data-arrived={still ? 'still' : undefined} ref={row} onPointerLeave={leave} onBlur={leave}>
           {next.map(({ talk, kind, reason, href }, i) => (
-            <li key={talk.id} style={{ '--i': i, '--face': faceOf(talk), '--past': some && i > lit ? 1 : 0 }}>
+            <li key={talk.id} style={{ '--i': i, '--face': talk.face, '--past': some && i > lit ? 1 : 0 }}>
               <a className={cx('next-light__one', i === lit && 'is-lit')} href={href} data-next onPointerEnter={(e) => e.pointerType === 'mouse' && touch(i)} onFocus={() => touch(i)}>
                 <span className="next-light__window" data-becomes-film>
                   <TalkStill talk={talk} />

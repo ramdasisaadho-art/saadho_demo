@@ -2,12 +2,13 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
+import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { pageOf, usePages } from './usePages.js';
-import { useReadingSheet } from '#studies/talk/useReadingSheet.js';
-import { useSteps } from '#studies/talk/useSteps.js';
+import { useReadingSheet } from '#components/talks/read/sheet/useReadingSheet.js';
+import { useSteps } from '#components/talks/read/sheet/useSteps.js';
 import './read-leaf.css';
 
 /** A sentence as it is measured: in the paragraph it belongs to, as Leaf draws it. */
@@ -22,17 +23,17 @@ function write(words, piece) {
  * all of it, as a book ends a chapter. Nothing scrolls: as he comes to the page's end it turns, and the next one's ink
  * comes. The brush goes under what is being said.
  */
-export function ReadLeaf(given) {
+function LeafSheet(given) {
   const back = useRef(null);
   const by = useRef(null);
   const toNow = useCallback(() => back.current?.(), []);
   const step = (n) => () => by.current?.(n);
   const reading = useReadingSheet(given, { toNow, opened: toNow, keys: { ArrowLeft: step(-1), ArrowRight: step(1), PageUp: step(-1), PageDown: step(1) } });
-  const { pieces, now, looked, isFinding, isOpen, isDrawn, place } = reading;
+  const { pieces, now, looked, isFinding, isOpen, place } = reading;
   const { words, text, painting, find } = given;
   const room = useRef(null);
   const measure = useRef(null);
-  const { pages, laid } = usePages(measure, isDrawn ? pieces : null, write);
+  const { pages, laid } = usePages(measure, pieces, write);
   const most = (pages?.length ?? 1) - 1;
   const own = pages ? pageOf(pages, now) : 0;
   const steps = useSteps({ room, now: own, most, isOn: isOpen && !isFinding });
@@ -76,8 +77,6 @@ export function ReadLeaf(given) {
     </ReadingSheet>
   );
 }
-
-ReadLeaf.root = 'read-dusk-page';
 
 /** The words of one page, in their paragraphs, with the flame in the margin at what is being said. laid: they lie otherwise now (usePages) */
 function Leaf({ reading, laid, from, to }) {
@@ -164,3 +163,5 @@ function Turning({ name, children }) {
     </div>
   ));
 }
+
+export const ReadLeaf = doored(LeafSheet);

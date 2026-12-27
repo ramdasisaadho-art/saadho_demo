@@ -16,7 +16,7 @@ import { unroll } from './unroll.js';
 import { useColumns } from './useColumns.js';
 import { useCutAt } from './useCutAt.js';
 import { useGrowingFilm } from './useGrowingFilm.js';
-import { useOpenTalks } from './useOpenTalks.js';
+import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
 import './cards-words.css';
 
 // More than this many questions, and the card shows the first of them and the way to all

@@ -2,16 +2,16 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { Marked } from '#components/talks/Marked.jsx';
-import { useTalksContext } from '#components/talks/TalksContext.js';
+import { Marked } from '../../Marked.jsx';
+import { useTalksContext } from '../../TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { pieceAt } from './piecesOf.js';
+import { pieceAt } from '../piecesOf.js';
 import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
 import { useReadingSheet } from './useReadingSheet.js';
 import { useSteps } from './useSteps.js';
 import { useWordLight } from './useWordLight.js';
-import './read-sky.css';
+import './sky-sheet.css';
 
 /** From the largest: the first in which a sentence has room between the film and the hills. */
 const SIZES = ['t-title-s', 't-statement-m', 't-highlight', 't-statement-s'];
@@ -23,7 +23,7 @@ const SIZES = ['t-title-s', 't-statement-m', 't-highlight', 't-statement-s'];
  * a press on them, the wheel, a finger or the arrows turn to them while he goes on (useSteps).
  * sky: what it is read under (skies.css): `valley`, the footer's by day, or `dusk`
  */
-export function ReadSky({ sky = 'valley', ...given }) {
+export function SkySheet({ sky = 'valley', ...given }) {
   const { painting, night } = useTalksContext().words.skies[sky];
   const { words, text, share, find } = given;
   const latest = useRef(null);
@@ -35,7 +35,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
     comes: true,
     keys: { ArrowUp: turn(-1), ArrowLeft: turn(-1), ArrowDown: turn(1), ArrowRight: turn(1) },
   });
-  const { pieces, now, marks, looked, isFinding, isOpen, isDrawn, place, press } = reading;
+  const { pieces, now, marks, looked, isFinding, isOpen, place, press } = reading;
   // One is led to the word looked for; who comes from a search, until the film plays
   const found = looked && (isFinding || (find.isOpen && !given.film.isOn)) ? looked.piece : null;
   const isLed = isFinding || found !== null;
@@ -64,7 +64,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
   const piece = pieces?.[shown];
   const beside = { words, lang: text.language, isOut: isLed };
   return (
-    <ReadingSheet reading={reading} isAway={isAway} isNamed sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
+    <ReadingSheet reading={reading} isAway={isAway} sky={sky} night={night} className={cx('read-sky', isNow && 'is-now')}>
       <Valley painting={painting} className="read-sky__valley" />
       <div className="read-sky__mist reading__hand" />
       <div className="read-sky__all" ref={room} data-said-room>
@@ -78,7 +78,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
             </p>
             <Beside {...beside} side="after" label={words.next} n={shown + 1} piece={pieces?.[shown + 1]} onPress={() => steps.step(1)} />
           </div>
-          {piece && isDrawn && (
+          {piece && (
             <Ink
               name={`${text.language} ${shown}`}
               lang={text.language}
@@ -107,12 +107,7 @@ export function ReadSky({ sky = 'valley', ...given }) {
   );
 }
 
-/** The class it puts on the page, for how the page is laid out around it. */
-ReadSky.root = 'read-sky-page';
-
-/** The same at dusk. */
-export const ReadSkyDusk = (given) => <ReadSky {...given} sky="dusk" />;
-ReadSkyDusk.root = ReadSky.root;
+export default SkySheet;
 
 /** The end of what was said before, or the beginning of what comes after, on the flame's line. */
 const Beside = ({ side, label, words, lang, n, piece, isOut, onPress }) => (

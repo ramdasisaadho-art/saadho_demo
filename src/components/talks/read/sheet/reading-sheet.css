@@ -116,7 +116,7 @@
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-.reading.is-open .reading__valley {
+.reading.is-open .reading__valley.is-there {
   opacity: 1;
   transition: opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone);
 }

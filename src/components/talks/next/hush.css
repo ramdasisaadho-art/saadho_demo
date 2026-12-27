@@ -171,3 +171,11 @@
     display: none;
   }
 }
+
+/* In a wide one it has the room to be read from further away */
+@container (min-width: 640px) {
+  .hush__all {
+    --type-heading-size: var(--type-title-s-size);
+    --type-heading-lh: var(--type-title-s-lh);
+  }
+}

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import './read-sun.css';
@@ -14,9 +15,9 @@ const WAY = 'M0 100 Q50 -100 100 100';
  * snow peaks in the middle of the talk, and goes down at the right as he ends, and the light of the sky and the hills goes
  * with it. So where he is stands in the painting, once, and nowhere else. A press on its way goes there.
  */
-export function ReadSun(given) {
+function SunSheet(given) {
   const { reading, along, room, list } = useAlong(given);
-  const { pieces, isDrawn, isFinding, place } = reading;
+  const { pieces, isFinding, place } = reading;
   const { text, film, talk, words, painting } = given;
   // Led by a hand, it is where the hand is until it is let go
   const [led, lead] = useState(null);
@@ -43,7 +44,7 @@ export function ReadSun(given) {
       <div className="read-sun__all">
         <div className="read-sun__film" ref={place} />
         <div className="read-sun__room" ref={room} data-said-room>
-          {pieces && isDrawn && (
+          {pieces && (
             <Sentences key={text.language} ref={list} reading={reading} isFull={along.isFree || isFinding} onReach={along.reach}>
               <FlameBeside now={reading.now} />
             </Sentences>
@@ -81,4 +82,4 @@ export function ReadSun(given) {
   );
 }
 
-ReadSun.root = 'read-dusk-page';
+export const ReadSun = doored(SunSheet);

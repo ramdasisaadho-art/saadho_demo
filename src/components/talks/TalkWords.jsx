@@ -37,12 +37,12 @@ export function TalkQuestion({ question, named = false }) {
   );
 }
 
-/** On to its page. second: where its title, beside this, is a link too (MoreLink) */
-export function TalkOnward({ talk, label, second }) {
+/** On to its page (href, if not as it is). second: where its title, beside this, is a link too (MoreLink) */
+export function TalkOnward({ talk, href = `/talks/${talk.id}`, label, second }) {
   return (
     <MoreLink
       className="talk-onward"
-      href={`/talks/${talk.id}`}
+      href={href}
       second={second}
       label={
         <span>

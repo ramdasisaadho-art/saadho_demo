@@ -50,14 +50,15 @@ import { RelatedPath } from './related/RelatedPath.jsx';
 import { RelatedPortrait } from './related/RelatedPortrait.jsx';
 import { RelatedPrint } from './related/RelatedPrint.jsx';
 import { RelatedSankalpa } from './related/RelatedSankalpa.jsx';
-import { HushMoon } from './talk/HushMoon.jsx';
 import { NextAsked } from './talk/NextAsked.jsx';
 import { NextLight } from './talk/NextLight.jsx';
 import { NextOnward } from './talk/NextOnward.jsx';
+import { NextRows } from './talk/NextRows.jsx';
 import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
-import { ReadSky, ReadSkyDusk } from './talk/ReadSky.jsx';
+import { ReadPanel } from './talk/ReadPanel.jsx';
+import { ReadSkyDusk } from './talk/ReadSkyDusk.jsx';
 import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { CardsDrawer } from './talks/CardsDrawer.jsx';
@@ -203,6 +204,8 @@ export const STUDIES = {
   talk: {
     // How what is said in a talk is read, on its own page: { Read }, given what src/components/talks/read/README.md says
     read: {
+      // A paper that opens under its title, with all the lines and their times. The page's own before `sky`
+      panel: { Read: ReadPanel },
       // The whole talk at a glance, a mala of its passages: the one being said lies open, a word is shown in each
       beads: { Read: ReadBeads },
       // It runs on the paper as a page to read; the film goes along, small in the margin
@@ -210,23 +213,26 @@ export const STUDIES = {
       // One sentence under the film; a press, and it is evening: the film and his words alone over the valley, a flame
       // beside the sentence being said
       dusk: { Read: ReadDusk },
-      // The film, and in the open sky under it only the sentence being said, large as a line of a poem, over the footer's valley
-      sky: { Read: ReadSky },
-      // The same as the light goes: his words in the dark over the evening's valley
+      // The page's own as the light goes: his words in the dark over the evening's valley
       'sky-dusk': { Read: ReadSkyDusk },
       // As `dusk`, by day: a list of what he says, over the footer's valley
       valley: { Read: ReadValley },
     },
+    // What lies on the film once it is over: { AtEnd }, given what src/components/talks/next/README.md says
+    end: {
+      // Nothing: its picture again, with its sign to play. The page's own before `hush`
+      still: { AtEnd: null },
+    },
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says
     next: {
+      // The three as rows, on a laptop as three pictures, each a link to its page. The page's own before `opens`
+      rows: { Next: NextRows },
       // Its subject as a mala through the years, each talk a bead, pulled by a finger
       thread: { Next: NextThread },
       // Three tall windows of film: the one that is touched opens to the whole picture, the others step back into dusk
       light: { Next: NextLight },
       // One film, large, and why; a part of a longer talk shows its place in it
       onward: { Next: NextOnward },
-      // When the film is over: its picture at dusk, one ripple, a silence, and the next one comes up like a moon
-      hush: { AtEnd: HushMoon },
       // Questions that other talks answer; the film of the one pressed is beside them, or unfolds under it
       asked: { Next: NextAsked },
     },

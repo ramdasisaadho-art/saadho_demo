@@ -53,7 +53,7 @@ export const talksPage = strictObject('The talks page', {
     groups: words('The groups of what is found', `${KINDS.join(' ')} every`),
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),
-  talk: words("The talk's page", 'back asked save saved goOnFrom playFrom next question ask'),
+  talk: words("The talk's page", 'back asked askedMore askedOne askedWhole askedLess save saved goOnFrom playFrom next question ask'),
   next: words('What comes after a talk', 'goesOn later also alsoShorter asked fullTalk thisPart'),
   thread: words('The mala of what comes after a talk', 'own before after name'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again'),
