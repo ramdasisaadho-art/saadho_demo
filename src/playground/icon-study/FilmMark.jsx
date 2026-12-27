@@ -1,5 +1,5 @@
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { films } from '#studies/icons/filmMarks.js';
 
 export function FilmMark({ variant, kind, size = 19 }) {
