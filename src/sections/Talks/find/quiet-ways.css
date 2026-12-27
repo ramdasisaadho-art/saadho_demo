@@ -70,7 +70,8 @@
 /* A phone's rows need nearly all of its width */
 @media (max-width: 480px) {
   .quiet-ways__all {
-    padding-inline: 8px;
+    inset-inline: calc(8px - var(--gutter));
+    padding-inline: 0;
   }
 }
 

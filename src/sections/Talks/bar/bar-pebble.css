@@ -68,6 +68,11 @@
   color: var(--on-dark);
 }
 
+/* Words go by under it: it lets less of them through than the field did, over which none went */
+.pebble[data-from-head].is-here:not(.is-open):is(.nav--light *) {
+  --ground: color-mix(in srgb, var(--night-of-head) 90%, transparent);
+}
+
 .pebble__beside {
   position: fixed;
   inset: 0;
