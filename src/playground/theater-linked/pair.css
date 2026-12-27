@@ -1,0 +1,50 @@
+/* "Watch here" and "In the theater" under an open row's title (pair.jsx), and in their place, as it plays, the way on */
+.linked--pair .is-open .opening-row__film {
+  --sign-light: 0;
+}
+
+.two-ways {
+  display: grid;
+  margin-top: 6px;
+}
+
+.two-ways > * {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 44px;
+}
+
+.two-ways .btn {
+  --pen: 19px;
+  gap: 10px;
+  padding-inline: 16px 18px;
+}
+
+.two-ways .btn .play-icon {
+  width: 11px;
+}
+
+.two-ways .word-button {
+  color: var(--clay-600);
+}
+
+.two-ways__both {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.two-ways__on,
+.two-ways.is-on-film > .two-ways__both {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.two-ways.is-on-film > .two-ways__on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}

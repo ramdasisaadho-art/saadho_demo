@@ -1,0 +1,80 @@
+/* A closed row's square that leads into the theater (picture.jsx): its sign lies in the corner, and as one is near evening falls behind its name */
+.row-picture {
+  --pen: 16px;
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 0;
+  width: var(--row);
+  height: var(--row);
+  overflow: hidden;
+  border-radius: 10px;
+  color: var(--cream-light);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-unfold);
+}
+
+/* It goes at once, and comes back once the square is home */
+.is-open > .row-picture {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.row-picture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, color-mix(in srgb, var(--shade) 82%, transparent));
+  opacity: 0;
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+.row-picture__sign {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--frost-edge);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  transition: background-color var(--dur) var(--ease-tone);
+}
+
+.row-picture__name {
+  position: absolute;
+  bottom: 10px;
+  left: 44px;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .row-picture:hover::before,
+  .row-picture:hover > .row-picture__name {
+    opacity: 1;
+  }
+
+  .row-picture:hover > .row-picture__sign {
+    background: var(--clay-600);
+  }
+
+  /* The words open the row; the picture is not of that press */
+  .opening-row:not(.is-open):has(.row-picture:hover) .opening-row__head a {
+    color: inherit;
+  }
+}
+
+.row-picture:focus-visible {
+  outline-offset: 3px;
+}
+
+.row-picture:focus-visible::before,
+.row-picture:focus-visible > .row-picture__name {
+  opacity: 1;
+}

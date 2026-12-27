@@ -1,0 +1,42 @@
+/* Under a row's video that plays: the way on, in the place of its small line (signs.jsx). It is higher than that line and stands over
+   its middle, so nothing under it moves */
+.on-from-row {
+  display: grid;
+  grid-template: 'line' auto / minmax(0, 1fr);
+  align-items: center;
+}
+
+/* Open, it has the room that the way on takes, before that is there */
+.is-open .on-from-row {
+  margin-block: 5px 9px;
+}
+
+.on-from-row > * {
+  grid-area: line;
+}
+
+.on-from-row > .opening-row__meta {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.on-from-row__way {
+  height: 1lh;
+  display: grid;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.is-on-film > .opening-row__meta {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-on-film > .on-from-row__way {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}
