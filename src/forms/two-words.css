@@ -1,0 +1,41 @@
+.two-words {
+  margin-top: 18px;
+}
+
+.two-words__question {
+  color: var(--ink);
+}
+
+.two-words__row {
+  display: flex;
+  margin-left: -14px;
+}
+
+.two-words__one {
+  min-width: 56px;
+  min-height: 44px;
+  padding-inline: 14px;
+  color: var(--ink-2);
+  transition: color var(--dur-slow) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.two-words__one > span {
+  position: relative;
+}
+
+.two-words__one.is-on {
+  --near: 1;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .two-words__one:hover {
+    color: var(--clay-600);
+  }
+}
+
+.two-words__one:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-sm);
+}

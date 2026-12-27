@@ -296,15 +296,11 @@
   @media (prefers-reduced-motion: no-preference) {
     .goes-up .find-daybreak__dock {
       position: sticky;
-      z-index: var(--z-header);
+      z-index: var(--z-header-line);
       top: calc(var(--bar-mid) - var(--field-h) / 2 + var(--raised));
-      transition: none;
+      transition: z-index var(--z-header-line-t);
     }
   }
-}
-
-:root:has(.nav:is(.nav--panel, .nav--menu)) .find-daybreak__dock {
-  z-index: 1;
 }
 
 .find-daybreak__mark {
@@ -323,10 +319,14 @@
   }
 }
 
-/* Gone up into the bar, it keeps its room */
+/* Gone up into the bar, it keeps its room; it lies over the bar still, and all of it lets the hand through to that */
 .goes-up.is-up .find-daybreak__dock {
   opacity: 0;
-  pointer-events: none;
+
+  &,
+  & * {
+    pointer-events: none;
+  }
 }
 
 .find-daybreak__tags {

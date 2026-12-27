@@ -106,8 +106,22 @@
 }
 
 .is-open .face__length,
-.film:is(.is-on, .is-over) .face__length {
+.film:is(.is-on, .is-over) .face__length,
+[data-lifted] .face__length {
   opacity: 0;
+}
+
+/* On a small still the name of the sign that leads into the theater comes to where it stands: it gives way */
+@container (max-width: 339.9px) {
+  .talk-still:has(> .theater-sign:focus-visible) > .face__length {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .talk-still:has(> .theater-sign:hover) > .face__length {
+      opacity: 0;
+    }
+  }
 }
 
 /* ---------- Its title ---------- */

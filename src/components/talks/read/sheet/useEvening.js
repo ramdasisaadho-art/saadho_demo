@@ -14,7 +14,7 @@ const KEYBOARD = 120;
  * stylesheet's (reading-sheet.css).
  *
  * sheet: the night;  place: the empty room for the film on it;  film: the film on the page. All refs
- * lifts: how the film is taken up and moved, where its page isn't a talk's own (onThePage, below; another's: src/sections/Talks/theater/inTopLayer.js)
+ * lifts: how the film is taken up and moved, where its page isn't a talk's own (onThePage, below; another's: ../../theater/inTopLayer.js)
  * Returns { is: 'day' | 'evening' | 'leaving', fall(), leave() }. Meanwhile the page is held where it is and all of it but the
  * night and the film is out of reach.
  * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.

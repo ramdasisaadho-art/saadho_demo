@@ -8,7 +8,7 @@ import { useFindIn } from './useFindIn.js';
 /**
  * All that a design of "Read what is said" is given (README.md), whatever it looks like.
  * said:  the languages there are: [{ language, isRaw, begins: the first sentence }];  built: their lines, as the page was built with them
- * fetched: or the lines themselves, a list for each language, where the page hasn't got them in its HTML (src/sections/Talks/theater/Theater.jsx)
+ * fetched: or the lines themselves, a list for each language, where the page hasn't got them in its HTML (components/talks/theater/Theater.jsx)
  * film:  { isOn, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock }
  * asked: { q, at } from a search, or null;  share, shareTalk: useShare's, for a line and for the talk, or undefined
  */
@@ -30,6 +30,12 @@ export function useReading({ said, built, fetched, film, asked, share, shareTalk
 
   // undefined: the reader has asked for nothing yet, and what they searched for is what they look at
   const [typed, setTyped] = useState(undefined);
+  // Come once more from a search, they look at that again
+  const [from, setFrom] = useState(asked);
+  if (from !== asked) {
+    setFrom(asked);
+    setTyped(undefined);
+  }
   const query = typed === undefined ? (asked?.q ?? null) : typed;
   const found = useFindIn(lines, query, asked ? lineAt(lines, asked.at) : 0);
   const field = useRef(null);

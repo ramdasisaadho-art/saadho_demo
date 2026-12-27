@@ -1,25 +1,25 @@
-/* Under a row's video that plays: the way on, in the place of its small line (signs.jsx). It is higher than that line and stands over
+/* Under a row's video that plays: the way on, in the place of its small line (useRowWay.jsx). It is higher than that line and stands over
    its middle, so nothing under it moves */
-.on-from-row {
+.row-way {
   display: grid;
   grid-template: 'line' auto / minmax(0, 1fr);
   align-items: center;
 }
 
 /* Open, it has the room that the way on takes, before that is there */
-.is-open .on-from-row {
+.row-way.is-open {
   margin-block: 5px 11px;
 }
 
-.on-from-row > * {
+.row-way > * {
   grid-area: line;
 }
 
-.on-from-row > .opening-row__meta {
+.row-way__line {
   transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
 }
 
-.on-from-row__way {
+.row-way__on {
   height: 1lh;
   display: grid;
   align-items: center;
@@ -30,12 +30,12 @@
     visibility 0s var(--dur-quick);
 }
 
-.is-on-film > .opening-row__meta {
+.is-on-film > .row-way__line {
   opacity: 0;
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
-.is-on-film > .on-from-row__way {
+.is-on-film > .row-way__on {
   opacity: 1;
   visibility: visible;
   transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);

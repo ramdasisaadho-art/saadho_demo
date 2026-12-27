@@ -60,6 +60,7 @@ export const PAGES = {
     address: '/programs/mahashivratri',
     isAt: /^\/programs\//,
     parts: {
+      form: { name: 'Form of Intent', about: 'The application to a program, in three parts.', at: '.hp__card', opens: '#registration .btn', seen: 'at a press on “Submit the Form of Intent”' },
       price: { name: 'Price', about: 'The amount at the last step of joining.', at: '.process-figure' },
     },
   },

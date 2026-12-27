@@ -1,12 +1,19 @@
+import { waysOnRow } from '#components/talks/rows/useRowWay.jsx';
 import { line } from './line.jsx';
 import { pair } from './pair.jsx';
 import { picture } from './picture.jsx';
 import { Rows } from './Rows.jsx';
 import { said } from './said.jsx';
-import { signs } from './signs.jsx';
 
 /** The second of the talk from which it is watched here: he is in the middle of it. */
 const AT = 94;
+
+/** The site's own: nothing on a closed row, the second sign beside play on an open one. */
+const signs = {
+  name: 'signs',
+  near: { open: '.theater-sign' },
+  draw: (given) => waysOnRow(given, { to: () => ({ onClick: given.enter }), ref: given.way }),
+};
 
 const by = (version) => (props) => <Rows version={version} {...props} />;
 
@@ -23,7 +30,7 @@ export default {
   },
   notes: {
     signs:
-      'Exactly what the list of talks has. A closed row stays as it is. Open it, and beside play stands the second sign with its name, “Theater”. While the video plays, “Go on in the theater” takes the place of its length and month.',
+      'This one was picked, and is on the site. Exactly what the list of talks has. A closed row stays as it is. Open it, and beside play stands the second sign with its name, “Theater”. While the video plays, “Go on in the theater” takes the place of its length and month.',
     line:
       'The word “Theater” ends the small line under the title, on closed rows and on open ones, so one can go there without opening the row. As the video plays the same word becomes “Go on in the theater”. Nothing lies on the picture but play.',
     picture:
@@ -34,6 +41,8 @@ export default {
       'Play the video in its row: what he is saying runs under it, sentence by sentence, as on a talk’s own page, and a press on it leads to the theater, where all of it runs. Before it plays, only the word “Theater” stands under the title of an open row. What the talk is about is not to be read while he speaks.',
   },
   tile: { state: 'open', width: 1024, height: 860 },
+  picked: 'signs',
+  uses: { signs: '/talks/the-mask-has-become-your-identity' },
   on: ['paper'],
   plays: ['closed', 'in the theater'],
   states: {

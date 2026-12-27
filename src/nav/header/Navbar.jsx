@@ -175,8 +175,9 @@ export function Navbar({
           closeOnly={menuInBar}
         />
       </div>
-      {/* A page's own words in the header's line, while it asks for it (useNavGives.js) */}
-      <div className="nav__place" ref={navPlace} />
+      {/* A page's own words in the header's line, while it asks for it (useNavGives.js): out of reach, as the page,
+          while the phone menu is open */}
+      <div className="nav__place" ref={navPlace} inert={menuOpen} />
     </header>
   );
 }

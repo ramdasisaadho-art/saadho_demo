@@ -10,15 +10,18 @@ talk where the search stays in one subject.
     STUDIES.talks.found = { moments: { Finds: FindsMoments } }
 
 **The page's own, `leaf`:** each talk is the list's own card (`../card/`), closed and open (`CardLeaf`). Closed it says
-on a line of its own what was found ("Asked:", "Said at 10:05:"), and under it quotes two lines of it, what tells most of why
+on a line of its own what was found ("Asked:", "About:"), and under it quotes two lines of it, what tells most of why
 it is here (`FoundLine`, `told.js`), the word lit in them, and "Details" at the end of the last. They are in the voice of
 the list's summaries, a question too, so that the title leads. Open it has each thing that was found by itself (`FoundParts`): first the moments one can go to, three and "All 29
 times" where there are more than four, then the rest. With one kind chosen in the row over the list, the closed card quotes
 that kind, and the open one begins with it. Which cards are open is the list's (`FindsLeaf`), so one whose talk is still
 found stays open whatever is typed.
 
-**A second way of watching** (the theater) is given to `CardLeaf` as a hook, `useWay`: what it may add, and where, stands over the
-component. The site gives none yet; five are tried in `src/playground/theater-found/`.
+**The way into the theater** (`useWayFound.jsx`; the theater itself: `src/components/talks/theater/README.md`): the list's own sign beside play, with its name.
+Where the card quotes what he says it tells when, "Theater 1:35", and nothing stands over his words. It begins at the sentence the word is in
+(`sentenceOf.js`), and the word is lit there. Each moment of the open card has the sign at its end (`MomentWay`). Gone in from the open card, one comes
+back to it open, the film held in its corner. `CardLeaf` takes another hook in its place, `useWay`: the ways that weren't picked are in
+`src/playground/theater-found/`.
 
 **For any design:** the row of kinds, the note and "Show more" round the talks (`FoundList`); a hit made into plain things to tell
 (`useFinds`); the moments it is said at (`useSaid`); a text cut to its lines between two words (`useCutToFit`); an answer

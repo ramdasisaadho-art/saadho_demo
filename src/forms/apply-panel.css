@@ -1,0 +1,53 @@
+.apply-panel__part {
+  outline: none;
+}
+
+.apply-panel__note {
+  margin-bottom: 20px;
+  color: var(--ink-2);
+}
+
+/* An answered part, on the line it was written on: as high as a field's row, so its words come to lie as they lay there */
+.apply-panel__fold {
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.apply-panel__part:not(:first-of-type) {
+  margin-top: 18px;
+}
+
+.apply-panel__said {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.apply-panel__first,
+.apply-panel__second {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apply-panel__comma,
+.apply-panel__more {
+  flex: none;
+}
+
+.apply-panel__comma {
+  margin-right: 0.24em;
+}
+
+.apply-panel__more {
+  margin-left: 0.28em;
+  color: var(--ink-2);
+}
+
+.apply-panel__question {
+  margin-bottom: 8px;
+  color: var(--ink);
+}
