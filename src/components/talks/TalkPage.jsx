@@ -7,7 +7,7 @@ import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
-import { AboutPlain } from './about/AboutPlain.jsx';
+import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
 import { Film } from './Film.jsx';
 import { HushMoon } from './next/HushMoon.jsx';
@@ -52,7 +52,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutPlain, Read = ReadSky, Next = NextOpens, AtEnd = HushMoon, forNext }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, Next = NextOpens, AtEnd = HushMoon, forNext }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -98,8 +98,8 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const isGiven = isOver && Boolean(AtEnd) && next.length > 0;
   useEffect(watchTheWayOver, []);
   const { isAlone, setAlone } = useSetting(Read);
-  // The way into reading stands under what the talk is about, or in it, where that design has a place for it
-  const holdsRead = isRead && Boolean(About.holdsDoor && Read.hasDoor);
+  // The way into reading stands in what the talk is about; a design that has none, because it is on the page itself, comes after it
+  const holdsRead = isRead && Boolean(Read.hasDoor);
   const drawRead = (Door) => (
     <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
       <Read {...reading} Door={Door} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />

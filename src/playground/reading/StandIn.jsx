@@ -5,6 +5,7 @@ import { TalksContext } from '#components/talks/TalksContext.js';
 import { lineAt } from '#components/talks/read/lineAt.js';
 import { useFindIn } from '#components/talks/read/useFindIn.js';
 import { cx } from '#lib/cx.js';
+import { ReadDoor } from '#studies/talk/about/ReadDoor.jsx';
 import { painting, pageWords, said, talk } from './sample.js';
 import './stand-in.css';
 
@@ -115,7 +116,7 @@ export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs 
           </TalkStill>
         </div>
         <div className="stand-in__words">
-          <Read words={pageWords.read} text={text} film={{ ...film, now: lineAt(lines, film.second) }} find={find} asked={null} share={share} talk={talk} page={{ root, film: box }} painting={painting} inWhole={inWhole} />
+          <Read Door={ReadDoor} words={pageWords.read} text={text} film={{ ...film, now: lineAt(lines, film.second) }} find={find} asked={null} share={share} talk={talk} page={{ root, film: box }} painting={painting} inWhole={inWhole} />
           <div>
             <h1 className="t-title-s">{talk.title}</h1>
             <p className="stand-in__summary t-body">{talk.summary}</p>

@@ -3,7 +3,7 @@
 A talk's own page (`../TalkPage.jsx`) has its film, what it is about, what is said in it and what is asked. How what is
 said is read is a part that can be exchanged: `read`. A design of it is one React component. It decides how the words
 stand and are lit, and its tools. The film is the page's: it comes first, as wide as the page, and stays in sight over
-the words while it plays. What a design does not make again it is given. The page's own is `ReadSky.jsx`: a door under the words about
+the words while it plays. What a design does not make again it is given. The page's own is `ReadSky.jsx`: a door in what is told of
 the talk, and a sheet that opens from it (below).
 
 **Try another:** a file in `src/studies/talk/` with its stylesheet, and a line in `src/studies/designs.js`:
@@ -51,9 +51,8 @@ word's the same way (`sheet/useWordLight.js`).
 
 ## Its door
 
-A design that opens over the page has only its door on it (`doored(Sheet)`, `Doored.jsx`), and says so: `hasDoor`. A design of
-what the talk is about may put that door where it likes, and draw it (`../about/README.md`); it does so by `Door`, which `Doored`
-takes in place of `ReadDoor`. A design without a door stands after what the talk is about, whatever that looks like.
+A design that opens over the page has only its door on it (`doored(Sheet)`, `Doored.jsx`), and says so: `hasDoor`. The design of
+what the talk is about puts that door where it likes, and draws it (`../about/README.md`): `Doored` is given it as `Door`. A design without a door stands after what the talk is about, whatever that looks like.
 
 ## The page around it
 
@@ -91,7 +90,7 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 ## Reading on a sheet over the page
 
 The page's own way, and one that other designs can stand on: `?read=sky-dusk` in the studies, and those in the playground's
-`reading`. On the page is only the door (`ReadDoor.jsx`): a window on the valley, with the sentence being said. The sheet is
+`reading`. On the page is only the door, with the sentence being said. The sheet is
 drawn, its painting and its code asked for, as a hand or the keyboard comes near the door (`Doored.jsx`), so someone who only
 watches carries none of it. A design decides what lies on the sheet: `doored(MySheet)` is a `Read`.
 
@@ -104,7 +103,7 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key.
 - The colours are the painting's: `sheet/skies.css`. The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`):
-  the valley and, small, the piece of it in the door. Those of dusk come from `src/studies/StudyTalk.astro`.
+  the valley. Those of dusk come from `src/studies/StudyTalk.astro`.
 - `useSteps`: from sentence to sentence by a finger, the wheel or a press; `useWordLight`: the light on the word being said.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser

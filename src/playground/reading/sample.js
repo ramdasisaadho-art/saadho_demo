@@ -5,7 +5,6 @@ import own from '/content/talks/the-mask-has-become-your-identity.yaml?raw';
 import page from '/content/site/talks.yaml?raw';
 import dusk from '/assets/paintings/valley-at-dusk.webp?url';
 import valley from '/assets/paintings/valley-by-day.webp?url';
-import door from '/assets/paintings/valley-door.webp?url';
 import { lengthToSeconds } from '#lib/talks/length.js';
 
 /* A talk as its page has it, from its own files: its words in English and in Hindi. */
@@ -31,4 +30,4 @@ const drafts = {
   pageAfter: 'The page after',
 };
 export const painting = { src: valley };
-export const pageWords = { ...words, skies: { valley: { painting, door: { src: door, width: 1440, height: 280 } }, dusk: { painting: { src: dusk }, night: words.daybreak.night } }, read: { ...words.read, ...drafts, playFrom: words.talk.playFrom, shareLine: words.sharing.line } };
+export const pageWords = { ...words, skies: { valley: { painting }, dusk: { painting: { src: dusk }, night: words.daybreak.night } }, read: { ...words.read, ...drafts, playFrom: words.talk.playFrom, shareLine: words.sharing.line } };

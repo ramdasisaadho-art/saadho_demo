@@ -69,8 +69,8 @@ import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindsMoments } from './talks/FindsMoments.jsx';
 import { FindsPlaces } from './talks/FindsPlaces.jsx';
-import { AboutBook } from './talk/about/AboutBook.jsx';
 import { AboutFolded } from './talk/about/AboutFolded.jsx';
+import { AboutPlain } from './talk/about/AboutPlain.jsx';
 import { AboutTold } from './talk/about/AboutTold.jsx';
 import { AboutValley } from './talk/about/AboutValley.jsx';
 import { AboutVoice } from './talk/about/AboutVoice.jsx';
@@ -212,12 +212,12 @@ export const STUDIES = {
   talk: {
     // Its title and what it is about, right under the film: { About }, given what src/components/talks/about/README.md says
     about: {
+      // One thing under another, and a small window on the valley, which opens to read what is said. The page's own before `book`
+      plain: { About: AboutPlain },
       // The title, large, until he speaks: then it goes down into a small line, and what he says stands in its place
       voice: { About: AboutVoice },
       // One paragraph tells all of it, title, summary and subjects; as he speaks his words run on in it
       told: { About: AboutTold },
-      // Two leaves of a small book: title and notes on the left, what it is about, and then his words, on the right
-      book: { About: AboutBook },
       // As little as there can be: the rest is folded into the title, and Save and Share are coins on the film's edge
       folded: { About: AboutFolded },
       // The film, the title and his words in one landscape: the open sky over the valley

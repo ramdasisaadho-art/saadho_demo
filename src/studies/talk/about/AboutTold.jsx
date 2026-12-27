@@ -1,14 +1,14 @@
 import { Fragment, useMemo, useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
+import { DoorButton } from '#components/talks/about/DoorButton.jsx';
+import { SubjectWords } from '#components/talks/about/SubjectWords.jsx';
 import { TalkTools } from '#components/talks/about/TalkTools.jsx';
+import { useSaidOnce } from '#components/talks/about/useSaidOnce.js';
+import { useSpeaks } from '#components/talks/about/useSpeaks.js';
 import { Passing } from '#components/talks/read/Passing.jsx';
 import { cx } from '#lib/cx.js';
 import { dayOf, langOf } from '#lib/talks/tell.js';
-import { DoorButton } from './DoorButton.jsx';
 import { leavesOf } from './leavesOf.js';
-import { SubjectWords } from './SubjectWords.jsx';
-import { useSaidOnce } from './useSaidOnce.js';
-import { useSpeaks } from './useSpeaks.js';
 import './turns.css';
 import './about-told.css';
 
@@ -43,7 +43,6 @@ export function AboutTold({ talk, tags, base, words, tools, film, read }) {
 }
 
 AboutTold.root = 'about-told-page';
-AboutTold.holdsDoor = true;
 
 function ToldDoor({ said, lang, sentences: { pieces, now }, film, isGone, ...button }) {
   const place = useRef(null);
