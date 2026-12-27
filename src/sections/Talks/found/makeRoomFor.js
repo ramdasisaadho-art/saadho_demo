@@ -1,5 +1,5 @@
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
-import { makeRoom } from '#studies/talks/makeRoom.js';
+import { makeRoom } from '#lib/makeRoom.js';
 
 /** A card opens downwards, or folds: all that stands under it glides to its new place at the pace what opens has in
     its CSS (--unfold). Reduced motion: it is there at once.

@@ -8,10 +8,10 @@ import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
 import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
 import { hasFinds, Told } from '#studies/talks/found/Told.jsx';
 import { ToldInPlace } from '#studies/talks/found/ToldInPlace.jsx';
-import { useFinds } from '#studies/talks/found/useFinds.js';
+import { useFinds } from '#sections/Talks/found/useFinds.js';
 import { useFoundFilm } from '#studies/talks/found/useFoundFilm.js';
 import { useOpenFind } from '#studies/talks/found/useOpenFind.js';
-import { useSteady } from '#studies/talks/found/useSteady.js';
+import { useSteady } from '#sections/Talks/found/useSteady.js';
 import { Why } from '#studies/talks/found/Why.jsx';
 import './finds-thread.css';
 

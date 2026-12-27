@@ -11,7 +11,7 @@ import { FoundMeta, FoundTitle } from './FoundTitle.jsx';
 import { hasFinds } from './Told.jsx';
 import { ToldInPlace } from './ToldInPlace.jsx';
 import { travel } from './travel.js';
-import { useFinds } from './useFinds.js';
+import { useFinds } from '#sections/Talks/found/useFinds.js';
 import { useFoundFilm } from './useFoundFilm.js';
 import './room.css';
 

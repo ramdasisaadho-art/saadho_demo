@@ -1,5 +1,5 @@
 import { CardBeads } from './CardBeads.jsx';
-import { CardLeaf } from './CardLeaf.jsx';
+import { CardLeaf } from '#sections/Talks/found/CardLeaf.jsx';
 import { CardOver } from './CardOver.jsx';
 import { CardRow } from './CardRow.jsx';
 import { CardWays } from './CardWays.jsx';
@@ -25,6 +25,7 @@ export default {
     over: '.found-films__list > :nth-child(1)',
   },
   tile: { state: 'fear, open' },
+  uses: { leaf: '/talks?q=anger' },
   on: ['paper', 'sand'],
   states: {
     fear: { asked: 'fear' },

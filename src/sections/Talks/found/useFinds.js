@@ -16,6 +16,7 @@ export const saidAt = ({ at, text, marks }, { said }) => ({ kind: 'said', at, te
 /**
  * Everything that was found in one talk.
  * hit: { places, text }, as useFound gives it;  asked: the words
+ * lead: the kind of place that is told first where there is one, whatever tells most (may be left out)
  * Returns
  *   why        what tells most, { kind, name, text, marks }: `name` is said before it ("Asked in this talk"); of a moment
  *              in the film also `at`, its second
@@ -27,12 +28,12 @@ export const saidAt = ({ at, text, marks }, { said }) => ({ kind: 'said', at, te
  *   summary    { text, marks }, or undefined
  *   subject    the key of the subject it was found by, or undefined
  */
-export function useFinds(hit, talk, asked) {
+export function useFinds(hit, talk, asked, lead) {
   const { words, subject } = useTalksContext();
-  return useMemo(() => findsOf(hit, talk, asked, words, subject), [hit, talk, asked, words, subject]);
+  return useMemo(() => findsOf(hit, talk, asked, words, subject, lead), [hit, talk, asked, words, subject, lead]);
 }
 
-function findsOf({ places, text: { questions: asking = [], summary } }, talk, asked, words, subject) {
+function findsOf({ places, text: { questions: asking = [], summary } }, talk, asked, words, subject, lead) {
   const found = {};
   for (const place of places) found[place.where === 'subtitle' ? 'subtitle' : place.kind] = place;
 
@@ -43,7 +44,7 @@ function findsOf({ places, text: { questions: asking = [], summary } }, talk, as
     marks: found.question?.which === i ? found.question.marks : others.find(({ line }) => line === i * 2)?.marks,
   }));
 
-  const kind = TELLS.find((one) => found[one]);
+  const kind = [lead, ...TELLS].find((one) => found[one]);
   const { marks, which } = found[kind];
   const { at } = words.found;
   const why = {

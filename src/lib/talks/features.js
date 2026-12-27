@@ -51,6 +51,10 @@ export const talksPage = strictObject('The talks page', {
     also: words('The other places', `begin ${KINDS.join(' ')} and once times`),
     moment: words('The moments it is said at', 'times twice once which next talks'),
     opened: words('What is found in a film, opened', 'one more next before'),
+    card: strictObject('A talk that was found', {
+      ...Object.fromEntries('asked saidAt described on saidTimes all'.split(' ').map((name) => [name, line])),
+      parts: words('The parts of what was found', KINDS.join(' ')),
+    }),
     groups: words('The groups of what is found', `${KINDS.join(' ')} every`),
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),

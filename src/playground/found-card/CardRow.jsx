@@ -5,12 +5,12 @@ import { cx } from '#lib/cx.js';
 import { prefersReducedMotion } from '#lib/motion.js';
 import { lengthInWords } from '#lib/talks/tell.js';
 import { FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
-import { makeRoomFor } from '#studies/talks/found/makeRoomFor.js';
+import { makeRoomFor } from '#sections/Talks/found/makeRoomFor.js';
 import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
 import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
-import { FoundLine } from './FoundLine.jsx';
-import { FoundParts, partsOf } from './FoundParts.jsx';
-import { bestOf } from './told.js';
+import { FoundLine } from '#sections/Talks/found/FoundLine.jsx';
+import { FoundParts, partsOf } from '#sections/Talks/found/FoundParts.jsx';
+import { bestOf } from '#sections/Talks/found/told.js';
 import { useOneInRow } from './useOneInRow.js';
 import './card-row.css';
 

@@ -1,0 +1,12 @@
+/* What is found, as the list's own cards (FindsLeaf.jsx): as far apart as there (cards-details.css) */
+.talk-list.finds-leaf {
+  row-gap: 48px;
+  /* An open card's paper reaches out over it, and still keeps clear of the row of kinds */
+  margin-top: 16px;
+}
+
+@media (min-width: 700px) {
+  .talk-list.finds-leaf {
+    column-gap: 36px;
+  }
+}

@@ -1,7 +1,7 @@
 # What a search finds: what a design is given
 
-The part `found` of the section (`<Talks found="rows" />`) is how the talks a search finds are shown. Each design is
-one React component that takes the props below and nothing else. `FindsRows.jsx` is the one the page has. `Found.jsx`
+The part `found` of the section (`<Talks found="leaf" />`) is how the talks a search finds are shown. Each design is
+one React component that takes the props below and nothing else. `FindsLeaf.jsx` is the one the page has. `Found.jsx`
 stands around it whatever the design: words to begin with, the subjects found, nothing found, and the way to every
 talk where the search stays in one subject.
 
@@ -9,9 +9,22 @@ talk where the search stays in one subject.
 
     STUDIES.talks.found = { moments: { Finds: FindsMoments } }
 
-`src/studies/talks/found/` holds three of them, `room`, `corner` and `stage`, and what they share with each other and with
+**The page's own, `leaf`:** each talk is the list's own card (`../card/`), closed and open (`CardLeaf`). Closed it has two lines
+that quote what tells most of why it is here (`FoundLine`, `told.js`), the word lit in them, and "Details" at the end of the
+second. Open it has each thing that was found by itself (`FoundParts`): first the moments one can go to, three and "All 29
+times" where there are more than four, then the rest. With one kind chosen in the row over the list, the closed card quotes
+that kind, and the open one begins with it. Which cards are open is the list's (`FindsLeaf`), so one whose talk is still
+found stays open whatever is typed.
+
+**For any design:** the row of kinds, the note and "Show more" round the talks (`FoundList`); a hit made into plain things to tell
+(`useFinds`); the moments it is said at (`useSaid`); a text cut to its lines between two words (`useCutToFit`); an answer
+that keeps its finds as more of it comes (`useSteady`), and keys that leave a film that plays in its place (`useStillKeys`);
+how the words found are lit (`found-ink.css`).
+
+`src/studies/talks/found/` holds three more, `room`, `corner` and `stage`, and what they share with each other and with
 the playground's `found-beyond` and `found-in-card`: why a talk is here (`Why`), everything it was found by (`Told`), the
-film that begins at a moment (`useFoundFilm`), the row (`FoundRow`). Take from there before writing it again.
+film that begins at a moment (`useFoundFilm`), the row (`FoundRow`). The page's own before `leaf`, `rows`, is
+`src/studies/talks/FindsRows.jsx`. Take from there before writing it again.
 
 ## What it is given
 

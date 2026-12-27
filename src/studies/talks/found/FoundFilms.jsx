@@ -3,8 +3,8 @@ import { TalkList } from '#components/talks/TalkList.jsx';
 import { cx } from '#lib/cx.js';
 import { useColumns } from '../useColumns.js';
 import { FindsFoot, FindsHead } from './FindsHead.jsx';
-import { useSteady } from './useSteady.js';
-import { useStillKeys } from './useStillKeys.js';
+import { useSteady } from '#sections/Talks/found/useSteady.js';
+import { useStillKeys } from '#sections/Talks/found/useStillKeys.js';
 import './found-films.css';
 
 /**
