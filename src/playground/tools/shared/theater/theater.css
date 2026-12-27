@@ -1,4 +1,4 @@
-/* The theater over the list of talks (Theater.jsx). Its room is the talk page's own (room.css, flow-sheet.css); here is what is another:
+/* The theater over a page of the playground (Theater.jsx). Its room is the talk page's own (room.css, flow-sheet.css); here is what is another:
    it is shown in the browser's top layer, and how it comes over the page.
      --from   what it opens out of, as a clip-path */
 .theater.reading {
@@ -50,7 +50,7 @@
 
 /* ---------- The film, while it is over the page ----------
    A popover has a look of its own by the browser: none of it is wanted */
-.face__box[data-lifted] {
+[data-lifted][popover] {
   --sign-light: 0;
   position: fixed;
   inset: 0 auto auto 0;

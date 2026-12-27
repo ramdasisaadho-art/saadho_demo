@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
-import { CONTEXT, TALKS } from './talks.js';
+import { CONTEXT } from '../tools/shared/theater/talks.js';
+import { TALKS } from './talks.js';
 import { WayCard } from './WayCard.jsx';
 import './ways.css';
 

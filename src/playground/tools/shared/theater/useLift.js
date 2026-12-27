@@ -2,6 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
 
+/** How much of the film is seen at home, where that is not all of it: a row shows a square of it. Told in the film's own measure. */
+function cutAt(holder, by) {
+  const { clipPath } = getComputedStyle(holder);
+  return clipPath === 'none' ? '' : clipPath.replace(/([\d.]+)px/g, (_, px) => `${px / by}px`);
+}
+const WHOLE = 'inset(0px 0px 0px 0px round 0px)';
+
 const GOES = 'var(--dur-bloom) var(--ease-unfold)';
 const COMES_BACK = 'calc(0.85 * var(--dur-bloom)) var(--ease-fold)';
 /** Its own movement. The evening's colours go over on it too, for many seconds: nobody waits for those. */
@@ -13,9 +20,10 @@ const itself = (el) => (motion) => motion.effect.target === el && !motion.effect
  * nothing a card stands in cuts it off or lies over it. From there a transform takes it to its place on the sheet. Tried with YouTube's
  * own player in Chrome and in Safari's engine: the film goes on, there and back.
  *
- * holder:  ref to what the film stands in on the card, whose first child it is; it keeps its height meanwhile
+ * holder:  ref to what the film stands in on the card, whose first child it is; it keeps its room meanwhile. It may cut the film (clip-path)
  * sheet, place: refs to the theater, and to the film's place on it
- * Returns { is: 'home' | 'laid' | 'there' | 'leaving', open(), leave() }. A press half way turns it round.
+ * Returns { is: 'home' | 'laid' | 'there' | 'leaving', open(wide), leave() }. A press half way turns it round. wide: so many px the film is laid
+ * out meanwhile, where it is small at home: a player that was made small and then enlarged would be a blurred one.
  * Reduced motion: the film doesn't travel. It is there once the sheet is, by its light.
  */
 export function useLift({ holder, sheet, place, onHome }) {
@@ -43,21 +51,27 @@ export function useLift({ holder, sheet, place, onHome }) {
     aimed.current = transform;
     // From edge to edge it has no corners
     const corner = width < window.innerWidth - 1 ? parseFloat(getComputedStyle(sheet.current).getPropertyValue('--corner')) : 0;
-    Object.assign(film.style, { transform, borderRadius: `${corner / by}px` });
+    // What is cut has its corners by that
+    const isCut = Boolean(film.style.clipPath);
+    Object.assign(film.style, { transform, borderRadius: isCut ? '' : `${corner / by}px`, ...(isCut && { clipPath: WHOLE.replace('0px)', `${corner / by}px)`) }) });
   }, [holder, sheet, place]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const open = useCallback(() => {
+  const open = useCallback((wide) => {
     if (now.current === 'laid' || now.current === 'there') return;
     const film = holder.current.firstElementChild;
     const isStill = prefersReducedMotion();
     if (now.current === 'home') {
       become('laid');
-      const { transform, by } = to(holder.current);
-      const { offsetWidth: w, offsetHeight: h } = film;
-      holder.current.style.height = `${h}px`;
+      const { offsetWidth, offsetHeight } = film;
+      const w = wide ?? offsetWidth;
+      const h = (w * offsetHeight) / offsetWidth;
+      holder.current.style.aspectRatio = offsetWidth / offsetHeight;
+      const { left, top, width } = holder.current.getBoundingClientRect();
+      const by = width / w;
+      const transform = `translate(${left}px, ${top}px) scale(${by})`;
       const corner = getComputedStyle(holder.current).borderRadius;
       sheet.current.showPopover();
-      Object.assign(film.style, { width: `${w}px`, height: `${h}px`, transform, borderRadius: `${parseFloat(corner) / Math.min(1, by)}px` });
+      Object.assign(film.style, { width: `${w}px`, height: `${h}px`, transform, borderRadius: `${parseFloat(corner) / Math.min(1, by)}px`, clipPath: cutAt(holder.current, by) });
       film.setAttribute('popover', 'manual');
       film.dataset.lifted = '';
       film.showPopover();
@@ -65,7 +79,7 @@ export function useLift({ holder, sheet, place, onHome }) {
       [film, sheet.current].forEach((el) => el.getBoundingClientRect()); // they set out from there
     }
     become('there');
-    film.style.transition = isStill ? 'none' : `transform ${GOES}, border-radius ${GOES}`;
+    film.style.transition = isStill ? 'none' : `transform ${GOES}, clip-path ${GOES}, border-radius ${GOES}`;
     aim();
     if (isStill) film.animate({ opacity: [0, 0, 1] }, { duration: 2 * ms('--dur-slow'), easing: token('--ease-tone') });
   }, [holder, sheet, become, aim]);
@@ -75,9 +89,12 @@ export function useLift({ holder, sheet, place, onHome }) {
     become('leaving');
     const film = holder.current.firstElementChild;
     const isStill = prefersReducedMotion();
-    const home = () => Object.assign(film.style, { transform: to(holder.current).transform, borderRadius: getComputedStyle(holder.current).borderRadius });
+    const home = () => {
+      const { transform, by } = to(holder.current);
+      Object.assign(film.style, { transform, clipPath: cutAt(holder.current, by), borderRadius: getComputedStyle(holder.current).borderRadius });
+    };
     if (isStill) await film.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick') }).finished;
-    else film.style.transition = `transform ${COMES_BACK}, border-radius ${COMES_BACK}`;
+    else film.style.transition = `transform ${COMES_BACK}, clip-path ${COMES_BACK}, border-radius ${COMES_BACK}`;
     home();
     if (isStill) film.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
     await Promise.all([afterTransitions(film, itself(film)), afterTransitions(sheet.current, itself(sheet.current))]);
@@ -120,8 +137,8 @@ function putDown(film, holder) {
   if (film.matches(':popover-open')) film.hidePopover();
   film.removeAttribute('popover');
   delete film.dataset.lifted;
-  Object.assign(film.style, { width: '', height: '', transform: '', transition: '', borderRadius: '' });
-  holder.style.height = '';
+  Object.assign(film.style, { width: '', height: '', transform: '', transition: '', borderRadius: '', clipPath: '' });
+  holder.style.aspectRatio = '';
 }
 
 /** Holds the page still, and puts all of it but these out of reach; returns how to give it back. */
