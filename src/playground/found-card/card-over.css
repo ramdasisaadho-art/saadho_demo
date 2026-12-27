@@ -1,0 +1,163 @@
+/* A found talk whose words come over its film, one at a time (CardOver.jsx) */
+.card-over {
+  position: relative;
+  min-width: 0;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+}
+
+.card-over__film {
+  position: relative;
+}
+
+.card-over__short {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 84px);
+  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  color: var(--cream-light);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+.is-open .card-over__short {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.is-open .card-over__film {
+  --sign-light: 0;
+}
+
+.card-over > .found-title {
+  margin-top: 14px;
+}
+
+.card-over__under {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4px;
+  color: var(--ink-3);
+}
+
+/* ---------- The light goes down, from the film's foot upwards ---------- */
+.card-over__night {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 44px;
+  gap: 6px;
+  padding: clamp(12px, 4cqw, 20px) clamp(16px, 4cqw, 24px) 6px;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  color: var(--cream-light);
+  outline-offset: -4px;
+}
+
+.card-over__night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--shade) 80%, transparent);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.card-over__night > * {
+  position: relative;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .card-over__night::before {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.is-open .card-over__night > * {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}
+
+.card-over__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ochre-soft);
+}
+
+.card-over .card-over__words {
+  align-self: stretch;
+  overflow: hidden;
+  text-wrap: wrap;
+}
+
+.card-over__words > span {
+  display: block;
+  padding-bottom: 3px;
+  animation: card-over-comes var(--dur-slow) var(--ease) backwards;
+}
+
+.card-over__words:lang(hi) {
+  line-height: 1.5;
+}
+
+/* From the side it is on its way to */
+@keyframes card-over-comes {
+  from {
+    opacity: 0;
+    translate: calc(18px * var(--way) * var(--motion)) 0;
+  }
+}
+
+.card-over__foot,
+.card-over__play,
+.card-over__steps {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-over__foot {
+  justify-content: space-between;
+}
+
+.card-over__play {
+  gap: 9px;
+  color: var(--cream-light);
+}
+
+.card-over__play .play-icon {
+  width: 11px;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.card-over__steps {
+  margin-right: -12px;
+}
+
+@media (hover: hover) {
+  .card-over__play:hover {
+    color: var(--ochre);
+  }
+
+  .card-over__play:hover .play-icon {
+    translate: calc(1.5px * var(--motion)) 0;
+  }
+}
+
+/* A phone: larger letters where the film has room for them */
+@container found-films (min-width: 640px) {
+  .card-over .card-over__words {
+    --type-statement-s-size: var(--type-highlight-size);
+  }
+}

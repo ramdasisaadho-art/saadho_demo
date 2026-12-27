@@ -1,0 +1,48 @@
+/* The words that were found, on a closed card (FoundLine.jsx). What it stands in may set
+     --lines      how many lines of them there may be
+     --end-room   what is kept free at the end of the last, for what stands there */
+.found-line {
+  --line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
+  min-width: 0;
+  /* Two lines high whatever there is, so that cards side by side are alike */
+  min-height: calc(var(--lines, 2) * var(--line));
+  color: var(--ink-2);
+}
+
+/* What stands at the end of the last line stands on this one */
+.found-line__in {
+  position: relative;
+}
+
+/* One step for its lines, whichever voice they are in */
+.found-line .found-line__place {
+  --type-body-s-lh: calc(var(--type-statement-s-size) * var(--type-statement-s-lh) / var(--type-body-s-size));
+  overflow: hidden;
+  max-height: calc(var(--lines, 2) * var(--line) + 3px);
+  line-height: var(--line);
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.found-line__text {
+  display: block;
+  /* The brush's line lies under the letters */
+  padding-bottom: 3px;
+}
+
+.found-line__flame {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+
+.found-line .found-line__lead {
+  color: var(--ink-3);
+  line-height: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.found-line__room {
+  display: inline-block;
+  width: var(--end-room, 5rem);
+}

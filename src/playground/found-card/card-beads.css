@@ -1,0 +1,145 @@
+/* A found talk with the film's length under it, and a light wherever the word is said (CardBeads.jsx) */
+.card-beads {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-anchor: none;
+}
+
+/* A finger high, half of it over the film's foot and half over the room under it */
+.card-beads__line {
+  --bead-ink: var(--clay-600);
+  --line-ink: color-mix(in srgb, var(--clay-600) 45%, transparent);
+  position: relative;
+  z-index: 1;
+  min-height: 11px;
+  margin-top: 9px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-beads__line:has(> *) {
+  cursor: pointer;
+}
+
+.card-beads__line:has(> *)::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0 -12px;
+}
+
+/* The one on show is told from the others once there is one on show */
+.card-beads:not(.is-open) .moment-line__now {
+  scale: 0.46;
+}
+
+.card-beads .moment-line__now {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--clay-600) 14%, transparent);
+  transition:
+    translate calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold),
+    scale var(--dur-slow) var(--ease);
+}
+
+.card-beads > .found-title {
+  margin-top: 10px;
+}
+
+.card-beads__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 5px;
+}
+
+.card-beads__short {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- What opens: uncovered from its top, as fast as what is under it makes room ---------- */
+.card-beads__more {
+  --parts-ink: var(--ink-2);
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  gap: 18px;
+  padding-top: 10px;
+  clip-path: inset(0 -12px 100%);
+  transition: clip-path var(--unfold);
+}
+
+.is-open > .card-beads__more {
+  position: relative;
+  inset: auto;
+  clip-path: inset(0 -12px 0);
+}
+
+/* Folding, the words are covered, and don't leave an empty place before what is under them has come up */
+.card-beads:not(.is-open) .found-parts__part {
+  transition-delay: calc((var(--dur-unfold) - var(--dur)) * var(--motion));
+}
+
+.card-beads__way {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.card-beads__play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--clay-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-beads__play .play-icon {
+  width: 10px;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.card-beads__steps {
+  display: inline-flex;
+  align-items: center;
+  margin-right: -12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Of one height whichever moment is on show, so that nothing under them moves */
+.card-beads__his {
+  min-height: calc(4 * var(--type-statement-s-size) * var(--type-statement-s-lh));
+  color: var(--ink);
+  text-wrap: wrap;
+  animation: card-beads-comes var(--dur-fold) var(--ease-tone) backwards;
+}
+
+.card-beads__his:lang(hi) {
+  line-height: 1.5;
+}
+
+@keyframes card-beads-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  .card-beads__play:hover {
+    color: var(--clay-700);
+  }
+
+  .card-beads__play:hover .play-icon {
+    translate: calc(1.5px * var(--motion)) 0;
+  }
+}
+
+/* Reduced motion: it is there at once, and comes by light */
+@media (prefers-reduced-motion: reduce) {
+  .card-beads__more {
+    transition: none;
+  }
+}

@@ -1,0 +1,122 @@
+/* A found talk that opens under its whole row (CardRow.jsx) */
+.finds-row .found-films__list {
+  position: relative;
+  /* The next card stands beside an open one, before the sheet that lies under both */
+  grid-auto-flow: row dense;
+}
+
+.card-row {
+  --end-room: 5.6rem;
+  min-width: 0;
+  overflow-anchor: none;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+}
+
+.card-row > .found-title {
+  margin-top: 14px;
+}
+
+.card-row__line {
+  margin-top: 6px;
+}
+
+.card-row .card-row__sign {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+}
+
+.card-row__length {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  color: var(--cream-light);
+  pointer-events: none;
+}
+
+/* ---------- The sheet ---------- */
+.card-row__sheet {
+  --lift: 22px;
+  position: absolute;
+  z-index: 0;
+  top: var(--at);
+  right: 0;
+  left: 0;
+  grid-column: 1 / -1;
+  margin-top: calc(var(--lift) * -1);
+  overflow-anchor: none;
+  clip-path: inset(-12px -20px 100%);
+  opacity: 0;
+  transition:
+    clip-path var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone) calc((var(--dur-unfold) - var(--dur-quick)) * var(--motion));
+}
+
+.card-row__sheet.is-open {
+  position: relative;
+  z-index: 1;
+  top: auto;
+  clip-path: inset(-12px -20px -24px);
+  opacity: 1;
+  transition:
+    clip-path var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* Its corner, under the middle of the card it belongs to */
+.card-row__sheet::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: calc(var(--points-to) - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 4px 0 0;
+  background: var(--paper-sheet);
+  box-shadow: -1px -1px 0 var(--edge-soft);
+  rotate: 45deg;
+}
+
+.card-row__paper {
+  --parts-ink: var(--ink-2);
+  position: relative;
+  display: grid;
+  gap: 20px 48px;
+  padding: 24px 28px 14px;
+  border-radius: var(--r-lg);
+  background: var(--paper-grain), var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+}
+
+@container found-films (min-width: 640px) {
+  /* One alone is as large as it is folded, though the sheet stands beside it in the list */
+  .card-row:first-child:has(+ .card-row__sheet:last-child) {
+    grid-column: 1 / -1;
+    width: min(100%, 560px);
+  }
+
+  .card-row__paper:not(.card-row__paper--one) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container found-films (max-width: 639px) {
+  .card-row__paper {
+    padding-inline: 18px;
+  }
+}
+
+.card-row__sheet:not(.is-open) .found-parts__part {
+  transition-delay: calc((var(--dur-unfold) - var(--dur)) * var(--motion));
+}
+
+/* Reduced motion: it is there at once, and comes by light */
+@media (prefers-reduced-motion: reduce) {
+  .card-row__sheet {
+    transition: opacity var(--dur) var(--ease-tone) !important;
+  }
+}

@@ -1,0 +1,131 @@
+/* A found talk that shows one kind of thing at a time (CardWays.jsx) */
+.card-ways {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-anchor: none;
+  scroll-margin-block: calc(var(--nav-h) + var(--bar-h, 0px) + 16px) 84px;
+}
+
+.card-ways__film {
+  margin-bottom: 14px;
+}
+
+.card-ways__meta {
+  margin-top: 2px;
+}
+
+.card-ways .card-ways__meta {
+  color: var(--ink-3);
+}
+
+.card-ways__why {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+  margin-top: 6px;
+}
+
+.card-ways__line {
+  flex: 1;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* What it says is said whole under it */
+.is-open .card-ways__line {
+  opacity: 0.45;
+}
+
+/* A phone: the film beside its title */
+@container found-films (max-width: 639px) {
+  .card-ways {
+    --film-grows: 1;
+    --sign: 38px;
+    --sail: 12px;
+    --sign-left: 8px;
+    --sign-bottom: 8px;
+  }
+
+  .card-ways:not(.has-film) {
+    grid-template: 'film name' auto 'why why' auto / 42% minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .card-ways:not(.has-film) > .card-ways__film {
+    margin-bottom: 0;
+  }
+
+  .card-ways:not(.has-film) > .card-ways__why {
+    grid-area: why;
+    margin-top: 10px;
+  }
+
+  .finds-ways .found-films__list {
+    row-gap: 32px;
+  }
+
+  .card-ways {
+    --type-highlight-size: var(--type-statement-s-size);
+    --type-highlight-lh: var(--type-statement-s-lh);
+  }
+}
+
+/* ---------- What opens: uncovered from its top, as fast as what is under it makes room ---------- */
+.card-ways__more {
+  position: absolute;
+  inset: 100% 0 auto;
+  padding-top: 14px;
+  clip-path: inset(0 -12px 100%);
+  opacity: 0;
+  transition:
+    clip-path var(--unfold),
+    opacity var(--dur) var(--ease-tone) calc((var(--dur-unfold) - var(--dur)) * var(--motion));
+}
+
+.is-open > .card-ways__more {
+  position: relative;
+  inset: auto;
+  grid-column: 1 / -1;
+  clip-path: inset(0 -12px -12px);
+  opacity: 1;
+  transition:
+    clip-path var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.card-ways__tabs {
+  --tabs-gap: 16px;
+  --tabs-place: 0;
+}
+
+.card-ways__tabs .tabs__tab {
+  --type-label-track: var(--type-label-track-tight);
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+
+.card-ways__part {
+  gap: 5px;
+  color: var(--ink-2);
+  animation: card-ways-comes var(--dur-fold) var(--ease-tone) backwards;
+}
+
+.card-ways__more .talk-onward {
+  margin-top: 8px;
+}
+
+@keyframes card-ways-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: it is there at once, and comes by light */
+@media (prefers-reduced-motion: reduce) {
+  .card-ways__more {
+    transition: opacity var(--dur) var(--ease-tone) !important;
+  }
+}
