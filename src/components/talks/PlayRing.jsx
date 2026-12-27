@@ -9,32 +9,24 @@ import './play-ring.css';
 const RIPPLE = { opacity: [0.9, 0.5, 0], scale: ['1', 'calc(1 + 0.32 * var(--motion))', 'calc(1 + 0.6 * var(--motion))'] };
 
 /**
- * Play and pause, as a ring with one bead of light on it. The bead goes round once in a talk, and leaves its thread
- * behind it; the ring breathes as he speaks. Before the talk is begun the ring is open and the bead rests in the
- * opening; while the film is waited for the bead goes round by itself; at the end the thread is whole.
+ * Play and pause. The button owns the press, light and progress shared by both drawings.
+ * The bead goes round once in a talk, and the ring breathes as he speaks.
  *
  * film:    { isPlaying, isWaiting, isOver, isOn, second }, as a page has it (usePlaying)
  * of:      how long the talk is, in seconds
  * words:   { play, pause, again }, read aloud: what a press does
  * onPress: () => void
+ * Face:     the drawing inside the button, given the film and the movement of its bead
  * Where it stands is the parent's to say, and its size and colours (play-ring.css).
  */
-export function PlayRing({ film, of, words, onPress, className, ref }) {
+export function PlayRing({ film, of, words, onPress, className, ref, Face = FineRing }) {
   const { isOn, isPlaying, isWaiting, isOver, second } = film;
   const ring = useRef(null);
   const ripples = useRef([]);
   const turn = useRef(0);
-  const sign = useRef(null);
   const { at, isLed } = useRingPlace({ at: isOver ? 1 : (second ?? 0) / of, of, ring });
   const { isRound, arrive } = useRounds(isWaiting, isLed);
   const isAway = useAway(ring);
-
-  // Reduced motion: the sign doesn't change its shape, it is another, and its light comes up
-  const was = useRef(isPlaying);
-  useEffect(() => {
-    if (was.current !== isPlaying && prefersReducedMotion()) sign.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
-    was.current = isPlaying;
-  }, [isPlaying]);
 
   const press = () => {
     // The one before may still be on its way out
@@ -69,20 +61,37 @@ export function PlayRing({ film, of, words, onPress, className, ref }) {
         <span key={n} className="play-ring__ripple" ref={(el) => void (ripples.current[n] = el)} />
       ))}
       <span className="play-ring__all" ref={ring}>
-        <svg className="play-ring__line" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
-          {RING.map((d) => <path key={d} d={d} pathLength="100" />)}
-          <g className="play-ring__thread">
-            {RING.map((d) => <path key={d} d={d} pathLength="100" />)}
-          </g>
-        </svg>
-        <span className="play-ring__round" onAnimationIteration={arrive} onAnimationEnd={arrive}>
-          <span className="play-ring__trail" />
-          <span className="play-ring__bead" />
-        </span>
-        <span className="play-ring__sign" ref={sign}>
-          {SAIL.map((sail, n) => <span key={sail} style={{ '--sail': sail, '--stroke': STROKES[n] }} />)}
-        </span>
+        <Face film={film} isLed={isLed} isRound={isRound} arrive={arrive} />
       </span>
     </button>
+  );
+}
+
+/** The fine line and bead used by the older evening study. */
+function FineRing({ film: { isPlaying }, arrive }) {
+  const sign = useRef(null);
+  // Reduced motion: the sign doesn't change its shape, it is another, and its light comes up
+  const was = useRef(isPlaying);
+  useEffect(() => {
+    if (was.current !== isPlaying && prefersReducedMotion()) sign.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    was.current = isPlaying;
+  }, [isPlaying]);
+
+  return (
+    <>
+      <svg className="play-ring__line" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+        {RING.map((d) => <path key={d} d={d} pathLength="100" />)}
+        <g className="play-ring__thread">
+          {RING.map((d) => <path key={d} d={d} pathLength="100" />)}
+        </g>
+      </svg>
+      <span className="play-ring__round" onAnimationIteration={arrive} onAnimationEnd={arrive}>
+        <span className="play-ring__trail" />
+        <span className="play-ring__bead" />
+      </span>
+      <span className="play-ring__sign" ref={sign}>
+        {SAIL.map((sail, n) => <span key={sail} style={{ '--sail': sail, '--stroke': STROKES[n] }} />)}
+      </span>
+    </>
   );
 }

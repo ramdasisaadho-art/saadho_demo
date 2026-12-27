@@ -1,0 +1,49 @@
+.reading-play {
+  width: min(320px, 100%);
+  margin-inline: auto;
+  color: var(--ink-2);
+  background: var(--paper-grain), var(--paper-painted);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.reading-play[data-ground='night'] {
+  --play-tip: var(--cream-light);
+  --play-ink: var(--pigment-apricot);
+  --play-tail: var(--ochre);
+  --play-sign: var(--paper-painted);
+  color: var(--on-dark-2);
+  background: var(--paper-grain), var(--night-painted);
+}
+
+.reading-play__row {
+  min-height: 74px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: 1fr 14% 48px 14% 1fr;
+  padding: 10px 0;
+}
+
+.reading-play__prev {
+  transform: scaleX(-1);
+  opacity: .4;
+}
+
+.reading-play__button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fold) var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .reading-play__button:hover { transform: scale(calc(1 + .04 * var(--motion))); }
+}
+
+.reading-play__button:active {
+  transform: scale(calc(1 - .06 * var(--motion)));
+  transition-duration: var(--dur-quick);
+}
