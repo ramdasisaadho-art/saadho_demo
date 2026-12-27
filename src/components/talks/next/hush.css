@@ -141,6 +141,10 @@
   transition: rotate var(--dur-slow) var(--ease-calm);
 }
 
+.hush__again:focus-visible {
+  outline-offset: -7px;
+}
+
 @media (hover: hover) {
   .hush__next:hover {
     --lean: 1;
@@ -160,6 +164,17 @@
   .hush__dusk,
   .hush__words,
   .hush__again {
+    opacity: 0;
+  }
+}
+
+/* Home from the theater its words are laid out anew, for a smaller place: they come up again by their light */
+[data-home] :is(.hush__words, .hush__again) {
+  animation: hush-words var(--dur-slow) var(--ease-tone) backwards;
+}
+
+@keyframes hush-words {
+  from {
     opacity: 0;
   }
 }

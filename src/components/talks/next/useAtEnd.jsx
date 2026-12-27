@@ -51,10 +51,12 @@ export function useAtEnd({ talk, film, AtEnd }) {
     return () => watch.disconnect();
   }, [isOver, stop]);
 
-  const isInTheater = useInTheater(box, isOver);
+  const theater = useInTheater(box, isOver);
   const end = isDrawn && Design && (
-    <div className="at-end" ref={box} inert={!isOver}>
-      <Ending Design={Design} talk={talk} next={next && { ...next, href: isInTheater && !next.talk.isUnread ? theaterAddress(next.talk.id) : `/talks/${next.talk.id}` }} onAgain={() => film.play(0)} />
+    <div className="at-end" ref={box} inert={!isOver} data-home={theater.wasLarger || undefined} style={{ '--drawn': theater.drawn }}>
+      <div className="at-end__all">
+        <Ending Design={Design} talk={talk} next={next && { ...next, href: theater.isIn && !next.talk.isUnread ? theaterAddress(next.talk.id) : `/talks/${next.talk.id}` }} onAgain={() => film.play(0)} />
+      </div>
     </div>
   );
   return { isOver, end };
@@ -62,25 +64,39 @@ export function useAtEnd({ talk, film, AtEnd }) {
 
 const Ending = ({ Design, ...given }) => <Design {...given} words={useTalksContext().words} />;
 
-/** Whether the film has been taken into the theater (useEvening.js, `data-lifted`), whatever holds it. Home again, the sign the keyboard would
-    come back to is put away under this: so it comes to this. */
+/** Drawn larger or smaller than this, words are no longer of a size to read. */
+const FAR = 1.25;
+const HOME = { isIn: false, drawn: 1, wasLarger: false };
+
+/**
+ * Whether the film has been taken into the theater (useEvening.js, `data-lifted`), whatever holds it. A small card's film is drawn much
+ * larger there by a transform, and its words would be too: `drawn` is by how much, for them to have their own size. `wasLarger`: it is home
+ * again from there. The sign the keyboard would come back to then is put away under this: so it comes to this.
+ */
 function useInTheater(box, isOver) {
-  const [isIn, setIn] = useState(false);
+  const [theater, set] = useState(HOME);
   useEffect(() => {
     if (!isOver) return undefined;
-    let was = false;
+    let was;
     const look = () => {
       const is = Boolean(box.current.closest('[data-lifted]'));
-      setIn(is);
-      if (was && !is && document.activeElement === document.body) box.current.querySelector('button')?.focus({ preventScroll: true });
+      if (is === was) return;
+      const isHome = was && !is;
       was = is;
+      if (is) {
+        const by = box.current.getBoundingClientRect().width / box.current.offsetWidth;
+        set({ isIn: true, drawn: by > FAR || by < 1 / FAR ? Math.round(by * 1000) / 1000 : 1, wasLarger: false });
+        return;
+      }
+      set(({ drawn }) => ({ ...HOME, wasLarger: Boolean(isHome) && drawn !== 1 }));
+      if (isHome && document.activeElement === document.body) box.current.querySelector('button')?.focus({ preventScroll: true });
     };
     const watch = new MutationObserver(look);
     for (let el = box.current; el; el = el.parentElement) watch.observe(el, { attributeFilter: ['data-lifted'] });
     look();
     return () => watch.disconnect();
   }, [box, isOver]);
-  return isIn;
+  return theater;
 }
 
 /** The talk that comes after this one, { talk, reason }, with its picture on the way; null until it is known, or where there is none. */
