@@ -48,3 +48,5 @@ export const letBySelf = (comesBySelf) => keep({ comesBySelf });
 
 /** Where a talk's film goes on from, and how much of it has been watched in %, if it was left part way. */
 export const placeIn = ({ at }, { id, seconds }) => (at[id] ? { from: at[id], done: Math.round((at[id] / seconds) * 100) } : { from: 0 });
+/** …for one talk, told only when its own changes. */
+export const usePlaceIn = (talk) => placeIn({ at: { [talk.id]: useKept((kept) => kept.at[talk.id]) } }, talk);
