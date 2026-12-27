@@ -7,6 +7,7 @@
   /* The first lines of what is told, the same closed and open: how many, how high one is, and how the last fades where
      there are more, before "Read on", which has so much room at its end */
   --first-lines: 2;
+  --first-least: calc(2 * var(--type-statement-s-size) * var(--type-statement-s-lh));
   --first-line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
   --on-room: 3.9rem;
   --first-fade: linear-gradient(90deg, #000 calc(100% - var(--on-room) - 3.5rem), transparent calc(100% - var(--on-room)));

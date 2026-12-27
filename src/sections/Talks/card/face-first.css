@@ -2,6 +2,8 @@
 .face-first {
   --question-ink: currentColor;
   position: relative;
+  /* Nothing under it moves as the words come, or are few */
+  min-height: var(--first-least);
   color: var(--ink-2);
 }
 
@@ -14,7 +16,7 @@
 }
 
 /* Its lines are those of the open card, whatever stands at their end */
-.face-first__says > * {
+.face-first .face-first__says > * {
   text-wrap: wrap;
 }
 
@@ -50,6 +52,7 @@
 
 .face-first__on {
   position: relative;
+  margin-left: 3px;
   /* It has its own light, whatever becomes of the words before it */
   visibility: visible;
   color: var(--clay-600);
@@ -62,11 +65,12 @@
 .face-first__door > .face-first__on {
   position: absolute;
   right: 0;
-  bottom: 14px;
+  bottom: 13px;
 }
 
-/* Where they are cut it stands at the end of the last line, and after them only keeps its room */
-[data-cut] .face-first__says .face-first__on {
+/* Where they are cut it stands at the end of the last line, and after them only keeps its room; so it does where there is
+   no more */
+:is([data-cut], .is-all) .face-first__says .face-first__on {
   visibility: hidden;
 }
 

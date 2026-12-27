@@ -83,6 +83,7 @@
     --type-body-s-size: var(--type-body-size);
     --type-body-s-lh: var(--type-body-lh);
     --first-lines: 4;
+    --first-least: 0;
   }
 }
 

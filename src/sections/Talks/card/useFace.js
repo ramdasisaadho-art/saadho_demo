@@ -74,20 +74,21 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
     all that is, is the design's CSS to say. */
 function usePlaces(card) {
   useLayoutEffect(() => {
-    const [film, rest, words] = ['.face__film', '.face__rest', '.face-rises'].map((part) => card.current.querySelector(part));
+    const el = card.current;
+    const [film, rest, words] = ['.face__film', '.face__rest', '.face-rises'].map((part) => el.querySelector(part));
     const tell = () => {
       if (!film.offsetWidth) return;
-      const { style } = card.current;
-      style.setProperty('--k', rest.offsetWidth / film.offsetWidth);
-      style.setProperty('--x', `${rest.offsetLeft - film.offsetLeft}px`);
-      style.setProperty('--y', `${rest.offsetTop - film.offsetTop}px`);
+      el.style.setProperty('--k', rest.offsetWidth / film.offsetWidth);
+      el.style.setProperty('--x', `${rest.offsetLeft - film.offsetLeft}px`);
+      el.style.setProperty('--y', `${rest.offsetTop - film.offsetTop}px`);
       if (!words) return;
-      style.setProperty('--from-left', `${words.offsetLeft}px`);
-      style.setProperty('--from-top', `${words.offsetTop}px`);
+      el.style.setProperty('--from-left', `${words.offsetLeft}px`);
+      el.style.setProperty('--from-top', `${words.offsetTop}px`);
     };
     tell();
-    const watch = new ResizeObserver(tell);
-    [card.current, words].forEach((el) => el && watch.observe(el));
+    // In the next frame: what it says changes the card again
+    const watch = new ResizeObserver(() => requestAnimationFrame(tell));
+    [el, words].forEach((part) => part && watch.observe(part));
     return () => watch.disconnect();
   }, [card]);
 }
