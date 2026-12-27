@@ -583,13 +583,8 @@
 
 .menu__form {
   width: min(100%, 340px);
-}
-
-/* TODO(style, low): the nav styles the sign-in form's own classes (`.signin--done` here, `.signin` in header/signin-menu.css, `.nav__drop--signin .signin`): AGENTS.md 4, "a file never styles another
-   component". Let forms/signin.css own those states (a `data-in='menu'` or a prop) and keep here only the place it stands in. */
-/* Signed in: the drawn check and its words sit on the menu's centre line */
-.menu__form .signin--done {
-  justify-content: center;
+  /* Signed in, the drawn check and its words sit on the menu's centre line */
+  --signin-done-at: center;
 }
 
 /* Sign out (SignOutButton, sign-out.css), as in the header's card */

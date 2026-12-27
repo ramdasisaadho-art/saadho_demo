@@ -11,8 +11,8 @@
    that is fading the whole form in, like the header card, isn't disturbed) */
 .signin > * {
   transition:
-    opacity 180ms var(--ease-tone),
-    transform 180ms var(--ease-tone);
+    opacity var(--dur-go) var(--ease-tone),
+    transform var(--dur-go) var(--ease-tone);
 }
 
 .signin.is-leaving > * {
@@ -20,18 +20,18 @@
   transform: translateY(calc(-3px * var(--motion)));
 }
 
-/* Arriving at a step: its lines settle in one after another. The last waits a little,
-   so a card growing to fit the new step has reached it first. */
+/* Arriving at a step: its lines settle in close after one another, so the card is never empty. The last waits
+   a little, so a card growing to fit the new step has reached it first. */
 .signin--enter > * {
-  animation: signin-in 560ms var(--ease) backwards;
+  animation: signin-in var(--dur-slow) var(--ease) backwards;
 }
 
 .signin--enter > :nth-child(2) {
-  animation-delay: 90ms;
+  animation-delay: var(--stagger);
 }
 
 .signin--enter > :nth-child(3) {
-  animation-delay: 260ms;
+  animation-delay: calc(var(--stagger) * 3);
 }
 
 @keyframes signin-in {
@@ -43,7 +43,7 @@
 
 /* Switching between them, the field settles in where the other was */
 .signin__swap {
-  animation: signin-in 460ms var(--ease) backwards;
+  animation: signin-in var(--dur-fold) var(--ease) backwards;
 }
 
 /* ---------- Indian mobile: a +91 box beside the number's own ---------- */
@@ -82,7 +82,7 @@
 /* Something that can't be an Indian mobile: said kindly, with the way forward */
 .signin__hint {
   color: var(--ink-2);
-  animation: signin-in 400ms var(--ease) backwards;
+  animation: signin-in var(--dur-fold) var(--ease) backwards;
 }
 
 /* Where the code went, set a touch apart so it can be checked at a glance */
@@ -93,9 +93,9 @@
 
 .signin .field__otp input {
   transition:
-    border-color 320ms var(--ease-tone),
-    box-shadow 320ms var(--ease-tone),
-    background-color 320ms var(--ease-tone);
+    border-color var(--dur-release) var(--ease-tone),
+    box-shadow var(--dur-release) var(--ease-tone),
+    background-color var(--dur-release) var(--ease-tone);
 }
 
 /* A digit in its box: the outline firms and the box warms slightly */
@@ -145,6 +145,8 @@
 .signin--done {
   flex-direction: row;
   align-items: center;
+  /* A parent may set it in the middle */
+  justify-content: var(--signin-done-at, start);
   gap: 14px;
   padding-block: 6px 4px;
 }
@@ -166,14 +168,14 @@
   opacity: 0.55;
   transform: rotate(-90deg);
   transform-origin: center;
-  animation: signin-draw 900ms var(--ease-unfold) 80ms forwards;
+  animation: signin-draw var(--dur-bloom) var(--ease-unfold) 80ms forwards;
 }
 
 .signin__check path {
   stroke-width: 1.5;
   stroke-dasharray: 1 1.1;
   stroke-dashoffset: 1.02;
-  animation: signin-draw 520ms var(--ease-unfold) 520ms forwards;
+  animation: signin-draw var(--dur-slow) var(--ease-unfold) 520ms forwards;
 }
 
 @keyframes signin-draw {

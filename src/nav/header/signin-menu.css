@@ -30,7 +30,7 @@
   --d: 170ms;
 }
 
-.nav__drop--signin .signin {
+.nav__drop--signin .nav__drop-body > :last-child {
   --d: 260ms;
 }
 
