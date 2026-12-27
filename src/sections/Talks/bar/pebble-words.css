@@ -67,14 +67,17 @@
   place-items: center;
 }
 
+/* Its × close beside it; the finger's room for that lies over the word's end, and mostly after it */
 .pebble__off {
   --pen: 11px;
+  position: relative;
   flex: none;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: -22px;
+  margin-inline: -14px -8px;
+  padding-right: 16px;
   color: var(--sign);
 }
 
@@ -150,6 +153,7 @@
   & .pebble__off {
     width: 40px;
     margin-inline: -14px -4px;
+    padding-right: 0;
   }
 }
 
