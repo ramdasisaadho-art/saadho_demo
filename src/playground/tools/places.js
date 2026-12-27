@@ -26,7 +26,7 @@ export const PAGES = {
       'play-sign': { name: 'Play sign on a film', about: 'The round sign in the corner of a film’s picture.', size: 'Mark', width: '48 wide', at: '[data-part="card"] .film__sign' },
       foot: { name: 'Foot of the list', about: 'How one goes on to older talks.', size: 'Section', width: '930 wide', at: '.more-foot', study: 'talks.more' },
       pill: { name: 'Search pill in header', about: 'What stays at the top once one has scrolled, and its search field.', size: 'Part', width: '300 to 460 wide', at: '.pebble__edge', seen: 'after scrolling', scroll: 1500, study: 'talks.bar' },
-      found: { name: 'Search result', about: 'One talk that a search found, and what in it matched.', size: 'Part', width: '447 wide', at: '.talk-list .talk-row', seen: 'while searching', address: '/talks?q=anger', study: 'talks.found' },
+      found: { name: 'Search result', about: 'One talk that a search found, and what in it matched.', size: 'Part', width: '447 wide', at: '[data-part="found"] article', seen: 'while searching', address: '/talks?q=anger', study: 'talks.found' },
       change: { name: 'From list to results', about: 'How the films give way to what was found.', size: 'Section', width: 'the whole list', at: '[data-part="found"]', seen: 'while searching', address: '/talks?q=anger' },
     },
   },

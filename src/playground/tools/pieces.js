@@ -76,7 +76,8 @@ function toldOf(name) {
     names,
     ...Object.fromEntries(['about', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
   };
-  return { ...told, versions: inOrder(told, [...new Set([...Object.keys(names), ...Object.keys(written(name, 'versions', scope) ?? {})])]) };
+  const versions = Object.keys(written(name, 'versions', scope) ?? {});
+  return { ...told, versions: inOrder(told, versions.length ? versions : Object.keys(names)) };
 }
 
 /** All there are, by name. */
