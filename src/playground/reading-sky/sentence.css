@@ -1,0 +1,92 @@
+/* A sentence of what is said (Sentence.jsx). Its colours are the sheet's: --quiet, --lit, --read (skies.css). Around it may be set
+     --sentence-ink   the ink of those that aren't being said */
+.sentence {
+  /* The words still to come of the one being said: quieter than those that were said */
+  --to-come: color-mix(in srgb, var(--lit) 34%, var(--quiet));
+  color: var(--sentence-ink, var(--quiet));
+  transition: color var(--dur-bloom) var(--ease-tone);
+}
+
+.sentence.is-now {
+  color: var(--lit);
+}
+
+.sentence__words {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sentence:not(.is-now):has(.sentence__words:hover) {
+    color: var(--lit);
+    transition-duration: var(--dur);
+  }
+}
+
+.sentence__play:focus-visible + .sentence__words {
+  outline: 2px solid var(--sign);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* The light on its words (useWordLight.js): it comes to each quickly, and goes from it slowly into ink */
+.sentence__words span {
+  transition: color var(--dur-bloom) var(--ease-tone);
+}
+
+.sentence__words [data-light='to-come'] {
+  color: var(--to-come);
+}
+
+.sentence__words [data-light='on'] {
+  color: var(--sign);
+  transition-duration: var(--dur);
+}
+
+.sentence__time {
+  /* Where the sentence begins, and out from there: the sentence itself isn't what it is placed by, so that whoever measures how
+     far down its room a word in it lies (useWordsAlong) has the room's own number */
+  position: absolute;
+  translate: calc(-100% - 14px) 0.15em;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .sentence:has(.sentence__words:hover) .sentence__time {
+    opacity: 1;
+  }
+}
+
+/* Where the last word ends, on its line: it takes no room, so no line is ever broken for it */
+.sentence__share {
+  --pen: 16px;
+  position: absolute;
+  display: inline-grid;
+  place-items: center;
+  width: var(--pen);
+  height: 1lh;
+  margin-left: 10px;
+  color: var(--quiet);
+}
+
+.sentence__share .pen-icon {
+  max-width: none;
+}
+
+.sentence__share::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+}
+
+@media (hover: hover) {
+  .sentence__share:hover {
+    color: var(--lit);
+  }
+}

@@ -1,0 +1,105 @@
+/* The talk in its parts (ReadSections.jsx) */
+.reading-sky--sections {
+  --over: 60px;
+  --rest: 0.24;
+}
+
+@media (min-width: 600px) and (min-height: 620px) {
+  .reading-sky--sections {
+    --words: 150px;
+    --words-w: min(var(--film-w), 660px);
+  }
+}
+
+.reading-sky--sections.is-finding {
+  --rest: 0.42;
+}
+
+.read-sections {
+  grid-area: over;
+  width: var(--film-w);
+  transition: opacity var(--dur-slow) var(--ease-tone) 320ms;
+}
+
+.read-sections__strokes {
+  display: flex;
+  gap: 5px;
+}
+
+.read-sections__stroke {
+  position: relative;
+  flex: var(--lasts) 1 0;
+  min-width: 0;
+  height: 26px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A finger has more room than is seen */
+.read-sections__stroke::after {
+  content: '';
+  position: absolute;
+  inset: -9px -2px;
+}
+
+.read-sections__stroke .ink-line {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  fill: color-mix(in srgb, var(--quiet) 26%, transparent);
+  transition: fill var(--dur) var(--ease-tone);
+}
+
+.read-sections__stroke .read-sections__inked {
+  fill: color-mix(in srgb, var(--lit) 78%, var(--quiet));
+  clip-path: inset(0 calc(100% * (1 - var(--read-sections-at))) 0 0);
+}
+
+@media (hover: hover) {
+  .read-sections__stroke:hover .ink-line:not(.read-sections__inked) {
+    fill: var(--quiet);
+  }
+}
+
+.read-sections__name {
+  width: min(100%, 660px);
+  margin-inline: auto;
+  color: var(--lit);
+}
+
+.read-sections__name .gives-way__one {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.read-sections__said {
+  --type-body-lh: 1.55;
+  --between: 0.35em;
+  --apart: 0.9em;
+}
+
+@media (max-width: 599px) {
+  .reading-sky--sections {
+    --over: 92px;
+  }
+
+  .read-sections {
+    width: calc(100vw - 48px);
+  }
+
+  .read-sections__name .gives-way__one {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+}
+
+/* A phone on its side: it stands over the words, beside the film */
+@media (min-width: 600px) and (max-height: 619px) {
+  .read-sections {
+    width: var(--words-w);
+  }
+}
