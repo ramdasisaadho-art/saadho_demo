@@ -262,7 +262,7 @@ It is then in the Studies panel of `/study/talks`, and `?bar=header` shows it. T
 **And, from the page** (`useBarContext()`, `src/components/talks/TalksContext.js`): `chosen`, what narrows the list, each with
 the press that takes it off, and `reading`, the list to tell the year from where nothing else tells it (`useReading`). For a bar with a
 search and subjects of its own also `head`, all that the head is given (the table at the top), and `way`: the years there are, the
-way to each, every talk of the list, `again()`, called with a choice made in the bar: its list then begins under the header, and
+way to each, every talk of the list, `comesBySelf`, that the list can go on by itself (`../more/README.md`), `again()`, called with a choice made in the bar: its list then begins under the header, and
 `toFinds()`, which takes the keyboard to the first of what is found.
 
 **What it says of itself**
