@@ -3,8 +3,8 @@ import { kept } from '../../tasks/kept.js';
 import { fit } from './fit.js';
 
 /*
-  How tall a part of a page is on each screen is known only once it has stood there. It is remembered in this browser, so that a card has the
-  room for the tallest of its versions from the beginning, and nothing under it moves as one goes from one to the next.
+  How tall a part of a page is on each screen is known only once it has stood there. It is remembered in this browser, so that it has its room
+  from the beginning the next time, and what is under it doesn't move (Show.jsx).
 */
 const talls = kept('saadho-board-heights');
 

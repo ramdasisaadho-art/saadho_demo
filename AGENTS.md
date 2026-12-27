@@ -24,6 +24,7 @@ src/
   forms/          the panels, their fields and the sheet they open in
   studies/        designs being tried, and the /study pages that switch between them
   playground/     components by themselves, by the part of the site they are for, and the /playground pages that show them
+  board/ tasks/   the board: what is worked on, what the owner said, and every component alive (/board, /tasks; see 10)
   lib/ styles/    hooks and helpers; theme.css (colours), tokens.css (everything else), base.css
 tasks/            what waits to be reviewed and what was said about it, one .md each (10). Not in git
 checks/           earlier tests, no longer kept up (see 11)
@@ -164,7 +165,8 @@ To work on a design:
 `/playground` shows the site's parts by the page they are on, and one part at a time, `/playground/<name>`: the thing alone and alive,
 close up or on a phone, a tablet and a laptop; beside it where it stands on its page, and its alternatives, small. A press on one brings
 it large, and plays what it is about. All else (states, movements, speed, grounds) is behind “More about it”. Like the studies it is
-there only in `make dev`: finished pages never import `src/playground`, and `make html` leaves it out.
+there only in `make dev`: finished pages never import `src/playground`, and `make html` leaves it out. The same components are on the board (10), where
+the owner says what they think of them.
 
 - **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
   page's look: how it stands among the page's words and beside its neighbours is half of it.
@@ -190,8 +192,8 @@ there only in `make dev`: finished pages never import `src/playground`, and `mak
 
   Each field begins a line, and those that say what it is (all but `states`, `ways`, `versions`, `draw`) are written out: they are
   read before the file is run.
-- **Its words are for someone who sees it for the first time:** `tab` and `names` say what one sees (“Film steps aside”), not what
-  it is called in the code. `notes` has a sentence or two for each version: what is different in this one, and what to watch. Look at it
+- **Its words are for someone who sees it for the first time:** `tab` and `names` say what one sees (“Video steps aside”), not what
+  it is called in the code. A video is a “video”, never a “film”. `notes` has a sentence or two for each version: what is different in this one, and what to watch. Look at it
   before you write that, and again when you have changed it. Several pieces of one part are tabs beside each other.
 - **Where it stands:** `uses` is the address it is seen at, or one for each version: a page's address says it is on the site, a
   study's that it is being tried, `{}` that it was not picked. Without it, it is being tried here. `picked: 'thread'` says which
@@ -202,7 +204,7 @@ there only in `make dev`: finished pages never import `src/playground`, and `mak
   to it, and its neighbours go pale. A small thing is drawn larger, with its true size a press away.
 - **The first look tells the most.** `plays` is the way that shows what it is about: it is played at every press on a version. `tile:
   { state, on, width }` is how it is seen where its first state doesn't tell the alternatives apart; `tile: { at: 0.45 }` holds the small
-  pictures in the midst of that way, where they differ in how they move.
+  pictures in the midst of that way, where they differ in how they move. `node src/board/stills.js <name>` takes the board’s small pictures anew.
 - **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
   and a mistake in one shows there and nowhere else.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
@@ -214,17 +216,26 @@ there only in `make dev`: finished pages never import `src/playground`, and `mak
 - **Once one is picked** its component moves into the site (4) and the others go, to `archive/` if they are worth keeping. There
   is never a second copy: until a page or a study uses it, it lives in its playground folder; from then on, in the site.
 
-### 10. The task board
+### 10. The board
 
-`/tasks` is where the owner reviews what was made: they look, press a link, and press “Looks good”, an answer, or write what they
-think. It is there only in `make dev`, and `make html` leaves it out. Each task is a file, `tasks/<name>.md`, in the main copy of the
-repository, not in a worktree. The folder is not in git: the repository is public, and these are notes.
+`/board` is the one place where the owner sees what waits for them, what is being made and what is done, with every component alive beside it. They
+look, and press “Looks good”, an answer, or write what they think. (`/tasks` shows the same files as a plain list.) Both are there only in `make dev`,
+and `make html` leaves them out. Each task is a file, `tasks/<name>.md`, in the main copy of the repository, not in a worktree. The folder is not in
+git: the repository is public, and these are notes. How the board is made: `src/board/README.md`.
+
+**Keep your card up to date. This is for every agent, Codex too,** with `node src/board/card-file.js` from any worktree (`--help`):
+
+1. As you begin something the owner will want to see, `new "Title" --part talk/share`: it is Being made. A new component has a card by itself, as
+   soon as its folder is there; give it a task, so that the owner knows what it is for.
+2. When it can be looked at, say so: `say <card> "What was done" --state review`. It is For you.
+3. The owner has answered: do it, and `say` what you did, with `--state review` again.
+4. “Looks good” of something that is on the site makes it done. Of a version that isn’t (`on: piece/version`), the task goes to Being made: put that
+   version on the site (9, “Once one is picked”), `say` so and set it `done`, for the owner has said it.
 
 **Before you begin,** read what the owner said: `node src/board/card-file.js` prints all that has no answer yet (so does
 `make tasks`). Do that before anything else on that task.
 
-**To bring something to be reviewed,** write its file, with that command from any worktree (`--help`) or by hand. It is on the page at
-once. Codex signs `--as Codex`; what the owner said in the chat is `--as You`.
+**The file** is written by that command or by hand, and is on the page at once. Codex signs `--as Codex`; what the owner said in the chat is `--as You`.
 
 ```md
 ---
@@ -257,7 +268,8 @@ It lies on a darker line now. Look at the second picture.
 
 - **The name** of the file is letters, figures and hyphens. `title`, `state` and `changed` are always there, the rest where it helps.
   `area` is one of those in use, if one fits. Words with a colon, a comma, a `#` or a question mark in them stand in quotation marks.
-- **`part`** is the component it is about (`src/playground/tools/places.js` has them), `on` one of its versions, `piece/version`.
+- **`part`** is the component it is about (`src/playground/tools/places.js` has them), and `on`, if it is about one of its versions, which:
+  `on: found-card/quiet`. Without a `part` it is a card by itself, on the page its `area` names.
 - **Its words** are for someone who doesn’t program: two or three short sentences, what one sees and what to try. What
   you couldn’t check is said there too.
 - **Links** lead to the very thing: an address of this site from its slash on (`/study/talks?more=rests`), or a whole one.
@@ -265,12 +277,12 @@ It lies on a darker line now. Look at the second picture.
   one has a new name. `references`, in `tasks/references/`, are pictures of ideas.
 - **`ask`** is one question the owner is to decide, `answers` its choices, a few words each. Without `answers` it is answered in words.
 - **`state`** is `progress` while you work on it, `review` when it can be looked at. `done` is the owner’s to say: “Looks good” does
-  it, and is written there as their words. What is done with is moved to `tasks/archive/`. Nothing is deleted.
+  it (4 above says when not), and is written there as their words. What is done with is moved to `tasks/archive/`. Nothing is deleted.
 - **`## Feedback`** is last in the file. The owner’s words are under `### You, <when>`, each line behind a `>`, and are never changed.
   Once you have done what they say, add your own entry, set `state: review` and `changed`, and bring the pictures and `ask` up to date.
   Only that entry says it is answered: write one when an approved thing has landed, too.
 - **By hand, change only the lines you mean to,** in the file as it is at that moment: the page writes to it as well.
-- **A mistake in a file** is shown in its place: look at `/tasks?task=<name>` once you have written one. Give the owner that address too.
+- **A mistake in a file** is shown in its place: look at `/board/task/<name>` once you have written one. Give the owner that address too.
 
 ### 11. Leave it cleaner, and check
 
