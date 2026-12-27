@@ -29,8 +29,8 @@ export function becomes(from, head, within, by = 0) {
   // Where all of it stands, before any of it moves
   const { left, top } = within.getBoundingClientRect();
   const parts = [...head.querySelectorAll('[data-becomes]')].map((to) => [to, to.getBoundingClientRect()]);
-  // Over the leaf that uncovers the films (leaf.css)
-  move(head, { zIndex: [2, 2] }, '--dur-bloom', '--ease');
+  // Over the leaf that uncovers the films (leaf.css); and a name that flies past the pointer isn't one it is near
+  move(head, { zIndex: [2, 2], pointerEvents: ['none', 'none'] }, '--dur-bloom', '--ease');
   for (const [to, is] of parts) {
     const name = to.dataset.becomes;
     const old = from[name];
