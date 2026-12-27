@@ -62,10 +62,10 @@ export function useLift({ holder, sheet, place, onHome }) {
     const isStill = prefersReducedMotion();
     if (now.current === 'home') {
       become('laid');
-      const { offsetWidth, offsetHeight } = film;
-      const w = wide ?? offsetWidth;
-      const h = (w * offsetHeight) / offsetWidth;
-      holder.current.style.aspectRatio = offsetWidth / offsetHeight;
+      const own = film.getBoundingClientRect();
+      const w = wide ?? film.offsetWidth;
+      const h = (w * own.height) / own.width;
+      holder.current.style.aspectRatio = own.width / own.height;
       const { left, top, width } = holder.current.getBoundingClientRect();
       const by = width / w;
       const transform = `translate(${left}px, ${top}px) scale(${by})`;
