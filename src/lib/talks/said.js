@@ -95,7 +95,7 @@ export function makeSaid(fetchPiece) {
 
 /**
  * The moments in one talk where every word is said, in one line or in two that follow each other:
- * [{ lines, fit }], the best first.
+ * [{ lines, fit }], the best first, and no line in two of them.
  */
 function together([first, ...others]) {
   if (others.includes(undefined)) return [];
@@ -108,8 +108,16 @@ function together([first, ...others]) {
       if (!inTwo.includes(0)) { moments.push({ lines: [a, b], fit: mean([fit, ...inTwo]) - APART }); break; }
     }
   }
-  // Only for one word does the order say which is best
-  return others.length ? moments.sort((a, b) => b.fit - a.fit) : moments;
+  // Only for one word does the order say which is best, and only then is each line there once
+  if (!others.length) return moments;
+  const told = new Set();
+  return moments
+    .sort((a, b) => b.fit - a.fit)
+    .filter(({ lines }) => {
+      if (lines.some((line) => told.has(line))) return false;
+      lines.forEach((line) => told.add(line));
+      return true;
+    });
 }
 const NOWHERE = { talks: [], isGuess: false };
 /** More than any fit: what a word in its own letters has over one that only sounds like it. */

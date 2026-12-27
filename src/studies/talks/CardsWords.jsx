@@ -10,7 +10,7 @@ import { TalkOnward, TalkOpen, TalkQuestion, TalkSubjects } from '#components/ta
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { inHindiLetters, langOf, lengthInWords, monthOf, say, timeOf } from '#lib/talks/tell.js';
-import { makeRoom } from './makeRoom.js';
+import { makeRoom } from '#lib/makeRoom.js';
 import { restOf } from './restOf.js';
 import { unroll } from './unroll.js';
 import { useColumns } from './useColumns.js';

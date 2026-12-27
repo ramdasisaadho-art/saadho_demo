@@ -9,7 +9,7 @@ import { FoundRow } from './FoundRow.jsx';
 import { FoundMeta, FoundTitle } from './FoundTitle.jsx';
 import { MoreSign } from './MoreSign.jsx';
 import { Room } from './Room.jsx';
-import { useFinds } from './useFinds.js';
+import { useFinds } from '#sections/Talks/found/useFinds.js';
 import { Why } from './Why.jsx';
 import './finds-room.css';
 

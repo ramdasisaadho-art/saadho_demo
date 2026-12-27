@@ -3,7 +3,7 @@ import { Marked } from '#components/talks/Marked.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { langOf } from '#lib/talks/tell.js';
-import { leadOf } from './FoundLine.jsx';
+import { leadOf } from '#sections/Talks/found/FoundLine.jsx';
 import './one-line.css';
 
 /** Where in the line the word stands, from its beginning, if there is as much before it. */

@@ -8,12 +8,12 @@ import { TalkOnward } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf, metaOf, say, timeOf } from '#lib/talks/tell.js';
 import { FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
-import { makeRoomFor } from '#studies/talks/found/makeRoomFor.js';
+import { makeRoomFor } from '#sections/Talks/found/makeRoomFor.js';
 import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
 import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
 import { MomentLine } from '#studies/talks/MomentLine.jsx';
-import { FoundParts, onceEach, partsOf } from './FoundParts.jsx';
-import { inShort } from './told.js';
+import { FoundParts, partsOf } from '#sections/Talks/found/FoundParts.jsx';
+import { inShort } from './inShort.js';
 import './card-beads.css';
 
 /**
@@ -28,7 +28,7 @@ export function CardBeads(props) {
   const { finds, film, said, now, isOpen, isHere, id, card, title, sign, told, turn } = useFoundTalk({ ...props, change: makeRoomFor });
   const best = finds.said?.at;
   const [at, setAt] = useState(best);
-  const list = onceEach(said.list);
+  const list = said.list;
   const n = Math.max(0, list.findIndex((moment) => moment.at === at));
   const along = list.length > 1 ? list.map((moment) => moment.at / talk.seconds) : [...(finds.said?.along ?? [])].sort((a, b) => a - b);
   // Until they are all read, the best is where the search says it is

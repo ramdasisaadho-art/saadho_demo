@@ -2,28 +2,25 @@ import { useRef } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { useMediaQuery } from '#lib/hooks.js';
 import { KINDS } from '#lib/talks/places.js';
 import { Ways } from '../find/Ways.jsx';
 import { useListGrown } from '../more/useListGrown.js';
 import { FoundGroup } from './FoundGroup.jsx';
-import { FoundTalk } from './FoundTalk.jsx';
 
 /** How many "Show more talks" adds. */
 const MORE = 12;
-/** About how many letters are quoted of a text the words were found in: on a narrow screen three lines. */
-const QUOTED = { narrow: 62, wide: 84 };
 
 /**
- * What is found as rows, each with a line that says where. A row of words over them tells how many there are
- * of each kind of place, and shows only those. Its props: README.md
+ * What stands round the talks found, however each of them is drawn (children): over them a row of words that tells how
+ * many there are of each kind of place, and shows only those; under them the way to more.
+ * className: the list's;  quotes: what is said is quoted in it, so that it may be misheard is told
+ * The rest is what every design of what is found is given: README.md
  */
-export function FindsRows({ answer, talk, most, showMore, choose }) {
+export function FoundList({ answer, most, showMore, choose, className, quotes, children }) {
   const { words } = useTalksContext();
   const { counts, total } = answer;
   const kinds = KINDS.filter((one) => counts[one]);
   const isSaid = answer.kind === 'said' || kinds.join() === 'said';
-  const quoted = useMediaQuery('(min-width: 700px)') ? QUOTED.wide : QUOTED.narrow;
   const list = useRef(null);
   const { older: more } = useListGrown(list, answer.list.length);
   return (
@@ -39,13 +36,9 @@ export function FindsRows({ answer, talk, most, showMore, choose }) {
       )}
       {isSaid && <p className="found__note t-meta">{words.search.saidNote}</p>}
       <div ref={list}>
-        <TalkList>
-          {answer.list.map((hit) => (
-            <FoundTalk key={hit.id} hit={hit} talk={talk(hit.id)} asked={answer.asked} most={quoted} />
-          ))}
-        </TalkList>
+        <TalkList className={className}>{children}</TalkList>
       </div>
-      {!isSaid && answer.list.some(({ places }) => places[0].kind === 'said') && <p className="found__note t-meta">{words.search.saidNote}</p>}
+      {!isSaid && quotes && <p className="found__note t-meta">{words.search.saidNote}</p>}
       {answer.list.length < total && (
         <MoreLink
           className="found__all"
@@ -59,5 +52,3 @@ export function FindsRows({ answer, talk, most, showMore, choose }) {
     </FoundGroup>
   );
 }
-// One more where they stand in threes
-FindsRows.few = (wide) => (wide ? 9 : 8);

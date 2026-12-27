@@ -2,7 +2,7 @@ import { Film } from '#components/talks/Film.jsx';
 import { cx } from '#lib/cx.js';
 import { FoundMeta, FoundTitle } from '#studies/talks/found/FoundTitle.jsx';
 import { growFilm } from '#studies/talks/found/growFilm.js';
-import { makeRoomFor } from '#studies/talks/found/makeRoomFor.js';
+import { makeRoomFor } from '#sections/Talks/found/makeRoomFor.js';
 import { MoreSign } from '#studies/talks/found/MoreSign.jsx';
 import { Told } from '#studies/talks/found/Told.jsx';
 import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
