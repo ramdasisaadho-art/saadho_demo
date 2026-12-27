@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { useHydrated, useNow } from './hooks.js';
+import { stored } from './stored.js';
 
 /*
   Prototype: what stands in for the real thing until there is one. Two things in a page's address
@@ -34,49 +35,26 @@ const PERSON = { name: 'Vani Sharma', contact: '+91 98765 43210' };
 /** Prototype: said under the code's boxes. */
 export const ANY_CODE = 'Prototype: any 6 digits will do.';
 
-const KEY = 'saadho-proto-user';
-// What was done on this page, which outweighs its address, and stands in for storage where the
-// browser keeps none
-let signedInHere = null;
-const listeners = new Set();
+const remembered = stored('saadho-proto-user');
+// Once someone has signed in or out on this page, that outweighs its address
+let isChosenHere = false;
 
 function person() {
   const inAddress = asked('user');
-  if (signedInHere === null && (inAddress === '1' || inAddress === '0')) return inAddress === '1' ? PERSON : null;
-  try {
-    return localStorage.getItem(KEY) === '1' ? PERSON : null;
-  } catch {
-    return signedInHere ? PERSON : null;
-  }
+  if (!isChosenHere && (inAddress === '1' || inAddress === '0')) return inAddress === '1' ? PERSON : null;
+  return remembered.read() === 1 ? PERSON : null;
 }
 
 function set(signedIn) {
-  signedInHere = signedIn;
-  try {
-    localStorage.setItem(KEY, signedIn ? '1' : '0');
-  } catch {
-    /* remembered on this page only */
-  }
-  listeners.forEach((l) => l());
+  isChosenHere = true;
+  remembered.write(signedIn ? 1 : 0);
 }
 const signIn = () => set(true);
 const signOut = () => set(false);
 
-// Another tab, or a page the Back button brings back as it was, may have signed in or out since
-function follow(listener) {
-  listeners.add(listener);
-  window.addEventListener('storage', listener);
-  window.addEventListener('pageshow', listener);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', listener);
-    window.removeEventListener('pageshow', listener);
-  };
-}
-
 /** Prototype: { user, signIn, signOut }. user: { name, contact }, null for nobody, or undefined
     until the browser can say (the built HTML is everyone's). */
 export function usePreviewPerson() {
-  const user = useSyncExternalStore(follow, person, () => undefined);
+  const user = useSyncExternalStore(remembered.follow, person, () => undefined);
   return { user, signIn, signOut };
 }

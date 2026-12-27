@@ -2,9 +2,6 @@
   Breakpoints that script needs to know about.
 */
 
-/* TODO(code, mid): widths that script asks for stand as text outside of this file: a phone, 599px or 600px, in sections/Talks/bar/{BarPebble.jsx, usePebbleShape.js (width < 600),
-   SearchOnPaper.jsx, SearchPaperFound.jsx}, studies/talks/SearchPaper.jsx and playground/subjects/useRest.js; one column, 699px or 700px, in sections/Talks/useTalksPage.js,
-   playground/list-foot/useListHere.js and four of studies/talks. Add PHONE and ONE_COLUMN here. useMediaQuery('(prefers-reduced-motion: reduce)') is written out eight times too: a useStill(). */
 /**
  * Narrow screens always use the navigation's compact layout (logo · Sign in · ☰, the phone menu and
  * the bottom bar). This is its only definition: useNavLayout combines it with whether the
@@ -26,3 +23,9 @@ export const TABBAR_HIDDEN = '(max-height: 520px)';
  * the same.
  */
 export const STACKED = '(max-width: 860px) and (min-height: 521px), (max-width: 600px)';
+
+/** A phone held upright: the words and signs that have less room there. The CSS asks the same. */
+export const PHONE = '(max-width: 599px)';
+
+/** The talks stand in one column, under each other. Their CSS asks the same. */
+export const ONE_COLUMN = '(max-width: 699px)';
