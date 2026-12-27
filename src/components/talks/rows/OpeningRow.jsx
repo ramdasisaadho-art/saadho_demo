@@ -10,21 +10,31 @@ import { useTalkFilm } from '../useTalkFilm.js';
 import { settle } from './settle.js';
 import './opening-row.css';
 
+const asItIs = (drawn) => drawn;
+
 /**
  * A talk as a row that opens where it stands: its film, and all that is told of it, with nothing cut. It folds by the same
  * press. It stands with others in a list (its parent's children), which make room for it, as all under the list does.
  * talk:    with its summary and questions, and `face`, how far across its picture the face is (lib/talks/faces.js)
  * href:    its page;  open, onTurn(id): useOpenTalks's;  soon: it is on screen as the page opens
  * clears:  as it opens it comes out from behind what stays at the head of the page (settle.js)
+ * film:    the props of its <Film>, where another holds it;  way: what a second way of watching adds to it, all of it as it likes:
+ *            box       a ref to what holds its film
+ *            sign      on the open row's film, beside the sign that plays
+ *            over      on the closed row's square, which is no button by itself
+ *            line      after the words of its small line;  under(line): draws that line, and what stands with it or in its place
+ *            told(it)  draws what is told of it, its summary and its questions
  */
-export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTurn, clears, ...rest }) {
+export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTurn, clears, film: given, way = {}, ...rest }) {
   const { words } = useTalksContext();
   const about = useId();
   const card = useRef(null);
   const button = useRef(null);
-  const { film, ...place } = useTalkFilm(talk);
+  const own = useTalkFilm(talk);
+  const { film, ...place } = given ?? own;
   const { summary, questions = [] } = talk;
   const asked = questions.slice(0, summary ? 1 : 2);
+  const { box, sign, over, line, under = asItIs, told = asItIs } = way;
 
   function turn() {
     // What had the keyboard's focus may be about to go
@@ -52,9 +62,12 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
         turn();
       }}
     >
-      <div className="opening-row__film" data-settle="film" data-becomes-film inert={!open}>
-        <Film film={film} {...place} soon={soon} />
+      <div className="opening-row__film" ref={box} data-settle="film" data-becomes-film inert={!open}>
+        <Film film={film} {...place} soon={soon}>
+          {sign}
+        </Film>
       </div>
+      {over}
       <div className="opening-row__text" data-settle="words">
         <div className="opening-row__head">
           <h2 className={cx('opening-row__title', open ? 't-heading' : 't-statement-s')}>
@@ -78,16 +91,25 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
             </span>
           </button>
         </div>
-        <p className="opening-row__meta t-meta">{metaOf(talk, words.list)}</p>
+        {under(
+          <p className="opening-row__meta t-meta">
+            {metaOf(talk, words.list)}
+            {line}
+          </p>,
+        )}
         <div className="opening-row__more" id={about} hidden={!open}>
-          {summary && (
-            <p className="opening-row__summary t-body-s" lang={langOf(summary)}>
-              {summary}
-            </p>
+          {told(
+            <>
+              {summary && (
+                <p className="opening-row__summary t-body-s" lang={langOf(summary)}>
+                  {summary}
+                </p>
+              )}
+              {asked.map((question) => (
+                <TalkQuestion key={question} question={question} />
+              ))}
+            </>,
           )}
-          {asked.map((question) => (
-            <TalkQuestion key={question} question={question} />
-          ))}
           <TalkSubjects talk={talk} />
           <TalkOnward talk={talk} href={href} label={questions.length > asked.length ? say(words.card.openWithQuestions, { n: questions.length }) : words.card.open} />
         </div>

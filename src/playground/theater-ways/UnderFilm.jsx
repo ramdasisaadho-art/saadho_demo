@@ -1,6 +1,7 @@
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
-import { SAYS, words } from './talks.js';
+import { words } from '../tools/shared/theater/talks.js';
+import { SAYS } from './talks.js';
 import './under-film.css';
 
 /** Under the video while it plays on the card, in words alone: the way over into the theater, and "Read on" where it was. */
