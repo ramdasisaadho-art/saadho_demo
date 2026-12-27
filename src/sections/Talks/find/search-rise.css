@@ -133,9 +133,6 @@
   width: var(--most);
   height: var(--field-h);
   transform-origin: 50% calc(var(--field-h) / 2);
-  /* TODO(motion, mid): fault: with reduced motion "Every subject" on /talks opens as a dark, empty box in one frame, and its words come about 250 ms later. Travel is rightly off, but light should still
-     change (AGENTS.md 6): let the part of the glass that is new come by light (--dur, --ease-tone) and the words with it, without their wait, and go so too; the forms' sheet and the header's
-     cards (nav/header/drop-card.css, at its foot) do it so. Check with reduced motion, open, fold and twice quickly. */
   transition: height var(--pace);
 }
 
@@ -501,9 +498,43 @@
   padding-inline: calc(var(--between) / 2);
 }
 
-/* Reduced motion: the glass has its new shape at once */
+/* Reduced motion: the pill stays, and the glass with the menu in it, which has its shape at once, comes over it by light and
+   goes so; only then does it get smaller */
 @media (prefers-reduced-motion: reduce) {
   .search-rise-root .search-rise {
+    --pace: 0s linear var(--dur);
+  }
+
+  .search-rise-root .search-rise.has-menu {
     --pace: 0s;
+  }
+
+  .has-menu > .search-rise__glass {
+    height: var(--field-h);
+  }
+
+  .search-rise__glass > span::before {
+    transition: background-color var(--dur) var(--ease-tone), border-color var(--dur) var(--ease-tone);
+  }
+
+  .search-rise__glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: var(--ends);
+    left: var(--ends);
+    height: calc(var(--field-h) + var(--menu-h, 0px));
+    border: 1px solid color-mix(in srgb, var(--cream-light) 40%, transparent);
+    border-radius: var(--round);
+    background: var(--night);
+    opacity: 0;
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      left var(--pace),
+      right var(--pace);
+  }
+
+  .has-menu > .search-rise__glass::after {
+    opacity: 1;
   }
 }
