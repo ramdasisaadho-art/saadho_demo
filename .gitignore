@@ -12,6 +12,10 @@
 /html/
 .astro/
 
+# The task board's files (AGENTS.md, 10): working notes, with what was said about the work in
+# them. The repository is public, and the page writes to them while branches are merged
+/tasks/
+
 # Dependencies
 node_modules/
 

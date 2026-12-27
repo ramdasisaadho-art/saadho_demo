@@ -11,13 +11,14 @@ import { StudyPanel } from './StudyPanel.jsx';
 import { NO_THEME } from './themes.js';
 import { useKeysOrPointer } from './useKeysOrPointer.js';
 import { showTray } from './trays/trays.js';
+import { showWaits } from '../tasks/waits.js';
 import './tool.css';
 import './tool-bar.css';
 import './theme-studies.css';
 
 /**
  * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
- * be changed on the page, and the way to this page in the playground. On the page itself there is nothing. Puts the theme
+ * be changed on the page, the way to this page in the playground, and to the task board. On the page itself there is nothing. Puts the theme
  * the address asks for on <html>, as a page's layout does, and its card in the bar.
  * page: { theme, marks }: the page's own look
  */
@@ -80,6 +81,7 @@ export default function Study({ page }) {
           Studies
         </button>
         <a className="tool__press t-meta" href={playgroundOf(window.location.pathname)}>Playground</a>
+        <a className="tool__press study-bar__tasks t-meta" href="/tasks" ref={showWaits}>Tasks</a>
       </div>
     </div>
   );

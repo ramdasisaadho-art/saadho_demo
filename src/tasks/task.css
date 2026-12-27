@@ -1,0 +1,147 @@
+/* One task, open (Task.jsx) */
+.task {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* On its way to its tab (Moves.jsx) it is a sheet of its own */
+.task.is-going {
+  padding-inline: var(--side);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.task.is-going .foot {
+  visibility: hidden;
+}
+
+.task__all {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 24px;
+  padding-block: 22px 40px;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .task__all {
+    opacity: 0;
+  }
+}
+
+.task__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+/* The others are beside it */
+.task__steps {
+  display: none;
+}
+
+.task__title {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.task__title:focus {
+  outline: 0;
+}
+
+.task__links,
+.task__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.task__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 21px;
+  color: var(--clay-600);
+  text-align: start;
+  overflow-wrap: anywhere;
+  transition: border-color var(--dur) var(--ease-tone), background-color var(--dur) var(--ease-tone);
+}
+
+.task__pill:focus-visible {
+  border-radius: 21px;
+}
+
+.task__link {
+  background: var(--surface);
+}
+
+/* The brush's arrow, on its way out of the page */
+.task__link .icon-arrow {
+  rotate: -40deg;
+}
+
+.task__answer {
+  border-color: var(--clay-outline);
+  background: var(--clay-tint);
+}
+
+@media (hover: hover) {
+  .task__pill:hover {
+    --lean: 1;
+    border-color: var(--clay-600);
+  }
+}
+
+.task__answer:active {
+  background: color-mix(in srgb, var(--clay-600) 12%, transparent);
+}
+
+.task__ask {
+  display: grid;
+  gap: 14px;
+}
+
+.task__wrong {
+  display: grid;
+  gap: 12px;
+  max-width: var(--measure);
+}
+
+/* What was said about it, by whom */
+.said {
+  display: grid;
+  gap: 16px;
+  padding-left: 18px;
+  border-left: 2px solid var(--line-strong);
+}
+
+.said__who {
+  margin-bottom: 2px;
+}
+
+@media (max-width: 700px) {
+  .task__all {
+    gap: 20px;
+    padding-block: 10px 26px;
+  }
+
+  .task__steps {
+    display: flex;
+    flex: none;
+    align-items: center;
+    margin-right: -13px;
+  }
+
+  .task__title {
+    margin-top: 0;
+  }
+}
