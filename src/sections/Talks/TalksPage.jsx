@@ -16,7 +16,7 @@ import { SearchRise } from './find/SearchRise.jsx';
 import { TagsBeads } from './find/TagsBeads.jsx';
 import { GoOn } from './GoOn.jsx';
 import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
-import { MoreButton } from './more/MoreButton.jsx';
+import { MoreYears } from './more/MoreYears.jsx';
 import { useWay } from './more/useWay.js';
 import { useFindsPlace } from './useFindsPlace.js';
 import { useListTurn } from './useListTurn.js';
@@ -50,7 +50,7 @@ function Lost({ onAnswer }) {
  */
 export function TalksPage({
   Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreButton, Bar = BarPebble, Finds, ...content
+  Cards = CardsDetails, More = MoreYears, Bar = BarPebble, Finds, ...content
 }) {
   const { context, head, list: chosen, found } = useTalksPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;

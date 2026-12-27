@@ -252,7 +252,7 @@ way to each, every talk of the list, `again()`, called with a choice made in the
 
 **What it says of itself**
 
-- `BarHeader.Years = YearsFold`: how the years open from it, in the place of the list's own (`more/MoreYears.jsx`). It
+- `BarHeader.Years = YearsFold`: how the years open from it, in the place of the list's own (`../more/MoreYears.jsx`). It
   leaves room for them, `ref={setBar}`.
 - `BarPebble.opensYears = true`: it opens the years itself. So the list goes to a time whatever its own way on is (`more/README.md`,
   `jumps`), and a list that shows its years in the bar leaves that to it.

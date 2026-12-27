@@ -14,6 +14,7 @@ import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
 import { SearchNight } from '#sections/Talks/find/SearchNight.jsx';
 import { BarStrip } from '#sections/Talks/find/StayingBar.jsx';
 import { TagsPlaces } from '#sections/Talks/find/TagsPlaces.jsx';
+import { MoreButton } from '#sections/Talks/more/MoreButton.jsx';
 import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
@@ -82,7 +83,6 @@ import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
-import { MoreYears } from './talks/MoreYears.jsx';
 import { SearchPaper } from './talks/SearchPaper.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
 import { SearchSky } from './talks/SearchSky.jsx';
@@ -181,8 +181,8 @@ export const STUDIES = {
     },
     // How one goes on through the list: { More }, given what src/sections/Talks/more/README.md says
     more: {
-      // The list in chapters, a year each; the year one is in stays in sight, and opens the others
-      years: { More: MoreYears },
+      // A button at its foot that adds the next, and how many of all are on show. The page's own before `years`
+      button: { More: MoreButton },
       // The years on a thread down the list's edge, a bead on it where one is
       thread: { More: MoreThread },
       // A mala of the months at the list's head and foot, drawn along with a finger

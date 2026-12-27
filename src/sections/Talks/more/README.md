@@ -2,14 +2,15 @@
 
 The part `more` of the section (`<Talks more="button" />`) is the list with its ways on: it draws the talks
 where it likes, and what adds more of them or goes to others. Each design is one React component that takes
-the props below and nothing else. `MoreButton.jsx` is the one the page has.
+the props below and nothing else. `MoreYears.jsx` is the one the page has (`more="years"`): the list as a book, a chapter
+for each year; `YearsPanel.jsx`, with its `useReading` and `TurningYear` from `../bar/`, is what its year's name opens.
 
 **Try another:** a file in `src/studies/talks/`, and a line in `src/studies/designs.js`:
 
-    STUDIES.talks.more = { years: { More: MoreYears } }
+    STUDIES.talks.more = { thread: { More: MoreThread } }
 
-It is then in the Studies panel of `/study/talks`, and `?more=years` shows it. One that goes
-to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
+It is then in the Studies panel of `/study/talks`, and `?more=thread` shows it; `?more=button` is `MoreButton.jsx`, the
+page's own before. One that goes to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
 years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
 **The list has a beginning.** At first that is the newest talk, and "Show more talks" adds older ones. Gone to a
