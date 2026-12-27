@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /**
  * Where the light in a row is, and how it came there. row: a ref to it;  lit: the place of the lit one, -1 for none.
@@ -21,11 +21,7 @@ export function useGoes(row, lit) {
   const isGoing = next.lit < 0 && !next.isGone;
   useEffect(() => {
     if (!isGoing) return undefined;
-    let isHere = true;
-    afterTransitions(row.current).then(() => isHere && set((last) => (last.lit < 0 ? { ...last, isGone: true } : last)));
-    return () => {
-      isHere = false;
-    };
+    return onceDone(afterTransitions(row.current), () => set((last) => (last.lit < 0 ? { ...last, isGone: true } : last)));
   }, [row, isGoing]);
   return next;
 }

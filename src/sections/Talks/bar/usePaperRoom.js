@@ -1,24 +1,19 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { NAV_COMPACT, TABBAR_HIDDEN } from '#lib/breakpoints.js';
 import { useScrollLock } from '#lib/hooks.js';
-import { token } from '#lib/motion.js';
+import { px } from '#lib/motion.js';
+import { seenRoom } from '#lib/seenRoom.js';
 
 /** The paper's distance from the window's edges, and the least it may be high, in px. */
 const EDGE = { phone: 8, else: 16 };
 const LEAST = 220;
-/* TODO(code, mid): whether a keyboard stands in the window is worked out here, in components/talks/read/sheet/useEvening.js and in forms/sheet/unfoldSheet.js, each with its own 120.
-   The other two know that a page that is pinched larger has no keyboard (scale); this doesn't, so the papers get low then. One seenRoom() in lib/ → { top, height, hasKeys }
-   for all three. EDGE below stands in usePebbleShape.js too. */
-/** The window is lower than itself by more than this: a keyboard stands in it. */
-const KEYBOARD = 120;
 
 /** How high a paper may be that stands `top` px under the window's top: down to the keyboard, or the circle on the bottom bar. */
 export function roomUnder(top, edge) {
-  const view = window.visualViewport;
-  const typing = window.innerHeight - view.height > KEYBOARD;
-  const hasBar = !typing && window.matchMedia(NAV_COMPACT).matches && !window.matchMedia(TABBAR_HIDDEN).matches;
-  const bar = hasBar ? parseFloat(token('--tabbar-h')) + parseFloat(token('--tabbar-reach')) : 0;
-  return Math.max(LEAST, view.offsetTop + view.height - top - edge - bar);
+  const seen = seenRoom();
+  const hasBar = !seen.hasKeys && window.matchMedia(NAV_COMPACT).matches && !window.matchMedia(TABBAR_HIDDEN).matches;
+  const bar = hasBar ? px('--tabbar-h') + px('--tabbar-reach') : 0;
+  return Math.max(LEAST, seen.top + seen.height - top - edge - bar);
 }
 
 /** While `on`, a finger moves what is on the paper, where there is more of it ([data-scrolls]), and never the page. */
@@ -58,7 +53,7 @@ export function usePaperRoom(place, paper, { isOpen, isPhone }) {
     const measure = () => {
       const edge = isPhone ? EDGE.phone : EDGE.else;
       const rests = at.getBoundingClientRect().top + paper.current.offsetTop;
-      const top = isPhone ? view.offsetTop + edge : rests;
+      const top = isPhone ? seenRoom().top + edge : rests;
       set('--off', top - rests);
       set('--room', roomUnder(top, edge));
     };

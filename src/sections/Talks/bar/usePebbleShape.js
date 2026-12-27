@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { token } from '#lib/motion.js';
+import { px } from '#lib/motion.js';
 import { PLACES_WIDE } from '../find/placesWide.js';
 import { roomUnder } from './usePaperRoom.js';
 
@@ -97,7 +97,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
     const measure = () => {
       const width = document.documentElement.clientWidth;
       const isPhone = width < 600;
-      const nav = parseFloat(token('--nav-h'));
+      const nav = px('--nav-h');
       const h = search.offsetHeight;
       const t = line.offsetTop;
       const inLine = t + h < nav;

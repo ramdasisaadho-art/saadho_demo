@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
+import { useLeave } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { Still } from '../ListOrFound.jsx';
-import { useLeave } from '../bar/useLeave.js';
 import { byPlace } from './inPlaces.js';
 import { linkWithin } from './linkWithin.js';
 import { PlaceDoors } from './PlaceDoors.jsx';

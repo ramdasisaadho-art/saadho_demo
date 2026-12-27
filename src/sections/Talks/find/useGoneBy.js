@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { token } from '#lib/motion.js';
+import { px } from '#lib/motion.js';
 
 /**
  * Whether an element's foot has gone up under the header.
@@ -16,7 +16,7 @@ export function useGoneBy(ref, { back = 0, goes = false, early = 0, within, is =
   useEffect(() => {
     const el = is && (within ? ref.current.querySelector(within) : ref.current);
     if (!el) return;
-    const header = parseFloat(token('--nav-h'));
+    const header = px('--nav-h');
     return watchGone(el, { line: header + early, back: back - early, tell: setGone });
   }, [ref, back, early, within, is]);
   return gone;
