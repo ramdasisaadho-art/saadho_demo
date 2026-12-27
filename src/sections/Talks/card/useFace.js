@@ -47,6 +47,8 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   function hold() {
     held.current = film.isPlaying();
     film.pause();
+    // What its end shows is for the large picture
+    if (film.isOver) film.stop();
   }
 
   useEffect(() => {
@@ -54,8 +56,6 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
     was.current = isOpen;
     if (isOpen) {
       hold();
-      // What its end shows is for the large picture
-      if (film.isOver) film.stop();
       // The words are what the keys move next, and Esc leads back from there. After a press by hand no ring shows round them
       (onward.current?.offsetParent ? onward : told).current.focus({ preventScroll: true });
     } else {
