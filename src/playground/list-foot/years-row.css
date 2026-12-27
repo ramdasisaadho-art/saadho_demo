@@ -1,0 +1,59 @@
+/* The years in a line (YearsRow.jsx): on a phone all of them share its width, out into the page's margin */
+.years-row {
+  display: flex;
+  justify-content: center;
+  margin-inline: calc(12px - var(--gutter));
+}
+
+@media (min-width: 700px) {
+  .years-row {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 399px) {
+  .years-row {
+    --type-statement-s-size: var(--fs-sm);
+  }
+}
+
+.years-row > li {
+  flex: 0 1 68px;
+}
+
+.years-row--wide > li {
+  flex: 1 1 0;
+}
+
+.years-row__year {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.years-row__name {
+  --line-at: 5px;
+  position: relative;
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.years-row__year[aria-current] {
+  --near: 1;
+  color: var(--clay-600);
+}
+
+.years-row__year:active .years-row__name {
+  scale: calc(1 - 0.05 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) {
+  .years-row__year:hover {
+    --near: 1;
+    color: var(--clay-600);
+  }
+}

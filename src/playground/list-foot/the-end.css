@@ -1,0 +1,20 @@
+/* The list's end (TheEnd.jsx) */
+.the-end {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-top: var(--section-head-gap);
+  text-align: center;
+}
+
+.the-end > .ornament {
+  color: var(--ochre);
+}
+
+.the-end__says {
+  color: var(--ink-2);
+}
+
+.the-end__years {
+  width: 100%;
+}
