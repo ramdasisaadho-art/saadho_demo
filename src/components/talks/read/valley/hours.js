@@ -1,32 +1,33 @@
 /*
-  When what comes, in the evening over the valley. An hour is a number from 0, the day, to 1, the night.
+  When what comes, in the evening over the valley. An hour is a number from 0, the day, to 1, the night. The hours go by what is seen: in
+  each tenth of them the sky and the ground change by as much as in any other. So the evening has one pace, whatever it passes through, and
+  that is the way's (wayOf).
 
   The evening is five paintings over one another (assets/paintings/valley/paint/evening.mjs), each in three planes, and all that changes is
   how much of each is there. The one below stays whole until the one over it is: two half there would let the ground through. While one
-  passage slows down the next sets out, so the light is always on its way.
+  passage slows down the next sets out, by just as much, so the light is always on its way.
 */
 export const MOMENTS = ['day', 'late', 'rose', 'violet', 'night'];
 
-/** By when each plane has come to each moment. The light goes through depth: the valley lies in shade first, the snow keeps the
-    sun longest. The page's ground goes with the sky. */
+/** By when each plane has come to each moment: the further its colours are from those before, the more hours it has for them. The light goes
+    through depth: the valley lies in shade first, the snow keeps the sun longest. The page's ground goes with the sky.
+    How far they are apart (the mean over a plane, in OKLab, times 100): sky 7, 23, 29, 18; peaks 5, 18, 10, 5; land 4, 24, 17, 8 */
 const HOURS = {
-  sky: [0, 0.19, 0.46, 0.76, 0.97],
-  peaks: [0, 0.27, 0.58, 0.85, 0.985],
-  land: [0, 0.15, 0.39, 0.69, 0.95],
+  sky: [0, 0.09, 0.385, 0.76, 0.985],
+  peaks: [0, 0.13, 0.61, 0.865, 0.985],
+  land: [0, 0.066, 0.36, 0.7, 0.98],
 };
 export const PLANES = Object.keys(HOURS);
-/** How far two passages run into each other. */
-const OVERLAP = 0.045;
-/** The first sets out more sharply, so that the light is seen to go at the press. */
-const SHARPLY = 0.03;
+/** So far before and after a moment two passages run into each other, the one losing its pace as the other gains it. */
+const OVERLAP = 0.035;
 
 /** What is read over it goes along, in a light of its own for each moment (sheet/skies.css): from when on that is. At the third, ink and
     cream are read equally well on the ground: up to there the words are dark, and after it light. */
-const LIGHTS = { late: 0.16, rose: 0.34, violet: 0.556, night: 0.8 };
+const LIGHTS = { late: 0.08, rose: 0.26, violet: 0.52, night: 0.815 };
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const round = (v) => Math.round(v * 1e4) / 1e4;
-/** 0 at `from`, 1 at `to`: at an even pace, but soft where it sets out and where it arrives. */
+/** 0 at `from`, 1 at `to`: at an even pace, but soft where it sets out and where it arrives, for so much of its way. */
 function pass(hour, from, to, soft = 0.3, sets = soft) {
   const t = clamp((hour - from) / (to - from));
   const even = 1 / (1 - sets / 2 - soft / 2);
@@ -37,7 +38,13 @@ function pass(hour, from, to, soft = 0.3, sets = soft) {
 const LAST = MOMENTS.length - 1;
 const beginsAt = (plane, n) => Math.max(0, HOURS[plane][n - 1] - OVERLAP);
 const wholeAt = (plane, n) => HOURS[plane][n] + (n < LAST ? OVERLAP : 0);
-const comes = (plane, n) => (hour) => (n ? pass(hour, beginsAt(plane, n), wholeAt(plane, n), 0.3, n > 1 ? 0.3 : SHARPLY) : 1);
+/** At both ends of the evening it is the way that is soft (wayOf), and the passage hardly so. */
+const comes = (plane, n) => {
+  if (!n) return () => 1;
+  const [from, to] = [beginsAt(plane, n), wholeAt(plane, n)];
+  const turns = (2 * OVERLAP) / (to - from);
+  return (hour) => pass(hour, from, to, n < LAST ? turns : turns / 2, n > 1 ? turns : 0);
+};
 /** Once the next one is whole it goes, without being seen to: it only shows at that one's outline, where that is soft. */
 const goes = (plane, n) => (hour) => (n < LAST ? pass(hour, wholeAt(plane, n + 1), Math.min(1, wholeAt(plane, n + 1) + 0.08)) : 0);
 /** The hour from which a moment's paintings are needed. */
@@ -51,11 +58,11 @@ const LAYERS = Object.fromEntries([
   ['clouds', { where: (hour) => [0.62 * hour, 0] }],
   ['stars', { much: (hour) => pass(hour, 0.8, 1) }],
   // It comes up a little, by less than its own height
-  ['moon', { much: (hour) => pass(hour, 0.7, 0.93), where: (hour) => [0, 70 * (1 - pass(hour, 0.62, 1))] }],
+  ['moon', { much: (hour) => pass(hour, 0.64, 0.96), where: (hour) => [0, 70 * (1 - pass(hour, 0.55, 1))] }],
   // The lamp is lit: a flame that hardly reaches the walls; the whole hall; what lies round it
-  ['lamp-first', { much: (hour) => pass(hour, 0.59, 0.71, 0.5) }],
-  ['lamp-hall', { much: (hour) => pass(hour, 0.68, 0.88, 0.5) }],
-  ['lamp-glow', { much: (hour) => pass(hour, 0.7, 0.99, 0.5) }],
+  ['lamp-first', { much: (hour) => pass(hour, 0.54, 0.76, 0.5) }],
+  ['lamp-hall', { much: (hour) => pass(hour, 0.66, 0.97, 0.5) }],
+  ['lamp-glow', { much: (hour) => pass(hour, 0.7, 1, 0.5) }],
 ]);
 export const NAMES = Object.keys(LAYERS);
 
@@ -83,15 +90,16 @@ export const groundAt = (hour, grounds) =>
     return under.map((v, i) => v + (ground[i] - v) * much);
   });
 
-/** How long the whole way takes, ms. Back into the day it is shorter: one has stopped, and looks up. */
-const LASTS = { night: 14000, day: 9000 };
+/** How long the whole way takes, ms; its last sixth is hardly seen. Back into the day it is shorter: one has stopped, and looks up. */
+const LASTS = { night: 9000, day: 5500 };
 /** A short way has more time than its share, and never less than this much of the whole. */
 const LEAST = 0.35;
-/** It answers the press: so soon it has its pace, ms, which is more than its own at first, by this much, and for so long. Turned round, it
-    has lost its pace after the same time. Who presses play looks whether it begins; out of the dark the light comes up more softly. */
-const ANSWERS = { night: { by: 300, much: 2, till: 2300 }, day: { by: 400, much: 1.4, till: 2900 } };
+/** It answers the press: so soon it has its pace, ms. Turned round, it has lost the one it had after the same time. */
+const ANSWERS = { night: 450, day: 350 };
+/** …and for so much of its time it comes to rest. */
+const RESTS = 0.38;
 /** By night nothing is seen to change any more from here on, so this is where the way back begins. */
-const STILL = 0.97;
+const STILL = Math.max(...PLANES.map((plane) => HOURS[plane][LAST]));
 
 const smooth = (u) => u * u * (3 - 2 * u);
 /** What a smooth step has added up to. */
@@ -107,13 +115,11 @@ const sum = (u) => u ** 3 - u ** 4 / 2;
 export function wayOf({ from: begins, pace = 0, to, whole = LASTS }) {
   const from = to < begins && !pace ? Math.min(begins, STILL) : begins;
   const goes = to > from ? 'night' : 'day';
-  const { by, much, till } = ANSWERS[goes];
   const lasts = (whole[goes] ?? whole) * Math.max(LEAST, Math.abs(to - from)) ** 0.8;
-  const [rise, fall] = [Math.min(by, 0.2 * lasts), 0.3 * lasts];
-  const ease = Math.min(till, 0.4 * lasts) - rise;
-  const even = (to - from - (pace * rise) / 2) / ((much * rise) / 2 + ((much + 1) * ease) / 2 + (lasts - rise - ease - fall) + fall / 2);
+  const [rise, fall] = [Math.min(ANSWERS[goes], 0.2 * lasts), RESTS * lasts];
+  const even = (to - from - (pace * rise) / 2) / (lasts - rise / 2 - fall / 2);
   // Its stretches: [how long, the pace it begins with, the pace it ends with]
-  const stretches = [[rise, pace, much * even], [ease, much * even, even], [lasts - rise - ease - fall, even, even], [fall, even, 0]];
+  const stretches = [[rise, pace, even], [lasts - rise - fall, even, even], [fall, even, 0]];
   const along = (t, read) => {
     let [left, hour] = [Math.max(0, t), from];
     for (const [long, first, last] of stretches) {

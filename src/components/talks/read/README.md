@@ -155,10 +155,12 @@ Space plays and pauses; Esc shuts the field, then the sheet.
 
 ### The evening
 
-As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 14 seconds; one
-stops, and in 9 it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what comes at
-which hour, and `/playground/valley-night` shows it by itself.
+As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 9 seconds; one
+stops, and in 5 and a half it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what
+comes at which hour, and `/playground/valley-night` shows it by itself.
 
+- It goes down evenly, whatever it passes through: the hours go by how much is seen to change (`HOURS`), and only the way has a pace (`wayOf`),
+  soft where it sets out and where it arrives. To make it quicker or slower change `LASTS`: the lamp, the moon and the words' lights go along.
 - It sets out at the press itself, before the film has begun. Only a pause and the end turn it back, from where it is: not a film that waits,
   an arrow, a sentence, the other language or the field that finds.
 - Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
@@ -169,7 +171,7 @@ which hour, and `/playground/valley-night` shows it by itself.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
 - **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The
   tones of each moment are in `paint/evening.mjs`, the ground they lie on in `src/styles/theme.css` (`--valley-late` …): changed there, the
-  pictures are to be painted again.
+  pictures are to be painted again, and how far the moments then are apart says how many hours each needs (`HOURS`).
 
 ## The rules a design keeps
 
