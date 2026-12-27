@@ -24,6 +24,13 @@ export default {
     months: 'Months in line, the next one large',
     vessels: 'A vessel for each year fills',
   },
+  notes: {
+    rests: 'The next month’s name rests in the middle, large; press it and its films come over it. Then the next name stands there.',
+    mist: 'The next films are there already, half hidden in mist. You see what will come; watch the mist draw away as you press.',
+    stream: 'All the years as one painted stream, broad where there are many talks. A flame shows where you are; press anywhere on the stream to go there.',
+    months: 'The months stand in a line like words to read, the next one large. Watch the line turn as a month is taken.',
+    vessels: 'Each year is a vessel, and gold rises in the one you are in. Go near it: it shows how much one press will bring.',
+  },
   shows: '.foot-of-list__foot > *',
   uses: { rests: '/study/talks?more=rests' },
   on: ['paper'],

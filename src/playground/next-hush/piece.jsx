@@ -30,6 +30,11 @@ export default {
   part: ['talk/over'],
   tab: 'The next talk, on the film',
   names: { moon: 'His face in a round moon', dawn: 'Whole picture, title on it', leaf: 'Small picture beside the title' },
+  notes: {
+    moon: 'The film goes dark, there is a silence of some seconds, then his face rises in a circle beside the next title. Wait for it.',
+    dawn: 'After the same silence the whole picture of the next talk comes to light, with its title on it. The fullest of the three.',
+    leaf: 'After the same silence a small picture stands beside the title. The plainest: it is read like a page.',
+  },
   uses: { moon: '/talks/the-mask-has-become-your-identity' },
   plays: ['at rest', 'over'],
   on: ['paper'],

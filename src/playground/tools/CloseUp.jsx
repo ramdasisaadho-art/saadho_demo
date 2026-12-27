@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { GROUNDS } from './grounds.js';
-import { frameOf } from './look.js';
+import { link, withChanges } from './address.js';
+import { frameOf, REAL } from './look.js';
 import { useCut } from './useCut.js';
 import { useFrame } from './useFrame.js';
 import { useSize } from './useSize.js';
@@ -11,15 +12,17 @@ import './close-up.css';
 /** The window a small thing stands in by itself, and how tall a frame is at first and at most (px). */
 const THING = 640;
 const TALL = 700;
-const TALLEST = 3200;
+const TALLEST = 6000;
 /** Under what one looks at, in its frame (px). */
 const UNDER = 40;
-/** Round a cut, for a shadow wider than the room it has (px). */
+/** Round what is cut out of more, for its shadow (px). */
 const SHADOW = 24;
-/** A small thing is drawn twice as large; what is long is made no smaller than this to be seen whole, but scrolls. */
-const SMALL = 260;
-const LARGER = 2;
+/** A small thing is drawn larger: narrower than so many px, so many times. */
+const LARGER = [[120, 3], [260, 2]];
+/** What would have to be smaller than NEARLY to be seen whole stays readable, and scrolls. */
+const NEARLY = 0.42;
 const READABLE = 0.5;
+const TIMES = { 2: 'Two', 3: 'Three' };
 
 /**
  * One version of a piece, alive, alone on its ground: in a frame as wide as the window, or as what it is made for, cut to the thing
@@ -27,9 +30,9 @@ const READABLE = 0.5;
  * look:       how it is looked at (look.js)
  * isPicture:  it takes no presses, is seen whole, and plays what it is about while the pointer is on it (hasPointer)
  * inset:      between the thing and the edge of its place, px
- * rank, join, onHear: useFrame.js, useStage.js;  onShape(how wide it is by its height)
+ * rank, join, onHear: useFrame.js, useStage.js;  onShape(how wide it is by its height);  address: of the page, for a small thing's true size
  */
-export function CloseUp({ piece, version, look, isPicture = false, hasPointer = false, inset = 24, rank, join, onHear, onShape, className }) {
+export function CloseUp({ piece, version, look, address, isPicture = false, hasPointer = false, inset = 24, rank, join, onHear, onShape, className }) {
   const box = useRef(null);
   const room = useSize(box);
   const { tile = {}, wide, screen, tab } = piece;
@@ -54,7 +57,10 @@ export function CloseUp({ piece, version, look, isPicture = false, hasPointer = 
   }, [isReady, isWaiting, version, goesTo, tell]);
   useEffect(() => join?.({ tell, anew }), [join, tell, anew]);
 
-  const cut = seen.cut ?? { left: 0, top: 0, wide: width, tall: TALL };
+  const { isDark, picture } = GROUNDS[on] ?? {};
+  // A picture under it goes from edge to edge
+  const isAcross = Boolean(picture && wide && !piece.shows);
+  const cut = { left: 0, top: 0, wide: width, tall: TALL, ...seen.cut, ...(isAcross && { left: 0, wide: width }) };
   const isShort = !screen && cut.top + cut.tall + UNDER > height;
   useEffect(() => {
     if (isShort) setHeight(Math.min(TALLEST, cut.top + cut.tall + UNDER));
@@ -65,13 +71,14 @@ export function CloseUp({ piece, version, look, isPicture = false, hasPointer = 
     if (shape) onShape?.(shape);
   }, [shape]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const most = cut.wide < SMALL ? LARGER : 1;
-  const across = room ? Math.min(most, (room.width - 2 * inset) / cut.wide) : 0;
+  const larger = seen.cut ? (LARGER.find(([than]) => cut.wide < than)?.[1] ?? 1) : 1;
+  const most = look.room === REAL ? 1 : larger;
+  const across = room ? Math.min(most, (room.width - (isAcross ? 0 : 2 * inset)) / cut.wide) : 0;
   const whole = room ? Math.min(across, (room.height - 2 * inset) / cut.tall) : 0;
-  const scale = isPicture ? whole : Math.max(whole, Math.min(across, READABLE));
-  const { isDark, picture } = GROUNDS[on] ?? {};
-  // Alone it isn't cut close, for its shadow
-  const air = piece.shows && wide === 'page' ? 0 : Math.min(inset, SHADOW);
+  const scale = isPicture || whole > NEARLY ? whole : Math.min(across, READABLE);
+  // Alone in its frame it is not cut at all: its light goes as far as it goes
+  const isCut = Boolean(piece.shows);
+  const air = isCut && wide !== 'page' ? Math.min(inset, SHADOW) : 0;
   return (
     <div
       className={cx('close-up', 'stage', `stage--${on}`, isDark && 'stage--dark', className)}
@@ -79,7 +86,7 @@ export function CloseUp({ piece, version, look, isPicture = false, hasPointer = 
       inert={isPicture}
       style={picture && { '--picture': `url("${picture}")` }}
     >
-      <div className="close-up__cut" style={{ width: cut.wide * scale + 2 * air, height: cut.tall * scale + 2 * air, padding: air, marginBlock: inset - air }}>
+      <div className="close-up__cut" data-cut={isCut || undefined} style={{ width: cut.wide * scale + 2 * air, height: cut.tall * scale + 2 * air, padding: air, marginBlock: inset - air, '--air': `${air}px` }}>
         <iframe
           className="close-up__frame"
           ref={ref}
@@ -92,6 +99,12 @@ export function CloseUp({ piece, version, look, isPicture = false, hasPointer = 
           tabIndex={isPicture ? -1 : undefined}
         />
       </div>
+      {!isPicture && larger > 1 && (
+        <p className="close-up__size t-meta">
+          {most > 1 ? `${TIMES[larger]} times its size` : 'Its true size'}
+          <a className="playground__link" {...link(withChanges(address, { room: most > 1 ? REAL : null }))}>{most > 1 ? 'True size' : 'Larger'}</a>
+        </p>
+      )}
     </div>
   );
 }

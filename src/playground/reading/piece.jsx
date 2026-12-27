@@ -20,6 +20,12 @@ export default {
     leaf: 'Two pages of a book',
     tide: 'Film large, one line under it',
   },
+  notes: {
+    sun: 'The film at the left, a list of lines at the right, and the play sign down in the sunrise. The later ones grew out of this.',
+    mist: 'The film small above, and the words rise and go in mist under it. Look at how much of the valley is seen.',
+    leaf: 'Two pages of a book: many words at once, and you turn the page. For one who wants to read more than watch.',
+    tide: 'The film as large as it can be, and only the one line that is being said. For one who wants to watch more than read.',
+  },
   uses: {},
   tile: { state: 'playing' },
   on: ['paper'],

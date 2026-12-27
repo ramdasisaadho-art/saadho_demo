@@ -1,5 +1,5 @@
 import { link, withChanges } from './address.js';
-import { ALL, SCREENS } from './look.js';
+import { ALL, REAL, SCREENS } from './look.js';
 import './choices.css';
 
 /** What each is, drawn: its rectangles, [x, y, width, height]. */
@@ -15,7 +15,7 @@ const CHOICES = [[null, 'Close up'], ...Object.entries(SCREENS).map(([room, { na
 export const ScreenChoice = ({ look, address }) => (
   <nav className="pills" aria-label="How it is seen">
     {CHOICES.map(([room, name]) => (
-      <a key={name} className="pills__one t-meta" {...link(withChanges(address, { room }))} aria-current={look.room === room || undefined}>
+      <a key={name} className="pills__one t-meta" {...link(withChanges(address, { room }))} aria-current={(look.room === REAL ? null : look.room) === room || undefined}>
         {SIGNS[room] && (
           <svg className="pills__sign" viewBox="0 0 16 16" aria-hidden="true">
             {SIGNS[room].map(([x, y, width, height]) => <rect key={x} {...{ x, y, width, height }} rx="1.2" />)}

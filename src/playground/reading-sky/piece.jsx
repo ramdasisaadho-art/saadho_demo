@@ -55,9 +55,13 @@ export default {
     quiet: 'One sentence, all of one size',
   },
   notes: {
+    flow: 'The film at the left and his words at the right; they rise as he speaks, and the word he says is clay. The one the others are made from.',
     times: 'Where a new thought begins its time stands beside it, small, like the number of a verse; a press on it plays from there. Look whether you notice the words first, and the time only when you want it.',
     still: 'There is one time only. It stays where it is while the words go by, and always tells the line you are reading. Scroll the words and watch its figures.',
     thread: 'A thin thread runs along the words with a time every half a minute, so you see how long each thought takes. It is the most to look at of the three, and on a phone it leaves the words less room.',
+    paragraph: 'A whole thought stands still under the film, and only the light goes along in it. Easy to read ahead in; it changes all at once when the thought is over.',
+    sections: 'Over the words a line shows the parts of the talk, and the name of the one you are in. For finding one’s way in a long talk.',
+    quiet: 'Only the sentence he says, with the one before and the one after, small and pale. The least to read.',
   },
   uses: { flow: '/talks/the-mask-has-become-your-identity', times: '/study/talks/the-mask-has-become-your-identity?read=sky-times' },
   tile: { state: 'playing' },

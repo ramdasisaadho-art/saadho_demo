@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { link, withChanges, write } from './address.js';
 import { Alternatives } from './Alternatives.jsx';
 import { CloseUp } from './CloseUp.jsx';
-import { lookOf } from './look.js';
+import { lookOf, REAL } from './look.js';
 import { More } from './More.jsx';
 import { OnScreen } from './OnScreen.jsx';
 import { nameOfVersion, noteOf } from './pieces.js';
@@ -35,7 +35,7 @@ export function PiecePlay({ piece, part, address, where }) {
   // Another version plays what it is about; or is seen in the state one has chosen, where that is another
   const isOnItsWay = !look.ownWay || look.ownWay.split('.').includes(state) || way;
   const hrefOf = (one) => withChanges(address, { version: one, state: isOnItsWay ? null : state, way: null, over: null });
-  const Shown = look.room ? OnScreen : CloseUp;
+  const Shown = look.room && look.room !== REAL ? OnScreen : CloseUp;
   const note = noteOf(piece, version);
   return (
     <>

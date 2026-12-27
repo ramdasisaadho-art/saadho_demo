@@ -6,6 +6,7 @@ export default {
   part: ['every/soft-scroll'],
   tab: 'The box',
   names: { own: 'Fades at both ends' },
+  notes: 'Where more words are than fit, they fade at the upper and lower end, and a thin line at the side shows how far one is. Scroll in it.',
   uses: '/talks',
   on: ['paper', 'sand'],
   states: { 'more than fits': { times: 4 }, 'all of it fits': { times: 1 } },

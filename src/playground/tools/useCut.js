@@ -4,10 +4,8 @@ import { ALL } from './look.js';
 /** How often it is looked at after something has changed, and for how long (ms): what opens takes its time. */
 const OFTEN = 60;
 const LONG = 2600;
-/** Round the thing, for its shadow and the keyboard's ring; round a small one, for its glow (px). */
+/** Round the thing, for the keyboard's ring (px). */
 const AIR = 10;
-const GLOW = 34;
-const SMALL = 200;
 
 /** As it was when it last stood still, by what is said of it: its place is right before it is there again. */
 const known = new Map();
@@ -37,15 +35,14 @@ function look(win, piece, version, isAll) {
   const all = own.length ? own.map((el) => el.getBoundingClientRect()) : [...doc.querySelectorAll(isAll ? '.stages' : '.stage__room > *, .alone__wrong')].map((el) => contentOf(el, win));
   const seen = all.filter(({ left, right, top, bottom }) => right > left && bottom > top);
   if (!seen.length) return null;
-  // Of one among others only itself: its neighbours begin close by
   const left = Math.min(...seen.map((r) => r.left));
   const right = Math.max(...seen.map((r) => r.right));
-  const air = own.length && piece.wide === 'page' ? 0 : right - left < SMALL ? GLOW : AIR;
   return [
-    Math.max(0, left - air),
-    Math.max(0, Math.min(...seen.map((r) => r.top)) - air),
-    Math.min(win.innerWidth, right + air),
-    Math.max(...seen.map((r) => r.bottom)) + air,
+    Math.max(0, left - AIR),
+    // In a part of a page what is over it ends close by
+    Math.max(0, Math.min(...seen.map((r) => r.top)) - (own.length && piece.wide === 'page' ? 0 : AIR)),
+    Math.min(win.innerWidth, right + AIR),
+    Math.max(...seen.map((r) => r.bottom)) + AIR,
   ].map(Math.round);
 }
 

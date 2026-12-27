@@ -15,6 +15,11 @@ export default {
   part: ['talk/after'],
   tab: 'Three windows',
   names: { under: 'Titles under them', first: 'The first stands open', within: 'Titles on the film' },
+  notes: {
+    under: 'Three films of the same size, their titles on the paper below. Go near one: it opens, and the others grow narrow.',
+    first: 'The first is open from the start, so it is clear which one comes next. The other two are only a glimpse.',
+    within: 'The titles stand on the pictures, so each is one thing and it takes the least height. Look whether they can be read on every picture.',
+  },
   about: 'What comes after a talk: three tall windows of film. Touch one and it opens, the others step back.',
   uses: { under: '/study/talks/the-mask-has-become-your-identity?next=light' },
   on: ['paper', 'sand'],

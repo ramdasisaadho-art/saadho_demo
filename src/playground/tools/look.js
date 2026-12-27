@@ -6,7 +6,7 @@ import { GROUNDS } from './grounds.js';
   How a piece is looked at, as the address says it, so that a link or a screenshot shows exactly that:
     ?version=ring       one of its versions
     ?room=phone         as on a phone, a tablet or a laptop (SCREENS);  all: the three beside each other;  or so many px wide: 560
-                        Left out: close up, the thing alone
+                        Left out: close up, the thing alone, a small one larger than it is;  real: close up, in its true size
     ?state=playing      one of its states
     ?way=playing.paused the way from one to the other, played;  over=1: again and again
                         With neither of the two it plays what it is about (`plays`, pieces.js), once
@@ -21,6 +21,8 @@ import { GROUNDS } from './grounds.js';
                         them, but of what fills a page or needs a screen of its own the one on the site
 */
 export const ALL = 'all';
+/** Close up, but no larger than it is. */
+export const REAL = 'real';
 const SPEEDS = ['1', '0.25', '0.1', '0'];
 
 /** The screens a piece is looked at on, px. tall: of one that needs a screen of its own */
@@ -68,7 +70,7 @@ export function lookAlone(params, piece) {
 
 /** phone, tablet, laptop, all or a width in px; null: close up. */
 function roomOf(room) {
-  if (SCREENS[room] || room === ALL) return room;
+  if (SCREENS[room] || room === ALL || room === REAL) return room;
   const wide = Math.round(Number(room));
   return wide >= NARROWEST && wide <= WIDEST ? (Object.keys(SCREENS).find((name) => SCREENS[name].wide === wide) ?? wide) : null;
 }

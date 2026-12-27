@@ -14,6 +14,11 @@ export default {
   part: ['talk/about'],
   tab: 'On a wide screen',
   names: { across: 'Title on one line, words under it', leaves: 'Two leaves, title at the left', large: 'Large words in the middle' },
+  notes: {
+    across: 'The title runs on one line, and what the talk is about stands small under it. The least height: the questions begin soon.',
+    leaves: 'The title at the left, what it is about and the first question at the right, like an open book. The most is told at once.',
+    large: 'What the talk is about comes first, large and in the middle, and the title is small under it. As the film plays, the words he says take that place.',
+  },
   shows: '.talk-page__about',
   uses: { across: '/talks/the-mask-has-become-your-identity' },
   tile: { width: 1000, height: 1300 },
