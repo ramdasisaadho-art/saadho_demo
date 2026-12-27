@@ -44,12 +44,24 @@
   opacity: 1;
 }
 
-/* The narrowest phones: a half-width field's name and its message must still share one
-   line, so the row steps down to the label's size (fitting, not a role of its own) */
-@media (max-width: 360px) {
+/* On a phone a field's name and what is missing must still share one line, or City and Country stand
+   askew: the message steps down to the label's size, on the narrowest the name with it (fitting, not a
+   role of its own) */
+@media (max-width: 440px) {
+  .hp-field__messages {
+    font-size: var(--type-label-size);
+    line-height: calc(var(--type-meta-size) * var(--type-meta-lh));
+  }
+}
+
+@media (max-width: 380px) {
   .hp-field__top {
     gap: 6px;
     font-size: var(--type-label-size);
+  }
+
+  .hp-field__messages {
+    line-height: inherit;
   }
 }
 
