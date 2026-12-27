@@ -7,15 +7,15 @@ export default {
   part: ['talks/all-subjects'],
   tab: 'As a book’s index',
   names: {
-    index: 'Lines, topics left, subjects right',
+    index: 'In the middle, then topics beside them',
     brush: 'A brush line holds the open one',
     columns: 'Topics beside each other',
     first: 'Topics first, subjects under the hand',
     alone: 'The others step back',
   },
   notes: {
-    index: 'Like the index of a book: the topic at the left, its subjects after it on the same line. The eye goes straight down.',
-    brush: 'The same, moved in a little, with a brush line at its side that holds together what is open.',
+    index: 'The five stand in the middle of a small paper. Press one: the paper gets wider, the five go to the left, and its topics come beside it. From one to the next only the right side changes.',
+    brush: 'The topics unfold under the one that is pressed, moved in a little, with a brush line at the side that holds together what is open.',
     columns: 'The topics stand beside each other with their subjects below. Everything is seen at once, but the eye has to go up and down four times.',
     first: 'Only the topics at first; rest on one and its subjects come beside it. The least to read, and it needs one step more.',
     alone: 'The one that is open becomes larger, and the others grow pale and lose their hints. Watch how the rest steps back.',

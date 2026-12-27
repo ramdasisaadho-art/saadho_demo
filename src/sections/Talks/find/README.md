@@ -71,13 +71,16 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
 
 - **Every subject in the page itself**, the five places in place of a row of words, and one of them unfolded: `useEverySubject()`
   keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics.
-  - `PlaceDoors` is the five of them, one under another, as a book's index: a place's name, and beside it in a few words what is in it, which give way to
-    its topics and their subjects as it opens. On any ground (`--door-name`, `--door-hint`, `--door-on`). `TagsBeads` and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
+  - `PlaceDoors` is the five of them, one under another: a place's name, and under it in a few words what is in it. It has two shapes. While none is open they
+    stand in the middle; as one opens the names glide to the left, at their own heights, and its topics with their subjects come beside them, on the place's own
+    line. Under 620px of room they unfold under it. Its home gives it the width of the second shape from the first, `PLACES_WIDE.open` less its own room at the
+    sides (`placesWide.js`), stands still, and shows the middle of it, `PLACES_WIDE.closed` wide, while none is open: only its two sides move, at the pace `--opens`.
+    So the names go one straight way, and nothing on it has to be told of the home. On any ground (`--door-name`, `--door-hint`, `--door-on`). `TagsBeads` and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
   - `PlaceTopics` is what is in one place: a line to each topic (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); under 440px a
     topic is one more step, and `subjects.all` before its subjects leads to all of its talks. `PlaceLines` is that by itself, for a head whose line of
     words turns into the places: there they are one row, `PlaceWords` (`FindLine`).
   - `useOpenPlace` says which of it is there to be seen, and `useUnfolds` moves it: what stands under what opens glides down, a line comes once there is room for it, and
-    what folds goes by light. Its markup says what is what, `data-glides`, `data-unfolds`, `data-comes`; where it slides (`data-scrolls`) what opens is brought into sight.
+    what folds goes by light. Its markup says what is what, `data-shifts` (to the side), `data-glides`, `data-unfolds`, `data-comes`; where it slides (`data-scrolls`) what opens is brought into sight.
   - `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what stands under
     all of it glide down, and tells the ground how high it is (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
 - **`BeadRow`**: subjects strung on one gold thread, which is wound round the lit one. It says where the light is (`--at`, `--i`, `data-goes`, `--far`:

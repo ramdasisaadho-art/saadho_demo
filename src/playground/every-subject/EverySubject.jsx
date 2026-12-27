@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { byPlace } from '#sections/Talks/find/inPlaces.js';
 import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
+import { PLACES_WIDE } from '#sections/Talks/find/placesWide.js';
 import { PlaceLines } from '#sections/Talks/find/PlaceLines.jsx';
 import { PlaceWords } from '#sections/Talks/find/PlaceWords.jsx';
 import { TagsBeads } from '#sections/Talks/find/TagsBeads.jsx';
@@ -15,7 +16,7 @@ const chosenAs = (key) => (key === 'grief' ? 'Grief chosen' : 'Habits chosen');
 /**
  * The site's own parts, given what the talks' head and its bar give them. The sky, which sinks as a place unfolds, is the head's.
  * home: 'beads', the head's row on the night;  'words', the five as plain words on paper, as the study `line` has them;
- *       'doors', the pebble's paper: a line to each place, which unfolds. What else that could be: subject-menu
+ *       'doors', the pebble's paper: the five in its middle, and wider once one is open. What else that could be: subject-menu
  * isOpen, place, chosen: the state;  go(state): a press
  */
 export function EverySubject({ home, isOpen = false, place = null, chosen = null, go }) {
@@ -37,7 +38,7 @@ export function EverySubject({ home, isOpen = false, place = null, chosen = null
   }
   if (home !== 'beads') {
     return (
-      <div className="every-subject every-subject--paper">
+      <div className="every-subject every-subject--paper" style={{ '--open': `${PLACES_WIDE.open}px`, '--closed': `${PLACES_WIDE.closed}px` }} data-small={!place || undefined}>
         <PlaceDoors places={byPlace(index, words.places)} open={place} show={show} label={words.search.subjects} all={words.subjects.all} />
       </div>
     );
