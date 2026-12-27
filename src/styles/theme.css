@@ -1,6 +1,6 @@
 /*
   Saadho colour theme: every colour the site wears, in one place.
-  Earth palette: cream paper, sand, clay (from the logo), ochre, moss, bark.
+  Earth palette: cream paper, sand, clay (from the logo), ochre, bark.
 
   Two tiers live here:
     palette  the raw colours (--clay-600, --paper, --ink…)
@@ -67,11 +67,6 @@
   /* Accents, used sparingly */
   --ochre: #c48a3a;
   --ochre-soft: #f1e0bf;
-  /* TODO(style, low): --moss and --moss-soft are read nowhere, and the --brand-* colours (below) only by playground/{social-icons,share-buttons,tools/shared/stand-in.css}:
-     the footer's and the share panel's marks (components/icons/brand-sign.css) do not take them on hover as the comment below says. Delete the two moss colours;
-     and either let the marks use the brand ones or move them to the playground. */
-  --moss: #5e6a48;
-  --moss-soft: #e1e3d1;
   /* Watercolour pigments, as each lies on white paper */
   --pigment-violet: #8f7fc4;
   --pigment-rose: #e5806f;
@@ -80,8 +75,8 @@
      a warm umber (which warms the ink of the process path's thread); the sindoor marked down
      it; the ash of its three bands */
   --pigment-gold: #eba640;
-  /* The networks' own colours, for a mark's hover (the footer, sharing); the envelope has none. WhatsApp's is its
-     deeper green, which is seen on paper */
+  /* The networks' own colours. Only the playground tries them (social-icons, share-buttons, the stand-in for a player): the
+     site's marks keep its own inks. They go there with it. WhatsApp's is its deeper green, which is seen on paper */
   --brand-youtube: #ff0000;
   --brand-instagram: #e4405f;
   --brand-facebook: #1877f2;
