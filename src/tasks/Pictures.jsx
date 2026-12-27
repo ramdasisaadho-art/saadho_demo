@@ -1,6 +1,7 @@
 import './pictures.css';
 
-export const pictureAt = ({ file, stamp }) => `/tasks/api/pictures/${encodeURIComponent(file)}?of=${stamp}`;
+/** list: 'references', of a picture of an idea */
+export const pictureAt = ({ file, stamp, list = 'pictures' }) => `/tasks/api/${list}/${encodeURIComponent(file)}?of=${stamp}`;
 
 /** The pictures of a task in one row, all as high as each other; a press opens one large. onOpen(i, the button) */
 export function Pictures({ pictures, onOpen }) {

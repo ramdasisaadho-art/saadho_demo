@@ -220,21 +220,25 @@ there only in `make dev`: finished pages never import `src/playground`, and `mak
 think. It is there only in `make dev`, and `make html` leaves it out. Each task is a file, `tasks/<name>.md`, in the main copy of the
 repository, not in a worktree. The folder is not in git: the repository is public, and these are notes.
 
-**Before you begin,** read what the owner said: `make tasks` prints all that has no answer yet, with the file it is in. Those are
-their own words; do what they say before anything else on that task.
+**Before you begin,** read what the owner said: `node src/board/card-file.js` prints all that has no answer yet (so does
+`make tasks`). Do that before anything else on that task.
 
-**To bring something to be reviewed,** write its file. It is on the page at once.
+**To bring something to be reviewed,** write its file, with that command from any worktree (`--help`) or by hand. It is on the page at
+once. Codex signs `--as Codex`; what the owner said in the chat is `--as You`.
 
 ```md
 ---
 title: Search results as cards
 state: review
 area: Talks
+part: talks/found
 changed: 2026-12-27 10:59
 links:
   - { name: Search for “anger”, to: "/talks?q=anger" }
 pictures:
   - { file: search-open.jpg, says: "After pressing Details" }
+references:
+  - { file: leaf.jpg, says: "This green" }
 ask: Should this become the default?
 answers: ["Yes, make it the default", Not yet]
 ---
@@ -242,7 +246,7 @@ Each result looks like a normal video card. “Details” shows everything that 
 
 ## Feedback
 
-### You, 2026-12-27 14:32
+### You, 2026-12-27 14:32, on found-card/quiet
 
 > The word is hard to see when the photo is bright.
 
@@ -253,20 +257,20 @@ It lies on a darker line now. Look at the second picture.
 
 - **The name** of the file is letters, figures and hyphens. `title`, `state` and `changed` are always there, the rest where it helps.
   `area` is one of those in use, if one fits. Words with a colon, a comma, a `#` or a question mark in them stand in quotation marks.
+- **`part`** is the component it is about (`src/playground/tools/places.js` has them), `on` one of its versions, `piece/version`.
 - **Its words** are for someone who doesn’t program: two or three short sentences, what one sees and what to try. What
   you couldn’t check is said there too.
 - **Links** lead to the very thing: an address of this site from its slash on (`/study/talks?more=rests`), or a whole one.
-- **Pictures** lie in `tasks/pictures/`, a .jpg at most 1500 wide (`sips -Z 1500 -s format jpeg -s formatOptions 80 in.png --out
-  tasks/pictures/search-open.jpg`), one to three, each cut to what it is about. A new picture has a new name, or takes the old one’s place.
+- **Pictures** lie in `tasks/pictures/`, a .jpg at most 1500 wide (the command makes it so), one to three, each cut to what it is about; a new
+  one has a new name. `references`, in `tasks/references/`, are pictures of ideas.
 - **`ask`** is one question the owner is to decide, `answers` its choices, a few words each. Without `answers` it is answered in words.
 - **`state`** is `progress` while you work on it, `review` when it can be looked at. `done` is the owner’s to say: “Looks good” does
   it, and is written there as their words. What is done with is moved to `tasks/archive/`. Nothing is deleted.
 - **`## Feedback`** is last in the file. The owner’s words are under `### You, <when>`, each line behind a `>`, and are never changed.
-  Once you have done what they say, add your own entry under them, `### Claude, <when>`, set `state: review` and `changed`, and bring the
-  pictures and `ask` up to date. That entry is also what takes a task off `make tasks`: write one when an approved thing has landed, too.
-- **Change only the lines you mean to,** in the file as it is at that moment: the page writes to it as well.
-- **A mistake in a file** is shown on the board in its place, with the line it is in. Look at `/tasks?task=<name>` once you have written one;
-  that is also the address to give the owner.
+  Once you have done what they say, add your own entry, set `state: review` and `changed`, and bring the pictures and `ask` up to date.
+  Only that entry says it is answered: write one when an approved thing has landed, too.
+- **By hand, change only the lines you mean to,** in the file as it is at that moment: the page writes to it as well.
+- **A mistake in a file** is shown in its place: look at `/tasks?task=<name>` once you have written one. Give the owner that address too.
 
 ### 11. Leave it cleaner, and check
 

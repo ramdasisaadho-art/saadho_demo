@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { changed } from './changes.js';
+import { giveBack } from './drafts.js';
 import { kept } from './kept.js';
+import { keepPicture, keptPicture, letPictureGo } from './keptPictures.js';
 import { CHANGED } from './waits.js';
 
 /*
@@ -33,7 +35,7 @@ function tell() {
     tasks: files && waiting.reduce(changed, files.tasks),
     // The server isn't there just now
     isAway,
-    // What was pressed or written and couldn't be done: { why, change }
+    // What was pressed or written and couldn't be done: { why, change, draft }
     refused,
   };
   listeners.forEach((l) => l());
@@ -67,21 +69,34 @@ async function load() {
   tell();
 }
 
+/** One change, as the server takes it: as JSON, or a picture as it is, with what it belongs to in the address. */
+async function post(id, { picture, ...change }) {
+  if (!picture) return ask('change', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) });
+  const body = await keptPicture(id);
+  if (!body) return { answer: { wrong: 'The picture was lost on its way. Please add it once more.' } };
+  return ask(`references?${new URLSearchParams({ ...change, ...picture })}`, { method: 'POST', headers: { 'Content-Type': body.type }, body });
+}
+
 /** Brings what is unsent to the files, one after the other. */
 async function bring() {
   if (isSending) return;
   isSending = true;
   try {
     for (let next = unsent.read([])[0]; next; next = unsent.read([])[0]) {
-      const { id, ...change } = next;
+      const { id, draft, ...change } = next;
       if (names[change.task]) change.task = names[change.task];
-      const { isOk, status, answer } = await ask('change', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) });
+      const { isOk, status, answer } = await post(id, change);
       isAway = false;
       // Something went wrong there, and may not the next time
       if (status >= 500) throw new Error(answer.wrong);
-      unsent.write(unsent.read([]).filter((one) => one.id !== id));
-      if (!isOk) refused = { why: answer.wrong, change };
-      else names[id] = answer.name;
+      // What waits for a task that was new has its name from now on: the page may be loaded anew before that is sent
+      unsent.write(unsent.read([]).filter((one) => one.id !== id).map((one) => (isOk && one.task === id ? { ...one, task: answer.name } : one)));
+      if (change.picture) letPictureGo(id);
+      if (isOk) names[id] = answer.name;
+      else {
+        refused = { why: answer.wrong, change, draft };
+        if (draft && change.says) giveBack(draft, change);
+      }
       tell();
     }
     isSending = false;
@@ -93,11 +108,16 @@ async function bring() {
   }
 }
 
-/** Makes a change (server/files.js, `change`): it is seen at once, and sent. Returns its id. */
-export function send(change) {
+/**
+ * Makes a change (server/files.js, `change`): it is seen at once, and sent. Returns its id.
+ * picture: { file, says } in the change, and the picture itself here (server/files.js, `refer`)
+ * draft: where its words were written (drafts.js), to be there again if they are refused
+ */
+export function send(change, { picture, draft } = {}) {
   const id = `new-${Date.now().toString(36)}-${unsent.read([]).length}`;
   refused = null;
-  unsent.write([...unsent.read([]), { id, ...change }]);
+  if (picture) keepPicture(id, picture);
+  unsent.write([...unsent.read([]), { id, ...(draft && { draft }), ...change }]);
   tell();
   bring();
   return id;
@@ -112,6 +132,7 @@ export function takeBack(id, back) {
     return;
   }
   unsent.write(waiting.filter((one) => one.id !== id));
+  letPictureGo(id);
   tell();
 }
 
