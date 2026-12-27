@@ -77,12 +77,10 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
     sides (`placesWide.js`), stands still, and shows the middle of it, `PLACES_WIDE.closed` wide, while none is open: only its two sides move, at the pace `--opens`.
     So the names go one straight way, and nothing on it has to be told of the home. On any ground (`--door-name`, `--door-hint`, `--door-on`). The search's own glass (`SearchMenu`) and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
   - `PlaceTopics` is what is in one place: a line to each topic (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); under 440px a
-    topic is one more step, and `subjects.all` before its subjects leads to all of its talks. `PlaceLines` is that by itself, for a head whose line of
-    words turns into the places: there they are one row, `PlaceWords` (`FindLine`).
+    topic is one more step, and `subjects.all` before its subjects leads to all of its talks.
   - `useOpenPlace` says which of it is there to be seen, and `useUnfolds` moves it: what stands under what opens glides down, a line comes once there is room for it, and
     what folds goes by light. Its markup says what is what, `data-shifts` (to the side), `data-glides`, `data-unfolds`, `data-comes`; where it slides (`data-scrolls`) what opens is brought into sight.
-  - `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what stands under
-    all of it glide down. `carryWord` takes the pressed word to its place in the row, or to its bead.
+  - `carryWord` takes the pressed word to its bead, or to its place in a row.
 - **A glass that grows into what it opens:** `useMenuRoom` says how high that is and may be, `useFoldsAsOneGoes` folds it as one scrolls on, `useUntilFolded` says
   whether it is folding still. `useFromSeen` moves the parts of something that got another shape from where they are seen: for what the page's
   scroll draws together too, which no CSS transition moves.
@@ -105,6 +103,10 @@ In `src/studies/talks/`, for heads being tried:
   Given `found`, the same line answers a search: those words come forward with their counts, the others bow and give way (`useWordsGlide`), and all go back
   after. `useAnsweringWords(search, subjects)` says which they are. Given `stroke` and `isWriting`, its line becomes the one that is written on (`useStroke`).
   `WrittenTitle`: "Talks", and "on Love" written after it.
+- `PlaceWords`, the five places as one row of words, and `PlaceLines`, what is in the open one under it: for a head whose line of words turns into the
+  places (`FindLine`). `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens`
+  lets what stands under all of it glide down.
+- `SearchOnPaper`: words to look by, or the first of what is found, on a paper under the field (`SearchPaper`).
 
 **The rules a head keeps**
 
@@ -175,7 +177,7 @@ design isn't listed there.
 - **`Search`**: always has its `<input ref={field}>` while `finding`, from the first drawing, or a phone keeps its keyboard
   down. Typing is `search.type(words)`; `search.wake()` on focus; Esc and its × are `close()`. `SearchField` does all this,
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
-  (`useDismiss`, `lib/hooks.js`). A design whose field goes away gives the focus back to what opened it.
+  (`useLeave`, `lib/hooks.js`). A design whose field goes away gives the focus back to what opened it.
   - **It shows an answer of its own** with `useFound(asked, { ...search.scope, kind: null, most: 4 })` (`found/useFound.js`), drawn once
     something is asked, and `Place` (`found/FoundTalk.jsx`) for where a talk was found: `{ place, talk, text, asked, most }`. Kept
     from `search.type`, the page's own search doesn't begin.

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { px } from '#lib/motion.js';
 import { PLACES_WIDE } from '../find/placesWide.js';
-import { roomUnder } from './usePaperRoom.js';
+import { EDGE, roomUnder } from './paperRoom.js';
 
 /** How wide each is, in px, and how narrow it may be to stand clear of the logo; with less room it goes over the header's line, from edge to edge. */
 const WIDE = { years: 640, subjects: PLACES_WIDE.open, ways: 480, search: 460 };
@@ -11,8 +11,7 @@ const SMALL = { subjects: PLACES_WIDE.closed };
 /** The room between the logo and the paper. */
 const CLEAR = 16;
 const PHONE_CLEAR = 8;
-/** From the window's edges to the paper's; and to the pebble's on a phone, where it stands at the header's end. */
-const EDGE = { phone: 8, else: 16 };
+/** From the window's edge to the pebble's on a phone, where it stands at the header's end. */
 const PHONE_END = 14;
 /** The field: from the paper's left edge to its magnifier, that and the room after it, the words' room to the ×, and the ×. */
 const FIELD = { in: 17, sign: 32, after: 4, stop: 46 };

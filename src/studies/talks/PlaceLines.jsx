@@ -1,14 +1,9 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
-import { PlaceTopics } from './PlaceTopics.jsx';
-import { useOpenPlace } from './useOpenPlace.js';
+import { PlaceTopics } from '#sections/Talks/find/PlaceTopics.jsx';
+import { useOpenPlace } from '#sections/Talks/find/useOpenPlace.js';
 import './place-lines.css';
 
-/* TODO(component, mid): no page uses this any more, only studies and the playground, as is so of PlaceWords, SearchNight,
-   TagsPlaces, useRoomOpens.js and useRowTurns.js here, ../bar/SearchOnPaper, SearchPaperFound and useArrowKeys.js,
-   ../found/FoundTalk, components/talks/TalkRow and components/icons/LinesIcon. Move them with their CSS to
-   src/studies/talks and correct the imports and find/README.md: 11 files fewer to read before changing the site. Nothing
-   changes for a visitor. */
 /**
  * What is in the one of the five places that is open (PlaceTopics), by itself: for a home where the places are a row of
  * their own (PlaceWords). What stands under it, and the ground it lies on, are its home's to move (useRoomOpens).

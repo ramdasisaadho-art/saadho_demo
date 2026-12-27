@@ -1,5 +1,5 @@
 /**
- * The five places with their topics in them, to be opened one at a time (PlaceLines). One that no place names stands in
+ * The five places with their topics in them, to be opened one at a time (PlaceDoors). One that no place names stands in
  * the first.
  * places: `places` in content/site/talks.yaml.  Returns [{ name, hint, topics }]
  */

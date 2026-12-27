@@ -14,7 +14,7 @@ import { PebbleSubjects } from './PebbleSubjects.jsx';
 import { PebbleWays } from './PebbleWays.jsx';
 import { PebbleWords } from './PebbleWords.jsx';
 import { PebbleYears } from './PebbleYears.jsx';
-import { useHeldPage } from './usePaperRoom.js';
+import { useHeldPage } from './paperRoom.js';
 import { usePebbleShape } from './usePebbleShape.js';
 import { useMonth } from './useReading.js';
 import './bar-pebble.css';
