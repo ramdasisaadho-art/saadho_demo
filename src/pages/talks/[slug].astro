@@ -2,6 +2,7 @@
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { talkPages } from '#lib/talks/talkPages.js';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
+import { FROM_THEATER } from '#components/talks/read/sheet/fromTheater.js';
 import TalkPage from '#components/talks/TalkPage.jsx';
 import { COMES } from '#components/talks/wayOver.js';
 
@@ -15,7 +16,7 @@ const { talk, words } = content;
 <SiteLayout page={page} address="/talks">
   {/* The page isn't shown before its film is there, for a picture on the page before may become it (components/talks/wayOver.js) */}
   <link slot="head" rel="expect" href="#film" blocking="render" />
-  <script slot="head" is:inline set:html={COMES} />
+  <script slot="head" is:inline set:html={COMES + FROM_THEATER} />
   <main id="main">
     <div class="page-part">
       <TalkPage client:load {...content} base="/talks" marks={page.marks}>

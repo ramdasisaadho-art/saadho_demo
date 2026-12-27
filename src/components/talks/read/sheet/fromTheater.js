@@ -1,0 +1,43 @@
+import './from-theater.css';
+
+/*
+  From one talk's theater to the next one's, which is another page. That page would open by day, with its film where a talk's page has it,
+  and only then would the theater be there: the film would go down and up again. So the page that is left says where its film stood; the
+  next one, before it is first seen, is only the theater's ground, with its film in that same place (from-theater.css); and its theater opens
+  round it (useEvening.js).
+*/
+const KEY = 'saadho-theater';
+const MARK = 'fromTheater';
+/** So long the theater may take to be there, in ms. Then the page is shown as it is. */
+const PATIENCE = 6000;
+
+/** The theater is about to be left for another. film: where its film stands */
+export function keepTheater(film) {
+  const { left, top, width } = film.getBoundingClientRect();
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify({ left, top, width, window: [innerWidth, innerHeight].join() }));
+  } catch {
+    // The page opens by day
+  }
+}
+
+/** For the head of a talk's page, before anything of it is seen. */
+export const FROM_THEATER = `try {
+  const { window: size, ...film } = JSON.parse(sessionStorage.getItem('${KEY}')) ?? {};
+  sessionStorage.removeItem('${KEY}');
+  const root = document.documentElement;
+  if (new URLSearchParams(location.search).has('theater') && size === [innerWidth, innerHeight].join()) {
+    for (const [side, px] of Object.entries(film)) root.style.setProperty('--from-theater-' + side, px + 'px');
+    root.dataset.${MARK} = '';
+    setTimeout(() => delete root.dataset.${MARK}, ${PATIENCE});
+  }
+} catch {}`;
+
+/** Where the film stands on the screen, if this page has come so and waits for its theater; from here on it is a page like others. */
+export function takeFromTheater(film) {
+  const root = document.documentElement;
+  if (!(MARK in root.dataset)) return null;
+  const { left, top, width } = film.getBoundingClientRect();
+  delete root.dataset[MARK];
+  return { left, top, width };
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { afterTransitions, ms, prefersReducedMotion } from '#lib/motion.js';
+import { takeFromTheater } from './fromTheater.js';
 
 /** A keyboard on the screen takes at least this much of it. */
 const KEYBOARD = 120;
@@ -164,9 +165,11 @@ function restOf(el) {
  */
 const onThePage = {
   up(box) {
+    // Come to from another talk's theater, it is there already
+    const stood = takeFromTheater(box);
     const { clipPath } = this.home(box);
     box.dataset.lifted = '';
-    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', clipPath });
+    Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', clipPath, ...(stood && { transform: this.to(box, stood) }) });
   },
   to(box, { left, top, width }) {
     const { middle, y, w, scale } = restOf(box);

@@ -1,7 +1,7 @@
-import { TalkStill } from '../TalkStill.jsx';
-import { HushWords, HushAgain } from './HushParts.jsx';
-import { useHush } from './useHush.js';
-import './hush.css';
+import { TalkStill } from '#components/talks/TalkStill.jsx';
+import { HushAgain, HushWords } from '#components/talks/next/HushParts.jsx';
+import { useHush } from '#components/talks/next/useHush.js';
+import '#components/talks/next/hush.css';
 import './hush-moon.css';
 
 /** Pressed, its circle opens to the corners of the place. His face stays in the middle of it, and comes closer on the way:
@@ -21,16 +21,16 @@ const GROWN = {
  * film comes up, round, like a moon. Nothing plays by itself. It lies over the film's still, in its place, once the player
  * is gone. Given: components/talks/next/README.md (`AtEnd`)
  */
-export function HushMoon({ next: [next], words, onAgain }) {
-  const { root, press, hurry, go } = useHush();
+export function HushMoon({ talk, next, words, onAgain }) {
+  const { root, press, link } = useHush(next, GROWN);
   return (
     <div className="hush" ref={root} data-next data-nav="dark" {...press}>
       <div className="hush__all hush-moon" style={{ '--face': next.talk.face }}>
         <span className="hush__dusk" />
         <span className="hush__ripple" />
         <span className="hush-moon__rim" />
-        <HushAgain words={words} onClick={onAgain} />
-        <a className="hush__next" href={next.href} onFocus={hurry} onClick={(e) => go(e, GROWN)}>
+        <HushAgain talk={talk} words={words} onClick={onAgain} />
+        <a className="hush__next" {...link}>
           <span className="hush-moon__window">
             <span className="hush-moon__picture" data-becomes-film>
               <TalkStill talk={next.talk} soon />

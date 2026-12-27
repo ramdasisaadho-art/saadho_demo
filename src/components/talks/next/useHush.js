@@ -1,20 +1,26 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { isPlainClick } from '#lib/links.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { theaterAddress } from '#lib/talks/theaterMark.js';
+import { keepTheater } from '../read/sheet/fromTheater.js';
+import { letBecomeFilm } from './letBecomeFilm.js';
 
 /**
  * What script does for the silence after a film (its times are the CSS's own):
- *   root          a ref to the whole
- *   press         the whole's own props: a press in the silence brings what is still waited for
- *   hurry()       the same, for the keyboard
- *   go(e, { fills, about, closer, looks })  a press on the next film: it grows to fill the place, and then the page is left
- *                 for its own.  fills: the selector of the picture that grows;  about: of what it grows round the middle of;
- *                 closer: { <share of the way>: how large it is there, the place being 1 }, where it is larger than on a
- *                 straight way;  looks: { <selector>: what else changes, as el.animate takes it }
+ * next:   the talk that comes next, or null
+ * grown:  { fills, about, closer, looks }, how it grows to fill the place once it is pressed, before the page is left for its own.
+ *         fills: the selector of the picture that grows;  about: of what it grows round the middle of;
+ *         closer: { <share of the way>: how large it is there, the place being 1 }, where it is larger than on a
+ *         straight way;  looks: { <selector>: what else changes, as el.animate takes it }
+ * Returns
+ *   root    a ref to the whole
+ *   press   the whole's own props: a press in the silence brings what is still waited for
+ *   link    the props of the link to the next talk. It leads to its page, and from the theater to its theater: one goes on as one watched
  */
-export function useHush() {
+export function useHush(next, grown) {
   const root = useRef(null);
   const growing = useRef([]);
+  const isInTheater = useInTheater(root);
 
   // Come back to with the browser's own way back, the page is as it was before the press
   useEffect(() => {
@@ -42,9 +48,12 @@ export function useHush() {
     },
   };
 
-  const go = useCallback((e, { fills, about = fills, closer = {}, looks }) => {
-    if (!isPlainClick(e) || prefersReducedMotion()) return;
+  const go = (e) => {
+    if (!isPlainClick(e)) return;
+    if (isInTheater) keepTheater(root.current);
+    if (prefersReducedMotion()) return;
     e.preventDefault();
+    const { fills, about = fills, closer = {}, looks } = grown;
     const { href } = e.currentTarget;
     const how = { duration: ms('--dur-unfold'), easing: token('--ease-unfold'), fill: 'forwards' };
     const place = root.current.getBoundingClientRect();
@@ -68,8 +77,25 @@ export function useHush() {
         }),
       ),
     ];
-    Promise.all(growing.current.map((one) => one.finished)).then(() => window.location.assign(href), () => {});
-  }, []);
+    Promise.all(growing.current.map((one) => one.finished)).then(() => {
+      letBecomeFilm(picture);
+      window.location.assign(href);
+    }, () => {});
+  };
 
-  return { root, press, hurry, go };
+  const link = next && { href: isInTheater && !next.talk.isUnread ? theaterAddress(next.talk.id) : `/talks/${next.talk.id}`, onFocus: hurry, onClick: go };
+  return { root, press, link };
+}
+
+/** Whether the film it lies on has been taken into the theater (useEvening.js, `data-lifted`), from whatever place it is. */
+function useInTheater(root) {
+  const [isIn, setIn] = useState(false);
+  useEffect(() => {
+    const look = () => setIn(Boolean(root.current.closest('[data-lifted]')));
+    const watch = new MutationObserver(look);
+    for (let el = root.current; el; el = el.parentElement) watch.observe(el, { attributeFilter: ['data-lifted'] });
+    look();
+    return () => watch.disconnect();
+  }, [root]);
+  return isIn;
 }

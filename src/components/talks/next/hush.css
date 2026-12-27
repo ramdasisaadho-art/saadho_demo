@@ -7,7 +7,6 @@
   --after: calc(var(--silence) + 420ms);
   --edge: 12px;
   position: absolute;
-  z-index: 2;
   inset: 0;
   overflow: hidden;
   container-type: size;
@@ -23,6 +22,11 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+}
+
+/* Nothing comes but "Play again": it needn't wait so long */
+.hush--alone {
+  --silence: 1500ms;
 }
 
 /* Without the ripple there is nothing to wait for */

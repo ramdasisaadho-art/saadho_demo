@@ -27,32 +27,34 @@ const GREETS_MS = 250;
     After so long, in ms, it is set going again. */
 const STANDS_MS = 600;
 
-/** Stops the film that is playing now, wherever on the page it is: there is one at a time. */
+/** Stops the film that is playing now, or takes the ending off the last that played, wherever on the page it is: there is one at a time. */
 let stopOther = null;
 
 /**
  * A talk's film: YouTube's player, asked for only when it is pressed, so nothing of theirs is on the
- * page before that. One plays at a time: starting another takes the first away. At its end the still
- * comes back, not YouTube's wall of other films.
+ * page before that. One plays at a time: starting another takes the first away. At its end the player goes, before
+ * YouTube's wall of other films, and what comes after it lies on its still (next/useAtEnd.jsx).
  *
  * talk:    { youtube, title }
  * onTime:  (second) => void, as it plays, about four times a second
  * onPlaying: (boolean) => void, as it begins to play, and is paused or over
  * onWaiting: (boolean) => void, as it is pressed and hasn't begun, or needs more of the film before it can go on
- * onEnd:   (stop) => void, at its end: what is to go with it calls stop() itself (may be left out)
+ * onEnd:   (stop) => void, at its end, for one that ends another way: nothing lies on its still, and it calls stop() itself (left out by all of the site)
  * Returns:
  *   on           the player is there (draw its frame)
+ *   isOver       it was seen to its end, and nothing has been pressed since
  *   begun        there is something to see in it: until then its still may stay in sight
  *   play(from)   starts it at a second, or goes on with one that was paused
  *   pause()      holds it where it is, or before it has begun
  *   isPlaying()  whether it plays right now
- *   stop()       takes the player away
+ *   stop()       takes the player away, and what lies on its still after its end
  *   subtitles(shown)  false: YouTube's own subtitles are kept off the film, true: they are as its viewer has them
  *   frame        the <iframe>'s props
  */
 export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const [from, setFrom] = useState(null);
   const [begun, setBegun] = useState(false);
+  const [isOver, setOver] = useState(false);
   const frame = useRef(null);
   // The last it said of everything it tells: playerState, currentTime …
   const said = useRef({});
@@ -70,7 +72,10 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   const say = useCallback((message) => frame.current?.contentWindow?.postMessage(JSON.stringify(message), '*'), []);
   const command = useCallback((func, args = []) => say({ event: 'command', func, args }), [say]);
   const greet = useCallback(() => say({ event: 'listening', id: 1 }), [say]);
-  const stop = useCallback(() => setFrom(null), []);
+  const stop = useCallback(() => {
+    setFrom(null);
+    setOver(false);
+  }, []);
 
   const waits = useRef(null);
   const wait = useCallback((isWaiting) => {
@@ -100,6 +105,7 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
       stopOther = stop;
       // Pressed again before it hears, it goes on loading, unless another place is asked for
       if (!frame.current || second !== undefined) setFrom(Math.floor(second ?? 0));
+      setOver(false);
       rest();
       // Greeted first: told before it answers, it plays and never says so, or fails
       tries.current = STILL_PRESSED.map((ms) => setTimeout(() => (said.current.playerState === undefined ? greet() : command('playVideo')), ms));
@@ -193,8 +199,9 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
       // Before it begins it says that it hasn't: that is no answer yet
       if (state !== UNSTARTED) wait(state === BUFFERING && asks.current !== 'hold');
       if (state !== ENDED) return;
-      if (tell.current.onEnd) tell.current.onEnd(stop);
-      else stop();
+      if (tell.current.onEnd) return tell.current.onEnd(stop);
+      setFrom(null);
+      setOver(true);
     };
     window.addEventListener('message', heard);
     return () => {
@@ -207,7 +214,6 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
       setBegun(false);
       tell.current.onPlaying?.(false);
       wait(false);
-      if (stopOther === stop) stopOther = null;
     };
   }, [on, stop, wait, rest, greet, command, subtitles, showSoon]);
 
@@ -227,6 +233,7 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
   return {
     on,
     begun: on && begun,
+    isOver: !on && isOver,
     play,
     pause,
     isPlaying: () => said.current.playerState === PLAYING,

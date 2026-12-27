@@ -1,0 +1,27 @@
+/* A talk's page that is come to from another talk's theater, until its own is there (fromTheater.js) */
+:root[data-from-theater] {
+  overflow: hidden;
+}
+
+:root[data-from-theater] body::after {
+  content: '';
+  position: fixed;
+  z-index: calc(var(--z-tabbar) + 1);
+  inset: 0;
+  background: var(--paper-painted);
+}
+
+:root[data-from-theater] .talk-page__screen {
+  position: fixed;
+  z-index: calc(var(--z-tabbar) + 2);
+  top: var(--from-theater-top);
+  left: var(--from-theater-left);
+  width: var(--from-theater-width);
+  max-width: none;
+  margin: 0;
+}
+
+/* Nothing on its picture: there is one play button, the sheet's */
+:root[data-from-theater] .talk-page__screen .film {
+  --sign-light: 0;
+}

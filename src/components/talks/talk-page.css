@@ -266,6 +266,10 @@
   transition: opacity var(--dur) var(--ease-tone);
 }
 
+.film.is-over .talk-page__from {
+  opacity: 0;
+}
+
 .talk-page__asked {
   grid-area: asked;
   margin-top: var(--part-space);

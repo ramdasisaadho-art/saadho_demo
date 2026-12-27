@@ -1,0 +1,12 @@
+/* What lies on a film's still after its end (useAtEnd.jsx): over all that lies there. It goes by its light */
+.at-end {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.at-end[inert] {
+  opacity: 0;
+}

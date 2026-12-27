@@ -1,0 +1,96 @@
+/* The next film fills the place, in early light (HushDawn.jsx). At its foot is one line, how long it is and "Play again"; over that its
+   title, and over the title why it is next: that goes where there is no room for it */
+.hush-dawn {
+  --side: 20px;
+  /* The middle of the line at its foot, and how far up it reaches */
+  --foot-at: 29px;
+  --foot: 46px;
+  /* So many lines may a title have */
+  --lines: 5;
+}
+
+.hush-dawn__still {
+  height: 100%;
+  border-radius: 0;
+  transition: opacity 1800ms var(--ease-tone) var(--silence);
+}
+
+.hush-dawn__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 22%, color-mix(in srgb, var(--night-deep) 88%, transparent) 74%),
+    color-mix(in srgb, var(--night-painted) 30%, transparent);
+  transition: opacity 1800ms var(--ease-tone) var(--silence);
+}
+
+/* From its foot up. What doesn't fit goes into a second column, beside the place, where it isn't seen */
+.hush-dawn .hush__words {
+  inset: 10px var(--side) var(--foot);
+  display: flex;
+  flex-flow: column-reverse wrap;
+  align-content: start;
+  overflow: clip visible;
+}
+
+.hush-dawn :is(.hush__reason, .hush__title) {
+  flex: none;
+  width: 100%;
+}
+
+.hush-dawn .hush__title {
+  order: -1;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+}
+
+.hush-dawn .hush__length {
+  position: absolute;
+  top: calc(100% + var(--foot) - var(--foot-at));
+  left: 0;
+  display: inline-flex;
+  translate: 0 -50%;
+}
+
+.hush-dawn .hush__again {
+  right: calc(var(--side) - 8px);
+  bottom: calc(var(--foot-at) - 22px);
+  left: auto;
+}
+
+@starting-style {
+  .hush-dawn__still,
+  .hush-dawn__shade {
+    opacity: 0;
+  }
+}
+
+/* In a large one a title keeps clear of the corner */
+@container (min-width: 480px) {
+  .hush-dawn .hush__title {
+    width: calc(100% - 90px);
+  }
+}
+
+@container (max-width: 479px) {
+  .hush-dawn {
+    --side: 14px;
+    --foot-at: 25px;
+    --foot: 42px;
+  }
+
+  /* The words lie over more of it */
+  .hush-dawn__shade {
+    background:
+      linear-gradient(transparent 6%, color-mix(in srgb, var(--night-deep) 88%, transparent) 70%),
+      color-mix(in srgb, var(--night-painted) 30%, transparent);
+  }
+}
+
+@container (max-height: 175px) {
+  .hush-dawn {
+    --lines: 3;
+  }
+}
