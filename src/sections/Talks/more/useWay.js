@@ -1,23 +1,46 @@
+import { useRef } from 'react';
 import { isPlainClick } from '#lib/links.js';
+import { useLeap } from './useLeap.js';
 import { useListGrown } from './useListGrown.js';
 
 /**
  * What a design of the way through the list is given (README.md), from the page's list (useTalksPage)
  * and where it stands: `within`, a ref.
  */
-export function useWay({ talks, total, first, times, began, showMore, showNewer, begin, addressAt }, within) {
-  const grown = useListGrown(within, talks.length);
+export function useWay({ view, talks, total, first, times, began, step, isComing, narrowed, showMore, showNewer, begin, addressAt }, within) {
+  const moves = useRef(null);
+  const grown = useListGrown(within, talks.length, moves);
+  const end = first + talks.length;
   // The first of the years is where the list begins of itself
   const timeOf = (time) => (time === times[0]?.key || time === times[0]?.months[0].key ? null : time);
+  const { isAway, leap } = useLeap({
+    view,
+    within,
+    moves,
+    begin: (time) => {
+      moves.current?.leaves();
+      grown.begin();
+      begin(timeOf(time));
+    },
+  });
   return {
     talks,
     first,
+    end,
     total,
     times,
     began,
-    older: showMore && (() => {
-      grown.older();
-      showMore();
+    step,
+    isComing,
+    narrowed,
+    isAway,
+    moves,
+    older: showMore && (({ to = end + step, bySelf = false } = {}) => {
+      if (!bySelf) {
+        moves.current?.leaves();
+        grown.older();
+      }
+      showMore(to - end);
     }),
     newer: showNewer && (() => {
       grown.newer();
@@ -28,14 +51,10 @@ export function useWay({ talks, total, first, times, began, showMore, showNewer,
       onClick: (e) => {
         if (!isPlainClick(e)) return;
         e.preventDefault();
-        grown.begin();
-        begin(timeOf(time));
+        leap(time);
       },
     }),
-    goTo: (time) => {
-      grown.begin();
-      begin(timeOf(time));
-    },
+    goTo: leap,
     // Another choice made from the bar that stays: its list begins under the header, and the keyboard stays in the bar
     again: grown.again,
   };

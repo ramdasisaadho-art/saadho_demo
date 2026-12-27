@@ -7,6 +7,7 @@ import './the-end.css';
 /**
  * The list's end, said as an end: the brush signs it off, and one reads where it all began. Of a short list it says how
  * many there are, and no more. Under it the years, for whoever goes on from there.
+ * isAll: it is the list of all the talks
  * children: a design's own, in their place
  * What it is given: src/sections/Talks/more/README.md
  */
