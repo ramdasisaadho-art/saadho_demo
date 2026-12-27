@@ -1,0 +1,80 @@
+/* What a way into the theater adds to a talk's card (WayCard.jsx). On the still: over the whole of it, and only its own things are
+   pressed. Under the video: in the place of the first lines, and as high, so that nothing under the card ever moves */
+.way-card__on {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto auto 0;
+  width: var(--film-w, 100%);
+  height: var(--film-h);
+  border-radius: var(--r-md);
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+/* Nothing lies over a player */
+.way-card__on.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.way-card__on > * {
+  pointer-events: auto;
+}
+
+.way-card__says {
+  display: grid;
+  grid-template: 'says' auto / minmax(0, 1fr);
+}
+
+.way-card__first,
+.way-card__under {
+  grid-area: says;
+  min-width: 0;
+}
+
+.way-card__first {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+    visibility 0s;
+}
+
+.is-here > .way-card__first {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+/* The page keeps the first lines seen by a rule of their own (face-first.css) */
+.is-here > .way-card__first * {
+  visibility: hidden !important;
+}
+
+.way-card__under {
+  position: relative;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.is-here > .way-card__under {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}
+
+.face.is-open .way-card__under {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.face .face__foot {
+  gap: 26px;
+}

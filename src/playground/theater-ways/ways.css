@@ -1,0 +1,21 @@
+/* The talks as they stand on their page (Ways.jsx; there: cards-details.css) */
+.ways {
+  padding-block: 28px 72px;
+}
+
+.ways__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px 36px;
+  isolation: isolate;
+}
+
+@media (min-width: 700px) {
+  .ways__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ways__list > .card-lead {
+    grid-column: 1 / -1;
+  }
+}
