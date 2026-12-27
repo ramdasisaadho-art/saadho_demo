@@ -119,7 +119,8 @@ has no `transition: color` of its own, which would lag behind: how lit or how ne
 
 What takes such a colour from the sheet is styled anew at every picture while it turns. A talk has up to a thousand sentences, so they don't:
 those in sight turn each by itself (`data-in-sight`, `sheet/Said.jsx`), and the rest are at once as they will be. What turns on the sheet has
-therefore to be named for the words too (`skies.css`, As they are used), or it reaches all of them again.
+therefore to be named for the words too (`skies.css`, As they are used), or it reaches all of them again. And whatever stands beside each
+sentence, as its time does, is there only for those: seen or not, the browser goes through it at every picture.
 
 ### The room
 

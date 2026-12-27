@@ -134,6 +134,12 @@
   pointer-events: none;
 }
 
+/* Far from what is in sight (Said.jsx) it isn't there: each is three layers, seen or not, and the browser goes through all of them at every
+   picture. A talk has up to a thousand */
+.said > :not([data-in-sight]) .sentence__time {
+  display: none;
+}
+
 @media (hover: hover) {
   :where(.reading:not(.is-at-rest)) .sentence:has(.sentence__words:hover) .sentence__time--near {
     opacity: 1;
