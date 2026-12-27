@@ -91,7 +91,7 @@ export function TalksPage({
     Bar,
     head: { ...head, search: { ...head.search, finds, isBars: fromBar && !Find.takesBarSearch } },
     // A list that turns by itself goes by itself to where it begins
-    way: { times: way.times, link: way.link, again: Tags.stays ? () => {} : way.again, all: list.all, toFinds: () => place.current.querySelector('.list-or-found__found article a')?.focus({ preventScroll: true }) },
+    way: { times: way.times, link: way.link, comesBySelf: More.comesBySelf, again: Tags.stays ? () => {} : way.again, all: list.all, toFinds: () => place.current.querySelector('.list-or-found__found article a')?.focus({ preventScroll: true }) },
     chosen: {
       subject: Boolean(head.subject || head.among || head.saved?.on),
       everything: () => head.choose({ topic: null, tag: null }),
