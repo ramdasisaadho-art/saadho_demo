@@ -1,5 +1,6 @@
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { cx } from '#lib/cx.js';
+import { useEvenRows } from './useEvenRows.js';
 import './years-panel.css';
 
 /**
@@ -7,10 +8,14 @@ import './years-panel.css';
  * read. Each is a link to there.
  * read: the month being read, "2021-03";  onGone: called as one is pressed
  * bare: no leaf of its own: it lies on what opened it
- * The rest: src/sections/Talks/more/README.md
+ * open: given, it is a leaf that is always there and folds open and shut under what opened it; left out, it is
+ * simply there (bare, or in a paper of its own)
+ * The rest: README.md
  */
-export function YearsPanel({ id, hidden, words, times, link, read, onGone, bare = false }) {
+export function YearsPanel({ id, open, words, times, link, read, onGone, bare = false }) {
   const here = times.find(({ key }) => key === read?.slice(0, 4)) ?? times[0];
+  const yearsRef = useEvenRows(times.length);
+  const monthsRef = useEvenRows(here.months.length);
   const to = (time) => {
     const { onClick, ...rest } = link(time);
     return {
@@ -22,8 +27,8 @@ export function YearsPanel({ id, hidden, words, times, link, read, onGone, bare 
     };
   };
   return (
-    <div className={cx('years-panel', bare && 'years-panel--bare')} id={id} hidden={hidden}>
-      <ul className="years-panel__years" aria-label={words.more.years}>
+    <div className={cx('years-panel', bare && 'years-panel--bare', open !== undefined && 'years-panel--folds')} id={id} data-open={open ? '' : undefined} inert={open === false}>
+      <ul className="years-panel__years" ref={yearsRef} aria-label={words.more.years}>
         {times.map(({ key, count, at }) => (
           <li key={key}>
             <a className="years-panel__year" {...to(key)} aria-current={key === here.key ? 'true' : undefined}>
@@ -36,7 +41,7 @@ export function YearsPanel({ id, hidden, words, times, link, read, onGone, bare 
       {here.months.length > 1 && (
         <>
         <p className="years-panel__of t-meta" id={`${id}-of`}>{say(words.more.yearMonths, { year: here.key })}</p>
-        <ul className="years-panel__months" aria-labelledby={`${id}-of`}>
+        <ul className="years-panel__months" ref={monthsRef} aria-labelledby={`${id}-of`}>
           {here.months.map(({ key }) => (
             <li key={key}>
               <a className="years-panel__month t-body-s" {...to(key)} aria-current={key === read ? 'true' : undefined}>

@@ -10,6 +10,46 @@
   box-shadow: var(--shadow-pop);
 }
 
+/* A leaf under what opened it: it unfolds from there and folds back up into it, as the header's paper does (navbar.css,
+   .nav__fold). The shadow has room at the sides and foot, so the clip doesn't cut it */
+.years-panel--folds {
+  clip-path: inset(0 -32px 100% -32px);
+  opacity: 0;
+  translate: 0 calc(-6px * var(--motion));
+  visibility: hidden;
+  transition:
+    clip-path var(--fold),
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--fold),
+    visibility 0s calc(var(--dur-fold));
+}
+
+.years-panel--folds[data-open] {
+  clip-path: inset(-8px -32px -64px -32px);
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition:
+    clip-path var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--unfold);
+}
+
+/* Reduced motion: it fades in and out where it is */
+@media (prefers-reduced-motion: reduce) {
+  .years-panel--folds {
+    clip-path: none;
+    translate: none;
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      visibility 0s var(--dur);
+  }
+
+  .years-panel--folds[data-open] {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}
+
 .years-panel--bare {
   padding: 0;
   border-radius: 0;
@@ -19,7 +59,7 @@
 
 .years-panel__years {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--year-min, 70px), 1fr));
+  grid-template-columns: repeat(var(--cols, auto-fill), minmax(var(--year-min, 70px), 1fr));
 }
 
 .years-panel__year {
@@ -45,7 +85,7 @@
 
 .years-panel__months {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--month-min, 48px), 1fr));
+  grid-template-columns: repeat(var(--cols, auto-fill), minmax(var(--month-min, 48px), 1fr));
 }
 
 .years-panel__month {
