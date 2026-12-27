@@ -548,6 +548,11 @@
   translate: 0 calc(var(--sun-low) * (1 - var(--t)) * var(--motion));
 }
 
+/* TODO(perf, mid): the sunrise is driven by animating a registered custom property (`--dawn-rise`, `inherits: true`, in flow-scenes-sunrise below) along `view()`: on each scrolled
+   frame the browser restyles everything below the dawn and works out opacity, translate and scale of three layers from it on the main thread, not on the compositor, so a busy
+   page can jerk here although each layer is its own (a guess; look at "Recalculate style" while scrolling the dawn on /programs/mahashivratri). If it shows, write the
+   opacity, translate and scale of the three layers as real keyframes over the same view() range, so that the compositor runs them (the held --dawn-risen of
+   useSunrise stays for the fallback); if not, leave it. */
 /* While it rises each layer keeps its own layer, so a change of it is never a repaint */
 .flow-scenes__dawn--sunrise :is(.flow-scenes__night, .flow-scenes__daybreak--fold, .flow-scenes__sun) {
   will-change: opacity, translate, scale;

@@ -1,3 +1,8 @@
+/* TODO(style, mid): "the sign turns over when its row is open" is written again in eight sheets, each with the same two rules (a `transition` of `rotate`, then
+   `rotate: 180deg` under [aria-expanded='true'] or .is-open): components/talks/{asked-in-talk,rows/opening-row}.css,
+   sections/Talks/find/{every-word,quiet-ways,place-topics,place-doors}.css, sections/Talks/bar/{search-on-paper,pebble-words}.css; also sections/Talks/more/**
+   and nine studies and playground sheets. Give PenIcon a `turns` prop (class `pen-icon--turns`: transition here, `[aria-expanded='true'] > &` and `.is-open &` turned)
+   and delete the rules: ~60 lines less, and every chevron turns at one pace. */
 /* A sign drawn with a pen's one line (PenIcon.jsx) */
 .pen-icon {
   flex: none;

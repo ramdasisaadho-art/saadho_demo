@@ -23,6 +23,8 @@
   }
 }
 
+/* TODO(style, low): this 6px chevron (a rotated border) is the same as `.tool__chevron` in studies/tool.css (the look of every tool, AGENTS.md 8) and `.chevron` in
+   playground/tools/playground.css. Use the one of tool.css here. */
 .board .chevron {
   display: inline-block;
   width: 6px;

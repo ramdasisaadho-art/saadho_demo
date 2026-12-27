@@ -101,6 +101,9 @@
     grid-column: 1 / -1;
   }
 
+  /* TODO(style, low): these four lines are the values of .t-statement-xs (base.css) written out: re-point `--type-statement-s-*` to the `-xs` ones on `.fact-strip__value`
+     here, as years-row.css does with a size. And both `.fact-strip__sub { margin-top … !important }` (here and above) only beat `.fact-strip dd { margin: 0 }`, which is
+     more specific: write the selector as `.fact-strip dd.fact-strip__sub` and drop the two !important. */
   /* Two to a row, the values step down a size (.t-statement-xs) */
   .fact-strip__value {
     font-size: var(--type-statement-xs-size);

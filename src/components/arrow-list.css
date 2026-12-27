@@ -30,6 +30,11 @@
   color: var(--clay-600);
 }
 
+/* TODO(style, mid): the durations of the brush arrow are numbers, in a stylesheet whose neighbours use the tokens: 300ms (here, lines 37 to 46, and 80, 129) is --dur-release,
+   200ms is --dur-quick (180), 280/180ms its delays. The same in components/button.css (200ms, 360ms, 420ms, 520ms: --dur-quick, --dur-fold, --dur-slow),
+   components/bloom-photo.css (200ms, 900ms = --dur-bloom), components/icons/brush-icons.css (620ms = --dur-unfold, 900ms = --dur-bloom),
+   forms/sheet/unfold-sheet.css (the 620, 760 and 340ms on [data-unfold-fade]) and forms/signin.css (560, 460, 400, 320, 260, 90ms). Put the nearest token in each
+   (keep a number only where the delay is choreography on a root property): the arrow, the sheet and the sign-in then change speed together. */
 .arrow-list .icon-arrow .a-shaft {
   transform: scaleX(0.001);
   /* Out of sight once drawn back (a shaft pressed to a sliver still leaves a speck of clay) */

@@ -91,6 +91,10 @@
   transition-delay: 0s;
 }
 
+/* TODO(perf, mid): every card of the list draws up to three small panes of `backdrop-filter: var(--frost-filter)` (blur 12px, saturate): this length (`.face__length`), the play
+   sign (`.film__sign`, components/talks/film.css) and the theater sign (sections/Talks/theater/theater-sign.css): 36 or more blurs on the screen's way as
+   twelve cards are listed, each needing its own layer and a read of what lies behind it as the list scrolls (a guess; check the paint and composite times scrolling /talks).
+   The chips are already 58% dark, so the blur is hardly seen: take backdrop-filter out of the chips, or keep it for `:hover`/`.is-on`. */
 /* How long it is, where every place of films says it; or where it goes on from */
 .face__length {
   position: absolute;

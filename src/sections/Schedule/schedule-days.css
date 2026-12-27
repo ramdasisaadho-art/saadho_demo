@@ -76,6 +76,11 @@
   text-wrap: balance;
 }
 
+/* TODO(style, mid): type values written in a component, against AGENTS.md 3: font-size, weight and line-height here (a new role "session name": 17 → 20px at 600 would
+   do, or .t-body-l with .t-strong), `font: 500 1.375rem/1` and `font-size: 1.25rem` for the code digits in forms/form.css (49) and forms/signin.css (108),
+   `font: 700 1.125rem/1`, `1.15em` and weight 700 in sections/Mantra/mantra-mandala.css (40, 238, 281), `font-weight: 300; font-size: 1.12em` in
+   sections/Voices/voices-carousel.css (81), `font-weight: 600` in sections/Hero/page-hero.css (389). Name the ones that stay (a role or token each in tokens.css),
+   so a change of typeface moves them too. */
 /* A session's name (The Initiation, Collective Sadhana, The Culmination) in the sans, a little
    smaller and heavier than the serif heading it replaces, which sits larger at the same size */
 .schedule-days__name {

@@ -1,3 +1,5 @@
+/* TODO(style, mid): 41 declarations equal studies/process/process-ledger.css (the rule's `left`/`width`/`height`/`translate`, the centred `__note` with `max-width: var(--measure)`
+   which process-sentence.css has too). Put them in `studies/process/process-shared.css` and keep in each study only its own look. */
 /* Process as quiet rows (ProcessRows.jsx): the steps' words on the sand, a stroke of the brush
    between one step and the next only, the flame before the outcome's label. Each step's name
    over its words on a phone; beside them with room, the names in one column down the page
