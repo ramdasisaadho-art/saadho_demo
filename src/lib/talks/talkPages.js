@@ -6,7 +6,7 @@ import { talksForPage, textForSearch, transcriptsToRead, withUnread } from './lo
 import { nextTalks } from './next.js';
 
 /** While you work (make dev) a draft has its page, to be read before it is let into the lists; the built site has none. */
-const drafts = { drafts: import.meta.env.DEV };
+export const drafts = { drafts: import.meta.env.DEV };
 
 /** What comes after each talk (next.js), from the site's own content. */
 export async function nextOfTalks() {

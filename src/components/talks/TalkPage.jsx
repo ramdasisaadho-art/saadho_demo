@@ -11,7 +11,6 @@ import { useFetched } from '#lib/useFetched.js';
 import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
 import { Film } from './Film.jsx';
-import { HushMoon } from './next/HushMoon.jsx';
 import { NextOpens } from './next/NextOpens.jsx';
 import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
@@ -35,7 +34,7 @@ const importPanel = () => import('./SharePanel.jsx');
  * Read:  the design of reading what is said, given all that read/README.md says
  * PlayFace: an optional drawing for the reader's play button, so it can change while the sheet stays open
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
- * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; null: the still is as before
+ * AtEnd: another design of what lies on the film's still once it is over (next/README.md); null: nothing. Left out, it is Film's own
  * said:  the languages what is said can be read in: [{ language, isRaw, begins }];  lines: the words, as Astro built them
  * next:  what comes after it, [{ talk, kind, reason }]; none without the feature "next"
  * names: the names of their subjects, by key
@@ -55,7 +54,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, PlayFace, Next = NextOpens, AtEnd = HushMoon, forNext }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, PlayFace, Next = NextOpens, AtEnd, forNext }) {
   // The address one came by. Later it may be the one of another talk's theater, over this page (theater/step.js)
   const hydrated = useHydrated();
   const [address, setAddress] = useState(null);
@@ -101,7 +100,6 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   });
   const withHref = (one) => one && { ...one, href: `${base}/${one.talk.id}` };
   const given = { next: next.map(withHref), fullTalk: withHref(fullTalk), talk, tags, base, words, ...forNext };
-  const isGiven = isOver && Boolean(AtEnd) && next.length > 0;
   useEffect(watchTheWayOver, []);
   useEffect(() => standOnPageOf(talk.id), [talk.id]);
   const { isAlone, setAlone } = useSetting(Read);
@@ -122,9 +120,8 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
       </div>
       <div className="talk-page__film" id="film" ref={place} data-part="end">
         <div className="talk-page__screen" ref={screen}>
-          <Film {...film} isOver={isGiven} soon>
-            {isGiven && <AtEnd {...given} onAgain={() => play(0)} />}
-            {!on && !isGiven && (
+          <Film {...film} AtEnd={AtEnd} soon>
+            {!on && (
               <span className="talk-page__from t-meta">
                 {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
               </span>

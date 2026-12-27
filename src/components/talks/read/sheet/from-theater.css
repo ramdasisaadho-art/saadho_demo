@@ -1,0 +1,39 @@
+/* A talk's page that is come to from another talk's theater (fromTheater.js): it waits for its own, and then that opens */
+:root[data-from-theater='waits'] {
+  overflow: hidden;
+}
+
+/* The theater's ground over the page, and under the sheet: it stays until that is whole */
+:root[data-from-theater] body::after {
+  content: '';
+  position: fixed;
+  z-index: var(--z-tabbar);
+  inset: 0;
+  background: var(--paper-painted);
+}
+
+:root[data-from-theater='opens'] body::after {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0s var(--dur-bloom);
+}
+
+:root[data-from-theater='waits'] .talk-page__screen {
+  position: fixed;
+  z-index: calc(var(--z-tabbar) + 2);
+  top: var(--from-theater-top);
+  left: var(--from-theater-left);
+  width: var(--from-theater-width);
+  max-width: none;
+  margin: 0;
+}
+
+/* Nothing on its picture: there is one play button, the sheet's */
+:root[data-from-theater='waits'] .talk-page__screen .film {
+  --sign-light: 0;
+}
+
+/* As the browser carries it over (../../way-over.css) it is there already: laid out in another size it would swell a little on its way */
+:root[data-from-theater]::view-transition-group(film) {
+  animation-duration: 0s;
+}

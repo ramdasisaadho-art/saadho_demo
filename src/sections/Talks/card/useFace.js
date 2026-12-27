@@ -47,6 +47,8 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   function hold() {
     held.current = film.isPlaying();
     film.pause();
+    // What its end shows is for the large picture
+    if (film.isOver) film.stop();
   }
 
   useEffect(() => {

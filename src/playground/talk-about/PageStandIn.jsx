@@ -35,6 +35,9 @@ export function PageStandIn({ of = 'mask', ...given }) {
   );
 }
 
+/** As it plays, the stand-in has no sign on it, as when it is over; and nothing else lies there. */
+const Nothing = () => null;
+
 function Page({ talk, tags, said, About, second = 0, isPlaying = false, isOn = isPlaying, isOver = false, shares = false, reads = false }) {
   const { film, goTo } = useClock(talk.seconds);
   const root = useRef(null);
@@ -71,8 +74,7 @@ function Page({ talk, tags, said, About, second = 0, isPlaying = false, isOn = i
         </div>
         <div className="talk-page__film">
           <div className="talk-page__screen" ref={screen}>
-            {/* As it plays it has no sign on it, as when it is over */}
-            <Film talk={talk} film={{ on: false, play: film.play }} label={pageWords.talk.play} from={second} done={(100 * second) / talk.seconds} isOver={film.isOn} soon>
+            <Film talk={talk} film={{ on: false, isOver: film.isOn, play: film.play }} label={pageWords.talk.play} from={second} done={(100 * second) / talk.seconds} AtEnd={Nothing} soon>
               {!film.isOn && <span className="talk-page__from t-meta">{second > 0 ? say(pageWords.talk.goOnFrom, { time: timeOf(second) }) : lengthInWords(talk.seconds, pageWords.list)}</span>}
             </Film>
           </div>

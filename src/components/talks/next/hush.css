@@ -7,7 +7,6 @@
   --after: calc(var(--silence) + 420ms);
   --edge: 12px;
   position: absolute;
-  z-index: 2;
   inset: 0;
   overflow: hidden;
   container-type: size;
@@ -23,6 +22,11 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+}
+
+/* Nothing comes but "Play again": it needn't wait so long */
+.hush--alone {
+  --silence: 1500ms;
 }
 
 /* Without the ripple there is nothing to wait for */
@@ -137,6 +141,10 @@
   transition: rotate var(--dur-slow) var(--ease-calm);
 }
 
+.hush__again:focus-visible {
+  outline-offset: -7px;
+}
+
 @media (hover: hover) {
   .hush__next:hover {
     --lean: 1;
@@ -156,6 +164,17 @@
   .hush__dusk,
   .hush__words,
   .hush__again {
+    opacity: 0;
+  }
+}
+
+/* Home from the theater its words are laid out anew, for a smaller place: they come up again by their light */
+[data-home] :is(.hush__words, .hush__again) {
+  animation: hush-words var(--dur-slow) var(--ease-tone) backwards;
+}
+
+@keyframes hush-words {
+  from {
     opacity: 0;
   }
 }

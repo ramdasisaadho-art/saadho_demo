@@ -15,12 +15,13 @@ export function HushWords({ next: { talk, reason }, words }) {
   );
 }
 
-/** The film that is over, once more: in the corner where its sign to play was. */
-export function HushAgain({ words, onClick }) {
+/** The film that is over, once more. */
+export function HushAgain({ talk, words, onClick }) {
   return (
     <button type="button" className="hush__again t-meta" onClick={onClick}>
       <PenIcon name="again" />
       {words.read.again}
+      <span className="visually-hidden">: {talk.title}</span>
     </button>
   );
 }

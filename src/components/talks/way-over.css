@@ -1,5 +1,5 @@
-/* The way from one talk's page to another's (wayOver.js). Only they have this rule, and both pages need it, so
-   nowhere else on the site does a page change so.
+/* The way from one talk's page to another's (wayOver.js). Only they have this rule, and both pages need it, so nowhere else on the site
+   does a page change so, but from what a video's end shows, which says it as it is pressed (next/letBecomeFilm.js).
    Reduced motion: the page simply changes. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -35,8 +35,10 @@
   mix-blend-mode: normal;
 }
 
+/* Under the other to the end, whose corners it shows through */
 ::view-transition-old(film) {
-  animation: film-corners var(--dur-unfold) var(--ease-unfold) both;
+  border-radius: var(--r-md);
+  animation: none;
 }
 
 ::view-transition-new(film) {
@@ -45,7 +47,7 @@
     film-comes var(--dur-unfold) var(--ease-tone) both;
 }
 
-/* Where it is cut its corners are soft too; at the end the film has its own */
+/* Where the film is cut its corners are soft too; at the end it has its own */
 @keyframes film-corners {
   from {
     border-radius: var(--r-md);

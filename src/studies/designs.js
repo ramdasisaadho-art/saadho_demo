@@ -248,9 +248,10 @@ export const STUDIES = {
       // As `dusk`, by day: a list of what he says, over the footer's valley
       valley: { Read: ReadValley },
     },
-    // What lies on the film once it is over: { AtEnd }, given what src/components/talks/next/README.md says
+    // What lies on the film once it is over: { AtEnd }, given what src/components/talks/next/README.md says. More of them
+    // are in the playground (next-hush): the next talk's face as a moon, the page's own before `dawn`, and a small picture beside its title
     end: {
-      // Nothing: its picture again, with its sign to play. The page's own before `hush`
+      // Nothing: its picture again, with its sign to play. The page's own before the moon
       still: { AtEnd: null },
     },
     // What comes after a talk, at its page's end: { Next }, given what src/components/talks/next/README.md says

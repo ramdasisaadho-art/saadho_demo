@@ -1,0 +1,23 @@
+/* What lies on a film's still after its end (useAtEnd.jsx): over all that lies there. It goes by its light */
+.at-end {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.at-end[inert] {
+  opacity: 0;
+}
+
+/* As large as it is seen, where the film is drawn larger than it is laid out (a card's in the theater): so its words keep their size */
+.at-end__all {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% * var(--drawn));
+  height: calc(100% * var(--drawn));
+  border-radius: inherit;
+  scale: calc(1 / var(--drawn));
+  transform-origin: 0 0;
+}

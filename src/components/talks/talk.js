@@ -14,10 +14,10 @@ export const talk = {
       // One sentence at a time in the open sky over the footer's valley
       sky: {},
     },
-    // What lies on the film once it is over (next/README.md, "At the film's end")
+    // What lies on the film once it is over, here and wherever a talk's film plays (next/README.md, "At the film's end")
     end: {
-      // Its picture at dusk, one ripple, a silence, and the next one comes up like a moon
-      hush: {},
+      // Its picture at dusk, one ripple, a silence, and the whole picture of the next talk, with its title on it
+      dawn: {},
     },
     // What comes after it: which talks, why, and how one goes over to them (next/README.md)
     next: {

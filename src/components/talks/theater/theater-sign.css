@@ -22,8 +22,8 @@
     scale var(--dur-release) var(--ease);
 }
 
-/* Nothing lies over a player */
-.film.is-on > .theater-sign {
+/* Nothing lies over a player, nor over what its end shows */
+.film:is(.is-on, .is-over) > .theater-sign {
   visibility: hidden;
 }
 

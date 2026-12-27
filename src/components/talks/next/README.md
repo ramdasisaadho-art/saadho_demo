@@ -27,17 +27,31 @@ Which they are, and why, is worked out as the site is built (`src/lib/talks/next
 (`related`, `fullTalk`, `copyOf`: `src/lib/talks/talk.js`), then the subjects and the words that talks share. `nextOf(id,
 { most, fits })` gives more of them, or only some.
 
-**At the film's end** is another question, and a part of its own: `end`. A design of it is `{ AtEnd }`; the page's own is
-`HushMoon.jsx`, and `null` leaves the still as it was. It is drawn on the film's still once the film is over and YouTube's player is gone, never over
-it, and is given the same, with `onAgain()`: the film once more, from its beginning. The still's own sign to play is
-put away meanwhile, so it has a button for that, the first in it: the keyboard goes there from the player.
+**At the film's end** is another question, and not this page's alone: every film of the site ends the same way, for it is `../Film.jsx`
+itself that shows it (`useAtEnd.jsx`). A place writes `<Film {...film} />` and nothing else. The picture goes to dusk, a ripple, a
+silence, and the talk that comes next fills the place (`HushDawn.jsx`); the player is gone by then, never under it. Which one that is, is a
+small file for each talk (`/talks/next/<talk>.json`), fetched once the film has begun, as the design's code and that talk's picture are.
+What is given to a design:
+
+| Prop | What it is |
+|---|---|
+| `talk` | the talk that is over |
+| `next` | `{ talk: { id, title, seconds }, reason, href }`; or `null`: nothing comes next, or it couldn't be fetched. It may come late |
+| `onAgain()` | the film once more, from its beginning. The still's own sign to play is put away meanwhile, so it has a button for that, the first in it: the keyboard goes there from the player |
+| `words` | the words of `content/site/talks.yaml` |
+
+`href` is the next talk's page, and in the theater its theater. It is taken off by a fade as "Play again" or another film begins, as its card
+is turned or its row closed; a design does nothing for that. To try one: `STUDIES.talk.end = { name: { AtEnd } }`, which is seen on a
+talk's page; `null` leaves the still as it was. To pick one: `importOwn` in `useAtEnd.jsx`.
 
 **Something only a design being tried needs** is made in `src/studies/StudyTalk.astro`, in `forNext`: each thing in it is a
 prop. So no finished page carries it. When the design is picked it moves to `talkPages.js`.
 
 **The way over.** The pressed picture becomes the film on the next page (`../wayOver.js`). A design does nothing for it but
 say which picture: `data-next` on what holds the link and its picture, and `data-becomes-film` on the picture, if it isn't
-the only `TalkStill` there. That one is shown as it is at the moment the page is left.
+the only `TalkStill` there. That one is shown as it is at the moment the page is left. From a page that isn't a talk's own the
+picture at a film's end goes over in the same way, for that one time (`letBecomeFilm.js`); and from one theater to the next the film stays
+where it is (`../read/sheet/fromTheater.js`).
 
 **Its room** is as wide as the page, which is as wide as its film. One that wants to be on the words' edge has
 `width: var(--words-w)`, one that needs more takes it itself. The room over it is the design's own too: `--part-space`, as the

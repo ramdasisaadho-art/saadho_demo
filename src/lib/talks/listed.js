@@ -1,5 +1,6 @@
 import { getCollection, getEntry } from 'astro:content';
 import { talksForPage, transcriptsToRead, withUnread } from './load.js';
+import { drafts, nextOfTalks } from './talkPages.js';
 
 /* The talks as the pages of the list are given them, from the site's own content. */
 
@@ -21,4 +22,20 @@ export async function readTalks() {
   return talksForPage(await getCollection('talks'))
     .map((talk) => ({ id: talk.id, said: transcriptsToRead(talk, transcripts, two) }))
     .filter(({ said }) => said.length);
+}
+
+/**
+ * What comes first after each talk, as a video's end says it: [{ id, next }], next: { talk: { id, title, seconds, isUnread }, reason },
+ * or null where nothing does, or without the feature "next". The drafts too, where they have a page.
+ */
+export async function firstNexts() {
+  const { features } = (await getEntry('talksPage', 'talks')).data;
+  const { nextOf } = features.next ? await nextOfTalks() : {};
+  const { transcripts, two } = await toRead();
+  return talksForPage(await getCollection('talks'), drafts).map(({ id }) => {
+    const [first] = nextOf?.(id) ?? [];
+    if (!first) return { id, next: null };
+    const [{ id: next, title, seconds, isUnread }] = withUnread([first.talk], transcripts, two);
+    return { id, next: { talk: { id: next, title, seconds, isUnread }, reason: first.reason } };
+  });
 }
