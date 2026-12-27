@@ -1,3 +1,5 @@
+import { isPlainClick } from '#lib/links.js';
+
 /**
  * The five places with their topics in them, to be opened one at a time (PlaceDoors). One that no place names stands in
  * the first.
@@ -12,6 +14,21 @@ export function byPlace(topics, places) {
     topics: [...subjects.flatMap((key) => all.get(key) ?? []), ...(i ? [] : topics.filter(({ key }) => !placed.has(key)))],
   }));
 }
+
+/** The same with every topic and subject put through `change`, as for a link that does something else too (`pressed`). */
+export const placesWith = (topics, places, change) =>
+  byPlace(topics, places).map((place) => ({ ...place, topics: place.topics.map((topic) => ({ ...change(topic), tags: topic.tags.map(change) })) }));
+
+/** A subject whose plain press is `act(e)`. Any other (a new tab) is the browser's, as ever. */
+export const pressed = (subject, act) => ({
+  ...subject,
+  link: {
+    ...subject.link,
+    onClick: (e) => {
+      if (isPlainClick(e)) act(e);
+    },
+  },
+});
 
 /**
  * The topics place by place, for a list that is read down: what is close stands close. The first of each place says
