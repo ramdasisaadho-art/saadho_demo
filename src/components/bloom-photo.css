@@ -73,7 +73,6 @@
 
 .bloom-photo__img--color {
   --bloom: 0%;
-  -webkit-mask-image: radial-gradient(circle at var(--focus, 50% 40%), #000 calc(var(--bloom) - 32%), transparent var(--bloom));
   mask-image: radial-gradient(circle at var(--focus, 50% 40%), #000 calc(var(--bloom) - 32%), transparent var(--bloom));
   transition:
     transform 0s linear var(--photo-reset, 300ms),
@@ -91,7 +90,6 @@
    instead of spreading from the face */
 @media (prefers-reduced-motion: reduce) {
   .bloom-photo__img--color {
-    -webkit-mask-image: none;
     mask-image: none;
   }
 }

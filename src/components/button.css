@@ -212,9 +212,6 @@
   background: var(--clay-600);
   color: var(--on-clay);
   text-shadow: none;
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
-    var(--pour-edge) bottom / 100% var(--lip) no-repeat;
   mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - var(--lip) + 1px) no-repeat,
     var(--pour-edge) bottom / 100% var(--lip) no-repeat;

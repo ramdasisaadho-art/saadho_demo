@@ -475,7 +475,6 @@
   background: var(--clay-600);
   opacity: 0;
   transform: translateY(calc(-4px * var(--motion))) scaleX(calc(1 - var(--motion)));
-  -webkit-mask: var(--logo-wave) center / contain no-repeat;
   mask: var(--logo-wave) center / contain no-repeat;
   transition:
     opacity 200ms var(--ease-tone),
@@ -615,7 +614,6 @@
   --settle-delay: calc(var(--photo-at) - 120ms);
   --bloom-pace: 1.8s var(--ease-calm);
   --bloom-delay: calc(var(--photo-at) + 200ms);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
 }
 

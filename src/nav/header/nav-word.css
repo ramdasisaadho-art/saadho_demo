@@ -98,7 +98,6 @@
   pointer-events: none;
   opacity: 0;
   --bloom: 0%;
-  -webkit-mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
   mask-image: radial-gradient(ellipse farthest-side at 50% 50%, #000 calc(var(--bloom) - 32%), transparent var(--bloom));
   /* Reset only once it has faded out */
   transition:
@@ -127,7 +126,6 @@
    the line fades in and out where it is instead of being drawn */
 @media (prefers-reduced-motion: reduce) {
   .nav__word-bloom {
-    -webkit-mask-image: none;
     mask-image: none;
   }
   .nav__word::after,

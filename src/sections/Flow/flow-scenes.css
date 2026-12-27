@@ -189,7 +189,6 @@
   overflow: clip;
   filter: drop-shadow(0 0 3px var(--ember-glow));
   --dim: rgb(0 0 0 / var(--thread-dim));
-  -webkit-mask-image: linear-gradient(var(--dim), #000 var(--thread-fade), #000 calc(100% - var(--thread-fade)), var(--dim));
   mask-image: linear-gradient(var(--dim), #000 var(--thread-fade), #000 calc(100% - var(--thread-fade)), var(--dim));
   pointer-events: none;
 }
@@ -405,7 +404,6 @@
   object-position: var(--focus-x, 50%) var(--focus-y, 50%);
   /* Its top, a flat night a little lighter than the section's, comes in over a long stretch,
      so no edge shows where it begins, and is whole by the middle, where a sunrise may be */
-  -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
   mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent);
 }
 
@@ -522,7 +520,6 @@
     rgb(0 0 0 / 0.18) 70%,
     transparent
   );
-  -webkit-mask-image: var(--fold);
   mask-image: var(--fold);
   opacity: min(clamp(0, var(--dawn-at) / var(--fold-to), 1), clamp(0, (1 - var(--dawn-at)) / (1 - var(--night-to)), 1));
 }

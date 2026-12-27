@@ -56,10 +56,6 @@
   --settle-delay: calc(var(--enter) - 60ms);
   /* Short feathered edges only: about 200px where it meets the list, a thin feather
      top and bottom, a touch at the screen edge. The photo itself stays clear. */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 6%, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.88) 19%, #000 24%, #000 94%, rgba(0, 0, 0, 0.7) 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 5%, #000 12%, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent 100%);
-  -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 6%, rgba(0, 0, 0, 0.6) 13%, rgba(0, 0, 0, 0.88) 19%, #000 24%, #000 94%, rgba(0, 0, 0, 0.7) 100%),
     linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 5%, #000 12%, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent 100%);
