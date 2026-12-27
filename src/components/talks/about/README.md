@@ -22,8 +22,8 @@ Words of `about` in `content/site/talks.yaml` are handed on by `StudyTalk.astro`
 | `read` | `read(Door)` draws the way into reading, for a design that says `holdsDoor` (below); else `undefined` |
 
 `AboutVoice.root = 'about-voice-page'` puts that class on the page: its stylesheet can set there how wide what is under the
-film is (`--words-w`), how much of a window is kept for what begins under it (`--film-under`; the film gives way to it down to `--film-keeps`), and the rest of what
-`talk-page.css` has at its top.
+film is (`--words-w`), how much of a window is kept for what begins under it (`--film-under`; the film gives way to it down
+to `--film-keeps`), and the rest of what `talk-page.css` has at its top.
 
 ## The door
 
@@ -50,5 +50,6 @@ component of its own, not made anew at each drawing. It is given
 - **Its parts give way by themselves** to what Share opens: `data-yields` on the sentence, and on the button.
 - **The place for the sentence is as high as the longest one,** so nothing under it moves as he goes on.
 
-**The rules a design keeps:** those of AGENTS.md. With script off there is no door and no tools, and all the rest can be read. Look
-at it at 390, 556, 750, 1000 and 1130, before the film plays, as it plays, paused and over; in Hindi; without a summary.
+**The rules a design keeps:** those of AGENTS.md. With script off there is no door and no tools, and what
+is said stands where the door is, all of it: nothing may lie over it. The study page can't show that (`npx astro build` with the
+design in `TalkPage` can). Look at it at 390, 556, 750, 1000 and 1130, before the film plays, as it plays, paused and over; in Hindi; without a summary.
