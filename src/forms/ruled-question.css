@@ -7,10 +7,9 @@
      .is-turning   on the way between the two: both are there
      .is-flying    its words are travelling (.hp-write__words), so neither shows its own */
 
-/* The writing is the light serif (.t-statement-s), sized to its ruled rows: geometry, so
-   its size and line-height are the page's own */
+/* The writing is the serif's highlight (.t-highlight), on ruled rows: how far apart they lie is the
+   page's own (geometry) */
 .hp-write {
-  --hp-writing-size: 1.3125rem;
   --row: 38px;
   --row-asked: 32px;
   position: relative;
@@ -21,7 +20,6 @@
 .hp-write__mirror,
 .hp-write__words,
 .hp-asked__text {
-  font-size: var(--hp-writing-size);
   line-height: var(--row);
   text-wrap: wrap;
 }

@@ -1,0 +1,24 @@
+/* An item of a section (a step, a moment, a question and its answer): a small label over its name, its words
+   close under it. The roles are the design's (t-label, t-heading, t-body), so are its place and its light;
+   what lies between the three is the same everywhere.
+   The gaps are plain classes, not :where(): base.css takes every paragraph's margin away, and would win */
+.section-item__label {
+  margin-bottom: var(--section-eyebrow-gap);
+}
+
+.section-item__words {
+  margin-top: var(--section-text-gap);
+}
+
+:where(.section-item__label) {
+  color: var(--section-accent);
+  text-wrap: balance;
+}
+
+:where(.section-item__name) {
+  color: var(--section-ink);
+}
+
+:where(.section-item__words) {
+  color: var(--section-ink-2);
+}

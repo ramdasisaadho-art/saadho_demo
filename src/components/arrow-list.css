@@ -12,7 +12,7 @@
   gap: 16px;
   /* At least a row's height; a long page name wraps onto a second line and the row
      grows with it (the header's sheet measures its panel, so it follows) */
-  min-height: 44px;
+  min-height: var(--tap);
   padding-block: 9px;
   border-radius: 4px;
   color: var(--ink-2);

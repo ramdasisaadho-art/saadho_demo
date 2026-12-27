@@ -23,6 +23,12 @@
   --hp-radius: 28px;
   --hp-z-controls: 1;
 
+  /* What lies between a form's parts, the same in every form, and the page's own gaps (tokens.css, Space) */
+  --form-head-gap: var(--section-text-gap);  /* its title and byline, from what is under them */
+  --form-note-gap: var(--section-title-gap); /* a note, and the fields it is about */
+  --form-part-gap: var(--section-flow-gap);  /* an answered line, a question, the next; the fields after them */
+  --form-row-gap: var(--section-title-gap);  /* one field and the next */
+
   position: fixed;
   inset: 0;
   width: 100%;
@@ -128,15 +134,17 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  padding: 10px var(--hp-pad) 18px;
+  padding: var(--form-head-gap) var(--hp-pad) 18px;
   --hp-quiet: 0px;
   --hp-fade: linear-gradient(transparent calc(var(--hp-quiet) / 2), #000 calc(10px + var(--hp-quiet)), #000 calc(100% - 18px), transparent);
   -webkit-mask-image: var(--hp-fade);
   mask-image: var(--hp-fade);
 }
 
-/* A long list, once it is scrolled, leaves the title a space of its own; at its top it stands as ever */
+/* A list begins close under its title. A long one, once it is scrolled, leaves the title a space of its own; at
+   its top it stands as ever */
 .hp--list .hp__scroll {
+  --form-head-gap: 10px;
   --hp-quiet: min(var(--hp-scrolled, 0px), 32px);
   /* Where a row begins when the sheet opens further down (showChosen() in the script) */
   scroll-padding-top: 28px;
@@ -169,7 +177,7 @@
 }
 
 .hp__when {
-  margin-top: 8px;
+  margin-top: var(--line-gap);
   /* Below the close button's row, so it may use the whole width */
   margin-right: -40px;
   color: var(--ink-2);
@@ -180,8 +188,8 @@
   top: 20px;
   right: 20px;
   z-index: var(--hp-z-controls);
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -219,7 +227,7 @@
 }
 
 .hp__error {
-  margin-top: 14px;
+  margin-top: var(--section-text-gap);
   color: var(--ink-3);
 }
 
@@ -312,7 +320,19 @@
   }
 }
 
+/* A laptop's window: a little closer, so that the longest form is in sight as a whole */
+@media (max-height: 760px) {
+  .hp {
+    --form-head-gap: var(--section-eyebrow-gap);
+    --form-row-gap: var(--section-text-gap);
+  }
+}
+
 @media (max-height: 700px) {
+  .hp {
+    --form-row-gap: 12px;
+  }
+
   .hp__head {
     padding-top: 26px;
   }

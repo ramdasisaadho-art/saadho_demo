@@ -3,7 +3,7 @@
 }
 
 .choice-list__all {
-  margin-top: 6px;
+  margin-top: var(--line-gap);
 }
 
 .choice-list__row {

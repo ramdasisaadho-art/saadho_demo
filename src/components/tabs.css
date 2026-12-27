@@ -42,7 +42,7 @@
 }
 
 .tabs__tab {
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 6px 18px;
   border-radius: var(--r-pill);
   color: var(--tabs-ink);

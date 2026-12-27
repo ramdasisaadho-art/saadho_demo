@@ -1,5 +1,5 @@
 .two-words {
-  margin-top: 18px;
+  margin-top: var(--form-part-gap);
 }
 
 .two-words__question {
@@ -13,7 +13,7 @@
 
 .two-words__one {
   min-width: 56px;
-  min-height: 44px;
+  min-height: var(--tap);
   padding-inline: 14px;
   color: var(--ink-2);
   transition: color var(--dur-slow) var(--ease-tone);

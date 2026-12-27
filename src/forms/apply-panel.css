@@ -3,7 +3,7 @@
 }
 
 .apply-panel__note {
-  margin-bottom: 20px;
+  margin-bottom: var(--form-note-gap);
   color: var(--ink-2);
 }
 
@@ -12,12 +12,12 @@
   align-items: center;
   gap: 12px;
   height: 42px;
-  margin-bottom: 8px;
+  margin-bottom: var(--line-gap);
   color: var(--ink);
 }
 
 .apply-panel__part:not(:first-of-type) {
-  margin-top: 18px;
+  margin-top: calc(var(--form-part-gap) - var(--line-gap));
 }
 
 .apply-panel__said {
@@ -48,6 +48,6 @@
 }
 
 .apply-panel__question {
-  margin-bottom: 8px;
+  margin-bottom: var(--line-gap);
   color: var(--ink);
 }

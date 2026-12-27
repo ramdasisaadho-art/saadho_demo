@@ -14,6 +14,7 @@ import emberMark from '#assets/marks/ember.svg?url';
 import threadMark from '#assets/marks/thread.svg?url';
 import { useMarkAt } from './useMarkAt.js';
 import { useSunrise } from './useSunrise.js';
+import '#sections/parts/section-item.css';
 import './flow-scenes.css';
 
 /**
@@ -73,7 +74,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
   const onLeft = moments.map((m) => Boolean(m.backdrop || m.photos.length) && painted++ % 2 === (startLeft ? 0 : 1));
   return (
     <Section id={id} surface="night" column={false} runsOn={Boolean(backdrop)} className={cx('flow-scenes', icon && 'flow-scenes--coin', moments.some((m) => m.photos.length) && 'flow-scenes--photos')}>
-      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" wide />
       <div className="flow-scenes__frame">
         <ol className={cx('flow-scenes__moments', layout === 'alternate' && 'flow-scenes__moments--alternate')}>
           {moments.map((m, i) => {
@@ -116,15 +117,15 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
                   )}
                 </span>
                 {m.time && (
-                  <p className="flow-scenes__time t-label" data-arrived={arrived(i)}>
+                  <p className="flow-scenes__time section-item__label t-label" data-arrived={arrived(i)}>
                     {m.time}
                   </p>
                 )}
-                <h3 className="flow-scenes__name t-heading-l" data-arrived={arrived(i)}>
+                <h3 className="flow-scenes__name section-item__name t-heading-l" data-arrived={arrived(i)}>
                   {m.name}
                 </h3>
                 {m.text && (
-                  <p className="flow-scenes__text t-body" data-arrived={arrived(i)}>
+                  <p className="flow-scenes__text section-item__words t-body" data-arrived={arrived(i)}>
                     {m.text}
                   </p>
                 )}

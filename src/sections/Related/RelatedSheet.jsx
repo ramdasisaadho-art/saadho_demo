@@ -5,6 +5,7 @@ import { Lines } from '#sections/parts/Lines.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
+import '#sections/parts/section-item.css';
 import './related-sheet.css';
 
 /**
@@ -19,7 +20,7 @@ import './related-sheet.css';
 export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
   return (
     <Section id={id} column={false} className="related-sheet">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} titleSize="small" align="center" mark={<TitleMark className="related-sheet__stroke" name="rule-m" />} className="related-sheet__head" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleSize="small" align="center" mark={<TitleMark className="related-sheet__stroke" name="rule-m" />} />
       <div className="related-sheet__frame">
         <div className="related-sheet__sheet">
           {page.photo && (
@@ -34,10 +35,10 @@ export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
                 {note}
               </p>
             )}
-            <h3 className="related-sheet__name t-heading-l">{page.title}</h3>
-            {page.text && <p className="related-sheet__text t-body">{page.text}</p>}
+            <h3 className="related-sheet__name section-item__name t-heading-l">{page.title}</h3>
+            {page.text && <p className="section-item__words t-body">{page.text}</p>}
             {lede && (
-              <p className="related-sheet__lede t-body">
+              <p className="section-item__words t-body">
                 <Lines value={lede} />
               </p>
             )}

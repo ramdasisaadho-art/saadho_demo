@@ -316,23 +316,16 @@
    together as it is */
 .flow-scenes__time {
   grid-area: time;
-  margin-bottom: var(--section-eyebrow-gap);
-  color: var(--section-accent);
-  text-wrap: balance;
 }
 
 .flow-scenes__name {
   grid-area: name;
   /* Written in the gold the page's lit marks are, golden against the night */
   color: var(--pigment-gold);
-  text-wrap: balance;
 }
 
 .flow-scenes__text {
   grid-area: text;
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink-2);
-  text-wrap: pretty;
 }
 
 .flow-scenes__moment > :is(.flow-scenes__time, .flow-scenes__name, .flow-scenes__text) {

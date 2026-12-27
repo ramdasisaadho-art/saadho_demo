@@ -6,7 +6,7 @@ import './closing-call.css';
 
 /**
  * A page's last word, on the plain paper: one short line (in the title's voice, as the page's
- * last section), a quiet note (the paragraph highlight's serif; a string, or a list of lines) and the call, with room above and below. It sits
+ * last section), a quiet note (the highlight, as large as a heading; a string, or a list of lines) and the call, with room above and below. It sits
  * between a dark section and the painted footer, so the painting's sky always follows paper.
  * text, note?, cta?: { label, href } or { label, form } (Call), after?: a quiet line under the call (the deadline)
  * quote?: { text, name }: someone's words that sign the page off after the call and its line
@@ -20,7 +20,7 @@ export function ClosingCall({ text, note, cta, after, quote, mark, className }) 
         {mark}
         <p className="closing-call__text t-title">{text}</p>
         {note && (
-          <p className="closing-call__note t-highlight">
+          <p className="closing-call__note t-highlight-l">
             <Lines value={note} tight />
           </p>
         )}

@@ -2,7 +2,7 @@
    column narrower than reading text, so each note reads as an aside. */
 
 .schedule-notes {
-  --notes-w: 34em;
+  --notes-w: var(--measure);
   max-width: var(--notes-w);
   margin: var(--section-item-gap) auto 0;
   text-align: center;
@@ -14,12 +14,9 @@
   gap: var(--section-item-gap);
 }
 
-/* A note stands on a quiet card, a hairline and a tint of the section's own ink */
+/* A note stands on a quiet card (quiet-card.css) */
 .schedule-notes__note {
   padding: 0.875rem clamp(0.75rem, 3vw, 1.25rem);
-  border: 1px solid var(--section-line);
-  border-radius: var(--r-lg);
-  background: var(--section-tint);
 }
 
 /* Its question or heading in the serif, in the section's accent, a clock in front of it; the
@@ -29,7 +26,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--line-gap);
   color: var(--section-accent);
   text-wrap: balance;
 }
@@ -47,7 +44,7 @@
 @media (max-width: 63.99rem) {
   .schedule-notes__label {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--line-gap);
   }
 }
 

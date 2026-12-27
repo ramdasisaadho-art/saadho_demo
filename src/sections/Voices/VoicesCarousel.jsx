@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
+import { cx } from '#lib/cx.js';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { useDeck } from '#sections/parts/useDeck.js';
 import '#sections/parts/deck.css';
+import '#sections/parts/quiet-card.css';
 import './voices-carousel.css';
 
 /**
@@ -23,13 +25,13 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
   const { shown, ready, atStart, atEnd, step, goTo } = useDeck(row, cards, items.length);
   return (
     <Section id={id} surface="sand" column={false} className="voices-carousel">
-      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" wide />
       <ol ref={row} className="deck voices-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
         {items.map((v, i) => (
-          <li key={i} ref={(el) => (cards.current[i] = el)} className="voices-carousel__card">
+          <li key={i} ref={(el) => (cards.current[i] = el)} className="voices-carousel__card quiet-card">
             <figure>
               <QuoteIcon className="voices-carousel__icon" />
-              <blockquote className="voices-carousel__quote t-body" lang={v.lang}>
+              <blockquote className={cx('voices-carousel__quote t-body', v.lang === 'hi' && 't-hindi')} lang={v.lang}>
                 {v.text}
               </blockquote>
               <figcaption className="voices-carousel__name t-label">{v.name}</figcaption>

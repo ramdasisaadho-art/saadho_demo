@@ -52,7 +52,7 @@
 }
 
 .nav__drop--account {
-  width: 300px;
+  width: 308px;
 }
 
 .nav__drop-links {
@@ -145,7 +145,7 @@
 }
 
 .nav__drop-head .nav__drop-title {
-  margin-top: 8px;
+  margin-top: var(--line-gap);
 }
 
 /* Sign out (SignOutButton, sign-out.css), across the foot of the card under its hairline,

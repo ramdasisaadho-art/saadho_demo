@@ -6,6 +6,7 @@ import { RichText } from '#components/RichText.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { useAsk } from './useAsk.js';
+import '#sections/parts/section-item.css';
 import './faq-ask.css';
 
 /**
@@ -53,8 +54,8 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll, surface = 
         <ul className="faq-ask__list faq-ask__sheet arrive">
           {items.map((item, i) => (
             <li key={i} className="faq-ask__entry">
-              <h3 className="faq-ask__entry-q t-heading">{item.q}</h3>
-              <p className="faq-ask__entry-a t-body">
+              <h3 className="section-item__name t-heading">{item.q}</h3>
+              <p className="section-item__words t-body">
                 <RichText value={item.a} />
               </p>
             </li>
@@ -80,10 +81,10 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll, surface = 
                 data-state={i === at ? 'asked' : i === was ? 'leaving' : undefined}
                 inert={i !== at}
               >
-                <h3 id={questionId(i)} className="faq-ask__q t-heading">
+                <h3 id={questionId(i)} className="section-item__name t-heading">
                   {item.q}
                 </h3>
-                <p className="faq-ask__a t-body">
+                <p className="faq-ask__a section-item__words t-body">
                   <RichText value={item.a} />
                 </p>
               </div>

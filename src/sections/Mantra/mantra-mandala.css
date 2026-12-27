@@ -8,8 +8,6 @@
    CSS works out where that falls (sin, cos), so any number of syllables sits evenly. */
 
 .mantra-mandala {
-  /* Room inside the band, above and below the figure */
-  --band-y: calc(var(--section-head-gap) * 1.25);
   /* Devanagari's letters hang in the upper part of their line: set this much (of the letter's
      size) lower, their bodies, not their boxes, sit on the ring and in the circles of the choices
      (geometry; measured on the painted letters न म य, which carry no sign above the headline) */
@@ -21,8 +19,8 @@
 /* The head, the band and the paragraphs, in this order down a phone's one column; on a laptop
    the band stands beside the other two (below) */
 .mantra-mandala__layout {
-  /* On a laptop, the room between the head, the paragraphs and the choice under them (geometry) */
-  --mantra-flow: 1.5rem;
+  /* Its words run a little wider than a letter's: a paragraph (geometry) */
+  --mantra-w: 30em;
   max-width: var(--measure);
   margin-inline: auto;
 }
@@ -63,7 +61,7 @@
 .mantra-mandala__band {
   position: relative;
   isolation: isolate;
-  padding-block: var(--band-y);
+  padding-block: var(--section-band-y);
   text-align: center;
   --section-ink: var(--on-clay);
   --section-ink-2: color-mix(in srgb, var(--on-clay) 82%, transparent);
@@ -227,8 +225,8 @@
 .mantra-mandala__choice {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   /* The letter, lowered by --hang as on the ring (padding twice that moves the middle by it) */
   padding: calc(var(--hang) * 2em) 0 0;
   border: 1px solid color-mix(in srgb, var(--section-ink) 30%, transparent);
@@ -346,15 +344,9 @@
 /* ---------- After the band, on the paper ---------- */
 
 .mantra-mandala__body {
-  /* A paragraph, so wider than a line */
-  max-width: 30em;
-  margin: var(--band-y) auto 0;
+  max-width: var(--mantra-w);
+  margin: var(--section-band-y) auto 0;
   text-align: center;
-  color: var(--section-ink-2);
-}
-
-.mantra-mandala__body > * + * {
-  margin-top: var(--section-para-gap);
 }
 
 /* ---------- A laptop: the mantra beside the words about it ----------
@@ -376,7 +368,8 @@
 
   .mantra-mandala__head {
     grid-area: 1 / 1;
-    margin-bottom: var(--mantra-flow);
+    max-width: none;
+    margin: 0 0 var(--section-flow-gap);
     text-align: start;
   }
 
@@ -399,8 +392,8 @@
      paper, in the section's own colours again (section.css) */
   .mantra-mandala__meanings {
     grid-area: 3 / 1;
-    max-width: 30em;
-    margin: var(--mantra-flow) 0 0;
+    max-width: var(--mantra-w);
+    margin: var(--section-flow-gap) 0 0;
     text-align: start;
     --section-ink: var(--ink);
     --section-ink-2: var(--ink-2);
@@ -451,6 +444,6 @@
   }
 
   .mantra-mandala__element {
-    --type-label-size: 0.875rem;
+    --type-label-size: var(--type-author-size);
   }
 }

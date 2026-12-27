@@ -1,12 +1,6 @@
 .join-panel__intro {
-  margin-bottom: 22px;
+  margin-bottom: var(--form-note-gap);
   color: var(--ink-2);
-}
-
-@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
-  .join-panel__intro {
-    margin-bottom: 18px;
-  }
 }
 
 @media (max-width: 600px) and (max-height: 600px) {

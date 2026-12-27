@@ -22,7 +22,7 @@ export function RuledQuestion({ id, name, refs, value, content, labelledBy, erro
       <textarea
         id={id}
         ref={refs.text}
-        className="t-statement-s"
+        className="t-highlight"
         name={name}
         value={value}
         onChange={onInput}
@@ -40,10 +40,10 @@ export function RuledQuestion({ id, name, refs, value, content, labelledBy, erro
       <span ref={refs.rules} aria-hidden="true" />
       {onEdit && (
         <>
-          <div ref={refs.mirror} className="hp-write__mirror t-statement-s" aria-hidden="true" />
-          <div ref={refs.words} className="hp-write__words t-statement-s" aria-hidden="true" />
+          <div ref={refs.mirror} className="hp-write__mirror t-highlight" aria-hidden="true" />
+          <div ref={refs.words} className="hp-write__words t-highlight" aria-hidden="true" />
           <AnsweredLine className="hp-asked" ref={refs.asked} edit={content.edit} onClick={onEdit} data-first>
-            <span className="hp-asked__text t-statement-s" ref={refs.quote} />
+            <span className="hp-asked__text t-highlight" ref={refs.quote} />
           </AnsweredLine>
         </>
       )}

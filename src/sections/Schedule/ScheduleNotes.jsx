@@ -1,6 +1,7 @@
 import { Clock } from 'lucide-react';
 import { cx } from '#lib/cx.js';
 import { RichText } from '#components/RichText.jsx';
+import '#sections/parts/quiet-card.css';
 import './schedule-notes.css';
 
 /**
@@ -18,7 +19,7 @@ export function ScheduleNotes({ localTime, notes, localShown, className }) {
       {notes?.length > 0 && (
         <dl className="schedule-notes__list">
           {notes.map((n) => (
-            <div key={n.label} className="schedule-notes__note">
+            <div key={n.label} className="schedule-notes__note quiet-card">
               <dt className="schedule-notes__label t-highlight">
                 <Clock className="schedule-notes__icon" aria-hidden="true" />
                 <span>{n.label}</span>

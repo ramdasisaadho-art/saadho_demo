@@ -392,7 +392,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink-2);
 }
 
@@ -411,7 +411,7 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: var(--section-title-gap);
 }
 
 .menu__who-name {
@@ -440,7 +440,7 @@
 /* The level's name; tap it to fold the level away again. A section's is its name in
    the large type (.menu__word); the others keep the small label you tapped at the foot. */
 .menu__head {
-  margin-bottom: 14px;
+  margin-bottom: var(--section-eyebrow-gap);
 }
 
 .menu__head--word {
@@ -455,7 +455,7 @@
 .menu__back.t-label {
   display: inline-flex;
   align-items: center;
-  height: 44px;
+  height: var(--tap);
   padding-inline: 12px;
 }
 
@@ -519,7 +519,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
+  height: var(--tap);
   padding-inline: 12px;
   color: var(--clay-600);
 }
@@ -568,7 +568,7 @@
 /* The line under a section's pages: MoreLink (more-link.css), centred here */
 .menu__more {
   justify-content: center;
-  margin-top: 22px;
+  margin-top: var(--section-title-gap);
   padding: 6px 0;
 }
 
@@ -583,7 +583,6 @@
   padding-top: 24px;
 }
 
-/* .t-statement-m */
 .menu__form {
   width: min(100%, 340px);
 }
@@ -595,7 +594,7 @@
 
 /* Sign out (SignOutButton, sign-out.css), as in the header's card */
 .menu__signout {
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: 28px;
 }
 

@@ -11,7 +11,7 @@ export function SignInIntro({ title, lede }) {
   return (
     <div className="signin-intro">
       <Mark className="signin-intro__mark" />
-      {title && <p className="signin-intro__title t-statement-m">{title}</p>}
+      {title && <p className="signin-intro__title t-heading">{title}</p>}
       {lede && <p className="signin-intro__lede t-body">{lede}</p>}
     </div>
   );

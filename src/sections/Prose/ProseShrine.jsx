@@ -5,6 +5,7 @@ import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
 import { NightPainting } from '#sections/parts/NightPainting.jsx';
 import { LampVoice } from './LampVoice.jsx';
+import '#sections/parts/section-text.css';
 import './prose-shrine.css';
 
 /**
@@ -35,7 +36,7 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
         mark={<TitleMark name="rule-m" />}
       />
       {body.length > 0 && (
-        <div className="prose-shrine__body">
+        <div className="prose-shrine__body section-text">
           {body.map((p, i) => (
             <p key={i} className="t-body">
               {p}
