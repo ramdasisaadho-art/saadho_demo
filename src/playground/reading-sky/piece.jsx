@@ -4,10 +4,14 @@ import { StandIn } from '../tools/shared/StandIn.jsx';
 import { ReadParagraph } from './ReadParagraph.jsx';
 import { ReadQuiet } from './ReadQuiet.jsx';
 import { ReadSections } from './ReadSections.jsx';
+import { ReadStill } from './ReadStill.jsx';
+import { ReadThread } from './ReadThread.jsx';
+import { ReadTimes } from './ReadTimes.jsx';
 
 /*
   Reading what is said while the film plays: the page's own way (flow: the film, and his words running by under it, or beside it on a wide
-  window) and three others that were tried with it, in the same room (components/talks/read/sheet/Room.jsx).
+  window), three ways to tell the time beside his words (times, still, thread), and three other ways to read that were tried with it, all in the
+  same room (components/talks/read/sheet/Room.jsx).
 
   Looked at (December 2026), and what is taken from each:
     apple.com/newsroom/2024/03/apple-introduces-transcripts-for-apple-podcasts   the word he says is lit; a press on the text plays from there
@@ -43,11 +47,19 @@ export default {
   tab: 'Film and words together',
   names: {
     flow: 'His words run by with the film',
+    times: 'With small times in the margin',
+    still: 'With one time that stands still',
+    thread: 'With a thread of half minutes',
     paragraph: 'A whole paragraph, still',
     sections: 'The talk in its parts',
     quiet: 'One sentence, all of one size',
   },
-  uses: { flow: '/talks/the-mask-has-become-your-identity' },
+  notes: {
+    times: 'Where a new thought begins its time stands beside it, small, like the number of a verse; a press on it plays from there. Look whether you notice the words first, and the time only when you want it.',
+    still: 'There is one time only. It stays where it is while the words go by, and always tells the line you are reading. Scroll the words and watch its figures.',
+    thread: 'A thin thread runs along the words with a time every half a minute, so you see how long each thought takes. It is the most to look at of the three, and on a phone it leaves the words less room.',
+  },
+  uses: { flow: '/talks/the-mask-has-become-your-identity', times: '/study/talks/the-mask-has-become-your-identity?read=sky-times' },
   tile: { state: 'playing' },
   on: ['paper'],
   states: {
@@ -69,5 +81,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { flow: read({ valley: ReadSky, dusk: ReadSkyDusk }), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
+  versions: { flow: read({ valley: ReadSky, dusk: ReadSkyDusk }), times: read(ReadTimes), still: read(ReadStill), thread: read(ReadThread), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
 };
