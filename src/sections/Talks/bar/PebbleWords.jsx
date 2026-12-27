@@ -28,14 +28,14 @@ export function PebbleWords({ words, now, change, month, goesFar, has, saysSubje
       {month && (
         <One kind="years" is={has.years}>
           {goesFar ? (
-            <button type="button" className="pebble__word t-heading" data-opens="years" aria-expanded={open === 'years'} onClick={toggle('years')}>
+            <button type="button" className="pebble__word t-body-s" data-opens="years" aria-expanded={open === 'years'} onClick={toggle('years')}>
               <span className="visually-hidden">{say(words.more.from, { time: timeInWords(month) })}. </span>
               <Turns is={year}>{year}</Turns>
               <PenIcon name="down" />
               <span className="visually-hidden">. {words.more.years}</span>
             </button>
           ) : (
-            <span className="pebble__word t-heading">
+            <span className="pebble__word t-body-s">
               <Turns is={year}>{year}</Turns>
             </span>
           )}

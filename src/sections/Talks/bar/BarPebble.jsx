@@ -34,8 +34,8 @@ const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays }
  * What stays at hand once the head has gone by: a small pebble of paper in the header's own line (where the site's
  * links stand there, on the header's lower edge), with the search, the year one is in, the subject, the language and
  * the length. Each opens the pebble itself, and it is one paper all the while: it grows from the pebble's shape into the
- * paper's, the words riding on its left edge; from the one to the other it changes shape without closing; and it folds
- * back the same way. The page behind stays as it is.
+ * paper's, round the words, which stay where they are; from the one to the other it changes shape without closing; and it
+ * folds back the same way. The page behind stays as it is.
  *   years     every year, its months, a few of its films (PebbleYears)
  *   subjects  every subject (PebbleSubjects); it says `data-small` while a smaller paper is enough for it
  *   ways      the language and the length (PebbleWays)
@@ -65,6 +65,8 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const [drawn, setDrawn] = useState({});
   // From one page to another
   const [turns, setTurns] = useState(false);
+  // The words it had as it opened
+  const [stands, setStands] = useState(null);
   const { search } = given;
   const headGone = useGoneBy(head, { back: BACK, goes: instead });
   const fieldGone = useGoneBy(head, { ...FIELD, is: search.finds && !search.isBars && !takes?.isField });
@@ -109,8 +111,9 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   // What was taken off or chosen meanwhile may leave too few talks for years
   if (open === 'years' && !(goesFar && month)) setOpen(null);
 
-  // What it says already; the rest of it stands in the page still
-  const has = { years: !takes || takes.years, subjects: true, ways: !takes || takes.ways };
+  // What it says already; the rest of it stands in the page still. While a page is open none of it leaves, wherever a choice takes the list
+  const stood = PAGES[open] && stands;
+  const has = { years: !takes || takes.years || Boolean(stood?.years), subjects: true, ways: !takes || takes.ways || Boolean(stood?.ways) };
   usePebbleShape(whole, { open, field, place, has: Object.keys(has).filter((one) => has[one]).join(' '), isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
   useNavGives(isPhone && (on || takes?.near) ? 'end' : null);
   useHeldPage(whole, Boolean(PAGES[open]) && isPhone);
@@ -122,6 +125,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
     flushSync(() => {
       setOpen(kind);
       setTurns(Boolean(PAGES[open]));
+      setStands(has);
       if (PAGES[kind]) setDrawn({ ...drawn, [kind]: (drawn[kind] ?? 0) + 1 });
     });
     if (kind === 'search') {
