@@ -3,7 +3,7 @@
 The part `more` of the section (`<Talks more="button" />`) is the list with its ways on: it draws the talks
 where it likes, and what adds more of them or goes to others. Each design is one React component that takes
 the props below and nothing else. `MoreRests.jsx` is the one the page has (`more="rests"`): `MoreYears.jsx`, the list as
-a book, a chapter for each year, with a foot of its own (`rests/`), before which the next talks come by themselves; `YearsPanel.jsx`, with its `useReading` and `Turns` from `../bar/`, is what its year's name opens.
+a book, a chapter for each year, with a foot of its own (`rests/`), whose name opens the next talks at a press; `YearsPanel.jsx`, with its `useReading` and `Turns` from `../bar/`, is what its year's name opens.
 
 **Try another:** a file in `src/studies/talks/`, and a line in `src/studies/designs.js`:
 
@@ -13,8 +13,11 @@ It is then in the Studies panel of `/study/talks`, and `?more=thread` shows it; 
 a plain button at its foot, and `?more=button` `MoreButton.jsx`, the page's own before. One that goes to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
 years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
-**They come by themselves** (`rests/useBySelf.js`) while the switch at the foot is on: every 200 ms it looks how far under the
-screen the foot is, and if that is less than eight screens (five while the page moves) the next talks are put before it, over a year's end too. Whoever gets to
+**They wait for a press.** That is so until someone turns on the switch at the foot (`BySelfSwitch.jsx`), which this device then remembers
+(`src/components/talks/kept.js`). Turned on, it goes on at once, as at a press.
+
+**Then they come by themselves** (`rests/useBySelf.js`): every 200 ms it looks how far under the screen
+the foot is, and if that is less than eight screens (five while the page moves) the next talks are put before it, over a year's end too. Whoever gets to
 the foot all the same has it open at once. They don't come only while
 
 - the switch is off, or what is found stands there instead of the list;

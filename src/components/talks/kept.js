@@ -4,10 +4,11 @@ import { useSyncExternalStore } from 'react';
   What this device remembers of the talks, and nothing else does: where each film was left, the last
   one watched, those saved for later, and whether more talks come by themselves at the list's foot. Without storage (a
   private window) it lasts as long as the page.
-    { at: { <talk>: second }, last: <talk> | null, saved: [<talk>, …], bySelf: boolean }
+    { at: { <talk>: second }, last: <talk> | null, saved: [<talk>, …], comesBySelf: boolean }
+  An older `bySelf` may still lie there: it was written down without anyone having chosen it, so it isn't heeded.
 */
 const KEY = 'saadho-talks';
-const NOTHING = { at: {}, last: null, saved: [], bySelf: true };
+const NOTHING = { at: {}, last: null, saved: [], comesBySelf: false };
 // A film is worth going on with once it is under way and until it is nearly over
 const BEGUN = 15;
 const NEARLY_OVER = 30;
@@ -74,8 +75,8 @@ export function save(id) {
   keep({ saved: saved.includes(id) ? saved.filter((one) => one !== id) : [id, ...saved] });
 }
 
-/** Whether more talks come by themselves as one goes down the list. */
-export const letBySelf = (bySelf) => keep({ bySelf });
+/** Whether more talks come by themselves as one goes down the list: only for whoever has asked for it. */
+export const letBySelf = (comesBySelf) => keep({ comesBySelf });
 
 /** Where a talk's film goes on from, and how much of it has been watched in %, if it was left part way. */
 export const placeIn = ({ at }, { id, seconds }) => (at[id] ? { from: at[id], done: Math.round((at[id] / seconds) * 100) } : { from: 0 });

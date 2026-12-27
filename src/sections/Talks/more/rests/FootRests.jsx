@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
 import { SwapWords } from '#components/talks/SwapWords.jsx';
 import { stillOf } from '#components/talks/TalkStill.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
+import { BySelfSwitch } from '../BySelfSwitch.jsx';
 import { partOf } from './becomes.js';
 import { lands, leaves } from './leaves.js';
 import { endAll } from './leaf.js';
@@ -21,11 +21,11 @@ import './foot-rests.css';
 const SOON = 6;
 
 /**
- * By itself, year after year: before one comes to the foot the next films stand there (useBySelf.js). Whoever has them come only
- * when asked finds a threshold at it: the name of what comes next, a month's or a year's, large, which is what one presses, and
- * which goes from there to its place over its films. It opens by itself for whoever was quicker than they come. Under it the
- * years, as pages are, and the months of that year that come after it: a press begins there, and the name pressed goes to its
- * place too. Those, and the switch, stay in sight for whoever comes up to them from the footer.
+ * The list's foot, a threshold: the name of what comes next, a month's or a year's, large. It waits for a press, opens at once,
+ * and the name goes from there to its place over its films. Under it the years, as pages are, and the months of that year that come
+ * after it: a press begins there, and the name pressed goes to its place too. Last a switch, for whoever would have the films come
+ * by themselves: from then on the next ones stand there before one gets to the foot, year after year (useBySelf.js), and it is met
+ * only as one comes up to it from the footer.
  * bySelf: { isOn, set(boolean), waits }, whether they come by themselves, and that they don't just now, for what is found stands
  *         there instead of the list; left out, they never do, and nothing is said of it
  * What else it is given: src/sections/Talks/more/README.md
@@ -55,6 +55,11 @@ export function FootRests({ bySelf, ...way }) {
     if (isComing) return;
     setHad(null);
     older({ to });
+  };
+  // Turned on, it goes on from there at once, as at a press, and takes the keyboard along
+  const turn = (isOn) => {
+    bySelf.set(isOn);
+    if (isOn) goOn();
   };
 
   // Of a time further off, the name pressed goes to its place over the films by itself
@@ -125,10 +130,7 @@ export function FootRests({ bySelf, ...way }) {
           {next && <MonthsRow year={year} after={next.month} words={words} link={goes} className="foot-rests__months" />}
           {bySelf && (
             <div className="foot-rests__self">
-              <button type="button" role="switch" aria-checked={bySelf.isOn} aria-label={words.foot.bySelf} className="foot-rests__switch t-meta" onClick={() => bySelf.set(!bySelf.isOn)}>
-                <span className="foot-rests__sign"><PenIcon name="pause" /><PlayIcon /></span>
-                <SwapWords words={words.foot.bySelf} others={words.foot.notBySelf} isOther={!bySelf.isOn} />
-              </button>
+              <BySelfSwitch isOn={bySelf.isOn} set={turn} words={words} />
             </div>
           )}
         </div>
