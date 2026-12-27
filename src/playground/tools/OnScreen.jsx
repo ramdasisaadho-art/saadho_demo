@@ -67,14 +67,7 @@ function Screen({ room, place, canPull, href, piece, version, look, rank, join, 
   const height = isWhole ? tallOf(wide) : Math.min(place.height / scale, whole);
 
   useEffect(() => join({ tell, anew }), [join, tell, anew]);
-  // As it is pulled its words take more lines or fewer, and it stays in its place
-  useEffect(() => {
-    if (!pulled || isWhole) return;
-    const win = ref.current.contentWindow;
-    const [thing] = thingsIn(win, piece, version);
-    if (thing) win.scrollBy({ top: thing.getBoundingClientRect().top - OVER, behavior: 'instant' });
-  }, [pulled, isWhole, piece, version, ref]);
-  // As tall as it needs to be, and the thing itself in sight
+  // As tall as it needs to be
   useEffect(() => {
     if (!isReady || pulled) return undefined;
     const stands = setTimeout(() => {
@@ -82,10 +75,16 @@ function Screen({ room, place, canPull, href, piece, version, look, rank, join, 
       const win = ref.current.contentWindow;
       const things = isWhole ? [] : thingsIn(win, piece, version).map((thing) => thing.getBoundingClientRect());
       setWhole(things.length ? Math.max(...things.map(({ bottom }) => bottom)) - Math.min(...things.map(({ top }) => top)) + OVER + UNDER : (win.document.querySelector('.stage__room')?.offsetHeight ?? Infinity));
-      if (things.length) win.scrollTo({ top: win.scrollY + things[0].top - OVER, behavior: 'instant' });
     }, STANDS);
     return () => clearTimeout(stands);
   }, [isReady, piece, version, state, way, wide, pulled, canPull, isWhole, ref]);
+  // The thing itself in sight, once it is so tall; and in its place as it is pulled, where its words take more lines or fewer
+  useEffect(() => {
+    if (whole === Infinity || isWhole) return;
+    const win = ref.current.contentWindow;
+    const [thing] = thingsIn(win, piece, version);
+    if (thing) win.scrollBy({ top: thing.getBoundingClientRect().top - OVER, behavior: 'instant' });
+  }, [whole, height, wide, isWhole, piece, version, ref]);
 
   const { name } = SCREENS[room] ?? {};
   const { isDark } = GROUNDS[on] ?? {};
