@@ -1,121 +1,97 @@
-import { useEffect, useMemo, useState } from 'react';
-import { leaveWord } from '#studies/showPart.js';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { link, withChanges, write } from './address.js';
-import { lookOf } from './look.js';
-import { ON_SITE, standingOf } from './piece.js';
-import { countOf, isOnSite } from './pieces.js';
-import { pageOf, PAGES } from './places.js';
+import { Alternatives } from './Alternatives.jsx';
+import { CloseUp } from './CloseUp.jsx';
+import { lookOf, REAL } from './look.js';
+import { More } from './More.jsx';
+import { OnScreen } from './OnScreen.jsx';
+import { nameOfVersion, noteOf } from './pieces.js';
+import { PAGES } from './places.js';
+import { ScreenChoice } from './ScreenChoice.jsx';
 import { isNew, markSeen } from './seen.js';
-import { SizeSign } from './SizeSign.jsx';
-import { studyOf } from './studied.js';
-import { Tools } from './Tools.jsx';
+import { Status } from './Status.jsx';
+import { FIRST } from './turns.js';
 import { useStage } from './useStage.js';
-import { Beside, OneLarge } from './Versions.jsx';
 import './piece-play.css';
 
-/** One part of a page, with the pieces made for it: what it is, how large, where it is seen; and the piece one looks at. */
-export function PiecePlay({ piece, part, address, map }) {
+/**
+ * One component: its name, and where on its page it stands (where); one of its versions, alone, close up or on a screen, with what is
+ * different in it; and the others beside it. A press on any of them brings it, and plays what it is about.
+ */
+export function PiecePlay({ piece, part, address, where }) {
   const look = useMemo(() => lookOf(new URLSearchParams(address.split('?')[1]), piece), [address, piece]);
-  const stage = useStage();
-  // Beside each other one of them may have gone its own way: no state is that of all of them then
-  const [hasGone, setGone] = useState(false);
+  const { version, way, state, fills } = look;
+  const { join, tell, anew } = useStage();
   const [leads, setLeads] = useState(null);
-  useEffect(() => {
-    setGone(false);
-    setLeads(null);
-  }, [address]);
-  useEffect(() => markSeen(piece, look.shown), [piece, look.shown]);
+  useEffect(() => setLeads(null), [address]);
+  useEffect(() => markSeen(piece, [version]), [piece, version]);
 
-  const unlessOwn = (state) => (state === look.ownState ? null : state);
-  const chooseState = (state) => {
-    if (state === look.state && !look.way) stage.anew();
-    else write({ state: unlessOwn(state), way: null, over: null });
-    setGone(false);
-    setLeads(null);
+  const again = useCallback(() => (way ? tell('again') : anew()), [way, tell, anew]);
+  // A press on the piece itself has taken it to another state
+  const onHear = (what, detail) => {
+    if (what === 'leads') setLeads(detail.to);
+    if (what === 'went') write({ state: detail.state, way: null, over: null });
   };
-  const onHear = (what, { state, to }, version) => {
-    if (what === 'leads') setLeads({ version, to });
-    if (what !== 'went') return;
-    if (look.isLarge) write({ state: unlessOwn(state), way: null, over: null });
-    // Some say where they are as they come to it
-    else if (state !== look.state) setGone(true);
-  };
-  const shown = { piece, part, look, address, stage, onHear, leads };
+  // Another version plays what it is about; or is seen in the state one has chosen, where that is another
+  const isOnItsWay = !look.ownWay || look.ownWay.split('.').includes(state) || way;
+  const hrefOf = (one) => withChanges(address, { version: one, state: isOnItsWay ? null : state, way: null, over: null });
+  const Shown = look.room && look.room !== REAL ? OnScreen : CloseUp;
+  const note = noteOf(piece, version);
   return (
     <>
-      {!look.fills && <Head piece={piece} part={part} look={look} address={address} map={map} />}
-      <div className="piece-play" data-fills={look.fills || undefined}>{look.isLarge ? <OneLarge {...shown} /> : <Beside {...shown} />}</div>
-      <Tools look={look} piece={piece} hasGone={hasGone} chooseState={chooseState} tell={stage.tell} />
+      <div className="piece" data-fills={fills || undefined} data-one={piece.versions.length < 2 || undefined}>
+        {!fills && <Head piece={piece} part={part} />}
+        {!fills && where}
+        <section className="piece__play">
+          <div className="piece__stage">
+            <Shown key={piece.name} rank={FIRST} {...{ piece, version, look, join, onHear, address }} />
+          </div>
+          <div className="piece__bar">
+            <ScreenChoice look={look} address={address} />
+            {way && <button type="button" className="piece__again t-meta" onClick={again}><span className="piece__sign" aria-hidden="true" />Play again</button>}
+            {fills && <a className="playground__link t-meta" {...link(withChanges(address, { fill: null }))}>Back</a>}
+          </div>
+          {!fills && (
+            <div className="piece__label">
+              <h2 className="piece__version t-highlight">{nameOfVersion(piece, version)} <Status piece={piece} version={version} /></h2>
+              {note && <p className="piece__note t-body-s">{note}</p>}
+              {leads && <Leads to={leads} />}
+            </div>
+          )}
+        </section>
+        {!fills && piece.versions.length > 1 && <Alternatives {...{ piece, look, hrefOf, again }} />}
+      </div>
+      {!fills && <More key={piece.name} {...{ part, look, address, tell }} />}
     </>
   );
 }
 
-function Head({ piece, part, look, address, map }) {
-  const { name, about, size, width, site, pieces } = part;
-  const own = piece.about ?? about;
-  const alsoOn = piece.homes.map((home) => home.split('/')[0]).filter((page) => page !== part.page);
+function Head({ piece, part }) {
+  const { name, about, page, pieces } = part;
+  const tabs = useRef(null);
+  // The one it is stays in sight where they are more than fit
+  useEffect(() => {
+    const now = tabs.current?.querySelector('[aria-current]');
+    if (now) tabs.current.scrollLeft = now.offsetLeft + now.offsetWidth / 2 - tabs.current.clientWidth / 2;
+  }, [piece]);
+  const hrefOf = ({ name: other, homes }) => withChanges(`/playground/${other}`, { page: homes[0].startsWith(`${page}/`) ? null : page });
   return (
-    <header className="piece-head">
-      <a className="piece-head__back t-body-s" {...link(`/playground?page=${part.page}`)}><span className="chevron chevron--back" aria-hidden="true" /> {PAGES[part.page].name}</a>
-      <div className="piece-head__what">
-        <div className="piece-head__words">
-          <h1 className="t-title-s" tabIndex={-1}>{name}</h1>
-          {own && <p className="piece-head__about t-body-s">{own}</p>}
-          <p className="piece-head__facts t-meta">
-            {size && <span className="piece-head__size"><SizeSign size={size} /> {size} <span className="playground__quiet">{width}</span></span>}
-            <Ways piece={piece} part={part} />
-          </p>
-          {site && !pieces.some(isOnSite) && <p className="piece-head__site t-meta"><span className="status" data-status="site">On the site</span> stands another: {site}.</p>}
-          {alsoOn.length > 0 && <p className="playground__quiet t-meta">Also on: {alsoOn.map((page) => PAGES[page].name).join(', ')}</p>}
-        </div>
-        {map}
-      </div>
-      <Pieces piece={piece} part={part} look={look} address={address} />
+    <header className="piece__head">
+      <a className="playground__up t-body-s" {...link(`/playground?page=${page}`)}><span className="chevron chevron--back" aria-hidden="true" /> {PAGES[page].name}</a>
+      <h1 className="t-title-s" tabIndex={-1}>{name}</h1>
+      <p className="piece__about t-body-s">{piece.about ?? about}</p>
+      {pieces.length > 1 && (
+        <nav className="piece__tabs" ref={tabs} aria-label={`Made for ${name}`}>
+          {pieces.map((one) => (
+            <a key={one.name} className="piece__tab t-body-s" {...link(hrefOf(one))} aria-current={one === piece ? 'page' : undefined}>
+              {one.tab}{isNew(one) && <span className="playground__new t-meta"> new</span>}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
 
-/** To where it stands on the site, and to what else is tried for it. */
-function Ways({ piece, part }) {
-  const { address } = PAGES[part.page];
-  const seen = piece.versions.map((version) => standingOf(piece, version)).filter(({ status }) => status === ON_SITE).map((one) => one.address);
-  const onSite = seen.find((one) => pageOf(one) === part.page) ?? seen[0] ?? address;
-  const { address: study, more } = studyOf(part);
-  const word = { at: part.at, name: part.name, scroll: part.scroll };
-  return (
-    <>
-      <a className="playground__link" href={onSite} onClick={() => leaveWord(onSite, word)}>See it on the page</a>
-      {study && <a className="playground__link" href={study} onClick={() => leaveWord(study, word)}>{more ? `${more} more in its study` : 'Its study'}</a>}
-    </>
-  );
-}
-
-/** The pieces of the part, a word for each; and how one looks at the versions. */
-function Pieces({ piece, part, look, address }) {
-  const { pieces } = part;
-  if (pieces.length === 1 && piece.versions.length < 2) return null;
-  const page = piece.homes[0].startsWith(`${part.page}/`) ? null : part.page;
-  const hrefOf = ({ name, homes }) => withChanges(`/playground/${name}`, { page: homes[0].startsWith(`${part.page}/`) ? null : part.page });
-  return (
-    <div className="piece-tabs">
-      {pieces.length > 1 ? (
-        <nav className="piece-tabs__all" aria-label={`Made for ${part.name}`}>
-          {pieces.map((one) => (
-            <a key={one.name} className="piece-tabs__one t-body-s" {...link(hrefOf(one))} aria-current={one === piece ? 'page' : undefined}>
-              {one.tab} <span className="playground__quiet t-meta">{one.versions.length || 1}</span>
-              {isNew(one) && <span className="playground__new t-meta">new</span>}
-            </a>
-          ))}
-        </nav>
-      ) : (
-        <p className="piece-tabs__count playground__quiet t-body-s">{countOf(part).said}</p>
-      )}
-      {piece.versions.length > 1 && (
-        <span className="pills" role="group" aria-label="How they are shown">
-          <a className="pills__one t-meta" {...link(withChanges(address, { version: look.shown[0], page }))} aria-current={look.isLarge || undefined}>One large</a>
-          <a className="pills__one t-meta" {...link(withChanges(address, { version: null, page }))} aria-current={!look.isLarge || undefined}>Side by side</a>
-        </span>
-      )}
-    </div>
-  );
-}
+/** What was pressed is a link: where it goes on a page. */
+const Leads = ({ to }) => <p className="piece__leads t-meta" role="status">On the page this leads to <a className="playground__link" href={to}>{to.length > 60 ? `${to.slice(0, 58)}…` : to}</a></p>;

@@ -29,6 +29,11 @@ export default {
   part: ['talks/newest'],
   tab: 'What it says',
   names: { sentence: 'What was asked, and Read on', question: 'One question, large', wide: 'Larger film, summary, subjects' },
+  notes: {
+    sentence: 'What was asked in the talk stands beside the film, and “Read on” opens the rest there.',
+    question: 'One short question, larger, and a way to all of them. It asks you something, and says nothing of the answer.',
+    wide: 'The film takes two thirds of the row, and all that is told is there already: the sentence and the subjects. Nothing has to be opened.',
+  },
   uses: { sentence: '/talks' },
   on: ['paper'],
   states: {

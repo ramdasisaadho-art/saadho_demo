@@ -1,0 +1,50 @@
+/* One version, alone on its ground (CloseUp.jsx) */
+.close-up {
+  place-items: safe center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.close-up[inert] {
+  overflow: hidden;
+}
+
+.close-up__cut {
+  position: relative;
+}
+
+.close-up__cut[data-cut] {
+  --fade: transparent, #000 var(--air), #000 calc(100% - var(--air)), transparent;
+  overflow: hidden;
+  /* Its shadow has no edge */
+  mask: linear-gradient(to right, var(--fade)) intersect, linear-gradient(var(--fade));
+}
+
+/* A small thing's size, low in the corner of its ground */
+.close-up__size {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink-3);
+}
+
+.close-up__frame {
+  display: block;
+  max-width: none;
+  border: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+.close-up__frame[data-ready] {
+  opacity: 1;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}

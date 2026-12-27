@@ -14,6 +14,12 @@ export default {
     beneath: '“per sadhak” under it',
     spoken: 'One line, all in clay',
   },
+  notes: {
+    named: 'A short line and the word “Contribution” stand over the amount: it says what the money is before it says how much.',
+    joined: 'Everything on one line, with the amount in ink. The plainest, and it takes the least room.',
+    beneath: '“per sadhak” goes under the amount, so the amount stands alone and is seen first.',
+    spoken: 'One line all in clay and all in the same letters, like a sentence that is spoken.',
+  },
   uses: {
     named: '/programs/mahashivratri',
     joined: '/study/programs/mahashivratri?price=joined',

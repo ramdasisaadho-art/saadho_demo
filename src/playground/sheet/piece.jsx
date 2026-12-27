@@ -32,7 +32,12 @@ export default {
   part: ['satsang/form'],
   tab: 'Its two forms',
   names: { ask: 'Ask Gurudev', join: 'Join the Satsang' },
-  tile: { state: 'open', width: 640, height: 720 },
+  notes: {
+    ask: 'The button itself grows into the form: one question, on three lines. Press × and watch it fold back into the button.',
+    join: 'The same movement for a longer form. On a phone and a tablet it lies at the lower edge, near the thumb.',
+  },
+  shows: '.btn, .hp__card',
+  tile: { state: 'open', width: 900, height: 720 },
   uses: { ask: '/satsang', join: '/satsang' },
   on: ['paper', 'sand', 'night'],
   states: { closed: { isOpen: false }, open: { isOpen: true } },

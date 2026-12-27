@@ -14,3 +14,8 @@
 vite-error-overlay {
   display: none;
 }
+
+/* No paper shows at the edge of what lies on the night */
+html:has(.stage--dark:only-child) {
+  background: var(--bark);
+}

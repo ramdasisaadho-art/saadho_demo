@@ -12,24 +12,29 @@ import { PAGES } from './places.js';
                   word that isn't there makes a part of its own: ['talks/Foot']; left out, it is found by the folder's name
       tab,        what it is called among the pieces of that part, in plain words: 'Opens, film moves'
       names,      its versions, in plain words: { aside: 'Film steps aside' }
-      about,      what it is, in one sentence, where the part's own isn't enough
+      about,      what it is for, in one sentence, where the part's own isn't enough
+      notes,      what is different in each version, and what to watch, in a sentence or two of plain words: { aside: 'The film …' }; of one
+                  that has no versions the sentence alone. True to what is seen: look at it first
+      plays,      the way that shows what it is about, ['closed', 'open']: played once as one opens it, and at every press on a version;
+                  null: none. Left out: the way that leads to the state it is first seen in (tile), if there is one
       uses,       where it stands: '/talks', or by version, { gold: '/talks', dusk: '/study/talks?tags=beads' }, or several
                   of one, ['/talks', '/study/talks?tags=beads']. An address of the site: it is on the site; one of a study:
                   it is being tried. Left out: it is being tried, here alone;  {}: it was not picked
       picked,     the version that was chosen and is on its way to the site: 'thread' (until uses says where it stands there)
       shows,      the thing itself, where that isn't all that is drawn: a selector, '.face-list > :first-child', or one for each
-                  version, { wall: '.among__list' }. Its small picture is cut to it
+                  version, { wall: '.among__list' }. It is seen cut to that, and what is round it goes pale (hush.js)
       on,         what it lies on, the first being its own: ['night', 'paper'] (grounds.js; left out: all of them)
       wide,       true: it fills the room it is given;  'page': from edge to edge, as a part of a page does
       screen,     true: it needs a screen of its own (it lies over the page, or closes at a press elsewhere)
       tile,       how it is seen at first, where at rest on its own ground isn't best: { state, on, width, height, from } (the
-                  width it is made for, px; the height of a screen of its own, and how far down it one looks; on: also by version)
+                  width it is made for, px; the height of a screen of its own, and how far down it one looks; on: also by version);
+                  at: 0.4, where versions differ in how they move: their small pictures are held so far through what each plays
                   (All of these are read before the piece is loaded, so each begins a line and is written out, with no name of the
                   file's in it)
       states,     { name: its props in that state }, the first as it stands at rest. `as: 'hover'` among them
                   ('active', 'focus-visible', or several: 'hover active') shows each thing to press in it as
                   if the pointer or the keyboard were on it: its CSS stays the real :hover
-      ways,       [['playing', 'paused'], …]: the ways between two states, to be played
+      ways,       [['playing', 'paused'], …]: the ways between two states, that can be played
       draw,       ({ go, state, on, ...props }) => <PlayRing {...props} onClick={() => go('playing')} />
                   go('playing') says that a press on it has taken it to another state
                   on: the name of its ground
@@ -74,7 +79,7 @@ function toldOf(name) {
     // title: what they said before they had a part
     tab: said('tab') ?? said('title') ?? nameOf(name),
     names,
-    ...Object.fromEntries(['about', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
+    ...Object.fromEntries(['about', 'notes', 'plays', 'uses', 'picked', 'shows', 'on', 'wide', 'screen', 'tile'].map((field) => [field, said(field)])),
   };
   const versions = Object.keys(written(name, 'versions', scope) ?? {});
   return { ...told, versions: inOrder(told, versions.length ? versions : Object.keys(names)) };
@@ -102,14 +107,8 @@ export const nameOfVersion = ({ names, tab, versions }, version) => names[versio
 
 export { placesOf };
 export const isOnSite = (piece) => piece.versions.some((version) => standingOf(piece, version).status === ON_SITE);
-/** Kinds of one thing, all of them in use: not alternatives. */
-const isKinds = (piece) => piece.versions.length > 1 && piece.versions.every((version) => standingOf(piece, version).status === ON_SITE);
-/** How many versions there are of a part, in words. */
-export function countOf({ pieces }) {
-  const n = pieces.reduce((all, { versions }) => all + Math.max(1, versions.length), 0);
-  if (n === 1) return { n, said: ['one', standingOf(pieces[0], pieces[0].versions[0]).status?.toLowerCase()].filter(Boolean).join(', ') };
-  return { n, said: pieces.every(isKinds) ? `${n} kinds, all on the site` : `${n} alternatives` };
-}
+/** What is different in a version, and what to watch. */
+export const noteOf = ({ notes }, version) => (typeof notes === 'object' ? notes[version] : notes);
 
 const byStanding = (a, b) => isOnSite(b) - isOnSite(a) || Boolean(b.uses && Object.keys(b.uses).length) - Boolean(a.uses && Object.keys(a.uses).length) || a.name.localeCompare(b.name);
 

@@ -1,0 +1,68 @@
+/* A piece's versions, small (Alternatives.jsx): in one column or two, as large as the window's height lets them be */
+.alternatives {
+  display: grid;
+  grid-template: repeat(var(--rows), minmax(74px, 170px)) / repeat(var(--columns), minmax(0, 1fr));
+  gap: 12px;
+  /* Room for the line round one */
+  margin: -4px;
+  padding: 4px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.alternatives__one {
+  min-width: 0;
+}
+
+.alternatives__to {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  color: var(--ink-2);
+}
+
+.alternatives__picture {
+  flex: 1;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.alternatives__to:hover {
+  color: var(--ink);
+}
+
+.alternatives__to:hover > .alternatives__picture {
+  box-shadow: 0 0 0 1px var(--clay-300);
+}
+
+.alternatives__to[aria-current] {
+  color: var(--ink);
+}
+
+.alternatives__to[aria-current] > .alternatives__picture {
+  box-shadow: 0 0 0 2px var(--clay-600);
+}
+
+/* The one the site has, with the bead its label has too (status.css) */
+.alternatives__name[data-site]::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ochre);
+}
+
+@media (max-width: 700px) {
+  .alternatives {
+    grid: auto / auto-flow 124px;
+    overflow: auto hidden;
+  }
+
+  .alternatives__picture {
+    flex: none;
+    height: 82px;
+  }
+}

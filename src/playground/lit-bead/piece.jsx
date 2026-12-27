@@ -53,6 +53,13 @@ export default {
     afloat: 'One light in a long pill',
     diya: 'Small flame inside',
   },
+  notes: {
+    thread: 'The chosen one gets a thin gold ring, and the others step back. All hang on one thread, so they are clearly one row. Above it is seen on the evening sky, below on paper.',
+    daybreak: 'The light rises in it from below, like a morning. Watch the word turn from light to dark as the light passes it. Above on the sky, below on paper.',
+    stroke: 'One stroke of gold is painted over the word, from left to right. The boldest edge of the five. Above on the sky, below on paper.',
+    afloat: 'All words lie in one long pill, and there is one light. Choose another: the light drifts to it and passes under those between. Above on the sky, below on paper.',
+    diya: 'The chosen one opens to both sides and a small flame stands in it. The only one that moves its neighbours. Above on the sky, below on paper.',
+  },
   tile: { width: 740, state: 'Attachment lit' },
   uses: { thread: ['/talks', '/study/talks?tags=beads'] },
   on: ['paper'],

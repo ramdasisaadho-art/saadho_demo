@@ -5,9 +5,9 @@
   --type-meta-lh: 1.4;
   /* What a hand presses, and the air at the sides */
   --step: 34px;
-  --side: 32px;
+  --side: 28px;
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-columns: 214px minmax(0, 1fr);
 }
 
 @media (pointer: coarse) {
@@ -23,7 +23,7 @@
   flex-direction: column;
   min-width: 0;
   min-height: 100dvh;
-  padding: 20px var(--side) 0;
+  padding: 22px var(--side) 0;
 }
 
 .playground__none {
@@ -66,9 +66,17 @@
 }
 
 .map-slot[data-small] {
-  flex: none;
-  width: 138px;
-  height: 96px;
+  /* A window's, as its page is seen in it (PageMap.jsx) */
+  aspect-ratio: 1010 / 790;
+}
+
+/* Back to the page, where the list isn't beside it */
+.playground__up {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--ink-2);
 }
 
 .playground[data-fills] {
@@ -76,14 +84,13 @@
 }
 
 .playground[data-fills] > .playground__main {
-  height: 100dvh;
-  padding-top: 0;
+  padding-top: 18px;
 }
 
 @media (max-width: 900px) {
   .playground {
     --side: 22px;
-    grid-template-columns: 212px minmax(0, 1fr);
+    grid-template-columns: 190px minmax(0, 1fr);
   }
 }
 
@@ -107,13 +114,7 @@
     background: none;
   }
 
-  .map-slot[data-small] {
-    width: 100px;
-    height: 72px;
-  }
-
-  .page-head > .page-head__back,
-  .piece-head > .piece-head__back {
+  .playground__up {
     display: inline-flex;
   }
 

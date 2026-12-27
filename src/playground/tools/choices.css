@@ -27,6 +27,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
+  gap: 6px;
   min-height: calc(var(--step) - 6px);
   padding-inline: 12px;
   border-radius: var(--r-pill);
@@ -50,6 +51,14 @@
   outline: 2px solid var(--clay-600);
   outline-offset: -2px;
   border-radius: var(--r-pill);
+}
+
+/* A screen, drawn */
+.pills__sign {
+  width: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.2;
 }
 
 .pills__radio {
@@ -90,4 +99,10 @@
   color: var(--ink);
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .pills__sign {
+    display: none;
+  }
 }

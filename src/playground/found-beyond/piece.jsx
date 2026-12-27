@@ -66,7 +66,13 @@ export default {
     paper: 'On a sheet under the film',
     thread: 'Finds large, beside the film',
   },
-  tile: { height: 660 },
+  notes: {
+    room: 'A calm wall of films, with the words that were found on each. Press one: everything round it goes dark and it comes near.',
+    stage: 'What was found is a list at the left, one talk is large at the right. You can go through many without losing the list; on a phone there is only the list.',
+    paper: 'Under each film hangs a slip of paper with the words that were found. Press it and it grows into a sheet, with every place in the talk.',
+    thread: 'The words that were found are larger than the title: you read why it was found first, and what it is second. Only what is below moves as it opens.',
+  },
+  tile: { width: 1130, height: 660 },
   uses: { room: '/study/talks?found=room', stage: '/study/talks?found=stage' },
   on: ['paper'],
   states: {
