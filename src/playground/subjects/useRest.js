@@ -1,3 +1,4 @@
+import { PHONE } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { words } from '../tools/shared/useSubjects.js';
 
@@ -9,7 +10,7 @@ const BEADS = 6;
  * Returns { row, pen: the one on show, all: [the way back], where the row has one, every: the last word (Chooser) }
  */
 export function useRest(data, chosen, beads) {
-  const phone = useMediaQuery('(max-width: 599px)');
+  const phone = useMediaQuery(PHONE);
   const small = useMediaQuery('(max-width: 899px)');
   const { every } = words.subjects;
   const named = (key) => ({ key, name: words.short[key] ?? data.one(key).name });

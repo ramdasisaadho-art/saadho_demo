@@ -1,5 +1,5 @@
 import { Component, createRef } from 'react';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 /*
   What moves on the board when something changes: a line glides to its new place, one that has gone fades where it was, and a task
@@ -57,7 +57,7 @@ export class Moves extends Component {
       }
     }
     for (const [key, { el }] of now) {
-      if (!was.has(key) && key.startsWith(LINE)) el.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+      if (!was.has(key) && key.startsWith(LINE)) comesUp(el);
     }
   }
 
