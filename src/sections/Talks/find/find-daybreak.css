@@ -305,7 +305,7 @@
 }
 
 /* …and from far away it comes out of nothing but light */
-.goes-up[data-thrown]:not([data-gone~='field']) .find-daybreak__dock {
+.goes-up[data-thrown]:not(.is-up) .find-daybreak__dock {
   animation: find-daybreak-light var(--dur) var(--ease-tone);
 }
 
@@ -315,11 +315,8 @@
   }
 }
 
-/* What has gone up into the bar keeps its room */
-[data-gone~='field'].goes-up .find-daybreak__dock,
-[data-gone~='subject'] [data-up='subjects'],
-[data-gone~='ways'] [data-up='ways'],
-:root:not(:has(.pebble[data-signs='4'])) [data-gone~='years'] [data-up='years'] {
+/* Gone up into the bar, it keeps its room */
+.goes-up.is-up .find-daybreak__dock {
   opacity: 0;
   pointer-events: none;
 }

@@ -3,7 +3,7 @@
 The part `more` of the section (`<Talks more="button" />`) is the list with its ways on: it draws the talks
 where it likes, and what adds more of them or goes to others. Each design is one React component that takes
 the props below and nothing else. `MoreRests.jsx` is the one the page has (`more="rests"`): `MoreYears.jsx`, the list as
-a book, a chapter for each year, with a foot of its own (`rests/`), the threshold at which it opens; `YearsPanel.jsx`, with its `useReading` and `TurningYear` from `../bar/`, is what its year's name opens.
+a book, a chapter for each year, with a foot of its own (`rests/`), the threshold at which it opens; `YearsPanel.jsx`, with its `useReading` and `Turns` from `../bar/`, is what its year's name opens.
 
 **Try another:** a file in `src/studies/talks/`, and a line in `src/studies/designs.js`:
 

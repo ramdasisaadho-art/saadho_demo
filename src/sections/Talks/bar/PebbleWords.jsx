@@ -1,7 +1,7 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
-import { TurningYear } from './TurningYear.jsx';
+import { Turns } from './Turns.jsx';
 import './pebble-words.css';
 
 /**
@@ -10,7 +10,7 @@ import './pebble-words.css';
  * is for them, and where each stands, is usePebbleShape's (`data-signs`).
  * now, change:   what is on show, and what a press on it does, read aloud
  * month, goesFar: the month one is in;  whether there are other years to go to
- * has:           which of them it has; the others stand in the page still (find/README.md, "From the head into the bar")
+ * has:           which of them it has; the line of the others is in sight still (find/README.md, "From the head into the bar")
  * saysSubject:   the subject that is chosen is said here; else it is "Every subject", and the chosen one is lit in the page
  * open, toggle(kind): the page that is open;  the press that opens it
  * given:         what the head is given;  takesOff(press): what a × does
@@ -22,6 +22,7 @@ export function PebbleWords({ words, now, change, month, goesFar, has, saysSubje
   const set = ways.filter((way) => way.value);
   const labels = set.map((way) => way.options.find(({ value }) => value === way.value).label);
   const names = ways.map(({ key }) => words.heads[key]).join(', ');
+  const year = month?.slice(0, 4);
   return (
     <>
       {month && (
@@ -29,13 +30,13 @@ export function PebbleWords({ words, now, change, month, goesFar, has, saysSubje
           {goesFar ? (
             <button type="button" className="pebble__word t-heading" data-opens="years" aria-expanded={open === 'years'} onClick={toggle('years')}>
               <span className="visually-hidden">{say(words.more.from, { time: timeInWords(month) })}. </span>
-              <span data-word><TurningYear year={month.slice(0, 4)} /></span>
+              <Turns is={year}>{year}</Turns>
               <PenIcon name="down" />
               <span className="visually-hidden">. {words.more.years}</span>
             </button>
           ) : (
             <span className="pebble__word t-heading">
-              <span data-word><TurningYear year={month.slice(0, 4)} /></span>
+              <Turns is={year}>{year}</Turns>
             </span>
           )}
         </One>
@@ -60,15 +61,15 @@ export function PebbleWords({ words, now, change, month, goesFar, has, saysSubje
         <One kind="ways" is={has.ways} chosen={labels.join(', ')} off={() => choose(Object.fromEntries(set.map(({ key }) => [key, null])))} {...{ words, takesOff }}>
           <button type="button" className="pebble__word t-body-s" data-opens="ways" aria-expanded={open === 'ways'} onClick={toggle('ways')}>
             {set.length ? (
-              <span className="pebble__name" data-word>
+              <span className="pebble__name">
                 {labels.map((label, i) => (
                   <span key={label}>{label}{i < labels.length - 1 && ', '}</span>
                 ))}
               </span>
             ) : (
               <>
-                <span className="pebble__names" data-word>{names[0].toUpperCase() + names.slice(1)}</span>
-                <span className="pebble__sign" data-sign><PenIcon name="narrow" /></span>
+                <span className="pebble__names">{names[0].toUpperCase() + names.slice(1)}</span>
+                <span className="pebble__sign"><PenIcon name="narrow" /></span>
                 <PenIcon name="down" />
               </>
             )}
@@ -79,25 +80,35 @@ export function PebbleWords({ words, now, change, month, goesFar, has, saysSubje
   );
 }
 
-/** One of them in its place. chosen: the name of what is chosen, which can be taken off here: the keyboard then goes on to the word */
+/** One of them in its place, which it comes to and leaves by light, as does what it says. chosen: the name of what is chosen,
+    which can be taken off here: the keyboard then goes on to the word */
 function One({ kind, is, chosen, off, words, takesOff, children }) {
   const one = useRef(null);
+  const goesOn = useRef(null);
+  useEffect(() => {
+    if (goesOn.current) one.current.querySelector('button:not([data-goes] *)').focus(goesOn.current);
+    goesOn.current = null;
+  }, [chosen]);
   return (
-    <span className="pebble__one" data-kind={kind} data-chosen={chosen ? '' : undefined} data-has={is || undefined} inert={!is} ref={one}>
-      {children}
-      {chosen && (
-        <button
-          type="button"
-          className="pebble__off"
-          aria-label={`${chosen}: ${words.sentence.takeOff}`}
-          onClick={(e) => {
-            takesOff(off);
-            one.current.firstElementChild.focus({ preventScroll: true, focusVisible: e.detail === 0 });
-          }}
-        >
-          <PenIcon name="close" />
-        </button>
-      )}
+    <span className="pebble__one" data-kind={kind} data-has={is || undefined} inert={!is} ref={one}>
+      <Turns is={chosen || kind}>
+        <span className="pebble__said" data-chosen={chosen ? '' : undefined}>
+          {children}
+          {chosen && (
+            <button
+              type="button"
+              className="pebble__off"
+              aria-label={`${chosen}: ${words.sentence.takeOff}`}
+              onClick={(e) => {
+                goesOn.current = { preventScroll: true, focusVisible: e.detail === 0 };
+                takesOff(off);
+              }}
+            >
+              <PenIcon name="close" />
+            </button>
+          )}
+        </span>
+      </Turns>
     </span>
   );
 }

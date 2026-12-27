@@ -2,6 +2,7 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
+import { OpenCircle } from '../../OpenCircle.jsx';
 import { useTalksContext } from '../../TalksContext.js';
 import { FindIn } from '../FindIn.jsx';
 import { ValleyNight } from '../valley/ValleyNight.jsx';
@@ -68,7 +69,7 @@ function Row({ open: { reading, step, canStep }, labels }) {
       </div>
       <div className="reading-sky__hold">
         <Arrow by={-1} label={labels.before} isOut={!canStep(-1)} onPress={step} />
-        <Hold reading={reading} />
+        <Hold reading={reading} Face={OpenCircle} />
         <Arrow by={1} label={labels.next} isOut={!canStep(1)} onPress={step} />
       </div>
       <Time {...reading.given} />

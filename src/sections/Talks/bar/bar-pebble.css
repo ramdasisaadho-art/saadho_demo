@@ -53,7 +53,16 @@
   --whole: 2000px;
   /* What moves the paper: folding; the words on it go first */
   --pace: var(--fold) 40ms;
+  /* One movement: as a word comes the pebble makes room for it, and it stands there by light once there is some; as it
+     goes it has gone before the room has */
+  --makes-room: var(--dur-slow) var(--ease-calm);
+  --word-comes: var(--dur-draw) var(--ease-tone) var(--dur);
+  --word-goes: 150ms var(--ease-tone);
   color: var(--ink);
+}
+
+.pebble:where([data-rests]) {
+  --pace: var(--makes-room);
 }
 
 .pebble.is-open {
@@ -202,8 +211,13 @@
   --shows: 0s;
 }
 
-.pebble[data-comes='there']:not(.is-here) > :is(.pebble__paper, .pebble__line) {
+.pebble[data-comes='there']:not(.is-here) > .pebble__paper {
   transition: 0s;
+}
+
+/* Not in sight, it has its shape at once: so it comes with it where the page opens far down */
+.pebble:not(.is-here) {
+  --pace: 0s;
 }
 
 /* The page was thrown past the head, or back: nothing of it changes shape on the way */
@@ -221,21 +235,6 @@
   width: 0;
   padding-right: 8px;
   column-gap: 6px;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    visibility 0s var(--dur);
-}
-
-.pebble.is-here > .pebble__line {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--shows);
-}
-
-.pebble.is-here > .pebble__line :is(button, a) {
-  pointer-events: auto;
 }
 
 .pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__line {
@@ -250,6 +249,12 @@
 
 .pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__search {
   margin-right: -8px;
+}
+
+/* The keyboard's ring keeps inside the paper */
+.pebble__line :focus-visible {
+  outline-offset: -5px;
+  border-radius: var(--r-pill);
 }
 
 .pebble__search {

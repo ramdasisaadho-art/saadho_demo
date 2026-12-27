@@ -45,9 +45,9 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
 export const marksOf = (marks, n) => marks.get(n)?.map(({ mark }) => mark);
 
 /** Play and pause, and how far he has come: the one place that says it. */
-export const Hold = ({ reading, className, of }) => {
+export const Hold = ({ reading, className, of, Face }) => {
   const { given, hold, goOn } = reading;
-  return <PlayRing ref={hold} className={cx('reading__hold', className)} film={given.film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
+  return <PlayRing ref={hold} Face={Face} className={cx('reading__hold', className)} film={given.film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
 };
 
 /** The way out. */

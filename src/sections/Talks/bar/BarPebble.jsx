@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
@@ -8,7 +8,6 @@ import { useMediaQuery } from '#lib/hooks.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
 import { useGoneBy } from '../find/useGoneBy.js';
 import { Still } from '../ListOrFound.jsx';
-import { carry } from './carry.js';
 import { PebbleField } from './PebbleField.jsx';
 import { PebbleSubjects } from './PebbleSubjects.jsx';
 import { PebbleWays } from './PebbleWays.jsx';
@@ -51,7 +50,7 @@ const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays }
  * and marks what the keyboard begins at with `data-first`.
  * A head may hand it what it has as one goes past it (`takes`, find/README.md, "From the head into the bar"): then it is
  * the head's own field, which has become as wide as this and stands in its place, and the year, the subject, the language
- * and the length come to it one by one as they reach it. For another head it comes by light, once that has gone by.
+ * and the length come one by one, as the line that says each in the page has gone by. For another head it comes by light, once that has gone by.
  * It has all this by itself (`opens`), so of what the head gives it (find/README.md, "The bar that stays") it takes only
  * where the head is, and what is on show.
  */
@@ -77,7 +76,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const [wasOn, setWasOn] = useState(on);
   if (wasOn !== on) {
     setWasOn(on);
-    const isThrown = takes?.thrown.field || (on && (takes?.ways || takes?.years));
+    const isThrown = takes?.thrown || (on && (takes?.ways || takes?.years));
     setComes(!takes?.isField ? null : isThrown ? 'light' : 'there');
   }
   useEffect(() => {
@@ -112,11 +111,11 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
 
   // What it says already; the rest of it stands in the page still
   const has = { years: !takes || takes.years, subjects: true, ways: !takes || takes.ways };
-  usePebbleShape(whole, { open, field, place, has: Object.keys(has).filter((one) => has[one]).join(' '), isDated: Boolean(month), head: takes?.isField ? head : null });
+  usePebbleShape(whole, { open, field, place, has: Object.keys(has).filter((one) => has[one]).join(' '), isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
   useNavGives(isPhone && (on || takes?.near) ? 'end' : null);
   useHeldPage(whole, Boolean(PAGES[open]) && isPhone);
 
-  const wordOf = (kind) => whole.current.querySelector(`.pebble__line [data-opens="${kind}"]`);
+  const wordOf = (kind) => whole.current.querySelector(`.pebble__line [data-opens="${kind}"]:not([data-goes] *)`);
   const show = (kind, byKey) => {
     search.wake();
     // In the press itself, or a phone keeps its keyboard down
@@ -136,10 +135,9 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const fold = (by) => {
     if (open === 'search') return by === 'key' ? stop(by) : rest();
     const within = whole.current.contains(document.activeElement);
-    const word = wordOf(open);
     setOpen(null);
     if (by === 'press') document.activeElement.blur();
-    else if (within) requestAnimationFrame(() => word.focus({ preventScroll: true, focusVisible: by === 'key' }));
+    else if (within) requestAnimationFrame(() => wordOf(open)?.focus({ preventScroll: true, focusVisible: by === 'key' }));
   };
   /** The field folds: to the words that stand in it, or away */
   const rest = () => {
@@ -204,8 +202,6 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
     [way],
   );
 
-  useArrivals(whole, takes, { on, place, isOpen: Boolean(open) });
-
   if (!place) return null;
   return createPortal(
     <div
@@ -240,18 +236,17 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
             </button>
           </div>
         ))}
+        <div className="pebble__line" onPointerEnter={search.wake} inert={Boolean(field)}>
+          <button type="button" className="pebble__search" data-opens="search" aria-label={words.search.open} onClick={() => show('search')}>
+            <PenIcon name="search" />
+          </button>
+          {/* Under the field, and until the list is back, they stay as they were */}
+          <Still on={Boolean(field) || search.finds}>
+            <PebbleWords {...{ words, now, change, month, goesFar, has, open, toggle, given }} saysSubject={!takes || takes.subject} takesOff={chosen} />
+          </Still>
+        </div>
       </div>
       <span className="pebble__edge" />
-      {/* Not on the paper itself, whose window would cut a word that is on its way to it */}
-      <div className="pebble__line" onPointerEnter={search.wake} inert={Boolean(field)}>
-        <button type="button" className="pebble__search" data-opens="search" aria-label={words.search.open} onClick={() => show('search')}>
-          <PenIcon name="search" />
-        </button>
-        {/* Under the field, and until the list is back, they stay as they were */}
-        <Still on={Boolean(field) || search.finds}>
-          <PebbleWords {...{ words, now, change, month, goesFar, has, open, toggle, given }} saysSubject={!takes || takes.subject} takesOff={chosen} />
-        </Still>
-      </div>
     </div>,
     place,
   );
@@ -259,27 +254,3 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
 BarPebble.opensYears = true;
 BarPebble.searches = true;
 BarPebble.takes = true;
-
-/** What the head hands over sets off from where it stood, and back again from here (carry.js). While something is open here,
-    the list begins anew with a choice, and all of that comes by light. */
-function useArrivals(whole, takes, { on, place, isOpen }) {
-  const { years, ways, subject, from, thrown } = takes || {};
-  const was = useRef(null);
-  useLayoutEffect(() => {
-    if (!place || !from) return;
-    const before = was.current;
-    was.current = { on, years, ways, subject };
-    // As it comes, what it has already comes with it
-    if (!before || !on || !before.on) return;
-    Object.entries({ years, ways, subjects: subject }).forEach(([kind, has]) => {
-      const name = kind === 'subjects' ? 'subject' : kind;
-      if (Boolean(before[name]) === Boolean(has)) return;
-      const there = from(kind);
-      const here = whole.current.querySelector(`.pebble__one[data-kind="${kind}"]`);
-      if (!there || !here?.getClientRects().length) return;
-      const isThrown = isOpen || thrown[name];
-      if (has) carry(there, here, { isFree: kind === 'subjects', isThrown });
-      else if (kind !== 'subjects') carry(here, there, { isThrown });
-    });
-  }, [whole, from, place, on, years, ways, subject, thrown, isOpen]);
-}

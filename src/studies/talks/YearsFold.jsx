@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useNavGives } from '#nav/useNavGives.js';
-import { TurningYear } from '#sections/Talks/bar/TurningYear.jsx';
+import { Turns } from '#sections/Talks/bar/Turns.jsx';
 import { YearsPanel } from '#sections/Talks/more/YearsPanel.jsx';
 import { useYearsOpen } from './useYearsOpen.js';
 import './years-fold.css';
@@ -21,7 +21,7 @@ export function YearsFold({ words, times, link, read, said, children }) {
     <span className="years-fold" ref={whole}>
       <button type="button" className="years-fold__year t-heading" ref={button} aria-expanded={open} aria-controls={id} onClick={toggle}>
         <span className="visually-hidden">{said}. </span>
-        <TurningYear year={children} />
+        <Turns is={children}>{children}</Turns>
         <PenIcon name="down" />
         <span className="visually-hidden">. {words.more.years}</span>
       </button>

@@ -1,0 +1,48 @@
+.play-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  --edge: var(--play-tip, var(--ochre));
+  --paint: var(--play-ink, var(--clay-500));
+  --shadow-ink: var(--play-tail, var(--clay-700));
+  --symbol: var(--play-sign, var(--bark));
+  --peak: var(--bark-2);
+  --ridge: var(--moss);
+}
+
+.play-mark[data-design='seal'] {
+  --edge: var(--pigment-sindoor);
+  --paint: var(--clay-500);
+  --shadow-ink: var(--clay-700);
+}
+
+.play-mark[data-design='valley'] {
+  --symbol: var(--bark);
+}
+
+.play-mark__play,
+.play-mark__pause,
+.play-mark__petal,
+.play-mark__seal,
+.play-mark__sun {
+  transform-origin: 50px 50px;
+  transition: opacity var(--dur) var(--ease-tone), transform var(--dur-unfold) var(--ease-calm);
+}
+
+.play-mark__petal { transform-origin: 48px 74px; }
+.play-mark__play,
+.play-mark__pause {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.play-mark[data-playing] .play-mark__play,
+.play-mark:not([data-playing]) .play-mark__pause {
+  transform: scale(calc(1 - .18 * var(--motion)));
+}
+
+.play-mark[data-playing] .play-mark__petal { transform: rotate(calc(-9deg * var(--motion))); }
+.play-mark[data-playing] .play-mark__seal { transform: rotate(calc(5deg * var(--motion))); }
+.play-mark[data-playing] .play-mark__sun { transform: translateY(calc(-7px * var(--motion))); }
+.play-mark[data-design='ribbon'] .play-mark__pause { fill: var(--paint); }

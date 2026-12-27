@@ -11,7 +11,7 @@ import './filters-line.css';
  * everySaid: 'phone' or 'always', where the head says "Every subject" itself
  * What else it is given: README.md, "Its parts".
  */
-export function FiltersLine({ words, subject, saved, ways, choose, openAll, everySaid, up }) {
+export function FiltersLine({ words, subject, saved, ways, choose, openAll, everySaid }) {
   const isSet = ways.some((way) => way.value);
   return (
     <>
@@ -25,7 +25,7 @@ export function FiltersLine({ words, subject, saved, ways, choose, openAll, ever
       )}
       {everySaid && (
         <span className={cx(everySaid === 'phone' && 'filters-line__phone')} data-part="filters">
-          <QuietWays {...{ words, ways, choose }} isUp={up?.ways} />
+          <QuietWays {...{ words, ways, choose }} />
         </span>
       )}
     </>

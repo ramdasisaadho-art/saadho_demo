@@ -4,35 +4,35 @@ import { watchGone } from './useGoneBy.js';
 
 /** How far over the bar's place the field is as the header makes room for it, in px. */
 const NEAR = 90;
-/** How far under the bar's foot, or the header's, the middle of a row is as its word goes up, in px. */
-const UNDER = 26;
-/** …and how much further down it must be before it is back, so that a page at rest there doesn't turn to and fro. */
+/** How much further down a line must be before it is back, so that a page at rest there doesn't turn to and fro. */
 const BACK = 10;
-
-/** How far the page goes on, once the field is there, before the tags under it are its own no longer, in px. */
-const SUBJECT = 12;
-
-/** Further than this from its line as that is told, in px, the page has been thrown: a word that set off now would have to run after it. */
+/** Further than this from its place as that is told, in px, the page has been thrown past the field. */
 const FAR = 24;
 
-const NONE = { gone: {}, thrown: {} };
+/** The line that says each of the bar's words in the page. No year may stand over the list: then it comes with the line that does. */
+const TAGS = '[data-part="tags"]';
+const COUNT = '[data-part="filters"]';
+const LINES = { subject: [TAGS], ways: [COUNT], years: ['[data-head]', COUNT] };
+
+const NONE = {};
 
 /**
- * What of the head has gone up into the bar that stays: each by itself, as it comes to where the bar is, so that it is
- * always to be seen in one of the two and never in both.
- *   near      the field is about to come there
- *   field     the search's field, and "Every subject" with it. It stands there from the moment it comes to it (its
+ * What of the head has gone up, for the bar that stays:
+ *   near      the field is about to come to the bar's place
+ *   field     the search's field, and "Every subject" with it, is there. It stands there from the moment it comes to it (its
  *             `position: sticky`), so it doesn't matter how late this is told
- *   subject   the subject that is chosen: the tags right under the field, where it is lit, are going by
- *   ways, years  the language and the length at the end of the count's line; the year over the list
- * Returns { gone, thrown }: each by these names; and whether it went, or came back, so quickly that it goes by light
- * root:   the head's root. What goes up says so in it, `data-up="ways"`
+ *   thrown    …and it went, or came back, so quickly that the one goes by light as the other comes: past its place, or
+ *             before the bar was as narrow as the field again
+ *   subject, ways, years   the line that says it has gone under the header: the tags; the language and the length; the
+ *             year over the list. What the page doesn't say at all counts as gone
+ * root:   the head's root
  * dock:   the field's place, null where the search has none that goes up
+ * fits:   a ref to what says whether the bar is as wide as the field now, which the bar puts there
  * is:     whether the bar takes them (Bar.takes)
  * asked:  what they stand by, a string: if it changes, they are looked for anew
  */
-export function useGoesUp({ root, dock, is, goesUp, asked }) {
-  const [state, setState] = useState(NONE);
+export function useGoesUp({ root, dock, fits, is, goesUp, asked }) {
+  const [gone, setGone] = useState(NONE);
   const [layout, setLayout] = useState(0);
   // The header's height, and where in it the bar stands, go with its layout
   useEffect(() => {
@@ -45,30 +45,27 @@ export function useGoesUp({ root, dock, is, goesUp, asked }) {
 
   useEffect(() => {
     if (!is) return;
-    const tell = (name) => (up, by) => setState((was) => (Boolean(was.gone[name]) === up ? was : { gone: { ...was.gone, [name]: up }, thrown: { ...was.thrown, [name]: name === 'field' ? !isDrawn || (!up && by > FAR) : by > FAR } }));
-    const bar = getComputedStyle(root.current);
-    const foot = Math.max(parseFloat(token('--nav-h')), parseFloat(bar.getPropertyValue('--bar-foot')) || 0);
+    const tell = (name, more) => (up, by) => setGone((was) => (Boolean(was[name]) === up ? was : { ...was, [name]: up, ...more?.(up, by) }));
+    const nav = parseFloat(token('--nav-h'));
     const stops = [];
-    let isDrawn = false;
-    const watch = (el, name, how) => el && stops.push(watchGone(el, { ...how, tell: tell(name) }));
     if (goesUp) {
       const { position, top: at } = getComputedStyle(dock.current);
       // Where nothing draws it together (find-daybreak.css), it goes under the header, and the bar comes as half of it has
-      isDrawn = position === 'sticky';
+      const isDrawn = position === 'sticky';
+      const foot = parseFloat(getComputedStyle(root.current).getPropertyValue('--bar-foot'));
       const top = isDrawn ? parseFloat(at) : foot - dock.current.offsetHeight / 2;
       const mark = dock.current.previousElementSibling;
-      watch(mark, 'near', { line: top + NEAR, back: BACK });
-      watch(mark, 'field', { line: top, back: 1 });
-      watch(mark, 'subject', { line: top - SUBJECT, back: SUBJECT / 2 });
+      stops.push(
+        watchGone(mark, { line: top + NEAR, back: BACK, tell: tell('near') }),
+        watchGone(mark, { line: top, back: 1, tell: tell('field', (up, by) => ({ thrown: !isDrawn || (!up && (by > FAR || !fits.current?.())) })) }),
+      );
     }
-    ['ways', 'years'].forEach((name) => {
-      // What it stands in, for it isn't in its place itself while it is on its way there. A list that doesn't say its year: with
-      // the line over it. What the page doesn't say at all, only the bar does
-      const el = [name, 'ways'].map((up) => root.current.querySelector(`[data-up="${up}"]`)?.parentElement).find(Boolean);
-      if (!el) return tell(name)(true, 0);
-      watch(el, name, { line: foot + UNDER + el.offsetHeight / 2, back: BACK });
+    Object.entries(LINES).forEach(([name, lines]) => {
+      const line = lines.map((one) => root.current.querySelector(one)).find(Boolean);
+      if (line) stops.push(watchGone(line, { line: nav, back: BACK, tell: tell(name) }));
+      else tell(name)(true);
     });
     return () => stops.forEach((stop) => stop());
-  }, [root, dock, is, goesUp, asked, layout]);
-  return is ? state : NONE;
+  }, [root, dock, fits, is, goesUp, asked, layout]);
+  return is ? gone : NONE;
 }
