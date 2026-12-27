@@ -124,9 +124,15 @@
 
 /* Each is a layer of its own from the start: if it became one only as it begins to move it would be drawn anew then, and be seen to.
    While the sheet they lie on is shut the browser keeps nothing of them */
-.valley-night__painting img {
+.valley-night__painting :is(img, .valley-night__by-night) {
   max-width: none;
   will-change: opacity;
+}
+
+.valley-night__by-night > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .valley-night__sky {
