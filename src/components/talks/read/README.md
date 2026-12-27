@@ -44,6 +44,7 @@ word's the same way (`sheet/useWordLight.js`).
   The play button has its own icon study (`?reader=clay-seal`). The earlier `?read=clay-seal` link also works.
   The opening and its gold bead follow the talk together. The bead rests there on pause, and the strokes meet briefly
   in a square when the talk ends. The button's size and colours are in `play-ring.css`, the drawing's motion in `open-circle.css`.
+  The first drawing of it, a fine line with a bead, is the study `dusk`'s (`src/studies/talk/FineRing.jsx`).
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
 - `ToNow` (`src/studies/talk/`, as `useInSight` is: no design on the page needs them now), the way back to what is being said, `<ToNow isOn={isAway} words={words} page={page} onClick={back} />`. It stands

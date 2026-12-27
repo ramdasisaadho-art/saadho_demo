@@ -6,6 +6,7 @@ import { doored } from '#components/talks/read/Doored.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import { Valley } from './Valley.jsx';
+import { FineRing } from '#studies/talk/FineRing.jsx';
 import './read-sun.css';
 
 /** The sun's way over the hills, in a box of 100 by 100: a parabola, so that it goes over the same ground in the same time. */
@@ -76,7 +77,7 @@ function SunSheet(given) {
         />
         <div className="read-sun__sun">
           <span className="read-sun__time t-meta reading__hand" aria-hidden="true">{timeOf(second)}</span>
-          <Hold reading={reading} of={Infinity} className="read-sun__hold" />
+          <Hold reading={reading} Face={FineRing} of={Infinity} className="read-sun__hold" />
         </div>
       </div>
     </ReadingSheet>

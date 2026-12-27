@@ -11,6 +11,7 @@ import { pageOf, usePages } from './usePages.js';
 import { useReadingSheet } from '#components/talks/read/sheet/useReadingSheet.js';
 import { useSteps } from './useSteps.js';
 import { Valley } from './Valley.jsx';
+import { FineRing } from '#studies/talk/FineRing.jsx';
 import './read-leaf.css';
 
 /** A sentence as it is measured: in the paragraph it belongs to, as Leaf draws it. */
@@ -71,7 +72,7 @@ function LeafSheet(given) {
         </button>
       </div>
       <div className="read-leaf__head reading__hand">
-        <Hold reading={reading} className="read-leaf__hold" />
+        <Hold reading={reading} Face={FineRing} className="read-leaf__hold" />
         {isAway ? <ToNow reading={reading} onBack={steps.back} /> : <Find reading={reading} />}
         {!find.isOpen && !isAway && <Other reading={reading} />}
         <Leave reading={reading} className="read-leaf__leave" />

@@ -8,6 +8,7 @@ import { Find, Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import { Valley } from './Valley.jsx';
+import { FineRing } from '#studies/talk/FineRing.jsx';
 import './read-tide.css';
 
 const lettersOf = (el) => parseFloat(getComputedStyle(el).fontSize);
@@ -64,7 +65,7 @@ function TideSheet(given) {
       <div className="read-tide__film" ref={place} />
       <div className="read-tide__small" ref={small} />
       <div className="read-tide__tools reading__hand">
-        <Hold reading={reading} className="read-tide__hold" />
+        <Hold reading={reading} Face={FineRing} className="read-tide__hold" />
         {!find.isOpen && (
           <WordButton
             onClick={() => {

@@ -41,9 +41,7 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
   );
 }
 
-/* TODO(component, low): `Hold` passes on an undefined `Face` for playground/reading/, and so keeps the old FineRing in PlayRing.jsx. Let `Face` be OpenCircle here
-   if none is given. Goes with the TODO over FineRing. */
-/** Play and pause, and how far he has come: the one place that says it. */
+/** Play and pause, and how far he has come: the one place that says it. Face: how it is drawn (../../PlayRing.jsx) */
 export const Hold = ({ reading, className, of, Face }) => {
   const { given, hold, goOn } = reading;
   return <PlayRing ref={hold} Face={Face} className={cx('reading__hold', className)} film={given.film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
