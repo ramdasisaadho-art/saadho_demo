@@ -131,5 +131,3 @@ export function wayOf({ from: begins, pace = 0, to, whole = LASTS }) {
 
 /** The light it is read in at an hour. */
 export const lightAt = (hour) => MOMENTS.findLast((moment) => hour >= (LIGHTS[moment] ?? 0));
-/** The words are light in it, and not ink. */
-export const isDark = (light) => MOMENTS.indexOf(light) > 2;
