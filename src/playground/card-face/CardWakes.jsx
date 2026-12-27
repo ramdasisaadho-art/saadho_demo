@@ -1,10 +1,10 @@
 import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { langOf, lengthInWords, monthOf, say, timeOf } from '#lib/talks/tell.js';
-import { FaceCard, FaceTitle } from './FaceCard.jsx';
-import { FaceRises } from './FaceRises.jsx';
-import { beginsWith } from './FaceTells.jsx';
-import { useFace } from './useFace.js';
+import { beginsWith, langOf, lengthInWords, monthOf, say, timeOf } from '#lib/talks/tell.js';
+import { FaceCard, FaceTitle } from '#sections/Talks/card/FaceCard.jsx';
+import { FaceRises } from '#sections/Talks/card/FaceRises.jsx';
+import { useFace } from '#sections/Talks/card/useFace.js';
+import { useMiddle } from './useMiddle.js';
 import './card-wakes.css';
 
 /**
@@ -14,6 +14,7 @@ import './card-wakes.css';
 export function CardWakes(props) {
   const { words } = useTalksContext();
   const face = useFace(props);
+  useMiddle(face.card);
   const { talk, isOpen, turn, door, film } = face;
   const first = beginsWith(talk);
   return (

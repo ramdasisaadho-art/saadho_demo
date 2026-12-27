@@ -5,6 +5,10 @@
      --film-h   how high the film is
    and where the film goes (.face__rest). --face-near is 1 as one comes near */
 .face {
+  /* What it stands in has its own use for the word (find-daybreak.css): here it is the brush's (BrushLine) */
+  --near: 0;
+  /* Whether one thing waits for another to be on its way */
+  --waits: 1;
   position: relative;
   display: grid;
   min-width: 0;
@@ -13,6 +17,10 @@
 
 .face:is([data-near], :has(:focus-visible)) {
   --face-near: 1;
+}
+
+.face[data-caught] {
+  --waits: 0;
 }
 
 @media (hover: hover) {
@@ -28,6 +36,8 @@
   --film-h: calc(100cqw * 9 / 16);
   /* The movement of all that changes its place, there and back */
   --turns: var(--dur-unfold) var(--ease-unfold);
+  /* …and when, on the way back, all of it has come to rest */
+  --at-rest: calc(var(--dur-unfold) + var(--dur-press));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -67,9 +77,9 @@
   transform-origin: 0 0;
   /* On its way back it lets the words go first */
   transition:
-    transform var(--turns) var(--dur-press),
-    box-shadow var(--turns) var(--dur-press),
-    border-radius var(--turns) var(--dur-press);
+    transform var(--turns) calc(var(--dur-press) * var(--waits)),
+    box-shadow var(--turns) calc(var(--dur-press) * var(--waits)),
+    border-radius var(--turns) calc(var(--dur-press) * var(--waits));
 }
 
 .is-open .face__film {

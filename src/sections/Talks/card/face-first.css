@@ -1,0 +1,103 @@
+/* The first lines of what a talk tells (FaceFirst.jsx): as many as what they stand in says, and as high (face-rises.css) */
+.face-first {
+  --question-ink: currentColor;
+  position: relative;
+  color: var(--ink-2);
+}
+
+/* As the card opens the same words stand in the same place (FaceTells), and as it closes they are there until all has
+   come to rest */
+.face-first__says {
+  max-height: calc(var(--first-lines) * var(--first-line));
+  overflow: hidden;
+  transition: visibility 0s var(--at-rest);
+}
+
+/* Its lines are those of the open card, whatever stands at their end */
+.face-first__says > * {
+  text-wrap: wrap;
+}
+
+.is-open .face-first__says {
+  visibility: hidden;
+  transition: none;
+}
+
+/* Those were read on in, and stand elsewhere: they go, and these come */
+.face[data-read-on]:not(.is-open) .face-first__says {
+  transition: none;
+  animation: face-first-comes var(--dur-fold) var(--ease-tone) var(--dur-quick) backwards;
+}
+
+@keyframes face-first-comes {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-cut] .face-first__says {
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--first-line)) no-repeat,
+    var(--first-fade) 0 100% / 100% var(--first-line) no-repeat;
+}
+
+.face-first__door {
+  position: absolute;
+  /* A finger high, over a single line too */
+  inset: -6px 0 -14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.face-first__on {
+  position: relative;
+  /* It has its own light, whatever becomes of the words before it */
+  visibility: visible;
+  color: var(--clay-600);
+  white-space: nowrap;
+  transition:
+    color var(--dur) var(--ease),
+    opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+.face-first__door > .face-first__on {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+}
+
+/* Where they are cut it stands at the end of the last line, and after them only keeps its room */
+[data-cut] .face-first__says .face-first__on {
+  visibility: hidden;
+}
+
+.is-open .face-first__on {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.face-first:has(:focus-visible) {
+  --near: 1;
+}
+
+@media (hover: hover) {
+  .face-first:has(> .face-first__door:hover) {
+    --near: 1;
+  }
+
+  .face-first:has(> .face-first__door:hover) .face-first__on {
+    color: var(--clay-700);
+  }
+}
+
+/* Without script nothing opens: all of it stands here */
+@media (scripting: none) {
+  .face-first__says {
+    max-height: none;
+    mask: none !important;
+  }
+
+  .face-first__on,
+  .face-first__door {
+    display: none;
+  }
+}

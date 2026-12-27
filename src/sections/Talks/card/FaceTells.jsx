@@ -2,19 +2,17 @@ import { SoftScroll } from '#components/SoftScroll.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkQuestion, TalkSubjects } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
-import { langOf, monthOf } from '#lib/talks/tell.js';
+import { itself, langOf, monthOf } from '#lib/talks/tell.js';
 import './face-tells.css';
-
-/** What a talk begins to tell of itself: what it was asked, or where nothing was, what it is about. */
-export const beginsWith = ({ summary, questions = [] }) => questions[0] ?? summary;
 
 /**
  * What a talk is about, to be read on the open card. It begins with what the closed one shows (beginsWith), so that is
  * the first line of it; the rest comes by light after that.
  * hasBegun: its first words are in sight on the closed card already
+ * goesOn:   only what comes after those, where they stand beside it (CardLead)
  * subjects, dated: whether they, and its month, are told here
  */
-export function FaceTells({ face, hasBegun = false, subjects = true, dated = true }) {
+export function FaceTells({ face, hasBegun = false, goesOn = false, subjects = true, dated = true, ref }) {
   const { words } = useTalksContext();
   const { talk, isOpen, told } = face;
   const { summary, questions = [], published } = talk;
@@ -25,12 +23,12 @@ export function FaceTells({ face, hasBegun = false, subjects = true, dated = tru
     </p>
   );
   return (
-    <SoftScroll className={cx('face-tells', hasBegun && 'has-begun')} on={isOpen} label={words.card.aboutTalk} ref={told}>
+    <SoftScroll className={cx('face-tells', hasBegun && 'has-begun')} on={isOpen} label={words.card.aboutTalk} ref={ref ?? told}>
       <div className="face-tells__all">
-        {first && <TalkQuestion question={first} />}
-        {said}
+        {first && !goesOn && <TalkQuestion question={itself(first)} />}
+        {(first || !goesOn) && said}
         {others.map((question) => (
-          <TalkQuestion key={question} question={question} />
+          <TalkQuestion key={question} question={itself(question)} />
         ))}
         {(subjects || dated) && (
           <div className="face-tells__last t-body-s">

@@ -1,7 +1,7 @@
-import { FaceCard, FaceTitle } from './FaceCard.jsx';
-import { FaceFirst } from './FaceFirst.jsx';
-import { FaceRises } from './FaceRises.jsx';
-import { useFace } from './useFace.js';
+import { FaceCard, FaceTitle } from '#sections/Talks/card/FaceCard.jsx';
+import { FaceFirst } from '#sections/Talks/card/FaceFirst.jsx';
+import { FaceRises } from '#sections/Talks/card/FaceRises.jsx';
+import { useFace } from '#sections/Talks/card/useFace.js';
 import './card-light.css';
 
 /**

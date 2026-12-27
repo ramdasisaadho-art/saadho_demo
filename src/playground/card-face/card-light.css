@@ -7,9 +7,8 @@
 
 .card-light .face__in {
   --pad: 18px;
-  --gap: -10px;
+  --under-film: -10px;
   --pad-top: 16px;
-  --first-room: 72px;
   --foot: 74px;
   padding-bottom: 24px;
 }
@@ -80,10 +79,6 @@
 
 .card-light .face-rises {
   padding-inline: var(--pad);
-}
-
-.card-light .face-tells__all > :first-child {
-  padding-right: var(--first-room);
 }
 
 .card-light .face__foot {

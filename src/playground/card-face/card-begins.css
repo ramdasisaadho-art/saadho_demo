@@ -1,8 +1,0 @@
-/* It begins to tell (CardBegins.jsx) */
-.card-begins .face__in {
-  --first-room: 72px;
-}
-
-.card-begins .face-tells__all > :first-child {
-  padding-right: var(--first-room);
-}

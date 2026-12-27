@@ -1,9 +1,10 @@
 import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkSubjects } from '#components/talks/TalkWords.jsx';
-import { FaceCard, FaceTitle } from './FaceCard.jsx';
-import { FaceTells } from './FaceTells.jsx';
-import { useFace } from './useFace.js';
+import { FaceCard, FaceTitle } from '#sections/Talks/card/FaceCard.jsx';
+import { FaceTells } from '#sections/Talks/card/FaceTells.jsx';
+import { useFace } from '#sections/Talks/card/useFace.js';
+import { useMiddle } from './useMiddle.js';
 import './card-beneath.css';
 
 /**
@@ -14,6 +15,7 @@ import './card-beneath.css';
 export function CardBeneath(props) {
   const { words } = useTalksContext();
   const face = useFace(props);
+  useMiddle(face.card);
   const { talk, isOpen, turn, door } = face;
   return (
     <FaceCard design="beneath" face={face} soon={props.soon} foot={<TalkSubjects talk={talk} />}>
