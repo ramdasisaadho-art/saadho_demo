@@ -4,7 +4,7 @@ import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
-import { useUnfolds } from './useUnfolds.js';
+import { useUnfolds } from '#sections/Talks/find/useUnfolds.js';
 import './subject-menu.css';
 
 const DOOR = '.subject-menu__door';
@@ -36,7 +36,7 @@ export function SubjectMenu({ way, places, open, show, label, steps, all }) {
     setTopic(chosenIn(places, open));
   }
   const rests = useRef(0);
-  useUnfolds(whole, `${now} ${topic}`);
+  useUnfolds(whole, { told: `${now} ${topic}` });
   return (
     <div className={cx('subject-menu', `menu-${way}`)} data-opened={open ? '' : undefined} data-one-by-one={oneByOne ? '' : undefined} ref={whole}>
       <ul className="subject-menu__all" aria-label={label} onKeyDown={(e) => e.target.matches(DOOR) && arrowsAlong(e, DOOR)}>

@@ -4,28 +4,34 @@ import { paceOf } from '#lib/pace.js';
 
 /** What folds goes by light, a line in this time, ms: the last first, each before what stands under it has come up to it. */
 const AWAY = 140;
+/** What was opened stands at least this far from the edges of what it slides in, in px. */
+const CLEAR = 14;
 
 /**
  * As one of several parts unfolds and another folds, what stands under them glides to its new place from where it is
  * seen; and each line of what unfolds comes only once there is room for all of it, so that no word is ever cut through.
- * whole: a ref to what they stand in. In it
+ * whole:   a ref to what they stand in. In it
  *   data-glides    each that moves; it may stand in another. Its first [data-said] says where it stands
  *   data-unfolds   what unfolds in the nearest of those: as high as what is in it, or 0
  *   data-comes     what comes in it, one after another: a number, the steps it waits after its line has room
  *   data-away      what is folding, and is no longer in the page's height
- * told:  what decides which is open
+ *   data-open      the one that is open
+ * follows: a ref to what stands under them all, outside of it, or nothing
+ * told:    what decides which is open
+ * Where they slide ([data-scrolls]), the one that opens is brought into sight on the way, its beginning first.
+ * Where all of it has room, that says `data-moves` meanwhile: its CSS cuts nothing off at its foot then.
  * The CSS of `whole` says --opens, the pace; and on what comes, --comes-from, where from; --comes, how long and how;
  * --comes-wait, ms before the first; --comes-step, ms from one to the next in a line; and --comes-by, ms from one
  * group to the next (--nth). Turned on the way, all goes on from where it is. Reduced motion: light alone.
  */
-export function useUnfolds(whole, told) {
+export function useUnfolds(whole, { follows, told }) {
   const last = useRef(told);
   const seen = useRef(null);
   const running = useRef([]);
   // Where all stands is looked at before anything changes, and so while it is being drawn
   if (told !== last.current) {
     last.current = told;
-    seen.current = whole.current?.offsetParent && look(whole.current);
+    seen.current = whole.current?.offsetParent && look(whole.current, follows?.current);
   }
 
   useLayoutEffect(() => {
@@ -33,10 +39,18 @@ export function useUnfolds(whole, told) {
     seen.current = null;
     if (!was) return;
     running.current.forEach((motion) => motion.cancel());
-    const play = (el, frames, how) => running.current.push(el.animate(frames, how));
     running.current = [];
+    const play = (el, frames, how) => {
+      const motion = el.animate(frames, how);
+      running.current.push(motion);
+      return motion;
+    };
     const root = whole.current;
-    const now = look(root);
+    const slides = root.closest('[data-scrolls]');
+    slides?.removeAttribute('data-moves');
+    const opened = [...root.querySelectorAll('[data-open]')].find((el) => el.offsetParent && !was.opened.has(el));
+    if (opened && slides) bringIntoSight(opened, slides);
+    const now = look(root, follows?.current);
     const still = prefersReducedMotion();
     const pace = paceOf(root, '--opens');
     const glide = { duration: still ? 0 : pace.ms, easing: pace.css };
@@ -56,7 +70,7 @@ export function useUnfolds(whole, told) {
       const next = all.slice(all.indexOf(part) + 1).find((el) => !part.contains(el));
       const end = ({ parts, bottom }) => (next ? parts.get(next)?.top : (parts.get(part.parentElement.closest('[data-glides]'))?.end ?? bottom)) ?? bottom;
       const box = room.getBoundingClientRect().top;
-      const has = end(was) - was.parts.get(part).top - (box - root.getBoundingClientRect().top - now.parts.get(part).top);
+      const has = end(was) - was.parts.get(part).top - (box - now.parts.get(part).top);
       const full = room.offsetHeight;
       // What lies beside, in no one's way, has its room at once
       const isBeside = getComputedStyle(room).position === 'absolute';
@@ -72,17 +86,20 @@ export function useUnfolds(whole, told) {
 
     const under = new Map(rooms.map(({ room }) => [room, underName(room)]));
 
+    const glides = [];
+    const down = follows?.current && was.under - now.under;
+    if (Math.abs(down) > 0.5) glides.push(play(follows.current, { transform: [`translateY(${down}px)`, 'none'] }, glide));
     for (const [el, y] of by) {
       // What is new comes with what it stands in
       if (!was.parts.has(el)) continue;
       const own = y - (by.get(el.parentElement.closest('[data-glides]')) ?? 0);
-      if (Math.abs(own) > 0.5) play(el, { transform: [`translateY(${own}px)`, 'none'] }, glide);
+      if (Math.abs(own) > 0.5) glides.push(play(el, { transform: [`translateY(${own}px)`, 'none'] }, glide));
     }
     for (const { room, has, full, isBeside, lines } of rooms) {
       // What folds stays where it is seen, where its part's own line is higher or lower now
       const lower = was.open.has(room) && !full ? was.open.get(room) - under.get(room) : 0;
       if (Math.abs(lower) > 0.5) play(room, { transform: [`translateY(${lower}px)`, `translateY(${lower}px)`] }, glide);
-      if (!isBeside && Math.abs(full - has) > 0.5 && (full || was.open.has(room))) play(room, { clipPath: [`inset(-20px -40px ${full - has}px)`, 'inset(-20px -40px 0)'] }, glide);
+      if (!isBeside && Math.abs(full - has) > 0.5 && (full || was.open.has(room))) glides.push(play(room, { clipPath: [`inset(-20px -40px ${full - has}px)`, 'inset(-20px -40px 0)'] }, glide));
       for (const { el, delay, from, comes: { ms, css } } of lines) play(el, { opacity: [0, 1], translate: [still ? '0 0' : from, '0 0'] }, { duration: ms, easing: css, delay: still ? 0 : delay, fill: 'backwards' });
     }
     for (const el of root.querySelectorAll('[data-away] [data-comes]')) {
@@ -90,22 +107,29 @@ export function useUnfolds(whole, told) {
       const { light, needs } = was.light.get(el);
       play(el, { opacity: [light, 0] }, { duration: AWAY, delay: still ? 0 : Math.max(0, pace.timeAt(1 - needs(roomLeft(el))) * pace.ms - AWAY), fill: 'both' });
     }
-  }, [whole, told]);
+
+    // What it slides in is as low at once as it is going to be, and would cut off what is still under that
+    if (!slides || !glides.length || root.getBoundingClientRect().bottom > slides.getBoundingClientRect().bottom) return;
+    slides.setAttribute('data-moves', '');
+    Promise.all(glides.map(({ finished }) => finished)).then(() => slides.removeAttribute('data-moves'), () => {});
+  }, [whole, follows, told]);
 }
 
-/** Where all of it is seen just now: { parts: each that glides, bottom, open: the rooms that are, and how far under the name, light: of all that is there to be seen }. */
-function look(root) {
-  const base = root.getBoundingClientRect();
+/** Where all of it is seen just now, in the window: { parts: each that glides, bottom, under: what follows, opened: those that are,
+    open: their rooms, and how far under the name, light: of all that is there to be seen }. */
+function look(root, follows) {
   const isThere = (el) => el.offsetParent && !el.parentElement.closest('[data-away]');
   const seen = (which) => [...root.querySelectorAll(which)].filter(isThere);
   return {
     parts: new Map(
       seen('[data-glides]').map((el) => {
         const { top, bottom } = el.getBoundingClientRect();
-        return [el, { top: top - base.top, end: bottom - base.top, said: (el.querySelector('[data-said]') ?? el).getBoundingClientRect().top - base.top }];
+        return [el, { top, end: bottom, said: (el.querySelector('[data-said]') ?? el).getBoundingClientRect().top }];
       }),
     ),
-    bottom: base.height,
+    bottom: root.getBoundingClientRect().bottom,
+    under: follows?.getBoundingClientRect().top,
+    opened: new Set(seen('[data-open]')),
     open: new Map(seen('[data-unfolds]').filter((room) => room.offsetHeight).map((room) => [room, underName(room)])),
     light: new Map(
       seen('[data-comes]').map((el) => {
@@ -134,3 +158,11 @@ function roomsOf(el) {
 
 /** Of what is folding, the room that does: the outermost. */
 const roomLeft = (el) => roomsOf(el).findLast((room) => [...room.children].some((one) => one.matches('[data-away]') && one.contains(el)));
+
+function bringIntoSight(el, room) {
+  const [box, view] = [el.getBoundingClientRect(), room.getBoundingClientRect()];
+  const under = box.bottom - view.bottom + CLEAR;
+  const over = box.top - view.top - CLEAR;
+  if (over < 0) room.scrollTop += over;
+  else if (under > 0) room.scrollTop += Math.min(under, over);
+}

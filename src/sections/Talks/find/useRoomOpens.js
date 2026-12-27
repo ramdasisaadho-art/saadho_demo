@@ -15,13 +15,16 @@ export function useRoomOpens({ lines, follows, ground, told }) {
   const last = useRef(null);
   useLayoutEffect(() => {
     if (!lines.current) return;
-    const height = lines.current.offsetHeight;
-    const was = last.current;
-    last.current = { height, motion: was?.motion };
     const say = (name, px) => ground?.current.style.setProperty(name, `${Math.round(px)}px`);
-    say('--unfolds', height);
-    const el = follows.current;
-    if (was && was.height !== height && !prefersReducedMotion()) {
+    const look = () => {
+      const { offsetHeight: height, offsetWidth: width } = lines.current;
+      const was = last.current;
+      if (was?.height === height && was.width === width) return;
+      last.current = { height, width, motion: was?.motion };
+      say('--unfolds', height);
+      // In another width they are of another height, and that is no movement
+      if (!was || was.width !== width || prefersReducedMotion()) return;
+      const el = follows.current;
       const seen = new DOMMatrix(getComputedStyle(el).transform).m42;
       const by = was.height - height + seen;
       was.motion?.cancel();
@@ -30,12 +33,10 @@ export function useRoomOpens({ lines, follows, ground, told }) {
       const motion = el.animate({ transform: [`translateY(${by}px)`, 'none'] }, { duration: pace.ms, easing: pace.css });
       last.current.motion = motion;
       motion.finished.then(() => say('--folds', 0), () => {});
-    }
-    // In another width they are of another height
-    const watch = new ResizeObserver(() => {
-      last.current.height = lines.current.offsetHeight;
-      say('--unfolds', last.current.height);
-    });
+    };
+    look();
+    // One of their topics may unfold by itself
+    const watch = new ResizeObserver(look);
     watch.observe(lines.current);
     return () => watch.disconnect();
   }, [lines, follows, ground, told]);

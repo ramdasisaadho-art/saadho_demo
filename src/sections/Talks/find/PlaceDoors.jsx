@@ -3,51 +3,48 @@ import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { arrowsAlong } from './arrowsAlong.js';
-import { PlaceLines } from './PlaceLines.jsx';
-import { useGlides } from './useGlides.js';
+import { PlaceTopics } from './PlaceTopics.jsx';
+import { useOpenPlace } from './useOpenPlace.js';
 import './place-doors.css';
 
 const DOOR = '.place-doors__door';
 
 /**
- * The five places, each a door: its name with a small sign that turns as it opens, and under it in a few words what is in
- * it. One is open at a time, and its lines (PlaceLines) unfold: under the row, where all five have room beside each
- * other; else they stand one under another, and it unfolds in its place.
+ * The five places, one under another, each a door: its name, and beside it in a few words what is in it. One is open at
+ * a time: the few words give way to its topics and their subjects (PlaceTopics), which stand where those stood, as in a
+ * book's index. The sign that it opens comes with the hand; a finger has it always.
  * places:  [{ name, hint, topics }] (inPlaces.js, `byPlace`);  open: the name of the open one, or null
- * show(name): the press on one;  label: what they are, read aloud
- * follows: a ref to what stands under them, which goes down for the lines (useGlides)
- * Its home says the colours, --door-name, --door-hint, --door-on and those of the lines; the pace, --opens; and --after,
- * the room under the lines. Each place has its number, --nth, for a home where they come one after another
+ * show(name): the press on one;  label: what they are, read aloud;  all: PlaceTopics.jsx
+ * follows: a ref to what stands under them, which goes down for what unfolds (useUnfolds)
+ * Its home says the colours, --door-name, --door-hint, --door-on and those of the topics; the pace, --opens; and --after,
+ * the room under what unfolds. Each place has its number, --nth, for a home where they come one after another
  */
-export function PlaceDoors({ places, open, show, label, follows, className, ref }) {
+export function PlaceDoors({ places, open, show, label, all, follows, className, ref }) {
   const own = useRef(null);
   const whole = ref ?? own;
   const id = useId();
-  const look = useGlides(whole, { follows, told: open });
-  const press = (name) => {
-    look();
-    show(name);
-  };
+  const topicsOf = useOpenPlace(whole, { places, open, follows });
   return (
-    <div className={cx('place-doors', className)} ref={whole}>
-      <ul className="place-doors__all" aria-label={label} style={{ '--places': places.length }} onKeyDown={(e) => e.target.matches(DOOR) && arrowsAlong(e, DOOR)}>
+    <div className={cx('place-doors', className)} data-opened={open ? '' : undefined} ref={whole}>
+      <ul className="place-doors__all" aria-label={label} onKeyDown={(e) => e.target.matches(DOOR) && arrowsAlong(e, DOOR)}>
         {places.map((place, i) => {
           const { name, hint } = place;
           const isOpen = name === open;
+          const topics = topicsOf(place);
           return (
             <li key={name} className="place-doors__one" style={{ '--nth': i }} data-glides data-open={isOpen || undefined}>
-              <button type="button" className="place-doors__door" aria-expanded={isOpen} aria-controls={`${id}-${i}`} data-first={!i || undefined} onClick={() => press(name)}>
-                <span className="place-doors__name t-body">
+              <button type="button" className="place-doors__door" aria-expanded={isOpen} aria-controls={`${id}-${i}`} data-first={!i || undefined} onClick={() => show(name)}>
+                <span className="place-doors__name t-body" data-said>
                   <span className="place-doors__said">
                     {name}
                     <BrushLine />
                   </span>
                 </span>
-                <PenIcon name="down" />
                 <span className="place-doors__hint t-meta">{hint}</span>
+                <PenIcon name="down" />
               </button>
-              <div className="place-doors__lines" id={`${id}-${i}`} data-unfolds>
-                <PlaceLines places={[place]} open={isOpen ? name : null} />
+              <div className="place-doors__room place-topics__room" id={`${id}-${i}`} data-unfolds>
+                {topics && <PlaceTopics {...topics} all={all} />}
               </div>
             </li>
           );

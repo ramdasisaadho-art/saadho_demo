@@ -5,7 +5,6 @@ import { byPlace } from '#sections/Talks/find/inPlaces.js';
 import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
 import { SubjectMenu } from './SubjectMenu.jsx';
 import './menu-on-paper.css';
-import './menu-index.css';
 import './menu-brush.css';
 import './menu-columns.css';
 import './menu-first.css';
@@ -15,7 +14,7 @@ import { INDEX, words } from './subjects.js';
 /**
  * The menu as its two homes show it: on the paper out of the pill, which grows for it (bar/PebbleSubjects.jsx), and on the
  * night of the talks' head (find/TagsBeads.jsx).
- * way: one of the five, or 'today', the site's own;  place, chosen: the state;  go(state): a press;  on: its ground
+ * way: 'index', the site's own, or one of the four that were tried beside it;  place, chosen: the state;  go(state): a press;  on: its ground
  */
 export function MenuOnPaper({ way, place = null, chosen = null, on, go }) {
   const own = useRef(null);
@@ -29,10 +28,10 @@ export function MenuOnPaper({ way, place = null, chosen = null, on, go }) {
   return (
     <div className={`on-paper on-paper--${on === 'night' ? 'night' : 'sheet'}`} ref={own}>
       {on !== 'night' && <div className="on-paper__sheet" ref={paper} />}
-      {way === 'today' ? (
-        <PlaceDoors places={places} open={place} show={show} label={words.search.subjects} />
+      {way === 'index' ? (
+        <PlaceDoors places={places} open={place} show={show} label={words.search.subjects} all={words.subjects.all} />
       ) : (
-        <SubjectMenu way={way} places={places} open={place} show={show} label={words.search.subjects} steps={way === 'first'} all={words.subjects.all ?? 'All'} />
+        <SubjectMenu way={way} places={places} open={place} show={show} label={words.search.subjects} steps={way === 'first'} all={words.subjects.all} />
       )}
     </div>
   );

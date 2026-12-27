@@ -36,7 +36,7 @@ export function EverySubject({ home, isOpen = false, place = null, chosen = null
     return (
       <div className="every-subject every-subject--words">
         <PlaceWords places={places} open={place} show={show} label={words.search.subjects} />
-        <PlaceLines places={places} open={place} />
+        <PlaceLines places={places} open={place} all={words.subjects.all} />
       </div>
     );
   }
@@ -45,7 +45,7 @@ export function EverySubject({ home, isOpen = false, place = null, chosen = null
     const open = place ?? (home === 'beside' ? words.places[0].name : null);
     return (
       <div className="every-subject every-subject--paper">
-        <PlaceDoors places={byPlace(index, words.places)} open={open} show={home === 'beside' ? go : show} label={words.search.subjects} className={LIES[home]} />
+        <PlaceDoors places={byPlace(index, words.places)} open={open} show={home === 'beside' ? go : show} label={words.search.subjects} all={words.subjects.all} className={LIES[home]} />
       </div>
     );
   }
