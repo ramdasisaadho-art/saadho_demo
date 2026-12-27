@@ -195,7 +195,7 @@ design isn't listed there.
     `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
     height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
     stays. `--valley` is the painting, for a background.
-- **`Filters`**: is always there, once, at the top of the list and as wide as it, and draws nothing until it is opened: give
+- **`Filters`**: is there, once, wherever something can open it (the head's or the bar's "Every subject", unless both have their own way), at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
   page may stand where it is. The word that opens it, at the end of the count's line, is `FiltersLine`: one door, "Subjects,
   language, length", or what is set of the last two; so what opens has all three. Or its own `Filters.Line`: given all of the
