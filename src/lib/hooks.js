@@ -28,6 +28,9 @@ export function useMediaQuery(query) {
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }
 
+/** Whether someone has asked for reduced motion, as it is drawn (for script that is run by a press: prefersReducedMotion, motion.js). */
+export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)');
+
 /** Current time, refreshed every `intervalMs`. Slow on purpose: no ticking seconds. */
 export function useNow(intervalMs = 30000) {
   const [now, setNow] = useState(() => new Date());
