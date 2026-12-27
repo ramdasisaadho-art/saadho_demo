@@ -1,0 +1,53 @@
+/* His words in the place of what is told of the talk (said.jsx). The place is as high as the higher of the two, so nothing moves */
+.row-told {
+  display: grid;
+  width: 100%;
+}
+
+.row-told > * {
+  grid-area: 1 / 1;
+  align-content: start;
+  min-width: 0;
+}
+
+.row-told__it {
+  display: grid;
+  gap: 12px;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.row-said {
+  --lines: 3;
+  display: grid;
+  padding-top: 4px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row-said,
+.is-on-film > .row-told__it {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.is-on-film > .row-said {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}
+
+@media (hover: hover) {
+  /* The word over them answers for them */
+  .opening-row:has(.row-said:hover) .in-line {
+    --near: 1;
+  }
+}
+
+@container (max-width: 520px) {
+  .row-said {
+    --lines: 5;
+  }
+}

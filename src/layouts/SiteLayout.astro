@@ -65,5 +65,9 @@ const { nav, footer } = await readNav(section);
       {/* Where SiteChrome puts the phone menu and the bottom bar, last on the page */}
       <div id="site-end"></div>
     </div>
+    {/* A clicking wheel glides in Safari, on every page; without this line it is the browser's own */}
+    <script>
+      import '#lib/softWheel.js';
+    </script>
   </body>
 </html>

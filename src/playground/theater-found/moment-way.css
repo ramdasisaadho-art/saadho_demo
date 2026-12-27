@@ -1,0 +1,39 @@
+/* The way into the theater at the end of a moment (MomentWay.jsx) */
+.moment-way {
+  --pen: 18px;
+  display: grid;
+  place-items: center end;
+  width: 44px;
+  min-height: 44px;
+  /* The room between it and the words is its own */
+  margin-left: -14px;
+  padding-right: 12px;
+  border-radius: var(--r-sm);
+  color: color-mix(in srgb, var(--clay-600) 72%, transparent);
+  transition:
+    color var(--dur) var(--ease-tone),
+    background-color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moment-way:focus-visible {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .moment-way:hover {
+    background: color-mix(in srgb, var(--clay-600) 8%, transparent);
+    color: var(--clay-600);
+  }
+}
+
+.found-parts__moments:has(.moment-way--whole) {
+  --way-from: 2;
+  --way-room: 30px;
+}
+
+/* Nothing between the words and it */
+.moment-way--whole {
+  width: 100%;
+  margin-left: 0;
+}

@@ -1,0 +1,11 @@
+/* The linked talks as they stand on a talk's page (Rows.jsx; there: next-opens.css, talk-page.css) */
+.linked {
+  --words-w: min(100%, 720px);
+  --part-space: 32px;
+  padding-bottom: 72px;
+}
+
+/* A film that has gone over into the theater leaves its room as it was (useLift.js); its square is a cut in it */
+.linked .opening-row__film > .film[data-lifted] {
+  aspect-ratio: auto;
+}

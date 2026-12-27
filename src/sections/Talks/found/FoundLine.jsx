@@ -18,12 +18,13 @@ export function leadOf({ kind, at }, { found: { card } }) {
  * The words that were found, as they stand in the talk or in what is written of it: two lines, cut between two words,
  * and over them, in a word, what they are. Where that needs no saying they have its line too.
  * tells:    { kind, text, marks, at } (told.js)
+ * lead:     what stands over them in the place of that word; null: nothing
  * children: what stands at the end of the last line there is room for, whether words reach it or not (--end-room is kept)
  */
-export function FoundLine({ tells, id, className, children }) {
+export function FoundLine({ tells, lead: given, id, className, children }) {
   const { words } = useTalksContext();
   const { kind, text, marks } = tells;
-  const lead = leadOf(tells, words);
+  const lead = given === undefined ? leadOf(tells, words) : given;
   const cut = useCutToFit(text, lead ? 140 : 210);
   return (
     <div className={cx('found-line', `found-line--${kind}`, className)}>
@@ -31,7 +32,7 @@ export function FoundLine({ tells, id, className, children }) {
         <span className="found-line__text" ref={cut.ref}>
           {lead && (
             <span className="found-line__lead t-meta">
-              {kind === 'question' && <Ornament name="flame" className="found-line__flame" />}
+              {!given && kind === 'question' && <Ornament name="flame" className="found-line__flame" />}
               {lead}{' '}
             </span>
           )}
