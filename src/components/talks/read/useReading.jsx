@@ -9,9 +9,9 @@ import { useFindIn } from './useFindIn.js';
  * All that a design of "Read what is said" is given (README.md), whatever it looks like.
  * said:  the languages there are: [{ language, isRaw, begins: the first sentence }];  built: their lines, as the page was built with them
  * film:  { isOn, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock }
- * asked: { q, at } from a search, or null;  share: see useShare, or undefined
+ * asked: { q, at } from a search, or null;  share, shareTalk: useShare's, for a line and for the talk, or undefined
  */
-export function useReading({ said, built, film, asked, share }) {
+export function useReading({ said, built, film, asked, share, shareTalk }) {
   const { words } = useTalksContext();
 
   // The words are in the page once, in its HTML: they are read from there when a design first wants them
@@ -81,5 +81,6 @@ export function useReading({ said, built, film, asked, share }) {
     },
     asked,
     share,
+    shareTalk,
   };
 }

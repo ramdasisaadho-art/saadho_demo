@@ -81,7 +81,8 @@ const makeYield = (button) => {
  * The share panel's place and its way: out of the button that was pressed and back into it. All of it is CSS
  * transitions between two states (share-panel.css), so turned halfway it goes on from where it is; this measures
  * the button and says where in the panel it lies. It stands on the edges of the column the button is in
- * ([data-share-in]), as far beyond them as --bleed.
+ * ([data-share-in]), as far beyond them as --bleed. Where nothing scrolls (data-share-in="screen", a sheet over the page) it keeps
+ * within the window: as low as at any button, or up from the window's foot.
  *
  * panel:  a ref to the panel. In it, .share-panel__sign-place and .share-panel__title are what comes from the button's own
  *         sign and word, [data-first] what the keyboard comes to
@@ -103,7 +104,8 @@ export function useSharePanel(panel, { button, isLine, onEnd }) {
       if (!by.width) return;
       const set = (values) => Object.entries(values).forEach(([name, px]) => el.style.setProperty(`--${name}`, `${px.toFixed(2)}px`));
       const screen = document.documentElement.clientWidth;
-      const column = (button.closest('[data-share-in]') ?? document.body).getBoundingClientRect();
+      const within = button.closest('[data-share-in]') ?? document.body;
+      const column = within.getBoundingClientRect();
       set({ screen, column: column.width });
       const [w, h] = [el.offsetWidth, el.offsetHeight];
       const css = getComputedStyle(el);
@@ -119,7 +121,7 @@ export function useSharePanel(panel, { button, isLine, onEnd }) {
         if (isLine) {
           top = sign.top + sign.height / 2 - signY;
           top = Math.max(parseFloat(css.scrollMarginTop), Math.min(window.innerHeight - parseFloat(css.scrollMarginBottom) - h, top));
-        }
+        } else if (within.dataset.shareIn === 'screen') top = Math.max(EDGE, Math.min(window.innerHeight - EDGE - h, top));
         now.current.at = { x: Math.max(EDGE, Math.min(screen - w - EDGE, left)) + window.scrollX, y: top + window.scrollY };
         set(now.current.at);
       }

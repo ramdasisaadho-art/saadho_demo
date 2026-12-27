@@ -25,6 +25,7 @@ It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` show
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
+| `shareTalk(button)` | shares the talk, on the same panel; `undefined` while that is switched off |
 | `talk` | the talk: its `title`, how long it is (`seconds`) |
 | `page` | `{ film, about, sill, isLow, isAlone, setAlone(true) }`: refs to the film and to what the talk is about, for a movement; the place under the film that stays, for `ToNow`; the film stays and is as small as it gets; and the film and what is said alone on the page (below) |
 
@@ -86,7 +87,8 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
   back. `setAlone(false)` brings it back where the reader was. Give a way out, and let Esc be one. For the header's
   place too: `useNavGives` (`src/nav/useNavGives.js`).
 - **What the share panel comes to lie over gives way to it,** so that no line is cut in two: `data-yields="lines"` on a line of
-  what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it.
+  what is said, `data-yields` on anything small (`../useSharePanel.js`). `SaidLines` has it. It stands on the edges of what has
+  `data-share-in` round its button; on a sheet, which doesn't scroll, that says `data-share-in="screen"`, and it keeps within the window.
 
 ## Reading on a sheet over the page
 
@@ -118,11 +120,18 @@ has no `transition: color` of its own, which would lag behind: how lit or how ne
 What the page's own way is made of (`sheet/FlowSheet.jsx`), and the playground's `reading-sky` has other designs of. The film, one row at its
 foot, the words, and the footer's valley, which nothing lies on.
 
-- `Room` draws it. The row has three groups: for the words (`find`, the other language) at the film's left edge, the ring between its arrows
-  exactly in the middle, and how far he has come at the right edge. The ring never moves: the sides are as wide as each other, and what
-  changes its length (a language's name, the time) grows into the room between them. It goes by its own width, not the window's: under
-  560px the magnifier says it alone; under 440px the language stands at the right edge, in place of the time. What comes and goes (the
-  field that finds, the ways back) has places of its own at the words' head and foot. Its measures are at the top of `room.css`.
+- `Room` draws it, with what is pressed in two groups: one for the film (sharing the talk, the ring between its arrows, how far he has come),
+  one for his words (`find`, the other language).
+  - Where the words stand beside the film each has its own place. The film's is the row at its foot: sharing at the left edge, the time at
+    the right. The words' is the head of their column, on the line of the way out; the field that finds opens in its place, out of the
+    magnifier, and the other language gives way to it.
+  - Where they run under the film the row lies right over them and holds both: sharing and the time at the left, the language and the
+    magnifier at the right, and the field opens under it.
+  - The ring is exactly in the middle and never moves: the sides are as wide as each other, and what changes its length (a language's name,
+    the time) grows into the room between them. The row goes by its own width, not the window's: under 600px its signs stand without their
+    words; under 440px the time has no end, and beside sharing and another language it isn't told.
+  - Both go to rest while one only listens. With sharing switched off the time takes its place at the left edge.
+  - What comes and goes (the field, the ways back) has places of its own at the words' head and foot. The measures are at the top of `room.css`.
 - `useFlow`: words that run through the room; `Said` and `Sentence` are those words. The lit one rests at one height (`--rest`); the first of
   them begin higher, and one too long for the room ends where it can still be read (`--holds`). How they move is `useWordsAlong`.
 - `useHere`, `useOpenRoom`: one place in the talk for the film and the words, so that they never part by accident:
