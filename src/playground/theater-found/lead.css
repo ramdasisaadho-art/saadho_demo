@@ -1,0 +1,36 @@
+/* The line over what is quoted, with something to press in it (Lead.jsx) */
+.way-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.way-lead__says {
+  display: flex;
+  align-items: center;
+}
+
+.way-lead__flame {
+  margin-right: 8px;
+}
+
+/* No higher for it: a finger's height reaches out over the lines' own */
+.way-lead .way-lead__theater {
+  --pen: 17px;
+  position: relative;
+  z-index: 1;
+  gap: 8px;
+  min-height: 0;
+  color: var(--clay-600);
+}
+
+.way-lead .way-lead__theater::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px -8px;
+}
+
+.found-line :is(.way-lead, .way-lead__says) {
+  min-height: var(--line);
+}
