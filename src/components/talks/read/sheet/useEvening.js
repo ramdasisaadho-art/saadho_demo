@@ -24,10 +24,12 @@ export function useEvening({ sheet, place, film }) {
   const held = useRef(null);
   const aim = useRef('');
 
+  /** Drawn at once, and with it all that was waiting to be drawn, which may take the sheet away. Returns whether it is still there. */
   const become = useCallback((next) => {
     now.current = next;
     flushSync(() => set(next));
-  }, []);
+    return Boolean(sheet.current);
+  }, [sheet]);
 
   /** Where the film goes, from where it lies on the page. */
   const measured = useCallback(() => {
@@ -52,11 +54,12 @@ export function useEvening({ sheet, place, film }) {
   }, [film]);
 
   const fall = useCallback(() => {
-    if (now.current === 'evening') return;
+    // One that has gone since it was asked for would hold the page, with nobody there to let it go
+    if (now.current === 'evening' || !sheet.current) return;
     const isNew = now.current === 'day';
     const box = film.current;
     held.current = holdPage([sheet.current, box]);
-    become('evening');
+    if (!become('evening')) return;
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
         if (now.current !== 'evening') return;
@@ -80,7 +83,7 @@ export function useEvening({ sheet, place, film }) {
     if (now.current !== 'evening') return;
     const box = film.current;
     held.current.reach();
-    become('leaving');
+    if (!become('leaving')) return;
     let gone;
     if (prefersReducedMotion()) {
       gone = box.style.transform ? box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: 'ease' }).finished.then(putDown) : null;

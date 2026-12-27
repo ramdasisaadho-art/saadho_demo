@@ -42,13 +42,14 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   const open = (byKeys = false) => {
     const isNew = evening.is === 'day';
     evening.fall();
+    if (!sheet.current) return; // it has gone in the same moment (useEvening.js)
     hold.current.focus({ preventScroll: true, focusVisible: byKeys });
     if (isNew) opened?.();
   };
   const leave = (byKeys) => {
     if (find.isOpen && find.isOwn) find.close();
     evening.leave();
-    button.current.focus({ preventScroll: true, focusVisible: byKeys });
+    button.current?.focus({ preventScroll: true, focusVisible: byKeys });
   };
 
   const openNow = useRef(null);
