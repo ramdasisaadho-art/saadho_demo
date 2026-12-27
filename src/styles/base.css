@@ -91,21 +91,18 @@ ol {
   list-style: none;
 }
 
-/* TODO(style, mid): where the ring has to lie round something else it is drawn again by hand, in the same 2px clay (6px radius, an offset of its own):
-   components/soft-scroll.css, components/talks/{talk-row,share-panel (two),about/door-button,read/sheet/sentence}.css, sections/Talks/{go-on,find/ways,
-   bar/pebble-years,bar/search-paper-found}.css, forms/choice-list.css, sections/Mantra/mantra-mandala.css (three, in the section's accent). A ring drawn so also misses the gold rule for dark
-   grounds below. Add `--focus-ring: 2px solid var(--clay-500)` (and a gold twin for `[data-nav='dark']`) to theme.css, use it in all of them
-   and in the rule here: one place for width, colour and radius, and the ring is found on the night too. */
+/* The keyboard's ring. Where it has to lie round something else than what has the focus, that says `outline: var(--focus-ring)`
+   with an offset of its own; where it wants another colour, `outline-color` is enough */
 :focus-visible {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 /* On a dark ground (the ones the header turns light over, data-nav="dark") the clay ring is too
    faint to find, so it takes the gold the night's own labels are lit in */
-[data-nav='dark'] :focus-visible {
-  outline-color: var(--ochre);
+[data-nav='dark'] {
+  --focus-ring: 2px solid var(--ochre);
 }
 
 ::selection {

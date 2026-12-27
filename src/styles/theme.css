@@ -119,7 +119,8 @@
   --line-strong: #d2c1aa;
   --line-dark: color-mix(in srgb, var(--on-dark) 16%, transparent);
   --edge-soft: rgba(120, 90, 60, 0.08);  /* a faint warm edge where glass or a card meets the page */
-  --ring-focus: 0 0 0 4px color-mix(in srgb, var(--clay-500) 12%, transparent);  /* a form field you're typing in */
+  --focus-ring: 2px solid var(--clay-500);  /* round what the keyboard is on (base.css: gold on a dark ground) */
+  --ring-focus: 0 0 0 4px color-mix(in srgb, var(--clay-500) 12%, transparent);  /* the soft halo of a field you're typing in */
 
   /* Over photos */
   --shade: #140e0a;  /* deep warm shade: scrims and glows that lift cream text off a photo */
