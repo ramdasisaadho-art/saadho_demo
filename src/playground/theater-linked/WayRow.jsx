@@ -77,12 +77,17 @@ export function WayRow({ talk, version, want, onGo }) {
     was.current = lift.is;
   }, [lift.is]);
 
-  // To the state that is asked for, by what a visitor would press
+  // To the state that is asked for, by what a visitor would press; it isn't told as one of their presses
+  const isAsked = useRef(false);
   const { where, at, isOpen: opens, isHeld = false } = want;
   useEffect(() => {
     let isLeft = false;
     let looks;
-    const press = () => holder.current.parentElement.querySelector('.opening-row__turn').click();
+    const press = () => {
+      isAsked.current = true;
+      holder.current.parentElement.querySelector('.opening-row__turn').click();
+      isAsked.current = false;
+    };
     // Not while React is drawing, nor before there are letters
     document.fonts.ready.then(() => {
       if (isLeft) return;
@@ -116,7 +121,7 @@ export function WayRow({ talk, version, want, onGo }) {
 
   const turn = () => {
     setOpen(!isOpen);
-    onGo?.('rest', !isOpen);
+    if (!isAsked.current) onGo?.('rest', !isOpen);
   };
   const given = { talk, film, pieces, isOpen, isOn: film.isOn, enter, way: wayIn };
   return (

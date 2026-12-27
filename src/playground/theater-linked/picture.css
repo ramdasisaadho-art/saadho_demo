@@ -26,7 +26,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 20%, color-mix(in srgb, var(--shade) 82%, transparent));
+  background: linear-gradient(transparent 42%, color-mix(in srgb, var(--shade) 86%, transparent) 88%);
   opacity: 0;
   transition: opacity var(--dur-draw) var(--ease-tone);
 }

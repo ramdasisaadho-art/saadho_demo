@@ -4,7 +4,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: 0.95em;
+  column-gap: 0.8em;
   overflow-x: clip;
 }
 
@@ -24,7 +24,7 @@
 .in-line::before {
   content: '·';
   position: absolute;
-  left: -0.62em;
+  left: -0.54em;
   color: var(--ink-3);
 }
 

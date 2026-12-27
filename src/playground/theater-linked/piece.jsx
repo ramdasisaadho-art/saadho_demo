@@ -33,7 +33,7 @@ export default {
     said:
       'Play the video in its row: what he is saying runs under it, sentence by sentence, as on a talk’s own page, and a press on it leads to the theater, where all of it runs. Before it plays, only the word “Theater” stands under the title of an open row. What the talk is about is not to be read while he speaks.',
   },
-  tile: { state: 'open', width: 1130, height: 1000 },
+  tile: { state: 'open', width: 1024, height: 860 },
   on: ['paper'],
   plays: ['closed', 'in the theater'],
   states: {
