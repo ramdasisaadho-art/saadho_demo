@@ -59,7 +59,7 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
 /** What is for the film: sharing the talk, the ring between its arrows, and how far he has come. The ring is in the middle; where the rest
     stands is the stylesheet's, and what changes its length grows into the room between. */
 function Row({ open: { reading, step, canStep }, labels }) {
-  const { shareTalk } = reading.given;
+  const { shareTalk, PlayFace = OpenCircle } = reading.given;
   return (
     <div className="reading-sky__row reading__hand" data-share-in="screen">
       <div className="reading-sky__for-film">
@@ -68,7 +68,7 @@ function Row({ open: { reading, step, canStep }, labels }) {
       </div>
       <div className="reading-sky__hold" data-yields>
         <Arrow by={-1} label={labels.before} isOut={!canStep(-1)} onPress={step} />
-        <Hold reading={reading} Face={OpenCircle} />
+        <Hold reading={reading} Face={PlayFace} />
         <Arrow by={1} label={labels.next} isOut={!canStep(1)} onPress={step} />
       </div>
     </div>

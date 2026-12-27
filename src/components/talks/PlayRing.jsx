@@ -9,18 +9,18 @@ import './play-ring.css';
 const RIPPLE = { opacity: [0.9, 0.5, 0], scale: ['1', 'calc(1 + 0.32 * var(--motion))', 'calc(1 + 0.6 * var(--motion))'] };
 
 /**
- * Play and pause. The button owns the press, light and progress shared by both drawings.
- * The bead goes round once in a talk, and the ring breathes as he speaks.
+ * Play and pause. The button owns the press, light and progress shared by the drawings.
  *
  * film:    { isPlaying, isWaiting, isOver, isOn, second }, as a page has it (usePlaying)
  * of:      how long the talk is, in seconds
  * words:   { play, pause, again }, read aloud: what a press does
  * onPress: () => void
- * Face:     the drawing inside the button, given the film and the movement of its bead
+ * Face:    the drawing, given playback mode and progress. Its buttonStyle may set the ground and corners.
  * Where it stands is the parent's to say, and its size and colours (play-ring.css).
  */
 export function PlayRing({ film, of, words, onPress, className, ref, Face = FineRing }) {
   const { isOn, isPlaying, isWaiting, isOver, second } = film;
+  const mode = isOver ? 'stopped' : isPlaying ? 'playing' : isOn || second > 0 ? 'paused' : 'ready';
   const ring = useRef(null);
   const ripples = useRef([]);
   const turn = useRef(0);
@@ -50,7 +50,7 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face = Fine
         isAway && 'is-away',
         className,
       )}
-      style={{ '--at': at }}
+      style={{ '--at': at, ...Face.buttonStyle }}
       aria-label={isPlaying ? words.pause : isOver ? words.again : words.play}
       onClick={press}
     >
@@ -61,14 +61,15 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face = Fine
         <span key={n} className="play-ring__ripple" ref={(el) => void (ripples.current[n] = el)} />
       ))}
       <span className="play-ring__all" ref={ring}>
-        <Face film={film} isLed={isLed} isRound={isRound} arrive={arrive} />
+        <Face mode={mode} isLed={isLed} isRound={isRound} arrive={arrive} />
       </span>
     </button>
   );
 }
 
 /** The fine line and bead used by the older evening study. */
-function FineRing({ film: { isPlaying }, arrive }) {
+function FineRing({ mode, arrive }) {
+  const isPlaying = mode === 'playing';
   const sign = useRef(null);
   // Reduced motion: the sign doesn't change its shape, it is another, and its light comes up
   const was = useRef(isPlaying);

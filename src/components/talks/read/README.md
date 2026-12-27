@@ -40,7 +40,8 @@ word's the same way (`sheet/useWordLight.js`).
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come; `pace`: how long a way to a line takes, in ms, else as the browser does it.
-- `PlayRing` (`../PlayRing.jsx`) handles play, pause and replay. The reader passes `Face={OpenCircle}` through `Hold`.
+- `PlayRing` (`../PlayRing.jsx`) handles play, pause and replay. The reader passes `PlayFace` through `Hold`, defaulting to `OpenCircle`.
+  A study can change just the drawing with `{ PlayFace: ClaySeal }` in `talk.read` (`?read=clay-seal`).
   The opening and its gold bead follow the talk together. The bead rests there on pause, and the strokes meet briefly
   in a square when the talk ends. The button's size and colours are in `play-ring.css`, the drawing's motion in `open-circle.css`.
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds

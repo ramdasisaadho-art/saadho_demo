@@ -19,14 +19,15 @@
   position: relative;
   width: var(--size, 52px);
   height: var(--size, 52px);
-  border-radius: 50%;
   /* A sign is drawn as a ground, which a chosen contrast would take away */
   forced-color-adjust: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.play-ring:focus-visible {
-  border-radius: 50%;
+.play-ring,
+.play-ring:focus-visible,
+.play-ring__ripple {
+  border-radius: var(--play-ring-corner, 50%);
 }
 
 :where(.play-ring) span {
