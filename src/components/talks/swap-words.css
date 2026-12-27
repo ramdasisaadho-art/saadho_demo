@@ -4,6 +4,10 @@
   text-align: start;
 }
 
+.swap-words--centred {
+  text-align: center;
+}
+
 /* What goes goes first, so the two are never read over each other */
 .swap-words > * {
   grid-area: 1 / 1;

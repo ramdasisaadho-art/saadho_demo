@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
-import { afterTransitions } from '#lib/motion.js';
 import { startAt, timesOf } from '#lib/talks/times.js';
+import { useLeap } from '#sections/Talks/more/useLeap.js';
 import { useListGrown } from '#sections/Talks/more/useListGrown.js';
 import { useAllTalks, useTexts } from '#sections/Talks/useTalksData.js';
-import { stepTo } from '#studies/talks/rests/steps.js';
+import { stepTo } from '#sections/Talks/more/rests/steps.js';
 
 /** How many talks a press adds. */
 const STEP = 12;
@@ -40,9 +40,7 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
   const isNarrow = useMediaQuery('(max-width: 699px)');
 
   const asked = [of, from, shown].join();
-  const [at, setAt] = useState({ asked, from, end: shown, cut: null, came: null });
-  // The time that is gone to, while the films that stood here go
-  const [leapt, leap] = useState(null);
+  const [at, setAt] = useState({ asked, from, end: shown, cut: null, came: null, rested: [] });
   const list = useMemo(() => ({ times, total }), [times, total]);
   const begins = startAt(all, at.from);
   // A state is looked at with the last two rows over its foot; what has come since stands there whole
@@ -55,29 +53,20 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
 
   const older = (to, bySelf) => {
     if (!bySelf) {
-      moves.current.leaves();
+      moves.current.leaves('older');
       grown.older();
     }
-    setAt((was) => ({ ...was, end: to, cut: first, came: { had: end - first, bySelf } }));
+    setAt((was) => ({ ...was, end: to, cut: first, came: { had: end - first, bySelf }, rested: bySelf ? was.rested : [...was.rested, end] }));
   };
-  const land = useRef(null);
-  useLayoutEffect(() => {
-    land.current = (time) => {
-      moves.current.leaves();
+  const { isAway, leap } = useLeap({
+    view: of,
+    moves,
+    begin: (time) => {
       grown.begin();
       const start = startAt(all, time);
-      leap(null);
-      setAt((was) => ({ ...was, from: time, end: stepTo(list, start, STEP), cut: start, came: { had: 0 } }));
-    };
+      setAt((was) => ({ ...was, from: time, end: stepTo(list, start, STEP), cut: start, came: { had: 0 }, rested: [] }));
+    },
   });
-  useEffect(() => {
-    if (!leapt) return undefined;
-    let isHere = true;
-    afterTransitions(within.current, (t) => t.effect.target === within.current).then(() => isHere && land.current(leapt.time));
-    return () => {
-      isHere = false;
-    };
-  }, [leapt, within]);
 
   // Another state of the piece
   const go = useRef(null);
@@ -86,9 +75,9 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
       if (at.asked === asked || !total) return;
       setAt((was) => ({ ...was, asked }));
       const isSame = of === at.asked.split(',')[0];
-      if (isSame && from !== at.from) leap({ time: from });
+      if (isSame && from !== at.from) leap(from);
       else if (isSame && shown === stepTo(list, end, STEP)) older(shown);
-      else setAt({ asked, from, end: shown, cut: null, came: null });
+      else setAt({ asked, from, end: shown, cut: null, came: null, rested: [] });
     };
   });
   useLayoutEffect(() => go.current(), [asked, total]);
@@ -103,7 +92,8 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
     all,
     step: STEP,
     narrowed: of !== 'all',
-    isAway: Boolean(leapt),
+    isAway,
+    rested: at.rested,
     moves,
     began: at.from ? { at: 0, time: at.from } : null,
     older: end < total ? ({ to = stepTo(list, end, STEP), bySelf = false } = {}) => older(to, bySelf) : null,
@@ -113,10 +103,10 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
       onClick: (e) => {
         if (!isPlainClick(e)) return;
         e.preventDefault();
-        leap({ time: timeOf(time) });
+        leap(timeOf(time));
       },
     }),
-    goTo: (time) => leap({ time: timeOf(time) }),
+    goTo: (time) => leap(timeOf(time)),
   };
   return { way, stands: first, came: at.came, isHere: total > 0 };
 }

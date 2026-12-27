@@ -10,6 +10,8 @@
 }
 
 .months-row__month {
+  /* The line's own, as the years have it (years-row.css) */
+  --near: 0;
   display: grid;
   place-items: center;
   min-height: 44px;
@@ -19,6 +21,9 @@
 }
 
 .months-row__name {
+  --line-at: 4px;
+  --line-h: 4px;
+  position: relative;
   transition: scale var(--dur-release) var(--ease);
 }
 
@@ -29,6 +34,7 @@
 
 @media (hover: hover) {
   .months-row__month:hover {
+    --near: 1;
     color: var(--clay-600);
   }
 }

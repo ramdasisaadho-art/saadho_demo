@@ -1,4 +1,9 @@
 /* The list in chapters, a year each (MoreYears.jsx) */
+.more-years__year {
+  /* What a foot marks in it is laid out from here (Foot.Marks) */
+  position: relative;
+}
+
 .more-years__year + .more-years__year {
   margin-top: 56px;
 }
@@ -63,10 +68,9 @@
   color: var(--ink-3);
 }
 
-/* Another time is gone to: the films go by light, and only then do the others come (useLeap.js) */
-.more-years[data-away] > :is(.more-years__year, .newer-talks) {
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
+/* Another time is gone to: a likeness of what is in sight goes by light in its place (useLeap.js) */
+.more-years[data-away] {
+  visibility: hidden;
 }
 
 /* What it opens lies over the talks, under the name */

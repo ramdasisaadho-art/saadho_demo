@@ -20,7 +20,7 @@ const follow = (tell) => {
     window.removeEventListener('popstate', tell);
   };
 };
-/** push: a step of its own, which Back undoes;  state: { topic, searching, fromBar, begun, more, newer }, kept with the step
+/** push: a step of its own, which Back undoes;  state: { topic, searching, fromBar, begun, more, newer, rested }, kept with the step
     (and what useReturn keeps there) */
 function write(address, push, state) {
   if (push) window.history.pushState(state, '', address);
@@ -33,6 +33,8 @@ const REST = 400;
 
 /** What draws what is found, fetched as the search is first touched. */
 export const importFound = () => import('./found/Found.jsx');
+
+const NO_RESTS = [];
 
 /** What a list is chosen by, as one word. */
 const viewOf = ({ topic, tag, among, saved, language, length }) => JSON.stringify([tag ?? topic, among, saved, language, length]);
@@ -69,6 +71,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   // finds them there
   const more = useSyncExternalStore(follow, () => window.history.state?.more ?? 0, () => 0);
   const newer = useSyncExternalStore(follow, () => window.history.state?.newer ?? 0, () => 0);
+  // …and where in the list one pressed to go on
+  const rested = useSyncExternalStore(follow, () => window.history.state?.rested ?? NO_RESTS, () => NO_RESTS);
   // …and that the search it stands for began in the bar that stays, deep in the list
   const fromBar = useSyncExternalStore(follow, () => Boolean(window.history.state?.fromBar), () => false);
   useReturn();
@@ -143,7 +147,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       const instead = (Find.keepsList || fromBar) && moves && choice.q === '';
       // For the way back, as for a time (`begin`)
       if (moves && !instead) keepPlace(fromBar);
-      write(addressOf(next, base, window.location.search), moves && !instead, { topic: next.topic, more: 0, newer: 0, ...(instead && { searching: false, fromBar: false }) });
+      write(addressOf(next, base, window.location.search), moves && !instead, { topic: next.topic, more: 0, newer: 0, rested: [], ...(instead && { searching: false, fromBar: false }) });
       // From the bar's finds the list turns first, and then begins under the header (ListOrFound)
       if (moves && !Tags.stays && !fromBar) window.scrollTo({ top: 0, behavior: 'instant' });
     },
@@ -156,7 +160,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       const address = addressOf({ ...choice, from: time }, base, window.location.search);
       const goes = address !== window.location.pathname + window.location.search;
       if (goes) keepPlace();
-      write(address, goes, { topic, more: 0, newer: 0 });
+      write(address, goes, { topic, more: 0, newer: 0, rested: [] });
     },
     [choice, base, topic],
   );
@@ -259,7 +263,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
         // atTop: also where the list stays, the page goes to its top;  fromBar: nothing changes, whatever the head,
         // until there is an answer (ListOrFound)
         open: ({ fromBar = false, atTop = !Find.keepsList && !fromBar } = {}) => {
-          const stays = (Find.keepsList || fromBar) && { more, newer, begun: atTop ? 0 : Math.round(window.scrollY) };
+          const stays = (Find.keepsList || fromBar) && { more, newer, rested, begun: atTop ? 0 : Math.round(window.scrollY) };
           // For the way back, as for a time (`begin`)
           if (atTop || fromBar) keepPlace(fromBar);
           write(addressOf({ ...choice, q: '' }, base, window.location.search), true, { topic, searching: true, ...(fromBar && { fromBar }), ...stays });
@@ -299,7 +303,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       // It stands large where nothing is chosen, at the head of the whole list
       lead: !narrowed && !part.first,
       waiting: Boolean(from && !talks),
-      showMore: part.end < total ? (by = step) => write(where, false, { more: more + by }) : null,
+      showMore: part.end < total ? (by = step, restedAt) => write(where, false, { more: more + by, ...(restedAt && { rested: [...rested, restedAt] }) }) : null,
+      rested,
       showNewer: part.first ? () => write(where, false, { newer: newer + step }) : null,
       times: times.length > 1 ? times : [],
       began: at > 0 ? { at: at - part.first, time: from } : null,
