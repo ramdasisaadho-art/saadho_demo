@@ -1,0 +1,40 @@
+/* The menu's two homes (MenuOnPaper.jsx), as wide and as coloured as on the site: the pill's paper (pebble-subjects.css) and the
+   night of the head (tags-beads.css) */
+.on-paper {
+  --opens: var(--unfold);
+  --after: 14px;
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.on-paper--sheet {
+  --door-name: var(--ink);
+  --door-hint: var(--ink-2);
+  --door-on: var(--clay-600);
+  --line-name: var(--ink);
+  --line-word: var(--ink-2);
+  --line-on: var(--clay-600);
+  max-width: 860px;
+  padding: 16px clamp(22px, 4%, 30px) 20px;
+}
+
+.on-paper__sheet {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-lg);
+}
+
+.on-paper--night {
+  --door-name: var(--cream-light);
+  --door-hint: var(--on-dark-2);
+  --door-on: var(--pigment-gold);
+  --line-name: var(--cream-light);
+  --line-word: var(--on-dark);
+  --line-on: var(--pigment-gold);
+  --clay-stroke: var(--light-stroke);
+  max-width: 800px;
+}

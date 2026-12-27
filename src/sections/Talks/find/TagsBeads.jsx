@@ -75,7 +75,7 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
       <div className="tags-beads__room" ref={lines}>
         <div className="tags-beads__places" data-away={!every.isOpen || undefined} inert={!every.isOpen}>
           <Still on={!every.isOpen}>
-            <PlaceDoors places={places} open={every.place} show={every.show} label={words.search.subjects} />
+            <PlaceDoors places={places} open={every.place} show={every.show} label={words.search.subjects} all={words.subjects.all} />
           </Still>
         </div>
       </div>

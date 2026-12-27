@@ -6,7 +6,7 @@ import { SavedWord } from '../find/QuietWays.jsx';
 import './pebble-subjects.css';
 
 /**
- * The pebble grown into every subject: the five places, each a door, and the lines of the one that is open (PlaceDoors),
+ * The pebble grown into every subject: the five places, each a door, and the topics of the one that is open (PlaceDoors),
  * for which the paper grows; the reader's own list at its foot, once there is one. What is chosen stands in its open
  * place as the paper opens. A subject folds it.
  * What it is given: BarPebble.jsx
@@ -30,7 +30,7 @@ export function PebbleSubjects({ words, given, chosen, fold }) {
   return (
     <div className="pebble-subjects">
       <div className="pebble-subjects__places pebble__comes" data-scrolls>
-        <PlaceDoors places={places} open={place} show={(name) => setPlace(name === place ? null : name)} label={words.search.subjects} follows={foot} />
+        <PlaceDoors places={places} open={place} show={(name) => setPlace(name === place ? null : name)} label={words.search.subjects} all={words.subjects.all} follows={foot} />
       </div>
       {saved && !saved.on && (
         <div className="pebble-subjects__foot pebble__comes" ref={foot}>
