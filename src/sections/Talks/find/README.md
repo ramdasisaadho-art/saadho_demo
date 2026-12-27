@@ -266,8 +266,8 @@ way to each, every talk of the list, `again()`, called with a choice made in the
   begins under the header, and once the search ends the film one was at is back where it was (`useFindsPlace.js`). The head knows
   nothing of it, unless it says `takesBarSearch`: then it has the words in its own field as soon as that is in sight again, and the
   bar gives way to it.
-- `BarPebble.takes = true`: the head hands it what it has as one goes past it (below, "From the head into the bar"). It is then given
-  `takes`, what has come to it already, and says no more than that.
+- `BarPebble.takes = true`: it takes over from the head as one goes past that (below, "From the head into the bar"). It is then given
+  `takes`, what of the head has gone by already, and says no more than that; it answers with `takes.fits`.
 - `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
 
 A bar that searches and shows the subjects itself needs nothing more of the heads: it lets `onSearch`, `onChange` and `onNear` be, and
@@ -275,17 +275,18 @@ they stay as they are.
 
 ### From the head into the bar
 
-Going down, the head turns into the pebble; going up, the pebble into the head. A word is always in one of the two, and never in both.
+Going down, the head turns into the pebble; going up, the pebble into the head.
 
 - **The search's field is drawn together by the hand itself:** by the page's scroll (`animation-timeline: scroll()`, search-rise.css), until it has the
   pebble's shape, and it stays in the pebble's place (`position: sticky`) until the pebble takes it in one frame. So wherever the page
   rests, it looks as if meant so. `usePebbleShape` tells the head how wide the pebble is and where it stands (`--bar-*`). A
   search that can do this says `SearchRise.goesUp = true`; with another the pebble comes by light once the head has gone by.
-- **The other words go by themselves,** each as its line comes under the header (`useGoesUp`), from where it stands to its place in the pebble
-  (`../bar/carry.js`): the chosen subject from its bead, the language and the length from the count's line, the year from the list's first
-  heading. What goes says so, `data-up="subjects"`, `"ways"` or `"years"`, keeps its room, and is hidden by the head (`data-gone`).
-- **Thrown past it** (a leap, a quick flick, the page opened far down), nothing flies: the pebble is there by light, whole. So with reduced
-  motion, and in a browser without `animation-timeline`.
+- **The other words fade in.** Once the line that says one in the page has gone under the header (`useGoesUp`: the tags, the count's line,
+  the year over the list), the pebble makes room for it and it comes there by light; on the way back it goes, and then its room does. In the page
+  it scrolls away with its line. All that comes, goes or changes in the pebble keeps this one rule: `One` and `Turns`
+  (`../bar/PebbleWords.jsx`), with the times on `.pebble` (`--makes-room`, `--word-comes`, `--word-goes`).
+- **Thrown past it** (a leap, a quick flick, the page opened far down), or back before the pebble is as narrow as the field again (`fits`), the one
+  goes by light as the other comes. So with reduced motion, and in a browser without `animation-timeline`.
 
 **The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
 `createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.

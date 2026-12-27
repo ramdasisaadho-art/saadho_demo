@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { useBarContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
@@ -111,19 +111,18 @@ export function FindDaybreak({ list, parts, ...given }) {
   const { Bar, reading, way } = useBarContext();
   const root = useRef(null);
   const dock = useRef(null);
+  const fits = useRef(null);
   // Gone in, the head has another top, without a field
   const isField = Boolean(Bar.takes && Search.goesUp && !within);
-  const { gone, thrown } = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
-  const from = useCallback((kind) => root.current.querySelector(`[data-up="${kind}"]`), []);
+  const gone = useGoesUp({ root, dock, fits, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', Tags.root, Search.root, Filters.root)}
+      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', Tags.root, Search.root, Filters.root)}
       data-over={over}
-      data-gone={cx(...Object.keys(gone).filter((name) => gone[name])) || undefined}
-      data-thrown={thrown.field || undefined}
+      data-thrown={gone.thrown || undefined}
       ref={root}
       data-found={cx('plain', Search.onNight && 'night')}
       data-nav={Search.onNight && finds ? 'dark' : undefined}
@@ -185,7 +184,7 @@ export function FindDaybreak({ list, parts, ...given }) {
       <div className="find-daybreak__list container" inert={listGives} ref={films}>
         <Filters {...at} controllerRef={filters} />
         {list(
-          <Line {...at} up={gone} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
+          <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
         )}
       </div>
       <StayingBar
@@ -196,7 +195,7 @@ export function FindDaybreak({ list, parts, ...given }) {
         onChange={openSheet}
         onNear={search.wake}
         onSearch={seek}
-        takes={Boolean(Bar.takes) && { ...gone, thrown, subject: gone.subject || !isField || !tagsSay, isField, from }}
+        takes={Boolean(Bar.takes) && { ...gone, subject: gone.subject || !isField || !tagsSay, isField, fits }}
       />
     </div>
   );

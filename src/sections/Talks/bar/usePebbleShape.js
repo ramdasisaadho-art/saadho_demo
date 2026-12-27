@@ -18,6 +18,8 @@ const PHONE_END = 14;
 const FIELD = { in: 17, sign: 32, after: 4, stop: 46 };
 /** The room a paper's own × has at the end of its first line. */
 const CLOSE = 30;
+/** So little more or less in width, in px, isn't seen as the head's field and this change over. */
+const SAME = 6;
 /** The magnifier in the middle of its 44px. */
 const SIGN = 12;
 /** As many ways there are to say the same with less room (pebble-words.css, `data-signs`). */
@@ -31,6 +33,7 @@ const MOST = 720;
  * The pebble's shape, at rest and open, in px, for its CSS to move between:
  *   --l --t --h, --right  the paper as it is now: its corner, its height, and what is free at its right;  --r: its corners
  *   --x --line-y          where the magnifier and each word stand
+ *   data-rests            it is at rest, and was: what changes is only how much it says
  *   --field-x --field-w --stop-x   where what is written begins, how wide it may be, and where its × stands
  * and on each page --w and --room, on its shadow --l, --t, --w, --h.
  * How much its words say depends on the room there is for all of them (`data-signs`), also for those it doesn't have yet:
@@ -48,8 +51,9 @@ const MOST = 720;
  *        --bar-w, how wide the pebble is with the magnifier and the subject alone, or with what is written;  --bar-high, a number;
  *        --bar-off, how far its middle is from the window's;  --bar-word, how far from its middle the subject begins;
  *        data-bar-signs, as above
+ * fits:  a ref, with a head: here it is given what says whether this has the field's width just now, or is on its way there
  */
-export function usePebbleShape(whole, { open, field, place, has, head, isDated }) {
+export function usePebbleShape(whole, { open, field, place, has, head, fits, isDated }) {
   const kept = useRef(null);
   useLayoutEffect(() => {
     if (!place) return;
@@ -75,7 +79,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
         return here;
       });
       // A sign has room of its own around it
-      const end = Number(root.dataset.signs) && wanted.includes('ways') && !('chosen' in ones.at(-1).dataset) ? 0 : parseFloat(paddingRight);
+      const end = Number(root.dataset.signs) && wanted.includes('ways') && !ones.at(-1).querySelector('[data-chosen]:not([data-goes] *)') ? 0 : parseFloat(paddingRight);
       return { from, w: at - parseFloat(columnGap) + end };
     };
 
@@ -109,13 +113,16 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
         put(head.current, { 'bar-w': w, 'bar-off': isPhone ? width / 2 - PHONE_END - w / 2 : 0, 'bar-word': word - w / 2 });
         head.current.dataset.barSigns = alone;
         root.dataset.signs = has === 'subjects' ? alone : signs;
+        fits.current = () => Math.abs(root.querySelector('.pebble__edge').offsetWidth - w) < SAME;
       }
       const { from, w } = rowOf(ones, had);
       const rests = { l: isPhone ? width - PHONE_END - w : (width - w) / 2, t, w, h };
       const slim = (at) => put(root, { l: at.l, t: at.t, h, right: width - at.l - at.w, r: h / 2, 'line-y': at.t - t, 'stop-x': at.l + at.w - FIELD.stop });
       const words = (left, places = from) => ones.forEach((one, i) => put(one, { x: left + places[i] }));
       const sign = (left) => put(root, { x: left + FIELD.in - SIGN, 'field-x': left + FIELD.in });
+      root.toggleAttribute('data-rests', !open && !field && !kept.current);
       if (field) {
+        kept.current = { field };
         const at = { ...rests, w: field === 'says' ? Math.min(own, most) : most };
         at.l = isPhone ? width - PHONE_END - at.w : (width - at.w) / 2;
         slim(at);
@@ -189,5 +196,5 @@ export function usePebbleShape(whole, { open, field, place, has, head, isDated }
       window.removeEventListener('resize', soon);
       window.visualViewport.removeEventListener('resize', soon);
     };
-  }, [whole, open, field, place, has, head, isDated]);
+  }, [whole, open, field, place, has, head, fits, isDated]);
 }
