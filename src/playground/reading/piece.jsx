@@ -14,7 +14,7 @@ const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...pro
 
 export default {
   part: ['talk/reading'],
-  tab: 'The room',
+  tab: 'The first five',
   names: {
     sky: 'One sentence in the open sky',
     sun: 'Film left, words right',

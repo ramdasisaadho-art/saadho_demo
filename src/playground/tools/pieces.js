@@ -22,7 +22,7 @@ import { PAGES } from './places.js';
       on,         what it lies on, the first being its own: ['night', 'paper'] (grounds.js; left out: all of them)
       wide,       true: it fills the room it is given;  'page': from edge to edge, as a part of a page does
       screen,     true: it needs a screen of its own (it lies over the page, or closes at a press elsewhere)
-      tile,       how it is seen at first, where at rest on its own ground isn't best: { state, version, on, width, height, from } (the
+      tile,       how it is seen at first, where at rest on its own ground isn't best: { state, on, width, height, from } (the
                   width it is made for, px; the height of a screen of its own, and how far down it one looks; on: also by version)
                   (All of these are read before the piece is loaded, so each begins a line and is written out, with no name of the
                   file's in it)
