@@ -27,7 +27,7 @@ const strokesOf = (path) => path.split(/(?=M)/);
 export const PEN_NAMES = Object.keys(PEN);
 
 /* TODO(component, low): three signs of the pen are drawn elsewhere: the × of forms/sheet/UnfoldSheet.jsx is `close`,
-   point for point; sections/Talks/theater/TheaterIcon.jsx is a PenIcon by hand, with this file's class; `link` and `tick`
+   point for point; components/talks/theater/TheaterIcon.jsx is a PenIcon by hand, with this file's class; `link` and `tick`
    stand again in BrandIcon.jsx, where their halves move. Add `theater` here, use PenIcon in the first two, and export the
    paths for BrandIcon: a sign is then changed in one place. */
 /** name: one of PEN. Its size is the parent's to set (--pen, 20px without). */

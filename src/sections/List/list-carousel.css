@@ -83,7 +83,7 @@
    Reduced motion: the sweep's play ends at once (base.css), so it simply stands painted */
 /* TODO(style, low): 57 lines in 27 stylesheets write `-webkit-mask-image` or `-webkit-mask-size/position` by hand beside the standard one (eight here; also
    sections/parts/{section,deck,night-painting}.css, sections/Flow/flow-scenes.css, sections/Mantra/invocation.css, forms/*, components/{bloom-photo,button,icons/brand-sign}.css,
-   nav/** and the studies). The build adds it itself for the targets in astro.config.mjs: in the built CSS `.search-menu__room`, written with `mask-image` alone,
+   nav/{header/{nav-word,pulse-echo,section-panel},menu/{menu,menu-pulse},tabbar/tray-ink}.css and the studies). The build adds it itself for the targets in astro.config.mjs: in the built CSS `.search-menu__room`, written with `mask-image` alone,
    has both. Delete the hand-written ones (leave `-webkit-mask-composite` until the built file is checked): ~50 lines less, as AGENTS.md 3 says of backdrop-filter. */
 .list-carousel__icon {
   display: block;

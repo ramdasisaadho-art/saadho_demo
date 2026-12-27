@@ -67,6 +67,7 @@ export function sentenceOf(reading, n) {
     until: pieces[n + 1]?.at ?? talk.seconds,
     isNow: n === now,
     isSaid: n === now && film.isPlaying,
+    /* TODO(code, low): this is marksOf(marks, n) of ReadingSheet.jsx, written out. Put marksOf beside marksIn in ../piecesOf.js and use it here too. */
     marks: marks.get(n)?.map(({ mark }) => mark),
     looked: looked?.piece === n ? looked.n : undefined,
     clock: film.clock,

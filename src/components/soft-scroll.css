@@ -9,8 +9,8 @@
 
 /* TODO(style, mid): this fade at the ends of a scrolling box (`--above`, `--below`) is written again by hand in forms/ruled-question.css (`textarea.is-long`:
    the very same line), forms/sheet/unfold-sheet.css (`--hp-fade`), sections/Talks/bar/{pebble-subjects,search-on-paper}.css and sections/Talks/find/search-menu.css
-   (fixed 8 to 12px above and 12 to 32px below), and sideways in sections/parts/deck.css, sections/Talks/find/{bead-row,place-words}.css. Make the gradient
-   one shared class (or a custom property on :root) with `--above` and `--below` defaulting to those numbers, and let the six take it: ~20 lines less,
+   (fixed 8 to 12px above and 12 to 32px below), components/talks/read/sheet/{room,flow-sheet}.css (the same fade, as `--fades`, `--goes` and `--gone`), and sideways in sections/parts/deck.css, sections/Talks/find/{bead-row,place-words}.css. Make the gradient
+   one shared class (or a custom property on :root) with `--above` and `--below` defaulting to those numbers, and let them take it: ~20 lines less,
    and one place where the length of a fade is decided. */
 /* No `overscroll-behavior`: at the end of the words the page goes on */
 .soft-scroll__view {

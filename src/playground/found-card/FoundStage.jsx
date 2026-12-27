@@ -29,9 +29,9 @@ function answerTo(asked, only) {
   };
 }
 
-/* TODO(component, mid): three pieces make the same stand-in for a search: this one, found-in-card/FoundStage.jsx (the
-   same `answerTo`, context and effect that opens a card) and found-beyond/piece.jsx. Each has its own script
-   (make-finds.mjs, makeFinds.mjs) and finds.json, together about 290 KB. One FoundStage, one script and one finds.json in
+/* TODO(component, mid): four pieces make the same stand-in for a search: this one, found-in-card/FoundStage.jsx (the
+   same `answerTo`, context and effect that opens a card), found-beyond/piece.jsx and theater-found/Results.jsx (which reads finds.json by itself). Each has its own script
+   (make-finds.mjs, makeFinds.mjs) and finds.json, together about 350 KB. One FoundStage, one script and one finds.json in
    playground/tools/shared, with what is drawn given as a prop. */
 /**
  * What a search finds, each talk as one of the cards, as many as the page would show.

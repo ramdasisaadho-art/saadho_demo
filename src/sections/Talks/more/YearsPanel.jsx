@@ -3,6 +3,8 @@ import { cx } from '#lib/cx.js';
 import { useEvenRows } from './useEvenRows.js';
 import './years-panel.css';
 
+/* TODO(component, low): a year's months as links, each short for the eye and whole for a screen reader, are made here, in rests/MonthsRow.jsx and in ../bar/PebbleYears.jsx.
+   Make MonthLink.jsx of the link's inside (the short name, hidden from a screen reader, and the whole one) and use it in the three; their rows and looks stay their own. */
 /**
  * Every year of the list, each its name and how many talks it has, and the months of the one being
  * read. Each is a link to there.

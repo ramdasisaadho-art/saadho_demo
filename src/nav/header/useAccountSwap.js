@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { afterAnimations, afterTransitions, prefersReducedMotion } from '#lib/motion.js';
 
+/* TODO(code, low): a duration said in script, beside a curve that is read from the tokens. Make it a pace of the element's own in the CSS and read it with paceOf() (lib/pace.js). */
 /** How long the right end's width glides when "Sign in" and your circle trade places. */
 const GLIDE_MS = 700;
 

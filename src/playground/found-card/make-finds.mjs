@@ -10,8 +10,8 @@ import { surer, together } from '#lib/talks/places.js';
 import { makeSaid } from '#lib/talks/said.js';
 import { makeSearch } from '#lib/talks/search.js';
 
-/* TODO(code, mid): but for the words asked, this is ../found-in-card/makeFinds.mjs line for line, and ../found-beyond/make-finds.mjs is a third with another shape. FoundStage.jsx beside
-   each has answerTo() twice as well. One playground/tools/shared/makeFinds.js, given the words and which talks to keep, and one answerTo: about 90 lines less,
+/* TODO(code, mid): but for the words asked, this is ../found-in-card/makeFinds.mjs line for line, and ../found-beyond/make-finds.mjs and ../theater-found/make-finds.mjs (which adds the second a moment begins at) are two more with another shape. FoundStage.jsx beside
+   each has answerTo() twice as well. One playground/tools/shared/makeFinds.js, given the words and which talks to keep, and one answerTo: some 150 lines less,
    and a change in the search's answer is followed in one place. */
 /** The words asked for, and how many of the talks found are kept, the likeliest first. */
 const ASKED = {

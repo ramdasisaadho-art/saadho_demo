@@ -61,7 +61,7 @@ const MOST = 720;
  *        data-bar-signs, as above
  * fits:  a ref, with a head: here it is given what says whether this has the field's width just now, or is on its way there
  */
-/* TODO(code, mid): one effect of 160 lines: the words' places (rowOf, saying), three shapes (at rest, with the field, open) and all that asks for them anew. Put rowOf and saying
+/* TODO(code, mid): one effect of 150 lines: the words' places (rowOf, saying), three shapes (at rest, with the field, open) and all that asks for them anew. Put rowOf and saying
    in a file beside it, make each shape a function that is given the same measures and returns what to write, and write once at the end: then
    reading and writing take turns only for the signs, and a shape can be changed without the others. */
 export function usePebbleShape(whole, { open, field, place, has, head, fits, isDated }) {

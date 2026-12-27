@@ -37,6 +37,8 @@ export function SiteChrome({ nav: content, section, address }) {
   const nav = useMemo(() => completed(content), [content]);
   const arrived = usePageArrived();
   const { user, signIn, signOut } = usePreviewPerson();
+  // TODO(perf, low): the time is state here, so the whole navigation is drawn again every 30 seconds on every page, for one word, "Live".
+  // Keep only whether it is live as the state (a hook of its own, useIsLive), which changes twice a week.
   const now = usePreviewNow();
   // From Sunday 7:30 AM IST, as the doors open, until the Satsang ends
   const live = now !== null && sessionStatus(upcomingSatsangs(now, 1)[0], now) !== 'upcoming';
@@ -106,6 +108,10 @@ export function SiteChrome({ nav: content, section, address }) {
         menuInBar={menuInBar}
         pulse={menuOpen ? menuPulse : null}
       />
+      {/* TODO(perf, mid): the phone's menu with all its levels, and the bottom bar, are drawn on a laptop too, where neither is ever seen: most
+         of the 40 to 48 arrows of a page (3 KB each) are copies in it, and its code is in the 40 KB (13 KB sent) every page starts with, the
+         sign-in form's 10 KB among them. Draw them only while `compact`, and fetch the menu (lib/useFetched.js) as the page has come to rest or a
+         hand comes near its button. The header must still be able to turn compact at any width (useNavLayout.js). */}
       {arrived &&
         createPortal(
           <>

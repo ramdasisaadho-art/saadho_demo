@@ -45,7 +45,7 @@ const prettyMobile = (raw) => {
   return `+91 ${d.slice(0, 5)} ${d.slice(5)}`;
 };
 
-/* TODO(component, low): one component of about 270 lines holds three steps, each with its own fields and focus, and draws
+/* TODO(component, low): one component of about 340 lines holds three steps, each with its own fields and focus, and draws
    its fields itself (form.css, signin.css) beside those of the other forms (fields/InkField.jsx). A guess, not tried:
    three small components, StartStep, CodeStep and DoneStep, with the state here, and InkField for the number and the
    address if its line suits the card in the header. */

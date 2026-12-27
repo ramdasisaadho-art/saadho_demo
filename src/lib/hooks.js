@@ -352,7 +352,8 @@ export const isCovered = () => Boolean(document.querySelector('dialog:modal, [da
 
 /* TODO(code, mid): "the newest of what was given", a ref that an effect fills after every render, is written by hand in some 35 files (search for `latest.current =`, `act.current =`,
    `told.current =`). React 19.3, which is installed, has useEffectEvent for just this: 4 lines less at each, and no effect after every render. Only where it is
-   called from an effect or a listener set in one; begin here, then sections/Talks/{bar/useLeave.js, find/useFoldsAsOneGoes.js, find/useSearchInUse.js}. */
+   called from an effect or a listener set in one; begin here, then sections/Talks/{bar/useLeave.js, find/useFoldsAsOneGoes.js, find/useSearchInUse.js,
+   more/useLeap.js, more/rests/{useComesUp,useBySelf}.js}, components/talks/read/sheet/{useKeysBack,useFlow,useWordsAlong,useReadingSheet}.js, components/talks/read/valley/useNightfall.js and nav/menu/usePulseExit.js. */
 /** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. What lies over the page takes it for itself. */
 export function useEscape(on, act) {
   const latest = useRef(act);

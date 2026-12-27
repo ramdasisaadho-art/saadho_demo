@@ -76,6 +76,9 @@ export function useFlow(given, { opened, ...more } = {}) {
     ['touchend', 'touchcancel'].forEach((name) => on(name, () => (isDown = false)));
     on('scroll', () => {
       if (!list.current) return;
+      // TODO(perf, low): at each scroll event of the sheet atRest looks up every sentence and asks one after another where it lies, after
+      // reading the room's style: up to some hundreds in a long talk. Not measured: a guess. Keep their places once they are laid out (new with
+      // the room's size, the language and the fonts), and halve the list to find the one, as sections/Talks/bar/useReading.js does.
       seen.current = atRest(el, list.current);
       turn();
     });

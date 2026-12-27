@@ -128,7 +128,7 @@
      would vanish into them; side by side, they stand apart by it */
   --photo-edge: color-mix(in srgb, var(--paper) 55%, transparent);
   /* TODO(style, mid): the dark chip on a photograph, `background: color-mix(in srgb, var(--shade) 58%, transparent)` with `backdrop-filter: var(--frost-filter)` and cream
-     text, is written out in components/talks/film.css (.film__sign), sections/Talks/theater/theater-sign.css and sections/Talks/card/face-card.css (.face__length), and at
+     text, is written out in components/talks/film.css (.film__sign), components/talks/theater/theater-sign.css and sections/Talks/card/face-card.css (.face__length), and at
      60 or 62% in playground/{found-card,card-face,card-turns} and studies/talks/{cards-words,still/still-film}. Add --frost-dark (58%) and --frost-dark-edge here and use them
      everywhere, so the chips agree. (How much they cost in a list is a perf matter: see face-card.css.) */
   /* Frost: a small pane of frosted glass on a photo (light buttons, the header's pills) */

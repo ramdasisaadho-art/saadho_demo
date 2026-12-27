@@ -26,7 +26,7 @@ function settle(el, kind, only) {
 }
 
 /* TODO(code, mid): "then do this, unless we have left meanwhile" is written out at some 30 places: a flag, afterTransitions(…).then(() => flag && act()), and a cleanup that
-   turns the flag (sections/Talks/useListTurn.js, card/useFace.js, bar/BarPebble.jsx, components/talks/SharePanel.jsx, usePlayRing.js, studies/gallery/useGlow.js …).
+   turns the flag (sections/Talks/useListTurn.js, card/useFace.js, bar/BarPebble.jsx, components/talks/SharePanel.jsx, usePlayRing.js, studies/gallery/useGlow.js, and in nav/: tabbar/{TabBar.jsx, useTabTray.js, useTabPress.js}, menu/{MenuOverlay.jsx (twice), usePulseExit.js}, header/{useNavSheet.js, useAccountSwap.js (twice)} …).
    Add onceDone(el, act, only), which returns its own cancel, so that an effect is one line: about 100 lines less, and no flag to forget. Search for `.then(() =>`. */
 /** Once the CSS transitions now running on (and in) `el` are done. */
 export const afterTransitions = (el, only) => settle(el, CSSTransition, only);

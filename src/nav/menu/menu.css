@@ -25,6 +25,9 @@
 /* Only the circle's size moves (--rip, registered in styles/motion.css); its centre is
    wherever you pressed, at once */
 
+/* TODO(motion, mid): improvement: the phone's menu shut: its words have gone after about 130 ms, but the page is seen again only from about 340 on, so the screen is an empty sheet for 200 ms. The ripple waits 100 ms, begins very slowly, and the circle
+   is larger than the screen at first, so its first part can't be seen. Take the wait away and let it begin faster (a curve like --ease-fold), so its edge comes into sight as the last word goes (--ripple-drain in styles/tokens.css).
+   The header times itself by it too. Check at a tenth of the speed: words, then the edge, with nothing between. */
 /* The ripple's pace (--ripple-open, --ripple-drain) is shared by the paper and its rim,
    and the header times itself by it: tokens.css */
 
@@ -587,6 +590,8 @@
   width: min(100%, 340px);
 }
 
+/* TODO(style, low): the nav styles the sign-in form's own classes (`.signin--done` here, `.signin` in header/signin-menu.css, `.nav__drop--signin .signin`): AGENTS.md 4, "a file never styles another
+   component". Let forms/signin.css own those states (a `data-in='menu'` or a prop) and keep here only the place it stands in. */
 /* Signed in: the drawn check and its words sit on the menu's centre line */
 .menu__form .signin--done {
   justify-content: center;
