@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ARCHIVE, LOOKS_GOOD } from '../../tasks/changes.js';
 import { useDrafts, writeDraft } from '../../tasks/drafts.js';
 import { send, takeBack } from '../../tasks/store.js';
-import { isOnSite } from '../cards.js';
+import { isOnSite, versionAbout } from '../cards.js';
 
 /** The state that brings a task to a column (cards.js, columnOf). */
 const STATE_OF = { you: 'review', making: 'progress', done: 'done', aside: ARCHIVE };
@@ -50,10 +50,11 @@ export function useActs(card, task, version) {
       put(task, 'progress', { says: says.trim(), on, isWritten: true, done: 'Your words are on it.' });
     },
     answer: (about, words) => put(about, 'progress', { says: words, done: 'Your answer is on it.' }),
-    /** A version that is found good, and isn't on the site yet, has a way to go still: an agent puts it there (AGENTS.md). */
+    /** A version that is found good, and isn't on the site yet, has a way to go still: an agent puts it there (AGENTS.md). Of a task about no
+        version it isn't said of the one that is on the site, and only happens to be on show. */
     isGood(about) {
       const isThere = !version || isOnSite(version);
-      put(about, isThere ? 'done' : 'progress', { says: LOOKS_GOOD, on: version?.id, done: isThere ? WENT.done : `Good. An agent puts “${version.name}” on the site next.` });
+      put(about, isThere ? 'done' : 'progress', { says: LOOKS_GOOD, on: isThere && !versionAbout(about, card) ? '' : version.id, done: isThere ? WENT.done : `Good. An agent puts “${version.name}” on the site next.` });
     },
     move: (column) => put(task, STATE_OF[column], { done: WENT[column], at: 'stands' }),
     give(pictures) {

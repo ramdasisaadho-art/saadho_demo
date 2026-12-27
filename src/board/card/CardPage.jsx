@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMediaQuery } from '#lib/hooks.js';
 import { prefersReducedMotion } from '#lib/motion.js';
-import { link, useAddress, withChanges, write } from '../../playground/tools/address.js';
+import { go, link, useAddress, withChanges, write } from '../../playground/tools/address.js';
 import { usePieces } from '../../playground/tools/pieces.js';
 import { useStage } from '../../playground/tools/useStage.js';
 import { Talk } from '../talk/Talk.jsx';
@@ -11,6 +11,9 @@ import { Show } from './Show.jsx';
 import { Versions } from './Versions.jsx';
 import './card-page.css';
 
+/** In these Esc is for what is written or looked at. */
+const TAKES_ESC = 'input, textarea, select, dialog';
+
 /**
  * A card, open: the component at work, which stays in sight; under it what is different in this version, what is asked and where one answers, and all the
  * versions; beside each other where there is room. A task alone has only what is asked and was said.
@@ -18,10 +21,20 @@ import './card-page.css';
  */
 export function CardPage({ card, task, version, back }) {
   const { name, about } = card;
+  const list = back.address;
+  useEffect(() => {
+    const leave = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.target.closest?.(TAKES_ESC)) return;
+      e.preventDefault();
+      go(list);
+    };
+    window.addEventListener('keydown', leave);
+    return () => window.removeEventListener('keydown', leave);
+  }, [list]);
   return (
     <article className="card-page" data-alone={version ? undefined : ''}>
       <header className="card-page__head">
-        <a className="card-page__back t-body-s" {...link(back.address)}><span className="chevron chevron--back" aria-hidden="true" /> {back.is === 'components' ? 'Components' : 'Board'}</a>
+        <a className="card-page__back t-body-s" {...link(list)}><span className="chevron chevron--back" aria-hidden="true" /> {back.is === 'components' ? 'Components' : 'Board'}</a>
         <h1 className="t-title-s" tabIndex={-1}>{name}</h1>
         {about && <p className="card-page__about t-body-s">{about}</p>}
       </header>
