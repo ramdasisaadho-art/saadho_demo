@@ -1,0 +1,17 @@
+/* The painting under the first ways of reading (Valley.jsx): how it comes, once the sheet is open. Where it lies is each one's to say */
+.reading-valley {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.reading.is-open .reading-valley.is-there {
+  opacity: 1;
+  transition: opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone);
+}
+
+.reading-valley img {
+  width: 100%;
+  max-width: none;
+}

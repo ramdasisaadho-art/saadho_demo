@@ -1,6 +1,6 @@
+import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
 import { ByHand } from './ByHand.jsx';
 import { UnderFilm } from './UnderFilm.jsx';
-import { ValleyNight } from './ValleyNight.jsx';
 import './alone.css';
 
 /** The hour of a state, for what is led by hand. */
@@ -16,10 +16,11 @@ export default {
   },
   about: 'The footer’s painting goes into the evening as the film begins, and back into the day when it is paused.',
   notes: {
-    film: 'As it will be on the page: press play, and in fourteen seconds the light goes and a lamp is lit in the hall. Watch whether your eye stays with the film, and pause it on the way: the evening turns back from where it is.',
+    film: 'As it is where one reads what is said, with a still for the film: press play, and in fourteen seconds the light goes and a lamp is lit in the hall. Pause it on the way, and the evening turns back from where it is.',
     alone: 'Nothing stands over it, so here the painting itself can be judged. Look at the snow, which keeps the sun longest, and at the hall once its lamp is lit.',
     hand: 'Pull the slider and the evening stops at any hour. Each of them should be a picture of its own: rose snow in the middle, and soon after it the first small flame.',
   },
+  uses: '/talks/the-mask-has-become-your-identity',
   tile: { state: 'night' },
   on: ['paper'],
   wide: 'page',

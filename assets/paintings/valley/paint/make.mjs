@@ -1,10 +1,10 @@
 /*
-  Paints the valley's evening from the footer's painting (assets/paintings/footer-painting.svg): the pictures in ../pictures, and
-  ../grounds.js, each moment's ground. The colours are in evening.mjs.
-      node src/playground/valley-night/paint/make.mjs                    all of it, in half a minute
-      node src/playground/valley-night/paint/make.mjs --look <folder>    only each moment whole, to look at while mixing colours
+  Paints the valley's evening from the footer's painting (footer-painting.svg): all the pictures of the folder over this one, which
+  src/components/talks/read/valley/ValleyNight.jsx lays over one another. The colours are in evening.mjs.
+      node assets/paintings/valley/paint/make.mjs                    all of it, in half a minute
+      node assets/paintings/valley/paint/make.mjs --look <folder>    only each moment whole, to look at while mixing colours
 */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -13,7 +13,7 @@ import * as evening from './evening.mjs';
 import { HEIGHT, paint, planeOf, strokesOf, VIEW, WIDTH } from './strokes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const PICTURES = join(here, '../pictures');
+const PICTURES = join(here, '..');
 const { colourOf, FLAME, hallLit, lampSteps, MOON, moon, roundIt, star, STARS } = evening;
 const MOMENTS = Object.entries({ day: evening.day, late: evening.late, rose: evening.rose, violet: evening.violet, night: evening.night });
 
@@ -41,7 +41,7 @@ const stars = STARS.map((s) => `<path fill="${s[3]}" d="${star(s)}"/>`).join('')
 const moonAt = (transform) => `<path transform="${transform}" fill="#eceaf1" d="${moon()}"/>`;
 const flame = FLAME.map(([fill, d]) => `<path fill="${fill}" d="${d}"/>`).join('');
 
-const painting = await strokesOf(join(here, '../../../../assets/paintings/footer-painting.svg'));
+const painting = await strokesOf(join(here, '../../footer-painting.svg'));
 const steps = lampSteps(), look = process.argv.indexOf('--look');
 const { night } = evening;
 const hall = async (much = 1) => sharp(await paint(painting, { colourOf: hallLit(much), tooth: night.tooth, steps, behind: night.ground }).composite([{ input: Buffer.from(svg(flame)) }]).png().toBuffer());
@@ -60,7 +60,6 @@ if (look > 0) {
   process.exit();
 }
 
-mkdirSync(PICTURES, { recursive: true });
 let sum = 0;
 const write = async (name, picture, quality) => {
   const { size } = await saved(picture, quality).toFile(join(PICTURES, `${name}.avif`));
@@ -80,11 +79,9 @@ await write('lamp-glow', await cut(glow(), LAMP.glow, 'the glow'), FINE.glow);
 // All of them are in the uppermost 288 points
 writeFileSync(join(PICTURES, 'stars.svg'), `${svg(stars, '0 59 3600 360', WIDTH, 288)}\n`);
 writeFileSync(join(PICTURES, 'moon.svg'), `${svg(moonAt('scale(1)'), '-1.1 -1.1 2.2 2.2', 58, 58)}\n`);
-/** The ground as its picture has it: saving can move a colour by a step, and the page and the painting are to be one. */
-async function groundOf(name) {
-  const [r, g, b] = await sharp(join(PICTURES, `${name}-sky.avif`)).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
-  return `  ${name}: '#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}',`;
+/** Saving can move a colour by a step, and the page and the painting are to be one. */
+for (const [name, { ground }] of MOMENTS) {
+  const paper = await sharp(join(PICTURES, `${name}-sky.avif`)).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
+  if (toHex(ground) !== `#${paper.toString('hex', 0, 3)}`) console.log(`The paper of ${name} is #${paper.toString('hex', 0, 3)} as it was saved: give it that colour in src/styles/theme.css too, which has ${toHex(ground)}`);
 }
-const grounds = await Promise.all(MOMENTS.map(([name]) => groundOf(name)));
-writeFileSync(join(here, '../grounds.js'), `/* Made by paint/make.mjs: what each moment of the evening stands on, the page's own ground while it lasts. */\nexport const GROUNDS = {\n${grounds.join('\n')}\n};\n`);
 console.log(`All but the day: ${(sum / 1024).toFixed(0)} KB`);

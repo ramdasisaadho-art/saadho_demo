@@ -1,14 +1,17 @@
 /*
   The colours of the evening: five moments, each a painting of its own. To change one, change it here and make the pictures again
-  (make.mjs). A moment has its ground, which is the page's own and shows where the paper is bare, and a colour for every stroke, by
-  what it is a part of (places.mjs), how light it is by day (s.L) and where it lies; null leaves the paper bare.
+  (make.mjs). A moment has its ground, which is the page's own (grounds.mjs) and shows where the paper is bare, and a colour for every
+  stroke, by what it is a part of (places.mjs), how light it is by day (s.L) and where it lies; null leaves the paper bare.
 
   Each keeps to what the day does: flat tones close to each other, no more than four in a thing; the far cold and the near warm; the
   yellow only in the trees round the hall. The light goes through depth: the valley lies in shade while the snow still has the sun.
 */
 import { clamp, coat, lampOn, LCH, mix, soft, tones, under } from './colour.mjs';
+import { GROUNDS } from './grounds.mjs';
 import { LAMP } from './places.mjs';
 import { noise, PAPER, stepsOf } from './strokes.mjs';
+
+const { late: LATE, rose: ROSE, violet: VIOLET, night: NIGHT } = GROUNDS;
 
 const across = (s) => s.x / 3600;
 /** The snow peaks in the middle; those at the sides are lower, and farther */
@@ -34,7 +37,6 @@ export const day = {
 };
 
 /* ---------- Late light: the day's own colours in a lower sun; the shade turns violet ---------- */
-const LATE = LCH(.905, .062, 67);
 export const late = {
   ground: LATE,
   tooth: ([L, a, b]) => [[Math.min(.95, L + .3), a, b], .14],
@@ -52,7 +54,6 @@ export const late = {
 };
 
 /* ---------- Rose: the valley lies in shade, and the snow alone has the sun ---------- */
-const ROSE = LCH(.675, .078, 12);
 const rosy = {
   shade: tones([.31, [.2, .034, 312]], [.42, [.245, .034, 292]], [.5, [.295, .034, 262]], [.62, [.365, .034, 232]], [.77, [.46, .034, 250]]),
   sunny: tones([.31, [.215, .034, 340]], [.42, [.265, .036, 5]], [.5, [.32, .04, 45]], [.62, [.4, .05, 66]], [.77, [.5, .056, 58]]),
@@ -90,7 +91,6 @@ export const rose = {
 };
 
 /* ---------- Violet: the blue hour; the far melts into the sky, and one ember is left in the west ---------- */
-const VIOLET = LCH(.39, .062, 309);
 const dusky = {
   shade: tones([.31, [.158, .032, 298]], [.42, [.198, .036, 280]], [.5, [.24, .038, 256]], [.62, [.3, .036, 236]], [.77, [.375, .034, 256]]),
   sunny: tones([.31, [.17, .028, 318]], [.42, [.212, .026, 330]], [.5, [.255, .026, 30]], [.62, [.318, .03, 82]], [.77, [.39, .034, 78]]),
@@ -125,7 +125,6 @@ export const violet = {
 };
 
 /* ---------- Night: a thin moon at the left, its light on the snow and on the hill below it; the lamp at the right ---------- */
-const NIGHT = LCH(.214, .044, 290);
 /** Where the moon stands, and how large it is */
 export const MOON = { x: 455, y: 200, r: 33 };
 const nightly = {

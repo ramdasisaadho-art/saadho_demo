@@ -1,5 +1,5 @@
-/* The valley from day to night (ValleyNight.jsx). It fills what it is put into, which is `position: relative` (or fixed), and what is
-   to stand over it comes after it.
+/* The valley from day to night (ValleyNight.jsx). It fills what it is put into, which is `position: relative` (or fixed), if that doesn't say
+   otherwise, and what is to stand over it comes after it.
    What it is put into may say
      --peaks    how far over the foot of that room the snow peaks begin; 60cqh, of its height
      --middle   what part of the painting is in the middle of the room, where it is narrower than the painting: 0.52; the hall is at 0.65 */
@@ -11,18 +11,38 @@
   --rise: var(--peaks, 60cqh);
   --high: max(100cqw * var(--shape), var(--rise) / var(--shows));
   --across: calc(var(--high) / var(--shape));
-  position: absolute;
-  inset: 0;
   overflow: hidden;
   container-type: size;
   background: var(--paper-painted);
   pointer-events: none;
 }
 
+:where(.valley-night) {
+  position: absolute;
+  inset: 0;
+}
+
+/* What each moment lies on: the bare paper of its painting (theme.css) */
 .valley-night__ground {
   position: absolute;
   inset: 0;
   will-change: opacity;
+}
+
+.valley-night__ground--late {
+  background: var(--valley-late);
+}
+
+.valley-night__ground--rose {
+  background: var(--valley-rose);
+}
+
+.valley-night__ground--violet {
+  background: var(--valley-violet);
+}
+
+.valley-night__ground--night {
+  background: var(--valley-night);
 }
 
 .valley-night__painting {
@@ -46,7 +66,7 @@
   }
 }
 
-/* Every picture in its place, as paint/make.mjs cuts them: in 2880ths of the width, 840ths of the height */
+/* Every picture in its place, as assets/paintings/valley/paint/make.mjs cuts them: in 2880ths of the width, 840ths of the height */
 .valley-night__painting > *,
 .valley-night__lamp > * {
   position: absolute;

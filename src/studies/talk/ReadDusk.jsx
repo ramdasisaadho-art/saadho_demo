@@ -28,8 +28,8 @@ const RISE = { by: 22, from: 360, each: 90, most: 7 };
  * what it is given). The film is moved, never taken from its place (useEvening); the words are cut from the transcript's
  * lines (piecesOf) and go along with it (useWordsAlong).
  */
-export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, talk }) {
-  const { painting, night } = useTalksContext().words.skies[sky];
+export function ReadDusk({ isDay = false, words, text, film, find, share, page, talk }) {
+  const { painting, night } = useTalksContext().words.skies[isDay ? 'valley' : 'dusk'];
   const { lines, wake } = text;
   useEffect(() => wake(), [wake]);
   const pieces = useMemo(() => lines && piecesOf(lines, talk.seconds), [lines, talk.seconds]);
@@ -163,7 +163,7 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
 
       <div
         className={cx('read-dusk__night', isEvening && 'is-evening', find.isOpen && 'is-finding')}
-        data-sky={sky}
+        data-sky={isDay ? 'day' : 'night'}
         style={{ '--night': night }}
         ref={sheet}
         role="dialog"
@@ -239,7 +239,7 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
 ReadDusk.root = 'read-dusk-page';
 
 /** The same by day: his words in ink on the paper, over the ashram's valley as the footer has it. */
-export const ReadValley = (given) => <ReadDusk {...given} sky="valley" />;
+export const ReadValley = (given) => <ReadDusk {...given} isDay />;
 ReadValley.root = ReadDusk.root;
 
 const piecesSeen = (room, list) => {

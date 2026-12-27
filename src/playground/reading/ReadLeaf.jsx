@@ -5,10 +5,11 @@ import { Marked } from '#components/talks/Marked.jsx';
 import { doored } from '#components/talks/read/Doored.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { Find, Hold, Leave, marksOf, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { pageOf, usePages } from './usePages.js';
 import { useReadingSheet } from '#components/talks/read/sheet/useReadingSheet.js';
 import { useSteps } from './useSteps.js';
+import { Valley } from './Valley.jsx';
 import './read-leaf.css';
 
 /** A sentence as it is measured: in the paragraph it belongs to, as Leaf draws it. */

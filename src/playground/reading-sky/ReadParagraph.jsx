@@ -1,7 +1,7 @@
 import { Fragment, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { GivesWay } from './GivesWay.jsx';
-import { inBothLights } from './lights.jsx';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { Room } from '#components/talks/read/sheet/Room.jsx';
 import { Sentence, sentenceOf, ShareSentence } from '#components/talks/read/sheet/Sentence.jsx';
 import { useParagraphs } from './useParagraphs.js';
@@ -45,4 +45,4 @@ function ParagraphSheet(given) {
   );
 }
 
-export const ReadParagraph = inBothLights(ParagraphSheet);
+export const ReadParagraph = doored(ParagraphSheet);

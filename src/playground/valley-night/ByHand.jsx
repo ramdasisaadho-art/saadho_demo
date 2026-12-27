@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { cx } from '#lib/cx.js';
-import { isDark, wayOf } from './hours.js';
-import { ValleyNight } from './ValleyNight.jsx';
+import { lightAt, wayOf } from '#components/talks/read/valley/hours.js';
+import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
+import '#components/talks/read/sheet/skies.css';
 import './by-hand.css';
 
 /** The evening led by a hand, to look at each of its hours. Asked for another hour it goes there by itself, until a hand takes it. */
@@ -32,7 +32,7 @@ export function ByHand({ at: asked }) {
   }, [asked]);
 
   return (
-    <div className={cx('by-hand', isDark(at) && 'is-night')}>
+    <div className="by-hand" data-sky={lightAt(at)}>
       <ValleyNight at={at} isSoon />
       <label className="by-hand__way t-meta">
         Day

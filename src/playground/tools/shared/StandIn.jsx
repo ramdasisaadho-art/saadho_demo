@@ -18,9 +18,10 @@ const NAMES = { en: 'English', hi: 'हिन्दी' };
  * A talk's page around a way of reading, with a film that is a still and a clock: it gives the design what the page
  * gives it (components/talks/read/README.md), and takes it to a state by pressing what a reader would.
  * Read: the design
- * and the state: { isOpen, second, isPlaying, isOver, language, find: the word looked for, isAway, near, inWhole }
+ * and the state: { isOpen, second, isPlaying, isOver, language, find: the word looked for, isAway, near, inWhole, hour: the light it stands
+ *   in, from 0, the day, to 1, the night; without it the evening goes by itself (components/talks/read/sheet/useRoomLight.js) }
  */
-export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs = false, isOver = false, language: asked = 'en', find: looksFor, isAway = false, near = false, inWhole = false }) {
+export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs = false, isOver = false, language: asked = 'en', find: looksFor, isAway = false, near = false, inWhole = false, hour }) {
   const { film, goTo } = useClock(talk.seconds, { first: { isOn: !isOver, isOver, second: at || null }, end: talk.seconds });
   const [language, setLanguage] = useState(asked);
   const lines = said[language];
@@ -113,7 +114,7 @@ export function StandIn({ Read, isOpen = false, second: at = 0, isPlaying: runs 
           </TalkStill>
         </div>
         <div className="stand-in__words">
-          <Read Door={ReadDoor} words={pageWords.read} text={text} film={{ ...film, now: lineAt(lines, film.second) }} find={find} asked={null} share={share} talk={talk} page={{ root, film: box }} painting={painting} inWhole={inWhole} />
+          <Read Door={ReadDoor} words={pageWords.read} text={text} film={{ ...film, now: lineAt(lines, film.second) }} find={find} asked={null} share={share} talk={talk} page={{ root, film: box }} painting={painting} inWhole={inWhole} hour={hour} />
           <div>
             <h1 className="t-title-s">{talk.title}</h1>
             <p className="stand-in__summary t-body">{talk.summary}</p>

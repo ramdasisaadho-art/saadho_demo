@@ -5,7 +5,9 @@ import { say, timeOf } from '#lib/talks/tell.js';
 import { OpenCircle } from '../../OpenCircle.jsx';
 import { useTalksContext } from '../../TalksContext.js';
 import { FindIn } from '../FindIn.jsx';
-import { Hold, Leave, Other, ReadingSheet, ToNow, Valley } from './ReadingSheet.jsx';
+import { ValleyNight } from '../valley/ValleyNight.jsx';
+import { Hold, Leave, Other, ReadingSheet, ToNow } from './ReadingSheet.jsx';
+import { useRoomLight } from './useRoomLight.js';
 import { WordButton } from './WordButton.jsx';
 import './room.css';
 
@@ -13,6 +15,7 @@ import './room.css';
  * The room in which a talk is read: the film, what is pressed in one row at its foot, the words, and the footer's valley, which
  * nothing lies on. The ring stands in the middle of the row and never moves; what comes and goes (the field that finds, the way
  * back) has places of its own at the head and the foot of the words, where nothing gives way to it.
+ * As he speaks it becomes evening over the valley, and night (useRoomLight.js).
  * name:     the design's (FlowSheet.jsx is the page's; the playground's `reading-sky` has others)
  * open:     useOpenRoom's
  * isAway:   one reads elsewhere while he goes on;  onBack(): back to him
@@ -23,11 +26,11 @@ import './room.css';
  */
 export function Room({ name, open, isAway, onBack, room, flows, labels, over, children }) {
   const { reading, here } = open;
-  const { words, find, sky = 'valley' } = reading.given;
-  const { painting, night } = useTalksContext().words.skies[sky];
+  const { words, find } = reading.given;
+  const { sky, valley } = useRoomLight(reading);
   return (
-    <ReadingSheet reading={reading} isAway={isAway} sky={sky} night={night} className={cx('reading-sky', `reading-sky--${name}`)}>
-      <Valley painting={painting} className="reading-sky__valley" />
+    <ReadingSheet reading={reading} isAway={isAway} sky={sky} className={cx('reading-sky', `reading-sky--${name}`)}>
+      <ValleyNight {...valley} className="reading-sky__valley" />
       <div className="reading-sky__all">
         <div className="reading-sky__film" ref={reading.place} />
         <Row open={open} labels={labels ?? words} />

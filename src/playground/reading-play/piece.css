@@ -1,9 +1,13 @@
 .reading-play {
   --size: 48px;
-  --night: var(--bark);
   --ring: var(--sign);
   --mark: var(--lit);
   --disc: color-mix(in srgb, var(--ground) 72%, transparent);
   padding: 24px;
   display: grid;
+}
+
+/* The playground's own night */
+.reading-play[data-sky='night'] {
+  --reading-ground: var(--bark);
 }

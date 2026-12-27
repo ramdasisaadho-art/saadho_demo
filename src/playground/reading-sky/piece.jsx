@@ -1,5 +1,4 @@
 import { ReadSky } from '#components/talks/read/ReadSky.jsx';
-import { ReadSkyDusk } from '#studies/talk/ReadSkyDusk.jsx';
 import { StandIn } from '../tools/shared/StandIn.jsx';
 import { ReadParagraph } from './ReadParagraph.jsx';
 import { ReadQuiet } from './ReadQuiet.jsx';
@@ -39,8 +38,7 @@ const NEXT = 575;
 const LONG = 26;
 const LAST = 729;
 
-/** A way of reading in either light: { valley, dusk } (lights.jsx). */
-const read = (lights) => ({ go, state, sky = 'valley', ...props }) => <StandIn key={sky} Read={lights[sky]} {...props} />;
+const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...props} />;
 
 export default {
   part: ['talk/reading'],
@@ -55,7 +53,7 @@ export default {
     quiet: 'One sentence, all of one size',
   },
   notes: {
-    flow: 'The film at the left and his words at the right; they rise as he speaks, and the word he says is clay. The one the others are made from.',
+    flow: 'The film at the left and his words at the right. They rise as he speaks, and the light goes over the valley until it is night; pause, and the day comes back. The one the others are made from.',
     times: 'Where a new thought begins its time stands beside it, small, like the number of a verse; a press on it plays from there. Look whether you notice the words first, and the time only when you want it.',
     still: 'There is one time only. It stays where it is while the words go by, and always tells the line you are reading. Scroll the words and watch its figures.',
     thread: 'A thin thread runs along the words with a time every half a minute, so you see how long each thought takes. It is the most to look at of the three, and on a phone it leaves the words less room.',
@@ -64,14 +62,15 @@ export default {
     quiet: 'Only the sentence he says, with the one before and the one after, small and pale. The least to read.',
   },
   uses: { flow: '/talks/the-mask-has-become-your-identity', times: '/study/talks/the-mask-has-become-your-identity?read=sky-times' },
-  tile: { state: 'playing', width: 1130 },
+  tile: { state: 'paused', width: 1130 },
+  plays: ['on the page', 'playing'],
   on: ['paper'],
   states: {
     'on the page': { second: HERE },
     playing: { isOpen: true, second: HERE, isPlaying: true },
-    'by night': { isOpen: true, second: HERE, isPlaying: true, sky: 'dusk' },
-    'by night, paused': { isOpen: true, second: HERE, sky: 'dusk' },
-    'by night, searching': { isOpen: true, second: HERE, sky: 'dusk', find: 'love' },
+    'by night': { isOpen: true, second: HERE, isPlaying: true, hour: 1 },
+    'by night, paused': { isOpen: true, second: HERE, hour: 1 },
+    'by night, searching': { isOpen: true, second: HERE, hour: 1, find: 'love' },
     'the next sentence': { isOpen: true, second: NEXT, isPlaying: true },
     paused: { isOpen: true, second: HERE },
     'scrolled away': { isOpen: true, second: HERE, isPlaying: true, isAway: true },
@@ -85,5 +84,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { flow: read({ valley: ReadSky, dusk: ReadSkyDusk }), times: read(ReadTimes), still: read(ReadStill), thread: read(ReadThread), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
+  versions: { flow: read(ReadSky), times: read(ReadTimes), still: read(ReadStill), thread: read(ReadThread), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
 };

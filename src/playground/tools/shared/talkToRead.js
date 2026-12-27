@@ -3,7 +3,6 @@ import english from '/content/transcripts/the-mask-has-become-your-identity.yaml
 import hindi from '/content/transcripts/the-mask-has-become-your-identity.hi.yaml?raw';
 import own from '/content/talks/the-mask-has-become-your-identity.yaml?raw';
 import page from '/content/site/talks.yaml?raw';
-import dusk from '/assets/paintings/valley-at-dusk.webp?url';
 import valley from '/assets/paintings/valley-by-day.webp?url';
 import { lengthToSeconds } from '#lib/talks/length.js';
 
@@ -30,4 +29,4 @@ const drafts = {
   pageAfter: 'The page after',
 };
 export const painting = { src: valley };
-export const pageWords = { ...words, skies: { valley: { painting }, dusk: { painting: { src: dusk }, night: words.daybreak.night } }, read: { ...words.read, ...drafts, playFrom: words.talk.playFrom, shareLine: words.sharing.line } };
+export const pageWords = { ...words, read: { ...words.read, ...drafts, playFrom: words.talk.playFrom, shareLine: words.sharing.line } };
