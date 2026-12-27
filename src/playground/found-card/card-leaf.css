@@ -24,7 +24,7 @@
 .card-leaf__sign {
   position: absolute;
   right: 0;
-  bottom: 5px;
+  bottom: 3px;
   color: var(--clay-600);
   transition: color var(--dur) var(--ease);
 }

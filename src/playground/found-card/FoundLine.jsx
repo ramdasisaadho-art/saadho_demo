@@ -18,10 +18,9 @@ export function leadOf({ kind, at }, { found: { card } }) {
  * The words that were found, as they stand in the talk or in what is written of it: two lines, cut between two words,
  * and what they are in a word before them.
  * tells:    { kind, text, marks, at } (told.js)
- * lead:     whether it says what they are;  marker: whether a flame stands before a question
  * children: what stands at the end of the last line (its room is kept: --end-room)
  */
-export function FoundLine({ tells, id, lead = true, className, children }) {
+export function FoundLine({ tells, id, className, children }) {
   const { words } = useTalksContext();
   const { kind, text, marks } = tells;
   const cut = useCutToFit(text, 130);
@@ -32,7 +31,7 @@ export function FoundLine({ tells, id, lead = true, className, children }) {
         <p className={cx('found-line__place', isVoice ? 't-statement-s' : 't-body-s')} id={id}>
           <span className="found-line__text" ref={cut.ref}>
             {kind === 'question' && <Ornament name="flame" className="found-line__flame" />}
-            {lead && leadOf(tells, words) && <span className="found-line__lead t-meta">{leadOf(tells, words)} </span>}
+            {leadOf(tells, words) && <span className="found-line__lead t-meta">{leadOf(tells, words)} </span>}
             <span lang={langOf(text)}>
               <Marked text={text} marks={marks} most={cut.most} before={Math.round(cut.most * BEFORE)} />
             </span>

@@ -12,7 +12,7 @@ export default {
   about: 'The words a search found, and at a press on “Details” each thing that was found, clearly apart.',
   group: 'Search results',
   size: 'first',
-  tile: { height: 760 },
+  tile: { ends: '.found-films__list > :nth-child(2)' },
   on: ['paper', 'sand'],
   states: {
     fear: { asked: 'fear' },
