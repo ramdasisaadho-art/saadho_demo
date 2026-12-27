@@ -28,13 +28,14 @@
     visibility 0s calc(var(--dawns) + var(--lingers));
 }
 
-/* Who leaves by night goes out into the day: the light comes up first (useRoomLight.js), and the sheet goes as it is there */
+/* Who leaves by night goes out into the day: the light comes up (useRoomLight.js), and as it is rosy the page comes through it. So long the
+   sheet waits; and his words go as slowly as the dark does (room.css), or the room would stand empty meanwhile */
 .reading[data-sky='rose'] {
-  --lingers: calc(0.375 * var(--dur-bloom));
+  --lingers: calc(0.1 * var(--dur-bloom));
 }
 
 .reading:is([data-sky='violet'], [data-sky='night']) {
-  --lingers: calc(0.75 * var(--dur-bloom));
+  --lingers: calc(0.2 * var(--dur-bloom));
 }
 
 /* The paper's grain, as long as there is light to see it by */

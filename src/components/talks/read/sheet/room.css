@@ -249,10 +249,10 @@
   transition: opacity var(--dur-slow) var(--ease-tone) 320ms;
 }
 
-/* They go before the sheet does, and aren't seen in the page's words */
+/* They go before the sheet does, and aren't seen in the page's words. Where it waits (--lingers, reading-sheet.css) they take their time */
 .reading:not(.is-open) :is(.reading-sky__words, .reading-sky__over) {
   opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
+  transition: opacity calc(var(--dur-quick) + 2 * var(--lingers)) var(--ease-tone);
 }
 
 .reading-sky__room {

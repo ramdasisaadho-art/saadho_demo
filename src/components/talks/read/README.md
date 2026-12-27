@@ -164,7 +164,8 @@ comes at which hour, and `/playground/valley-night` shows it by itself.
 - It sets out at the press itself, before the film has begun. Only a pause and the end turn it back, from where it is: not a film that waits,
   an arrow, a sentence, the other language or the field that finds.
 - Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
-  while the film goes home, and only then the sheet goes (`--lingers`, `reading-sheet.css`).
+  while the film goes home, his words go with the dark, and out of the rosy light comes the page (`--lingers`, `reading-sheet.css`; `LEAVES_MS`,
+  `useRoomLight.js`). The room is never seen empty for more than a fifth of a second.
 - Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or at a press on play, but
   always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
 - Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
