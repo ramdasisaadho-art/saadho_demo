@@ -42,8 +42,8 @@
 
 .card-leaf__door {
   position: absolute;
-  /* A finger high */
-  inset: -6px 0 -14px;
+  /* A finger high. A second way of watching may leave it less than all of the lines */
+  inset: var(--door, -6px 0 -14px);
   -webkit-tap-highlight-color: transparent;
 }
 

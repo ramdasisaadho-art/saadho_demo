@@ -30,9 +30,10 @@ const NO_MARKS = new Map();
  * lift:    useLift's;  sheet, place: its refs
  * opens:   how it comes over the page (theater.css): `light`, or out of what was pressed: `strip`, `card`; from: where that is on the screen
  * begins:  the hour of the evening it begins at, 0 (the day) to 1
+ * marks:   words that are lit in what he says, as marksIn gives them (read/piecesOf.js)
  * onLeave(byKeys)
  */
-export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light', from, begins = 0, ref, onLeave }) {
+export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light', from, begins = 0, marks = NO_MARKS, ref, onLeave }) {
   const room = useRef(null);
   const list = useRef(null);
   const isOpen = lift.is === 'there';
@@ -68,7 +69,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
     return () => document.removeEventListener('keydown', heard);
   }, [isOpen]);
 
-  const reading = useMemo(() => ({ given: { text: { language: talk.language }, film, words: readWords, talk }, pieces, now, marks: NO_MARKS, looked: null, press: play }), [talk, film, pieces, now, play]);
+  const reading = useMemo(() => ({ given: { text: { language: talk.language }, film, words: readWords, talk }, pieces, now, marks, looked: null, press: play }), [talk, film, pieces, now, play, marks]);
   const step = (by) => {
     along.back();
     play(now + by);

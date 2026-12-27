@@ -21,6 +21,13 @@
   display: none;
 }
 
+/* Words that were searched for (marks): the brush's line under them, in the colour he says them in, which is legible at every hour */
+.theater .said {
+  --marked: var(--light-stroke) 0 96% / 100% 5px no-repeat;
+  --marked-edge: none;
+  --marked-ink: currentColor;
+}
+
 /* ---------- Out of the band under the film, or out of the card ----------
    It is whole from the start, and what is seen of it grows. Reduced motion: nothing grows; it comes by its light alone */
 @media (prefers-reduced-motion: no-preference) {
@@ -59,6 +66,7 @@
   padding: 0;
   border: 0;
   transform-origin: 0 0;
+  background: none;
 }
 
 [data-lifted] .face__length {
