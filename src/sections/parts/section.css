@@ -44,11 +44,11 @@
   background: var(--bark);
 }
 
-/* The last section of a page, on a ground of its own: the ground thins out into the page's paper as
-   a wash dries, and the footer's painting begins on bare paper, as it does after any other (after the night, the
-   footer begins with the daybreak itself: painted-footer.css). Eased at
-   both ends, so no line shows where it begins to thin or where it is gone. They thin
-   from the last words on; the room under those is short, as the painting's sky is room too */
+/* The last section of a page, on a light ground of its own: the ground thins out into the page's
+   paper as a wash dries, and the footer's painting begins on bare paper, as it does after any other.
+   (After the night, the painting's sky begins on the dark itself: painted-footer.css.) Eased at both
+   ends, so no line shows where it begins to thin or where it is gone. It thins from the last words
+   on; the room under those is short, as the painting's sky is room too */
 :where(.page-part:last-child) :is(.program-section--sand, .program-section--dawn) {
   --ground-out: var(--section-y);
   padding-bottom: calc(var(--section-y) * 0.6);
