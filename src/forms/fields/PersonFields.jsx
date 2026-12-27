@@ -43,7 +43,7 @@ export function PersonFields({ id, content, asks = PERSON_FIELDS, fields, values
           'data-first': first && key === 'name' ? '' : undefined,
         };
         return (
-          <InkField key={key} id={fieldId} name={key} label={label} messages={messages} error={error} half={key === 'city' || key === 'country'} slim={many}>
+          <InkField key={key} id={fieldId} name={key} label={label} messages={messages} error={error} half={key === 'city' || key === 'country'}>
             {key === 'phone' && (
               <span className="hp-dial">
                 <span aria-hidden="true">+{DIAL[values.dial]}</span>
