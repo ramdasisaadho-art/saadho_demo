@@ -26,7 +26,7 @@
   --lead: calc(var(--open) - var(--off) - var(--row) + 6px);
   display: flow-root;
   position: relative;
-  width: min(100%, 720px);
+  width: min(100%, 800px);
   margin: calc(-1 * var(--lead)) auto var(--lead);
 }
 
@@ -38,7 +38,7 @@
   --line-word: var(--on-dark);
   --line-on: var(--pigment-gold);
   --clay-stroke: var(--light-stroke);
-  --after: 16px;
+  --after: 14px;
   margin-top: calc(-1 * var(--row));
   /* The last is on the night still, over the mountains */
   padding-bottom: 30px;

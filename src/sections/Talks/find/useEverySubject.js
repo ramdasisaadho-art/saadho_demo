@@ -3,7 +3,7 @@ import { useEscape } from '#lib/hooks.js';
 
 /**
  * Every subject, in the page itself: "Every subject" opens the five places in place of a row of words, and a place
- * unfolds its lines (PlaceLines). isIt: whether they open so here; if not, null is all there is of it
+ * unfolds what is in it (PlaceTopics). isIt: whether they open so here; if not, null is all there is of it
  * begins: the name of the place that what is chosen stands in: it is open from the beginning. Returns
  *   isOpen, place: the name of the one that is unfolded, or null
  *   opener, from: refs to what was pressed to open them, and to where the last press was, in px from the window's left

@@ -57,6 +57,8 @@ sentence:
 subjects:
   every: Every subject
   everything: Everything
+  # On a phone, before the subjects of one: every talk in it. Its name is read out
+  all: All
   saved: Talks you saved
   language: Spoken in
   length: Minutes

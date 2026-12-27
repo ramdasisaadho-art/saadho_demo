@@ -10,7 +10,7 @@
   --line-name: var(--ink);
   --line-word: var(--ink-2);
   --line-on: var(--clay-600);
-  --after: 16px;
+  --after: 14px;
   flex: 1;
   min-height: 0;
   margin-top: calc(var(--head) - 8px);
@@ -26,7 +26,7 @@
   display: none;
 }
 
-/* As it gets lower (useGlides) the paper alone cuts off what is on it */
+/* As it gets lower (useUnfolds) the paper alone cuts off what is on it */
 .pebble-subjects__places[data-moves] {
   overflow: visible;
   mask-image: none;

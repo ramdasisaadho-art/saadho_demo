@@ -197,7 +197,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
           </div>
       </div>
       <div className="find-line__under" ref={under}>
-        <PlaceLines places={places} open={every.place} ref={lines} />
+        <PlaceLines places={places} open={every.place} all={words.subjects.all} ref={lines} />
         <div className="find-line__foot" ref={foot} data-away={!isOpen || undefined} inert={!isOpen}>
           <Ways ways={ways} choose={choose} plain />
           <SavedWord saved={saved && closing(saved)} />

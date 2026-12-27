@@ -35,7 +35,7 @@ export const talksPage = strictObject('The talks page', {
   titleOn: line,
   descriptionOn: line,
   sentence: words('The sentence', 'talksOn hi en short medium long change takeOff'),
-  subjects: words('The subjects', 'every everything saved language length any hi en short medium long show showOne close'),
+  subjects: words('The subjects', 'every everything all saved language length any hi en short medium long show showOne close'),
   list: words('The list', 'count one countOn oneOn none goOn goOnAt everything more shown closeTo allOf inHindi seconds minutes hours'),
   more: words('The way through the list', 'newer toNewest newest shown goTo talks yearMonths years months monthNewer monthOlder from'),
   foot: words('The foot of the list', 'onTo coming inYear bySelf notBySelf began allOf came'),
