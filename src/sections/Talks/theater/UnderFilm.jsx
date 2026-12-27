@@ -4,8 +4,9 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TheaterIcon } from './TheaterIcon.jsx';
 import './under-film.css';
 
-/** Under a film that plays in its card: on into the theater, with its sign, and "Read on". way: useTheater's;  onRead: turns the card */
-export function UnderFilm({ talk, way, onRead }) {
+/** Under a film that plays in its card: on into the theater, with its sign, and "Read on" (readOn: another word for it). way: useTheater's;
+    onRead: turns the card */
+export function UnderFilm({ talk, way, onRead, readOn }) {
   const { theater, read } = useTalksContext().words;
   return (
     <div className="under-film">
@@ -14,7 +15,7 @@ export function UnderFilm({ talk, way, onRead }) {
         <span className="visually-hidden">: {talk.title}</span>
       </Button>
       <WordButton onClick={onRead}>
-        {read.readOn}
+        {readOn ?? read.readOn}
         <span className="visually-hidden">: {talk.title}</span>
       </WordButton>
     </div>
