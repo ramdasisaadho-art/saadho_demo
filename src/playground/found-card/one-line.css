@@ -1,0 +1,39 @@
+/* The words that were found, in one line (OneLine.jsx) */
+.one-line {
+  --fade: 48px;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+}
+
+.one-line__lead {
+  flex: none;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.one-line__place {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* The brush's line lies under the letters */
+  padding-bottom: 3px;
+  mask: linear-gradient(90deg, transparent, #000 var(--from, 0px), #000 calc(100% - var(--to, 0px)), transparent);
+}
+
+.one-line__place[data-before] {
+  --from: var(--fade);
+}
+
+.one-line__place[data-after] {
+  --to: var(--fade);
+}
+
+.one-line__text {
+  position: relative;
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  transform: translateX(var(--by, 0));
+}

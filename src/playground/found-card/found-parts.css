@@ -1,0 +1,144 @@
+/* Each thing a talk was found by (FoundParts.jsx). What it stands in may set
+     --parts-apart              the room between them
+     --parts-ink, --parts-quiet their words, and their names
+     --parts-wait               how long the first waits as the card opens */
+.found-parts {
+  /* How far the wash under a moment reaches out, so that its words stand on the line */
+  --out: 10px;
+  display: grid;
+  align-content: start;
+  gap: var(--parts-apart, 20px);
+  min-width: 0;
+  color: var(--parts-ink, var(--ink));
+}
+
+.found-parts__part {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* They come by light, one after another, and go together */
+.is-open .found-parts__part {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--parts-wait, var(--dur-quick)) + var(--nth) * 90ms);
+}
+
+.found-parts :is(p, li, .found-parts__his) {
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.found-parts .found-parts__name {
+  color: var(--parts-quiet, var(--ink-3));
+  font-variant-numeric: tabular-nums;
+}
+
+.found-parts__words,
+.found-parts__questions {
+  max-width: var(--measure);
+}
+
+.found-parts__questions {
+  display: grid;
+  gap: 12px;
+}
+
+.found-parts__question {
+  position: relative;
+  padding-left: 22px;
+}
+
+.found-parts__question:lang(hi) {
+  line-height: 1.5;
+}
+
+.found-parts__flame {
+  position: absolute;
+  top: 4px;
+  left: 1px;
+}
+
+/* ---------- The moments ---------- */
+.found-parts__moments {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 14px;
+  margin: -4px calc(var(--out) * -1) 0;
+}
+
+.found-parts__moments > li,
+.found-parts__moment {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.found-parts__moment {
+  align-items: baseline;
+  align-content: center;
+  min-height: 44px;
+  padding: 7px var(--out);
+  border-radius: var(--r-sm);
+  color: inherit;
+  text-align: start;
+  transition: background-color var(--dur) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.found-parts__at {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--clay-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.found-parts__at .play-icon {
+  flex: none;
+  width: 9px;
+  translate: 0 1px;
+  transition: translate var(--dur-release) var(--ease);
+}
+
+.found-parts__moment.is-now {
+  background: color-mix(in srgb, var(--clay-600) 9%, transparent);
+}
+
+@media (hover: hover) {
+  .found-parts__moment:not(.is-now):hover {
+    background: color-mix(in srgb, var(--clay-600) 5%, transparent);
+  }
+
+  .found-parts__moment:hover .play-icon {
+    translate: calc(1.5px * var(--motion)) 1px;
+  }
+}
+
+.found-parts__rest {
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -4px -10px;
+}
+
+/* ---------- Its subjects ---------- */
+.found-parts__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.found-parts__subjects a {
+  position: relative;
+  color: var(--clay-600);
+}
+
+.found-parts__subjects a::after {
+  content: '';
+  position: absolute;
+  inset: -11px -8px;
+}

@@ -1,0 +1,120 @@
+import { Ornament } from '#components/icons/Ornament.jsx';
+import { PlayIcon } from '#components/icons/PenIcon.jsx';
+import { MoreLink } from '#components/MoreLink.jsx';
+import { Marked } from '#components/talks/Marked.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
+import { cx } from '#lib/cx.js';
+import { langOf, say, timeOf } from '#lib/talks/tell.js';
+import './found-parts.css';
+
+/** About how many letters of his words are quoted at a moment, and of a question that is long. */
+const HIS = { most: 104, before: 36 };
+const ASKED = { most: 260, before: 110 };
+
+/**
+ * Each thing a talk was found by, clearly apart, in its own words: [{ kind, count, tells }], first what the closed card
+ * tells (told.js). The last is what it is
+ * about, found or not, so that no card opens on nothing.
+ * finds: useFinds';  said, now, goTo: useFoundFilm's
+ */
+export function partsOf({ talk, finds, said, now, goTo }) {
+  const { subtitle, questions, summary, subject } = finds;
+  const asked = questions.filter(({ marks }) => marks);
+  const isAbout = Boolean(summary?.marks);
+  const about = summary && { kind: 'description', tells: <Words {...summary} /> };
+  return [
+    asked.length > 0 && { kind: 'question', tells: <Questions questions={asked} /> },
+    subtitle && { kind: 'title', tells: <Words {...subtitle} /> },
+    isAbout && about,
+    finds.said && { kind: 'said', count: finds.said.along.length, tells: <Moments {...{ said, now, goTo }} count={finds.said.along.length} /> },
+    subject && { kind: 'subject', tells: <Subject lit={finds.subject} tags={talk.tags} /> },
+    !isAbout && about,
+  ].filter(Boolean);
+}
+
+/** The name of a part: "Asked in this talk", "Said 5 times in the talk". */
+export const nameOf = ({ kind, count }, { found: { card } }) => (count > 1 ? say(card.saidTimes, { n: count }) : card.parts[kind]);
+
+/**
+ * All of them, one under the other.
+ * without: kinds that stand elsewhere;  children: what comes after the last
+ */
+export function FoundParts({ parts, className, children }) {
+  const { words } = useTalksContext();
+  return (
+    <div className={cx('found-parts', className)}>
+      {parts.map((part, i) => (
+        <section key={part.kind} className={cx('found-parts__part', `found-parts__part--${part.kind}`)} style={{ '--nth': i }}>
+          <h4 className="found-parts__name t-meta">
+            {nameOf(part, words)}
+          </h4>
+          {part.tells}
+        </section>
+      ))}
+      {children && <div className="found-parts__part" style={{ '--nth': parts.length }}>{children}</div>}
+    </div>
+  );
+}
+
+const Words = ({ text, marks }) => (
+  <p className="found-parts__words t-body-s" lang={langOf(text)}>
+    <Marked text={text} marks={marks} />
+  </p>
+);
+
+const Questions = ({ questions }) => (
+  <ul className="found-parts__questions">
+    {questions.map(({ text, marks }) => (
+      <li key={text} className="found-parts__question t-statement-s" lang={langOf(text)}>
+        <Ornament name="flame" className="found-parts__flame" />
+        <Marked text={text} marks={marks} {...ASKED} />
+      </li>
+    ))}
+  </ul>
+);
+
+/** The search may give one moment twice, where two of its lines have a word each. */
+export const onceEach = (moments) => moments.filter(({ at }, i) => moments.findIndex((one) => one.at === at) === i);
+
+/** The moments it is said at: the time, and the words there. The whole of one is pressed, and the film plays from there. */
+function Moments({ said: { list, rest, all }, count, now, goTo }) {
+  const { words } = useTalksContext();
+  return (
+    <>
+      <ol className="found-parts__moments">
+        {onceEach(list).map(({ at, text, marks }) => (
+          <li key={at}>
+            <button type="button" className={cx('found-parts__moment', at === now?.at && 'is-now')} aria-current={at === now?.at || undefined} onClick={() => goTo(at)}>
+              <span className="found-parts__at t-meta" aria-hidden="true">
+                <PlayIcon />
+                {timeOf(at)}
+              </span>
+              <span className="visually-hidden">{say(words.talk.playFrom, { time: timeOf(at) })}: </span>
+              <span className="found-parts__his t-body-s" lang={langOf(text)}>
+                <Marked text={text} marks={marks} {...HIS} />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {rest > 0 && <MoreLink className="found-parts__rest" label={say(words.found.card.all, { n: count })} onClick={all} />}
+    </>
+  );
+}
+
+/** lit: the subject it was found by, which may be the broad one its own belong to */
+function Subject({ lit, tags }) {
+  const { subject } = useTalksContext();
+  return (
+    <p className="found-parts__subjects t-body-s">
+      {[...new Set([lit, ...tags])].map((key) => {
+        const { name, link } = subject(key);
+        return (
+          <a key={key} {...link}>
+            {key === lit ? <mark className="marked">{name}</mark> : name}
+          </a>
+        );
+      })}
+    </p>
+  );
+}
