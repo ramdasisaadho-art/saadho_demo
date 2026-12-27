@@ -7,6 +7,8 @@ import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
+import { Section } from '#sections/parts/Section.jsx';
+import { headingId } from '#sections/parts/SectionHead.jsx';
 import { BarPebble } from './bar/BarPebble.jsx';
 import { CloseTo } from './CloseTo.jsx';
 import { CardsDetails } from './CardsDetails.jsx';
@@ -188,12 +190,10 @@ export function TalksPage({
             {drawn()}
           </Find>
           {!narrowed && !finds && (
-            <section className="talks__every" aria-labelledby="every-subject">
-              <div className="container">
-                <h2 className="t-title" id="every-subject">{words.subjects.every}</h2>
-                <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="talks__subjects" />
-              </div>
-            </section>
+            <Section id="every-subject" surface="sand" column={false} className="talks__every">
+              <h2 className="t-title" id={headingId('every-subject')}>{words.subjects.every}</h2>
+              <SubjectList topics={head.topics} tagNames={!Find.tagLinks} tagLinks={Find.tagLinks} className="talks__subjects" />
+            </Section>
           )}
         </div>
       </BarContext.Provider>
