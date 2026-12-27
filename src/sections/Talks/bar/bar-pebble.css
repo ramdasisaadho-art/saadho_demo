@@ -215,6 +215,11 @@
   transition: 0s;
 }
 
+/* Not in sight, it has its shape at once: so it comes with it where the page opens far down */
+.pebble:not(.is-here) {
+  --pace: 0s;
+}
+
 /* The page was thrown past the head, or back: nothing of it changes shape on the way */
 .pebble[data-comes='light'] {
   --pace: 0s;
@@ -244,6 +249,12 @@
 
 .pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__search {
   margin-right: -8px;
+}
+
+/* The keyboard's ring keeps inside the paper */
+.pebble__line :focus-visible {
+  outline-offset: -5px;
+  border-radius: var(--r-pill);
 }
 
 .pebble__search {

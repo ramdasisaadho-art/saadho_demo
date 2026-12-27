@@ -32,6 +32,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* From year to year there is room already: the next waits for none */
+.pebble__word .turns {
+  --word-comes: var(--dur-draw) var(--ease-tone) 80ms;
+}
+
 .pebble__said {
   display: flex;
   align-items: center;

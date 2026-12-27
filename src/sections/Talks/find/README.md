@@ -266,8 +266,8 @@ way to each, every talk of the list, `again()`, called with a choice made in the
   begins under the header, and once the search ends the film one was at is back where it was (`useFindsPlace.js`). The head knows
   nothing of it, unless it says `takesBarSearch`: then it has the words in its own field as soon as that is in sight again, and the
   bar gives way to it.
-- `BarPebble.takes = true`: the head hands it what it has as one goes past it (below, "From the head into the bar"). It is then given
-  `takes`, what has come to it already, and says no more than that.
+- `BarPebble.takes = true`: it takes over from the head as one goes past that (below, "From the head into the bar"). It is then given
+  `takes`, what of the head has gone by already, and says no more than that; it answers with `takes.fits`.
 - `BarHeader.inHeader = true`: it is the header's own line, so a head that searches in the bar's place goes up into it (`FindLine`).
 
 A bar that searches and shows the subjects itself needs nothing more of the heads: it lets `onSearch`, `onChange` and `onNear` be, and

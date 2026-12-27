@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { Turns } from './Turns.jsx';
@@ -84,6 +84,11 @@ export function PebbleWords({ words, now, change, month, goesFar, has, saysSubje
     which can be taken off here: the keyboard then goes on to the word */
 function One({ kind, is, chosen, off, words, takesOff, children }) {
   const one = useRef(null);
+  const goesOn = useRef(null);
+  useEffect(() => {
+    if (goesOn.current) one.current.querySelector('button:not([data-goes] *)').focus(goesOn.current);
+    goesOn.current = null;
+  }, [chosen]);
   return (
     <span className="pebble__one" data-kind={kind} data-has={is || undefined} inert={!is} ref={one}>
       <Turns is={chosen || kind}>
@@ -95,8 +100,8 @@ function One({ kind, is, chosen, off, words, takesOff, children }) {
               className="pebble__off"
               aria-label={`${chosen}: ${words.sentence.takeOff}`}
               onClick={(e) => {
+                goesOn.current = { preventScroll: true, focusVisible: e.detail === 0 };
                 takesOff(off);
-                requestAnimationFrame(() => one.current?.querySelector('button:not([data-goes] *)').focus({ preventScroll: true, focusVisible: e.detail === 0 }));
               }}
             >
               <PenIcon name="close" />
