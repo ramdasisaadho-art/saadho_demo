@@ -4,6 +4,9 @@ import { useInView } from '#lib/hooks.js';
 import { EMBLEMS } from './emblems.js';
 import './emblem.css';
 
+// TODO(perf, mid): all nine emblems (emblems.js, 54 KB, 20 KB sent) come with whatever draws one: the prose of a program (sections/Prose/LampVoice.jsx)
+// and every form's panel (forms/PanelResult.jsx), each for one. The name is known as the site is built: let `read` hand on the drawing
+// itself with the content, so that it is in the HTML and in no script, or keep each in a file of its own and fetch it by its name.
 /**
  * An emblem drawn with the logo's brush (emblems.js, from saadho-animations): one of the
  * four yogas (gyan, bhakti, dhyan, karma) or the five fires (isht, guru, sadhana, sangha,

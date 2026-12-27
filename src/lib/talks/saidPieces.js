@@ -9,6 +9,9 @@
    Words are kept by sound, without the breath of their letters, so that ध्यान, "dhyan" and "dyan" are in the same piece. The version changes with
    the words, so that a piece kept by the browser never meets a newer index. */
 
+// TODO(perf, high): said.js runs in the browser and takes LINES_IN_PIECE and readPlaces from here, and with them comes
+// transcript.js, and all of zod: 85 KB (25 KB sent) fetched and run at the first word typed in the search, nearly none of it used.
+// Move readLine, lineStart and lineWords out of transcript.js into a file without zod, which both import. About 22 KB less at that moment.
 import { readLine } from './transcript.js';
 import { soundsOf, unbreathed } from './sound.js';
 import { isHindi, isSmall, wordsOf } from './words.js';

@@ -1,5 +1,11 @@
 import { getEntry } from 'astro:content';
 
+// TODO(perf, high): every picture is sent as it lies in assets/: one size for all screens, and often PNG or SVG. A program page's first
+// view asks for 2.2 to 2.5 MB of them; satsang-hero.jpg is 2560 wide (450 KB) on a phone too. Make WebP or AVIF of two or three widths as
+// the site builds (astro:assets, getImage), return them as `srcSet` with `width` and `height`, and give each <img> that takes them `sizes`
+// (components/Photo.jsx, sections/parts/NightPainting.jsx, sections/Flow/FlowScenes.jsx, sections/Closing/ProgramClosing.jsx). Measured, as WebP at
+// the same size: linga-glow-violet 1903 KB to 62, tripundra-mist-dusk 1220 to 79, ardhanarishvara 929 to 81, linga-halo.svg 2404 to 39,
+// flow/satsang.png 618 to 35. Look at the soft glows afterwards: they may show bands.
 // Every image's address, by its file. Vite serves them, named by their contents, so a changed
 // image is never shown from an old copy
 const URLS = import.meta.glob('/assets/{photos,paintings,icons}/**/*.{jpg,png,webp,svg}', { eager: true, query: '?url', import: 'default' });

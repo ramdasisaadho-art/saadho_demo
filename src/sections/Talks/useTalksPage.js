@@ -195,6 +195,10 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   // Where the staying bar has room for the way through the list (StayingBar)
   const [bar, setBar] = useState(null);
   const wide = Boolean(Find.wide);
+  // TODO(perf, high): with each letter typed `choice` is new, so `choose`, `link`, `subject` and this context are too, and every card in
+  // the list is drawn again: a context goes through the <Still> of ListOrFound.jsx, which says that typing doesn't wait for the list. With 204 cards the
+  // first letters take 280 to 510 ms, with 13 about 130. Let `choose` and `link` read `choice` and `where` from a ref, and give the cards
+  // a context that stays the same while one types (words, features, subject's name and link); `bar`, `setBar` and the counts in another.
   const context = useMemo(() => ({ words, features: words.features, subject, wide, bar, setBar }), [words, subject, wide, bar]);
 
   const way = (key, options, now) => {

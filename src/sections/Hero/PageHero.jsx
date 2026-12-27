@@ -5,6 +5,8 @@ import { cx } from '#lib/cx.js';
 import { withAccent } from '#lib/withAccent.jsx';
 import './page-hero.css';
 
+// TODO(perf, low): the photograph is what the page is seen by, and the browser learns that only once it has laid it out. Give it
+// fetchPriority="high" (Photo.jsx takes none yet), so that it goes before the scripts and the paintings further down.
 /**
  * A page's opening: one full screen, the photo edge to edge under a dark fade at the top (so
  * the header reads) and at the foot. The title comes into focus word by word, then the byline

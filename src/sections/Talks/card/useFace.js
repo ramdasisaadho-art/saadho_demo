@@ -72,6 +72,10 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   return { talk, card, box, playing, door, told, onward, says, isCut, isOpen, isTurning, turn, film: { film, ...place, ...(!film.on && goOn) } };
 }
 
+// TODO(perf, mid): each card measures and then writes as it is made, so the next one's measuring lays the page out anew; and each has
+// a ResizeObserver of its own, as each useIsCut.js has: 848 parts observed at 206 cards. A window 20px narrower costs 95 ms at 200 cards, 454 on a
+// phone's width. One observer for all cards, which reads all that changed and then writes all in one frame, would do for both hooks;
+// or measure only as a card is pressed or neared, for --k, --x and --y are of use only then (not on the closed card: check the design's CSS).
 /** Where what moves goes to: the film onto what stands for it in the corner (.face__rest), told as how far (--x, --y)
     and how small (--k); and how far from the card's corner the words are that rise (--from-left, --from-top). Where
     all that is, is the design's CSS to say. */

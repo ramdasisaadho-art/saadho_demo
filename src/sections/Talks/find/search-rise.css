@@ -35,6 +35,10 @@
   --lift: calc(var(--up) + var(--clear) * var(--motion));
 }
 
+/* TODO(perf, mid): this root holds the whole list, and each :has() on it, on :root (staying-bar.css, bar/bar-pebble.css, find-daybreak.css) and
+   on #page has the browser look at every card again as a class changes. Without these 19 rules, with 204 cards, touching the search
+   takes 87 ms of style instead of 126, its first letter 62 instead of 115. The components know these states: let them set a class or a data- on the
+   root (is-used, has-menu, data-arrived), as they do is-held and is-found. Rules on a card or a control by itself may stay. */
 .search-rise-root:not(.is-held, .is-finding, .is-found, .is-within):has(.search-rise.is-used) {
   --sky: var(--fold);
 }

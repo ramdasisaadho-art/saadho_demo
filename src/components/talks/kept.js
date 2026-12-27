@@ -52,6 +52,10 @@ const follow = (tell) => {
   };
 };
 
+// TODO(perf, mid): everyone who asks is told of every change. A film that plays writes its second every 4 seconds (leftAt), and
+// the whole talks page is drawn again each time, for useTalksPage.js asks too, and so does each card (useTalkFilm.js): 22 ms of script
+// with 200 cards, and as many `storage` listeners. Let one ask for a part, useKept((kept) => kept.at[id]), which is only told when that
+// changes, with one `storage` listener for all; the page itself needs `saved`, and `at` only of the last one watched.
 /** What is remembered, as it changes; nothing in the built page. */
 export const useKept = () => useSyncExternalStore(follow, read, () => NOTHING);
 

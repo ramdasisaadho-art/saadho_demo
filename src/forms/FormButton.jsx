@@ -3,6 +3,9 @@ import { createPortal } from 'react-dom';
 import { Button } from '#components/Button.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 
+// TODO(perf, mid): each button fetches its panel as soon as it is there, in the midst of the page's start, also at a talk's foot,
+// where few come: about 30 KB sent on /satsang and on every talk page, 20 of them the nine emblems (components/icons/Emblem.jsx). Fetch it as a hand or the
+// keyboard comes near the button, or as it comes into sight; a press that is faster is kept already (`pressed`).
 /* What each kind of form (its `kind` in content/forms) is drawn with: its panel, fetched once the
    page is up so that a page only carries the forms it has, and the button the panel unfolds from,
    which is part of its motion. */
