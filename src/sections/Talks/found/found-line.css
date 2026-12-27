@@ -4,9 +4,11 @@
 .found-line {
   position: relative;
   --line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
+  /* The brush's line lies under the letters */
+  --under: 3px;
   min-width: 0;
   /* Two lines high whatever there is, so that cards side by side are alike */
-  min-height: calc(var(--lines, 2) * var(--line));
+  min-height: calc(var(--lines, 2) * var(--line) + var(--under));
   color: var(--ink-2);
 }
 
@@ -14,7 +16,7 @@
 .found-line .found-line__place {
   --type-body-s-lh: calc(var(--type-statement-s-size) * var(--type-statement-s-lh) / var(--type-body-s-size));
   overflow: hidden;
-  max-height: calc(var(--lines, 2) * var(--line) + 3px);
+  max-height: calc(var(--lines, 2) * var(--line) + var(--under));
   line-height: var(--line);
   text-wrap: wrap;
   overflow-wrap: anywhere;
@@ -22,8 +24,7 @@
 
 .found-line__text {
   display: block;
-  /* The brush's line lies under the letters */
-  padding-bottom: 3px;
+  padding-bottom: var(--under);
 }
 
 .found-line__flame {
