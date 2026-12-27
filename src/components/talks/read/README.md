@@ -155,24 +155,30 @@ Space plays and pauses; Esc shuts the field, then the sheet.
 
 ### The evening
 
-As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 9 seconds; one
-stops, and in 5 and a half it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what
+As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 4 seconds; one
+stops, and in 2 and a half it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what
 comes at which hour, and `/playground/valley-night` shows it by itself.
 
-- It goes down evenly, whatever it passes through: the hours go by how much is seen to change (`HOURS`), and only the way has a pace (`wayOf`),
-  soft where it sets out and where it arrives. To make it quicker or slower change `LASTS`: the lamp, the moon and the words' lights go along.
+- It is one movement of light, over one rose hour into the night: so soon over, nobody could look at every hour there is a painting of. Those are
+  for a hand that leads it (`isWhole`, the playground's "Led by hand").
+- Softly begun, even all the way, and gently at rest: the hours go by how much is seen to change (`EVENINGS`), and only the way has a pace
+  (`wayOf`). To make it quicker or slower change one number, `LASTS`: the way back and the words' lights go along.
+- Once it is dark enough (`DARK`) the lamp is lit and the moon and the stars come, by themselves and in their own time (`valley-night.css`): the
+  last of it a second after the light has gone.
+- The words turn from ink to cream in a fifth of a second, just where both are read equally well; how much of it the quiet ones have goes on
+  slowly meanwhile (`sheet/skies.css`).
 - It sets out at the press itself, before the film has begun. Only a pause and the end turn it back, from where it is: not a film that waits,
   an arrow, a sentence, the other language or the field that finds.
 - Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
   while the film goes home, his words go with the dark, and out of the rosy light comes the page (`--lingers`, `reading-sheet.css`; `LEAVES_MS`,
   `useRoomLight.js`). The room is never seen empty for more than a fifth of a second.
-- Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or at a press on play, but
+- Its pictures, 310 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or at a press on play, but
   always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
 - Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
 - **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The
   tones of each moment are in `paint/evening.mjs`, the ground they lie on in `src/styles/theme.css` (`--valley-late` …): changed there, the
-  pictures are to be painted again, and how far the moments then are apart says how many hours each needs (`HOURS`).
+  pictures are to be painted again, and how far the moments then are apart says how many hours each needs (`EVENINGS`).
 
 ## The rules a design keeps
 

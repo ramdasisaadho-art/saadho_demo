@@ -45,7 +45,7 @@
   inset: 0;
   z-index: -1;
   background-image: var(--paper-grain);
-  transition: opacity calc(4 * var(--dur-bloom)) var(--ease-tone);
+  transition: opacity calc(2 * var(--dur-bloom)) var(--ease-tone);
 }
 
 .reading:is([data-sky='violet'], [data-sky='night'])::before {
@@ -57,7 +57,7 @@
 [data-lifted] {
   --sign-light: 0;
   --film-waits: 0;
-  --film-comes: calc(2 * var(--dur-bloom));
+  --film-comes: var(--dur-settle);
 }
 
 .reading.is-open {
