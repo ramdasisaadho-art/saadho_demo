@@ -48,7 +48,7 @@ function BookDoor({ said, lang, sentences: { pieces, now }, film, isGone, ...but
   useSaidOnce(place, film, isGone);
   return (
     <div className={cx('book-door', isGone && 'is-gone')}>
-      <div className="turns turns--voice" ref={place}>
+      <div className="turns turns--voice" ref={place} data-yields>
         <div className="book-door__verse">
           <p className="book-door__time t-meta" aria-hidden="true">
             <Ornament name="flame" /> {timeOf(pieces?.[now].at ?? 0)}

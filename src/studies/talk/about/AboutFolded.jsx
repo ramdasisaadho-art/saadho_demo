@@ -50,7 +50,7 @@ function FoldedDoor({ said, lang, film, isGone, ...button }) {
   useSaidOnce(place, film, isGone);
   return (
     <div className={cx('folded-door', isGone && 'is-gone')}>
-      <div className="turns turns--voice" ref={place}>
+      <div className="turns turns--voice" ref={place} data-yields>
         <div className="folded-door__line">
           <Ornament name="flame" />
           <SaidNow said={said} lang={lang} className="folded-door__said t-highlight" />

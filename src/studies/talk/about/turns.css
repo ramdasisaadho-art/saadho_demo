@@ -1,6 +1,6 @@
 /* What stands under a film by turns: `turns turns--rest` what the talk is about, `turns turns--voice` what he says, in whatever
-   has `is-speaking` meanwhile. Each has one child, a box without a height or a room of its own. The one folds as the other unfolds, so what is under both glides once, as he
-   begins, and the light of the one goes before that of the other comes.
+   has `is-speaking` meanwhile. Each has one child, a box without a height or a room of its own. The one folds as the other
+   unfolds, so what is under both glides once, as he begins, and the light of the one goes before that of the other comes.
    Reduced motion: the place changes at once, and only the light is seen to. */
 .turns {
   display: grid;

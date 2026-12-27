@@ -51,7 +51,7 @@ function ValleyDoor({ said, lang, film, isGone, ...button }) {
   useSaidOnce(place, film, isGone);
   return (
     <div className={cx('valley-door', isGone && 'is-gone')}>
-      <div className="valley-door__place" ref={place}>
+      <div className="valley-door__place" ref={place} data-yields>
         <SaidNow said={said} lang={lang} className="t-statement-m" />
       </div>
       <DoorButton {...button} />

@@ -47,6 +47,7 @@ component of its own, not made anew at each drawing. It is given
   what it is about have to do without it.
 - **What holds the door holds the sheet too,** which is `position: fixed`: nothing round it may have a transform, a filter,
   `contain`, an opacity, or a layer of its own (`z-index`, `isolation`).
+- **Its parts give way by themselves** to what Share opens: `data-yields` on the sentence, and on the button.
 - **The place for the sentence is as high as the longest one,** so nothing under it moves as he goes on.
 
 **The rules a design keeps:** those of AGENTS.md. With script off there is no door and no tools, and all the rest can be read. Look

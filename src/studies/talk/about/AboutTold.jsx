@@ -18,7 +18,7 @@ export function AboutTold({ talk, tags, base, words, tools, film, read }) {
   const speaks = useSpeaks(film) && Boolean(read);
   const { about } = words;
   return (
-    <div className={cx('about-told', speaks && 'is-speaking')}>
+    <div className={cx('about-told', speaks && 'is-speaking', !read && 'has-no-door')}>
       <div className="turns turns--rest">
         <div className="about-told__all t-heading" data-yields>
           <h1 className="about-told__title" lang={langOf(talk.title)}>{talk.title}</h1>
@@ -52,7 +52,7 @@ function ToldDoor({ said, lang, sentences: { pieces, now }, film, isGone, ...but
   const [from, to] = leaves?.[now] ?? [0, 0];
   return (
     <div className={cx('told-door', isGone && 'is-gone')}>
-      <div className="turns turns--voice" ref={place}>
+      <div className="turns turns--voice" ref={place} data-yields>
         <div>
           <Passing name={`${lang} ${from}`} className="told-door__leaf t-heading" lang={lang}>
             {leaves

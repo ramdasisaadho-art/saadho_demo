@@ -1,6 +1,7 @@
 /* What a talk is about, folded into its title (AboutFolded.jsx) */
 .about-folded-page {
   --film-under: 150px;
+  --film-keeps: 56svh;
 }
 
 .about-folded {
@@ -14,13 +15,20 @@
   top: -22px;
   right: 0;
   gap: 8px;
+  /* Clear of what the film says in that corner: how long it is, or "Go on from 1:03:24" */
+  translate: -96px 0;
   transition: translate var(--dur-unfold) var(--ease-unfold);
 }
 
-/* The film says in that corner how long it is */
 @media (max-width: 1023px) {
   .about-folded__tools {
-    translate: -84px 0;
+    translate: -176px 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .about-folded__tools {
+    translate: -160px 0;
   }
 }
 
@@ -56,7 +64,6 @@
 }
 
 /* It steps back for his words */
-
 .about-folded__title button > span {
   transition: color var(--dur-slow) var(--ease-tone);
 }

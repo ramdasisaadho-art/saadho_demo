@@ -101,7 +101,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   // The way into reading stands under what the talk is about, or in it, where that design has a place for it
   const holdsRead = isRead && Boolean(About.holdsDoor && Read.hasDoor);
   const drawRead = (Door) => (
-    <div className="talk-page__read" data-part="read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
+    <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
       <Read {...reading} Door={Door} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );

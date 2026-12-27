@@ -16,10 +16,12 @@ export function AboutVoice({ talk, tags, base, words, tools, film, read }) {
   const speaks = useSpeaks(film) && Boolean(read);
   const lang = langOf(talk.title);
   return (
-    <div className={cx('about-voice', speaks && 'is-speaking')}>
+    <div className={cx('about-voice', speaks && 'is-speaking', !read && 'has-no-door')}>
+      <div className="turns turns--rest">
+        <h1 className="about-voice__title t-title-s" lang={lang} data-yields>{talk.title}</h1>
+      </div>
       <div className="turns turns--rest">
         <div>
-          <h1 className="about-voice__title t-title-s" lang={lang} data-yields>{talk.title}</h1>
           {talk.subtitle && <p className="about-voice__subtitle t-highlight" lang={langOf(talk.subtitle)} data-yields>{talk.subtitle}</p>}
           {talk.summary && <p className="about-voice__summary" lang={langOf(talk.summary)} data-yields>{talk.summary}</p>}
         </div>
@@ -48,9 +50,9 @@ function VoiceDoor({ said, lang, film, isGone, ...button }) {
   useSaidOnce(place, film, isGone);
   return (
     <div className={cx('voice-door', isGone && 'is-gone')}>
-      <div className="turns turns--voice" ref={place}>
+      <div className="turns turns--voice" ref={place} data-yields>
         <div>
-          <SaidNow said={said} lang={lang} className="voice-door__said t-statement-m" />
+          <SaidNow said={said} lang={lang} className="t-statement-m" />
         </div>
       </div>
       <DoorButton {...button} />

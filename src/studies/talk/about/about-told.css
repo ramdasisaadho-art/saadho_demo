@@ -79,6 +79,26 @@
   color: var(--ink-2);
 }
 
+/* Nothing to read: Save and Share stand at the end of the small line */
+.about-told.has-no-door {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+}
+
+.has-no-door > .turns {
+  grid-column: 1 / -1;
+}
+
+.has-no-door > .about-told__foot {
+  grid-area: 2 / 2;
+  margin-top: 0;
+}
+
+.has-no-door > .about-told__day {
+  align-self: center;
+}
+
 @media (max-width: 699px) {
   .told-door__leaf {
     --lines: 6;

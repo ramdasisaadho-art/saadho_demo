@@ -40,6 +40,11 @@
   transition: opacity var(--dur-settle) var(--ease-tone);
 }
 
+/* Nothing is told of the talk: the meadow runs out into the page */
+.about-valley__land:last-child {
+  margin-bottom: -28px;
+}
+
 /* He speaks: the morning comes up a little */
 .about-valley.is-playing > .about-valley__land > img {
   opacity: 1;
@@ -80,7 +85,11 @@
   grid-area: 1 / 1;
 }
 
-/* Room for what opens to read, which is the same under both */
+/* Clear of the clouds; or room for what opens to read, which is the same under both */
+.about-valley__what {
+  padding-bottom: 28px;
+}
+
 .about-valley__sky.has-door > .about-valley__what {
   padding-bottom: 48px;
 }
