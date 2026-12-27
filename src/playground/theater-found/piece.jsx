@@ -35,8 +35,8 @@ export default {
   on: ['paper'],
   wide: 'page',
   screen: true,
-  tile: { state: 'at rest', width: 1130, height: 900 },
-  plays: ['at rest', 'in the theater'],
+  tile: { state: 'near', width: 960, height: 600 },
+  plays: ['at rest', 'near'],
   states: {
     'at rest': { asked: 'bhakti', leads: LEADS },
     near: { asked: 'bhakti', isNear: true, leads: LEADS },
@@ -52,6 +52,7 @@ export default {
     'long titles, open': { asked: 'anger', whose: 0, isOpen: true },
   },
   ways: [
+    ['at rest', 'near'],
     ['at rest', 'playing here'],
     ['playing here', 'in the theater'],
     ['at rest', 'in the theater'],
