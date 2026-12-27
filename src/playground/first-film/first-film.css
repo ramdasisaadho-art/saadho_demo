@@ -1,5 +1,5 @@
 /* The first film of the talks, two ways that were not chosen (FirstQuestion.jsx, FirstWide.jsx). The third is the
-   site's own (src/sections/Talks/CardsDetails.jsx) */
+   site's own (src/sections/Talks/card/CardLead.jsx) */
 .first-film {
   --type-strong-weight: var(--type-meta-weight);
   --quiet: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));

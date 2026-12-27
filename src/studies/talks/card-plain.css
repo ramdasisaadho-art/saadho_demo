@@ -1,0 +1,48 @@
+/* A talk's card with only its name, its day and two ways (CardPlain.jsx) */
+.card-plain .face__length {
+  display: none;
+}
+
+.card-plain .face-rises__slot {
+  margin-top: 4px;
+}
+
+.card-plain__shut {
+  transition:
+    opacity var(--dur) var(--ease-tone) var(--dur-fold),
+    visibility 0s var(--dur-fold);
+}
+
+.is-open .card-plain__shut {
+  opacity: 0;
+  visibility: hidden;
+  transition-duration: var(--dur-quick), 0s;
+  transition-delay: 0s, var(--dur-quick);
+}
+
+.card-plain__meta {
+  color: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
+}
+
+.card-plain__ways {
+  /* The two weigh the same */
+  --type-strong-weight: var(--type-meta-weight);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.card-plain__door {
+  --pen: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .card-plain__door:hover {
+    color: var(--clay-700);
+  }
+}

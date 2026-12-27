@@ -1,9 +1,9 @@
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { LinesIcon } from '#components/icons/LinesIcon.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { FaceCard, FaceTitle } from './FaceCard.jsx';
-import { FaceRises } from './FaceRises.jsx';
-import { useFace } from './useFace.js';
+import { FaceCard, FaceTitle } from '#sections/Talks/card/FaceCard.jsx';
+import { FaceRises } from '#sections/Talks/card/FaceRises.jsx';
+import { useFace } from '#sections/Talks/card/useFace.js';
 import './card-named.css';
 
 /**

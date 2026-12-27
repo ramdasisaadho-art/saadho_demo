@@ -29,8 +29,7 @@
   }
 }
 
-/* What a head keeps among the talks: a row of its own, or on a laptop the last place of the first row, which
-   is of as many lines as a card there takes (--lines-each) */
+/* What a head keeps among the talks: a row of its own, or on a laptop the last place of the first row */
 .talk-list__cell {
   display: var(--cell-show, block);
   grid-column: 1 / -1;
@@ -41,6 +40,6 @@
 @media (min-width: 1024px) {
   .talk-list__cell {
     z-index: 1;
-    grid-area: 1 / -2 / span var(--lines-each, 1) / -1;
+    grid-area: 1 / -2 / span 1 / -1;
   }
 }

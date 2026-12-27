@@ -63,6 +63,7 @@ import { ReadText } from './talk/ReadText.jsx';
 import { BarHeader } from './talks/BarHeader.jsx';
 import { CardsDrawer } from './talks/CardsDrawer.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
+import { CardsPlain } from './talks/CardPlain.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
 import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindsMoments } from './talks/FindsMoments.jsx';
@@ -163,6 +164,8 @@ export const STUDIES = {
     },
     // How a talk stands in the list: { Cards }
     card: {
+      // The page's own card with only its title, its length and month, and two ways under it: the talk, and its details
+      plain: { Cards: CardsPlain },
       // Each film whole, by turns on the left and on the right, on a sheet of paper that slides out from under it with
       // what is asked in the talk
       drawer: { Cards: CardsDrawer },

@@ -1,0 +1,94 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useTalkFilm } from '#components/talks/useTalkFilm.js';
+import { afterTransitions } from '#lib/motion.js';
+import { beginsWith } from '#lib/talks/tell.js';
+import { useIsCut } from './useIsCut.js';
+
+/**
+ * A talk's card of two faces, whichever way its closed one is drawn (FaceCard.jsx): its film, which is held while
+ * the details are read and goes on from the same second, and where the keyboard goes.
+ * talk, goOn:      the talk, and { from, done } where its film was left part way
+ * isOpen, onTurn:  which face is up, and what a press asks for, where another says so; else the card keeps it itself
+ * Returns what FaceCard takes, and for the design itself: isOpen, turn (onClick), door: a ref for what opens it,
+ * says, isCut: a ref to the place its first words have on the closed card, and whether they are more than that has room for;
+ * told: a ref for the words that are read, and onward: for those that go on beside them, where they do.
+ */
+export function useFace({ talk, goOn, isOpen: given, onTurn }) {
+  const card = useRef(null);
+  const door = useRef(null);
+  const told = useRef(null);
+  const onward = useRef(null);
+  const held = useRef(false);
+  const hadFocus = useRef(false);
+  const [own, setOwn] = useState(false);
+  const isOpen = given ?? own;
+  const was = useRef(isOpen);
+  // Reduced motion: what would travel is out of sight while it changes place
+  const [isTurning, setTurning] = useState(false);
+  const { says, isCut } = useIsCut(beginsWith(talk));
+  const { film, ...place } = useTalkFilm(talk);
+
+  function turn() {
+    hadFocus.current = card.current.contains(document.activeElement);
+    // Read on in, they aren't where the closed card has them: they go, and its own come
+    card.current.toggleAttribute('data-read-on', told.current.scrollTop > 0);
+    // Pressed again half way, what moves turns back at once
+    card.current.toggleAttribute('data-caught', card.current.querySelector('.face__film').getAnimations().length > 0);
+    if (onTurn) onTurn();
+    else setOwn(!own);
+  }
+
+  useEffect(() => {
+    if (was.current === isOpen) return undefined;
+    was.current = isOpen;
+    if (isOpen) {
+      held.current = film.isPlaying();
+      film.pause();
+      // The words are what the keys move next, and Esc leads back from there. After a press by hand no ring shows round them
+      (onward.current?.offsetParent ? onward : told).current.focus({ preventScroll: true });
+    } else {
+      if (held.current) film.play();
+      if (hadFocus.current) door.current.focus({ preventScroll: true });
+    }
+    hadFocus.current = false;
+    setTurning(true);
+    return undefined;
+  }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!isTurning) return undefined;
+    let isHere = true;
+    const moves = card.current.querySelector('.face__film');
+    afterTransitions(moves, (t) => t.transitionProperty === 'opacity' && t.effect.target === moves).then(() => isHere && setTurning(false));
+    return () => {
+      isHere = false;
+    };
+  }, [isTurning, isOpen]);
+
+  usePlaces(card);
+  return { talk, card, door, told, onward, says, isCut, isOpen, isTurning, turn, film: { film, ...place, ...(!film.on && goOn) } };
+}
+
+/** Where what moves goes to: the film onto what stands for it in the corner (.face__rest), told as how far (--x, --y)
+    and how small (--k); and how far from the card's corner the words are that rise (--from-left, --from-top). Where
+    all that is, is the design's CSS to say. */
+function usePlaces(card) {
+  useLayoutEffect(() => {
+    const el = card.current;
+    const [film, rest, words] = ['.face__film', '.face__rest', '.face-rises'].map((part) => el.querySelector(part));
+    const tell = () => {
+      if (!film.offsetWidth) return;
+      el.style.setProperty('--k', rest.offsetWidth / film.offsetWidth);
+      el.style.setProperty('--x', `${rest.offsetLeft - film.offsetLeft}px`);
+      el.style.setProperty('--y', `${rest.offsetTop - film.offsetTop}px`);
+      if (!words) return;
+      el.style.setProperty('--from-left', `${words.offsetLeft}px`);
+      el.style.setProperty('--from-top', `${words.offsetTop}px`);
+    };
+    tell();
+    // In the next frame: what it says changes the card again
+    const watch = new ResizeObserver(() => requestAnimationFrame(tell));
+    [el, words].forEach((part) => part && watch.observe(part));
+    return () => watch.disconnect();
+  }, [card]);
+}

@@ -1,0 +1,135 @@
+/* The newest talk, large (CardLead.jsx) */
+.card-lead {
+  --under-film: 16px;
+}
+
+.card-lead .face__title.t-heading a:lang(hi) {
+  line-height: 1.5;
+}
+
+.card-lead__on {
+  display: none;
+}
+
+/* ---------- Beside its film, where there is width for it ---------- */
+@container (min-width: 600px) {
+  .card-lead .face__in {
+    --between: 28px;
+    --small: 96px;
+    --film-w: calc((100cqw - var(--between)) * 0.556);
+    --words-w: calc(100cqw - var(--film-w) - var(--between));
+    --film-h: calc(var(--film-w) * 9 / 16);
+    --under-film: 0px;
+    --foot: calc(var(--small) * 9 / 16 + 16px);
+    display: grid;
+    grid-template-columns: var(--film-w) minmax(0, 1fr);
+    column-gap: var(--between);
+  }
+
+  .card-lead .face__film {
+    align-self: start;
+  }
+
+  .card-lead .face-rises {
+    --rise: var(--from-top, 0px);
+    --aside: var(--from-left, 0px);
+    /* They cross the other half's place: what is read there goes before they come by, and comes once they have */
+    --sets-back: var(--dur-press);
+    align-self: center;
+  }
+
+  .card-lead .face-rises__slot {
+    margin-top: 14px;
+  }
+
+  /* As much is left under them as over them */
+  .card-lead .face-rises__words {
+    --shown: calc(100% - 2 * var(--rise) - var(--round));
+    height: calc(100% + 2 * var(--rise) + 2 * var(--round));
+  }
+
+  /* What comes after them is on the other half */
+  .card-lead .has-begun .face-tells__all > :not(:first-child) {
+    display: none;
+  }
+
+  .card-lead__on {
+    --tells-after: 380ms;
+    --tells-go: 0ms;
+    position: absolute;
+    z-index: 1;
+    inset: 4px 0 var(--foot) calc(var(--words-w) + var(--between));
+    display: block;
+    visibility: hidden;
+    transition: visibility 0s var(--dur-unfold);
+  }
+
+  .is-open .card-lead__on {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .card-lead__on > .face-tells {
+    height: 100%;
+  }
+
+  .card-lead .face__foot {
+    left: calc(var(--words-w) + var(--between));
+  }
+
+  /* What is asked is a step larger than among the others */
+  .card-lead .face-rises {
+    --type-statement-s-size: var(--type-highlight-size);
+    --type-body-s-size: var(--type-body-size);
+    --type-body-s-lh: var(--type-body-lh);
+    --first-lines: 4;
+    --first-least: 0;
+  }
+}
+
+/* The film is low there */
+@container (min-width: 600px) and (max-width: 779.9px) {
+  .card-lead .face-rises {
+    --type-statement-s-size: var(--type-statement-xs-size);
+    --type-body-s-size: var(--type-meta-size);
+  }
+
+  .card-lead .face-rises__slot {
+    margin-top: 9px;
+  }
+}
+
+/* Room for a larger title */
+@container (min-width: 780px) {
+  .card-lead .face__title {
+    --type-heading-size: var(--type-statement-l-size);
+    --type-heading-lh: var(--type-statement-l-lh);
+  }
+}
+
+/* On a phone a head may have its film reach the screen's edges (talk-list.css) */
+@media (max-width: 699px) {
+  .card-lead .face__film {
+    margin-inline: calc(var(--lead-bleed, 0px) * -1);
+  }
+
+  .card-lead:not(.is-open) :is(.face__film, .film) {
+    border-radius: var(--lead-round, var(--r-md));
+  }
+}
+
+/* Where the list has the page's whole width: the film over two of the three columns, its words in the third */
+@media (min-width: 1024px) {
+  .talks[data-wide] .card-lead {
+    margin-right: var(--lead-out, 0px);
+  }
+
+  .talks[data-wide] .card-lead .face__in {
+    --between: 36px;
+    --film-w: calc((200cqw - var(--between)) / 3);
+  }
+
+  .card-lead .face-rises {
+    visibility: var(--lead-words, visible);
+  }
+}
