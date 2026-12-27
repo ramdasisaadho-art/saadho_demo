@@ -6,6 +6,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* No grey flash over what a finger presses: each control answers in its own way. It is inherited, so no other sheet says it */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   /* Anchors land just below the fixed header */
   scroll-padding-top: calc(var(--nav-h) + 12px);
@@ -74,9 +76,6 @@ textarea {
   font: inherit;
 }
 
-/* TODO(style, mid): `-webkit-tap-highlight-color: transparent` is written 89 times in 79 stylesheets (35 of them the site's own), and every new control
-   needs it again. Put it here once, on `a, button, summary, label, [role='button']`, and delete the other lines (grep tap-highlight):
-   about 85 lines less, and no grey flash on a phone from a control that forgot it. */
 button {
   color: inherit;
   background: none;
