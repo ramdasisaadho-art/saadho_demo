@@ -66,11 +66,14 @@ export function styleAt(name, hour) {
 }
 const seen = (much) => ({ opacity: round(much), visibility: round(much) ? 'visible' : 'hidden' });
 
-/** Reduced motion: there is only day and night, the one over the other, and nothing travels. */
+/** Reduced motion: the day, over it the blue hour, over that the night, and nothing travels. From cream straight to midnight all would be grey
+    on its way. */
+const STILLS = { day: () => 1, violet: (hour) => clamp(2 * hour), night: (hour) => clamp(2 * hour - 1) };
 export function stillAt(name, hour) {
   const { much, where } = LAYERS[name];
-  const isBetween = MOMENTS.slice(1, LAST).some((moment) => name.includes(moment));
-  return { ...(much && seen(name.startsWith('day') ? 1 : isBetween ? 0 : hour * much(1))), ...(where && { translate: 'none' }) };
+  // The stars, the moon and the lamp are the night's
+  const moment = MOMENTS.find((one) => name.includes(one)) ?? 'night';
+  return { ...(much && seen(STILLS[moment]?.(hour) ?? 0)), ...(where && { translate: 'none' }) };
 }
 
 /** The ground at an hour, of the grounds of all the moments: [red, green, blue] each. */
