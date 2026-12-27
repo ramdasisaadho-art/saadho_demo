@@ -70,11 +70,12 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   goes to the name of what was opened, and back to the word that opened it (`data-opens`).
 
 - **Every subject in the page itself**, the five places in place of a row of words, and one of them unfolded under it: `useEverySubject()`
-  keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics; `PlaceLines` is the open one's lines, a topic to a line,
-  on any ground (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); the row is `PlaceWords` on paper, a `BeadRow` with
-  `close` on the night, on the same thread, the open place lit as a subject is. `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what
+  keeps what is open. `byPlace(index, words.places)` (`inPlaces.js`) gives the places with their topics; `PlaceDoors` is the five of them, one under another, each with its hint
+  and a sign that turns as it opens, on any ground (`--door-name`, `--door-hint`, `--door-on`); in it `PlaceLines` is the open one's lines, a topic to a line
+  (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them), its name with the arrow of what can be chosen. `useGlides` moves what stands
+  under the one that opens. In a head whose line of words turns into the places they are one row, `PlaceWords`. `useRowTurns` turns the one row into the other word by word, so it is never empty, and takes the keyboard along; `useRoomOpens` lets what
   stands under the lines glide down for them, and tells the ground how high they are (`--unfolds`); `carryWord` takes the pressed word to its place in the row.
-  `TagsBeads`, the pebble's paper (`../bar/PebbleSubjects.jsx`) and `FindLine` are made of them.
+  `TagsBeads` and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of `PlaceDoors`, `FindLine` of the row and the lines.
 - **`BeadRow`**: subjects strung on one gold thread, which is wound round the lit one. It says where the light is (`--at`, `--i`, `data-goes`, `--far`:
   `useGoes`), brings a lit bead into sight where the row slides (`useInSight`; before the first paint `litInSight.js`, which Talks.astro writes into the page),
   and has a last bead for a subject with none of its own, which comes and goes with it (`useLastComes`). How a bead is lit is its `look`:
