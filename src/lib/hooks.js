@@ -341,8 +341,10 @@ export function useScrollState(enter = 80, leave = 32) {
   return on;
 }
 
-/** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. A sheet that lies over
-    the page takes it for itself. */
+/** Something lies over the whole page and hears the keys for itself: a sheet, or a film in the theater. */
+export const isCovered = () => Boolean(document.querySelector('dialog:modal, [data-lifted][popover]'));
+
+/** Escape, wherever the keyboard is: Safari doesn't give it to a word that was clicked. What lies over the page takes it for itself. */
 export function useEscape(on, act) {
   const latest = useRef(act);
   useEffect(() => {
@@ -350,7 +352,7 @@ export function useEscape(on, act) {
   });
   useEffect(() => {
     if (!on) return;
-    const press = (e) => e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog:modal') && latest.current();
+    const press = (e) => e.key === 'Escape' && !e.defaultPrevented && !isCovered() && latest.current();
     document.addEventListener('keydown', press);
     return () => document.removeEventListener('keydown', press);
   }, [on]);

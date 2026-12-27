@@ -1,4 +1,4 @@
-/* The way into the theater at the end of a moment (MomentWay.jsx) */
+/* The way into the theater at the end of a moment on the open card (MomentWay.jsx) */
 .moment-way {
   --pen: 18px;
   display: grid;
@@ -25,15 +25,4 @@
     background: color-mix(in srgb, var(--clay-600) 8%, transparent);
     color: var(--clay-600);
   }
-}
-
-.found-parts__moments:has(.moment-way--whole) {
-  --way-from: 2;
-  --way-room: 30px;
-}
-
-/* Nothing between the words and it */
-.moment-way--whole {
-  width: 100%;
-  margin-left: 0;
 }

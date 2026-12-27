@@ -21,13 +21,14 @@ export function useWayOn(face, { isNamed } = {}) {
 /**
  * What of it is drawn on a card, where the theater is known.
  * theater: useTheater's { to, ref };  isNamed: as above
+ * moment: where it leads before the film is there (useTheater, `to`), if not to its beginning, or where it was left. The sign tells when that is
  */
-export function waysOn({ talk, isOpen, playing }, { to, ref }, { isNamed }) {
+export function waysOn({ talk, isOpen, playing }, { to, ref }, { isNamed, moment }) {
   const { isOn } = playing;
-  const way = to();
+  const way = to(isOn ? undefined : moment);
   return {
-    way: { ...way, ref },
-    sign: <TheaterSign talk={talk} isNamed={isNamed} {...way} ref={isOpen || isOn ? undefined : ref} inert={isOn} />,
+    way: { ...to(), ref },
+    sign: <TheaterSign talk={talk} isNamed={isNamed} at={moment?.at} {...way} ref={isOpen || isOn ? undefined : ref} inert={isOn} />,
     foot: <Foot talk={talk} way={{ ...way, ref: isOpen ? ref : undefined }} />,
   };
 }

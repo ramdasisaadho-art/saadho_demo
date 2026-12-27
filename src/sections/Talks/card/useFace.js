@@ -12,6 +12,7 @@ import { useIsCut } from './useIsCut.js';
  * Returns what FaceCard takes, and for the design itself: playing: how its film plays (usePlaying), box: a ref to what
  * holds that, isOpen, turn (onClick), door: a ref for what opens it,
  * says, isCut: a ref to the place its first words have on the closed card, and whether they are more than that has room for;
+ * hold(): on the open card, holds a film that has come back to it, to go on once the card is turned;
  * told: a ref for the words that are read, and onward: for those that go on beside them, where they do.
  */
 export function useFace({ talk, goOn, isOpen: given, onTurn }) {
@@ -41,12 +42,16 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
     else setOwn(!own);
   }
 
+  function hold() {
+    held.current = film.isPlaying();
+    film.pause();
+  }
+
   useEffect(() => {
     if (was.current === isOpen) return undefined;
     was.current = isOpen;
     if (isOpen) {
-      held.current = film.isPlaying();
-      film.pause();
+      hold();
       // The words are what the keys move next, and Esc leads back from there. After a press by hand no ring shows round them
       (onward.current?.offsetParent ? onward : told).current.focus({ preventScroll: true });
     } else {
@@ -69,7 +74,7 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   }, [isTurning, isOpen]);
 
   usePlaces(card);
-  return { talk, card, box, playing, door, told, onward, says, isCut, isOpen, isTurning, turn, film: { film, ...place, ...(!film.on && goOn) } };
+  return { talk, card, box, playing, door, told, onward, says, isCut, isOpen, isTurning, turn, hold, film: { film, ...place, ...(!film.on && goOn) } };
 }
 
 /** Where what moves goes to: the film onto what stands for it in the corner (.face__rest), told as how far (--x, --y)

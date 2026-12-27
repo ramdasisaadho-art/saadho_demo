@@ -2,7 +2,6 @@ import { caption } from './caption.jsx';
 import { pair } from './pair.jsx';
 import { Results } from './Results.jsx';
 import { sign } from './sign.jsx';
-import { time } from './time.jsx';
 import { words } from './words.jsx';
 
 /** Where a press on the card that a state is about has led. */
@@ -24,7 +23,7 @@ export default {
     sign:
       'Exactly what the list of talks has: a small sign beside play, and the first result says “Theater” by it. Nothing under the picture changes. Only the first says its name before one is near, and nothing on the sign tells that it leads to the moment that is quoted.',
     time:
-      'The sign always says “Theater”, and where he said the word also when: “Theater 1:35”. So the line “Said at 1:35:” under the title can go, and there is less to read. Where it was only asked, or stands in the title, there is no time, and the theater begins at the beginning.',
+      'This one was picked, and is on the site. The sign always says “Theater”, and where he said the word also when: “Theater 1:35”. So the line “Said at 1:35:” under the title can go, and there is less to read. Where it was only asked, or stands in the title, there is no time, and the video begins at the beginning, or where it was left. Open “Details”: each moment has the sign at its end.',
     words:
       'The picture stays as it is. His words have the sign and the time before them, and a press anywhere on them opens the theater at that line. “Details” keeps its own corner. Where the words aren’t his, “Theater” stands over them. Until one is near, nothing says that his words can be pressed.',
     pair:
@@ -32,6 +31,8 @@ export default {
     caption:
       'What he said lies on the picture, as his words do in the theater, and a press on it leads there. Under the title only “Details” is left: the calmest there. But the picture is darker, and on a phone the shade reaches his face. A question that was asked stays under the title.',
   },
+  picked: 'time',
+  uses: { time: '/talks?q=bhakti' },
   on: ['paper'],
   wide: 'page',
   screen: true,
@@ -62,7 +63,8 @@ export default {
   ],
   versions: {
     sign: by(sign, '.theater-sign'),
-    time: by(time, '.theater-sign'),
+    // The site's own
+    time: by(undefined, '.theater-sign'),
     words: by(words, '.his-words__way, .way-lead__theater'),
     pair: by(pair, '.way-lead__theater'),
     caption: by(caption, '.film-caption__way, .theater-sign'),

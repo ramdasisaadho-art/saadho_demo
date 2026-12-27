@@ -24,6 +24,13 @@
   --type-highlight-lh: 1.48;
   --between: 0.5em;
   --apart: 1.15em;
+  /* A word that was searched for has the brush's line, in the colour he says it in, which is legible at every hour of the valley. The one
+     being looked at has some light behind it too */
+  --word-line: var(--light-stroke) 0 96% / 100% 5px no-repeat;
+  --marked: var(--word-line);
+  --marked-at: var(--word-line), color-mix(in srgb, currentColor 11%, transparent);
+  --marked-edge: none;
+  --marked-ink: currentColor;
 }
 
 .flow-sheet:lang(hi) {

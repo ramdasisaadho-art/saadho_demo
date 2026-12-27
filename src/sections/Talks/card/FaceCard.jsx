@@ -11,9 +11,10 @@ import './face-card.css';
  * and in its CSS where that goes as the card is opened.
  * design: its name;  face: useFace's
  * sign:   what lies on the still beside the sign that plays
+ * isUp:   its film is over the page, in the theater, and is pressed there though the card is open
  * foot:   what stands at the foot of the open card, across from the small film; its way to the talk's page if not said
  */
-export function FaceCard({ design, face, sign, foot, soon, children }) {
+export function FaceCard({ design, face, sign, isUp = false, foot, soon, children }) {
   const { words } = useTalksContext();
   const { talk, card, box, isCut, isOpen, isTurning, film, turn } = face;
   return (
@@ -33,7 +34,7 @@ export function FaceCard({ design, face, sign, foot, soon, children }) {
     >
       <div className="face__in">
         <span className="face__sheet" />
-        <div className="face__film" inert={isOpen}>
+        <div className="face__film" inert={isOpen && !isUp}>
           <div className="face__box" ref={box}>
             <Film {...film} soon={soon}>
               {sign}

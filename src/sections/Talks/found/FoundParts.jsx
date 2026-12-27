@@ -16,7 +16,7 @@ const ASKED = { most: 170, before: 80 };
  * Each thing a talk was found by, clearly apart, in its own words: [{ kind, count, tells }], first what the closed card
  * tells (told.js), or the kinds in `first`, in their order. The last is what it is about, found or not, so that no card
  * opens on nothing.
- * finds: useFinds';  said, now, goTo: useFoundFilm's;  way({ at, text }): what stands at the end of each moment, if something does
+ * finds: useFinds';  said, now, goTo: useFoundFilm's;  way({ at, marks }): what stands at the end of each moment, if something does
  */
 export function partsOf({ talk, finds, said, now, goTo, way, first = [] }) {
   const { subtitle, questions, summary, subject } = finds;
@@ -107,7 +107,7 @@ function Moments({ said: { list, rest, all }, count, now, goTo, way }) {
                 <Marked text={text} marks={marks} {...HIS} />
               </span>
             </button>
-            {way && <span className="found-parts__way">{way({ at, text })}</span>}
+            {way && <span className="found-parts__way">{way({ at, marks })}</span>}
           </li>
         ))}
       </ol>

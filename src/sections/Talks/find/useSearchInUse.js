@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { isCovered } from '#lib/hooks.js';
 
 /**
  * A search in the head that shows words before anything is written, while it is in use (`on`):
@@ -23,7 +24,7 @@ export function useSearchInUse({ field, on, close: leave }) {
     const words = () => [...head.querySelectorAll('[data-mist] li :is(a, button)')].filter((el) => !el.closest('[inert], [data-out]'));
 
     const onKey = (e) => {
-      if (e.defaultPrevented || isSheet(e.target) || document.querySelector('dialog:modal')) return;
+      if (e.defaultPrevented || isSheet(e.target) || isCovered()) return;
       if (e.key === 'Escape') {
         close({ back: words().includes(document.activeElement), isEscape: true });
         return;

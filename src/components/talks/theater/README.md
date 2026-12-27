@@ -15,4 +15,4 @@ talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies ov
   searched for, `?theater&t=101&q=bhakti`. ×, Esc and Back are all one step back. A reload or a link that was given opens the talk's page with its
   theater open (`lib/talks/theaterMark.js`).
 
-Who has it: the cards of the list (`src/sections/Talks/card/useWayOn.jsx`).
+Who has it: the cards of the list (`src/sections/Talks/card/useWayOn.jsx`), what a search finds (`src/sections/Talks/found/useWayFound.jsx`).
