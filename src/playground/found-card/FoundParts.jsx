@@ -9,7 +9,7 @@ import './found-parts.css';
 
 /** About how many letters of his words are quoted at a moment, and of a question that is long. */
 const HIS = { most: 104, before: 36 };
-const ASKED = { most: 260, before: 110 };
+const ASKED = { most: 170, before: 80 };
 
 /**
  * Each thing a talk was found by, clearly apart, in its own words: [{ kind, count, tells }], first what the closed card

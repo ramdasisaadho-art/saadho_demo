@@ -11,23 +11,29 @@ import { useFoundTalk } from '#studies/talks/found/useFoundTalk.js';
 import { FoundLine } from './FoundLine.jsx';
 import { FoundParts, partsOf } from './FoundParts.jsx';
 import { bestOf } from './told.js';
-import { useOneOpen } from './useOneOpen.js';
+import { useOneInRow } from './useOneInRow.js';
 import './card-row.css';
 
 /**
  * Under the title stand the words that were found. Opened, the grid parts under the card's whole row, and a sheet of
  * paper as wide as the page lies there, its corner pointing to the card: on one half what was found in what is written,
  * on the other each moment it is said at. No card moves or changes, the ones under it make room. The film plays where it
- * stands, over the words. One card is open at a time.
+ * stands, over the words. In a row one card is open at a time.
  */
 export function CardRow(props) {
   const { talk } = props;
   const { words } = useTalksContext();
   const { finds, film, isOpen, isHere, id, card, title, sign, told, turn } = useFoundTalk({ ...props, change: partUnder });
-  useOneOpen(isOpen, turn);
+  useOneInRow(card.ref, isOpen, turn);
   const goTo = (at) => {
     told.goTo(at);
     card.ref.current.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+  };
+  // The sheet stands beside the card, not in it: the keyboard goes back to what opened it from here
+  const onKeyDown = (e) => {
+    if (e.key !== 'Escape') return;
+    sign.ref.current.focus({ preventScroll: true });
+    card.onKeyDown(e);
   };
   const parts = partsOf({ ...told, goTo });
   const said = parts.filter(({ kind }) => kind === 'said');
@@ -43,7 +49,7 @@ export function CardRow(props) {
         </FoundLine>
       </article>
       {isHere && (
-        <div className={cx('card-row__sheet', isOpen && 'is-open')} id={id} inert={!isOpen} onKeyDown={card.onKeyDown}>
+        <div className={cx('card-row__sheet', isOpen && 'is-open')} id={id} inert={!isOpen} onKeyDown={onKeyDown}>
           <div className={cx('card-row__paper', !other.length && 'card-row__paper--one')}>
             {other.length > 0 && <FoundParts parts={one} />}
             <FoundParts parts={other.length ? other : one}>

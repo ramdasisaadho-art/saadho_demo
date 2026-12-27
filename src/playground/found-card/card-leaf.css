@@ -54,6 +54,14 @@
   --soft-line-out: 10px;
   --parts-ink: var(--ink-2);
   height: 100%;
+  /* The line beside the words that says how much there is, is the open card's alone */
+  clip-path: inset(0);
+  transition: clip-path var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .card-leaf__told {
+  clip-path: inset(-8px -16px -8px -8px);
+  transition-delay: var(--dur-slow);
 }
 
 .card-leaf__when {
