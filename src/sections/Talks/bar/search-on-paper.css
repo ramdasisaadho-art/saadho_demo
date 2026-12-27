@@ -5,7 +5,7 @@
   opacity: 0;
   translate: 0 calc(8px * var(--motion));
   transition:
-    opacity 120ms var(--ease-tone),
+    opacity var(--dur-go) var(--ease-tone),
     translate 0s var(--dur-fold);
 }
 
@@ -34,12 +34,7 @@
   padding: 10px var(--pad) 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
   mask-image: linear-gradient(transparent, #000 10px calc(100% - 12px), transparent);
-}
-
-.on-paper__rows::-webkit-scrollbar {
-  display: none;
 }
 
 .on-paper__words {
@@ -90,7 +85,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink-2);
 }
 
@@ -114,7 +109,7 @@
 
 .on-paper__more {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-left: auto;
 }
 

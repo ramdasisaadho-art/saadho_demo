@@ -10,12 +10,12 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  min-height: 44px;
+  min-height: var(--tap);
   margin: 4px var(--pad) 10px;
   color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
 }
 
 .pebble-ways__foot .more-link {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
 }

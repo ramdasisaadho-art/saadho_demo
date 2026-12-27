@@ -25,7 +25,7 @@
 
 .gold-dust.is-lit {
   opacity: 1;
-  transition: opacity var(--dust-kindle, var(--dur-bloom) var(--ease-bloom) var(--dur-slow));
+  transition: opacity var(--dust-kindle, var(--dur-bloom) var(--ease-calm) var(--dur-slow));
 }
 
 .gold-dust__mote {

@@ -46,7 +46,7 @@ export function SearchMenu({ bar, every, carry, words, index, search, choose }) 
   const places = byPlace(index, words.places).map((one) => ({ ...one, topics: one.topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
   return (
     <div className="search-menu" inert={!isOpen}>
-      <div className="search-menu__room" data-scrolls ref={room}>
+      <div className="search-menu__room no-bar" data-scrolls ref={room}>
         {/* Folding, it stays as it was */}
         <Still on={!isOpen}>
           <div className="search-menu__places">

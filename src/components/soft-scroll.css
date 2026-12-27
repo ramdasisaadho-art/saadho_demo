@@ -16,18 +16,13 @@
 .soft-scroll__view {
   height: 100%;
   overflow: hidden auto;
-  scrollbar-width: none;
   outline: none;
   mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
 }
 
-.soft-scroll__view::-webkit-scrollbar {
-  display: none;
-}
-
 /* The fade would take the ring too, so it is drawn round what holds the words */
 .soft-scroll:has(> :focus-visible) {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 5px;
   border-radius: 6px;
 }

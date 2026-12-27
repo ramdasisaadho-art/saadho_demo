@@ -51,7 +51,7 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(90deg, var(--gold) calc(100% - 16px), transparent) 0 0 / calc(var(--to) * 100% + 16px * min(1, var(--to) * 100)) 100% no-repeat;
-  transition: background-size calc(var(--dur-settle) * 1.4) var(--ease-bloom);
+  transition: background-size calc(var(--dur-settle) * 1.4) var(--ease-calm);
 }
 
 .vessel__gold {
@@ -74,7 +74,6 @@
   padding-inline: 26px;
   color: var(--clay-600);
   white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .vessel__on > :first-child {
@@ -98,7 +97,6 @@
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .vessel :is(button, a):focus-visible {

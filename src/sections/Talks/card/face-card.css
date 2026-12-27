@@ -54,7 +54,7 @@
   inset: calc(var(--out) * -1);
   border-radius: var(--r-lg);
   background: var(--paper-grain), var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-quick);
@@ -102,8 +102,8 @@
   bottom: var(--length-bottom, 12px);
   padding: 1px 10px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   color: var(--cream-light);
   pointer-events: none;
   transition: opacity var(--dur) var(--ease-tone);
@@ -177,7 +177,6 @@
   height: calc(var(--small) * 9 / 16);
   border-radius: var(--r-sm);
   color: var(--clay-600);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .face__rest > :first-child {

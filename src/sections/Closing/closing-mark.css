@@ -16,7 +16,7 @@
   --lamp-glow-mid: 14%;
   --lamp-mid-at: 42%;
   /* The light comes up as the flame is put down, not long after */
-  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+  --lamp-kindle: var(--dur-bloom) var(--ease-calm) var(--dur-quick);
 }
 
 /* The marker: a little larger than drawn, so a single flame holds the middle of the paper

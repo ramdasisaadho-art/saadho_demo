@@ -37,7 +37,6 @@
   margin-inline: calc(-1 * var(--beside));
   padding-inline: var(--beside);
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .subject-menu__name {
@@ -64,7 +63,7 @@
 
 [data-open] > .subject-menu__door .subject-menu__hint {
   opacity: 0;
-  transition: opacity 120ms var(--ease-tone);
+  transition: opacity var(--dur-go) var(--ease-tone);
 }
 
 .subject-menu__door .pen-icon {
@@ -161,7 +160,6 @@
   padding-inline: var(--beside);
   color: var(--line-word);
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .subject-menu__heading {
@@ -303,7 +301,7 @@
   display: flex;
   justify-content: space-between;
   justify-self: stretch;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-right: 0;
   padding-right: 1px;
 }

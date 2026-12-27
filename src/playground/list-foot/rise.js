@@ -9,7 +9,7 @@ export function rise(articles, after = 0) {
   articles.forEach((el, i) => {
     el.animate({ opacity: [0, 1], translate: [from, '0 0'] }, {
       duration: ms('--dur-bloom'),
-      easing: token('--ease-settle'),
+      easing: token('--ease'),
       delay: after + rows[i] * 4 * ms('--stagger'),
       fill: 'backwards',
     });

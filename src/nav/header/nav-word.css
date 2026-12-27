@@ -7,7 +7,7 @@
 
 .nav__word {
   --word-pad: 0px;
-  --word-bloom: var(--dur-bloom) var(--ease-bloom) var(--bloom-delay);
+  --word-bloom: var(--dur-bloom) var(--ease-calm) var(--bloom-delay);
   position: relative;
   padding-inline: var(--word-pad);
   white-space: nowrap;
@@ -32,7 +32,7 @@
   transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.04 * var(--motion)));
   transition:
     opacity var(--dur-press),
-    transform var(--dur-press) ease-out;
+    transform var(--press);
 }
 
 /* A faint glow behind cream text: lifts it off busy photos without a visible box.

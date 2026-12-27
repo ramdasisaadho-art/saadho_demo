@@ -55,11 +55,6 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.gallery-strip__row::-webkit-scrollbar {
-  display: none;
 }
 
 /* Focused, the row is outlined inside its edges: they lie at the screen's */
@@ -108,7 +103,7 @@
    out (above) it dims a little quicker, the caption first */
 .gallery-strip__frame.is-lit .gallery-strip__photo {
   filter: none;
-  transition: filter var(--dur-settle) var(--ease-bloom) var(--strip-wait, 0s);
+  transition: filter var(--dur-settle) var(--ease-calm) var(--strip-wait, 0s);
 }
 
 .gallery-strip__frame.is-lit .gallery-strip__caption {

@@ -183,7 +183,7 @@ export function MenuOverlay({
         data-step={steps.step?.dir}
         data-pulse={levelPulse ? '' : undefined}
       >
-        <div className="menu__scroll" ref={scroller}>
+        <div className="menu__scroll no-bar" ref={scroller}>
           <div className="menu__inner">
             <MenuRoot
               view={view}

@@ -92,11 +92,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   /* No scrollbar: it would narrow the menu against the header above it */
-  scrollbar-width: none;
-}
-
-.menu__scroll::-webkit-scrollbar {
-  display: none;
 }
 
 /* All levels share one place on the page. The level on show sets the height (so the
@@ -620,9 +615,9 @@
   --photo-in: 900ms var(--ease-tone) var(--photo-at);
   --photo-out: 200ms var(--ease-tone);
   --photo-reset: 320ms;
-  --settle: 2.4s var(--ease-settle);
+  --settle: 2.4s var(--ease);
   --settle-delay: calc(var(--photo-at) - 120ms);
-  --bloom-pace: 1.8s var(--ease-bloom);
+  --bloom-pace: 1.8s var(--ease-calm);
   --bloom-delay: calc(var(--photo-at) + 200ms);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, #000 18%);

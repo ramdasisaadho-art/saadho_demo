@@ -10,7 +10,6 @@
   display: grid;
   margin-top: 26px;
   color: var(--ink);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .next-onward__film {
@@ -39,7 +38,7 @@
   translate: 0 calc(10px * var(--motion));
   transition:
     opacity var(--dur-slow) var(--ease-tone) calc(var(--after-line) + 260ms),
-    translate var(--dur-bloom) var(--ease-settle) calc(var(--after-line) + 260ms);
+    translate var(--dur-bloom) var(--ease) calc(var(--after-line) + 260ms);
 }
 
 .is-here .next-onward__film,
@@ -102,7 +101,7 @@
 
 .next-onward__full {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .next-onward__other .next-onward__long {

@@ -33,8 +33,8 @@
   --candle-words: var(--dur-slow);
   --candle-words-wait: calc(var(--dur-slow) * 0.7);
   /* The lamp is lit, then the photo comes into its light */
-  --candle-kindle: var(--dur-bloom) var(--ease-bloom);
-  --candle-light: var(--dur-settle) var(--ease-bloom) var(--dur-quick);
+  --candle-kindle: var(--dur-bloom) var(--ease-calm);
+  --candle-light: var(--dur-settle) var(--ease-calm) var(--dur-quick);
   /* A frame in the rail: one height for every shape, and the room round it a finger can find
      (geometry) */
   --thumb-h: 40px;
@@ -70,7 +70,6 @@
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* The lamp's pool, behind the photos and reaching past the stage on every side; its glow
@@ -176,13 +175,8 @@
   scroll-padding-inline: var(--rail-fade);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--rail-fade), #000 calc(100% - var(--rail-fade)), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 var(--rail-fade), #000 calc(100% - var(--rail-fade)), transparent);
-}
-
-.gallery-candle__rail::-webkit-scrollbar {
-  display: none;
 }
 
 .gallery-candle__rail-item {
@@ -202,7 +196,6 @@
   background: none;
   color: inherit;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Waiting unlit, as the photos do before the stage is lit; lit as it is hovered, focused or

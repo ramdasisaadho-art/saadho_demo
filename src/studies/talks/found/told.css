@@ -84,13 +84,12 @@
 .told__moment {
   align-items: baseline;
   align-content: center;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 8px var(--told-out);
   border-radius: var(--r-sm);
   color: inherit;
   text-align: start;
   transition: background-color var(--dur-slow) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .told__at {
@@ -125,7 +124,7 @@
 .told__rest {
   justify-self: start;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-block: -6px -12px;
 }
 

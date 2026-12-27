@@ -16,7 +16,7 @@ export function Ways({ ways, choose, quiet = false, plain = false }) {
   return ways.map((way) => (
     <div className={cx('ways', quiet && 'ways--quiet')} key={way.key} role="radiogroup" aria-labelledby={`${id}-${way.key}`}>
       <span className={quiet ? 'visually-hidden' : 'ways__name t-meta'} id={`${id}-${way.key}`}>{way.name}</span>
-      <div className="ways__row">
+      <div className="ways__row no-bar">
         {way.options.map(({ value, label, lang, count }) => (
           <label key={label} className="ways__one t-body-s" lang={lang}>
             <input

@@ -16,6 +16,6 @@
 /* Easy to meet with a finger */
 .next-opens__full {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: 4px;
 }

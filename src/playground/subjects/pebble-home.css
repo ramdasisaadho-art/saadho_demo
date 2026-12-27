@@ -61,7 +61,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .pebble-home__every .pen-icon {
@@ -84,8 +84,8 @@
   right: calc(var(--pad) - 16px);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
 }
 
 .pebble-home__close,

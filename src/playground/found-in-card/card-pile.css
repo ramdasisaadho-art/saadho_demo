@@ -7,7 +7,7 @@
   --film-grows: 1;
   --in: 20px;
   --leaf: var(--paper-grain), var(--paper-sheet);
-  --leaf-edge: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  --leaf-edge: var(--shadow-card);
   --told-apart: 8px;
   --told-ink: var(--ink-2);
   position: relative;

@@ -34,10 +34,9 @@
 .next-thread__subject {
   display: inline-grid;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink-2);
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .next-thread__subject:not([aria-pressed='false']) {
@@ -78,7 +77,6 @@
   margin-inline: calc(var(--bleed) * -1);
   border-radius: var(--film-r, 0);
   background: var(--paper-3);
-  -webkit-tap-highlight-color: transparent;
   -webkit-user-drag: none;
 }
 
@@ -140,7 +138,6 @@
   height: var(--string-h);
   margin-inline: calc(var(--gutter) * -1);
   cursor: grab;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .next-thread__stage[data-pulled] {
@@ -176,7 +173,7 @@
 
 .next-thread__whole {
   clip-path: inset(0);
-  transition: clip-path var(--dur-settle) var(--ease-settle);
+  transition: clip-path var(--dur-settle) var(--ease);
 }
 
 /* The way from this talk to where one is, in its light */
@@ -217,7 +214,7 @@
   scale: calc(var(--small) + (1 - var(--small)) * var(--near-it));
   transition:
     opacity var(--dur-slow) var(--ease-tone),
-    translate var(--dur-slow) var(--ease-settle);
+    translate var(--dur-slow) var(--ease);
 }
 
 .next-thread__seed .ornament {
@@ -237,7 +234,7 @@
 }
 
 .next-thread__string:focus-visible .is-at .next-thread__seed {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 5px;
   border-radius: var(--r-pill);
 }
@@ -325,7 +322,6 @@
   color: var(--ink-2);
   text-align: start;
   text-wrap: pretty;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .next-thread__beside--before {
@@ -383,7 +379,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: 16px;
 }
 

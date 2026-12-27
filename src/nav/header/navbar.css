@@ -31,7 +31,7 @@
      fold's edge; moving between links (.nav--switching), as soon as the last list
      has faded, so there is no empty pause */
   --enter: 280ms;
-  /* The colour bloom (--dur-bloom, --ease-bloom) begins just after the list */
+  /* The colour bloom (--dur-bloom, --ease-calm) begins just after the list */
   --bloom-delay: calc(var(--enter) + 60ms);
   /* The sheet's unfold and fold, shared by everything that moves with it (Donate's fill) */
   --sheet-unfold: var(--unfold) 90ms;

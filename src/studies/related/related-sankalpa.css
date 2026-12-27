@@ -52,7 +52,6 @@
   max-width: 100%;
   margin: var(--section-head-gap) auto 0;
   color: var(--section-ink);
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Without the resolve or its gloss, the mark leads to the page as it would to them */

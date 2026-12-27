@@ -115,8 +115,8 @@
   filter: none;
   opacity: 1;
   transition:
-    filter var(--dur-settle) var(--ease-bloom) var(--wait),
-    opacity var(--dur-settle) var(--ease-bloom) var(--wait);
+    filter var(--dur-settle) var(--ease-calm) var(--wait),
+    opacity var(--dur-settle) var(--ease-calm) var(--wait);
 }
 
 .gallery-rows__caption {

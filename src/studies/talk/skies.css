@@ -27,7 +27,7 @@
   transition:
     opacity 1400ms var(--ease-tone),
     /* The hills come slowest: they are far */
-    translate 1800ms var(--ease-settle);
+    translate 1800ms var(--ease);
 }
 
 /* ---------- Dusk ---------- */
@@ -121,7 +121,7 @@
 .is-evening[data-sky='day'] > .read-dusk__valley {
   transition:
     opacity var(--dur-bloom) var(--ease-tone),
-    translate 1800ms var(--ease-settle);
+    translate 1800ms var(--ease);
 }
 
 .is-evening[data-sky='day'] > .read-dusk__valley::before {
@@ -129,7 +129,7 @@
   translate: calc(9% * var(--motion)) 0;
   transition:
     opacity 1100ms var(--ease-tone) 200ms,
-    translate 1800ms var(--ease-settle);
+    translate 1800ms var(--ease);
 }
 
 .is-evening[data-sky='day'] > .read-dusk__valley::after {
@@ -137,7 +137,7 @@
   translate: calc(-9% * var(--motion)) 0;
   transition:
     opacity 1400ms var(--ease-tone) 400ms,
-    translate 1800ms var(--ease-settle);
+    translate 1800ms var(--ease);
 }
 
 /* The film lies on the paper, and its shadow comes as it does */

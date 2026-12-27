@@ -245,7 +245,7 @@
   scale: 1;
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--delay),
-    scale var(--dur-slow) var(--ease-icon) var(--delay);
+    scale var(--dur-slow) var(--ease) var(--delay);
 }
 
 .flow-scenes--coin {
@@ -273,7 +273,7 @@
   scale: 1;
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--wait),
-    scale var(--dur-slow) var(--ease-icon) var(--wait);
+    scale var(--dur-slow) var(--ease) var(--wait);
 }
 
 .flow-scenes__coin-icon {

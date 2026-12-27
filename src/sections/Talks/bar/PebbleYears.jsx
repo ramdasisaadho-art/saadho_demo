@@ -67,7 +67,7 @@ export function PebbleYears({ words, way, month, fold }) {
           </button>
         ))}
       </div>
-      <div className="pebble-years__looked" data-turned={year.key !== month.slice(0, 4) || undefined} role="tabpanel" id={`${id}-year`} aria-labelledby={`${id}-${year.key}`} data-scrolls>
+      <div className="pebble-years__looked no-bar" data-turned={year.key !== month.slice(0, 4) || undefined} role="tabpanel" id={`${id}-year`} aria-labelledby={`${id}-${year.key}`} data-scrolls>
         <ul className="pebble-years__months pebble__comes" aria-label={say(words.more.yearMonths, { year: year.key })}>
           {year.months.map(({ key }) => (
             <li key={key}>
@@ -78,7 +78,7 @@ export function PebbleYears({ words, way, month, fold }) {
             </li>
           ))}
         </ul>
-        <ul className="pebble-years__films pebble__comes" key={year.key} data-scrolls>
+        <ul className="pebble-years__films no-bar pebble__comes" key={year.key} data-scrolls>
           {someOf(talks).map((talk) => (
             <li key={talk.id} className="pebble-years__film">
               <TalkStill talk={talk} soon />

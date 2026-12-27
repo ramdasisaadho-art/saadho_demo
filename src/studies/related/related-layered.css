@@ -44,7 +44,7 @@
   padding: var(--sheet-pad);
   border-radius: var(--r-lg);
   background: var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  box-shadow: var(--shadow-card-lift);
 }
 
 .related-layered__spread--photo .related-layered__sheet {
@@ -90,7 +90,6 @@
   padding: var(--page-pad);
   border-radius: var(--r-md);
   color: var(--section-ink);
-  -webkit-tap-highlight-color: transparent;
   transition: background-color var(--dur-slow) var(--ease-tone);
 }
 

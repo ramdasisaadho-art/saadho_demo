@@ -147,6 +147,6 @@
   }
 
   .subject-list__row.has-words {
-    min-height: 44px;
+    min-height: var(--tap);
   }
 }

@@ -27,7 +27,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: var(--r-lg);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 .card-light__ground img {

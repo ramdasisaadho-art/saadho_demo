@@ -38,7 +38,7 @@ export function BeadRow({ beads, last = null, hasLast = true, every, onOpen, onL
   };
   return (
     <div className={cx('bead-room', className)} data-away={away || undefined} inert={away} data-goes={goes} style={{ ...style, '--at': at, '--far': far }} onKeyDown={arrowsAlong} ref={ref}>
-      <div className="bead-row" ref={row}>
+      <div className="bead-row no-bar" ref={row}>
         <ul className="bead-row__beads">
           {Under && <li className="bead-row__under" aria-hidden="true"><Under /></li>}
           {beads.map(({ key, ...bead }, i) => (

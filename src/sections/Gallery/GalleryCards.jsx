@@ -46,7 +46,7 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
       <div className="gallery-cards__gallery">
         <ol
           ref={row}
-          className="gallery-cards__row"
+          className="gallery-cards__row no-bar"
           data-nav="picture"
           tabIndex={alone ? undefined : 0}
           onKeyDown={alone ? undefined : onKeyDown}

@@ -21,7 +21,6 @@
   display: grid;
   padding-top: 4px;
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .row-said,

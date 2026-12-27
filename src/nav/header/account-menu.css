@@ -117,7 +117,7 @@
 
 .nav__item.is-open .nav__drop-face img {
   filter: grayscale(0);
-  transition: filter 1.4s var(--ease-bloom) 280ms;
+  transition: filter 1.4s var(--ease-calm) 280ms;
 }
 
 .nav__drop-head > div {

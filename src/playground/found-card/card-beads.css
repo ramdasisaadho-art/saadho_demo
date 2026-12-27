@@ -15,7 +15,6 @@
   z-index: 1;
   min-height: 11px;
   margin-top: 9px;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .card-beads__line:has(> *) {
@@ -84,14 +83,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .card-beads__play {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--clay-600);
   font-variant-numeric: tabular-nums;
 }

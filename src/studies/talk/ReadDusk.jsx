@@ -205,7 +205,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
           <button type="button" className="read-dusk__close" ref={close} aria-label={words.toPage} onClick={(e) => leave(e.currentTarget.matches(':focus-visible'))}>
             <PenIcon name="close" />
           </button>
-          <div className={cx('read-dusk__words', isTurning && 'is-turning')} ref={room}>
+          <div className={cx('read-dusk__words no-bar', isTurning && 'is-turning')} ref={room}>
             {pieces && (isDrawn || evening.is !== 'day') && (
               <DuskWords
                 key={text.language}
@@ -281,7 +281,7 @@ function rise(room, list, said, now) {
     }
     piece.animate(
       { opacity: [0, 1], transform: [`translateY(${RISE.by}px)`, 'none'] },
-      { duration, delay: RISE.from + Math.min(i, RISE.most) * RISE.each, easing: token('--ease-settle'), fill: 'backwards' },
+      { duration, delay: RISE.from + Math.min(i, RISE.most) * RISE.each, easing: token('--ease'), fill: 'backwards' },
     );
   });
 }

@@ -25,7 +25,6 @@
   overscroll-behavior-x: contain;
   /* What is brought into sight stands clear of where it goes out softly (useInSight.js, litInSight.js; the keyboard's too) */
   scroll-padding-inline: 56px;
-  scrollbar-width: none;
   /* The room around them is the search's, and the page's */
   pointer-events: none;
 }

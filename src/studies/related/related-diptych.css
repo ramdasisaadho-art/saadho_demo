@@ -28,9 +28,8 @@
   overflow: hidden;
   border-radius: var(--r-lg);
   background: var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   color: var(--section-ink);
-  -webkit-tap-highlight-color: transparent;
   transition: box-shadow var(--dur-slow) var(--ease-tone);
 }
 
@@ -116,7 +115,7 @@
 @media (hover: hover) {
   .related-diptych__card:hover {
     --lean: 1;
-    box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+    box-shadow: var(--shadow-card-lift);
   }
 
   .related-diptych__card:hover .related-diptych__link {
@@ -126,7 +125,7 @@
 
 .related-diptych__card:has(.related-diptych__link:focus-visible) {
   --lean: 1;
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  box-shadow: var(--shadow-card-lift);
 }
 
 .related-diptych__link:focus-visible {

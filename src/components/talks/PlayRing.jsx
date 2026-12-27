@@ -33,7 +33,7 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face: own =
   const press = () => {
     // The one before may still be on its way out
     turn.current = 1 - turn.current;
-    ripples.current[turn.current].animate(RIPPLE, { duration: ms('--dur-settle'), easing: token('--ease-bloom') });
+    ripples.current[turn.current].animate(RIPPLE, { duration: ms('--dur-settle'), easing: token('--ease-calm') });
     onPress();
   };
 

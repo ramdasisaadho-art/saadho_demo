@@ -58,10 +58,9 @@
   padding: var(--card-pad);
   border-radius: var(--r-lg);
   background: var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   color: var(--section-ink);
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
   transition: box-shadow var(--dur-slow) var(--ease-tone);
 }
 
@@ -110,7 +109,7 @@
 @media (hover: hover) {
   .related-path__card:hover {
     --lean: 1;
-    box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+    box-shadow: var(--shadow-card-lift);
   }
 
   .related-path__card:hover .related-path__link {

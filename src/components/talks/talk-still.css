@@ -37,7 +37,7 @@
   scale: var(--still-scale, 1);
   translate: var(--still-to, none);
   transition:
-    scale var(--dur-settle) var(--ease-settle),
+    scale var(--dur-settle) var(--ease),
     translate var(--mist-pace, 0s);
 }
 

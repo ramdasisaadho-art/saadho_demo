@@ -7,7 +7,7 @@ const home = pose();
 // gesture returns to the resting drawing. Reduced motion keeps only a fade.
 export function moveInk(svg, name) {
   const beat = ms('--dur-settle');
-  const smooth = token('--ease-bloom'),
+  const smooth = token('--ease-calm'),
     calm = token('--ease-tone');
   const animations = [];
   function part(strokes, frames, duration, at = 0, easing = smooth) {

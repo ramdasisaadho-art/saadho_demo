@@ -32,14 +32,14 @@
 }
 
 .talk-row:has(.talk-row__link:focus-visible) {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 3px;
   border-radius: var(--r-sm);
 }
 
 /* Hindi's letters reach higher and lower than the serif's */
 .talk-row__link:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .talk-row__meta {

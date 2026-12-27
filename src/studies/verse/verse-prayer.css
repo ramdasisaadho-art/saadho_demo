@@ -74,7 +74,7 @@
 
 .verse-prayer__poem :is(.verse-prayer__line, .verse-prayer__name).is-reached {
   opacity: 1;
-  transition: opacity var(--dur-settle) var(--ease-bloom) var(--wait);
+  transition: opacity var(--dur-settle) var(--ease-calm) var(--wait);
 }
 
 @media (prefers-reduced-motion: reduce) {

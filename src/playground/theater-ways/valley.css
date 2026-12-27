@@ -10,7 +10,6 @@
   overflow: hidden;
   color: var(--cream-light);
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .evening-band::before {
@@ -19,7 +18,7 @@
   inset: 0;
   z-index: -1;
   background: var(--evening) 100% 68% / max(100%, 420px) auto;
-  transition: scale var(--dur-settle) var(--ease-settle);
+  transition: scale var(--dur-settle) var(--ease);
   transform-origin: 72% 80%;
 }
 

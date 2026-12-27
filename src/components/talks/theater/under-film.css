@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .under-film .btn {
@@ -21,7 +21,7 @@
 /* Where there is no room for the word beside the small film the sign says it alone */
 @container (max-width: 439.9px) {
   .theater-at-foot {
-    min-width: 44px;
+    min-width: var(--tap);
   }
 
   .theater-at-foot .word-button__words {

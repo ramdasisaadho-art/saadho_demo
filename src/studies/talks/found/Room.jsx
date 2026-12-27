@@ -144,7 +144,7 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, sho
         </button>
       </header>
       <InRoom key={id} hit={list[at]} talk={talk(id)} asked={asked} plays={plays} from={from} before={before} />
-      <div className="room__row" ref={row} data-comes hidden={list.length === 1}>
+      <div className="room__row no-bar" ref={row} data-comes hidden={list.length === 1}>
         {list.map((hit, n) => (
           <button key={hit.id} type="button" className={cx('room__still', n === at && 'is-on')} aria-current={n === at || undefined} aria-label={talk(hit.id).title} onClick={() => go(n)}>
             <TalkStill talk={talk(hit.id)} />

@@ -9,7 +9,6 @@
   align-items: baseline;
   gap: 4px 12px;
   color: var(--ink-3);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .more-link > span {
@@ -40,5 +39,5 @@
   transform: translateY(calc(0.5px * var(--motion))) scale(calc(1 - 0.03 * var(--motion)));
   transition:
     color var(--dur-press),
-    transform var(--dur-press) ease-out;
+    transform var(--press);
 }

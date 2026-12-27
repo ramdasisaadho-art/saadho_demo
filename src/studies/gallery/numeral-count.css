@@ -8,7 +8,7 @@
   /* Close inside the figures, so the three read as one (geometry) */
   --numeral-inner: 0.75rem;
   /* A digit rolling out of its place and the next into it: a soft ease-out, no overshoot */
-  --numeral-roll: var(--dur-slow) var(--ease-settle);
+  --numeral-roll: var(--dur-slow) var(--ease);
   display: flex;
   align-items: center;
   justify-content: center;

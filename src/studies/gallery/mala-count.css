@@ -80,7 +80,7 @@
   min-width: 0;
   width: calc((var(--mala-n) + 2 * var(--mala-run)) * var(--mala-pitch));
   /* StepButton's target (geometry) */
-  height: 44px;
+  height: var(--tap);
   container-type: inline-size;
   transition: --mala-t var(--mala-pass) var(--ease-calm);
 }

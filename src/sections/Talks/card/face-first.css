@@ -47,7 +47,6 @@
   position: absolute;
   /* A finger high, over a single line too */
   inset: -6px 0 -14px;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .face-first__on {

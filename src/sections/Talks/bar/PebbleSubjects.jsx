@@ -29,7 +29,7 @@ export function PebbleSubjects({ words, given, chosen, fold }) {
   const [place, setPlace] = useState(() => places.find(({ topics }) => topics.some((topic) => topic.open))?.name ?? null);
   return (
     <div className="pebble-subjects" data-small={place ? undefined : ''}>
-      <div className="pebble-subjects__places pebble__comes" data-scrolls>
+      <div className="pebble-subjects__places no-bar pebble__comes" data-scrolls>
         <PlaceDoors places={places} open={place} show={(name) => setPlace(name === place ? null : name)} label={words.search.subjects} all={words.subjects.all} follows={foot} />
       </div>
       {saved && !saved.on && (

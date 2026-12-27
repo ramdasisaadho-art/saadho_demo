@@ -95,7 +95,7 @@
   translate: none;
   transition:
     opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
-    translate calc(1.5 * var(--dur-bloom)) var(--ease-settle);
+    translate calc(1.5 * var(--dur-bloom)) var(--ease);
 }
 
 .reading.is-open.is-read > .read-tide__valley {
@@ -154,7 +154,6 @@
   width: calc(var(--column) + 56px);
   padding-inline: 28px;
   overflow: hidden;
-  scrollbar-width: none;
   touch-action: none;
   mask-image: linear-gradient(transparent, #000 12px calc(100% - 24px), transparent);
 }
@@ -170,10 +169,6 @@
   overscroll-behavior: contain;
   touch-action: pan-y;
   mask-image: linear-gradient(transparent 2%, #000 14%, #000 82%, transparent);
-}
-
-.read-tide__room::-webkit-scrollbar {
-  display: none;
 }
 
 .read-tide__to-now {

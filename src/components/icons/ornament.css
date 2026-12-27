@@ -74,7 +74,7 @@
   transition:
     clip-path var(--ornament-paint) var(--ease-calm) var(--delay, 0ms),
     opacity var(--ornament-paint) var(--ease-tone) var(--delay, 0ms),
-    transform var(--ornament-paint) var(--ease-icon) var(--delay, 0ms);
+    transform var(--ornament-paint) var(--ease) var(--delay, 0ms);
 }
 
 /* Drawn, a rule is clipped by nothing along its length (and has room above and below) */
@@ -101,7 +101,7 @@
   --dab-at: calc(var(--delay, 0ms) + var(--ornament-paint));
   transition:
     opacity var(--ornament-paint) var(--ease-tone) var(--dab-at),
-    transform var(--ornament-paint) var(--ease-icon) var(--dab-at);
+    transform var(--ornament-paint) var(--ease) var(--dab-at);
 }
 
 /* ---------- Stroke by stroke (data-draw 'strokes') ----------

@@ -57,7 +57,7 @@
   align-items: center;
   gap: 8px;
   min-width: 24px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--clay-600);
   white-space: nowrap;
 }
@@ -75,7 +75,7 @@
 
   .beads-head__tool:has(.beads-head__place) {
     justify-content: center;
-    min-width: 44px;
+    min-width: var(--tap);
     margin-right: -10px;
   }
 }

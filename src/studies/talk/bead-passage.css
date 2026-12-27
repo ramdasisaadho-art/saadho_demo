@@ -102,7 +102,6 @@
   /* Not `pretty`: in a narrow column Safari's makes a line or two more of it, and this never does */
   text-wrap: balance;
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .bead-passage__words {
@@ -221,7 +220,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: -8px;
   padding-right: 12px;
   color: var(--clay-600);
@@ -289,8 +288,8 @@
   left: -16px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   margin-top: calc((1em * var(--lines) - 44px) / 2);
   color: var(--clay-600);
   /* Not shown it keeps its place, where the paper for sharing opens and the focus comes back to */

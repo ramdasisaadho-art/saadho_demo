@@ -97,7 +97,7 @@
 
 .process-ledger__row.is-read :is(.process-ledger__numeral, .process-ledger__icon) {
   opacity: 1;
-  transition: opacity var(--dur-bloom) var(--ease-bloom) calc(var(--wait) + var(--dur-draw));
+  transition: opacity var(--dur-bloom) var(--ease-calm) calc(var(--wait) + var(--dur-draw));
 }
 
 .process-ledger__numeral {

@@ -33,7 +33,6 @@
   text-align: left;
   color: var(--ink);
   /* Its links answer a tap with their own ink, not the browser's grey box */
-  -webkit-tap-highlight-color: transparent;
   visibility: hidden;
   /* Once the design has let it go */
   transition: visibility 0s linear var(--tray-leave, 0s);

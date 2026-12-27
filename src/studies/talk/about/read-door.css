@@ -66,10 +66,9 @@
 }
 
 .read-door__button {
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: 6px;
   color: var(--clay-700);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .read-door__words {
@@ -96,7 +95,7 @@
 }
 
 .read-door:has(.read-door__button:focus-visible) {
-  outline: 2px solid var(--focus, var(--clay-600));
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 

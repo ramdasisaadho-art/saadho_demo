@@ -65,7 +65,7 @@ export function UnfoldSheet({
               </h2>
               {when && <p className="hp__when t-body-s" data-rise>{when}</p>}
             </div>
-            <div className="hp__scroll" ref={parts.scroll}>
+            <div className="hp__scroll no-bar" ref={parts.scroll}>
               <div ref={parts.bodyContent}>
                 <form id={formId} onSubmit={onSubmit} noValidate aria-busy={busy || undefined} inert={busy}>
                   {children}

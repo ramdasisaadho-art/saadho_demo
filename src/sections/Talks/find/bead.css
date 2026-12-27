@@ -26,7 +26,6 @@
   transition:
     color var(--dur-fold) var(--ease-tone),
     scale var(--dur-release) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .bead[data-lit] {
@@ -118,7 +117,7 @@
 /* ---------- The keyboard, the pointer, the press ---------- */
 .bead:focus-visible,
 .bead :focus-visible {
-  outline: 2px solid var(--bead-ring);
+  outline-color: var(--bead-ring);
   outline-offset: 2px;
   border-radius: var(--r-pill);
 }

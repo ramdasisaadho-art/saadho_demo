@@ -21,7 +21,7 @@
   padding: var(--sheet-pad);
   border-radius: var(--r-lg);
   background: color-mix(in srgb, var(--paper-sheet) 80%, transparent);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   color: var(--section-ink);
 }
 

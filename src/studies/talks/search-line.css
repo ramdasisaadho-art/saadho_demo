@@ -83,8 +83,8 @@
   gap: 8px;
   /* On the first line, where there are two */
   align-self: flex-start;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--tap);
+  min-height: var(--tap);
   margin-block: 4px;
   padding: 0;
   color: var(--ink-2);

@@ -18,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .subject-sheet__count {
@@ -58,7 +58,7 @@
 .subject-sheet__show {
   --type-strong-weight: var(--type-meta-weight);
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-left: auto;
 }
 

@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 6px 18px;
   border-radius: 22px;
   pointer-events: auto;

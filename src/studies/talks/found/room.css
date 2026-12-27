@@ -78,8 +78,8 @@
   --pen: 18px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   color: var(--on-dark);
   transition:
     color var(--dur) var(--ease-tone),
@@ -155,14 +155,9 @@
   margin: 10px calc(var(--pad) * -1) 0;
   padding: 4px var(--pad);
   overflow: auto hidden;
-  scrollbar-width: none;
 }
 
 .room__row[hidden] {
-  display: none;
-}
-
-.room__row::-webkit-scrollbar {
   display: none;
 }
 

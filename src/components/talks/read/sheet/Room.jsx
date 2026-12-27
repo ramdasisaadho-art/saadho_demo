@@ -42,7 +42,7 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
               <FindIn words={words} find={find} line />
             </div>
           )}
-          <div className={cx('reading-sky__room', flows && 'reading-sky__room--flows')} ref={room} data-said-room>
+          <div className={cx('reading-sky__room', flows && 'reading-sky__room--flows no-bar')} ref={room} data-said-room>
             {children}
           </div>
           <div className="reading-sky__back">

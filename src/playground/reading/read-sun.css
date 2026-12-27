@@ -117,7 +117,7 @@
   translate: none;
   transition:
     opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
-    translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+    translate calc(2 * var(--dur-bloom)) var(--ease);
 }
 
 /* ---------- The sun and its way ---------- */
@@ -227,13 +227,8 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  scrollbar-width: none;
   /* What comes is seen coming, out of the light over the hills */
   mask-image: linear-gradient(transparent, #000 22px, #000 64%, transparent 96%);
-}
-
-.read-sun__room::-webkit-scrollbar {
-  display: none;
 }
 
 .read-sun__tools {

@@ -37,7 +37,7 @@
 .faces-doors__name {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 8px 0 4px;
   text-align: left;
   transition: color var(--dur) var(--ease-tone);

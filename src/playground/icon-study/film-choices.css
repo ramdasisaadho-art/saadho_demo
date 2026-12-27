@@ -43,7 +43,7 @@
 .film-choices__swap {
   display: block;
   margin: 12px auto 0;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 8px 16px;
   border-radius: 24px;
   color: var(--study-clay);
@@ -71,9 +71,9 @@
   align-items: center;
   justify-content: center;
   color: var(--cream-light);
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  background: var(--frost-dark);
   border: 1px solid var(--frost-edge);
-  backdrop-filter: var(--frost-filter);
+  backdrop-filter: var(--frost-dark-filter);
   border-radius: var(--r-pill);
 }
 

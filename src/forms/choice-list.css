@@ -22,7 +22,6 @@
   color: var(--ink-2);
   cursor: pointer;
   transition: color var(--dur-slow) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .choice-list__one input {
@@ -82,7 +81,7 @@
 }
 
 .choice-list__one:has(:focus-visible) {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 0;
 }
 

@@ -54,9 +54,8 @@
 
 .about-folded__title > button {
   --pen: 16px;
-  min-height: 44px;
+  min-height: var(--tap);
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .about-folded__title :lang(hi) {

@@ -112,7 +112,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
           </span>
         </div>
         <div className="reading-sky__words">
-          <div className="reading-sky__room reading-sky__room--flows" ref={room}>
+          <div className="reading-sky__room reading-sky__room--flows no-bar" ref={room}>
             {pieces && <Said ref={list} reading={reading} isFull={along.isFree} className="flow-sheet t-highlight arrive" />}
           </div>
           <div className="reading-sky__back">

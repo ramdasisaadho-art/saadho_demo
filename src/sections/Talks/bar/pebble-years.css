@@ -40,11 +40,6 @@
   min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-
-.pebble-years__looked::-webkit-scrollbar {
-  display: none;
 }
 
 .pebble-years__months {
@@ -57,7 +52,7 @@
 .pebble-years__month {
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink-2);
   transition: color var(--dur) var(--ease-tone);
 }
@@ -107,7 +102,7 @@
 }
 
 .pebble-years__title:focus-visible::after {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -123,7 +118,7 @@
 
 .pebble-years__foot > .more-link {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 /* The whole list's, and not the year's: a line of its own, on the edge all of it stands on */
@@ -156,7 +151,7 @@
   }
 
   .pebble-years__year {
-    min-height: 44px;
+    min-height: var(--tap);
   }
 
   .pebble-years__months {
@@ -170,11 +165,6 @@
     overscroll-behavior: contain;
     scroll-snap-type: x proximity;
     scroll-padding-inline: var(--pad);
-    scrollbar-width: none;
-  }
-
-  .pebble-years__films::-webkit-scrollbar {
-    display: none;
   }
 
   .pebble-years__film {

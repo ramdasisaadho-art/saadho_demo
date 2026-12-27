@@ -43,7 +43,7 @@
 }
 
 .fact-strip--arrive > div {
-  animation: fact-strip-arrive var(--dur-bloom) var(--ease-bloom) both;
+  animation: fact-strip-arrive var(--dur-bloom) var(--ease-calm) both;
   animation-delay: calc(var(--arrive, 0s) + 200ms + var(--i) * 120ms);
   animation-play-state: var(--arrive-play, running);
 }

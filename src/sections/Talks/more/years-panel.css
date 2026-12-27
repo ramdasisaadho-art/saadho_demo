@@ -90,7 +90,7 @@
 .years-panel__month {
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   border-radius: var(--r-md);
   color: var(--ink-2);
 }

@@ -39,7 +39,6 @@
 
 button.said-line__at {
   position: relative;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Taller for a finger than its figures */
@@ -62,7 +61,7 @@ button.said-line__at ~ .said-line__words {
   left: 0;
   display: none;
   place-items: center;
-  width: 44px;
+  width: var(--tap);
   height: 40px;
   color: var(--clay-600);
 }

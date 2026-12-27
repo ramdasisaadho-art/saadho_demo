@@ -11,7 +11,7 @@
   position: relative;
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 12px 0 12px var(--flame-room);
   color: var(--ink-2);
   text-align: start;

@@ -71,7 +71,7 @@
 
 /* Open already, it gets wider for what is on it: words go a long way there */
 .pebble.is-open[data-widens] {
-  --pace: 780ms var(--ease-unfold);
+  --pace: var(--widen);
 }
 
 /* Over the night; and until it is there, for the head's field is dark that it takes the place of */
@@ -162,7 +162,7 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 120ms var(--ease-tone),
+    opacity var(--dur-go) var(--ease-tone),
     height var(--pace);
 }
 
@@ -288,7 +288,7 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: var(--tap);
   height: var(--high);
   margin-right: -6px;
   color: var(--sign);
@@ -320,8 +320,8 @@
   visibility: hidden;
   transition:
     translate var(--pace),
-    opacity 120ms var(--ease-tone),
-    visibility 0s 120ms;
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
 }
 
 .pebble[data-field] .pebble__line :is(button, a) {
@@ -349,7 +349,7 @@
 .pebble.is-open > .pebble__paper > .pebble__page:not(.is-open) {
   transition:
     translate var(--pace),
-    visibility 0s 120ms;
+    visibility 0s var(--dur-go);
 }
 
 .pebble__page.is-open {
@@ -380,7 +380,7 @@
 }
 
 .pebble.is-open .pebble__page {
-  --goes: 120ms;
+  --goes: var(--dur-go);
 }
 
 .is-open > .pebble__on .pebble__comes {
@@ -393,7 +393,7 @@
 
 /* From one page to another there is a paper already: it is never seen empty */
 .pebble[data-turns] {
-  --sooner: 120ms;
+  --sooner: var(--dur-go);
 }
 
 @starting-style {
@@ -406,16 +406,16 @@
 .pebble__close {
   --pen: 15px;
   position: absolute;
-  top: calc((var(--high) - 44px) / 2);
+  top: calc((var(--high) - var(--tap)) / 2);
   right: calc(var(--pad) - 14px);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   color: var(--ink-2);
   opacity: 0;
   translate: calc(-1 * var(--in, 0px)) 0;
-  transition: opacity 120ms var(--ease-tone);
+  transition: opacity var(--dur-go) var(--ease-tone);
 }
 
 .is-open > .pebble__close {

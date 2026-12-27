@@ -21,7 +21,6 @@
 .next-light__one {
   display: block;
   color: inherit;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .next-light__window {
@@ -90,7 +89,7 @@
 
 .next-light__full {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: 16px;
 }
 

@@ -23,7 +23,7 @@
 .the-end > * {
   transition:
     opacity var(--dur-bloom) var(--ease-tone) var(--after, 0s),
-    translate var(--dur-bloom) var(--ease-settle) var(--after, 0s),
+    translate var(--dur-bloom) var(--ease) var(--after, 0s),
     scale var(--dur-bloom) var(--ease-calm);
 }
 

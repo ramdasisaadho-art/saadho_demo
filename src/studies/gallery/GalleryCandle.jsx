@@ -109,7 +109,7 @@ export function GalleryCandle({ id, eyebrow, title, titleEm, intro, photos }) {
               {moved ? `${at + 1} of ${count}: ${nameOf(photos[at])}` : ''}
             </p>
             <GalleryCount className="gallery-candle__count" at={at} count={count} onStep={step} atStart={at === 0} atEnd={at === count - 1} />
-            <ol ref={rail} className="gallery-candle__rail">
+            <ol ref={rail} className="gallery-candle__rail no-bar">
               {photos.map((photo, i) => (
                 <li key={i} ref={(el) => (frames.current[i] = el)} className="gallery-candle__rail-item">
                   <button

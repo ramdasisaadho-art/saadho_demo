@@ -26,7 +26,7 @@
   overflow: hidden;
   /* Clear, then a melt nearly as high as a film: on a sheet four films high, drawn down a little as one is near (mistOver in FootMist.jsx) */
   mask: linear-gradient(#000 60%, transparent 81%) 0 calc(var(--over) - 2.32 * var(--still)) / 100% calc(4 * var(--still)) no-repeat;
-  transition: mask-position var(--dur-settle) var(--ease-settle);
+  transition: mask-position var(--dur-settle) var(--ease);
 }
 
 .foot-mist[data-begins] .foot-mist__films {

@@ -16,8 +16,8 @@
   max-width: calc(100% - 84px);
   padding: 1px 10px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   color: var(--cream-light);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -123,7 +123,7 @@
 .card-over__steps {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   font-variant-numeric: tabular-nums;
 }
 

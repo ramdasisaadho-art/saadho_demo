@@ -120,7 +120,7 @@
 .diyas .bead--one[data-lit]:focus-visible::after {
   inset: -4px calc(-4px - var(--opens));
   border-radius: inherit;
-  outline: 2px solid var(--bead-ring);
+  outline-color: var(--bead-ring);
 }
 
 @media (hover: hover) {

@@ -18,7 +18,7 @@ export function CornerPaper({ id, open, close, scroll, whole, words, everything,
         <button type="button" className="corner-paper__close" aria-label={words.subjects.close} onClick={close}>
           <PenIcon name="close" />
         </button>
-        <div className="corner-paper__scroll" ref={scroll}>
+        <div className="corner-paper__scroll no-bar" ref={scroll}>
           <SubjectList everything={everything} saved={saved} topics={topics} tagLinks className="corner-paper__subjects" />
         </div>
         <div className="corner-paper__foot">

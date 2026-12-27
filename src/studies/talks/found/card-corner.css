@@ -31,7 +31,7 @@
   inset: calc(var(--out) * -1);
   border-radius: var(--r-lg);
   background: var(--paper-grain), var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  box-shadow: var(--shadow-card-lift);
   opacity: 0;
   pointer-events: none;
   /* Coming back, the film covers the words before their paper goes */
@@ -71,7 +71,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .card-corner__meta {

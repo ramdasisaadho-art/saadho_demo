@@ -169,8 +169,8 @@
   grid-area: close;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   margin: auto -13px auto auto;
   color: var(--sign);
 }
@@ -188,16 +188,11 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  scrollbar-width: none;
   /* What stands after a last word lies over the margin */
   margin-inline: calc(var(--edge) * -1);
   padding-inline: var(--edge);
   /* Under the film the words come out of the dark, not from behind its edge */
   mask-image: linear-gradient(transparent 10px, #000 64px, #000 78%, transparent 99%);
-}
-
-.read-dusk__words::-webkit-scrollbar {
-  display: none;
 }
 
 .is-evening .is-turning > * {
@@ -253,7 +248,7 @@
   z-index: 1;
   align-self: end;
   justify-self: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-bottom: 10px;
   padding: 0 20px;
   border: 1px solid color-mix(in srgb, var(--sign) 55%, transparent);

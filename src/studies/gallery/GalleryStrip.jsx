@@ -93,7 +93,7 @@ export function GalleryStrip({ id, eyebrow, title, titleEm, intro, photos }) {
       <SectionHead className="gallery-strip__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <ol
         ref={row}
-        className={cx('gallery-strip__row', arriving && !still && 'is-arriving')}
+        className={cx('gallery-strip__row no-bar', arriving && !still && 'is-arriving')}
         tabIndex={fits ? undefined : 0}
         onKeyDown={fits ? undefined : onKeyDown}
         aria-labelledby={headingId(id)}

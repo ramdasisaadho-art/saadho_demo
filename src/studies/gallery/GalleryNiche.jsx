@@ -72,7 +72,7 @@ export function GalleryNiche({ id, eyebrow, title, titleEm, intro, photos }) {
       <div className="gallery-niche__gallery" data-arrived={still && !stirred ? 'still' : undefined}>
         <ol
           ref={row}
-          className={cx('gallery-niche__row', lit && 'is-lit')}
+          className={cx('gallery-niche__row no-bar', lit && 'is-lit')}
           tabIndex={alone ? undefined : 0}
           onKeyDown={alone ? undefined : onKeyDown}
           aria-labelledby={headingId(id)}

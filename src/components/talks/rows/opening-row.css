@@ -62,7 +62,7 @@
 }
 
 .opening-row__head a:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 /* A row is pressed anywhere */

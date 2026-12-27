@@ -9,7 +9,6 @@
   color: var(--clay-600);
   /* Only what is seen of it is to be pressed, not the room its title comes into */
   pointer-events: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .go-on__press {
@@ -18,7 +17,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
+  min-height: var(--tap);
   pointer-events: auto;
   transform-origin: 0 50%;
   transition: transform var(--dur-release) var(--ease);
@@ -69,7 +68,7 @@
 
 /* Round what is pressed, not round the whole row */
 .go-on:focus-visible .go-on__press {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 3px;
   border-radius: 6px;
 }

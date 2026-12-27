@@ -64,7 +64,6 @@
   padding-inline: var(--beside);
   color: var(--line-word);
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .place-topics__one:focus-visible {

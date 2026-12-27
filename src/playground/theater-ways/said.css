@@ -69,6 +69,6 @@
 }
 
 .said-runs__way:focus-visible::after {
-  outline: 2px solid var(--focus, var(--clay-500));
+  outline: var(--focus-ring);
   border-radius: 8px;
 }

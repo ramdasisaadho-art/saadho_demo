@@ -53,7 +53,6 @@
   max-width: min(100%, var(--measure));
   color: var(--section-ink);
   text-align: center;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .related-print__print {

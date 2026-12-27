@@ -87,7 +87,7 @@
   translate: none;
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--caption-in),
-    translate var(--dur-slow) var(--ease-settle) var(--caption-in);
+    translate var(--dur-slow) var(--ease) var(--caption-in);
 }
 
 /* ---------- The count ---------- */
