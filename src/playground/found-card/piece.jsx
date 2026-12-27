@@ -17,7 +17,13 @@ export default {
     beads: 'Moments along the film',
     over: 'Words on the darkened film',
   },
-  shows: '.found-films__list > :nth-child(1)',
+  shows: {
+    leaf: '.found-films__list > :nth-child(1)',
+    row: '.found-films__list > :nth-child(-n + 3)',
+    ways: '.found-films__list > :nth-child(1)',
+    beads: '.found-films__list > :nth-child(1)',
+    over: '.found-films__list > :nth-child(1)',
+  },
   tile: { state: 'fear, open' },
   on: ['paper', 'sand'],
   states: {

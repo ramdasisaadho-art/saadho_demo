@@ -102,7 +102,7 @@ export const nameOfVersion = ({ names, tab, versions }, version) => names[versio
 export { placesOf };
 export const isOnSite = (piece) => piece.versions.some((version) => standingOf(piece, version).status === ON_SITE);
 /** Kinds of one thing, all of them in use: not alternatives. */
-export const isKinds = (piece) => piece.versions.length > 1 && piece.versions.every((version) => standingOf(piece, version).status === ON_SITE);
+const isKinds = (piece) => piece.versions.length > 1 && piece.versions.every((version) => standingOf(piece, version).status === ON_SITE);
 /** How many versions there are of a part, in words. */
 export function countOf({ pieces }) {
   const n = pieces.reduce((all, { versions }) => all + Math.max(1, versions.length), 0);

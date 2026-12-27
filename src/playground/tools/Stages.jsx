@@ -3,12 +3,15 @@ import { showStill } from './asIf.js';
 import { GROUNDS } from './grounds.js';
 import { ALL, LARGE } from './look.js';
 import { Stage } from './Stage.jsx';
-import { begin, setAt, setSpeed } from './time.js';
+import { begin, setAt, setSpeed, settleAll } from './time.js';
 import { useGoToWhatMoves } from './useGoToWhatMoves.js';
 import { useWay } from './useWay.js';
 import './stages.css';
 
 const these = (name, all) => (name === ALL ? all.filter((n) => n !== ALL) : [name]);
+
+/** Only as the frame opens: begun again, it is seen to come. */
+let hasCome = false;
 
 /** The piece as it is looked at (look.js): in one state on one ground, or in all of them side by side. go(state): a press on it */
 export function Stages({ piece, look, go }) {
@@ -17,6 +20,11 @@ export function Stages({ piece, look, go }) {
   useLayoutEffect(() => showStill(isStill), [isStill]);
   useLayoutEffect(() => setAt(at), [at]);
   useLayoutEffect(() => setSpeed(Number(speed)), [speed]);
+  // Beside others it is there at once, whatever way it has of coming
+  useEffect(() => {
+    if (!hasCome && window.name !== LARGE && !way) settleAll();
+    hasCome = true;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const { state: onWay, again, isGoing } = useWay({ way, isOver, isStopped });
   const root = useRef(null);
   useGoToWhatMoves(root, window.name === LARGE ? way : null);

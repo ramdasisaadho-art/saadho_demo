@@ -29,10 +29,12 @@ function look(win, { shows, version, screen, tile, isAll }) {
   const all = own.length ? own.map((el) => el.getBoundingClientRect()) : [...doc.querySelectorAll(isAll ? '.stages' : '.stage__room > *, .alone__wrong')].map((el) => contentOf(el, win));
   const seen = all.filter(({ left, right, top, bottom }) => right > left && bottom > top);
   if (!seen.length) return null;
-  const left = Math.max(0, Math.min(...seen.map((r) => r.left)) - AIR);
-  const top = Math.max(0, Math.min(...seen.map((r) => r.top)) - AIR);
-  const right = Math.min(win.innerWidth, Math.max(...seen.map((r) => r.right)) + AIR);
-  return [left, top, right - left, Math.max(...seen.map((r) => r.bottom)) + AIR - top].map(Math.round);
+  // Of one among others only itself: its neighbours begin close by
+  const air = own.length ? 0 : AIR;
+  const left = Math.max(0, Math.min(...seen.map((r) => r.left)) - air);
+  const top = Math.max(0, Math.min(...seen.map((r) => r.top)) - air);
+  const right = Math.min(win.innerWidth, Math.max(...seen.map((r) => r.right)) + air);
+  return [left, top, right - left, Math.max(...seen.map((r) => r.bottom)) + air - top].map(Math.round);
 }
 
 /**

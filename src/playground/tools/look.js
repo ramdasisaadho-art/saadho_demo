@@ -20,11 +20,9 @@ import { GROUNDS } from './grounds.js';
 export const ALL = 'all';
 /** The name of the frame one looks at a version large in (Large.jsx). */
 export const LARGE = 'large';
-export const SPEEDS = ['1', '0.25', '0.1', '0'];
+const SPEEDS = ['1', '0.25', '0.1', '0'];
 export const ROOMS = ['360', '390', '768', '1024', '1200'];
 export const NO_ROOM = 'as here';
-/** What is chosen on a piece; it stays behind as one goes to another. */
-export const CHOICES = ['state', 'way', 'over', 'on', 'speed', 'at', 'motion', 'room', 'theme'];
 
 const orAll = (names) => (names.length > 1 ? [...names, ALL] : names);
 

@@ -14,7 +14,8 @@ const UNDER = 160;
 const OFTEN = 350;
 const LONG = 6000;
 
-const isSeen = (el) => el.getClientRects().length > 0;
+/** What waits to be shown has its place already. */
+const isSeen = (el) => el.getClientRects().length > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 
 /**
  * A page of the site itself, made small, with its parts outlined where they are (`at`, places.js). Beside the page's list it is

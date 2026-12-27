@@ -12,6 +12,8 @@ import './small.css';
 const THING = 640;
 const TALL = 700;
 const TALLEST = 3200;
+/** Between the thing and the edge of its place, where it doesn't fill it (px). */
+const INSET = 6;
 /** Under what one looks at, in its frame (px). */
 const UNDER = 40;
 
@@ -40,7 +42,8 @@ export function Small({ piece, version, look, most = 1, tall, isUsed = false, na
   useEffect(() => {
     if (isShort) setHeight(Math.min(TALLEST, top + tallOf + UNDER));
   }, [isShort, top, tallOf]);
-  const scale = room ? Math.min(most, room.width / wideOf, (tall ?? room.height) / tallOf) : 0;
+  const inset = screen ? 0 : 2 * INSET;
+  const scale = room ? Math.min(most, (room.width - inset) / wideOf, ((tall ?? room.height) - inset) / tallOf) : 0;
 
   useEffect(() => join?.({ tell, anew }), [join, tell, anew]);
   useEffect(() => {
@@ -49,7 +52,7 @@ export function Small({ piece, version, look, most = 1, tall, isUsed = false, na
 
   const { isDark, picture } = GROUNDS[on] ?? {};
   return (
-    <div className={cx('small', className)} ref={box} inert={!isUsed} style={tall && cut && { height: tallOf * scale }}>
+    <div className={cx('small', className)} ref={box} inert={!isUsed} style={tall && cut && { height: tallOf * scale + inset }}>
       <div className={cx('stage', `stage--${on}`, isDark && 'stage--dark', 'small__ground')} style={picture && { '--picture': `url("${picture}")` }} />
       <div className="small__cut" style={{ width: wideOf * scale, height: tallOf * scale }}>
         <iframe

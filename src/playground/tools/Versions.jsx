@@ -13,15 +13,18 @@ const LEAST = { Mark: 180, Part: 214, Section: 440, 'Whole screen': 260 };
 const TALL = 640;
 /** So small it can still be read and pressed: what is wider has more of the row. */
 const READABLE = 0.46;
+/** So much wider than the others, and it has the whole row. */
+const WIDER = 1.5;
 /** Smaller than this it is a picture, and is used large. */
 const USABLE = 0.36;
 
 /** A piece's versions beside each other, each to be used where it stands; its name leads to it large. */
 export function Beside({ piece, part, look, address, stage, onHear, leads }) {
   const [widths, setWidths] = useState({});
-  const widest = Math.max(0, ...look.shown.map((version) => widths[version] ?? 0));
+  const known = look.shown.map((version) => widths[version]).filter(Boolean).sort((a, b) => a - b);
+  const width = known[Math.floor((known.length - 1) / 2)] ?? 0;
   const isWhole = part.size === 'Whole screen';
-  const least = widest && !isWhole ? Math.min(LEAST.Section, Math.max(LEAST.Mark, Math.round(widest * READABLE))) : (LEAST[part.size] ?? LEAST.Part);
+  const least = width && !isWhole ? Math.min(LEAST.Section, Math.max(LEAST.Mark, Math.round(width * READABLE))) : (LEAST[part.size] ?? LEAST.Part);
   return (
     <ul className="beside" style={{ '--least': `${least}px` }}>
       {look.shown.map((version) => (
@@ -33,13 +36,14 @@ export function Beside({ piece, part, look, address, stage, onHear, leads }) {
           onHear={(what, detail) => onHear(what, detail, version)}
           onWidth={(width) => setWidths((was) => (was[version] === width ? was : { ...was, [version]: width }))}
           isPicture={isWhole}
+          isWider={!isWhole && widths[version] > width * WIDER}
         />
       ))}
     </ul>
   );
 }
 
-function One({ piece, version, look, stage, href, leads, onHear, onWidth, isPicture }) {
+function One({ piece, version, look, stage, href, leads, onHear, onWidth, isPicture, isWider }) {
   const [isTiny, setTiny] = useState(isPicture);
   // As wide as it was before anybody used it: one that opens doesn't move the others
   const isUsed = useRef(false);
@@ -57,7 +61,7 @@ function One({ piece, version, look, stage, href, leads, onHear, onWidth, isPict
   };
   const name = nameOfVersion(piece, version);
   return (
-    <li className="beside__one">
+    <li className="beside__one" data-wider={isWider || undefined}>
       <div className="beside__picture" onPointerEnter={() => (isUsed.current = true)}>
         <Small piece={piece} version={version} look={look} tall={TALL} isUsed={!isTiny} join={stage.join} onHear={hear} onFit={onFit} />
         {isTiny && <a className="beside__over" {...link(href)} aria-label={`${name}, large`} />}
