@@ -150,7 +150,8 @@ export function useReadTo(itemsRef, at) {
    opened below it, a jump went by it) and anything reached in a leap (a jump to a section, the
    page reopening part way down). So going back up, or landing anywhere, shows everything
    plainly. Such a thing is marked data-arrived="still", and base.css shows it without its
-   transition. */
+   transition. The hooks give that as `mark`, only until it has been drawn: whoever touches the
+   thing later finds it moving as ever. */
 
 // A leap is the page jumping, not being scrolled: one step of more than a screen. Scrolling,
 // however brisk (a trackpad's fling on a 120Hz screen moves a little every 8ms), never is: so
@@ -185,15 +186,26 @@ const above = (el) => el.getBoundingClientRect().bottom <= 0;
 
 const NOT_YET = { arrived: false, still: false };
 
-/* TODO(code, mid): what was reached in a leap keeps data-arrived="still" for good, and base.css takes every transition from it and all in it: a link in there answers
-   the hand with a jump ever after. Take `still` back once it has been drawn (two frames), here and in useArrivals below. sections/Flow/useSunrise.js reads
-   `still` as "risen": it has to remember that by itself first. The some 20 studies that use these need only a look. */
+/** How many of so many things have been drawn: they have stood for two frames. */
+function useDrawn(count) {
+  const [drawn, setDrawn] = useState(0);
+  useEffect(() => {
+    if (count <= drawn) return undefined;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setDrawn(count));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [count, drawn]);
+  return drawn;
+}
+
 /**
  * Whether the element in `ref` has arrived, as useInView's (once it has, it stays so), and
  * whether it arrived unseen (`still`): passed above the screen before it came into view, or
  * reached in a leap, so it is shown at once, without its motion (data-arrived="still").
  * `amount`: as useInView's.
- * Returns { arrived, still }.
+ * Returns { arrived, still, mark }. still: it came unseen, for as long as the page is open;
+ * mark: what to write as its data-arrived: 'still' until it has been drawn so, then nothing.
  */
 export function useArrival(ref, amount = 0.3) {
   const [state, setState] = useState(NOT_YET);
@@ -227,7 +239,8 @@ export function useArrival(ref, amount = 0.3) {
       passed.disconnect();
     };
   }, [ref, state.arrived, amount]);
-  return state;
+  const isDrawn = useDrawn(state.still ? 1 : 0) > 0;
+  return { ...state, mark: state.still && !isDrawn ? 'still' : undefined };
 }
 
 // Where an item of a list counts as reached: low on the screen, as it comes up to be read
@@ -248,7 +261,7 @@ export function useReachCount(itemsRef) {
  * (i - from) paces (the parent's CSS: max(0, var(--i) - var(--from))).
  *
  * itemsRef: a ref holding the items' elements, in order.
- * Returns { reached, from, still }.
+ * Returns { reached, from, still, mark }. mark(i): what to write as item i's data-arrived (useArrival)
  */
 export function useArrivals(itemsRef) {
   const count = useReachCount(itemsRef);
@@ -268,7 +281,8 @@ export function useArrivals(itemsRef) {
     }
     setState({ reached: count, from, still });
   }, [count, state, itemsRef]);
-  return state;
+  const drawn = useDrawn(state.still.lastIndexOf(true) + 1);
+  return { ...state, mark: (i) => (state.still[i] && i >= drawn ? 'still' : undefined) };
 }
 
 /* TODO(code, mid): three hooks close what is open: this, useEscape below, and sections/Talks/bar/useLeave.js, which does most (it leaves dialogs alone, hears the keyboard
