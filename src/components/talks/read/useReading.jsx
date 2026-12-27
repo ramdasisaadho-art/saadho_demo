@@ -17,7 +17,10 @@ export function useReading({ said, built, film, asked, share }) {
   // The words are in the page once, in its HTML: they are read from there when a design first wants them
   const holder = useRef(null);
   const [texts, setTexts] = useState(null);
-  const wake = useCallback(() => holder.current && setTexts(linesIn(holder.current)), []);
+  // An effect may hand on what this returns, so it is nothing: also where the words were read before
+  const wake = useCallback(() => {
+    if (holder.current) setTexts(linesIn(holder.current));
+  }, []);
   const [language, setLanguage] = useState(said[0]?.language);
   const which = said.findIndex((one) => one.language === language);
   const lines = texts?.[which] ?? null;
