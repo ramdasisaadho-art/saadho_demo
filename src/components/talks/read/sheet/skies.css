@@ -168,6 +168,13 @@
   --inks-turn: var(--dur-draw) var(--ease-tone);
 }
 
+/* Reduced motion: there is only day and night, and so each time the one gives way to the other */
+@media (prefers-reduced-motion: reduce) {
+  :where([data-sky]) {
+    --inks-turn: var(--dur-draw) var(--ease-tone);
+  }
+}
+
 /* …and those by which the parts shared with the page know them (the field that finds, a word found) */
 :where([data-sky] > *) {
   --clay-600: var(--sign);

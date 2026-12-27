@@ -12,8 +12,8 @@ const BREATHS = { duration: 17000, iterations: Infinity };
 const AHEAD = 200;
 /** So often the ground's colour is told while it changes, ms. */
 const TELLS = 250;
-/** Reduced motion: from day to night, or back, ms. */
-const STILL = 1400;
+/** Reduced motion: from day to night, or back, ms; and the hour at which what is read over it turns from ink to cream. */
+const STILL = { lasts: 1400, turns: 0.33 };
 
 /**
  * Takes the valley through its evening (hours.js). The browser itself moves it (el.animate(), nothing but opacity and translate), so it
@@ -77,7 +77,7 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
     const isStill = prefersReducedMotion();
     const { hour: last, way: before, moves: old } = now.current;
     const passed = old[0]?.currentTime ?? 0;
-    const way = wayOf({ from: before ? before.at(passed) : last, pace: before?.paceAt(passed), to: hour, whole: isStill ? STILL : latest.current.lasts });
+    const way = wayOf({ from: before ? before.at(passed) : last, pace: before?.paceAt(passed), to: hour, whole: isStill ? STILL.lasts : latest.current.lasts });
     const looks = isStill ? stillAt : styleAt;
     const hours = CUTS.map((offset) => ({ offset, hour: way.at(offset * way.lasts) }));
     const moves = NAMES.flatMap((name) => {
@@ -104,7 +104,7 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
     };
     const tell = (light) => latest.current.onLight?.(light);
     tell(lightAt(way.at(0)));
-    (isStill ? [{ light: lightAt(hour), at: way.lasts / 2 }] : way.lights).forEach(({ light, at }) => after(Math.max(0, at - AHEAD), () => tell(light)));
+    (isStill ? [{ light: lightAt(hour), at: way.when(STILL.turns) }] : way.lights).forEach(({ light, at }) => after(Math.max(0, at - AHEAD), () => tell(light)));
     // On a slow line the next paintings may not be there yet: it waits for them in the light that is there
     (hour ? MOMENTS.slice(2) : []).forEach((moment) => {
       let isReady = false;
@@ -130,8 +130,8 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
     let isLeft = false;
     const { way, hour } = now.current;
     const isPut = isLed || (!way && hour === to);
-    // Put somewhere it stands there as a whole; else it sets out with the first of them
-    const ready = isPut ? (whole.current ??= seen(MOMENTS)) : seen(MOMENTS.slice(0, 2));
+    // Put somewhere it stands there as a whole; else it sets out with the first of them. Reduced motion: it is soon over, and needs all
+    const ready = isPut || prefersReducedMotion() ? (whole.current ??= seen(MOMENTS)) : seen(MOMENTS.slice(0, 2));
     (to ? ready : Promise.resolve()).then(() => {
       if (isLeft) return;
       if (isPut) stand(to);

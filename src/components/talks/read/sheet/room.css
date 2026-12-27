@@ -322,6 +322,11 @@
   --gone: calc(100% - var(--clear) - 8px);
 }
 
+/* …and behind it is only sky. A ground of its own would be seen by evening, when the sky is still on its way to that colour */
+.reading-sky__room--flows ~ .reading-sky__back > button {
+  background: none;
+}
+
 .is-finding .reading-sky__room--flows {
   mask-image: linear-gradient(transparent calc(var(--field-at) + 52px), #000 calc(var(--field-at) + 64px), #000 var(--goes), transparent var(--gone, 94%));
 }

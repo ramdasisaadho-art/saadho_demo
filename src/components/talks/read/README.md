@@ -164,7 +164,7 @@ which hour, and `/playground/valley-night` shows it by itself.
   while the film goes home, and only then the sheet goes (`--lingers`, `reading-sheet.css`).
 - Its pictures, 470 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, and let go once it is shut.
   On a slow line the evening waits on its way for the next.
-- Reduced motion: night comes up over day, in a second and a half, and nothing travels.
+- Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
 - **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The
   tones of each moment are in `paint/evening.mjs`, the ground they lie on in `src/styles/theme.css` (`--valley-late` …): changed there, the
