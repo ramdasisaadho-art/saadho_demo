@@ -1,11 +1,10 @@
 ---
-import { arrivals } from './arrivals.js';
-import Collection from './Collection.jsx';
+import Playground from './Playground.jsx';
 import PlaygroundLayout from './PlaygroundLayout.astro';
 
-/** /playground: every component of the collection at one look. Only while you work (astro.config.mjs). */
+/** /playground: a page of the site and its parts, ?page=talk. Only while you work (astro.config.mjs). */
 ---
 
 <PlaygroundLayout title="Playground">
-  <Collection client:only="react" came={arrivals()} />
+  <Playground client:only="react" />
 </PlaygroundLayout>

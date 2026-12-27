@@ -5,6 +5,7 @@ import { drawingsFor, placesOf } from './night/icons.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
 import { PRICES, hasFigure } from './process/prices.js';
 import { chosen } from './study.js';
+import { NO_THEME, THEMES } from './themes.js';
 import { TRAYS } from './trays/trays.js';
 
 /*
@@ -33,11 +34,6 @@ function group(choices, { label, keys, key = keys[0], names, own, labels = {}, p
     options: names.map((name) => ({ name, label: labels[name] ?? name, note: name === own ? note : null, preview: previews?.[name] })),
   };
 }
-
-/** The colour themes to try: the pages' own (styles/theme.css) and Valley (theme-studies.css). */
-const THEMES = ['dusk', 'nightfall', 'valley'];
-/** A page that names no theme wears the site's own colours. */
-export const NO_THEME = 'none';
 
 /** Where the reader may be, for the schedule; ?tz= takes any other zone too (?tz=Asia/Tokyo). */
 export const OWN_ZONE = 'own';

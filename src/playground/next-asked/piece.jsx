@@ -18,9 +18,10 @@ const near = (Asked) => ({ of = 'a plain reason' }) => (
 );
 
 export default {
-  title: 'Questions others asked',
+  part: ['talk/after'],
+  tab: 'Questions',
+  names: { voice: 'Questions left, film right', flames: 'Film unfolds under its question', paper: 'Folded papers' },
   about: 'Questions other seekers brought. One is pressed, and the film that answers it unfolds under it.',
-  group: 'After a talk',
   uses: { voice: '/study/talks/the-mask-has-become-your-identity?next=asked' },
   tile: { width: 900 },
   on: ['paper', 'sand'],

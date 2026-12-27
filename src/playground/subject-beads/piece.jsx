@@ -19,11 +19,12 @@ const row = (look) => ({ go, state, lit = null }) => (
 );
 
 export default {
-  title: 'Subjects as beads',
-  about: 'Subjects on beads of dark glass, the chosen one filled with light: the talks’ page had the first, until its beads were strung on a thread.',
-  group: 'Finding a talk',
-  uses: {},
+  part: ['talks/subjects'],
+  tab: 'Earlier ones',
+  names: { dawn: 'Filled with dawn light', ember: 'Dark, with a gold rim', lamp: 'A flame and its glow' },
   tile: { width: 620, state: 'Loneliness lit' },
+  about: 'Subjects on beads of dark glass, the chosen one filled with light: the talks’ page had the first, until its beads were strung on a thread.',
+  uses: {},
   on: ['painting', 'night'],
   states: {
     [REST]: {},

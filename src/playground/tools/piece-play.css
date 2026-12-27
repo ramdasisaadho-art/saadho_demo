@@ -1,81 +1,138 @@
-/* One piece's page (PiecePlay.jsx): the piece first, on the site's paper */
-.piece-play {
-  --stages-h: min(58dvh, 36rem);
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 14px;
-}
-
-.piece-play__head {
-  width: 100%;
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding: 12px var(--gutter) 20px;
-}
-
-.piece-play__ways {
-  display: flex;
+/* A part and the pieces made for it (PiecePlay.jsx) */
+.piece-head__back,
+.page-head__back {
+  display: none;
   align-items: center;
-  gap: 24px;
-  margin-bottom: 8px;
+  gap: 8px;
+  min-height: 36px;
   color: var(--ink-2);
 }
 
-.piece-play__ways a {
+.piece-head__what {
   display: flex;
+  gap: 24px;
+}
+
+.piece-head__words {
+  flex: 1;
+  min-width: 0;
+}
+
+.piece-head h1:focus,
+.page-head h1:focus {
+  outline: 0;
+}
+
+.piece-head__about {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.piece-head__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+
+.piece-head__size {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
   white-space: nowrap;
 }
 
-.piece-play__ways a:hover {
-  color: var(--ink);
-}
-
-.piece-play__group {
-  flex: 1;
-  color: var(--ink-3);
-}
-
-.piece-play__about {
-  max-width: 44rem;
-  margin-block: 4px;
+.piece-head__site {
+  margin-top: 6px;
   color: var(--ink-2);
 }
 
-/* A room wider than there is here is looked over sideways */
-.piece-play__stage {
-  width: calc(100% - 2 * var(--gutter));
-  max-width: var(--container);
-  margin: 0 auto 20px;
-  border-radius: var(--r-md);
-  box-shadow: 0 0 0 1px var(--line);
-  overflow: auto hidden;
+/* One alone has nothing between it and what it is */
+.piece-head {
+  margin-bottom: 18px;
 }
 
-/* A part of a page has the whole window, as there */
-.piece-play[data-wide='page'] > .piece-play__stage {
-  width: 100%;
-  max-width: none;
-  border-radius: 0;
+/* The pieces, as words on a line; and how they are shown */
+.piece-tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--line);
 }
 
-.piece-play__room {
-  display: block;
-  height: 66dvh;
-  margin-inline: auto;
-  border: 0;
+.piece-tabs__all {
+  display: flex;
+  gap: 15px;
+  min-width: 0;
+  margin-bottom: -1px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.piece-play__wrong {
-  padding: var(--gutter);
-  color: var(--clay-600);
+.piece-tabs__one {
+  padding-block: 8px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 
-/* On a narrow window the neighbours are their arrows alone */
-@media (max-width: 860px) {
-  .piece-play__near {
-    display: none;
+.piece-tabs__one:hover {
+  color: var(--ink);
+}
+
+.piece-tabs__one[aria-current] {
+  border-color: var(--clay-600);
+  color: var(--ink);
+}
+
+.piece-tabs__one:focus-visible {
+  outline-offset: -2px;
+}
+
+.piece-tabs__count {
+  padding-block: 8px;
+}
+
+.piece-tabs > .pills {
+  flex: none;
+  margin-bottom: 5px;
+}
+
+.piece-play {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 28px;
+}
+
+.piece-play[data-fills] {
+  display: flex;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--side));
+  padding: 0;
+}
+
+@media (max-width: 700px) {
+  .piece-head__what {
+    gap: 14px;
+  }
+
+  .piece-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    border: 0;
+  }
+
+  .piece-tabs__all {
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .piece-tabs > .pills {
+    align-self: flex-start;
   }
 }

@@ -1,0 +1,16 @@
+/* A piece by itself (Alone.jsx) */
+.alone__wrong {
+  padding: 16px;
+  color: var(--clay-600);
+}
+
+.alone__wrong > pre {
+  margin: 8px 0 0;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+/* The frame says it itself, and only there */
+vite-error-overlay {
+  display: none;
+}

@@ -8,12 +8,24 @@ import { FoundStage } from './FoundStage.jsx';
 const drawn = (Card, how) => ({ asked, opened, only }) => <FoundStage Card={Card} asked={asked} opened={opened} only={only} {...how} />;
 
 export default {
-  title: 'A talk that was found',
-  about: 'The words a search found, and at a press on “Details” each thing that was found, clearly apart.',
-  group: 'Search results',
+  part: ['talks/found'],
+  tab: 'With “Details”',
+  names: {
+    leaf: 'Film shrinks, words in its place',
+    row: 'A sheet under the whole row',
+    ways: 'Tabs: about, said, subject',
+    beads: 'Moments along the film',
+    over: 'Words on the darkened film',
+  },
+  shows: {
+    leaf: '.found-films__list > :nth-child(1)',
+    row: '.found-films__list > :nth-child(-n + 3)',
+    ways: '.found-films__list > :nth-child(1)',
+    beads: '.found-films__list > :nth-child(1)',
+    over: '.found-films__list > :nth-child(1)',
+  },
+  tile: { state: 'fear, open' },
   uses: { leaf: '/talks?q=anger' },
-  size: 'first',
-  tile: { ends: '.found-films__list > :nth-child(2)' },
   on: ['paper', 'sand'],
   states: {
     fear: { asked: 'fear' },

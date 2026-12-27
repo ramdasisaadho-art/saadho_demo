@@ -26,9 +26,9 @@ const onPage = (First) => ({ film, goOn }) => (
 );
 
 export default {
-  title: 'The newest film',
-  about: 'The first, large film on the talks’ page, and how much it says of itself.',
-  group: 'A talk’s card',
+  part: ['talks/newest'],
+  tab: 'What it says',
+  names: { sentence: 'What was asked, and Read on', question: 'One question, large', wide: 'Larger film, summary, subjects' },
   uses: { sentence: '/talks' },
   on: ['paper'],
   states: {

@@ -23,7 +23,7 @@ src/
   nav/ footer/    the header, the phone menu, the bottom bar; the footer
   forms/          the panels, their fields and the sheet they open in
   studies/        designs being tried, and the /study pages that switch between them
-  playground/     components by themselves, and the /playground pages that show them
+  playground/     components by themselves, by the part of the site they are for, and the /playground pages that show them
   lib/ styles/    hooks and helpers; theme.css (colours), tokens.css (everything else), base.css
 checks/           earlier tests, no longer kept up (see 10)
 archive/          the React prototype this came from, the animation studies, documents. Frozen
@@ -152,48 +152,61 @@ To work on a design:
 
 ### 9. The playground
 
-`/playground` is the collection: every component by itself, living. `/playground/<name>` is one of them, large, with the
-tools to look at it by. Like the studies it is there only in `make dev`: finished pages never import `src/playground`, and
-`make html` leaves it out. `Playground`, low in the corner of every page, leads there. The pieces stand by what they are for,
-in the order one meets them on the site; in a group what is on the site comes first, then what is being tried.
+**How to add, how to remove**
+
+1. Add: a folder, `src/playground/<name>/`, with a `piece.jsx` in it. It is in the playground by being there; no list names it.
+2. Say in it which part of the site it is for, `part: ['talks/card']` (`src/playground/tools/places.js` has them; a new word makes a new part).
+3. It takes nothing from another piece's folder: what two of them use is in `tools/shared/`, or in the site, where it belongs.
+4. Remove: delete the folder. Nothing else names it: lists, counts and the studies' links follow.
+5. One that goes to the site moves its component there, and its `piece.jsx` takes it from the site; the site never takes from here.
+
+`/playground` shows the site's parts by the page they are on: a page with its parts outlined, and one part at a time with all
+that was made for it, `/playground/<name>`. Its alternatives stand side by side, or one large. What is shown is alive: a press on
+it uses it, a press on its name brings it large. Like the studies it is there only in `make dev`: finished pages never import
+`src/playground`, and `make html` leaves it out. `Playground`, low in the corner of every page, leads to that page's parts.
 
 - **Design here** what is one component, an animation or a transition. **Design in a study** (8) what is a section or a
   page's look: how it stands among the page's words and beside its neighbours is half of it.
-- **To add one:** a folder, `src/playground/<name>/`, with a `piece.jsx` in it. Nothing else; it is in the collection by
-  being there. What it may say is at the top of `src/playground/tools/pieces.js`.
+- **What a piece says** is told in full at the top of `src/playground/tools/pieces.js`:
 
   ```jsx
   export default {
-    title: 'Play and pause ring',
-    about: 'Plays and pauses a film.',
-    group: 'The talk’s page',
-    uses: '/study/talks/<slug>?read=dusk',
+    part: ['talk/play-ring'],
+    tab: 'The ring',
+    names: { gold: 'Gold ring with a bead', plain: 'A plain circle' },
+    uses: { gold: '/study/talks/<slug>?read=dusk' },
     on: ['night', 'paper'],
     states: { paused: {}, near: { as: 'hover' }, playing: { isPlaying: true } },
     ways: [['paused', 'playing'], ['playing', 'paused']],
-    draw: ({ go, state, ...props }) => <PlayRing {...props} onClick={() => go(props.isPlaying ? 'paused' : 'playing')} />,
+    versions: {
+      gold: ({ go, state, ...props }) => <PlayRing {...props} onClick={() => go(props.isPlaying ? 'paused' : 'playing')} />,
+      plain: …,
+    },
   };
   ```
 
-- **Say what it is for and where it stands:** `group` (another word makes another group), and `uses`, the address it is seen
-  at, or one for each version, `{ gold: '/talks' }`: a page's address says it is on the site, a study's that it is being
-  tried, and none (`uses: {}`) that it was not picked. Without `uses` it is being tried; `picked: 'thread'` says
-  which version was chosen, until it is there. Keep it true when it moves.
-- **Its small picture** shows it whole, laid out at a page's width and made small. `tile` says it better where that isn't
-  enough: another state, ground or width, or of a long list what the picture ends with; `size` makes it first in its group.
+  Each field begins a line, and those that say what it is (all but `states`, `ways`, `versions`, `draw`) are written out: they are
+  read before the file is run.
+- **Its words are for someone who sees it for the first time:** `tab` and `names` say what one sees (“Film steps aside”), not what
+  it is called in the code. Several pieces of one part are tabs beside each other.
+- **Where it stands:** `uses` is the address it is seen at, or one for each version: a page's address says it is on the site, a
+  study's that it is being tried, `{}` that it was not picked. Without it, it is being tried here. `picked: 'thread'` says which
+  version was chosen, until it is there. Keep it true when it moves. What is on the site comes first by itself.
 - **States** are props. `as: 'hover'` (`active`, `focus-visible`) shows the component's real `:hover` with no pointer on it:
-  write nothing for it in the CSS. The same component goes from state to state, so what is seen on a way is what a page shows.
-- **To compare,** `versions: { ring: draw, bead: draw }` in place of `draw`: they stand together, in the same state (a part of a
-  page, `wide: 'page'`, one at a time, in the same place), and
-  play the same way together; `?version=ring,bead` shows two. Once one is picked the others go (to `archive/`, if they are worth keeping).
+  write nothing for it in the CSS. `go('playing')` says that a press on it has taken it there; without it, it is still used, but
+  the foot of the page doesn't know.
+- **Its picture** is cut to the thing itself. `shows`, a selector, says what that is where more is drawn (one card of a list);
+  `tile: { state, on, width }` how it is seen at first, where its first state doesn't tell the alternatives apart.
+- **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
+  and a mistake in one shows there and nowhere else.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
-  `/playground/button?state=all&on=night&tools=0`, `?way=near.pressed&speed=0.1`, and stopped in the middle, `&speed=0&at=0.4`.
-  Speed reaches CSS and `el.animate()`; what a script draws by the clock, and its timers, keep their own pace.
+  `/playground/button?state=pressed&on=night`, `?version=ring` (large), `?way=near.pressed&speed=0.1`, stopped in the middle,
+  `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and
+  its timers, keep their own pace.
 - **Look at all of it** before it goes to a page: every state on every ground it will lie on, each way at ¹⁄₁₀, reduced
   motion, a room of 360.
-- **Into the site:** move the component's files to `src/components` or `src/sections/…` (4), and let its `piece.jsx` import it
-  from there. It stays in the collection. There is never a second copy: until a page or a study uses it, it lives in its
-  playground folder; from then on, in the site.
+- **Once one is picked** its component moves into the site (4) and the others go, to `archive/` if they are worth keeping. There
+  is never a second copy: until a page or a study uses it, it lives in its playground folder; from then on, in the site.
 
 ### 10. Leave it cleaner, and check
 

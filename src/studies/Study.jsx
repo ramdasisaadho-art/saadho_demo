@@ -1,11 +1,14 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { NO_THEME, pageGroups } from './choiceGroups.js';
+import { pageGroups } from './choiceGroups.js';
+import { playgroundOf } from '../playground/tools/places.js';
 import { keepChoices } from './keepChoices.js';
 import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
 import { panelRows } from './parts.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
+import { showPart } from './showPart.js';
 import { takeBack, useChoices, useSections } from './study.js';
 import { StudyPanel } from './StudyPanel.jsx';
+import { NO_THEME } from './themes.js';
 import { useKeysOrPointer } from './useKeysOrPointer.js';
 import { showTray } from './trays/trays.js';
 import './tool.css';
@@ -14,7 +17,7 @@ import './theme-studies.css';
 
 /**
  * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
- * be changed on the page, and the way to the playground. On the page itself there is nothing. Puts the theme
+ * be changed on the page, and the way to this page in the playground. On the page itself there is nothing. Puts the theme
  * the address asks for on <html>, as a page's layout does, and its card in the bar.
  * page: { theme, marks }: the page's own look
  */
@@ -43,6 +46,7 @@ export default function Study({ page }) {
 
   useEffect(() => {
     findPlace();
+    showPart();
     // For when it is loaded again
     const leaving = () => markPlace(window.location.href);
     window.addEventListener('pagehide', leaving);
@@ -75,7 +79,7 @@ export default function Study({ page }) {
         <button type="button" ref={button} className="tool__press study-bar__studies t-meta" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} data-changed={isChanged || undefined} onClick={() => openPanel(!isOpen)}>
           Studies
         </button>
-        <a className="tool__press t-meta" href="/playground">Playground</a>
+        <a className="tool__press t-meta" href={playgroundOf(window.location.pathname)}>Playground</a>
       </div>
     </div>
   );

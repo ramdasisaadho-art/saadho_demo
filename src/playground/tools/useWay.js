@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { begin, done, frames, settleAll } from './time.js';
 
@@ -10,12 +10,14 @@ const pause = (time) => new Promise((then) => setTimeout(then, time));
  * Plays the way between two states: the first at once, then the second as it would come on the page;
  * and again with every `again()`, or over and over. Stopped, it is held at its first moment for the
  * slider (time.js).
- * Returns { state, again }: the state it is in just now, null with no way to play.
+ * Returns { state, again, isGoing }: the state it is in just now, null with no way to play; isGoing.current: it is on its way.
  */
 export function useWay({ way, isOver, isStopped }) {
   const [state, setState] = useState(null);
   const [turn, setTurn] = useState(0);
+  const isGoing = useRef(false);
   useEffect(() => {
+    isGoing.current = Boolean(way);
     if (!way) {
       setState(null);
       return undefined;
@@ -36,10 +38,11 @@ export function useWay({ way, isOver, isStopped }) {
         await done();
         if (isOver && !isLeft) await pause(AFTER);
       } while (isOver && !isLeft);
+      if (!isLeft) isGoing.current = false;
     })();
     return () => {
       isLeft = true;
     };
   }, [way, isOver, isStopped, turn]);
-  return { state: way && (state ?? way.split('.')[0]), again: useCallback(() => setTurn((n) => n + 1), []) };
+  return { state: way && (state ?? way.split('.')[0]), again: useCallback(() => setTurn((n) => n + 1), []), isGoing };
 }

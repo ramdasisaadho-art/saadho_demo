@@ -4,11 +4,18 @@ const PLACES = ['Everyday life', 'Mind and heart', 'Life’s questions', 'The in
 const drawn = (way) => (props) => <MenuOnPaper way={way} {...props} />;
 
 export default {
-  title: 'The subjects’ menu',
-  about: 'Five places, each a line that unfolds to its topics and their subjects: as an index on the site, and four other ways to lay that out and to move it.',
-  group: 'Finding a talk',
+  part: ['talks/all-subjects'],
+  tab: 'As a book’s index',
+  names: {
+    index: 'Lines, topics left, subjects right',
+    brush: 'A brush line holds the open one',
+    columns: 'Topics beside each other',
+    first: 'Topics first, subjects under the hand',
+    alone: 'The others step back',
+  },
+  shows: '.on-paper',
   uses: { index: '/talks' },
-  tile: { width: 860, state: 'Everyday life', version: 'index', on: 'paper' },
+  tile: { width: 860, state: 'Everyday life', on: 'paper' },
   on: ['paper', 'night'],
   states: {
     'at rest': {},

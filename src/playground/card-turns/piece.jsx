@@ -49,10 +49,17 @@ const among = (Cards, first = TALKS.slice(0, 1)) =>
   };
 
 export default {
-  title: 'Cards whose film leads',
-  about: 'Five ways a talk’s card opens by moving its film. On a phone they are one.',
-  group: 'A talk’s card',
-  tile: { ends: '.turning-list__cards > :first-child' },
+  part: ['talks/card'],
+  tab: 'Opens, film moves',
+  names: {
+    aside: 'Film steps aside',
+    draws: 'Film shrinks to the right',
+    pushes: 'Film grows, words move over',
+    widens: 'Film fills the whole row',
+    centres: 'Film goes to the middle',
+  },
+  shows: '[data-talk="kali-maa-ki-tasveer-ghar-mein"]',
+  tile: { state: 'open' },
   on: ['paper'],
   states: { closed: {}, near: { as: 'hover' }, open: { open: KALI }, 'nothing asked': { open: LONELY }, 'no summary': { open: POWER } },
   ways: [['closed', 'open'], ['open', 'closed']],

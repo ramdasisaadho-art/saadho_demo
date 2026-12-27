@@ -10,8 +10,8 @@ import { useReading } from '#components/talks/read/useReading.jsx';
 import { useShare } from '#components/talks/useShare.js';
 import { cx } from '#lib/cx.js';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
+import { useClock } from '../tools/shared/useClock.js';
 import { pageWords, talks } from './talks.js';
-import { useClock } from './useClock.js';
 import '#components/talks/talk-page.css';
 import './page-stand-in.css';
 

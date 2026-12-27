@@ -41,9 +41,9 @@ const drawn = (way) => ({ go, finds }) => (
 );
 
 export default {
-  title: 'From the list to what is found',
-  about: 'What a search finds takes the place of the films one was looking at, without the page being seen to travel.',
-  group: 'Search results',
+  part: ['talks/change'],
+  tab: 'The movement',
+  names: { downward: 'Fades, row after row', light: 'Fades, all at once', sheet: 'A paper unrolls over it' },
   uses: { downward: '/talks' },
   on: ['paper'],
   states: { list: {}, finds: { finds: true } },

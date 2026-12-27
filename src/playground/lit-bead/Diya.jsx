@@ -1,6 +1,6 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
-import { Close } from './Close.jsx';
+import { Close } from '../tools/shared/Close.jsx';
 import './diya.css';
 
 /** A lamp is lit in it: the bead opens to both sides, and in the room that makes a small flame stands on one side of the word

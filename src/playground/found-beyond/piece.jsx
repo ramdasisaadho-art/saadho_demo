@@ -58,11 +58,16 @@ const shown = (Finds) =>
   };
 
 export default {
-  title: 'Found, with more room',
-  about: 'Why a search found this talk, opened in more room than its card has.',
-  group: 'Search results',
+  part: ['talks/found'],
+  tab: 'In more room',
+  names: {
+    room: 'Lights go down, film comes near',
+    stage: 'List left, one talk right',
+    paper: 'On a sheet under the film',
+    thread: 'Finds large, beside the film',
+  },
+  tile: { height: 660 },
   uses: { room: '/study/talks?found=room', stage: '/study/talks?found=stage' },
-  tile: { height: 485 },
   on: ['paper'],
   states: {
     bakti: { asked: 'bakti' },

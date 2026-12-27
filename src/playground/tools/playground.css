@@ -1,0 +1,128 @@
+/* The playground's frame (Playground.jsx): the list at the left, one part at the right. A tool: plain letters, small, on the
+   page's own paper, and none of the site's brush */
+.playground {
+  --type-meta-size: .8125rem;
+  --type-meta-lh: 1.4;
+  /* What a hand presses, and the air at the sides */
+  --step: 34px;
+  --side: 32px;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+}
+
+@media (pointer: coarse) {
+  .playground {
+    --type-meta-size: .9375rem;
+    --step: 44px;
+  }
+}
+
+.playground__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px var(--side) 0;
+}
+
+.playground__none {
+  padding-top: 24px;
+  color: var(--ink-2);
+}
+
+.playground__link {
+  color: var(--clay-600);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.playground__link:hover {
+  text-decoration-color: currentcolor;
+}
+
+.playground__quiet {
+  color: var(--ink-3);
+}
+
+.playground__new {
+  color: var(--clay-600);
+}
+
+/* A plain chevron, a tool's: pointing on, or back */
+.playground .chevron {
+  flex: none;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+}
+
+.playground .chevron--back {
+  rotate: 225deg;
+}
+
+.map-slot[data-small] {
+  flex: none;
+  width: 138px;
+  height: 96px;
+}
+
+.playground[data-fills] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.playground[data-fills] > .playground__main {
+  height: 100dvh;
+  padding-top: 0;
+}
+
+@media (max-width: 900px) {
+  .playground {
+    --side: 22px;
+    grid-template-columns: 212px minmax(0, 1fr);
+  }
+}
+
+/* On a phone the list is a page of its own, and a part another */
+@media (max-width: 700px) {
+  .playground {
+    --side: 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .playground:not([data-in]) > .playground__main,
+  .playground[data-in] > .list {
+    display: none;
+  }
+
+  .playground > .list {
+    position: static;
+    height: auto;
+    min-height: 100dvh;
+    border: 0;
+    background: none;
+  }
+
+  .map-slot[data-small] {
+    width: 100px;
+    height: 72px;
+  }
+
+  .page-head > .page-head__back,
+  .piece-head > .piece-head__back {
+    display: inline-flex;
+  }
+
+  .page-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A piece with a mistake in it says so in its own frame (alone.css) */
+vite-error-overlay {
+  display: none;
+}

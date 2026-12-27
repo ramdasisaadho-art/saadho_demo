@@ -1,77 +1,10 @@
 import { sectionGroups } from './choiceGroups.js';
 import { isInSight } from './onPage.js';
+import { PARTS, SECTIONS } from './partNames.js';
 
 /*
-  What a study's panel calls each thing that can be changed, in plain words and in the page's order. The
-  names in the address (?card=opens) are the designs' own; one with no name here stands under its own.
+  All that can be changed on a page, as its study's panel lists it. What each thing is called: partNames.js.
 */
-
-/** A page's sections, by kind. */
-const SECTIONS = {
-  hero: 'Opening',
-  satsanghero: 'Opening',
-  prose: 'The invitation',
-  flow: 'The night’s hours',
-  verse: 'Verse',
-  mantra: 'Mantra',
-  list: 'What opens in you',
-  steps: 'Evening steps',
-  related: 'Preparation',
-  process: 'Steps to join',
-  gallery: 'Photographs',
-  voices: 'Voices',
-  schedule: 'Schedule',
-  faq: 'Questions',
-  closing: 'Closing words',
-};
-
-/** Goes on past the head, where what stays at hand comes. */
-const past = () => window.scrollTo({ top: window.scrollY + document.querySelector('[data-part="find"]').getBoundingClientRect().bottom + 80 });
-/** Searches for a word, as its address would. */
-const ask = (word) => {
-  const url = new URL(window.location.href);
-  url.searchParams.set('q', word);
-  window.history.pushState({}, '', url);
-  window.dispatchEvent(new PopStateEvent('popstate'));
-  window.scrollTo({ top: 0 });
-};
-
-/*
-  The parts of a section that has several (?<part>=<design>): { group: { part: name, or { name, … } } }
-    about   when it is there, or what of it changes, where its name can't say it
-    of      it belongs to another part's design only: { find: 'daybreak' }
-    show    [what is said on the button, what brings it on the page], where it isn't always there;
-            goes: showing it only scrolls, so it is shown unasked
-*/
-const daybreak = { find: 'daybreak' };
-const PARTS = {
-  talks: {
-    'Top of the page': {
-      find: { name: 'The whole head' },
-      search: { name: 'Search field', about: 'At rest, and while typing in it.', of: daybreak },
-      tags: { name: 'Subjects under it', of: daybreak },
-    },
-    'The list': {
-      filters: { name: 'Filters', about: 'What opens when they are pressed.', of: daybreak },
-      card: { name: 'Cards' },
-      more: { name: 'Getting to older talks', about: 'At the list’s foot, or all along it.' },
-    },
-    'Once scrolled': {
-      bar: { name: 'Bar at the top', show: ['Scroll past the head', past], goes: true },
-    },
-    'While searching': {
-      found: { name: 'Search results', show: ['Search for “anger”', () => ask('anger')] },
-    },
-  },
-  talk: {
-    'This page': {
-      about: { name: 'Title and what it is about', about: 'What stands under the video: before it plays, and while he speaks.' },
-      read: { name: 'Reading what is said' },
-      end: { name: 'When the video is over', about: 'It is seen once the video has been watched to its end.' },
-      next: { name: 'After the talk' },
-    },
-  },
-};
 
 /** The whole page's. `at`: where it is seen, if that is one place */
 const WHOLE = {

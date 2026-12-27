@@ -1,9 +1,8 @@
 import { ReadLeaf } from './ReadLeaf.jsx';
 import { ReadMist } from './ReadMist.jsx';
-import { ReadSky } from '#components/talks/read/ReadSky.jsx';
 import { ReadSun } from './ReadSun.jsx';
 import { ReadTide } from './ReadTide.jsx';
-import { StandIn } from './StandIn.jsx';
+import { StandIn } from '../tools/shared/StandIn.jsx';
 
 /** Where he is in the talk, in seconds: "So do not take your speech lightly", what is said after it, and one long sentence. */
 const HERE = 572;
@@ -13,11 +12,15 @@ const LONG = 62;
 const read = (Read) => ({ go, state, ...props }) => <StandIn Read={Read} {...props} />;
 
 export default {
-  title: 'Reading while the film plays',
-  group: 'The talk’s page',
-  picked: 'sky',
-  uses: { sky: '/talks/the-mask-has-become-your-identity' },
-  about: 'Reading what is said in a talk, with its film, over the footer’s valley. Opened by its door on the page.',
+  part: ['talk/reading'],
+  tab: 'The first ones',
+  names: {
+    sun: 'Film left, words right',
+    mist: 'A list of lines in the mist',
+    leaf: 'Two pages of a book',
+    tide: 'Film large, one line under it',
+  },
+  uses: {},
   tile: { state: 'playing' },
   on: ['paper'],
   states: {
@@ -35,5 +38,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { sky: read(ReadSky), sun: read(ReadSun), mist: read(ReadMist), leaf: read(ReadLeaf), tide: read(ReadTide) },
+  versions: { sun: read(ReadSun), mist: read(ReadMist), leaf: read(ReadLeaf), tide: read(ReadTide) },
 };

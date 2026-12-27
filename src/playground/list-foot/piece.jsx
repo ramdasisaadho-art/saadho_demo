@@ -15,11 +15,17 @@ function Rests({ comes, ...way }) {
 const under = (Foot) => ({ go, state, on, ...props }) => <FootOfList Foot={Foot} {...props} />;
 
 export default {
-  title: 'The foot of the list',
-  about: 'How one goes on where the films end: more of the same, a leap to another time, and how far one is. Five ways.',
-  group: 'Finding a talk',
+  part: ['talks/foot'],
+  tab: 'How one goes on',
+  names: {
+    rests: 'Films come, then the next name',
+    mist: 'The next films wait in mist',
+    stream: 'A stream through the years',
+    months: 'Months in line, the next one large',
+    vessels: 'A vessel for each year fills',
+  },
+  shows: '.foot-of-list__foot > *',
   uses: { rests: '/study/talks?more=rests' },
-  tile: { version: 'rests' },
   on: ['paper'],
   states: {
     'at rest': { shown: 13 },
