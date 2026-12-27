@@ -1,0 +1,32 @@
+import { Button } from '#components/Button.jsx';
+import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
+import { TheaterIcon } from './TheaterIcon.jsx';
+import './under-film.css';
+
+/** Under a film that plays in its card: on into the theater, with its sign, and "Read on". way: useTheater's;  onRead: turns the card */
+export function UnderFilm({ talk, way, onRead }) {
+  const { theater, read } = useTalksContext().words;
+  return (
+    <div className="under-film">
+      <Button {...way} variant="tint" size="sm" plain icon={<TheaterIcon />}>
+        {theater.goOn}
+        <span className="visually-hidden">: {talk.title}</span>
+      </Button>
+      <WordButton onClick={onRead}>
+        {read.readOn}
+        <span className="visually-hidden">: {talk.title}</span>
+      </WordButton>
+    </div>
+  );
+}
+
+/** The same at the foot of the opened card, beside the way to the talk's page: the sign and one word. */
+export function TheaterAtFoot({ talk, way }) {
+  const { theater } = useTalksContext().words;
+  return (
+    <WordButton {...way} className="theater-at-foot" icon={<TheaterIcon />} aria-label={`${theater.watch}: ${talk.title}`}>
+      {theater.name}
+    </WordButton>
+  );
+}

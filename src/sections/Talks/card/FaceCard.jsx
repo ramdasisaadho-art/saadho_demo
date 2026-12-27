@@ -10,11 +10,12 @@ import './face-card.css';
  * there; the paper comes up under what is read. What stands under the film, or on it, is the design's own (children),
  * and in its CSS where that goes as the card is opened.
  * design: its name;  face: useFace's
+ * sign:   what lies on the still beside the sign that plays
  * foot:   what stands at the foot of the open card, across from the small film; its way to the talk's page if not said
  */
-export function FaceCard({ design, face, foot, soon, children }) {
+export function FaceCard({ design, face, sign, foot, soon, children }) {
   const { words } = useTalksContext();
-  const { talk, card, isCut, isOpen, isTurning, film, turn } = face;
+  const { talk, card, box, isCut, isOpen, isTurning, film, turn } = face;
   return (
     <article
       className={cx('face', `card-${design}`, 'arrive', isOpen && 'is-open')}
@@ -32,9 +33,12 @@ export function FaceCard({ design, face, foot, soon, children }) {
       <div className="face__in">
         <span className="face__sheet" />
         <div className="face__film" inert={isOpen}>
-          <Film {...film} soon={soon}>
-            <span className="face__length t-meta">{film.done ? say(words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}</span>
-          </Film>
+          <div className="face__box" ref={box}>
+            <Film {...film} soon={soon}>
+              {sign}
+              <span className="face__length t-meta">{film.done ? say(words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}</span>
+            </Film>
+          </div>
         </div>
         {children}
         <div className="face__foot" inert={!isOpen}>

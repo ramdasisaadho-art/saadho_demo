@@ -1,0 +1,105 @@
+/* The way into the theater on a film's still (TheaterSign.jsx): the play sign's glass, a little smaller, on one line with it. It has that sign's
+   light too (film.css, --sign-light), so what puts out the one puts out the other */
+.theater-sign {
+  --pen: 19px;
+  position: absolute;
+  bottom: 16px;
+  left: 70px;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 9.5px;
+  border: 1px solid var(--frost-edge);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--shade) 58%, transparent);
+  backdrop-filter: var(--frost-filter);
+  color: var(--cream-light);
+  opacity: var(--sign-light, 1);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    opacity var(--dur) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+}
+
+/* Nothing lies over a player */
+.film.is-on > .theater-sign {
+  visibility: hidden;
+}
+
+/* A finger has more room than is seen */
+.theater-sign::after {
+  content: '';
+  position: absolute;
+  inset: -8px -10px -8px -4px;
+}
+
+.theater-sign__name {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns var(--dur-draw) var(--ease-calm);
+}
+
+.theater-sign__name > span {
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.theater-sign__name > span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+}
+
+.theater-sign__name > span::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+}
+
+.theater-sign:is(.theater-sign--named, :focus-visible) .theater-sign__name {
+  grid-template-columns: 1fr;
+}
+
+.theater-sign:is(.theater-sign--named, :focus-visible) .theater-sign__name > span {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .theater-sign:hover {
+    background: var(--clay-600);
+  }
+
+  .theater-sign:hover .theater-sign__name {
+    grid-template-columns: 1fr;
+  }
+
+  .theater-sign:hover .theater-sign__name > span {
+    opacity: 1;
+    transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-press);
+  }
+}
+
+.theater-sign:active {
+  scale: calc(1 - 0.05 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+.theater-sign:focus-visible {
+  outline-color: var(--cream-light);
+}
+
+/* On a small still its name comes to where the film's length stands: that gives way */
+@container (max-width: 339.9px) {
+  .talk-still:has(> .theater-sign:focus-visible) > .face__length {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .talk-still:has(> .theater-sign:hover) > .face__length {
+      opacity: 0;
+    }
+  }
+}

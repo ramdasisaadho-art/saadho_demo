@@ -1,0 +1,38 @@
+/* Under a closed card's title (FaceSays.jsx): the one goes, and then the other comes, in one place, so that nothing under the card moves */
+.face-says {
+  display: grid;
+  grid-template: 'says' auto / minmax(0, 1fr);
+}
+
+.face-says > * {
+  grid-area: says;
+  min-width: 0;
+}
+
+.face-says__first {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.is-on-film > .face-says__first {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.face-says__ways {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.face:not(.is-open) .is-on-film > .face-says__ways {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}
+
+/* The words that are read don't stand there already, as they do without the film: they come from their first line on (face-rises.css) */
+.face:has(.is-on-film) .face-rises__words {
+  --shown: 0px;
+}
