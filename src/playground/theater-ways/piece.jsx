@@ -11,7 +11,7 @@ const AT = 94;
 const by = (way) => (props) => <Ways way={way} {...props} />;
 
 export default {
-  part: ['talks/card', 'talks/newest', 'talks/play-sign'],
+  part: ['talks/to-theater'],
   tab: 'Into the theater',
   about: 'Two ways to watch a talk: in its card, or in the theater, where his words run beside the video over the valley. The video here is a still that moves slowly, without sound: it stands for YouTube’s.',
   names: {
@@ -23,7 +23,7 @@ export default {
   },
   notes: {
     signs:
-      'Beside the play sign stands a second one, a screen with two lines of words under it. Go near and it says “Theater”; on the newest talk it says so always, on a phone only there. A press on the picture plays the video in its card, as today, and under it stands “Go on in the theater”: watch how the video itself goes over and never begins anew.',
+      'This one was picked, and is on the site. Beside the play sign stands a second one, a screen with two lines of words under it. Go near and it says “Theater”; on the newest talk it says so always, on a phone only there. A press on the picture plays the video in its card, as today, and under it stands “Go on in the theater”: watch how the video itself goes over and never begins anew.',
     said:
       'The word “Theater” stands under each talk’s first lines, and the picture stays as it is. Play one in its card: what he is saying runs under it, sentence by sentence, and a press on it leads to the theater, where all of it runs.',
     valley:
@@ -33,6 +33,7 @@ export default {
     once:
       'Over the list one chooses, for all of them: “Videos play here” or “in the theater”. The cards stay as they are, and a press on a picture does what is chosen. Choose the theater while a video plays and it goes over at once. One has to have seen the line, and to remember what it says.',
   },
+  uses: { signs: '/talks' },
   tile: { state: 'at rest', width: 1130, height: 900 },
   on: ['paper'],
   plays: ['at rest', 'in the theater'],

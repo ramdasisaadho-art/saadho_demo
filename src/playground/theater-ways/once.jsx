@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { cx } from '#lib/cx.js';
 import { SAYS } from './talks.js';
-import { TheaterIcon } from './TheaterIcon.jsx';
+import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
 import './once.css';
 
 /** Said once, over the list, for every video in it: where they play. It stays in sight as one goes down the list, and takes one that

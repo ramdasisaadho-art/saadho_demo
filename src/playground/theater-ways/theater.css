@@ -50,7 +50,7 @@
 
 /* ---------- The film, while it is over the page ----------
    A popover has a look of its own by the browser: none of it is wanted */
-.film[data-lifted] {
+.face__box[data-lifted] {
   --sign-light: 0;
   position: fixed;
   inset: 0 auto auto 0;
@@ -61,6 +61,6 @@
   transform-origin: 0 0;
 }
 
-.film[data-lifted] .face__length {
+[data-lifted] .face__length {
   opacity: 0;
 }
