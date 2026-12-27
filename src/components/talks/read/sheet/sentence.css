@@ -41,9 +41,10 @@
   cursor: pointer;
 }
 
+/* Less than the one that is said; and not as they go by under a pointer that lies still (useHandAtRest.js) */
 @media (hover: hover) {
-  .sentence:not(.is-now):has(.sentence__words:hover) {
-    --sentence-lit: 1;
+  :where(.reading:not(.is-at-rest)) .sentence:not(.is-now):has(.sentence__words:hover) {
+    --sentence-lit: 0.6;
     transition-duration: var(--dur);
   }
 }
@@ -88,7 +89,7 @@
 }
 
 @media (hover: hover) {
-  .sentence:has(.sentence__words:hover) .sentence__time {
+  :where(.reading:not(.is-at-rest)) .sentence:has(.sentence__words:hover) .sentence__time {
     opacity: 1;
   }
 }

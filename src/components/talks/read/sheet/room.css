@@ -296,6 +296,18 @@
   display: none;
 }
 
+/* Where the row is short the magnifier says it alone, and the ring's bead says where he is */
+@media (max-width: 599px), (max-width: 759px) and (max-height: 619px) {
+  .reading-sky__find {
+    min-width: 44px;
+  }
+
+  .reading-sky__find .word-button__words {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 /* ---------- A phone ----------
    The film goes from edge to edge, as on the page, under the way out */
 @media (max-width: 599px) {
@@ -313,16 +325,6 @@
   .reading-sky__leave {
     top: calc(6px + env(safe-area-inset-top, 0px));
     right: 6px;
-  }
-
-  /* The magnifier says it alone, and the ring's bead says where he is */
-  .reading-sky__find .word-button__words {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-
-  .reading-sky__find {
-    min-width: 44px;
   }
 
   .reading-sky__hold {
