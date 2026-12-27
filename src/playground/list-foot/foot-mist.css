@@ -1,0 +1,90 @@
+/* The next films in the mist (FootMist.jsx). They stand exactly where they will stand as they come: as far under the last
+   row as the rows are apart (cards-details.css) */
+.foot-mist {
+  /* A film's height, and how far down the first of them begin */
+  --still: calc(100cqw * 9 / 16);
+  --over: 0px;
+  /* What is pressed goes over the whole page's width, and no further */
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 48px var(--gutter) 0;
+  overflow-x: clip;
+}
+
+@media (min-width: 700px) {
+  .foot-mist {
+    --still: calc((100cqw - 36px) / 2 * 9 / 16);
+  }
+}
+
+.foot-mist[data-begins] {
+  padding-top: 56px;
+}
+
+.foot-mist__films {
+  --list-top: 0px;
+  height: var(--still);
+  overflow: hidden;
+  /* Clear, then a melt nearly as high as a film: on a sheet four films high, drawn down a little as one is near (mistOver in FootMist.jsx) */
+  mask: linear-gradient(#000 60%, transparent 81%) 0 calc(var(--over) - 2.32 * var(--still)) / 100% calc(4 * var(--still)) no-repeat;
+  transition: mask-position var(--dur-settle) var(--ease-settle);
+}
+
+.foot-mist[data-begins] .foot-mist__films {
+  --list-top: 14px;
+  --over: 70px;
+  height: calc(var(--still) + var(--over));
+}
+
+.foot-mist__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+}
+
+.foot-mist__rule {
+  flex: 1;
+  color: color-mix(in srgb, var(--ochre) 70%, transparent);
+}
+
+.foot-mist__rule .ornament {
+  width: 100%;
+  height: 8px;
+}
+
+.foot-mist__count {
+  color: var(--ink-3);
+}
+
+.foot-mist__on {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: -56px;
+  padding-bottom: 12px;
+}
+
+/* The films are pressed too */
+.foot-mist__press::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--still) + 56px) -100vw 0;
+}
+
+.foot-mist__press[aria-busy] {
+  animation: foot-mist-waits 2.4s var(--ease-tone) infinite alternate;
+}
+
+@keyframes foot-mist-waits {
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (hover: hover) {
+  .foot-mist:has(.foot-mist__press:hover) .foot-mist__films {
+    mask-position: 0 calc(var(--over) - (2.32 - 0.16 * var(--motion)) * var(--still));
+  }
+}
