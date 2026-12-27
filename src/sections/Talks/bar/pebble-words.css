@@ -55,7 +55,8 @@
   color: var(--sign);
 }
 
-/* The year is read first; what isn't chosen stands back */
+/* All of them speak in one voice, for each opens a menu. The year is in ink, for it says where one is; what isn't chosen
+   stands back */
 .pebble__one:not([data-kind='years']) .pebble__said:not([data-chosen]) {
   color: var(--quiet);
 }
