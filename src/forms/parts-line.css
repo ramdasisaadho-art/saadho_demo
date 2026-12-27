@@ -1,0 +1,41 @@
+/* In the room the sheet leaves under its button */
+.parts-line {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  display: flex;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+.parts-line__one {
+  position: relative;
+  --line-h: 6px;
+  width: 24px;
+  height: var(--line-h);
+}
+
+/* The part still to come: the same stroke, only just there */
+.parts-line__one::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  opacity: 0.3;
+}
+
+.parts-line__one.is-on {
+  --near: 1;
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px), (max-height: 700px) {
+  .parts-line {
+    bottom: 8px;
+  }
+}
+
+@media (max-height: 600px) {
+  .parts-line {
+    bottom: 4px;
+  }
+}
