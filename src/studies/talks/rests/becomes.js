@@ -22,11 +22,13 @@ export const partsOf = (el) => Object.fromEntries([...el.querySelectorAll('[data
  * Reduced motion: all of it comes by light, where it is
  */
 export function becomes(from, head, within, by = 0) {
+  // Where all of it stands, before any of it moves
+  const { left, top } = within.getBoundingClientRect();
+  const parts = [...head.querySelectorAll('[data-becomes]')].map((to) => [to, to.getBoundingClientRect()]);
   // Over the leaf that uncovers the films (leaf.css)
   move(head, { zIndex: [2, 2] }, '--dur-bloom', '--ease');
-  for (const to of head.querySelectorAll('[data-becomes]')) {
+  for (const [to, is] of parts) {
     const name = to.dataset.becomes;
-    const is = to.getBoundingClientRect();
     const old = from[name];
     if (!old || !travels()) {
       move(to, { opacity: [0, 1] }, '--dur-bloom', '--ease-tone');
@@ -44,7 +46,6 @@ export function becomes(from, head, within, by = 0) {
       continue;
     }
     const large = old.likeness;
-    const { left, top } = within.getBoundingClientRect();
     large.removeAttribute('data-goes');
     large.classList.add('rest-letters');
     Object.assign(large.style, { position: 'absolute', top: `${middle(is) - old.was.height / 2 - top}px`, left: `${is.left - left}px`, color: old.color });

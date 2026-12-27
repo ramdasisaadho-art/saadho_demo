@@ -48,10 +48,21 @@ export function likenessOf(el) {
   return likeness;
 }
 
+/* What it moves by, read together and before anything moves: read in between, each would have the browser work out the page anew */
+const TOKENS = ['--dur', '--dur-quick', '--dur-slow', '--dur-unfold', '--dur-bloom', '--ease', '--ease-tone', '--ease-unfold', '--motion'];
+let known = null;
+function by(name) {
+  if (!known) {
+    known = Object.fromEntries(TOKENS.map((one) => [one, one.startsWith('--dur') ? ms(one) : token(one)]));
+    setTimeout(() => (known = null));
+  }
+  return known[name];
+}
+
 /** Moves an element by tokens: dur, ease; until then it stands as at the start, and after that as its stylesheet says. */
-export const move = (el, frames, dur, ease, more) => el.animate(frames, { duration: ms(dur), easing: token(ease), fill: 'backwards', ...more });
+export const move = (el, frames, dur, ease, more) => el.animate(frames, { duration: by(dur), easing: by(ease), fill: 'backwards', ...more });
 /** Whether things may travel, or only the light changes. */
-export const travels = () => token('--motion') !== '0';
+export const travels = () => by('--motion') !== '0';
 
 /** What it uncovers is drawn out with it a little way. A second press right after the first opens none of them. */
 export function drawOut(films) {

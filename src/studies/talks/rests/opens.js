@@ -1,4 +1,3 @@
-import { ms } from '#lib/motion.js';
 import { becomes, partsOf } from './becomes.js';
 import { DRAWN, EDGE, drawOut, endAll, layFor, likenessOf, move, standsUnder, travels } from './leaf.js';
 
@@ -24,17 +23,21 @@ export function look(place) {
 }
 
 export function opens(place, was, articles, head) {
+  // All of it is read before any of it moves: in between, the browser would work out the page anew each time
   // They may have taken a while to come: one has scrolled meanwhile, or a year's name came over the films. The last of those tells
   const [above, stood] = was.above;
   const by = above.isConnected ? topOf(above) - stood : 0;
   const top = was.top + by;
   const now = topOf(place);
   // Those that stand beside the last of the others come by light, and the leaf uncovers the rows that are wholly new
-  const isBeside = (film) => above.isConnected && topOf(film) < above.getBoundingClientRect().bottom;
-  const rows = articles.filter((film) => !isBeside(film));
+  const row = above.isConnected ? above.getBoundingClientRect().bottom : -Infinity;
+  const beside = articles.filter((film) => topOf(film) < row);
+  const rows = articles.slice(beside.length);
   const seam = rows.length ? topOf(rows[0]) : now;
   const screen = window.innerHeight;
   const isNear = now < screen;
+  const bottom = isNear ? now + place.offsetHeight : Math.min(now, seam + 2 * screen);
+  const follow = was.follow.filter(([, at]) => at + by < screen).map(([el, at]) => [el, at + by - topOf(el)]);
   // Out of sight, or to its next place
   const far = isNear ? now - top : Math.max(screen - seam, 0) + EDGE;
   const lie = (className, at) => {
@@ -43,11 +46,9 @@ export function opens(place, was, articles, head) {
     el.style.top = `${at - now}px`;
     return el;
   };
-  // Meanwhile the browser is not to hold the page by something that moves
-  document.documentElement.animate({ overflowAnchor: ['none', 'none'] }, { duration: ms('--dur-bloom') });
   if (head) becomes(was.parts, head, place, by);
   drawOut(rows);
-  for (const film of articles.filter(isBeside)) move(film, { opacity: [0, 1] }, '--dur-bloom', '--ease-tone');
+  for (const film of beside) move(film, { opacity: [0, 1] }, '--dur-bloom', '--ease-tone');
 
   const old = lie('rest-goes', top);
   old.append(was.likeness);
@@ -60,7 +61,7 @@ export function opens(place, was, articles, head) {
   if (head) old.querySelectorAll('[data-becomes]').forEach((part) => (part.style.visibility = 'hidden'));
 
   const uncovers = lie('rest-leaf', seam - DRAWN);
-  uncovers.style.height = `${(isNear ? now + place.offsetHeight : Math.min(now, seam + 2 * screen)) - seam + DRAWN}px`;
+  uncovers.style.height = `${bottom - seam + DRAWN}px`;
   const leaf = document.createElement('div');
   leaf.className = 'rest-leaf__paper';
   uncovers.append(leaf);
@@ -73,7 +74,7 @@ export function opens(place, was, articles, head) {
     move(words, { opacity: [1, 0] }, words.matches('.foot-rests__on') ? '--dur-quick' : '--dur-slow', '--ease-tone', { fill: 'both' });
   }
   layFor(place, old, [down(old), ...(light ? [move(light, { scale: [was.light.scale, was.light.scale, '1.9 1.5'], opacity: [was.light.opacity, 1, 0], offset: [0, 0.3, 1] }, '--dur-bloom', '--ease-unfold', { fill: 'both' })] : [])]);
-  for (const [el, at] of was.follow) if (at + by < screen) down(el, at + by - topOf(el));
+  for (const [el, from] of follow) down(el, from);
   if (isNear) {
     const next = place.firstElementChild;
     down(next, -far);

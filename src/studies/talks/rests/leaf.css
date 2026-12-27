@@ -1,3 +1,8 @@
+/* The browser is not to hold the page by what only lies over it for a moment */
+:is(.rest-leaf, .rest-goes, .rest-letters) {
+  overflow-anchor: none;
+}
+
 /* The leaf of paper that glides down from over the films (leaf.js). What it glides in begins at the films' own top, so nothing
    of it lies over what stands above them (opens.js) */
 .rest-leaf {
