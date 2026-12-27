@@ -7,11 +7,11 @@
   text-align: start;
 }
 
-/* The names' column is as wide as the longest of them */
+/* The names' column is as wide as the longest of them, unless its home says how wide (--names) */
 .place-lines__place {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 20px;
+  grid-template-columns: var(--names, max-content) minmax(0, 1fr);
+  column-gap: var(--names-gap, 20px);
   margin-inline: calc(var(--gap) / -2);
   padding-bottom: var(--after, 0px);
   transition: visibility 0s;
@@ -62,7 +62,6 @@
   min-height: var(--high);
   padding-inline: calc(var(--gap) / 2);
   color: var(--line-word);
-  white-space: nowrap;
   transition: color var(--dur) var(--ease-tone);
 }
 
@@ -78,6 +77,17 @@
   opacity: 0.5;
 }
 
+/* All that is in a topic: its name leads there, as the arrow says */
+.place-lines__goes {
+  margin-left: 8px;
+  color: var(--line-on);
+  opacity: 0.8;
+}
+
+.place-lines__one[aria-disabled] > .place-lines__goes {
+  opacity: 0.3;
+}
+
 /* The brush's line under the one that is chosen */
 .place-lines__one.is-on::after {
   content: '';
@@ -89,6 +99,7 @@
 }
 
 .place-lines__said {
+  white-space: nowrap;
   transition: scale var(--dur-release) var(--ease);
 }
 
@@ -103,6 +114,7 @@
 
 @media (hover: hover) {
   .place-lines__one:not([aria-disabled]):hover {
+    --lean: 1;
     color: var(--line-on);
   }
 }
@@ -118,7 +130,7 @@
 @container (max-width: 799px) {
   .place-lines__place {
     --gap: 18px;
-    column-gap: 2px;
+    column-gap: var(--names-gap, 2px);
   }
 }
 
@@ -126,7 +138,6 @@
 @container (max-width: 559px) {
   .place-lines__place {
     --high: 44px;
-    --gap: 24px;
     grid-template-columns: minmax(0, 1fr);
   }
 
