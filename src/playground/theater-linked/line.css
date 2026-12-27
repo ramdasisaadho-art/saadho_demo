@@ -1,0 +1,46 @@
+/* "Theater" at the end of a row's small line (line.jsx). The dot before it stands outside of it, so where it has to go to a line of its
+   own, on a narrow phone, that begins with its sign and the dot is cut off */
+.opening-row__meta:has(> .in-line) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.8em;
+  overflow-x: clip;
+}
+
+.in-line {
+  --pen: 16px;
+  --line-at: 0px;
+  position: relative;
+  /* Over what opens the closed row */
+  z-index: 3;
+  gap: 7px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--clay-600);
+}
+
+.in-line::before {
+  content: '·';
+  position: absolute;
+  left: -0.54em;
+  color: var(--ink-3);
+}
+
+/* A finger's room round it, more of it under it than over it: there the title is pressed */
+.in-line::after {
+  content: '';
+  position: absolute;
+  inset: -6px -12px -16px -6px;
+}
+
+.in-line__says {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .in-line__says {
+    opacity: 0;
+  }
+}
