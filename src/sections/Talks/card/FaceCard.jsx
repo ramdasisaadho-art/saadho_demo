@@ -27,7 +27,7 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, childre
       data-turning={isTurning || undefined}
       onKeyDown={(e) => {
         // Not a key pressed in the theater, which is drawn within the card and stands elsewhere in the page
-        if (e.key !== 'Escape' || !isOpen || !e.currentTarget.contains(e.target)) return;
+        if (e.key !== 'Escape' || !isOpen || isUp || !e.currentTarget.contains(e.target)) return;
         e.stopPropagation();
         turn();
       }}

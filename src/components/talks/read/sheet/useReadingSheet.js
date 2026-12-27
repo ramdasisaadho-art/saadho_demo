@@ -118,6 +118,6 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     return () => document.removeEventListener('keydown', heard);
   }, [isOpen]);
 
-  const onFocus = useKeysBack({ film: page.film, isOpen, isThere: film.isOn, first: (focusVisible) => hold.current.focus({ preventScroll: true, focusVisible }) });
+  const onFocus = useKeysBack({ film: page.film, isOpen, isThere: film.isOn, first: (focusVisible = Boolean(pressed?.byKeys)) => hold.current.focus({ preventScroll: true, focusVisible }) });
   return { given, pieces, now, marks, looked, isFinding, sheet, place, hold, onFocus, evening, isOpen, leave: askToLeave, goOn, press };
 }

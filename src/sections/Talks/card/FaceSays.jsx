@@ -18,7 +18,7 @@ export function FaceSays({ face, way, first = <FaceFirst face={face} />, readOn 
         {first}
       </div>
       <div className="face-says__ways" inert={!isOn || isOpen}>
-        <UnderFilm talk={talk} way={{ ...way, ref: isOn && !isOpen ? way.ref : undefined }} onRead={turn} readOn={readOn} />
+        <UnderFilm talk={talk} way={{ ...way, ref: isOn && !isOpen ? way.ref : undefined }} onRead={turn} readRef={face.doorOn} readOn={readOn} />
       </div>
     </div>
   );

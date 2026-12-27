@@ -10,7 +10,8 @@ import { useIsCut } from './useIsCut.js';
  * talk, goOn:      the talk, and { from, done } where its film was left part way
  * isOpen, onTurn:  which face is up, and what a press asks for, where another says so; else the card keeps it itself
  * Returns what FaceCard takes, and for the design itself: playing: how its film plays (usePlaying), box: a ref to what
- * holds that, isOpen, turn (onClick), door: a ref for what opens it,
+ * holds that, isOpen, turn (onClick), door: a ref for what opens it, and doorOn: for what does while
+ * its film plays (FaceSays),
  * says, isCut: a ref to the place its first words have on the closed card, and whether they are more than that has room for;
  * hold(): on the open card, holds a film that has come back to it, to go on once the card is turned;
  * told: a ref for the words that are read, and onward: for those that go on beside them, where they do.
@@ -19,6 +20,7 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   const card = useRef(null);
   const box = useRef(null);
   const door = useRef(null);
+  const doorOn = useRef(null);
   const told = useRef(null);
   const onward = useRef(null);
   const held = useRef(false);
@@ -56,7 +58,7 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
       (onward.current?.offsetParent ? onward : told).current.focus({ preventScroll: true });
     } else {
       if (held.current) film.play();
-      if (hadFocus.current) door.current.focus({ preventScroll: true });
+      if (hadFocus.current) (film.on && doorOn.current ? doorOn : door).current.focus({ preventScroll: true });
     }
     hadFocus.current = false;
     setTurning(true);
@@ -74,7 +76,7 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   }, [isTurning, isOpen]);
 
   usePlaces(card);
-  return { talk, card, box, playing, door, told, onward, says, isCut, isOpen, isTurning, turn, hold, film: { film, ...place, ...(!film.on && goOn) } };
+  return { talk, card, box, playing, door, doorOn, told, onward, says, isCut, isOpen, isTurning, turn, hold, film: { film, ...place, ...(!film.on && goOn) } };
 }
 
 /** Where what moves goes to: the film onto what stands for it in the corner (.face__rest), told as how far (--x, --y)
