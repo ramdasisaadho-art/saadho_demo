@@ -7,7 +7,7 @@ const AWAY = 140;
 /** What was opened stands at least this far from the edges of what it slides in, in px. */
 const CLEAR = 14;
 /** What comes beside those that go aside begins so many px before they are clear of it: it isn't seen yet in its first moment. */
-const SOONER = 50;
+const SOONER = 16;
 
 /**
  * As one of several parts unfolds and another folds, what stands under them glides to its new place from where it is
