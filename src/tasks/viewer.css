@@ -1,0 +1,85 @@
+/* A picture, large (Viewer.jsx) */
+.viewer {
+  --foot: 76px;
+  --edge: 20px;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--on-dark);
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.viewer::backdrop {
+  background: color-mix(in srgb, var(--shade) 95%, transparent);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .viewer::backdrop {
+    opacity: 0;
+  }
+}
+
+.viewer__place {
+  display: grid;
+  place-items: center;
+  height: calc(100% - var(--foot));
+  padding: var(--edge) var(--edge) 0;
+}
+
+/* As large as the window lets it be, and never larger than it is */
+.viewer__picture {
+  width: min(100%, var(--own), calc((100dvh - var(--foot) - var(--edge)) * var(--shape)));
+  height: auto;
+  border-radius: var(--r-sm);
+  transform-origin: 0 0;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .viewer__picture[data-stepped] {
+    opacity: 0;
+  }
+}
+
+.viewer__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: var(--foot);
+  padding-inline: var(--edge);
+}
+
+.viewer__says {
+  text-align: center;
+}
+
+.viewer__count {
+  display: block;
+  color: var(--on-dark-2);
+}
+
+.viewer__close {
+  --pen: 18px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shade) 60%, transparent);
+}
+
+.viewer__close:focus-visible {
+  border-radius: 50%;
+}

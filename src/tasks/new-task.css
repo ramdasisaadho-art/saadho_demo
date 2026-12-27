@@ -1,0 +1,60 @@
+/* A new task (NewTask.jsx): one line, in the place and the look of the playground's field */
+.new-task {
+  margin-block: 10px 18px;
+}
+
+.new-task__title.list__field {
+  margin-block: 0;
+}
+
+.new-task__more {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+@starting-style {
+  .new-task__more {
+    opacity: 0;
+  }
+}
+
+.new-task__words {
+  --grows-pad: 9px 16px;
+  min-height: 76px;
+  border: 1px solid var(--line-strong);
+  border-radius: 19px;
+  background: var(--surface);
+}
+
+.new-task__words:focus-within {
+  border-color: var(--clay-500);
+  box-shadow: var(--ring-focus);
+}
+
+.new-task__ways {
+  display: flex;
+  gap: 4px;
+}
+
+.new-task__way {
+  min-height: var(--step);
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+}
+
+.new-task__way:hover {
+  color: var(--ink);
+}
+
+.new-task__way--add {
+  background: var(--clay-600);
+  color: var(--on-clay);
+}
+
+.new-task__way--add:hover {
+  background: var(--clay-700);
+  color: var(--on-clay);
+}
