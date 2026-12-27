@@ -11,7 +11,7 @@ const AT = 94;
 const by = (way) => (props) => <Ways way={way} {...props} />;
 
 export default {
-  part: ['talks/card', 'talks/newest', 'talks/play-sign'],
+  part: ['talks/to-theater'],
   tab: 'Into the theater',
   about: 'Two ways to watch a talk: in its card, or in the theater, where his words run beside the video over the valley. The video here is a still that moves slowly, without sound: it stands for YouTube’s.',
   names: {
