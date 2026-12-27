@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { whenSized } from './whenSized.js';
 
 /** About so many letters are more than two lines: what the page is built with, until they are measured. */
 const TWO_LINES = 100;
@@ -12,13 +13,11 @@ export function useIsCut(text = '') {
   useLayoutEffect(() => {
     const el = says.current;
     if (!el) return undefined;
-    const look = () => el.clientHeight && setCut(el.scrollHeight > el.clientHeight + REACH);
-    look();
-    const watch = new ResizeObserver(look);
-    [el, el.firstElementChild].forEach((part) => watch.observe(part));
-    // The letters may come after the box, and leave its height as it was
-    document.fonts.ready.then(look);
-    return () => watch.disconnect();
+    return whenSized([el, el.firstElementChild], () => {
+      if (!el.clientHeight) return undefined;
+      const isMore = el.scrollHeight > el.clientHeight + REACH;
+      return () => setCut(isMore);
+    });
   }, [text]);
   return { says, isCut };
 }
