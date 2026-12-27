@@ -25,6 +25,7 @@
 
 .search-rise-root:is(.is-held, .is-finding, .is-found) {
   --lift: var(--up);
+  --raised: var(--up);
   --sky: var(--unfold);
   --gives: var(--dur-quick) var(--ease-tone);
 }
@@ -107,6 +108,123 @@
 
 .search-rise:is(.is-open, :has(input:focus)) .search-rise__glass > span::before {
   border-color: var(--on-dark);
+}
+
+/* ---------- Up into the bar ----------
+   The hand itself draws it together, as it nears the header: its ends come in to the bar's shape, what one may write
+   goes, and the magnifier and "Every subject" go with them. Nothing of it is by the clock, so it may stand still anywhere on
+   the way, and turn back (README.md, "From the head into the bar"; usePebbleShape tells --bar-*).
+   Reduced motion, or a browser that can't: it stays as it is, and the bar comes in its place by light */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goes-up .search-rise {
+      /* How far the page is scrolled as it is as narrow as the bar: in a header that has the bar in its own line,
+         before it comes to its place */
+      --drawn: calc(var(--stands) - (var(--nav-h) + 7px - var(--bar-mid)) * 1.2);
+      --from: max(0px, var(--drawn) - 150px);
+      --narrow: calc((var(--wide) - var(--bar-w, 200px)) / 2);
+    }
+
+    .goes-up .search-rise,
+    .goes-up .search-rise__glass,
+    .goes-up .search-rise__glass > span::before,
+    .goes-up .search-rise__every::before,
+    .goes-up .search-rise__every .pen-icon,
+    .goes-up :is(.search-rise__line, .search-rise__stop, .search-rise__said, .search-rise__every) {
+      /* Each by itself: the build would put `animation` and the timeline into one, which no browser reads */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: var(--from) var(--drawn);
+    }
+
+    .goes-up .search-rise {
+      animation-name: search-rise-aside;
+    }
+
+    .goes-up .search-rise__glass {
+      animation-name: search-rise-lower;
+    }
+
+    .goes-up .search-rise__glass > span::before {
+      animation-name: search-rise-in;
+    }
+
+    .goes-up .search-rise__glass > :last-child::before,
+    .goes-up .search-rise__stop {
+      animation-name: search-rise-back;
+    }
+
+    .goes-up .search-rise__line {
+      animation-name: search-rise-sign;
+    }
+
+    .goes-up .search-rise__every {
+      animation-name: search-rise-word;
+    }
+
+    .goes-up .search-rise__every::before,
+    .goes-up [data-bar-signs='2'] .search-rise__every .pen-icon {
+      animation-name: search-rise-goes;
+    }
+
+    .goes-up .search-rise__said {
+      animation-name: search-rise-goes, search-rise-hint;
+    }
+  }
+}
+
+@keyframes search-rise-aside {
+  to {
+    translate: var(--bar-off, 0) calc(-1 * var(--raised));
+  }
+}
+
+@keyframes search-rise-lower {
+  to {
+    /* From --field-h */
+    scale: 1 calc(var(--bar-high, 46) / 52);
+  }
+}
+
+@keyframes search-rise-in {
+  to {
+    translate: var(--narrow) 0;
+  }
+}
+
+@keyframes search-rise-back {
+  to {
+    translate: calc(-1 * var(--narrow)) 0;
+  }
+}
+
+/* The field's own magnifier stands 4px further in than the bar's */
+@keyframes search-rise-sign {
+  to {
+    clip-path: inset(0 calc(2 * var(--narrow)) 0 0);
+    translate: calc(var(--narrow) - 4px) 0;
+  }
+}
+
+/* What is said in it stands in what is laid out for its rest: `--grows` further in than its ends */
+@keyframes search-rise-hint {
+  to {
+    translate: calc(var(--narrow) - var(--grows)) 0;
+  }
+}
+
+@keyframes search-rise-word {
+  to {
+    translate: calc(var(--bar-word, 0px) - var(--own-word, 0px)) 0;
+  }
+}
+
+@keyframes search-rise-goes {
+  30%,
+  to {
+    opacity: 0;
+  }
 }
 
 /* The sign and what is written go with the left end. At rest nothing beyond the pill's right end is pressed */

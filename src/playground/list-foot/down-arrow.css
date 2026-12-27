@@ -1,0 +1,5 @@
+/* The brush's arrow, pointing down (DownArrow.jsx). Turned, it is as high as it was wide */
+.down-arrow {
+  margin-block: -3px;
+  rotate: 90deg;
+}

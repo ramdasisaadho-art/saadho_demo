@@ -1,0 +1,220 @@
+/* What the pebble says (PebbleWords.jsx). Each word is laid out by itself, whether the pebble has it yet or not, and stands
+   where usePebbleShape puts it (--x). That also says how much room there is for all of them:
+     data-signs='1'  the language and the length are a sign, until one is chosen
+     data-signs='2'  no small sign after a word; what is chosen has two short lines
+     data-signs='3'  "Subjects"; and what is chosen is taken off in what it opens
+     data-signs='4'  no year: the list says it itself. What is chosen goes before it */
+.pebble__one {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: var(--high);
+  white-space: nowrap;
+  translate: var(--x, 0) var(--line-y, 0);
+  opacity: 0;
+  --pen: 13px;
+  transition: translate var(--pace);
+}
+
+.pebble__one[data-has] {
+  opacity: 1;
+}
+
+.pebble__word {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+.pebble__word .pen-icon {
+  color: var(--sign);
+}
+
+/* The year is read first; what isn't chosen stands back */
+.pebble__one:not([data-kind='years'], [data-chosen]) {
+  color: var(--quiet);
+}
+
+.pebble__name {
+  color: var(--sign);
+}
+
+/* They change by light, in one place: only the one that is read has room there */
+.pebble__every,
+.pebble__short {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.pebble__short {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pebble__sign,
+.pebble__brief {
+  display: none;
+}
+
+.pebble__sign {
+  --pen: 21px;
+  place-items: center;
+}
+
+/* Its × close beside it; the finger's room for that lies over the word's end, and mostly after it */
+.pebble__off {
+  --pen: 11px;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: -14px -8px;
+  padding-right: 16px;
+  color: var(--sign);
+}
+
+/* ---------- Less room ---------- */
+[data-signs]:not([data-signs='0']) .pebble__one[data-kind='ways']:not([data-chosen]) {
+  & .pebble__names {
+    position: absolute;
+    right: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & .pebble__sign {
+    display: grid;
+  }
+
+  & .pebble__word {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  & .pebble__word > .pen-icon {
+    display: none;
+  }
+}
+
+:is([data-signs='2'], [data-signs='3'], [data-signs='4']) {
+  & .pebble__word {
+    padding-inline: 6px;
+  }
+
+  & .pebble__word > .pen-icon {
+    display: none;
+  }
+
+  & .pebble__one[data-chosen] {
+    --type-body-s-size: var(--type-meta-size);
+    --type-body-s-lh: 1.25;
+  }
+
+  & .pebble__name {
+    display: grid;
+    white-space: normal;
+    text-align: left;
+  }
+
+  & .pebble__name > span {
+    white-space: nowrap;
+  }
+
+  /* A subject: two lines, whatever its length */
+  & .pebble__one[data-kind='subjects'] .pebble__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: 96px;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+
+  & .pebble__name > :is(.pebble__long, .pebble__brief) {
+    white-space: normal;
+  }
+
+  & .pebble__long {
+    display: none;
+  }
+
+  & .pebble__brief {
+    display: inline;
+  }
+
+  & .pebble__off {
+    width: 40px;
+    margin-inline: -14px -4px;
+    padding-right: 0;
+  }
+}
+
+:is([data-signs='3'], [data-signs='4']) {
+  & .pebble__every {
+    position: absolute;
+    opacity: 0;
+  }
+
+  & .pebble__short {
+    position: static;
+    opacity: 1;
+  }
+
+  & .pebble__off {
+    display: none;
+  }
+}
+
+[data-signs='4'] .pebble__one[data-kind='years'] {
+  display: none;
+}
+
+/* ---------- Near, pressed, open ---------- */
+.pebble__word > .pen-icon {
+  transform-origin: 50% 50%;
+  transition:
+    rotate var(--dur-release) var(--ease),
+    translate var(--dur) var(--ease);
+}
+
+.pebble__word[aria-expanded='true'] > .pen-icon {
+  rotate: 180deg;
+}
+
+/* What is open says so, and the others stand back */
+.pebble[data-open]:not([data-open='years']) .pebble__one[data-kind='years'] {
+  color: var(--quiet);
+}
+
+.pebble .pebble__word[aria-expanded='true'] {
+  color: var(--ink);
+}
+
+.pebble__one button {
+  transition:
+    scale var(--dur-release) var(--ease),
+    color var(--dur) var(--ease-tone);
+}
+
+.pebble__one button:active {
+  scale: calc(1 - 0.04 * var(--motion));
+  transition-duration: var(--dur-press), var(--dur);
+}
+
+@media (hover: hover) {
+  .pebble__one button:hover {
+    color: var(--sign);
+  }
+
+  .pebble__word[aria-expanded='false']:hover > .pen-icon {
+    translate: 0 calc(2px * var(--motion));
+  }
+}

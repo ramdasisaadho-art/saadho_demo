@@ -1,0 +1,54 @@
+/* A foot where it stands on the talks' page (FootOfList.jsx) */
+.foot-of-list {
+  padding-top: 20px;
+}
+
+/* What a foot is measured by: the width the talks have */
+.foot-of-list__foot {
+  container-type: inline-size;
+}
+
+.foot-of-list__talks {
+  scroll-margin-top: 20px;
+}
+
+/* Another time is gone to: the films go by light, and then the others come (rise.js) */
+.foot-of-list__talks[data-away] {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.foot-of-list__talks > section + section {
+  margin-top: 56px;
+}
+
+.foot-of-list__head {
+  /* It may come over the films to its place (becomes.js) */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+}
+
+.foot-of-list__rule {
+  flex: 1;
+  min-width: 0;
+  color: color-mix(in srgb, var(--ochre) 70%, transparent);
+}
+
+.foot-of-list__rule .ornament {
+  width: 100%;
+  height: 8px;
+}
+
+.foot-of-list__count {
+  color: var(--ink-3);
+}
+
+/* Only its beginning: the hills, and none of its words */
+.foot-of-list__footer {
+  margin-top: calc(var(--section-y) * 0.6);
+  padding-bottom: 0;
+}

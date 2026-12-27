@@ -40,8 +40,7 @@
 }
 
 /* The year is read first; what isn't chosen stands back */
-.nav:not(.nav--light) .bar-words__one:not([data-chosen]),
-.bar-words--paper .bar-words__one:not([data-chosen]) {
+.nav:not(.nav--light) .bar-words__one:not([data-chosen]) {
   color: var(--ink-2);
 }
 
@@ -79,15 +78,13 @@
   padding-inline: 10px;
 }
 
-/* On paper and over milky glass, what is chosen and the signs are the logo's clay */
-.nav:not(.nav--light) .bar-words :is(.pen-icon, .bar-words__name, .bar-words__way),
-.bar-words--paper :is(.pen-icon, .bar-words__name, .bar-words__way) {
+/* Over milky glass, what is chosen and the signs are the logo's clay */
+.nav:not(.nav--light) .bar-words :is(.pen-icon, .bar-words__name, .bar-words__way) {
   color: var(--clay-600);
 }
 
 @media (hover: hover) {
-  .nav:not(.nav--light) .bar-words button:hover,
-  .bar-words--paper button:hover {
+  .nav:not(.nav--light) .bar-words button:hover {
     color: var(--clay-600);
   }
 }
