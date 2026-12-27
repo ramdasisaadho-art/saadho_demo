@@ -18,12 +18,13 @@ const { colourOf, FLAME, hallLit, lampSteps, MOON, moon, roundIt, star, STARS } 
 const MOMENTS = Object.entries({ day: evening.day, late: evening.late, rose: evening.rose, violet: evening.violet, night: evening.night });
 
 /** The planes, from the farthest: which strokes, how far they go on under what is nearer (the clouds drift), and the picture's
-    top and bottom (valley-night.css has them too) */
+    top and bottom (valley-night.css has them too). The bare paper is painted with them, in the moment's ground: so one picture lies
+    over another without a gap, and as it comes a colour changes into the next and nothing shines through. */
 const PLANES = { sky: { of: [0], under: 24, from: 0, to: 384 }, peaks: { of: [1], under: 2, from: 204, to: 428 }, land: { of: [2, 3], under: 0, from: 264, to: 840 } };
 /** What the lamp lights: [left, top, width, height] */
 const LAMP = { hall: [1704, 500, 372, 164], glow: [1276, 448, 1176, 392] };
 /** How finely each is saved: the night most of all, for one looks at it longest and a dark tone is lost first; what is only passed through less */
-const FINE = { day: 52, late: 32, rose: 37, violet: 36, night: 60, lamp: 56, glow: 44 };
+const FINE = { day: 60, late: 42, rose: 46, violet: 46, night: 66, lamp: 62, glow: 48 };
 const saved = (picture, quality) => picture.avif({ quality, effort: 6, tune: 'iq' });
 
 /** Nothing of it may lie outside what is saved */
@@ -69,7 +70,7 @@ const write = async (name, picture, quality) => {
 for (const [plane, { of, under, from, to }] of Object.entries(PLANES)) {
   const strokes = planeOf(painting, of, under);
   for (const [name, moment] of MOMENTS) {
-    const picture = paint(strokes, { colourOf: colourOf(moment), tooth: moment.tooth, behind: moment.ground });
+    const picture = paint(strokes, { colourOf: colourOf(moment), paper: moment.ground, tooth: moment.tooth, behind: moment.ground });
     await write(`${name}-${plane}`, await cut(picture, [0, from, WIDTH, to - from], `${name}, ${plane}`), FINE[name]);
   }
 }
@@ -79,5 +80,11 @@ await write('lamp-glow', await cut(glow(), LAMP.glow, 'the glow'), FINE.glow);
 // All of them are in the uppermost 240 points
 writeFileSync(join(PICTURES, 'stars.svg'), `${svg(stars, '0 59 3600 300', WIDTH, 240)}\n`);
 writeFileSync(join(PICTURES, 'moon.svg'), `${svg(moonAt('scale(1)'), '-1.1 -1.1 2.2 2.2', 58, 58)}\n`);
-writeFileSync(join(here, '../grounds.js'), `/* Made by paint/make.mjs, from paint/evening.mjs: what each moment of the evening stands on. */\nexport const GROUNDS = ${JSON.stringify(Object.fromEntries(MOMENTS.map(([name, { ground }]) => [name, toHex(ground)])), null, 2).replaceAll('"', "'").replace(/'(\w+)':/g, '$1:').replace(/'\n}/, "',\n}")};\n`);
+/** The ground as its picture has it: saving can move a colour by a step, and the page and the painting are to be one. */
+async function groundOf(name) {
+  const [r, g, b] = await sharp(join(PICTURES, `${name}-sky.avif`)).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
+  return `  ${name}: '#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}',`;
+}
+const grounds = await Promise.all(MOMENTS.map(([name]) => groundOf(name)));
+writeFileSync(join(here, '../grounds.js'), `/* Made by paint/make.mjs: what each moment of the evening stands on, the page's own ground while it lasts. */\nexport const GROUNDS = {\n${grounds.join('\n')}\n};\n`);
 console.log(`All but the day: ${(sum / 1024).toFixed(0)} KB`);

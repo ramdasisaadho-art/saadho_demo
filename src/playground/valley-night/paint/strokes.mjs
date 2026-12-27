@@ -138,17 +138,18 @@ export function stepsOf(much, count, [left, top, right, bottom], rough) {
 
 /**
  * Paints the strokes.
- * colourOf: (stroke, step) => its colour, [L, a, b] or, thinner than whole, [L, a, b, alpha]; null: it isn't there
+ * colourOf: (stroke, step) => its colour, [L, a, b] or, thinner than whole, [L, a, b, alpha]; null: the paper is bare
+ * paper: the paper's colour, [L, a, b]; without it there is nothing where it is bare
  * tooth: (its colour) => [the grain's colour, how much of it]
  * behind: what the edges stand on, [L, a, b]: it isn't seen, but a picture is saved better with it
  * → a sharp image, WIDTH by HEIGHT
  */
-export function paint({ strokes, map, grain }, { colourOf, tooth, steps, behind }) {
+export function paint({ strokes, map, grain }, { colourOf, paper, tooth, steps, behind }) {
   const count = steps?.count ?? 1;
   const known = new Uint8Array(strokes.length * count), plain = new Float32Array(known.length * 4), grained = new Float32Array(known.length * 3);
   const learn = (n, step, k) => {
     known[k] = 1;
-    const colour = colourOf(strokes[n], step);
+    const colour = colourOf(strokes[n], step) ?? paper;
     if (!colour) return;
     const is = rgb(colour), [over, much] = strokes[n].hasTooth && tooth ? tooth(colour) : [colour, 0], other = rgb(over);
     for (let i = 0; i < 3; i++) { plain[k * 4 + i] = is[i]; grained[k * 3 + i] = is[i] + (other[i] - is[i]) * much; }
