@@ -110,6 +110,22 @@ more:
   monthOlder: A month older
   from: You are in {time}
 
+# The foot of the list that goes on by itself and then rests, being tried (src/studies/talks/MoreRests.jsx). Drafts
+foot:
+  # Over the name of what comes next, large: "October", or "2025"
+  onTo: Go on to
+  coming: More are coming
+  # How far one is in the year
+  inYear: "{n} of {all} from {year}"
+  # The switch: they come by themselves, and they don't
+  bySelf: More come by themselves
+  notBySelf: Let more come by themselves
+  # The end of all the talks, and of fewer
+  began: Here it began, in {time}
+  allOf: These are all {n}
+  # Read aloud, as they came by themselves
+  came: "{n} more talks, down to {time}"
+
 search:
   label: Search the talks
   placeholder: Search in English or हिन्दी

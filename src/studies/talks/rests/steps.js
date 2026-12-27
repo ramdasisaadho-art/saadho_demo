@@ -1,15 +1,13 @@
 /* How far a press goes on, and what it leads to. Of a list as src/lib/talks/times.js tells it. */
 
-/** How many talks a press adds. */
-export const STEP = 12;
 /** So few that a press of their own would be a poor one: they come with those before them (as in times.js). */
 const A_FEW = 3;
 
 const holding = (list, at) => list.find((time) => at < time.at + time.count);
 
-/** How many stand on show, counted from the newest of all, once a step is added to `end`: a step goes no further than the
+/** How many stand on show, counted from the newest of all, once `step` more are added to `end`: it goes no further than the
     end of a year, so what comes next is a chapter, and takes in the last few of one. */
-export function stepTo({ times, total }, end, step = STEP) {
+export function stepTo({ times, total }, end, step) {
   const year = holding(times, end);
   const stop = year ? year.at + year.count : total;
   return end + step + A_FEW >= stop ? stop : end + step;

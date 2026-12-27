@@ -1,9 +1,16 @@
+import { useState } from 'react';
+import { FootRests } from '#studies/talks/rests/FootRests.jsx';
 import { FootMist } from './FootMist.jsx';
 import { FootMonths } from './FootMonths.jsx';
 import { FootOfList } from './FootOfList.jsx';
-import { FootRests } from './FootRests.jsx';
 import { FootStream } from './FootStream.jsx';
 import { FootVessels } from './FootVessels.jsx';
+
+/** Here nothing is remembered of the switch. */
+function Rests({ comes, ...way }) {
+  const [isOn, set] = useState(true);
+  return <FootRests {...way} bySelf={comes ? { isOn, set } : undefined} />;
+}
 
 const under = (Foot) => ({ go, state, on, ...props }) => <FootOfList Foot={Foot} {...props} />;
 
@@ -11,6 +18,7 @@ export default {
   title: 'The foot of the list',
   about: 'How one goes on where the films end: more of the same, a leap to another time, and how far one is. Five ways.',
   group: 'Finding a talk',
+  uses: { rests: '/study/talks?more=rests' },
   tile: { version: 'rests' },
   on: ['paper'],
   states: {
@@ -36,7 +44,7 @@ export default {
   ],
   wide: 'page',
   versions: {
-    rests: under(FootRests),
+    rests: under(Rests),
     mist: under(FootMist),
     stream: under(FootStream),
     months: under(FootMonths),

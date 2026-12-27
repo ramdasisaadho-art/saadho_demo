@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { Button } from '#components/Button.jsx';
 import { say } from '#lib/talks/tell.js';
+import { nextOf, stepTo } from '#studies/talks/rests/steps.js';
+import { TheEnd } from '#studies/talks/rests/TheEnd.jsx';
 import { DownArrow } from './DownArrow.jsx';
-import { nextOf, stepTo } from './steps.js';
-import { TheEnd } from './TheEnd.jsx';
 import { useWhenSeen } from './useWhenSeen.js';
 import './foot-vessels.css';
 
@@ -13,7 +13,7 @@ import './foot-vessels.css';
  * and the next year's is large. A press on another year begins there.
  * What it is given: src/sections/Talks/more/README.md, useListHere.js
  */
-export function FootVessels({ isComing, comes, headOf, ...way }) {
+export function FootVessels({ isComing, ...way }) {
   const { words, times, link, older, first, end, total } = way;
   const row = useRef(null);
   const seen = Math.min(useWhenSeen(row, end), end);
@@ -29,14 +29,14 @@ export function FootVessels({ isComing, comes, headOf, ...way }) {
   const share = (year, to) => Math.min(Math.max((to - year.at) / year.count, 0), 1);
   return (
     <div data-part="more" ref={row}>
-      {!older && <TheEnd {...way} isAll={times.length > 5}>{null}</TheEnd>}
+      {!older && <TheEnd {...way} isAll={!way.narrowed}>{null}</TheEnd>}
       {times.length > 0 && (
         <ol className="foot-vessels" aria-label={words.more.years} data-full={!older || undefined}>
           {times.map((year) => {
             const isNow = year === now;
             const n = Math.max(seen - year.at, 0);
             return (
-              <li key={year.key} className="vessel" data-now={isNow || undefined} style={{ '--from': share(year, first), '--to': share(year, seen), '--next': share(year, stepTo(way, seen)) }}>
+              <li key={year.key} className="vessel" data-now={isNow || undefined} style={{ '--from': share(year, first), '--to': share(year, seen), '--next': share(year, stepTo(way, seen, way.step)) }}>
                 <span className="vessel__gold" aria-hidden="true" />
                 {isNow ? (
                   <button type="button" className="vessel__on arrive" onClick={() => older()} aria-busy={isComing || undefined}>

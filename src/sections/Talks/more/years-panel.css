@@ -11,27 +11,24 @@
 }
 
 /* A leaf under what opened it: it unfolds from there and folds back up into it, as the header's paper does (navbar.css,
-   .nav__fold). The shadow has room at the sides and foot, so the clip doesn't cut it */
+   .nav__fold). It lies over films, so its paper is whole all the while, and only uncovered: half there, both would be read
+   at once. The shadow has room at the sides and foot, so the clip doesn't cut it */
 .years-panel--folds {
   clip-path: inset(0 -32px 100% -32px);
-  opacity: 0;
   translate: 0 calc(-6px * var(--motion));
   visibility: hidden;
   transition:
     clip-path var(--fold),
-    opacity var(--dur-quick) var(--ease-tone),
     translate var(--fold),
     visibility 0s calc(var(--dur-fold));
 }
 
 .years-panel--folds[data-open] {
   clip-path: inset(-8px -32px -64px -32px);
-  opacity: 1;
   translate: 0 0;
   visibility: visible;
   transition:
     clip-path var(--unfold),
-    opacity var(--dur-slow) var(--ease-tone),
     translate var(--unfold);
 }
 
@@ -39,6 +36,7 @@
 @media (prefers-reduced-motion: reduce) {
   .years-panel--folds {
     clip-path: none;
+    opacity: 0;
     translate: none;
     transition:
       opacity var(--dur) var(--ease-tone),
@@ -46,6 +44,7 @@
   }
 
   .years-panel--folds[data-open] {
+    opacity: 1;
     transition: opacity var(--dur) var(--ease-tone);
   }
 }

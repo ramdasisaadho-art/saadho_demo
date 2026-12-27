@@ -1,0 +1,59 @@
+/* A talk's page to judge what stands under its film by (PageStandIn.jsx): the page's own layout, and in the place of the header
+   and the bottom bar what they take of the window */
+.page-stand-in {
+  min-height: 100dvh;
+  background: var(--paper-painted);
+}
+
+/* As `.container` does it, whose own width would win here over the page's */
+.page-stand-in__page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page-stand-in .talk-page__back {
+  min-height: 44px;
+}
+
+.page-stand-in__next {
+  margin-top: var(--part-space);
+  color: var(--clay-600);
+}
+
+.page-stand-in__bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .page-stand-in {
+    --nav-h: 64px;
+  }
+
+  .page-stand-in__page {
+    --page-foot: var(--tabbar-h);
+  }
+
+  .page-stand-in__bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-tabbar);
+    display: block;
+    height: var(--tabbar-h);
+    border-top: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+
+  /* The circle that stands out of it */
+  .page-stand-in__bar::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    width: 58px;
+    aspect-ratio: 1;
+    margin-left: -29px;
+    border-radius: 50%;
+    background: var(--clay-600);
+  }
+}

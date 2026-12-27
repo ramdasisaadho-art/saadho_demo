@@ -1,14 +1,16 @@
-/* The sentence being said (SaidNow.jsx) */
+/* The sentence being said (SaidNow.jsx). A longer one is cut. Where none is, a design sets --said-box: block, and may then
+   have its lines evened out, --said-wrap: balance (no browser does that to words it cuts) */
 .said-now {
   min-height: calc(var(--lines) * 1lh);
   color: var(--ink);
 }
 
 .said-now > p {
-  display: -webkit-box;
+  display: var(--said-box, -webkit-box);
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--lines);
+  text-wrap: var(--said-wrap, pretty);
 }
 
 /* Hindi stands taller, and is wider at the same size */

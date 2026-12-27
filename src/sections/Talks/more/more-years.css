@@ -63,6 +63,12 @@
   color: var(--ink-3);
 }
 
+/* Another time is gone to: the films go by light, and only then do the others come (useLeap.js) */
+.more-years[data-away] > :is(.more-years__year, .newer-talks) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
 /* What it opens lies over the talks, under the name */
 .more-years__name .years-panel {
   position: absolute;
