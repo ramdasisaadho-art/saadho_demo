@@ -10,6 +10,7 @@ const MOST_GUESSED = 0.5;
  * Returns:
  *   film       the props of its <Film> (useTalkFilm)
  *   second     where it is, or will begin; null at its beginning
+ *   isOn       the player is there
  *   isPlaying  it runs just now
  *   isWaiting  it was asked to, and can't yet
  *   isOver     it was seen to its end, and hasn't begun again
@@ -56,5 +57,5 @@ export function usePlaying(talk, at) {
     },
     [start],
   );
-  return { film, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isWaiting: on && isWaiting, isOver: !on && isOver, play, pause, subtitles, clock };
+  return { film, isOn: on, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isWaiting: on && isWaiting, isOver: !on && isOver, play, pause, subtitles, clock };
 }

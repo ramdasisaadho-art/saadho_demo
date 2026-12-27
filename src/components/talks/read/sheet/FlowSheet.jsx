@@ -6,6 +6,13 @@ import { timesOf } from './timesOf.js';
 import { useFlow } from './useFlow.js';
 import './flow-sheet.css';
 
+/** In the place of his words, until they are there. They come by their light, and if they don't, it says so. */
+const Awaited = ({ words, isLost }) => (
+  <p key={isLost ? 'lost' : 'coming'} className={cx('flow-sheet__awaited t-body-s arrive', isLost && 'is-lost')} role="status">
+    {isLost ? words.lost : words.coming}
+  </p>
+);
+
 /** A talk so long has times like 1:02:35. */
 const HOUR = 3600;
 
@@ -22,6 +29,7 @@ export function FlowSheet({ hasTimes = false, ...given }) {
   const times = useMemo(() => (hasTimes && pieces ? timesOf(pieces) : undefined), [hasTimes, pieces]);
   return (
     <Room name="flow" open={open} isAway={along.isAway} onBack={along.back} room={room} flows>
+      {!pieces && <Awaited words={given.words} isLost={given.text.isLost} />}
       {pieces && (
         <Said key={given.text.language} ref={list} reading={reading} isFull={along.isFree || led !== null} hasTimes times={times} className={cx('flow-sheet t-highlight', times && 'flow-sheet--timed', times && given.talk.seconds >= HOUR && 'flow-sheet--hours')} />
       )}

@@ -75,6 +75,7 @@ export function useFlow(given, { opened, ...more } = {}) {
     on('touchstart', () => (isDown = true));
     ['touchend', 'touchcancel'].forEach((name) => on(name, () => (isDown = false)));
     on('scroll', () => {
+      if (!list.current) return;
       seen.current = atRest(el, list.current);
       turn();
     });
@@ -88,20 +89,21 @@ export function useFlow(given, { opened, ...more } = {}) {
   const { runs, go } = here;
   const { isFree } = along;
   useEffect(() => {
-    if (runs || !isFree || !isOpen || latest.current.isHeld) return;
+    if (runs || !isFree || !isOpen || !pieces || latest.current.isHeld) return;
     go(atRest(room.current, list.current));
     const wait = setTimeout(() => !isHand.current || toNow(), 4 * STILL_MS);
     return () => clearTimeout(wait);
   }, [runs]); // eslint-disable-line react-hooks/exhaustive-deps -- only as he is stopped
 
-  // In the other language one stays where one was: its sentences are others, but their times are the same
+  // In the other language one stays where one was: its sentences are others, but their times are the same. The first ones may come once
+  // the sheet is open
   const { put } = along;
   const read = useRef(pieces);
   useLayoutEffect(() => {
     const before = read.current;
     read.current = pieces;
-    if (!isOpen || !pieces || !before || before === pieces) return;
-    put(isFree ? pieceAt(pieces, before[Math.min(seen.current, before.length - 1)].at) : now);
+    if (!isOpen || !pieces || before === pieces) return;
+    put(before && isFree ? pieceAt(pieces, before[Math.min(seen.current, before.length - 1)].at) : now);
     list.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
   }, [isOpen, pieces, isFree, put, now]);
 

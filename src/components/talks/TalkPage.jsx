@@ -6,6 +6,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
+import { isTheater, leaveForList, takeMarkOff } from '#lib/talks/theaterMark.js';
 import { useFetched } from '#lib/useFetched.js';
 import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
@@ -98,12 +99,13 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const given = { next: next.map(withHref), fullTalk: withHref(fullTalk), talk, tags, base, words, ...forNext };
   const isGiven = isOver && Boolean(AtEnd) && next.length > 0;
   useEffect(watchTheWayOver, []);
+  useEffect(leaveForList, []);
   const { isAlone, setAlone } = useSetting(Read);
   // The way into reading stands in what the talk is about; a design that has none, because it is on the page itself, comes after it
   const holdsRead = isRead && Boolean(Read.hasDoor);
   const drawRead = (Door) => (
     <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
-      <Read {...reading} Door={Door} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
+      <Read {...reading} Door={Door} opens={isTheater(address)} onClosed={takeMarkOff} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );
   const tools = { talk, share, nearShare: fetchPanel };

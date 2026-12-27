@@ -30,6 +30,27 @@
   --type-highlight-lh: 1.6;
 }
 
+/* In his words' place, as long as they aren't there: where the lit one would rest. Mostly they are there before it is seen */
+.flow-sheet__awaited {
+  --arrive-after: var(--dur-bloom);
+  padding-top: var(--head-room);
+  color: var(--quiet);
+}
+
+.flow-sheet__awaited.is-lost {
+  --arrive-after: 0s;
+}
+
+/* Nothing to look in yet */
+.reading-sky--flow:has(.flow-sheet__awaited) .reading-sky__find {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reading-sky--flow .reading-sky__find {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
 /* ---------- Under the film ---------- */
 @media (max-width: 599px), (max-width: 1099px) and (min-height: 620px) {
   .reading-sky--flow {
@@ -65,7 +86,9 @@
     text-align: center;
   }
 
-  .flow-sheet li {
+  .flow-sheet li,
+  .flow-sheet__awaited {
+    text-align: center;
     text-wrap: balance;
   }
 

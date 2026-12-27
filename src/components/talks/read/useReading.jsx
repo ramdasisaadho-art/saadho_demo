@@ -8,20 +8,23 @@ import { useFindIn } from './useFindIn.js';
 /**
  * All that a design of "Read what is said" is given (README.md), whatever it looks like.
  * said:  the languages there are: [{ language, isRaw, begins: the first sentence }];  built: their lines, as the page was built with them
+ * fetched: or the lines themselves, a list for each language, where the page hasn't got them in its HTML (src/sections/Talks/theater/Theater.jsx)
  * film:  { isOn, isPlaying, isWaiting, isOver, second, play, pause, subtitles, clock }
  * asked: { q, at } from a search, or null;  share, shareTalk: useShare's, for a line and for the talk, or undefined
  */
-export function useReading({ said, built, film, asked, share, shareTalk }) {
+export function useReading({ said, built, fetched, film, asked, share, shareTalk }) {
   const { words } = useTalksContext();
 
   // The words are in the page once, in its HTML: they are read from there when a design first wants them
   const holder = useRef(null);
-  const [texts, setTexts] = useState(null);
+  const [inPage, setTexts] = useState(null);
+  const texts = fetched ?? inPage;
   // An effect may hand on what this returns, so it is nothing: also where the words were read before
   const wake = useCallback(() => {
     if (holder.current) setTexts(linesIn(holder.current));
   }, []);
-  const [language, setLanguage] = useState(said[0]?.language);
+  const [chosen, setLanguage] = useState(null);
+  const language = chosen ?? said[0]?.language;
   const which = said.findIndex((one) => one.language === language);
   const lines = texts?.[which] ?? null;
 
