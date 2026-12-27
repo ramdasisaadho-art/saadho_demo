@@ -1,0 +1,47 @@
+/* A card becomes its page, and the page the card (useOpening.js): one sheet of paper that grows from the place of the one to that of
+   the other. The page is always as wide as the sheet; the card keeps its size, and is only light that goes or comes */
+::view-transition-group(card) {
+  z-index: 1;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-unfold);
+}
+
+::view-transition-image-pair(card) {
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+  overflow: clip;
+}
+
+/* Animations of their own: a browser's would add the two to each other, and to the paper, and be only white */
+::view-transition-old(card) {
+  animation: card-goes var(--dur-slow) var(--ease-tone) both;
+}
+
+::view-transition-new(card) {
+  animation: card-comes var(--dur-slow) var(--ease-tone) both;
+}
+
+:root[data-opens='in']::view-transition-old(card) {
+  width: auto;
+  animation-duration: var(--dur);
+}
+
+/* It comes once the page is nearly as small as it is */
+:root[data-opens='back']::view-transition-new(card) {
+  width: auto;
+  animation-duration: var(--dur);
+  animation-delay: calc(var(--dur-slow) - var(--dur));
+}
+
+@keyframes card-goes {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes card-comes {
+  from {
+    opacity: 0;
+  }
+}

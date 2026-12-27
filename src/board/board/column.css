@@ -1,0 +1,37 @@
+/* One of the four (Column.jsx) */
+.column {
+  display: grid;
+  gap: 8px;
+}
+
+.column__name {
+  display: flex;
+  align-items: center;
+  min-height: var(--step);
+  color: var(--ink);
+}
+
+.column__none {
+  color: var(--ink-2);
+}
+
+.column__more {
+  display: flex;
+  align-items: center;
+  min-height: var(--step);
+}
+
+/* What waits for the owner lies on warmer paper */
+.column[data-first] {
+  margin: 0 -8px;
+  padding: 0 8px 8px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--ochre-soft) 45%, transparent);
+}
+
+@media (max-width: 530px) {
+  /* Its name is over all of it there */
+  .column[data-first] {
+    padding-top: 8px;
+  }
+}

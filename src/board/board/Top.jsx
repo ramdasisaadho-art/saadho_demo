@@ -5,8 +5,9 @@ import { boardAt, componentsAt } from '../address.js';
 import './top.css';
 
 /** Over the board and the gallery alike: which of the two it is, and the pages of the site as one row of words. */
-export function Top({ is, page }) {
-  const at = is === 'components' ? componentsAt : boardAt;
+export function Top({ is, place: { page, column } }) {
+  // Where one column is seen at a time, it is the same one on the next page
+  const at = is === 'components' ? componentsAt : (asked) => boardAt({ ...asked, column });
   const words = (href, name, isOpen) => <li key={name}><a className="top__one" {...link(href)} aria-current={isOpen ? 'page' : undefined}>{name}</a></li>;
   return (
     <header className="top">
@@ -22,7 +23,7 @@ export function Top({ is, page }) {
       </div>
       <nav aria-label="Pages">
         <ul className="top__pages t-body-s">
-          {words(at(), 'All', !page)}
+          {words(at({}), 'All', !page)}
           {Object.entries(PAGES).map(([key, { name }]) => words(at({ page: key }), name, page === key))}
         </ul>
       </nav>

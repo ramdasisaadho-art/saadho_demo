@@ -1,56 +1,82 @@
-/* Four columns beside each other, or one of them where the window is a phone's (Board.jsx) */
+/* Four columns beside each other. In a narrow window two of them, and on a phone one, with the names of the
+   others as the way to them (Board.jsx) */
 .columns {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.column {
-  display: grid;
-  align-content: start;
-  gap: 18px;
-}
-
-.column__name {
-  color: var(--ink);
-}
-
-.column__none {
-  color: var(--ink-3);
+  align-items: start;
+  gap: 16px;
 }
 
 .columns__names {
   display: none;
 }
 
-@media (max-width: 700px) {
+.columns__to {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: var(--step);
+  padding-inline: 7px;
+  color: var(--ink-2);
+}
+
+.columns__to:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 940px) {
   .columns {
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column:not([data-seen]),
+  .columns__to[data-seen] {
+    display: none;
+  }
+
+  /* At the end of the line in which the two that are seen have their names */
+  .columns__names {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 5px;
+  }
+
+  .columns__to::before {
+    content: '';
+    position: absolute;
+    inset: 5px 0;
+    border-radius: var(--r-pill);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
   }
 }
 
-@media (max-width: 480px) {
-  .columns__names {
-    display: flex;
-    gap: 18px;
-    margin-bottom: 14px;
+@media (max-width: 530px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 
-  .columns__to {
-    min-height: var(--step);
-    color: var(--ink-3);
+  .column:not([data-seen='open']),
+  .column__name {
+    display: none;
+  }
+
+  .columns__names {
+    position: static;
+  }
+
+  .columns__to[data-seen] {
+    display: flex;
   }
 
   .columns__to[aria-current] {
     color: var(--ink);
   }
 
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .column:not([data-open]),
-  .column__name {
-    display: none;
+  .columns__to[aria-current]::before {
+    background: color-mix(in srgb, var(--ochre-soft) 45%, transparent);
   }
 }

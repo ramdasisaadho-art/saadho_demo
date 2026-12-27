@@ -1,21 +1,32 @@
+import { useLayoutEffect, useRef } from 'react';
 import { boardAt, chooses } from '../address.js';
 import { COLUMNS } from '../cards.js';
 import { Tile } from './Tile.jsx';
+import './column.css';
 
 /** So many of what is over are shown with all pages together. */
 const NEWEST = 5;
 const NOTHING = { you: 'Nothing waits for you.', making: 'Nothing is being made.', done: 'Nothing is done yet.', aside: 'Nothing is set aside.' };
+/** What is over grows for ever. */
+const GROWS = ['done', 'aside'];
 
-/** The cards that stand alike, the newest first. */
-export function Column({ column, cards, place, isOpen }) {
-  const { page, whole } = place;
-  const isShort = !page && whole !== column && (column === 'done' || column === 'aside') && cards.length > NEWEST;
+/** The cards that stand alike, the newest first. seen: whether it is seen in a narrow window, 'open' or 'beside' (Board.jsx) */
+export function Column({ column, cards, place: { page, whole }, seen }) {
+  const list = useRef(null);
+  const isLong = !page && GROWS.includes(column) && cards.length > NEWEST;
+  const isWhole = whole === column;
+  const wasWhole = useRef(isWhole);
+  useLayoutEffect(() => {
+    // The keyboard goes on with what has come
+    if (isWhole && !wasWhole.current) list.current.querySelectorAll('.tile')[NEWEST]?.focus({ preventScroll: true });
+    wasWhole.current = isWhole;
+  }, [isWhole]);
   return (
-    <section className="column" data-open={isOpen || undefined} aria-label={COLUMNS[column]}>
+    <section className="column" data-first={column === 'you' || undefined} data-seen={seen} aria-label={COLUMNS[column]} ref={list}>
       <h2 className="column__name t-highlight">{COLUMNS[column]}</h2>
       {!cards.length && <p className="column__none t-meta">{NOTHING[column]}</p>}
-      {(isShort ? cards.slice(0, NEWEST) : cards).map((card) => <Tile key={card.key} card={card} />)}
-      {isShort && <a className="playground__link t-meta" {...chooses(boardAt({ column, whole: column }))}>All the others</a>}
+      {(isLong && !isWhole ? cards.slice(0, NEWEST) : cards).map((card) => <Tile key={card.key} card={card} />)}
+      {isLong && <a className="column__more playground__link t-meta" {...chooses(boardAt({ page, column, whole: isWhole ? null : column }))}>{isWhole ? 'Only the newest' : 'All the others'}</a>}
     </section>
   );
 }
