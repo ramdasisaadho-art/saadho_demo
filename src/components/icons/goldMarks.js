@@ -1,3 +1,7 @@
+// TODO(perf, mid): these three drawings, 103 KB (25 KB sent), are in the script of every page, for the header uses Ornament; only the
+// programs whose `marks` or Hero name them draw them, and there they are in the HTML as well. Ornament.jsx also cuts them up with regular
+// expressions as it loads. Leave them files, drawn by address (a mask for the ink, an <img> for the leaf), or fetch each by its name as it
+// is wanted, keeping what the HTML has until then.
 import moonOverWaves from '#assets/marks/moon-over-waves.svg?raw';
 import flameTwoTongues from '#assets/marks/flame-two-tongues.svg?raw';
 import rudrakshaTassel from '#assets/marks/rudraksha-tassel-ink.svg?raw';

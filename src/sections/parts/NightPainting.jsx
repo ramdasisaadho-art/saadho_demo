@@ -7,6 +7,9 @@ import './night-painting.css';
 // How much of its room has come into view when it is lit
 const SEEN_AT = 0.4;
 
+// TODO(perf, high): the <img> has no loading="lazy", so paintings far down the page are fetched with its first view: 2.1 MB on
+// /programs/panchakshari (Prose and Steps), 1.9 MB on /programs/mahashivratri. Make lazy the rule here; Flow's scenes come with the page on
+// purpose (FlowScenes.jsx says why) and pass loading="eager". It helps also once the files are small (lib/images.js).
 /**
  * A painting (`backdrop`) set into the night, behind the words around it. Its box is the room
  * its subject keeps there, sized by the parent (`className`); the painting lies on it by its

@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react';
 /** How far down the open part of the screen the talk being looked at stands: its share of it. */
 const LINE = 0.3;
 
+// TODO(perf, high): the number of the talk is state, but both who use it only want its month. more/MoreYears.jsx holds the whole list,
+// so all its cards are drawn again for every talk that goes by: with 204 cards ten steps of 300px cost 81 to 102 ms of script, with 13 cards 6.
+// Keep the month ("2021-03") as the state, here, so that nothing is drawn until it changes, and let MoreYears ask for it in the small part
+// that shows it. One listener for both (bar/BarPebble.jsx has a second, which measures the same cards) halves what is left.
 /**
  * Which of a list's talks is being looked at, by its place among those on show: the last that has come
  * up to a line in the upper part of the screen. -1 while the list is still under it.

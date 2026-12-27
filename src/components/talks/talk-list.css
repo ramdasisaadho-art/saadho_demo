@@ -1,3 +1,8 @@
+/* TODO(perf, high): a long list is laid out and styled whole, however far its cards are from the screen: about 150 nodes each, 29,500 with
+   204 cards. Tried: `content-visibility: auto; contain-intrinsic-size: auto 420px` on .talk-list > article takes twelve more cards from 209 to
+   126 ms, touching the search from 291 to 196, its first letters from 294 and 378 to 187 and 206. It also cuts what reaches out of a card: check the
+   film going to its corner, the newest talk (--lead-bleed, --lead-out), shadows and focus rings, that a card's hook measures nothing while it is
+   left out (card/useFace.js, card/useIsCut.js), and that Back finds its place (useReturn.js). Give the height of a phone's card by itself. */
 /* The grid talks stand in (TalkList.jsx). --talk-columns: how many from a tablet on (talks-page.css).
    A head may set, on its own root:
      --cell-show    none where it needs no place among the talks just now

@@ -4,6 +4,9 @@ import { passes } from '#lib/talks/filters.js';
 import { byKind, onlyIn, surer, together } from '#lib/talks/places.js';
 import { makeSearch } from '#lib/talks/search.js';
 
+// TODO(perf, mid): the search is made (makeSearch, 10 to 18 ms) and given its texts (addText, 25 to 31 ms) only after the first letters, in the same
+// breath as the list is drawn: about 60 ms on a fast laptop, perhaps 300 on a phone (a guess). The files are there sooner: `wake` in useTalksPage.js
+// fetches them as the field is touched. Make both there, in idle time (requestIdleCallback, or a timer in Safari), one after the other.
 /* The search (lib/talks/search.js), made once from what it needs, and what is said (said.js) */
 let search = null;
 let said = null;

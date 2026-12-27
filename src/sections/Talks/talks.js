@@ -79,6 +79,8 @@ export const talks = {
       topics,
       tags: tags.map(({ key, name }) => ({ key, name })),
       first,
+      // TODO(perf, low): all of content/site/talks.yaml goes to every list page, in its HTML, with what only a talk's own page says
+      // (about, thread, next, poem …): 1 to 2 KB on each. Name here what the list, the search and the theater use.
       words: { ...words, daybreak: { ...words.daybreak, painting: await paintingNamed(words.daybreak.painting) } },
       // For a question no talk answers
       ask: words.features.ask ? await formNamed('ask') : null,
