@@ -17,7 +17,7 @@ export default {
     letters: 'A to Z',
     faces: 'A film for each subject',
   },
-  shows: '.subjects-page__head',
+  shows: '.subjects-page__chooser',
   tile: { state: 'opened' },
   about: 'Five ways the row of subjects over the films opens to all of them. The first is what the site has now.',
   uses: { places: '/talks' },

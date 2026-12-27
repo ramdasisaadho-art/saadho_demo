@@ -42,6 +42,7 @@ export default {
   },
   about: 'Every sign and drawing, by the name it is asked for by.',
   uses: '/programs/mahashivratri',
+  plays: ['not yet', 'drawn'],
   states: { drawn: { drawn: true }, 'not yet': { drawn: false } },
   ways: [['not yet', 'drawn']],
   wide: true,

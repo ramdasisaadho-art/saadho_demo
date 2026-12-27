@@ -59,10 +59,23 @@
   background: color-mix(in srgb, var(--clay-600) 12%, transparent);
 }
 
-/* On the small map all but the part is pale */
+/* On the small one all but the part is pale */
 .page-map[data-small] .page-map__spot {
   background: none;
-  box-shadow: 0 0 0 999px color-mix(in srgb, var(--paper) 62%, transparent);
+  box-shadow: 0 0 0 999px color-mix(in srgb, var(--paper) 58%, transparent);
+}
+
+.page-map__to {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  border-radius: var(--r-sm);
+  color: var(--clay-600);
+  pointer-events: auto;
+}
+
+.page-map[data-small]:hover > .page-map__view {
+  box-shadow: 0 0 0 2px var(--clay-600);
 }
 
 .page-map__name {

@@ -4,25 +4,29 @@ import { GROUNDS } from './grounds.js';
 
 /*
   How a piece is looked at, as the address says it, so that a link or a screenshot shows exactly that:
-    ?version=ring       one of its versions, large; several (ring,bead), or all of them, side by side, as it is unless it says so
-    ?state=playing      one of its states;  state=all: all of them, beside each other
+    ?version=ring       one of its versions
+    ?room=phone         as on a phone, a tablet or a laptop (SCREENS);  all: the three beside each other;  or so many px wide: 560
+                        Left out: close up, the thing alone
+    ?state=playing      one of its states
     ?way=playing.paused the way from one to the other, played;  over=1: again and again
-    ?on=night           what it lies on, or all
+                        With neither of the two it plays what it is about (`plays`, pieces.js), once
+    ?on=night           what it lies on
     ?speed=0.1          1, 0.25, 0.1, or 0: stopped, at=0.4 of the way through
     ?motion=0           reduced motion, as if it were asked for
-    ?room=360           the width of its room, a screen of its own
     ?theme=dusk         one of the site's themes
-    ?fill=1             the piece alone in the window, with the tools
+    ?fill=1             the piece alone in the window
     ?page=talk          of a piece that has a part on several pages, the one it is looked at on
-    ?tools=0            the piece alone, without any of the playground: what its frames show. With no version, all of them, but
-                        of what fills a page or needs a screen of its own the one on the site
+    ?tools=0            the piece alone, without any of the playground: what its frames show, and what a screenshot is made of. Here
+                        `version` may be several (ring,bead) or all, `state` and `on` all: they stand beside each other. With no version, all of
+                        them, but of what fills a page or needs a screen of its own the one on the site
 */
 export const ALL = 'all';
-/** The name of the frame one looks at a version large in (Large.jsx). */
-export const LARGE = 'large';
 const SPEEDS = ['1', '0.25', '0.1', '0'];
-export const ROOMS = ['360', '390', '768', '1024', '1200'];
-export const NO_ROOM = 'as here';
+
+/** The screens a piece is looked at on, px. tall: of one that needs a screen of its own */
+export const SCREENS = { phone: { name: 'Phone', wide: 390, tall: 844 }, tablet: { name: 'Tablet', wide: 820, tall: 1180 }, laptop: { name: 'Laptop', wide: 1280, tall: 800 } };
+export const NARROWEST = 320;
+export const WIDEST = 1600;
 
 const orAll = (names) => (names.length > 1 ? [...names, ALL] : names);
 
@@ -62,25 +66,33 @@ export function lookAlone(params, piece) {
   };
 }
 
-/** How it is looked at in the playground. Its states are known once it has been seen (pieces.js, learn). */
+/** phone, tablet, laptop, all or a width in px; null: close up. */
+function roomOf(room) {
+  if (SCREENS[room] || room === ALL) return room;
+  const wide = Math.round(Number(room));
+  return wide >= NARROWEST && wide <= WIDEST ? (Object.keys(SCREENS).find((name) => SCREENS[name].wide === wide) ?? wide) : null;
+}
+
+/** How it is looked at in the playground. Its states and ways are known once it has been seen (pieces.js, learn). */
 export function lookOf(params, piece) {
-  const { versions, tile = {}, states: known = {}, ways = [] } = piece;
-  const states = orAll(Array.isArray(known) ? known : Object.keys(known));
-  const own = asked(params, versions);
-  const shown = own.length ? own : versions.length ? versions : [null];
+  const { versions, tile = {}, plays, states = [], ways = [] } = piece;
+  const [version = versions[0] ?? null] = asked(params, versions);
   const shared = sharedOf(params, piece, states, waysOf(ways));
-  const ownState = tile.state ?? states[0];
+  const ownState = tile.state ?? plays?.[1] ?? states[0];
+  const ownWay = plays === undefined ? (shared.ways.find((way) => tile.state && way.endsWith(`.${tile.state}`)) ?? null) : (plays?.join('.') ?? null);
+  const isOwn = !params.has('state') && !params.has('way');
   const on = shared.grounds.includes(params.get('on')) ? params.get('on') : null;
   return {
     ...shared,
-    shown,
-    isLarge: shown.length === 1,
+    version,
     ownState,
+    ownWay,
     // One it hasn't is said by its frame
     state: params.get('state') ?? ownState,
+    way: isOwn && states.length ? ownWay : shared.way,
     on,
-    groundOf: (version) => on ?? (typeof tile.on === 'object' ? tile.on[version] : tile.on) ?? shared.grounds[0],
-    room: ROOMS.includes(params.get('room')) ? params.get('room') : NO_ROOM,
+    groundOf: (one) => on ?? (typeof tile.on === 'object' ? tile.on[one] : tile.on) ?? shared.grounds[0],
+    room: roomOf(params.get('room')),
     fills: params.get('fill') === '1',
   };
 }

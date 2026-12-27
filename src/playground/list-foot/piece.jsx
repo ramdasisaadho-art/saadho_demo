@@ -25,6 +25,8 @@ export default {
     vessels: 'A vessel for each year fills',
   },
   shows: '.foot-of-list__foot > *',
+  plays: ['at rest', '25 shown'],
+  tile: { state: 'at rest' },
   uses: { rests: '/study/talks?more=rests' },
   on: ['paper'],
   states: {

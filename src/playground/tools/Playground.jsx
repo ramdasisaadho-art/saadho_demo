@@ -10,8 +10,8 @@ import { onlyStudied } from './studied.js';
 import './playground.css';
 
 /**
- * /playground: at the left the pages of the site and the parts of the one that is open, at the right one part at a time, with all
- * that was made for it; or the page itself, with its parts outlined. Everything the address says: /playground/<piece> (look.js), /playground?page=talk.
+ * /playground: at the left the pages of the site and the parts of the one that is open, at the right one component at a time, with
+ * its alternatives; or the page itself, with its parts outlined. Everything the address says: /playground/<piece> (look.js), /playground?page=talk.
  */
 export default function Playground() {
   const address = useAddress();
@@ -51,18 +51,19 @@ export default function Playground() {
 
   const hasMap = !fills && (part ? part.at : !name);
   const map = hasMap ? <div className="map-slot" data-small={part ? '' : undefined} ref={setSlot} /> : null;
+  const where = part && <div className="piece__where">{map}</div>;
   return (
     <div className="playground" data-in={name || saidPage ? '' : undefined} data-fills={fills ? '' : undefined}>
       {!fills && <List page={page} part={part} />}
       <main id="main" className="playground__main" ref={main}>
         {part ? (
-          <PiecePlay piece={piece} part={part} address={address} map={map} />
+          <PiecePlay piece={piece} part={part} address={address} where={where} />
         ) : name ? (
           <p className="playground__none t-body" role="status">There is no piece called “{name}”: no folder src/playground/{name} with a piece.jsx in it.</p>
         ) : (
           <PageParts key={page} page={page} parts={parts} lit={lit} onPoint={point} map={map} />
         )}
-        {!fills && <PageMap key={`map of ${page}`} page={page} parts={outlined} part={part} slot={hasMap ? slot : null} lit={lit} onPoint={point} />}
+        {!fills && <PageMap key={`map of ${page}`} page={page} parts={outlined} part={part} piece={piece} slot={hasMap ? slot : null} lit={lit} onPoint={point} />}
       </main>
     </div>
   );

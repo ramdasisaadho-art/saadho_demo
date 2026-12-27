@@ -31,6 +31,7 @@ export default {
   tab: 'The next talk, on the film',
   names: { moon: 'His face in a round moon', dawn: 'Whole picture, title on it', leaf: 'Small picture beside the title' },
   uses: { moon: '/talks/the-mask-has-become-your-identity' },
+  plays: ['at rest', 'over'],
   on: ['paper'],
   states: { over: {}, 'at rest': { isOver: false }, ...Object.fromEntries(Object.keys(talks).slice(1).map((of) => [of, { of }])) },
   ways: [['at rest', 'over']],

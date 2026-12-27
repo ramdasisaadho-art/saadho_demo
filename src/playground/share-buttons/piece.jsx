@@ -45,6 +45,7 @@ export default {
     round: 'Round signs, words under',
     card: 'Two small cards',
   },
+  shows: '.doors-sheet',
   tile: { width: 440 },
   uses: { gold: '/talks/the-mask-has-become-your-identity' },
   on: ['paper', 'sand'],

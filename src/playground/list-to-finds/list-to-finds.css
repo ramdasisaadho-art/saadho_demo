@@ -4,8 +4,8 @@
      sheet      what is found stands on a paper that unrolls from under the header, over the films */
 .list-to-finds {
   display: grid;
-  gap: 14px;
-  max-width: 760px;
+  gap: 22px;
+  max-width: 620px;
   margin-inline: auto;
 }
 
@@ -32,28 +32,72 @@
   grid-area: 1 / 1;
 }
 
-.list-to-finds__count {
-  color: var(--ink-2);
-  padding-bottom: 8px;
-}
-
 .list-to-finds__films {
+  --shape: var(--paper-3);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px 20px;
+  gap: 22px 18px;
 }
 
-/* In the middle of a list: a row is cut by the header */
-.list-to-finds__films--list {
-  margin-top: -60px;
+.list-to-finds__films--found {
+  --shape: color-mix(in srgb, var(--ochre) 62%, var(--paper));
+}
+
+.list-to-finds__film {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  background: var(--shape);
+}
+
+.list-to-finds__line {
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--shape);
+}
+
+.list-to-finds__line:last-child {
+  width: 60%;
 }
 
 .list-to-finds__films > li {
   --after: 0ms;
+  --row: 0;
   display: grid;
   gap: 8px;
   align-content: start;
   transition: opacity var(--dur-quick) var(--ease-tone) var(--after);
+}
+
+/* Three rows, of two or of three */
+.list-to-finds__films > li:nth-child(n + 3) {
+  --row: 1;
+}
+
+.list-to-finds__films > li:nth-child(n + 5) {
+  --row: 2;
+}
+
+.list-to-finds__films > li:nth-child(n + 7) {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .list-to-finds__films {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .list-to-finds__films > li:nth-child(n) {
+    --row: 0;
+    display: grid;
+  }
+
+  .list-to-finds__films > li:nth-child(n + 4) {
+    --row: 1;
+  }
+
+  .list-to-finds__films > li:nth-child(n + 7) {
+    --row: 2;
+  }
 }
 
 [data-way='downward'] .list-to-finds__films--found > li {
@@ -66,7 +110,7 @@
 }
 
 /* What goes goes first, what comes comes after it */
-.list-to-finds:not([data-way='sheet']):not([data-finds]) :is(.list-to-finds__films--found > li, .list-to-finds__count),
+.list-to-finds:not([data-way='sheet']):not([data-finds]) .list-to-finds__films--found > li,
 .list-to-finds:not([data-way='sheet'])[data-finds] .list-to-finds__films--list > li {
   --after: 0ms;
   opacity: 0;
@@ -75,10 +119,6 @@
 .list-to-finds:not([data-way='sheet'])[data-finds] .list-to-finds__films--found > li,
 .list-to-finds:not([data-way='sheet']):not([data-finds]) .list-to-finds__films--list > li {
   transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--dur-quick) + var(--after));
-}
-
-.list-to-finds__count {
-  transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
 [data-way='sheet'] .list-to-finds__sheet {

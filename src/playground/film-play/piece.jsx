@@ -13,5 +13,5 @@ export default {
   states: { 'at rest': {}, near: { as: 'hover' }, pressed: { as: 'hover active' }, 'by keyboard': { as: 'focus-visible' }, 'watched in part': { done: 40 } },
   ways: [['at rest', 'near'], ['near', 'pressed'], ['near', 'at rest']],
   wide: true,
-  draw: ({ done }) => <div style={{ maxWidth: '36rem', marginInline: 'auto' }}><Film talk={talk} film={film} label="Play" done={done} soon /></div>,
+  draw: ({ done }) => <div style={{ maxWidth: '19rem', marginInline: 'auto' }}><Film talk={talk} film={film} label="Play" done={done} soon /></div>,
 };

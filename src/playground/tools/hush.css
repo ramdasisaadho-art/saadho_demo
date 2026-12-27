@@ -1,0 +1,37 @@
+/* What stands round a piece, as pale shapes (hush.js) */
+.stage {
+  --blank: color-mix(in srgb, var(--paper-3) 55%, var(--paper));
+}
+
+.stage--dark {
+  --blank: color-mix(in srgb, var(--cream-light) 12%, transparent);
+}
+
+[data-hushed],
+[data-hushed] *,
+[data-hushed] *::before,
+[data-hushed] *::after {
+  border-color: transparent !important;
+  background: none !important;
+  color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-hushed] :is(img, video, canvas, svg) {
+  visibility: hidden !important;
+}
+
+[data-hushed][data-blank],
+[data-hushed] [data-blank] {
+  border-radius: var(--r-sm);
+  background: var(--blank) !important;
+}
+
+/* A line of words is a bar, thinner than the line */
+[data-hushed] [data-blank='words'] {
+  width: fit-content;
+  text-decoration: none !important;
+  background: linear-gradient(var(--blank), var(--blank)) 0 50% / 100% 62% no-repeat !important;
+}

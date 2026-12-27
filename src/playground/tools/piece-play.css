@@ -1,138 +1,166 @@
-/* A part and the pieces made for it (PiecePlay.jsx) */
-.piece-head__back,
-.page-head__back {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  color: var(--ink-2);
+/* One component (PiecePlay.jsx): the thing, its place on the page and its alternatives, all in the window at once, with the
+   door to more about it under them */
+.piece {
+  display: grid;
+  grid-template: 'head where' auto 'play where' auto 'play others' minmax(0, 1fr) / minmax(0, 1fr) clamp(188px, 19vw, 290px);
+  gap: 0 30px;
+  height: calc(100dvh - 22px - var(--step) - 12px);
+  min-height: 560px;
 }
 
-.piece-head__what {
+.piece__play {
+  grid-area: play;
   display: flex;
-  gap: 24px;
-}
-
-.piece-head__words {
-  flex: 1;
+  flex-direction: column;
   min-width: 0;
+  min-height: 0;
 }
 
-.piece-head h1:focus,
+.piece__head {
+  grid-area: head;
+  min-width: 0;
+  padding-bottom: 16px;
+}
+
+.piece__head h1:focus,
 .page-head h1:focus {
   outline: 0;
 }
 
-.piece-head__about {
+.piece__about {
   margin-top: 2px;
   color: var(--ink-2);
 }
 
-.piece-head__facts {
+/* The pieces made for one part, as words on a line */
+.piece__tabs {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 18px;
-  margin-top: 8px;
-}
-
-.piece-head__size {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.piece-head__site {
-  margin-top: 6px;
-  color: var(--ink-2);
-}
-
-/* One alone has nothing between it and what it is */
-.piece-head {
-  margin-bottom: 18px;
-}
-
-/* The pieces, as words on a line; and how they are shown */
-.piece-tabs {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  border-bottom: 1px solid var(--line);
-}
-
-.piece-tabs__all {
-  display: flex;
-  gap: 15px;
-  min-width: 0;
-  margin-bottom: -1px;
+  gap: 20px;
+  margin-top: 12px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.piece-tabs__one {
-  padding-block: 8px;
+.piece__tab {
+  padding-bottom: 5px;
   border-bottom: 2px solid transparent;
   color: var(--ink-2);
   white-space: nowrap;
 }
 
-.piece-tabs__one:hover {
+.piece__tab:hover {
   color: var(--ink);
 }
 
-.piece-tabs__one[aria-current] {
+.piece__tab[aria-current] {
   border-color: var(--clay-600);
   color: var(--ink);
 }
 
-.piece-tabs__one:focus-visible {
+.piece__tab:focus-visible {
   outline-offset: -2px;
 }
 
-.piece-tabs__count {
-  padding-block: 8px;
+.piece__where {
+  grid-area: where;
+  /* Two lines of where it leads (PageMap.jsx) */
+  padding-bottom: 60px;
 }
 
-.piece-tabs > .pills {
-  flex: none;
-  margin-bottom: 5px;
-}
-
-.piece-play {
-  flex: 1;
-  min-width: 0;
-  padding-bottom: 28px;
-}
-
-.piece-play[data-fills] {
-  display: flex;
-  min-height: 0;
-  margin-inline: calc(-1 * var(--side));
+.piece__where:empty {
   padding: 0;
 }
 
+.piece > .alternatives {
+  grid-area: others;
+}
+
+.piece__stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.piece__stage > .close-up {
+  flex: 1;
+  border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.piece__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.piece__again {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--step);
+  color: var(--clay-600);
+}
+
+.piece__again:hover {
+  color: var(--clay-700);
+}
+
+.piece__sign {
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: currentcolor;
+}
+
+.piece__label {
+  /* Two lines of a note: one shorter doesn't move the thing */
+  min-height: 5.4em;
+  margin-top: 12px;
+}
+
+.piece__version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.piece__note {
+  max-width: 40em;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.piece__leads {
+  margin-top: 4px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* The piece alone in the window */
+.piece[data-fills] {
+  display: flex;
+  height: calc(100dvh - 30px);
+}
+
+.piece[data-fills] > .piece__play {
+  flex: 1;
+}
+
 @media (max-width: 700px) {
-  .piece-head__what {
-    gap: 14px;
+  .piece {
+    grid-template: 'head where' auto 'play play' minmax(0, 1fr) 'others others' auto / minmax(0, 1fr) 148px;
+    gap: 0 18px;
+    min-height: 780px;
   }
 
-  .piece-tabs {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    border: 0;
+  .piece__where {
+    padding-bottom: 50px;
   }
 
-  .piece-tabs__all {
-    margin-inline: calc(-1 * var(--side));
-    padding-inline: var(--side);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .piece-tabs > .pills {
-    align-self: flex-start;
+  .piece > .alternatives {
+    margin-top: 2px;
   }
 }

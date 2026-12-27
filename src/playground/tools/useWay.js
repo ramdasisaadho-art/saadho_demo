@@ -8,11 +8,11 @@ const pause = (time) => new Promise((then) => setTimeout(then, time));
 
 /**
  * Plays the way between two states: the first at once, then the second as it would come on the page;
- * and again with every `again()`, or over and over. Stopped, it is held at its first moment for the
+ * and again with every `again()`, as another version comes (`of`), or over and over. Stopped, it is held at its first moment for the
  * slider (time.js).
  * Returns { state, again, isGoing }: the state it is in just now, null with no way to play; isGoing.current: it is on its way.
  */
-export function useWay({ way, isOver, isStopped }) {
+export function useWay({ way, isOver, isStopped, of }) {
   const [state, setState] = useState(null);
   const [turn, setTurn] = useState(0);
   const isGoing = useRef(false);
@@ -43,6 +43,6 @@ export function useWay({ way, isOver, isStopped }) {
     return () => {
       isLeft = true;
     };
-  }, [way, isOver, isStopped, turn]);
+  }, [way, isOver, isStopped, of, turn]);
   return { state: way && (state ?? way.split('.')[0]), again: useCallback(() => setTurn((n) => n + 1), []), isGoing };
 }
