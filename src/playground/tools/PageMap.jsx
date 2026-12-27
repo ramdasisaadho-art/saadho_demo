@@ -81,7 +81,7 @@ export function PageMap({ page, parts, part, piece, slot, lit, onPoint }) {
       </div>
       {part && (
         <a className="page-map__to t-meta" href={there} onClick={() => leaveWord(there, wordOf(part))} style={{ paddingTop: place.height + 6 }}>
-          See it on “{PAGES[pageOf(there)].name}”<span className="playground__quiet">{part.seen && `, ${part.seen}`}</span>
+          See it on “{PAGES[pageOf(there)].name}”<span className="page-map__seen playground__quiet">{part.seen && `, ${part.seen}`}</span>
         </a>
       )}
     </div>

@@ -41,11 +41,12 @@ export function Alternatives({ piece, look, hrefOf, again }) {
 }
 
 function Alternative({ piece, version, look, isShown, to, onShape }) {
+  // The one that is large plays there
   const [hasPointer, setPointer] = useState(false);
   return (
     <li className="alternatives__one">
       <a className="alternatives__to" {...to} aria-current={isShown || undefined} onPointerEnter={(e) => e.pointerType === 'mouse' && setPointer(true)} onPointerLeave={() => setPointer(false)}>
-        <CloseUp piece={piece} version={version} look={{ ...look, state: look.ownState }} isPicture hasPointer={hasPointer} inset={7} onShape={onShape} className="alternatives__picture" />
+        <CloseUp piece={piece} version={version} look={{ ...look, state: look.ownState }} isPicture hasPointer={hasPointer && !isShown} inset={7} onShape={onShape} className="alternatives__picture" />
         <span className="alternatives__name t-meta" data-site={standingOf(piece, version).status === ON_SITE || undefined}>
           {nameOfVersion(piece, version)}{isNew(piece, version) && <span className="playground__new"> new</span>}
         </span>

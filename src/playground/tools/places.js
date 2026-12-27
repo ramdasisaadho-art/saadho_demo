@@ -23,7 +23,7 @@ export const PAGES = {
       newest: { name: 'Newest talk, large', about: 'The first film over the list, and how much it says of itself.', at: '[data-part="card"] .face--lead, [data-part="card"] article' },
       card: { name: 'Card in the list', about: 'One talk among the others: closed, and as it opens.', at: '[data-part="card"] .card-details:not(.face--lead)', study: 'talks.card' },
       'play-sign': { name: 'Play sign on a film', about: 'The round sign in the corner of a film’s picture.', at: '[data-part="card"] .film__sign' },
-      foot: { name: 'Foot of the list', about: 'How one goes on to older talks.', at: '.more-foot', study: 'talks.more' },
+      foot: { name: 'Foot of the list', about: 'How one goes on to older talks.', at: '.foot-rests, .more-foot', study: 'talks.more' },
       pill: { name: 'Search pill in header', about: 'What stays at the top once one has scrolled, and its search field.', at: '.pebble__edge', seen: 'after scrolling', scroll: 1500, study: 'talks.bar' },
       found: { name: 'Search result', about: 'One talk that a search found, and what in it matched.', at: '[data-part="found"] article', seen: 'while searching', address: '/talks?q=anger', study: 'talks.found' },
       change: { name: 'From list to results', about: 'How the films give way to what was found.', at: '[data-part="found"]', seen: 'while searching', address: '/talks?q=anger' },
@@ -83,7 +83,7 @@ export const FIRST_PAGE = Object.keys(PAGES)[0];
 
 /** The page of the playground for an address of the site, or of its study: '/study/talks/…' is one talk. */
 export function pageOf(pathname) {
-  const path = pathname.replace(/^\/study(?=\/)/, '').replace(/\/$/, '');
+  const path = pathname.replace(/[?#].*/, '').replace(/^\/study(?=\/)/, '').replace(/\/$/, '');
   return Object.keys(PAGES).find((key) => PAGES[key].isAt?.test(path)) ?? 'every';
 }
 

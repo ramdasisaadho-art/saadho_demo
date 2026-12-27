@@ -20,7 +20,7 @@ const SHADOW = 24;
 /** A small thing is drawn larger: narrower than so many px, so many times. */
 const LARGER = [[120, 3], [260, 2]];
 /** What would have to be smaller than NEARLY to be seen whole stays readable, and scrolls. */
-const NEARLY = 0.42;
+const NEARLY = 0.36;
 const READABLE = 0.5;
 const TIMES = { 2: 'Two', 3: 'Three' };
 
@@ -75,7 +75,7 @@ export function CloseUp({ piece, version, look, address, isPicture = false, hasP
   const most = look.room === REAL ? 1 : larger;
   const across = room ? Math.min(most, (room.width - (isAcross ? 0 : 2 * inset)) / cut.wide) : 0;
   const whole = room ? Math.min(across, (room.height - 2 * inset) / cut.tall) : 0;
-  const scale = isPicture || whole > NEARLY ? whole : Math.min(across, READABLE);
+  const scale = isPicture || screen || whole > NEARLY ? whole : Math.min(across, READABLE);
   // Alone in its frame it is not cut at all: its light goes as far as it goes
   const isCut = Boolean(piece.shows);
   const air = isCut && wide !== 'page' ? Math.min(inset, SHADOW) : 0;

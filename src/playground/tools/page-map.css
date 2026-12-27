@@ -100,4 +100,9 @@
     position: static;
     max-height: none;
   }
+
+  /* The rest is seen in the picture */
+  .page-map__seen {
+    display: none;
+  }
 }
