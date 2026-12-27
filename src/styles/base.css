@@ -126,7 +126,10 @@ ol {
      .t-heading          an item's name: a sheet's or a card's title, a step's, a
                          question (and any heading without a role)
      .t-heading-l        the name on a feature card (the carousel's six gifts)
-     .t-highlight        the serif line the paragraphs turn on (20px)
+     .t-heading-s        a second name under a heading, in the sans (what a session is)
+     .t-highlight        the serif line the paragraphs turn on (20px), and what one writes in
+                         a form in sentences
+     .t-highlight-l      a page's last words
      .t-body-l           what a feature card says (20)
      .t-author           the author's name under a quote
      .t-statement-l…xs   light serif lines that should be felt: a quote, a felt line;
@@ -137,6 +140,7 @@ ol {
      .t-meta             small secondary text: hints, times, field names
      .t-label            small letterspaced capitals, for things you act on and small titles
      .t-strong           the sans at its strong weight, on a small word you act on
+     .t-hindi            beside a role: a passage in Devanagari
    No italics, no coloured highlights inside text. Roles carry no colour: that is the
    component's, from what lies beneath.
    ========================================================= */
@@ -149,6 +153,7 @@ ol {
 .t-heading,
 .t-heading-l,
 .t-highlight,
+.t-highlight-l,
 :where(h1, h2, h3, h4),
 .t-statement-l,
 .t-statement-m,
@@ -164,6 +169,7 @@ ol {
 .t-title-s,
 .t-heading,
 .t-heading-l,
+.t-heading-s,
 :where(h1, h2, h3, h4) {
   text-wrap: balance;
 }
@@ -172,11 +178,13 @@ ol {
 .t-statement-m,
 .t-statement-s,
 .t-statement-xs,
-.t-highlight {
+.t-highlight,
+.t-highlight-l {
   text-wrap: pretty;
 }
 
 /* The sans roles: its face, without the serif's axes (they inherit, e.g. a label inside a name) */
+.t-heading-s,
 .t-lede,
 .t-body,
 .t-body-l,
@@ -226,11 +234,25 @@ ol {
   letter-spacing: var(--type-heading-l-track);
 }
 
+.t-heading-s {
+  font-size: var(--type-heading-s-size);
+  font-weight: var(--type-heading-s-weight);
+  line-height: var(--type-heading-s-lh);
+  letter-spacing: var(--type-heading-s-track);
+}
+
 .t-highlight {
   font-size: var(--type-highlight-size);
   font-weight: var(--type-highlight-weight);
   line-height: var(--type-highlight-lh);
   letter-spacing: var(--type-highlight-track);
+}
+
+.t-highlight-l {
+  font-size: var(--type-highlight-l-size);
+  font-weight: var(--type-highlight-l-weight);
+  line-height: var(--type-highlight-l-lh);
+  letter-spacing: var(--type-highlight-l-track);
 }
 
 .t-statement-l {
@@ -316,6 +338,13 @@ ol {
 strong,
 .t-strong {
   font-weight: var(--type-strong-weight);
+}
+
+.t-hindi {
+  font-family: var(--font-devanagari);
+  font-size: var(--type-hindi-size);
+  font-weight: var(--type-hindi-weight);
+  line-height: var(--type-hindi-lh);
 }
 
 .muted {

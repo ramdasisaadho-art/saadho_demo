@@ -16,11 +16,8 @@
   overflow-x: clip;
 }
 
-/* The head keeps a reading column, though the row below it is wider */
+/* The icons stand closer under the title than a section's head usually leaves its content */
 .list-carousel__head {
-  max-width: var(--measure);
-  margin-inline: auto;
-  /* The icons stand closer under the title than a section's head usually leaves its content */
   margin-bottom: var(--section-item-gap);
 }
 
@@ -183,21 +180,16 @@
   }
 }
 
-/* Its name in the serif's heading, and its sentence under it in the body's sans, at the
-   gap every item on the page keeps between the two */
+/* Its name in the serif's heading, and its sentence under it in the body's sans (section-item.css) */
 .list-carousel__lead {
   color: var(--section-ink);
 }
 
 .list-carousel__name {
-  margin: 0 0 var(--section-text-gap);
   color: var(--section-accent);
-  text-wrap: balance;
 }
 
 .list-carousel__text {
-  margin: 0;
-  color: var(--section-ink-2);
   text-wrap: balance;
 }
 

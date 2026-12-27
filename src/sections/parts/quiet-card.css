@@ -1,0 +1,7 @@
+/* A quiet card on a section: a hairline and a tint of the section's own ink, so it is the same on every
+   ground. Its margin is the design's */
+:where(.quiet-card) {
+  border: 1px solid var(--section-line);
+  border-radius: var(--r-lg);
+  background: var(--section-tint);
+}

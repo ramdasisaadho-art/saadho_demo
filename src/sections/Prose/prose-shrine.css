@@ -16,7 +16,7 @@
   --shrine-slot: calc(var(--shrine-w) * var(--shrine-shape) * var(--shrine-subject));
   /* A letter is held in the hand: our words run narrower than the page's reading column, his a
      little wider than ours */
-  --letter-w: 28em;
+  --letter-w: var(--measure-letter);
   --voice-w: 36em;
   /* The painting lies behind everything in the section and is cut at its edges */
   isolation: isolate;
@@ -55,15 +55,10 @@
   max-width: var(--letter-w);
   margin-inline: auto;
   text-align: center;
-  color: var(--section-ink-2);
 }
 
 .prose-shrine--wide {
   --letter-w: var(--voice-w);
-}
-
-.prose-shrine__body > * + * {
-  margin-top: var(--section-para-gap);
 }
 
 /* Text set on an axis wraps into even lines, or a lone word hangs off the middle */

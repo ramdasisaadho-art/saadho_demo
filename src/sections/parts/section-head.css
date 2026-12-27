@@ -1,12 +1,20 @@
 /* The head of a content section (SectionHead.jsx). Colours come from the section around it
    (section.css), so the same head reads on paper, sand and night. */
 
-.section-head {
+:where(.section-head) {
   margin-bottom: var(--section-head-gap);
 }
 
-.section-head--center {
+/* Centred, it keeps a reading column, however wide what it opens is laid */
+:where(.section-head--center) {
+  max-width: var(--measure);
+  margin-inline: auto;
   text-align: center;
+}
+
+/* …unless its title or opening line should run on one line where there is room (`wide`) */
+:where(.section-head--wide) {
+  max-width: none;
 }
 
 /* A mark under the title (a stroke, an ornament, a strip): one gap above it, whatever it is, and,
@@ -15,7 +23,7 @@
   margin-top: var(--section-mark-gap-above);
 }
 
-.section-head--marked {
+:where(.section-head--marked) {
   margin-bottom: var(--section-mark-gap-below);
 }
 

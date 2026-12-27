@@ -26,7 +26,7 @@
 .carousel-controls__dot {
   position: relative;
   width: calc(var(--dot) + 16px);
-  height: 44px;
+  height: var(--tap);
   padding: 0;
   border: 0;
   background: transparent;

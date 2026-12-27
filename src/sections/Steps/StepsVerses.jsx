@@ -9,6 +9,7 @@ import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { Lamplight } from '#sections/parts/Lamplight.jsx';
 import { NightPainting } from '#sections/parts/NightPainting.jsx';
 import { useWalk } from './useWalk.js';
+import '#sections/parts/section-item.css';
 import './steps-verses.css';
 
 /**
@@ -74,11 +75,11 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, steps, cta, no
                   <p className={cx('steps-verses__when t-label', read && 'is-read')}>{s.label}</p>
                 )}
                 {night && lone ? (
-                  <h2 className="steps-verses__title t-title-s" id={headingId(id)}>{s.title}</h2>
+                  <h2 className="steps-verses__title section-item__name t-title-s" id={headingId(id)}>{s.title}</h2>
                 ) : (
-                  <h3 className="steps-verses__title t-heading">{s.title}</h3>
+                  <h3 className="steps-verses__title section-item__name t-heading">{s.title}</h3>
                 )}
-                {s.text && <p className={cx('steps-verses__text', night ? 't-body-l' : 't-body')}>{s.text}</p>}
+                {s.text && <p className={cx('section-item__words', night ? 't-body-l' : 't-body')}>{s.text}</p>}
               </li>
             );
           })}

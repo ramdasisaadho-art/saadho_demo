@@ -66,7 +66,7 @@
 /* After a section whose foot runs on into it (Section's `runsOn`: a painting already dissolving
    into its surface), the breath between them is there: it keeps half its top padding */
 :where(.page-part):has(.program-section--runs-on) + :where(.page-part) .program-section {
-  padding-top: calc(var(--section-y) / 2);
+  padding-top: var(--section-y-half);
 }
 
 /* After anything but the paper, the night reaches a pixel up, under whatever ends above it.

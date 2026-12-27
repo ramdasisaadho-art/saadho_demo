@@ -42,7 +42,7 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
 
   return (
     <Section id={id} surface={surface} column={false} foot={backdrop} className={cx('gallery-cards', backdrop && 'gallery-cards--painted')}>
-      <SectionHead className="gallery-cards__head" align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
+      <SectionHead align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
       <div className="gallery-cards__gallery">
         <ol
           ref={row}

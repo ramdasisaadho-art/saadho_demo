@@ -29,7 +29,7 @@ export function ScheduleDays({ id, eyebrow, title, titleEm, zone, batches, batch
   );
   return (
     <Section id={id} column={false} className="schedule-days">
-      <SectionHead className="schedule-days__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" mark={<TitleMark name="rule-m" />} />
+      <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" mark={<TitleMark name="rule-m" />} />
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (
@@ -37,7 +37,7 @@ export function ScheduleDays({ id, eyebrow, title, titleEm, zone, batches, batch
               {s.day && <p className="schedule-days__day t-label">{s.day}</p>}
               <p className="schedule-days__when t-heading">{formatDays(s.on)}</p>
               <ScheduleTime className="schedule-days__time" session={s} zone={zone} />
-              <h3 className="schedule-days__name t-heading">{s.name}</h3>
+              <h3 className="schedule-days__name t-heading-s">{s.name}</h3>
               {s.text && <p className="schedule-days__text t-body">{s.text}</p>}
             </li>
           ))}

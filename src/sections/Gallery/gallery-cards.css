@@ -17,11 +17,6 @@
   padding-bottom: calc(var(--foot-band) * var(--foot-room));
 }
 
-.gallery-cards__head {
-  max-width: var(--measure);
-  margin-inline: auto;
-}
-
 .gallery-cards__gallery {
   /* A card's width: three fifths of an upright screen, so a sliver of each neighbour shows */
   --card-w: 62cqw;

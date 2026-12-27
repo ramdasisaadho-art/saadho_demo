@@ -18,7 +18,7 @@
   --mark-h: 18px;
   --dot: 11px;
   /* From the line to the label under it (a row), or from the marks to the words (stacked) */
-  --mark-gap: 24px;
+  --mark-gap: var(--section-flow-gap);
   /* Air between a stroke's tapering end and a mark, so each step stands as a station */
   --leg-gap: 10px;
   /* The stroke's breadth, the brush's taper drawn out along it (geometry) */
@@ -28,12 +28,6 @@
   /* One stroke from a mark to the next; steps reached together follow each other this far
      apart, so each mark is put down as its stroke arrives */
   --pace: calc(var(--dur-draw) * 2);
-}
-
-/* The opening line keeps a reading measure */
-.process-line__head {
-  max-width: var(--measure);
-  margin-inline: auto;
 }
 
 .process-line__steps {
@@ -54,7 +48,7 @@
   --foot-band: 100%;
   /* The painting's sky dissolves in at its top and is the breath after the section before, so
      half the usual top padding, as a section that runs on into the next keeps (Section) */
-  padding-block: calc(var(--section-y) / 2) var(--section-y);
+  padding-block: var(--section-y-half) var(--section-y);
 }
 
 .process-line__label,
@@ -75,7 +69,8 @@
 }
 
 .process-line__text {
-  margin-top: calc(var(--section-text-gap) * 1.5);
+  /* An item's gap as the eye sees it elsewhere, now that the lines have no air of their own */
+  margin-top: var(--section-flow-gap);
   color: var(--section-ink-2);
   text-wrap: pretty;
 }

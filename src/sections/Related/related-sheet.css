@@ -72,19 +72,6 @@
 
 .related-sheet__name {
   margin-top: var(--section-eyebrow-gap);
-  text-wrap: balance;
-}
-
-.related-sheet__lede {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink-2);
-  text-wrap: pretty;
-}
-
-.related-sheet__text {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink-2);
-  text-wrap: pretty;
 }
 
 .related-sheet__body {

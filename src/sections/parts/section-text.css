@@ -1,0 +1,10 @@
+/* A run of paragraphs in a section: `section-text` round them, each in its role (t-body). A section that
+   says otherwise (its width, its axis, the ink of one line) does so on a class of its own.
+   The gap is a plain class, not :where(): base.css takes every paragraph's margin away, and would win */
+:where(.section-text) {
+  color: var(--section-ink-2);
+}
+
+.section-text > * + * {
+  margin-top: var(--section-para-gap);
+}

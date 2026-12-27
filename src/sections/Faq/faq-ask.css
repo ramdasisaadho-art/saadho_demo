@@ -17,7 +17,7 @@
   /* The margin of paper round the card's words, which is also the room either side of a
      question's words in its chip: the words of the card and of the questions start on the
      same line from their edges */
-  --ask-pad: clamp(24px, 24px + 4 * var(--type-grow), 28px);
+  --ask-pad: var(--card-pad);
   /* A page turning: the old words lift away quickly; once they have mostly gone, the new
      question rises into place, slowly, and its answer a breath after it */
   --ask-rise: 10px;
@@ -158,15 +158,9 @@
 }
 
 /* The question at the head of the page, where the eye lands when it turns; the answer under
-   it. */
-.faq-ask__q {
-  color: var(--section-ink);
-}
-
+   it (section-item.css) */
 .faq-ask__a {
   max-width: var(--measure);
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink-2);
 }
 
 /* ---------- The questions ---------- */
@@ -190,7 +184,7 @@
   --chip-pad: var(--ask-pad);
   display: flex;
   align-items: flex-start;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 12px var(--chip-pad);
   border: 1px solid var(--section-line);
   border-radius: var(--r-lg);
@@ -256,15 +250,6 @@
 
 .faq-ask__entry + .faq-ask__entry {
   border-top: 1px solid var(--ask-rule);
-}
-
-.faq-ask__entry-q {
-  color: var(--section-ink);
-}
-
-.faq-ask__entry-a {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink-2);
 }
 
 /* ---------- A laptop: the card on one side, holding its place; the chips in a column on

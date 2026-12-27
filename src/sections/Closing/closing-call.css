@@ -7,7 +7,7 @@
    off again; the quiet line under it as close as a section's note is to its call */
 
 .closing-call {
-  padding-block: var(--section-y) calc(var(--section-y) * 0.5);
+  padding-block: var(--section-y) var(--section-y-half);
   text-align: center;
   color: var(--ink);
 }
@@ -30,9 +30,6 @@
   margin-top: var(--section-item-gap);
   max-width: var(--measure);
   color: var(--ink-2);
-  /* A vow said to oneself: upright, in the page's serif, a size above the paragraph's highlight */
-  font-family: var(--font-serif);
-  font-size: var(--type-heading-size);
   text-wrap: balance;
 }
 

@@ -2,7 +2,7 @@
 
 /* Further from the step's text than its own parts are from each other */
 .process-figure:not(:first-child) {
-  margin-top: calc(var(--section-text-gap) * 1.5);
+  margin-top: var(--section-flow-gap);
 }
 
 /* A line of its own that holds only the stroke, so the stroke follows the text's alignment */

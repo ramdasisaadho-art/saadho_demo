@@ -50,7 +50,7 @@
 
 /* The name between the brush's two strokes (StrokesAround), drawn out from it once read */
 .verse-chant__name {
-  --strokes-gap: 14px;
+  --strokes-gap: var(--quote-name-gap);
   margin-top: var(--quote-name-gap);
   text-align: center;
 }

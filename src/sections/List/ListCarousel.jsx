@@ -11,6 +11,7 @@ import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { useDeck } from '#sections/parts/useDeck.js';
 import '#sections/parts/deck.css';
+import '#sections/parts/section-item.css';
 import './list-carousel.css';
 
 /**
@@ -54,8 +55,8 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
                     <GoldDust lit={lit} seed={i} />
                   </span>
                 )}
-                {item.name && <h3 className="list-carousel__name t-heading-l">{withAccent(item.name, item.lead, 'list-carousel__lead')}</h3>}
-                <p className="list-carousel__text t-body-l">{item.text}</p>
+                {item.name && <h3 className="list-carousel__name section-item__name t-heading-l">{withAccent(item.name, item.lead, 'list-carousel__lead')}</h3>}
+                <p className="list-carousel__text section-item__words t-body-l">{item.text}</p>
               </li>
             );
           })}

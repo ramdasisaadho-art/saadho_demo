@@ -9,6 +9,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { Lamplight } from '#sections/parts/Lamplight.jsx';
 import { Invocation } from './Invocation.jsx';
+import '#sections/parts/section-text.css';
 import './mantra-mandala.css';
 
 // Beads of the mala between two syllables on the ring
@@ -154,7 +155,7 @@ export function MantraMandala({ id, eyebrow, title, titleEm, intro, syllables, o
           {meanings}
         </div>
         {body.length > 0 && (
-          <div className="mantra-mandala__body">
+          <div className="mantra-mandala__body section-text">
             {/* The first paragraph in the sans; any after it (the line that closes the words) in the serif */}
             {body.map((p, i) => (
               <p key={i} className={i > 0 ? 't-highlight' : 't-lede'}>
