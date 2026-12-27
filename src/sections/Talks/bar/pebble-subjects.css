@@ -22,6 +22,11 @@
   mask-image: linear-gradient(transparent, #000 8px calc(100% - 32px), transparent);
 }
 
+/* As it folds from its full width the edge comes over the topics soon: they have gone before that */
+.pebble-subjects:not([data-small]) > .pebble-subjects__places {
+  --goes: 190ms;
+}
+
 .pebble-subjects__places::-webkit-scrollbar {
   display: none;
 }
@@ -36,5 +41,11 @@
 .pebble-subjects__foot {
   --comes: 260ms;
   flex: none;
+  width: max-content;
   padding: 0 var(--pad) 8px;
+}
+
+/* In the middle with the places, until one is open */
+[data-small] > .pebble-subjects__foot {
+  margin-inline: auto;
 }

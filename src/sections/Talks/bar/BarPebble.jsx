@@ -37,7 +37,7 @@ const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays }
  * paper's, the words riding on its left edge; from the one to the other it changes shape without closing; and it folds
  * back the same way. The page behind stays as it is.
  *   years     every year, its months, a few of its films (PebbleYears)
- *   subjects  every subject (PebbleSubjects)
+ *   subjects  every subject (PebbleSubjects); it says `data-small` while a smaller paper is enough for it
  *   ways      the language and the length (PebbleWays)
  *   search    no paper: the pebble only gets wider. The words give way to the field behind the magnifier (PebbleField).
  *             What is found stands in the page (useFindsPlace). As one goes on into it, the pebble folds to the words
