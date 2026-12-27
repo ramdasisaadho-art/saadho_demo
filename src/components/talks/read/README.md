@@ -103,7 +103,7 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key.
 - The colours are the painting's: `sheet/skies.css`. The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`):
-  the valley. Those of dusk, and the piece of the valley in the door of the study `plain`, come from `src/studies/StudyTalk.astro`.
+  the valley. Those of dusk come from `src/studies/StudyTalk.astro`.
 - `useSteps`: from sentence to sentence by a finger, the wheel or a press; `useWordLight`: the light on the word being said.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser

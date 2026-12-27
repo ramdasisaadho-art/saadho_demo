@@ -293,6 +293,7 @@
 /* Without script all that is said stands on the page, at the leaf's whole width: one thing under another */
 @media (scripting: none) {
   .about-book.has-two,
+  .about-book__left,
   .about-book__right {
     display: block;
   }

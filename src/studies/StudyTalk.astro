@@ -28,12 +28,7 @@ const { page, said, content } = Astro.props;
 const { theme, marks } = page;
 // What a talk is read under at dusk: the valley of the talks' head and its night
 const { about, daybreak, thread } = (await getEntry('talksPage', 'talks')).data;
-const skies = {
-  ...content.words.skies,
-  // The piece of the valley in the small window of `plain` (talk/about/ReadDoor.jsx)
-  valley: { ...content.words.skies.valley, door: await paintingNamed('valley-door') },
-  dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night },
-};
+const skies = { ...content.words.skies, dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night } };
 const words = { ...content.words, about, skies, thread };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
 const entries = await getCollection('talks');
