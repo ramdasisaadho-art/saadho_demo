@@ -1,0 +1,125 @@
+/* The valley from day to night (ValleyNight.jsx). It fills what it is put into, which is `position: relative` (or fixed), and what is
+   to stand over it comes after it.
+   What it is put into may say
+     --peaks    how far over the foot of that room the snow peaks begin; 60cqh, of its height
+     --middle   what part of the painting is in the middle of the room, where it is narrower than the painting: 0.52; the hall is at 0.65 */
+.valley-night {
+  /* The painting: its shape, how far down it the peaks begin, and how much of it there is at most from there to the room's foot */
+  --shape: calc(840 / 2880);
+  --begins: 0.25;
+  --shows: 0.72;
+  --rise: var(--peaks, 60cqh);
+  --high: max(100cqw * var(--shape), var(--rise) / var(--shows));
+  --across: calc(var(--high) / var(--shape));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: var(--paper-painted);
+  pointer-events: none;
+}
+
+.valley-night__ground {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.valley-night__painting {
+  position: absolute;
+  bottom: calc(var(--rise) - (1 - var(--begins)) * var(--high));
+  left: clamp(100cqw - var(--across), 50cqw - var(--middle, 0.52) * var(--across), 0px);
+  width: var(--across);
+  aspect-ratio: 2880 / 840;
+  /* It comes as a whole: on a slow line its sky would be there before its hills */
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+.valley-night.is-there > .valley-night__painting {
+  opacity: 1;
+}
+
+@media (scripting: none) {
+  .valley-night__painting {
+    opacity: 1;
+  }
+}
+
+/* Every picture in its place, as paint/make.mjs cuts them: in 2880ths of the width, 840ths of the height */
+.valley-night__painting > *,
+.valley-night__lamp > * {
+  position: absolute;
+  left: calc(var(--x, 0) / 2880 * 100%);
+  top: calc(var(--y, 0) / 840 * 100%);
+  width: calc(var(--w, 2880) / 2880 * 100%);
+  height: calc(var(--h, 840) / 840 * 100%);
+}
+
+.valley-night__stars {
+  --h: 288;
+}
+
+/* Wider than the painting by as much as the clouds drift (hours.js), or they would end before its left edge. And it cuts off the first
+   rows of its pictures, which are bare: where they end between two pixels each is only half there, and all of them would be seen, as a line */
+.valley-night__sky {
+  --x: -18;
+  --y: 24;
+  --w: 2898;
+  --h: 360;
+  overflow: hidden;
+}
+
+/* Its middle is at 364 113, and there is a tenth of it round it */
+.valley-night__moon {
+  --x: 335;
+  --y: 83.8;
+  --w: 58;
+  --h: 58;
+}
+
+.valley-night__peaks {
+  --y: 204;
+  --h: 224;
+}
+
+.valley-night__land {
+  --y: 264;
+  --h: 576;
+}
+
+.valley-night__glow {
+  --x: 1276;
+  --y: 448;
+  --w: 1176;
+  --h: 392;
+}
+
+.valley-night__hall {
+  --x: 1704;
+  --y: 500;
+  --w: 372;
+  --h: 164;
+}
+
+/* Each is a layer of its own from the start: if it became one only as it begins to move it would be drawn anew then, and be seen to */
+.valley-night__painting img {
+  max-width: none;
+  will-change: opacity;
+}
+
+.valley-night__sky {
+  will-change: translate;
+}
+
+/* The moments of a plane lie over one another */
+:is(.valley-night__sky, .valley-night__peaks, .valley-night__land) > img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.valley-night__sky > img {
+  height: calc(384 / 360 * 100%);
+}
