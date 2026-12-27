@@ -296,15 +296,11 @@
   @media (prefers-reduced-motion: no-preference) {
     .goes-up .find-daybreak__dock {
       position: sticky;
-      z-index: var(--z-header);
+      z-index: var(--z-header-line);
       top: calc(var(--bar-mid) - var(--field-h) / 2 + var(--raised));
-      transition: none;
+      transition: z-index var(--z-header-line-t);
     }
   }
-}
-
-:root:has(.nav:is(.nav--panel, .nav--menu)) .find-daybreak__dock {
-  z-index: 1;
 }
 
 .find-daybreak__mark {

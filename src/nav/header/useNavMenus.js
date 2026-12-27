@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDismiss } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { cx } from '#lib/cx.js';
+import { useNavPlace } from '#nav/useNavGives.js';
 
 /* Hover intent: deliberate pauses (not animation timings), so a pointer passing over
    the bar doesn't flash panels open, and a slip off the edge doesn't snap one shut */
@@ -53,6 +54,13 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
 
   const close = useCallback(() => setShown(null), []);
   useDismiss(rootRef, openKey !== null, close);
+  // What a page has put in the header's line (useNavPlace) is the page's: a press on it is one outside as well
+  const place = useNavPlace();
+  useEffect(() => {
+    if (!place || openKey === null) return;
+    place.addEventListener('pointerdown', close);
+    return () => place.removeEventListener('pointerdown', close);
+  }, [place, openKey, close]);
 
   const panelOpen = panelKeys.includes(openKey);
 
