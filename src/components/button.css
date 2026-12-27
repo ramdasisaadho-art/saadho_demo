@@ -25,7 +25,7 @@
     color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
     box-shadow var(--dur) var(--ease),
-    opacity 360ms var(--ease-tone),
+    opacity var(--dur-draw) var(--ease-tone),
     transform var(--dur-release) var(--ease);
 }
 
@@ -268,7 +268,7 @@
   transform-origin: 0 1.5px;
   /* flat (not 0: a flat-to-nothing transform would hide the line) */
   transform: scaleY(0.001);
-  transition: transform 760ms cubic-bezier(0.3, 2, 0.45, 1);
+  transition: transform 760ms var(--ease-spring);
 }
 
 .btn--text .ink-line .l-base {
@@ -292,7 +292,7 @@
 
 .btn--text:active .ink-line g {
   transform: none;
-  transition: transform 120ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  transition: transform var(--dur-go) var(--ease);
 }
 
 .btn--text:focus-visible {
@@ -348,9 +348,9 @@
   visibility: hidden;
   transform: translateY(calc(7px * var(--motion)));
   transition:
-    opacity 200ms var(--ease-tone),
-    transform 200ms var(--ease-tone),
-    visibility 0s linear 200ms;
+    opacity var(--dur-quick) var(--ease-tone),
+    transform var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
 }
 
 .btn__face.is-on {
@@ -358,7 +358,7 @@
   visibility: visible;
   transform: none;
   transition:
-    opacity 420ms var(--ease-tone) 160ms,
-    transform 520ms var(--ease) 160ms,
+    opacity var(--dur-fold) var(--ease-tone) 160ms,
+    transform var(--dur-slow) var(--ease) 160ms,
     visibility 0s;
 }

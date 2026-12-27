@@ -51,7 +51,7 @@
   left: calc(var(--content-left) + var(--list-w));
   /* Its pace: it waits for the fold to pass beneath it, so its blend never lands on the
      page; the zoom starts a touch earlier, the colour (--bloom-delay, on .nav) just after */
-  --photo-in: 900ms var(--ease-tone) calc(var(--enter) + 40ms);
+  --photo-in: var(--dur-bloom) var(--ease-tone) calc(var(--enter) + 40ms);
   --photo-out: 220ms var(--ease-tone);
   --settle-delay: calc(var(--enter) - 60ms);
   /* Short feathered edges only: about 200px where it meets the list, a thin feather
@@ -94,7 +94,7 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 560ms var(--ease-tone) calc(var(--enter) + var(--i, 0) * var(--stagger)),
+    opacity var(--dur-slow) var(--ease-tone) calc(var(--enter) + var(--i, 0) * var(--stagger)),
     transform 800ms var(--ease) calc(var(--enter) + var(--i, 0) * var(--stagger));
 }
 

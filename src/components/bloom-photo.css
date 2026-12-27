@@ -12,8 +12,8 @@
 
    The parent places it, feathers its edges (a mask on the same element) and sets
    its pace, all optional:
-     --photo-in      the fade in, with its delay   (default 900ms, no delay)
-     --photo-out     the fade out                  (default 200ms)
+     --photo-in      the fade in, with its delay   (default --dur-bloom, no delay)
+     --photo-out     the fade out                  (default --dur-quick)
      --photo-reset   when it snaps back unseen, after fading out (default 300ms)
      --settle        the zoom settling back        (default --dur-settle --ease)
      --settle-delay
@@ -23,13 +23,10 @@
    --bloom-delay, reach in.)
    ========================================================= */
 
-/* TODO(perf, low): `will-change: opacity` here and `will-change: transform` on `.bloom-photo__img` are never taken away: each header drop-card and menu photo keeps two
-   layers (and their memory) on every page, shown or not. A guess; count the layers in the profiler on /talks. Set them only while `.is-shown` is changing
-   (or on `.is-shown` alone), as flow-scenes.css does with `will-change: auto` once risen. */
 .bloom-photo {
   overflow: hidden;
   opacity: 0;
-  transition: opacity var(--photo-out, 200ms var(--ease-tone));
+  transition: opacity var(--photo-out, var(--dur-quick) var(--ease-tone));
   /* Keep this layer steady from first frame to last, so the browser never hands it off mid-way
      (that hand-off is what made the colours blink at the end); it also holds the blend in */
   will-change: opacity;
@@ -45,7 +42,7 @@
 
 .bloom-photo.is-shown {
   opacity: 1;
-  transition: opacity var(--photo-in, 900ms var(--ease-tone));
+  transition: opacity var(--photo-in, var(--dur-bloom) var(--ease-tone));
 }
 
 .bloom-photo__img {

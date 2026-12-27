@@ -36,6 +36,8 @@
   /* The sheet's unfold and fold, shared by everything that moves with it (Donate's fill) */
   --sheet-unfold: var(--unfold) 90ms;
   --sheet-fold: var(--fold) 40ms;
+  /* …and its height, from one panel's to the next one's */
+  --sheet-glide: var(--dur-slow) var(--ease-unfold);
 
   position: fixed;
   top: 0;
@@ -190,13 +192,6 @@
   opacity: 1;
 }
 
-/* TODO(perf, low): the sheet under the header grows by a transition of `height` (560ms here, 420ms in drop-card.css, `.nav__drop::before`) beside its `clip-path`: on a sheet as wide as the window,
-   with a shadow, each frame of an opening is laid out and painted anew. A guess that it can be felt on a slow machine; measure it. Keep the box at its final height (as tall as the tallest panel) and let
-   `clip-path` alone (or `scale`) do it, as `.nav--panel .nav__fold` already does for the clip. */
-/* TODO(style, mid): the header's times are raw numbers, while a sheet elsewhere goes by --unfold and --fold (620 and 440ms): 560ms (four times in this file, with --sheet-fold/--sheet-unfold beside it), 260, 400,
-   1100ms here; 380, 420, 460, 600ms in drop-card.css; 460ms and 1.4s in account-menu.css; 500, 700, 900ms in menu/menu.css and the same in nav-word.css, nav-end.css and section-panel.css. Where the number is
-   the sheet's own, name it once on `.nav` (`--fold-height: 560ms var(--ease-unfold)`) and read it in the three rules; where it is a token's (260 ≈ --dur, 400 and 420 and 440 ≈ --dur-fold, 560 ≈ --dur-slow,
-   600 ≈ --dur-unfold) take the token. Keep a number only for a wait that belongs to one design, as a property on its root: then a change of the site's tempo reaches the header too. */
 .nav__fold {
   position: absolute;
   top: 100%;
@@ -212,7 +207,7 @@
   /* Whatever is left of it when the bar starts to clear, clears with the bar */
   transition:
     clip-path var(--sheet-fold),
-    height 560ms var(--ease-unfold),
+    height var(--sheet-glide),
     opacity var(--tone-t);
 }
 
@@ -221,14 +216,14 @@
   opacity: 1;
   transition:
     clip-path var(--sheet-unfold),
-    height 560ms var(--ease-unfold),
-    opacity 260ms var(--ease-tone);
+    height var(--sheet-glide),
+    opacity var(--dur) var(--ease-tone);
 }
 
 /* Moving straight from one panel to another: the sheet is already there, so it only
    glides to the new height (and takes over at once from Donate's ripple: the same cream) */
 .nav--switching .nav__fold {
-  transition: height 560ms var(--ease-unfold);
+  transition: height var(--sheet-glide);
 }
 
 /* ---------- Donate's sheet: spreading from the pill ----------
@@ -286,8 +281,8 @@
   /* Draining back into the pill, once the rows have faded */
   .nav--ripple:not(.nav--panel) .nav__ripple {
     transition:
-      --rip 560ms var(--ease-fold) 100ms,
-      box-shadow 200ms var(--ease-tone);
+      --rip var(--dur-slow) var(--ease-fold) 100ms,
+      box-shadow var(--dur-quick) var(--ease-tone);
   }
 
   /* While the ripple is the sheet, the usual one waits beneath it, open but unseen */

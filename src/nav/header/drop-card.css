@@ -57,7 +57,7 @@
   opacity: 0;
   transition:
     --drop-open 380ms var(--ease-fold) 60ms,
-    --drop-h 420ms var(--ease),
+    --drop-h var(--dur-fold) var(--ease),
     opacity 0s linear 460ms;
 }
 
@@ -65,8 +65,8 @@
   --drop-open: 1;
   opacity: 1;
   transition:
-    --drop-open 600ms var(--ease-unfold),
-    --drop-h 420ms var(--ease),
+    --drop-open var(--unfold),
+    --drop-h var(--dur-fold) var(--ease),
     opacity var(--dur-quick) var(--ease-tone);
 }
 
@@ -110,7 +110,7 @@
     transition: opacity 380ms var(--ease-fold) 60ms;
   }
   .nav__item.is-open .nav__drop::before {
-    transition: opacity 600ms var(--ease-unfold);
+    transition: opacity var(--unfold);
   }
 }
 

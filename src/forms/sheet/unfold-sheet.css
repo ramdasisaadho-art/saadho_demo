@@ -59,7 +59,7 @@
     linear-gradient(0deg, color-mix(in srgb, var(--mist) 60%, transparent), transparent 40%);
   opacity: 0;
   touch-action: none;
-  transition: opacity 620ms var(--ease-tone);
+  transition: opacity var(--dur-unfold) var(--ease-tone);
 }
 
 /* …and where the sheet stands centred on its button, among a page's words, it lies evenly over them */
@@ -360,8 +360,8 @@
    animations. */
 [data-unfold-fade] {
   transition:
-    opacity 620ms var(--ease-tone) 240ms,
-    filter 620ms var(--ease-tone) 240ms,
+    opacity var(--dur-unfold) var(--ease-tone) 240ms,
+    filter var(--dur-unfold) var(--ease-tone) 240ms,
     transform 760ms var(--ease) 240ms;
 }
 
@@ -370,9 +370,9 @@
   filter: blur(7px);
   transform: translateY(calc(-8px * var(--motion)));
   transition:
-    opacity 340ms var(--ease-tone),
-    filter 340ms var(--ease-tone),
-    transform 340ms var(--ease-tone);
+    opacity var(--dur-draw) var(--ease-tone),
+    filter var(--dur-draw) var(--ease-tone),
+    transform var(--dur-draw) var(--ease-tone);
 }
 
 [data-hp-from] {
@@ -384,7 +384,7 @@
 }
 
 .hp-landed .ink-line g {
-  animation: unfold-land-ink 900ms var(--ease-tone);
+  animation: unfold-land-ink var(--dur-bloom) var(--ease-tone);
 }
 
 @keyframes unfold-land-pill {

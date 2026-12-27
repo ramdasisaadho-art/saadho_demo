@@ -109,7 +109,7 @@
   opacity: 1;
   --bloom: 150%;
   transition:
-    opacity 200ms var(--ease-tone),
+    opacity var(--dur-quick) var(--ease-tone),
     --bloom var(--word-bloom);
 }
 
