@@ -55,3 +55,19 @@
     --rise: 44px;
   }
 }
+
+/* The bar comes to stand over them as the search goes up into it: the row goes by light before it is under that */
+@supports (animation-timeline: scroll()) {
+  .goes-up .tags-beads > .bead-room {
+    --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
+    animation: tags-beads-go linear both;
+    animation-timeline: scroll(root);
+    animation-range: calc(var(--stands) - 10px) calc(var(--stands) + 34px);
+  }
+}
+
+@keyframes tags-beads-go {
+  to {
+    opacity: 0;
+  }
+}

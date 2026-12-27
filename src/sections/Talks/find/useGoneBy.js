@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { token } from '#lib/motion.js';
 
 /**
  * Whether an element's foot has gone up under the header.
@@ -15,14 +16,22 @@ export function useGoneBy(ref, { back = 0, goes = false, early = 0, within, is =
   useEffect(() => {
     const el = is && (within ? ref.current.querySelector(within) : ref.current);
     if (!el) return;
-    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
-    const over = (line, tell) => {
-      const watch = new IntersectionObserver(([e]) => tell(!e.isIntersecting && e.boundingClientRect.bottom <= line + 1), { rootMargin: `${-line}px 0px 0px 0px` });
-      watch.observe(el);
-      return watch;
-    };
-    const watches = [over(header + early, (up) => up && setGone(true)), over(header + back, (up) => !up && setGone(false))];
-    return () => watches.forEach((watch) => watch.disconnect());
+    const header = parseFloat(token('--nav-h'));
+    return watchGone(el, { line: header + early, back: back - early, tell: setGone });
   }, [ref, back, early, within, is]);
   return gone;
+}
+
+/**
+ * Tells once an element's foot has gone up over a line, `line` px under the window's top, and once it is `back` px
+ * under it again. Returns what stops it.
+ */
+export function watchGone(el, { line, back, tell }) {
+  const over = (at, said) => {
+    const watch = new IntersectionObserver(([e]) => said(!e.isIntersecting && e.boundingClientRect.bottom <= at + 1), { rootMargin: `${-at}px 0px 0px 0px` });
+    watch.observe(el);
+    return watch;
+  };
+  const watches = [over(line, (up) => up && tell(true)), over(line + back, (up) => !up && tell(false))];
+  return () => watches.forEach((watch) => watch.disconnect());
 }

@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
-import { say, timeInWords } from '#lib/talks/tell.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
 import { useGoneBy } from '../find/useGoneBy.js';
 import { Still } from '../ListOrFound.jsx';
-import { BarWords } from './BarWords.jsx';
+import { carry } from './carry.js';
 import { PebbleField } from './PebbleField.jsx';
 import { PebbleSubjects } from './PebbleSubjects.jsx';
+import { PebbleWays } from './PebbleWays.jsx';
+import { PebbleWords } from './PebbleWords.jsx';
 import { PebbleYears } from './PebbleYears.jsx';
-import { TurningYear } from './TurningYear.jsx';
 import { useLeave } from './useLeave.js';
 import { useHeldPage } from './usePaperRoom.js';
 import { usePebbleShape } from './usePebbleShape.js';
@@ -28,29 +28,33 @@ const PHONE = '(max-width: 599px)';
 /** How far the page is scrolled before what lies open over it folds away, in px. */
 const ON = 60;
 
-const PAGES = { years: PebbleYears, subjects: PebbleSubjects };
+const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays };
 
 /**
  * What stays at hand once the head has gone by: a small pebble of paper in the header's own line (where the site's
- * links stand there, on the header's lower edge), with the year one is in, the subject, and the search. Each opens the
- * pebble itself, and it is one paper all the while: it grows from the pebble's shape into the paper's, the words riding
- * on its left edge; from the one to the other it changes shape without closing; and it folds back the same way. The
- * page behind stays as it is.
+ * links stand there, on the header's lower edge), with the search, the year one is in, the subject, the language and
+ * the length. Each opens the pebble itself, and it is one paper all the while: it grows from the pebble's shape into the
+ * paper's, the words riding on its left edge; from the one to the other it changes shape without closing; and it folds
+ * back the same way. The page behind stays as it is.
  *   years     every year, its months, a few of its films (PebbleYears)
- *   subjects  every subject, the language and the length (PebbleSubjects)
- *   search    no paper: the pebble only gets wider. The year and the subject give way to the field, and the magnifier
- *             goes to its beginning (PebbleField). What is found stands in the page (useFindsPlace). As one goes on
- *             into it, the pebble folds to the words that are searched for
- * The first two are each one component, exchanged in PAGES alone. The paper takes its height, whatever it is, and follows
+ *   subjects  every subject (PebbleSubjects)
+ *   ways      the language and the length (PebbleWays)
+ *   search    no paper: the pebble only gets wider. The words give way to the field behind the magnifier (PebbleField).
+ *             What is found stands in the page (useFindsPlace). As one goes on into it, the pebble folds to the words
+ *             that are searched for
+ * The others are each one component, exchanged in PAGES alone. The paper takes its height, whatever it is, and follows
  * it while it grows; longer than the paper may be (--room), it scrolls in a part it marks `data-scrolls`. It is given
  *   words, given, way, month   the words, what the head is given, the way to other times, the month one is in
  *   chosen(press)              a choice: the list begins anew under the header
  *   fold(by)                   folds the paper
  * and marks what the keyboard begins at with `data-first`.
+ * A head may hand it what it has as one goes past it (`takes`, find/README.md, "From the head into the bar"): then it is
+ * the head's own field, which has become as wide as this and stands in its place, and the year, the subject, the language
+ * and the length come to it one by one as they reach it. For another head it comes by light, once that has gone by.
  * It has all this by itself (`opens`), so of what the head gives it (find/README.md, "The bar that stays") it takes only
  * where the head is, and what is on show.
  */
-export function BarPebble({ head, instead, away, now, change }) {
+export function BarPebble({ head, instead, away, now, change, takes }) {
   const { words } = useTalksContext();
   const { head: given, way, reading } = useBarContext();
   const place = useNavPlace();
@@ -61,14 +65,14 @@ export function BarPebble({ head, instead, away, now, change }) {
   const [drawn, setDrawn] = useState({});
   const { search } = given;
   const headGone = useGoneBy(head, { back: BACK, goes: instead });
-  const fieldGone = useGoneBy(head, { ...FIELD, is: search.finds && !search.isBars });
-  const gone = (search.finds ? search.isBars || fieldGone : headGone) && !away;
+  const fieldGone = useGoneBy(head, { ...FIELD, is: search.finds && !search.isBars && !takes?.isField });
+  const gone = takes?.isField ? Boolean(takes.field) : (search.finds ? search.isBars || fieldGone : headGone) && !away;
   const on = gone || Boolean(open);
   // The head's own field comes into sight again, by whatever way (the scrollbar, a key): this one gives way to it
-  const [wasGone, setWasGone] = useState(fieldGone);
-  if (wasGone !== fieldGone) {
-    setWasGone(fieldGone);
-    if (!fieldGone && open === 'search') setOpen(null);
+  const [wasGone, setWasGone] = useState(gone);
+  if (wasGone !== gone) {
+    setWasGone(gone);
+    if (!gone && (takes?.isField || open === 'search')) setOpen(null);
   }
   // Ended here, it folds at once; the page's step back takes a moment longer
   const [ending, setEnding] = useState(false);
@@ -86,11 +90,13 @@ export function BarPebble({ head, instead, away, now, change }) {
   // What was taken off or chosen meanwhile may leave too few talks for years
   if (open === 'years' && !(goesFar && month)) setOpen(null);
 
-  usePebbleShape(whole, { open, field, place });
-  useNavGives(on && isPhone ? 'end' : null);
+  // What it says already; the rest of it stands in the page still
+  const has = { years: !takes || takes.years, subjects: true, ways: !takes || takes.ways };
+  usePebbleShape(whole, { open, field, place, has: Object.keys(has).filter((one) => has[one]).join(' '), isDated: Boolean(month), head: takes?.isField ? head : null });
+  useNavGives(isPhone && (on || takes?.near) ? 'end' : null);
   useHeldPage(whole, Boolean(PAGES[open]) && isPhone);
 
-  const wordOf = (kind) => whole.current.querySelector(`:is(.pebble__line, .pebble__paper) [data-opens="${kind}"]`);
+  const wordOf = (kind) => whole.current.querySelector(`.pebble__line [data-opens="${kind}"]`);
   const show = (kind, byKey) => {
     search.wake();
     // In the press itself, or a phone keeps its keyboard down
@@ -103,7 +109,7 @@ export function BarPebble({ head, instead, away, now, change }) {
       return;
     }
     const page = whole.current.querySelector(`.pebble__page[data-kind="${kind}"]`);
-    if (byKey) (page.querySelector('[data-first]') ?? page.querySelector('[data-scrolls] a[href]'))?.focus({ preventScroll: true });
+    if (byKey) (page.querySelector('[data-first]') ?? page.querySelector('[data-scrolls] a[href], :checked'))?.focus({ preventScroll: true });
   };
   /** by: 'key', and the keyboard goes back to the word that opened it; 'press', 'focus': it has gone elsewhere (useLeave) */
   const fold = (by) => {
@@ -177,14 +183,18 @@ export function BarPebble({ head, instead, away, now, change }) {
     [way],
   );
 
+  useArrivals(whole, takes, { on, place });
+
   if (!place) return null;
-  const year = month?.slice(0, 4);
   return createPortal(
     <div
       className={cx('pebble', on && 'is-here', open && 'is-open')}
       data-open={open ?? undefined}
       data-field={field ?? undefined}
       data-written={written || undefined}
+      data-from-head={takes?.isField || undefined}
+      data-comes={takes?.isField ? 'there' : undefined}
+      style={{ '--night-of-head': words.daybreak.night }}
       ref={whole}
       inert={!on}
     >
@@ -195,38 +205,6 @@ export function BarPebble({ head, instead, away, now, change }) {
         <span key={kind} className="pebble__shade" data-kind={kind} data-on={open === kind || undefined} />
       ))}
       <div className="pebble__paper" data-part="bar">
-        <div className="pebble__line" onPointerEnter={search.wake} inert={Boolean(field)}>
-          {/* Under the field, and until the list is back, they stay as they were */}
-          <Still on={Boolean(field) || search.finds}>
-            <BarWords
-              className="bar-words--paper pebble__words"
-              now={now}
-              change={change}
-              expanded={open === 'subjects'}
-              onChange={toggle('subjects')}
-              takesOff={chosen}
-              year={
-                year &&
-                (goesFar ? (
-                  <button type="button" className="pebble__year t-heading" data-opens="years" aria-expanded={open === 'years'} onClick={toggle('years')}>
-                    <span className="visually-hidden">{say(words.more.from, { time: timeInWords(month) })}. </span>
-                    <TurningYear year={year} />
-                    <PenIcon name="down" />
-                    <span className="visually-hidden">. {words.more.years}</span>
-                  </button>
-                ) : (
-                  <span className="pebble__year t-heading">
-                    <TurningYear year={year} />
-                  </span>
-                ))
-              }
-            />
-          </Still>
-          <span className="pebble__place" />
-        </div>
-        <button type="button" className="pebble__search" data-opens="search" aria-label={words.search.open} inert={Boolean(field)} onPointerEnter={search.wake} onClick={() => show('search')}>
-          <PenIcon name="search" />
-        </button>
         <PebbleField is={field} {...{ words, given, toFinds: way.toFinds }} isShort={isPhone} onUse={() => setOpen('search')} onFold={rest} onStop={stop} />
         {Object.entries(PAGES).map(([kind, Page]) => (
           <div key={kind} className={cx('pebble__page', open === kind && 'is-open')} data-kind={kind} inert={open !== kind}>
@@ -241,9 +219,42 @@ export function BarPebble({ head, instead, away, now, change }) {
           </div>
         ))}
       </div>
+      <span className="pebble__edge" />
+      {/* Not on the paper itself, whose window would cut a word that is on its way to it */}
+      <div className="pebble__line" onPointerEnter={search.wake} inert={Boolean(field)}>
+        <button type="button" className="pebble__search" data-opens="search" aria-label={words.search.open} onClick={() => show('search')}>
+          <PenIcon name="search" />
+        </button>
+        {/* Under the field, and until the list is back, they stay as they were */}
+        <Still on={Boolean(field) || search.finds}>
+          <PebbleWords {...{ words, now, change, month, goesFar, has, open, toggle, given }} saysSubject={!takes || takes.subject} takesOff={chosen} />
+        </Still>
+      </div>
     </div>,
     place,
   );
 }
 BarPebble.opensYears = true;
 BarPebble.searches = true;
+BarPebble.takes = true;
+
+/** What the head hands over sets off from where it stood, and back again from here (carry.js). */
+function useArrivals(whole, takes, { on, place }) {
+  const { years, ways, subject, from } = takes ?? {};
+  const was = useRef(null);
+  useLayoutEffect(() => {
+    if (!place || !from) return;
+    const before = was.current;
+    was.current = { on, years, ways, subject };
+    // As it comes, what it has already comes with it
+    if (!before || !on || !before.on) return;
+    Object.entries({ years, ways, subjects: subject }).forEach(([kind, has]) => {
+      if (Boolean(before[kind === 'subjects' ? 'subject' : kind]) === Boolean(has)) return;
+      const there = from(kind);
+      const here = whole.current.querySelector(`.pebble__one[data-kind="${kind}"]`);
+      if (!there || !here) return;
+      if (has) carry(there, here);
+      else if (kind !== 'subjects') carry(here, there);
+    });
+  }, [whole, from, place, on, years, ways, subject]);
+}

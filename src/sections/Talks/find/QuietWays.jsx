@@ -30,7 +30,7 @@ export function QuietWays({ words, saved, ways, choose }) {
     <div className="quiet-ways" ref={whole}>
       <SavedWord saved={saved} />
       {ways.length > 0 && (
-        <button type="button" className={cx('quiet-ways__open t-body-s', isSet && 'is-set')} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} ref={button}>
+        <button type="button" className={cx('quiet-ways__open t-body-s', isSet && 'is-set')} aria-expanded={open} aria-controls={id} data-goes="ways" onClick={() => setOpen(!open)} ref={button}>
           {saidOf(ways, words)}
           <PenIcon name="down" />
         </button>

@@ -1,15 +1,14 @@
 /* The search on the pebble's paper (PebbleField.jsx). The magnifier goes before it to its beginning, and what is
-   written stands right after that wherever it goes (usePebbleShape: --sign-x, --field-w, --stop-x) */
+   written stands right after that wherever it goes (usePebbleShape: --field-x, --field-w, --stop-x) */
 .pebble-field {
-  --field-ink: var(--ink);
-  --field-quiet: var(--ink-2);
-  --pen: 19px;
+  --field-ink: currentcolor;
+  --field-quiet: var(--quiet);
   position: absolute;
-  top: 0;
+  top: calc(var(--bar-mid) - var(--high) / 2);
   left: 0;
   width: var(--field-w, 200px);
   height: var(--high);
-  translate: calc(var(--sign-x, 0px) + 12px) var(--line-y, 0);
+  translate: var(--field-x, 0) var(--line-y, 0);
   opacity: 0;
   transition:
     translate var(--pace),
@@ -29,13 +28,13 @@
 .pebble-field__stop {
   --pen: 14px;
   position: absolute;
-  top: 0;
+  top: calc(var(--bar-mid) - var(--high) / 2);
   left: 0;
   display: grid;
   place-items: center;
   width: 44px;
   height: var(--high);
-  color: var(--ink-2);
+  color: var(--quiet);
   translate: var(--stop-x, 0) var(--line-y, 0);
   opacity: 0;
   transition:
