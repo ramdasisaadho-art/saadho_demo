@@ -14,16 +14,17 @@ a plain button at its foot, and `?more=button` `MoreButton.jsx`, the page's own 
 years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
 **They come by themselves** (`rests/useBySelf.js`) while the switch at the foot is on: every 200 ms it looks how far under the
-screen the foot is, and if that is less than eight screens the next talks are put before it, over a year's end too. Whoever gets to
+screen the foot is, and if that is less than eight screens (five while the page moves) the next talks are put before it, over a year's end too. Whoever gets to
 the foot all the same has it open at once. They don't come only while
 
 - the switch is off, or what is found stands there instead of the list;
 - a sheet, the phone's menu or the theater lies over the page, or its tab isn't seen;
 - what was pressed is still opening, or the page goes by quicker than three screens a second;
-- one has gone on past the foot: its beginning is over the screen, or the page's footer fills a third of it.
+- one has gone on past the foot: its beginning is over the screen, or the page's footer fills a third of it;
+- the keyboard is on something in the foot, and that is in sight: it would go away from under it.
 
-Each is asked of the page as it is at that moment; nothing is remembered that would have to be taken back. A film that plays, a
-pointer over the years or the keyboard somewhere are no reasons. So one gets to the footer by End, the scrollbar or a long throw, and
+Each is asked of the page as it is at that moment; nothing is remembered that would have to be taken back. A film that plays or
+a pointer over the years are no reasons. So one gets to the footer by End, the scrollbar or a long throw, and
 it stays; right above it are the switch, the months and the years, and further up the list goes on. The years are in the bar too.
 
 **The list has a beginning.** At first that is the newest talk, and "Show more talks" adds older ones. Gone to a
