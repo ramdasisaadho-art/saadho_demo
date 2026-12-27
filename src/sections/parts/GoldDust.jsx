@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import './gold-dust.css';
 
@@ -8,7 +8,7 @@ import './gold-dust.css';
  * (a gold icon), mostly round its edges and above it, thinning toward its foot; the parent is
  * positioned and sizes the field with --dust-w and --dust-h on itself (gold-dust.css).
  *
- * lit:   whether it has come up; its specks drift only while it is.
+ * lit:   whether it has come up; its specks drift only while it is, and near the screen.
  * seed:  which scatter it takes, so neighbours (a row of icons) each have their own and a
  *        scatter is the same on every visit.
  * count: how many specks.
@@ -16,8 +16,17 @@ import './gold-dust.css';
  */
 export function GoldDust({ lit, seed = 0, count = 14, className }) {
   const motes = useMemo(() => scatter(seed, count), [seed, count]);
+  const field = useRef(null);
+  const [isNear, setNear] = useState(false);
+  useEffect(() => {
+    if (!lit) return undefined;
+    // Out of sight they would cost as much on every frame of the page's scroll
+    const watch = new IntersectionObserver((seen) => setNear(seen.at(-1).isIntersecting), { rootMargin: '100px' });
+    watch.observe(field.current);
+    return () => watch.disconnect();
+  }, [lit]);
   return (
-    <span className={cx('gold-dust', lit && 'is-lit', className)} aria-hidden="true">
+    <span ref={field} className={cx('gold-dust', lit && 'is-lit', lit && isNear && 'is-adrift', className)} aria-hidden="true">
       {motes.map((style, i) => (
         <span key={i} className="gold-dust__mote" style={style} />
       ))}
