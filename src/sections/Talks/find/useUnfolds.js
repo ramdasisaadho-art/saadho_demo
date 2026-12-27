@@ -21,7 +21,7 @@ const CLEAR = 14;
  * Where they slide ([data-scrolls]), the one that opens is brought into sight on the way, its beginning first.
  * Where all of it has room, that says `data-moves` meanwhile: its CSS cuts nothing off at its foot then.
  * The CSS of `whole` says --opens, the pace; and on what comes, --comes-from, where from; --comes, how long and how;
- * --comes-wait, ms before the first; --comes-step, ms from one to the next in a line; and --comes-by, ms from one
+ * --comes-wait, ms at least before any; --comes-step, ms from one to the next in a line; and --comes-by, ms from one
  * group to the next (--nth). Turned on the way, all goes on from where it is. Reduced motion: light alone.
  */
 export function useUnfolds(whole, { follows, told }) {
@@ -78,8 +78,8 @@ export function useUnfolds(whole, { follows, told }) {
         const needs = isBeside ? 0 : (el.getBoundingClientRect().bottom - box - has) / Math.max(1, full - has);
         const css = getComputedStyle(el);
         const number = (name) => parseFloat(css.getPropertyValue(name)) || 0;
-        const late = number('--comes-wait') + Number(el.dataset.comes) * number('--comes-step') + number('--nth') * number('--comes-by');
-        return { el, delay: pace.timeAt(Math.min(1, Math.max(0, needs))) * pace.ms + late, from: css.getPropertyValue('--comes-from').trim() || '0 0', comes: paceOf(el, '--comes') };
+        const late = Number(el.dataset.comes) * number('--comes-step') + number('--nth') * number('--comes-by');
+        return { el, delay: Math.max(number('--comes-wait'), pace.timeAt(Math.min(1, Math.max(0, needs))) * pace.ms) + late, from: css.getPropertyValue('--comes-from').trim() || '0 0', comes: paceOf(el, '--comes') };
       });
       return { room, has, full, isBeside, lines };
     });

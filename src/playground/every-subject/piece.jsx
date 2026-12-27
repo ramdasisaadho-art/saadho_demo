@@ -18,6 +18,6 @@ export default {
     'Habits chosen': { chosen: 'habits' },
   },
   ways: [['Everyday life', 'The inner path'], ['at rest', 'opened'], ['opened', 'at rest'], ['opened', 'Mind and heart'], ['Mind and heart', 'Everyday life'], ['Mind and heart', 'Grief chosen'], ['Mind and heart', 'Habits chosen']],
-  versions: { doors: drawn('doors'), row: drawn('row'), beside: drawn('beside'), beads: drawn('beads'), words: drawn('words') },
+  versions: { doors: drawn('doors'), beads: drawn('beads'), words: drawn('words') },
   wide: true,
 };

@@ -123,6 +123,11 @@
     transform var(--dur-release) var(--ease-calm);
 }
 
+/* Clear of the ring */
+.place-topics__name:focus-visible .place-topics__goes {
+  left: calc(100% + 9px);
+}
+
 .place-topics__name:focus-visible .a-shaft {
   transform: none;
   opacity: 1;
@@ -206,6 +211,7 @@
 [data-steps] .place-topics__name {
   --pen: 11px;
   display: flex;
+  place-self: stretch;
   justify-content: space-between;
   margin-right: 0;
   padding-right: 1px;
