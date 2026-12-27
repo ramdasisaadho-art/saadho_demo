@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
+import { tasksFolder } from './folder.js';
 import { readForm, YOU, YOUR_OWN } from './form.js';
 
 /*
@@ -7,13 +8,15 @@ import { readForm, YOU, YOUR_OWN } from './form.js';
   word in its file is the owner's; an agent's own entry under it takes it off.
 */
 
-const FOLDER = 'tasks';
+const FOLDER = tasksFolder(process.cwd());
 const HEADS = { progress: 'To take up', done: 'Found good', review: 'Put back to be reviewed' };
 
 const found = { progress: [], done: [], review: [] };
 const wrong = [];
 for (const file of existsSync(FOLDER) ? readdirSync(FOLDER).filter((name) => /^[^.].*\.md$/.test(name) && name !== 'README.md') : []) {
-  const path = join(FOLDER, file);
+  // As one would open it from here; from a worktree it is elsewhere
+  const near = relative('', join(FOLDER, file));
+  const path = near.startsWith('..') ? join(FOLDER, file) : near;
   try {
     const task = readForm(readFileSync(path, 'utf8'));
     const since = task.feedback.slice(task.feedback.findLastIndex(({ who }) => who !== YOU) + 1);

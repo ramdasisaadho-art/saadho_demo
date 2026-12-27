@@ -1,0 +1,30 @@
+/* A card, small (Tile.jsx) */
+.tile {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.tile__picture {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--line);
+  object-fit: cover;
+  object-position: top;
+}
+
+.tile__name {
+  margin-top: 6px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.tile__line {
+  color: var(--ink-3);
+}
+
+.tile__wrong,
+.tile:hover > .tile__name {
+  color: var(--clay-600);
+}

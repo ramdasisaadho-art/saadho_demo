@@ -1,0 +1,88 @@
+/* A card, open (CardPage.jsx) */
+.card-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 22px 32px;
+}
+
+.card-page > :is(header, .card-page__screens) {
+  grid-column: 1 / -1;
+}
+
+.card-page[data-alone] {
+  grid-template-columns: minmax(0, var(--measure));
+}
+
+.card-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--step);
+  color: var(--ink-2);
+}
+
+.card-page__back:hover {
+  color: var(--ink);
+}
+
+.card-page__about {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.card-page__screens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: clamp(190px, min(56vh, 48vw), 560px);
+}
+
+/* As wide as it gets: the screens are measured by it (OnScreen.jsx) */
+.card-page__screens > .screens {
+  align-self: stretch;
+}
+
+/* A small thing needs little of a screen */
+.card-page__screens[data-small] {
+  height: 190px;
+}
+
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 40vw), 1fr));
+  align-content: start;
+  gap: 20px 16px;
+}
+
+.versions__one {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.versions__one[aria-current] > .still {
+  box-shadow: 0 0 0 2px var(--clay-600);
+}
+
+.versions__name {
+  margin-top: 6px;
+}
+
+.versions__status[data-site] {
+  color: var(--clay-600);
+}
+
+.versions__note,
+.versions__status {
+  color: var(--ink-3);
+}
+
+@media (max-width: 800px) {
+  .card-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-page__talk {
+    grid-row: 3;
+  }
+}

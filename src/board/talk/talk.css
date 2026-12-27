@@ -1,0 +1,21 @@
+/* What is said on a card (Talk.jsx) */
+.told {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.told + .told {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.told__wrong {
+  color: var(--clay-600);
+}
+
+.told__said {
+  padding-left: 14px;
+  border-left: 2px solid var(--line-strong);
+}
