@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { timeOf } from '#lib/talks/tell.js';
-import { useClock } from '../tools/shared/useClock.js';
+import { useClock } from '../useClock.js';
 import { playerOf } from './player.js';
 
 /** Stops what is playing now: there is one at a time. */
@@ -49,5 +49,5 @@ export function useStandIn(talk) {
     setBegun(true);
     tell();
   };
-  return { ...playing, play, stop, film: { on: isOn, begun: isOn && begun, play, pause, frame: { ref: frame, title: talk.title, srcDoc, onLoad } } };
+  return { ...playing, play, stop, film: { on: isOn, begun: isOn && begun, play, pause, stop, frame: { ref: frame, title: talk.title, srcDoc, onLoad } } };
 }

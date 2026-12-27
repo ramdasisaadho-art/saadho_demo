@@ -1,0 +1,60 @@
+/* His words as the way into the theater (words.jsx). "Details" keeps its own corner */
+.his-words {
+  --lines: 2;
+  --door: calc(100% - 30px) 0 -14px calc(100% - var(--end-room));
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 16px;
+}
+
+.his-words__at {
+  --pen: 19px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 3px;
+  color: var(--clay-600);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);
+}
+
+.is-open .his-words__at {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* All of it is pressed, but the corner "Details" has. What is seen of that is the wash under it, which is whole */
+.his-words__way {
+  position: absolute;
+  z-index: 1;
+  inset: -8px -10px -10px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - var(--end-room) - 10px) calc(100% - 40px), calc(100% - var(--end-room) - 10px) 100%, 0 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.his-words::before {
+  content: '';
+  position: absolute;
+  inset: -8px -10px -10px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .his-words:has(> .his-words__way:hover)::before {
+    background: color-mix(in srgb, var(--clay-600) 7%, transparent);
+  }
+}
+
+.his-words:has(> .his-words__way:active)::before {
+  background: color-mix(in srgb, var(--clay-600) 11%, transparent);
+}
+
+.his-words__way:focus-visible {
+  outline: none;
+}
+
+.his-words:has(> .his-words__way:focus-visible)::before {
+  outline: 2px solid var(--clay-500);
+}

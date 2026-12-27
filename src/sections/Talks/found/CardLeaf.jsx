@@ -22,6 +22,7 @@ import './card-leaf.css';
 const PATIENCE = 600;
 /** How many moments stand on an open card before "All 29 times": one more alone isn't worth a press. */
 const few = (all) => (all > 4 ? 3 : 4);
+const useNone = () => ({});
 
 /**
  * A talk that was found is the same card as in the list of talks (card/CardDetails.jsx), closed and open: where that
@@ -33,12 +34,21 @@ const few = (all) => (all > 4 ? 3 : 4);
  * kind:         only talks found in this kind of place are shown: it is what the card tells, and opens with
  * isOpen, turn: whether it is open, and turn(id), which asks for the other; left out, the card keeps it itself
  * onFilm(id, on): its film is there, or no longer
+ * useWay:       a hook that adds a second way of watching. It is given { face, finds, tells } and returns any of
+ *                 film            what plays in the place of the card's own;  sign, foot: FaceCard's
+ *                 line            what the closed card tells, another way: FoundLine's { tells, lead }
+ *                 under(line)     draws the place of those lines, and what stands there while the film plays
+ *                 moment({ at })  what each moment of the open card has at its end (FoundParts)
+ *                 theater         to be drawn within the card
  */
-export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm }) {
+export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, useWay = useNone }) {
   const { words } = useTalksContext();
   const finds = useFinds(hit, talk, asked, kind);
   const own = useFace({ talk, isOpen: given, onTurn: turn && (() => turn(hit.id)) });
-  const face = { ...own, turn: () => grow(own.card.current, () => flushSync(own.turn)) };
+  const turned = { ...own, turn: () => grow(own.card.current, () => flushSync(own.turn)) };
+  const best = bestOf(finds, kind);
+  const way = useWay({ face: turned, finds, tells: best });
+  const face = way.film ? { ...turned, film: { ...turned.film, film: way.film } } : turned;
   const { isOpen, film, door, card, told } = face;
   const said = useSaid(finds.said, isOpen, { few });
   useWholeParts(told, isOpen, '.found-parts__part');
@@ -63,14 +73,14 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm }
 
   const read = (
     <SoftScroll className="card-leaf__told" on={isOpen} label={words.card.aboutTalk} ref={told}>
-      <FoundParts parts={partsOf({ talk, finds, said, goTo, first: [kind, 'said'] })}>
+      <FoundParts parts={partsOf({ talk, finds, said, goTo, way: way.moment, first: [kind, 'said'] })}>
         <p className="card-leaf__when t-meta">{monthOf(talk.published)}</p>
       </FoundParts>
     </SoftScroll>
   );
   const shut = (
     <div className="card-leaf__shut" aria-hidden={isOpen || undefined}>
-      <FoundLine tells={bestOf(finds, kind)}>
+      <FoundLine tells={best} {...way.line}>
         <span className="card-leaf__sign t-meta" aria-hidden="true">
           {words.card.details}
           <BrushLine />
@@ -84,14 +94,15 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm }
     </div>
   );
   return (
-    <FaceCard design="leaf" face={face}>
-      <FaceRises face={face} shut={shut} read={read}>
+    <FaceCard design="leaf" face={face} sign={way.sign} foot={way.foot}>
+      <FaceRises face={face} shut={way.under ? way.under(shut) : shut} read={read}>
         <h2 className="face__title t-highlight">
           <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
             <Marked text={talk.title} marks={finds.title} />
           </a>
         </h2>
       </FaceRises>
+      {way.theater}
     </FaceCard>
   );
 }
