@@ -1,0 +1,137 @@
+/* Ink that runs out and draws together (PlayInk.jsx). --ink-runs: 0 the sail, 1 the pool; --ink-parts: how far the two
+   strokes in it are open */
+@property --ink-runs {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ink-parts {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ink-swells {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.play-ink {
+  --waits: 3200ms;
+  --light-room: 34%;
+  --ink-runs: 0;
+  --ink-parts: 0;
+  /* The strokes shut, and the ink draws together */
+  transition:
+    var(--goes),
+    --ink-runs calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold) calc(60ms * var(--motion)),
+    --ink-parts calc(var(--dur-draw) * var(--motion)) var(--ease-fold);
+}
+
+.play-ink.is-playing {
+  --ink-runs: 1;
+  --ink-parts: 1;
+  transition:
+    var(--goes),
+    --ink-runs calc(var(--dur-bloom) * var(--motion)) var(--ease-calm),
+    --ink-parts calc(var(--dur-slow) * var(--motion)) var(--ease-calm) calc(180ms * var(--motion));
+}
+
+/* The brush goes round once in a talk: what it has been over is the ink itself, the rest a thinner one */
+.play-ink__stain,
+.play-ink__ink {
+  --gone: calc(var(--play-press-at) * 360deg);
+  /* Set down softly, and running dry where the brush is now; before the first turn and after it, there is neither edge */
+  background:
+    var(--rim),
+    conic-gradient(
+      var(--thin),
+      var(--over) calc(14deg * min(1, var(--play-press-at) * 20, (1 - var(--play-press-at)) * 20)),
+      var(--over) var(--gone),
+      var(--thin) calc(var(--gone) + 26deg * min(1, var(--play-press-at) * 20))
+    );
+}
+
+.play-ink__stain {
+  /* Ink dries darkest at its edge */
+  --rim: radial-gradient(closest-side, transparent 70%, color-mix(in srgb, var(--line) 22%, transparent) 88%);
+  --over: color-mix(in srgb, var(--line) 26%, transparent);
+  --thin: color-mix(in srgb, var(--line) 9%, transparent);
+  opacity: 0.8;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.play-ink__ink {
+  --rim: radial-gradient(closest-side, transparent 66%, color-mix(in srgb, var(--shade) 16%, transparent) 86%);
+  --over: var(--line);
+  /* Drawn together it is all of one depth */
+  --thin: color-mix(in srgb, var(--line) calc(100% - 26% * var(--ink-now)), transparent);
+}
+
+/* ---------- While he speaks ----------
+   The pool has a breath of its own */
+.play-ink__body {
+  --ink-now: calc(var(--ink-runs) + var(--ink-swells) * (1 - var(--ink-runs)));
+  animation: play-ink-breath var(--breath) var(--ease-tone) infinite paused;
+}
+
+.play-ink.is-playing .play-ink__body {
+  --ink-now: calc(var(--ink-runs) + var(--ink-swells) * (1 - var(--ink-runs)));
+  animation-play-state: var(--runs);
+}
+
+@keyframes play-ink-breath {
+  45% {
+    scale: calc(1 + 0.035 * var(--motion));
+  }
+}
+
+/* ---------- The film is waited for ----------
+   The ink is about to run: it swells at its edge, and draws in again. Once it runs, the swelling is lost in it */
+.play-ink.is-round .play-ink__body {
+  --ink-now: calc(var(--ink-runs) + var(--ink-swells) * (1 - var(--ink-runs)));
+  animation: play-ink-waits var(--waits) var(--ease-tone) infinite var(--runs);
+}
+
+@keyframes play-ink-waits {
+  45% {
+    --ink-swells: 0.2;
+  }
+}
+
+/* ---------- How it stands ---------- */
+.play-ink.is-begun {
+  --held: 0.15;
+}
+
+.play-ink.is-waiting,
+.play-ink.is-over {
+  --held: 0.6;
+}
+
+/* A finger on it: the paper is wetter, and the ink runs a little way into it */
+@media (hover: hover) {
+  .play-ink:hover {
+    --held: 0.6;
+  }
+
+  .play-ink:hover:not(.is-playing) {
+    --ink-runs: calc(0.07 * var(--motion));
+  }
+
+  .play-ink:hover .play-ink__stain {
+    opacity: 1;
+  }
+}
+
+.play-ink:active {
+  --held: 0.9;
+}
+
+.play-ink:active:not(.is-playing) {
+  --ink-runs: calc(0.15 * var(--motion));
+  transition-duration: calc(var(--dur-quick) * var(--motion));
+  transition-delay: 0s;
+}

@@ -1,0 +1,103 @@
+/* A vessel with water in it (PlayWater.jsx). --water-parts: 0 it is whole, and the sail; 1 it is two */
+@property --water-parts {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.play-water {
+  --waits: 2800ms;
+  /* How long a wave takes to come */
+  --comes: 6s;
+  --water-parts: 0;
+  /* How full: never quite empty, and to the brim at the end. In the box of 60, from its top */
+  --full: calc(42 - 32 * var(--play-press-at) - var(--rises, 0));
+  transition: var(--goes), --water-parts calc(var(--dur-bloom) * var(--motion)) var(--ease-calm);
+}
+
+.play-water.is-playing {
+  --water-parts: 1;
+}
+
+.play-water__wall {
+  background: var(--drawn);
+}
+
+.play-water__room {
+  /* Whole, its halves lie over each other by a hair, which a tint would show */
+  background: color-mix(in srgb, var(--shine) calc(18% * var(--water-parts)), transparent);
+}
+
+.play-water__level {
+  translate: 0 calc(var(--full) / 60 * 100%);
+  transition: translate var(--dur-slow) var(--ease-tone);
+}
+
+:is(.play-water__level, .play-water__sways) {
+  transform-origin: 50% 0;
+}
+
+/* Wide enough for the wave to come and for the vessel to be tilted: 132 of the button's 60. A wave is 26 */
+.play-water__water {
+  inset: -2% -60% auto;
+  height: 160%;
+  background: linear-gradient(color-mix(in oklab, var(--line), var(--shine) 40%), color-mix(in oklab, var(--line), var(--shine) 14%) 34%);
+  animation: play-water-comes var(--comes) linear infinite paused;
+}
+
+.play-water.is-playing .play-water__water {
+  animation-play-state: var(--runs);
+}
+
+@keyframes play-water-comes {
+  to {
+    translate: calc(-100% * 26 / 132) 0;
+  }
+}
+
+/* ---------- The film is waited for ----------
+   The water sways by itself */
+.play-water.is-round .play-water__level {
+  animation: play-water-waits var(--waits) var(--ease-tone) infinite var(--runs);
+}
+
+@keyframes play-water-waits {
+  0%,
+  50%,
+  100% {
+    rotate: 0deg;
+  }
+  22% {
+    rotate: calc(7deg * var(--motion));
+  }
+  76% {
+    rotate: calc(-7deg * var(--motion));
+  }
+}
+
+/* ---------- How it stands ---------- */
+.play-water.is-begun {
+  --held: 0.3;
+}
+
+.play-water.is-playing {
+  --held: 0.25;
+}
+
+.play-water.is-waiting,
+.play-water.is-over {
+  --held: 0.7;
+}
+
+/* Under a finger the water comes up a little to meet it */
+@media (hover: hover) {
+  .play-water:hover {
+    --held: 0.8;
+    --rises: calc(2 * var(--motion));
+  }
+}
+
+.play-water:active {
+  --held: 1;
+  --rises: calc(3.4 * var(--motion));
+}

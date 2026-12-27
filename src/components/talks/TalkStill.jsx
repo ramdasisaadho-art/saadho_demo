@@ -1,6 +1,9 @@
 import { cx } from '#lib/cx.js';
 import './talk-still.css';
 
+/** Where a talk's picture is, whole. */
+export const stillOf = ({ id }) => `/talks/stills/${id}.avif`;
+
 /**
  * A talk's picture, a still of its film (pages/talks/stills). The bottom bar turns dark over one
  * half the screen wide or more, and over the film that plays in its place (data-nav="picture", lib/marksUnder.js).
@@ -10,7 +13,7 @@ import './talk-still.css';
  * children: what lies on it
  */
 export function TalkStill({ talk, square = false, done, soon = false, className, children }) {
-  const wide = `/talks/stills/${talk.id}.avif`;
+  const wide = stillOf(talk);
   return (
     <span data-nav="picture" className={cx('talk-still', square && 'talk-still--square', className)} style={done ? { '--done': `${done}%` } : undefined}>
       <picture>

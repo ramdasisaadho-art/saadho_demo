@@ -1,0 +1,64 @@
+/* The browser is not to hold the page by what only lies over it for a moment */
+:is(.rest-leaf, .rest-goes, .rest-letters) {
+  overflow-anchor: none;
+}
+
+/* The leaf of paper that glides down from over the films (leaf.js). What it glides in begins at the films' own top, so nothing
+   of it lies over what stands above them (opens.js) */
+.rest-leaf {
+  position: absolute;
+  /* Over the films, and under what stands after the list, which goes down with it */
+  z-index: 0;
+  inset-inline: calc(50% - 50vw);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.rest-leaf__paper {
+  position: relative;
+  height: calc(100% + 2 * var(--edge));
+  margin-top: calc(-1 * var(--edge));
+}
+
+.rest-leaf__paper,
+.rest-leaf--whole {
+  --edge: 170px;
+  background: var(--paper);
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.18) calc(var(--edge) * 0.3), rgb(0 0 0 / 0.82) calc(var(--edge) * 0.7), #000 var(--edge));
+}
+
+/* All that is in sight lies on it, over the whole screen (leaves.js) */
+.rest-leaf--whole {
+  position: fixed;
+  z-index: 1;
+  inset: calc(-1 * var(--edge)) 0 0;
+  visibility: visible;
+}
+
+.rest-leaf--whole .rest-mark {
+  position: relative;
+  inset: 0 !important;
+  margin: 0;
+}
+
+.rest-leaf--whole [data-goes] {
+  visibility: hidden;
+}
+
+/* The threshold as it was, on it */
+.rest-goes {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* Letters on their way from a threshold to the head over their films (becomes.js) */
+.rest-letters {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}

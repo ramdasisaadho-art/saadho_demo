@@ -41,8 +41,9 @@ export const talks = {
     },
     // How one goes on through the list
     more: {
-      // The list in chapters, a year each; the year one is in stays in sight, and opens the others
-      years: {},
+      // The list in chapters, a year each, which goes on by itself and then rests, at the name of what comes next: October, or
+      // 2025; pressed, it opens. Under it every year, and the months still to come
+      rests: {},
     },
     // What stays at hand once the head has gone by
     bar: {
