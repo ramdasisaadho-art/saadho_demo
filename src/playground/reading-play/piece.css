@@ -9,5 +9,5 @@
 
 /* The playground's own night */
 .reading-play[data-sky='night'] {
-  --reading-ground: var(--bark);
+  --sky-ground: var(--bark);
 }

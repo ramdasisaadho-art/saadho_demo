@@ -16,7 +16,8 @@
   /* Over the header and the bottom bar; the film lies one above it */
   z-index: calc(var(--z-tabbar) + 1);
   overflow: hidden;
-  background: var(--ground);
+  /* Not --ground, which turns: this one lies under the valley, which has grounds of its own, and the sheet would be drawn anew for it all the while */
+  background: var(--sky-ground);
   color: var(--read);
   visibility: hidden;
   opacity: 0;

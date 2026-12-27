@@ -117,6 +117,10 @@ third of a second, for halfway there nothing can be read. So what is drawn on it
 has no `transition: color` of its own, which would lag behind: how lit or how near a thing is, is a number, and that has the transition
 (`sentence.css`, `room.css`).
 
+What takes such a colour from the sheet is styled anew at every picture while it turns. A talk has up to a thousand sentences, so they don't:
+those in sight turn each by itself (`data-in-sight`, `sheet/Said.jsx`), and the rest are at once as they will be. What turns on the sheet has
+therefore to be named for the words too (`skies.css`, As they are used), or it reaches all of them again.
+
 ### The room
 
 What the page's own way is made of (`sheet/FlowSheet.jsx`), and the playground's `reading-sky` has other designs of. The film, one row at its
