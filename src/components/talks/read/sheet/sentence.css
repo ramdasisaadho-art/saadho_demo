@@ -1,0 +1,190 @@
+/* A sentence of what is said (Sentence.jsx). Its colours are the sheet's (skies.css), and how much of each it has is a number, which goes
+   from one to the other softly. Around it may be set
+     --sentence-full   1: those that aren't being said stand in full ink, to be read; 0: they step back */
+@property --sentence-full {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* It is the one being said, or a pointer is on it */
+@property --sentence-lit {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* A word of it: he says it now;  he hasn't come to it yet */
+@property --sentence-word {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --sentence-ahead {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.sentence {
+  --sentence-ink: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-lit)), color-mix(in srgb, var(--read) calc(100% * var(--sentence-full)), var(--quiet)));
+  color: var(--sentence-ink);
+  transition: --sentence-lit var(--dur-bloom) var(--ease-tone);
+}
+
+.sentence.is-now {
+  --sentence-lit: 1;
+}
+
+.sentence__words {
+  cursor: pointer;
+}
+
+/* Less than the one that is said; and not as they go by under a pointer that lies still (useHandAtRest.js) */
+@media (hover: hover) {
+  :where(.reading:not(.is-at-rest)) .sentence:not(.is-now):has(:is(.sentence__words, .sentence__figures):hover) {
+    --sentence-lit: 0.6;
+    transition-duration: var(--dur);
+  }
+}
+
+.sentence__play:focus-visible + .sentence__words {
+  outline: 2px solid var(--sign);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* The light on its words (useWordLight.js): it comes to each quickly, and goes from it slowly into ink. Those still to come are quieter
+   than those that were said */
+.sentence__words span {
+  color: color-mix(in srgb, var(--sign) calc(100% * var(--sentence-word)), color-mix(in srgb, var(--quiet) calc(66% * var(--sentence-ahead)), var(--sentence-ink)));
+  transition:
+    --sentence-word var(--dur-bloom) var(--ease-tone),
+    --sentence-ahead var(--dur-bloom) var(--ease-tone);
+}
+
+.sentence__words [data-light='to-come'] {
+  --sentence-ahead: 1;
+}
+
+.sentence__words [data-light='on'] {
+  --sentence-word: 1;
+  transition-duration: var(--dur);
+
+  @starting-style {
+    --sentence-word: 0;
+  }
+}
+
+/* Its time stands where the sentence begins, and out from there: the sentence itself isn't what it is placed by, so that whoever measures
+   how far down its room a word in it lies (useWordsAlong) has the room's own number. It has the sentence's own letters, for its figures to
+   stand on the same line as the first words, whatever their size. Around it may be set
+     --time-off   how far from the words it ends */
+@property --sentence-told {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.sentence__time {
+  position: absolute;
+  translate: calc(-100% - var(--time-off, 10px)) 0;
+  white-space: nowrap;
+  /* What one chooses and takes along is what he says */
+  user-select: none;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    --sentence-told var(--dur-bloom) var(--ease-tone);
+}
+
+.sentence__time::before {
+  content: '\200b';
+}
+
+.sentence__figures {
+  position: relative;
+  color: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-told)), var(--quiet));
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* A finger has more room than is seen */
+.sentence__figures::after {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+}
+
+.sentence__time.is-told {
+  --sentence-told: 0.35;
+}
+
+.sentence__time--near {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  :where(.reading:not(.is-at-rest)) .sentence:has(.sentence__words:hover) .sentence__time--near {
+    opacity: 1;
+  }
+
+  .sentence__time:has(.sentence__figures:hover) {
+    --sentence-told: 1;
+  }
+}
+
+/* Where the last word ends, on its line: the sign takes no room, so no line is ever broken for it */
+.sentence__end {
+  position: relative;
+}
+
+.sentence__share {
+  --pen: 16px;
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: var(--pen);
+  height: var(--pen);
+  translate: 0 -50%;
+  color: var(--quiet);
+}
+
+/* It comes once the sentence is lit */
+.sentence__share .pen-icon {
+  max-width: none;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-slow);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* These letters hang from their line, higher than ours stand on it */
+.sentence:lang(hi) .sentence__share {
+  margin-top: -0.2em;
+}
+
+.sentence__share[inert] .pen-icon {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.sentence__share::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+}
+
+@media (hover: hover) {
+  .sentence__share:hover {
+    color: var(--lit);
+  }
+}

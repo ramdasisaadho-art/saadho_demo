@@ -4,7 +4,7 @@ A talk's own page (`../TalkPage.jsx`) has its film, what it is about, what is sa
 said is read is a part that can be exchanged: `read`. A design of it is one React component. It decides how the words
 stand and are lit, and its tools. The film is the page's: it comes first, as wide as the page, and stays in sight over
 the words while it plays. What a design does not make again it is given. The page's own is `ReadSky.jsx`: a door in what is told of
-the talk, and a sheet that opens from it (below).
+the talk, and a sheet that opens from it (below): the film in the open paper, and his words running by under it or beside it.
 
 **Try another:** a file in `src/studies/talk/` with its stylesheet, and a line in `src/studies/designs.js`:
 
@@ -100,11 +100,48 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 - `<ReadingSheet reading={reading} sky="valley">`: the sheet. In it the design puts an empty box where the film is to lie
   (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and pause, the field that finds, the other
   language, the ways back.
+- **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
+  `reading-sheet.css`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
-  the hand, a tap or a key.
-- The colours are the painting's: `sheet/skies.css`. The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`):
-  the valley. Those of dusk come from `src/studies/StudyTalk.astro`.
-- `useSteps`: from sentence to sentence by a finger, the wheel or a press; `useWordLight`: the light on the word being said.
+  the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
+- The paintings are given by the page, `words.skies` (`src/lib/talks/talkPages.js`): the valley. Those of dusk come from
+  `src/studies/StudyTalk.astro`.
+- `useWordLight`: the light on the word being said.
+
+**The light.** Every colour on the sheet is one of eight in `sheet/skies.css`, by day (`data-sky="valley"`) and as the light has gone
+(`dusk`). The sheet's `sky` says which; changed while it is open, all of them go over together in `--turns`. So what is drawn on it
+takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and has no `transition: color` of its own, which would lag behind: how lit or how
+near a thing is, is a number, and that has the transition (`sentence.css`, `room.css`).
+
+### The room
+
+What the page's own way is made of (`sheet/FlowSheet.jsx`), and the playground's `reading-sky` has other designs of. The film, one row at its
+foot, the words, and the footer's valley, which nothing lies on.
+
+- `Room` draws it. The row has three groups: for the words (`find`, the other language) at the film's left edge, the ring between its arrows
+  exactly in the middle, and how far he has come at the right edge. The ring never moves: the sides are as wide as each other, and what
+  changes its length (a language's name, the time) grows into the room between them. It goes by its own width, not the window's: under
+  560px the magnifier says it alone; under 440px the language stands at the right edge, in place of the time. What comes and goes (the
+  field that finds, the ways back) has places of its own at the words' head and foot. Its measures are at the top of `room.css`.
+- `useFlow`: words that run through the room; `Said` and `Sentence` are those words. The lit one rests at one height (`--rest`); the first of
+  them begin higher, and one too long for the room ends where it can still be read (`--holds`). How they move is `useWordsAlong`.
+- `useHere`, `useOpenRoom`: one place in the talk for the film and the words, so that they never part by accident:
+
+| | While he speaks | At rest |
+|---|---|---|
+| a press on a sentence | he goes on from there | he begins there |
+| the arrows, ← → | a sentence back or on, and the film goes too | the same without a sound: what is lit is where he will begin |
+| wheel, finger, ↑ ↓ | reading on by oneself; "Back to what is being said", and once he has come close the words join him again | the light goes along with the hand; far from where he stopped, "Go on from 9:32" |
+
+Space plays and pauses; Esc shuts the field, then the sheet.
+
+- `flow-sheet.css` has the two layouts: from 1100px the words are at the film's right, else under it.
+
+- **The times.** `hasTimes` on `FlowSheet` (or on `ReadSky`, which hands it on) puts them beside his words, small, in his words' own face: where
+  something new begins, and within what is long (`timesOf.js`). The page has it off; `?read=sky-times` in the studies shows it. Beside the film they
+  hang in the words' margin, and the sentence under the pointer and the one with the word one looks for have theirs too; under it, where the words
+  stand in the middle, each stands over its sentence, and there are more of them, for few lines are in sight. A press on one plays its sentence.
+  They are hidden from a screen reader: the sentence's button says the time already.
 
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays

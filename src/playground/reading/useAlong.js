@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { useWordsAlong } from '#studies/talk/useWordsAlong.js';
+import { useWordsAlong } from '#components/talks/read/sheet/useWordsAlong.js';
 import { useReadingSheet } from '#components/talks/read/sheet/useReadingSheet.js';
 
 /**

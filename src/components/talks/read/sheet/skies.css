@@ -1,19 +1,112 @@
-/* The colours of a sheet for reading (ReadingSheet.jsx), by what it is read under (`sky`, data-sky): the valley by day. Those of its
-   dusk, being tried: src/studies/talk/dusk.css.
-   --ground: what is behind everything;  --lit: the sentence being said;  --quiet: the others;  --read: all of them, while
-   someone reads elsewhere or looks for a word;  --sign, --sign-lit: what is pressed and the flame, and that under the
-   pointer;  --now: the light on what is being said */
+/* The colours of a sheet for reading (ReadingSheet.jsx, and the study `dusk`), for both lights: all there are, and only here.
+     ground           what is behind everything
+     lit              the sentence being said
+     quiet            the others, and what is pressed;  read: all of them, while someone reads elsewhere or looks for a word
+     sign, sign-lit   the one accent: the word he says, the ring at rest, a way back;  under the pointer
+     now              the light on what is being said;  wash: how much of one a word found has
+   data-sky (the sheet's `sky`) says which light it is. Changed while the sheet is open, they all go over together, in --turns: the
+   ground all the while, and the inks quickly, just as it passes the middle, so that words are as dark as what they stand on for a moment only.
+   What is drawn with them has no `transition: color` of its own, which would lag behind: how lit, how near a thing is, is a number
+   (sentence.css, room.css) */
+@property --reading-ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
 
-/* Ink on the sheet the footer's valley is painted on, whatever the page's paper is */
+@property --reading-lit {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-quiet {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-read {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-sign {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-sign-lit {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-now {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-wash {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+/* By day: ink on the sheet the footer's valley is painted on, whatever the page's paper is */
 :where([data-sky='valley']) {
-  --ground: var(--paper-painted);
-  /* 14 to 1; --quiet 5.6 */
-  --lit: var(--ink);
-  --quiet: color-mix(in srgb, var(--ink-2) 88%, var(--ground));
-  --read: color-mix(in srgb, var(--ink), var(--ink-2));
-  --sign: var(--clay-600);
-  --sign-lit: var(--clay-700);
+  --reading-ground: var(--paper-painted);
+  /* 14 to 1; quiet 5.6 */
+  --reading-lit: var(--ink);
+  --reading-quiet: color-mix(in srgb, var(--ink-2) 88%, var(--paper-painted));
+  --reading-read: color-mix(in srgb, var(--ink), var(--ink-2));
+  --reading-sign: var(--clay-600);
+  --reading-sign-lit: var(--clay-700);
   /* Morning light on the paper */
-  --now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  --reading-wash: 9%;
+}
+
+/* As the light has gone: the ground is the dark at the painting's top (--night, given with the painting) */
+:where([data-sky='dusk']) {
+  --reading-ground: var(--night);
+  --reading-lit: var(--cream-light);
+  /* 5.7 to 1; read 11.5 */
+  --reading-quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
+  --reading-read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
+  --reading-sign: var(--ochre);
+  --reading-sign-lit: var(--cream-light);
+  --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
+  /* A word found is gold, and needs none */
+  --reading-wash: 0%;
+}
+
+/* The names they are used by */
+:where([data-sky]) {
+  --ground: var(--reading-ground);
+  --lit: var(--reading-lit);
+  --quiet: var(--reading-quiet);
+  --read: var(--reading-read);
+  --sign: var(--reading-sign);
+  --sign-lit: var(--reading-sign-lit);
+  --now: var(--reading-now);
+  /* From one light to the other: for the sheet's `transition` */
+  --turns: calc(4 * var(--dur-bloom));
+  --inks-turn: calc(var(--turns) / 3) var(--ease-tone) calc(var(--turns) / 5);
+  --light-turns:
+    --reading-ground var(--turns) var(--ease-tone), --reading-wash var(--turns) var(--ease-tone), --reading-now var(--inks-turn), --reading-lit var(--inks-turn), --reading-quiet var(--inks-turn),
+    --reading-read var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn);
+}
+
+/* …and those by which the parts shared with the page know them (the field that finds, a word found) */
+:where([data-sky] > *) {
+  --clay-600: var(--sign);
+  --clay-700: var(--sign-lit);
+  --on-clay: var(--ground);
+  --ink: var(--lit);
   --ink-3: var(--quiet);
+  --found-light: var(--reading-wash);
 }

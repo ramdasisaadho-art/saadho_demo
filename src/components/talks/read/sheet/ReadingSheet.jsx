@@ -79,7 +79,9 @@ export const Other = ({ reading, className }) => {
     other && (
       <WordButton className={cx('reading__other', className)} onClick={other.choose}>
         <span className="visually-hidden">{words.readIn} </span>
-        <span lang={other.key}>{other.name}</span>
+        <span key={other.key} className="arrive" lang={other.key}>
+          {other.name}
+        </span>
       </WordButton>
     )
   );
