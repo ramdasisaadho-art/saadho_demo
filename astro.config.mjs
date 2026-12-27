@@ -40,4 +40,14 @@ export default defineConfig({
   // The words are shown as they are written: no quotes or dashes changed on the way
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   integrations: [react(), mdx(), studies()],
+  vite: {
+    build: {
+      // Astro builds with target 'esnext', and Lightning CSS, which makes the CSS small, then has no
+      // browser to take care of: it joins `animation-timeline` into the `animation` shorthand
+      // ("animation: linear both hero-drift scroll(root)"), which no browser takes, so every
+      // scroll-driven animation is lost (parcel-bundler/lightningcss#1369, mended on its master
+      // but not in a release yet). With browsers named it keeps the longhand. These are Vite's own.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
+  },
 });
