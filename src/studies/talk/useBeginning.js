@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { lineIn } from '#components/talks/read/readingRoom.js';
+import { lineIn } from './readingRoom.js';
 
 /** So many rows are kept over the end of the text, so that its last line doesn't stand alone. */
 const ROWS = 3;

@@ -1,6 +1,4 @@
-import { TalkStill } from '#components/talks/TalkStill.jsx';
-// Where in each still the face is, in % of the way across
-import faces from '../talks/faces.json';
+import { TalkStill } from '../TalkStill.jsx';
 import { HushWords, HushAgain } from './HushParts.jsx';
 import { useHush } from './useHush.js';
 import './hush.css';
@@ -27,7 +25,7 @@ export function HushMoon({ next: [next], words, onAgain }) {
   const { root, press, hurry, go } = useHush();
   return (
     <div className="hush" ref={root} data-next data-nav="dark" {...press}>
-      <div className="hush__all hush-moon" style={{ '--face': (faces[next.talk.id] ?? 50) / 100 }}>
+      <div className="hush__all hush-moon" style={{ '--face': next.talk.face }}>
         <span className="hush__dusk" />
         <span className="hush__ripple" />
         <span className="hush-moon__rim" />

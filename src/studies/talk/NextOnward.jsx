@@ -4,13 +4,12 @@ import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf, lengthInWords } from '#lib/talks/tell.js';
-import { faceOf } from './faceOf.js';
 import { TalkPlace } from './TalkPlace.jsx';
 import { useArrivalOnce } from './useArrivalOnce.js';
 import './next-onward.css';
 
 /** The film melts only where his face is about the middle: further out there are two people, or lettering, to lose. */
-const canMelt = (talk) => faceOf(talk) >= 0.46 && faceOf(talk) <= 0.66;
+const canMelt = (talk) => talk.face >= 0.46 && talk.face <= 0.66;
 
 /**
  * What comes after a talk: one film, large, and the one reason why. A line of the brush is drawn, then the film comes up

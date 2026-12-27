@@ -1,4 +1,4 @@
-import { under } from './settle.js';
+import { under } from '#lib/around.js';
 
 const topOf = (el) => el.getBoundingClientRect().top;
 // The glide each thing is on: the next takes it from where it is seen

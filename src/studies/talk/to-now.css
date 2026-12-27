@@ -32,3 +32,7 @@
     color: var(--clay-700);
   }
 }
+
+.talk-page:has(.to-now.is-on) {
+  --sill: 48px;
+}

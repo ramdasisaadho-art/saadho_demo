@@ -2,7 +2,7 @@ import { parse } from 'yaml';
 import talksWords from '/content/site/talks.yaml?raw';
 import { Film } from '#components/talks/Film.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
-import { HushMoon } from '#studies/talk/HushMoon.jsx';
+import { HushMoon } from '#components/talks/next/HushMoon.jsx';
 import { HushDawn } from './HushDawn.jsx';
 import { HushLeaf } from './HushLeaf.jsx';
 import talks from './talks.json';

@@ -1,0 +1,72 @@
+/* What is asked in a talk (AskedInTalk.jsx) */
+.asked-in-talk {
+  /* So many lines of the first are there before the press */
+  --lines: 3;
+  /* Where it stands as it folds: clear of what stays at the head of the page */
+  scroll-margin-top: calc(var(--said-top) + 20px);
+}
+
+.asked-in-talk__name {
+  margin-bottom: 14px;
+  color: var(--clay-600);
+}
+
+.asked-in-talk__other {
+  margin-top: 16px;
+}
+
+.asked-in-talk:not(.is-open) .asked-in-talk__list:not([data-folds]) > .asked-in-talk__other {
+  display: none;
+}
+
+.asked-in-talk.is-open,
+.asked-in-talk__list[data-folds] {
+  --lines: 99;
+}
+
+.asked-in-talk__turn {
+  --pen: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 2px 0 -10px 22px;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease);
+}
+
+.asked-in-talk__turn .pen-icon {
+  transition: rotate var(--unfold);
+}
+
+.is-open > .asked-in-talk__turn .pen-icon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .asked-in-talk__turn:hover {
+    color: var(--clay-700);
+  }
+}
+
+@media (max-width: 559px) {
+  .asked-in-talk {
+    --lines: 4;
+  }
+}
+
+/* Without script all of them are there */
+@media (scripting: none) {
+  .asked-in-talk {
+    --lines: 99;
+  }
+
+  .asked-in-talk:not(.is-open) .asked-in-talk__list:not([data-folds]) > .asked-in-talk__other {
+    display: block;
+  }
+
+  .asked-in-talk__turn {
+    display: none;
+  }
+}

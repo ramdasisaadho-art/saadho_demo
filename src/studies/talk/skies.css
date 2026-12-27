@@ -1,8 +1,5 @@
-/* What a talk is read under (ReadDusk.jsx and ReadingSheet.jsx, `sky`): the night over the valley, or its day. Each gives the
-   same colours by name, on whatever sheet has it (data-sky); and to ReadDusk its painting: how large it is, and how it comes.
-   --ground: what is behind everything;  --lit: the sentence being said;  --quiet: the others;  --read: all of them, while
-   someone reads elsewhere or looks for a word;  --sign, --sign-lit: what is pressed and the flame, and that under the
-   pointer;  --now: the flame's light on what is being said
+/* The paintings of ReadDusk.jsx: how large each is, and how it comes. The colours are in components/talks/read/sheet/skies.css
+   (`valley`, the day) and dusk.css.
    --painted: how wide the painting is drawn;  --valley: how high it stands;  --clear: how much of the foot the layout
    leaves to it: under what is pressed, and beside the film under the words */
 
@@ -33,26 +30,7 @@
     translate 1800ms var(--ease-settle);
 }
 
-/* ---------- Dusk ----------
-   Its ground is the dark at the painting's top (--night, given with the painting) */
-:where([data-sky='dusk']) {
-  --ground: var(--night);
-  --lit: var(--cream-light);
-  /* 5.7 to 1; --read 11.5 */
-  --quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
-  --read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
-  --sign: var(--ochre);
-  --sign-lit: var(--cream-light);
-  --now: color-mix(in srgb, var(--ochre) 30%, transparent);
-  /* …as the parts that are shared with the page know them (the field that finds) */
-  --clay-600: var(--sign);
-  --clay-700: var(--sign-lit);
-  --on-clay: var(--ground);
-  --ink: var(--read);
-  --ink-3: var(--quiet);
-  /* A word found is gold, and needs no wash */
-  --found-light: 0%;
-}
+/* ---------- Dusk ---------- */
 
 .read-dusk__night[data-sky='dusk'] {
   /* As much of its height as has its sky and its far hills: what lies nearer is in the mist */
@@ -77,20 +55,7 @@
   }
 }
 
-/* ---------- Day ----------
-   Ink on the sheet the footer's valley is painted on, whatever the page's paper is */
-:where([data-sky='valley']) {
-  --ground: var(--paper-painted);
-  /* 14 to 1; --quiet 5.6 */
-  --lit: var(--ink);
-  --quiet: color-mix(in srgb, var(--ink-2) 88%, var(--ground));
-  --read: color-mix(in srgb, var(--ink), var(--ink-2));
-  --sign: var(--clay-600);
-  --sign-lit: var(--clay-700);
-  /* Morning light on the paper */
-  --now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
-  --ink-3: var(--quiet);
-}
+/* ---------- Day ---------- */
 
 .read-dusk__night[data-sky='valley'] {
   /* From its peaks to the hall's foot is in sight: the strokes under that run out below the screen, and its sky, paler,

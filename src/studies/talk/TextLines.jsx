@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Marked } from '#components/talks/Marked.jsx';
-import { bring, isInSight, lineIn } from '#components/talks/read/readingRoom.js';
+import { bring, isInSight, lineIn } from './readingRoom.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';

@@ -1,0 +1,18 @@
+/* Reading what is said by a door on the page (Doored.jsx): what is there for a search engine and without script */
+.doored__name,
+.doored__built {
+  display: none;
+}
+
+/* Without script there is no door: all that is said is there to read, in both languages */
+@media (scripting: none) {
+  .doored > .read-door {
+    display: none;
+  }
+
+  .doored__name,
+  .doored__built {
+    display: block;
+    margin-top: 28px;
+  }
+}

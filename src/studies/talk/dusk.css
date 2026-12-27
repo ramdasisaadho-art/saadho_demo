@@ -1,0 +1,21 @@
+/* The colours of a sheet for reading at dusk (data-sky='dusk'), by the names that components/talks/read/sheet/skies.css has */
+
+/* Its ground is the dark at the painting's top (--night, given with the painting) */
+:where([data-sky='dusk']) {
+  --ground: var(--night);
+  --lit: var(--cream-light);
+  /* 5.7 to 1; --read 11.5 */
+  --quiet: color-mix(in srgb, var(--on-dark) 57%, var(--night));
+  --read: color-mix(in srgb, var(--on-dark) 86%, var(--night));
+  --sign: var(--ochre);
+  --sign-lit: var(--cream-light);
+  --now: color-mix(in srgb, var(--ochre) 30%, transparent);
+  /* …as the parts that are shared with the page know them (the field that finds) */
+  --clay-600: var(--sign);
+  --clay-700: var(--sign-lit);
+  --on-clay: var(--ground);
+  --ink: var(--read);
+  --ink-3: var(--quiet);
+  /* A word found is gold, and needs no wash */
+  --found-light: 0%;
+}

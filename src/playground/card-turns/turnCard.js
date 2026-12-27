@@ -1,4 +1,4 @@
-import { under } from '#studies/talks/settle.js';
+import { under } from '#lib/around.js';
 import { unroll } from '#studies/talks/unroll.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 

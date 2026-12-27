@@ -1,0 +1,19 @@
+/* The colours of a sheet for reading (ReadingSheet.jsx), by what it is read under (`sky`, data-sky): the valley by day. Those of its
+   dusk, being tried: src/studies/talk/dusk.css.
+   --ground: what is behind everything;  --lit: the sentence being said;  --quiet: the others;  --read: all of them, while
+   someone reads elsewhere or looks for a word;  --sign, --sign-lit: what is pressed and the flame, and that under the
+   pointer;  --now: the light on what is being said */
+
+/* Ink on the sheet the footer's valley is painted on, whatever the page's paper is */
+:where([data-sky='valley']) {
+  --ground: var(--paper-painted);
+  /* 14 to 1; --quiet 5.6 */
+  --lit: var(--ink);
+  --quiet: color-mix(in srgb, var(--ink-2) 88%, var(--ground));
+  --read: color-mix(in srgb, var(--ink), var(--ink-2));
+  --sign: var(--clay-600);
+  --sign-lit: var(--clay-700);
+  /* Morning light on the paper */
+  --now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
+  --ink-3: var(--quiet);
+}

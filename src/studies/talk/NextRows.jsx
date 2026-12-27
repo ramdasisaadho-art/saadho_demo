@@ -1,6 +1,6 @@
-import { TalkList } from '../TalkList.jsx';
-import { TalkRow } from '../TalkRow.jsx';
-import { FullTalk } from './FullTalk.jsx';
+import { TalkList } from '#components/talks/TalkList.jsx';
+import { TalkRow } from '#components/talks/TalkRow.jsx';
+import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import './next-rows.css';
 
 /** What comes after a talk, the page's own way: a small name, and the three as rows. Given: README.md */

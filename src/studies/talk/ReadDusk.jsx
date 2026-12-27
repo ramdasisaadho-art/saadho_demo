@@ -7,14 +7,16 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { langOf, say, timeOf } from '#lib/talks/tell.js';
-import { DuskTool } from './DuskTool.jsx';
+import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { DuskWords } from './DuskWords.jsx';
-import { Passing } from './Passing.jsx';
-import { marksIn, pieceAt, piecesOf } from './piecesOf.js';
-import { useEvening } from './useEvening.js';
-import { useKeysBack } from './useKeysBack.js';
-import { useSaying } from './useSaying.js';
+import { Passing } from '#components/talks/read/Passing.jsx';
+import { marksIn, pieceAt, piecesOf } from '#components/talks/read/piecesOf.js';
+import { useEvening } from '#components/talks/read/sheet/useEvening.js';
+import { useKeysBack } from '#components/talks/read/sheet/useKeysBack.js';
+import { useSaying } from '#components/talks/read/useSaying.js';
 import { useWordsAlong } from './useWordsAlong.js';
+import '#components/talks/read/sheet/skies.css';
+import './dusk.css';
 import './read-dusk.css';
 import './skies.css';
 
@@ -151,9 +153,9 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
             </Passing>
           )}
         </div>
-        <DuskTool ref={opener} aria-haspopup="dialog" onClick={open} onPointerEnter={draw} onFocus={draw}>
+        <WordButton ref={opener} aria-haspopup="dialog" onClick={open} onPointerEnter={draw} onFocus={draw}>
           {words.title}
-        </DuskTool>
+        </WordButton>
       </div>
 
       {/* Without script all of it stands here */}
@@ -185,14 +187,14 @@ export function ReadDusk({ sky = 'dusk', words, text, film, find, share, page, t
               <FindIn words={words} find={{ ...find, close: stopFinding }} line />
             ) : (
               <>
-                <DuskTool ref={find.button} icon={<PenIcon name="search" />} onClick={find.open}>
+                <WordButton ref={find.button} icon={<PenIcon name="search" />} onClick={find.open}>
                   {words.find}
-                </DuskTool>
+                </WordButton>
                 {other && (
-                  <DuskTool onClick={turn}>
+                  <WordButton onClick={turn}>
                     <span className="visually-hidden">{words.readIn} </span>
                     <span lang={other.key}>{other.name}</span>
-                  </DuskTool>
+                  </WordButton>
                 )}
               </>
             )}

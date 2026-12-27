@@ -1,5 +1,6 @@
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#studies/talk/ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import './read-mist.css';
@@ -9,9 +10,9 @@ import './read-mist.css';
  * the foot, and between the two lies a bank of mist, which is the paper itself. The words come up out of it and go into it
  * again. While he speaks it drifts.
  */
-export function ReadMist(given) {
+function MistSheet(given) {
   const { reading, along, room, list } = useAlong(given);
-  const { pieces, isDrawn, isFinding, place } = reading;
+  const { pieces, isFinding, place } = reading;
   const { text, painting, find } = given;
   return (
     <ReadingSheet reading={reading} className="read-mist">
@@ -22,7 +23,7 @@ export function ReadMist(given) {
       <div className="read-mist__all">
         <div className="read-mist__film" ref={place} />
         <div className="read-mist__room" ref={room} data-said-room>
-          {pieces && isDrawn && (
+          {pieces && (
             <Sentences key={text.language} ref={list} reading={reading} isFull={along.isFree || isFinding} onReach={along.reach}>
               <FlameBeside now={reading.now} />
             </Sentences>
@@ -39,4 +40,4 @@ export function ReadMist(given) {
   );
 }
 
-ReadMist.root = 'read-dusk-page';
+export const ReadMist = doored(MistSheet);

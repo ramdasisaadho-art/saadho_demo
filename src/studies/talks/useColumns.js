@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
-import { cardsOf } from './settle.js';
+import { cardsOf } from '#components/talks/rows/settle.js';
 
 /** How many columns one that has grown stands over. CSS says the same: `grid-column-end: span 2`. */
 const GROWN = 2;

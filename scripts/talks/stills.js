@@ -9,12 +9,14 @@ import { CACHE, frame, seeFaces, smallFrames } from './stillsFrom.js';
 
      <slug>.avif          wide, 1280 x 720: a phone's whole width at 3x, and the laptop's large picture
      <slug>-square.avif   square, 360 x 360, cut around the face, for the rows
+     faces.json           where that square was cut, for the pages that cut the wide one themselves (src/lib/talks/faces.js)
 
    Of YouTube's three frames the best is chosen (a face, no slide, not dark or blurred); a talk's file
    can say `still: 2` where that chose badly. A picture that is there is left alone, unless --again.
      node scripts/talks/stills.js [slug …] [--again] */
 
 const OUT = 'assets/talks';
+const FACES = `${OUT}/faces.json`;
 const WIDE = { width: 1280, height: 720 };
 const SQUARE = 360;
 const AVIF = { wide: { quality: 38, effort: 4 }, square: { quality: 46, effort: 4 } };
@@ -33,12 +35,23 @@ async function bigFrame(id, n) {
   return null;
 }
 
-/** A square of the wide picture, with the face in its middle (the middle of the picture if no face). */
-async function squareOf(wide, face) {
-  const { width, height } = await sharp(wide).metadata();
+/** Where the square is cut of a wide picture, so that the face is in its middle (the middle of the picture if no face):
+    how far along, 0 to 1 of the way there is. */
+export function squareAt(face, { width, height } = WIDE) {
   const middle = face ? (face[0] + face[2] / 2) * width : width / 2;
-  const left = Math.round(Math.min(width - height, Math.max(0, middle - height / 2)));
-  return sharp(wide).extract({ left, top: 0, width: height, height }).resize(SQUARE).avif(AVIF.square).toBuffer();
+  return Math.min(1, Math.max(0, (middle - height / 2) / (width - height)));
+}
+
+async function squareOf(wide, at) {
+  const { width, height } = await sharp(wide).metadata();
+  return sharp(wide).extract({ left: Math.round(at * (width - height)), top: 0, width: height, height }).resize(SQUARE).avif(AVIF.square).toBuffer();
+}
+
+/** Notes where the squares were cut, in %: { slug: 39 }, in the order of the names. */
+function noteFaces(found) {
+  const all = { ...(existsSync(FACES) && JSON.parse(readFileSync(FACES, 'utf8'))), ...found };
+  const inOrder = Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)));
+  writeFileSync(FACES, `${JSON.stringify(inOrder, null, 2)}\n`);
 }
 
 /**
@@ -50,17 +63,21 @@ export async function makeStills(talks) {
   await smallFrames(talks.map((t) => t.youtube));
   const seen = seeFaces(talks.map((t) => t.youtube));
   const log = [];
+  const faces = {};
   for (const t of talks) {
     const frames = await Promise.all(seen[t.youtube].map(async (s) => ({ seen: s, quality: await qualityOf(readFileSync(`${CACHE}/${t.youtube}-${s.n}.jpg`)) })));
     const chosen = t.still ? frames.find((f) => f.seen.n === t.still) : best(frames);
     const big = await bigFrame(t.youtube, chosen.seen.n);
     if (!big) { log.push(`${t.slug}: no large frame`); continue; }
     const wide = await sharp(big.bytes).resize(WIDE.width, WIDE.height, { fit: 'cover' }).toBuffer();
-    const pictures = [await sharp(wide).avif(AVIF.wide).toBuffer(), await squareOf(wide, chosen.seen.face)];
+    const at = squareAt(chosen.seen.face);
+    const pictures = [await sharp(wide).avif(AVIF.wide).toBuffer(), await squareOf(wide, at)];
     writeFileSync(`${OUT}/${t.slug}.avif`, pictures[0]);
     writeFileSync(`${OUT}/${t.slug}-square.avif`, pictures[1]);
+    faces[t.slug] = Math.round(at * 100);
     log.push(`${t.slug}: frame ${chosen.seen.n}${t.still ? ' (asked for)' : ''}${big.size === 'maxres' ? '' : `, only ${big.size} size`}`);
   }
+  if (Object.keys(faces).length) noteFaces(faces);
   return log;
 }
 

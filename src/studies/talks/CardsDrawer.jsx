@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { CardDrawer } from './still/CardDrawer.jsx';
-import { useOpenTalks } from './useOpenTalks.js';
+import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
 
 /**
  * The talks, one under another, each film whole on a sheet of paper that slides out from under it once one asks for more

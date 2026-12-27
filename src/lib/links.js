@@ -11,3 +11,6 @@
  */
 export const isPlainClick = (e) =>
   !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+
+/** Whether a key gave this click: no pointer pressed it. What it hands the keyboard to is ringed then, and only then. */
+export const isByKeys = (click) => click.detail === 0;

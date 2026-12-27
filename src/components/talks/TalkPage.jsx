@@ -8,9 +8,11 @@ import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { dayOf, langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
+import { AskedInTalk } from './AskedInTalk.jsx';
 import { Film } from './Film.jsx';
-import { NextRows } from './next/NextRows.jsx';
-import { ReadPanel } from './read/ReadPanel.jsx';
+import { HushMoon } from './next/HushMoon.jsx';
+import { NextOpens } from './next/NextOpens.jsx';
+import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
 import { SaveTalk } from './SaveTalk.jsx';
 import { TalkTool } from './TalkTool.jsx';
@@ -31,15 +33,19 @@ const importPanel = () => import('./SharePanel.jsx');
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
  * Read:  the design of reading what is said, given all that read/README.md says
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
- * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; without one the still is as before
- * said:  the languages what is said can be read in: [{ language, isRaw }];  lines: the words, as Astro built them
+ * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; null: the still is as before
+ * said:  the languages what is said can be read in: [{ language, isRaw, begins }];  lines: the words, as Astro built them
  * next:  what comes after it, [{ talk, kind, reason }]; none without the feature "next"
+ * names: the names of their subjects, by key
  * fullTalk: the longer talk it was cut from, or null
  * ask:   the form for a question, null without the feature "ask"
  */
 export function TalkPage(props) {
-  const { words } = props;
-  const context = useMemo(() => ({ words, features: words.features }), [words]);
+  const { words, names, base } = props;
+  const context = useMemo(
+    () => ({ words, features: words.features, subject: (key) => ({ key, name: names[key], link: { href: `${base}/on/${key}` } }) }),
+    [words, names, base],
+  );
   return (
     <TalksContext.Provider value={context}>
       <Talk {...props} />
@@ -47,7 +53,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadPanel, Next = NextRows, AtEnd, forNext }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadSky, Next = NextOpens, AtEnd = HushMoon, forNext }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -99,7 +105,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
           <ArrowIcon /> {words.talk.back}
         </a>
       </div>
-      <div className="talk-page__film" id="film" ref={place}>
+      <div className="talk-page__film" id="film" ref={place} data-part="end">
         <div className="talk-page__screen" ref={screen}>
           <Film {...film} isOver={isGiven} soon>
             {isGiven && <AtEnd {...given} onAgain={() => play(0)} />}
@@ -142,17 +148,9 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
           </div>
         )}
         {talk.questions && (
-          <section className="talk-page__asked" aria-labelledby="asked" hidden={isAlone}>
-            <h2 className="talk-page__name t-label" id="asked" data-yields>{words.talk.asked}</h2>
-            <ul>
-              {talk.questions.map((question) => (
-                <li key={question} className="talk-page__question t-statement-s" data-yields lang={langOf(question)}>
-                  <Ornament name="flame" className="talk-page__flame" />
-                  {question}
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div className="talk-page__asked" hidden={isAlone}>
+            <AskedInTalk questions={talk.questions} words={words.talk} />
+          </div>
         )}
       </div>
       {next.length > 0 && (

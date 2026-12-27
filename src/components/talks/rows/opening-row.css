@@ -1,0 +1,170 @@
+/* A talk as a row that opens where it stands (OpeningRow.jsx), in a list that is a container for its width.
+   --row-clear: how far down the page's head reaches, where more stays there than the header */
+.opening-row {
+  --row: 104px;
+  /* What of the film's width a row doesn't show */
+  --cut: calc(var(--row) * 7 / 9);
+  /* How much of that is at the left of it: the square has his face in its middle, as far as the picture goes */
+  --left: calc((var(--face, 0.5) - 9 / 32) * 16 / 7);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--row) minmax(0, 1fr);
+  gap: 0 16px;
+  min-width: 0;
+  padding: 16px 0;
+  /* Over it, so two side by side are ruled at one height, however long their titles */
+  border-top: 1px solid var(--line);
+  /* How near the top of the screen it may stand as it folds: clear of the bars (settle.js) */
+  scroll-margin-block: var(--row-clear, calc(var(--nav-h) + var(--bar-h, 0px) + 16px)) 0px;
+  overflow-anchor: none;
+}
+
+/* In a row the film already has its whole shape, with only a square of it showing round the face, so
+   it can grow with its picture the same */
+.opening-row__film {
+  --sign-light: 0;
+  z-index: 1;
+  width: calc(var(--row) * 16 / 9);
+  margin-left: calc(var(--cut) * var(--left) * -1);
+  clip-path: inset(0px calc(var(--cut) * (1 - var(--left))) 0px calc(var(--cut) * var(--left)) round 10px);
+}
+
+.opening-row__film .film {
+  border-radius: 0;
+}
+
+.opening-row__text {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.opening-row__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+/* In as few lines as there is width for, so the rows keep one height: Safari's `pretty` takes more */
+.opening-row__head .opening-row__title {
+  text-wrap: balance;
+}
+
+.opening-row__head a {
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+.opening-row__head a:lang(hi) {
+  line-height: 1.5;
+}
+
+/* A row is pressed anywhere */
+.opening-row:not(.is-open) .opening-row__head a::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.opening-row__turn {
+  --pen: 16px;
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  margin-top: 0.2em;
+  color: var(--clay-600);
+}
+
+/* A finger's room round it */
+.opening-row__turn::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+.opening-row__turn .pen-icon {
+  transition: rotate var(--unfold);
+}
+
+@media (hover: hover) {
+  .opening-row:not(.is-open):hover .opening-row__head a,
+  .opening-row__head a:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (scripting: none) {
+  .opening-row__turn {
+    display: none;
+  }
+}
+
+.opening-row__meta {
+  color: var(--ink-3);
+}
+
+.opening-row__more:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 8px;
+}
+
+.opening-row__summary {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.opening-row__more .talk-onward {
+  margin-top: -6px;
+}
+
+/* ---------- Open ---------- */
+.opening-row.is-open {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 18px;
+}
+
+.is-open .opening-row__film {
+  --sign-light: 1;
+  width: 100%;
+  margin-left: 0;
+  clip-path: inset(0px 0px 0px 0px round 16px);
+}
+
+.is-open .opening-row__text {
+  margin-top: 16px;
+}
+
+.is-open .opening-row__turn .pen-icon {
+  rotate: 180deg;
+}
+
+@container (min-width: 480px) {
+  .opening-row {
+    --row: 120px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .opening-row {
+    scroll-margin-block: var(--row-clear, calc(var(--nav-h) + 16px)) 0px;
+  }
+}
+
+/* On the way over to its talk's page (wayOver.js) the square is a box of its own and not a cut in the film: what the browser
+   carries is the box. It looks the same */
+.opening-row:not(.is-open) .opening-row__film[data-goes-over] {
+  overflow: hidden;
+  width: var(--row);
+  margin-left: 0;
+  border-radius: 10px;
+  clip-path: none;
+}
+
+.opening-row:not(.is-open) .opening-row__film[data-goes-over] .film {
+  width: calc(var(--row) * 16 / 9);
+  margin-left: calc(var(--cut) * var(--left) * -1);
+}

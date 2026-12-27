@@ -1,7 +1,7 @@
 import { Component } from 'react';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
-import { bring, isInSight, lineIn } from '#components/talks/read/readingRoom.js';
-import { under } from '../talks/settle.js';
+import { bring, isInSight, lineIn } from './readingRoom.js';
+import { under } from '#lib/around.js';
 
 const topOf = (el) => el.getBoundingClientRect().top;
 /** Whether a passage's name is clear of what is taken over the lines: the header, a film that stays. */

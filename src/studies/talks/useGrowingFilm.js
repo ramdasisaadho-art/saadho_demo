@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useTalkFilm } from '#components/talks/useTalkFilm.js';
 import { ms, token } from '#lib/motion.js';
-import { cardsOf, settle } from './settle.js';
+import { cardsOf, settle } from '#components/talks/rows/settle.js';
 
 /** The card whose film has room now. There is one: another film that is played takes it. */
 let grown = null;

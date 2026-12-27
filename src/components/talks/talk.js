@@ -3,15 +3,20 @@
 export const talk = {
   name: 'Talk',
   parts: {
-    // How what is said is read: where it stands, how its words are lit, its tools (read/README.md)
+    // How what is said is read: how one comes to it, where it stands, how its words are lit, its tools (read/README.md)
     read: {
-      // A paper that opens beside the film, or under it
-      panel: {},
+      // A window on the page; pressed, one sentence at a time in the open sky over the footer's valley
+      sky: {},
+    },
+    // What lies on the film once it is over (next/README.md, "At the film's end")
+    end: {
+      // Its picture at dusk, one ripple, a silence, and the next one comes up like a moon
+      hush: {},
     },
     // What comes after it: which talks, why, and how one goes over to them (next/README.md)
     next: {
-      // The three closest, as rows
-      rows: {},
+      // The three closest, as rows that open where they stand
+      opens: {},
     },
   },
 };
