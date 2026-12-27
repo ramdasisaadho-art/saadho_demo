@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useAddress } from '../playground/tools/address.js';
 import { boardAt, placeOf } from './address.js';
 import { Board } from './board/Board.jsx';
+import { useOpening } from './board/useOpening.js';
 import { CardPage } from './card/CardPage.jsx';
 import { cardAsked } from './cards.js';
 import { Gallery } from './gallery/Gallery.jsx';
@@ -16,7 +17,7 @@ keepKeyboard();
 
 /** The board, the gallery or one card, as the address says (address.js). Each has a folder of its own, and is given what it shows. */
 export default function App() {
-  const place = placeOf(useAddress());
+  const place = placeOf(useOpening(useAddress()));
   return place.is === 'still' ? <Still key={`${place.piece} ${place.version}`} piece={place.piece} version={place.version} isAlive className="still--alone" /> : <Places place={place} />;
 }
 
@@ -51,22 +52,25 @@ function useReturn(place, card, isKnown) {
   const list = useRef({ is: 'board', address: boardAt() });
   const tops = useRef(new Map());
   const opened = useRef(null);
-  const here = isList ? address : card?.key;
+  // What is chosen in a list, a column or all of it, leaves one where one is
+  const here = isList ? `${place.is} ${place.page}` : card?.key;
 
   useEffect(() => {
     // The browser would do it before the cards are drawn
     window.history.scrollRestoration = 'manual';
   }, []);
   useLayoutEffect(() => {
+    if (isList) list.current = { is: place.is, address };
+  }, [address]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
     if (!isKnown || !here) return undefined;
-    window.scrollTo({ top: isList ? (tops.current.get(address) ?? 0) : 0, behavior: 'instant' });
+    window.scrollTo({ top: isList ? (tops.current.get(here) ?? 0) : 0, behavior: 'instant' });
     if (document.activeElement === document.body) document.querySelector(isList ? `[data-card="${CSS.escape(opened.current ?? '')}"]` : 'h1')?.focus({ preventScroll: true });
     if (!isList) {
       opened.current = card.key;
       return undefined;
     }
-    list.current = { is: place.is, address };
-    const keep = () => tops.current.set(address, window.scrollY);
+    const keep = () => tops.current.set(here, window.scrollY);
     window.addEventListener('scroll', keep, { passive: true });
     return () => window.removeEventListener('scroll', keep);
   }, [here, isKnown]); // eslint-disable-line react-hooks/exhaustive-deps

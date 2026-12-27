@@ -10,6 +10,6 @@
 
 .gallery__all {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(210px, 40vw), 1fr));
-  gap: 22px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 27vw, 190px), 1fr));
+  gap: 14px;
 }
