@@ -1,0 +1,28 @@
+/* The valley, and under it the way through its evening (ByHand.jsx) */
+.by-hand {
+  --peaks: 50cqh;
+  position: relative;
+  height: 100dvh;
+  overflow: clip;
+  color: var(--ink);
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.by-hand.is-night {
+  color: var(--cream-light);
+}
+
+.by-hand__way {
+  position: absolute;
+  inset: auto 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.by-hand__way > input {
+  width: min(420px, 60vw);
+  height: 44px;
+  accent-color: var(--ochre);
+}
