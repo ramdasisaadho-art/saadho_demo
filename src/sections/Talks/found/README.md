@@ -17,6 +17,9 @@ times" where there are more than four, then the rest. With one kind chosen in th
 that kind, and the open one begins with it. Which cards are open is the list's (`FindsLeaf`), so one whose talk is still
 found stays open whatever is typed.
 
+**A second way of watching** (the theater) is given to `CardLeaf` as a hook, `useWay`: what it may add, and where, stands over the
+component. The site gives none yet; five are tried in `src/playground/theater-found/`.
+
 **For any design:** the row of kinds, the note and "Show more" round the talks (`FoundList`); a hit made into plain things to tell
 (`useFinds`); the moments it is said at (`useSaid`); a text cut to its lines between two words (`useCutToFit`); an answer
 that keeps its finds as more of it comes (`useSteady`), and keys that leave a film that plays in its place (`useStillKeys`);

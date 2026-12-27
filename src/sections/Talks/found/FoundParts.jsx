@@ -16,9 +16,9 @@ const ASKED = { most: 170, before: 80 };
  * Each thing a talk was found by, clearly apart, in its own words: [{ kind, count, tells }], first what the closed card
  * tells (told.js), or the kinds in `first`, in their order. The last is what it is about, found or not, so that no card
  * opens on nothing.
- * finds: useFinds';  said, now, goTo: useFoundFilm's
+ * finds: useFinds';  said, now, goTo: useFoundFilm's;  way({ at, text }): what stands at the end of each moment, if something does
  */
-export function partsOf({ talk, finds, said, now, goTo, first = [] }) {
+export function partsOf({ talk, finds, said, now, goTo, way, first = [] }) {
   const { subtitle, questions, summary, subject } = finds;
   const asked = questions.filter(({ marks }) => marks);
   const isAbout = Boolean(summary?.marks);
@@ -27,7 +27,7 @@ export function partsOf({ talk, finds, said, now, goTo, first = [] }) {
     asked.length > 0 && { kind: 'question', tells: <Questions questions={asked} /> },
     subtitle && { kind: 'title', tells: <Words {...subtitle} /> },
     isAbout && about,
-    finds.said && { kind: 'said', count: finds.said.along.length, tells: <Moments {...{ said, now, goTo }} count={finds.said.along.length} /> },
+    finds.said && { kind: 'said', count: finds.said.along.length, tells: <Moments {...{ said, now, goTo, way }} count={finds.said.along.length} /> },
     subject && { kind: 'subject', tells: <Subject lit={finds.subject} tags={talk.tags} /> },
     !isAbout && about,
   ].filter(Boolean);
@@ -77,7 +77,7 @@ const Questions = ({ questions }) => (
 );
 
 /** The moments it is said at: the time, and the words there. The whole of one is pressed, and the film plays from there. */
-function Moments({ said: { list, rest, all }, count, now, goTo }) {
+function Moments({ said: { list, rest, all }, count, now, goTo, way }) {
   const { words } = useTalksContext();
   const moments = useRef(null);
   // The button goes as the others come: the keyboard goes on to the first of those
@@ -94,7 +94,7 @@ function Moments({ said: { list, rest, all }, count, now, goTo }) {
   }
   return (
     <>
-      <ol className="found-parts__moments" ref={moments}>
+      <ol className={cx('found-parts__moments', way && 'found-parts__moments--ways')} ref={moments}>
         {list.map(({ at, text, marks }) => (
           <li key={at}>
             <button type="button" className={cx('found-parts__moment', at === now?.at && 'is-now')} aria-current={at === now?.at || undefined} onClick={() => goTo(at)}>
@@ -107,6 +107,7 @@ function Moments({ said: { list, rest, all }, count, now, goTo }) {
                 <Marked text={text} marks={marks} {...HIS} />
               </span>
             </button>
+            {way && <span className="found-parts__way">{way({ at, text })}</span>}
           </li>
         ))}
       </ol>

@@ -1,4 +1,4 @@
-/* The theater over the list of talks (Theater.jsx). Its room is the talk page's own (room.css, flow-sheet.css); here is what is another:
+/* The theater over a page of the playground (Theater.jsx). Its room is the talk page's own (room.css, flow-sheet.css); here is what is another:
    it is shown in the browser's top layer, and how it comes over the page.
      --from   what it opens out of, as a clip-path */
 .theater.reading {
@@ -19,6 +19,13 @@
 /* The grain is the paper's; the painting brings its own */
 .theater.reading::before {
   display: none;
+}
+
+/* Words that were searched for (marks): the brush's line under them, in the colour he says them in, which is legible at every hour */
+.theater .said {
+  --marked: var(--light-stroke) 0 96% / 100% 5px no-repeat;
+  --marked-edge: none;
+  --marked-ink: currentColor;
 }
 
 /* ---------- Out of the band under the film, or out of the card ----------
@@ -50,7 +57,7 @@
 
 /* ---------- The film, while it is over the page ----------
    A popover has a look of its own by the browser: none of it is wanted */
-.face__box[data-lifted] {
+[data-lifted][popover] {
   --sign-light: 0;
   position: fixed;
   inset: 0 auto auto 0;
@@ -59,6 +66,7 @@
   padding: 0;
   border: 0;
   transform-origin: 0 0;
+  background: none;
 }
 
 [data-lifted] .face__length {
