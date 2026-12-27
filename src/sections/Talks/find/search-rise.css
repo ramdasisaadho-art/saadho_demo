@@ -528,6 +528,8 @@
     border-radius: var(--round);
     background: var(--night);
     opacity: 0;
+    /* Unseen it still lies over the head and the list: a press there is theirs */
+    pointer-events: none;
     transition:
       opacity var(--dur) var(--ease-tone),
       left var(--pace),
@@ -536,5 +538,6 @@
 
   .has-menu > .search-rise__glass::after {
     opacity: 1;
+    pointer-events: auto;
   }
 }
