@@ -9,9 +9,9 @@ const CUTS = Array.from({ length: STEPS + 1 }, (_, n) => (n / STEPS) ** 1.5);
 const BREATH = { opacity: [1, 0.94, 0.98, 0.92, 0.97, 0.93, 1], easing: 'ease-in-out' };
 const BREATHS = { duration: 17000, iterations: Infinity };
 /** What is read over it begins to change its colour so long before the light is another, ms: then it is halfway as it is. */
-const AHEAD = 200;
-/** So often the ground's colour is told while it changes, ms. */
-const TELLS = 250;
+const AHEAD = 100;
+/** So often the ground's colour is told while it changes, ms: no step of it is seen. */
+const TELLS = 120;
 /** Reduced motion: from day to night, or back, ms; and the hour at which what is read over it turns from ink to cream. */
 const STILL = { lasts: 1400, turns: 0.33 };
 
@@ -64,7 +64,7 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
     now.current = { hour, way: null, moves: [] };
     setDay(!hour);
     latest.current.onLight?.(lightAt(hour));
-    latest.current.onGround?.(colourAt(root.current, hour));
+    latest.current.onGround?.(groundOf(root.current)(hour));
     if (!hour) {
       breath.current?.cancel();
       breath.current = null;
@@ -117,7 +117,8 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
         ready.then(() => now.current.moves === moves && held.forEach((move) => move.play()));
       });
     });
-    const tells = setInterval(() => latest.current.onGround?.(colourAt(root.current, way.at(moves[0].currentTime))), TELLS);
+    const ground = groundOf(root.current);
+    const tells = setInterval(() => latest.current.onGround?.(ground(way.at(moves[0].currentTime))), TELLS);
     // Cancelled, it has set out anew
     Promise.all(moves.map((move) => move.finished)).then(() => stand(hour), () => {}).finally(() => clearInterval(tells));
   }, [stand, seen]);
@@ -168,8 +169,8 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
 const decoded = (root, moment) => [...root.querySelectorAll(`img[data-moment="${moment}"]`)].map((img) => img.decode());
 const dress = (el, style) => el && Object.assign(el.style, style);
 
-/** The ground's colour at an hour, from the colours the stylesheet gives to each moment's. */
-function colourAt(root, hour) {
+/** (hour) => the ground's colour at it, from the colours the stylesheet gives to each moment's. */
+function groundOf(root) {
   const grounds = [root, ...root.querySelectorAll('.valley-night__ground')].map((el) => getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number));
-  return `rgb(${groundAt(hour, grounds).map(Math.round).join(' ')})`;
+  return (hour) => `rgb(${groundAt(hour, grounds).map(Math.round).join(' ')})`;
 }

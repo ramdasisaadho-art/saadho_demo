@@ -56,7 +56,7 @@
 [data-lifted] {
   --sign-light: 0;
   --film-waits: 0;
-  --film-comes: calc(2 * var(--dur-settle));
+  --film-comes: calc(2 * var(--dur-bloom));
 }
 
 .reading.is-open {
