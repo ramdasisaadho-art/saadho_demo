@@ -1,0 +1,32 @@
+/* The name of a time over its films (TimeHead.jsx) */
+:where(.time-head) {
+  position: relative;
+}
+
+/* From it to the films under it, for what it stands in */
+:has(> .time-head) {
+  --time-head-gap: 8px;
+}
+
+.time-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 24px;
+}
+
+.time-head__name {
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.time-head__rule {
+  flex: 1;
+  min-width: 0;
+  color: color-mix(in srgb, var(--ochre) 60%, transparent);
+}
+
+.time-head__rule .ornament {
+  width: 100%;
+  height: 6px;
+}

@@ -9,20 +9,19 @@
 }
 
 .more-years__name {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 56px;
+  /* The sign beside it, and the room that takes */
+  --pen: 12px;
+  --sign: calc(8px + var(--pen));
+}
+
+/* The films stand as near to it as to a month's */
+.more-years__year:has(> .more-years__name) {
+  --list-top: var(--time-head-gap);
 }
 
 /* Under the line that says how many there are in all, the first name stands a little apart: it belongs to its talks */
 .more-years__year:first-of-type .more-years__name {
   margin-top: 8px;
-}
-
-.more-years__open {
-  --pen: 15px;
 }
 
 .more-years__open > button {
@@ -52,20 +51,48 @@
   }
 }
 
-/* The brush's line from the name to the count */
-.more-years__rule {
-  flex: 1;
-  min-width: 0;
-  color: color-mix(in srgb, var(--ochre) 70%, transparent);
+/* ---------- The name over a chapter's films ---------- */
+/* As small as a month's, and no larger for being pressed: what there is to press reaches out of the row */
+.more-years__name .more-years__open {
+  z-index: 1;
+  margin-block: -10px;
 }
 
-.more-years__rule .ornament {
-  width: 100%;
-  height: 8px;
+.more-years__name .more-years__open > button {
+  gap: 8px;
+  margin-inline: -14px;
+  padding-inline: 14px;
 }
 
-.more-years__count {
-  color: var(--ink-3);
+.more-years__name .more-years__open > button:focus-visible {
+  outline-offset: -8px;
+}
+
+/* The sign has its room on the line, which draws back for it: with a pointer or the keyboard only as one is near, so that at
+   rest it is a name and its line; where there is no pointer it is there, faint */
+.more-years__name .time-head__rule {
+  margin-left: calc(-1 * var(--sign));
+  clip-path: inset(0 0 0 14px);
+  transition: clip-path var(--dur-slow) var(--ease-calm);
+}
+
+.more-years__name .pen-icon {
+  opacity: 0.5;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    rotate var(--dur-release) var(--ease);
+}
+
+@media (hover: hover) {
+  .more-years__name:not(:has(button:is(:hover, :focus-visible, [aria-expanded='true']))) {
+    .time-head__rule {
+      clip-path: inset(0);
+    }
+
+    .pen-icon {
+      opacity: 0;
+    }
+  }
 }
 
 /* Another time is gone to: a likeness of what is in sight goes by light in its place (useLeap.js) */

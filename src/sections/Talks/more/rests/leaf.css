@@ -38,7 +38,7 @@
 .rest-leaf--whole .rest-mark {
   position: relative;
   inset: 0 !important;
-  margin: 0;
+  translate: none;
 }
 
 .rest-leaf--whole [data-goes] {
