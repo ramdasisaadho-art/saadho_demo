@@ -80,7 +80,7 @@
    its room a word in it lies (useWordsAlong) has the room's own number */
 .sentence__time {
   position: absolute;
-  translate: calc(-100% - 14px) 0.15em;
+  translate: calc(-100% - 10px) 0.15em;
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
   opacity: 0;
@@ -119,6 +119,11 @@
   @starting-style {
     opacity: 0;
   }
+}
+
+/* These letters hang from their line, higher than ours stand on it */
+.sentence:lang(hi) .sentence__share {
+  margin-top: -0.2em;
 }
 
 .sentence__share[inert] .pen-icon {
