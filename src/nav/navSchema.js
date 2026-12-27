@@ -10,7 +10,7 @@ import { z } from 'astro/zod';
 const RESERVED = ['account', 'signin'];
 /** The bottom bar has five places: these, then Menu. */
 const TAB_PLACES = 4;
-/** The drawings a place may have (tabbar/tab-icon.css), and the footer's marks (components/icons/BrandIcon.jsx). */
+/** The drawings a place may have (tabbar/TabIcon.jsx), and the footer's marks (components/icons/BrandIcon.jsx). */
 const TAB_ICONS = ['home', 'satsang', 'sadhana', 'namo'];
 const SOCIAL_MARKS = ['youtube', 'instagram', 'facebook', 'linkedin', 'email'];
 

@@ -1,0 +1,10 @@
+/* Hold the bar on the stage while Menu turns into its close mark. */
+.tabbar.tab-piece {
+  --tab-unfold: 0s;
+  display: grid;
+  position: relative;
+  visibility: visible;
+  transform: none;
+  width: min(100%, 40rem);
+  margin: clamp(40px, 5dvh, 60px) auto;
+}

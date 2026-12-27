@@ -1,97 +1,184 @@
-/* Draw the SVGs in their own pigments. The two layers crossfade as the bar moves
-   between light and dark sections. All the drawings share a 340 × 266 artboard. */
+/* Press and release move the entire drawing. Its two coats of paint can change
+   independently of that motion, even while the glass changes from light to dark. */
 .tab-icon {
   flex: none;
   display: block;
   position: relative;
   width: var(--brush-w);
   height: var(--brush-h);
-  transition:
-    transform 250ms var(--ease),
-    translate var(--dur-slow) var(--ease-icon),
-    scale var(--dur-slow) var(--ease-icon);
+  translate: 0 calc(-1 * var(--brush-raised, 0px));
+  scale: var(--brush-scale, 1);
+  transform: translateY(calc(var(--tab-y) * var(--motion))) scale(calc(1 + var(--tab-grow) * var(--motion)));
+  transition: transform var(--tab-response);
+  --down: 0;
+  --lift: calc(var(--tab-lit) * var(--motion));
+  --open: 0;
+  --pace: var(--dur-unfold) var(--ease-calm);
+  --lag: calc(var(--stagger) * var(--motion));
 }
 
-.tab-icon::before,
-.tab-icon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--icon-umber) center / contain no-repeat;
-  opacity: calc(1 - var(--brush-dark));
+[aria-expanded='true'] .tab-icon {
+  --open: var(--lift);
+}
+
+[data-pressed] .tab-icon {
+  --down: var(--motion);
+  --lift: 0;
+  --pace: var(--dur-quick) var(--ease-bloom);
+  --lag: 0s;
+}
+
+.tab-icon [data-stroke] {
+  transition: transform var(--pace) calc(var(--lag) * var(--beat, 0)), opacity var(--pace);
+}
+
+.tab-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tab-icon__umber,
+.tab-icon__gold,
+.tab-icon__tint {
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
-.tab-icon::after {
-  background-image: var(--icon-gold);
-  opacity: var(--brush-dark);
+.tab-icon__umber { opacity: calc(1 - var(--brush-dark)); }
+.tab-icon__gold { opacity: var(--brush-dark); }
+
+.tab-icon__tint {
+  opacity: var(--tab-lit);
+  fill: var(--brush-lit);
 }
 
-/* The current place and an open card's are lit: in clay on paper, and the card's in apricot on
-   dark glass. */
-.tabbar__item:not(.tabbar__item--coin):is([aria-current='page'], .tabbar__item--pages[aria-expanded='true']) > .tab-icon::before {
-  background: var(--brush-lit);
-  mask: var(--icon-umber) center / contain no-repeat;
+/* Home. The dot dips towards the ground, then rises under the arch. */
+.tab-icon [data-stroke='roof'] {
+  transform-origin: 230px 236px;
+  transform: scaleY(calc(1 - .06 * var(--down) + .03 * var(--lift)));
 }
 
-.tabbar__item--pages[aria-expanded='true']:not(.tabbar__item--coin) > .tab-icon::after {
-  background-image: var(--icon-apricot);
+.tab-icon [data-stroke='seed'] {
+  --beat: 1;
+  transform-origin: 231px 175px;
+  transform: translateY(calc(10px * var(--down) - 14px * var(--lift))) scale(calc(1 - .12 * var(--down) + .06 * var(--lift)));
 }
 
-/* Over dark the apricot is too near the others' gold to say where you are: there the current
-   place's drawing is painted in its words' own colour. */
-.tabbar__item[aria-current='page']:not(.tabbar__item--coin) > .tab-icon::after {
-  background: currentColor;
-  mask: var(--icon-umber) center / contain no-repeat;
+.tab-icon [data-stroke='ground'] {
+  transform-origin: 216px 234px;
+  transform: scaleX(calc(1 - .08 * var(--down) + .03 * var(--lift)));
 }
 
-/* On the coin (tab-coin.css), always the apricot drawing, whatever the bar's tone or the page. */
-.tabbar__item--coin > .tab-icon::before {
-  content: none;
+/* Satsang. The sun comes up first, the light fans out, the water runs back. */
+.tab-icon [data-stroke='sun'] {
+  transform-origin: 229px 193px;
+  transform: scaleY(calc(1 - .18 * var(--down) + .14 * var(--lift)));
 }
 
-.tabbar__item--coin > .tab-icon::after {
-  background-image: var(--icon-apricot);
-  opacity: 1;
+.tab-icon [data-stroke^='ray'],
+.tab-icon [data-stroke='horizon'] {
+  --beat: 1;
+  transform-origin: 229px 193px;
+  transform: scale(calc(1 - .11 * var(--down) + .08 * var(--lift)));
+  opacity: calc(1 - .25 * var(--down));
 }
 
-.tab-icon[data-icon='home'] {
-  --icon-umber: url('../../../assets/icons/tabbar/home.svg');
-  --icon-gold: url('../../../assets/icons/tabbar/gold/home.svg');
-  --icon-apricot: url('../../../assets/icons/tabbar/apricot/home.svg');
+.tab-icon [data-stroke='ray-near'] { --beat: 2; }
+.tab-icon [data-stroke='ray-far'] { --beat: 3; }
+.tab-icon [data-stroke='horizon'] { --beat: 4; }
+
+.tab-icon [data-stroke='wave'] {
+  transform: translateX(calc(-8px * var(--down) + 10px * var(--lift)));
 }
 
-.tab-icon[data-icon='satsang'] {
-  --icon-umber: url('../../../assets/icons/tabbar/sun.svg');
-  --icon-gold: url('../../../assets/icons/tabbar/gold/sun.svg');
-  --icon-apricot: url('../../../assets/icons/tabbar/apricot/sun.svg');
+.tab-icon [data-stroke='ripple'] {
+  --beat: 2;
+  transform: translateX(calc(12px * var(--down) - 16px * var(--lift)));
 }
 
-.tab-icon[data-icon='sadhana'] {
-  --icon-umber: url('../../../assets/icons/tabbar/lotus.svg');
-  --icon-gold: url('../../../assets/icons/tabbar/gold/lotus.svg');
-  --icon-apricot: url('../../../assets/icons/tabbar/apricot/lotus.svg');
+/* Programs. Fold about the roots, then spread a little further with the tray open. */
+.tab-icon [data-stroke='petal-left'],
+.tab-icon [data-stroke='petal-right'] {
+  --beat: 1;
+  --side: 1;
+  transform-origin: 221px 230px;
+  transform: rotate(calc(var(--side) * (8deg * var(--down) - 3deg * var(--lift) - 5deg * var(--open))));
 }
 
-.tab-icon[data-icon='namo'] {
-  --icon-umber: url('../../../assets/icons/tabbar/palms.svg');
-  --icon-gold: url('../../../assets/icons/tabbar/gold/palms.svg');
-  --icon-apricot: url('../../../assets/icons/tabbar/apricot/palms.svg');
+.tab-icon [data-stroke='petal-right'] {
+  --side: -1;
+  transform-origin: 237px 230px;
 }
 
-.tab-icon[data-icon='menu'] {
-  --icon-umber: url('../../../assets/icons/tabbar/menu-logo-waves.svg');
-  --icon-gold: url('../../../assets/icons/tabbar/gold/menu-logo-waves.svg');
+.tab-icon [data-stroke='bud'],
+.tab-icon [data-stroke='heart'] {
+  transform-origin: 230px 226px;
+  transform: scaleY(calc(1 - .05 * var(--down) + .03 * var(--lift) + .03 * var(--open)));
 }
 
-[aria-expanded='true'] > .tab-icon[data-icon='menu'] {
-  --icon-umber: url('../../../assets/icons/tabbar/menu-logo-waves-close.svg');
-  --icon-gold: url('../../../assets/icons/tabbar/gold/menu-logo-waves-close.svg');
+.tab-icon [data-stroke='heart'] {
+  --beat: 2;
+  opacity: calc(1 - .28 * var(--down));
 }
 
-/* Reduced motion: only the paint changes. */
-@media (prefers-reduced-motion: reduce) {
-  .tab-icon {
-    transition: transform 250ms var(--ease);
-  }
+.tab-icon [data-stroke='bowl'] {
+  transform-origin: 230px 237px;
+  transform: scaleX(calc(1 - .1 * var(--down) + .04 * var(--lift) + .04 * var(--open)));
+}
+
+/* Teachings. Pivot at the wrists. Press and selection have the same destination
+   so lifting a finger never interrupts the gesture or pulls the palms apart. */
+.tab-icon [data-stroke^='palm-'],
+.tab-icon [data-stroke='wrist'] {
+  --join: max(var(--down), var(--lift));
+  --pace: var(--dur-bloom) var(--ease-calm);
+}
+
+.tab-icon [data-stroke='palm-left'],
+.tab-icon [data-stroke='palm-right'] {
+  --side: 1;
+  transform-origin: 164px 250px;
+  transform: rotate(calc(var(--side) * (-5deg * var(--motion) + 6deg * var(--join))));
+}
+
+.tab-icon [data-stroke='palm-right'] {
+  --side: -1;
+  transform-origin: 292px 250px;
+}
+
+.tab-icon [data-stroke='wrist'] {
+  transform-origin: 226px 278px;
+  transform: scaleX(calc(1 - .06 * var(--join)));
+}
+
+/* Menu. Let the two waves slide apart under the finger, then turn each into
+   its arm of the cross. With reduced motion only the two paintings fade. */
+.tab-icon__waves,
+.tab-icon__cross {
+  --cross: calc(var(--tab-lit) * var(--motion));
+  transition: opacity var(--dur-quick) var(--ease-tone) calc(var(--tab-unfold, 0s) + var(--dur-draw) * var(--cross));
+}
+
+.tab-icon__waves { opacity: calc(1 - var(--tab-lit)); }
+.tab-icon__cross { opacity: var(--tab-lit); }
+
+.tab-icon__waves [data-stroke] {
+  transition:
+    translate var(--pace),
+    transform var(--dur-slow) var(--ease-calm) calc(var(--tab-unfold, 0s) + (1 - var(--tab-lit)) * var(--dur-quick) * var(--motion));
+}
+
+.tab-icon [data-stroke='upper'] {
+  transform-origin: 170px 93px;
+  translate: calc(-10px * var(--down));
+  transform: translateY(calc(40px * var(--cross))) rotate(calc(44deg * var(--cross)))
+    scale(calc(1 + .24 * var(--cross)), calc(1 - .26 * var(--cross)));
+}
+
+.tab-icon [data-stroke='lower'] {
+  transform-origin: 170px 181px;
+  translate: calc(10px * var(--down));
+  transform: translateY(calc(-48px * var(--cross))) rotate(calc(-44deg * var(--cross))) scaleY(calc(1 - .35 * var(--cross)));
 }

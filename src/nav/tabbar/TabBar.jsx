@@ -2,37 +2,11 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { afterAnimations } from '#lib/motion.js';
-import { replay } from '#lib/replay.js';
 import { useNavContent } from '#nav/navContent.js';
-import { TabIcon } from './TabIcon.jsx';
+import { middleOf, TabItem } from './TabItem.jsx';
 import { useTrayDesign } from './trayDesign.js';
 import { useGround } from './useGround.js';
 import { useTabTray } from './useTabTray.js';
-import './tabbar.css';
-import './tab-coin.css';
-
-/** A place's drawing over its words (ending in "…" if they're too long for it: tabbar.css) */
-const TabFace = ({ icon, children }) => (
-  <>
-    <TabIcon name={icon} />
-    <span className="tabbar__name">
-      <span className="tabbar__label">{children}</span>
-    </span>
-  </>
-);
-
-/**
- * The shortcut on the coin: the middle one of all the places, Menu counted. An even number has no
- * middle, so no place is raised: a coin beside the middle would weigh the bar to one side.
- */
-const middleOf = (shortcuts) => (shortcuts.length % 2 === 0 ? shortcuts[shortcuts.length / 2] : undefined);
-
-/**
- * Releasing a place (tap, click, Enter): its drawing springs back past its size and a fine ring
- * spreads from it (tabbar.css). Hover and press are CSS only; replay tidies the flag away once
- * played, so the next release plays again.
- */
-const release = (e) => replay(e.currentTarget, 'press');
 
 /**
  * The bar along a phone's foot: up to four shortcuts from the navigation content (tabBar), then
@@ -109,9 +83,7 @@ export function TabBar({
       {nav.tabBar.map((t) => {
         const isLive = live && nav.live.section === t.key;
         const onCoin = t === middle;
-        const itemCls = cx('tabbar__item', 't-label', onCoin && 'tabbar__item--coin', isLive && 'is-live');
-        const current = active === t.key ? 'page' : undefined;
-        const face = <TabFace icon={t.icon}>{isLive ? nav.live.label : t.label}</TabFace>;
+        const item = { icon: t.icon, coin: onCoin, current: active === t.key };
         // A section with pages opens them above the bar (live, it leads straight to the live page).
         // Its card follows it, so Tab moves from the tab into its pages
         if (t.panel && !isLive) {
@@ -123,19 +95,16 @@ export function TabBar({
           const to = !open && trays.previousKey === t.key && trays.openKey ? trays.refsOf(trays.openKey).tray : null;
           return (
             <Fragment key={t.key}>
-              <button
+              <TabItem
+                {...item}
                 ref={tab}
-                className={cx(itemCls, 'tabbar__item--pages')}
-                aria-current={current}
+                pages
                 aria-expanded={open}
                 aria-controls={`tray-${t.key}`}
-                onClick={(e) => {
-                  release(e);
-                  trays.toggle(t.key);
-                }}
+                onClick={() => trays.toggle(t.key)}
               >
-                {face}
-              </button>
+                {t.label}
+              </TabItem>
               <Tray
                 ref={tray}
                 id={`tray-${t.key}`}
@@ -154,35 +123,31 @@ export function TabBar({
           );
         }
         return (
-          <a
+          <TabItem
             key={t.key}
-            className={itemCls}
+            {...item}
+            live={isLive}
             href={isLive ? nav.live.href : t.href}
-            aria-current={current}
             aria-label={isLive ? `${t.label}: live now` : undefined}
-            onClick={(e) => {
-              release(e);
-              trays.close();
-            }}
+            onClick={trays.close}
           >
-            {face}
-          </a>
+            {isLive ? nav.live.label : t.label}
+          </TabItem>
         );
       })}
 
-      <button
+      <TabItem
         ref={menuRef}
-        className="tabbar__item t-label"
+        icon="menu"
         aria-expanded={menuOpen}
         aria-controls="site-menu"
         onClick={(e) => {
-          release(e);
           trays.close();
           onToggleMenu(e);
         }}
       >
-        <TabFace icon="menu">{nav.menu.label}</TabFace>
-      </button>
+        {nav.menu.label}
+      </TabItem>
     </nav>
   );
 }
