@@ -37,13 +37,13 @@
   --lingers: var(--dur-bloom);
 }
 
-/* The paper's grain, as long as there is light to see it by. A painting that is the sheet's own ground lies under it */
+/* The paper's grain, as long as there is light to see it by */
 .reading::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   background-image: var(--paper-grain);
-  pointer-events: none;
   transition: opacity calc(4 * var(--dur-bloom)) var(--ease-tone);
 }
 
@@ -110,7 +110,7 @@
   --mark: var(--lit);
   --glow: var(--reading-lamp);
   --pigment-gold: var(--reading-gold);
-  --disc: transparent;
+  --disc: color-mix(in srgb, var(--ground) 72%, transparent);
   flex: none;
 }
 
@@ -141,24 +141,6 @@
   :is(.reading__leave, .reading__to-now):hover {
     color: var(--sign-lit);
   }
-}
-
-/* ---------- The valley ---------- */
-.reading__valley {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.reading.is-open .reading__valley.is-there {
-  opacity: 1;
-  transition: opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone);
-}
-
-.reading__valley img {
-  width: 100%;
-  max-width: none;
 }
 
 /* ---------- Letters ----------

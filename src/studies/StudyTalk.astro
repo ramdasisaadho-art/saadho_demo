@@ -26,9 +26,9 @@ export const getStaticPaths = talkPages;
 
 const { page, said, content } = Astro.props;
 const { theme, marks } = page;
-// What a talk is read under at dusk: the valley of the talks' head and its night
+// What a talk is read over in the designs `dusk` and `valley`: the evening of the talks' head, with its night, and the footer's day
 const { about, daybreak, thread } = (await getEntry('talksPage', 'talks')).data;
-const skies = { ...content.words.skies, dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night } };
+const skies = { valley: { painting: await paintingNamed('valley-by-day') }, dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night } };
 const words = { ...content.words, about, skies, thread };
 // What the designs of `next` being tried need besides what the page has: each a prop of theirs
 const entries = await getCollection('talks');

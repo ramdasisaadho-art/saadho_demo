@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { timeOf } from '#lib/talks/tell.js';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { Room } from '#components/talks/read/sheet/Room.jsx';
 import { Said } from '#components/talks/read/sheet/Said.jsx';
 import { atRest, useFlow } from '#components/talks/read/sheet/useFlow.js';
 import '#components/talks/read/sheet/flow-sheet.css';
 import { GivesWay } from './GivesWay.jsx';
-import { inBothLights } from './lights.jsx';
 import './read-still.css';
 
 /**
@@ -61,4 +61,4 @@ function StillSheet(given) {
   );
 }
 
-export const ReadStill = inBothLights(StillSheet);
+export const ReadStill = doored(StillSheet);

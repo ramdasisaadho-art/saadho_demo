@@ -27,10 +27,10 @@
   --middle: 0.52;
 }
 
-/* The ground of it all, with its painting. It is higher than the window by as much as it is lower while it comes */
+/* The ground of it all, with its painting, under the paper's grain. It is higher than the window by as much as it is lower while it comes */
 .reading-sky__valley {
   inset: -3vh 0 0;
-  z-index: -1;
+  z-index: -2;
   translate: 0 calc(3vh * var(--motion));
   transition: translate var(--dawns) var(--ease-fold);
 }
@@ -127,6 +127,8 @@
   --size: 48px;
   --ring: color-mix(in srgb, color-mix(in srgb, var(--lit) 62%, var(--ground)) calc(100% * var(--reading-sky-speaks)), var(--sign));
   --bead: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-speaks)), var(--sign));
+  /* The evening is to be seen through it */
+  --disc: transparent;
   transition: --reading-sky-speaks var(--dur-bloom) var(--ease-tone);
 }
 

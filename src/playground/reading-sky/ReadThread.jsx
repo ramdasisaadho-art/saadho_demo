@@ -1,11 +1,11 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { timeOf } from '#lib/talks/tell.js';
+import { doored } from '#components/talks/read/Doored.jsx';
 import { pieceAt } from '#components/talks/read/piecesOf.js';
 import { Room } from '#components/talks/read/sheet/Room.jsx';
 import { Said } from '#components/talks/read/sheet/Said.jsx';
 import { useFlow } from '#components/talks/read/sheet/useFlow.js';
 import '#components/talks/read/sheet/flow-sheet.css';
-import { inBothLights } from './lights.jsx';
 import './read-thread.css';
 
 /** A time every so many seconds. */
@@ -42,7 +42,7 @@ function ThreadSheet(given) {
   );
 }
 
-export const ReadThread = inBothLights(ThreadSheet);
+export const ReadThread = doored(ThreadSheet);
 
 /** Every half a minute: [{ at, n: the sentence he is in, share: how far in it, 0 to 1 }]. */
 function timesIn(pieces, length) {

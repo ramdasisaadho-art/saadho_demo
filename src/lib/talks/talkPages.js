@@ -1,7 +1,6 @@
 import { getCollection, getEntry } from 'astro:content';
 import { formNamed } from '#forms/formNamed.js';
 import { piecesOf } from '#components/talks/read/piecesOf.js';
-import { paintingNamed } from '#lib/images.js';
 import { faceOf } from './faces.js';
 import { talksForPage, textForSearch, transcriptsToRead } from './load.js';
 import { nextTalks } from './next.js';
@@ -37,8 +36,6 @@ export async function talkPages() {
   const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
   const ask = features.ask ? await formNamed('ask') : null;
   const { nextOf, fullTalkOf } = features.next ? await nextOfTalks() : {};
-  // What is said is read over the footer's valley (components/talks/read/)
-  const skies = { valley: { painting: await paintingNamed('valley-by-day') } };
   const named = (key) => tags.find((t) => t.key === key).name;
   /** One that comes after another is told there as a list tells it, and its picture is cut round the face. */
   const told = (one) => ({ ...one, talk: { ...one.talk, ...texts.get(one.talk.id), face: faceOf(one.talk.id) } });
@@ -59,7 +56,7 @@ export async function talkPages() {
           next: after,
           fullTalk: fullTalkOf?.(talk.id) ?? null,
           ask,
-          words: { features, card, list, next, talk: own, read, sharing, skies, subjects: { hi: subjects.hi, en: subjects.en } },
+          words: { features, card, list, next, talk: own, read, sharing, subjects: { hi: subjects.hi, en: subjects.en } },
         },
       },
     };

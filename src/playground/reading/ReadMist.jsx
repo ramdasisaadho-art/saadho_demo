@@ -1,8 +1,9 @@
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow, Valley } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { Find, Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { doored } from '#components/talks/read/Doored.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
+import { Valley } from './Valley.jsx';
 import './read-mist.css';
 
 /**
