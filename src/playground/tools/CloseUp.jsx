@@ -9,8 +9,10 @@ import { useSize } from './useSize.js';
 import './stage.css';
 import './close-up.css';
 
-/** The window a small thing stands in by itself, and how tall a frame is at first and at most (px). */
+/** The window a small thing stands in by itself; the narrowest one for what fills a page: narrower, its versions become alike, and that is
+    what the screens are for; and how tall a frame is at first and at most (px). */
 const THING = 640;
+const WIDE = 900;
 const TALL = 700;
 const TALLEST = 6000;
 /** Under what one looks at, in its frame (px). */
@@ -25,7 +27,7 @@ const READABLE = 0.5;
 const TIMES = { 2: 'Two', 3: 'Three' };
 
 /**
- * One version of a piece, alive, alone on its ground: in a frame as wide as the window, or as what it is made for, cut to the thing
+ * One version of a piece, alive, alone on its ground: in a frame as wide as a page, or as what it is made for, cut to the thing
  * itself and made small as far as it must be to fit its place.
  * look:       how it is looked at (look.js)
  * isPicture:  it takes no presses, is seen whole, and plays what it is about while the pointer is on it (hasPointer)
@@ -38,7 +40,7 @@ export function CloseUp({ piece, version, look, address, isPicture = false, hasP
   const { tile = {}, wide, screen, tab } = piece;
   const { state, way, ownWay } = look;
   const on = look.groundOf(version);
-  const width = Math.min(tile.width ?? (wide || screen ? Infinity : THING), window.innerWidth);
+  const width = tile.width ?? (wide || screen ? Math.max(window.innerWidth, WIDE) : THING);
   const [height, setHeight] = useState(screen ? (tile.height ?? window.innerHeight) : TALL);
 
   // A picture stands still, at the end of what it plays, or in the midst of it, until the pointer comes
