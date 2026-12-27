@@ -73,7 +73,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--quiet);
 }
 
@@ -173,7 +173,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-bottom: 10px;
   color: var(--quiet);
 }

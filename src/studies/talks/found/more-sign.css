@@ -8,7 +8,6 @@
   color: var(--sign-word, var(--clay-600));
   white-space: nowrap;
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* A finger's room */

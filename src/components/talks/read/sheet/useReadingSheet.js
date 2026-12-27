@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react';
 import { marksIn } from '../piecesOf.js';
 import { useEvening } from './useEvening.js';
 import { useKeysBack } from './useKeysBack.js';
@@ -53,18 +53,14 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     button.current?.focus({ preventScroll: true, focusVisible: byKeys });
   };
 
-  const openNow = useRef(null);
-  const leaveNow = useRef(null);
-  useLayoutEffect(() => {
-    openNow.current = open;
-    leaveNow.current = leave;
-  });
+  const openNow = useEffectEvent(open);
+  const leaveNow = useEffectEvent(leave);
   useEffect(() => {
-    if (left) queueMicrotask(() => leaveNow.current(left.byKeys));
+    if (left) queueMicrotask(() => leaveNow(left.byKeys));
   }, [left]);
   // Once React has drawn it as it lies shut: it opens from there
   useEffect(() => {
-    if (pressed) queueMicrotask(() => openNow.current(pressed.byKeys));
+    if (pressed) queueMicrotask(() => openNow(pressed.byKeys));
   }, [pressed]);
   // From a search, once the browser has carried the film over from the page before (components/talks/wayOver.js)
   const hasCome = useRef(!comes || Boolean(onLeave));
@@ -72,7 +68,7 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     if (hasCome.current || !asked || !pieces) return;
     hasCome.current = true;
     const over = document.activeViewTransition?.finished ?? Promise.resolve();
-    over.catch(() => {}).then(() => openNow.current());
+    over.catch(() => {}).then(() => openNow());
   }, [asked, pieces]);
 
   const askToLeave = onLeave ?? leave;
@@ -97,23 +93,20 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     return () => subtitles(true);
   }, [isOpen, subtitles]);
 
-  const keys = useRef(null);
-  useLayoutEffect(() => {
-    keys.current = (e) => {
-      if (e.defaultPrevented || e.target.closest('dialog')) return;
-      const does = {
-        Escape: () => (find.isOpen && find.isOwn ? find.close() : askToLeave(true)),
-        ...(!e.target.closest('button, input') && { ' ': goOn }),
-        ...(!e.target.closest('input') && more),
-      }[e.key];
-      if (!does) return;
-      e.preventDefault();
-      does();
-    };
+  const keys = useEffectEvent((e) => {
+    if (e.defaultPrevented || e.target.closest('dialog')) return;
+    const does = {
+      Escape: () => (find.isOpen && find.isOwn ? find.close() : askToLeave(true)),
+      ...(!e.target.closest('button, input') && { ' ': goOn }),
+      ...(!e.target.closest('input') && more),
+    }[e.key];
+    if (!does) return;
+    e.preventDefault();
+    does();
   });
   useEffect(() => {
     if (!isOpen) return;
-    const heard = (e) => keys.current(e);
+    const heard = (e) => keys(e);
     document.addEventListener('keydown', heard);
     return () => document.removeEventListener('keydown', heard);
   }, [isOpen]);

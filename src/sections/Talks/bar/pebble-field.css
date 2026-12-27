@@ -32,14 +32,14 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: var(--tap);
   height: var(--high);
   color: var(--quiet);
   translate: var(--stop-x, 0) 0;
   opacity: 0;
   transition:
     translate var(--pace),
-    opacity 120ms var(--ease-tone);
+    opacity var(--dur-go) var(--ease-tone);
 }
 
 .pebble[data-field] .pebble-field {

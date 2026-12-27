@@ -26,7 +26,7 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
   return (
     <Section id={id} surface="sand" column={false} className="voices-carousel">
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" wide />
-      <ol ref={row} className="deck voices-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
+      <ol ref={row} className="deck no-bar voices-carousel__row" tabIndex={0} aria-labelledby={headingId(id)}>
         {items.map((v, i) => (
           <li key={i} ref={(el) => (cards.current[i] = el)} className="voices-carousel__card quiet-card">
             <figure>

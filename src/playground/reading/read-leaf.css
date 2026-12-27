@@ -168,8 +168,8 @@
   right: 10px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   color: var(--sign);
 }
 

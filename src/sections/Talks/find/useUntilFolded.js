@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /** Whether something is open, or is folding still: until all that moves in it stands. ref: what it is in. */
 export function useUntilFolded(ref, isOpen) {
@@ -7,11 +7,7 @@ export function useUntilFolded(ref, isOpen) {
   if (isOpen && !isShown) setShown(true);
   useEffect(() => {
     if (isOpen || !isShown) return;
-    let isHere = true;
-    afterTransitions(ref.current).then(() => isHere && setShown(false));
-    return () => {
-      isHere = false;
-    };
+    return onceDone(afterTransitions(ref.current), () => setShown(false));
   }, [ref, isOpen, isShown]);
   return isShown;
 }

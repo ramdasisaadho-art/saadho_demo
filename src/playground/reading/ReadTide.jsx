@@ -79,7 +79,7 @@ function TideSheet(given) {
         {!find.isOpen && <Other reading={reading} />}
       </div>
       <Leave reading={reading} className="read-tide__leave reading__hand" />
-      <div className="read-tide__room" ref={room} data-said-room>
+      <div className="read-tide__room no-bar" ref={room} data-said-room>
         {pieces && (
           <Sentences key={text.language} ref={list} reading={reading} isFull={along.isFree || isFinding} onReach={along.reach}>
             <FlameBeside now={now} />

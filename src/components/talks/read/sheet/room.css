@@ -41,7 +41,7 @@
 /* The hills come slowest: they are far */
 .reading.is-open > .reading-sky__valley {
   translate: none;
-  transition: translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+  transition: translate calc(2 * var(--dur-bloom)) var(--ease);
 }
 
 .reading-sky__all {
@@ -189,9 +189,8 @@
 .reading-sky__arrow {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  -webkit-tap-highlight-color: transparent;
+  width: var(--tap);
+  height: var(--tap);
 }
 
 /* The keyboard's ring is round there, and keeps clear of the one that plays */
@@ -281,7 +280,7 @@
 }
 
 .reading-sky__back > button {
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 0 18px;
   /* It brings a little of the ground along, over whatever is behind it */
   background: radial-gradient(closest-side, var(--ground) 45%, transparent);
@@ -312,7 +311,6 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  scrollbar-width: none;
   mask-image: linear-gradient(transparent, #000 var(--fades, 17%), #000 var(--goes), transparent var(--gone, 92%));
 }
 
@@ -329,10 +327,6 @@
 
 .is-finding .reading-sky__room--flows {
   mask-image: linear-gradient(transparent calc(var(--field-at) + 52px), #000 calc(var(--field-at) + 64px), #000 var(--goes), transparent var(--gone, 94%));
-}
-
-.reading-sky__room--flows::-webkit-scrollbar {
-  display: none;
 }
 
 /* Where a side of the row is short the signs say it alone */

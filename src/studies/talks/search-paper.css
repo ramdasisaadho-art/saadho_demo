@@ -148,7 +148,7 @@
   translate: 0 calc(var(--h, 0px) - var(--whole));
   transition:
     translate var(--pace),
-    opacity 120ms var(--ease-tone);
+    opacity var(--dur-go) var(--ease-tone);
 }
 
 .is-open > .search-paper__shade::after {
@@ -214,8 +214,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   translate: calc(-1 * var(--in)) 0;
   opacity: 0;
   transition:
@@ -242,7 +242,7 @@
   clip-path: inset(0 calc(100% * var(--motion)) 0 0);
   opacity: 0;
   transition:
-    opacity 120ms var(--ease-tone),
+    opacity var(--dur-go) var(--ease-tone),
     clip-path 0s var(--dur-fold);
 }
 

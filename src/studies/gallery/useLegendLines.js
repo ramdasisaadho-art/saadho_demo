@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 // Two words share a line when their tops lie closer than this share of a word's height
 const SAME_LINE = 0.5;
@@ -73,11 +73,7 @@ export function useLegendLines(ref, shown, rises) {
   // Every line has risen (or the rise was cut short): plain text again
   useEffect(() => {
     if (!state.lines) return;
-    let live = true;
-    afterTransitions(ref.current).then(() => live && setState((had) => (had.lines ? { ...had, lines: null } : had)));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(ref.current), () => setState((had) => (had.lines ? { ...had, lines: null } : had)));
   }, [state.lines, ref]);
 
   return { round: state.round, lines: state.lines };

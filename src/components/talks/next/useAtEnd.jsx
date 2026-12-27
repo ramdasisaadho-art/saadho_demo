@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetched } from '#lib/fetched.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { theaterAddress } from '#lib/talks/theaterMark.js';
 import { useFetched } from '#lib/useFetched.js';
 import { useTalksContext } from '../TalksContext.js';
@@ -35,11 +35,7 @@ export function useAtEnd({ talk, film, AtEnd }) {
   if (isOver && !isDrawn) setDrawn(true);
   useEffect(() => {
     if (isOver || !isDrawn) return undefined;
-    let isHere = true;
-    afterTransitions(box.current, (light) => light.effect.target === box.current).then(() => isHere && setDrawn(false));
-    return () => {
-      isHere = false;
-    };
+    return onceDone(afterTransitions(box.current, (light) => light.effect.target === box.current), () => setDrawn(false));
   }, [isOver, isDrawn]);
 
   // What it is in may be put out of sight as a whole (the list, once a search is answered): it doesn't wait there

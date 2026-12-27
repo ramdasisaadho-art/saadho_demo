@@ -194,16 +194,15 @@
 .share-panel__close {
   --pen: 16px;
   position: absolute;
-  top: calc((var(--head-h) - 44px) / 2);
+  top: calc((var(--head-h) - var(--tap)) / 2);
   right: calc(var(--pad) - 15px);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   color: var(--ink-2);
   pointer-events: auto;
   transition: color var(--dur) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .share-panel__close .pen-icon {
@@ -272,7 +271,6 @@
   gap: 6px;
   color: var(--ink-2);
   transition: color var(--dur) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .share-panel__place:focus-visible {
@@ -280,7 +278,7 @@
 }
 
 .share-panel__place:focus-visible .brand-sign {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -290,7 +288,7 @@
   align-items: center;
   gap: 12px;
   width: fit-content;
-  min-height: 44px;
+  min-height: var(--tap);
   margin: 10px 0 -10px;
   cursor: pointer;
   transition: color var(--dur) var(--ease);
@@ -328,7 +326,7 @@
 }
 
 :focus-visible + .share-panel__box {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 

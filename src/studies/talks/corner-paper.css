@@ -39,7 +39,7 @@
 
 /* The paper is cut, its shadow drawn along: neither the words on it nor its corners are stretched */
 .corner-paper__shadow {
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-md);
+  box-shadow: var(--shadow-card-lift);
   transform: scaleY(var(--begins));
   transform-origin: 0 0;
   transition: transform var(--fold);
@@ -78,8 +78,8 @@
   right: 10px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   border-radius: 50%;
   color: var(--ink-2);
   transition:
@@ -101,12 +101,7 @@
   padding: 8px var(--out) 18px;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
   mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 26px), transparent);
-}
-
-.corner-paper__scroll::-webkit-scrollbar {
-  display: none;
 }
 
 .corner-paper__subjects {

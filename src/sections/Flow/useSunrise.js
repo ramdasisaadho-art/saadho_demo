@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useArrival, useMediaQuery } from '#lib/hooks.js';
+import { useArrival, useReducedMotion } from '#lib/hooks.js';
 
 // Whether the scroll can raise the sun itself: the same test as flow-scenes.css's
 const SCROLL_DRIVEN = typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
@@ -26,7 +26,7 @@ const NOTHING = { current: null };
  * Returns { risen, still }.
  */
 export function useSunrise(dawnRef, on) {
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reduced = useReducedMotion();
   const arrival = useArrival(on ? dawnRef : NOTHING, 0.2);
   const [whole, setWhole] = useState(false);
   const still = on && (reduced || arrival.still);

@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink-2);
 }
 
@@ -12,7 +12,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .quiet-ways > .quiet-ways__saved {

@@ -80,7 +80,7 @@
 }
 
 .paper-found__link:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 /* The link is the whole row */
@@ -100,7 +100,7 @@
 }
 
 .paper-found__link:focus-visible::after {
-  outline: 2px solid var(--clay-500);
+  outline: var(--focus-ring);
   outline-offset: -2px;
 }
 

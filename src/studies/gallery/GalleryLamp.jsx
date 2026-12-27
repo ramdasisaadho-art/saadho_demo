@@ -68,7 +68,7 @@ export function GalleryLamp({ id, eyebrow, title, titleEm, intro, photos }) {
       <div className="gallery-lamp__stage" data-room={room} data-arrived={unseen ? 'still' : undefined}>
         <ol
           ref={row}
-          className="gallery-lamp__row"
+          className="gallery-lamp__row no-bar"
           tabIndex={many ? 0 : undefined}
           onKeyDown={many ? onKeyDown : undefined}
           onPointerMove={many ? wake : undefined}

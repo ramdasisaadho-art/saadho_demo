@@ -21,7 +21,6 @@
   height: var(--size, 52px);
   /* A sign is drawn as a ground, which a chosen contrast would take away */
   forced-color-adjust: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .play-ring,

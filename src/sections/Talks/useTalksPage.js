@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { placeIn, useKept } from '#components/talks/kept.js';
 import { beforeStepIn, pageAddress } from '#components/talks/theater/step.js';
-import { NAV_COMPACT } from '#lib/breakpoints.js';
+import { NAV_COMPACT, ONE_COLUMN } from '#lib/breakpoints.js';
 import { fetched } from '#lib/fetched.js';
+import { followers } from '#lib/followers.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { keepPlace } from '#lib/keptPlace.js';
 import { isPlainClick } from '#lib/links.js';
@@ -14,15 +15,7 @@ import { useReturn } from './useReturn.js';
 import { useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
-const listeners = new Set();
-const follow = (tell) => {
-  listeners.add(tell);
-  window.addEventListener('popstate', tell);
-  return () => {
-    listeners.delete(tell);
-    window.removeEventListener('popstate', tell);
-  };
-};
+const { follow, tell } = followers('popstate');
 /** push: a step of its own, which Back undoes;  state: { topic, searching, fromBar, begun, more, newer, rested }, kept with the step
     (and what useReturn keeps there) */
 function write(address, push, state) {
@@ -31,7 +24,7 @@ function write(address, push, state) {
   // The theater lies over the list, and the address is its own
   else if (now?.under) window.history.replaceState({ ...now, ...state, under: address }, '');
   else window.history.replaceState({ ...now, ...state }, '', address);
-  listeners.forEach((tell) => tell());
+  tell();
 }
 
 /** How long the typing rests before its words are in the address, in ms: Safari lets it change only so often. */
@@ -127,7 +120,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const everything = useMemo(() => (talks ? talks.filter((talk) => passes(talk, { language, length })).length : built.all), [talks, language, length, built]);
 
   const narrowed = Boolean(chosen || among || saved || language || length);
-  const oneColumn = useMediaQuery('(max-width: 699px)');
+  const oneColumn = useMediaQuery(ONE_COLUMN);
   const step = (oneColumn && Cards.phoneStep) || STEP;
   const jumps = More.jumps || Bar.opensYears;
   const from = jumps ? choice.from : null;

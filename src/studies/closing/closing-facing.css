@@ -165,6 +165,6 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--dur-bloom) var(--ease-bloom) var(--dur-quick),
-    transform var(--dur-settle) var(--ease-settle) var(--dur-quick);
+    opacity var(--dur-bloom) var(--ease-calm) var(--dur-quick),
+    transform var(--dur-settle) var(--ease) var(--dur-quick);
 }

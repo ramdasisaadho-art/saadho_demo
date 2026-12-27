@@ -76,11 +76,6 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.gallery-niche__row::-webkit-scrollbar {
-  display: none;
 }
 
 /* Focused, the row is outlined inside its edges (they lie at the screen's), close round the
@@ -140,7 +135,7 @@
 /* …and comes up, slowly and last, once the row rests on it */
 .gallery-niche__row.is-lit .gallery-niche__item.is-centre .gallery-niche__glow {
   opacity: 1;
-  transition: opacity var(--dur-settle) var(--ease-bloom) var(--niche-glow-after);
+  transition: opacity var(--dur-settle) var(--ease-calm) var(--niche-glow-after);
 }
 
 /* At rest, the neighbours recede a little further into the night, as the glow comes up;

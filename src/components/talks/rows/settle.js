@@ -1,20 +1,14 @@
 import { flushSync } from 'react-dom';
 import { over, under } from '#lib/around.js';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { laidIn } from '#lib/laidIn.js';
+import { ms, prefersReducedMotion, px, token } from '#lib/motion.js';
 
 const seen = (el) => el.getBoundingClientRect();
 const part = (card, name) => card.querySelector(`[data-settle="${name}"]`);
-/* TODO(code, mid): the same walk up the offsetParents stands in useSharePanel.js (laidAt), read/sheet/useEvening.js (restOf), sections/Talks/useFindsPlace.js (topOf) and
-   studies/trays/{useTrayMala.js, useTrayFan.js}. One laidIn(el, within) in lib/, { x, y } from `within` or from the page, does for all six;
-   what each adds (the scroll, half its height) stays with it. */
 /** Where an element is laid in the window, whatever glide it is on. */
 function laid(el) {
-  let [x, y] = [-window.scrollX, -window.scrollY];
-  for (let at = el; at; at = at.offsetParent) {
-    x += at.offsetLeft;
-    y += at.offsetTop;
-  }
-  return { x, y };
+  const { x, y } = laidIn(el);
+  return { x: x - window.scrollX, y: y - window.scrollY };
 }
 
 /** A part of a card as it is seen now, part way or not: its place on the card, its cut, its width in the layout. */
@@ -99,7 +93,7 @@ export function settle(card, change, others = [], { stays = false, clears = fals
   const now = { top: laid(card).y, height: seen(card).height };
   // The bar that stays goes as the page is read down, and comes as it is moved back up: only then it needs its room
   const top = was.get(card).y;
-  const noBar = parseFloat(scrollMarginTop) - (parseFloat(token('--bar-h')) || 0) + (parseFloat(token('--bar-now')) || 0);
+  const noBar = parseFloat(scrollMarginTop) - px('--bar-h') + px('--bar-now');
   const highest = top < noBar ? parseFloat(scrollMarginTop) : noBar;
   const lowest = window.innerHeight - parseFloat(scrollMarginBottom) - now.height;
   const keeps = stays && ((now.height > height && !clears) || now.top >= highest);

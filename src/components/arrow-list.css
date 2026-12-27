@@ -119,14 +119,14 @@
   scale: calc(1 - 0.025 * var(--motion));
   transition:
     translate var(--dur-draw) var(--ease-calm),
-    scale var(--dur-press) ease-out;
+    scale var(--press);
 }
 
 .arrow-list a:active .a-shaft {
   scale: calc(1 + 0.18 * var(--motion)) 1;
   transition:
     transform var(--dur-draw) var(--ease-calm),
-    scale var(--dur-press) ease-out;
+    scale var(--press);
 }
 
 .arrow-list a:active .a-head {
@@ -134,7 +134,7 @@
   transition:
     opacity 280ms var(--ease-tone) 180ms,
     transform var(--dur-draw) var(--ease-calm) 180ms,
-    translate var(--dur-press) ease-out;
+    translate var(--press);
 }
 
 /* Hairlines between rows, like the lists on the page. A line rather than a border, so a

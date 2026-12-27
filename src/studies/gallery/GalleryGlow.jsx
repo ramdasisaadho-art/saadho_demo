@@ -93,7 +93,7 @@ export function GalleryGlow({ id, eyebrow, title, titleEm, intro, photos }) {
       <SectionHead className="gallery-glow__head" align="center" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
       <ol
         ref={row}
-        className="gallery-glow__row"
+        className="gallery-glow__row no-bar"
         tabIndex={many ? 0 : undefined}
         onKeyDown={many ? onKeyDown : undefined}
         aria-labelledby={headingId(id)}

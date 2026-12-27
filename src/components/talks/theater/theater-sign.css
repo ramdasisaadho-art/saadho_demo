@@ -11,11 +11,10 @@
   padding-inline: 9.5px;
   border: 1px solid var(--frost-edge);
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   color: var(--cream-light);
   opacity: var(--sign-light, 1);
-  -webkit-tap-highlight-color: transparent;
   transition:
     background-color var(--dur) var(--ease-tone),
     opacity var(--dur) var(--ease-tone),

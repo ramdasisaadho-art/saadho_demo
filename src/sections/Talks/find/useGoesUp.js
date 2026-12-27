@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { token } from '#lib/motion.js';
+import { px } from '#lib/motion.js';
 import { watchGone } from './useGoneBy.js';
 
 /** How far over the bar's place the field is as the header makes room for it, in px. */
@@ -46,13 +46,13 @@ export function useGoesUp({ root, dock, fits, is, goesUp, asked }) {
   useEffect(() => {
     if (!is) return;
     const tell = (name, more) => (up, by) => setGone((was) => (Boolean(was[name]) === up ? was : { ...was, [name]: up, ...more?.(up, by) }));
-    const nav = parseFloat(token('--nav-h'));
+    const nav = px('--nav-h');
     const stops = [];
     if (goesUp) {
       const { position, top: at } = getComputedStyle(dock.current);
       // Where nothing draws it together (find-daybreak.css), it goes under the header, and the bar comes as half of it has
       const isDrawn = position === 'sticky';
-      const foot = parseFloat(getComputedStyle(root.current).getPropertyValue('--bar-foot'));
+      const foot = px('--bar-foot', root.current);
       const top = isDrawn ? parseFloat(at) : foot - dock.current.offsetHeight / 2;
       const mark = dock.current.previousElementSibling;
       stops.push(

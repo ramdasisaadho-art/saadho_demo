@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { comesUp, prefersReducedMotion } from '#lib/motion.js';
 import { pieceAt } from '../piecesOf.js';
 import { useOpenRoom } from './useOpenRoom.js';
 import { restIn, useWordsAlong } from './useWordsAlong.js';
@@ -107,7 +107,7 @@ export function useFlow(given, { opened, ...more } = {}) {
     read.current = pieces;
     if (!isOpen || !pieces || before === pieces) return;
     put(before && isFree ? pieceAt(pieces, before[Math.min(seen.current, before.length - 1)].at) : now);
-    list.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    comesUp(list.current);
   }, [isOpen, pieces, isFree, put, now]);
 
   // The word was found, and while he goes on one stays there

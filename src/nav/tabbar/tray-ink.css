@@ -140,7 +140,7 @@
 
 /* The page you're on: its dot put down last, in one touch */
 .tab-tray--ink.is-open .arrow-list__here {
-  animation: tray-ink-dot var(--dur-release) var(--ease-icon) var(--dot-at) backwards;
+  animation: tray-ink-dot var(--dur-release) var(--ease) var(--dot-at) backwards;
 }
 
 @keyframes tray-ink-dot {

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { ms, token } from '#lib/motion.js';
+import { comesUp } from '#lib/motion.js';
 
 /**
  * What the empty field says (`hint`, README.md) comes by light when it changes, as a subject is chosen or let go.
@@ -11,6 +11,6 @@ export function useHintComes(ref, hint) {
     if (last.current === hint) return;
     last.current = hint;
     // What is written in it stays as it is
-    if (!ref.current?.value) ref.current?.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    if (ref.current && !ref.current.value) comesUp(ref.current);
   }, [ref, hint]);
 }

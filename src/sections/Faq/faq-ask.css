@@ -199,7 +199,6 @@
     border-color var(--dur-slow) var(--ease-tone),
     color var(--dur-slow) var(--ease-tone),
     scale var(--dur-release) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Asked before: the chip steps back into the ground, its words softer */

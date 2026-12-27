@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 import { inOrder, nameOf, ON_SITE, placesOf, standingOf } from './piece.js';
 import { PAGES } from './places.js';
 
@@ -88,11 +89,7 @@ function toldOf(name) {
 /** All there are, by name. */
 export let PIECES = Object.fromEntries(NAMES.map((name) => [name, toldOf(name)]));
 
-const listeners = new Set();
-const follow = (l) => {
-  listeners.add(l);
-  return () => listeners.delete(l);
-};
+const { follow, tell } = followers();
 export const usePieces = () => useSyncExternalStore(follow, () => PIECES);
 
 /** Its versions, states and ways, as it says itself once a frame has loaded it (Alone.jsx). */
@@ -101,7 +98,7 @@ export function learn({ name, ...said }) {
   // A copy: a list that was made in the frame would keep the whole of it, long after it is gone
   const { versions, states, ways } = structuredClone({ versions: said.versions, states: said.states, ways: said.ways });
   PIECES = { ...PIECES, [name]: { ...PIECES[name], versions: inOrder(PIECES[name], versions), states, ways } };
-  listeners.forEach((l) => l());
+  tell();
 }
 
 /** gold: 'Gold, and an outline' */

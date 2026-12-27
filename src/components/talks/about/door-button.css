@@ -1,8 +1,7 @@
 /* "Read what is said" (DoorButton.jsx) */
 .door-button {
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--clay-600);
-  -webkit-tap-highlight-color: transparent;
   transition: color var(--dur) var(--ease);
 }
 
@@ -24,7 +23,7 @@
 }
 
 .door-button:focus-visible > span {
-  outline: 2px solid var(--focus, var(--clay-500));
+  outline: var(--focus-ring);
   outline-offset: 6px;
   border-radius: 6px;
 }

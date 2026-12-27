@@ -150,7 +150,7 @@ export function turnCard(card, change) {
     what.forEach((el, i) => {
       const how = { delay: after + (from[i] ? 0 : i * AFTER_MS), duration: ms('--dur-fold'), fill: 'backwards' };
       move(el, { opacity: [from[i], 1] }, { ...how, easing: light.easing });
-      if (!from[i]) move(el, { translate: [way, '0 0'] }, { ...how, easing: token('--ease-settle') });
+      if (!from[i]) move(el, { translate: [way, '0 0'] }, { ...how, easing: token('--ease') });
     });
   }
 }

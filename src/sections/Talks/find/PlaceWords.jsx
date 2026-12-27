@@ -24,7 +24,7 @@ export function PlaceWords({ places, open, show, label, away, className, ref }) 
     if (one && el.scrollWidth > el.clientWidth) el.scrollTo({ left: one.offsetLeft - (el.clientWidth - one.offsetWidth) / 2, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   }, [row, open]);
   return (
-    <ul className={cx('place-words', 't-body', className)} ref={row} aria-label={label} data-away={away || undefined} inert={away} onKeyDown={arrowsAlong}>
+    <ul className={cx('place-words no-bar', 't-body', className)} ref={row} aria-label={label} data-away={away || undefined} inert={away} onKeyDown={arrowsAlong}>
       {places.map(({ name }, i) => (
         <li key={name} data-key={name} className={cx(name === open && 'is-on')}>
           <button type="button" className="place-words__one" aria-expanded={name === open} data-first={!i || undefined} onClick={() => show(name)}>

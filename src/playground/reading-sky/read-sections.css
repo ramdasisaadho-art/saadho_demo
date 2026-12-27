@@ -31,7 +31,6 @@
   flex: var(--lasts) 1 0;
   min-width: 0;
   height: 26px;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* A finger has more room than is seen */

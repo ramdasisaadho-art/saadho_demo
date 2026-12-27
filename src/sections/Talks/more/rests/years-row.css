@@ -34,7 +34,6 @@
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   transition: color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .years-row__name {

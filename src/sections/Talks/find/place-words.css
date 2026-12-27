@@ -6,7 +6,6 @@
   margin-inline: calc(var(--gap) / -2);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: none;
   color: var(--ink);
 }
 
@@ -20,7 +19,7 @@
 
 .place-words__one {
   position: relative;
-  min-height: 44px;
+  min-height: var(--tap);
   padding-inline: calc(var(--gap) / 2);
   white-space: nowrap;
   transition: color var(--dur-slow) var(--ease-tone);

@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 
 /*
   What a study page tries, as its address says it, so a link to a choice shows that choice:
@@ -10,16 +11,7 @@ import { useMemo, useSyncExternalStore } from 'react';
   they share is kept here: the address, and the sections the page has.
 */
 
-const listeners = new Set();
-const tell = () => listeners.forEach((l) => l());
-const follow = (l) => {
-  listeners.add(l);
-  window.addEventListener('popstate', l);
-  return () => {
-    listeners.delete(l);
-    window.removeEventListener('popstate', l);
-  };
-};
+const { follow, tell } = followers('popstate');
 
 /** The address's choices, as they change. */
 export function useChoices() {

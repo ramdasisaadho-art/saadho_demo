@@ -45,7 +45,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
       <SectionHead className="list-carousel__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" />
       <div className="list-carousel__stage">
         <div className="list-carousel__mist" aria-hidden="true" />
-        <ol ref={row} className={cx('deck list-carousel__row', seen && 'is-seen')} tabIndex={0} aria-labelledby={headingId(id)}>
+        <ol ref={row} className={cx('deck no-bar list-carousel__row', seen && 'is-seen')} tabIndex={0} aria-labelledby={headingId(id)}>
           {items.map((item, i) => {
             const lit = seen && Boolean(shown[i]);
             return (

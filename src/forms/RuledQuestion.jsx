@@ -22,7 +22,7 @@ export function RuledQuestion({ id, name, refs, value, content, labelledBy, erro
       <textarea
         id={id}
         ref={refs.text}
-        className="t-highlight"
+        className="t-highlight no-bar"
         name={name}
         value={value}
         onChange={onInput}

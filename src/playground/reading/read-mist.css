@@ -46,7 +46,7 @@
   translate: none;
   transition:
     opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
-    translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+    translate calc(2 * var(--dur-bloom)) var(--ease);
 }
 
 /* ---------- The mist ---------- */
@@ -134,13 +134,8 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  scrollbar-width: none;
   /* They come up out of the mist, and go into it */
   mask-image: linear-gradient(transparent 5%, #000 24%, #000 76%, transparent 97%);
-}
-
-.read-mist__room::-webkit-scrollbar {
-  display: none;
 }
 
 .read-mist__tools {

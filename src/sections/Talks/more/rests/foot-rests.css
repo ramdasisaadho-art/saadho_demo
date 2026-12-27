@@ -20,7 +20,6 @@
   color: var(--clay-600);
   isolation: isolate;
   transition: transform var(--dur-release) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* The light behind the name, as of a door that stands open a little: it comes up as one is near, and at the press it opens (opens.js) */
@@ -33,7 +32,7 @@
   scale: calc(1 - 0.12 * var(--motion)) 1;
   transition:
     opacity var(--dur-slow) var(--ease-tone),
-    scale var(--dur-settle) var(--ease-settle);
+    scale var(--dur-settle) var(--ease);
   pointer-events: none;
 }
 
@@ -146,7 +145,7 @@
 .foot-rests > :not(.foot-rests__press) {
   transition:
     opacity var(--dur-slow) var(--ease-tone) calc(var(--after) * 5 * var(--stagger)),
-    translate var(--dur-bloom) var(--ease-settle) calc(var(--after) * 5 * var(--stagger));
+    translate var(--dur-bloom) var(--ease) calc(var(--after) * 5 * var(--stagger));
 }
 
 .foot-rests[data-waits] > :not(.foot-rests__press) {

@@ -86,8 +86,11 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   tokens.css, Type). Component CSS never sets font sizes, weights, line heights or tracking. Where a
   class can't reach, use the role's tokens.
 - z-index comes from the `--z-*` scale.
+- What always comes together has one name: the keyboard's ring (`--focus-ring`), a scrolled box without a bar (`.no-bar`), a card's edge and
+  shadow, a dark chip on a photograph, the 44px of a finger (`--tap`), a line of Hindi. `styles/README.md` has the list.
 - `@property` claims a name for the whole site, whichever file it is in: such a name begins with its component's
-  (`--brand-near`, never `--near`), or another component's value of that name silently becomes a 0.
+  (`--brand-near`, never `--near`), or another component's value of that name silently becomes a 0. The few that
+  several components move are in `styles/motion.css`, and mean nothing else anywhere.
 
 ### 4. Components: small, separate, reusable
 

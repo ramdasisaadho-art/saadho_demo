@@ -59,7 +59,7 @@
 
 .verse-pillar__poem.is-seen .verse-pillar__shaft {
   opacity: 1;
-  transition: opacity calc(var(--dur-settle) * 2) var(--ease-bloom);
+  transition: opacity calc(var(--dur-settle) * 2) var(--ease-calm);
 }
 
 /* ---------- The lines ---------- */

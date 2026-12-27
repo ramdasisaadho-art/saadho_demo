@@ -62,7 +62,7 @@
   top: calc(50% - 22px);
   right: 5px;
   width: 5px;
-  height: 44px;
+  height: var(--tap);
   border-radius: var(--r-pill);
   background: var(--clay-300);
 }

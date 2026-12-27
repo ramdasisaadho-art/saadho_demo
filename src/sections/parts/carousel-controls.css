@@ -31,7 +31,6 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Each as tall as a finger's reach though drawn small, so they lie close without a miss, and the

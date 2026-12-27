@@ -19,6 +19,6 @@
 
 .by-hand__way > input {
   width: min(420px, 60vw);
-  height: 44px;
+  height: var(--tap);
   accent-color: var(--sign);
 }

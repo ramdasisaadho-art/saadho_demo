@@ -57,7 +57,7 @@
   pointer-events: none;
   border: 1.5px solid var(--ochre);
   opacity: 0;
-  animation: hush-ripple 2600ms var(--ease-bloom) 900ms;
+  animation: hush-ripple 2600ms var(--ease-calm) 900ms;
 }
 
 @keyframes hush-ripple {
@@ -80,7 +80,6 @@
   position: absolute;
   inset: 0;
   color: inherit;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .hush__next:focus-visible {
@@ -129,7 +128,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: var(--tap);
   padding-inline: 6px 8px;
   color: var(--on-dark);
   transition:

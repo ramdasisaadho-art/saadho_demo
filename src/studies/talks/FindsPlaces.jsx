@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
@@ -58,7 +59,7 @@ FindsPlaces.saysSubjects = true;
 
 function PlaceGroup({ form, leads, name, count, list, talk, note, all, onMore }) {
   const { words } = useTalksContext();
-  const isPhone = useMediaQuery('(max-width: 699px)');
+  const isPhone = useMediaQuery(ONE_COLUMN);
   const within = useRef(null);
   const { older } = useListGrown(within, list.length);
   const shown = form === 'small' ? form : isPhone ? 'row' : form === 'film' && list.length === 1 ? 'large' : form;

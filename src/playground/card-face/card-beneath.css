@@ -53,7 +53,6 @@
   inset: 0 0 auto;
   height: var(--shows);
   color: var(--clay-600);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .card-beneath__door > .lines-icon {

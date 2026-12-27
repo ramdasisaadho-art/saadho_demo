@@ -1,6 +1,6 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
 import { useHydrated } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import './list-or-found.css';
 
 /**
@@ -76,22 +76,14 @@ export function useTurn({ on, q, isAnswered, place, onTurn }) {
   if (opened && !isTyped) setOpened(false);
   const answered = isAnswered || Boolean(opened);
 
-  const turning = useRef(onTurn);
-  useEffect(() => {
-    turning.current = onTurn;
-  });
+  const turned = useEffectEvent(() => onTurn?.());
   useEffect(() => {
     if (!on || answered === finds) return;
-    let here = true;
     const isLight = (t) => t.transitionProperty === 'opacity' && t.effect.target.parentElement === place.current;
-    afterTransitions(place.current, isLight).then(() => {
-      if (!here) return;
-      turning.current?.();
+    return onceDone(afterTransitions(place.current, isLight), () => {
+      turned();
       setFinds(answered);
     });
-    return () => {
-      here = false;
-    };
   }, [on, answered, finds, place]);
   return on ? { answered, finds } : { answered: isAnswered, finds: isAnswered };
 }

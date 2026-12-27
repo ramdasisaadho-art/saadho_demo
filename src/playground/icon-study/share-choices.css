@@ -53,7 +53,7 @@
 }
 
 .share-choices__set span {
-  min-height: 44px;
+  min-height: var(--tap);
   border-radius: 10px;
   display: grid;
   place-items: center;

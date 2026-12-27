@@ -24,8 +24,8 @@
   top: -2px;
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   /* The line it is on gets no higher */
   margin: -14px 0 -10px -6px;
   vertical-align: middle;
@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--tap);
   white-space: nowrap;
   transition: color var(--dur) var(--ease);
 }
@@ -79,7 +79,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-right: 18px;
   color: var(--clay-600);
 }
@@ -147,7 +147,7 @@
   }
 
   .find-corner__search {
-    min-width: 44px;
+    min-width: var(--tap);
   }
 
   .find-corner__said {

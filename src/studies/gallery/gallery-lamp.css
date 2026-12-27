@@ -76,13 +76,8 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--lamp-fade), #000 calc(100% - var(--lamp-fade)), transparent);
   mask-image: linear-gradient(to right, transparent, #000 var(--lamp-fade), #000 calc(100% - var(--lamp-fade)), transparent);
-}
-
-.gallery-lamp__row::-webkit-scrollbar {
-  display: none;
 }
 
 /* Focused, the ring is drawn round the photo the keys move from (below): the row's own edges
@@ -140,7 +135,7 @@
 /* At rest, the centre's lamp is lit: the last of its light rises a moment after it lands */
 .gallery-lamp__stage:is([data-room='lit'], [data-room='hushed']) .gallery-lamp__item.is-centre .gallery-lamp__photo {
   filter: var(--lamp-lit);
-  transition: filter var(--dur-settle) var(--ease-bloom) var(--lamp-after);
+  transition: filter var(--dur-settle) var(--ease-calm) var(--lamp-after);
 }
 
 /* Still a while: the room settles round the one photo, its neighbours dimming a step further */
@@ -190,8 +185,8 @@
     filter: none;
     scale: 1;
     transition:
-      filter var(--dur-settle) var(--ease-bloom),
-      scale var(--dur-settle) var(--ease-settle);
+      filter var(--dur-settle) var(--ease-calm),
+      scale var(--dur-settle) var(--ease);
   }
 }
 

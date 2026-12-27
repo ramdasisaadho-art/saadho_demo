@@ -8,7 +8,6 @@
   z-index: var(--sign-over, auto);
   inset: 0;
   width: 100%;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .film__sign {
@@ -22,8 +21,8 @@
   height: var(--sign, 48px);
   border: 1px solid var(--frost-edge);
   border-radius: 50%;
-  background: var(--sign-fill, color-mix(in srgb, var(--shade) 58%, transparent));
-  backdrop-filter: var(--frost-filter);
+  background: var(--sign-fill, var(--frost-dark));
+  backdrop-filter: var(--frost-dark-filter);
   box-shadow: var(--sign-shadow, none);
   color: var(--sign-ink, var(--cream-light));
   opacity: var(--sign-light, 1);

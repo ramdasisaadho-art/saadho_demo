@@ -55,11 +55,6 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.gallery-cards__row::-webkit-scrollbar {
-  display: none;
 }
 
 .gallery-cards__row:focus-visible {

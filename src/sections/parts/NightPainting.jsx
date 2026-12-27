@@ -23,13 +23,13 @@ const SEEN_AT = 0.4;
  */
 export function NightPainting({ backdrop, className, lit, fetchPriority, children }) {
   const ref = useRef(null);
-  const { arrived, still } = useArrival(ref, SEEN_AT);
+  const { arrived, mark } = useArrival(ref, SEEN_AT);
   return (
     <div
       ref={ref}
       className={cx('night-painting', (lit ?? arrived) && 'is-lit', className)}
       aria-hidden="true"
-      data-arrived={lit === undefined && still ? 'still' : undefined}
+      data-arrived={lit === undefined ? mark : undefined}
       style={focusVars(backdrop)}
     >
       <img className="night-painting__image" src={backdrop.src} alt="" fetchPriority={fetchPriority} decoding="async" />

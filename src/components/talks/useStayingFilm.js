@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 /** A paused film stays until its reader has gone on by so much of the window. */
 const GONE_ON = 0.5;
@@ -100,13 +100,13 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
     const scale = to.width / el.offsetWidth;
     const start = `translate(${(from.left + from.width / 2 - to.left - to.width / 2) / scale}px, ${(from.top - to.top) / scale}px) scale(${from.width / to.width})`;
     at.moves = prefersReducedMotion()
-      ? [el.animate({ opacity: [0, 1] }, soft)]
+      ? [comesUp(el)]
       : [el.animate({ transform: [start, 'none'] }, { duration: ms('--dur-unfold'), easing: token('--ease-unfold') })];
     if (film === 'stays') at.moves.push(place.current.animate({ opacity: [0, 1] }, { ...soft, pseudoElement: '::before' }));
   }, [film, place, screen, measure, become]);
 
   useLayoutEffect(() => {
-    if (now.current.film === 'stays' && prefersReducedMotion()) screen.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    if (now.current.film === 'stays' && prefersReducedMotion()) comesUp(screen.current);
   }, [isLow, screen]);
 
   const runs = isOn && (isPlaying || isWaiting);

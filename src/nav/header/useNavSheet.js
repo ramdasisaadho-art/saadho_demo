@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /**
  * How the header's cream sheet moves as panels open, switch and close (navbar.css):
@@ -35,15 +35,10 @@ export function useNavSheet({ rootRef, sectionKey, menuOpen, rippleKey }) {
     if (!folding) return;
     // The bar's tone waits for the fold, then clears (navbar.css, .nav--folding): once
     // everything letting go set moving in the header has settled, back to the quick tone
-    let live = true;
-    afterTransitions(rootRef.current).then(() => {
-      if (!live) return;
+    return onceDone(afterTransitions(rootRef.current), () => {
       setFolding(false);
       setRipple(false);
     });
-    return () => {
-      live = false;
-    };
   }, [folding, rootRef]);
 
   const [shownKey, setShownKey] = useState(sectionKey);

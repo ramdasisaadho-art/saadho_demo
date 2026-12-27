@@ -30,7 +30,7 @@
   padding: var(--card-pad);
   border-radius: var(--r-lg);
   background: var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 /* The marker at the card's head: as wide as the sheet, so its light has the room it reaches for;

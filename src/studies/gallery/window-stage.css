@@ -54,7 +54,7 @@
      that answers the hand at once, no snap at the end); the new centre's light rises as it
      opens, a little after it starts, and goes on rising after it lands */
   --window-move: var(--dur-settle) var(--ease-calm);
-  --window-light: var(--dur-settle) var(--ease-bloom) calc(var(--dur-settle) * 0.25);
+  --window-light: var(--dur-settle) var(--ease-calm) calc(var(--dur-settle) * 0.25);
   /* Held, the light follows the hand: drawn all the way, the photo coming in is lifted to a lit
      photo's brightness (its colour comes as it lands), and the centre dims to an unlit one's */
   --window-drag-lift: 1;
@@ -74,7 +74,6 @@
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Focused, the stage is outlined inside its edges: they lie at the screen's */
@@ -181,8 +180,8 @@
    breath's for all of it (--window-left, the share of a step it has left: useWindow). The light
    goes on rising at once, without the step's wait */
 .window-stage[data-move='release'] {
-  --window-move: calc(var(--dur-slow) + (var(--dur-settle) - var(--dur-slow)) * var(--window-left, 1)) var(--ease-settle);
-  --window-light: var(--dur-settle) var(--ease-bloom);
+  --window-move: calc(var(--dur-slow) + (var(--dur-settle) - var(--dur-slow)) * var(--window-left, 1)) var(--ease);
+  --window-light: var(--dur-settle) var(--ease-calm);
 }
 
 /* Held (is-dragging): the windows follow the hand at once, with nothing easing behind it */

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { RING, SAIL, STROKES } from '#components/icons/playRing.js';
 import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import { cx } from '#lib/cx.js';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { useAway, useRingPlace, useRounds } from './usePlayRing.js';
 import './play-ring.css';
 
@@ -33,7 +33,7 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face: own =
   const press = () => {
     // The one before may still be on its way out
     turn.current = 1 - turn.current;
-    ripples.current[turn.current].animate(RIPPLE, { duration: ms('--dur-settle'), easing: token('--ease-bloom') });
+    ripples.current[turn.current].animate(RIPPLE, { duration: ms('--dur-settle'), easing: token('--ease-calm') });
     onPress();
   };
 
@@ -80,7 +80,7 @@ function FineRing({ mode, arrive }) {
   // Reduced motion: the sign doesn't change its shape, it is another, and its light comes up
   const was = useRef(isPlaying);
   useEffect(() => {
-    if (was.current !== isPlaying && prefersReducedMotion()) sign.current.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    if (was.current !== isPlaying && prefersReducedMotion()) comesUp(sign.current);
     was.current = isPlaying;
   }, [isPlaying]);
 

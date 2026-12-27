@@ -14,7 +14,7 @@ export function SoftScroll({ on = true, label, className, ref, children }) {
   const { scroller, scrolls } = useSoftScroll(on, ref);
   return (
     <div className={cx('soft-scroll', scrolls && 'is-long', className)}>
-      <div className="soft-scroll__view" ref={scroller} tabIndex={scrolls ? 0 : -1} role="group" aria-label={label}>
+      <div className="soft-scroll__view no-bar" ref={scroller} tabIndex={scrolls ? 0 : -1} role="group" aria-label={label}>
         <div className="soft-scroll__all">{children}</div>
       </div>
     </div>

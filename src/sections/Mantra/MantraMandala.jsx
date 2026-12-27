@@ -3,7 +3,7 @@ import { island } from '#lib/island.jsx';
 import { withAccent } from '#lib/withAccent.jsx';
 import { cx } from '#lib/cx.js';
 import { useAutoCycle } from './useAutoCycle.js';
-import { useInView, useMediaQuery } from '#lib/hooks.js';
+import { useInView, useReducedMotion } from '#lib/hooks.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
@@ -41,7 +41,7 @@ export function MantraMandala({ id, eyebrow, title, titleEm, intro, syllables, o
   const [picked, setPicked] = useState(0);
   // The choice walks on by itself while the figure is on screen, until someone chooses for themselves
   const [chosen, setChosen] = useState(false);
-  const calm = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const calm = useReducedMotion();
   const walk = useCallback(() => setPicked((p) => (p + 1) % n), [n]);
   useAutoCycle(ref, n, walk, { stopped: chosen, off: calm });
   const choose = (i) => {

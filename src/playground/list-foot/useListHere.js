@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { startAt, timesOf } from '#lib/talks/times.js';
@@ -37,7 +38,7 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
     const years = total > SHORT_LIST ? timesOf(all) : [];
     return years.length > 1 ? years : [];
   }, [all, total]);
-  const isNarrow = useMediaQuery('(max-width: 699px)');
+  const isNarrow = useMediaQuery(ONE_COLUMN);
 
   const asked = [of, from, shown].join();
   const [at, setAt] = useState({ asked, from, end: shown, cut: null, came: null, rested: [] });

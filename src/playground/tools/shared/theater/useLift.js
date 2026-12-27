@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { holdPage, putAway } from '#lib/holdPage.js';
+import { afterTransitions, comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 /** How much of the film is seen at home, where that is not all of it: a row shows a square of it. Told in the film's own measure. */
 function cutAt(holder, by) {
@@ -77,7 +78,7 @@ export function useLift({ holder, sheet, place, onHome }) {
       film.setAttribute('popover', 'manual');
       film.dataset.lifted = '';
       film.showPopover();
-      held.current = putAway([sheet.current, film]);
+      held.current = [putAway([sheet.current, film]), holdPage()];
       [film, sheet.current].forEach((el) => el.getBoundingClientRect()); // they set out from there
     }
     become('there');
@@ -98,12 +99,12 @@ export function useLift({ holder, sheet, place, onHome }) {
     if (isStill) await film.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick') }).finished;
     else film.style.transition = `transform ${COMES_BACK}, clip-path ${COMES_BACK}, border-radius ${COMES_BACK}`;
     home();
-    if (isStill) film.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    if (isStill) comesUp(film);
     await Promise.all([afterTransitions(film, itself(film)), afterTransitions(sheet.current, itself(sheet.current))]);
     if (now.current !== 'leaving') return;
     putDown(film, holder.current);
     sheet.current.hidePopover();
-    held.current();
+    held.current.forEach((giveBack) => giveBack());
     become('home');
     told.current?.();
   }, [holder, sheet, become]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -128,7 +129,7 @@ export function useLift({ holder, sheet, place, onHome }) {
       if (now.current === 'home') return;
       now.current = 'home';
       putDown(box.firstElementChild, box);
-      held.current?.();
+      held.current?.forEach((giveBack) => giveBack());
     };
   }, [holder]);
 
@@ -141,30 +142,4 @@ function putDown(film, holder) {
   delete film.dataset.lifted;
   Object.assign(film.style, { width: '', height: '', transform: '', transition: '', borderRadius: '', clipPath: '' });
   holder.style.aspectRatio = '';
-}
-
-/** Holds the page still, and puts all of it but these out of reach; returns how to give it back. */
-function putAway(apart) {
-  const root = document.documentElement;
-  const wide = root.clientWidth;
-  root.style.overflow = 'hidden';
-  const bar = root.clientWidth - wide;
-  if (bar) document.body.style.paddingRight = `${bar}px`;
-  const off = [];
-  const goThrough = (el) => {
-    for (const child of el.children) {
-      if (apart.includes(child) || child.inert || /^(SCRIPT|STYLE|TEMPLATE)$/.test(child.tagName)) continue;
-      if (apart.some((one) => child.contains(one))) goThrough(child);
-      else {
-        child.inert = true;
-        off.push(child);
-      }
-    }
-  };
-  goThrough(document.body);
-  return () => {
-    off.forEach((el) => (el.inert = false));
-    root.style.overflow = '';
-    document.body.style.paddingRight = '';
-  };
 }

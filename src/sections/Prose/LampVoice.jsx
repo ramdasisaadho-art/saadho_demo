@@ -20,10 +20,10 @@ import './lamp-voice.css';
 export function LampVoice({ quote, emblem, className }) {
   const ref = useRef(null);
   // Lit once, on the way down: passed unseen, the lamp is simply lit (useArrival)
-  const { arrived, still } = useArrival(ref, 0.5);
+  const { arrived, mark } = useArrival(ref, 0.5);
   const Diya = emblem in PAINTED_ICONS ? PaintedIcon : Emblem;
   return (
-    <div ref={ref} className={cx('lamp-voice', className)} data-arrived={still ? 'still' : undefined}>
+    <div ref={ref} className={cx('lamp-voice', className)} data-arrived={mark}>
       <Lamplight lit={arrived} />
       {emblem && <Diya className="lamp-voice__diya" name={emblem} drawn={arrived} />}
       <Quote quote={quote.text} name={quote.name} accent={quote.accent} size={quote.size ?? 'm'} align="center" />

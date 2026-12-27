@@ -1,5 +1,5 @@
 import { createRef, useCallback, useEffect, useMemo, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /**
  * The bottom bar's cards of pages (TabTray): a shortcut whose section has pages opens them in
@@ -45,13 +45,7 @@ export function useTabTray(shown) {
   // The closed card's leaving: over once the motion it started has ended
   useEffect(() => {
     if (leavingKey === null) return;
-    let live = true;
-    afterTransitions(refs.get(leavingKey)?.tray.current).then(() => {
-      if (live) setState((s) => (s.leavingKey === leavingKey ? { ...s, leavingKey: null } : s));
-    });
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(refs.get(leavingKey)?.tray.current), () => setState((s) => (s.leavingKey === leavingKey ? { ...s, leavingKey: null } : s)));
   }, [leavingKey, refs]);
 
   useEffect(() => {

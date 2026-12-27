@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { afterAnimations, afterTransitions, prefersReducedMotion } from '#lib/motion.js';
+import { afterAnimations, afterTransitions, onceDone, prefersReducedMotion } from '#lib/motion.js';
 
 /* TODO(code, low): a duration said in script, beside a curve that is read from the tokens. Make it a pace of the element's own in the CSS and read it with paceOf() (lib/pace.js). */
 /** How long the right end's width glides when "Sign in" and your circle trade places. */
@@ -41,18 +41,13 @@ export function useAccountSwap(signedIn, closeCard) {
   useEffect(() => {
     if (!leaving) return;
     // Once the card has folded and the label (or circle) has faded, change the account
-    let live = true;
-    afterTransitions(itemRef.current).then(() => {
-      if (!live) return;
+    return onceDone(afterTransitions(itemRef.current), () => {
       const fn = swap.current;
       swap.current = null;
       glideFrom.current = sizeOf(itemRef.current);
       setLeaving(false);
       fn?.();
     });
-    return () => {
-      live = false;
-    };
   }, [leaving]);
 
   const [wasSignedIn, setWasSignedIn] = useState(signedIn);
@@ -64,11 +59,7 @@ export function useAccountSwap(signedIn, closeCard) {
   useEffect(() => {
     if (!arriving) return;
     // Until what arrived has eased in and the ring's greeting has played
-    let live = true;
-    afterAnimations(itemRef.current).then(() => live && setArriving(false));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterAnimations(itemRef.current), () => setArriving(false));
   }, [arriving]);
 
   // The account changed: glide from the size it had just before (afterFold measured it)

@@ -4,7 +4,6 @@
   position: absolute;
   inset: 0;
   clip-path: polygon(0 0, 100% 0, 100% 100%, var(--corner-w) 100%, var(--corner-w) calc(100% - var(--corner-w)), 0 calc(100% - var(--corner-w)));
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Evening falls on it from its foot */

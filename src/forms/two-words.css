@@ -17,7 +17,6 @@
   padding-inline: 14px;
   color: var(--ink-2);
   transition: color var(--dur-slow) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .two-words__one > span {

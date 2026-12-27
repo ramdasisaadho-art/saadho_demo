@@ -42,7 +42,7 @@
 }
 
 [data-sent] > .share-doors__sign::before {
-  animation: share-doors-ring var(--dur-slow) var(--ease-icon);
+  animation: share-doors-ring var(--dur-slow) var(--ease);
 }
 
 @keyframes share-doors-ring {

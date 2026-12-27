@@ -1,0 +1,41 @@
+/**
+ * Holds the page still under what lies over it. Where a scroll bar has a place of its own, the page keeps its width without it.
+ * Returns what lets it go. In React: useScrollLock (hooks.js).
+ *
+ *   const letGo = holdPage();
+ */
+export function holdPage() {
+  const root = document.documentElement;
+  const { body } = document;
+  const { overflow } = root.style;
+  const { paddingRight } = body.style;
+  const wide = root.clientWidth;
+  root.style.overflow = 'hidden';
+  const bar = root.clientWidth - wide;
+  if (bar) body.style.paddingRight = `${bar}px`;
+  return () => {
+    root.style.overflow = overflow;
+    body.style.paddingRight = paddingRight;
+  };
+}
+
+/**
+ * Puts all of the page out of reach (`inert`) but these elements, wherever in it they stand. Returns what gives it back.
+ *
+ *   const giveBack = putAway([sheet, film]);
+ */
+export function putAway(apart) {
+  const away = [];
+  const goThrough = (el) => {
+    for (const child of el.children) {
+      if (apart.includes(child) || child.inert || /^(SCRIPT|STYLE|TEMPLATE)$/.test(child.tagName)) continue;
+      if (apart.some((one) => child.contains(one))) goThrough(child);
+      else {
+        child.inert = true;
+        away.push(child);
+      }
+    }
+  };
+  goThrough(document.body);
+  return () => away.forEach((el) => (el.inert = false));
+}

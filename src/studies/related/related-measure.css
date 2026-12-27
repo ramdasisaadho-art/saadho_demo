@@ -53,7 +53,6 @@
   max-width: 100%;
   color: var(--section-ink);
   text-align: center;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* Centred, the figure is the name's first word, raised on its first line, and the name turns
@@ -74,7 +73,7 @@
 /* Ink rises in it as it comes into view: a change of light, so it stays under reduced motion */
 .related-measure__figure.is-inked {
   opacity: 1;
-  transition: opacity var(--dur-bloom) var(--ease-bloom);
+  transition: opacity var(--dur-bloom) var(--ease-calm);
 }
 
 .related-measure__name {

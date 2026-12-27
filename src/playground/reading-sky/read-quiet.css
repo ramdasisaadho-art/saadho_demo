@@ -90,6 +90,6 @@
 
   .read-quiet__line,
   .read-quiet__line button {
-    min-height: 44px;
+    min-height: var(--tap);
   }
 }

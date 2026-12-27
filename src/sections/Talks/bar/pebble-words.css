@@ -47,7 +47,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 44px;
+  min-height: var(--tap);
   padding-inline: 10px;
 }
 
@@ -94,8 +94,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   margin-inline: -14px -8px;
   padding-right: 16px;
   color: var(--sign);
@@ -115,7 +115,7 @@
   }
 
   & .pebble__word {
-    min-width: 44px;
+    min-width: var(--tap);
     justify-content: center;
   }
 

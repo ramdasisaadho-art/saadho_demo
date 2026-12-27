@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import { isCovered } from '#lib/hooks.js';
 
 /**
@@ -11,14 +11,10 @@ import { isCovered } from '#lib/hooks.js';
  * What is pressed on a sheet opened from it is no press elsewhere. A finger that scrolls closes nothing.
  */
 export function useSearchInUse({ field, on, close: leave }) {
-  const latest = useRef(leave);
-  useEffect(() => {
-    latest.current = leave;
-  });
+  const close = useEffectEvent(leave);
   // Heard as long as it is in use, not anew with each drawing: the head hears Esc too, and draws before it is heard here
   useEffect(() => {
     if (!on) return;
-    const close = (how) => latest.current(how);
     const head = field.current.closest('[data-part="find"]');
     const isSheet = (el) => el.closest('dialog, [role="dialog"]');
     const words = () => [...head.querySelectorAll('[data-mist] li :is(a, button)')].filter((el) => !el.closest('[inert], [data-out]'));

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /**
  * A title settling like ink (the later window gallery's, GalleryWindowLater): once, as its
@@ -34,11 +34,7 @@ export function useInkWords(inkRef, { arrived, still }) {
   // Every word has settled: back to the plain text (where nothing ran, at once)
   useEffect(() => {
     if (phase !== 'ink') return;
-    let live = true;
-    afterTransitions(inkRef.current).then(() => live && setPhase('done'));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(inkRef.current), () => setPhase('done'));
   }, [phase, inkRef]);
 
   return arrived && still ? 'done' : phase;

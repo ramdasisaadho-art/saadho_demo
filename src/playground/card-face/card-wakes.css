@@ -27,7 +27,6 @@
   color: var(--cream-light);
   text-align: left;
   pointer-events: none;
-  -webkit-tap-highlight-color: transparent;
   transition:
     translate var(--dur-slow) var(--ease-unfold),
     opacity var(--dur) var(--ease-tone) var(--dur-fold);
@@ -60,8 +59,8 @@
   height: var(--disc);
   border: 1px solid var(--frost-edge);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   pointer-events: auto;
   transition:
     border-color var(--dur) var(--ease-tone),

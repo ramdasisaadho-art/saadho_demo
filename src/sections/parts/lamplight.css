@@ -25,7 +25,7 @@
 
 .lamplight.is-lit {
   opacity: 1;
-  transition: opacity var(--lamp-kindle, var(--dur-bloom) var(--ease-bloom) var(--dur-slow));
+  transition: opacity var(--lamp-kindle, var(--dur-bloom) var(--ease-calm) var(--dur-slow));
 }
 
 .lamplight::before {

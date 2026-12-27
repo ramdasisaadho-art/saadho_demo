@@ -16,5 +16,5 @@
 /* Hindi stands taller, and is wider at the same size */
 .said-now:has(> :lang(hi)),
 .said-now > :lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }

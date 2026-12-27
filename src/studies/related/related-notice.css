@@ -85,7 +85,6 @@
   border-radius: var(--r-md);
   background: var(--paper-sheet);
   color: var(--section-ink);
-  -webkit-tap-highlight-color: transparent;
   transition: background-color var(--dur-slow) var(--ease-tone);
 }
 

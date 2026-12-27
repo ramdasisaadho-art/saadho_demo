@@ -74,8 +74,8 @@
   right: 12px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   border-radius: 50%;
   background: color-mix(in srgb, var(--shade) 60%, transparent);
 }

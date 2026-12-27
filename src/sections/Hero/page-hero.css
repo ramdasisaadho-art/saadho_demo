@@ -66,7 +66,7 @@
      mask is solid */
   translate: 0 calc(var(--raise, 0) * -100%);
   mask-image: linear-gradient(#000 calc(100% - var(--raise, 0) * 300%), transparent);
-  animation: hero-settle var(--settle) var(--ease-settle) both;
+  animation: hero-settle var(--settle) var(--ease) both;
   animation-play-state: var(--arrive-play);
 }
 
@@ -157,7 +157,7 @@
 }
 
 .hero__focus {
-  animation: hero-focus var(--dur-bloom) var(--ease-bloom) both;
+  animation: hero-focus var(--dur-bloom) var(--ease-calm) both;
   animation-delay: calc(var(--words-at) + var(--i) * var(--word-step));
   animation-play-state: var(--arrive-play);
 }
@@ -190,7 +190,7 @@
 
 .hero__arrive {
   display: block;
-  animation: hero-arrive var(--dur-bloom) var(--ease-bloom) var(--lede-at) both;
+  animation: hero-arrive var(--dur-bloom) var(--ease-calm) var(--lede-at) both;
   animation-play-state: var(--arrive-play);
 }
 
@@ -211,7 +211,7 @@
 /* A flex box, so the button inside sits on no text line (no strut below it) */
 .hero__call {
   display: flex;
-  animation: hero-arrive var(--dur-bloom) var(--ease-bloom) both;
+  animation: hero-arrive var(--dur-bloom) var(--ease-calm) both;
   animation-delay: calc(var(--calls-at) + var(--i) * var(--call-step));
   animation-play-state: var(--arrive-play);
 }

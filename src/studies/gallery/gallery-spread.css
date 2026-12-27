@@ -169,7 +169,7 @@
   transition:
     opacity var(--dur-bloom) var(--ease-tone) var(--wait),
     filter var(--dur-settle) var(--ease-calm) var(--wait),
-    translate var(--dur-settle) var(--ease-settle) var(--wait);
+    translate var(--dur-settle) var(--ease) var(--wait);
 }
 
 .gallery-spread__photo.is-lit .gallery-spread__caption {

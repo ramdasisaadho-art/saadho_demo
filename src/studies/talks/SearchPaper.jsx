@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
-import { useMediaQuery } from '#lib/hooks.js';
+import { useLeave, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { Still, useAnswered } from '#sections/Talks/ListOrFound.jsx';
 import { SearchOnPaper, useFinds } from '#sections/Talks/bar/SearchOnPaper.jsx';
 import { useArrowKeys } from '#sections/Talks/bar/useArrowKeys.js';
-import { useLeave } from '#sections/Talks/bar/useLeave.js';
 import { usePaperRoom } from '#sections/Talks/bar/usePaperRoom.js';
 import './search-paper.css';
 
 /** A phone, where the paper goes up to the window's top, over the header. search-paper.css asks the same. */
-const PHONE = '(max-width: 599px)';
 
 /**
  * The head's search as a folded sheet: at the press the dark field turns to paper and opens downwards, with

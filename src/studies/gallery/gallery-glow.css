@@ -65,7 +65,7 @@
   translate: -50% -50%;
   scale: calc(var(--glow-shrink) * 1.25);
   filter: blur(var(--glow-blur)) saturate(1.2);
-  transition: opacity var(--glow-in) var(--ease-bloom);
+  transition: opacity var(--glow-in) var(--ease-calm);
 }
 
 @starting-style {
@@ -91,7 +91,7 @@
 
 .gallery-glow__veil.is-lifted {
   opacity: 0;
-  transition: opacity var(--glow-rise) var(--ease-bloom);
+  transition: opacity var(--glow-rise) var(--ease-calm);
 }
 
 /* The night over it all: the plain night at the section's top and foot, dissolving into a veil
@@ -136,11 +136,6 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.gallery-glow__row::-webkit-scrollbar {
-  display: none;
 }
 
 /* Focused, the row is outlined inside its edges: they lie at the screen's */
@@ -223,8 +218,8 @@
     transform-origin: 50% 100%;
     filter: var(--photo-unlit);
     transition:
-      scale var(--dur-slow) var(--ease-settle),
-      transform-origin var(--dur-slow) var(--ease-settle),
+      scale var(--dur-slow) var(--ease),
+      transform-origin var(--dur-slow) var(--ease),
       filter var(--dur-bloom) var(--ease-tone);
   }
 

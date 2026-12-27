@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { afterTransitions, ms, token } from '#lib/motion.js';
+import { afterTransitions, comesUp, px } from '#lib/motion.js';
 
 /**
  * The paper in the corner (CornerPaper): open or not, and the films that make room for it. It always
@@ -86,7 +86,7 @@ export function useCornerPaper(root, off) {
 function makeRoom(list, change) {
   const cards = [...list.querySelectorAll('article')];
   const seen = (el) => el.getBoundingClientRect();
-  const under = parseFloat(token('--nav-h'));
+  const under = px('--nav-h');
   const was = cards.map(seen);
   const first = was.findIndex(({ top, height }) => top + height / 2 > under);
   flushSync(change);
@@ -94,6 +94,6 @@ function makeRoom(list, change) {
   cards.forEach((el, i) => {
     const now = seen(el);
     const moved = Math.abs(now.left - was[i].left) > 1 || Math.abs(now.top - was[i].top) > 1;
-    if (moved && now.top < window.innerHeight && now.bottom > 0) el.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing: token('--ease-tone') });
+    if (moved && now.top < window.innerHeight && now.bottom > 0) comesUp(el);
   });
 }

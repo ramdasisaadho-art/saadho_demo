@@ -14,10 +14,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   padding-inline: var(--beside);
   white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .tags-places__last {

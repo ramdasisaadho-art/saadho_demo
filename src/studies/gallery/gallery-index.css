@@ -81,7 +81,6 @@
   visibility: hidden;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
   transition:
     opacity var(--out) var(--ease-tone),
     visibility 0s linear var(--out);
@@ -109,7 +108,7 @@
 .gallery-index__glimpse {
   position: relative;
   display: block;
-  transition: translate var(--dur-settle) var(--ease-settle);
+  transition: translate var(--dur-settle) var(--ease);
 }
 
 .gallery-index__photo {
@@ -127,7 +126,7 @@
    photo of the page comes into its light, one after another */
 .gallery-index__place.is-chosen .gallery-index__photo {
   filter: none;
-  transition: filter var(--dur-bloom) var(--ease-bloom);
+  transition: filter var(--dur-bloom) var(--ease-calm);
 }
 
 .gallery-index__place.is-chosen .gallery-index__glimpse {
@@ -136,7 +135,7 @@
 
 .gallery-index__frame[data-phase='wave'] .gallery-index__cluster.is-current .gallery-index__photo {
   filter: none;
-  transition: filter var(--dur-bloom) var(--ease-bloom) var(--wait, 0s);
+  transition: filter var(--dur-bloom) var(--ease-calm) var(--wait, 0s);
 }
 
 /* The night over a photo until the section arrives, and over a page's photos as it goes,
@@ -148,7 +147,7 @@
   background: var(--bark);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-bloom) var(--ease-bloom) var(--wait, 0s);
+  transition: opacity var(--dur-bloom) var(--ease-calm) var(--wait, 0s);
 }
 
 .gallery-index__veil.is-veiled {
@@ -168,7 +167,7 @@
   --lamp-glow: 30%;
   --lamp-glow-mid: 15%;
   --lamp-mid-at: 62%;
-  --lamp-kindle: var(--dur-bloom) var(--ease-bloom);
+  --lamp-kindle: var(--dur-bloom) var(--ease-calm);
 }
 
 /* ---------- The index ----------
@@ -211,7 +210,6 @@
   width: 100%;
   text-align: start;
   cursor: default;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* The focus ring clears the words on the night (its colour: base.css) */
@@ -248,17 +246,17 @@
 /* Chosen: the dot lit in the accent, the name in the full ink, the label in the quieter */
 .gallery-index__entry.is-chosen .gallery-index__mark {
   color: var(--section-accent);
-  transition: color var(--dur-bloom) var(--ease-bloom);
+  transition: color var(--dur-bloom) var(--ease-calm);
 }
 
 .gallery-index__entry.is-chosen .gallery-index__caption {
   color: var(--section-ink);
-  transition: color var(--dur-bloom) var(--ease-bloom);
+  transition: color var(--dur-bloom) var(--ease-calm);
 }
 
 .gallery-index__entry.is-chosen .gallery-index__label {
   color: var(--section-ink-2);
-  transition: color var(--dur-bloom) var(--ease-bloom);
+  transition: color var(--dur-bloom) var(--ease-calm);
 }
 
 /* ---------- Under the chosen name ----------

@@ -10,7 +10,7 @@
   width: calc(var(--small) * 100%);
   transition:
     opacity var(--dur-settle) var(--ease-tone) var(--silence),
-    translate var(--dur-settle) var(--ease-settle) var(--silence);
+    translate var(--dur-settle) var(--ease) var(--silence);
 }
 
 .hush-leaf .hush__words {

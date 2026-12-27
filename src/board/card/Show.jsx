@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { usePieces } from '../../playground/tools/pieces.js';
 import { useSize } from '../../playground/tools/useSize.js';
 import { highOf } from './heights.js';
@@ -27,11 +27,7 @@ export function Show({ piece, version, versions, look, isNarrow, stage, address,
   const isLeaving = layers.some((one) => one.isLeaving);
   useEffect(() => {
     if (!isLeaving) return undefined;
-    let isOver = false;
-    afterTransitions(box.current).then(() => isOver || onGone());
-    return () => {
-      isOver = true;
-    };
+    return onceDone(afterTransitions(box.current), () => onGone());
   }, [isLeaving, onGone]);
 
   const [measured, onMeasured] = useReducer((n) => n + 1, 0);

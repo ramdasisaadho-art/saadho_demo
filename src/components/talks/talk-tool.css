@@ -5,10 +5,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--clay-600);
   transition: color var(--dur) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .talk-tool .pen-icon {
@@ -21,7 +20,7 @@
 .talk-tool--bare {
   --pen: 20px;
   justify-content: center;
-  width: 44px;
+  width: var(--tap);
 }
 
 /* Near it the brush is set down under it. Share's line goes on from there as it opens (share-panel.css) */
@@ -48,7 +47,7 @@
   .talk-tool--bare-narrow {
     --pen: 20px;
     justify-content: center;
-    width: 44px;
+    width: var(--tap);
   }
 
   .talk-tool--bare-narrow::after {

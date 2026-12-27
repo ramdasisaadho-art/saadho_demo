@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { cx } from '#lib/cx.js';
-import { afterAnimations } from '#lib/motion.js';
+import { afterAnimations, onceDone } from '#lib/motion.js';
 import { useNavContent } from '#nav/navContent.js';
 import { middleOf, TabItem } from './TabItem.jsx';
 import { useTrayDesign } from './trayDesign.js';
@@ -53,11 +53,7 @@ export function TabBar({
   if (shown && greeting === 'waiting') setGreeting('playing');
   useEffect(() => {
     if (greeting !== 'playing') return;
-    let live = true;
-    afterAnimations(bar.current).then(() => live && setGreeting('done'));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterAnimations(bar.current), () => setGreeting('done'));
   }, [greeting]);
 
   // The card of pages open over the bar, if any. A design whose paper the bar becomes (joinsBar)

@@ -38,7 +38,7 @@
   --lamp-glow-mid: 60%;
   --lamp-mid-at: 45%;
   /* The light comes up as the painting does */
-  --lamp-kindle: var(--dur-bloom) var(--ease-bloom) var(--dur-quick);
+  --lamp-kindle: var(--dur-bloom) var(--ease-calm) var(--dur-quick);
 }
 
 /* As wide as the column on a phone, which sets its stone over the line about as the flame
@@ -81,8 +81,8 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--dur-bloom) var(--ease-bloom),
-    transform var(--dur-settle) var(--ease-settle);
+    opacity var(--dur-bloom) var(--ease-calm),
+    transform var(--dur-settle) var(--ease);
 }
 
 /* A painting leads the close: it stands --icon-gap-above from the section's edge, not a section's padding */

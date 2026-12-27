@@ -4,6 +4,7 @@ import { Chip } from '#components/Chip.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
+import { PHONE } from '#lib/breakpoints.js';
 import { langOf, say } from '#lib/talks/tell.js';
 import { SubjectWords } from '../find/SubjectWords.jsx';
 import { Place } from '../found/FoundTalk.jsx';
@@ -66,7 +67,7 @@ export default function SearchPaperFound({ words, asked, search, choose, first, 
   }
 
   const subjects = within ? [] : answer.subjects.slice(0, SUBJECTS).map(({ key }) => subject(key));
-  const quoted = window.matchMedia('(min-width: 600px)').matches ? QUOTED.wide : QUOTED.narrow;
+  const quoted = window.matchMedia(PHONE).matches ? QUOTED.narrow : QUOTED.wide;
   return (
     <div className="paper-found" data-comes={!begun.current || begun.current === answer.asked || undefined}>
       <p className="visually-hidden" role="status">{`${words.search.talks}: ${counts.all}`}</p>

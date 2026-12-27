@@ -49,7 +49,7 @@
 }
 
 .emblem.is-drawn .e-gold {
-  animation: emblem-light calc(0.9s * var(--emblem-pace)) var(--ease-icon)
+  animation: emblem-light calc(0.9s * var(--emblem-pace)) var(--ease)
     calc(var(--delay, 0ms) + var(--t) * 1s * var(--emblem-pace)) forwards;
 }
 

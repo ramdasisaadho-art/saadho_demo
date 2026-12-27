@@ -17,7 +17,6 @@
   padding: 8px var(--pad) 20px;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
   /* There is more */
   mask-image: linear-gradient(transparent, #000 8px calc(100% - 32px), transparent);
 }
@@ -25,10 +24,6 @@
 /* As it folds from its full width the edge comes over the topics soon: they have gone before that */
 .pebble-subjects:not([data-small]) > .pebble-subjects__places {
   --goes: 190ms;
-}
-
-.pebble-subjects__places::-webkit-scrollbar {
-  display: none;
 }
 
 /* As it gets lower (useUnfolds) the paper alone cuts off what is on it */

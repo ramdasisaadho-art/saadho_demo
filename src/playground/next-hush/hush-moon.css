@@ -16,7 +16,7 @@
   inset: 0;
   clip-path: circle(var(--round) at var(--x) var(--y));
   transition:
-    clip-path var(--dur-settle) var(--ease-settle) var(--silence),
+    clip-path var(--dur-settle) var(--ease) var(--silence),
     opacity var(--dur-bloom) var(--ease-tone) var(--silence);
 }
 

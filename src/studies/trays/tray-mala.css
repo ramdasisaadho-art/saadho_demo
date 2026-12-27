@@ -175,7 +175,7 @@
 }
 
 .tab-tray--mala .tab-tray__head {
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .tray-mala__page,

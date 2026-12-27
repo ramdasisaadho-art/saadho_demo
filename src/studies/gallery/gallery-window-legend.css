@@ -62,7 +62,7 @@
   translate: none;
   transition:
     opacity var(--dur-bloom) var(--ease-tone) var(--legend-intro-at),
-    translate var(--dur-settle) var(--ease-settle) var(--legend-intro-at);
+    translate var(--dur-settle) var(--ease) var(--legend-intro-at);
 }
 
 /* ---------- The band: the legend and the controls ---------- */
@@ -142,7 +142,7 @@
   translate: none;
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--legend-in),
-    translate var(--dur-slow) var(--ease-settle) var(--legend-in);
+    translate var(--dur-slow) var(--ease) var(--legend-in);
 }
 
 .gallery-window-legend__legend.is-shown .gallery-window-legend__text {
@@ -150,7 +150,7 @@
   translate: none;
   transition:
     opacity var(--dur-bloom) var(--ease-tone) var(--legend-text-at),
-    translate var(--dur-settle) var(--ease-settle) var(--legend-text-at);
+    translate var(--dur-settle) var(--ease) var(--legend-text-at);
 }
 
 /* ---------- The controls: the count, its stroke, the round arrows ---------- */

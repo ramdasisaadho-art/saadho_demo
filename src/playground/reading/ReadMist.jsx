@@ -23,7 +23,7 @@ function MistSheet(given) {
       <div className="read-mist__bank read-mist__bank--near" />
       <div className="read-mist__all">
         <div className="read-mist__film" ref={place} />
-        <div className="read-mist__room" ref={room} data-said-room>
+        <div className="read-mist__room no-bar" ref={room} data-said-room>
           {pieces && (
             <Sentences key={text.language} ref={list} reading={reading} isFull={along.isFree || isFinding} onReach={along.reach}>
               <FlameBeside now={reading.now} />

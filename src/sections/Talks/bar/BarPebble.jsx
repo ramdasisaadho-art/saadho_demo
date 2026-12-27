@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
+import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
-import { afterTransitions } from '#lib/motion.js';
-import { useMediaQuery } from '#lib/hooks.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
+import { useLeave, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
 import { useGoneBy } from '../find/useGoneBy.js';
 import { Still } from '../ListOrFound.jsx';
@@ -13,7 +14,6 @@ import { PebbleSubjects } from './PebbleSubjects.jsx';
 import { PebbleWays } from './PebbleWays.jsx';
 import { PebbleWords } from './PebbleWords.jsx';
 import { PebbleYears } from './PebbleYears.jsx';
-import { useLeave } from './useLeave.js';
 import { useHeldPage } from './usePaperRoom.js';
 import { usePebbleShape } from './usePebbleShape.js';
 import { useMonth } from './useReading.js';
@@ -24,7 +24,6 @@ const BACK = 24;
 /** …and of the head's own field, while what is found stands there: the words searched for are always to be seen in one of the two. */
 const FIELD = { within: 'input[type="search"]', early: 24, back: 44 };
 /** A phone, whose header gives the pebble the place of Sign in. bar-pebble.css and usePebbleShape.js ask the same. */
-const PHONE = '(max-width: 599px)';
 /** How far the page is scrolled before what lies open over it folds away, in px. */
 const ON = 60;
 
@@ -83,11 +82,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   }
   useEffect(() => {
     if (comes !== 'light') return;
-    let is = true;
-    afterTransitions(whole.current, (t) => t.transitionProperty === 'opacity').then(() => is && setComes('there'));
-    return () => {
-      is = false;
-    };
+    return onceDone(afterTransitions(whole.current, (t) => t.transitionProperty === 'opacity'), () => setComes('there'));
   }, [comes]);
   // The head's own field comes into sight again, by whatever way (the scrollbar, a key): this one gives way to it
   const [wasGone, setWasGone] = useState(gone);
@@ -166,16 +161,13 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
      without `spare`; the constant then stands once. The next effect (only by the reader's own hand) is this one's alone and stays. */
   // The reader goes on: the years and the subjects fold away. What is being written stays
   const from = useRef(0);
-  const folds = useRef(fold);
-  useEffect(() => {
-    folds.current = fold;
-  });
+  const goesOn = useEffectEvent(fold);
   useEffect(() => {
     if (!open || open === 'search') return;
     from.current = window.scrollY;
     const look = () => {
       from.current ??= window.scrollY;
-      if (Math.abs(window.scrollY - from.current) > ON) folds.current('focus');
+      if (Math.abs(window.scrollY - from.current) > ON) goesOn('focus');
     };
     window.addEventListener('scroll', look, { passive: true });
     return () => window.removeEventListener('scroll', look);
@@ -191,7 +183,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
     };
     const look = () => {
       if (!byHand) at = window.scrollY;
-      else if (Math.abs(window.scrollY - at) > ON) folds.current('focus');
+      else if (Math.abs(window.scrollY - at) > ON) goesOn('focus');
     };
     const heard = { wheel: hand, touchmove: hand, scroll: look };
     Object.entries(heard).forEach(([name, hear]) => window.addEventListener(name, hear, { passive: true }));

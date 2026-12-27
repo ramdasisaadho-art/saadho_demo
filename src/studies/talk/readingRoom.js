@@ -1,4 +1,4 @@
-import { prefersReducedMotion, token } from '#lib/motion.js';
+import { prefersReducedMotion, px } from '#lib/motion.js';
 
 /*
   The room a talk's lines are read in: what is left of the screen under the header, or the film while that stays, and over
@@ -28,7 +28,7 @@ export function isInSight(line, part = 1) {
 /** Whether a line can be seen, but for the film that has come to stay over it. */
 export function isUnderFilm(line) {
   const { top, bottom } = line.getBoundingClientRect();
-  return bottom > parseFloat(token('--nav-h')) && top < roomOf(line).top;
+  return bottom > px('--nav-h') && top < roomOf(line).top;
 }
 
 let gliding = null;

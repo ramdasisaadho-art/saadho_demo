@@ -1,19 +1,11 @@
 import { useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 
 /*
   Where one is in the playground, as the address says it. Going to another part or piece is a step for the browser's back
   button; what is chosen on it is none.
 */
-const listeners = new Set();
-const tell = () => listeners.forEach((l) => l());
-const follow = (l) => {
-  listeners.add(l);
-  window.addEventListener('popstate', l);
-  return () => {
-    listeners.delete(l);
-    window.removeEventListener('popstate', l);
-  };
-};
+const { follow, tell } = followers('popstate');
 
 /** The address, '/playground/button?state=near', as it changes. */
 export const useAddress = () => useSyncExternalStore(follow, () => window.location.pathname + window.location.search);

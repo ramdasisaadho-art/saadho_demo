@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDismiss } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { useLeave } from '#lib/hooks.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /** How far the page is scrolled before the years, open over it, fold away, in px. */
 const ON = 60;
@@ -19,14 +19,10 @@ export function useYearsOpen() {
     if (paper.current?.contains(document.activeElement)) button.current.focus({ preventScroll: true });
     setState((now) => (now === 'open' ? 'closing' : now));
   }, []);
-  useDismiss(whole, open, close);
+  useLeave(whole, open, close);
   useEffect(() => {
     if (state !== 'closing') return;
-    let live = true;
-    afterTransitions(paper.current).then(() => live && setState((now) => (now === 'closing' ? 'closed' : now)));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(paper.current), () => setState((now) => (now === 'closing' ? 'closed' : now)));
   }, [state]);
   useEffect(() => {
     if (!open) return;

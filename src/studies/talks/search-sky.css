@@ -222,7 +222,7 @@
 .search-sky__star {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 .search-sky__star > span {

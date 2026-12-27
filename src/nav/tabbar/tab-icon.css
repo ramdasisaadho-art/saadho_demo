@@ -24,7 +24,7 @@
 [data-pressed] .tab-icon {
   --down: var(--motion);
   --lift: 0;
-  --pace: var(--dur-quick) var(--ease-bloom);
+  --pace: var(--dur-quick) var(--ease-calm);
   --lag: 0s;
 }
 

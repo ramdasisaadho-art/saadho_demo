@@ -52,7 +52,7 @@
 }
 
 .found-parts__question:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .found-parts__flame {
@@ -79,13 +79,12 @@
 .found-parts__moment {
   align-items: baseline;
   align-content: center;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 5px var(--out, 10px);
   border-radius: var(--r-sm);
   color: inherit;
   text-align: start;
   transition: background-color var(--dur) var(--ease-tone);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .found-parts__at {
@@ -136,7 +135,7 @@
 .found-parts__rest {
   justify-self: start;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-block: -4px -10px;
 }
 

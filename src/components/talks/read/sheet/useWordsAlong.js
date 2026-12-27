@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 /** After the reader's own hand has moved the words, they are left where they are for so long. */
 const HAND_MS = 4000;
@@ -91,7 +91,7 @@ export function useWordsAlong({ room, list, now, isOn, looked, look, isHeld, isP
         const { aim } = leap.current;
         halt();
         el.scrollTop = aim();
-        list.current?.animate({ opacity: [0, 1] }, { duration: ms('--dur-slow'), easing });
+        if (list.current) comesUp(list.current);
       };
       if (leap.current) {
         leap.current.aim = aim;
@@ -169,17 +169,13 @@ export function useWordsAlong({ room, list, now, isOn, looked, look, isHeld, isP
   }, [isOn, isFree, isNear, isPlaying, isHeld]);
 
   // Another width, or the letters have come: the sentence stays where it was
-  const steady = useRef({});
-  useEffect(() => {
-    steady.current = { now, holds, go };
-  });
+  const stay = useEffectEvent(() => holds || go(now, { atOnce: true }));
   useLayoutEffect(() => {
     if (!isOn) return;
     let before = '';
     const seen = new ResizeObserver(() => {
       const size = `${room.current.clientWidth} ${room.current.clientHeight} ${list.current?.offsetHeight}`;
-      const { now, holds, go } = steady.current;
-      if (before && size !== before && !holds) go(now, { atOnce: true });
+      if (before && size !== before) stay();
       before = size;
     });
     seen.observe(room.current);

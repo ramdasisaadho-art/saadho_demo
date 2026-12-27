@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef } from 'react';
 
 /**
  * The player takes the keyboard as it starts, and as it is pressed; a sheet the film lies on needs it back for its own keys
@@ -9,10 +9,7 @@ import { useCallback, useEffect, useRef } from 'react';
  */
 export function useKeysBack({ film, isOpen, isThere, first }) {
   const last = useRef(null);
-  const toFirst = useRef(first);
-  useEffect(() => {
-    toFirst.current = first;
-  });
+  const toFirst = useEffectEvent(first);
   useEffect(() => {
     if (!isOpen) return;
     const box = film.current;
@@ -20,7 +17,7 @@ export function useKeysBack({ film, isOpen, isThere, first }) {
       if (document.activeElement?.tagName !== 'IFRAME') return;
       const { el, focusVisible } = last.current ?? {};
       if (el?.isConnected && el.offsetParent) el.focus({ preventScroll: true, focusVisible });
-      else toFirst.current();
+      else toFirst();
     };
     takeBack();
     box.addEventListener('pointerleave', takeBack);

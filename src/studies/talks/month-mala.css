@@ -28,7 +28,7 @@
 .month-mala__month {
   display: inline-grid;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink);
   white-space: nowrap;
 }
@@ -65,7 +65,6 @@
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .month-mala__thread {
@@ -150,7 +149,7 @@
 .month-mala__name {
   display: grid;
   place-items: center start;
-  min-height: 44px;
+  min-height: var(--tap);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }

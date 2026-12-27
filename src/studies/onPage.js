@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { px } from '#lib/motion.js';
 
 /* Where a part of the page is, and how one gets to see it (the studies' panel) */
 
@@ -9,7 +10,7 @@ const AIR = 24;
 /** How often a part is looked for that may come and go (ms). */
 const OFTEN = 250;
 
-const header = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+const header = () => px('--nav-h');
 
 export function isInSight(el) {
   const { top, bottom } = el.getBoundingClientRect();

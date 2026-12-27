@@ -27,7 +27,6 @@
   text-align: left;
   transform-origin: 0 50%;
   transition: transform var(--dur-release) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .foot-months__next .down-arrow {

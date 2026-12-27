@@ -33,7 +33,6 @@
   cursor: pointer;
   /* Where it comes to when it is brought into sight (readingRoom.js) */
   scroll-margin: var(--said-top, 0px) 0 var(--said-foot, 0px);
-  -webkit-tap-highlight-color: transparent;
   transition: color 1100ms var(--ease-tone);
 }
 

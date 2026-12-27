@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
 import { RichText } from '#components/RichText.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { useHydrated } from '#lib/hooks.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { ANY_CODE } from '#lib/preview.js';
 import { useNavContent } from '#nav/navContent.js';
 import './form.css';
@@ -93,12 +93,10 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
   const otpOk = otp.every((d) => d !== '');
   const sentTo = via === 'mobile' ? prettyMobile(mobile) : email.trim();
 
-  // Tell the container which step is on show (held in a ref, so an inline callback
-  // doesn't re-run this on every render)
-  const stepChanged = useRef(onStepChange);
-  stepChanged.current = onStepChange;
+  // Tell the container which step is on show
+  const tellStep = useEffectEvent(() => onStepChange?.(step));
   useEffect(() => {
-    stepChanged.current?.(step);
+    tellStep();
   }, [step]);
 
   // Moving to another step: the current one fades where it is (signin.css), then the
@@ -114,20 +112,15 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
   };
   useEffect(() => {
     if (!leaving) return;
-    let live = true;
     // Just the step's lines fading (.signin > *), not a field's focus colour or the card
     // around the form still settling in
     const form = stepEl.current;
     const fading = (t) => t.transitionProperty === 'opacity' && t.effect.target.parentElement === form;
-    afterTransitions(form, fading).then(() => {
-      if (!live) return;
+    return onceDone(afterTransitions(form, fading), () => {
       setLeaving(false);
       setMoved(true);
       setStep(nextStep.current);
     });
-    return () => {
-      live = false;
-    };
   }, [leaving]);
 
   // The switch itself keeps focus (arrow keys move between its halves); the hint's
@@ -153,14 +146,11 @@ export function SignInForm({ idPrefix = 'si', onSignedIn, onStepChange }) {
 
   // Signed in: let the check draw and the words be read, then hand over; if this form
   // is still around afterwards (it usually isn't), be ready for next time
-  const done = useRef(onSignedIn);
-  done.current = onSignedIn;
-  const signedInWith = useRef(sentTo);
-  signedInWith.current = sentTo;
+  const signedIn = useEffectEvent(() => onSignedIn?.(sentTo));
   useEffect(() => {
     if (step !== 'done') return;
     // Hands over the number or email they signed in with, shown in their card
-    const handOver = setTimeout(() => done.current?.(signedInWith.current), READ_MS);
+    const handOver = setTimeout(() => signedIn(), READ_MS);
     const reset = setTimeout(() => {
       setMoved(false);
       setStep('start');

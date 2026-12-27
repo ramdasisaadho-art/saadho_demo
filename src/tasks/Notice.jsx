@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { forgetRefused } from './store.js';
 import './notice.css';
 
@@ -11,13 +11,10 @@ const A_WHILE = 9000;
  */
 export function Notice({ store: { isAway, refused }, done, onGone }) {
   const [isRead, setRead] = useState(false);
-  const gone = useRef(onGone);
-  useEffect(() => {
-    gone.current = onGone;
-  });
+  const gone = useEffectEvent(onGone);
   useEffect(() => {
     if (!done || isRead) return undefined;
-    const later = setTimeout(() => gone.current(), A_WHILE);
+    const later = setTimeout(() => gone(), A_WHILE);
     return () => clearTimeout(later);
   }, [done, isRead]);
 

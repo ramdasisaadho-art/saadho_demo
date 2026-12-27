@@ -27,7 +27,6 @@
   width: min(100%, 380px);
   min-height: var(--row);
   margin-inline: auto;
-  -webkit-tap-highlight-color: transparent;
 }
 
 [data-opened] .place-doors__door {
@@ -149,7 +148,7 @@
   /* With what is in them beside them the names say enough; they stay where they are */
   [data-opened] .place-doors__hint {
     opacity: 0;
-    transition: opacity 120ms var(--ease-tone);
+    transition: opacity var(--dur-go) var(--ease-tone);
   }
 
   .place-doors__door .pen-icon,

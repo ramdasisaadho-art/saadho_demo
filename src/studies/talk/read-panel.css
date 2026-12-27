@@ -45,7 +45,6 @@
   min-height: 48px;
   padding: 0 8px;
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .read-panel__sign {
@@ -62,7 +61,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 0 8px;
   color: var(--clay-600);
   opacity: var(--open);

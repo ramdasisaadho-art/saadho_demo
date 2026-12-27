@@ -50,7 +50,6 @@
   position: absolute;
   inset: 40px 0 0 66px;
   pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .film-caption__way:focus-visible {

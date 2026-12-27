@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /** Finer than this the ring isn't drawn anew: under a third of a pixel, so once in some seconds. */
 const STEPS = 600;
@@ -22,9 +22,7 @@ export function useRingPlace({ at, of, ring }) {
 
   useEffect(() => {
     if (!shown.isLed) return;
-    let isLeft = false;
-    afterTransitions(ring.current).then(() => !isLeft && show((now) => ({ ...now, isLed: false })));
-    return () => (isLeft = true);
+    return onceDone(afterTransitions(ring.current), () => show((now) => ({ ...now, isLed: false })));
   }, [shown, ring]);
   return shown;
 }

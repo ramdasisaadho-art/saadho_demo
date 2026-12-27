@@ -12,7 +12,7 @@
 /* Easy to meet with a finger */
 .next-rows__full {
   align-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   margin-top: 12px;
 }
 

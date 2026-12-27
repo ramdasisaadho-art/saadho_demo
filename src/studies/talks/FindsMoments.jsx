@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
 import { useListGrown } from '#sections/Talks/more/useListGrown.js';
@@ -17,7 +18,7 @@ const MORE = 12;
  */
 export function FindsMoments({ answer: { list, total, subjects }, bare, within: inside, talk, most, showMore }) {
   const { words, subject } = useTalksContext();
-  const isPhone = useMediaQuery('(max-width: 699px)');
+  const isPhone = useMediaQuery(ONE_COLUMN);
   const within = useRef(null);
   const { older } = useListGrown(within, list.length);
   return (

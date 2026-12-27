@@ -38,7 +38,7 @@
   display: block;
   white-space: nowrap;
   transition:
-    translate var(--dur-settle) var(--ease-settle) var(--line-at),
+    translate var(--dur-settle) var(--ease) var(--line-at),
     opacity var(--dur-bloom) var(--ease-tone) var(--line-at);
 }
 

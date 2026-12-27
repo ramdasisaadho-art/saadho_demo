@@ -33,7 +33,7 @@
    shadow, as the page's other cards are, so it is the tile that lies on the page */
 .closing-tiles__tile--call {
   background: var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 /* The others: the sand, flat, set into the page beside it */
@@ -129,6 +129,6 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--dur-bloom) var(--ease-bloom) var(--at),
-    transform var(--dur-settle) var(--ease-settle) var(--at);
+    opacity var(--dur-bloom) var(--ease-calm) var(--at),
+    transform var(--dur-settle) var(--ease) var(--at);
 }

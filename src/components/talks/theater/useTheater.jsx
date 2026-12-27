@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { fetched } from '#lib/fetched.js';
+import { followers } from '#lib/followers.js';
 import { isByKeys } from '#lib/links.js';
 import { afterTransitions } from '#lib/motion.js';
 import { useFetched } from '#lib/useFetched.js';
@@ -15,14 +16,10 @@ const WORTH = 0.5;
 
 /* The one card whose way there a hand came near last: only its theater stands ready, unseen */
 let nearest = null;
-const listeners = new Set();
-const follow = (tell) => {
-  listeners.add(tell);
-  return () => listeners.delete(tell);
-};
+const { follow, tell } = followers();
 const comeNear = (id) => {
   nearest = id;
-  listeners.forEach((tell) => tell());
+  tell();
 };
 const never = () => false;
 const ALONE = {};
@@ -98,10 +95,8 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
     if (clock() >= Math.floor(late.at) && clock() < late.begins - WORTH) play(late.begins);
   }, [late, isPlaying, clock, play]);
 
-  const now = useRef(null);
-  useEffect(() => {
-    now.current = { card, isIn };
-  });
+  const tellCard = useEffectEvent((what) => card[what]?.());
+  const rests = useEffectEvent(() => isIn && card.isThere?.());
   // What the sheet hears of it (useReadingSheet.js, `door`), and what was searched for by who went in
   const [turns, setTurns] = useState({ pressed: null, left: null, asked: null });
   const wasIn = useRef(false);
@@ -112,13 +107,13 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
     byKeys.current = false;
     if (isIn) {
       near();
-      now.current.card.goesIn?.();
+      tellCard('goesIn');
       setTurns({ pressed: by, left: null, asked: askedNow() });
       return;
     }
     // The window has another size than before: its card is brought where the film can be seen to come home
     if (isOut(box.current.parentElement)) box.current.parentElement.scrollIntoView({ block: 'center', behavior: 'instant' });
-    now.current.card.comesOut?.();
+    tellCard('comesOut');
     setTurns(({ asked }) => ({ pressed: null, left: by, asked }));
   }, [isIn, near, box]);
   const door = useMemo(
@@ -147,7 +142,7 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
   }, [isIn, talk.title]);
 
   useEffect(() => {
-    if (isUp) afterTransitions(box.current, (motion) => motion.effect.target === box.current).then(() => now.current.isIn && now.current.card.isThere?.());
+    if (isUp) afterTransitions(box.current, (motion) => motion.effect.target === box.current).then(() => rests());
   }, [isUp, box]);
 
   if (!features.read || talk.isUnread) return null;

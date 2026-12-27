@@ -49,7 +49,6 @@
   position: absolute;
   /* A finger high. A second way of watching may leave it less than all of the lines */
   inset: var(--door, -6px 0 -14px);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .card-leaf__shut:has(:focus-visible) {

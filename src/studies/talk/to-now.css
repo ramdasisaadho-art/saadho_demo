@@ -15,7 +15,6 @@
   color: var(--clay-600);
   opacity: 0;
   visibility: hidden;
-  -webkit-tap-highlight-color: transparent;
   transition:
     opacity var(--dur) var(--ease-tone),
     visibility 0s var(--dur);

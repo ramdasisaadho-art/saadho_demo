@@ -52,7 +52,7 @@ export function SearchOnPaper({ words, first, ways, choose, search, one, asked, 
   const set = ways.map((way) => way.said).filter(Boolean);
   return (
     <>
-      <div className="on-paper__rows" data-scrolls>
+      <div className="on-paper__rows no-bar" data-scrolls>
         {shows === 'words' && (
           <ul className="on-paper__words">
             {first.map(({ key, name, link }) => (

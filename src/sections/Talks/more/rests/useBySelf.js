@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import { isPassing } from './leaf.js';
 
 /** How often it looks where one is, in ms. */
@@ -25,10 +25,7 @@ const OVER = 'dialog[open], [role="dialog"]:not([inert])';
  * isOn:  they come by themselves;  brings({ inSight }): brings the next ones; inSight: the foot is on the screen
  */
 export function useBySelf(foot, { isOn, brings }) {
-  const act = useRef(brings);
-  useEffect(() => {
-    act.current = brings;
-  });
+  const bring = useEffectEvent(brings);
   useEffect(() => {
     if (!isOn) return undefined;
     let was = { y: window.scrollY, at: performance.now() };
@@ -43,7 +40,7 @@ export function useBySelf(foot, { isOn, brings }) {
       if (isPast || top > (1 + (pace ? MOVING : AHEAD)) * screen) return;
       const inSight = top < screen;
       // Opened there, it would go away from under the keyboard: whoever has come to the switch or the years with it presses them
-      if (!inSight || !foot.current.querySelector(':focus-visible')) act.current({ inSight });
+      if (!inSight || !foot.current.querySelector(':focus-visible')) bring({ inSight });
     };
     const often = setInterval(look, OFTEN);
     return () => clearInterval(often);

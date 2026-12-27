@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /** A number as `places` digits ('03'), so the count keeps its width as it changes. */
 const digitsOf = (n, places) => String(n).padStart(places, '0').split('');
@@ -63,11 +63,7 @@ export function useNumeralCount(digitsRef, ruleRef, { value, places, dir, ready 
   const [paintedFor, setPaintedFor] = useState(value);
   useEffect(() => {
     if (!ready || paintedFor === value) return;
-    let live = true;
-    afterTransitions(ruleRef.current).then(() => live && setPaintedFor(value));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(ruleRef.current), () => setPaintedFor(value));
   }, [ready, value, paintedFor, ruleRef]);
 
   return { cells: figure.cells, drawn: ready && paintedFor === value };

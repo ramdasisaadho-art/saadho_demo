@@ -11,7 +11,6 @@
   border-radius: 10px;
   color: var(--cream-light);
   text-align: start;
-  -webkit-tap-highlight-color: transparent;
   transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-unfold);
 }
 
@@ -41,8 +40,8 @@
   height: 30px;
   border: 1px solid var(--frost-edge);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   transition: background-color var(--dur) var(--ease-tone);
 }
 

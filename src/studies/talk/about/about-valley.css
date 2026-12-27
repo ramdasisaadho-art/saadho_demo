@@ -90,7 +90,7 @@
   padding-bottom: 28px;
   transition:
     opacity var(--dur-slow) var(--ease-tone) var(--dur),
-    translate var(--dur-bloom) var(--ease-settle) var(--dur);
+    translate var(--dur-bloom) var(--ease) var(--dur);
 }
 
 .about-valley__sky.has-door > .about-valley__what {
@@ -158,7 +158,7 @@
   translate: 0 0;
   transition:
     opacity var(--dur-bloom) var(--ease-tone) var(--dur-fold),
-    translate var(--dur-bloom) var(--ease-settle) var(--dur-fold);
+    translate var(--dur-bloom) var(--ease) var(--dur-fold);
 }
 
 @media (max-width: 699px) {

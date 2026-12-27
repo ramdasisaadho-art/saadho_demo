@@ -15,9 +15,9 @@
      --photo-in      the fade in, with its delay   (default 900ms, no delay)
      --photo-out     the fade out                  (default 200ms)
      --photo-reset   when it snaps back unseen, after fading out (default 300ms)
-     --settle        the zoom settling back        (default --dur-settle --ease-settle)
+     --settle        the zoom settling back        (default --dur-settle --ease)
      --settle-delay
-     --bloom-pace    the colour spreading          (default --dur-bloom --ease-bloom)
+     --bloom-pace    the colour spreading          (default --dur-bloom --ease-calm)
      --bloom-delay
    (Fallbacks live inside var(), so values set on an ancestor, like the header's
    --bloom-delay, reach in.)
@@ -64,7 +64,7 @@
 
 .bloom-photo.is-shown .bloom-photo__img {
   transform: scale(1);
-  transition: transform var(--settle, var(--dur-settle) var(--ease-settle)) var(--settle-delay, 0ms);
+  transition: transform var(--settle, var(--dur-settle) var(--ease)) var(--settle-delay, 0ms);
 }
 
 .bloom-photo__img--mono {
@@ -83,8 +83,8 @@
 .bloom-photo.is-shown .bloom-photo__img--color {
   --bloom: 150%;
   transition:
-    transform var(--settle, var(--dur-settle) var(--ease-settle)) var(--settle-delay, 0ms),
-    --bloom var(--bloom-pace, var(--dur-bloom) var(--ease-bloom)) var(--bloom-delay, 0ms);
+    transform var(--settle, var(--dur-settle) var(--ease)) var(--settle-delay, 0ms),
+    --bloom var(--bloom-pace, var(--dur-bloom) var(--ease-calm)) var(--bloom-delay, 0ms);
 }
 
 /* Reduced motion: no zoom (--motion), and the colour arrives with the photo's fade

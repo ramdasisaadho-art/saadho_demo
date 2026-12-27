@@ -2,7 +2,7 @@
 
 .hp {
   /* The paper, and all that travels with it */
-  --hp-open: 780ms var(--ease-unfold);
+  --hp-open: var(--widen);
   --hp-close: 560ms var(--ease-fold);
   --hp-glide: 520ms var(--ease-unfold);
   --hp-nudge: 280ms var(--ease);
@@ -133,7 +133,6 @@
   min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
   padding: var(--form-head-gap) var(--hp-pad) 18px;
   --hp-quiet: 0px;
   --hp-fade: linear-gradient(transparent calc(var(--hp-quiet) / 2), #000 calc(10px + var(--hp-quiet)), #000 calc(100% - 18px), transparent);
@@ -148,10 +147,6 @@
   --hp-quiet: min(var(--hp-scrolled, 0px), 32px);
   /* Where a row begins when the sheet opens further down (showChosen() in the script) */
   scroll-padding-top: 28px;
-}
-
-.hp__scroll::-webkit-scrollbar {
-  display: none;
 }
 
 /* While the sheet moves, its travellers (the line) cross from one part to another (moving() and
@@ -197,7 +192,6 @@
   transition:
     background-color var(--dur) var(--ease),
     color var(--dur) var(--ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .hp__close svg {

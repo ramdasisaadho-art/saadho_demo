@@ -32,8 +32,8 @@
   bottom: 12px;
   padding: 1px 10px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 58%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   color: var(--cream-light);
   pointer-events: none;
 }
@@ -89,7 +89,7 @@
   padding: 24px 28px 14px;
   border-radius: var(--r-lg);
   background: var(--paper-grain), var(--paper-sheet);
-  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 
 @container found-films (min-width: 640px) {

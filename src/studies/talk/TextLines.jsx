@@ -1,10 +1,10 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Marked } from '#components/talks/Marked.jsx';
 import { bring, isInSight, lineIn } from './readingRoom.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
-import { useMediaQuery } from '#lib/hooks.js';
+import { useReducedMotion } from '#lib/hooks.js';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { paragraphsOf } from './paragraphsOf.js';
 import './text-lines.css';
@@ -31,7 +31,7 @@ export function TextLines({ ref, words, text, film, find, share, isWith, shown }
   const { lines, language } = text;
   const { paragraphs, hasStops } = useMemo(() => paragraphsOf(lines), [lines]);
   const { now } = film;
-  const isCalm = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const isCalm = useReducedMotion();
 
   // What hangs by a line is put at the height of its first row (--row), or over its paragraph (--over)
   const hang = useCallback((line) => {
