@@ -77,7 +77,8 @@
 
   .hush-moon .hush__words {
     right: 10px;
-    bottom: 0;
+    /* Its middle is the moon's */
+    bottom: 14%;
     left: calc(var(--x) + var(--r) * 100% * 9 / 16 + 14px);
   }
 }

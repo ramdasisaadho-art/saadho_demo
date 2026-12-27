@@ -370,7 +370,6 @@
    The film goes from edge to edge, as on the page, under the way out; its shorter lines have more room */
 @media (max-width: 599px) {
   .read-sky {
-    --corner: 0px;
     --aside: 0px;
     --top: calc(56px + env(safe-area-inset-top, 0px));
     --words: clamp(3 * var(--air) * var(--size), 24dvh, 5 * var(--air) * var(--size));
@@ -392,6 +391,8 @@
   .read-sky__share {
     top: calc(var(--read-sky-foot, 0px) - 2px);
     left: calc(50% - 22px);
+    /* After five lines it comes to lie on the peaks: it brings a little of the sky along */
+    background: radial-gradient(closest-side, var(--ground) 38%, transparent);
   }
 }
 

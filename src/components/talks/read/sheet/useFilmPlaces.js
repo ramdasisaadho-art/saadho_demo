@@ -23,7 +23,9 @@ export function useFilmPlaces({ sheet, place, other, box, isOther = false, isOpe
       const drawn = first.width / box.current.offsetWidth;
       const to = isOther ? other.current.getBoundingClientRect() : first;
       const by = to.width / first.width;
-      const corner = parseFloat(getComputedStyle(sheet.current).getPropertyValue('--corner')) || 0;
+      // From edge to edge it has none
+      const isFree = to.width < sheet.current.clientWidth - 1;
+      const corner = (isFree && parseFloat(getComputedStyle(sheet.current).getPropertyValue('--corner'))) || 0;
       Object.assign(film.style, {
         translate: `${(to.left - first.left) / drawn}px ${(to.top - first.top) / drawn}px`,
         scale: String(by),

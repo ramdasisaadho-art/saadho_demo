@@ -11,7 +11,7 @@ const KEYBOARD = 120;
  * alone, so its player is never loaded nor laid out again. Where it stays under the header (useStayingFilm.js) it is drawn
  * smaller already, by its `scale`: this movement is within that. While it is over the page it has `data-lifted`.
  * Everything is a transition between two states, so a press halfway turns it from where it is. How long each takes is the
- * stylesheet's (read-dusk.css).
+ * stylesheet's (reading-sheet.css).
  *
  * sheet: the night;  place: the empty room for the film on it;  film: the film on the page. All refs
  * Returns { is: 'day' | 'evening' | 'leaving', fall(), leave() }. Meanwhile the page is held where it is and all of it but the
