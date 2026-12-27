@@ -225,6 +225,16 @@ talk:
   question: A question of your own?
   ask: Ask Gurudev
 
+# What a talk is about, under its film, for the designs being tried (src/studies/talk/about). Drafts
+about:
+  # As a line that is read: "8 Dec 2026, in English, on Identity and Authenticity."
+  hi: in Hindi
+  en: in English
+  on: "on"
+  and: and
+  # What a press on the title unfolds; read aloud
+  what: What it is about
+
 # What comes after a talk (the feature "next"): why this one, over its title. The first that is true; only the
 # designs being tried say it (src/studies/talk). Drafts, all of them
 next:

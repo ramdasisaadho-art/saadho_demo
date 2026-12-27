@@ -1,0 +1,92 @@
+/* What a talk is about, told in one paragraph (AboutTold.jsx) */
+.about-told-page {
+  --film-under: 176px;
+  --film-keeps: 56svh;
+}
+
+.about-told {
+  padding-top: 24px;
+}
+
+/* The title runs on into what it is about, with the page's flame between them */
+.about-told__all > :is(h1, p) {
+  display: inline;
+  font: inherit;
+}
+
+.about-told__all {
+  color: var(--ink-2);
+}
+
+.about-told__title {
+  color: var(--ink);
+}
+
+.about-told__mark {
+  --ornament: 13px;
+  display: inline-block;
+  height: 0.75em;
+  width: auto;
+  margin-inline: 0.2em;
+  vertical-align: -0.06em;
+}
+
+.about-told__all:has(> :lang(hi)),
+.told-door__leaf:has(> :lang(hi)) {
+  line-height: 1.6;
+}
+
+/* ---------- His words in it: the one he says is in ink ---------- */
+.told-door__leaf {
+  --lines: 5;
+  min-height: calc(var(--lines) * 1lh);
+}
+
+.told-door__one {
+  color: var(--ink-3);
+  transition: color var(--dur-bloom) var(--ease-tone);
+}
+
+.told-door__one.is-now {
+  color: var(--ink);
+}
+
+.told-door {
+  position: relative;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.told-door.is-gone {
+  opacity: 0;
+}
+
+/* ---------- What is pressed ---------- */
+.about-told__foot {
+  display: grid;
+  margin-top: 10px;
+}
+
+.about-told__foot > * {
+  grid-area: 1 / 1;
+}
+
+.about-told__tools {
+  position: relative;
+  place-self: end;
+}
+
+.about-told__day {
+  color: var(--ink-2);
+}
+
+@media (max-width: 699px) {
+  .told-door__leaf {
+    --lines: 6;
+  }
+}
+
+@media (max-width: 479px) {
+  .told-door__leaf {
+    --lines: 9;
+  }
+}

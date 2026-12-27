@@ -1,0 +1,171 @@
+/* What a talk is about, in the open sky over the valley (AboutValley.jsx) */
+.about-valley-page {
+  --film-under: 210px;
+  --film-keeps: 56svh;
+  --words-w: 100%;
+}
+
+.about-valley {
+  --lines: 3;
+  /* How wide the painting is drawn; of its height, how much its clouds reach up behind the words; how softly it ends at the sides */
+  --land: 1080px;
+  --clouds: calc(var(--land) * 0.054);
+  --fades: 16%;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.about-valley > :not(.about-valley__land) {
+  position: relative;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* ---------- The land: as wide as the page, and gone before its edges ---------- */
+.about-valley__land {
+  margin: calc(var(--clouds) * -1) calc(var(--gutter) * -1) 0;
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fades), #000 calc(100% - var(--fades)), transparent);
+}
+
+.about-valley__land > img {
+  width: var(--land);
+  max-width: none;
+  height: auto;
+  margin-left: calc(50% - var(--land) / 2);
+  opacity: 0.86;
+  /* The clouds are only a breath behind the words */
+  mask-image: linear-gradient(transparent 2%, rgb(0 0 0 / 0.5) 18%, #000 28%);
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+/* He speaks: the morning comes up a little */
+.about-valley.is-playing > .about-valley__land > img {
+  opacity: 1;
+}
+
+/* ---------- The flame, with Save at its left and Share at its right ---------- */
+.about-valley__head {
+  display: grid;
+  align-items: center;
+}
+
+.about-valley__head > * {
+  grid-area: 1 / 1;
+}
+
+.about-valley__flame {
+  --ornament: 20px;
+  justify-self: center;
+  opacity: 0.7;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.is-playing .about-valley__flame {
+  opacity: 1;
+}
+
+.about-valley__tools {
+  justify-content: space-between;
+}
+
+/* ---------- The sky: one place for the title and for his words ---------- */
+.about-valley__sky {
+  display: grid;
+  padding-top: 6px;
+}
+
+.about-valley__sky > * {
+  grid-area: 1 / 1;
+}
+
+/* Room for what opens to read, which is the same under both */
+.about-valley__sky.has-door > .about-valley__what {
+  padding-bottom: 48px;
+}
+
+.about-valley__what {
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur),
+    translate var(--dur-bloom) var(--ease-settle) var(--dur);
+}
+
+.about-valley__what > :lang(hi) {
+  line-height: 1.45;
+}
+
+.is-speaking .about-valley__what {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 calc(-14px * var(--motion));
+  transition:
+    opacity var(--dur-fold) var(--ease-tone),
+    translate var(--dur-fold) var(--ease-fold),
+    visibility 0s var(--dur-fold);
+}
+
+.about-valley__subtitle {
+  margin-top: 6px;
+}
+
+.about-valley__summary {
+  padding-inline: 12px;
+  color: var(--ink-2);
+}
+
+.about-valley__sky :is(.talk-page__read, .doored) {
+  display: grid;
+}
+
+.valley-door {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.valley-door.is-gone {
+  opacity: 0;
+}
+
+.valley-door__place {
+  width: 100%;
+  padding-top: 4px;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(14px * var(--motion));
+  transition:
+    opacity var(--dur-fold) var(--ease-tone),
+    translate var(--dur-fold) var(--ease-fold),
+    visibility 0s var(--dur-fold);
+}
+
+.is-speaking .valley-door__place {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--dur-fold),
+    translate var(--dur-bloom) var(--ease-settle) var(--dur-fold);
+}
+
+.about-valley__day {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 699px) {
+  .about-valley {
+    --lines: 4;
+    --land: 860px;
+    --fades: 7%;
+  }
+}
+
+@media (max-width: 479px) {
+  .about-valley {
+    --lines: 5;
+    --land: 720px;
+  }
+}

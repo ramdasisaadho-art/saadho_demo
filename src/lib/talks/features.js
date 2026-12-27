@@ -54,6 +54,7 @@ export const talksPage = strictObject('The talks page', {
   }),
   card: words('The card', 'details film aboutTalk detailsOf backToFilm play open openWithQuestions asked closeFilm hi en'),
   talk: words("The talk's page", 'back asked askedMore askedOne askedWhole askedLess save saved goOnFrom playFrom next question ask'),
+  about: words('What a talk is about', 'hi en on and what'),
   next: words('What comes after a talk', 'goesOn later also alsoShorter asked fullTalk thisPart'),
   thread: words('The mala of what comes after a talk', 'own before after name'),
   read: words('Reading what is said', 'title raw press readIn find findIn stopFinding next at none toNow readOn openAll closeAll times toPage toFilm before play pause again'),

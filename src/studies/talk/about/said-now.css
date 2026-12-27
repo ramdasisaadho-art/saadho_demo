@@ -1,0 +1,18 @@
+/* The sentence being said (SaidNow.jsx) */
+.said-now {
+  min-height: calc(var(--lines) * 1lh);
+  color: var(--ink);
+}
+
+.said-now > p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+}
+
+/* Hindi stands taller, and is wider at the same size */
+.said-now:lang(hi),
+.said-now > :lang(hi) {
+  line-height: 1.5;
+}

@@ -1,0 +1,17 @@
+/* A subject as a word in a line (SubjectWords.jsx): the brush has gone under it, and presses harder with the hand near */
+.subject-word {
+  /* As tall as a finger, and the line it stands in no taller for it */
+  padding-block: 11px;
+  background: var(--clay-stroke) 0 calc(100% - 8px) / 100% 5px no-repeat;
+  color: var(--clay-600);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .subject-word:hover {
+    color: var(--clay-700);
+    background-size: 100% 7px;
+  }
+}

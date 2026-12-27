@@ -65,6 +65,7 @@ const PARTS = {
   },
   talk: {
     'This page': {
+      about: { name: 'Title and what it is about', about: 'What stands under the video: before it plays, and while he speaks.' },
       read: { name: 'Reading what is said' },
       end: { name: 'When the video is over', about: 'It is seen once the video has been watched to its end.' },
       next: { name: 'After the talk' },

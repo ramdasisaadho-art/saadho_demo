@@ -12,7 +12,7 @@ import './talk-tools.css';
 export function TalkTools({ talk, share, nearShare, bare = false, className }) {
   const { words, features } = useTalksContext();
   return (
-    <div className={cx('talk-tools', className)}>
+    <div className={cx('talk-tools t-meta', className)}>
       {features.save && <SaveTalk talk={talk} bare={bare} />}
       {features.share && (
         <TalkTool icon="share" bare={bare} aria-label={bare ? words.sharing.share : undefined} aria-expanded={false} onPointerEnter={nearShare} onFocus={nearShare} onClick={(e) => share(e.currentTarget)}>

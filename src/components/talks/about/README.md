@@ -22,7 +22,7 @@ Words of `about` in `content/site/talks.yaml` are handed on by `StudyTalk.astro`
 | `read` | `read(Door)` draws the way into reading, for a design that says `holdsDoor` (below); else `undefined` |
 
 `AboutVoice.root = 'about-voice-page'` puts that class on the page: its stylesheet can set there how wide what is under the
-film is (`--words-w`), how much of a window is kept for what begins under it (`--film-under`), and the rest of what
+film is (`--words-w`), how much of a window is kept for what begins under it (`--film-under`; the film gives way to it down to `--film-keeps`), and the rest of what
 `talk-page.css` has at its top.
 
 ## The door

@@ -8,8 +8,10 @@
   --film-under: 116px;
   /* …and the bottom bar, where there is one */
   --page-foot: 0px;
-  /* So wide may the film be. In a low window the title gives way */
-  --film-fit: calc(max(100svh - var(--film-over) - var(--film-under) - var(--page-foot), 62svh) * 16 / 9);
+  /* In a low window the title gives way: so high the film stays */
+  --film-keeps: 62svh;
+  /* So wide may the film be */
+  --film-fit: calc(max(100svh - var(--film-over) - var(--film-under) - var(--page-foot), var(--film-keeps)) * 16 / 9);
   /* While it stays: with the header and the bottom bar it leaves the words more than half of the window */
   --film-least: max(46svh - var(--nav-h) - var(--film-gap) - var(--page-foot), 140px);
   /* How high the film is laid out (useStayingFilm.js), and how high it is as it stays */
@@ -218,15 +220,13 @@
 }
 
 .talk-page__read {
-  grid-area: read;
-  margin-top: 36px;
   min-width: 0;
 }
 
-/* A design of what it is about holds the way in, where it likes (about/README.md) */
-.talk-page__read.is-held {
-  grid-area: auto;
-  margin-top: 0;
+/* …unless a design of what it is about holds it, where it likes (about/README.md) */
+.talk-page__body > .talk-page__read {
+  grid-area: read;
+  margin-top: 36px;
 }
 
 .talk-page__back {
