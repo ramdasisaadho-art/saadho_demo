@@ -97,8 +97,6 @@ export function useAsk(count, cardRef, pagesRef, chipsRef) {
           }),
         { top: () => underHeader(card) },
       );
-      // The bottom bar stands on the screen, though what holds it lies under the card (lib/around.js counts it as under)
-      document.getElementById('site-end')?.getAnimations().forEach((one) => one.cancel());
       growPaper(card, pages, paper);
     });
   }, [going, cardRef, pagesRef]);
