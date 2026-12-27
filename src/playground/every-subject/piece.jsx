@@ -5,10 +5,10 @@ const drawn = (home) => (props) => <EverySubject home={home} {...props} />;
 
 export default {
   title: 'Every subject',
-  about: 'The row of beads turns into five places, and a place unfolds its lines. On paper the same in words, as in the pebble.',
+  about: 'Five places, each a door that says what is in it and unfolds its subjects: on paper out of the bar, on the night in the place of the beads.',
   group: 'Finding a talk',
-  uses: '/talks',
-  tile: { width: 640, state: 'Mind and heart', on: 'painting' },
+  uses: { doors: '/talks', beads: '/talks', words: '/study/talks?find=line' },
+  tile: { width: 860, state: 'Mind and heart', version: 'doors', on: 'paper' },
   on: ['night', 'paper'],
   states: {
     'at rest': {},
@@ -17,7 +17,7 @@ export default {
     'Grief chosen': { chosen: 'grief' },
     'Habits chosen': { chosen: 'habits' },
   },
-  ways: [['at rest', 'opened'], ['opened', 'at rest'], ['opened', 'Mind and heart'], ['Mind and heart', 'Everyday life'], ['Mind and heart', 'Grief chosen'], ['Mind and heart', 'Habits chosen']],
-  versions: { beads: drawn('beads'), words: drawn('words') },
+  ways: [['Everyday life', 'The inner path'], ['at rest', 'opened'], ['opened', 'at rest'], ['opened', 'Mind and heart'], ['Mind and heart', 'Everyday life'], ['Mind and heart', 'Grief chosen'], ['Mind and heart', 'Habits chosen']],
+  versions: { doors: drawn('doors'), row: drawn('row'), beside: drawn('beside'), beads: drawn('beads'), words: drawn('words') },
   wide: true,
 };

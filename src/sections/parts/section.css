@@ -17,13 +17,15 @@
 }
 
 .program-section--sand {
-  background: var(--paper-2);
+  --ground: var(--paper-2);
+  background: var(--ground);
   --section-line: var(--line-strong);
 }
 
 /* The dawn's warm paper, which the dawn paintings are painted on */
 .program-section--dawn {
-  background: var(--paper-dawn);
+  --ground: var(--paper-dawn);
+  background: var(--ground);
   --section-line: var(--line-strong);
 }
 
@@ -40,6 +42,25 @@
   --section-accent: var(--ochre);
   --section-line: var(--line-dark);
   background: var(--bark);
+}
+
+/* The last section of a page, on a ground of its own: the ground thins out into the page's paper as
+   a wash dries, and the footer's painting begins on bare paper, as it does after any other (after the night, the
+   footer begins with the daybreak itself: painted-footer.css). Eased at
+   both ends, so no line shows where it begins to thin or where it is gone. They thin
+   from the last words on; the room under those is short, as the painting's sky is room too */
+:where(.page-part:last-child) :is(.program-section--sand, .program-section--dawn) {
+  --ground-out: var(--section-y);
+  padding-bottom: calc(var(--section-y) * 0.6);
+  background: linear-gradient(
+    to top,
+    transparent,
+    color-mix(in srgb, var(--ground) 10%, transparent) calc(var(--ground-out) * 0.2),
+    color-mix(in srgb, var(--ground) 35%, transparent) calc(var(--ground-out) * 0.4),
+    color-mix(in srgb, var(--ground) 65%, transparent) calc(var(--ground-out) * 0.6),
+    color-mix(in srgb, var(--ground) 90%, transparent) calc(var(--ground-out) * 0.8),
+    var(--ground) var(--ground-out)
+  );
 }
 
 /* After a section whose foot runs on into it (Section's `runsOn`: a painting already dissolving

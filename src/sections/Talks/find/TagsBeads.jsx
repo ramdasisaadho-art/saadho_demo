@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { isPlainClick } from '#lib/links.js';
+import { Still } from '../ListOrFound.jsx';
 import { BeadRow } from './BeadRow.jsx';
 import { byPlace } from './inPlaces.js';
-import { PlaceLines } from './PlaceLines.jsx';
+import { PlaceDoors } from './PlaceDoors.jsx';
 import { carryWord } from './rowTurns.js';
 import { useRowTurns } from './useRowTurns.js';
 import './tags-beads.css';
@@ -15,7 +16,7 @@ const BEADS = 6;
  * the search, in its night. The last is "Every subject", unless the search says it (everySaid). The head stays as
  * it is with one chosen (stays): its bead is lit, and what has none of its own stands on the last. While something is
  * searched for, a bead changes where it is looked for, and the words stay.
- * "Every subject" turns the row into the five places (opens), and a place unfolds its lines under it.
+ * "Every subject" turns the row into the five places, one under another (opens), and a place unfolds its lines (PlaceDoors).
  * What it is given: src/sections/Talks/find/README.md, "Its parts".
  */
 export function TagsBeads({ words, standing, index, everything, one, search, choose, openAll, every, lines, everySaid }) {
@@ -52,7 +53,7 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
   const inRow = row.some(({ on }) => on);
   const places = byPlace(index, words.places).map((place) => ({ ...place, topics: place.topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
   useRowTurns(every, {
-    rows: () => root.current.querySelectorAll(':scope > .bead-room'),
+    rows: () => root.current.querySelectorAll(':scope > .bead-room, .tags-beads__places'),
     partsOf,
     chosen: one?.name,
     chosenIn: (row) => row.querySelector('.bead--one[data-lit], .bead--last[data-lit] button'),
@@ -71,12 +72,13 @@ export function TagsBeads({ words, standing, index, everything, one, search, cho
         onLetGo={linkOf(everything).onClick}
         inPlace
       />
-      <BeadRow
-        away={!every.isOpen}
-        beads={places.map(({ name }) => ({ key: name, name, opens: true, isLit: name === every.place, link: { onClick: () => every.show(name) } }))}
-        close={{ label: words.subjects.close, onClick: every.close }}
-      />
-      <PlaceLines places={places} open={every.place} ref={lines} className="tags-beads__lines" />
+      <div className="tags-beads__room" ref={lines}>
+        <div className="tags-beads__places" data-away={!every.isOpen || undefined} inert={!every.isOpen}>
+          <Still on={!every.isOpen}>
+            <PlaceDoors places={places} open={every.place} show={every.show} label={words.search.subjects} />
+          </Still>
+        </div>
+      </div>
     </div>
   );
 }
