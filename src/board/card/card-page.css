@@ -1,16 +1,15 @@
 /* A card, open (CardPage.jsx) */
 .card-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  gap: 22px 32px;
+  /* The component has what the window's height leaves it, so that its versions begin in sight under it */
+  --show-h: clamp(250px, 100dvh - 376px, 680px);
 }
 
-.card-page > :is(header, .card-page__screens) {
-  grid-column: 1 / -1;
-}
-
-.card-page[data-alone] {
-  grid-template-columns: minmax(0, var(--measure));
+.card-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+  margin-top: -6px;
 }
 
 .card-page__back {
@@ -26,63 +25,74 @@
 }
 
 .card-page__about {
-  margin-top: 2px;
   color: var(--ink-2);
 }
 
-.card-page__screens {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: clamp(190px, min(56vh, 48vw), 560px);
+/* It stays while one goes through the versions, and writes about it */
+.card-page__show {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin-inline: calc(-1 * var(--side));
+  padding: 10px var(--side) 6px;
+  background: var(--paper);
 }
 
-/* As wide as it gets: the screens are measured by it (OnScreen.jsx) */
-.card-page__screens > .screens {
-  align-self: stretch;
+/* Its paper has the page's grain (base.css) */
+.card-page__show::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: var(--paper-grain);
+  pointer-events: none;
 }
 
-/* A small thing needs little of a screen */
-.card-page__screens[data-small] {
-  height: 190px;
+/* One screen, large: it has the window but for the name of what it is */
+.card-page__show[data-large] {
+  --show-h: clamp(250px, 100dvh - 204px, 900px);
+  position: relative;
 }
 
-.versions {
+.card-page__under {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(170px, 40vw), 1fr));
-  align-content: start;
-  gap: 20px 16px;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 380px);
+  gap: 32px;
+  padding-top: 8px;
 }
 
-.versions__one {
+.card-page__versions {
   display: grid;
   align-content: start;
-  gap: 2px;
+  gap: 14px;
+  min-width: 0;
 }
 
-.versions__one[aria-current] > .still {
-  box-shadow: 0 0 0 2px var(--clay-600);
+.card-page__talk {
+  min-width: 0;
 }
 
-.versions__name {
-  margin-top: 6px;
+.card-page[data-alone] > .card-page__talk {
+  max-width: var(--measure);
+  padding-top: 18px;
 }
 
-.versions__status[data-site] {
-  color: var(--clay-600);
-}
-
-.versions__note,
-.versions__status {
-  color: var(--ink-3);
-}
-
-@media (max-width: 800px) {
+@media (max-width: 859px) {
   .card-page {
-    grid-template-columns: minmax(0, 1fr);
+    --show-h: clamp(230px, 100dvh - 440px, 520px);
   }
 
-  .card-page__talk {
-    grid-row: 3;
+  .card-page__under {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* So low a window has no room for anything to stay */
+@media (max-height: 560px) {
+  .card-page__show {
+    position: relative;
   }
 }

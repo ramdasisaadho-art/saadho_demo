@@ -32,9 +32,10 @@ const TIMES = { 2: 'Two', 3: 'Three' };
  * look:       how it is looked at (look.js)
  * isPicture:  it takes no presses, is seen whole, and plays what it is about while the pointer is on it (hasPointer)
  * inset:      between the thing and the edge of its place, px
- * rank, join, onHear: useFrame.js, useStage.js;  onShape(how wide it is by its height);  address: of the page, for a small thing's true size
+ * rank, join, onHear: useFrame.js, useStage.js;  onShape(how wide it is by its height);  address: of the page, for a small thing's true size;
+ * to: what makes an address into a link there
  */
-export function CloseUp({ piece, version, look, address, isPicture = false, hasPointer = false, inset = 24, rank, join, onHear, onShape, className }) {
+export function CloseUp({ piece, version, look, address, isPicture = false, hasPointer = false, inset = 24, rank, join, onHear, onShape, to = link, className }) {
   const box = useRef(null);
   const room = useSize(box);
   const { tile = {}, wide, screen, tab } = piece;
@@ -104,7 +105,7 @@ export function CloseUp({ piece, version, look, address, isPicture = false, hasP
       {!isPicture && larger > 1 && (
         <p className="close-up__size t-meta">
           {most > 1 ? `${TIMES[larger]} times its size` : 'Its true size'}
-          <a className="playground__link" {...link(withChanges(address, { room: most > 1 ? REAL : null }))}>{most > 1 ? 'True size' : 'Larger'}</a>
+          <a className="playground__link" {...to(withChanges(address, { room: most > 1 ? REAL : null }))}>{most > 1 ? 'True size' : 'Larger'}</a>
         </p>
       )}
     </div>

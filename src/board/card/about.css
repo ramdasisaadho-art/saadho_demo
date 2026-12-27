@@ -1,0 +1,73 @@
+/* The version on show, in words (About.jsx) */
+.about-version {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+}
+
+.about-version__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+}
+
+.about-version__standing {
+  color: var(--ink-3);
+}
+
+/* The bead of what is on the site, as its small picture has it (versions.css) */
+.about-version__standing[data-site]::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--ochre);
+}
+
+.about-version__note {
+  max-width: 46em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.about-version__leads {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.about-version__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.about-version__more:hover {
+  color: var(--ink);
+}
+
+.board .about-version__more > .chevron {
+  translate: 0 -2px;
+  rotate: 135deg;
+}
+
+.board .about-version__more[aria-expanded='true'] > .chevron {
+  translate: 0 2px;
+  rotate: -45deg;
+}
+
+/* A list to open points down (Choices.jsx) */
+.board .about-version__all .chevron {
+  translate: 0 -2px;
+  rotate: 135deg;
+}
+
+.about-version__all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-block: 6px;
+}
