@@ -97,8 +97,10 @@ export function useUnfolds(whole, { follows, told }) {
     const under = new Map(rooms.map(({ room }) => [room, underName(room)]));
 
     const glides = [];
-    const down = follows?.current && was.under - now.under;
-    if (Math.abs(down) > 0.5) glides.push(play(follows.current, { transform: [`translateY(${down}px)`, 'none'] }, glide));
+    if (was.under && now.under) {
+      const [x, y] = [was.under.left - now.under.left, was.under.top - now.under.top];
+      if (Math.hypot(x, y) > 0.5) glides.push(play(follows.current, { transform: [`translate(${x}px, ${y}px)`, 'none'] }, glide));
+    }
     for (const [el, y] of by) {
       // What is new comes with what it stands in
       if (!was.parts.has(el)) continue;
@@ -143,7 +145,7 @@ function look(root, follows) {
       }),
     ),
     bottom: root.getBoundingClientRect().bottom,
-    under: follows?.getBoundingClientRect().top,
+    under: follows?.getBoundingClientRect(),
     sides: new Map(seen('[data-shifts]').map((el) => [el, el.getBoundingClientRect()])),
     opened: new Set(seen('[data-open]')),
     open: new Map(seen('[data-unfolds]').filter((room) => room.offsetHeight).map((room) => [room, underName(room)])),
