@@ -2,7 +2,7 @@
    where usePebbleShape puts it (--x). That also says how much room there is for all of them:
      data-signs='1'  the language and the length are a sign, until one is chosen
      data-signs='2'  no small sign after a word; what is chosen has two short lines
-     data-signs='3'  "Subjects"; and what is chosen is taken off in what it opens
+     data-signs='3'  "Subjects"; and what is chosen has its × once it is open
      data-signs='4'  no year: the list says it itself. What is chosen goes before it */
 .pebble__one {
   position: absolute;
@@ -13,7 +13,7 @@
   width: max-content;
   height: var(--high);
   white-space: nowrap;
-  translate: var(--x, 0) var(--line-y, 0);
+  translate: var(--x, 0) 0;
   opacity: 0;
   --pen: 13px;
   transition:
@@ -188,7 +188,7 @@
     opacity: 1;
   }
 
-  & .pebble__off {
+  & .pebble__one:not(:has([aria-expanded='true'])) .pebble__off {
     display: none;
   }
 }

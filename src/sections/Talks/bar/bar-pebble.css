@@ -1,7 +1,7 @@
 /* The pebble in the header (BarPebble.jsx). It is paper through and through: glass over films would have to be read
    against every one of them. One window on that paper is all that changes shape, from the pebble's to an open
    page's and between those (usePebbleShape.js has the numbers); so a press halfway turns it from where it is. The words
-   it says (pebble-words.css), and what stands on a page, keep to its upper left corner, for all go at one pace. Its times and
+   it says (pebble-words.css) stay under the hand, and what stands on a page stays too: the paper alone grows, round them. Its times and
    easings are those of the forms' sheet. While the header lies over the head's night it is the dark glass the head's
    field is of, and turns to paper with the header.
    Reduced motion: the shape is there at once, and what is on it comes and goes by light. */
@@ -282,7 +282,7 @@
   height: var(--high);
   margin-right: -6px;
   color: var(--sign);
-  translate: var(--x, 0) var(--line-y, 0);
+  translate: var(--x, 0) 0;
   transition:
     translate var(--pace),
     color var(--dur) var(--ease-tone),
@@ -320,8 +320,8 @@
 
 /* ---------- What it opens to ---------- */
 .pebble__page {
-  /* The paper's first line, and how far in its words stand */
-  --head: 58px;
+  /* The paper's first line is the pebble's own; what is on the page begins under it. And how far in that stands */
+  --head: calc(var(--high) + 6px);
   --pad: 30px;
   position: absolute;
   top: 0;
@@ -329,7 +329,7 @@
   width: var(--w, 100%);
   visibility: hidden;
   translate: calc(var(--l, 0px) - var(--in, 0px)) var(--t, 0);
-  /* As the paper folds, its edge passes over what is on it, which goes with it */
+  /* As the paper folds, its edge passes over what is on it */
   transition:
     translate var(--pace),
     visibility 0s var(--dur-fold);
@@ -396,7 +396,7 @@
 .pebble__close {
   --pen: 15px;
   position: absolute;
-  top: calc((var(--head) - 44px) / 2);
+  top: calc((var(--high) - 44px) / 2);
   right: calc(var(--pad) - 14px);
   display: grid;
   place-items: center;
@@ -443,8 +443,13 @@
   }
 
   .pebble__page {
-    --head: 56px;
     --pad: 22px;
+  }
+
+  /* At the left, where the logo was: the words are at the header's end, and stay there */
+  .pebble__close {
+    right: auto;
+    left: calc(var(--pad) - 14px);
   }
 
   .pebble :is(.pebble__on, .pebble__line *) {
