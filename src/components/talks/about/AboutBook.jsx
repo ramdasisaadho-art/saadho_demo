@@ -1,0 +1,83 @@
+import { useRef } from 'react';
+import { Ornament } from '#components/icons/Ornament.jsx';
+import { cx } from '#lib/cx.js';
+import { dayOf, langOf, lengthInWords, timeOf } from '#lib/talks/tell.js';
+import { DoorButton } from './DoorButton.jsx';
+import { SaidNow } from './SaidNow.jsx';
+import { SubjectWords } from './SubjectWords.jsx';
+import { TalkTools } from './TalkTools.jsx';
+import { useSaidOnce } from './useSaidOnce.js';
+import { useSpeaks } from './useSpeaks.js';
+import './about-book.css';
+
+/**
+ * What a talk is about, the page's own way: two leaves of a small book under the film. On the left one are its title and its
+ * notes; on the right one what it is about, and, as he speaks, his words in the same place. At their feet, on one line,
+ * stand what one can do with the talk, the way into reading it, and the time of what is said, as the number of a page.
+ * Narrower, the one leaf is over the other. Given: README.md
+ */
+export function AboutBook({ talk, tags, base, words, tools, film, read }) {
+  const speaks = useSpeaks(film) && Boolean(read);
+  // Where nothing is told of the talk his words are there from the first
+  const isHis = Boolean(read) && (speaks || !talk.summary);
+  const hasTwo = Boolean(read || talk.summary);
+  return (
+    <div className={cx('about-book', hasTwo && 'has-two', read && 'has-door', isHis && 'is-his', speaks && 'is-speaking')}>
+      <div className="about-book__left">
+        <div className="about-book__names">
+          <h1 className="about-book__title t-title-s" lang={langOf(talk.title)} data-yields>{talk.title}</h1>
+          {talk.subtitle && <p className="about-book__subtitle t-body-s" lang={langOf(talk.subtitle)} data-yields>{atItsEnd(talk.subtitle)}</p>}
+        </div>
+        <p className="about-book__day t-meta" data-yields>
+          {dayOf(talk.published)} · {lengthInWords(talk.seconds, words.list)} · {words.card[talk.language]}
+        </p>
+        <p className="about-book__subjects t-meta" data-yields>
+          <SubjectWords tags={tags} base={base} />
+        </p>
+        <TalkTools {...tools} bare="narrow" className="about-book__tools" />
+      </div>
+      {hasTwo && (
+        <>
+          <div className="about-book__fold">
+            <Ornament name="rule-l" stretch className="about-book__across" />
+            <Ornament name="rule-l" stretch="down" className="about-book__down" />
+          </div>
+          <div className="about-book__right">
+            {talk.summary && (
+              <div className="about-book__told">
+                <p className="t-body" lang={langOf(talk.summary)} data-yields>{talk.summary}</p>
+              </div>
+            )}
+            {read?.(BookDoor)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+AboutBook.root = 'about-book-page';
+
+/** A dot between two things ends a line and never begins one. */
+const atItsEnd = (words) => words.replaceAll(' · ', '\u00a0· ');
+
+/** What the right leaf has of what is said: the sentence, and at its foot the way into reading and the time. Given: README.md, "The door" */
+function BookDoor({ said, lang, sentences: { pieces, now }, film, isGone, ...button }) {
+  const place = useRef(null);
+  useSaidOnce(place, film, isGone);
+  return (
+    <div className={cx('book-door', isGone && 'is-gone')}>
+      <div className="book-door__place" ref={place}>
+        <div data-yields>
+          <SaidNow said={said} lang={lang} className="book-door__said t-highlight" />
+        </div>
+      </div>
+      <div className="book-door__foot">
+        <DoorButton {...button} />
+        <p className="book-door__time t-meta" aria-hidden="true" data-yields>
+          <Ornament name="flame" /> {timeOf(pieces?.[now].at ?? 0)}
+        </p>
+      </div>
+    </div>
+  );
+}

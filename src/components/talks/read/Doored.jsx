@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ReadDoor } from './ReadDoor.jsx';
 import { useSentences } from './useSentences.js';
 import './doored.css';
 
@@ -9,10 +8,10 @@ import './doored.css';
  * Sheet:   the design of the sheet, given all that a design of `read` is (README.md) and { sentences: useSentences's,
  *          door }, which useReadingSheet takes; null while its code is on the way
  * fetch(): asks for that code
- * Door:    what stands on the page: ReadDoor, or the one of a design of what the talk is about (../about/README.md)
+ * Door:    what stands on the page, as the design of what the talk is about draws it (../about/README.md)
  * the rest is given on to the sheet
  */
-export function Doored({ Sheet, fetch, Door = ReadDoor, ...given }) {
+export function Doored({ Sheet, fetch, Door, ...given }) {
   const { words, text, film, asked } = given;
   const sentences = useSentences(given);
   const { pieces, now } = sentences;

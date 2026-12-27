@@ -4,6 +4,12 @@
   display: none;
 }
 
+/* The door has all the room it is given */
+.doored {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* Without script there is no door: all that is said is there to read, in both languages */
 @media (scripting: none) {
   .doored > :not(.doored__name, .doored__built) {

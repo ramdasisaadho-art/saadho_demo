@@ -44,6 +44,22 @@
   inset-inline: 10px;
 }
 
+@media (max-width: 479px) {
+  .talk-tool--bare-narrow {
+    --pen: 20px;
+    justify-content: center;
+    width: 44px;
+  }
+
+  .talk-tool--bare-narrow::after {
+    inset-inline: 10px;
+  }
+
+  .talk-tool--bare-narrow > .talk-tool__words {
+    display: none;
+  }
+}
+
 @media (hover: hover) {
   .talk-tool:hover {
     color: var(--clay-700);

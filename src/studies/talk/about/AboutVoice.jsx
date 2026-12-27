@@ -1,12 +1,12 @@
 import { useRef } from 'react';
+import { DoorButton } from '#components/talks/about/DoorButton.jsx';
+import { SaidNow } from '#components/talks/about/SaidNow.jsx';
+import { SubjectWords } from '#components/talks/about/SubjectWords.jsx';
 import { TalkTools } from '#components/talks/about/TalkTools.jsx';
+import { useSaidOnce } from '#components/talks/about/useSaidOnce.js';
+import { useSpeaks } from '#components/talks/about/useSpeaks.js';
 import { cx } from '#lib/cx.js';
 import { dayOf, langOf } from '#lib/talks/tell.js';
-import { DoorButton } from './DoorButton.jsx';
-import { SaidNow } from './SaidNow.jsx';
-import { SubjectWords } from './SubjectWords.jsx';
-import { useSaidOnce } from './useSaidOnce.js';
-import { useSpeaks } from './useSpeaks.js';
 import './turns.css';
 import './about-voice.css';
 
@@ -43,7 +43,6 @@ export function AboutVoice({ talk, tags, base, words, tools, film, read }) {
 }
 
 AboutVoice.root = 'about-voice-page';
-AboutVoice.holdsDoor = true;
 
 function VoiceDoor({ said, lang, film, isGone, ...button }) {
   const place = useRef(null);

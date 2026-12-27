@@ -1,9 +1,10 @@
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { isByKeys } from '#lib/links.js';
+import { goesOn } from '#components/talks/about/goesOn.js';
+import { Passing } from '#components/talks/read/Passing.jsx';
+import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
-import { useTalksContext } from '../TalksContext.js';
-import { Passing } from './Passing.jsx';
+import { isByKeys } from '#lib/links.js';
 import './read-door.css';
 
 /**
@@ -19,7 +20,7 @@ import './read-door.css';
 export function ReadDoor({ ref, words, said, lang, film, isGone, onNear, onPress }) {
   const { door } = useTalksContext().words.skies.valley;
   return (
-    <div className={cx('read-door', film.isPlaying && 'is-playing', isGone && 'is-gone')} onPointerEnter={onNear}>
+    <div className={cx('read-door', film.isPlaying && 'is-playing', isGone && 'is-gone')} data-yields="small" onPointerEnter={onNear}>
       <img className="read-door__valley" src={door.src} width={door.width} height={door.height} alt="" loading="lazy" decoding="async" />
       <Ornament name="flame" className="read-door__flame" />
       <Passing name={said.name} className="read-door__said t-highlight" lang={lang}>
@@ -33,6 +34,3 @@ export function ReadDoor({ ref, words, said, lang, film, isGone, onNear, onPress
     </div>
   );
 }
-
-/** A piece of a longer sentence says that it goes on. */
-export const goesOn = (text) => (/[.?!।॥…]["”’)\]]*$/.test(text) ? text : `${text.replace(/[\s,;:—–-]+$/, '')}…`);

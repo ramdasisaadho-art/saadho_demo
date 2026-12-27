@@ -38,7 +38,7 @@ export async function talkPages() {
   const ask = features.ask ? await formNamed('ask') : null;
   const { nextOf, fullTalkOf } = features.next ? await nextOfTalks() : {};
   // What is said is read over the footer's valley (components/talks/read/)
-  const skies = { valley: { painting: await paintingNamed('valley-by-day'), door: await paintingNamed('valley-door') } };
+  const skies = { valley: { painting: await paintingNamed('valley-by-day') } };
   const named = (key) => tags.find((t) => t.key === key).name;
   /** One that comes after another is told there as a list tells it, and its picture is cut round the face. */
   const told = (one) => ({ ...one, talk: { ...one.talk, ...texts.get(one.talk.id), face: faceOf(one.talk.id) } });
