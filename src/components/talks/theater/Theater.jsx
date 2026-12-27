@@ -1,39 +1,39 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FlowSheet } from '#components/talks/read/sheet/FlowSheet.jsx';
-import { useReading } from '#components/talks/read/useReading.jsx';
-import { useSentences } from '#components/talks/read/useSentences.js';
-import { useTalksContext } from '#components/talks/TalksContext.js';
-import { useShare } from '#components/talks/useShare.js';
 import { useFetched } from '#lib/useFetched.js';
+import { FlowSheet } from '../read/sheet/FlowSheet.jsx';
+import { useReading } from '../read/useReading.jsx';
+import { useSentences } from '../read/useSentences.js';
+import { useTalksContext } from '../TalksContext.js';
+import { useShare } from '../useShare.js';
 import { inTopLayer } from './inTopLayer.js';
 import { saidIn } from './useTheater.jsx';
 import './theater.css';
 
 // Only for someone who shares
-const importPanel = () => import('#components/talks/SharePanel.jsx');
+const importPanel = () => import('../SharePanel.jsx');
 const NONE = [];
 
 /**
- * The theater over the list of talks: the sheet of a talk's own page (components/talks/read/, "The room"), given a card's film. What that page has in its HTML
- * is fetched here, and the film is lifted another way (inTopLayer.js); all else is the same.
+ * The theater over a page with other talks: the sheet of a talk's own page (../read/, "The room"), given the film of a
+ * card or a row. What that page has in its HTML is fetched here, and the film is lifted another way (inTopLayer.js); all else is the same.
  * talk; playing: its film (usePlaying);  box: a ref to what is lifted;  door: useTheater's
- * isIn: it is open, or is to be;  onUp(isUp): the film has been lifted, or is home
+ * asked: { q, at }, the words that were searched for, or null;  isIn: it is open, or is to be;  onUp(isUp): the film has been lifted, or is home
  */
-export default function Theater({ talk, playing, box, door, isIn, onUp }) {
+export default function Theater({ talk, playing, box, door, asked, isIn, onUp }) {
   const { words, features } = useTalksContext();
   const { said, isLost } = useSaid(talk, isIn);
-  const { share, asked, end } = useShare(talk);
+  const { share, asked: sharing, end } = useShare(talk);
   const [SharePanel, fetchPanel] = useFetched(importPanel);
   useEffect(() => {
-    if (asked) fetchPanel();
-  }, [asked, fetchPanel]);
+    if (sharing) fetchPanel();
+  }, [sharing, fetchPanel]);
 
   const reading = useReading({
     said: said ?? NONE,
     fetched: useMemo(() => said?.map(({ lines }) => lines), [said]),
     film: playing,
-    asked: null,
+    asked,
     share: features.line ? share : undefined,
     shareTalk: features.share ? share : undefined,
   });
@@ -48,7 +48,7 @@ export default function Theater({ talk, playing, box, door, isIn, onUp }) {
   return createPortal(
     <>
       <FlowSheet {...given} sentences={sentences} door={door} />
-      {asked && SharePanel && <SharePanel key={asked.line?.at ?? 'talk'} talk={talk} {...asked} second={playing.second} onEnd={end} />}
+      {sharing && SharePanel && <SharePanel key={sharing.line?.at ?? 'talk'} talk={talk} {...sharing} second={playing.second} onEnd={end} />}
     </>,
     document.body,
   );

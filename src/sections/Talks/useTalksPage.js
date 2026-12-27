@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { placeIn, useKept } from '#components/talks/kept.js';
+import { beforeStepIn, pageAddress } from '#components/talks/theater/step.js';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { fetched } from '#lib/fetched.js';
 import { useMediaQuery } from '#lib/hooks.js';
+import { keepPlace } from '#lib/keptPlace.js';
 import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
 import { partOf, startAt, timesOf } from '#lib/talks/times.js';
-import { listAddress } from './theater/step.js';
-import { keepPlace, useReturn } from './useReturn.js';
+import { useReturn } from './useReturn.js';
 import { useAllTalks, useTexts } from './useTalksData.js';
 
 /* The page's address changes under it, by this hook or by the browser's Back */
@@ -69,7 +70,7 @@ const SHORT_LIST = 24;
 export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Tags, Cards, More, Bar }) {
   const where = useSyncExternalStore(
     follow,
-    listAddress,
+    pageAddress,
     () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
   );
   // How many "Show more talks" has added, and "Show newer talks": kept with the step, so coming back
@@ -92,11 +93,17 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const choice = useMemo(() => (typed ? { ...written, ...typed } : written), [written, typed]);
   useEffect(() => {
     if (!typed) return;
-    const rest = setTimeout(() => {
+    const put = () => {
       write(addressOf({ ...written, ...typed }, base, window.location.search), false, { topic: written.topic });
       setTyped(null);
-    }, REST);
-    return () => clearTimeout(rest);
+    };
+    const rest = setTimeout(put, REST);
+    // Gone into the theater of what they have just found, one comes back to them
+    const stop = beforeStepIn(put);
+    return () => {
+      clearTimeout(rest);
+      stop();
+    };
   }, [typed, written, base]);
   useEffect(() => {
     const back = () => setTyped(null);

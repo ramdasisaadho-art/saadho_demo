@@ -1,6 +1,6 @@
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { SAYS } from './says.js';
 import './moment-way.css';
 

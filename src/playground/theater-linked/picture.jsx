@@ -1,4 +1,4 @@
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { words } from '../tools/shared/theater/talks.js';
 import { goesOnUnder, signOnStill } from './signs.jsx';
 import './picture.css';

@@ -97,16 +97,3 @@
 .theater-sign:focus-visible {
   outline-color: var(--cream-light);
 }
-
-/* On a small still its name comes to where the film's length stands: that gives way */
-@container (max-width: 339.9px) {
-  .talk-still:has(> .theater-sign:focus-visible) > .face__length {
-    opacity: 0;
-  }
-
-  @media (hover: hover) {
-    .talk-still:has(> .theater-sign:hover) > .face__length {
-      opacity: 0;
-    }
-  }
-}

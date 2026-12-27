@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
+import { goBack, takePlace } from '#lib/keptPlace.js';
 import { token } from '#lib/motion.js';
-import { goBack, takePlace } from './useReturn.js';
 
 /**
  * Where the page stands as what is found takes the list's place and gives it back, for a search that began in the bar

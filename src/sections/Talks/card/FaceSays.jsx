@@ -1,5 +1,5 @@
 import { cx } from '#lib/cx.js';
-import { UnderFilm } from '../theater/UnderFilm.jsx';
+import { UnderFilm } from '#components/talks/theater/UnderFilm.jsx';
 import { FaceFirst } from './FaceFirst.jsx';
 import './face-says.css';
 

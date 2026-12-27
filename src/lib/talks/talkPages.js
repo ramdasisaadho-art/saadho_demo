@@ -2,7 +2,7 @@ import { getCollection, getEntry } from 'astro:content';
 import { formNamed } from '#forms/formNamed.js';
 import { piecesOf } from '#components/talks/read/piecesOf.js';
 import { faceOf } from './faces.js';
-import { talksForPage, textForSearch, transcriptsToRead } from './load.js';
+import { talksForPage, textForSearch, transcriptsToRead, withUnread } from './load.js';
 import { nextTalks } from './next.js';
 
 /** While you work (make dev) a draft has its page, to be read before it is let into the lists; the built site has none. */
@@ -31,14 +31,17 @@ export async function talkPages() {
   const entries = await getCollection('talks');
   const texts = new Map(textForSearch(entries, drafts).map((text) => [text.id, text]));
   const { tags } = (await getEntry('taxonomy', 'taxonomy')).data;
-  const { features, card, list, next, talk: own, read, sharing, subjects } = (await getEntry('talksPage', 'talks')).data;
+  const { features, card, list, next, talk: own, read, sharing, subjects, theater } = (await getEntry('talksPage', 'talks')).data;
   const transcripts = new Map(features.read ? (await getCollection('transcripts')).map(({ id, data }) => [id, data]) : []);
   const { theme, marks, section } = (await getEntry('pages', 'talks')).data;
   const ask = features.ask ? await formNamed('ask') : null;
   const { nextOf, fullTalkOf } = features.next ? await nextOfTalks() : {};
   const named = (key) => tags.find((t) => t.key === key).name;
   /** One that comes after another is told there as a list tells it, and its picture is cut round the face. */
-  const told = (one) => ({ ...one, talk: { ...one.talk, ...texts.get(one.talk.id), face: faceOf(one.talk.id) } });
+  const told = (one) => {
+    const [talk] = withUnread([one.talk], transcripts, features.two);
+    return { ...one, talk: { ...talk, ...texts.get(talk.id), face: faceOf(talk.id) } };
+  };
   return talksForPage(entries, drafts).map((talk) => {
     const said = transcriptsToRead(talk, transcripts, features.two);
     const after = nextOf?.(talk.id).map(told) ?? [];
@@ -56,7 +59,7 @@ export async function talkPages() {
           next: after,
           fullTalk: fullTalkOf?.(talk.id) ?? null,
           ask,
-          words: { features, card, list, next, talk: own, read, sharing, subjects: { hi: subjects.hi, en: subjects.en } },
+          words: { features, card, list, next, talk: own, read, sharing, theater, subjects: { hi: subjects.hi, en: subjects.en } },
         },
       },
     };

@@ -1,6 +1,6 @@
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { TheaterIcon } from '#sections/Talks/theater/TheaterIcon.jsx';
+import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
 import { Lead, LeadWords, TheaterWord } from './Lead.jsx';
 import { MomentWay } from './MomentWay.jsx';
 import { SAYS } from './says.js';

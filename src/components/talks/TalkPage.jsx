@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -6,7 +6,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
-import { isTheater, leaveForList, takeMarkOff } from '#lib/talks/theaterMark.js';
+import { isTheater, takeMarkOff } from '#lib/talks/theaterMark.js';
 import { useFetched } from '#lib/useFetched.js';
 import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
@@ -15,6 +15,7 @@ import { NextOpens } from './next/NextOpens.jsx';
 import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
 import { TalksContext } from './TalksContext.js';
+import { standOnPageOf } from './theater/step.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
 import { useShare } from './useShare.js';
@@ -54,10 +55,12 @@ export function TalkPage(props) {
 }
 
 function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutBook, Read = ReadSky, PlayFace, Next = NextOpens, AtEnd, forNext }) {
-  // ?t=43: the moment a link leads to
+  // The address one came by. Later it may be the one of another talk's theater, over this page (theater/step.js)
   const hydrated = useHydrated();
-  const address = hydrated ? window.location.search : '';
-  const link = useMemo(() => new URLSearchParams(address), [address]);
+  const [address, setAddress] = useState(null);
+  if (hydrated && address === null) setAddress(window.location.search);
+  // ?t=43: the moment a link leads to
+  const link = useMemo(() => new URLSearchParams(address ?? ''), [address]);
   const at = parseInt(link.get('t'), 10);
   const isAt = at >= 0 && at < talk.seconds;
   // &q=: what was searched for, by someone who comes from there
@@ -98,13 +101,13 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const withHref = (one) => one && { ...one, href: `${base}/${one.talk.id}` };
   const given = { next: next.map(withHref), fullTalk: withHref(fullTalk), talk, tags, base, words, ...forNext };
   useEffect(watchTheWayOver, []);
-  useEffect(leaveForList, []);
+  useEffect(() => standOnPageOf(talk.id), [talk.id]);
   const { isAlone, setAlone } = useSetting(Read);
   // The way into reading stands in what the talk is about; a design that has none, because it is on the page itself, comes after it
   const holdsRead = isRead && Boolean(Read.hasDoor);
   const drawRead = (Door) => (
     <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
-      <Read {...reading} Door={Door} PlayFace={PlayFace} opens={isTheater(address)} onClosed={takeMarkOff} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
+      <Read {...reading} Door={Door} PlayFace={PlayFace} opens={isTheater(address ?? '')} onClosed={takeMarkOff} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );
   const tools = { talk, share, nearShare: fetchPanel };

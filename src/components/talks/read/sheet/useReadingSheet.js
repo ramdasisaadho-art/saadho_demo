@@ -13,7 +13,7 @@ const NONE = new Map();
  *           says when one leaves (the browser's Back does), also { onLeave(byKeys): it is asked to, left: { byKeys }, new each time it does }
  * opened(): the sheet has just been opened;  toNow(): one goes back to what is being said (a press on a sentence does)
  * keys:     { ArrowDown: () => … }, more keys while it is open
- * comes:    who comes from a search (`asked`) finds it open, at the words they came for
+ * comes:    who comes from a search (`asked`) finds it open, at the words they came for; not where the page says when one leaves: it says when it opens too
  * Returns what ReadingSheet draws with, and the design.
  */
 export function useReadingSheet(given, { opened, toNow, keys: more, comes = false } = {}) {
@@ -67,7 +67,7 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
     if (pressed) queueMicrotask(() => openNow.current(pressed.byKeys));
   }, [pressed]);
   // From a search, once the browser has carried the film over from the page before (components/talks/wayOver.js)
-  const hasCome = useRef(!comes);
+  const hasCome = useRef(!comes || Boolean(onLeave));
   useEffect(() => {
     if (hasCome.current || !asked || !pieces) return;
     hasCome.current = true;
