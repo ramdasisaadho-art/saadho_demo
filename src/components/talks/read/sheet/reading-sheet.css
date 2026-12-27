@@ -8,6 +8,10 @@
   --dawns: calc(var(--dur-bloom) * 0.85);
   --lingers: 0s;
   --corner: 10px;
+  /* The page's, which change at the press on play, as its film begins to stay (talk-page.css). They end here: every sentence would be styled anew
+     for them, and the press wait for that */
+  --film-foot: initial;
+  --said-top: initial;
   /* Its colours: skies.css */
   /* The film's shadow on the paper: warm, and close under it */
   --lies: 0 1px 2px color-mix(in srgb, var(--pigment-umber) 22%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--pigment-umber) 55%, transparent);
