@@ -28,16 +28,16 @@ export const FROM_THEATER = `try {
   const root = document.documentElement;
   if (new URLSearchParams(location.search).has('theater') && size === [innerWidth, innerHeight].join()) {
     for (const [side, px] of Object.entries(film)) root.style.setProperty('--from-theater-' + side, px + 'px');
-    root.dataset.${MARK} = '';
-    setTimeout(() => delete root.dataset.${MARK}, ${PATIENCE});
+    root.dataset.${MARK} = 'waits';
+    setTimeout(() => root.dataset.${MARK} === 'waits' && delete root.dataset.${MARK}, ${PATIENCE});
   }
 } catch {}`;
 
-/** Where the film stands on the screen, if this page has come so and waits for its theater; from here on it is a page like others. */
+/** Where the film stands on the screen, if this page has come so and waits for its theater, which opens now. */
 export function takeFromTheater(film) {
   const root = document.documentElement;
-  if (!(MARK in root.dataset)) return null;
+  if (root.dataset[MARK] !== 'waits') return null;
   const { left, top, width } = film.getBoundingClientRect();
-  delete root.dataset[MARK];
+  root.dataset[MARK] = 'opens';
   return { left, top, width };
 }

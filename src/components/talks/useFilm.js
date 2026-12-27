@@ -224,7 +224,8 @@ export function useFilm({ talk, onTime, onPlaying, onWaiting, onEnd }) {
     let wasSeen = false;
     const watch = new ResizeObserver(([{ contentRect }]) => {
       if (contentRect.width) wasSeen = true;
-      else if (wasSeen) stop();
+      // Taken away at its end it has no size either
+      else if (wasSeen && frame.current) stop();
     });
     watch.observe(frame.current);
     return () => watch.disconnect();

@@ -34,7 +34,7 @@ export default {
     moon: 'After the same silence his face rises in a circle beside the next title.',
     leaf: 'After the same silence a small picture stands beside the title. The plainest: it is read like a page.',
   },
-  uses: { dawn: ['/talks', '/talks?q=bhakti', '/talks/the-mask-has-become-your-identity', '/talks/the-mask-has-become-your-identity?theater'], moon: {}, leaf: {} },
+  uses: { dawn: ['/talks', '/talks?q=bhakti', '/talks/the-mask-has-become-your-identity', '/talks/the-mask-has-become-your-identity?theater'] },
   plays: ['at rest', 'over'],
   on: ['paper'],
   states: { over: {}, 'at rest': { isOver: false }, ...Object.fromEntries(Object.keys(talks).slice(1).map((of) => [of, { of }])) },

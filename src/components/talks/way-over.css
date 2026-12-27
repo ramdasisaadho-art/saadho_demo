@@ -1,5 +1,5 @@
-/* The way from one talk's page to another's (wayOver.js). Only they have this rule, and both pages need it, so
-   nowhere else on the site does a page change so.
+/* The way from one talk's page to another's (wayOver.js). Only they have this rule, and both pages need it, so nowhere else on the site
+   does a page change so, but from what a video's end shows, which says it as it is pressed (next/letBecomeFilm.js).
    Reduced motion: the page simply changes. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
