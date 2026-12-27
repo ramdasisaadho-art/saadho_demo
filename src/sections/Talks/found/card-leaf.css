@@ -95,14 +95,6 @@
   color: var(--ink-3);
 }
 
-/* Beside a card with a longer title its words stand at the row's foot, so that "Details" is at one height in a row */
-@media (min-width: 700px) {
-  .card-leaf .face-rises__slot {
-    display: grid;
-    align-items: end;
-  }
-}
-
 /* On a phone the film leaves too little room to read in: the card is taller while it is open, if its words need it */
 @media (max-width: 699px) {
   .card-leaf.is-open .face__in {

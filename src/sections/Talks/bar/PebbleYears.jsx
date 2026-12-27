@@ -1,8 +1,9 @@
 import { useId, useState } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
+import { letBySelf, useKept } from '#components/talks/kept.js';
 import { langOf, say, timeInWords } from '#lib/talks/tell.js';
-import { cx } from '#lib/cx.js';
+import { BySelfSwitch } from '../more/BySelfSwitch.jsx';
 import './pebble-years.css';
 
 /** How many films of a year are shown. */
@@ -14,10 +15,12 @@ const someOf = (talks) => (talks.length <= FILMS ? talks : Array.from({ length: 
 /**
  * The pebble grown into the years: all of them in a row, and of the one looked at its months and a few films. A press
  * on a year shows it, the arrows go along them; a month, or "Go to 2019", goes there in the list; a film to its page.
+ * Last, where the list can go on by itself (way.comesBySelf), the switch for that, the same as at the list's foot. It leaves the paper open.
  * What it is given: BarPebble.jsx
  */
 export function PebbleYears({ words, way, month, fold }) {
   const { times, link, all } = way;
+  const { comesBySelf } = useKept();
   const id = useId();
   const [looked, look] = useState(month.slice(0, 4));
   const year = times.find(({ key }) => key === looked) ?? times[0];
@@ -86,10 +89,15 @@ export function PebbleYears({ words, way, month, fold }) {
           ))}
         </ul>
       </div>
-      <div className={cx('pebble-years__foot', 'pebble__comes')}>
+      <div className="pebble-years__foot pebble__comes">
         <span className="pebble-years__count t-meta">{year.count === 1 ? words.list.one : say(words.more.talks, { n: year.count })}</span>
         <MoreLink label={year.at ? say(words.more.goTo, { time: year.key }) : words.more.toNewest} href={href} onClick={onClick} />
       </div>
+      {way.comesBySelf && (
+        <div className="pebble-years__self pebble__comes">
+          <BySelfSwitch isOn={comesBySelf} set={letBySelf} words={words} />
+        </div>
+      )}
     </div>
   );
 }
