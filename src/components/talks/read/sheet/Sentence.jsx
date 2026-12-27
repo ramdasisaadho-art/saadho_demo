@@ -1,9 +1,9 @@
-import { memo, useRef } from 'react';
+import { memo, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { Marked } from '#components/talks/Marked.jsx';
-import { useWordLight } from '#components/talks/read/sheet/useWordLight.js';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
+import { Marked } from '../../Marked.jsx';
+import { useWordLight } from './useWordLight.js';
 import './sentence.css';
 
 /**
@@ -14,28 +14,34 @@ import './sentence.css';
  * as:            the element it is: `li`, or `span` in a paragraph
  * hasTime:       its time stands beside it as a pointer comes: a press goes there
  */
-export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, isPast, marks, looked, clock, words, share, play, hasTime, className }) {
+export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, marks, looked, clock, words, share, play, hasTime, className }) {
   const { at, text } = piece;
-  const isLit = isNow && !marks;
+  // Once it has been lit its words stay apart, and its sign stays, so that both can go as softly as they came
+  const [wasLit, setWasLit] = useState(isNow);
+  if (isNow && !wasLit) setWasLit(true);
   return (
-    <Tag className={cx('sentence', isNow && 'is-now', isPast && 'is-past', className)} data-piece={n} data-yields="lines" aria-current={isNow || undefined}>
+    <Tag className={cx('sentence', isNow && 'is-now', className)} data-piece={n} data-yields="lines" aria-current={isNow || undefined}>
       {hasTime && <span className="sentence__time t-meta" aria-hidden="true">{timeOf(at)}</span>}
       <button type="button" className="sentence__play visually-hidden" tabIndex={isNow ? 0 : -1} aria-label={say(words.playFrom, { time: timeOf(at) })} onClick={() => play(n)} />
       {/* The button is for the keyboard and a screen reader; a press on the words does the same, unless it was to choose some of them */}
       <span className="sentence__words" onClick={() => window.getSelection().isCollapsed && play(n)}>
-        {marks ? <Marked text={text} marks={marks} at={looked} /> : isLit ? <Lit {...{ text, isSaid, clock }} from={at} to={until} /> : text}
+        {marks ? <Marked text={text} marks={marks} at={looked} /> : wasLit ? <Lit {...{ text, isSaid, clock }} from={at} to={until} /> : text}
       </span>
-      {isNow && <ShareSentence {...{ share, words, piece }} />}
+      {wasLit && <ShareSentence {...{ share, words, piece }} isGone={!isNow} />}
     </Tag>
   );
 });
 
-/** The sign that shares a sentence, after its last word; nothing while that is switched off. */
-export const ShareSentence = ({ share, words, piece: { at, text } }) =>
+/** The sign that shares a sentence, after its last word, and joined to it (&#8288;), so that it is on that line however full it is;
+    nothing while that is switched off. isGone: it is only on its way out */
+export const ShareSentence = ({ share, words, piece: { at, text }, isGone = false }) =>
   share && (
-    <button type="button" className="sentence__share reading__hand" aria-label={words.shareLine} onClick={(e) => share(e.currentTarget, { at: Math.floor(at), text })}>
-      <PenIcon name="share" />
-    </button>
+    <span className="sentence__end">
+      &#8288;
+      <button type="button" className="sentence__share reading__hand" inert={isGone} aria-label={words.shareLine} onClick={(e) => share(e.currentTarget, { at: Math.floor(at), text })}>
+        <PenIcon name="share" />
+      </button>
+    </span>
   );
 
 function Lit({ text, isSaid, from, to, clock }) {
@@ -54,7 +60,6 @@ export function sentenceOf(reading, n) {
     until: pieces[n + 1]?.at ?? talk.seconds,
     isNow: n === now,
     isSaid: n === now && film.isPlaying,
-    isPast: n < now,
     marks: marks.get(n)?.map(({ mark }) => mark),
     looked: looked?.piece === n ? looked.n : undefined,
     clock: film.clock,

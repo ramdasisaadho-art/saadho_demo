@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
-import { useReadingSheet } from '#components/talks/read/sheet/useReadingSheet.js';
 import { useHere } from './useHere.js';
+import { useReadingSheet } from './useReadingSheet.js';
 
 /**
- * What the five designs have in common: the sheet (useReadingSheet) with one place in the talk for film and words (useHere).
+ * What every way of reading in the room (Room.jsx) has in common: the sheet (useReadingSheet) with one place in the talk for film and words (useHere).
  * step(n, by): the number of the sentence an arrow goes to from sentence n; a sentence further, where it isn't given
  * read(by):    up and down on the keyboard: one reads on or back, without the film
  * opened():    the sheet has just been opened;  toNow(): one goes back to what is being said
