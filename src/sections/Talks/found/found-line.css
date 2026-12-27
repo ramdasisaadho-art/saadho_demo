@@ -7,8 +7,8 @@
   /* The brush's line lies under the letters */
   --under: 3px;
   min-width: 0;
-  /* As high with a single word in it: what stands at the end is on the last line, wherever that is */
-  min-height: calc(2 * var(--line) + var(--under));
+  /* As high as its words, so that what stands at the end is on the last line of them */
+  min-height: calc(var(--line) + var(--under));
   color: var(--ink-2);
 }
 
