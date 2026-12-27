@@ -1,11 +1,12 @@
 import { Chip } from '#components/Chip.jsx';
+import { TalkTools } from '#components/talks/about/TalkTools.jsx';
 import { dayOf, langOf } from '#lib/talks/tell.js';
-import { TalkTools } from './TalkTools.jsx';
+import { ReadDoor } from './ReadDoor.jsx';
 import './about-plain.css';
 
-/** What a talk is about, the page's own way: its title, its day and what one can do with it, its summary, its subjects.
-    Given: README.md */
-export function AboutPlain({ talk, tags, base, words, tools }) {
+/** One thing under another: its title, its day and what one can do with it, its summary, its subjects, and a small window on the
+    valley, which opens to read what is said. The page's own before the book. Given: components/talks/about/README.md */
+export function AboutPlain({ talk, tags, base, words, tools, read }) {
   return (
     <>
       <h1 className="about-plain__title t-title-s" data-yields lang={langOf(talk.title)}>{talk.title}</h1>
@@ -22,6 +23,7 @@ export function AboutPlain({ talk, tags, base, words, tools }) {
           <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
         ))}
       </div>
+      {read && <div className="about-plain__door">{read(ReadDoor)}</div>}
     </>
   );
 }

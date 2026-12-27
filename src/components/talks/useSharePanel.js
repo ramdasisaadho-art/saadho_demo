@@ -10,7 +10,7 @@ const CLEAR = 14;
 
 /** Where the words beside a button's sign stand; null where there are none. */
 const wordsIn = (button) => {
-  if (!button.textContent.trim()) return null;
+  if (!button.innerText.trim()) return null;
   const range = document.createRange();
   range.selectNodeContents(button);
   const last = [...range.getClientRects()].at(-1);

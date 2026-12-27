@@ -12,6 +12,8 @@
   --film-keeps: 62svh;
   /* So wide may the film be */
   --film-fit: calc(max(100svh - var(--film-over) - var(--film-under) - var(--page-foot), var(--film-keeps)) * 16 / 9);
+  /* So wide the page is at the least, where the window has room for it */
+  --page-least: 720px;
   /* While it stays: with the header and the bottom bar it leaves the words more than half of the window */
   --film-least: max(46svh - var(--nav-h) - var(--film-gap) - var(--page-foot), 140px);
   /* How high the film is laid out (useStayingFilm.js), and how high it is as it stays */
@@ -73,7 +75,7 @@
   /* The paper goes on so far under the film, and so far under that the words fade into it */
   --film-rim: 6px;
   --film-fade: 34px;
-  max-width: calc(max(720px, min(var(--container), var(--film-fit))) + var(--gutter) * 2);
+  max-width: calc(max(var(--page-least), min(var(--container), var(--film-fit))) + var(--gutter) * 2);
   padding-top: calc(var(--nav-h) + 4px);
   padding-bottom: var(--section-y);
 }
@@ -223,7 +225,13 @@
   min-width: 0;
 }
 
-/* …unless a design of what it is about holds it, where it likes (about/README.md) */
+/* It has all the room that a design of what it is about gives it (about/README.md) */
+.talk-page__about .talk-page__read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* One that has no door comes after that */
 .talk-page__body > .talk-page__read {
   grid-area: read;
   margin-top: 36px;

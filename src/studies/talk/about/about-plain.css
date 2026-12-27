@@ -1,4 +1,4 @@
-/* What a talk is about, as the page has it (AboutPlain.jsx): one thing under another, at one edge */
+/* What a talk is about, one thing under another, at one edge (AboutPlain.jsx) */
 .about-plain__title {
   margin-top: 24px;
 }
@@ -34,4 +34,8 @@
   flex-wrap: wrap;
   gap: 10px 8px;
   margin-top: 24px;
+}
+
+.about-plain__door {
+  margin-top: 36px;
 }

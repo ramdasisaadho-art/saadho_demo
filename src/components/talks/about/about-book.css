@@ -1,0 +1,308 @@
+/* What a talk is about, as two leaves of a small book (AboutBook.jsx), as wide as the film over them */
+.about-book-page {
+  /* The first look holds the film and a whole sentence of his, in the lowest window too: the film gives way to it */
+  --film-under: 184px;
+  --film-keeps: 46svh;
+  --page-least: 640px;
+  --words-w: 100%;
+  --part-space: 52px;
+}
+
+.about-book {
+  /* The line at a leaf's foot: as high as a finger */
+  --foot: 44px;
+  /* So many lines are kept for the sentence: hardly one in three hundred is longer, and that one is cut */
+  --lines: 3;
+  /* How far under the middle of a line its letters stand, by their size: the serif's, the sans's */
+  --serif-foot: 0.434;
+  --sans-foot: 0.407;
+  --title-hi: 1.4;
+  --title-lh: var(--type-title-s-lh);
+  /* Words come into the light once their place has all but unfolded: no line is seen cut */
+  --unfolded: max(var(--dur), var(--dur-unfold) * 0.7 * var(--motion));
+  padding-top: 24px;
+  /* The words at its foot stand in the middle of that line: what is under them is as far from them as from any other words */
+  margin-bottom: -10px;
+}
+
+.about-book:has(.about-book__title:lang(hi)) {
+  --title-lh: var(--title-hi);
+}
+
+/* ---------- The left leaf ---------- */
+.about-book__left {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+}
+
+.about-book__names,
+.about-book__day {
+  grid-column: 1 / -1;
+}
+
+.about-book__title {
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* His words lead */
+.is-speaking .about-book__title {
+  color: var(--ink-2);
+}
+
+.about-book__title:lang(hi) {
+  line-height: var(--title-hi);
+}
+
+.about-book__subtitle {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.about-book__day {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+.about-book__subjects {
+  align-self: center;
+  padding-block: 6px;
+  color: var(--ink-3);
+}
+
+/* ---------- The line between them ---------- */
+.about-book__fold {
+  color: var(--line-strong);
+}
+
+.about-book__across {
+  width: 100%;
+  height: 5px;
+  margin-block: 4px 14px;
+}
+
+.about-book__down {
+  display: none;
+}
+
+/* ---------- The right leaf ----------
+   What the talk is about, and his words, begin in one place. As he begins the light of the one goes before that of the
+   other comes, and the place has the height of the one that comes: it unfolds at once and the other folds after it, so
+   the foot goes one way, once. Reduced motion: the height changes at once, and only the light is seen to */
+.about-book__right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.about-book__right > * {
+  grid-area: 1 / 1;
+}
+
+.about-book__told {
+  align-self: start;
+  max-width: var(--measure);
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.has-door .about-book__told {
+  margin-bottom: var(--foot);
+}
+
+.about-book__told,
+.book-door__place {
+  display: grid;
+  grid-template: 1fr / minmax(0, 1fr);
+  transition: grid-template-rows calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.about-book__told > *,
+.book-door__place > * {
+  min-height: 0;
+  overflow: clip;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--unfolded);
+}
+
+.is-his .about-book__told,
+.about-book:not(.is-his) .book-door__place {
+  grid-template-rows: 0fr;
+  transition-delay: calc(var(--dur-unfold) / 2 * var(--motion));
+}
+
+.is-his .about-book__told > *,
+.about-book:not(.is-his) .book-door__place > * {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+/* It lies over what the talk is about, whose words can be marked through it */
+.book-door {
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.book-door.is-gone {
+  opacity: 0;
+}
+
+.book-door__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--foot);
+}
+
+.book-door__foot > button {
+  pointer-events: auto;
+}
+
+/* The sentence is pressed with the button (door-button.css), all of the leaf */
+.is-his .book-door {
+  position: relative;
+}
+
+.is-his .book-door__foot {
+  position: static;
+}
+
+.book-door__time {
+  --ornament: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-speaking .book-door__time {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--unfolded);
+}
+
+/* Where there is less room the title is a step smaller, for all of it to be in the first look */
+@media (max-width: 819px), (max-height: 769px) {
+  .about-book {
+    --type-title-s-size: var(--type-heading-l-size);
+    --type-title-s-lh: var(--type-heading-l-lh);
+  }
+}
+
+@media (max-width: 539px) {
+  .about-book {
+    --lines: 4;
+  }
+}
+
+@media (max-width: 439px) {
+  .about-book {
+    --lines: 5;
+  }
+}
+
+@media (max-width: 479px) {
+  /* As far out as the words over them */
+  .about-book__tools {
+    gap: 0;
+    margin-right: -12px;
+  }
+}
+
+/* ---------- Side by side ----------
+   Their first lines are on one line, and so are their feet */
+@media (min-width: 700px) {
+  .about-book {
+    --lines: 5;
+  }
+
+  /* Its lines are as long as the leaf lets them be, not evened out: they reach to the line between the leaves */
+  .about-book__title {
+    text-wrap: pretty;
+  }
+
+  .about-book__subjects {
+    padding-block: 4px 8px;
+  }
+
+  .about-book.has-two {
+    display: grid;
+    /* The words on the left end where they end, those on the right begin on one edge: with less room before the line than
+       after it, it stands in the middle of what is seen between them */
+    grid-template-columns: minmax(0, 5fr) 28px 5px 34px minmax(0, 6fr);
+  }
+
+  .about-book__right {
+    --first: calc(var(--type-title-s-size) * (var(--title-lh) / 2 + var(--serif-foot)));
+    grid-column: 5;
+  }
+
+  .about-book__told > p {
+    margin-top: calc(var(--first) - var(--type-body-size) * (var(--type-body-lh) / 2 + var(--sans-foot)));
+  }
+
+  .book-door__said {
+    margin-top: calc(var(--first) - var(--type-highlight-size) * (var(--type-highlight-lh) / 2 + var(--serif-foot)));
+  }
+
+  .about-book__left {
+    grid-template: auto auto auto minmax(var(--foot), 1fr) / minmax(0, 1fr);
+  }
+
+  .about-book__tools {
+    align-self: end;
+  }
+
+  .about-book__across {
+    display: none;
+  }
+
+  .about-book__fold {
+    grid-column: 3;
+    container-type: size;
+    position: relative;
+    margin-block: 6px 12px;
+  }
+
+  .about-book__down {
+    display: block;
+  }
+
+  /* The sign's own edge stands on the leaf's */
+  .about-book__tools {
+    margin-left: -3px;
+  }
+
+  /* His words have their place from the start, so nothing at all moves as he begins, but for what is long */
+  .about-book:not(.is-his) .book-door__place {
+    grid-template-rows: 1fr;
+  }
+
+  .book-door {
+    --unfolded: var(--dur);
+  }
+}
+
+/* Without script all that is said stands on the page, at the leaf's whole width: one thing under another */
+@media (scripting: none) {
+  .about-book.has-two,
+  .about-book__left,
+  .about-book__right {
+    display: block;
+  }
+
+  .about-book__fold {
+    display: none;
+  }
+
+  .about-book__told {
+    margin-block: 14px 10px;
+  }
+}

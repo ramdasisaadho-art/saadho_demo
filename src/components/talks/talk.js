@@ -5,12 +5,12 @@ export const talk = {
   parts: {
     // Its title and what it is about, right under the film (about/README.md)
     about: {
-      // One thing under another: title, day and tools, summary, subjects; the way into reading comes after it
-      plain: {},
+      // Two leaves of a small book: title and notes on the left; on the right what it is about, and as he speaks his words
+      book: {},
     },
     // How what is said is read: how one comes to it, where it stands, how its words are lit, its tools (read/README.md)
     read: {
-      // A window on the page; pressed, one sentence at a time in the open sky over the footer's valley
+      // One sentence at a time in the open sky over the footer's valley
       sky: {},
     },
     // What lies on the film once it is over (next/README.md, "At the film's end")

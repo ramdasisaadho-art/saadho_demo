@@ -41,8 +41,8 @@ export const talks = {
     },
     // How one goes on through the list
     more: {
-      // A button at its foot that adds the next, and how many of all are on show
-      button: {},
+      // The list in chapters, a year each; the year one is in stays in sight, and opens the others
+      years: {},
     },
     // What stays at hand once the head has gone by
     bar: {
