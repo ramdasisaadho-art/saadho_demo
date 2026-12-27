@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { afterAnimations, prefersReducedMotion } from '#lib/motion.js';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { afterAnimations, onceDone, prefersReducedMotion } from '#lib/motion.js';
 import { isPlainClick } from '#lib/links.js';
 import { pulseFrom } from './ripple.js';
 
@@ -30,10 +30,6 @@ export function usePulseExit({ open, scroller, onNavigate }) {
   const [exit, setExit] = useState(null);
   const waveRef = useRef(null);
   const going = useRef(false);
-  const navigate = useRef(onNavigate);
-  useEffect(() => {
-    navigate.current = onNavigate;
-  });
 
   // A fresh start each time the menu opens (set during render, so the last wave is never
   // drawn again)
@@ -46,20 +42,16 @@ export function usePulseExit({ open, scroller, onNavigate }) {
     if (open) going.current = false;
   }, [open]);
 
-  // (only refs inside, so any render's copy does the same)
   const follow = (href) => {
     window.location.assign(href);
-    navigate.current?.();
+    onNavigate?.();
   };
+  const leaves = useEffectEvent(follow);
 
   useEffect(() => {
     if (!exit || !open) return;
-    let live = true;
     // Once both ripples have spread past the farthest corner, leaving a fresh page
-    afterAnimations(waveRef.current).then(() => live && follow(exit.href));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterAnimations(waveRef.current), () => leaves(exit.href));
   }, [exit, open]);
 
   const link = (href) => ({

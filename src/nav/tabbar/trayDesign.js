@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 import { TrayInk } from './TrayInk.jsx';
 
 /*
@@ -24,11 +25,7 @@ import { TrayInk } from './TrayInk.jsx';
 export const SITE_TRAY = { name: 'ink', Tray: TrayInk };
 
 let design = SITE_TRAY;
-const listeners = new Set();
-const follow = (listener) => {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-};
+const { follow, tell } = followers();
 const current = () => design;
 
 /** The design on show: { name, Tray }. */
@@ -38,5 +35,5 @@ export const useTrayDesign = () => useSyncExternalStore(follow, current, current
 export function showTrayDesign(next) {
   if (next.name === design.name) return;
   design = next;
-  listeners.forEach((l) => l());
+  tell();
 }

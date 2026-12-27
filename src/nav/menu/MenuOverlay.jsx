@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useScrollLock } from '#lib/hooks.js';
 import { cx } from '#lib/cx.js';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { useNavContent } from '#nav/navContent.js';
 import { rippleGeometry } from './ripple.js';
 import { useMenuSteps } from './useMenuSteps.js';
@@ -101,11 +101,7 @@ export function MenuOverlay({
   // Closing returns to the sections, once the ripple has drained away (menu.css)
   useEffect(() => {
     if (open) return;
-    let live = true;
-    afterTransitions(root.current).then(() => live && onViewChange(null));
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(root.current), () => onViewChange(null));
   }, [open, onViewChange]);
 
   // The ripple: a circle centred on the button, scaled from the button's size to past the

@@ -1,6 +1,7 @@
 import { STACKED } from '#lib/breakpoints.js';
 import { afterAnimations, afterTransitions, prefersReducedMotion as still } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
+import { seenRoom } from '#lib/seenRoom.js';
 
 // The sheet stays full-screen behind a moving outline. Its travellers share the outline's
 // timeline, so the motion can reverse from any frame without a change in position.
@@ -161,13 +162,12 @@ export class UnfoldMotion {
 
   /** steady: it only grew or shrank, so it stays where it is as far as there is room, wherever its button is by now. */
   place(steady = false) {
-    const vv = window.visualViewport;
     const css = getComputedStyle(this.dialog);
     const edge = (side) => parseFloat(css[`padding${side}`]);
     const screenW = document.documentElement.clientWidth;
     // What the keyboard leaves free (pinched in, the whole screen still counts)
-    const free = !vv || vv.scale > 1.01 ? { y: 0, h: window.innerHeight } : { y: vv.offsetTop, h: vv.height };
-    const typing = window.innerHeight - free.h > 120;
+    const { top: y0, height, hasKeys: typing } = seenRoom();
+    const free = { y: y0, h: height };
     const top = typing ? 8 : edge('Top');
     const bottom = typing ? 8 : edge('Bottom');
     const w = Math.min(

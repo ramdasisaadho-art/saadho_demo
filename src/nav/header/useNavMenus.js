@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDismiss } from '#lib/hooks.js';
+import { useLeave } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { cx } from '#lib/cx.js';
 import { useNavPlace } from '#nav/useNavGives.js';
@@ -53,7 +53,7 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
   const openKey = compact && panelKeys.includes(shown) ? null : shown;
 
   const close = useCallback(() => setShown(null), []);
-  useDismiss(rootRef, openKey !== null, close);
+  useLeave(rootRef, openKey !== null, close);
   // What a page has put in the header's line (useNavPlace) is the page's: a press on it is one outside as well
   const place = useNavPlace();
   useEffect(() => {
@@ -105,7 +105,7 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
     clearTimeout(timer.current);
     setShown((k) => (k === key ? null : key));
   };
-  // Esc from inside the open panel or card (useDismiss closes it): back to its link or button,
+  // Esc from inside the open panel or card (useLeave closes it): back to its link or button,
   // the first in its item, rather than focus being dropped as it folds away out of reach
   const escBack = (key) => (e) => {
     if (e.key === 'Escape' && openKey === key) e.currentTarget.querySelector('a, button').focus();

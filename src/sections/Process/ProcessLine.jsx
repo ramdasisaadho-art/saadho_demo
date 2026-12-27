@@ -45,7 +45,6 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
   const last = steps.length - 1;
   const centred = stacked === 'centred';
   const painted = ground && Boolean(backdrop);
-  const still = (i) => (walk.still[i] ? 'still' : undefined);
   return (
     <Section
       id={id}
@@ -72,7 +71,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               className={cx('process-line__step', !s.label && 'process-line__step--bare')}
               style={{ '--i': i }}
             >
-              <span className="process-line__mark" data-arrived={still(i)} aria-hidden="true">
+              <span className="process-line__mark" data-arrived={walk.mark(i)} aria-hidden="true">
                 <Ornament
                   className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
                   name={arrival ? 'flame' : 'dot'}
@@ -87,7 +86,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               )}
               {/* The stroke on to the next step's mark, drawn as that step is reached */}
               {!arrival && (
-                <span className="process-line__leg" data-arrived={still(i + 1)} aria-hidden="true">
+                <span className="process-line__leg" data-arrived={walk.mark(i + 1)} aria-hidden="true">
                   <Ornament className="process-line__stroke" name="rule-l" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
                 </span>
               )}

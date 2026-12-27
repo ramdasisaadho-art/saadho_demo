@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 
 const asked = [];
 const write = () => {
@@ -40,17 +41,13 @@ export function useNavGives(what) {
  * header's colour (--fg), over its one pane, and step away with it for the phone menu. It lets
  * presses through: what is to be pressed says pointer-events: auto. --logo-w is the logo's width.
  */
-export const useNavPlace = () => useSyncExternalStore(listen, () => place, () => null);
+export const useNavPlace = () => useSyncExternalStore(follow, () => place, () => null);
 
 /** The ref of the header's element for it (Navbar): it is called once the header is awake. */
 export const navPlace = (el) => {
   place = el;
-  listeners.forEach((tell) => tell());
+  tell();
 };
 
 let place = null;
-const listeners = new Set();
-const listen = (tell) => {
-  listeners.add(tell);
-  return () => listeners.delete(tell);
-};
+const { follow, tell } = followers();

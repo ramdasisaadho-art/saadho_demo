@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
-import { useArrivals, useMediaQuery } from '#lib/hooks.js';
+import { useArrivals, useReducedMotion } from '#lib/hooks.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
@@ -60,13 +60,11 @@ import './flow-scenes.css';
 export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
   const items = useRef([]);
   const marks = useRef([]);
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const reducedMotion = useReducedMotion();
   const walk = useArrivals(items);
   useMarkAt(items, marks, moments.length);
   const reached = reducedMotion ? moments.length : walk.reached;
   const last = moments.length - 1;
-  // How a moment's parts are shown: at once, when it was reached unseen
-  const arrived = (i) => (walk.still[i] ? 'still' : undefined);
   // Where the scenes take turns either side, every other painting lies on the left (the first,
   // with `startLeft`, its words then on the right): counted by painting, so moments without
   // one never leave two in a row on the same side
@@ -95,11 +93,11 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
               >
                 {/* On down to the next moment, painted on as this one is reached */}
                 {!culmination && (
-                  <span className="flow-scenes__thread" aria-hidden="true" data-arrived={arrived(i)}>
+                  <span className="flow-scenes__thread" aria-hidden="true" data-arrived={walk.mark(i)}>
                     <img className={cx('flow-scenes__stroke', i < reached && 'is-drawn')} src={threadMark} alt="" />
                   </span>
                 )}
-                <span ref={(el) => (marks.current[i] = el)} className="flow-scenes__mark" aria-hidden="true" data-arrived={arrived(i)}>
+                <span ref={(el) => (marks.current[i] = el)} className="flow-scenes__mark" aria-hidden="true" data-arrived={walk.mark(i)}>
                   {icon ? (
                     <span className={cx('flow-scenes__coin', i < reached && 'is-drawn')}>
                       {drawing in PAINTED_ICONS ? (
@@ -117,22 +115,22 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
                   )}
                 </span>
                 {m.time && (
-                  <p className="flow-scenes__time section-item__label t-label" data-arrived={arrived(i)}>
+                  <p className="flow-scenes__time section-item__label t-label" data-arrived={walk.mark(i)}>
                     {m.time}
                   </p>
                 )}
-                <h3 className="flow-scenes__name section-item__name t-heading-l" data-arrived={arrived(i)}>
+                <h3 className="flow-scenes__name section-item__name t-heading-l" data-arrived={walk.mark(i)}>
                   {m.name}
                 </h3>
                 {m.text && (
-                  <p className="flow-scenes__text section-item__words t-body" data-arrived={arrived(i)}>
+                  <p className="flow-scenes__text section-item__words t-body" data-arrived={walk.mark(i)}>
                     {m.text}
                   </p>
                 )}
                 {/* Its painting, lit as it comes into view. Fetched with the page, after what matters
                     first: small, and never late, however fast the reader comes back up to it */}
                 {m.backdrop && <NightPainting className="flow-scenes__scene" backdrop={m.backdrop} fetchPriority="low" />}
-                {m.photos.length > 0 && <Photos photos={m.photos} arrived={i < reached} still={walk.still[i]} />}
+                {m.photos.length > 0 && <Photos photos={m.photos} arrived={i < reached} mark={walk.mark(i)} />}
               </li>
             );
           })}
@@ -186,11 +184,11 @@ function Dawn({ backdrop, sunrise }) {
 /** A moment's photographs, small, in one frame under its words or across from them: one,
     two side by side, or three with the first across the top. They come up with their moment, or
     are there at once when it was reached unseen. */
-function Photos({ photos, arrived, still }) {
+function Photos({ photos, arrived, mark }) {
   return (
     <div
       className={cx('flow-scenes__photos', `flow-scenes__photos--${photos.length}`, arrived && 'is-lit')}
-      data-arrived={still ? 'still' : undefined}
+      data-arrived={mark}
     >
       {photos.map((p, k) => (
         <img
