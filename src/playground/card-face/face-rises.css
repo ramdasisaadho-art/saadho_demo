@@ -1,0 +1,60 @@
+/* What rises to the top as a card is opened (FaceRises.jsx). A design may set on .face__in:
+     --gap    the room under the film;  --pad-top: what is left over the title, risen
+     --drop   how much lower it stands, closed (while the film plays) */
+.face-rises {
+  /* As far as it has to go to where the film began */
+  /* The film is on its way before they follow it */
+  --sets-out: 100ms;
+  --rise: calc(var(--film-h) + var(--gap, 14px) - var(--pad-top, 0px));
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--gap, 14px);
+  transform: translateY(var(--drop, 0px));
+  transition: transform var(--turns);
+}
+
+.is-open .face-rises {
+  transform: translateY(calc(var(--rise) * -1));
+  transition-delay: var(--sets-out);
+}
+
+.face-rises__slot {
+  position: relative;
+  flex: 1;
+  margin-top: 9px;
+}
+
+/* In the place they are read in from the start: the slot is as much of it as the closed card has, and there is so much more
+   once it has risen. They come line by line from the top, as they are written */
+.face-rises__words {
+  --line: calc(var(--type-statement-s-size) * var(--type-statement-s-lh));
+  /* Room round them for the keyboard's ring, and for the line that says how much there is */
+  --round: 8px;
+  position: absolute;
+  inset: calc(var(--round) * -1) -16px auto calc(var(--round) * -1);
+  height: calc(100% + var(--rise) - var(--foot) + 2 * var(--round));
+  padding: var(--round) 16px var(--round) var(--round);
+  visibility: hidden;
+  mask: linear-gradient(#000 calc(100% - 3 * var(--line)), transparent) 0 0 / 100% calc(var(--shown, 0px) + 3 * var(--line)) no-repeat;
+  transition:
+    mask-size var(--turns),
+    visibility 0s var(--dur-unfold);
+}
+
+/* The words the closed card shows stand here too, in the same place: it is these that rise */
+.face-rises__words:has(> .has-begun) {
+  --shown: calc(100% - var(--rise) + var(--foot) - var(--round));
+}
+
+.is-open .face-rises__words {
+  visibility: visible;
+  mask-size: 100% calc(100% + 3 * var(--line));
+  transition: mask-size var(--turns) var(--sets-out);
+}
+
+.face-rises__words > .face-tells {
+  height: 100%;
+}

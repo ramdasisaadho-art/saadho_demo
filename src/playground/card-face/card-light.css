@@ -1,0 +1,97 @@
+/* A card in the light of its own film (CardLight.jsx) */
+@property --card-light-whole {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.card-light .face__in {
+  --pad: 18px;
+  --gap: -10px;
+  --pad-top: 16px;
+  --first-room: 72px;
+  --foot: 74px;
+  padding-bottom: 24px;
+}
+
+/* The player has its foot to itself */
+.card-light .face__in:has(.is-on) {
+  --drop: 20px;
+}
+
+.card-light .face__sheet {
+  display: none;
+}
+
+.card-light__ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--edge-soft), var(--shadow-sm);
+}
+
+.card-light__ground img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.5;
+  filter: blur(44px) saturate(2) brightness(1.3);
+}
+
+.card-light__ground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper-sheet) 78%, transparent);
+}
+
+/* The picture's lower edge, melted; whole, once it is drawn back, or plays */
+.card-light .face__film {
+  --card-light-whole: 0%;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  mask-image: linear-gradient(#000 calc(70% + var(--card-light-whole)), transparent calc(100% + var(--card-light-whole)));
+  transition:
+    transform var(--turns),
+    border-radius var(--turns),
+    --card-light-whole var(--turns);
+}
+
+.card-light .face__film {
+  --r-md: 0px;
+  --still-ground: transparent;
+  /* What was watched is said in words: the line at its foot would melt with it */
+  --done-at: -3px;
+}
+
+.card-light.is-open .face__film,
+.card-light .face__film:has(.is-on) {
+  --card-light-whole: 40%;
+}
+
+.card-light.is-open .face__film {
+  border-radius: calc(var(--r-sm) / var(--k));
+}
+
+.card-light .face__film {
+  --sign-bottom: 30%;
+  --length-bottom: calc(30% + 11px);
+}
+
+.card-light .face-rises {
+  padding-inline: var(--pad);
+}
+
+.card-light .face-tells__all > :first-child {
+  padding-right: var(--first-room);
+}
+
+.card-light .face__foot {
+  bottom: var(--pad);
+  left: var(--pad);
+}
+
+.card-light .face__rest {
+  right: var(--pad);
+  bottom: var(--pad);
+}

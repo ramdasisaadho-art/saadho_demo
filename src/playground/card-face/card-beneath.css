@@ -1,0 +1,104 @@
+/* The film lies on a page that is written on (CardBeneath.jsx) */
+.card-beneath .face__in {
+  --pad: 14px;
+  /* How much of the writing shows over the film */
+  --shows: 53px;
+  /* The picture's corners are a photograph's, within the paper's */
+  --r-md: var(--r-sm);
+  --out: 0px;
+  --film-h: calc((100cqw - 2 * var(--pad)) * 9 / 16);
+  --small-h: calc(var(--small) * 9 / 16);
+  --films-foot: calc(var(--shows) + var(--film-h));
+  padding: 0 var(--pad) 18px;
+}
+
+.card-beneath .face__sheet {
+  opacity: 1;
+}
+
+.card-beneath .face__film {
+  margin-top: var(--shows);
+  border-radius: var(--r-sm);
+  box-shadow: 0 -1px 3px color-mix(in srgb, var(--shade) 16%, transparent), var(--shadow-md);
+  translate: 0 calc(var(--face-near, 0) * 9px * var(--motion));
+  transition:
+    transform var(--turns),
+    translate var(--dur-slow) var(--ease-unfold),
+    border-radius var(--turns);
+}
+
+.card-beneath.is-open .face__film {
+  border-radius: calc(var(--r-sm) / var(--k));
+  translate: none;
+}
+
+.card-beneath__words {
+  position: absolute;
+  z-index: 1;
+  inset: 14px calc(var(--pad) + 4px) auto;
+  height: calc(var(--films-foot) - 14px - var(--foot));
+}
+
+.card-beneath__words > .face-tells {
+  height: 100%;
+}
+
+.card-beneath .face-tells__all {
+  padding-right: 32px;
+}
+
+.card-beneath__door {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: var(--shows);
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-beneath__door > .lines-icon {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.card-beneath.is-open .lines-icon {
+  opacity: 0;
+}
+
+.card-beneath__title {
+  position: relative;
+  margin: 16px 4px 0;
+}
+
+.card-beneath .face__foot {
+  top: calc(var(--films-foot) - var(--small-h));
+  right: calc(var(--pad) + var(--small) + 12px);
+  bottom: auto;
+  left: calc(var(--pad) + 4px);
+}
+
+.card-beneath .face__rest {
+  top: calc(var(--films-foot) - var(--small-h));
+  right: calc(var(--pad) + 4px);
+  bottom: auto;
+}
+
+.card-beneath__door:focus-visible {
+  --near: 1;
+}
+
+@media (hover: hover) {
+  .card-beneath__door:hover {
+    --near: 1;
+    color: var(--clay-700);
+  }
+}
+
+/* No room for the word beside the subjects: the small picture says it */
+@container (max-width: 420px) {
+  .card-beneath .face__rest > :first-child {
+    display: none;
+  }
+}

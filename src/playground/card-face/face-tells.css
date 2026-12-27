@@ -1,0 +1,51 @@
+/* What a talk is about, on its open card (FaceTells.jsx). Its parent gives it its height.
+   --tells-after: how long after the press its first words come */
+.face-tells {
+  --soft-line-out: 10px;
+  --question-ink: var(--ink-2);
+  color: var(--ink-2);
+  /* The line that says how much there is, beside the words, is the open card's alone */
+  clip-path: inset(0);
+  transition: clip-path var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .face-tells {
+  clip-path: inset(-8px -16px -8px -8px);
+  transition-delay: var(--dur-slow);
+}
+
+.face-tells__all {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 6px;
+}
+
+.face-tells__all > * {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone) calc((3 - var(--nth, 0)) * 30ms);
+}
+
+.is-open .face-tells__all > * {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) calc(var(--tells-after, var(--dur-quick)) + var(--nth, 0) * 90ms);
+}
+
+.face-tells__all > :nth-child(2) { --nth: 1; }
+.face-tells__all > :nth-child(3) { --nth: 2; }
+.face-tells__all > :nth-child(n + 4) { --nth: 3; }
+
+.face-tells.has-begun .face-tells__all > :first-child {
+  opacity: 1;
+  transition: none;
+}
+
+.face-tells__last {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.face-tells__when {
+  color: color-mix(in srgb, var(--ink-2) 30%, var(--ink-3));
+}
