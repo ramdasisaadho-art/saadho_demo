@@ -1,4 +1,8 @@
 /* The pebble grown into the years (PebbleYears.jsx) */
+.pebble-years {
+  padding-bottom: 8px;
+}
+
 .pebble-years__all {
   flex: none;
   display: grid;
@@ -113,13 +117,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 56px;
-  padding: 0 var(--pad) 8px;
+  min-height: 48px;
+  padding-inline: var(--pad);
 }
 
 .pebble-years__foot > .more-link {
   align-items: center;
   min-height: 44px;
+}
+
+/* The whole list's, and not the year's: a line of its own, on the edge all of it stands on */
+.pebble-years__self {
+  --comes: 360ms;
+  flex: none;
+  padding-inline: var(--pad);
 }
 
 .pebble-years__count {

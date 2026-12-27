@@ -13,8 +13,10 @@ It is then in the Studies panel of `/study/talks`, and `?more=thread` shows it; 
 a plain button at its foot, and `?more=button` `MoreButton.jsx`, the page's own before. One that goes to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
 years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
-**They wait for a press.** That is so until someone turns on the switch at the foot (`BySelfSwitch.jsx`), which this device then remembers
-(`src/components/talks/kept.js`). Turned on, it goes on at once, as at a press.
+**They wait for a press.** That is so until someone turns on the switch (`BySelfSwitch.jsx`), which this device then remembers
+(`src/components/talks/kept.js`). It stands at the foot, where the list goes on at once, as at a press; and last on the paper of years
+that opens from the bar (`../bar/PebbleYears.jsx`), which stays open. A design that can do this says so, `MoreRests.comesBySelf = true`:
+only then does the bar offer it.
 
 **Then they come by themselves** (`rests/useBySelf.js`): every 200 ms it looks how far under the screen
 the foot is, and if that is less than eight screens (five while the page moves) the next talks are put before it, over a year's end too. Whoever gets to
@@ -28,7 +30,7 @@ the foot all the same has it open at once. They don't come only while
 
 Each is asked of the page as it is at that moment; nothing is remembered that would have to be taken back. A film that plays or
 a pointer over the years are no reasons. So one gets to the footer by End, the scrollbar or a long throw, and
-it stays; right above it are the switch, the months and the years, and further up the list goes on. The years are in the bar too.
+it stays; right above it are the switch, the months and the years, and further up the list goes on. The years and the switch are in the bar too.
 
 **The list has a beginning.** At first that is the newest talk, and "Show more talks" adds older ones. Gone to a
 time, the list begins there: a step's worth of talks from it on, older ones added after them and newer ones before
