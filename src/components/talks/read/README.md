@@ -49,6 +49,12 @@ word's the same way (`sheet/useWordLight.js`).
   is taken over them and under them: the header or the film that stays, the bottom bar. They are there already; a
   design with something of its own that stays over the lines adds it.
 
+## Its door
+
+A design that opens over the page has only its door on it (`doored(Sheet)`, `Doored.jsx`), and says so: `hasDoor`. A design of
+what the talk is about may put that door where it likes, and draw it (`../about/README.md`); it does so by `Door`, which `Doored`
+takes in place of `ReadDoor`. A design without a door stands after what the talk is about, whatever that looks like.
+
 ## The page around it
 
 The film is over all of it, and as wide as leaves the title in sight under it; the page is as wide as the film. Under it

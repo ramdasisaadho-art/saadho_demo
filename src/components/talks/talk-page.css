@@ -8,8 +8,10 @@
   --film-under: 116px;
   /* …and the bottom bar, where there is one */
   --page-foot: 0px;
-  /* So wide may the film be. In a low window the title gives way */
-  --film-fit: calc(max(100svh - var(--film-over) - var(--film-under) - var(--page-foot), 62svh) * 16 / 9);
+  /* In a low window the title gives way: so high the film stays */
+  --film-keeps: 62svh;
+  /* So wide may the film be */
+  --film-fit: calc(max(100svh - var(--film-over) - var(--film-under) - var(--page-foot), var(--film-keeps)) * 16 / 9);
   /* While it stays: with the header and the bottom bar it leaves the words more than half of the window */
   --film-least: max(46svh - var(--nav-h) - var(--film-gap) - var(--page-foot), 140px);
   /* How high the film is laid out (useStayingFilm.js), and how high it is as it stays */
@@ -218,9 +220,13 @@
 }
 
 .talk-page__read {
+  min-width: 0;
+}
+
+/* …unless a design of what it is about holds it, where it likes (about/README.md) */
+.talk-page__body > .talk-page__read {
   grid-area: read;
   margin-top: 36px;
-  min-width: 0;
 }
 
 .talk-page__back {
@@ -236,19 +242,6 @@
   scale: -1 1;
 }
 
-.talk-page__title {
-  margin-top: 24px;
-}
-
-.talk-page__title:lang(hi) {
-  line-height: 1.4;
-}
-
-.talk-page__subtitle {
-  margin-top: 6px;
-  color: var(--ink-2);
-}
-
 /* How long the film is, or where it will begin, over its other corner */
 .talk-page__from {
   position: absolute;
@@ -262,38 +255,9 @@
   pointer-events: none;
 }
 
-.talk-page__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 16px;
-  min-height: 44px;
-  margin-top: 4px;
-  color: var(--ink-2);
-}
-
-.talk-page__summary {
-  max-width: var(--measure);
-  margin-top: var(--section-text-gap);
-  color: var(--ink-2);
-}
-
-.talk-page__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 8px;
-  margin-top: 24px;
-}
-
 .talk-page__asked {
   grid-area: asked;
   margin-top: var(--part-space);
-}
-
-.talk-page__tools {
-  display: flex;
-  gap: 18px;
 }
 
 .talk-page__next {

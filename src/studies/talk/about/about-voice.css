@@ -1,0 +1,138 @@
+/* What a talk is about, that gives his words its place (AboutVoice.jsx) */
+.about-voice-page {
+  --film-under: 172px;
+  --film-keeps: 56svh;
+}
+
+.about-voice {
+  --lines: 3;
+  padding-top: 24px;
+}
+
+.about-voice__title {
+  transform-origin: 0 0;
+}
+
+.about-voice__title:lang(hi) {
+  line-height: 1.4;
+}
+
+.about-voice__subtitle {
+  margin-top: 6px;
+}
+
+.about-voice__summary {
+  max-width: var(--measure);
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+/* ---------- The title's way ----------
+   It sets off down, growing small, and its light is gone before it comes to what is pressed; under that it arrives, the last of
+   the same way, as the small line. Neither is cut by what folds round it */
+.about-voice__title,
+.about-voice__name {
+  overflow: visible;
+}
+
+.about-voice__title {
+  transition:
+    transform var(--dur-bloom) var(--ease-unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.is-speaking .turns > .about-voice__title {
+  transform: translateY(calc(48px * var(--motion))) scale(calc(1 - 0.2 * var(--motion)));
+  transition:
+    transform var(--dur-unfold) var(--ease-unfold),
+    opacity var(--dur-release) var(--ease-tone),
+    visibility 0s var(--dur-release);
+}
+
+.about-voice__name {
+  color: var(--ink);
+}
+
+.is-speaking .turns > .about-voice__name {
+  transition:
+    transform var(--dur-unfold) var(--ease) var(--dur-release),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-fold);
+}
+
+.about-voice:not(.is-speaking) .turns > .about-voice__name {
+  transform: translateY(calc(-10px * var(--motion)));
+  transition:
+    transform var(--dur) var(--ease-tone),
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+/* His words come once it has gone by */
+.is-speaking .voice-door .turns > * {
+  transition-delay: var(--dur-fold);
+}
+
+/* ---------- What is pressed: the way in at the left, Save and Share at the right ---------- */
+.about-voice__hand {
+  display: grid;
+  margin-top: 10px;
+}
+
+.about-voice__hand > * {
+  grid-area: 1 / 1;
+}
+
+.about-voice__tools {
+  place-self: end;
+  position: relative;
+}
+
+.voice-door {
+  position: relative;
+  /* Save and Share have their own place at its foot */
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.voice-door.is-gone {
+  opacity: 0;
+}
+
+.is-speaking .about-voice__hand {
+  margin-top: 0;
+}
+
+.about-voice__small {
+  color: var(--ink-2);
+}
+
+/* Nothing to read: Save and Share stand at the end of the small line */
+.about-voice.has-no-door {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+}
+
+.has-no-door > .turns {
+  grid-column: 1 / -1;
+}
+
+.has-no-door > .about-voice__hand {
+  grid-area: 2 / 2;
+  margin-top: 0;
+}
+
+.has-no-door > .about-voice__small {
+  align-self: center;
+}
+
+@media (max-width: 699px) {
+  .about-voice {
+    --lines: 4;
+  }
+}
+
+@media (max-width: 479px) {
+  .about-voice {
+    --lines: 5;
+  }
+}

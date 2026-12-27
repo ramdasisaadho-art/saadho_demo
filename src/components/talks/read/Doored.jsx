@@ -9,9 +9,10 @@ import './doored.css';
  * Sheet:   the design of the sheet, given all that a design of `read` is (README.md) and { sentences: useSentences's,
  *          door }, which useReadingSheet takes; null while its code is on the way
  * fetch(): asks for that code
+ * Door:    what stands on the page: ReadDoor, or the one of a design of what the talk is about (../about/README.md)
  * the rest is given on to the sheet
  */
-export function Doored({ Sheet, fetch, ...given }) {
+export function Doored({ Sheet, fetch, Door = ReadDoor, ...given }) {
   const { words, text, film, asked } = given;
   const sentences = useSentences(given);
   const { pieces, now } = sentences;
@@ -29,12 +30,13 @@ export function Doored({ Sheet, fetch, ...given }) {
   }, [asked, near]);
   return (
     <section className="doored" aria-label={words.title}>
-      <ReadDoor
+      <Door
         ref={button}
         words={words}
+        film={film}
+        sentences={sentences}
         said={pieces ? { name: `${text.language} ${now}`, text: pieces[now].text } : { name: `${text.language} 0`, text: text.begins }}
         lang={text.language}
-        isPlaying={film.isPlaying}
         isGone={isOpen}
         onNear={near}
         onPress={(byKeys) => {
@@ -53,5 +55,6 @@ export function Doored({ Sheet, fetch, ...given }) {
 export function doored(Sheet) {
   const Read = (given) => <Doored Sheet={Sheet} {...given} />;
   Read.displayName = `doored(${Sheet.name})`;
+  Read.hasDoor = true;
   return Read;
 }

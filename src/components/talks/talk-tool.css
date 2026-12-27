@@ -17,6 +17,13 @@
     scale var(--dur-release) var(--ease);
 }
 
+/* The sign alone, as large as a finger */
+.talk-tool--bare {
+  --pen: 20px;
+  justify-content: center;
+  width: 44px;
+}
+
 /* Near it the brush is set down under it. Share's line goes on from there as it opens (share-panel.css) */
 .talk-tool::after {
   content: '';
@@ -31,6 +38,10 @@
   transition:
     clip-path var(--dur-draw) var(--ease-calm),
     opacity var(--dur) var(--ease-tone);
+}
+
+.talk-tool--bare::after {
+  inset-inline: 10px;
 }
 
 @media (hover: hover) {

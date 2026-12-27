@@ -1,0 +1,41 @@
+/* "Read what is said" (DoorButton.jsx) */
+.door-button {
+  min-height: 44px;
+  color: var(--clay-600);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease);
+}
+
+.door-button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The sentence over it is pressed with it */
+.door-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.door-button:focus-visible {
+  outline: none;
+}
+
+.door-button:focus-visible > span {
+  outline: 2px solid var(--focus, var(--clay-500));
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .door-button:hover {
+    --lean: 1;
+    color: var(--clay-700);
+  }
+}
+
+.door-button:active {
+  --push: 1;
+}

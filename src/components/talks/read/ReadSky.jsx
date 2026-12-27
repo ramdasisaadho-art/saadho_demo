@@ -9,3 +9,6 @@ export function ReadSky(given) {
   const [Sheet, fetchSheet] = useFetched(importSheet);
   return <Doored Sheet={Sheet} fetch={fetchSheet} {...given} />;
 }
+
+/** It has a door, which another design of the page may put where it likes (../about/README.md). */
+ReadSky.hasDoor = true;

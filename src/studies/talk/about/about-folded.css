@@ -1,0 +1,162 @@
+/* What a talk is about, folded into its title (AboutFolded.jsx) */
+.about-folded-page {
+  --film-under: 150px;
+  --film-keeps: 56svh;
+}
+
+.about-folded {
+  position: relative;
+  padding-top: 20px;
+}
+
+/* ---------- Two coins on the film's edge ---------- */
+.about-folded__tools {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  gap: 8px;
+  /* Clear of what the film says in that corner: how long it is, or "Go on from 1:03:24" */
+  translate: -96px 0;
+  transition: translate var(--dur-unfold) var(--ease-unfold);
+}
+
+@media (max-width: 1023px) {
+  .about-folded__tools {
+    translate: -176px 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .about-folded__tools {
+    translate: -160px 0;
+  }
+}
+
+/* The player has its own tools there */
+.is-on > .about-folded__tools {
+  translate: 0 34px;
+}
+
+.about-folded__tools .talk-tool {
+  border-radius: 50%;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-folded__tools .talk-tool::after {
+  display: none;
+}
+
+/* ---------- The title, and what is folded into it ---------- */
+.about-folded__title {
+  padding-right: 112px;
+}
+
+.about-folded__title > button {
+  --pen: 16px;
+  min-height: 44px;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-folded__title :lang(hi) {
+  line-height: 1.5;
+}
+
+/* It steps back for his words */
+.about-folded__title button > span {
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.is-speaking > .about-folded__title span {
+  color: var(--ink-2);
+}
+
+.about-folded__title .pen-icon {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: -2px;
+  color: var(--clay-600);
+  transition: rotate var(--unfold);
+}
+
+.about-folded__title > [aria-expanded='true'] .pen-icon {
+  rotate: 180deg;
+}
+
+.about-folded__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--ink-2);
+  transition: grid-template-rows calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.about-folded__more > div {
+  display: grid;
+  gap: 10px;
+  max-width: var(--measure);
+  min-height: 0;
+  overflow: clip;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.about-folded__more.is-open {
+  grid-template-rows: 1fr;
+}
+
+.about-folded__more.is-open > div {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+/* ---------- The way into reading ---------- */
+.folded-door {
+  position: relative;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.folded-door.is-gone {
+  opacity: 0;
+}
+
+.folded-door__line {
+  --ornament: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.folded-door__line > .ornament {
+  margin-top: 6px;
+}
+
+.folded-door__said {
+  --lines: 3;
+}
+
+@media (max-width: 479px) {
+  .folded-door__said {
+    --lines: 5;
+  }
+}
+
+@media (scripting: none) {
+  .about-folded__more {
+    grid-template-rows: 1fr;
+  }
+
+  .about-folded__more > div {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .about-folded__title .pen-icon {
+    display: none;
+  }
+}

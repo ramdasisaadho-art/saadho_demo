@@ -1,21 +1,19 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
-import { Chip } from '#components/Chip.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
-import { dayOf, langOf, lengthInWords, say, timeOf } from '#lib/talks/tell.js';
+import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
+import { AboutPlain } from './about/AboutPlain.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
 import { Film } from './Film.jsx';
 import { HushMoon } from './next/HushMoon.jsx';
 import { NextOpens } from './next/NextOpens.jsx';
 import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
-import { SaveTalk } from './SaveTalk.jsx';
-import { TalkTool } from './TalkTool.jsx';
 import { TalksContext } from './TalksContext.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
@@ -31,6 +29,7 @@ const importPanel = () => import('./SharePanel.jsx');
  * A talk's own page: its film, its title, what it is about and what is asked in it.
  * talk:  as lib/talks/load.js gives it, with its summary and questions
  * tags:  its subjects: [{ key, name }];  base: the address of the talks
+ * About: the design of what it is about, given all that about/README.md says
  * Read:  the design of reading what is said, given all that read/README.md says
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
  * AtEnd: what lies on the film's still once it is over, given the same and `onAgain`; null: the still is as before
@@ -53,7 +52,7 @@ export function TalkPage(props) {
   );
 }
 
-function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read = ReadSky, Next = NextOpens, AtEnd = HushMoon, forNext }) {
+function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About = AboutPlain, Read = ReadSky, Next = NextOpens, AtEnd = HushMoon, forNext }) {
   // ?t=43: the moment a link leads to
   const hydrated = useHydrated();
   const address = hydrated ? window.location.search : '';
@@ -86,10 +85,11 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
   const about = useRef(null);
   const body = useRef(null);
   const staying = useStayingFilm({ place, screen, under: body }, { isOn: on, isPlaying, isWaiting });
+  const filmGiven = { isOn: on, isPlaying, isWaiting, isOver, stays: staying.film === 'stays', second, play, pause, subtitles, clock };
   const reading = useReading({
     said,
     built: lines,
-    film: { isOn: on, isPlaying, isWaiting, isOver, stays: staying.film === 'stays', second, play, pause, subtitles, clock },
+    film: filmGiven,
     asked,
     share: features.line ? share : undefined,
   });
@@ -98,8 +98,16 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
   const isGiven = isOver && Boolean(AtEnd) && next.length > 0;
   useEffect(watchTheWayOver, []);
   const { isAlone, setAlone } = useSetting(Read);
+  // The way into reading stands under what the talk is about, or in it, where that design has a place for it
+  const holdsRead = isRead && Boolean(About.holdsDoor && Read.hasDoor);
+  const drawRead = (Door) => (
+    <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
+      <Read {...reading} Door={Door} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
+    </div>
+  );
+  const tools = { talk, share, nearShare: fetchPanel };
   return (
-    <article data-film={staying.film} data-film-low={staying.isLow || undefined} className={cx('talk-page container', isRead && Read.root)}>
+    <article data-film={staying.film} data-film-low={staying.isLow || undefined} className={cx('talk-page container', About.root, isRead && Read.root)}>
       <div className="talk-page__top">
         <a className="talk-page__back t-meta" href={base} hidden={isAlone}>
           <ArrowIcon /> {words.talk.back}
@@ -119,34 +127,10 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, Read 
         <div className="talk-page__sill" ref={sill} />
       </div>
       <div className="talk-page__body" ref={body}>
-        <div className="talk-page__about" ref={about} data-share-in hidden={isAlone}>
-          <h1 className="talk-page__title t-title-s" data-yields lang={langOf(talk.title)}>{talk.title}</h1>
-          {talk.subtitle && <p className="talk-page__subtitle" data-yields lang={langOf(talk.subtitle)}>{talk.subtitle}</p>}
-          <div className="talk-page__meta t-meta">
-            <p data-yields>
-              {dayOf(talk.published)} · {words.card[talk.language]}
-            </p>
-            <div className="talk-page__tools">
-              {features.save && <SaveTalk talk={talk} />}
-              {features.share && (
-                <TalkTool icon="share" aria-expanded={false} onPointerEnter={fetchPanel} onFocus={fetchPanel} onClick={(e) => share(e.currentTarget)}>
-                  {words.sharing.share}
-                </TalkTool>
-              )}
-            </div>
-          </div>
-          {talk.summary && <p className="talk-page__summary" data-yields lang={langOf(talk.summary)}>{talk.summary}</p>}
-          <div className="talk-page__tags" data-yields>
-            {tags.map(({ key, name }) => (
-              <Chip key={key} href={`${base}/on/${key}`}>{name}</Chip>
-            ))}
-          </div>
+        <div className="talk-page__about" ref={about} data-part="about" data-share-in hidden={isAlone}>
+          <About {...given} tools={tools} film={filmGiven} read={holdsRead ? drawRead : undefined} />
         </div>
-        {isRead && (
-          <div className="talk-page__read" data-part="read" data-share-in data-yields="small" onPointerEnter={features.share ? fetchPanel : undefined}>
-            <Read {...reading} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
-          </div>
-        )}
+        {isRead && !holdsRead && drawRead()}
         {talk.questions && (
           <div className="talk-page__asked" hidden={isAlone}>
             <AskedInTalk questions={talk.questions} words={words.talk} />
