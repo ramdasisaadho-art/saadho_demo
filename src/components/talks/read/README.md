@@ -134,6 +134,12 @@ Space plays and pauses; Esc shuts the field, then the sheet.
 
 - `flow-sheet.css` has the two layouts: from 1100px the words are at the film's right, else under it.
 
+- **The times.** `hasTimes` on `FlowSheet` (or on `ReadSky`, which hands it on) puts them beside his words, small, in his words' own face: where
+  something new begins, and within what is long (`timesOf.js`). The page has it off; `?read=sky-times` in the studies shows it. Beside the film they
+  hang in the words' margin, and the sentence under the pointer and the one with the word one looks for have theirs too; under it, where the words
+  stand in the middle, each stands over its sentence, and there are more of them, for few lines are in sight. A press on one plays its sentence.
+  They are hidden from a screen reader: the sentence's button says the time already.
+
 **The rules a design keeps:** those of AGENTS.md, and these. It draws the same in the built page and as the browser
 takes over. With script off all the words can be read, in both languages (`@media (scripting: none)`). A press on a line plays
 it. The bottom bar covers the foot of a phone and of a window up to 1023px. Look at it at 390, 660, 890, 1265 and 1440,

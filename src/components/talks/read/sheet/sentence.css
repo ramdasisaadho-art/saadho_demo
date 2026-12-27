@@ -43,7 +43,7 @@
 
 /* Less than the one that is said; and not as they go by under a pointer that lies still (useHandAtRest.js) */
 @media (hover: hover) {
-  :where(.reading:not(.is-at-rest)) .sentence:not(.is-now):has(.sentence__words:hover) {
+  :where(.reading:not(.is-at-rest)) .sentence:not(.is-now):has(:is(.sentence__words, .sentence__figures):hover) {
     --sentence-lit: 0.6;
     transition-duration: var(--dur);
   }
@@ -77,20 +77,61 @@
   }
 }
 
-/* Where the sentence begins, and out from there: the sentence itself isn't what it is placed by, so that whoever measures how far down
-   its room a word in it lies (useWordsAlong) has the room's own number */
+/* Its time stands where the sentence begins, and out from there: the sentence itself isn't what it is placed by, so that whoever measures
+   how far down its room a word in it lies (useWordsAlong) has the room's own number. It has the sentence's own letters, for its figures to
+   stand on the same line as the first words, whatever their size. Around it may be set
+     --time-off   how far from the words it ends */
+@property --sentence-told {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .sentence__time {
   position: absolute;
-  translate: calc(-100% - 10px) 0.15em;
-  color: var(--quiet);
+  translate: calc(-100% - var(--time-off, 10px)) 0;
+  white-space: nowrap;
+  /* What one chooses and takes along is what he says */
+  user-select: none;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    --sentence-told var(--dur-bloom) var(--ease-tone);
+}
+
+.sentence__time::before {
+  content: '\200b';
+}
+
+.sentence__figures {
+  position: relative;
+  color: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-told)), var(--quiet));
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* A finger has more room than is seen */
+.sentence__figures::after {
+  content: '';
+  position: absolute;
+  inset: -8px -12px;
+}
+
+.sentence__time.is-told {
+  --sentence-told: 0.35;
+}
+
+.sentence__time--near {
   opacity: 0;
-  transition: opacity var(--dur) var(--ease-tone);
+  pointer-events: none;
 }
 
 @media (hover: hover) {
-  :where(.reading:not(.is-at-rest)) .sentence:has(.sentence__words:hover) .sentence__time {
+  :where(.reading:not(.is-at-rest)) .sentence:has(.sentence__words:hover) .sentence__time--near {
     opacity: 1;
+  }
+
+  .sentence__time:has(.sentence__figures:hover) {
+    --sentence-told: 1;
   }
 }
 

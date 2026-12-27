@@ -12,16 +12,23 @@ import './sentence.css';
  * n, piece:      its number, and itself (piecesOf);  until: the second the next one begins at
  * marks, looked: the words found in it, and which of them is looked at
  * as:            the element it is: `li`, or `span` in a paragraph
- * hasTime:       its time stands beside it as a pointer comes: a press goes there
+ * time:          its time, a press on which plays it too: `near`, it comes beside it with the pointer; `stays`, it is always there;
+ *                `often`, that is for the design to say
+ * isTold:        its time is a little stronger, for he is saying what began with it
  */
-export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, marks, looked, clock, words, share, play, hasTime, className }) {
+export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, marks, looked, clock, words, share, play, time, isTold, className }) {
   const { at, text } = piece;
   // Once it has been lit its words stay apart, and its sign stays, so that both can go as softly as they came
   const [wasLit, setWasLit] = useState(isNow);
   if (isNow && !wasLit) setWasLit(true);
   return (
     <Tag className={cx('sentence', isNow && 'is-now', className)} data-piece={n} data-yields="lines" aria-current={isNow || undefined}>
-      {hasTime && <span className="sentence__time t-meta" aria-hidden="true">{timeOf(at)}</span>}
+      {/* The button says it aloud already */}
+      {time && (
+        <span className={cx('sentence__time', `sentence__time--${time}`, isTold && 'is-told')} aria-hidden="true">
+          <span className="sentence__figures t-meta" onClick={() => play(n)}>{timeOf(at)}</span>
+        </span>
+      )}
       <button type="button" className="sentence__play visually-hidden" tabIndex={isNow ? 0 : -1} aria-label={say(words.playFrom, { time: timeOf(at) })} onClick={() => play(n)} />
       {/* The button is for the keyboard and a screen reader; a press on the words does the same, unless it was to choose some of them */}
       <span className="sentence__words" onClick={() => window.getSelection().isCollapsed && play(n)}>
