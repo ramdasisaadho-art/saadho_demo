@@ -57,7 +57,7 @@
 }
 
 .valley-night__stars {
-  --h: 240;
+  --h: 288;
 }
 
 /* Wider than the painting by as much as the clouds drift (hours.js), or they would end before its left edge. And it cuts off the first

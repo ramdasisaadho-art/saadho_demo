@@ -51,8 +51,8 @@ if (look > 0) {
   const folder = process.argv[look + 1];
   for (const [name, moment] of MOMENTS) {
     const whole = await paint(painting, { colourOf: colourOf(moment), tooth: moment.tooth, behind: moment.ground }).png().toBuffer();
-    const lights = name === 'night' ? [{ input: Buffer.from(svg(moonAt(`translate(${MOON.x} ${MOON.y}) scale(${MOON.r})`))) }, { input: await glow().png().toBuffer() }, { input: await (await hall()).png().toBuffer() }] : [];
-    const all = [...(name === 'night' ? [{ input: Buffer.from(svg(stars)) }] : []), { input: whole }, ...lights];
+    const lights = name === 'night' ? [{ input: Buffer.from(svg(stars + moonAt(`translate(${MOON.x} ${MOON.y}) scale(${MOON.r})`))) }, { input: await glow().png().toBuffer() }, { input: await (await hall()).png().toBuffer() }] : [];
+    const all = [{ input: whole }, ...lights];
     await sharp({ create: { width: WIDTH, height: HEIGHT, channels: 4, background: '#0000' } }).composite(all).png().toFile(join(folder, `${name}-bare.png`));
     await sharp(join(folder, `${name}-bare.png`)).flatten({ background: toHex(moment.ground) }).png().toFile(join(folder, `${name}.png`));
     console.log(name, toHex(moment.ground));
@@ -77,8 +77,8 @@ for (const [plane, { of, under, from, to }] of Object.entries(PLANES)) {
 await write('lamp-first', await cut(await hall(.4), LAMP.hall, 'its first light'), FINE.lamp);
 await write('lamp-hall', await cut(await hall(), LAMP.hall, 'the hall'), FINE.lamp);
 await write('lamp-glow', await cut(glow(), LAMP.glow, 'the glow'), FINE.glow);
-// All of them are in the uppermost 240 points
-writeFileSync(join(PICTURES, 'stars.svg'), `${svg(stars, '0 59 3600 300', WIDTH, 240)}\n`);
+// All of them are in the uppermost 288 points
+writeFileSync(join(PICTURES, 'stars.svg'), `${svg(stars, '0 59 3600 360', WIDTH, 288)}\n`);
 writeFileSync(join(PICTURES, 'moon.svg'), `${svg(moonAt('scale(1)'), '-1.1 -1.1 2.2 2.2', 58, 58)}\n`);
 /** The ground as its picture has it: saving can move a colour by a step, and the page and the painting are to be one. */
 async function groundOf(name) {

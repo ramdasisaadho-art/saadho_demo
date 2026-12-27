@@ -224,10 +224,10 @@ export function moon() {
   const inner = Array.from({ length: 27 }, (_, i) => { const a = Math.PI * (26 - i) / 26; return turned(.985 * Math.cos(a), (1 - 2 * FULL) * Math.sin(a) * uneven(a + 9, .06) - .02); });
   return round([...outer, ...inner]);
 }
-/** Few, and only where nobody reads: [x, y, size, colour] */
+/** Few, and low over the ridges, between the clouds: higher up one reads. [x, y, size, colour] */
 export const STARS = [
-  [158, 96, 2.7, '#ccd0ec'], [330, 128, 2, '#b4b9dd'], [905, 112, 2.3, '#c6cae9'], [1052, 226, 2, '#aeb3d8'],
-  [1176, 92, 3, '#e6dcd6'], [3012, 330, 2.2, '#b9bee2'], [3420, 176, 2.8, '#d0d4ee'], [3548, 262, 2, '#b4b9dd'],
+  [1064, 338, 3, '#e6dcd6'], [884, 380, 2, '#b4b9dd'], [1142, 226, 2.2, '#c6cae9'],
+  [3044, 368, 2.2, '#b9bee2'], [3554, 236, 2.9, '#d0d4ee'], [36, 266, 2.2, '#b4b9dd'],
 ];
 export const star = ([x, y, size]) => round(ring(9, (a, i) => { const r = size * (1 + (noise(i * 1.3 + x, y) - .5) * .7); return [x + r * 1.15 * Math.cos(a + x), y + r * .9 * Math.sin(a + x)]; }));
 /** The lamp itself, over the painting: a flame, and the stem it stands on */

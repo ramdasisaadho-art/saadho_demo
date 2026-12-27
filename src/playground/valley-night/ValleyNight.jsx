@@ -32,8 +32,8 @@ export function ValleyNight({ className, ...evening }) {
     <div className={cx('valley-night', isThere && 'is-there', className)} ref={root}>
       {isWanted && MOMENTS.slice(1).map(ground)}
       <div className="valley-night__painting">
-        {isWanted && picture('stars', 'valley-night__stars')}
         <div className="valley-night__sky" {...layer('clouds')}>{plane('sky')}</div>
+        {isWanted && picture('stars', 'valley-night__stars')}
         {isWanted && picture('moon', 'valley-night__moon')}
         {PLANES.slice(1).map((name) => <div key={name} className={`valley-night__${name}`}>{plane(name)}</div>)}
         {isWanted && (
