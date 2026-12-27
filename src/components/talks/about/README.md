@@ -2,7 +2,7 @@
 
 Right under the film of a talk's own page (`../TalkPage.jsx`) stands what the talk is: its title, its day, its subjects, what
 one can do with it. That is a part that can be exchanged: `about`. A design of it is one React component;
-`AboutBook.jsx` is the one the page has: two leaves of a small book, his words on the right one while he speaks.
+`AboutBook.jsx` is the one the page has: one leaf as wide as the film, his words on it, last of all, while he speaks.
 
 **Try another:** a file in `src/studies/talk/about/` with its stylesheet, and a line in `src/studies/designs.js`:
 
@@ -27,7 +27,7 @@ to `--film-keeps`), how wide the page stays all the same (`--page-least`), and t
 
 ## Its pieces
 
-- `DoorButton`, "Read what is said"; `SaidNow`, the sentence in a place as high as `--lines`; `SubjectWords`, the subjects as words in a line.
+- `DoorButton`, "Read what is said"; `SaidNow`, the sentence in a place as high as `--lines` (the longest in the talks has 163 letters); `SubjectWords`, the subjects as words in a line.
 - `useSpeaks(film)`: whether it is his words that stand there now. `useSaidOnce(place, film, isGone)`: YouTube's own subtitles are
   kept off the film while the same words stand under it.
 - What a study alone uses is with it, in `src/studies/talk/about/`: the small window on the valley (`ReadDoor.jsx`), what folds and unfolds by
@@ -60,4 +60,4 @@ component of its own, not made anew at each drawing. It is given
 
 **The rules a design keeps:** those of AGENTS.md. With script off there is no door and no tools, and what
 is said stands where the door is, all of it: nothing may lie over it. The study page can't show that (`npx astro build` with the
-design in `TalkPage` can). Look at it at 390, 556, 750, 1000 and 1130, before the film plays, as it plays, paused and over; in Hindi; without a summary.
+design in `TalkPage` can). Look at it at 390, 556, 710, 1000 and 1130, before the film plays, as it plays, paused and over; in Hindi; without a summary.
