@@ -1,0 +1,95 @@
+/* One sentence, and a line of what stands before and after it (ReadQuiet.jsx) */
+.reading-sky--quiet {
+  --read-quiet-lh: 1.42;
+}
+
+@media (min-width: 600px) and (min-height: 620px) {
+  .reading-sky--quiet {
+    /* Two lines of the others, and three of its own; a fourth goes into the sky under them */
+    --words: calc(2 * 34px + 3 * var(--read-quiet-lh) * var(--type-heading-size) + 12px);
+    --words-w: max(var(--film-w), min(100vw - 48px, 620px));
+  }
+}
+
+.read-quiet {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  transition: translate var(--dur-slow) var(--ease);
+}
+
+.read-quiet__said {
+  --type-heading-lh: var(--read-quiet-lh);
+  --type-heading-track: 0;
+  max-width: 620px;
+  /* None is longer than three lines (piecesOf), or four on a small window; whatever is stays off the hills */
+  max-height: calc(var(--read-quiet-most, 4) * var(--read-quiet-lh) * var(--type-heading-size) + 4px);
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.read-quiet__said p {
+  text-wrap: balance;
+}
+
+.read-quiet__said:lang(hi),
+.read-quiet__said :lang(hi) {
+  --type-heading-lh: 1.6;
+}
+
+/* Turned to while he is elsewhere */
+.read-quiet__said .sentence {
+  --sentence-ink: var(--read);
+}
+
+.read-quiet__line {
+  min-height: 34px;
+  color: var(--quiet);
+}
+
+.read-quiet__line button {
+  position: relative;
+  min-height: 34px;
+  padding: 0 12px;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.read-quiet__narrow {
+  display: none;
+}
+
+@media (hover: hover) {
+  .read-quiet__line button:hover {
+    color: var(--lit);
+  }
+}
+
+/* The field stands where the line before was, and the rest where it is */
+.is-finding .read-quiet > .read-quiet__line:first-child {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-finding .read-quiet {
+  translate: 0 14px;
+}
+
+@media (max-width: 599px) {
+  .reading-sky--quiet {
+    --read-quiet-most: 7;
+  }
+
+  .read-quiet__wide {
+    display: none;
+  }
+
+  .read-quiet__narrow {
+    display: inline;
+  }
+
+  .read-quiet__line,
+  .read-quiet__line button {
+    min-height: 44px;
+  }
+}

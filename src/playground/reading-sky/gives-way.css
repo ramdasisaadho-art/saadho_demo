@@ -1,0 +1,20 @@
+/* Things giving way to others in one place (GivesWay.jsx) */
+.gives-way {
+  display: grid;
+}
+
+.gives-way__one {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone) calc(0.8 * var(--dur));
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.gives-way__one.is-gone {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-tone);
+}
