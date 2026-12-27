@@ -40,6 +40,22 @@
   outline: 0;
 }
 
+/* What stays in the window over what goes by: the page's own paper, with its grain (base.css) */
+.board__paper {
+  background: var(--paper);
+}
+
+.board__paper::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: var(--paper-grain);
+  pointer-events: none;
+}
+
 .board__none {
   padding-top: 24px;
   color: var(--ink-2);

@@ -15,20 +15,26 @@ const NAME = 'viewTransitionName';
 const isCard = (address) => placeOf(address).is === 'card';
 const isBetween = (from, to) => Boolean(document.startViewTransition) && isCard(from) !== isCard(to);
 
-/** The card in the list, if it is in sight. */
-function tileOf(key) {
-  const tile = document.querySelector(`[data-card="${CSS.escape(key)}"]`);
+/** What a card was opened by, in a list; where it isn't there any more, since the task is done, whatever opens the same card. */
+export function tileOf({ key, task }) {
+  const all = [...document.querySelectorAll('[data-card]')];
+  return all.find(({ dataset }) => task && dataset.task === task) ?? all.find(({ dataset }) => dataset.card === key) ?? null;
+}
+
+/** The same, if it is in sight. */
+function tileInSight(place) {
+  const tile = tileOf(place);
   const { top, bottom, height } = tile?.getBoundingClientRect() ?? {};
   return height && bottom > 0 && top < window.innerHeight ? tile : null;
 }
 
 /** change: draws `to` in the place of `from`, at once */
 function open(from, to, change) {
-  const { key } = placeOf(isCard(from) ? from : to);
+  const card = placeOf(isCard(from) ? from : to);
   let named = null;
   const name = (address) => {
     named?.style.removeProperty('view-transition-name');
-    named = prefersReducedMotion() ? null : isCard(address) ? document.querySelector('.board') : tileOf(key);
+    named = prefersReducedMotion() ? null : isCard(address) ? document.querySelector('.board') : tileInSight(card);
     if (named) named.style[NAME] = 'card';
   };
   const page = document.documentElement;

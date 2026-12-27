@@ -2,13 +2,12 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useAddress } from '../playground/tools/address.js';
 import { boardAt, placeOf } from './address.js';
 import { Board } from './board/Board.jsx';
-import { useOpening } from './board/useOpening.js';
+import { tileOf, useOpening } from './board/useOpening.js';
 import { CardPage } from './card/CardPage.jsx';
-import { cardAsked } from './cards.js';
+import { cardAsked, isOnSite, versionAbout } from './cards.js';
 import { Gallery } from './gallery/Gallery.jsx';
 import { keepKeyboard } from './keyboard.js';
 import { Still } from './Still.jsx';
-import { Talk } from './talk/Talk.jsx';
 import { useCards } from './useCards.js';
 import '../playground/tools/playground.css';
 import './app.css';
@@ -30,16 +29,24 @@ function Places({ place }) {
   }, [card?.name, place.is]);
 
   const says = (words) => <p className="board__none t-body" role="status">{words}</p>;
-  const version = card && (card.versions.find(({ id }) => id === place.version) ?? card.versions[0] ?? null);
   return (
     <main id="main" className="board">
       {!cards && isAway && says('The site isn’t answering just now. The board is here again as soon as it’s back.')}
       {cards && place.is === 'board' && <Board cards={cards} place={place} />}
       {cards && place.is === 'components' && <Gallery cards={cards} place={place} />}
-      {card && <CardPage key={card.key} card={card} version={version} back={list}><Talk card={card} version={version} /></CardPage>}
+      {card && <OpenCard key={card.key} card={card} place={place} back={list} />}
       {cards && place.is === 'card' && !card && says(<>There is no such card any more. <a className="playground__link" href={boardAt()}>To the board</a></>)}
     </main>
   );
+}
+
+/** A card with the task and the version that are asked for; else the first task, which stays beside it whatever becomes of it, and the version that is about. */
+function OpenCard({ card, place, back }) {
+  const { tasks, versions } = card;
+  const first = useRef(tasks[0]?.name);
+  const task = tasks.find(({ name }) => name === place.task) ?? tasks.find(({ name }) => name === first.current) ?? tasks[0] ?? null;
+  const version = versions.find(({ id }) => id === place.version) ?? versionAbout(task, card) ?? versions.find(isOnSite) ?? versions[0] ?? null;
+  return <CardPage card={card} task={task} version={version} back={back} />;
 }
 
 /**
@@ -61,15 +68,13 @@ function useReturn(place, card, isKnown) {
   }, []);
   useLayoutEffect(() => {
     if (isList) list.current = { is: place.is, address };
+    else opened.current = place;
   }, [address]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     if (!isKnown || !here) return undefined;
     window.scrollTo({ top: isList ? (tops.current.get(here) ?? 0) : 0, behavior: 'instant' });
-    if (document.activeElement === document.body) document.querySelector(isList ? `[data-card="${CSS.escape(opened.current ?? '')}"]` : 'h1')?.focus({ preventScroll: true });
-    if (!isList) {
-      opened.current = card.key;
-      return undefined;
-    }
+    if (document.activeElement === document.body) (isList ? opened.current && tileOf(opened.current) : document.querySelector('h1'))?.focus({ preventScroll: true });
+    if (!isList) return undefined;
     const keep = () => tops.current.set(here, window.scrollY);
     window.addEventListener('scroll', keep, { passive: true });
     return () => window.removeEventListener('scroll', keep);

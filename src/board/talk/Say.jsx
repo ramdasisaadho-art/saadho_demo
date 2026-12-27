@@ -11,16 +11,15 @@ import './say.css';
  * The line to say something on, as high as its words. Under it is what can be pressed instead, or, once there are words, what sends them.
  * onPictures(files): given with it;  wrong: why some weren't taken
  */
-export function Say({ card, version, acts, onPictures, wrong }) {
+export function Say({ card, task, version, acts, onPictures, wrong }) {
   const { isAway, refused } = useTasks();
-  const { draft, done, write, turnTo, say } = acts;
-  const [task] = card.tasks;
+  const { draftAt, draft, done, write, turnTo, say } = acts;
   const field = useRef(null);
   const chooser = useRef(null);
   const words = draft?.says ?? '';
   const isAsked = task?.state === 'review' && !task.isArchived && task.ask && !task.answers?.length;
   const label = isAsked ? 'Your answer' : 'What you think';
-  const isRefused = refused && refused.draft === card.key;
+  const isRefused = refused && refused.draft === draftAt;
 
   /** The keyboard stays with the field; a hand that pressed something else has no need of it. */
   const act = (what) => (e) => {
@@ -30,7 +29,7 @@ export function Say({ card, version, acts, onPictures, wrong }) {
   const send = act(() => words.trim() && say());
 
   return (
-    <div className="say">
+    <div className="say board__paper">
       <div onKeyDown={(e) => e.key === 'Escape' && field.current.blur()}>
         <Grows ref={field} className="say__field t-body-s" aria-label={label} placeholder={label} value={words} onChange={(e) => write(e.target.value)} onSend={send} />
       </div>
