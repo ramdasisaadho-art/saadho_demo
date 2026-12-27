@@ -232,6 +232,10 @@
   --z-studies: 40;  /* the studies' menus, over whatever a design lifts (src/studies) */
   --z-menu: 45;     /* phone menu (its ripple's rim sits just below) */
   --z-header: 50;
+  /* What of a page goes up into the header's line, over its glass. While something of the header's is open it is the
+     page's bar again (navbar.css), and over the header only when that has folded and the header's light is back */
+  --z-header-line: var(--z-header);
+  --z-header-line-t: 0s calc(var(--tone-sheet-fold-delay) + var(--tone-sheet-fold));
   --z-tabbar: 60;
   --z-skip: 200;
 
