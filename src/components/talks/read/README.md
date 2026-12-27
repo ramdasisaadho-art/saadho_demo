@@ -103,8 +103,8 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
   looked for, the other language, the keyboard. It hands the keyboard on, and takes it back from YouTube's player
   (`useKeysBack.js`). `comes`: who comes from a search finds it open.
 - `<ReadingSheet reading={reading}>`: the sheet. In it the design puts an empty box where the film is to lie
-  (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and pause, the field that finds, the other
-  language, the ways back.
+  (`ref={reading.place}`), and `Hold`, `Other`, `ToNow`, `Leave`: play and pause, the other language, the ways back. The field that
+  finds is `FindIn`, as `Room` has it; the playground's `reading/Find.jsx` is the word that opens it with it.
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
   `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-waits`, `--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with

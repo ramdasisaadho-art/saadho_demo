@@ -4,10 +4,11 @@ import { doored } from '#components/talks/read/Doored.jsx';
 import { cx } from '#lib/cx.js';
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { FlameBeside } from './FlameBeside.jsx';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { Sentences } from './Sentences.jsx';
 import { useAlong } from './useAlong.js';
 import { Valley } from './Valley.jsx';
+import { Find } from './Find.jsx';
 import { FineRing } from '#studies/talk/FineRing.jsx';
 import './read-tide.css';
 

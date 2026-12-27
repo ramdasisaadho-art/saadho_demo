@@ -6,11 +6,12 @@ import { doored } from '#components/talks/read/Doored.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
 import { marksOf } from '#components/talks/read/piecesOf.js';
-import { Find, Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { Hold, Leave, Other, ReadingSheet, ToNow } from '#components/talks/read/sheet/ReadingSheet.jsx';
 import { pageOf, usePages } from './usePages.js';
 import { useReadingSheet } from '#components/talks/read/sheet/useReadingSheet.js';
 import { useSteps } from './useSteps.js';
 import { Valley } from './Valley.jsx';
+import { Find } from './Find.jsx';
 import { FineRing } from '#studies/talk/FineRing.jsx';
 import './read-leaf.css';
 
