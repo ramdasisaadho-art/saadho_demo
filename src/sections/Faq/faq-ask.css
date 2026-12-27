@@ -1,12 +1,16 @@
 /* The questions asked one at a time (FaqAsk.jsx): a card of paper on the sand (or of the
    night's lighter dark on the night), its pages lying one over another, and the questions as
    chips under it (a phone) or beside it (a laptop: a container query, so it follows the room
-   the section has). Or, every answer at once, on one sheet.
+   the section has). Or, every answer at once, on the same sheet.
 
    .faq-ask__stage[data-hold]       the card holds its place on the screen (useAsk measures)
+   .faq-ask__stage[data-going]      what won't be there then, or no more, goes by its light
+   .faq-ask__stage[data-still]      laid out or taken back: no page is turning
+   .faq-ask__pages[data-all]        every answer is laid out
+   .faq-ask__pages[data-folds]      taken back, the sheet is still on its way (unfold.js)
+   .faq-ask__pages[data-first]      the question on the card is the first
    .faq-ask__page[data-state]       'asked' (showing) | 'leaving' (turning away) | none (unseen)
-   .faq-ask__chip.is-read           asked before: it steps back into the sand
-   .faq-ask__chip[aria-current]     the question on the card */
+   .chip.is-read                    asked before: it steps back into the sand */
 
 .faq-ask {
   /* Where the card holds its place: under the header and whatever bar is docked under it
@@ -63,9 +67,30 @@
   padding-inline: 0;
 }
 
-/* A sheet laid on the ground: the lighter sheet with the page's grain, lifted by a soft
-   shadow (the card, and the sheet with every answer) */
-.faq-ask__sheet {
+/* While the sheet is being taken back, the section's ground goes on under what still glides up to its foot */
+.faq-ask:has([data-folds])::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 100vh;
+  background: var(--ask-ground);
+}
+
+/* ---------- The card ---------- */
+
+.faq-ask__card {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--ask-top);
+}
+
+/* Its paper: the lighter sheet with the page's grain, lifted by a soft shadow. A thing of its own, so that it can grow
+   down the page with its corners and its shadow (useAsk) */
+.faq-ask__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   border-radius: var(--r-lg);
   background: var(--paper-grain), var(--ask-sheet);
   box-shadow:
@@ -73,19 +98,12 @@
     var(--shadow-md);
 }
 
-/* ---------- The card ---------- */
-
 /* Its pages lie one over another, so the old and new can cross, the asked one alone giving the card
    its height, in the built page as after; once useAsk has measured it (--ask-h) the card glides
    from one to the next. Under reduced motion it changes at once */
-.faq-ask__card {
-  position: relative;
+.faq-ask__pages {
   height: var(--ask-h, auto);
   overflow: clip;
-  scroll-margin-top: var(--ask-top);
-  /* TODO(motion, low): improvement: another question: the card's `height` is animated, so for --dur-slow the browser lays out all that is under it anew in each frame; on a phone that is the questions and the
-     rest of the page. The rest of the site moves what is under by `transform` (unfold(), lib/unfold.js). A guess that it is felt on a slow phone: measure first. The same with `grid-template-rows` in
-     components/talks/about/about-book.css (.about-book__told). */
   transition: height calc(var(--dur-slow) * var(--motion)) var(--ease);
 }
 
@@ -96,21 +114,13 @@
   z-index: 1;
 }
 
-/* …and the air above it is the ground's, so they pass out of sight at one edge, not in a
-   sliver between the header and the card. In its place it lies on the ground, unseen */
-.faq-ask__stage[data-hold] .faq-ask__card::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 100%;
-  height: var(--ask-air);
-  background: var(--ask-ground);
-}
-
 .faq-ask__page {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: var(--ask-pad);
+  /* (of the rule over it, where it has one) */
+  border-color: transparent;
   /* A long address or word in an answer wraps rather than leave the card */
   overflow-wrap: break-word;
   /* Unseen once its words have gone, so nothing in it can be found or reached */
@@ -180,85 +190,98 @@
   max-width: 100%;
 }
 
-/* A question to ask: its words on a pill of the sheet's colour (a rounded box once they wrap),
-   tall enough for a finger. Its state changes as light does, unhurried */
-.faq-ask__chip {
-  /* The room either side of the words */
-  --chip-pad: var(--ask-pad);
-  display: flex;
-  align-items: flex-start;
-  min-height: var(--tap);
-  padding: 12px var(--chip-pad);
-  border: 1px solid var(--section-line);
-  border-radius: var(--r-lg);
-  background-color: var(--ask-sheet);
-  color: var(--section-ink);
-  text-align: start;
-  transition:
-    background-color var(--dur-slow) var(--ease-tone),
-    border-color var(--dur-slow) var(--ease-tone),
-    color var(--dur-slow) var(--ease-tone),
-    scale var(--dur-release) var(--ease);
+/* A question to ask (Chip), on the sheet's colour, with the card's own room either side of its words */
+.faq-ask__chips {
+  --chip-pad: 12px var(--ask-pad);
+  --chip-line: var(--section-line);
+  --chip-paper: var(--ask-sheet);
+  --chip-ink: var(--section-ink);
+  /* The question on the card: held in clay (in gold on the night), the section's accent */
+  --chip-on-line: var(--ask-held-line);
+  --chip-on-paper: var(--ask-held-fill);
+  --chip-on-ink: var(--section-accent);
 }
 
 /* Asked before: the chip steps back into the ground, its words softer */
-.faq-ask__chip.is-read {
-  background-color: transparent;
-  color: var(--section-ink-2);
+.faq-ask__chips .is-read {
+  --chip-paper: transparent;
+  --chip-ink: var(--section-ink-2);
 }
 
-/* The question on the card: held in clay (in gold on the night), the section's accent */
-.faq-ask__chip[aria-current='true'] {
-  border-color: var(--ask-held-line);
-  background-color: var(--ask-held-fill);
-  color: var(--section-accent);
-}
+/* ---------- Every answer at once: the pages under one another on the sheet, ruled apart ----------
+   So they lie too while the sheet is being taken back, until its edge has come up to the first */
 
-@media (hover: hover) {
-  .faq-ask__chip:hover {
-    border-color: var(--ask-held-line);
-    color: var(--section-accent);
-  }
-}
-
-.faq-ask__chip:active {
-  scale: calc(1 - 0.03 * var(--motion));
-  transition: scale var(--dur-press) var(--ease);
-}
-
-.faq-ask__chip:focus-visible {
-  border-radius: var(--r-lg);
-}
-
-/* ---------- Every answer at once: one sheet, the questions ruled apart ---------- */
-
-.faq-ask__list {
+.faq-ask__card:has(> [data-all]) {
   max-width: calc(var(--measure) + var(--ask-pad) * 2);
-  padding-inline: var(--ask-pad);
 }
 
-.faq-ask__entry {
-  padding-block: calc(var(--ask-pad) * 0.8);
-  overflow-wrap: break-word;
+.faq-ask__pages[data-folds] {
+  height: auto;
 }
 
-.faq-ask__entry:first-child {
+/* On its way back its lines run as long as they did */
+.faq-ask__pages[data-folds][data-first] {
+  width: var(--ask-was-w);
+}
+
+.faq-ask__pages:is([data-all], [data-folds][data-first]) > .faq-ask__page {
+  position: relative;
+  visibility: visible;
+  margin-inline: var(--ask-pad);
+  padding: calc(var(--ask-pad) * 0.8) 0;
+}
+
+.faq-ask__pages:is([data-all], [data-folds][data-first]) > .faq-ask__page > * {
+  opacity: 1;
+  translate: none;
+}
+
+.faq-ask__pages:is([data-all], [data-folds][data-first]) > .faq-ask__page:first-child {
   padding-top: var(--ask-pad);
 }
 
-.faq-ask__entry:last-child {
+.faq-ask__pages:is([data-all], [data-folds][data-first]) > .faq-ask__page:last-child {
   padding-bottom: var(--ask-pad);
 }
 
-.faq-ask__entry + .faq-ask__entry {
+.faq-ask__pages:is([data-all], [data-folds][data-first]) > .faq-ask__page + .faq-ask__page {
   border-top: 1px solid var(--ask-rule);
+  transition: border-color var(--ask-in) var(--ease-tone);
+}
+
+/* No page turns then: the sheet's edge brings them into sight, and takes them */
+:where(.faq-ask__stage[data-still]) .faq-ask__page:not([data-state='asked']),
+.faq-ask__stage[data-still] .faq-ask__page:not([data-state='asked']) > * {
+  transition: none;
+}
+
+/* What won't be there any more goes first: the questions to ask, and the answer on the card where another comes in its place… */
+.faq-ask__stage[data-going] .faq-ask__chips,
+.faq-ask__stage[data-going] .faq-ask__pages:not([data-first]) > .faq-ask__page > * {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.faq-ask__stage[data-going] .faq-ask__pages:not([data-first]) > .faq-ask__page + .faq-ask__page {
+  border-color: transparent;
+  transition: border-color var(--dur-quick) var(--ease-tone);
+}
+
+/* …which comes by its light, at once: there is nothing left on the sheet for it to wait for */
+.faq-ask__stage[data-still] {
+  --ask-q-at: 0s;
+  --ask-a-at: var(--stagger);
+}
+
+.faq-ask__stage[data-still]:not([data-going]) .faq-ask__pages[data-all]:not([data-first]) > .faq-ask__page:first-child > * {
+  transition: opacity var(--ask-in) var(--ease-tone);
 }
 
 /* ---------- A laptop: the card on one side, holding its place; the chips in a column on
    the other, from the top of the section ----------
    The head, the control and the card are rows of the left column; the questions, taken out of
    their stage (display: contents), run down the right beside all three, so the first stands
-   level with the label. An answer shown alone, or every one on a sheet, takes the left's width
+   level with the label. An answer shown alone, or every one on the sheet, takes the left's width
    or the whole of it. */
 
 @container (width >= 52rem) {
@@ -297,8 +320,10 @@
     margin-top: 0;
   }
 
-  .faq-ask__list {
+  .faq-ask__card:has(> [data-all]) {
     grid-area: 3 / 1 / 4 / 3;
+    position: relative;
+    top: auto;
   }
 }
 
