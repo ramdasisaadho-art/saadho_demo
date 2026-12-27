@@ -123,9 +123,6 @@
   filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--shade) 30%, transparent));
 }
 
-/* TODO(perf, mid): the header carries two full-width backdrop-filter layers at once, the milky (`.nav::before`) and the smoky (`.nav::after`), each blur(24px) saturate(1.4–1.5) (--glass-milky-filter,
-   --glass-smoky-filter), over every page and while it scrolls; the one that is not shown is only dimmed by opacity, so both blur each frame (a guess: switch the hidden one to `visibility: hidden`
-   or take its backdrop-filter away until `data-nav='dark'`, then compare the frame times scrolling /talks and a program page). */
 /* ---------- Glass ----------
    Two panes cross-fade (gradients can't animate between each other):
    ::before  milky glass, for the cream page
