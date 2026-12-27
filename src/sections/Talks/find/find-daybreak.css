@@ -319,10 +319,14 @@
   }
 }
 
-/* Gone up into the bar, it keeps its room */
+/* Gone up into the bar, it keeps its room; it lies over the bar still, and all of it lets the hand through to that */
 .goes-up.is-up .find-daybreak__dock {
   opacity: 0;
-  pointer-events: none;
+
+  &,
+  & * {
+    pointer-events: none;
+  }
 }
 
 .find-daybreak__tags {

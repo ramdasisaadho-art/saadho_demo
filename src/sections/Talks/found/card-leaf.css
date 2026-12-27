@@ -19,6 +19,11 @@
   padding-bottom: 2px;
 }
 
+/* His words with nothing over them: two lines, as when there was */
+.card-leaf__his {
+  --lines: 2;
+}
+
 .card-leaf__shut {
   position: relative;
   transition: opacity var(--dur) var(--ease-tone) var(--dur-fold);

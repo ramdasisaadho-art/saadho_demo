@@ -58,3 +58,15 @@
 .his-words:has(> .his-words__way:focus-visible)::before {
   outline: 2px solid var(--clay-500);
 }
+
+/* On the open card each moment is pressed anywhere: its sign lies over his words too */
+.found-parts__moments:has(.moment-way--whole) {
+  --way-from: 2;
+  --way-room: 30px;
+}
+
+/* Nothing between the words and it */
+.moment-way--whole {
+  width: 100%;
+  margin-left: 0;
+}

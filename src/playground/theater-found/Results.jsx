@@ -12,7 +12,7 @@ const REST = { where: 'rest' };
 
 /**
  * What a search finds, as it stands on the talks' page, with one way into the theater on each card.
- * way:   the version's, told in ResultCard.jsx;  near: what in it is come near to, a selector
+ * way:   the version's, told in ResultCard.jsx; none: the site's own;  near: what in it is come near to, a selector
  * asked: the words (finds.json)
  * The piece's states are one card's: whose: its number;  where, isOpen: as useToTheater's `want`;  isNear: a pointer is on what leads there
  * leads: { here, theater }: the state a press on that card has led to

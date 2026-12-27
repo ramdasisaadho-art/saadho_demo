@@ -1,5 +1,6 @@
 /* A word that was searched for (Marked.jsx). What it stands in may set how much of a wash it has (--found-light), or
-   have it marked another way: --marked, what is under the word (a background), --marked-edge and --marked-ink */
+   have it marked another way: --marked, what is under the word (a background), --marked-edge and --marked-ink, and --marked-at,
+   what is under the one being looked at */
 .marked {
   --found-wash: color-mix(in srgb, var(--clay-600) var(--found-light, 9%), transparent);
   border-radius: 4px;
@@ -11,5 +12,6 @@
 /* The one of them being looked at */
 .marked.is-at {
   --found-wash: var(--clay-600);
-  color: var(--on-clay);
+  background: var(--marked-at, var(--marked, var(--found-wash)));
+  color: var(--marked-ink, var(--on-clay));
 }
