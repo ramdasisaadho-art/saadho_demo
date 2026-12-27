@@ -12,7 +12,10 @@ const BACK = 10;
 /** How far the page goes on, once the field is there, before the tags under it are its own no longer, in px. */
 const SUBJECT = 12;
 
-const NONE = {};
+/** Further than this from its line as that is told, in px, the page has been thrown: a word that set off now would have to run after it. */
+const FAR = 24;
+
+const NONE = { gone: {}, thrown: {} };
 
 /**
  * What of the head has gone up into the bar that stays: each by itself, as it comes to where the bar is, so that it is
@@ -22,13 +25,14 @@ const NONE = {};
  *             `position: sticky`), so it doesn't matter how late this is told
  *   subject   the subject that is chosen: the tags right under the field, where it is lit, are going by
  *   ways, years  the language and the length at the end of the count's line; the year over the list
+ * Returns { gone, thrown }: each by these names; and whether it went, or came back, so quickly that it goes by light
  * root:   the head's root. What goes up says so in it, `data-up="ways"`
  * dock:   the field's place, null where the search has none that goes up
  * is:     whether the bar takes them (Bar.takes)
  * asked:  what they stand by, a string: if it changes, they are looked for anew
  */
 export function useGoesUp({ root, dock, is, goesUp, asked }) {
-  const [gone, setGone] = useState(NONE);
+  const [state, setState] = useState(NONE);
   const [layout, setLayout] = useState(0);
   // The header's height, and where in it the bar stands, go with its layout
   useEffect(() => {
@@ -41,13 +45,17 @@ export function useGoesUp({ root, dock, is, goesUp, asked }) {
 
   useEffect(() => {
     if (!is) return;
-    const tell = (name) => (up) => setGone((was) => (Boolean(was[name]) === up ? was : { ...was, [name]: up }));
+    const tell = (name) => (up, by) => setState((was) => (Boolean(was.gone[name]) === up ? was : { gone: { ...was.gone, [name]: up }, thrown: { ...was.thrown, [name]: name === 'field' ? !isDrawn || (!up && by > FAR) : by > FAR } }));
     const bar = getComputedStyle(root.current);
     const foot = Math.max(parseFloat(token('--nav-h')), parseFloat(bar.getPropertyValue('--bar-foot')) || 0);
     const stops = [];
+    let isDrawn = false;
     const watch = (el, name, how) => el && stops.push(watchGone(el, { ...how, tell: tell(name) }));
     if (goesUp) {
-      const top = parseFloat(getComputedStyle(dock.current).top);
+      const { position, top: at } = getComputedStyle(dock.current);
+      // Where nothing draws it together (find-daybreak.css), it goes under the header, and the bar comes as half of it has
+      isDrawn = position === 'sticky';
+      const top = isDrawn ? parseFloat(at) : foot - dock.current.offsetHeight / 2;
       const mark = dock.current.previousElementSibling;
       watch(mark, 'near', { line: top + NEAR, back: BACK });
       watch(mark, 'field', { line: top, back: 1 });
@@ -60,5 +68,5 @@ export function useGoesUp({ root, dock, is, goesUp, asked }) {
     });
     return () => stops.forEach((stop) => stop());
   }, [root, dock, is, goesUp, asked, layout]);
-  return is ? gone : null;
+  return is ? state : NONE;
 }

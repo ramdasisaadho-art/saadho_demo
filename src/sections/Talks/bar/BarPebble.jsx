@@ -3,6 +3,7 @@ import { createPortal, flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
+import { afterTransitions } from '#lib/motion.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
 import { useGoneBy } from '../find/useGoneBy.js';
@@ -70,6 +71,23 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const fieldGone = useGoneBy(head, { ...FIELD, is: search.finds && !search.isBars && !takes?.isField });
   const gone = takes?.isField ? Boolean(takes.field) : (search.finds ? search.isBars || fieldGone : headGone) && !away;
   const on = gone || Boolean(open);
+  // As the head's own field comes to its place this is there in that moment. Thrown past all of it, it comes by light, with
+  // all it says; thrown back, it goes so
+  const [comes, setComes] = useState(null);
+  const [wasOn, setWasOn] = useState(on);
+  if (wasOn !== on) {
+    setWasOn(on);
+    const isThrown = takes?.thrown.field || (on && (takes?.ways || takes?.years));
+    setComes(!takes?.isField ? null : isThrown ? 'light' : 'there');
+  }
+  useEffect(() => {
+    if (comes !== 'light') return;
+    let is = true;
+    afterTransitions(whole.current, (t) => t.transitionProperty === 'opacity').then(() => is && setComes('there'));
+    return () => {
+      is = false;
+    };
+  }, [comes]);
   // The head's own field comes into sight again, by whatever way (the scrollbar, a key): this one gives way to it
   const [wasGone, setWasGone] = useState(gone);
   if (wasGone !== gone) {
@@ -197,7 +215,7 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
       data-written={written || undefined}
       data-turns={turns || undefined}
       data-from-head={takes?.isField || undefined}
-      data-comes={takes?.isField ? 'there' : undefined}
+      data-comes={comes ?? undefined}
       style={{ '--night-of-head': words.daybreak.night }}
       ref={whole}
       inert={!on}
@@ -244,7 +262,7 @@ BarPebble.takes = true;
 
 /** What the head hands over sets off from where it stood, and back again from here (carry.js). */
 function useArrivals(whole, takes, { on, place }) {
-  const { years, ways, subject, from } = takes ?? {};
+  const { years, ways, subject, from, thrown } = takes || {};
   const was = useRef(null);
   useLayoutEffect(() => {
     if (!place || !from) return;
@@ -253,12 +271,14 @@ function useArrivals(whole, takes, { on, place }) {
     // As it comes, what it has already comes with it
     if (!before || !on || !before.on) return;
     Object.entries({ years, ways, subjects: subject }).forEach(([kind, has]) => {
-      if (Boolean(before[kind === 'subjects' ? 'subject' : kind]) === Boolean(has)) return;
+      const name = kind === 'subjects' ? 'subject' : kind;
+      if (Boolean(before[name]) === Boolean(has)) return;
       const there = from(kind);
       const here = whole.current.querySelector(`.pebble__one[data-kind="${kind}"]`);
       if (!there || !here) return;
-      if (has) carry(there, here, { isFree: kind === 'subjects' });
-      else if (kind !== 'subjects') carry(here, there);
+      const isThrown = thrown[name];
+      if (has) carry(there, here, { isFree: kind === 'subjects', isThrown });
+      else if (kind !== 'subjects') carry(here, there, { isThrown });
     });
-  }, [whole, from, place, on, years, ways, subject]);
+  }, [whole, from, place, on, years, ways, subject, thrown]);
 }

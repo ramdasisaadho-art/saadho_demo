@@ -113,7 +113,7 @@ export function FindDaybreak({ list, parts, ...given }) {
   const dock = useRef(null);
   // Gone in, the head has another top, without a field
   const isField = Boolean(Bar.takes && Search.goesUp && !within);
-  const gone = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
+  const { gone, thrown } = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
   const from = useCallback((kind) => root.current.querySelector(`[data-up="${kind}"]`), []);
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
@@ -122,7 +122,8 @@ export function FindDaybreak({ list, parts, ...given }) {
     <div
       className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', Tags.root, Search.root, Filters.root)}
       data-over={over}
-      data-gone={gone ? cx(...Object.keys(gone).filter((name) => gone[name])) : undefined}
+      data-gone={cx(...Object.keys(gone).filter((name) => gone[name])) || undefined}
+      data-thrown={thrown.field || undefined}
       ref={root}
       data-found={cx('plain', Search.onNight && 'night')}
       data-nav={Search.onNight && finds ? 'dark' : undefined}
@@ -195,7 +196,7 @@ export function FindDaybreak({ list, parts, ...given }) {
         onChange={openSheet}
         onNear={search.wake}
         onSearch={seek}
-        takes={gone && { ...gone, subject: gone.subject || !isField || !tagsSay, isField, from }}
+        takes={Boolean(Bar.takes) && { ...gone, thrown, subject: gone.subject || !isField || !tagsSay, isField, from }}
       />
     </div>
   );

@@ -275,9 +275,19 @@
 }
 
 .goes-up .find-daybreak__dock {
-  position: sticky;
-  z-index: var(--z-header);
-  top: calc(var(--bar-mid) - var(--field-h) / 2 + var(--raised));
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Reduced motion, or a browser that can't draw it together: it goes under the header, and the bar comes by light */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goes-up .find-daybreak__dock {
+      position: sticky;
+      z-index: var(--z-header);
+      top: calc(var(--bar-mid) - var(--field-h) / 2 + var(--raised));
+      transition: none;
+    }
+  }
 }
 
 :root:has(.nav:is(.nav--panel, .nav--menu)) .find-daybreak__dock {
@@ -287,6 +297,17 @@
 .find-daybreak__mark {
   height: 1px;
   margin-top: calc(var(--gap) - 1px);
+}
+
+/* …and from far away it comes out of nothing but light */
+.goes-up[data-thrown]:not([data-gone~='field']) .find-daybreak__dock {
+  animation: find-daybreak-light var(--dur) var(--ease-tone);
+}
+
+@keyframes find-daybreak-light {
+  from {
+    opacity: 0;
+  }
 }
 
 /* What has gone up into the bar keeps its room */

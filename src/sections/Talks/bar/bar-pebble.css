@@ -169,6 +169,7 @@
   transition:
     left var(--pace),
     right var(--pace),
+    opacity var(--shows),
     border-color var(--dur) var(--ease-tone);
 }
 
@@ -197,6 +198,12 @@
 
 .pebble[data-comes='there']:not(.is-here) > :is(.pebble__paper, .pebble__line) {
   transition: 0s;
+}
+
+/* The page was thrown past the head, or back: nothing of it changes shape on the way */
+.pebble[data-comes='light'] {
+  --pace: 0s;
+  --shows: var(--dur) var(--ease-tone);
 }
 
 /* ---------- The line: the magnifier, and the words after it (pebble-words.css) ---------- */

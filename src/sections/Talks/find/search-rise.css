@@ -113,60 +113,63 @@
 /* ---------- Up into the bar ----------
    The hand itself draws it together, as it nears the header: its ends come in to the bar's shape, what one may write
    goes, and the magnifier and "Every subject" go with them. Nothing of it is by the clock, so it may stand still anywhere on
-   the way, and turn back (README.md, "From the head into the bar"; usePebbleShape tells --bar-*) */
+   the way, and turn back (README.md, "From the head into the bar"; usePebbleShape tells --bar-*).
+   Reduced motion, or a browser that can't: it stays as it is, and the bar comes in its place by light */
 @supports (animation-timeline: scroll()) {
-  .goes-up .search-rise {
-    /* How far the page is scrolled as it stands in the bar's place, and as it is as narrow: in a header that
-       has the bar in its own line, before it comes to it */
-    --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
-    --drawn: calc(var(--stands) - (var(--nav-h) + 7px - var(--bar-mid)) * 1.2);
-    --from: max(0px, var(--drawn) - 150px);
-    --narrow: calc((var(--wide) - var(--bar-w, 200px)) / 2);
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    .goes-up .search-rise {
+      /* How far the page is scrolled as it stands in the bar's place, and as it is as narrow: in a header that
+         has the bar in its own line, before it comes to it */
+      --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
+      --drawn: calc(var(--stands) - (var(--nav-h) + 7px - var(--bar-mid)) * 1.2);
+      --from: max(0px, var(--drawn) - 150px);
+      --narrow: calc((var(--wide) - var(--bar-w, 200px)) / 2);
+    }
 
-  .goes-up .search-rise,
-  .goes-up .search-rise__glass,
-  .goes-up .search-rise__glass > span::before,
-  .goes-up .search-rise__every::before,
-  .goes-up .search-rise__every .pen-icon,
-  .goes-up :is(.search-rise__line, .search-rise__stop, .search-rise__said, .search-rise__every) {
-    animation: linear both;
-    animation-timeline: scroll(root);
-    animation-range: var(--from) var(--drawn);
-  }
+    .goes-up .search-rise,
+    .goes-up .search-rise__glass,
+    .goes-up .search-rise__glass > span::before,
+    .goes-up .search-rise__every::before,
+    .goes-up .search-rise__every .pen-icon,
+    .goes-up :is(.search-rise__line, .search-rise__stop, .search-rise__said, .search-rise__every) {
+      animation: linear both;
+      animation-timeline: scroll(root);
+      animation-range: var(--from) var(--drawn);
+    }
 
-  .goes-up .search-rise {
-    animation-name: search-rise-aside;
-  }
+    .goes-up .search-rise {
+      animation-name: search-rise-aside;
+    }
 
-  .goes-up .search-rise__glass {
-    animation-name: search-rise-lower;
-  }
+    .goes-up .search-rise__glass {
+      animation-name: search-rise-lower;
+    }
 
-  .goes-up .search-rise__glass > span::before {
-    animation-name: search-rise-in;
-  }
+    .goes-up .search-rise__glass > span::before {
+      animation-name: search-rise-in;
+    }
 
-  .goes-up .search-rise__glass > :last-child::before,
-  .goes-up .search-rise__stop {
-    animation-name: search-rise-back;
-  }
+    .goes-up .search-rise__glass > :last-child::before,
+    .goes-up .search-rise__stop {
+      animation-name: search-rise-back;
+    }
 
-  .goes-up .search-rise__line {
-    animation-name: search-rise-sign;
-  }
+    .goes-up .search-rise__line {
+      animation-name: search-rise-sign;
+    }
 
-  .goes-up .search-rise__every {
-    animation-name: search-rise-word;
-  }
+    .goes-up .search-rise__every {
+      animation-name: search-rise-word;
+    }
 
-  .goes-up .search-rise__every::before,
-  .goes-up [data-bar-signs='2'] .search-rise__every .pen-icon {
-    animation-name: search-rise-goes;
-  }
+    .goes-up .search-rise__every::before,
+    .goes-up [data-bar-signs='2'] .search-rise__every .pen-icon {
+      animation-name: search-rise-goes;
+    }
 
-  .goes-up .search-rise__said {
-    animation-name: search-rise-goes, search-rise-hint;
+    .goes-up .search-rise__said {
+      animation-name: search-rise-goes, search-rise-hint;
+    }
   }
 }
 

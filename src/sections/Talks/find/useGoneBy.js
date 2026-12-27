@@ -24,14 +24,14 @@ export function useGoneBy(ref, { back = 0, goes = false, early = 0, within, is =
 
 /**
  * Tells once an element's foot has gone up over a line, `line` px under the window's top, and once it is `back` px
- * under it again. Returns what stops it.
+ * under it again: tell(gone, by), by: how far it is from there already. Returns what stops it.
  */
 export function watchGone(el, { line, back, tell }) {
   const over = (at, said) => {
-    const watch = new IntersectionObserver(([e]) => said(!e.isIntersecting && e.boundingClientRect.bottom <= at + 1), { rootMargin: `${-at}px 0px 0px 0px` });
+    const watch = new IntersectionObserver(([e]) => said(!e.isIntersecting && e.boundingClientRect.bottom <= at + 1, Math.abs(e.boundingClientRect.bottom - at)), { rootMargin: `${-at}px 0px 0px 0px` });
     watch.observe(el);
     return watch;
   };
-  const watches = [over(line, (up) => up && tell(true)), over(line + back, (up) => !up && tell(false))];
+  const watches = [over(line, (up, by) => up && tell(true, by)), over(line + back, (up, by) => !up && tell(false, by))];
   return () => watches.forEach((watch) => watch.disconnect());
 }

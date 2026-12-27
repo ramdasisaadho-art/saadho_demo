@@ -1,9 +1,7 @@
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 
-/** Further than this from where it is to go, in px, nobody sees where it came from: it only comes by light. */
-const FAR = 220;
-/** …and from as far as this it takes its full time. */
-const LONG = 160;
+/** Further than this from where it is to go, in px, nobody sees where it came from. From nearly as far it takes its full time. */
+const FAR = 160;
 
 const wordOf = (el) => el.querySelector('[data-word]') ?? el;
 const sizeOf = (word) => parseFloat(getComputedStyle(word).fontSize) * (word.offsetWidth ? word.getBoundingClientRect().width / word.offsetWidth : 1);
@@ -19,9 +17,9 @@ const stop = (el) => el.getAnimations({ subtree: true }).forEach((a) => a.id ===
  * first and up last, so it comes to its place from under it, past nothing that stands there already.
  * isFree: nothing stands on its way: it goes straight there.
  * In either, `data-word` marks the word; `data-sign` a sign that stands for it where the bar is narrow.
- * With reduced motion, or from too far away, the one goes by light as the other comes.
+ * isThrown: the page is thrown past it. So, with reduced motion, or from too far away, the one goes by light as the other comes.
  */
-export function carry(from, to, { isFree } = {}) {
+export function carry(from, to, { isFree, isThrown } = {}) {
   const [was, is] = [wordOf(from), wordOf(to)];
   const start = was.getBoundingClientRect();
   const size = sizeOf(was);
@@ -29,14 +27,15 @@ export function carry(from, to, { isFree } = {}) {
   const box = to.getBoundingClientRect();
   const word = is.getBoundingClientRect();
   const down = middle(start) - middle(box);
-  if (prefersReducedMotion() || Math.abs(down) > FAR) {
-    light(to, [0, 1]);
+  if (isThrown || prefersReducedMotion() || Math.abs(down) > FAR) {
+    // It waits until there is room for it
+    light(to, [0, 1], { delay: ms('--dur'), fill: 'backwards' });
     if (start.bottom > 0) light(from, [1, 0]);
     return;
   }
   const by = size / sizeOf(is);
   // A short way takes less time. Added to its own place, which may change meanwhile
-  const part = Math.min(1, Math.abs(down) / LONG);
+  const part = Math.min(1, Math.abs(down) / FAR);
   const pace = { duration: ms('--dur-draw') * (1 - part) + ms('--dur-slow') * part, id: 'carry', composite: 'add' };
   // In the page it comes out over the header's glass
   const put = getComputedStyle(to).position === 'static';
