@@ -13,7 +13,7 @@ import { INDEX, words } from './subjects.js';
 
 /**
  * The menu as its two homes show it: on the paper out of the pill, which grows for it (bar/PebbleSubjects.jsx), and on the
- * night of the talks' head (find/TagsBeads.jsx).
+ * night of the talks' head (find/SearchMenu.jsx).
  * way: 'index', the site's own, or one of the four that were tried beside it;  place, chosen: the state;  go(state): a press;  on: its ground
  */
 export function MenuOnPaper({ way, place = null, chosen = null, on, go }) {

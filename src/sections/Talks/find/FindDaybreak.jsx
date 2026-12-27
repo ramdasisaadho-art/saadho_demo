@@ -10,10 +10,11 @@ import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
 import { useEverySubject } from './useEverySubject.js';
 import { useFocusAlong } from './useFocusAlong.js';
+import { carryWord } from './rowTurns.js';
 import { useGoesUp } from './useGoesUp.js';
 import { usePlaces } from './usePlaces.js';
-import { useRoomOpens } from './useRoomOpens.js';
 import { useSeek } from './useSeek.js';
+import { useUntilFolded } from './useUntilFolded.js';
 import './find-daybreak.css';
 
 /**
@@ -23,8 +24,8 @@ import './find-daybreak.css';
  * was, so no film comes under the finger that pressed. Searching, all of it stays until there is an answer;
  * then the ways to subjects and the films go by light, the sky clears, and what is found comes.
  * With Tags that say themselves what is chosen (Tags.stays) nobody goes in: the head stays as it is.
- * With Tags that open every subject among themselves (Tags.opens) that is no sheet either: the sun sinks as the lines
- * unfold, and the films glide down for them.
+ * With a Search whose own glass grows into every subject (Search.opens) that is no sheet either: it lies over the head and the
+ * films, and nothing else moves.
  * Three parts of it are designs of their own: Tags, Search, Filters (`parts`). What they are given, and what
  * the head promises them: README.md, "Its parts".
  * The rest it is given: README.md.
@@ -37,8 +38,7 @@ export function FindDaybreak({ list, parts, ...given }) {
   const head = useRef(null);
   const field = useRef(null);
   const filters = useRef(null);
-  const lines = useRef(null);
-  const films = useRef(null);
+  const dock = useRef(null);
   const [pressed, hold] = useState(false);
   const finding = search.q !== null;
   const { answered, finds } = search;
@@ -65,9 +65,19 @@ export function FindDaybreak({ list, parts, ...given }) {
   useFocusAlong(head, within ? `${here.name}|${subject?.key ?? ''}` : '');
   useNightfall(head, within && name, finds);
 
-  const every = useEverySubject(Tags.opens, here?.name);
-  useRoomOpens({ lines, follows: films, ground: head, told: `${every?.isOpen}${every?.place}` });
+  const every = useEverySubject(Search.opens, here?.name);
+  const isChoosing = useUntilFolded(dock, Boolean(every?.isOpen));
   const openSheet = (e) => filters.current?.open({ button: e.currentTarget, touch: e.nativeEvent.pointerType === 'touch' });
+  // The field and every subject are two uses of one glass: the one gives it to the other
+  const use = (is) => {
+    if (is) every?.close();
+    hold(is);
+  };
+  const openEvery = (e) => {
+    hold(false);
+    if (finding && !search.q.trim()) search.close();
+    every.toggle(e);
+  };
   const one = saved?.on ? saved : (subject ?? here);
   // …nor is the field in use any longer where the head stays
   const [chosen, setChosen] = useState(one?.name);
@@ -90,13 +100,13 @@ export function FindDaybreak({ list, parts, ...given }) {
     },
     places,
     one,
-    openAll: every?.toggle ?? openSheet,
-    every,
-    lines,
+    openAll: every ? openEvery : openSheet,
+    every: every && { ...every, isShown: isChoosing, chosen: one?.name },
+    carry: (word, layer) => Tags.lit && carryWord(word, () => head.current.querySelector(`[data-part="tags"] :is(${Tags.lit})`), layer),
     field,
     finding,
     held,
-    hold,
+    hold: use,
     seek,
     // A press on the field takes a phone's page; elsewhere nothing changes until a letter is typed
     begin: () => compact && !finding && seek(),
@@ -110,17 +120,18 @@ export function FindDaybreak({ list, parts, ...given }) {
   const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
   const { Bar, reading, way } = useBarContext();
   const root = useRef(null);
-  const dock = useRef(null);
   const fits = useRef(null);
   // Gone in, the head has another top, without a field
   const isField = Boolean(Bar.takes && Search.goesUp && !within);
-  const gone = useGoesUp({ root, dock, fits, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
+  const up = useGoesUp({ root, dock, fits, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
+  // The bar waits for a glass that is open still, or folding
+  const gone = { ...up, field: up.field && !isChoosing };
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', Tags.root, Search.root, Filters.root)}
+      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-thrown={gone.thrown || undefined}
       ref={root}
@@ -181,7 +192,7 @@ export function FindDaybreak({ list, parts, ...given }) {
           </div>
         )}
       </div>
-      <div className="find-daybreak__list container" inert={listGives} ref={films}>
+      <div className="find-daybreak__list container" inert={listGives}>
         <Filters {...at} controllerRef={filters} />
         {list(
           <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,

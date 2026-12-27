@@ -3,26 +3,32 @@ import { byPlace } from '#sections/Talks/find/inPlaces.js';
 import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
 import { PlaceLines } from '#sections/Talks/find/PlaceLines.jsx';
 import { PlaceWords } from '#sections/Talks/find/PlaceWords.jsx';
+import { carryWord } from '#sections/Talks/find/rowTurns.js';
+import { SearchRise } from '#sections/Talks/find/SearchRise.jsx';
 import { TagsBeads } from '#sections/Talks/find/TagsBeads.jsx';
+import { useUntilFolded } from '#sections/Talks/find/useUntilFolded.js';
 import { useSubjects, words } from '../tools/shared/useSubjects.js';
 import './every-subject.css';
 
 const ALL = { language: null, length: null };
 const REST = 'at rest';
+const STILL = () => {};
 /** What is chosen here is one of two: a subject with a bead of its own, or one without. */
 const chosenAs = (key) => (key === 'grief' ? 'Grief chosen' : 'Habits chosen');
 
 /**
- * The site's own parts, given what the talks' head and its bar give them. The sky, which sinks as a place unfolds, is the head's.
- * home: 'beads', the head's row on the night;  'words', the five as plain words on paper, as the study `line` has them;
+ * The site's own parts, given what the talks' head and its bar give them.
+ * home: 'glass', the head's search, whose glass grows into the menu, over its beads;  'words', the five as plain words on paper, as the study `line` has them;
  *       'doors', the pebble's paper: a line to each place, which unfolds. What else that could be: subject-menu
  * isOpen, place, chosen: the state;  go(state): a press
  */
 export function EverySubject({ home, isOpen = false, place = null, chosen = null, go }) {
   const data = useSubjects(null, ALL);
-  const lines = useRef(null);
+  const whole = useRef(null);
+  const field = useRef(null);
   const opener = useRef(null);
-  const from = useRef(0);
+  const byKey = useRef(false);
+  const isShown = useUntilFolded(whole, isOpen);
   const subject = (one) => ({ ...one, on: one.key === chosen, change: {}, link: { href: '#', onClick: (e) => (e.preventDefault(), go(chosenAs(one.key))) } });
   const index = data.places.flatMap(({ topics }) => topics.map((topic) => ({ ...subject(topic), tags: topic.tags.map(subject) })));
   const show = (name) => go(name === place ? 'opened' : name);
@@ -35,30 +41,33 @@ export function EverySubject({ home, isOpen = false, place = null, chosen = null
       </div>
     );
   }
-  if (home !== 'beads') {
+  if (home !== 'glass') {
     return (
       <div className="every-subject every-subject--paper">
         <PlaceDoors places={byPlace(index, words.places)} open={place} show={show} label={words.search.subjects} all={words.subjects.all} />
       </div>
     );
   }
+  const every = {
+    isOpen,
+    isShown,
+    chosen,
+    place,
+    opener,
+    byKey,
+    show,
+    close: () => isOpen && !chosen && go(REST),
+  };
   const toggle = (e) => {
     opener.current = e.currentTarget;
+    byKey.current = !e.detail;
     go(isOpen ? REST : 'opened');
   };
+  const given = { words, index, choose: STILL, search: { q: null, wake: STILL, type: STILL }, one: chosen && data.one(chosen), openAll: toggle, every };
   return (
-    <div className={`every-subject every-subject--beads ${TagsBeads.root}`}>
-      <TagsBeads
-        words={words}
-        standing={words.first.map((key) => subject(data.one(key)))}
-        index={index}
-        everything={{ link: { onClick: (e) => (e.preventDefault(), go(REST)) } }}
-        one={chosen && data.one(chosen)}
-        search={{ q: null }}
-        openAll={toggle}
-        every={{ isOpen, place, opener, from, toggle, show, close: () => !chosen && go(REST) }}
-        lines={lines}
-      />
+    <div className={`every-subject every-subject--glass ${SearchRise.root} ${TagsBeads.root}`} data-part="find" ref={whole}>
+      <SearchRise {...given} places={[]} field={field} hold={STILL} begin={STILL} close={STILL} carry={(word, layer) => carryWord(word, () => whole.current.querySelector(TagsBeads.lit), layer)} />
+      <TagsBeads {...given} everySaid standing={words.first.map((key) => subject(data.one(key)))} everything={{ link: { onClick: (e) => (e.preventDefault(), go(REST)) } }} />
     </div>
   );
 }

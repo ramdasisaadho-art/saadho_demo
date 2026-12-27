@@ -4,9 +4,19 @@
   width: min(100%, 900px);
 }
 
-.every-subject--beads {
+/* What the head says of its search and its beads (find-daybreak.css), with the room the menu grows into */
+.every-subject--glass {
   --night: var(--night-painted);
-  padding-top: var(--open);
+  --field-h: 52px;
+  --title-h: 0px;
+  --gap: 0px;
+  --sky: var(--unfold);
+  container-type: inline-size;
+  min-height: 480px;
+}
+
+.every-subject--glass > .tags-beads {
+  margin-top: var(--open);
 }
 
 .every-subject--words {
