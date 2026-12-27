@@ -10,6 +10,10 @@ import './related-measure.css';
 // and the rest of the name
 const LEADING_FIGURE = /^(\d[\d.,]*)\s+(\S.*)$/;
 
+/* TODO(component, mid): all nine designs in this folder write the same words by hand: SectionHead, the paragraphs of
+   `body`, in six of them the note between; and at the end of the link its title, text and label with the arrow. Their
+   stylesheets share 15 to 38 lines, two by two. Make RelatedWords.jsx and RelatedLink.jsx here with a stylesheet each,
+   and keep in every design only how its picture and its words stand. */
 /**
  * Related as a measure: the path to another page told by how long it is, in type alone. The
  * words, then the page they point to with no photograph: where its name opens with a figure,

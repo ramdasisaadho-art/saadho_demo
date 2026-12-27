@@ -5,6 +5,9 @@ import { AskedFilm } from '#studies/talk/AskedFilm.jsx';
 import { useAsked } from '#studies/talk/useAsked.js';
 import './asked-paper.css';
 
+/* TODO(component, low): AskedFlames.jsx is the same list, button and unfolding paper, and 26 lines of the two stylesheets
+   are equal; they differ in the sign (a flame before, a pen after) and the type. studies/talk/AskedVoice.jsx is a third.
+   One AskedList with `look`, and a small stylesheet for each look, is enough. */
 /** The questions as leaves of paper, each folded to its question; pressed, it unfolds to its film. As AskedFlames. */
 export function AskedPaper({ asked }) {
   const { open, partsOf } = useAsked();

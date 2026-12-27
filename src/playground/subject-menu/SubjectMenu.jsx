@@ -12,6 +12,10 @@ const DOOR = '.subject-menu__door';
 /** The hand has to rest on a topic this long before its subjects come, so that one may cross others on the way to them. */
 const RESTS = 90;
 
+/* TODO(component, mid): the site took one of these ways and it lives on as sections/Talks/find/PlaceDoors.jsx and
+   PlaceTopics.jsx; the others here are still drawn by this copy (topics, subjects, one by one; some 50 equal lines of
+   CSS). Export the topic and the subject from PlaceTopics.jsx and draw all ways with them, each way a class;
+   useOpenPlace.js is there for what useOneByOne does. */
 /**
  * The five places, each a line that unfolds to its topics and their subjects; one is open at a time. What each way of
  * laying them out has of its own is one stylesheet (menu-<way>.css); the rest is here and in subject-menu.css.

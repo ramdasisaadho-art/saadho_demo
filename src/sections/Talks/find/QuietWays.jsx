@@ -7,6 +7,10 @@ import { useDismiss } from '#lib/hooks.js';
 import { Ways } from './Ways.jsx';
 import './quiet-ways.css';
 
+/* TODO(component, mid): its button is EveryWord.jsx written again: the same pen of 13px, gap, 44px, inks, `is-set` and
+   turned sign (every-word.css, quiet-ways.css); only the turn's time differs. Use <EveryWord isOpen={open} isSet={isSet}>
+   with `ref` and `aria-controls` let through. The same button is written by hand in ../bar/SearchOnPaper.jsx
+   (`on-paper__narrow`) and in studies/talks/FindPoem, FindLeaf and FindCorner. */
 /**
  * The language and the length, seldom wanted, behind one quiet word at the end of the count's line.
  * A press lays them over the list, under the line, as wide as what is around it (the nearest
