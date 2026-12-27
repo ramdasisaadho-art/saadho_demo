@@ -16,7 +16,7 @@ const hush = (over) => [over?.ready, over?.finished].forEach((promise) => promis
     ever shown, so not only as it is shown. */
 // TODO(motion, low): fault: "All talks" on a talk's page leaves an error in the console of /talks: "InvalidStateError: Transition was aborted because of invalid state. ViewTransition opt-in disabled". Chrome
 // begins the way over and gives it up, as the page that comes has not agreed to it; that page has a `document.activeViewTransition` too, and there nobody hushes it. Put COMES in the head of every page
-// that a talk's page leads to (tried by hand: the error is gone). It is needless once /talks has the rule itself (the TODO in way-over.css, which the owner has decided).
+// that a talk's page leads to (tried by hand: the error is gone). It is needless once /talks has the rule itself (the TODO in way-over.css, which is decided).
 export const COMES = `{ const hush = ${hush}; hush(document.activeViewTransition); addEventListener('pagereveal', (e) => hush(e.viewTransition), { once: true }); }`;
 
 const pictureOf = (pathname) => {
