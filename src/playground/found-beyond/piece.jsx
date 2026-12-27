@@ -72,7 +72,7 @@ export default {
     paper: 'Under each film hangs a slip of paper with the words that were found. Press it and it grows into a sheet, with every place in the talk.',
     thread: 'The words that were found are larger than the title: you read why it was found first, and what it is second. Only what is below moves as it opens.',
   },
-  tile: { height: 660 },
+  tile: { width: 1130, height: 660 },
   uses: { room: '/study/talks?found=room', stage: '/study/talks?found=stage' },
   on: ['paper'],
   states: {

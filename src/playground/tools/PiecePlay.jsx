@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { link, withChanges, write } from './address.js';
 import { Alternatives } from './Alternatives.jsx';
 import { CloseUp } from './CloseUp.jsx';
@@ -68,6 +68,12 @@ export function PiecePlay({ piece, part, address, where }) {
 
 function Head({ piece, part }) {
   const { name, about, page, pieces } = part;
+  const tabs = useRef(null);
+  // The one it is stays in sight where they are more than fit
+  useEffect(() => {
+    const now = tabs.current?.querySelector('[aria-current]');
+    if (now) tabs.current.scrollLeft = now.offsetLeft + now.offsetWidth / 2 - tabs.current.clientWidth / 2;
+  }, [piece]);
   const hrefOf = ({ name: other, homes }) => withChanges(`/playground/${other}`, { page: homes[0].startsWith(`${page}/`) ? null : page });
   return (
     <header className="piece__head">
@@ -75,7 +81,7 @@ function Head({ piece, part }) {
       <h1 className="t-title-s" tabIndex={-1}>{name}</h1>
       <p className="piece__about t-body-s">{piece.about ?? about}</p>
       {pieces.length > 1 && (
-        <nav className="piece__tabs" aria-label={`Made for ${name}`}>
+        <nav className="piece__tabs" ref={tabs} aria-label={`Made for ${name}`}>
           {pieces.map((one) => (
             <a key={one.name} className="piece__tab t-body-s" {...link(hrefOf(one))} aria-current={one === piece ? 'page' : undefined}>
               {one.tab}{isNew(one) && <span className="playground__new t-meta"> new</span>}

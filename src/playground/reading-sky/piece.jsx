@@ -64,7 +64,7 @@ export default {
     quiet: 'Only the sentence he says, with the one before and the one after, small and pale. The least to read.',
   },
   uses: { flow: '/talks/the-mask-has-become-your-identity', times: '/study/talks/the-mask-has-become-your-identity?read=sky-times' },
-  tile: { state: 'playing' },
+  tile: { state: 'playing', width: 1130 },
   on: ['paper'],
   states: {
     'on the page': { second: HERE },
