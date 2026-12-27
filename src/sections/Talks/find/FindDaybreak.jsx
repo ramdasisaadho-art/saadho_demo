@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
+import { useBarContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { say } from '#lib/talks/tell.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
@@ -9,6 +10,7 @@ import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
 import { useEverySubject } from './useEverySubject.js';
 import { useFocusAlong } from './useFocusAlong.js';
+import { useGoesUp } from './useGoesUp.js';
 import { usePlaces } from './usePlaces.js';
 import { useRoomOpens } from './useRoomOpens.js';
 import { useSeek } from './useSeek.js';
@@ -106,13 +108,23 @@ export function FindDaybreak({ list, parts, ...given }) {
   // The keyboard has left the field, with Enter or for a talk that was found
   useEscape(finding && !every?.isOpen, at.close);
   const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
+  const { Bar, reading, way } = useBarContext();
+  const root = useRef(null);
+  const dock = useRef(null);
+  // Gone in, the head has another top, without a field
+  const isField = Boolean(Bar.takes && Search.goesUp && !within);
+  const { gone, thrown } = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
+  const from = useCallback((kind) => root.current.querySelector(`[data-up="${kind}"]`), []);
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', Tags.root, Search.root, Filters.root)}
+      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', Tags.root, Search.root, Filters.root)}
       data-over={over}
+      data-gone={cx(...Object.keys(gone).filter((name) => gone[name])) || undefined}
+      data-thrown={thrown.field || undefined}
+      ref={root}
       data-found={cx('plain', Search.onNight && 'night')}
       data-nav={Search.onNight && finds ? 'dark' : undefined}
       style={{ '--night': words.daybreak.night, '--valley': `url(${words.daybreak.painting.src})` }}
@@ -130,6 +142,9 @@ export function FindDaybreak({ list, parts, ...given }) {
             <Title is={!within} said={stays && subject ? say(words.titleOn, { subject: subject.name }) : null} className="find-daybreak__title">
               {saved?.on && !stays ? saved.name : words.heads.title}
             </Title>
+          </div>
+          <span className="find-daybreak__mark" />
+          <div className="find-daybreak__dock container" ref={dock}>
             <div className="find-daybreak__search" data-part="search">
               <Search {...at} {...forSearch} />
             </div>
@@ -170,7 +185,7 @@ export function FindDaybreak({ list, parts, ...given }) {
       <div className="find-daybreak__list container" inert={listGives} ref={films}>
         <Filters {...at} controllerRef={filters} />
         {list(
-          <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
+          <Line {...at} up={gone} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
         )}
       </div>
       <StayingBar
@@ -181,6 +196,7 @@ export function FindDaybreak({ list, parts, ...given }) {
         onChange={openSheet}
         onNear={search.wake}
         onSearch={seek}
+        takes={Boolean(Bar.takes) && { ...gone, thrown, subject: gone.subject || !isField || !tagsSay, isField, from }}
       />
     </div>
   );
