@@ -7,7 +7,8 @@ const HAND = ['pointermove', 'pointerdown', 'wheel', 'focusin'];
 /**
  * Whether one only listens: nothing has been touched for a while, so what is pressed may go to rest. A hand, a key or the
  * keyboard's place brings it back. A pointer on the film is the player's own: nothing is heard from there.
- * A press while it rests only brings it back: a finger has no other way to, and nobody presses what isn't seen.
+ * A finger's press while it rests only brings it back: it has no other way to, and nobody presses what isn't seen. A mouse that presses
+ * without having moved lies where it pressed before, and means it: he goes on, or is stopped, at once.
  * sheet: a ref to what is watched;  isOn: it may rest at all (the film plays)
  */
 export function useHandAtRest(sheet, isOn) {
@@ -33,7 +34,7 @@ export function useHandAtRest(sheet, isOn) {
       }, REST_MS);
     };
     let onlyWakes = false;
-    const pressed = () => (onlyWakes = isResting);
+    const pressed = ({ pointerType }) => (onlyWakes = isResting && pointerType !== 'mouse');
     const clicked = (e) => {
       if (onlyWakes) e.stopPropagation();
       onlyWakes = false;
