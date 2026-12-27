@@ -140,9 +140,6 @@
   --mist-fade: var(--carousel-icon);
 }
 
-/* TODO(perf, mid): the mist is moved by animating `mask-position` of a three-layer mask on a row-wide element (see `carousel-mist-drift` below) with the row's scroll as timeline:
-   mask-position is not run by the compositor, so the element is painted again on every scrolled step of the row, at a few hundred by 1,000px. Draw the wisps (mist.webp) on a
-   child that is as wide as the reach and move that with `translate`, keep only the two static fades as the mask of the parent: the same look, and the move costs no paint. */
 .list-carousel__mist {
   --mist-wisps: url('../../../assets/paintings/mist.webp') 38% 50% / calc(var(--carousel-icon) * 4.5) auto repeat-x;
   --mist-ends: linear-gradient(90deg, transparent, #000 var(--mist-fade), #000 calc(100% - var(--mist-fade)), transparent);
