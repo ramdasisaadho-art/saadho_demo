@@ -1,0 +1,401 @@
+/* The room in which a talk is read (Room.jsx): the film, the row at its foot, the words, and the valley under them all.
+   From the window's head to its foot: --top, the film, the row (--row), the words (--words), the pale sky over the peaks
+   (--clear, where the way back stands), and the valley from its peaks down (--land). The film takes what the rest leaves it.
+   A design sets
+     --words      how much room its words have
+     --words-w    how wide they are; as wide as the film without it
+     --rest       how far down that room the lit sentence rests, where they flow */
+.reading-sky {
+  --top: max(24px, env(safe-area-inset-top, 0px));
+  --row: 74px;
+  --words: 176px;
+  --clear: 32px;
+  /* How far down their room the field that finds stands */
+  --field-at: 0px;
+  --land: clamp(21dvh, 13vw, 26dvh);
+  /* At the film's sides: room for the way out */
+  --aside: 62px;
+  --film-h: min(9 / 16 * (100vw - 2 * var(--aside)), 100dvh - var(--top) - var(--row) - var(--over, 0px) - var(--words) - var(--clear) - var(--land));
+  --film-w: calc(16 / 9 * var(--film-h));
+  --row-w: var(--film-w);
+  --words-w: var(--film-w);
+  --peaks: calc(100dvh - var(--top) - var(--film-h) - var(--row) - var(--over, 0px) - var(--words) - var(--clear));
+  /* Not even by script, as something is brought into sight, may the hills under its foot move the sheet */
+  overflow: clip;
+
+  /* The painting: its shape, how far down it its peaks begin, what of it stands in the middle, and how much of it there is
+     between its peaks and the window's foot */
+  --shape: calc(840 / 2880);
+  --begins: 0.25;
+  --middle: 0.52;
+  --shows: 0.72;
+  --high: max(100vw * var(--shape), var(--peaks) / var(--shows));
+  --across: calc(var(--high) / var(--shape));
+}
+
+.reading-sky__valley {
+  bottom: calc(var(--peaks) - (1 - var(--begins)) * var(--high));
+  left: clamp(100vw - var(--across), 50vw - var(--middle) * var(--across), 0px);
+  width: var(--across);
+  translate: 0 calc(3vh * var(--motion));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--dawns) var(--ease-fold);
+}
+
+/* Its own sky is paler, for the words; its foot runs out into the paper */
+[data-sky='valley'] > .reading-sky__valley {
+  mask-image: linear-gradient(transparent 4%, rgb(0 0 0 / 0.3) 16%, #000 28%, #000 84%, transparent 99%);
+}
+
+/* The hills come slowest: they are far */
+.reading.is-open > .reading-sky__valley {
+  translate: none;
+  transition:
+    opacity calc(1.5 * var(--dur-bloom)) var(--ease-tone),
+    translate calc(2 * var(--dur-bloom)) var(--ease-settle);
+}
+
+.reading-sky__all {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 'film' var(--film-h) 'row' var(--row) 'over' var(--over, 0px) 'words' calc(var(--words) + var(--clear)) / minmax(0, 1fr);
+  align-content: start;
+  justify-items: center;
+  padding-top: var(--top);
+}
+
+.reading-sky__film {
+  grid-area: film;
+  width: var(--film-w);
+  border-radius: var(--corner);
+  box-shadow: var(--lies);
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* Its shadow comes as it does */
+.is-open .reading-sky__film {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-bloom);
+}
+
+/* ---------- What is pressed ----------
+   It is ink, as quiet as the words around it; the one accent is the ring's, and while he speaks the word's that he says. Both go over
+   softly, by numbers (skies.css): a pointer is near (--reading-sky-near), he speaks (--reading-sky-speaks) */
+@property --reading-sky-near {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --reading-sky-speaks {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:is(.reading-sky__row .word-button, .reading-sky__arrow, .reading-sky__leave) {
+  color: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-near)), var(--quiet));
+}
+
+:is(.reading-sky__row .word-button, .reading-sky__arrow) {
+  transition: --reading-sky-near var(--dur) var(--ease-tone);
+}
+
+.reading-sky__row {
+  grid-area: row;
+  display: grid;
+  /* Its sides are as wide as each other, whatever stands there: the ring is always in the middle */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: var(--row-w);
+  container-type: inline-size;
+}
+
+/* From the film's left edge: the letters stand on it, and their room to press goes beyond */
+.reading-sky__for-words {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+}
+
+/* The sign itself begins at the film's edge, not its box; and once its field is open it stays as lit as under a pointer */
+.reading-sky__find {
+  translate: -1.5px 0;
+}
+
+.reading-sky__find[aria-expanded='true'] {
+  --reading-sky-near: 1;
+}
+
+.reading-sky__hold {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* While he speaks the accent is the word's */
+.reading-sky .reading__hold {
+  --size: 48px;
+  --ring: color-mix(in srgb, color-mix(in srgb, var(--lit) 62%, var(--ground)) calc(100% * var(--reading-sky-speaks)), var(--sign));
+  --bead: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-speaks)), var(--sign));
+  transition: --reading-sky-speaks var(--dur-bloom) var(--ease-tone);
+}
+
+.reading-sky.is-playing .reading__hold {
+  --reading-sky-speaks: 1;
+}
+
+/* To the film's right edge: as it counts it grows into the room at its left, and nothing moves */
+.reading-sky__time {
+  justify-self: end;
+  /* Figures stand low in their line: on one middle with the ring */
+  translate: 0 -1px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reading-sky__now {
+  color: var(--read);
+}
+
+.reading-sky__of::before {
+  content: '/';
+  margin-inline: 0.36em;
+  opacity: 0.6;
+}
+
+.reading-sky__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The keyboard's ring is round there, and keeps clear of the one that plays */
+.reading-sky__arrow:focus-visible {
+  outline-offset: -5px;
+  border-radius: 50%;
+}
+
+.reading-sky__arrow .icon-arrow {
+  width: 21px;
+  height: 14px;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.reading-sky__arrow--before .icon-arrow {
+  scale: -1 1;
+}
+
+/* Nothing further that way: it stays where it is, paler */
+.reading-sky__arrow[aria-disabled] {
+  cursor: default;
+}
+
+.reading-sky__arrow[aria-disabled] .icon-arrow {
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  :is(.reading-sky__row .word-button, .reading-sky__arrow:not([aria-disabled]), .reading-sky__leave):hover {
+    --reading-sky-near: 1;
+  }
+
+  .reading-sky__arrow:not([aria-disabled]):hover {
+    --lean: 1;
+  }
+}
+
+.reading-sky__arrow:not([aria-disabled]):active {
+  --push: 1;
+}
+
+.reading-sky__leave {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: 14px;
+}
+
+/* ---------- The words ---------- */
+.reading-sky__words {
+  grid-area: words;
+  position: relative;
+  width: var(--words-w);
+  min-height: 0;
+  /* As the sheet opens, once the film is nearly there */
+  transition: opacity var(--dur-slow) var(--ease-tone) 320ms;
+}
+
+/* They go before the sheet does, and aren't seen in the page's words */
+.reading:not(.is-open) :is(.reading-sky__words, .reading-sky__over) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.reading-sky__room {
+  position: relative;
+  height: 100%;
+}
+
+/* The field that finds stands at their head, and they go a little lower for it */
+.reading-sky__field {
+  position: absolute;
+  inset: var(--field-at) 0 auto;
+  z-index: 1;
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+
+/* In the sky between the words and the peaks */
+.reading-sky__back {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  height: var(--clear);
+  pointer-events: none;
+}
+
+.reading-sky__back > button {
+  min-height: 44px;
+  padding: 0 18px;
+  /* It brings a little of the ground along, over whatever is behind it */
+  background: radial-gradient(closest-side, var(--ground) 45%, transparent);
+  color: var(--sign);
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .reading-sky__back > button:hover {
+    color: var(--sign-lit);
+  }
+}
+
+/* Words that flow through their room come up out of the valley's sky and go again under the row.
+     --head-room   how far down the first of them begins: where the lit one rests, if a design doesn't say otherwise
+     --fades       where they have come up to full ink from its upper edge;  --gone: where they are gone at its foot
+     --holds       how far down, as a part of it, they are in full ink: the lit one, if it is so long, rests higher so as to end there */
+.reading-sky__room--flows {
+  --head-room: calc(var(--rest) * 100cqh);
+  --foot-room: calc((1 - var(--rest)) * 100cqh - 2.4em);
+  --by: 0;
+  --goes: calc(var(--holds, 0.66) * 100%);
+  /* At their sides there is room for what hangs there: the sign that shares one, and its time */
+  --bleed: 24px;
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+  container-type: size;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 var(--fades, 17%), #000 var(--goes), transparent var(--gone, 92%));
+}
+
+/* The way back, or the field, has its own room there */
+.reading-sky__words:has(.reading-sky__back > button) > .reading-sky__room--flows {
+  --goes: calc(100% - var(--clear) - 70px);
+  --gone: calc(100% - var(--clear) - 8px);
+}
+
+.is-finding .reading-sky__room--flows {
+  mask-image: linear-gradient(transparent calc(var(--field-at) + 52px), #000 calc(var(--field-at) + 64px), #000 var(--goes), transparent var(--gone, 94%));
+}
+
+.reading-sky__room--flows::-webkit-scrollbar {
+  display: none;
+}
+
+/* Where the row is short the magnifier says it alone */
+@container (width < 560px) {
+  .reading-sky__find {
+    min-width: 44px;
+  }
+
+  .reading-sky__find .word-button__words {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* On a phone there is room for one thing at each side: the other language stands at the right edge, and the ring's bead alone says where he
+   is. Where there is no other language, the time does, without its end */
+@container (width < 440px) {
+  .reading-sky__for-words {
+    display: contents;
+  }
+
+  .reading-sky__find {
+    justify-self: start;
+  }
+
+  .reading-sky__row .reading__other {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  .reading-sky__hold {
+    grid-area: 1 / 2;
+  }
+
+  .reading-sky__time {
+    grid-area: 1 / 3;
+  }
+
+  .reading-sky__for-words:has(.reading__other) ~ .reading-sky__time,
+  .reading-sky__of {
+    display: none;
+  }
+}
+
+/* ---------- A phone ----------
+   The film goes from edge to edge, as on the page, under the way out */
+@media (max-width: 599px) {
+  .reading-sky {
+    --aside: 0px;
+    --top: calc(56px + env(safe-area-inset-top, 0px));
+    --row-w: calc(100vw - 48px);
+    --words-w: calc(100vw - 48px);
+    --land: 20dvh;
+    /* All that the others leave */
+    --words: calc(100dvh - var(--top) - 9 / 16 * 100vw - var(--row) - var(--over, 0px) - var(--clear) - var(--land));
+    --middle: 0.655;
+  }
+
+  .reading-sky__leave {
+    top: calc(6px + env(safe-area-inset-top, 0px));
+    right: 6px;
+  }
+}
+
+/* ---------- A low window, a phone on its side ----------
+   The film at the left with its row, the words beside it, the valley under both */
+@media (min-width: 600px) and (max-height: 619px) {
+  .reading-sky {
+    --top: max(16px, 4dvh);
+    --between: clamp(20px, 3vw, 44px);
+    --land: 14dvh;
+    --clear: 28px;
+    --film-h: min(9 / 16 * 50vw, 100dvh - var(--top) - var(--row) - var(--land) - var(--clear));
+    --words: calc(var(--film-h) + var(--row) - var(--over, 0px));
+    --words-w: min(100vw - var(--film-w) - var(--between) - 2 * var(--aside), 560px);
+    --peaks: var(--land);
+  }
+
+  .reading-sky__all {
+    grid-template: 'film over' var(--over, 0px) 'film words' calc(var(--film-h) - var(--over, 0px)) 'row words' var(--row) '. words' var(--clear) / auto auto;
+    column-gap: var(--between);
+    justify-content: center;
+  }
+
+  .reading-sky__film {
+    height: var(--film-h);
+  }
+}

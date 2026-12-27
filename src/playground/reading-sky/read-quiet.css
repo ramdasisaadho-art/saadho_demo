@@ -39,8 +39,8 @@
 }
 
 /* Turned to while he is elsewhere */
-.read-quiet__said .sentence {
-  --sentence-ink: var(--read);
+.read-quiet__said {
+  --sentence-full: 1;
 }
 
 .read-quiet__line {

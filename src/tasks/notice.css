@@ -1,0 +1,53 @@
+/* A few words low on the page (Notice.jsx): under the lines at the left, beside what was just pressed, where they cover nothing of
+   the task; in a narrow window over its foot */
+.notice {
+  position: fixed;
+  z-index: var(--z-tabbar);
+  bottom: 10px;
+  left: 14px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  width: calc(var(--beside) - 28px);
+  pointer-events: none;
+}
+
+.notice__one {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 22px;
+  pointer-events: auto;
+  transition: opacity var(--dur-slow) var(--ease-tone), translate var(--dur-slow) var(--ease);
+}
+
+@starting-style {
+  .notice__one {
+    opacity: 0;
+    translate: 0 calc(10px * var(--motion));
+  }
+}
+
+.notice__one:has(.notice__press) {
+  padding-right: 6px;
+}
+
+.notice__press {
+  --step: 32px;
+  flex: none;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  color: var(--ochre-soft);
+}
+
+@media (max-width: 700px) {
+  .notice {
+    right: 14px;
+    bottom: calc(var(--foot) + 12px);
+    justify-items: end;
+    width: auto;
+  }
+}

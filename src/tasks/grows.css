@@ -1,0 +1,37 @@
+/* A field as high as its words (Grows.jsx): the same words lie unseen under it, and make the room */
+.grows {
+  display: grid;
+  max-height: var(--grows-most, 40dvh);
+  overflow-y: auto;
+}
+
+.grows::after {
+  content: attr(data-words);
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+
+.grows::after,
+.grows > textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: var(--grows-pad, 10px 16px);
+  font: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+
+.grows > textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  resize: none;
+  overflow: hidden;
+}
+
+.grows > textarea::placeholder {
+  color: var(--ink-3);
+}

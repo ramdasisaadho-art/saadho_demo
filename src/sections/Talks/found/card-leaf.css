@@ -4,9 +4,19 @@
   --end-room: 4.6rem;
 }
 
+/* What was found stands apart from the title, or the two run into one another */
+.card-leaf .face-rises__slot {
+  margin-top: 12px;
+}
+
 .card-leaf .face__title .marked {
   /* The brush's line lies closer under larger letters */
   background-position: 0 96%;
+}
+
+/* …and clear of the smaller ones, as far under them as the one "Details" has */
+.card-leaf .t-body-s .marked {
+  padding-bottom: 2px;
 }
 
 .card-leaf__shut {

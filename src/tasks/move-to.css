@@ -1,0 +1,54 @@
+/* To another tab by hand (MoveTo.jsx) */
+.move-to {
+  position: relative;
+  margin-left: auto;
+}
+
+.move-to__press {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.move-to .move-to__press > .chevron {
+  translate: 0 2px;
+  rotate: -45deg;
+}
+
+.move-to__places {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  min-width: 11rem;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  transition: opacity var(--dur) var(--ease-tone), translate var(--dur) var(--ease);
+}
+
+@starting-style {
+  .move-to__places {
+    opacity: 0;
+    translate: 0 calc(6px * var(--motion));
+  }
+}
+
+.move-to__place {
+  width: 100%;
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.move-to__place:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.move-to__place:focus-visible {
+  outline-offset: -2px;
+}

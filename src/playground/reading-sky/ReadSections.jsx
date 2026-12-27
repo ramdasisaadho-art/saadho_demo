@@ -4,9 +4,9 @@ import { cx } from '#lib/cx.js';
 import { timeOf } from '#lib/talks/tell.js';
 import { GivesWay } from './GivesWay.jsx';
 import { inBothLights } from './lights.jsx';
-import { Room } from './Room.jsx';
-import { Said } from './Said.jsx';
-import { atRest, useFlow } from './useFlow.js';
+import { Room } from '#components/talks/read/sheet/Room.jsx';
+import { Said } from '#components/talks/read/sheet/Said.jsx';
+import { atRest, useFlow } from '#components/talks/read/sheet/useFlow.js';
 import { sectionOf, sectionsOf } from './sectionsOf.js';
 import './read-sections.css';
 
