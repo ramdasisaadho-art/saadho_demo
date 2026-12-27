@@ -88,6 +88,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 
 - One component, one file, one stylesheet it imports itself, after the shared components it uses.
   A file never styles another component or reaches into it: pass refs and callbacks.
+- A shared component's own size and spacing are written `:where(.name)`: in the built site its
+  sheet can come after the sheet of whoever uses it (not in `make dev`), and a plain class would then win.
 - Look in `src/components` and `src/sections/parts` before writing anything. Extend with a prop
   rather than copy. The same thing looks and behaves the same everywhere.
 - Marks, rules, arrows and icons are drawn with the logo's brush (`components/icons`), never a CSS
