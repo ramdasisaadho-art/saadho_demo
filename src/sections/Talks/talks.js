@@ -4,7 +4,8 @@ import { paintingNamed } from '#lib/images.js';
 import { subjectOf } from '#lib/talks/address.js';
 import { checkFirst } from '#lib/talks/check.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
-import { talksForPage, textForSearch } from '#lib/talks/load.js';
+import { listedTalks } from '#lib/talks/listed.js';
+import { textForSearch } from '#lib/talks/load.js';
 
 /** How many talks the page is built with: the newest large, and twelve. The rest are fetched. */
 const FIRST = 13;
@@ -65,7 +66,7 @@ export const talks = {
     if (unknown.length) throw new Error(unknown.join('\n'));
 
     const entries = await getCollection('talks');
-    const all = talksForPage(entries);
+    const all = await listedTalks(entries);
     const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
     const chosen = subjectOf(topics, page.subject);
     const on = all.filter((talk) => passes(talk, chosen));
