@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { Button } from '#components/Button.jsx';
 import { say } from '#lib/talks/tell.js';
-import { nextOf, stepTo } from '#studies/talks/rests/steps.js';
-import { TheEnd } from '#studies/talks/rests/TheEnd.jsx';
+import { nextOf, stepTo } from '#sections/Talks/more/rests/steps.js';
+import { TheEnd } from '#sections/Talks/more/rests/TheEnd.jsx';
 import { DownArrow } from './DownArrow.jsx';
 import { useWhenSeen } from './useWhenSeen.js';
 import './foot-vessels.css';

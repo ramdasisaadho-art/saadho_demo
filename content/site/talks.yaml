@@ -112,7 +112,7 @@ more:
   monthOlder: A month older
   from: You are in {time}
 
-# The foot of the list that goes on by itself and then rests, being tried (src/studies/talks/MoreRests.jsx). Drafts
+# The foot of the list that goes on by itself and then rests (src/sections/Talks/more/MoreRests.jsx). Drafts
 foot:
   # Over the name of what comes next, large: "October", or "2025"
   onTo: Go on to

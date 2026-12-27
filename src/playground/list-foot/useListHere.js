@@ -5,7 +5,7 @@ import { startAt, timesOf } from '#lib/talks/times.js';
 import { useLeap } from '#sections/Talks/more/useLeap.js';
 import { useListGrown } from '#sections/Talks/more/useListGrown.js';
 import { useAllTalks, useTexts } from '#sections/Talks/useTalksData.js';
-import { stepTo } from '#studies/talks/rests/steps.js';
+import { stepTo } from '#sections/Talks/more/rests/steps.js';
 
 /** How many talks a press adds. */
 const STEP = 12;

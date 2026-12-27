@@ -15,6 +15,7 @@ import { SearchNight } from '#sections/Talks/find/SearchNight.jsx';
 import { BarStrip } from '#sections/Talks/find/StayingBar.jsx';
 import { TagsPlaces } from '#sections/Talks/find/TagsPlaces.jsx';
 import { MoreButton } from '#sections/Talks/more/MoreButton.jsx';
+import { MoreYears } from '#sections/Talks/more/MoreYears.jsx';
 import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
@@ -84,7 +85,6 @@ import { FindLeaf } from './talks/FindLeaf.jsx';
 import { FindLine, FindLineTitle } from './talks/FindLine.jsx';
 import { FindPoem } from './talks/FindPoem.jsx';
 import { MoreMala } from './talks/MoreMala.jsx';
-import { MoreRests } from './talks/MoreRests.jsx';
 import { MoreThread } from './talks/MoreThread.jsx';
 import { SearchPaper } from './talks/SearchPaper.jsx';
 import { TagsStill } from './talks/TagsStill.jsx';
@@ -184,9 +184,8 @@ export const STUDIES = {
     },
     // How one goes on through the list: { More }, given what src/sections/Talks/more/README.md says
     more: {
-      // The page's chapters, and a foot that goes on by itself and then rests, at the name of what comes next: October, or
-      // 2025. Under it every year, and the months still to come
-      rests: { More: MoreRests },
+      // The same chapters, and a plain button at their foot. The page's own before `rests`
+      years: { More: MoreYears },
       // A button at its foot that adds the next, and how many of all are on show. The page's own before `years`
       button: { More: MoreButton },
       // The years on a thread down the list's edge, a bead on it where one is

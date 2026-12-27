@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { FootRests } from '#studies/talks/rests/FootRests.jsx';
-import { RestMarks } from '#studies/talks/rests/RestMarks.jsx';
+import { FootRests } from '#sections/Talks/more/rests/FootRests.jsx';
+import { RestMarks } from '#sections/Talks/more/rests/RestMarks.jsx';
 import { FootMist } from './FootMist.jsx';
 import { FootMonths } from './FootMonths.jsx';
 import { FootOfList } from './FootOfList.jsx';
@@ -28,7 +28,7 @@ export default {
     vessels: 'A vessel for each year fills',
   },
   shows: '.foot-of-list__foot > *',
-  uses: { rests: '/study/talks?more=rests' },
+  uses: { rests: '/talks' },
   on: ['paper'],
   states: {
     'at rest': { shown: 13 },

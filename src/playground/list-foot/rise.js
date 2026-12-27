@@ -1,5 +1,5 @@
 import { ms, token } from '#lib/motion.js';
-import { travels } from '#studies/talks/rests/leaf.js';
+import { travels } from '#sections/Talks/more/rests/leaf.js';
 
 /** Row after row the films rise a little way out of the paper, by light. after: how long the first waits, ms */
 export function rise(articles, after = 0) {
