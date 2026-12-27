@@ -72,6 +72,8 @@ const LATIN_VOWELS = [[/aa+/g, 'A'], [/ee+|ii+/g, 'I'], [/oo+|uu+/g, 'U'], [/ay$
 function latinSound(word, more) {
   const made = builder();
   const parts = word.replace(/c+h(c*h)*/g, (all) => (all.length > 3 || all === 'cch' ? 'chch' : 'ch')).replace(/x/g, 'ks').replace(/^gn|jn/g, 'gy')
+    // Hindi has no such spelling: without the v "quitting" would be कोटिंग
+    .replace(/qu(?=[aeiou])/g, 'kv')
     // A y before a vowel is a consonant ("dhyan"), elsewhere a vowel or part of one ("hriday", "energy")
     .replace(/y(?=[aeiou])/g, 'Y')
     .match(/[aeiouy]+|[ckgjtdpbs]h|[a-z]|Y|[0-9]/g) ?? [];
