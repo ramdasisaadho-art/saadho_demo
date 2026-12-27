@@ -9,6 +9,9 @@ const UNDER = 26;
 /** …and how much further down it must be before it is back, so that a page at rest there doesn't turn to and fro. */
 const BACK = 10;
 
+/** How far the page goes on, once the field is there, before the tags under it are its own no longer, in px. */
+const SUBJECT = 12;
+
 const NONE = {};
 
 /**
@@ -17,9 +20,9 @@ const NONE = {};
  *   near      the field is about to come there
  *   field     the search's field, and "Every subject" with it. It stands there from the moment it comes to it (its
  *             `position: sticky`), so it doesn't matter how late this is told
- *   subject   the subject that is chosen: the tags, where it is lit, have gone by
+ *   subject   the subject that is chosen: the tags right under the field, where it is lit, are going by
  *   ways, years  the language and the length at the end of the count's line; the year over the list
- * root:   the head's root. What goes up says so in it, `data-goes="ways"`
+ * root:   the head's root. What goes up says so in it, `data-up="ways"`
  * dock:   the field's place, null where the search has none that goes up
  * is:     whether the bar takes them (Bar.takes)
  * asked:  what they stand by, a string: if it changes, they are looked for anew
@@ -48,11 +51,11 @@ export function useGoesUp({ root, dock, is, goesUp, asked }) {
       const mark = dock.current.previousElementSibling;
       watch(mark, 'near', { line: top + NEAR, back: BACK });
       watch(mark, 'field', { line: top, back: 1 });
+      watch(mark, 'subject', { line: top - SUBJECT, back: SUBJECT / 2 });
     }
-    watch(root.current.querySelector('[data-goes="subject"]'), 'subject', { line: foot + UNDER, back: BACK });
     ['ways', 'years'].forEach((name) => {
       // What it stands in, for it isn't in its place itself while it is on its way there
-      const el = root.current.querySelector(`[data-goes="${name}"]`)?.parentElement;
+      const el = root.current.querySelector(`[data-up="${name}"]`)?.parentElement;
       watch(el, name, { line: foot + UNDER + (el?.offsetHeight ?? 0) / 2, back: BACK });
     });
     return () => stops.forEach((stop) => stop());

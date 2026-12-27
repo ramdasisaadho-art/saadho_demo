@@ -2,9 +2,12 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 
 /** Further than this from where it is to go, in px, nobody sees where it came from: it only comes by light. */
 const FAR = 220;
+/** …and from as far as this it takes its full time. */
+const LONG = 160;
 
 const wordOf = (el) => el.querySelector('[data-word]') ?? el;
 const sizeOf = (word) => parseFloat(getComputedStyle(word).fontSize) * (word.offsetWidth ? word.getBoundingClientRect().width / word.offsetWidth : 1);
+const shownSign = (el) => [...el.querySelectorAll('[data-sign]')].find((sign) => sign.getClientRects().length);
 const middle = ({ top, height }) => top + height / 2;
 const light = (el, values, options) => el.animate({ opacity: values }, { duration: ms('--dur'), easing: token('--ease-tone'), id: 'carry', ...options });
 const stop = (el) => el.getAnimations({ subtree: true }).forEach((a) => a.id === 'carry' && a.cancel());
@@ -14,10 +17,11 @@ const stop = (el) => el.getAnimations({ subtree: true }).forEach((a) => a.id ===
  * sets off from where `from` stands, as large as it is there, and goes to its own place. Both are laid out all the
  * time; which of them is seen is the CSS's. Turned back halfway, it sets off from where it is just then. It goes along
  * first and up last, so it comes to its place from under it, past nothing that stands there already.
+ * isFree: nothing stands on its way: it goes straight there.
  * In either, `data-word` marks the word; `data-sign` a sign that stands for it where the bar is narrow.
  * With reduced motion, or from too far away, the one goes by light as the other comes.
  */
-export function carry(from, to) {
+export function carry(from, to, { isFree } = {}) {
   const [was, is] = [wordOf(from), wordOf(to)];
   const start = was.getBoundingClientRect();
   const size = sizeOf(was);
@@ -31,24 +35,26 @@ export function carry(from, to) {
     return;
   }
   const by = size / sizeOf(is);
-  const [x = 0, y = 0] = getComputedStyle(to).translate.split(' ').map((n) => parseFloat(n) || 0);
-  const pace = { duration: ms('--dur-slow'), id: 'carry' };
+  // A short way takes less time. Added to its own place, which may change meanwhile
+  const part = Math.min(1, Math.abs(down) / LONG);
+  const pace = { duration: ms('--dur-draw') * (1 - part) + ms('--dur-slow') * part, id: 'carry', composite: 'add' };
   // In the page it comes out over the header's glass
   const put = getComputedStyle(to).position === 'static';
   if (put) to.style.position = 'relative';
   to.style.zIndex = token('--z-header');
-  const along = to.animate([{ translate: `${x + start.left - box.left - (word.left - box.left) * by}px ${y}px`, scale: by, transformOrigin: '0 50%', offset: 0 }], { ...pace, easing: token('--ease') });
-  to.animate([{ transform: `translateY(${down / by}px)`, transformOrigin: '0 50%', offset: 0 }], { ...pace, easing: token('--ease-unfold') });
+  to.style.transformOrigin = '0 50%';
+  const along = to.animate({ transform: [`translateX(${start.left - box.left - (word.left - box.left) * by}px) scale(${by})`, 'none'] }, { ...pace, easing: token('--ease') });
+  to.animate({ transform: [`translateY(${down / by}px)`, 'none'] }, { ...pace, easing: token(isFree ? '--ease' : '--ease-unfold') });
   along.finished.then(
     () => {
-      to.style.zIndex = '';
+      to.style.zIndex = to.style.transformOrigin = '';
       if (put) to.style.position = '';
     },
     () => {},
   );
-  const [saysNow, signs] = [is.closest('[data-short]') && to.querySelector('[data-sign]'), from.querySelector('[data-sign]')];
-  if (saysNow) {
+  const sign = shownSign(to);
+  if (sign) {
     light(is, [1, 0], { duration: pace.duration * 0.6 });
-    light(saysNow, [0, 1], { duration: pace.duration });
-  } else if (signs && was.closest('[data-short]')) light(to, [0, 1]);
+    light(sign, [0, 1], { duration: pace.duration });
+  } else if (shownSign(from)) light(to, [0, 1]);
 }

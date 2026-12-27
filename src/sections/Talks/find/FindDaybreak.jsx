@@ -111,9 +111,10 @@ export function FindDaybreak({ list, parts, ...given }) {
   const { Bar, reading, way } = useBarContext();
   const root = useRef(null);
   const dock = useRef(null);
-  const isField = Boolean(Bar.takes && Search.goesUp);
+  // Gone in, the head has another top, without a field
+  const isField = Boolean(Bar.takes && Search.goesUp && !within);
   const gone = useGoesUp({ root, dock, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
-  const from = useCallback((kind) => root.current.querySelector(`[data-goes="${kind}"]`), []);
+  const from = useCallback((kind) => root.current.querySelector(`[data-up="${kind}"]`), []);
   const Inside = Tags.Inside ?? SubjectWords;
   const Line = Filters.Line ?? FiltersLine;
 
@@ -183,7 +184,7 @@ export function FindDaybreak({ list, parts, ...given }) {
       <div className="find-daybreak__list container" inert={listGives} ref={films}>
         <Filters {...at} controllerRef={filters} />
         {list(
-          <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
+          <Line {...at} up={gone} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
         )}
       </div>
       <StayingBar
@@ -194,7 +195,7 @@ export function FindDaybreak({ list, parts, ...given }) {
         onChange={openSheet}
         onNear={search.wake}
         onSearch={seek}
-        takes={gone && { ...gone, isField, from }}
+        takes={gone && { ...gone, subject: gone.subject || !isField || !tagsSay, isField, from }}
       />
     </div>
   );

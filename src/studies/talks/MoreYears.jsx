@@ -83,7 +83,7 @@ function Years({ words, times, link, read, className, said, goes, children }) {
   }, [open]);
   return (
     <span className="more-years__open" ref={whole}>
-      <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} data-goes={goes ? 'years' : undefined} onClick={() => setOpen(!open)}>
+      <button type="button" className={className} ref={button} aria-expanded={open} aria-controls={id} data-up={goes ? 'years' : undefined} onClick={() => setOpen(!open)}>
         {said && <span className="visually-hidden">{said}. </span>}
         {children}
         <PenIcon name="down" />

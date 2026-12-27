@@ -291,8 +291,9 @@
 
 /* What has gone up into the bar keeps its room */
 [data-gone~='field'].goes-up .find-daybreak__dock,
-[data-gone~='ways'] [data-goes='ways'],
-[data-gone~='years'] [data-goes='years'] {
+[data-gone~='subject'] [data-up='subjects'],
+[data-gone~='ways'] [data-up='ways'],
+[data-gone~='years'] [data-up='years'] {
   opacity: 0;
   pointer-events: none;
 }

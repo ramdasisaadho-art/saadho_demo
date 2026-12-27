@@ -12,10 +12,11 @@ import './quiet-ways.css';
  * A press lays them over the list, under the line, as wide as what is around it (the nearest
  * positioned element). Once something is set, that is the word.
  * Before it, the reader's own list, once there is one.
- * words, saved, ways, choose: the head's own (README.md)
+ * words, saved, ways, choose: the head's own (README.md);  isUp: the word has gone up into the bar (useGoesUp)
  */
-export function QuietWays({ words, saved, ways, choose }) {
+export function QuietWays({ words, saved, ways, choose, isUp }) {
   const [open, setOpen] = useState(false);
+  if (isUp && open) setOpen(false);
   const id = useId();
   const whole = useRef(null);
   const button = useRef(null);
@@ -30,7 +31,7 @@ export function QuietWays({ words, saved, ways, choose }) {
     <div className="quiet-ways" ref={whole}>
       <SavedWord saved={saved} />
       {ways.length > 0 && (
-        <button type="button" className={cx('quiet-ways__open t-body-s', isSet && 'is-set')} aria-expanded={open} aria-controls={id} data-goes="ways" onClick={() => setOpen(!open)} ref={button}>
+        <button type="button" className={cx('quiet-ways__open t-body-s', isSet && 'is-set')} aria-expanded={open} aria-controls={id} data-up="ways" onClick={() => setOpen(!open)} ref={button}>
           {saidOf(ways, words)}
           <PenIcon name="down" />
         </button>

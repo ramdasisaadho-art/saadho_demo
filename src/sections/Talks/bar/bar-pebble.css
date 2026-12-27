@@ -46,8 +46,8 @@
   --ground: var(--paper-sheet);
   --edge: transparent;
   --sooner: 0ms;
-  /* How long it waits for the head to have left */
-  --late: 80ms;
+  /* It waits for the head to have left */
+  --shows: var(--dur-draw) var(--ease-tone) 80ms;
   /* The most it could ever show, in px: Safari goes wrong between two clips that are part of a height in % */
   --whole: 2000px;
   /* What moves the paper: folding; the words on it go first */
@@ -119,7 +119,7 @@
   transition:
     clip-path var(--pace),
     background-color var(--dur) var(--ease-tone),
-    opacity var(--dur-draw) var(--ease-tone) var(--late),
+    opacity var(--shows),
     visibility 0s;
 }
 
@@ -192,7 +192,7 @@
 
 /* Come to by the head's own field it is there in that moment, as that is gone from the same place */
 .pebble[data-comes='there'] {
-  --late: 0s;
+  --shows: 0s;
 }
 
 .pebble[data-comes='there']:not(.is-here) > :is(.pebble__paper, .pebble__line) {
@@ -218,7 +218,7 @@
 .pebble.is-here > .pebble__line {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--dur-draw) var(--ease-tone) var(--late);
+  transition: opacity var(--shows);
 }
 
 .pebble.is-here > .pebble__line :is(button, a) {

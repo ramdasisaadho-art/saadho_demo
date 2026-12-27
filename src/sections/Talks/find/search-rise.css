@@ -161,7 +161,7 @@
   }
 
   .goes-up .search-rise__every::before,
-  .goes-up:is([data-bar-signs='2'], [data-bar-signs='3']) .search-rise__every .pen-icon {
+  .goes-up [data-bar-signs='2'] .search-rise__every .pen-icon {
     animation-name: search-rise-goes;
   }
 

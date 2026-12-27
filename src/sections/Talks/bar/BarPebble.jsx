@@ -257,7 +257,7 @@ function useArrivals(whole, takes, { on, place }) {
       const there = from(kind);
       const here = whole.current.querySelector(`.pebble__one[data-kind="${kind}"]`);
       if (!there || !here) return;
-      if (has) carry(there, here);
+      if (has) carry(there, here, { isFree: kind === 'subjects' });
       else if (kind !== 'subjects') carry(here, there);
     });
   }, [whole, from, place, on, years, ways, subject]);
