@@ -4,6 +4,7 @@
      quiet            the others, and what is pressed;  read: all of them, while someone reads elsewhere or looks for a word
      sign, sign-lit   the one accent: the word he says, the ring at rest, a way back;  under the pointer
      now              the light on what is being said;  wash: how much of one a word found has
+     lamp, gold       the light round the play button, in which its stroke begins;  the bead on it
    There are five lights, the moments of the valley's evening (../valley/hours.js): data-sky (the sheet's `sky`) says which it is, and
    changes as the painting's ground does. What is written is seen through, so that it is as far from its ground all the way from one to
    the next. The nearer the ground comes to the middle between ink and cream, the more there is of what is quiet, and the less colour in the
@@ -46,6 +47,18 @@
   initial-value: transparent;
 }
 
+@property --reading-lamp {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --reading-gold {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 @property --reading-now {
   syntax: '<color>';
   inherits: true;
@@ -68,6 +81,8 @@
   --reading-read: color-mix(in srgb, var(--ink) 89%, transparent);
   --reading-sign: var(--clay-600);
   --reading-sign-lit: var(--clay-700);
+  --reading-lamp: var(--ochre);
+  --reading-gold: var(--pigment-gold);
   /* Morning light on the paper */
   --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
   --reading-wash: 9%;
@@ -81,6 +96,8 @@
   --reading-read: color-mix(in srgb, var(--ink) 92%, transparent);
   --reading-sign: var(--clay-700);
   --reading-sign-lit: var(--ink);
+  --reading-lamp: var(--pigment-gold);
+  --reading-gold: color-mix(in srgb, var(--pigment-gold) 76%, var(--clay-600));
   --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
   --reading-wash: 14%;
 }
@@ -93,6 +110,8 @@
   --reading-read: var(--shade);
   --reading-sign: color-mix(in srgb, var(--clay-700) 40%, var(--shade));
   --reading-sign-lit: var(--shade);
+  --reading-lamp: var(--ochre);
+  --reading-gold: color-mix(in srgb, var(--pigment-gold) 72%, var(--cream-light));
   --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
   --reading-wash: 18%;
 }
@@ -107,6 +126,8 @@
   --reading-read: var(--on-dark);
   --reading-sign: color-mix(in srgb, var(--pigment-gold) 35%, var(--cream-light));
   --reading-sign-lit: var(--cream-light);
+  --reading-lamp: var(--ochre);
+  --reading-gold: var(--pigment-gold);
   --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
   --reading-wash: 10%;
 }
@@ -119,6 +140,8 @@
   --reading-read: color-mix(in srgb, var(--on-dark) 86%, transparent);
   --reading-sign: var(--ochre);
   --reading-sign-lit: var(--cream-light);
+  --reading-lamp: var(--ochre);
+  --reading-gold: var(--pigment-gold);
   --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
   /* A word found is gold, and needs none */
   --reading-wash: 0%;
@@ -137,7 +160,7 @@
   --inks-turn: var(--dur-bloom) var(--ease-tone);
   --light-turns:
     --reading-ground var(--inks-turn), --reading-wash var(--inks-turn), --reading-now var(--inks-turn), --reading-lit var(--inks-turn), --reading-quiet var(--inks-turn),
-    --reading-read var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn);
+    --reading-read var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn), --reading-lamp var(--inks-turn), --reading-gold var(--inks-turn);
 }
 
 /* Ink gives way to cream, and cream to ink, quickly: halfway there is nothing to be read */

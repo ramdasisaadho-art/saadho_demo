@@ -6,6 +6,7 @@
 .reading {
   --falls: var(--dur-bloom);
   --dawns: calc(var(--dur-bloom) * 0.85);
+  --lingers: 0s;
   --corner: 10px;
   /* Its colours: skies.css */
   /* The film's shadow on the paper: warm, and close under it */
@@ -23,8 +24,17 @@
   /* Paper over paper: the page's words go first, then these come, and the same way back */
   transition:
     var(--light-turns),
-    opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) var(--dur-quick),
-    visibility 0s var(--dawns);
+    opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) calc(var(--dur-quick) + var(--lingers)),
+    visibility 0s calc(var(--dawns) + var(--lingers));
+}
+
+/* Who leaves by night goes out into the day: the light comes up first (useRoomLight.js), and the sheet goes as it is there */
+.reading[data-sky='rose'] {
+  --lingers: calc(0.5 * var(--dur-bloom));
+}
+
+.reading:is([data-sky='violet'], [data-sky='night']) {
+  --lingers: var(--dur-bloom);
 }
 
 /* The paper's grain, as long as there is light to see it by. A painting that is the sheet's own ground lies under it */
@@ -98,7 +108,8 @@
   --size: 52px;
   --ring: var(--sign);
   --mark: var(--lit);
-  --glow: var(--ochre);
+  --glow: var(--reading-lamp);
+  --pigment-gold: var(--reading-gold);
   --disc: transparent;
   flex: none;
 }

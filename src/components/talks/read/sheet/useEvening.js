@@ -168,7 +168,7 @@ function restOf(el) {
 const headerOver = (y) => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) - y);
 
 /** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
-    scroll(), once the night is gone, as a scroll bar may come with it. */
+    scroll(), once the night is gone, as a scroll bar may come with it, and the browser's own bar is the page's again. */
 function holdPage(apart) {
   const root = document.documentElement;
   const wide = root.clientWidth;
@@ -197,11 +197,11 @@ function holdPage(apart) {
   return {
     reach() {
       off.forEach((el) => (el.inert = false));
-      if (theme) theme.content = day;
     },
     scroll() {
       root.style.overflow = '';
       document.body.style.paddingRight = '';
+      if (theme) theme.content = day;
     },
   };
 }
