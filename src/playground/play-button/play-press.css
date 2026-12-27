@@ -1,0 +1,156 @@
+/* What the five play buttons have in common (PlayPress.jsx). The parent sets where it stands, how large it is (--size, 44 to
+   72px) and its colours, by the names PlayRing has for them: --ring, --mark, --bead, --glow, --disc.
+   A button says how its light stands: --held (0 to 1, by state), --light-room (how far it goes beyond the button) */
+@property --play-press-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.play-press {
+  /* A breath, in and out: his while he speaks; and before there is a voice, one once in a while */
+  --breath: 9s;
+  --invites: 14s;
+  /* How softly the light comes to stillness */
+  --stills: 1800ms;
+  --runs: running;
+  /* Its colours, where the parent gives none: clay on paper, and the light of a lamp */
+  --line: var(--ring, var(--clay-600));
+  --drawn: var(--mark, var(--clay-700));
+  --light: var(--bead, var(--line));
+  --lamp: var(--glow, var(--ochre));
+  --shine: color-mix(in oklab, var(--lamp), var(--pigment-gold) 50%);
+  --held: 0;
+  --light-room: 46%;
+  --goes: --play-press-at 0s;
+  position: relative;
+  width: var(--size, 52px);
+  height: var(--size, 52px);
+  border-radius: 50%;
+  /* A sign is drawn as a ground, which a chosen contrast would take away */
+  forced-color-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.play-press:focus-visible {
+  border-radius: 50%;
+}
+
+:where(.play-press) span {
+  position: absolute;
+  inset: 0;
+}
+
+/* To another place in the talk it goes softly; as the talk goes on it is only put there. A button's own transitions begin with this one */
+.play-press.is-led {
+  --goes: --play-press-at calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold);
+}
+
+/* ---------- The light behind it ---------- */
+.play-press__light,
+.play-press__breath {
+  opacity: var(--held);
+  pointer-events: none;
+  transition: opacity var(--stills) var(--ease-tone);
+}
+
+.play-press__breath {
+  opacity: 0;
+}
+
+:is(.play-press__light, .play-press__breath)::before,
+.play-press__ripple {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--light-room));
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--shine) 30%, transparent),
+    color-mix(in srgb, var(--shine) 23%, transparent) 40%,
+    color-mix(in srgb, var(--shine) 10%, transparent) 66%,
+    color-mix(in srgb, var(--shine) 3%, transparent) 86%,
+    transparent
+  );
+}
+
+.play-press__breath::before {
+  opacity: 0;
+  animation: play-press-invites var(--invites) var(--ease-tone) infinite paused;
+}
+
+.play-press.is-playing .play-press__breath,
+.play-press:not(.is-begun) .play-press__breath {
+  opacity: 1;
+}
+
+.play-press.is-playing .play-press__breath::before {
+  animation-name: play-press-breath;
+  animation-duration: var(--breath);
+}
+
+.play-press:is(.is-playing, :not(.is-begun)) .play-press__breath::before {
+  animation-play-state: var(--runs);
+}
+
+/* Nothing runs where it isn't seen */
+.play-press.is-away,
+[inert] .play-press {
+  --runs: paused;
+}
+
+@keyframes play-press-breath {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.94;
+  }
+  45% {
+    opacity: 1;
+    scale: calc(0.94 + 0.12 * var(--motion));
+  }
+}
+
+@keyframes play-press-invites {
+  0%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.9;
+  }
+}
+
+.play-press__ripple {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Near, and pressed ---------- */
+.play-press__sign {
+  transition: scale var(--dur-release) var(--ease);
+}
+
+.play-press:active .play-press__sign {
+  scale: calc(1 - 0.07 * var(--motion));
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) {
+  .play-press:hover .play-press__light {
+    transition-duration: var(--dur-slow);
+  }
+}
+
+.play-press:active .play-press__light {
+  transition-duration: var(--dur-press);
+}
+
+/* Reduced motion: what turns or travels is at its new place at once and comes up in its light (PlayPress.jsx); the
+   breath is a light that is held */
+@media (prefers-reduced-motion: reduce) {
+  .play-press__breath::before {
+    opacity: 0.45;
+  }
+}
