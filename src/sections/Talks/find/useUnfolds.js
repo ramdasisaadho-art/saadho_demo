@@ -6,8 +6,9 @@ import { paceOf } from '#lib/pace.js';
 const AWAY = 140;
 /** What was opened stands at least this far from the edges of what it slides in, in px. */
 const CLEAR = 14;
-/** What comes beside those that go aside begins so many px before they are clear of it: it isn't seen yet in its first moment. */
-const SOONER = 16;
+/** What comes beside those that go aside begins so many px before they are clear of it: they have gone those before it is light
+    enough to be seen, and the side isn't left empty for longer. */
+const SOONER = 34;
 
 /**
  * As one of several parts unfolds and another folds, what stands under them glides to its new place from where it is
@@ -69,8 +70,6 @@ export function useUnfolds(whole, { follows, told }) {
       while (room && !was.parts.has(partOf(room))) room = room.parentElement.closest('[data-unfolds]');
       return room;
     };
-    /* TODO(code, mid): in the menu of every subject the right side stays empty for about half a second after a press: its lines wait until the names are wholly clear of the room (SOONER is
-       only 16px), and --comes-wait and --comes-step come on top. Let the first line come when the names are clear of that line's own words, or raise SOONER, and look at it at a tenth of the speed. */
     /** How far the names have to have gone aside until they are clear of a room beside them: 0 to 1 */
     const clear = (room) => {
       const { left } = room.getBoundingClientRect();
