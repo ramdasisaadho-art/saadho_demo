@@ -20,7 +20,8 @@ The class goes in the JSX. The serif names and speaks; the sans is read and pres
 | a quote; who said it | `t-statement-m`; `t-author` | `Quote` has both |
 | a note under a call, a hint, a field's name | `t-body-s`, `t-meta` | 15 |
 
-Hindi beside a role: `t-hindi`. A colour is never part of a role.
+Hindi: a passage is `t-hindi` beside its role, with a line height of `--type-hindi-lh` (1.7). A name or a question in Hindi keeps its
+role and takes `--type-hindi-line-lh` (1.5), on `:lang(hi)`. There is no third. A colour is never part of a role.
 
 ## What lies between what
 
@@ -44,6 +45,23 @@ The page's margin is `--gutter`, a line of reading `--measure`, a card's margin 
 In `src/sections/parts`: `Section` (ground, room, column), `SectionHead` (label, title, mark, line), `section-item.css`
 (label, name, words), `section-text.css` (a run of paragraphs), `quiet-card.css`, `SectionCta` (the call and its line).
 In `src/components`: `Quote`. In `src/forms`: `UnfoldSheet`, whose `--form-*` gaps every form shares.
+
+## What always comes together
+
+| What it is | Write |
+| --- | --- |
+| the least a finger finds | `min-height: var(--tap)`; a sign alone, `width` too |
+| the grey flash under a finger | nothing: it is off for the whole page (`base.css`) |
+| the keyboard's ring | nothing: it comes by itself, clay, and gold on a dark ground. Round another part than the one that has the focus: `outline: var(--focus-ring)` and its offset. In another colour: `outline-color` alone |
+| a scrolled box that shows no bar | the class `no-bar`, in the JSX |
+| a card on the page; lifted, or over others | `box-shadow: var(--shadow-card)`; `--shadow-card-lift` |
+| a dark chip on a photograph | `background: var(--frost-dark)` with `backdrop-filter: var(--frost-dark-filter)`, words in `--cream-light` |
+| a press sinking in | `var(--press)`; where the change has a curve already, `transition-duration: var(--dur-press)` |
+| words giving way before others come | `var(--dur-go)` |
+| a sheet, or a pill that opens | `var(--unfold)`, `var(--fold)`; where it goes a long way, `var(--widen)` |
+
+Curves: `--ease` for what moves, `--ease-tone` for light and colour, `--ease-calm` for ink and colour that spreads, `--ease-unfold` and
+`--ease-fold` for sheets, `--ease-spring` for a small drawn thing that springs back. A value only one component needs stays in it.
 
 ## Mahashivratri's own
 
