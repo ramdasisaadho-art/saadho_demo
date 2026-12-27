@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
 import { SwapWords } from '#components/talks/SwapWords.jsx';
 import { stillOf } from '#components/talks/TalkStill.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
+import { BySelfSwitch } from '../BySelfSwitch.jsx';
 import { partOf } from './becomes.js';
 import { lands, leaves } from './leaves.js';
 import { endAll } from './leaf.js';
@@ -21,13 +21,13 @@ import './foot-rests.css';
 const SOON = 6;
 
 /**
- * By itself, year after year. Before one comes to the foot the next films stand there. Where a year ends the list has a
- * threshold: the name of what comes next, large, which is what one presses; left alone, the line under it fills, and it opens
- * by itself. A year's name goes from there to its place over its films. Whoever is quicker than the films come, or has them come
- * only when asked, finds a month's name there, which opens in the same way. Under it the years, as pages are, and the months of
- * that year that come after it: a press begins there, and the name pressed goes to its place too.
- * bySelf: { isOn, set(boolean), waits }, whether they come by themselves, and that they don't just now, for it isn't the list
- *         that is looked at; left out, they never do, and nothing is said of it
+ * The list's foot, a threshold: the name of what comes next, a month's or a year's, large. It waits for a press, opens at once,
+ * and the name goes from there to its place over its films. Under it the years, as pages are, and the months of that year that come
+ * after it: a press begins there, and the name pressed goes to its place too. Last a switch, for whoever would have the films come
+ * by themselves: from then on the next ones stand there before one gets to the foot, year after year (useBySelf.js), and it is met
+ * only as one comes up to it from the footer.
+ * bySelf: { isOn, set(boolean), waits }, whether they come by themselves, and that they don't just now, for what is found stands
+ *         there instead of the list; left out, they never do, and nothing is said of it
  * What else it is given: src/sections/Talks/more/README.md
  */
 export function FootRests({ bySelf, ...way }) {
@@ -39,16 +39,15 @@ export function FootRests({ bySelf, ...way }) {
 
   // How many stood there before the last that came by themselves
   const [had, setHad] = useState(null);
-  const comes = (how) => {
-    setHad(end);
-    older({ to, bySelf: true, ...how });
-  };
-  // Not while they are still being fetched: they would come when one stands there already
   const areHere = all.length >= total;
-  const { counts, press, line, hand } = useBySelf(foot, {
-    isOn: Boolean(bySelf?.isOn && !bySelf.waits && older && areHere),
-    brings: next?.begins ? null : () => comes(),
-    opens: () => comes({ inSight: true }),
+  useBySelf(foot, {
+    isOn: Boolean(bySelf?.isOn && !bySelf.waits && older && !isComing),
+    brings: ({ inSight }) => {
+      // As long as they are being fetched only whoever stands at the foot is told that they come
+      if (!areHere && !inSight) return;
+      setHad(end);
+      older({ to, bySelf: true, inSight });
+    },
   });
   const rest = next && !next.begins ? year.at + year.count - end : 0;
   useWholeRow(foot, older && areHere && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${talks[0]?.id} ${end} ${areHere}`);
@@ -56,6 +55,11 @@ export function FootRests({ bySelf, ...way }) {
     if (isComing) return;
     setHad(null);
     older({ to });
+  };
+  // Turned on, it goes on from there at once, as at a press, and takes the keyboard along
+  const turn = (isOn) => {
+    bySelf.set(isOn);
+    if (isOn) goOn();
   };
 
   // Of a time further off, the name pressed goes to its place over the films by itself
@@ -111,16 +115,13 @@ export function FootRests({ bySelf, ...way }) {
   return (
     <div ref={foot} className="foot-rests-place">
       {!older ? <TheEnd {...way} link={goes} isAll={!narrowed} /> : (
-        <div className="foot-rests" data-part="more" data-counts={counts || undefined} ref={up} {...hand}>
-          <button type="button" className="foot-rests__press" ref={press} onClick={goOn} aria-busy={isComing || undefined}>
+        <div className="foot-rests" data-part="more" ref={up}>
+          <button type="button" className="foot-rests__press" onClick={goOn} aria-busy={isComing || undefined}>
             <span className="foot-rests__light" />
             {next && <span className="foot-rests__on t-body-s"><SwapWords words={words.foot.onTo} others={words.foot.coming} isOther={isComing} centred /></span>}
             {next && <span className="foot-rests__name t-display" data-becomes="name">{nameOf(next.time)}</span>}
             {!next && <span className="t-heading-l"><SwapWords words={words.list.more} others={words.foot.coming} isOther={isComing} centred /></span>}
-            <span className="foot-rests__rule" data-becomes="rule">
-              <Ornament name="rule-l" stretch />
-              <span className="foot-rests__fills" {...line}><Ornament name="rule-l" stretch /></span>
-            </span>
+            <span className="foot-rests__rule" data-becomes="rule"><Ornament name="rule-l" stretch /></span>
             <span className="foot-rests__count t-meta">
               {!next ? say(words.list.shown, { n: end, all: total }) : next.begins ? say(words.more.talks, { n: year.count }) : say(words.foot.inYear, { n: end - year.at, all: year.count, year: year.key })}
             </span>
@@ -129,10 +130,7 @@ export function FootRests({ bySelf, ...way }) {
           {next && <MonthsRow year={year} after={next.month} words={words} link={goes} className="foot-rests__months" />}
           {bySelf && (
             <div className="foot-rests__self">
-              <button type="button" role="switch" aria-checked={bySelf.isOn} aria-label={words.foot.bySelf} className="foot-rests__switch t-meta" onClick={() => bySelf.set(!bySelf.isOn)}>
-                <span className="foot-rests__sign"><PenIcon name="pause" /><PlayIcon /></span>
-                <SwapWords words={words.foot.bySelf} others={words.foot.notBySelf} isOther={!bySelf.isOn} />
-              </button>
+              <BySelfSwitch isOn={bySelf.isOn} set={turn} words={words} />
             </div>
           )}
         </div>

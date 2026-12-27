@@ -5,9 +5,6 @@
 }
 
 .foot-rests {
-  /* How long the threshold is left alone before it opens by itself, and how soon after one has come that begins */
-  --count: 1.5s;
-  --count-after: 0.3s;
   display: grid;
   justify-items: center;
   padding-top: var(--section-head-gap);
@@ -67,53 +64,6 @@
 .foot-rests__rule .ornament {
   width: 100%;
   height: 8px;
-}
-
-/* The moment before it opens by itself (useBySelf.js): the line is pale, and fills from its beginning until it is as it was;
-   behind the name the light comes up. Broken off, it is again what it was. Reduced motion: it fills by light, where it is */
-.foot-rests__rule > .ornament {
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
-.foot-rests__fills {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(-4px calc(100% * var(--motion)) -4px 0);
-  opacity: 0;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    clip-path 0s var(--dur);
-}
-
-.foot-rests[data-counts] {
-  .foot-rests__rule > .ornament {
-    opacity: 0.26;
-  }
-
-  .foot-rests__fills {
-    clip-path: inset(-4px 0);
-    opacity: 1;
-    transition: clip-path var(--count) var(--ease-tone) var(--count-after);
-  }
-
-  .foot-rests__light {
-    opacity: 0.9;
-    scale: 1;
-    transition-duration: calc(var(--count-after) + var(--count));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .foot-rests[data-counts] .foot-rests__fills {
-    transition: opacity var(--count) var(--ease-tone) var(--count-after);
-  }
-}
-
-/* A finger has no way to say that it is on its way to the switch */
-@media (hover: none) {
-  .foot-rests {
-    --count: 2.2s;
-  }
 }
 
 .foot-rests__count {
@@ -188,8 +138,8 @@
   width: 100%;
 }
 
-/* As one comes to it the name is there; the light comes up behind it, the line is drawn, and the times follow, line by line
-   (useComesUp.js) */
+/* As one comes to it the name is there with its line, at rest: nothing of it looks as if it had begun by itself. The light comes up
+   behind it, and the times follow, line by line (useComesUp.js) */
 .foot-rests > :not(.foot-rests__press) {
   transition:
     opacity var(--dur-slow) var(--ease-tone) calc(var(--after) * 5 * var(--stagger)),
@@ -208,52 +158,7 @@
   transition: none;
 }
 
-.foot-rests[data-waits] .foot-rests__rule {
-  opacity: 0;
-  scale: calc(0.72 * (1 - 0.9 * var(--motion))) 1;
-  transition: none;
-}
-
-/* The switch. It has the width of the longer words, so nothing in it moves as it is turned */
 .foot-rests__self {
-  --pen: 16px;
   --after: 3;
   margin-top: 4px;
-}
-
-.foot-rests__switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--ink-3);
-  transition: color var(--dur) var(--ease-tone);
-}
-
-.foot-rests__sign {
-  display: inline-grid;
-  place-items: center;
-}
-
-.foot-rests__sign > * {
-  grid-area: 1 / 1;
-  transition:
-    opacity var(--dur) var(--ease-tone),
-    scale var(--dur-release) var(--ease);
-}
-
-.foot-rests__sign .play-icon {
-  width: 11px;
-}
-
-.foot-rests__switch[aria-checked='true'] .play-icon,
-.foot-rests__switch[aria-checked='false'] .pen-icon {
-  opacity: 0;
-  scale: calc(1 - 0.4 * var(--motion));
-}
-
-@media (hover: hover) {
-  .foot-rests__switch:hover {
-    color: var(--clay-600);
-  }
 }

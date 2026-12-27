@@ -9,7 +9,8 @@
   position: absolute;
   /* Over the films, and under what stands after the list, which goes down with it */
   z-index: 0;
-  inset-inline: calc(50% - 50vw);
+  /* As far as the page's margin: 50vw would count the scroll bar in, and the page could then be moved sideways */
+  inset-inline: calc(-1 * var(--gutter));
   overflow: clip;
   pointer-events: none;
 }
@@ -45,12 +46,13 @@
   visibility: hidden;
 }
 
-/* The threshold as it was, on it */
+/* The threshold as it was, on it. Its light opens wider than a narrow page, and is cut at the page's edge */
 .rest-goes {
   position: absolute;
   z-index: 0;
-  right: 0;
-  left: 0;
+  inset-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: clip;
   pointer-events: none;
 }
 
