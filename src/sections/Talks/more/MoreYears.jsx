@@ -4,7 +4,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { useOpens } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
-import { useReading } from '#sections/Talks/bar/useReading.js';
+import { useMonth } from '#sections/Talks/bar/useReading.js';
 import { MoreFoot } from './MoreFoot.jsx';
 import { NewerTalks } from './NewerTalks.jsx';
 import { piecesOf } from './piecesOf.js';
@@ -23,17 +23,11 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
   const { words, talks, times, began, link, rested, isAway } = way;
   const { bar } = useTalksContext();
   const { Bar } = useBarContext();
-  // How they open from the bar is the bar's own, if it says so; or the bar has them by itself
-  const Here = Bar.Years ?? Years;
   const list = useRef(null);
-  const looked = useReading(list, talks.length);
-  const read = talks[Math.max(looked, 0)]?.published.slice(0, 7);
-  const years = { words, times, link, read };
+  const years = { words, times, link, reading: { within: list, talks } };
   let at = way.first;
 
-  // TODO(code, low): `data-stays` is 'names' only where the bar neither is given (`bar`) nor opens the years itself (Bar.opensYears); the site's own bar (BarPebble) does, so it is
-  // always 'bar' on the site. Look which of the studied bars still comes to 'names' (none of them in studies/ says opensYears); if none does, take the value out here, with its rules in
-  // more-years.css (from line 127). A guess for the last: not tried in a browser.
+  // The site's bar opens the years itself. 'names' is for a head that has no bar at all, as some of the studied ones
   return (
     <div className="more-years" ref={list} data-list="" data-stays={bar || Bar.opensYears ? 'bar' : 'names'} data-away={isAway || undefined}>
       <NewerTalks {...way} />
@@ -48,9 +42,7 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
                 className="more-years__name"
                 data-part="more"
                 data-head={chapter.time}
-                opens={(name) => (
-                  <Years {...years} read={own.some(({ published }) => published.startsWith(read)) ? read : own[0].published.slice(0, 7)}>{name}</Years>
-                )}
+                opens={(name) => <ChapterYears {...years} own={own}>{name}</ChapterYears>}
               >
                 {chapter.count && <span className="visually-hidden">{chapter.count}</span>}
               </TimeHead>
@@ -61,10 +53,7 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
         );
       })}
       <Foot {...way} />
-      {bar && times.length > 0 && read && createPortal(
-        <Here {...years} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>{read.slice(0, 4)}</Here>,
-        bar,
-      )}
+      {bar && times.length > 0 && talks.length > 0 && createPortal(<HereYears {...years} />, bar)}
     </div>
   );
 }
@@ -83,9 +72,30 @@ function chapterOf(own, length, times, words) {
   return { time, count: count === 1 ? words.list.one : say(words.more.talks, { n: count }) };
 }
 
-/** A year's name as a button, and what it opens under it: every year. said: what is read aloud before it */
-function Years({ words, times, link, read, className, said, children }) {
-  const { whole, button, isOpen, turn, close } = useOpens();
+/** The years at a chapter's own name. own: the talks in it, whose first month it offers unless another of them is being looked at */
+function ChapterYears({ words, times, link, reading, own, children }) {
+  const opens = useOpens();
+  const month = useMonth(reading, opens.isOpen);
+  const read = own.some(({ published }) => published.startsWith(month)) ? month : own[0].published.slice(0, 7);
+  return <OpensYears {...{ words, times, link, read, opens }}>{children}</OpensYears>;
+}
+
+/** The year one is in, in the bar. How it opens there is the bar's own, if it says so */
+function HereYears({ words, times, link, reading }) {
+  const Here = useBarContext().Bar.Years ?? Years;
+  const read = useMonth(reading);
+  return (
+    <Here {...{ words, times, link, read }} className="more-years__here t-statement-s" said={say(words.more.from, { time: timeInWords(read) })}>
+      {read.slice(0, 4)}
+    </Here>
+  );
+}
+
+const Years = (props) => <OpensYears {...props} opens={useOpens()} />;
+
+/** A year's name as a button, and what it opens under it: every year. said: what is read aloud before it;  opens: useOpens' */
+function OpensYears({ words, times, link, read, className, said, opens, children }) {
+  const { whole, button, isOpen, turn, close } = opens;
   const id = useId();
   // Opened low on the screen, it comes wholly into sight
   useEffect(() => {
