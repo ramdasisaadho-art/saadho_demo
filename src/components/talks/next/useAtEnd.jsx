@@ -48,7 +48,17 @@ export function useAtEnd({ talk, film, AtEnd }) {
     if (!isOver) return undefined;
     const watch = new ResizeObserver(([{ contentRect }]) => !contentRect.width && stop?.());
     watch.observe(box.current);
-    return () => watch.disconnect();
+    // The page was left by it, and the browser kept it as it was: come back to, it is gone at once
+    const back = (e) => {
+      if (!e.persisted) return;
+      stop?.();
+      setDrawn(false);
+    };
+    window.addEventListener('pageshow', back);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener('pageshow', back);
+    };
   }, [isOver, stop]);
 
   const theater = useInTheater(box, isOver);

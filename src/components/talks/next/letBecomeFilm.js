@@ -8,11 +8,17 @@ export function letBecomeFilm(picture) {
   says.textContent = '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }';
   document.head.append(says);
   picture.style.viewTransitionName = 'film';
+  // It leaves its place empty: what it lay on would stay behind there as a dark patch
+  const place = picture.closest('.film');
+  place?.style.setProperty('visibility', 'hidden');
+  picture.style.visibility = 'visible';
   // The page may be come back to as it was left
   const come = (e) => {
     if (!e.persisted) return;
     says.remove();
     picture.style.viewTransitionName = '';
+    picture.style.visibility = '';
+    place?.style.removeProperty('visibility');
     window.removeEventListener('pageshow', come);
   };
   window.addEventListener('pageshow', come);

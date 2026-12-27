@@ -35,8 +35,10 @@
   mix-blend-mode: normal;
 }
 
+/* Under the other to the end, whose corners it shows through */
 ::view-transition-old(film) {
-  animation: film-corners var(--dur-unfold) var(--ease-unfold) both;
+  border-radius: var(--r-md);
+  animation: none;
 }
 
 ::view-transition-new(film) {
@@ -45,7 +47,7 @@
     film-comes var(--dur-unfold) var(--ease-tone) both;
 }
 
-/* Where it is cut its corners are soft too; at the end the film has its own */
+/* Where the film is cut its corners are soft too; at the end it has its own */
 @keyframes film-corners {
   from {
     border-radius: var(--r-md);
