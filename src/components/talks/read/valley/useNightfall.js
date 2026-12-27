@@ -43,7 +43,8 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
   const [isThere, setThere] = useState(false);
   const [isDay, setDay] = useState(!to);
   const [isFetched, setFetched] = useState(false);
-  const isWanted = to > 0 || !isDay || isFetched;
+  // The day's come first, also for who presses play at once: else, on a slow line, there is no valley for long
+  const isWanted = (to > 0 && (isLed || isThere)) || !isDay || isFetched;
 
   /** Where it stands; or where it is going, on what way, and what moves it there */
   const now = useRef({ hour: first, way: null, moves: [] });
@@ -127,6 +128,7 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
   }, []);
 
   useEffect(() => {
+    if (to && !isWanted) return undefined;
     let isLeft = false;
     const { way, hour } = now.current;
     const isPut = isLed || (!way && hour === to);
@@ -140,7 +142,7 @@ export function useNightfall({ isNight = false, at, isSoon = false, lasts, onLig
     return () => {
       isLeft = true;
     };
-  }, [to, isLed, lasts, seen, go, stand]);
+  }, [to, isLed, isWanted, lasts, seen, go, stand]);
   useEffect(() => {
     if (!isWanted) whole.current = null;
   }, [isWanted]);

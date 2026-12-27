@@ -21,8 +21,10 @@ const PICTURES = Object.fromEntries(
 export function ValleyNight({ className, ...evening }) {
   const { root, put, first, isWanted, isThere } = useNightfall(evening);
   const layer = (name) => ({ ref: put(name), style: styleAt(name, first) });
-  /** moment: when it is needed */
-  const picture = (name, moment, place) => <img key={name} src={PICTURES[name]} alt="" draggable="false" data-moment={moment} className={place} {...layer(name)} />;
+  /** moment: when it is needed. The first two are; the others can come after them */
+  const picture = (name, moment, place) => (
+    <img key={name} src={PICTURES[name]} alt="" draggable="false" fetchPriority={MOMENTS.indexOf(moment) > 1 ? 'low' : undefined} data-moment={moment} className={place} {...layer(name)} />
+  );
   const plane = (name) => (isWanted ? MOMENTS : MOMENTS.slice(0, 1)).map((moment) => picture(`${moment}-${name}`, moment));
   return (
     <div className={cx('valley-night', isThere && 'is-there', className)} ref={root}>
