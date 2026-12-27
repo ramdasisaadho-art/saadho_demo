@@ -22,7 +22,7 @@ export default {
     leaf: '.among__list > :nth-child(2)',
     parting: '.among__list > :nth-child(2)',
     line: '.among__list > :nth-child(2)',
-    wall: '.among__list > :nth-child(-n + 3)',
+    wall: '.among__list > :nth-child(-n + 4)',
   },
   tile: { state: 'open' },
   uses: { drawer: '/study/talks?card=drawer' },

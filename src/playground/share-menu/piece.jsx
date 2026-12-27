@@ -31,7 +31,7 @@ export default {
   part: ['talk/share'],
   tab: 'The whole menu',
   names: { own: 'The menu, opened' },
-  shows: '.talk-tool, .share-panel__paper',
+  shows: '.talk-tool, .share-panel',
   tile: { state: 'open', width: 420, height: 540 },
   uses: '/talks/the-mask-has-become-your-identity',
   on: ['paper', 'sand'],

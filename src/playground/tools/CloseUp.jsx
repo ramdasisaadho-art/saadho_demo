@@ -14,6 +14,8 @@ const TALL = 700;
 const TALLEST = 3200;
 /** Under what one looks at, in its frame (px). */
 const UNDER = 40;
+/** Round a cut, for a shadow wider than the room it has (px). */
+const SHADOW = 24;
 /** A small thing is drawn twice as large; what is long is made no smaller than this to be seen whole, but scrolls. */
 const SMALL = 260;
 const LARGER = 2;
@@ -68,6 +70,8 @@ export function CloseUp({ piece, version, look, isPicture = false, hasPointer = 
   const whole = room ? Math.min(across, (room.height - 2 * inset) / cut.tall) : 0;
   const scale = isPicture ? whole : Math.max(whole, Math.min(across, READABLE));
   const { isDark, picture } = GROUNDS[on] ?? {};
+  // Alone it isn't cut close, for its shadow
+  const air = piece.shows && wide === 'page' ? 0 : Math.min(inset, SHADOW);
   return (
     <div
       className={cx('close-up', 'stage', `stage--${on}`, isDark && 'stage--dark', className)}
@@ -75,7 +79,7 @@ export function CloseUp({ piece, version, look, isPicture = false, hasPointer = 
       inert={isPicture}
       style={picture && { '--picture': `url("${picture}")` }}
     >
-      <div className="close-up__cut" style={{ width: cut.wide * scale, height: cut.tall * scale, marginBlock: inset }}>
+      <div className="close-up__cut" style={{ width: cut.wide * scale + 2 * air, height: cut.tall * scale + 2 * air, padding: air, marginBlock: inset - air }}>
         <iframe
           className="close-up__frame"
           ref={ref}

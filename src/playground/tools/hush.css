@@ -15,6 +15,7 @@
   background: none !important;
   color: transparent !important;
   box-shadow: none !important;
+  outline: none !important;
   text-shadow: none !important;
   backdrop-filter: none !important;
 }

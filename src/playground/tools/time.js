@@ -85,7 +85,8 @@ export function begin() {
 }
 
 export function settle() {
-  const last = moving().filter((a) => !endless(a));
+  // One that keeps its end is still there once it has ended
+  const last = moving().filter((a) => !endless(a) && a.playState !== 'finished');
   for (const a of last) a.finish();
   return last.length > 0;
 }

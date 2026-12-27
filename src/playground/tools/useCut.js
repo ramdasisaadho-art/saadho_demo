@@ -18,12 +18,14 @@ export function thingsIn(win, { shows }, version) {
   return chosen ? [...win.document.querySelectorAll(chosen)] : [];
 }
 
-/** The room inside an element's padding, for a container's margins are the page's; all of what can be seen or pressed itself. */
+/** The room inside an element's padding, and of a page's container also what is over and under it: that is the page's. All of what can be
+    seen or pressed itself. */
 function contentOf(el, win) {
   const { left, right, top, bottom } = el.getBoundingClientRect();
   const css = win.getComputedStyle(el);
   if (el.matches('a, button') || css.backgroundColor !== 'rgba(0, 0, 0, 0)' || css.backgroundImage !== 'none') return { left, right, top, bottom };
-  return { left: left + parseFloat(css.paddingLeft), right: right - parseFloat(css.paddingRight), top: top + parseFloat(css.paddingTop), bottom: bottom - parseFloat(css.paddingBottom) };
+  const [over, under] = el.matches('.container') ? [parseFloat(css.paddingTop), parseFloat(css.paddingBottom)] : [0, 0];
+  return { left: left + parseFloat(css.paddingLeft), right: right - parseFloat(css.paddingRight), top: top + over, bottom: bottom - under };
 }
 
 /** Where it is now: [left, top, right, bottom], or null while there is nothing to be seen. */
@@ -38,7 +40,7 @@ function look(win, piece, version, isAll) {
   // Of one among others only itself: its neighbours begin close by
   const left = Math.min(...seen.map((r) => r.left));
   const right = Math.max(...seen.map((r) => r.right));
-  const air = own.length && !screen ? 0 : right - left < SMALL ? GLOW : AIR;
+  const air = own.length && piece.wide === 'page' ? 0 : right - left < SMALL ? GLOW : AIR;
   return [
     Math.max(0, left - air),
     Math.max(0, Math.min(...seen.map((r) => r.top)) - air),
@@ -47,8 +49,9 @@ function look(win, piece, version, isAll) {
   ].map(Math.round);
 }
 
-/** Room for both. */
-const both = (a, b) => (a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : b);
+/** Room for both; only for the second where it has gone elsewhere. */
+const isApart = (a, b) => a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1];
+const both = (a, b) => (a && !isApart(a, b) ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : b);
 
 /**
  * Where in its frame the thing itself is, { left, top, wide, tall }: what `shows` names (pieces.js), or all that is drawn. It is looked at
@@ -58,7 +61,8 @@ const both = (a, b) => (a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.ma
  * Returns { cut, isKnown: it has been seen standing in that state }
  */
 export function useCut({ frame, isReady, piece, version, state, on, width, isGoing }) {
-  const place = [piece.name, version, on, width].join();
+  // Versions that differ only in how they move take the same room
+  const place = [piece.name, piece.tile?.at ? '' : version, on, width].join();
   const id = `${place} ${state}`;
   const [seen, set] = useState({});
   useEffect(() => {

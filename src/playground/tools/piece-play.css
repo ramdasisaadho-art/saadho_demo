@@ -115,8 +115,8 @@
 }
 
 .piece__label {
-  /* Two lines of a note: one shorter doesn't move the thing */
-  min-height: 5.4em;
+  /* Three lines of a note: one shorter doesn't move the thing */
+  min-height: 6.4em;
   margin-top: 12px;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .piece__note {
-  max-width: 40em;
+  max-width: 48em;
   margin-top: 2px;
   color: var(--ink-2);
 }
