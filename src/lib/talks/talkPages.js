@@ -1,9 +1,9 @@
 import { getCollection, getEntry } from 'astro:content';
 import { formNamed } from '#forms/formNamed.js';
+import { piecesOf } from '#components/talks/read/piecesOf.js';
+import { paintingNamed } from '#lib/images.js';
 import { faceOf } from './faces.js';
 import { talksForPage, textForSearch, transcriptsToRead } from './load.js';
-import { paintingNamed } from '#lib/images.js';
-import { piecesOf } from '#components/talks/read/piecesOf.js';
 import { nextTalks } from './next.js';
 
 /** While you work (make dev) a draft has its page, to be read before it is let into the lists; the built site has none. */
@@ -41,10 +41,10 @@ export async function talkPages() {
   const skies = { valley: { painting: await paintingNamed('valley-by-day'), door: await paintingNamed('valley-door') } };
   const named = (key) => tags.find((t) => t.key === key).name;
   /** One that comes after another is told there as a list tells it, and its picture is cut round the face. */
-  const told = (next) => ({ ...next, talk: { ...next.talk, ...texts.get(next.talk.id), face: faceOf(next.talk.id) } });
+  const told = (one) => ({ ...one, talk: { ...one.talk, ...texts.get(one.talk.id), face: faceOf(one.talk.id) } });
   return talksForPage(entries, drafts).map((talk) => {
     const said = transcriptsToRead(talk, transcripts, features.two);
-    const next = nextOf?.(talk.id).map(told) ?? [];
+    const after = nextOf?.(talk.id).map(told) ?? [];
     return {
       params: { slug: talk.id },
       props: {
@@ -53,10 +53,10 @@ export async function talkPages() {
         content: {
           talk: { ...talk, ...texts.get(talk.id) },
           tags: talk.tags.map((key) => ({ key, name: named(key) })),
-          names: Object.fromEntries(next.flatMap((one) => one.talk.tags).map((key) => [key, named(key)])),
+          names: Object.fromEntries(after.flatMap((one) => one.talk.tags).map((key) => [key, named(key)])),
           // With its first sentence, which the page shows before the rest is read from its HTML
           said: said.map(({ language, isRaw, lines }) => ({ language, isRaw, begins: piecesOf(lines, talk.seconds)[0].text })),
-          next,
+          next: after,
           fullTalk: fullTalkOf?.(talk.id) ?? null,
           ask,
           words: { features, card, list, next, talk: own, read, sharing, skies, subjects: { hi: subjects.hi, en: subjects.en } },
