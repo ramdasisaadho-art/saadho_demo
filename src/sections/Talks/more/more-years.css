@@ -60,6 +60,8 @@
 
 .more-years__name .more-years__open > button {
   gap: 8px;
+  margin-inline: -14px;
+  padding-inline: 14px;
 }
 
 .more-years__name .more-years__open > button:focus-visible {
