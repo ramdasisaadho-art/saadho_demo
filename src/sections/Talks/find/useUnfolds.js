@@ -6,11 +6,14 @@ import { paceOf } from '#lib/pace.js';
 const AWAY = 140;
 /** What was opened stands at least this far from the edges of what it slides in, in px. */
 const CLEAR = 14;
+/** What comes beside those that go aside begins so many px before they are clear of it: it isn't seen yet in its first moment. */
+const SOONER = 50;
 
 /**
  * As one of several parts unfolds and another folds, what stands under them glides to its new place from where it is
  * seen; and each line of what unfolds comes only once there is room for all of it, so that no word is ever cut through.
  * whole:   a ref to what they stand in. In it
+ *   data-shifts    each that goes to the side, from the middle to the left or back
  *   data-glides    each that moves; it may stand in another. Its first [data-said] says where it stands
  *   data-unfolds   what unfolds in the nearest of those: as high as what is in it, or 0
  *   data-comes     what comes in it, one after another: a number, the steps it waits after its line has room
@@ -18,6 +21,7 @@ const CLEAR = 14;
  *   data-open      the one that is open
  * follows: a ref to what stands under them all, outside of it, or nothing
  * told:    what decides which is open
+ * What unfolds beside the others (its CSS says --aside: 1) is in no one's way: it comes as soon as those are clear of it.
  * Where they slide ([data-scrolls]), the one that opens is brought into sight on the way, its beginning first.
  * Where all of it has room, that says `data-moves` meanwhile: its CSS cuts nothing off at its foot then.
  * The CSS of `whole` says --opens, the pace; and on what comes, --comes-from, where from; --comes, how long and how;
@@ -54,6 +58,7 @@ export function useUnfolds(whole, { follows, told }) {
     const still = prefersReducedMotion();
     const pace = paceOf(root, '--opens');
     const glide = { duration: still ? 0 : pace.ms, easing: pace.css };
+    const shifts = [...root.querySelectorAll('[data-shifts]')].filter((el) => was.sides.has(el)).map((el) => ({ el, x: was.sides.get(el).left - now.sides.get(el).left }));
     const by = new Map([...now.parts].map(([el, { said }]) => [el, (was.parts.get(el)?.said ?? said) - said]));
     const all = [...now.parts.keys()];
 
@@ -64,7 +69,12 @@ export function useUnfolds(whole, { follows, told }) {
       while (room && !was.parts.has(partOf(room))) room = room.parentElement.closest('[data-unfolds]');
       return room;
     };
-    const coming = [...root.querySelectorAll('[data-comes]')].filter((el) => el.offsetParent && !el.closest('[data-away]') && !was.light.has(el));
+    /** How far the names have to have gone aside until they are clear of a room beside them: 0 to 1 */
+    const clear = (room) => {
+      const { left } = room.getBoundingClientRect();
+      return Math.max(0, ...shifts.filter(({ el, x }) => x > 0 && el.matches('[data-said]')).map(({ el, x }) => (now.sides.get(el).right + x - SOONER - left) / x));
+    };
+    const coming = [...root.querySelectorAll('[data-comes]')].filter((el) => el.offsetParent && !el.closest('[data-away]') && (was.light.get(el)?.goes ?? true));
     const rooms = [...root.querySelectorAll('[data-unfolds]')].filter((room) => room.offsetParent && was.parts.has(partOf(room)) && now.parts.has(partOf(room))).map((room) => {
       const part = partOf(room);
       const next = all.slice(all.indexOf(part) + 1).find((el) => !part.contains(el));
@@ -72,10 +82,10 @@ export function useUnfolds(whole, { follows, told }) {
       const box = room.getBoundingClientRect().top;
       const has = end(was) - was.parts.get(part).top - (box - now.parts.get(part).top);
       const full = room.offsetHeight;
-      // What lies beside, in no one's way, has its room at once
-      const isBeside = getComputedStyle(room).position === 'absolute';
+      const isBeside = isAside(room);
+      const cleared = isBeside && clear(room);
       const lines = coming.filter((el) => roomOf(el) === room).map((el) => {
-        const needs = isBeside ? 0 : (el.getBoundingClientRect().bottom - box - has) / Math.max(1, full - has);
+        const needs = isBeside ? cleared : (el.getBoundingClientRect().bottom - box - has) / Math.max(1, full - has);
         const css = getComputedStyle(el);
         const number = (name) => parseFloat(css.getPropertyValue(name)) || 0;
         const late = Number(el.dataset.comes) * number('--comes-step') + number('--nth') * number('--comes-by');
@@ -95,15 +105,20 @@ export function useUnfolds(whole, { follows, told }) {
       const own = y - (by.get(el.parentElement.closest('[data-glides]')) ?? 0);
       if (Math.abs(own) > 0.5) glides.push(play(el, { transform: [`translateY(${own}px)`, 'none'] }, glide));
     }
+    for (const { el, x } of shifts) if (Math.abs(x) > 0.5) play(el, { translate: [`${x}px 0`, '0 0'] }, glide);
     for (const { room, has, full, isBeside, lines } of rooms) {
       // What folds stays where it is seen, where its part's own line is higher or lower now
       const lower = was.open.has(room) && !full ? was.open.get(room) - under.get(room) : 0;
       if (Math.abs(lower) > 0.5) play(room, { transform: [`translateY(${lower}px)`, `translateY(${lower}px)`] }, glide);
       if (!isBeside && Math.abs(full - has) > 0.5 && (full || was.open.has(room))) glides.push(play(room, { clipPath: [`inset(-20px -40px ${full - has}px)`, 'inset(-20px -40px 0)'] }, glide));
-      for (const { el, delay, from, comes: { ms, css } } of lines) play(el, { opacity: [0, 1], translate: [still ? '0 0' : from, '0 0'] }, { duration: ms, easing: css, delay: still ? 0 : delay, fill: 'backwards' });
+      for (const { el, delay, from, comes: { ms, css } } of lines) {
+        // Called back while it is still going, it goes on from there
+        const light = was.light.get(el)?.light ?? 0;
+        play(el, { opacity: [light, 1], translate: [still || light ? '0 0' : from, '0 0'] }, { duration: ms, easing: css, delay: still || light ? 0 : delay, fill: 'backwards' });
+      }
     }
     for (const el of root.querySelectorAll('[data-away] [data-comes]')) {
-      if (!was.light.has(el)) continue;
+      if (was.light.get(el)?.goes ?? true) continue;
       const { light, needs } = was.light.get(el);
       play(el, { opacity: [light, 0] }, { duration: AWAY, delay: still ? 0 : Math.max(0, pace.timeAt(1 - needs(roomLeft(el))) * pace.ms - AWAY), fill: 'both' });
     }
@@ -115,8 +130,8 @@ export function useUnfolds(whole, { follows, told }) {
   }, [whole, follows, told]);
 }
 
-/** Where all of it is seen just now, in the window: { parts: each that glides, bottom, under: what follows, opened: those that are,
-    open: their rooms, and how far under the name, light: of all that is there to be seen }. */
+/** Where all of it is seen just now, in the window: { parts: each that glides, sides: of each that shifts, bottom, under: what follows,
+    opened: those that are, open: their rooms, and how far under the name, light: of each that comes, and whether it `goes` just now }. */
 function look(root, follows) {
   const isThere = (el) => el.offsetParent && !el.parentElement.closest('[data-away]');
   const seen = (which) => [...root.querySelectorAll(which)].filter(isThere);
@@ -129,19 +144,24 @@ function look(root, follows) {
     ),
     bottom: root.getBoundingClientRect().bottom,
     under: follows?.getBoundingClientRect().top,
+    sides: new Map(seen('[data-shifts]').map((el) => [el, el.getBoundingClientRect()])),
     opened: new Set(seen('[data-open]')),
     open: new Map(seen('[data-unfolds]').filter((room) => room.offsetHeight).map((room) => [room, underName(room)])),
     light: new Map(
-      seen('[data-comes]').map((el) => {
+      [...root.querySelectorAll('[data-comes]')].filter((el) => el.offsetParent).map((el) => {
         const { bottom } = el.getBoundingClientRect();
         // How much of a room has to be there still for it to be seen whole: 0 to 1
         const boxes = new Map(roomsOf(el).map((room) => [room, room.getBoundingClientRect()]));
-        const needs = (room) => (getComputedStyle(room).position === 'absolute' ? 1 : Math.min(1, (bottom - boxes.get(room).top) / boxes.get(room).height));
-        return [el, { light: Number(getComputedStyle(el).opacity), needs }];
+        const needs = (room) => (isAside(room) ? 1 : Math.min(1, (bottom - boxes.get(room).top) / boxes.get(room).height));
+        const { opacity, visibility } = getComputedStyle(el);
+        return [el, { light: visibility === 'hidden' ? 0 : Number(opacity), needs, goes: !isThere(el) }];
       }),
     ),
   };
 }
+
+/** Whether what is in it stands beside the others, in no one's way: the CSS says so (--aside). */
+const isAside = (room) => getComputedStyle(room).getPropertyValue('--aside').trim() === '1';
 
 /** How far under its part's name a room begins. */
 function underName(room) {
@@ -160,7 +180,9 @@ function roomsOf(el) {
 const roomLeft = (el) => roomsOf(el).findLast((room) => [...room.children].some((one) => one.matches('[data-away]') && one.contains(el)));
 
 function bringIntoSight(el, room) {
-  const [box, view] = [el.getBoundingClientRect(), room.getBoundingClientRect()];
+  const view = room.getBoundingClientRect();
+  const boxes = (isAside(el.querySelector('[data-unfolds]')) ? [...el.querySelectorAll('[data-said], [data-comes]')] : [el]).map((one) => one.getBoundingClientRect());
+  const box = { top: Math.min(...boxes.map(({ top }) => top)), bottom: Math.max(...boxes.map(({ bottom }) => bottom)) };
   const under = box.bottom - view.bottom + CLEAR;
   const over = box.top - view.top - CLEAR;
   if (over < 0) room.scrollTop += over;
