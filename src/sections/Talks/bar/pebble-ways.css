@@ -1,0 +1,21 @@
+/* The pebble grown into the language and the length (PebbleWays.jsx) */
+.pebble-ways > .pebble-ways__rows {
+  display: grid;
+  gap: 8px;
+  padding: calc(var(--head) + 6px) var(--pad) 0;
+}
+
+.pebble-ways__foot {
+  --comes: 240ms;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  margin: 4px var(--pad) 10px;
+  color: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
+}
+
+.pebble-ways__foot .more-link {
+  align-items: center;
+  min-height: 44px;
+}

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
@@ -27,6 +27,18 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
   // What is found goes first, then the pill comes down with everything else
   const open = inUse || search.finds;
   const still = useOpensUnseen(root, open);
+
+  // How far from its middle "Every subject" begins: from there it goes to where the bar has it (search-rise.css)
+  useLayoutEffect(() => {
+    const el = root.current;
+    const every = el.querySelector('.search-rise__every');
+    const watch = new ResizeObserver(() => {
+      const begins = every.offsetParent.offsetLeft + every.offsetLeft + every.firstElementChild.offsetLeft;
+      el.style.setProperty('--own-word', `${Math.round(begins - el.offsetWidth / 2)}px`);
+    });
+    [el, every].forEach((one) => watch.observe(one));
+    return () => watch.disconnect();
+  }, []);
 
   // It comes down more quickly than the sky does as a subject is left
   const within = places.some((place) => place.isOpen);
@@ -119,6 +131,7 @@ export function SearchRise({ words, search, choose, places, one, hint, openAll, 
 SearchRise.over = 'title';
 SearchRise.root = 'search-rise-root';
 SearchRise.saysEvery = true;
+SearchRise.goesUp = true;
 SearchRise.More = MoreWords;
 
 /** More of the words, in the room that opens under the tags: as many as stand in one line, "Every subject" last.
