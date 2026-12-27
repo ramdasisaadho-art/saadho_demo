@@ -3,6 +3,8 @@ import { prefersReducedMotion } from '#lib/motion.js';
 
 const FIRST_ROWS = 4;
 const LAST_ROWS = 7;
+// Writing on, the browser scrolls only as far as the letters go, a few px short of the row's own edge: that is the end, too
+const AT_END = 8;
 const names = ['write', 'text', 'asked', 'quote', 'line', 'rules', 'mirror', 'words'];
 
 /** Browser measurements keep the rules and travelling words aligned with the textarea. Of a page that never folds
@@ -105,7 +107,7 @@ function resizeRows({ write, rules }, rows) {
 function fadeEdges({ text }) {
   const below = text.scrollHeight - text.clientHeight - text.scrollTop;
   text.style.setProperty('--above', text.scrollTop > 2 ? '26px' : '0px');
-  text.style.setProperty('--below', below > 2 ? '26px' : '0px');
+  text.style.setProperty('--below', below > AT_END ? '26px' : '0px');
 }
 
 function foldQuote({ write, text, quote }) {
