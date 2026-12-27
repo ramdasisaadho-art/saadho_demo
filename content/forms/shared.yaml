@@ -12,7 +12,7 @@ sending: Sending
 failure: We couldn’t send that just now. Please try again.
 
 # Each field's name, and what it says beside it when it is empty (missing) or doesn't look right
-# (invalid). City and Country stand side by side, so theirs are short
+# (invalid). An application may call one by another name. City and Country stand side by side, so theirs are short
 fields:
   name:
     label: Name
@@ -25,6 +25,14 @@ fields:
     label: WhatsApp number
     missing: Please add your number
     invalid: Please check your number
+  # Asked by an application only (`kind: apply`). day, month and year stand in their places until they are typed
+  birth:
+    label: Date of birth
+    missing: Please add your date of birth
+    invalid: Please check this date
+    day: Day
+    month: Month
+    year: Year
   city:
     label: City
     missing: Please add

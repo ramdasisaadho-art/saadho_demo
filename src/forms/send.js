@@ -11,6 +11,12 @@
            → { inviteUrl }, the https:// address of the WhatsApp group
     ask    answers { question, name, email, phone, city, country }
            → nothing; only that it was received
+    mahashivratri-intent (and any other application, `kind: apply`)
+           answers { name, email, phone, birth, city, country, completed, before, intention }
+           → nothing; only that it was received
+           birth is "1984-03-24"; completed a list of the choices' own words, ["None of the above"] by itself;
+           before true, false, or null where it was left unanswered. A date of birth is personal: over https only,
+           and in no address, log or analytics
 
   phone is "+91 98765 43210" and country two letters, "IN". A response that isn't ok must be thrown:
   fetch() doesn't by itself.
@@ -38,6 +44,7 @@ const pretend = (result) => (_answers, { signal }) =>
 const SENDS = {
   join: pretend({ inviteUrl: PREVIEW_INVITE }),
   ask: pretend(),
+  'mahashivratri-intent': pretend(),
 };
 
 /** Whether it is said here where a form goes (formNamed asks, as the site builds). */

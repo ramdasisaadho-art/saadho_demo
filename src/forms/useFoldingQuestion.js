@@ -3,10 +3,14 @@ import { prefersReducedMotion } from '#lib/motion.js';
 
 const FIRST_ROWS = 4;
 const LAST_ROWS = 7;
+// Writing on, the browser scrolls only as far as the letters go, a few px short of the row's own edge: that is the end, too
+const AT_END = 8;
 const names = ['write', 'text', 'asked', 'quote', 'line', 'rules', 'mirror', 'words'];
 
-/** Browser measurements keep the rules and travelling words aligned with the textarea. */
-export function useFoldingQuestion(sheetRef) {
+/** Browser measurements keep the rules and travelling words aligned with the textarea. Of a page that never folds
+    (RuledQuestion without `onEdit`), only `refs`, `fit`, `onInput` and `onScroll` are of use.
+    steady: the sheet's head stays where it is as the page grows (UnfoldMotion.change) */
+export function useFoldingQuestion(sheetRef, { steady } = {}) {
   const refs = useMemo(() => Object.fromEntries(names.map((name) => [name, createRef()])), []);
   const flight = useRef(null);
   const turning = useRef(false);
@@ -15,7 +19,7 @@ export function useFoldingQuestion(sheetRef) {
 
   function fit() {
     resizeRows(parts(), rowsNeeded(parts()));
-    foldQuote(parts());
+    if (refs.quote.current) foldQuote(parts());
     fadeEdges(parts());
   }
 
@@ -25,7 +29,7 @@ export function useFoldingQuestion(sheetRef) {
     const dom = parts();
     const rows = rowsNeeded(dom);
     if (rows !== currentRows(dom.write)) {
-      sheetRef.current.change(() => resizeRows(dom, rows), { pace: 'nudge' });
+      sheetRef.current.change(() => resizeRows(dom, rows), { pace: 'nudge', steady });
     }
     fadeEdges(dom);
   }
@@ -103,7 +107,7 @@ function resizeRows({ write, rules }, rows) {
 function fadeEdges({ text }) {
   const below = text.scrollHeight - text.clientHeight - text.scrollTop;
   text.style.setProperty('--above', text.scrollTop > 2 ? '26px' : '0px');
-  text.style.setProperty('--below', below > 2 ? '26px' : '0px');
+  text.style.setProperty('--below', below > AT_END ? '26px' : '0px');
 }
 
 function foldQuote({ write, text, quote }) {

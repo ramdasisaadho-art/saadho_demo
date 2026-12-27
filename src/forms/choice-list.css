@@ -1,0 +1,96 @@
+.choice-list__question {
+  color: var(--ink);
+}
+
+.choice-list__all {
+  margin-top: 6px;
+}
+
+.choice-list__row {
+  position: relative;
+}
+
+.choice-list__one {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  min-height: 42px;
+  padding: 4px 10px 4px 0;
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur-slow) var(--ease-tone);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice-list__one input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choice-list__ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.choice-list__ring > * {
+  grid-area: 1 / 1;
+}
+
+.choice-list__ring > [data-mark^='flame'] {
+  width: 13px;
+}
+
+.choice-list__circle {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--line-strong), var(--ink-3) 50%);
+  stroke-width: 1.2;
+  transition:
+    stroke var(--dur-slow) var(--ease-tone),
+    fill var(--dur-slow) var(--ease-tone);
+}
+
+/* A lamp lit: the flame in its ring, a breath of its gold round it, and its words in clay */
+.choice-list__one:has(:checked) {
+  color: var(--clay-600);
+}
+
+.choice-list__one:has(:checked) .choice-list__circle {
+  fill: color-mix(in srgb, var(--pigment-gold) 16%, transparent);
+  stroke: var(--clay-500);
+}
+
+@media (hover: hover) {
+  .choice-list__one:hover {
+    color: var(--clay-600);
+  }
+
+  .choice-list__one:hover .choice-list__circle {
+    stroke: var(--clay-500);
+  }
+}
+
+.choice-list__one:has(:focus-visible) {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 0;
+}
+
+/* At the end of the last answer's line, which is a short one: nothing moves for it */
+.choice-list__error {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--clay-500);
+}

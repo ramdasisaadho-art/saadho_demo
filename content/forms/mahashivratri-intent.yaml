@@ -1,0 +1,60 @@
+# The Form of Intent for MahaShivRatri: who someone is, their path, and their intention, one part after another.
+# To put it on a page, as the page's own call (its front matter):  cta: { label: Submit the Form of Intent, form: mahashivratri-intent }
+#
+# The title, the byline, the note, the questions, their choices and `send` are the words of the form as it was.
+# Prototype: all else (marked DRAFT) is draft copy, pending editorial approval.
+
+# A form that is an application: the person's details, what they have practised, their intention
+kind: apply
+
+title: Register for MahaShivRatri 2027
+byline: With Gurudev Sri Anish · 6 – 7 March 2027
+note: This application form is valid for one individual only. If you wish to apply for other family members or friends, each person must submit a separate Intent Form.
+
+# The first part: the person's details (shared.yaml). Those this form calls by another name
+labels:
+  email: Email Address
+  phone: WhatsApp Number
+  birth: Date of Birth
+
+# The second part: what they have completed. As many as they like, or `none`, which stands last and by itself
+completed:
+  question: Please select all the Sadhanas you have completed with Saadho.
+  choices:
+    - Namo Abhyas Sadhana
+    - Svabodh Sadhana Retreat
+    - Navratri Naad Sadhana
+    - Monsoon Sadhana
+    - Swasthyam - Saadho Well-being Program
+  none: None of the above
+  # DRAFT. When nothing is chosen
+  missing: Please choose
+  # DRAFT. Once it is answered it stands as one line: the first of them, and how many more; or this, in place of `none`
+  more: and {n} more
+  noneYet: No Sadhanas yet
+
+# …and whether they have been before. It may stay unanswered
+before:
+  question: Have you attended MahaShivRatri at Saadho Ashram before?
+  yes: 'Yes'
+  no: 'No'
+
+# The third part: a page to write on
+intention:
+  question: Intention to Join MahaShivRatri with Gurudev?
+  # DRAFT. On the empty page, and when it is left empty
+  placeholder: In your own words
+  missing: Please write your intention
+
+# DRAFT. On to the next part; back to one that is answered; what a screen reader says of where one is
+continue: Continue
+edit: Edit
+part: Part {n} of {all}
+send: Submit
+
+# DRAFT. Once it is sent
+done:
+  # The emblem painted at the head (sangha, bhakti, seva…: src/components/icons/emblems.js)
+  emblem: isht
+  title: Your Form of Intent is on its way to the Ashram
+  text: The Saadho team will review your application. After it is approved, the Ashram team will guide you through the remaining process.

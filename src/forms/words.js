@@ -17,7 +17,7 @@ const shared = group({
   close: words,
   sending: words,
   failure: words,
-  fields: group({ name: group(field), email: group(checked), phone: group(checked), city: group(field), country: group(field), dial: words }),
+  fields: group({ name: group(field), email: group(checked), phone: group(checked), birth: group({ ...checked, day: words, month: words, year: words }), city: group(field), country: group(field), dial: words }),
 });
 
 /** JoinPanel's: the details, answered with a link. */
@@ -39,4 +39,21 @@ const ask = group({
   done: group({ emblem, title: words, text: words }),
 });
 
-export const formWords = z.discriminatedUnion('kind', [join, ask, shared], { error: 'is the form\'s kind: join, ask or shared' });
+/** ApplyPanel's: an application to a program, in three parts: the details, what was completed, an intention. */
+const apply = group({
+  kind: z.literal('apply'),
+  title: words,
+  byline: words,
+  note: words,
+  labels: group({ name: words.optional(), email: words.optional(), phone: words.optional(), birth: words.optional(), city: words.optional(), country: words.optional() }).optional(),
+  completed: group({ question: words, choices: z.array(words).min(1, 'is empty'), none: words, missing: words, more: words, noneYet: words }),
+  before: group({ question: words, yes: words, no: words }),
+  intention: group({ question: words, placeholder: words, missing: words }),
+  continue: words,
+  edit: words,
+  part: words,
+  send: words,
+  done: group({ emblem, title: words, text: words }),
+});
+
+export const formWords = z.discriminatedUnion('kind', [join, ask, apply, shared], { error: 'is the form\'s kind: join, ask, apply or shared' });
