@@ -30,8 +30,11 @@
 }
 
 .under-film__ring {
+  --size: 48px;
   --ring: var(--sign);
   --mark: var(--lit);
+  --glow: var(--reading-lamp);
+  --pigment-gold: var(--reading-gold);
   --disc: transparent;
   align-self: center;
 }
