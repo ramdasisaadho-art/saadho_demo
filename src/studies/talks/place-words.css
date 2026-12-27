@@ -1,9 +1,9 @@
-/* The five places as words on paper (PlaceWords.jsx). --gap: the room between two, all of it to press */
+/* The five places as words on paper (PlaceWords.jsx). --word-gap: the room between two, all of it to press */
 .place-words {
-  --gap: 28px;
+  --word-gap: 28px;
   position: relative;
   display: flex;
-  margin-inline: calc(var(--gap) / -2);
+  margin-inline: calc(var(--word-gap) / -2);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   color: var(--ink);
@@ -18,35 +18,16 @@
 }
 
 .place-words__one {
+  --stroke-line: calc(var(--type-body-size) * var(--type-body-lh));
   position: relative;
   min-height: var(--tap);
-  padding-inline: calc(var(--gap) / 2);
+  padding-inline: calc(var(--word-gap) / 2);
   white-space: nowrap;
   transition: color var(--dur-slow) var(--ease-tone);
 }
 
 .is-on > .place-words__one {
   color: var(--clay-600);
-}
-
-/* TODO(style, mid): "a word with the brush's line under it, drawn by useStroke" is written three times with the same eight lines (the `::after` of each): here,
-   `.plain-way__one::after` in sections/Talks/find/plain-way.css and `.word-line__word::after` in studies/talks/word-line.css; only the font size they follow
-   (`--type-body-size` here, `--type-body-s-size` there) and the gap name differ. Put it into one class (`.stroked-word`, with `--stroke-size`, `--stroke-gap`) in a shared
-   file and take it in the three: ~30 lines less, and one place for the stroke's height, colour and fade. */
-/* The brush's line: drawn, and gone, by useStroke. Reduced motion: it comes and goes by light */
-.place-words__one::after {
-  content: '';
-  position: absolute;
-  inset: auto calc(var(--gap) / 2) calc(50% - var(--type-body-size) * var(--type-body-lh) / 2 - 2px);
-  height: 5px;
-  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
-  opacity: 0;
-  transform-origin: 0 50%;
-  transition: opacity calc(var(--dur-draw) * (1 - var(--motion))) var(--ease-tone);
-}
-
-.is-on > .place-words__one::after {
-  opacity: 1;
 }
 
 .place-words__one:focus-visible {
@@ -56,7 +37,7 @@
 /* All five have room on a tablet */
 @media (min-width: 600px) and (max-width: 899px) {
   .place-words {
-    --gap: 18px;
+    --word-gap: 18px;
   }
 }
 

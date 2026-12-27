@@ -27,7 +27,7 @@ export function PlainWay({ way: { key, name, value, options }, choose }) {
             <li key={option.value} data-key={option.value} className={cx(on && 'is-on')}>
               <button
                 type="button"
-                className="plain-way__one"
+                className="plain-way__one stroked-word"
                 lang={option.lang}
                 aria-pressed={on}
                 disabled={!option.count && !on}
