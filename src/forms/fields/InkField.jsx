@@ -6,9 +6,11 @@ export function FieldChevron() {
   return <svg className="hp-field__chevron" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1.2Q3.4 3.4 5.5 5.4Q7.8 3 10 1.2" /></svg>;
 }
 
-export function InkField({ id, label, messages, error, half, children }) {
+/** name: what it asks for. Its line goes by that name where the sheet carries it to another place (UnfoldMotion.change).
+    slim: what is missing is said smaller on a phone, so that it stays on one line with a name of two words */
+export function InkField({ id, name, label, messages, error, half, slim, children }) {
   return (
-    <div className={cx('hp-field', half && 'hp-field--half', error && 'is-wrong')} data-sheet-field data-rise>
+    <div className={cx('hp-field', half && 'hp-field--half', slim && 'hp-field--slim', error && 'is-wrong')} data-sheet-field data-rise>
       <div className="hp-field__top t-meta">
         <label className="t-strong" htmlFor={id}>{label}</label>
         <span className="hp-field__messages">
@@ -20,7 +22,7 @@ export function InkField({ id, label, messages, error, half, children }) {
       </div>
       <div className="hp-field__row">
         {children}
-        <InkLine className="ink-line--writing" />
+        <InkLine className="ink-line--writing" data-carry={`${name}-line`} />
       </div>
     </div>
   );

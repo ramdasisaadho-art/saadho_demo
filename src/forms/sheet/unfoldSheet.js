@@ -11,6 +11,12 @@ export const rectOf = (el) => {
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 };
 
+/** An element, or where some of these are in it, all that is round them. */
+const without = (el, some) => {
+  if (some.includes(el)) return [];
+  return some.some((one) => el.contains(one)) ? [...el.children].flatMap((child) => without(child, some)) : [el];
+};
+
 // How far a drag has to go, or how fast (px/ms), to mean "close"
 const PULL_FAR = 96;
 const PULL_FAST = 0.55;
@@ -357,8 +363,8 @@ export class UnfoldMotion {
 
     // On touch the close control has focus until the visitor taps a field.
     const first = [...this.dialog.querySelectorAll('[data-first]')].find((el) => el.offsetParent && getComputedStyle(el).visibility === 'visible');
-    // (a field is ringed however it was reached; a link only after a keyboard)
-    if (first && !touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true, ...(!byKeys && first.matches('a') && { focusVisible: false }) });
+    // (a field is ringed however it was reached; a link and a box to tick only after a keyboard)
+    if (first && !touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true, ...(!byKeys && first.matches('a, [type="checkbox"]') && { focusVisible: false }) });
     else if (!byKeys) {
       // The dialog gave it the focus itself, and Safari rings it even after a mouse: given anew, without
       this.closeButton.blur();
@@ -501,22 +507,27 @@ export class UnfoldMotion {
    * Edits the contents and glides the paper to fit them. What stays (data-stay) travels with
    * it; lines that weren't there before rise in.
    * leaving: elements to fade out first. pace: 'glide' | 'nudge'.
+   * carry: names of what goes along to another place on the sheet: what is written in a field, to the line it folds
+   *        to. Both are there under the one name (data-carry), one at a time in sight; the second sets out from where
+   *        the first was. What stands round it comes and goes by light.
+   * steady: its head stays where it is, as far as there is room; else its foot does, by the button it opened from.
    */
-  async change(edit, { leaving = [], pace = 'glide' } = {}) {
+  async change(edit, { leaving = [], pace = 'glide', carry = [], steady = false } = {}) {
     this.cancelDeparture();
     if (this.state === 'open' && leaving.length) {
-      const faded = this.fading(leaving).map((p) =>
+      const going = this.carried(carry).map(([, el]) => el);
+      const faded = this.fading(leaving.flatMap((el) => without(el, going))).map((p) =>
         p.el.animate(p.frames, { duration: p.ms, easing: p.ease, fill: 'forwards' }),
       );
       this.departing = faded;
       await Promise.allSettled(faded.map((a) => a.finished));
       if (this.departing !== faded) return false;
     }
-    const before = this.state === 'open' && this.look();
+    const before = this.state === 'open' && this.look(carry);
     edit();
     this.cancelDeparture();
     if (before && this.state === 'open') {
-      this.place();
+      this.place(steady);
       this.glide(before, pace);
     }
     return true;
@@ -536,9 +547,17 @@ export class UnfoldMotion {
   }
 
   /** What is seen right now, to glide on from. */
-  look() {
+  look(carry = []) {
     const stay = [...this.dialog.querySelectorAll('[data-stay]')].filter((el) => el.offsetParent);
-    return { sheet: this.seen, stay: stay.map((el) => [el, rectOf(el)]), lines: new Set(this.lines) };
+    return { sheet: this.seen, stay: stay.map((el) => [el, rectOf(el)]), lines: new Set(this.lines), carried: this.carried(carry).map(([name, el]) => ({ name, ...rectOf(el), color: getComputedStyle(el).color })) };
+  }
+
+  /** What is in sight under each of these names: [name, element]. */
+  carried(names) {
+    return names.flatMap((name) => {
+      const el = [...this.dialog.querySelectorAll(`[data-carry="${name}"]`)].find((one) => one.getClientRects().length);
+      return el ? [[name, el]] : [];
+    });
   }
 
   glide(before, name) {
@@ -557,7 +576,15 @@ export class UnfoldMotion {
       if (Math.abs(dx) + Math.abs(dy) < 0.5) continue;
       parts.push({ el, frames: [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], ms: pace.ms, ease: pace.css });
     }
-    const fresh = this.lines.filter((el) => !before.lines.has(el));
+    const arrived = this.carried(before.carried.map(({ name }) => name));
+    for (const [name, el] of arrived) {
+      // By their left edge and their middle: a field is taller than the words in it
+      const was = before.carried.find((one) => one.name === name);
+      const now = rectOf(el);
+      const from = `translate(${was.x - now.x}px, ${was.y + was.h / 2 - now.y - now.h / 2}px)`;
+      parts.push({ el, frames: [{ transform: from, color: was.color }, { transform: 'none', color: getComputedStyle(el).color }], ms: pace.ms, ease: pace.css });
+    }
+    const fresh = this.lines.filter((el) => !before.lines.has(el)).flatMap((el) => without(el, arrived.map(([, one]) => one)));
     parts.push(...this.rising(fresh, name === 'glide' ? 160 : 0));
     this.play(parts, this.clear);
     this.gliding = { from: before.sheet, to: this.sheet, pace, animation: this.playing[0] };

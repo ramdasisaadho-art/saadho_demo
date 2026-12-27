@@ -1,6 +1,8 @@
 import { memo } from 'react';
 import { COUNTRIES, DIAL } from '#lib/countries.js';
+import { cx } from '#lib/cx.js';
 import { PERSON_FIELDS } from '#lib/person.js';
+import { BirthField } from './BirthField.jsx';
 import { FieldChevron, InkField } from './InkField.jsx';
 import './person-fields.css';
 
@@ -15,17 +17,24 @@ const CountryOptions = memo(function CountryOptions({ withDial }) {
   return COUNTRIES.map(({ iso, name, dial }) => <option key={iso} value={iso}>{withDial ? `${name} +${dial}` : name}</option>);
 });
 
-export function PersonFields({ id, content, fields, values, errors, onChange, onPhoneBlur, first, hidden }) {
+/**
+ * asks: what it asks for, in that order (lib/person.js); with `birth` among it, the rows lie a little closer
+ * The rest is usePersonFields', and the words: content (content/forms/shared.yaml, `fields`)
+ */
+export function PersonFields({ id, content, asks = PERSON_FIELDS, fields, values, errors, onChange, onPhoneBlur, onBirthBlur, first, hidden }) {
+  const many = asks.length > PERSON_FIELDS.length;
   return (
-    <fieldset className="person-fields" hidden={hidden}>
-      {PERSON_FIELDS.map((key) => {
+    <fieldset className={cx('person-fields', many && 'person-fields--many')} hidden={hidden}>
+      {asks.map((key) => {
         const fieldId = `${id}-${key}`;
-        const { label, ...messages } = content[key];
+        const { label, missing, invalid, ...parts } = content[key];
+        const messages = { missing, ...(invalid && { invalid }) };
         const error = messages[errors[key]];
         const control = {
           id: fieldId,
           ref: fields[key],
           name: key,
+          'data-carry': key,
           value: values[key],
           onChange: (e) => onChange(key, e.target.value),
           'aria-describedby': `${fieldId}-error`,
@@ -34,7 +43,7 @@ export function PersonFields({ id, content, fields, values, errors, onChange, on
           'data-first': first && key === 'name' ? '' : undefined,
         };
         return (
-          <InkField key={key} id={fieldId} label={label} messages={messages} error={error} half={key === 'city' || key === 'country'}>
+          <InkField key={key} id={fieldId} name={key} label={label} messages={messages} error={error} half={key === 'city' || key === 'country'} slim={many}>
             {key === 'phone' && (
               <span className="hp-dial">
                 <span aria-hidden="true">+{DIAL[values.dial]}</span>
@@ -49,7 +58,18 @@ export function PersonFields({ id, content, fields, values, errors, onChange, on
                 </select>
               </span>
             )}
-            {key === 'country' ? (
+            {key === 'birth' ? (
+              <BirthField
+                id={fieldId}
+                ref={fields.birth}
+                label={label}
+                words={parts}
+                value={values.birth}
+                error={error}
+                onChange={(birth) => onChange('birth', birth)}
+                onBlur={onBirthBlur}
+              />
+            ) : key === 'country' ? (
               <>
                 <select {...control} autoComplete="country">
                   <option value="" hidden />

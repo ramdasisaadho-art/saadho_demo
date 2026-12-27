@@ -108,10 +108,12 @@ export function AskPanel({ id, form, label, controllerRef, onStateChange }) {
       <RuledQuestion
         id={`${id}-question`}
         refs={folding.refs}
-        question={question}
+        name="question"
+        value={question}
         content={words}
         error={error}
-        step={step}
+        folded={step === 'details'}
+        hidden={done}
         onInput={(e) => {
           setQuestion(e.target.value);
           if (e.target.value.trim()) setError(false);

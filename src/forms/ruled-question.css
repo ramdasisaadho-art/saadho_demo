@@ -52,32 +52,13 @@
   display: none;
 }
 
-/* Its first line lies exactly where the page's first line was */
+/* Its first line lies exactly where the page's first line was (AnsweredLine) */
 .hp-asked {
   position: absolute;
   top: 0;
   left: 0;
   visibility: hidden;
-  display: flex;
-  align-items: flex-end;
-  align-items: last baseline;
-  gap: 20px;
-  width: 100%;
   padding: calc((var(--row) - var(--row-asked)) / 2) 0;
-  text-align: left;
-  border-radius: 4px;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.hp-asked:focus-visible {
-  outline-offset: 4px;
-}
-
-/* Room for a finger */
-.hp-asked::before {
-  content: '';
-  position: absolute;
-  inset: -6px 0;
 }
 
 .hp-asked__text {
@@ -92,18 +73,6 @@
 
 .hp-asked__text.is-cut::after {
   content: '…';
-}
-
-.hp-asked__edit {
-  flex: none;
-  color: var(--clay-600);
-  transition: color var(--dur) var(--ease);
-}
-
-@media (hover: hover) {
-  .hp-asked:hover .hp-asked__edit {
-    color: var(--clay-700);
-  }
 }
 
 .hp-write.is-folded textarea {
