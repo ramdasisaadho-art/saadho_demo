@@ -5,7 +5,9 @@
    swelling a little as a flame catches. Then it rests: nothing flickers or floats.
    ========================================================= */
 
-.emblem {
+/* :where() so that whoever uses an emblem sets its size (.lamp-voice__diya, the panel's):
+   the built site loads this sheet after theirs (with the panels' sheet), and one class would win */
+:where(.emblem) {
   /* How slowly it paints: 1 is the pace of the design in saadho-animations */
   --emblem-pace: 0.7;
   --emblem-gold: var(--ochre);
