@@ -1,4 +1,4 @@
-import { BlogCard, CardArrow, CardDay, CardPhoto, CardSubject, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardArrow, CardDay, CardPhoto, CardSubject, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-title-first.css';
 
 /** The words come first, large, and the photo closes the card; a round sign with an arrow lies on it. */

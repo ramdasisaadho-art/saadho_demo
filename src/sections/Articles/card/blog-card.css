@@ -100,3 +100,23 @@
   translate: calc(4px * var(--card-near) * var(--motion));
   transition: translate var(--dur-release) var(--ease);
 }
+
+/* ---------- The large one ----------
+   Where there is room its photo stands on the left and is as high as its words, where they are higher */
+@media (min-width: 700px) {
+  .blog-card--large {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    height: auto;
+  }
+
+  .blog-card--large > .blog-card__photo {
+    order: -1;
+    align-self: stretch;
+  }
+
+  .blog-card--large > .blog-card__photo > .photo {
+    position: absolute;
+    inset: 0;
+  }
+}

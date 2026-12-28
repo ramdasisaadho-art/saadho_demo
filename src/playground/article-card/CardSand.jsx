@@ -1,4 +1,4 @@
-import { BlogCard, CardDay, CardPhoto, CardSubject, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardDay, CardPhoto, CardSubject, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-sand.css';
 
 /** Flat on warm sand, the photo set into it with a little room round it, and the subject on the photo. */

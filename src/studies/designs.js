@@ -1,4 +1,4 @@
-import { ArticlesList } from '#sections/Articles/ArticlesList.jsx';
+import { ArticlesPage } from '#sections/Articles/ArticlesPage.jsx';
 import { ProgramClosing } from '#sections/Closing/ProgramClosing.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { FlowScenes } from '#sections/Flow/FlowScenes.jsx';
@@ -17,8 +17,6 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
-import { ArticlesCards } from './articles/ArticlesCards.jsx';
-import { ArticlesRows } from './articles/ArticlesRows.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -129,7 +127,7 @@ export const PICKED = {
   satsanghero: SatsangHero,
   talks: TalksPage,
   talk: TalkPage,
-  articles: ArticlesList,
+  articles: ArticlesPage,
 };
 
 /** The designs under study, by kind and name: [what draws it, the props that make its look]. Of a
@@ -269,13 +267,6 @@ export const STUDIES = {
       // Questions that other talks answer; the film of the one pressed is beside them, or unfolds under it
       asked: { Next: NextAsked },
     },
-  },
-  // The page of the articles, whole: its head and its list. What each is given is said in src/sections/Articles/ArticlesList.jsx
-  articles: {
-    // As a blog's main page: the newest article large, its photo beside its words, and all others under it as cards, three in a row
-    cards: [ArticlesCards],
-    // A quiet journal: one article under another, its photo on the left, its title and first lines beside it
-    rows: [ArticlesRows],
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

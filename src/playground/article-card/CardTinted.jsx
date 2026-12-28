@@ -1,4 +1,4 @@
-import { BlogCard, CardArrow, CardDay, CardPhoto, CardSubject, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardArrow, CardDay, CardPhoto, CardSubject, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-tinted.css';
 
 /** Each card in the colour of its own photo, made light: photo and words are one piece. */

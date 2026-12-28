@@ -2,14 +2,14 @@
 import pageComes from '#components/arrive/pageComes.js?raw';
 import { readSection } from '#lib/readSection.js';
 import { articles } from './articles.js';
-import ArticlesList from './ArticlesList.jsx';
+import ArticlesPage from './ArticlesPage.jsx';
 
 const { design, content, props } = await readSection(Astro, articles);
 const Study = Astro.locals.study;
 ---
 
-{/* Nothing in the list moves, so it ships no script. A design that does is client:load: it is on screen at once */}
+{/* The search and the subjects are on screen at once */}
 <div class="page-part">
   <script is:inline set:html={pageComes} />
-  {Study ? <Study kind={articles} design={design} content={content} /> : <ArticlesList {...props} />}
+  {Study ? <Study kind={articles} design={design} content={{ ...content, base: `/study${content.base}` }} /> : <ArticlesPage client:load {...props} />}
 </div>

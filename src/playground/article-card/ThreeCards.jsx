@@ -7,11 +7,9 @@ const WORDS = { minutes: 'min', readOn: 'Read on' };
 
 /**
  * The same three articles on the cards of one design, as they would stand in a row.
- * isAway:  they have still to come into view; after that they come as on the page
- * columns: how many stand in a row on a laptop
- * isBare:  they have no ground of their own, so that one needs more room under it to stand apart from the next
+ * isAway: they have still to come into view; after that they come as on the page
  */
-export function ThreeCards({ Card, isAway = false, columns = 3, isBare = false }) {
+export function ThreeCards({ Card, isAway = false }) {
   const list = useRef(null);
   const wasAway = useRef(false);
   useLayoutEffect(() => {
@@ -24,7 +22,7 @@ export function ThreeCards({ Card, isAway = false, columns = 3, isBare = false }
     return () => ends.forEach((end) => end?.());
   }, [isAway]);
   return (
-    <ul className="three-cards" ref={list} data-columns={columns} data-bare={isBare || undefined}>
+    <ul className="three-cards" ref={list} data-columns={Card.columns ?? 3} data-bare={Card.isBare || undefined}>
       {THREE_ARTICLES.map((article) => (
         <li key={article.slug}>
           {/* It leads nowhere yet: here it has a link all the same, so that the keyboard finds it */}

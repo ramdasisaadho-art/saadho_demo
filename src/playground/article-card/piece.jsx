@@ -2,13 +2,13 @@ import { CardBeside } from './CardBeside.jsx';
 import { CardLikeVideo } from './CardLikeVideo.jsx';
 import { CardMiddle } from './CardMiddle.jsx';
 import { CardSand } from './CardSand.jsx';
-import { CardSheet } from './CardSheet.jsx';
+import { CardSheet } from '#sections/Articles/card/CardSheet.jsx';
 import { CardTall } from './CardTall.jsx';
 import { CardTinted } from './CardTinted.jsx';
 import { CardTitleFirst } from './CardTitleFirst.jsx';
 import { ThreeCards } from './ThreeCards.jsx';
 
-const on = (Card, how) => ({ isAway }) => <ThreeCards Card={Card} isAway={isAway} {...how} />;
+const on = (Card) => ({ isAway }) => <ThreeCards Card={Card} isAway={isAway} />;
 
 export default {
   part: ['articles/card'],
@@ -33,6 +33,7 @@ export default {
     first: 'One reads first and sees the photo after. The photos stand on one line at the foot, however long the titles are, and a round arrow on each says that it opens.',
     tinted: 'The paper of each card takes its colour from its photo: sand from the lamplight, green from the garden. The colour grows deeper as the pointer comes.',
   },
+  uses: { sheet: '/articles' },
   plays: ['still to come', 'as it is'],
   on: ['paper'],
   wide: true,
@@ -47,11 +48,11 @@ export default {
   ways: [['still to come', 'as it is']],
   versions: {
     sheet: on(CardSheet),
-    tall: on(CardTall, { isBare: true }),
+    tall: on(CardTall),
     sand: on(CardSand),
     middle: on(CardMiddle),
-    beside: on(CardBeside, { columns: 2 }),
-    video: on(CardLikeVideo, { columns: 2, isBare: true }),
+    beside: on(CardBeside),
+    video: on(CardLikeVideo),
     first: on(CardTitleFirst),
     tinted: on(CardTinted),
   },

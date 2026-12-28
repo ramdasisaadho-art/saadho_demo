@@ -1,0 +1,4 @@
+/* The articles a few at a time (ArticlesMore.jsx): what is there without script, after those on show */
+.articles-more__rest {
+  margin-top: var(--section-title-gap);
+}

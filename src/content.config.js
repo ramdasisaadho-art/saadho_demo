@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
 import { formWords } from '#forms/words.js';
 import { article } from '#lib/articles/article.js';
+import { articlesPage as articlesPageWords } from '#lib/articles/pageWords.js';
 import { articleFiles } from '#lib/articles/loaders.js';
 import { checkTags } from '#lib/pageTags.js';
 import { talkFiles, transcriptFiles } from '#lib/talks/loaders.js';
@@ -84,6 +85,7 @@ const notReady = siteFile('not-ready', site.notReady);
 
 const taxonomy = siteFile('taxonomy', taxonomyShape);
 const talksPage = siteFile('talks', talksPageWords);
+const articlesPage = siteFile('articles', articlesPageWords);
 
 /** A talk: content/talks/<slug>.yaml is /talks/<slug>. What is said in it: content/transcripts/<slug>.yaml. */
 const talks = defineCollection({ loader: talkFiles(), schema: talk });
@@ -92,4 +94,4 @@ const transcripts = defineCollection({ loader: transcriptFiles(), schema: transc
 /** An article: content/articles/<slug>.yaml. */
 const articles = defineCollection({ loader: articleFiles(), schema: article });
 
-export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, talks, transcripts, articles };
+export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, articlesPage, talks, transcripts, articles };

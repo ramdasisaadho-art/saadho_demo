@@ -1,0 +1,28 @@
+/* Articles as cards (ArticlesGrid.jsx): the first large, the others in even rows */
+.articles-grid,
+.articles-grid__others {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+/* Without a ground of their own they need more room under them to stand apart from the next */
+.articles-grid__others[data-bare] {
+  row-gap: calc(var(--section-item-gap) * 1.75);
+}
+
+.articles-grid > *,
+.articles-grid__others > li {
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .articles-grid__others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .articles-grid__others[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

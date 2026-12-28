@@ -1,4 +1,5 @@
-/* The language and the length (Ways.jsx): words in one calm row, as the Tabs', a size smaller */
+/* The language and the length (Ways.jsx): words in one calm row, as the Tabs', a size smaller. --ways-name: how wide the name's
+   column is */
 .ways {
   display: flex;
   align-items: center;
@@ -8,7 +9,7 @@
 
 .ways__name {
   flex: none;
-  width: 68px;
+  width: var(--ways-name, 68px);
   color: var(--ink-3);
   white-space: nowrap;
 }

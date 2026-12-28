@@ -1,4 +1,4 @@
-import { BlogCard, CardDay, CardPhoto, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardDay, CardPhoto, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-tall.css';
 
 /** A tall photo on the bare page, a large title and the day: nothing else. */
@@ -13,3 +13,4 @@ export function CardTall({ article, words, soon }) {
     </BlogCard>
   );
 }
+CardTall.isBare = true;

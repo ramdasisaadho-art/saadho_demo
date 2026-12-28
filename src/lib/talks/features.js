@@ -25,8 +25,8 @@ export const features = strictObject(
 );
 
 /** A group of the page's words: each is there, and none is empty. */
-const line = z.string({ error: 'is missing: the page shows these words' }).trim().min(1, 'is empty');
-const words = (thing, names) => strictObject(thing, Object.fromEntries(names.split(' ').map((name) => [name, line])));
+export const line = z.string({ error: 'is missing: the page shows these words' }).trim().min(1, 'is empty');
+export const words = (thing, names) => strictObject(thing, Object.fromEntries(names.split(' ').map((name) => [name, line])));
 
 export const talksPage = strictObject('The talks page', {
   features,
