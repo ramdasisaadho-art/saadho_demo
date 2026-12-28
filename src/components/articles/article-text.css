@@ -139,35 +139,15 @@
   margin-block: 2.6em;
 }
 
-/* ---------- Its last words, as a letter is signed ---------- */
-.article-text[data-signed] > p:last-child {
-  margin-top: var(--section-item-gap);
-  color: var(--clay-600);
-  text-align: center;
-  font: var(--type-highlight-weight) var(--type-highlight-size) / var(--type-highlight-lh) var(--font-serif);
-}
-
-.article-text[data-signed]:lang(hi) > p:last-child {
-  font-family: var(--font-devanagari);
-  line-height: var(--type-hindi-lh);
-}
-
-/* ---------- A sentence set large (Quote) ---------- */
-.article-text .article-text__quote {
-  --quote-name: var(--clay-600);
+/* ---------- A sentence set apart (Quote) ---------- */
+.article-text__quote {
   margin-block: var(--section-head-gap);
-  color: var(--clay-700);
-  text-wrap: balance;
 }
 
-.article-text:lang(hi) .article-text__quote {
-  --type-statement-l-lh: var(--type-hindi-line-lh);
-  /* A name in Hindi has no capitals to be small in, and its letters hang from one line, which spacing would break: it is set as a passage is */
-  --font-sans: var(--font-devanagari);
-  --type-author-size: var(--type-body-size);
-  --type-author-weight: var(--type-hindi-weight);
-  --type-author-lh: var(--type-hindi-line-lh);
-  --type-author-track: 0;
+/* The last of a signed article: the stroke is under the signature, which closes them both (article-end.css) */
+.article-text[data-signed='true'] > .article-text__quote:last-child {
+  --quotation-line: none;
+  margin-bottom: 0;
 }
 
 /* ---------- A photo and what it shows ---------- */
