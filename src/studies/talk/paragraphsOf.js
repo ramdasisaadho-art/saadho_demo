@@ -1,3 +1,5 @@
+import { endsSentence } from '#components/talks/read/piecesOf.js';
+
 /* What is said comes in lines of ten to twenty seconds. A page to read wants paragraphs, and nobody has said
    where they are: they end where a sentence does, and best where he was silent for a moment. */
 
@@ -8,7 +10,6 @@ const MOST = 880;
 const BEST = 420;
 const BEST_WITHOUT_STOPS = 320;
 
-const STOP = /[.?!।॥…]["'”’)]*$/;
 /** Words that lean on what comes after them, and Hindi's that lean on what went before: no paragraph ends between. */
 const LEANS_ON = /(^|\s)(the|an?|of|to|and|or|but|in|on|at|for|from|with|by|as|is|are|was|be|have|has|not|very|that|this|what|when|if|so|because|my|your|his|her|our|their|i|you|we|they|he|she|it|और|कि|जो|एक|यह|वो|वह|ये|मैं|तुम|हम)$/i;
 const LEANS_BACK = /^(का|की|के|को|से|में|पर|ने|है|हैं|हो|हूं|था|थी|थे|तो|ही|भी|और|कि)(\s|$)/;
@@ -19,7 +20,7 @@ const middleOf = (numbers) => [...numbers].sort((a, b) => a - b)[Math.floor(numb
  * hasStops: whether its sentences end in a full stop }.
  */
 export function paragraphsOf(lines) {
-  const hasStops = lines.filter(([, words]) => STOP.test(words)).length > lines.length / 2;
+  const hasStops = lines.filter(([, words]) => endsSentence(words)).length > lines.length / 2;
   const best = hasStops ? BEST : BEST_WITHOUT_STOPS;
   // A line that took longer than its letters do has a silence in it: how long, in seconds
   const took = lines.slice(1).map(([at], i) => at - lines[i][0]);
@@ -27,7 +28,7 @@ export function paragraphsOf(lines) {
   const silence = took.map((seconds, i) => Math.max(0, seconds - lines[i][1].length * pace));
 
   const endsAfter = (i) => {
-    if (STOP.test(lines[i][1])) return 3;
+    if (endsSentence(lines[i][1])) return 3;
     return LEANS_ON.test(lines[i][1]) || LEANS_BACK.test(lines[i + 1][1]) ? -1 : 0;
   };
 

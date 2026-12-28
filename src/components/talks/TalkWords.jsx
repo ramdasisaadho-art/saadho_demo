@@ -57,7 +57,7 @@ export function TalkOnward({ talk, href = `/talks/${talk.id}`, label, second }) 
   );
 }
 
-/** The same, as a card's one button. Its card may have it answer for the title beside it (--lean, --clay-outline).
+/** The same, as a card's one button. Its card may have it answer for the title beside it (--clay-outline).
     label: what it says in place of "Open the talk"; the title doesn't say that, so it is read aloud then */
 export function TalkOpen({ talk, label }) {
   const { words } = useTalksContext();

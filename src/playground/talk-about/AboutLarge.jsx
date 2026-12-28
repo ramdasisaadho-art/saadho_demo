@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { DoorButton } from '#components/talks/about/DoorButton.jsx';
 import { SaidNow } from '#components/talks/about/SaidNow.jsx';
-import { SubjectWords } from '#components/talks/about/SubjectWords.jsx';
+import { SubjectsInLine } from '#components/talks/about/SubjectsInLine.jsx';
 import { TalkTools } from '#components/talks/about/TalkTools.jsx';
 import { useSaidOnce } from '#components/talks/about/useSaidOnce.js';
 import { useSpeaks } from '#components/talks/about/useSpeaks.js';
@@ -30,7 +30,7 @@ export function Large({ talk, tags, base, words, tools, film, read }) {
       </div>
       <h1 className={cx('about-large__title', hasWords ? 't-statement-s' : 't-title-s')} lang={langOf(talk.title)} data-yields>{talk.title}</h1>
       <p className="about-large__notes t-meta" data-yields>
-        {dayOf(talk.published)} · {lengthInWords(talk.seconds, words.list)} · {words.card[talk.language]} · <SubjectWords tags={tags} base={base} />
+        {dayOf(talk.published)} · {lengthInWords(talk.seconds, words.list)} · {words.card[talk.language]} · <SubjectsInLine tags={tags} base={base} />
       </p>
       <TalkTools {...tools} className="about-large__tools" />
     </div>

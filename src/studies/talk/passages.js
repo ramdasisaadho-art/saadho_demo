@@ -1,3 +1,4 @@
+import { endsSentence } from '#components/talks/read/piecesOf.js';
 import { standsFor } from './standsFor.js';
 
 /** A passage is about so long; there are never fewer or more of them in a talk than this. */
@@ -9,8 +10,6 @@ const EASE = 0.4;
 /** A paragraph in it has about so many letters, and ends with a sentence; or at the most so many. */
 const PARAGRAPH = 420;
 const PARAGRAPH_MOST = 760;
-
-const ENDS = /[.?!।]["”’')]*$/;
 
 /**
  * A talk in passages, worked out from its words and times alone: nobody has marked them.
@@ -33,7 +32,7 @@ export function passagesOf(lines) {
     let best = { cost: Infinity };
     for (let i = from + 1; i <= lines.length - left; i++) {
       const off = Math.abs(lines[i][0] - lines[from][0] - length) / length;
-      const cost = off + (ENDS.test(lines[i - 1][1]) ? 0 : EASE);
+      const cost = off + (endsSentence(lines[i - 1][1]) ? 0 : EASE);
       if (cost < best.cost) best = { i, cost };
     }
     starts.push(best.i);
@@ -57,7 +56,7 @@ function paragraphsOf(lines, from, to) {
   for (let i = from; i < to; i++) {
     all.at(-1).push(i);
     letters += lines[i][1].length;
-    if (i + 1 < to && (letters > PARAGRAPH_MOST || (letters > PARAGRAPH && ENDS.test(lines[i][1])))) {
+    if (i + 1 < to && (letters > PARAGRAPH_MOST || (letters > PARAGRAPH && endsSentence(lines[i][1])))) {
       all.push([]);
       letters = 0;
     }

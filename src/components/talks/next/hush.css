@@ -46,8 +46,8 @@
   transition: opacity var(--dur-settle) var(--ease-tone);
 }
 
-/* One ring of light goes out from where the drop fell, and is gone */
-.hush__ripple {
+/* A circle over the 16:9 picture, round the point (--x, --y), as far across as --r of the picture's height either way */
+.hush-circle {
   position: absolute;
   top: calc(var(--y) - var(--r) * 100%);
   left: calc(var(--x) - var(--r) * 100% * 9 / 16);
@@ -55,6 +55,10 @@
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
+}
+
+/* One ring of light goes out from where the drop fell, and is gone */
+.hush__ripple {
   border: 1.5px solid var(--ochre);
   opacity: 0;
   animation: hush-ripple 2600ms var(--ease-calm) 900ms;

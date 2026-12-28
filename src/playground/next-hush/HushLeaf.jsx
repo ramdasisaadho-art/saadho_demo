@@ -13,7 +13,7 @@ export function HushLeaf({ talk, next, words, onAgain }) {
     <div className="hush" ref={root} data-next data-nav="dark" {...press}>
       <div className="hush__all hush-leaf">
         <span className="hush__dusk" />
-        <span className="hush__ripple" />
+        <span className="hush__ripple hush-circle" />
         <HushAgain talk={talk} words={words} onClick={onAgain} />
         <a className="hush__next" {...link}>
           <TalkStill talk={next.talk} soon className="hush-leaf__still" />

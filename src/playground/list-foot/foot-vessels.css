@@ -120,7 +120,6 @@
 
 @media (hover: hover) {
   .vessel:hover {
-    --lean: 1;
     border-color: var(--clay-600);
   }
 

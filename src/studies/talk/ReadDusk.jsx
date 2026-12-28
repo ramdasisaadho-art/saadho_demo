@@ -23,10 +23,10 @@ import './skies.css';
 /** The words rise one after another: how far, how long after the evening began, and between one and the next. */
 const RISE = { by: 22, from: 360, each: 90, most: 7 };
 
-/* TODO(component, mid): an older copy of what the site has: marks, looked, open and leave, the subtitles, the keys, goOn and press are
-   components/talks/read/sheet/useReadingSheet.js (with useKeysBack), and the ring, the ×, Find, the other language and “back to now” are ReadingSheet.jsx's parts,
-   as playground/reading/ReadMist.jsx uses them. Build it on those, with a door of its own and `opened` for rise(); keep what is its own: `rise`, `turn` and
-   the sentence under the film. About 100 lines go, and a fix to the sheet reaches it (goOn here knows no `isOver`, so once a talk is over the ring begins at its end). */
+/* Kept apart from components/talks/read/sheet/useReadingSheet.js, which does the same keys, marks, subtitles and
+   language turn, because this design is its own door: the sentence under the film that opens it, the words rising as it
+   opens (`rise`), and a turn between languages that waits for the list's own fade. The sheet hook is built for a door
+   the about design draws (doored), so taking it would move this door and its opening: the design itself. */
 /**
  * Reading what is said as an evening: on the page one sentence stands under the film, the one being said. A press, and
  * it is night over the valley: the film and his words alone, a flame beside the sentence being said (read/README.md says
@@ -94,7 +94,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
     return () => subtitles(true);
   }, [isEvening, subtitles]);
 
-  const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.second ?? 0));
+  const goOn = () => (film.isPlaying ? film.pause() : film.isOn ? film.play() : film.play(film.isOver ? 0 : (film.second ?? 0)));
   const press = useCallback((n) => { play(n); along.back(); }, [play, along.back]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const keys = useRef(null);

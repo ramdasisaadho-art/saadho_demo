@@ -19,7 +19,7 @@ export default function HushDawn({ talk, next, words, onAgain }) {
     <div className={cx('hush', !next && 'hush--alone')} ref={root} data-next data-nav="dark" {...press}>
       <div className="hush__all hush-dawn">
         <span className="hush__dusk" />
-        <span className="hush__ripple" />
+        <span className="hush__ripple hush-circle" />
         <HushAgain talk={talk} words={words} onClick={onAgain} />
         {next && (
           <a className="hush__next" {...link}>

@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { DoorButton } from '#components/talks/about/DoorButton.jsx';
-import { SubjectWords } from '#components/talks/about/SubjectWords.jsx';
+import { SubjectsInLine } from '#components/talks/about/SubjectsInLine.jsx';
 import { TalkTools } from '#components/talks/about/TalkTools.jsx';
 import { useSaidOnce } from '#components/talks/about/useSaidOnce.js';
 import { useSpeaks } from '#components/talks/about/useSpeaks.js';
@@ -36,7 +36,7 @@ export function AboutTold({ talk, tags, base, words, tools, film, read }) {
         <TalkTools {...tools} className="about-told__tools" />
       </div>
       <p className="about-told__day t-meta" data-yields>
-        {dayOf(talk.published)}, {about[talk.language]}, {about.on} <SubjectWords tags={tags} base={base} between=", " last={` ${about.and} `} />
+        {dayOf(talk.published)}, {about[talk.language]}, {about.on} <SubjectsInLine tags={tags} base={base} between=", " last={` ${about.and} `} />
       </p>
     </div>
   );
