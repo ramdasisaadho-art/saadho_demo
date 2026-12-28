@@ -80,27 +80,16 @@
   transition: color var(--dur) var(--ease);
 }
 
-/* Hovered or focused, the arrow leans on and the clay deepens; pressed, it pushes on */
+/* Hovered or focused, the clay deepens (the arrow moves by itself, components/icons/iconHand.js) */
 @media (hover: hover) {
-  .related-print__page:hover {
-    --lean: 1;
-  }
 
   .related-print__page:hover .related-print__link {
     color: var(--clay-700);
   }
 }
 
-.related-print__page:focus-visible {
-  --lean: 1;
-}
-
 .related-print__page:focus-visible .related-print__link {
   color: var(--clay-700);
-}
-
-.related-print__page:active {
-  --push: 1;
 }
 
 /* ---------- Side by side, with room ----------

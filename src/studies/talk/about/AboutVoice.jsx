@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { DoorButton } from '#components/talks/about/DoorButton.jsx';
 import { SaidNow } from '#components/talks/about/SaidNow.jsx';
-import { SubjectWords } from '#components/talks/about/SubjectWords.jsx';
+import { SubjectsInLine } from '#components/talks/about/SubjectsInLine.jsx';
 import { TalkTools } from '#components/talks/about/TalkTools.jsx';
 import { useSaidOnce } from '#components/talks/about/useSaidOnce.js';
 import { useSpeaks } from '#components/talks/about/useSpeaks.js';
@@ -35,7 +35,7 @@ export function AboutVoice({ talk, tags, base, words, tools, film, read }) {
           <p className="about-voice__name t-statement-s" lang={lang} data-yields>{talk.title}</p>
         </div>
         <p className="t-meta" data-yields>
-          {dayOf(talk.published)} · {words.card[talk.language]} · <SubjectWords tags={tags} base={base} />
+          {dayOf(talk.published)} · {words.card[talk.language]} · <SubjectsInLine tags={tags} base={base} />
         </p>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
 import { afterTransitions, ms, onceDone, prefersReducedMotion, px, token } from '#lib/motion.js';
-import { Still } from '#sections/Talks/ListOrFound.jsx';
+import { Still } from '#components/Still.jsx';
 import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
 import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
 import { SearchLine } from './SearchLine.jsx';

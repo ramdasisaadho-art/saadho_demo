@@ -7,10 +7,9 @@ import { say, timeOf } from '#lib/talks/tell.js';
 import { useBeside } from './useBeside.js';
 import './dusk-words.css';
 
-/* TODO(component, mid): playground/reading/Sentences.jsx is the same list: one stop for Tab, the arrows, a memoised
-   sentence, its share button, and nearly the same CSS. Keep one, here in the studies, which takes the flame beside the
-   words as `children`, and let playground/reading import it. Best done with the TODO in ReadDusk.jsx, for Sentences takes
-   `reading`. */
+/* Kept apart from playground/reading/Sentences.jsx, whose list it resembles (one stop for Tab, the arrows, a memoised
+   sentence, its share button): this one has its own flame and glow in the margin (useBeside), takes pieces and marks
+   one by one, not a `reading`, and sets its own spacing, hover light and Hindi height, which the other does not. */
 /**
  * What is said, a sentence to a line, a few of them together as they belong together. A flame stands beside the one being
  * said, and its light falls on it; a press on any plays it. By keyboard the sentences are one stop: the arrows go from

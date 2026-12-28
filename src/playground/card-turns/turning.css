@@ -119,7 +119,6 @@
 
 /* The title is the same way as the button: pointed at, or reached with Tab, it has it answer */
 .turning:has(.turning__title a:focus-visible) .talk-open {
-  --lean: 1;
   --clay-outline: var(--clay-600);
 }
 
@@ -129,7 +128,6 @@
   }
 
   .turning:has(.turning__title a:hover) .talk-open {
-    --lean: 1;
     --clay-outline: var(--clay-600);
   }
 }

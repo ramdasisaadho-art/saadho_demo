@@ -4,7 +4,7 @@ import { useBarContext, useTalksContext } from '#components/talks/TalksContext.j
 import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
-import { Turns } from '#sections/Talks/bar/Turns.jsx';
+import { Turns } from '#components/Turns.jsx';
 import { useMonth } from '#sections/Talks/bar/useReading.js';
 import './bar-words.css';
 

@@ -16,7 +16,7 @@ const POWER = 'power-of-attention-satsang-q-and-a';
 const TALKS = ['the-mask-has-become-your-identity', KALI, 'spiritual-path-making-job-feel-heavier', 'live-sunday-satsang-87', LONELY, POWER, 'what-krishna-told-arjun', 'gurudev-sri-anish-at-stanford'];
 
 // A summary is cut by its letters' own measure (useCutAt.js), so they are here first, as on a page of the site
-await document.fonts.load('1em "Plus Jakarta Sans"').catch(() => {});
+await document.fonts.load(`1em ${getComputedStyle(document.documentElement).getPropertyValue('--font-sans')}`).catch(() => {});
 
 /** No film is played here: YouTube's player is no part of this. */
 const film = () => ({ on: false, play: () => {} });

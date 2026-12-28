@@ -3,7 +3,7 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { DoorButton } from '#components/talks/about/DoorButton.jsx';
 import { SaidNow } from '#components/talks/about/SaidNow.jsx';
-import { SubjectWords } from '#components/talks/about/SubjectWords.jsx';
+import { SubjectsInLine } from '#components/talks/about/SubjectsInLine.jsx';
 import { TalkTools } from '#components/talks/about/TalkTools.jsx';
 import { useSaidOnce } from '#components/talks/about/useSaidOnce.js';
 import { useSpeaks } from '#components/talks/about/useSpeaks.js';
@@ -33,7 +33,7 @@ export function AboutFolded({ talk, tags, base, words, tools, film, read }) {
           {talk.subtitle && <p lang={langOf(talk.subtitle)} data-yields>{talk.subtitle}</p>}
           {talk.summary && <p lang={langOf(talk.summary)} data-yields>{talk.summary}</p>}
           <p className="t-meta" data-yields>
-            {dayOf(talk.published)} · {words.card[talk.language]} · <SubjectWords tags={tags} base={base} />
+            {dayOf(talk.published)} · {words.card[talk.language]} · <SubjectsInLine tags={tags} base={base} />
           </p>
         </div>
       </div>

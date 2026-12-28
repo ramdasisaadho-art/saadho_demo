@@ -48,7 +48,6 @@
 }
 
 .foot-months__next:active {
-  --push: 1;
   transform: scale(calc(1 - 0.02 * var(--motion)));
   transition-duration: var(--dur-press);
 }
@@ -91,7 +90,6 @@
 @media (hover: hover) {
   .foot-months__next:hover {
     --near: 1;
-    --lean: 1;
   }
 
   .foot-months__leaves > li .foot-months__leaf:hover {

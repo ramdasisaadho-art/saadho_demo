@@ -138,11 +138,9 @@
   vertical-align: middle;
 }
 
-/* Hovered or focused, the row brightens, the arrow leans on and the clay deepens; pressed, the
-   arrow pushes on */
+/* Hovered or focused, the row brightens, the clay deepens */
 @media (hover: hover) {
   .related-notice__page:hover {
-    --lean: 1;
     background-color: var(--surface);
   }
 
@@ -152,17 +150,12 @@
 }
 
 .related-notice__page:focus-visible {
-  --lean: 1;
   border-radius: var(--r-md);
   background-color: var(--surface);
 }
 
 .related-notice__page:focus-visible .related-notice__link {
   color: var(--clay-700);
-}
-
-.related-notice__page:active {
-  --push: 1;
 }
 
 /* ---------- With room ----------

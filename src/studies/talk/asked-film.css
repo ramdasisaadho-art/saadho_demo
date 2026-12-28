@@ -42,9 +42,6 @@
 }
 
 @media (hover: hover) {
-  .asked-film__words:hover {
-    --lean: 1;
-  }
 
   .asked-film__words:hover .asked-film__title {
     color: var(--clay-600);

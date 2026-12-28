@@ -27,8 +27,8 @@ export function HushMoon({ talk, next, words, onAgain }) {
     <div className="hush" ref={root} data-next data-nav="dark" {...press}>
       <div className="hush__all hush-moon" style={{ '--face': next.talk.face }}>
         <span className="hush__dusk" />
-        <span className="hush__ripple" />
-        <span className="hush-moon__rim" />
+        <span className="hush__ripple hush-circle" />
+        <span className="hush-moon__rim hush-circle" />
         <HushAgain talk={talk} words={words} onClick={onAgain} />
         <a className="hush__next" {...link}>
           <span className="hush-moon__window">

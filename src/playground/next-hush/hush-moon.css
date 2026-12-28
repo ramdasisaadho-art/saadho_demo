@@ -31,19 +31,7 @@
   border-radius: 0;
 }
 
-/* TODO(style, low): the circle of `.hush-moon__rim` (top, left, width, aspect-ratio and radius from --x, --y and --r) is the very same geometry as `.hush__ripple` in
-   components/talks/next/hush.css (`.hush__ripple`): make one `.hush-circle` rule in hush.css, with --x, --y and --r, and put it on both. */
-.hush-moon__rim {
-  position: absolute;
-  top: calc(var(--y) - var(--r) * 100%);
-  left: calc(var(--x) - var(--r) * 100% * 9 / 16);
-  width: calc(var(--r) * 200% * 9 / 16);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* The moon's own light round it */
+/* The moon's own light round it (the circle is hush.css's .hush-circle) */
 .hush-moon__rim {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--ochre) 60%, transparent),
