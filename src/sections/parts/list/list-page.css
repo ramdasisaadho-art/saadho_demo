@@ -18,8 +18,8 @@
 }
 
 /* As the page opens (find-daybreak.css). Only its light: what opens from it is placed by the list, and lies over it */
-.list-page__count:not(:has([data-open])) {
-  animation: var(--arrives-lit, none) var(--dur-slow) var(--ease-tone) var(--count-at, 0s) backwards;
+:where(:root[data-page-comes~='parts']:not([data-film-comes])) .list-page__count:not(:has([data-open])) {
+  animation: var(--arrives-lit, comes-lit) var(--dur-slow) var(--ease-tone) var(--count-at, 0s) backwards;
 }
 
 /* Another list than the page opened with comes by its own light */

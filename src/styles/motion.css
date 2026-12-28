@@ -111,14 +111,16 @@
 
 /* On the pages of the talks, for as long as they arrive (components/arrive/pageComes.js). Each part says itself that it does:
    `animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--its-time, 0s) backwards`, and the page says the times.
-   While a picture grows into a video's page nothing else begins (components/talks/way-over.css) */
-:root[data-page-comes~='parts']:not([data-film-comes]) {
+   While a picture grows into a video's page nothing else begins (components/talks/way-over.css).
+   Keep these names on just the opening parts. Changing them on the root when the dawn ends restyles the entire list and any theater
+   already opening over it. The few things that arrive in the list itself follow data-page-comes directly. */
+:root[data-page-comes~='parts']:not([data-film-comes]) .page-entry {
   --arrives: comes-softly;
   --arrives-lit: comes-lit;
   --arrives-focus: comes-into-focus;
 }
 
 /* Its picture isn't there yet, and holds its first moment (as an animation-play-state) */
-:root[data-page-comes~='picture'] {
+:root[data-page-comes~='picture'] .page-entry {
   --arrives-picture: paused;
 }

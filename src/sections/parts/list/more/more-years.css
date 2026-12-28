@@ -20,8 +20,8 @@
 }
 
 /* As the page opens (find-daybreak.css); not while its years lie open over the talks */
-.more-years__year:first-of-type > .more-years__name:not(:has([aria-expanded='true'])) {
-  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--year-at, 0s) backwards;
+:where(:root[data-page-comes~='parts']:not([data-film-comes])) .more-years__year:first-of-type > .more-years__name:not(:has([aria-expanded='true'])) {
+  animation: var(--arrives, comes-softly) var(--dur-slow) var(--ease-calm) var(--year-at, 0s) backwards;
 }
 
 /* Under the line that says how many there are in all, the first name stands a little apart: it belongs to its talks */

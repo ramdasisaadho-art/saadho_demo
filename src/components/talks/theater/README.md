@@ -5,8 +5,8 @@ talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies ov
 
 - **What one presses:** the small sign beside play (`TheaterSign`), "Go on in the theater" under a video that plays (`UnderFilm`), and
   "Theater" at the foot of an open card (`TheaterAtFoot`). A talk without words to read (`isUnread`) has none.
-- **The press** tells the video to play, in the press itself, or Safari gives it no sound; everything else may come later (`useTheater.jsx`).
-  Its code, his words (`/talks/read/<talk>.json`) and YouTube's player are fetched as a hand comes near.
+- **The press** tells the video to play while Safari still counts the gesture (`useTheater.jsx`). The list fetches the shared theater code
+  in a quiet moment. His words (`/talks/read/<talk>.json`) and YouTube's player are fetched as a hand comes near.
 - **To a moment:** `to(moment)`. A line of what is said holds several sentences, so where the wanted one begins is known only with his words. Until then he
   begins with the line, and goes on to the sentence once the video runs, never back.
 - **The way over:** the player can't be moved in the document, it would begin anew. So its box is shown in the browser's top layer from
@@ -38,6 +38,7 @@ Every one of them can be turned round in the middle, by ×, Esc, Back, a pause o
   (`../film.css`).
 - **The sound.** Nobody hears a picture that is still flying. A video that could begin by then is told to all the same, for only now does the press count; but
   without its sound, and it is stopped at its first moment. It goes on from there, and is heard, once the theater has come to rest (`holdBack`).
+  As soon as YouTube says it is buffering, the retries stop. If it is still buffering on arrival, only its sound needs to come back.
   One that played already goes on as it is, and nothing is laid over it.
 - **Where the browser doesn't let it begin** the theater rests by day, and one press on our ring starts the video. Safari lets one with sound begin only
   within a second of a press, and the first time YouTube's player often comes later than that. So it is made ahead, unseen and silent (`ready`): as a
