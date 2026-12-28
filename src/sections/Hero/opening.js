@@ -42,7 +42,10 @@
   // the whole list, the browser fetches the Hindi face too, and the title waits for it
   const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(title);
   const letters = document.fonts.load(`${fontStyle} ${fontWeight} ${fontSize} ${fontFamily.split(',')[0]}`, title.textContent);
-  if (mayMove) wait('place', Promise.all([letters, completed]), FACTS_MS);
+  // React draws the completed facts a moment after it says it is there: only then does each stand in its row
+  const placed = () => new Promise((ready) => new MutationObserver((_, seen) => { seen.disconnect(); ready(); })
+    .observe(document.querySelector('.hero__strip'), { subtree: true, childList: true, characterData: true }));
+  if (mayMove) wait('place', Promise.all([letters, placed()]), FACTS_MS);
   else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) wait('words', letters, WORDS_MS);
 
   if (photo && !photo.complete) wait('scene', photo.decode());
