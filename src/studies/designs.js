@@ -17,6 +17,7 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
+import { ArticlesPrints } from './articles/ArticlesPrints.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -269,7 +270,10 @@ export const STUDIES = {
     },
   },
   // The page of the articles, whole: its head and its list. What each is given is said in src/sections/Articles/ArticlesList.jsx
-  articles: {},
+  articles: {
+    // Every photo printed in one earth-red ink, large, two beside each other; under the pointer its own colours come up
+    prints: [ArticlesPrints],
+  },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
     // scroll through (rising); or that with every scene on one side, right of its words (beside)
