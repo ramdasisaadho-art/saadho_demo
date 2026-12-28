@@ -16,11 +16,11 @@
 }
 
 .sentence {
-  --sentence-ink: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-lit)), color-mix(in srgb, var(--read) calc(100% * var(--sentence-full)), var(--quiet)));
-  /* …and how strong that is, as a part of full ink */
+  /* Both strengths are the same ink. Mix their opacities once: nesting the two translucent colours in another mix can crash WebKit. */
   --sentence-rest: calc(var(--sky-quiet) + var(--sentence-full) * (var(--sky-read) - var(--sky-quiet)));
+  --sentence-ink: color-mix(in srgb, var(--sky-ink) var(--sentence-rest), transparent);
   --sentence-goes: var(--dur-bloom);
-  color: var(--sentence-ink);
+  color: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-lit)), var(--sentence-ink));
   transition: --sentence-lit var(--sentence-goes) var(--ease-tone);
 }
 

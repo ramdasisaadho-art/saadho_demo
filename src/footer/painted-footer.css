@@ -19,8 +19,10 @@
 /* After the night, or a dark photograph (whose foot is the same bark), the painting's sky begins on
    that dark: its first strokes lie on it, and its paper begins under them, its edge their own
    (footer-sky-paper.svg, made from the painting; its size is the painting's top, 320 of 1049, and it
-   is framed as the painting is). A last section on a light ground thins out by itself (section.css) */
-#page:has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer {
+   is framed as the painting is). A last section on a light ground thins out by itself (section.css).
+   A long page whose last section is known to be light says so (data-foot, SiteLayout.astro) and isn't looked through: where `:has()` is asked
+   of what holds the whole page, Chrome styles all of the page anew each time a pointer goes over anything in it */
+#page:not([data-foot]):has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer {
   --sky-h: calc(var(--scene-h) * 320 / 1049);
   position: relative;
   isolation: isolate;
@@ -34,7 +36,7 @@
 }
 
 /* Only the sky itself: the flecks on the painting's bare paper would show on the dark, up to its straight top */
-#page:has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer__scene {
+#page:not([data-foot]):has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer__scene {
   /* Masked, it would come over the words that rise onto its foot */
   position: relative;
   z-index: -1;
@@ -52,7 +54,7 @@
   pointer-events: none;
 }
 
-#page:has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer__dark {
+#page:not([data-foot]):has(> main > .page-part:last-child :is(.program-section--night, .hero)) .painted-footer__dark {
   display: block;
 }
 

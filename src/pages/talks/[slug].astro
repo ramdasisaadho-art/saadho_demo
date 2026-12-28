@@ -14,7 +14,7 @@ const { page, said, content } = Astro.props;
 const { talk, words } = content;
 ---
 
-<SiteLayout page={page} address="/talks">
+<SiteLayout page={page} address="/talks" foot="light">
   {/* The page isn't shown before its film is there, for a picture on the page before may become it (components/talks/wayOver.js) */}
   <link slot="head" rel="expect" href="#film" blocking="render" />
   <script slot="head" is:inline set:html={COMES + FROM_THEATER} />

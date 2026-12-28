@@ -21,7 +21,7 @@ import { takeFromTheater } from './fromTheater.js';
  * Before anything moves all is laid out and drawn once, unseen (`laid`): a movement's time runs from when it is asked for, and one that is asked for
  * together with all that work is part of the way on in its first picture.
  * Returns { is: `shut`, `laid`, `opens`, `there` or `leaves` (THEATER in ../../phases.js), isOpen: it lies over the page, fall(), leave() }.
- * Meanwhile the page is held where it is and all of it but the night and the film is out of reach.
+ * Meanwhile the page is held where it is and, from when it moves, all of it but the night and the film is out of reach.
  * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.
  */
 export function useEvening({ sheet, place, film, lifts = onThePage }) {
@@ -62,9 +62,12 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     if (now.current === 'opens') happens('arrived');
   }, [sheet, film, happens]);
 
-  /** All is laid out: now it moves. */
+  /** All is laid out: now it moves. The page is put out of reach only then: all of it is styled anew for that, and the movement, which the
+      browser runs by itself, needn't wait for it. Nobody can press anything there meanwhile, for the sheet lies over it. */
   const setOut = useCallback(() => {
     const box = film.current;
+    const { current } = held;
+    drawn().then(() => held.current === current && isOpenAt(now.current) && current.away());
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
         if (now.current !== 'opens') return;
@@ -213,16 +216,20 @@ const onThePage = {
 /** How much of something that begins at y lies under the header. */
 export const headerOver = (y) => Math.max(0, px('--nav-h') - y);
 
-/** Holds the page still, and puts all of it but these out of reach. Returns what lets it go: reach(), then
+/** Holds the page still. Returns away(), which puts all of it but these out of reach, and what lets it go: reach(), then
     scroll(), once the night is gone, as a scroll bar may come with it, and the browser's own bar is the page's again. */
 function holdStill(apart) {
-  const letGo = holdPage();
-  const giveBack = putAway(apart);
   const theme = document.querySelector('meta[name="theme-color"]');
   const day = theme?.content;
   if (theme) theme.content = getComputedStyle(apart[0]).backgroundColor;
+  const letGo = holdPage();
+  let giveBack;
   return {
-    reach: giveBack,
+    away: () => (giveBack ??= putAway(apart)),
+    reach() {
+      giveBack?.();
+      giveBack = null;
+    },
     scroll() {
       letGo();
       if (theme) theme.content = day;

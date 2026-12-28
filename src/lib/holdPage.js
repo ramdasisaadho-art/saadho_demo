@@ -25,10 +25,10 @@ function holdStill() {
   const { body } = document;
   const { overflow } = root.style;
   const { paddingRight } = body.style;
-  const wide = root.clientWidth;
+  // How wide the bar is, before it goes. Asked once it has gone, all of a long page is laid out for its new width, and once more for the old one
+  const bar = window.innerWidth - root.clientWidth;
   root.style.overflow = 'hidden';
-  const bar = root.clientWidth - wide;
-  if (bar) body.style.paddingRight = `${bar}px`;
+  if (bar > 0) body.style.paddingRight = `${bar}px`;
   return () => {
     root.style.overflow = overflow;
     body.style.paddingRight = paddingRight;

@@ -22,9 +22,10 @@ import Icons from './Icons.astro';
  * page:    { title, description?, theme?, marks?, section?, draft? }, as a page's content says them
  * address: the page the navigation marks as this one: the content's own, so a study of a page is marked
  *          as the page is, and a page of one subject of the talks as the talks
+ * foot:    'light', where the page is known to end on a light ground: a list, a talk, an article (footer/painted-footer.css says why)
  * slot "head": what a page needs in its head besides
  */
-const { page, address = '/' } = Astro.props;
+const { page, address = '/', foot } = Astro.props;
 const { title, description, theme, marks, section, draft } = page;
 const { nav, footer } = await readNav(section);
 ---
@@ -84,7 +85,7 @@ const { nav, footer } = await readNav(section);
       <a class="skip-link" href="#main">Skip to content</a>
       <SiteChrome client:load nav={nav} section={section} address={address} marks={marks} />
       {/* What the phone menu covers: SiteChrome makes it inert while the menu is open */}
-      <div id="page">
+      <div id="page" data-foot={foot}>
         <slot />
         <PaintedFooter client:visible={NEAR} footer={footer} year={new Date().getFullYear()} />
       </div>

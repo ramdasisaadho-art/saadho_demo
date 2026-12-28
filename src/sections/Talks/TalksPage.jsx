@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { placeIn, useKept } from '#components/talks/kept.js';
 import { TalkStill, stillOf } from '#components/talks/TalkStill.jsx';
+import { prepareTheater } from '#components/talks/theater/useTheater.jsx';
 import { watchTheWayOver } from '#components/talks/wayOver.js';
 import { fetched } from '#lib/fetched.js';
 import { island } from '#lib/island.jsx';
@@ -20,6 +21,8 @@ export function TalksPage({ Cards = CardsDetails, Finds = FindsLeaf, ...content 
   const saved = useKept((kept) => kept.saved);
   const last = useLast(talks);
   useEffect(watchTheWayOver, []);
+  const canRead = content.words.features.read;
+  useEffect(() => canRead ? prepareTheater() : undefined, [canRead]);
   return <ListPage items={talks} features={content.words.features} {...{ Cards, Finds, GoOn, saved, last, useTexts, loadSource, Still, hrefOf, stillOf }} {...content} />;
 }
 

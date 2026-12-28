@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { fetched } from '#lib/fetched.js';
 import { followers } from '#lib/followers.js';
 import { isByKeys } from '#lib/links.js';
@@ -7,6 +7,20 @@ import { useTalksContext } from '../TalksContext.js';
 import { askedNow, followStep, stepIn, stepOut, theaterNow } from './step.js';
 
 const importTheater = () => import('./Theater.jsx');
+/** Where the browser doesn't tell when it is quiet (Safari), it is so long after the page has come alive, in ms. */
+const LATER = 1200;
+/** The list has many ways in. Fetch the shared code in a quiet moment, without mounting a sheet or asking YouTube for a player. */
+export function prepareTheater() {
+  if (navigator.connection?.saveData) return undefined;
+  const load = () => importTheater().catch(() => {});
+  if (!window.requestIdleCallback) {
+    const later = setTimeout(load, LATER);
+    return () => clearTimeout(later);
+  }
+  const idle = requestIdleCallback(load);
+  return () => cancelIdleCallback(idle);
+}
+
 /** What is said in a talk (pages/talks/read/). */
 export const saidIn = ({ id }) => fetched(`/talks/read/${id}.json`);
 
@@ -17,6 +31,7 @@ const WORTH = 0.5;
 let nearest = null;
 const { follow, tell } = followers();
 const comeNear = (id) => {
+  if (nearest === id) return;
   nearest = id;
   tell();
 };
@@ -25,7 +40,7 @@ const ALONE = {};
 
 /**
  * The way from a talk among others, a card or a row, into the theater, where his words run beside the film over the valley, and back. It is
- * the same theater as on the talk's own page (Theater.jsx). Its code and his words are fetched as a hand or the keyboard comes near the way
+ * the same theater as on the talk's own page (Theater.jsx). Its code and his words are brought together as a hand or the keyboard comes near the way
  * there, and its player as a hand does; or else at the press. The press itself tells it to play, which is what lets it begin with its sound;
  * but it is held back until the theater is there (../phases.js).
  * What is open is the browser's step (step.js): a press only asks for it, and so do ×, Esc and Back.
@@ -86,7 +101,7 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
     importTheater().catch(() => wait(null));
   };
   // Its code has come. If another film was started meanwhile, this one has no player any more, and one stays there
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!waits || !Theater) return;
     wait(null);
     if (playing.hasPlayer) stepIn(talk.id, waits.asked);
@@ -113,7 +128,7 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
   // What the sheet hears of it (useReadingSheet.js, `door`), and what was searched for by who went in
   const [turns, setTurns] = useState({ pressed: null, left: null, asked: null });
   const wasIn = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (wasIn.current === isIn) return;
     wasIn.current = isIn;
     const by = { byKeys: byKeys.current };
