@@ -1,0 +1,31 @@
+/* All in the middle (CardMiddle.jsx) */
+.card-middle {
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.card-middle__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--section-item-gap) var(--card-pad) var(--card-pad);
+}
+
+.card-middle__title {
+  margin-block: var(--section-eyebrow-gap) auto;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.card-middle__day {
+  padding-top: var(--section-title-gap);
+  color: var(--ink-3);
+}
+
+@media (hover: hover) {
+  .card-middle:hover .card-middle__title {
+    color: var(--clay-600);
+  }
+}

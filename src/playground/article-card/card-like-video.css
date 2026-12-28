@@ -1,0 +1,51 @@
+/* A sister of the videos' cards (CardLikeVideo.jsx) */
+.card-like-video {
+  --card-round: var(--r-md);
+  --ring-off: 8px;
+}
+
+.card-like-video__photo {
+  border-radius: var(--r-md);
+}
+
+.card-like-video__day {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 1px 10px;
+  border-radius: var(--r-pill);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
+  color: var(--cream-light);
+}
+
+.card-like-video__words {
+  padding-top: 18px;
+}
+
+/* Room at the end of the last line for "Read on" */
+.card-like-video__text {
+  --fade-from: 30%;
+  --fade-to: calc(100% - 70px);
+  margin-top: 12px;
+}
+
+.card-like-video__on {
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+.card-like-video__text > .card-like-video__on {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+}
+
+.card-like-video__text[data-cut] p > .card-like-video__on {
+  visibility: hidden;
+}
+
+/* Hindi's lines are higher */
+.t-hindi > .card-like-video__on {
+  bottom: 5px;
+}

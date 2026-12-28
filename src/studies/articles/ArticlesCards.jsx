@@ -45,17 +45,19 @@ function ArticleCard({ article, words, large = false, soon = false }) {
   );
 }
 
-/** The page of the articles as a blog's: the newest large, the others under it as cards. What it is given: ArticlesList.jsx. */
-export function ArticlesCards({ id, eyebrow, title, titleEm, intro, articles, words }) {
+/** The page of the articles as a blog's: the newest large, the others under it as cards. What it is given: ArticlesList.jsx.
+    Without a title it has no head: the articles alone, as the playground shows them.
+    Card: another card in the same grid; it is given what ArticleCard is. */
+export function ArticlesCards({ id, eyebrow, title, titleEm, intro, articles, words, Card = ArticleCard }) {
   const [newest, ...others] = articles;
   return (
     <Section id={id} column={false} className="articles-cards">
-      <SectionHead id={id} as="h1" className="articles-cards__head" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
-      {newest && <ArticleCard article={newest} words={words} large soon />}
+      {title && <SectionHead id={id} as="h1" className="articles-cards__head" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />}
+      {newest && <Card article={newest} words={words} large soon />}
       <ul className="articles-cards__others">
         {others.map((article) => (
           <li key={article.slug} ref={arrives}>
-            <ArticleCard article={article} words={words} />
+            <Card article={article} words={words} />
           </li>
         ))}
       </ul>

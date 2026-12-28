@@ -1,0 +1,38 @@
+/* In the colour of its own photo (CardTinted.jsx) */
+.card-tinted {
+  --light: 0.905;
+  overflow: hidden;
+  /* Its hue alone, on sand: as light and as soft on every card, so that a grey photo doesn't make a grey card */
+  background: color-mix(in oklab, oklch(from var(--tint, var(--paper-3)) var(--light) 0.045 h) 62%, var(--paper-2));
+}
+
+.card-tinted__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--card-pad);
+}
+
+.card-tinted__foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: var(--section-item-gap);
+  color: var(--ink-2);
+}
+
+.card-tinted__foot .blog-card__arrow {
+  margin-bottom: 6px;
+}
+
+.card-tinted__subject {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .card-tinted:hover {
+    --light: 0.86;
+  }
+}

@@ -1,0 +1,49 @@
+/* On a sheet of lighter paper (CardSheet.jsx) */
+.card-sheet {
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card-sheet__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--card-pad) var(--card-pad) 20px;
+}
+
+.card-sheet__title {
+  margin-top: var(--line-gap);
+}
+
+.card-sheet__text {
+  --lines: 3;
+  margin-top: var(--section-text-gap);
+}
+
+.card-sheet__foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: calc(var(--section-flow-gap) + 18px);
+  color: var(--ink-3);
+}
+
+/* The brush's line over it */
+.card-sheet__foot::before {
+  content: '';
+  position: absolute;
+  inset: var(--section-flow-gap) 0 auto;
+  height: 6px;
+  background: var(--clay-300);
+  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+/* It is lifted a little */
+@media (hover: hover) {
+  .card-sheet:hover {
+    box-shadow: var(--shadow-card-lift);
+  }
+}
