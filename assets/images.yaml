@@ -12,7 +12,7 @@
 #                 the painting has no edge
 #   blank         (the closing's painting) its bare paper above and below, as shares of its height
 #
-# To add one: put the file in photos/ or paintings/, then give it a name here. The best and largest there is:
+# To add one: put the file in photos/ or paintings/ (articles/ for the library's articles), then give it a name here. The best and largest there is:
 # the pages are sent smaller ones, made from it as the site is built (src/lib/images.js).
 
 # ---------- Photographs ----------
@@ -145,6 +145,68 @@ nav-teachings:
   alt: 'Books by Gurudev, an open book on a stand, lamp light'
   position: '40% 65%'
   focus: '50% 60%'
+
+# ---------- Photographs of the articles (the library) ----------
+
+article-pitru-paksha:
+  file: articles/pitru-paksha-mahalaya-amavasya.jpg
+  alt: 'Gurudev Sri Anish making an offering into a small sacred fire at the Mahalaya Amavasya yagna, with others sitting close around him'
+  position: '70% 35%'
+
+article-meditation:
+  file: articles/is-meditation-thoughtless-state.jpg
+  alt: 'Gurudev Sri Anish speaking into a microphone in a garden, one finger raised, banana plants behind him'
+  position: '49% 34%'
+
+article-monkey-mind:
+  file: articles/taming-the-monkey-mind-hindi.jpg
+  alt: 'Gurudev Sri Anish seated in a bright room, speaking into a microphone with one hand open'
+  position: '62% 28%'
+
+article-vivekananda:
+  file: articles/swami-vivekananda-a-young-man-of-30-years-and-130-years-of-impact.jpg
+  alt: 'A coloured portrait of Swami Vivekananda in an orange turban and a red coat, against a deep red background'
+  position: '59% 35%'
+
+article-full-moon:
+  file: articles/a-profound-lesson-from-full-moon-journey-towards-spiritual-completion.jpeg
+  alt: 'People seated around a Shivalinga ringed with marigolds in an open wooden pavilion, a small fire burning behind it'
+  position: '50% 62%'
+
+article-guru-purnima:
+  file: articles/guru-purnima-celebrating-the-great-bhartiya-spiritual-tradition.jpg
+  alt: 'A clay sculpture of a bearded teacher and two young disciples seated with manuscripts in a small, softly lit hut'
+  position: '45% 45%'
+
+article-kabir:
+  file: articles/becoming-the-perfect-master.jpg
+  alt: 'An illustrated portrait of Sant Kabir with a peacock feather in his red turban, a white beard and lowered eyes'
+  position: '55% 40%'
+
+article-mothers-day:
+  file: articles/mothers-day-from-the-church-to-a-flourishing-business.jpg
+  alt: 'A mother, in silhouette, lifts her small child high against a golden sunset over the sea'
+  position: '35% 40%'
+
+article-board-room-himalayas:
+  file: articles/sri-anish-a-journey-from-the-board-room-to-the-himalayas-and-back.jpg
+  alt: 'Gurudev Sri Anish speaking with a hand raised, a microphone before him and a bright orange curtain behind'
+  position: '43% 30%'
+
+article-mad-man:
+  file: articles/lessons-i-learnt-from-a-mad-man.jpg
+  alt: 'A man’s face painted in white, copper and teal, looking out of the dark'
+  position: '52% 38%'
+
+article-ocean:
+  file: articles/profound-life-lessons-i-learnt-from-the-ocean.jpg
+  alt: 'A person in cream clothes sits on dark rocks at the edge of the sea, looking out at the waves under a hazy sun'
+  position: '82% 60%'
+
+article-fear:
+  file: articles/fear-can-make-things-worse.jpg
+  alt: 'A single lotus flower in black and white against a white background'
+  position: '55% 50%'
 
 # ---------- Paintings: decorative, behind or above the words ----------
 

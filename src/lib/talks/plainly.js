@@ -1,8 +1,8 @@
 import { stopFor } from './check.js';
 
-/* Astro's own complaints about one file of the talks, said as the other mistakes are, in the words of
+/* Astro's own complaints about one file of the talks or the articles, said as the other mistakes are, in the words of
    an editor: "content/talks/<file>.yaml, <what is wrong>". Two kinds come from Astro itself: a file
-   whose words do not fit the shape (talk.js, transcript.js), and a file that is not YAML at all.
+   whose words do not fit the shape (talk.js, transcript.js, ../articles/article.js), and a file that is not YAML at all.
    Anything else is let through as it is. */
 
 // What to write instead, by the field that was wrong
@@ -11,6 +11,11 @@ const WRITE = {
   published: 'published: "2026-12-08"',
   draft: 'draft: true',
   youtube: 'youtube: wcjvAjEM0LU',
+};
+// What a file can't be without, said where it is empty
+const NEEDS = {
+  talks: 'A talk needs youtube, title, published, length, language, topics and tags (content/talks/README.md)',
+  articles: 'An article needs title, language, published, minutes, topics, tags and opening',
 };
 const A = { string: 'text', number: 'a number', boolean: 'true or false', array: 'a list', object: 'a group of fields', null: 'nothing' };
 
@@ -26,14 +31,14 @@ function wrongType(path, expected, received) {
 }
 
 /** The lines of Astro's report of a file whose words do not fit, one problem to a line. */
-function fitProblems(file, body) {
+function fitProblems(file, body, folder) {
   const found = body.split('\n').filter((line) => line.trim()).map((line) => {
     const [, written, rest = line] = /^\s*([^:]*?):\s?(.*)$/.exec(line) ?? [];
     const path = (written ?? '').trim();
     // For a wrong kind of value Astro says the field's name twice
     const said = rest.replace(new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s`), '');
     const type = /Expected type `"(\w+)"`, received `"(\w+)"`/.exec(said);
-    const what = type ? wrongType(path, type[1], type[2]) : said === 'Required' ? (path ? `is missing: add the line "${path}:"` : 'is empty. A talk needs youtube, title, published, length, language, topics and tags (content/talks/README.md)') : said;
+    const what = type ? wrongType(path, type[1], type[2]) : said === 'Required' ? (path ? `is missing: add the line "${path}:"` : `is empty. ${NEEDS[folder] ?? ''}`.trim()) : said;
     return { path, type: Boolean(type), text: `${file}, ${path ? `${path}: ` : ''}${what}` };
   });
   // Of a value of the wrong kind nothing else is worth saying ("has more than three" of a word)
@@ -63,10 +68,11 @@ function yamlProblem(file, reason) {
 export function plainly(error, folder) {
   // Astro makes parts of its message bold with **
   const message = String(error?.message ?? '').replace(/\*\*/g, '');
+  const whose = folder === 'articles' ? 'articles' : 'talks';
   const fit = /^\w+ → (\S+) data does not match collection schema\.\n([\s\S]*)$/.exec(message);
-  if (fit) return catching(() => stopFor(fitProblems(`content/${folder}/${fit[1]}.yaml`, fit[2])));
+  if (fit) return catching(() => stopFor(fitProblems(`content/${folder}/${fit[1]}.yaml`, fit[2], folder), whose));
   const parse = /content\/([^\s]+?\.yaml) failed to parse: ([\s\S]*)$/.exec(message);
-  if (parse) return catching(() => stopFor(yamlProblem(`content/${parse[1]}`, parse[2])));
+  if (parse) return catching(() => stopFor(yamlProblem(`content/${parse[1]}`, parse[2]), whose));
   return error;
 }
 

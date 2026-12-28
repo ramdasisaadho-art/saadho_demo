@@ -20,6 +20,7 @@ export function SectionIntro({ intro, className }) {
  *
  * titleEm:   the title's last words, set apart in the section's accent colour (a design may
  *            put them on a line of their own, as ProseShrine does)
+ * as:        'h1' where the section's title is the page's name (a page with no hero)
  * align:     'start' | 'center'
  * intro:     a string, or a list of lines, each a string or { text, strong: true } (Lines),
  *            always in the lede's voice: the sans, as every section's opening is, so the serif
@@ -29,16 +30,16 @@ export function SectionIntro({ intro, className }) {
  *            itself there too: TitleMark's `above`)
  * wide:      centred, it isn't kept to a reading column: a long title or line runs on in one
  */
-export function SectionHead({ id, eyebrow, title, titleEm, titleSize, intro, align = 'start', mark, markAbove = false, wide = false, className }) {
+export function SectionHead({ id, as: Title = 'h2', eyebrow, title, titleEm, titleSize, intro, align = 'start', mark, markAbove = false, wide = false, className }) {
   return (
     <header className={cx('section-head', `section-head--${align}`, mark && !markAbove && !intro && 'section-head--marked', wide && 'section-head--wide', className)}>
       {mark && markAbove && <div>{mark}</div>}
       {eyebrow && <p className="section-head__eyebrow t-label">{eyebrow}</p>}
-      <h2 className={cx('section-head__title', titleSize === 'small' ? 't-title-s' : 't-title')} id={headingId(id)}>
+      <Title className={cx('section-head__title', titleSize === 'small' ? 't-title-s' : 't-title')} id={headingId(id)}>
         {title}
         {titleEm && ' '}
         {titleEm && <em className="section-head__title-em">{titleEm}</em>}
-      </h2>
+      </Title>
       {mark && !markAbove && <div className="section-head__mark">{mark}</div>}
       {intro && <SectionIntro intro={intro} />}
     </header>

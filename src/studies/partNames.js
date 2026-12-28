@@ -20,6 +20,7 @@ export const SECTIONS = {
   schedule: 'Schedule',
   faq: 'Questions',
   closing: 'Closing words',
+  articles: 'The articles',
 };
 
 /** Goes on past the head, where what stays at hand comes. */

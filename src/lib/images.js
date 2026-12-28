@@ -16,11 +16,11 @@ const WIDTHS = [320, 480, 720, 960, 1280, 1600, 2048];
 /** A width so near the picture's own is left out. */
 const NEAR = 0.85;
 /** As low as it can be with no difference to be seen from close by; the paintings' glows and mists would show steps sooner than a photograph. */
-const QUALITY = { photos: 65, paintings: 72, icons: 65 };
+const QUALITY = { photos: 65, articles: 65, paintings: 72, icons: 65 };
 /** A picture of so few bits a pixel is as light as it can be: it is sent as it is. So is a drawing (SVG), unless pictures have been made of it. */
 const LIGHT = 0.4;
 
-const FILES = import.meta.glob(['/assets/{photos,paintings,icons}/**/*.{jpg,jpeg,png,webp,avif,svg}', '!/assets/**/*-[0-9]*.avif'], { eager: true, import: 'default' });
+const FILES = import.meta.glob(['/assets/{photos,articles,paintings,icons}/**/*.{jpg,jpeg,png,webp,avif,svg}', '!/assets/**/*-[0-9]*.avif'], { eager: true, import: 'default' });
 
 // What assets/paintings/pictures.mjs has made of a drawing by hand: linga-halo-1280.avif lies beside linga-halo.svg.
 // By the image's file without its ending: [{ width, url }], from the smallest
