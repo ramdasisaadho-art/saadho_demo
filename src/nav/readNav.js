@@ -16,10 +16,10 @@ export async function readNav(section) {
 
   const withPhoto = async (s) => {
     if (!s.photo) return s;
-    const { src, alt, position, focus } = await photoNamed(s.photo).catch((e) => {
+    const { src, srcSet, width, height, alt, position, focus, tint } = await photoNamed(s.photo).catch((e) => {
       throw new Error(`content/site/navigation.yaml, "${s.label}": ${e.message}`);
     });
-    return { ...s, photo: { src, alt, position, focus } };
+    return { ...s, photo: { src, srcSet, width, height, alt, position, focus, tint } };
   };
   const [donate, ...sections] = await Promise.all([navigation.donate, ...navigation.sections].map(withPhoto));
 

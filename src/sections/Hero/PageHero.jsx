@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { Photo } from '#components/Photo.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
 import { cx } from '#lib/cx.js';
+import { coverSizes } from '#lib/coverSizes.js';
 import { withAccent } from '#lib/withAccent.jsx';
 import './page-hero.css';
 
@@ -46,7 +47,7 @@ export function PageHero({ content: hero, align = 'start', actions = [], facts, 
       {/* The wrapper drifts with scroll (CSS); the photo inside does its slow settle on load */}
       <div className="hero__media" style={{ '--pos': hero.photo?.position, '--pos-narrow': hero.photo?.positionNarrow, '--lift-asked': hero.photo?.lift, '--lift-asked-narrow': hero.photo?.liftNarrow }}>
         {/* Photo sets its position inline, so it reads the one page-hero.css picked for this layout */}
-        <Photo photo={hero.photo} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager fetchPriority="high" />
+        <Photo photo={hero.photo} sizes={coverSizes(hero.photo, '100vw', '100vh', 0.46)} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager fetchPriority="high" />
       </div>
       {/* Over the photo, dark fades where the words and the header sit */}
       <div className="hero__shade" aria-hidden="true" />

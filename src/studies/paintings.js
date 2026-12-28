@@ -14,7 +14,7 @@ const named = (list, folder) =>
       .filter(([, { file }]) => file.startsWith('paintings/'))
       .map(([name, { file, focus, ...about }]) => {
         const [x, y] = focus?.split(' ') ?? [];
-        return [name, { src: URLS[`${folder}/${file}`], ...about, ...(focus && { focus: { x, y } }) }];
+        return [name, { name, src: URLS[`${folder}/${file}`], ...about, ...(focus && { focus: { x, y } }) }];
       }),
   );
 const PAINTINGS = { ...named(own, '/assets'), ...named(studied, '/src/studies/assets') };
@@ -22,7 +22,7 @@ const PAINTINGS = { ...named(own, '/assets'), ...named(studied, '/src/studies/as
 /** A painting by its name, one of the site's or of the studies' own. */
 export const studyPainting = (name) => PAINTINGS[name];
 
-const same = (painting, name) => painting?.src === PAINTINGS[name].src;
+const same = (painting, name) => painting?.name === name;
 
 /** What the passage over Ardhanarishvara may be set over instead. */
 export const SHRINES = ['ardhanarishvara', 'linga'];

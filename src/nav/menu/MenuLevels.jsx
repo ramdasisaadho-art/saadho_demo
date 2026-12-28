@@ -1,3 +1,4 @@
+import { coverSizes } from '#lib/coverSizes.js';
 import { cx } from '#lib/cx.js';
 import { Avatar, whoLabel } from '#components/Avatar.jsx';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
@@ -49,7 +50,7 @@ export function SectionLevel({ section, current, shown, open, word, clay, headRe
       clay={clay}
       headRef={headRef}
       onBack={onBack}
-      media={photo && <BloomPhoto photo={photo} shown={open && shown} load={open} decorative className="menu__photo" />}
+      media={photo && <BloomPhoto photo={photo} sizes={coverSizes(photo, '100vw', '46vh', 0.46)} shown={open && shown} load={open} decorative className="menu__photo" />}
     >
       <LinkGroups groups={section.groups} from={1} labelClassName="menu__group-label menu__rise">
         {(items, from) => <MenuLinks items={items} from={from} current={current} onNavigate={onNavigate} />}

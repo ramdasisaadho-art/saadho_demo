@@ -61,7 +61,7 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, steps, cta, no
                   </StrokesAround>
                 )}
                 {night && painting ? (
-                  <NightPainting className="steps-verses__lamp steps-verses__lamp--painted" backdrop={painting} lit={read}>
+                  <NightPainting className="steps-verses__lamp steps-verses__lamp--painted" backdrop={painting} sizes="clamp(720px, 100vw, 1360px)" lit={read}>
                     <Lamplight lit={read} blend="add" />
                   </NightPainting>
                 ) : night ? (

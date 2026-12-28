@@ -2,6 +2,7 @@
    come with the page; the questions and summaries on the first touch of the search (search.addText);
    what is said, piece by piece, for each search (said.js). Used while the site is built. */
 
+import tints from '#assets/talks/tints.json';
 import { lengthToSeconds } from './length.js';
 import { readLine } from './saidLine.js';
 
@@ -10,7 +11,8 @@ export const inOrder = (entries, { drafts = false } = {}) => entries
   .filter(({ data }) => drafts || !data.draft)
   .sort((a, b) => +new Date(b.data.published) - +new Date(a.data.published) || a.id.localeCompare(b.id));
 
-/** With the page: what the list shows and the search begins with. */
+/** With the page: what the list shows and the search begins with. `tint`: the colour of its picture, for its place until it is there
+    (noted by scripts/talks/stills.js, in assets/talks/tints.json). */
 export const talksForPage = (entries, options) => inOrder(entries, options).map(({ id, data }) => ({
   id,
   youtube: data.youtube,
@@ -21,6 +23,7 @@ export const talksForPage = (entries, options) => inOrder(entries, options).map(
   language: data.language,
   topics: data.topics,
   tags: data.tags,
+  tint: tints[id],
 }));
 
 /** On the first touch of the search: for search.addText. */
