@@ -25,10 +25,10 @@ and the video's picture follow it.
 | `data-phase` | What one sees | What ends it |
 |---|---|---|
 | `laid` | still the page. The sheet is laid out over it, unseen, and the page is held: what all this takes is over before anything moves | it is drawn |
-| `opens` | by day: the video's own picture goes to its place, the painting and the words come up | it is there |
+| `opens` | by day: the video's own picture goes to its place and, if the video was asked to play, grows dark (`FilmDark.jsx`); the painting and the words come up | it is there |
 | `still` | by day, complete and at rest: our ring asks for a press | a press |
-| `comes` | the same, and the ring says that the video is on its way. If that is quick, nobody sees this one | it plays; or the browser doesn't let it, or it takes too long: `still` again |
-| `plays` | the picture melts into the video and his words go along; two seconds after it has melted, night falls | a pause, or its end |
+| `comes` | the picture is dark, and the ring says that the video is on its way. If that is quick, nobody sees this one | it plays; or the browser doesn't let it, or it takes too long: `still` again |
+| `plays` | the video comes up out of the dark and his words go along; two seconds after it has come, night falls | a pause, or its end |
 | `paused`, `over` | the day comes back | a press |
 | `leaves` | the video goes home, and the page comes back; `shut`: it is there | |
 

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { FilmComes } from '#components/talks/Film.jsx';
 import { placeIn, useKept } from '#components/talks/kept.js';
 import { TalkStill, stillOf } from '#components/talks/TalkStill.jsx';
 import { prepareTheater } from '#components/talks/theater/useTheater.jsx';
@@ -15,20 +14,16 @@ import { useAllTalks, useTexts } from './useTalksData.js';
 /**
  * The talks: a page that is a list (parts/list/ListPage.jsx), and what is only a talk's: they are fetched as the page wakes, this device
  * keeps some and knows which was left part way, and the search hears what is said in them.
- * Its designs are ListPage's, and Comes (FilmComes, components/talks/Film.jsx); the rest is the content (talks.js).
+ * Its designs are ListPage's; the rest is the content (talks.js).
  */
-export function TalksPage({ Cards = CardsDetails, Finds = FindsLeaf, Comes = null, ...content }) {
+export function TalksPage({ Cards = CardsDetails, Finds = FindsLeaf, ...content }) {
   const talks = useAllTalks();
   const saved = useKept((kept) => kept.saved);
   const last = useLast(talks);
   useEffect(watchTheWayOver, []);
   const canRead = content.words.features.read;
   useEffect(() => canRead ? prepareTheater() : undefined, [canRead]);
-  return (
-    <FilmComes.Provider value={Comes}>
-      <ListPage items={talks} features={content.words.features} {...{ Cards, Finds, GoOn, saved, last, useTexts, loadSource, Still, hrefOf, stillOf }} {...content} />
-    </FilmComes.Provider>
-  );
+  return <ListPage items={talks} features={content.words.features} {...{ Cards, Finds, GoOn, saved, last, useTexts, loadSource, Still, hrefOf, stillOf }} {...content} />;
 }
 
 export default island(TalksPage);

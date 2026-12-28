@@ -1,7 +1,7 @@
 /* A talk's film (Film.jsx), over its still. A card may set the sign's light (--sign-light), its size
    (--sign), where it stands (--sign-left, --sign-right, --sign-bottom), how far it is drawn from there (--sign-to) and what it is made of
    (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is), and lift it over what lies on the still
-   (--sign-over, a z-index), and say how slowly the film comes up out of its still (--film-comes).
+   (--sign-over, a z-index), and say how slowly the film comes up (--film-comes): out of its still, or in the theater out of the dark (film-dark.css).
    How large YouTube's own buttons are is said here too, once for every place (--film-signs, below); what draws the film larger or
    smaller than it is laid out calls fitPlayer.js */
 .film__play {

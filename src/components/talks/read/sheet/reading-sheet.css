@@ -59,10 +59,10 @@
 }
 
 /* There is one play button, the sheet's: the film's own, and what it says beside it, go while it lies there (useEvening.js). And as in a
-   hall it begins as the light goes: its picture comes up slowly out of the still */
+   hall it begins as the light goes: its picture comes up out of the dark the still has gone into (../../film-dark.css) */
 [data-lifted] {
   --sign-light: 0;
-  --film-comes: var(--dur-settle);
+  --film-comes: var(--dur-unfold);
 }
 
 .reading.is-open {

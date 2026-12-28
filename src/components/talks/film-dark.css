@@ -1,0 +1,45 @@
+/* The dark a film comes up out of in the theater (FilmDark.jsx), over its still and under its player, so that the two pictures are never seen at
+   once. It only fades, so it may turn round in the middle. The whole goes along with the theater; the dark in it, with the film.
+     --hall   its colour
+     --dims   how much of it lies on the still until the film is there
+   How slowly the film then comes: --film-comes (read/sheet/reading-sheet.css) */
+.film-dark {
+  --hall: var(--shade);
+  --dims: 0.95;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+/* In the last part of the flight (--dur-bloom, useEvening.js), and done as the still is there */
+[data-lifted] .film-dark {
+  opacity: 1;
+  transition: opacity calc(0.55 * var(--dur-bloom)) var(--ease-tone) calc(0.4 * var(--dur-bloom));
+}
+
+/* On the way home the light comes up again */
+:root:has(.reading[data-phase='leaves']) .film-dark {
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.film-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hall);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.film.is-on > .film-dark::before {
+  opacity: var(--dims);
+}
+
+/* The film is there: what is left of the still goes first */
+.film.has-begun > .film-dark::before {
+  opacity: 1;
+  transition-duration: var(--dur-quick);
+}

@@ -1,0 +1,22 @@
+/* Other ways for a video to come up out of its picture in the theater (FilmComes.jsx) */
+
+/* A gentler dimming, warm. The video waits until there is hardly anything left of the picture */
+.film-dark.film-dark--soft {
+  --hall: color-mix(in oklab, var(--shade) 78%, var(--pigment-umber));
+  --dims: 0.62;
+}
+
+[data-lifted] .film.has-begun > .film-dark--soft ~ .film__frame {
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-go);
+}
+
+/* No dark: the two melt into each other. This only says where it is, for the studies' panel */
+.film-melts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-lifted] .film.has-begun > .film-melts ~ .film__frame {
+  transition-duration: var(--dur-settle);
+}

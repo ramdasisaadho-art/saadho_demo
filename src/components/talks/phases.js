@@ -47,11 +47,11 @@ export const isOnWay = (theater) => ['laid', 'opens', 'leaves'].includes(theater
 /**
  * What one sees, as the theater's sheet has it in data-phase (read/sheet/ReadingSheet.jsx):
  *   laid           still the page, for a moment: the sheet is laid out over it, unseen, so that nothing is left to do as it sets out
- *   opens          by day: the film's picture goes to its place, the painting and the words come up. A film that could begin by then is held
- *                  back until it is there: nobody hears a picture that is still flying
+ *   opens          by day: the film's picture goes to its place and, if it was asked to play, grows dark; the painting and the words come up.
+ *                  A film that could begin by then is held back until it is there: nobody hears a picture that is still flying
  *   still          by day: the ring invites a press
- *   comes          by day: the picture stays as it is, and the ring says that the film is on its way
- *   plays          the picture melts into the film and his words go along; a little after it has melted, night falls
+ *   comes          by day: the picture stays dark, and the ring says that the film is on its way
+ *   plays          the film comes up out of the dark (FilmDark.jsx) and his words go along; a little after it has come, night falls
  *   paused, over   the day comes back
  *   leaves         the film goes home, and the page comes back;  shut: it is there
  */

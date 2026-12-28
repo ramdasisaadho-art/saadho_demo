@@ -2,11 +2,12 @@ import { createContext, useContext, useEffect, useRef } from 'react';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useAtEnd } from './next/useAtEnd.jsx';
+import { FilmDark } from './FilmDark.jsx';
 import { TalkStill } from './TalkStill.jsx';
 import './film.css';
 
-/** Another design of how a film comes up out of its still, for a whole page: a component that lies between the two. null: they melt (film.css) */
-export const FilmComes = createContext(null);
+/** What lies between the still and its film as this comes in the theater. A study tries others (src/studies/talk/FilmComes.jsx) */
+export const FilmComes = createContext(FilmDark);
 
 /**
  * A talk's film: its still, with the sign to play in its corner (the middle is where the face is);
@@ -56,7 +57,7 @@ export function Film({ talk, film, label, from = 0, done, AtEnd, soon, className
           {label}: {talk.title}
         </span>
       </button>
-      {Comes && <Comes />}
+      <Comes />
       {film.frame && <iframe key={film.frame.src} className="film__frame" inert={!film.begun} {...film.frame} />}
       {children}
       {end}

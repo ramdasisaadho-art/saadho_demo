@@ -109,7 +109,7 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 - **Its phases,** from the press to the night, are told in `../theater/README.md`. `useReadingSheet` returns the one it is in (`phase`), and the sheet
   has it as `data-phase`: what goes by what the film does follows that.
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
-  `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-comes`).
+  `reading-sheet.css`). And as it begins its picture comes up out of the dark the still has gone into (`FilmDark.jsx`, `--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
 - `useWordLight`: the light on the word being said. Each word of the lit sentence has itself in gold over it, and the way of both, by their opacity,
@@ -177,7 +177,7 @@ comes at which hour, and `/playground/valley-night` shows it by itself.
 - **All that moves is opacity and `translate`, on layers that are there already.** Before night falls each painting of the evening has been drawn once
   in its place, at an opacity nobody sees (`drawnAhead`, `UNSEEN`), and it stays so until the theater is left. Hidden until its turn, it would
   be drawn in the midst of the evening, and blink. Nothing else is done meanwhile: the browser's own bar gets its new colour once.
-- It sets out two seconds after the still has melted into the film (`WATCHED_MS`), when YouTube's player has become quiet, and once its pictures are
+- It sets out two seconds after the film has come up (`WATCHED_MS`), when YouTube's player has become quiet, and once its pictures are
   drawn. Only a pause and the end turn it back, from where it is: not a film
   that waits for more, an arrow, a sentence, the other language or the field that finds.
 - Opened while the film plays, the sheet comes by day, and the evening begins once it is there and the film can be seen. Left by night, one goes out into the day: the light comes up
