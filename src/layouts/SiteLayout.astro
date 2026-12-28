@@ -5,6 +5,7 @@ import '#styles/tokens.css';
 import '#styles/stand-ins.css';
 import '#styles/base.css';
 import '#styles/motion.css';
+import './page-fade.css';
 import favicon from '#assets/brand/favicon.svg?url';
 import PaintedFooter from '#footer/PaintedFooter.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
@@ -39,10 +40,29 @@ const { nav, footer } = await readNav(section);
     {draft && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <Fonts />
-    {/* A talk's page is left by a way over into the next (components/talks/wayOver.js). A page built anew for someone who comes back has
-        none, or not yet, and one that came too late for it neither: the browser drops it then, and says so by its promises. Nobody need hear of it */}
+    {/* One page melts into the next (page-fade.css): the browser's picture of the page that is left goes out over this one, which is the page
+        itself and no picture, so that a press reaches it at once. A change that is dropped or skipped says so by its promises: nobody need
+        hear of it. A page built anew for someone who comes back, and that script then takes to where they were (lib/keptPlace.js), simply
+        changes: it would be seen to jump */}
     <script is:inline>
-      [document.activeViewTransition?.ready, document.activeViewTransition?.finished].forEach((promise) => promise?.catch(() => {}));
+      {
+        const { style } = document.documentElement;
+        const hush = (over) => [over?.ready, over?.finished].forEach((promise) => promise?.catch(() => {}));
+        hush(document.activeViewTransition);
+        const hasPicture = () => style.removeProperty('view-transition-name');
+        addEventListener('pageswap', ({ viewTransition: over }) => {
+          hush(over);
+          hasPicture();
+        });
+        addEventListener('pagereveal', ({ viewTransition: over }) => {
+          if (!over) return;
+          hush(over);
+          style.viewTransitionName = 'none';
+          over.finished.then(hasPicture, hasPicture);
+        });
+        const isBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        if (isBack && history.state?.y) addEventListener('pagereveal', (e) => e.viewTransition?.skipTransition(), { once: true });
+      }
     </script>
     <slot name="head" />
     {/* The navigation's layout, before the first paint (nav/useNavLayout.js takes it from here) */}
@@ -76,6 +96,11 @@ const { nav, footer } = await readNav(section);
     {/* A clicking wheel glides in Safari, on every page; without this line it is the browser's own */}
     <script>
       import '#lib/softWheel.js';
+    </script>
+    {/* The browser takes its picture of the page as it is left (page-fade.css): nothing in it is half on its way */}
+    <script>
+      import { allThere } from '#components/arrive/arrives.js';
+      addEventListener('pageswap', allThere);
     </script>
   </body>
 </html>

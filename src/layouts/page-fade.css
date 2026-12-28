@@ -1,0 +1,27 @@
+/*
+  From one page to another: the old page melts into the new one where it stands, light only. The browser's picture of the old one goes out
+  over the new one, so what both have in the same place (the header, the paper) stays as it is, neither darker nor lighter on the way.
+  The header is part of that picture, with its glass as it was seen: a picture of its own would have nothing to blur. The new page is
+  itself from its first moment (SiteLayout), under the pointer too, and its opening begins as ever.
+
+  Both pages have to say it; one that doesn't, another site, an older browser and reduced motion change as pages do. A picture that
+  goes over to a talk's page has a way of its own (components/talks/way-over.css).
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* (For whatever has no pace of its own) */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--dur);
+  animation-timing-function: var(--ease-tone);
+}
+
+/* What lies over the page lets a press through */
+::view-transition {
+  pointer-events: none;
+}

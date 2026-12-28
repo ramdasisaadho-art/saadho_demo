@@ -22,6 +22,8 @@ Astro.locals.study = StudySection;
 ---
 
 <SiteLayout page={{ ...data, title: `Study: ${data.title}`, draft: true }} address={`/${page.id}`}>
+  {/* Its script draws the designs that are asked for: until then there is nothing for the page before to melt into (layouts/page-fade.css) */}
+  <script slot="head" is:inline>addEventListener('pagereveal', (e) => e.viewTransition?.skipTransition(), { once: true });</script>
   <main id="main">
     <Content components={{ ...TAGS, Talks }} />
   </main>

@@ -1,5 +1,5 @@
-/* The way to a talk's page and back (wayOver.js). Whether a page changes so, the page says itself; this is what it looks like. A page has
-   it whichever way one goes: the one that is left names what goes over, the one that comes says how. Reduced motion: the page simply changes. */
+/* The way to a talk's page and back (wayOver.js), what it looks like. A page has it whichever way one goes: the one that is left names
+   what goes over, the one that comes says how. With no picture to go over, and for all that isn't said here: layouts/page-fade.css. */
 .talk-page__screen {
   view-transition-name: film;
 }
@@ -101,9 +101,8 @@
 }
 
 /* The one page goes as the other comes, quickly in the middle of the way, so their words are not read through each other */
-::view-transition-old(root),
-::view-transition-old(.page),
-::view-transition-new(root) {
+:root[data-film-comes]::view-transition-old(root),
+:root[data-film-comes]::view-transition-old(.page) {
   animation-duration: var(--dur);
   animation-delay: calc((var(--dur-unfold) - var(--dur)) / 2);
   animation-timing-function: var(--ease-tone);
