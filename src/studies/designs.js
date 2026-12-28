@@ -26,6 +26,7 @@ import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
+import { QuoteMarkBoth, QuoteMarkEdge, QuoteMarkGold, QuoteMarkOne, QuoteMarkTurn, QuoteMarkWhite } from './article/mark/QuoteMarks.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
@@ -309,6 +310,18 @@ export const STUDIES = {
       drop: { Quote: QuoteDrop },
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
       mark: { Quote: QuoteMark },
+      // The same as one single drop, very large, with a long tail swung up to the right
+      'mark-one': { Quote: QuoteMarkOne },
+      // Two quiet drops, solid to the tip, out in the margin; only their feet reach under the words
+      'mark-edge': { Quote: QuoteMarkEdge },
+      // One that opens at the upper left, and its partner that closes at the lower right
+      'mark-both': { Quote: QuoteMarkBoth },
+      // Two slender strokes in pale gold, drawn up in one long breath
+      'mark-gold': { Quote: QuoteMarkGold },
+      // In white, as the page’s own brush, and so large that the whole quotation lies on it
+      'mark-white': { Quote: QuoteMarkWhite },
+      // One turn of the brush: a single drop whose tail goes over like a wave and runs dry above the first words
+      'mark-turn': { Quote: QuoteMarkTurn },
       // One long upright stroke beside the words, as long as they are: its ink runs out on the way down
       upright: { Quote: QuoteUpright },
       // The words on a pale wash. The brush goes there and back, as often as they need, with gold where it went twice
