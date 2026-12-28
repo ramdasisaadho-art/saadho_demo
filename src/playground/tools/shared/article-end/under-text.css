@@ -1,4 +1,6 @@
 /* The last lines of an article, and its end (UnderText.jsx) */
 .under-text.article-page {
+  /* On its page the ground is the window's own; here it is the stage's, and a light behind the words stays before that */
+  isolation: isolate;
   padding-block: var(--section-item-gap) var(--section-y);
 }

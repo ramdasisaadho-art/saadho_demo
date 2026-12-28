@@ -1,7 +1,7 @@
 /* What the ends that light comes to have in common (LitEnding.jsx) */
+/* (No room of its own to stack in: its light goes behind the words over it, too, and not only behind its own) */
 .lit-ending {
   position: relative;
-  isolation: isolate;
 }
 
 .lit-ending__words {
