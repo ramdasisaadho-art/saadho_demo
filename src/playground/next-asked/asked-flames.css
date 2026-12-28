@@ -1,10 +1,9 @@
 /* Questions by their flames; one is lit, with its film under it (AskedFlames.jsx) */
 .asked-flames {
   --flame-room: 30px;
-  container: asked / inline-size;
 }
 
-.asked-flames__question button {
+.asked-flames .asked-list__question button {
   position: relative;
   display: block;
   width: 100%;
@@ -18,7 +17,7 @@
   transition: color var(--dur-slow) var(--ease-tone);
 }
 
-.asked-flames__question:lang(hi) button {
+.asked-flames .asked-list__question:lang(hi) button {
   line-height: var(--type-hindi-line-lh);
 }
 
@@ -36,83 +35,32 @@
     scale var(--unfold);
 }
 
-.is-open .asked-flames__question button {
+.asked-flames .is-open .asked-list__question button {
   color: var(--ink);
 }
 
-.is-open .asked-flames__flame {
+.asked-flames .is-open .asked-flames__flame {
   opacity: 1;
   scale: 1.12;
 }
 
 @media (hover: hover) {
-  .asked-flames__question button:hover {
+  .asked-flames .asked-list__question button:hover {
     color: var(--clay-600);
   }
 
-  .asked-flames__question button:hover .asked-flames__flame {
+  .asked-flames .asked-list__question button:hover .asked-flames__flame {
     opacity: 1;
   }
 }
 
-/* Its length unfolds; what is on it is only covered while it is shut */
-.asked-flames__paper {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    grid-template-rows var(--fold),
-    opacity var(--dur-fold) var(--ease-tone),
-    visibility 0s var(--dur-fold);
-}
-
-.is-open .asked-flames__paper {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    grid-template-rows var(--unfold),
-    opacity var(--dur-slow) var(--ease-tone) var(--dur-press);
-}
-
-.asked-flames__in {
-  min-height: 0;
-  overflow: hidden;
+.asked-flames .asked-list__in {
   padding-left: var(--flame-room);
-  /* The keyboard's ring round the film isn't cut */
-  clip-path: inset(-6px);
-}
-
-.asked-flames__in > * {
-  padding-block: 6px 22px;
 }
 
 /* On a phone the film has the whole width */
 @container asked (max-width: 599px) {
-  .asked-flames__in {
+  .asked-flames .asked-list__in {
     padding-left: 0;
-  }
-}
-
-@container asked (min-width: 600px) {
-  .asked-flames__in {
-    --asked-film: minmax(0, 420px) minmax(0, 1fr);
-  }
-}
-
-/* Reduced motion: the paper doesn't unfold, it is there or not, and its light comes up */
-@media (prefers-reduced-motion: reduce) {
-  .asked-flames__paper,
-  .is-open .asked-flames__paper {
-    transition: opacity var(--dur-slow) var(--ease-tone);
-  }
-}
-
-@media (scripting: none) {
-  .asked-flames__paper {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
   }
 }
