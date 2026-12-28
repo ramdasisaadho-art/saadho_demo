@@ -1,0 +1,13 @@
+/* A quotation beside one long stroke (QuoteUpright.jsx) */
+.quote-upright {
+  --says-at: 260ms;
+  margin-block: 36px;
+  padding: 10px 0 22px clamp(40px, 28px + 3vw, 60px);
+}
+
+.quote-upright > .quote-upright__stroke {
+  --ink-takes: 1.3s;
+  inset: -30px auto -38px 0;
+  width: 19px;
+  color: var(--clay-600);
+}

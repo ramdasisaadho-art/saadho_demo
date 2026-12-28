@@ -10,8 +10,8 @@ would share is in `given/`, or in the site.
 2. In `piece.jsx` its name under `names` and a sentence or two under `notes`, in plain words, for the owner. They are written out there
    because the playground reads them before it loads anything.
 
-Taking one out: delete the folder and those two entries. `now` is the page as it is on the site, to compare with. `plain` is a trial of this
-place, and shows how the blocks are gone through: delete it when the real ones come.
+Taking one out: delete the folder and those two entries. `now` is the page as it is on the site, to compare with. `walks` shows
+how the blocks are gone through.
 
     export default function WideMargin({ title, lang, photo, facts, blocks, parts, site }) { … }
 

@@ -19,6 +19,11 @@ import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
+import { QuoteBetween } from './article/QuoteBetween.jsx';
+import { QuoteMark } from './article/QuoteMark.jsx';
+import { QuoteNight } from './article/QuoteNight.jsx';
+import { QuoteUpright } from './article/QuoteUpright.jsx';
+import { QuoteWash } from './article/QuoteWash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -264,7 +269,18 @@ export const STUDIES = {
   // An article's text (article/ArticlePart.jsx says what each is given)
   article: {
     // A sentence set apart from the text: { Quote }
-    quote: {},
+    quote: {
+      // A very large quotation mark in dry brush, pale; the first words lie on its foot
+      mark: { Quote: QuoteMark },
+      // One long upright stroke beside the words, as long as they are: its ink runs out on the way down
+      upright: { Quote: QuoteUpright },
+      // The words on a pale wash. The brush goes there and back, as often as they need, with gold where it went twice
+      wash: { Quote: QuoteWash },
+      // One dark sweep of a very broad brush, with the words in the colour of the paper on it
+      night: { Quote: QuoteNight },
+      // Two strokes: one opens it from the left, the other closes it from the right
+      between: { Quote: QuoteBetween },
+    },
     // What is leant on in the running text: { Bold }
     bold: {
       // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
