@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAddress, write } from './address.js';
+import { FullPage } from './FullPage.jsx';
 import { List } from './List.jsx';
+import { FULL, isWholePage } from './look.js';
 import { PageMap } from './PageMap.jsx';
 import { PageParts } from './PageParts.jsx';
 import { PiecePlay } from './PiecePlay.jsx';
@@ -30,6 +32,7 @@ export default function Playground() {
   const [slot, setSlot] = useState(null);
   const main = useRef(null);
   const place = part?.key ?? (name || page);
+  const isFull = Boolean(piece) && params.get('room') === FULL && isWholePage(piece);
   const fills = piece && params.get('fill') === '1';
 
   // To another part: from its top, and the keyboard goes along where what it was on is gone
@@ -43,12 +46,21 @@ export default function Playground() {
     if (document.activeElement === document.body) main.current.querySelector('h1')?.focus({ preventScroll: true });
   }, [place, page, part]);
 
+  // Back from the full page: the keyboard is on the way to it
+  const wasFull = useRef(isFull);
+  useEffect(() => {
+    if (wasFull.current && !isFull) main.current.querySelector('[data-to-full]')?.focus({ preventScroll: true });
+    wasFull.current = isFull;
+  }, [isFull]);
+
   useEffect(() => {
     if (!fills) return undefined;
     const leave = (e) => e.key === 'Escape' && !e.defaultPrevented && write({ fill: null });
     window.addEventListener('keydown', leave);
     return () => window.removeEventListener('keydown', leave);
   }, [fills]);
+
+  if (isFull) return <FullPage key={name} piece={piece} address={address} />;
 
   const hasMap = !fills && (part ? part.at : !name);
   const map = hasMap ? <div className="map-slot" data-small={part ? '' : undefined} ref={setSlot} /> : null;

@@ -6,6 +6,7 @@ import { GROUNDS } from './grounds.js';
   How a piece is looked at, as the address says it, so that a link or a screenshot shows exactly that:
     ?version=ring       one of its versions
     ?room=phone         as on a phone, a tablet or a laptop (SCREENS);  all: the three beside each other;  or so many px wide: 560
+                        full: a whole page over the whole window, with a bar that goes from version to version (FullPage.jsx)
                         Left out: close up, the thing alone, a small one larger than it is;  real: close up, in its true size
     ?state=playing      one of its states
     ?way=playing.paused the way from one to the other, played;  over=1: again and again
@@ -23,6 +24,9 @@ import { GROUNDS } from './grounds.js';
 export const ALL = 'all';
 /** Close up, but no larger than it is. */
 export const REAL = 'real';
+/** Over the whole window: of what is a whole page, and not a part shown on one. */
+export const FULL = 'full';
+export const isWholePage = ({ wide, screen, shows }) => wide === 'page' && Boolean(screen) && !shows;
 const SPEEDS = ['1', '0.25', '0.1', '0'];
 
 /** The screens a piece is looked at on, px. tall: of one that needs a screen of its own */
@@ -68,8 +72,9 @@ export function lookAlone(params, piece) {
   };
 }
 
-/** phone, tablet, laptop, all or a width in px; null: close up. */
-function roomOf(room) {
+/** phone, tablet, laptop, all, full or a width in px; null: close up. */
+function roomOf(room, piece) {
+  if (room === FULL) return isWholePage(piece) ? FULL : null;
   if (SCREENS[room] || room === ALL || room === REAL) return room;
   const wide = Math.round(Number(room));
   return wide >= NARROWEST && wide <= WIDEST ? (Object.keys(SCREENS).find((name) => SCREENS[name].wide === wide) ?? wide) : null;
@@ -94,7 +99,7 @@ export function lookOf(params, piece) {
     way: isOwn && states.length ? ownWay : shared.way,
     on,
     groundOf: (one) => on ?? (typeof tile.on === 'object' ? tile.on[one] : tile.on) ?? shared.grounds[0],
-    room: roomOf(params.get('room')),
+    room: roomOf(params.get('room'), piece),
     fills: params.get('fill') === '1',
   };
 }

@@ -1,5 +1,5 @@
 import { link, withChanges } from './address.js';
-import { ALL, REAL, SCREENS } from './look.js';
+import { ALL, FULL, REAL, SCREENS } from './look.js';
 import './choices.css';
 
 /** What each is, drawn: its rectangles, [x, y, width, height]. */
@@ -25,4 +25,12 @@ export const ScreenChoice = ({ look, address }) => (
       </a>
     ))}
   </nav>
+);
+
+/** To a whole page as it is read, over the whole window (FullPage.jsx). */
+export const FullPageWay = ({ address }) => (
+  <a className="full-way t-meta" data-to-full="" {...link(withChanges(address, { room: FULL, way: null, over: null, fill: null }))}>
+    <svg className="full-way__sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-4.5 4.5M6.5 13.5h-4v-4M2.5 13.5l4.5-4.5" /></svg>
+    Full page
+  </a>
 );
