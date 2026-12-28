@@ -108,8 +108,10 @@ export function useWordsAlong({ room, list, now, isOn, looked, look, isHeld, isP
       const way = el.scrollTop - from;
       if (Math.abs(way) < 1 || prefersReducedMotion()) return;
       // The words are there already, and are drawn as if they came: that is smooth to a part of a pixel. One that sets out while
-      // another is still on its way is laid over it, so they become one motion and never stop short
-      const run = list.current.animate({ transform: [`translateY(${way}px)`, 'none'] }, { duration: ms('--dur-bloom'), easing, composite: 'add' });
+      // another is still on its way is laid over it, so they become one motion and never stop short. Only then: one that is added is styled in
+      // every picture, one by itself is moved by the browser alone
+      const composite = motions.current.size ? 'add' : 'replace';
+      const run = list.current.animate({ transform: [`translateY(${way}px)`, 'none'] }, { duration: ms('--dur-bloom'), easing, composite });
       motions.current.add(run);
       run.onfinish = () => motions.current.delete(run);
     },

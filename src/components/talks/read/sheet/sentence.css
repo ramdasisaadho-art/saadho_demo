@@ -1,5 +1,6 @@
 /* A sentence of what is said (Sentence.jsx). Its colours are the sheet's (skies.css), and how much of each it has is a number, which goes
-   from one to the other softly. Around it may be set
+   from one to the other softly as a hand comes to it. What goes on by itself all the time he speaks (the sentence that is lit, the light on
+   its words) is opacity alone: nothing is drawn anew for it. Around it may be set
      --sentence-full   1: those that aren't being said stand in full ink, to be read; 0: they step back */
 @property --sentence-full {
   syntax: '<number>';
@@ -7,21 +8,8 @@
   initial-value: 0;
 }
 
-/* It is the one being said, or a pointer is on it */
+/* A pointer is on it */
 @property --sentence-lit {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 0;
-}
-
-/* A word of it: he says it now;  he hasn't come to it yet */
-@property --sentence-word {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --sentence-ahead {
   syntax: '<number>';
   inherits: false;
   initial-value: 0;
@@ -29,13 +17,11 @@
 
 .sentence {
   --sentence-ink: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-lit)), color-mix(in srgb, var(--read) calc(100% * var(--sentence-full)), var(--quiet)));
+  /* …and how strong that is, as a part of full ink */
+  --sentence-rest: calc(var(--sky-quiet) + var(--sentence-full) * (var(--sky-read) - var(--sky-quiet)));
   --sentence-goes: var(--dur-bloom);
   color: var(--sentence-ink);
   transition: --sentence-lit var(--sentence-goes) var(--ease-tone);
-}
-
-.sentence.is-now {
-  --sentence-lit: 1;
 }
 
 /* Among all that is said (Said.jsx) those in sight go softly into full ink; the rest are at once as they will be */
@@ -63,26 +49,40 @@
   border-radius: 6px;
 }
 
-/* The light on its words (useWordLight.js): it comes to each quickly, and goes from it slowly into ink. Those still to come are quieter
-   than those that were said */
-.sentence__words span {
-  color: color-mix(in srgb, var(--sign) calc(100% * var(--sentence-word)), color-mix(in srgb, var(--quiet) calc(66% * var(--sentence-ahead)), var(--sentence-ink)));
-  transition:
-    --sentence-word var(--dur-bloom) var(--ease-tone),
-    --sentence-ahead var(--dur-bloom) var(--ease-tone);
+/* The one that is lit is written in full ink and comes up from as pale as the others are, and goes back to that. Once it is there it is one of
+   them again, in their colour, without a layer of its own */
+.sentence__lit {
+  /* How strong its words are that he hasn't come to yet */
+  --to-come: calc(34% + 0.66 * var(--sky-quiet));
+  color: var(--lit);
+  opacity: var(--sentence-rest);
+  transition: opacity var(--dur-bloom) var(--ease-tone);
 }
 
-.sentence__words [data-light='to-come'] {
-  --sentence-ahead: 1;
-}
-
-.sentence__words [data-light='on'] {
-  --sentence-word: 1;
-  transition-duration: var(--dur);
+.is-now > .sentence__words > .sentence__lit {
+  opacity: 1;
 
   @starting-style {
-    --sentence-word: 0;
+    opacity: var(--sentence-rest);
   }
+}
+
+/* The light on its words (useWordLight.js, which moves it): each lies in gold over itself, unseen until he says it. Those still to come are
+   quieter than those that were said */
+/* Not to be broken, or the gold over a line's last word would stand on the next */
+.sentence__word {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* It has no `top`: so it stands on the line its word ends on, at exactly that line's height */
+.sentence__word::after {
+  content: attr(data-word) / '';
+  position: absolute;
+  left: 0;
+  color: var(--sign);
+  white-space: pre;
+  opacity: 0;
 }
 
 /* Its time stands where the sentence begins, and out from there: the sentence itself isn't what it is placed by, so that whoever measures
