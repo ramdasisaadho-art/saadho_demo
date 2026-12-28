@@ -39,7 +39,7 @@ export async function listedArticles() {
   }));
 }
 
-/** The subjects these articles have, as the page offers them (useArticlesFind.js): { topics, tags }, the topics with the most articles first. */
+/** The subjects these articles have, as the page offers them (sections/Articles/articles.js): { topics, tags }, the topics with the most articles first. */
 export async function subjectsOf(articles) {
   const { topics, tags } = (await getEntry('taxonomy', 'taxonomy')).data;
   const howMany = ({ key }) => articles.filter(({ topicKeys }) => topicKeys.includes(key)).length;

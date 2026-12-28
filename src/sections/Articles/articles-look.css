@@ -25,10 +25,19 @@
   --faces: calc(0.17 * var(--tall));
   --open: calc(56px + var(--faces));
   --rise: var(--faces);
-  --under: 96px;
-  --mist: calc(var(--words) + 10px);
-  --melts: calc(var(--words) + 32px);
+  /* Under the faces it melts, over a tenth of its height and a little more, and is all paper before the line begins */
+  --mist: calc(var(--words) - 14px);
+  --melts: calc(var(--words) + 14px);
+  --pause: calc(0.1 * var(--tall) + 12px);
+  --under: calc(0.1 * var(--tall) + 22px);
+  /* From the line to the first card it is as far as on the talks' page, where a year stands between them */
+  --list-top: 36px;
   --dusk: 100%;
+}
+
+/* …and nearer from the name over what is found */
+.articles-look .found {
+  --list-top: 20px;
 }
 
 .article-still {

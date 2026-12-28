@@ -5,6 +5,11 @@
   gap: var(--section-item-gap);
 }
 
+/* --list-top: the room over them, which a head may set */
+.articles-grid {
+  margin-top: var(--list-top, 0px);
+}
+
 /* Without a ground of their own they need more room under them to stand apart from the next */
 .articles-grid__others[data-bare] {
   row-gap: calc(var(--section-item-gap) * 1.75);
