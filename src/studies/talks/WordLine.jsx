@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
-import { useStroke } from '#sections/Talks/find/useStroke.js';
+import { useStroke } from '#sections/parts/list/find/useStroke.js';
 import { useWordsGlide } from './useWordsGlide.js';
-import { useWordsThatFit } from '#sections/Talks/find/useWordsThatFit.js';
+import { useWordsThatFit } from '#sections/parts/list/find/useWordsThatFit.js';
 import './word-line.css';
 
 /**

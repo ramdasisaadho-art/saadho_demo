@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
-import { PlaceTopics } from '#sections/Talks/find/PlaceTopics.jsx';
-import { useOpenPlace } from '#sections/Talks/find/useOpenPlace.js';
+import { PlaceTopics } from '#sections/parts/list/find/PlaceTopics.jsx';
+import { useOpenPlace } from '#sections/parts/list/find/useOpenPlace.js';
 import './place-lines.css';
 
 /**

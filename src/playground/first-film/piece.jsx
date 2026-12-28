@@ -37,7 +37,7 @@ export default {
   },
   wide: 'page',
   versions: {
-    sentence: onPage(({ talk, goOn }) => <CardsDetails talks={[talk]} lead goOn={goOn} />),
+    sentence: onPage(({ talk, goOn }) => <CardsDetails items={[talk]} lead goOn={goOn} />),
     question: onPage(FirstQuestion),
     wide: onPage(FirstWide),
   },

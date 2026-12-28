@@ -1,4 +1,4 @@
-/* The grid talks stand in (TalkList.jsx). --talk-columns: how many from a tablet on (talks-page.css).
+/* The grid talks stand in (TalkList.jsx). --talk-columns: how many from a tablet on (list-page.css).
    A head may set, on its own root:
      --cell-show    none where it needs no place among the talks just now
      --list-top     the room over the talks

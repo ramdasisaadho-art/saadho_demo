@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
-import { useGoneBy } from '#sections/Talks/find/useGoneBy.js';
+import { useGoneBy } from '#sections/parts/list/find/useGoneBy.js';
 import { useWayBack } from './useWayBack.js';
 import './bar-strip.css';
 
@@ -14,7 +14,7 @@ import './bar-strip.css';
  * every:    a word at the right for that press ("Every subject"); what is on show is then only said
  * upwards:  it is there only on the way back up, and goes again on the way down
  * children: what lies in the bar behind the words (decoration)
- * The rest is what every bar is given: src/sections/Talks/find/README.md, "The bar that stays".
+ * The rest is what every bar is given: src/sections/parts/list/find/README.md, "The bar that stays".
  */
 export function BarStrip({ head, lead, sign, now, change, search, onChange, onSearch, onNear, every, instead, upwards, className, children }) {
   const gone = useGoneBy(head, { goes: instead });

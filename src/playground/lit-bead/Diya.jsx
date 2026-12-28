@@ -1,5 +1,5 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
+import { BeadRow } from '#sections/parts/list/find/BeadRow.jsx';
 import { Close } from '../tools/shared/Close.jsx';
 import './diya.css';
 

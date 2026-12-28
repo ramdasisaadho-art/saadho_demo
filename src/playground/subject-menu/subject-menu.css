@@ -1,4 +1,4 @@
-/* TODO(style, mid): the piece says `uses: { index: '/talks' }`, and 55 of this sheet's declarations are those of sections/Talks/find/place-topics.css (and part of place-doors.css): the door's
+/* TODO(style, mid): the piece says `uses: { index: '/talks' }`, and 55 of this sheet's declarations are those of sections/parts/list/find/place-topics.css (and part of place-doors.css): the door's
    grid, the hint and its fade, the chevron, the room, `--comes-*`: it is a second copy of what the site has (AGENTS.md 9, "there is never a second copy"). Let the
    `index` version draw the site's PlaceDoors / PlaceTopics and keep here only the four alternatives (brush, columns, first, alone) as the difference to it. */
 /* The five places and what is in them (SubjectMenu.jsx): what every way of laying them out shares. Its home says the colours,

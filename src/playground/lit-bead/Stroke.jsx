@@ -1,4 +1,4 @@
-import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
+import { BeadRow } from '#sections/parts/list/find/BeadRow.jsx';
 import { Close } from '../tools/shared/Close.jsx';
 import front from './stroke-front.svg?url';
 import light from './stroke-light.svg?url';

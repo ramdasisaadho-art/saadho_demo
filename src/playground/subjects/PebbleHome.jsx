@@ -7,7 +7,7 @@ import './pebble-home.css';
 
 /**
  * The pebble that hangs in the header, as far as a way to choose a subject needs it: its "Every subject" grows it into
- * a paper that takes the height of what is in it and follows it. The real one is src/sections/Talks/bar/BarPebble.jsx.
+ * a paper that takes the height of what is in it and follows it. The real one is src/sections/parts/list/bar/BarPebble.jsx.
  * name: the subject on show;  isOpen, toggle();  children: what is on the paper;  foot: under it
  */
 export function PebbleHome({ name, isOpen, toggle, foot, children }) {

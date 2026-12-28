@@ -1,0 +1,60 @@
+/* The way back and the search, over what a head has opened (TopBar.jsx), in the colour around them */
+.list-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.list-top-bar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  text-align: start;
+}
+
+.list-top-bar__back .icon-arrow {
+  rotate: 180deg;
+}
+
+.list-top-bar__search {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -12px;
+}
+
+/* With the name of what is open in its middle */
+.list-top-bar--named {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+  gap: 8px;
+}
+
+.list-top-bar--named .list-top-bar__back {
+  justify-self: start;
+}
+
+.list-top-bar--named .list-top-bar__search {
+  justify-self: end;
+}
+
+@media (max-width: 759px) {
+  .list-top-bar--named .list-top-bar__back {
+    min-width: var(--tap);
+  }
+
+  .list-top-bar--named .list-top-bar__to {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* What only script answers isn't offered without it; the bar keeps its height */
+@media (scripting: none) {
+  .list-top-bar button {
+    visibility: hidden;
+  }
+}

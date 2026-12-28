@@ -4,9 +4,9 @@ import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useLeave, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
 import { Still } from '#components/Still.jsx';
-import { useAnswered } from '#sections/Talks/ListOrFound.jsx';
+import { useAnswered } from '#sections/parts/list/ListOrFound.jsx';
 import { SearchOnPaper, useFinds } from './SearchOnPaper.jsx';
 import { useArrowKeys } from './useArrowKeys.js';
 import { usePaperRoom } from './usePaperRoom.js';
@@ -21,7 +21,7 @@ import './search-paper.css';
  * the field then changes that, and once it is emptied it opens again.
  * The page isn't searched while the paper is open: what is written there is its own (`own`). On a phone opening
  * it is a step that Back undoes.
- * What it is given: src/sections/Talks/find/README.md, "Its parts".
+ * What it is given: src/sections/parts/list/find/README.md, "Its parts".
  */
 export function SearchPaper({ words, first, ways, search, choose, one, field, finding, held, hold, close, openAll }) {
   const place = useRef(null);

@@ -3,9 +3,9 @@ import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { cx } from '#lib/cx.js';
-import { monthsTo, nameOf, nextOf, yearOf } from '#sections/Talks/more/rests/steps.js';
-import { TheEnd } from '#sections/Talks/more/rests/TheEnd.jsx';
-import { YearsRow } from '#sections/Talks/more/rests/YearsRow.jsx';
+import { monthsTo, nameOf, nextOf, yearOf } from '#sections/parts/list/more/rests/steps.js';
+import { TheEnd } from '#sections/parts/list/more/rests/TheEnd.jsx';
+import { YearsRow } from '#sections/parts/list/more/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
 import { useWhenSeen } from './useWhenSeen.js';
 import './foot-months.css';
@@ -17,7 +17,7 @@ const AFTER = 3;
  * Pages, but of time: the next month large, those after it smaller, and far off the years. A press on the large one adds
  * that month (and the next, where it is a small one), and the line turns: what came after it is large now. Another name, and
  * the list begins there.
- * What it is given: src/sections/Talks/more/README.md, useListHere.js
+ * What it is given: src/sections/parts/list/more/README.md, useListHere.js
  */
 export function FootMonths({ isComing, ...way }) {
   const { words, times, link, older, end, total } = way;
@@ -39,7 +39,7 @@ export function FootMonths({ isComing, ...way }) {
   const { time, year } = nextOf(way, shown);
   const { to, last } = monthsTo(way, shown);
   const n = to - shown;
-  const talks = n === 1 ? words.list.one : say(words.more.talks, { n });
+  const talks = n === 1 ? words.list.one : say(words.more.items, { n });
   const isMore = last.key !== nextOf(way, shown).month.key;
   const after = times.flatMap(({ months }) => months).filter(({ at }) => at >= to).slice(0, AFTER);
   return (

@@ -1,0 +1,173 @@
+/* The pebble grown into the years (PebbleYears.jsx) */
+.pebble-years {
+  padding-bottom: 8px;
+}
+
+.pebble-years__all {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+  margin-top: var(--head);
+  padding-inline: calc(var(--pad) - 8px);
+}
+
+.pebble-years__year {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* The brush's line under the one looked at */
+.pebble-years__year span {
+  padding-bottom: 5px;
+  background: var(--clay-stroke) 0 100% / 0 5px no-repeat;
+  transition: background-size calc(var(--dur-draw) * var(--motion)) var(--ease-calm);
+}
+
+.pebble-years__year[aria-selected='true'] {
+  color: var(--clay-600);
+}
+
+.pebble-years__year[aria-selected='true'] span {
+  background-size: 100% 5px;
+}
+
+.pebble-years__looked {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.pebble-years__months {
+  --comes: 230ms;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding: 6px calc(var(--pad) - 8px);
+}
+
+.pebble-years__month {
+  display: grid;
+  place-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.pebble-years__month[aria-current] {
+  color: var(--clay-600);
+}
+
+.pebble-years__films {
+  --comes: 280ms;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 8px var(--pad) 4px;
+}
+
+.pebble-years__film {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.pebble-years__film > :first-child {
+  border-radius: var(--r-sm);
+}
+
+.pebble-years__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* The link is the film too */
+.pebble-years__title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-sm);
+}
+
+.pebble-years__title:focus-visible {
+  outline: none;
+}
+
+.pebble-years__title:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pebble-years__foot {
+  --comes: 330ms;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-inline: var(--pad);
+}
+
+.pebble-years__foot > .more-link {
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* The whole list's, and not the year's: a line of its own, on the edge all of it stands on */
+.pebble-years__self {
+  --comes: 360ms;
+  flex: none;
+  padding-inline: var(--pad);
+}
+
+.pebble-years__count {
+  color: var(--ink-2);
+}
+
+/* Another year is looked at: its films come at once, not as the paper opens */
+[data-turned] .pebble-years__films {
+  --comes: 0s;
+}
+
+@media (hover: hover) {
+  .pebble-years :is(.pebble-years__year, .pebble-years__month):hover,
+  .pebble-years__film:hover .pebble-years__title {
+    color: var(--clay-600);
+  }
+}
+
+/* A phone: two lines of years, two of months, and the films go by sideways */
+@media (max-width: 599px) {
+  .pebble-years__all {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .pebble-years__year {
+    min-height: var(--tap);
+  }
+
+  .pebble-years__months {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .pebble-years__films {
+    grid-template-columns: repeat(4, 148px);
+    gap: 12px;
+    overflow: auto hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--pad);
+  }
+
+  .pebble-years__film {
+    scroll-snap-align: start;
+  }
+}

@@ -66,6 +66,7 @@ export const talks = {
     const unknown = [...checkFirst(first, { topics, tags }), ...checkFirst(Object.keys(words.short), { topics, tags }, 'short')];
     if (unknown.length) throw new Error(unknown.join('\n'));
 
+    const painting = await paintingNamed(words.daybreak.painting);
     const entries = await getCollection('talks');
     const all = await listedTalks(entries);
     const texts = new Map(textForSearch(entries).map((text) => [text.id, text]));
@@ -80,11 +81,12 @@ export const talks = {
       topics,
       tags: tags.map(({ key, name }) => ({ key, name })),
       first,
-      words: { ...words, daybreak: { ...words.daybreak, painting: await paintingNamed(words.daybreak.painting) } },
+      words: { ...words, daybreak: { ...words.daybreak, painting } },
+      picture: { ...painting, night: words.daybreak.night },
       // For a question no talk answers
       ask: words.features.ask ? await formNamed('ask') : null,
       built: {
-        talks: on.slice(0, FIRST).map(whole),
+        items: on.slice(0, FIRST).map(whole),
         // The newest of all, which stands large once everything is shown, says what it is about: a page built with
         // a subject has it too, so its words needn't be waited for
         newest: all[0] && !on.slice(0, FIRST).includes(all[0]) ? whole(all[0]) : null,

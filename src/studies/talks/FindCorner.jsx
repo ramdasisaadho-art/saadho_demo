@@ -4,14 +4,14 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
+import { StayingBar } from '#sections/parts/list/find/StayingBar.jsx';
+import { SubjectSheet } from '#sections/parts/list/find/SubjectSheet.jsx';
 import { CornerPaper } from './CornerPaper.jsx';
 import { useCornerPaper } from './useCornerPaper.js';
 import { useCornerPlace } from './useCornerPlace.js';
-import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
-import { useSeek } from '#sections/Talks/find/useSeek.js';
+import { useFocusAlong } from '#sections/parts/list/find/useFocusAlong.js';
+import { useSeek } from '#sections/parts/list/find/useSeek.js';
 import './find-corner.css';
 
 /**
@@ -24,7 +24,7 @@ import './find-corner.css';
  * The head stands beside the list in the page, and lies over the place the list keeps for it
  * (useCornerPlace): so its h1 comes first, and its field is the same one while the films give way to what
  * is found.
- * What it is given: src/sections/Talks/find/README.md.
+ * What it is given: src/sections/parts/list/find/README.md.
  */
 export function FindCorner({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, list }) {
   const hydrated = useHydrated();
@@ -121,7 +121,7 @@ export function FindCorner({ words, subject, everything, saved, topics, index, a
                   {...everything.link}
                   // While it is being searched in, only the subject goes
                   {...(finding && { onClick: (e) => { e.preventDefault(); choose({ topic: null, tag: null, q: search.q }); field.current.focus(); } })}
-                  aria-label={`${words.heads.back} ${words.heads.allTalks}`}
+                  aria-label={`${words.heads.back} ${words.heads.all}`}
                 >
                   <PenIcon name="close" />
                 </a>

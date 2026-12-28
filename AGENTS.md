@@ -18,7 +18,8 @@ src/
   pages/          the routes: [...slug].astro draws every page in content/pages, talks/[...on].astro the talks'
   layouts/        SiteLayout.astro: the head, the page's look on <html>, navigation, footer
   sections/       one folder per MDX tag: Faq/Faq.astro (the tag), faq.js (what it may hold),
-                  FaqAsk.jsx + faq-ask.css (its design). parts/ is what sections share
+                  FaqAsk.jsx + faq-ask.css (its design). parts/ is what sections share,
+                  parts/list/ a whole page that is a list: head, search, subjects, filters, pill, foot (talks, articles)
   components/     shared React pieces: Button, Quote, BloomPhoto, icons/ …
   nav/ footer/    the header, the phone menu, the bottom bar; the footer
   forms/          the panels, their fields and the sheet they open in

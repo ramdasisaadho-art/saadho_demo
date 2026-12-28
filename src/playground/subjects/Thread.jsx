@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { prefersReducedMotion } from '#lib/motion.js';
-import { useStroke } from '#sections/Talks/find/useStroke.js';
+import { useStroke } from '#sections/parts/list/find/useStroke.js';
 import { Chooser } from './Chooser.jsx';
 import { useGlideAside } from './useGlideAside.js';
 import './thread.css';

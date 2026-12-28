@@ -26,7 +26,7 @@ export function FaceList({ Card, isOpen = false, plays = false, half = false, go
   return (
     <TalksContext.Provider value={CONTEXT}>
       <div className="container face-page">
-        <CardsDetails talks={[NEWEST]} lead />
+        <CardsDetails items={[NEWEST]} lead />
         <div className="face-list" ref={list}>
           {TALKS.map((talk) => (
             <Card

@@ -6,8 +6,8 @@ import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { PHONE } from '#lib/breakpoints.js';
 import { langOf, say } from '#lib/talks/tell.js';
-import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
-import { useFound } from '#sections/Talks/found/useFound.js';
+import { SubjectWords } from '#sections/parts/list/find/SubjectWords.jsx';
+import { useFound } from '#sections/parts/list/found/useFound.js';
 import { Place } from './FoundTalk.jsx';
 import './search-paper-found.css';
 
@@ -26,7 +26,7 @@ const QUOTED = { narrow: 24, wide: 48 };
  */
 export default function SearchPaperFound({ words, asked, search, choose, first, within, most, onAnswer, onMeant }) {
   const { subject } = useTalksContext();
-  const { talks, narrowed } = search.scope;
+  const { items: talks, narrowed } = search.scope;
   const answer = useFound(asked, { ...search.scope, kind: null, most });
   const byId = useMemo(() => new Map(talks?.map((talk) => [talk.id, talk])), [talks]);
   const begun = useRef(null);
@@ -53,7 +53,7 @@ export default function SearchPaperFound({ words, asked, search, choose, first, 
             <p className="t-body-s">{beyond === 1 ? words.search.elsewhereOne : say(words.search.elsewhere, { n: beyond })}</p>
             {/* What was typed stays, and so does the paper */}
             <Button variant="tint" onClick={() => choose({ topic: null, tag: null, language: null, length: null, q: search.q })}>
-              {words.search.everyTalk}
+              {words.search.everywhere}
             </Button>
           </>
         ) : (
@@ -70,7 +70,7 @@ export default function SearchPaperFound({ words, asked, search, choose, first, 
   const quoted = window.matchMedia(PHONE).matches ? QUOTED.narrow : QUOTED.wide;
   return (
     <div className="paper-found" data-comes={!begun.current || begun.current === answer.asked || undefined}>
-      <p className="visually-hidden" role="status">{`${words.search.talks}: ${counts.all}`}</p>
+      <p className="visually-hidden" role="status">{`${words.search.items}: ${counts.all}`}</p>
       {subjects.length > 0 && (
         <div className="paper-found__subjects">
           <h2 className="t-body-s">{subjects.length > 1 ? words.search.subjects : words.found.kinds.subject}</h2>

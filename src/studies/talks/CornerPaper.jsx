@@ -1,6 +1,6 @@
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
+import { Ways } from '#sections/parts/list/find/Ways.jsx';
 import './corner-paper.css';
 
 /**

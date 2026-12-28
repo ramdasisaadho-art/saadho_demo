@@ -1,0 +1,10 @@
+---
+import ContentPage from '#layouts/ContentPage.astro';
+import { pagesOf } from '#lib/pages.js';
+import Articles from '#sections/Articles/Articles.astro';
+
+/** The page of the articles (content/pages/articles.mdx), and the one of each subject, /articles/on/mind. By themselves, as the talks' are. */
+export const getStaticPaths = () => pagesOf('articles');
+---
+
+<ContentPage {...Astro.props} tags={{ Articles }} />

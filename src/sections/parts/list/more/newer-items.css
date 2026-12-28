@@ -1,0 +1,27 @@
+/* Over a list that begins further on (NewerItems.jsx) */
+.newer-items {
+  --pen: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.newer-items__press {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.newer-items__up {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .newer-items__press:hover {
+    color: var(--clay-700);
+  }
+}
