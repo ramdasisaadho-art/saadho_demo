@@ -31,7 +31,6 @@ import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteBow, QuoteDown, QuoteEveryWay, QuoteFlying, QuoteFull, QuoteRising, QuoteSlanting, QuoteSolid, QuoteSolidAlternating, QuoteSolidLeft } from './article/QuoteStroke.jsx';
 import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
-import { QuoteFlying, QuoteFull, QuoteSlanting } from './article/QuoteStroke.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
 import { StartCalm } from './article/start/StartCalm.jsx';
