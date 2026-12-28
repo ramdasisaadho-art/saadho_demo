@@ -1,0 +1,27 @@
+/* A quotation on whitewash (QuoteWhitewash.jsx) */
+.quote-whitewash {
+  --quotation-side: center;
+  --out: clamp(24px, 7.5vw, 84px);
+  --says-at: 1.4s;
+  padding: 74px 18px 84px;
+  text-align: center;
+}
+
+.quote-whitewash > .quote-whitewash__paint {
+  inset-block: 0;
+  left: calc(50% - var(--says, 100%) / 2 - var(--out));
+  width: calc(var(--says, 100%) + 2 * var(--out));
+}
+
+/* Large and pale, painted into the white; the first words lie on its foot */
+.quote-whitewash > .quote-whitewash__sign {
+  --ink-body: 0.5;
+  --ink-wet: 0.2;
+  --ink-gold-light: 0.8;
+  --sign: clamp(56px, 40px + 4vw, 84px);
+  --sign-at: 0.95s;
+  --sign-takes: 900ms;
+  top: calc(var(--sign) * -0.22);
+  left: calc(50% - var(--sign));
+  color: var(--ochre);
+}

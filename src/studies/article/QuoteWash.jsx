@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Ink } from './ink/Ink.jsx';
+import { Ink } from '#components/ink/Ink.jsx';
 import { Painted } from './ink/Painted.jsx';
 import './quote-wash.css';
 

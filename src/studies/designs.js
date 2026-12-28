@@ -23,7 +23,6 @@ import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
-import { QuoteBetween } from './article/QuoteBetween.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
@@ -40,6 +39,9 @@ import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
 import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
 import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
 import { BetweenWave } from './article/signs/BetweenWave.jsx';
+import { QuoteRound } from './article/QuoteRound.jsx';
+import { QuoteSweep } from './article/QuoteSweep.jsx';
+import { QuoteWhitewash } from './article/QuoteWhitewash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -301,6 +303,12 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
+      // Thick white paint: one broad sweep, there and back, under the whole quotation; a clay mark at its beginning, half on the paint
+      'white-sweep': { Quote: QuoteSweep },
+      // White paint again, as a wall is whitewashed: stroke beside stroke, from above down, with the mark over the words
+      whitewash: { Quote: QuoteWhitewash },
+      // White paint in one round sweep, like a pebble, only as wide as the words
+      'white-round': { Quote: QuoteRound },
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
       mark: { Quote: QuoteMark },
       // One long upright stroke beside the words, as long as they are: its ink runs out on the way down
@@ -309,8 +317,6 @@ export const STUDIES = {
       wash: { Quote: QuoteWash },
       // One dark sweep of a very broad brush, with the words in the colour of the paper on it
       night: { Quote: QuoteNight },
-      // Two strokes: one opens it from the left, the other closes it from the right
-      between: { Quote: QuoteBetween },
       // As a small book has it: no larger than the text, set in from both edges, in clay. The one an article opens with stands small, at the right
       'set-in': { Quote: QuoteSetIn },
       // Large, in clay, in the middle, with a wide rest round it; a short stroke of the brush closes it

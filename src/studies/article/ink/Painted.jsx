@@ -1,8 +1,24 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useInView } from '#lib/hooks.js';
+import { letterBoxes } from '#lib/letterBoxes.js';
 import '#components/quotation.css';
 import './painted.css';
+
+/** How wide the longest line of its words is, as `--says` on the figure: what lies under them can be as wide as they are. */
+function useSaysWidth(figure) {
+  useLayoutEffect(() => {
+    const el = figure.current;
+    const measure = () => {
+      const lines = letterBoxes(el.querySelector('.painted__says'));
+      if (lines.length) el.style.setProperty('--says', `${Math.ceil(Math.max(...lines.map(({ right }) => right)) - Math.min(...lines.map(({ left }) => left)))}px`);
+    };
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    document.fonts.ready.then(measure);
+    return () => watch.disconnect();
+  }, [figure]);
+}
 
 /**
  * A quotation with strokes of ink round it or under it: what the designs of ?quote= have in common. Its words are set as every quotation's
@@ -12,6 +28,7 @@ import './painted.css';
 export function Painted({ name, strokes, size = 't-statement-m', className, children }) {
   const figure = useRef(null);
   const isHere = useInView(figure);
+  useSaysWidth(figure);
   return (
     <figure ref={figure} className={cx('quotation painted', isHere && 'is-here', className)}>
       {strokes}

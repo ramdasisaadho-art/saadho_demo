@@ -1,10 +1,8 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { stroke } from './brush.js';
+import { frameOf, useRoom } from './useRoom.js';
 import './ink.css';
-
-/** Hairs stand out of the box by so much, px: the picture is larger all round, but never wider than the window. */
-const OUT = 24;
 
 /**
  * What a brush leaves in a room of so many px, a path each: the stroke itself (body); where it is wettest (wet); where it lies thinner and
@@ -37,30 +35,15 @@ function paint(how, gold) {
  */
 export function Ink({ draw, way = 'right', seed = 1, gold, style, className }) {
   const box = useRef(null);
-  const [room, setRoom] = useState(null);
-  useLayoutEffect(() => {
-    const el = box.current;
-    const nth = [...document.querySelectorAll('.quotation')].indexOf(el.closest('.quotation'));
-    const measure = () => {
-      const { left, right } = el.getBoundingClientRect();
-      const free = (space) => Math.max(0, Math.min(OUT, Math.floor(space)));
-      setRoom({ width: Math.round(el.offsetWidth), height: Math.round(el.offsetHeight), before: free(left), after: free(document.documentElement.clientWidth - right), nth });
-    };
-    measure();
-    const watch = new ResizeObserver(measure);
-    watch.observe(el);
-    return () => watch.disconnect();
-  }, []);
+  const room = useRoom(box);
   const painted = useMemo(
     () => room?.width && room.height ? paint({ ...draw(room.width, room.height), seed: seed + room.nth * 7 }, gold) : null,
     [room?.width, room?.height, room?.nth], // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const width = room && room.width + room.before + room.after;
-  const height = room && room.height + 2 * OUT;
   return (
     <span className={cx('ink', className)} data-way={way} style={style} ref={box} aria-hidden="true">
       {painted && (
-        <svg className="ink__paint" width={width} height={height} viewBox={`${-room.before} ${-OUT} ${width} ${height}`} style={{ margin: `${-OUT}px 0 0 ${-room.before}px` }} focusable="false">
+        <svg className="ink__paint" {...frameOf(room)}>
           <path className="ink__body" d={painted.body} />
           <path className="ink__wet" d={painted.wet} />
           <path className="ink__thin" d={painted.thin} />

@@ -46,11 +46,12 @@ const outline = (run) => {
  * streak      how long the hairs hold together, and let go, px
  * weight      how thick each hair is: 1, where they run together
  * nose        how round it is set down: 0 (all hairs at once) to 1 (as the half of a circle)
+ * only        no more of it than what lies between these two places, 0 to 1: a long way is painted piece by piece, and the pieces fit
+ * steps       how many places along its way are looked at; as its length asks for, if left out
  */
-export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, from = -1, to = 1, hair = 3, nose = 0.7, ragged = 5, after = 0, streak = 70, weight = 1 }) {
+export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, from = -1, to = 1, hair = 3, nose = 0.7, ragged = 5, after = 0, streak = 70, weight = 1, only, steps = clamp(Math.round(length / 10), 14, 84) }) {
   const widest = Math.max(breadth(0.2), breadth(0.5), breadth(0.8));
   const hairs = Math.max(3, Math.round((widest * (to - from)) / 2 / hair));
-  const steps = clamp(Math.round(length / 10), 14, 84);
   const place = (s) => {
     const [x, y] = line(s);
     const [ax, ay] = line(Math.max(0, s - 0.01));
@@ -79,7 +80,13 @@ export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, from
     };
     // Its own beginning and end stand between the steps all of them share
     const own = [sets, sets + 2 * px, sets + 7 * px, lifts - 12 * px, lifts].map(place);
-    const mineToo = [...own, ...way.filter(({ s }) => s > sets + 7 * px && s < lifts - 12 * px)].sort((one, other) => one.s - other.s);
+    let mineToo = [...own, ...way.filter(({ s }) => s > sets + 7 * px && s < lifts - 12 * px)].sort((one, other) => one.s - other.s);
+    if (only) {
+      // (each hair is parted at a place of its own, so that no seam is seen)
+      const parted = (s, i) => (s <= 0 || s >= 1 ? s : s + 34 * (chance(seed + 7 + i, h) - 0.5) * px);
+      const [a, b] = only.map((s) => parted(s, Math.round(s * 1000)));
+      mineToo = [...[a, b].filter((s) => s > sets && s < lifts).map(place), ...mineToo.filter(({ s }) => s >= a && s <= b)].sort((one, other) => one.s - other.s);
+    }
     for (const { s, x, y, nx, ny, half } of mineToo) {
       const used = 1.15 * ramp(s, dries, 1.08);
       const left = holds + (0.26 + 0.2 * edge) * drift(mine, (s * length) / streak) + 0.1 * drift(mine + 0.5, (s * length) / 17) - used;

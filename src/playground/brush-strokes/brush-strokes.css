@@ -1,0 +1,27 @@
+/* Two strokes of the brush, and what stands between them (BrushStrokes.jsx) */
+.brush-strokes {
+  display: grid;
+  gap: 28px;
+  width: min(100%, 680px);
+  text-align: center;
+}
+
+.brush-strokes__one {
+  position: relative;
+  width: 84%;
+  height: 34px;
+  color: var(--clay-600);
+}
+
+.brush-strokes__one--closes {
+  justify-self: end;
+}
+
+.brush-strokes__ink {
+  --ink-takes: 1.1s;
+  inset: 0;
+}
+
+.brush-strokes__one + * + .brush-strokes__one--closes > .brush-strokes__ink {
+  --ink-at: 700ms;
+}

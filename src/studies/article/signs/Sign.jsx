@@ -1,6 +1,6 @@
 import { useId, useMemo } from 'react';
 import { cx } from '#lib/cx.js';
-import { stroke } from '../ink/brush.js';
+import { stroke } from '#components/ink/brush.js';
 import './sign.css';
 
 /** The brush of the quotations (ink/brush.js) is broad. A sign is painted so many times larger than it is seen, and so with finer hairs. */
