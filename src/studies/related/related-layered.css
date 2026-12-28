@@ -54,28 +54,6 @@
   margin-top: calc(100cqi * 3 / 4 - var(--overlap));
 }
 
-/* The head runs on into the line under it, so the words read as one passage */
-.related-layered__head {
-  margin-bottom: 0;
-}
-
-/* The line that stands out: the clay capitals of a label, on a line of its own */
-.related-layered__note {
-  margin-top: var(--section-item-gap);
-  color: var(--section-accent);
-  text-wrap: balance;
-}
-
-.related-layered__body {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink);
-  text-wrap: pretty;
-}
-
-.related-layered__body > * + * {
-  margin-top: var(--section-para-gap);
-}
-
 /* ---------- The page, at the sheet's foot ----------
    One link: its name, its line and the link's words. Its own room reaches a little past the
    words, so the faint wash of clay that answers the pointer has a margin round them */

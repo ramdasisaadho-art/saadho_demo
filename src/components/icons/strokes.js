@@ -1,0 +1,35 @@
+/*
+  How an icon is written down. A drawing is
+
+    { art, move, defs? }
+
+  art   its strokes as SVG, on a square of 32 (an arrow lies in the middle 22 of its height). What is seen only
+        while it moves is left out of the page: such a drawing is a function, art(isMoving), and adds it then
+  move  what its strokes do as a hand comes near: move(hand), hand as moveIcon.js gives it. All go back to where they were
+  defs  what its paints need beside it, a gradient say
+
+  A stroke that moves has a name (data-stroke). A stroke without a colour takes that of the words round it; gold and clay
+  may be given another by the ground they lie on (--icon-gold, --icon-clay).
+*/
+export const GOLD = 'var(--icon-gold, var(--pigment-gold))';
+export const CLAY = 'var(--icon-clay, var(--clay-500))';
+export const PAPER = 'var(--paper-painted)';
+
+const said = (attributes) => Object.entries(attributes).map(([key, value]) => (value === undefined ? '' : ` ${key}="${value}"`)).join('');
+
+/** One touch of the brush. name: only if it moves; light: how much of it is seen at rest */
+export const stroke = (d, { fill, name, light } = {}) => `<path${said({ 'data-stroke': name, fill, opacity: light })} d="${d}"/>`;
+
+/** Strokes that move together. */
+export const group = (name, body, light) => `<g${said({ 'data-stroke': name, opacity: light })}>${body}</g>`;
+
+/** A line that runs along a stroke and is gone again: only while it moves. */
+export const trace = (d, { width = 1.7, name = 'trace', color = GOLD } = {}) =>
+  `<path data-stroke="${name}" d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`;
+
+/** What a drawing is made of: at rest, or with all that comes while it moves. */
+export const artOf = ({ art }, isMoving = false) => (typeof art === 'function' ? art(isMoving) : art);
+
+/** Where a stroke is, for a movement: so far across and down, so large, turned by so many degrees. */
+export const pose = (x = 0, y = 0, size = 1, turn = 0) => `translate(${x}px,${y}px) rotate(${turn}deg) scale(${size})`;
+export const HOME = pose();

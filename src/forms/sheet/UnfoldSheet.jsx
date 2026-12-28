@@ -1,4 +1,5 @@
 import { createRef, useMemo } from 'react';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useUnfoldSheet } from './useUnfoldSheet.js';
 import './unfold-sheet.css';
@@ -49,9 +50,7 @@ export function UnfoldSheet({
                 data-rise
                 data-stay
               >
-                <svg viewBox="0 0 18 18" aria-hidden="true">
-                  <path d="M2.6 3.2Q8.2 7.6 15.2 15M15.4 3Q9.4 8.4 2.8 15.2" />
-                </svg>
+                <PenIcon name="close" />
               </button>
               <h2
                 id={heading.id}

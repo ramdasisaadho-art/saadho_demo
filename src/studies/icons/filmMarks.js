@@ -1,18 +1,19 @@
+import { sail, wideScreen } from '#components/icons/brushDrawings.js';
+import { GOLD, artOf } from '#components/icons/strokes.js';
+
 // A large triangle for the 48px control, a little stage for the 40px one.
 // Both drawings fit the same grid so their weight can be compared at 19px.
 const ink = (d) => `<path d="${d}" fill="currentColor" fill-rule="evenodd"/>`;
-const gold = (d) => `<path d="${d}" fill="var(--study-gold)"/>`;
+const gold = (d) => `<path d="${d}" fill="${GOLD}"/>`;
 const mirror = (art) => art + `<g transform="translate(32 0) scale(-1 1)">${art}</g>`;
-const face = ink('M7.2 2.7Q17.1 7 29 16Q19 23.9 7.8 29.3L6.9 21 7.8 23.9 6.3 7.5 7.4 10Z');
 const corner = ink('M1.1 5L12.6 4.6 11 5.3 13.2 5.8 11.6 7.5 4.3 8 4.4 13.2 1.1 14ZM1.2 18.5L4.2 19.1 4.5 24 13.1 24.8 12 27.5 1.1 27.1 2 25.6 1 26Z');
 const curtain = ink('M1.3 4.2Q9 3.4 16 4.3Q14.6 11.8 6.6 16.7Q9.1 21 8.9 28.2L1 28.1 1.7 20 1.1 22ZM3 14.7Q9 12.3 11.4 6Q10.3 13.7 3 14.7Z');
 
 export const films = {
   screen: {
     title: 'Wide screen',
-    play: face + gold('M6.6 4.3L7.3 21 5.3 15ZM9.5 25.5L25 17.5 16.3 23.6ZM10 5L23.5 12 16 9.5Z'),
-    theater: ink('M1 6Q12 4.5 30.4 5.5L31 18.5 30.3 16.5 30.9 26.5 16 26 19 25.4 1.1 26.4 1.6 20 1 22ZM4.4 8.5Q4.1 16 4.5 23.3Q14 23.6 27.6 22.9L27.5 8.1Z') +
-      gold('M12.6 10.6Q17 12.4 21.5 16L12.7 21.4Q12 17 12.6 10.6ZM4.7 5L23 4.1 14.8 5.2ZM20 26.9L30 27.3 24 28Z'),
+    play: artOf(sail),
+    theater: artOf(wideScreen),
   },
   corners: {
     title: 'Open corners',

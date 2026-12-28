@@ -6,6 +6,8 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
+import { StepWords } from './StepWords.jsx';
+import './process-shared.css';
 import './process-rows.css';
 
 /**
@@ -47,9 +49,9 @@ export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, no
                 ref={(el) => (items.current[i] = el)}
                 className={cx('process-rows__step', s.icon && 'process-rows__step--icon')}
                 style={{ '--i': i }}
-                data-arrived={walk.still[i] ? 'still' : undefined}
+                data-arrived={walk.mark(i)}
               >
-                {i > 0 && <Ornament className="process-rows__rule" name="rule-l" stretch drawn={reached} />}
+                {i > 0 && <Ornament className="process-rule" name="rule-l" stretch drawn={reached} />}
                 <div className="process-rows__name">
                   {s.icon && <img className="process-rows__icon" src={s.icon} alt="" decoding="async" aria-hidden="true" />}
                   {s.label && (
@@ -63,19 +65,14 @@ export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, no
                     {s.title}
                   </h3>
                 </div>
-                {(s.text || s.figure) && (
-                  <div className="process-rows__text">
-                    {s.text && <p className="t-body">{s.text}</p>}
-                    {s.figure && <Figure figure={s.figure} />}
-                  </div>
-                )}
+                <StepWords step={s} Figure={Figure} className="process-rows__text" />
               </li>
             );
           })}
         </ol>
       </div>
       {cta && <SectionCta cta={cta} />}
-      {note && <p className="process-rows__note t-body-s">{note}</p>}
+      {note && <p className="process-note t-body-s">{note}</p>}
     </Section>
   );
 }

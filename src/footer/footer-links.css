@@ -24,9 +24,8 @@
   max-width: 30ch;
 }
 
-/* The marks under the quote, each a sign on a fine ring (icons/brand-sign.css: how it looks near, pressed and gone) */
+/* The marks under the quote, each printed in clay (icons/iconSet.js) */
 .footer-links__social {
-  --brand: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: var(--line-gap);
@@ -38,7 +37,12 @@
 .footer-links__social [data-greets] {
   position: relative;
   display: block;
-  border-radius: 50%;
+  border-radius: 9px;
+}
+
+.footer-links__sign {
+  width: 40px;
+  height: 40px;
 }
 
 /* 44px for a finger */

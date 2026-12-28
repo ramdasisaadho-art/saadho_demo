@@ -32,7 +32,7 @@ function Rows({ items, from, type, current, onNavigate }) {
 
 /**
  * Rows of pages in the light serif voice (ROW_TYPE, arrow-list.css). Hovering a row, the others
- * step back; yours leans in and turns clay as a small brush arrow is drawn on beside it.
+ * step back; yours leans in and turns clay as a small brush arrow comes up beside it.
  *
  * items:    [{ label, href, note? }] (a note follows the name: LinkName)
  * groups:   [{ label, items }] instead of items: each group's title over its rows

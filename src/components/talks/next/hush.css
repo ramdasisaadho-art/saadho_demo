@@ -145,10 +145,6 @@
 }
 
 @media (hover: hover) {
-  .hush__next:hover {
-    --lean: 1;
-  }
-
   .hush__again:hover {
     color: var(--cream-light);
   }

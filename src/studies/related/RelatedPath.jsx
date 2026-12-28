@@ -1,7 +1,7 @@
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { RelatedWords } from './RelatedWords.jsx';
 import './related-path.css';
 
 /**
@@ -21,17 +21,7 @@ export function RelatedPath({ id, eyebrow, title, titleEm, lede, body, note, pag
       <div className="related-path__frame">
         <div className="related-path__spread">
           <div className="related-path__words">
-            <SectionHead className="related-path__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
-            {note && <p className="related-path__note t-label">{note}</p>}
-            {body?.length > 0 && (
-              <div className="related-path__body">
-                {body.map((p, i) => (
-                  <p key={i} className="t-body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            )}
+            <RelatedWords block="related-path" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} lede={lede} note={note} body={body} />
           </div>
           <a className="related-path__card" href={page.href}>
             {/* The card's words already name the page, so its photo would only repeat them in the

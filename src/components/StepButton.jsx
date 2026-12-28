@@ -4,8 +4,8 @@ import './step-button.css';
 
 /**
  * A step back or on through a row of things (a carousel's arrows, a gallery's): the brush
- * arrow in a target a finger can find, leaning on when hovered or focused and stepping
- * further when pressed, and dimmed where the row ends. It takes the colour around it.
+ * arrow in a target a finger can find, its strokes moving when hovered, focused or pressed,
+ * and dimmed where the row ends. It takes the colour around it.
  * At the row's end it says so (aria-disabled) and does nothing, but keeps its focus: a
  * keyboard reader who presses on to the last photo isn't dropped back to the page's start,
  * as a button truly disabled under their focus would.

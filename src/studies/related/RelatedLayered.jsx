@@ -2,7 +2,7 @@ import { cx } from '#lib/cx.js';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { RelatedWords } from './RelatedWords.jsx';
 import './related-layered.css';
 
 /**
@@ -30,17 +30,7 @@ export function RelatedLayered({ id, eyebrow, title, titleEm, lede, body, note, 
         <div className={cx('related-layered__spread', page.photo && 'related-layered__spread--photo')}>
           {page.photo && <BloomPhoto className="related-layered__photo" photo={page.photo} inView />}
           <div className="related-layered__sheet">
-            <SectionHead className="related-layered__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
-            {note && <p className="related-layered__note t-label">{note}</p>}
-            {body?.length > 0 && (
-              <div className="related-layered__body">
-                {body.map((p, i) => (
-                  <p key={i} className="t-body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            )}
+            <RelatedWords block="related-layered" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} lede={lede} note={note} body={body} />
             <a className="related-layered__page" href={page.href}>
               <span className="related-layered__name t-statement-m">{page.title}</span>
               {page.text && <span className="related-layered__text t-meta">{page.text}</span>}

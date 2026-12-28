@@ -1,6 +1,6 @@
 /* Buttons speak the same small-capitals voice as the header (.t-label, set by Button.jsx).
    Quiet objects: a slim pill, a faint glaze on the clay, a soft shadow that settles it
-   onto the page. Hover changes only light and colour (and the arrow leans on); a press
+   onto the page. Hover changes only light and colour (and the arrow's strokes, icons/iconSet.js); a press
    sinks it at once and it comes back softly, so a tap is always answered. As designed
    in saadho-animations/buttons, at the site's own pace. Hover looks only apply where
    there is a pointer to hover with, so a tap on a phone never leaves one behind. */
@@ -38,15 +38,9 @@
   --type-label-track: 0px;
 }
 
-/* The arrow (ArrowIcon) leans forward on hover (brush-icons.css) */
+/* The arrow (ArrowIcon) */
 .btn .icon-arrow {
   margin-right: -3px;
-}
-
-@media (hover: hover) {
-  .btn:hover:not(:disabled) {
-    --lean: 1;
-  }
 }
 
 /* A press sinks it in at once; letting go, it comes back quickly and lands softly */

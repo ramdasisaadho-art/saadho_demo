@@ -18,12 +18,6 @@
   rotate: 180deg;
 }
 
-@media (hover: hover) {
-  .talks-top-bar__back:hover {
-    --lean: 1;
-  }
-}
-
 .talks-top-bar__search {
   display: grid;
   place-items: center;

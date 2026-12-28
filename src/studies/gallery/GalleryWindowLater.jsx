@@ -121,7 +121,7 @@ export function GalleryWindowLater({ id, eyebrow, title, intro, photos, earlier,
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-window-later">
-      <div ref={head} className="gallery-window-later__top" data-arrived={opening.still ? 'still' : undefined}>
+      <div ref={head} className="gallery-window-later__top" data-arrived={opening.mark}>
         <SectionHead className="gallery-window-later__head" id={id} eyebrow={eyebrow} title={heading} align="center" />
         {intro && <SectionIntro className={cx('gallery-window-later__intro', phase !== 'wait' && 'is-shown')} intro={intro} />}
       </div>

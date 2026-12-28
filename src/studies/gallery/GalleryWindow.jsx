@@ -8,6 +8,7 @@ import { GalleryStatus } from '#sections/Gallery/GalleryStatus.jsx';
 import { useWindow } from './useWindow.js';
 import { WindowStage } from './WindowStage.jsx';
 import { shapeOf, widestOf } from './photoShape.js';
+import { Captions } from './Captions.jsx';
 import './gallery-window.css';
 
 /**
@@ -79,20 +80,7 @@ export function GalleryWindow({ id, eyebrow, title, titleEm, intro, photos }) {
         widest={widest}
       />
       {captioned && (
-        <div className="gallery-window__captions">
-          {photos.map(
-            (photo, i) =>
-              photo.caption && (
-                <p
-                  key={i}
-                  className={cx('gallery-window__caption t-meta', arrived && !moving && !dragging && i === at && 'is-shown')}
-                  aria-hidden={i !== at || undefined}
-                >
-                  {photo.caption}
-                </p>
-              ),
-          )}
-        </div>
+        <Captions block="gallery-window" photos={photos} at={at} isShown={(i) => arrived && !moving && !dragging && i === at} />
       )}
       {many && (
         <>

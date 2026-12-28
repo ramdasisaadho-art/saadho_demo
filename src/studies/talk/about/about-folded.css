@@ -59,7 +59,7 @@
 }
 
 .about-folded__title :lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 /* It steps back for his words */

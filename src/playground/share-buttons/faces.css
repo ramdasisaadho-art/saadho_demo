@@ -24,13 +24,3 @@
   opacity: 0;
   transition-delay: 0s;
 }
-
-.doors-faces .doors-faces__face:last-child path {
-  stroke-dasharray: 20 40;
-  stroke-dashoffset: calc(20 * var(--motion));
-}
-
-.doors-faces.is-copied .doors-faces__face:last-child path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset var(--dur-draw) var(--ease-calm) 200ms;
-}

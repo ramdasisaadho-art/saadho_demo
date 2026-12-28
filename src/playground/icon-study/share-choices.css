@@ -16,7 +16,7 @@
 }
 
 .share-choices__labels {
-  color: var(--study-clay);
+  color: var(--icon-clay);
   min-height: 40px;
   border-bottom: 1px solid var(--study-rule);
   border-radius: 0;
@@ -32,7 +32,7 @@
 .share-choices__row[aria-pressed="true"],
 .share-choices__set [data-selected] {
   background: var(--study-wash);
-  box-shadow: inset 0 0 0 1.5px var(--study-gold);
+  box-shadow: inset 0 0 0 1.5px var(--icon-gold);
 }
 
 .share-choices__label {
@@ -42,7 +42,7 @@
 }
 
 .share-choices__title {
-  color: var(--study-clay);
+  color: var(--icon-clay);
   margin: 24px 0 12px;
 }
 

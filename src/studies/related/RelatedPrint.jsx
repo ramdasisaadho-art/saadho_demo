@@ -3,7 +3,7 @@ import { useArrival } from '#lib/hooks.js';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { RelatedWords } from './RelatedWords.jsx';
 import './related-print.css';
 
 /**
@@ -31,23 +31,13 @@ export function RelatedPrint({ id, eyebrow, title, titleEm, lede, body, note, pa
       <div className="related-print__frame">
         <div className="related-print__spread">
           <div className="related-print__words">
-            <SectionHead className="related-print__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
-            {note && <p className="related-print__note t-label">{note}</p>}
-            {body?.length > 0 && (
-              <div className="related-print__body">
-                {body.map((p, i) => (
-                  <p key={i} className="t-body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            )}
+            <RelatedWords block="related-print" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} lede={lede} note={note} body={body} />
           </div>
           <a className="related-print__page" href={page.href}>
             {photo && (
               // The caption already names the page, so the photograph would only repeat it in the
               // link's name: here it is decorative
-              <div ref={printRef} className="related-print__print" data-arrived={printed.still ? 'still' : undefined}>
+              <div ref={printRef} className="related-print__print" data-arrived={printed.mark}>
                 <BloomPhoto className="related-print__photo" photo={photo} shown={printed.arrived} decorative fetchPriority="low" />
               </div>
             )}

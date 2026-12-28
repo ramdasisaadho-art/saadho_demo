@@ -1,3 +1,4 @@
+import { SwitchIcon } from '#components/icons/PenIcon.jsx';
 import './by-self-switch.css';
 
 /**
@@ -6,7 +7,7 @@ import './by-self-switch.css';
  */
 export const BySelfSwitch = ({ isOn, set, words }) => (
   <button type="button" role="switch" aria-checked={isOn} className="by-self-switch t-meta" onClick={() => set(!isOn)}>
-    <span className="by-self-switch__track" />
+    <SwitchIcon />
     {words.foot.bySelf}
   </button>
 );

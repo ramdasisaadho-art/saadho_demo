@@ -1,7 +1,7 @@
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { BAR_ICONS } from '#components/icons/barIcons.js';
 import { BRAND_NAMES, BrandIcon } from '#components/icons/BrandIcon.jsx';
-import { ArrowIcon, SignOutIcon, YouIcon } from '#components/icons/BrushIcons.jsx';
+import { YouIcon } from '#components/icons/BrushIcons.jsx';
 import { Emblem } from '#components/icons/Emblem.jsx';
 import { EMBLEMS } from '#components/icons/emblems.js';
 import { GOLD_MARKS } from '#components/icons/goldMarks.js';
@@ -10,11 +10,13 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { ORNAMENTS } from '#components/icons/ornaments.js';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
 import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
-import { PEN_NAMES, PenIcon, PlayIcon } from '#components/icons/PenIcon.jsx';
+import { ICON_SET } from '#components/icons/iconSet.js';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
+import { MORE } from '#studies/icons/showIcons.js';
 import './icons.css';
 
-const BRUSH = { arrow: ArrowIcon, 'sign out': SignOutIcon, you: YouIcon, lines: LinesIcon, play: PlayIcon, quote: QuoteIcon };
+const BRUSH = { you: YouIcon, lines: LinesIcon, quote: QuoteIcon };
 
 /** All of one kind, each over its name. */
 const all = (names, Icon) => ({ drawn }) => (
@@ -32,8 +34,8 @@ export default {
   part: ['every/icons'],
   tab: 'All kinds',
   names: {
-    pen: 'Fine icons',
-    brush: 'Brush icons',
+    icons: 'The site’s icons',
+    brush: 'Drawn by hand',
     brands: 'Other companies',
     ornaments: 'Lines and beads',
     emblems: 'Emblems',
@@ -41,8 +43,8 @@ export default {
     painted: 'Painted in gold',
   },
   notes: {
-    pen: 'Thin and even, for the small signs one presses: close, save, share. They should never draw attention to themselves.',
-    brush: 'Drawn with the brush of the logo, thick and thin. For arrows and signs that belong to the words.',
+    icons: 'All that the site’s one list of icons holds, by what each is for. Drawn with the brush of the logo; their strokes move as you come near them on a page.',
+    brush: 'Three more in the same brush, which the places that use them move in their own way.',
     brands: 'Other companies’ signs keep their own true shape, only their colour is ours.',
     ornaments: 'Lines and marks that are only beautiful: under a title, before a line, between two parts. Nothing happens at a press.',
     emblems: 'One drawing for each path, with one point of gold. Look whether they read as one family.',
@@ -57,7 +59,7 @@ export default {
   ways: [['not yet', 'drawn']],
   wide: true,
   versions: {
-    pen: all(PEN_NAMES, PenIcon),
+    icons: all(Object.keys(ICON_SET).filter((name) => !(name in MORE)), PenIcon),
     brush: all(Object.keys(BRUSH), ({ name }) => { const Icon = BRUSH[name]; return <Icon />; }),
     brands: all(BRAND_NAMES, BrandIcon),
     ornaments: all([...Object.keys(ORNAMENTS), ...Object.keys(GOLD_MARKS)], Ornament),
