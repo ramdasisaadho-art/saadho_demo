@@ -29,7 +29,7 @@ import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
-import { QuoteFlying, QuoteFull, QuoteSlanting } from './article/QuoteStroke.jsx';
+import { QuoteBow, QuoteDown, QuoteFlying, QuoteFull, QuoteRising, QuoteSlanting } from './article/QuoteStroke.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
 import { StartCalm } from './article/start/StartCalm.jsx';
@@ -311,6 +311,12 @@ export const STUDIES = {
       flying: { Quote: QuoteFlying },
       // The same brush as the arm swings: the stroke rises to the right, in a slight bend
       slanting: { Quote: QuoteSlanting },
+      // The same brush pulled down the page: set down round over the words, and dry under them, in long upright streaks
+      down: { Quote: QuoteDown },
+      // The same brush going up steeply, from the lower left to the upper right: one sees at once where it went
+      rising: { Quote: QuoteRising },
+      // The same brush in one wide, calm bow over the words, as the arm swings from the shoulder
+      bow: { Quote: QuoteBow },
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
       mark: { Quote: QuoteMark },
       // One long upright stroke beside the words, as long as they are: its ink runs out on the way down
