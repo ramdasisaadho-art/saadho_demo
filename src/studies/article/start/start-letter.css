@@ -1,0 +1,4 @@
+/* A large letter set into the text (StartLetter.jsx) */
+.start-letter > .first-letter {
+  color: var(--clay-600);
+}
