@@ -1,17 +1,10 @@
 ---
 import { readSection } from '#lib/readSection.js';
-import { printNamed } from '#lib/images.js';
 import { articles } from './articles.js';
 import ArticlesList from './ArticlesList.jsx';
 
 const { design, content, props } = await readSection(Astro, articles);
 const Study = Astro.locals.study;
-// For the design under study that prints them in one ink (ArticlesPrints): each picture's print beside it. Picked, it goes to articles.js
-if (Study) {
-  content.articles = await Promise.all(
-    content.articles.map(async (article) => (article.picture ? { ...article, print: await printNamed(article.picture.name) } : article)),
-  );
-}
 ---
 
 {/* Nothing in the list moves, so it ships no script. A design that does is client:load: it is on screen at once */}
