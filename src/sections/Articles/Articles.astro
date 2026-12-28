@@ -11,7 +11,7 @@ const Study = Astro.locals.study;
 const { subject, articles: all, words } = props;
 // Without script there is no way to more of them: all of the subject's stand here
 const on = all.filter(({ topicKeys }) => !subject || topicKeys.includes(subject));
-const rest = on.slice(subject ? 6 : 7);
+const rest = on.slice(7);
 ---
 
 <div class="page-part">

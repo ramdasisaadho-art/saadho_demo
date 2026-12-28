@@ -153,6 +153,8 @@ export function useListPage({
   // Where the staying bar has room for the way through the list (StayingBar)
   const [bar, setBar] = useState(null);
   const wide = Boolean(Find.wide);
+  /** More of this list. While another is on its way this one still stands there (useListTurn): it adds nothing then, for the address is the other's. */
+  const grow = (state) => latest.current.choice === choice && write(where, false, state);
   // Every card has it: it changes only when something in it does, never with a letter
   const context = useMemo(() => ({ words, features, subject, wide, bar, setBar, picture, look, Still, hrefOf, stillOf }), [words, features, subject, wide, bar, picture, look, Still, hrefOf, stillOf]);
 
@@ -247,9 +249,9 @@ export function useListPage({
       // The first stands large, whatever is chosen, at the head of the list
       lead: !part.first,
       waiting: Boolean(from && !items),
-      showMore: part.end < total ? (by = step, restedAt) => write(where, false, { more: more + by, ...(restedAt && { rested: [...rested, restedAt] }) }) : null,
+      showMore: part.end < total ? (by = step, restedAt) => grow({ more: more + by, ...(restedAt && { rested: [...rested, restedAt] }) }) : null,
       rested,
-      showNewer: part.first ? () => write(where, false, { newer: newer + step }) : null,
+      showNewer: part.first ? () => grow({ newer: newer + step }) : null,
       times: times.length > 1 ? times : [],
       began: at > 0 ? { at: at - part.first, time: from } : null,
       begin,

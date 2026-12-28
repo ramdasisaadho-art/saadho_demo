@@ -13,12 +13,6 @@ export const MoreRests = (way) => <MoreYears {...way} Foot={Foot} />;
 MoreRests.jumps = true;
 MoreRests.comesBySelf = true;
 
-/** The same foot under a list too short for chapters: only the bar that stays has its years. */
-export const MoreOn = (way) => <MoreYears {...way} times={NONE} Foot={Foot} />;
-MoreOn.jumps = true;
-MoreOn.comesBySelf = true;
-const NONE = [];
-
 /** They come by themselves only once that is turned on, which this device remembers. While one searches from the bar, or what is found stands there, none do. */
 function Foot(way) {
   const comesBySelf = useKept((kept) => kept.comesBySelf);

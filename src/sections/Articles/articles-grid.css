@@ -5,9 +5,14 @@
   gap: var(--section-item-gap);
 }
 
-/* --list-top: the room over them, which a head may set */
+/* --list-top: the room over them, and --list-row, that between two rows, which a head may set */
 .articles-grid {
   margin-top: var(--list-top, 0px);
+}
+
+.articles-grid,
+.articles-grid__others {
+  row-gap: var(--list-row, var(--section-item-gap));
 }
 
 /* Without a ground of their own they need more room under them to stand apart from the next */
@@ -20,13 +25,22 @@
   min-width: 0;
 }
 
+/* A card has two of the grid's columns, so that a last row that isn't full can stand in the middle */
 @media (min-width: 700px) {
   .articles-grid__others {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .articles-grid__others > li {
+    grid-column: span 2;
   }
 }
 
 @media (min-width: 700px) and (max-width: 999.98px) {
+  .articles-grid__others:not([data-even]) > :last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+
   .articles-grid__others[data-even] > :nth-child(3) {
     display: none;
   }
@@ -34,6 +48,15 @@
 
 @media (min-width: 1000px) {
   .articles-grid__others[data-columns='3'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .articles-grid__others[data-columns='2']:not([data-even]) > :last-child:nth-child(odd),
+  .articles-grid__others[data-columns='3']:not([data-even]) > :nth-last-child(2):nth-child(3n + 1) {
+    grid-column: 2 / span 2;
+  }
+
+  .articles-grid__others[data-columns='3']:not([data-even]) > :last-child:nth-child(3n + 1) {
+    grid-column: 3 / span 2;
   }
 }
