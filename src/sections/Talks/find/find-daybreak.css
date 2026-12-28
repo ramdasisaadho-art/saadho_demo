@@ -123,8 +123,8 @@
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-/* Until the whole of it is there (dawn.js) */
-:root[data-dawns] .find-daybreak__dawn img {
+/* Until the whole of it is there, where the page doesn't open with it (dawn.js) */
+:root[data-dawns='waits'] .find-daybreak__dawn img {
   opacity: 0;
   transition: none;
 }
@@ -150,6 +150,72 @@
       color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--words) + 40px),
       var(--paper) calc(var(--words) + 0.1 * var(--tall))
     );
+}
+
+/* ---------- The page opens ----------
+   A small sunrise, once, as one comes to the page (data-dawns, dawn.js). The title comes into focus as a hero's does, then the search,
+   the ways to subjects one by one, the count's line, the year and the first videos; all can be read by about 1.3s, and pressed from
+   the first moment. Behind them the light comes up over the hills, and the painting out of it, more slowly.
+   What moves here is never what the scroll or a search moves: the name within the title, the search within its dock, each bead in its
+   row. And here it is `transform`, there `translate`.
+   Each part of the list says itself that it arrives so (`animation: var(--opens, none) …`; --opens-lit: by light alone), and at which of these times */
+:root[data-dawns~='opens'] .find-daybreak {
+  --opens: comes-softly;
+  --opens-lit: find-daybreak-light;
+  --search-at: 0.14s;
+  --tags-at: 0.28s;
+  --tag-step: 0.06s;
+  --count-at: 0.54s;
+  --year-at: 0.62s;
+  --films-at: 0.7s;
+  --dawns: 2.8s;
+}
+
+:root[data-dawns~='opens'] .find-daybreak__name {
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) backwards;
+}
+
+.find-daybreak__search {
+  animation: var(--opens, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
+}
+
+/* The first light, along the hills. The painting comes over it */
+:root[data-dawns~='opens'] .find-daybreak__dawn::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--sun) - 0.4 * var(--tall));
+  left: calc(50% - 1.2 * var(--tall));
+  width: calc(2.4 * var(--tall));
+  height: calc(0.8 * var(--tall));
+  background: radial-gradient(closest-side, var(--cream-light), color-mix(in srgb, var(--pigment-gold) 60%, transparent) 25%, color-mix(in srgb, var(--pigment-ember) 30%, transparent) 55%, transparent);
+  animation: find-daybreak-light-comes var(--dur-settle) var(--ease-tone) both;
+}
+
+:root[data-dawns~='opens'] .find-daybreak__dawn img {
+  transform-origin: 49.5% 64%;
+  animation: find-daybreak-rises var(--dawns) var(--ease-tone) backwards;
+}
+
+:root[data-dawns~='waits'] .find-daybreak__dawn img {
+  animation-play-state: paused;
+}
+
+@keyframes find-daybreak-light-comes {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.12 * var(--tall) * var(--motion))) scale(0.4);
+  }
+}
+
+/* Out of a little closeness, as a hero's photograph */
+@keyframes find-daybreak-rises {
+  from {
+    opacity: 0;
+    transform: translateY(calc(14px * var(--motion))) scale(calc(1 + 0.05 * var(--motion)));
+  }
+  70% {
+    opacity: 1;
+  }
 }
 
 /* As far as the header stands over the night, which deepens as one goes in */
