@@ -6,6 +6,7 @@ import { say } from '#lib/talks/tell.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
 import { carryWord } from './carryWord.js';
 import { FiltersLine } from './FiltersLine.jsx';
+import { FiltersSheet } from './FiltersSheet.jsx';
 import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
@@ -28,12 +29,12 @@ import './find-daybreak.css';
  * With Tags that say themselves what is chosen (Tags.stays) nobody goes in: the head stays as it is.
  * With a Search whose own glass grows into every subject (Search.opens) that is no sheet either: it lies over the head and the
  * films, and nothing else moves.
- * Three parts of it are designs of their own: Tags, Search, Filters (`parts`). What they are given, and what
+ * Two parts of it are designs of their own: Tags, Search (`parts`). What they are given, and what
  * the head promises them: README.md, "Its parts".
  * The rest it is given: README.md.
  */
 export function FindDaybreak({ list, parts, ...given }) {
-  const { Tags, Search, Filters } = parts;
+  const { Tags, Search } = parts;
   const { words, subject, saved, search, count } = given;
   const { places, here, name, inside, back } = usePlaces(given);
   const hydrated = useHydrated();
@@ -136,11 +137,10 @@ export function FindDaybreak({ list, parts, ...given }) {
   // The bar waits for a glass that is open still, or folding
   const gone = { ...up, field: up.field && !isChoosing };
   const Inside = Tags.Inside ?? SubjectWords;
-  const Line = Filters.Line ?? FiltersLine;
 
   return (
     <div
-      className={cx('list-head find-daybreak', look, within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root, Filters.root)}
+      className={cx('list-head find-daybreak', look, within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root)}
       data-over={over}
       data-thrown={gone.thrown || undefined}
       ref={root}
@@ -202,9 +202,9 @@ export function FindDaybreak({ list, parts, ...given }) {
         )}
       </div>
       <div className="find-daybreak__list container" inert={listGives}>
-        {opensSheet && <Filters {...at} controllerRef={filters} />}
+        {opensSheet && <FiltersSheet {...at} controllerRef={filters} />}
         {list(
-          <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
+          <FiltersLine {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
         )}
       </div>
       <StayingBar

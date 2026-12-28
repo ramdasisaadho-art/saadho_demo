@@ -50,7 +50,6 @@ export const PARTS = {
       tags: { name: 'Subjects under it', of: daybreak },
     },
     'The list': {
-      filters: { name: 'Filters', about: 'What opens when they are pressed.', of: daybreak },
       card: { name: 'Cards' },
       more: { name: 'Getting to older talks', about: 'At the list’s foot, or all along it.' },
     },
