@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { ClaySeal } from '../talk/ClaySeal.jsx';
+import { boldSet } from './boldSet.js';
 import { flame, penDrawings as pen, softArrow, softDoor } from './penDrawings.js';
 import { RingSign } from './RingSign.jsx';
 import { showIcons } from './showIcons.js';
@@ -18,10 +19,11 @@ const each = (drawings, name) => Object.fromEntries(Object.entries(drawings).map
  */
 export const ICONS = {
   icons: {
-    name: 'Arrows and controls',
-    about: 'The arrows, search, filters, save and close buttons. Hover, focus or tap to see the strokes move.',
+    name: 'Icon set',
+    about: 'Try the bolder brush for small questions, Share, account, quotations, steps and carousels.',
     own: ['brush', 'Animated brush'],
     options: {
+      bold: ['Bold brush and clay', boldSet],
       pen: ['Fine pen, as before', { forward: softArrow, step: softArrow, exit: softDoor, search, narrow, close, down, save, link, tick, again, time, picture }],
     },
   },

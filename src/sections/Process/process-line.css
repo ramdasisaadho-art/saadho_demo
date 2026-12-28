@@ -112,6 +112,17 @@
   width: var(--mark-w);
 }
 
+/* A full drawing at every stop. Both directions of the line leave it the same room. */
+.process-line--illustrated {
+  --mark-w: clamp(30px, 3vw, 38px);
+  --mark-h: var(--mark-w);
+  --dot: var(--mark-w);
+}
+
+.process-line--illustrated .process-line__marker {
+  color: var(--section-accent);
+}
+
 /* The stroke on to the next mark, timed as that step is: drawn as it is reached */
 .process-line__leg {
   --wait: calc(max(0, var(--i) + 1 - var(--from)) * var(--pace));
