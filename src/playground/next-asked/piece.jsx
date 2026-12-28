@@ -1,12 +1,9 @@
-import { parse } from 'yaml';
-import talksWords from '/content/site/talks.yaml?raw';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { AskedVoice } from '#studies/talk/AskedVoice.jsx';
-import { AskedFlames } from './AskedFlames.jsx';
-import { AskedPaper } from './AskedPaper.jsx';
+import { words } from '../tools/shared/words.js';
+import { AskedList } from './AskedList.jsx';
 import talks from './talks.json';
 
-const words = parse(talksWords);
 const context = { words, features: words.features };
 
 const near = (Asked) => ({ of = 'a plain reason' }) => (
@@ -32,5 +29,5 @@ export default {
   on: ['paper', 'sand'],
   states: Object.fromEntries(['a plain reason', 'goes on', 'in Hindi', 'long titles'].map((of) => [of, { of }])),
   wide: true,
-  versions: { flames: near(AskedFlames), paper: near(AskedPaper), voice: near(AskedVoice) },
+  versions: { flames: near((props) => <AskedList look="flames" {...props} />), paper: near((props) => <AskedList look="paper" {...props} />), voice: near(AskedVoice) },
 };

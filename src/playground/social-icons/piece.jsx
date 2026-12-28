@@ -1,6 +1,7 @@
 import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { LineEnvelope, ToneEnvelope } from './Envelopes.jsx';
 import { WrittenSign } from './WrittenSign.jsx';
+import '../tools/shared/brand-colours.css';
 import './social-icons.css';
 
 const FOOTER = ['youtube', 'instagram', 'facebook', 'linkedin', 'email'];

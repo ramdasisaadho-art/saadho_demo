@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Logo } from '#components/Logo.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
@@ -60,7 +61,7 @@ export function SubjectsPage({ Way, step = 'rest', picked = null, on }) {
   const texts = useTexts(NOTHING, data.talks.slice(0, FIRST));
   const listed = data.talks.slice(0, FIRST).map((talk) => texts.get(talk.id) ?? talk);
   const context = useMemo(() => ({ words, features: words.features, subject: data.one, wide: true }), [data.one]);
-  const wide = useMediaQuery('(min-width: 700px)');
+  const wide = !useMediaQuery(ONE_COLUMN);
   const isSet = data.ways.some(({ value }) => value);
 
   const language = (

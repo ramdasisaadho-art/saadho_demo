@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { parse } from 'yaml';
 import taxonomy from '/content/site/taxonomy.yaml?raw';
-import page from '/content/site/talks.yaml?raw';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { useAllTalks } from '#sections/Talks/useTalksData.js';
+import { words } from './words.js';
 
-export const words = parse(page);
+export { words };
+
 const { topics, tags } = parse(taxonomy);
 const isTopic = new Set(topics.map(({ key }) => key));
 const named = new Map([...topics, ...tags].map((one) => [one.key, one]));

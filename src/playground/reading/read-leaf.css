@@ -33,7 +33,7 @@
 }
 
 .read-leaf__page:lang(hi) {
-  line-height: 1.75;
+  line-height: var(--type-hindi-lh);
 }
 
 .read-leaf__page--measure {

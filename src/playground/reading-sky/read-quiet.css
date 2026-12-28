@@ -26,7 +26,6 @@
   /* None is longer than three lines (piecesOf), or four on a small window; whatever is stays off the hills */
   max-height: calc(var(--read-quiet-most, 4) * var(--read-quiet-lh) * var(--type-heading-size) + 4px);
   overflow: hidden auto;
-  scrollbar-width: none;
 }
 
 .read-quiet__said p {

@@ -46,7 +46,7 @@ export function Thread({ data, rest, open, show, chosen, choose, ...given }) {
       {() => (
         <>
           <BeginsAt {...{ line, open, beginning, glide }} />
-          <ul className="thread__places" data-away={!isOpen || undefined} inert={!isOpen} ref={marks}>
+          <ul className="thread__places no-bar" data-away={!isOpen || undefined} inert={!isOpen} ref={marks}>
             {data.places.map(({ key, name }) => (
               <li key={key} data-key={key} className={cx('word', key === here && 'is-on')}>
                 <button type="button" className="word__press t-body-s" aria-current={key === here ? 'true' : undefined} onClick={() => (key === open ? glide(beginning(key)) : show(key))}>

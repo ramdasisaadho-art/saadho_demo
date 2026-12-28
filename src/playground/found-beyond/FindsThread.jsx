@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Film } from '#components/talks/Film.jsx';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { FindsFoot, FindsHead } from '#studies/talks/found/FindsHead.jsx';
@@ -48,7 +49,7 @@ function FoundOnThread({ hit, talk, asked, isOpen, turn }) {
   const { film, ...told } = useFoundFilm(talk, finds, { isRead: isOpen });
   const { play, stop } = film.film;
   // Where there is room beside the film, what it is about stands under it, and the thread is what was found
-  const isApart = useMediaQuery('(min-width: 700px)') && hasFinds(finds);
+  const isApart = !useMediaQuery(ONE_COLUMN) && hasFinds(finds);
 
   // Another is opened: its film goes with it
   useEffect(() => {

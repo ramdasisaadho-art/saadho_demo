@@ -13,7 +13,6 @@
   background: var(--paper-2);
   box-shadow: 0 0 0 1px var(--line-strong);
   overflow: hidden auto;
-  scrollbar-width: none;
   pointer-events: auto;
 }
 

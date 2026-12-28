@@ -3,7 +3,7 @@ import { createPortal, flushSync } from 'react-dom';
 import { OpeningRow } from '#components/talks/rows/OpeningRow.jsx';
 import { isByKeys } from '#lib/links.js';
 import { afterTransitions } from '#lib/motion.js';
-import { words } from '../tools/shared/theater/talks.js';
+import { words } from '../tools/shared/talks.js';
 import { Theater } from '../tools/shared/theater/Theater.jsx';
 import { useLift } from '../tools/shared/theater/useLift.js';
 import { useSaid } from '../tools/shared/theater/useSaid.js';

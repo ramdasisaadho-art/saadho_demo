@@ -2,9 +2,9 @@ import { parse } from 'yaml';
 import english from '/content/transcripts/the-mask-has-become-your-identity.yaml?raw';
 import hindi from '/content/transcripts/the-mask-has-become-your-identity.hi.yaml?raw';
 import own from '/content/talks/the-mask-has-become-your-identity.yaml?raw';
-import page from '/content/site/talks.yaml?raw';
 import valley from '/assets/paintings/valley-by-day.webp?url';
 import { lengthToSeconds } from '#lib/talks/length.js';
+import { words } from './words.js';
 
 /* A talk as its page has it, from its own files: its words in English and in Hindi. */
 
@@ -19,7 +19,6 @@ const { title, length, summary, published } = parse(own);
 export const talk = { id: 'the-mask-has-become-your-identity', title, summary, published, seconds: lengthToSeconds(length) };
 export const said = { en: linesOf(english), hi: linesOf(hindi) };
 
-const words = parse(page);
 /** Drafts: the words these ways of reading need besides the page's own (`read` in content/site/talks.yaml). */
 const drafts = {
   // Read aloud: the way he has come, as something to move along

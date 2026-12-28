@@ -13,7 +13,7 @@ const CHOICES = [[null, 'Close up'], ...Object.entries(SCREENS).map(([room, { na
 
 /** Close up, or on which screen. */
 export const ScreenChoice = ({ look, address }) => (
-  <nav className="pills" aria-label="How it is seen">
+  <nav className="pills no-bar" aria-label="How it is seen">
     {CHOICES.map(([room, name]) => (
       <a key={name} className="pills__one t-meta" {...link(withChanges(address, { room }))} aria-current={(look.room === REAL ? null : look.room) === room || undefined}>
         {SIGNS[room] && (
