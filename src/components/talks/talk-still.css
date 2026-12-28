@@ -8,6 +8,7 @@
      --mist-room     how far that sheet goes on under the picture's foot, so that its melt can wait there
      --mist-to       how far that sheet is drawn, and --still-to the picture under it (a translate)
      --mist-pace     how long they take
+     --still-comes   how it arrives as the page opens (a @keyframes' name; talk-page.css)
      --done-at       how high over its foot the line of what was watched runs
      --done-rest     the colour of what is still to be watched, where the line shows it */
 .talk-still {
@@ -25,6 +26,8 @@
   mask-image: var(--mist-mask, none);
   translate: var(--mist-to, none);
   transition: translate var(--mist-pace, 0s);
+  animation: var(--still-comes, none) var(--dur-unfold) var(--ease-calm) backwards;
+  animation-play-state: var(--arrives-picture, running);
 }
 
 .talk-still img {

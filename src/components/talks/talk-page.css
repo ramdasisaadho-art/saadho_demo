@@ -210,6 +210,28 @@
   }
 }
 
+/* ---------- The page opens ----------
+   As one comes to it by its address or a link: the video's picture comes into focus, then its title, and what stands under that, one
+   after another (about/about-book.css); all of it is there in about a second. It is quicker than the list's, for there is less. Where
+   the picture that was pressed grows into the page nothing here is played (styles/motion.css, "How a page opens"). The sign to play is
+   there from the first. No more than its picture arrives: the theater, and the scroll, move what holds it */
+.talk-page {
+  --title-at: 0.14s;
+  --day-at: 0.24s;
+  --tools-at: 0.3s;
+  --told-at: 0.36s;
+  --door-at: 0.42s;
+  --asked-at: 0.48s;
+}
+
+.talk-page__screen {
+  --still-comes: var(--arrives-focus, none);
+}
+
+.talk-page__asked {
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--asked-at) backwards;
+}
+
 /* ---------- Under it ---------- */
 .talk-page__body {
   width: var(--words-w);

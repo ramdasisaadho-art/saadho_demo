@@ -20,8 +20,8 @@
 
 /* Back from what was found the list comes by light, not as the page opens */
 .list-or-found[data-shows='list'] {
-  --opens: none;
-  --opens-lit: none;
+  --arrives: none;
+  --arrives-lit: none;
 }
 
 /* A head may take the list's light away for a while (--list-light: 0) */

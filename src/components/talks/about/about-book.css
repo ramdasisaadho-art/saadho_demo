@@ -77,6 +77,30 @@
   color: var(--line-strong);
 }
 
+/* As the page opens they come one after another, at its times (talk-page.css). Each by itself, and nothing that holds the door: that
+   holds the theater too (README.md) */
+.about-book__title {
+  animation: var(--arrives-focus, none) var(--dur-bloom) var(--ease-calm) var(--title-at, 0s) backwards;
+}
+
+.about-book :is(.about-book__subtitle, .about-book__day, .about-book__subjects, .about-book__tools, .about-book__rule, .about-book__told, .book-door__place, .book-door__foot) {
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--book-at, var(--day-at, 0s)) backwards;
+}
+
+.about-book__tools {
+  --book-at: var(--tools-at);
+}
+
+.about-book__rule,
+.about-book__told,
+.book-door__place {
+  --book-at: var(--told-at);
+}
+
+.book-door__foot {
+  --book-at: var(--door-at);
+}
+
 /* ---------- The words ----------
    What the talk is about, and his words, begin in one place. As he begins the light of the one goes before that of the
    other comes, and the place has the height of the one that comes: it unfolds at once and the other folds after it, so

@@ -1,4 +1,5 @@
 ---
+import pageComes from '#components/arrive/pageComes.js?raw';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { talkPages } from '#lib/talks/talkPages.js';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
@@ -17,6 +18,8 @@ const { talk, words } = content;
   {/* The page isn't shown before its film is there, for a picture on the page before may become it (components/talks/wayOver.js) */}
   <link slot="head" rel="expect" href="#film" blocking="render" />
   <script slot="head" is:inline set:html={COMES + FROM_THEATER} />
+  {/* After that, which knows of a picture that goes over. Not where the address asks for a moment, or for the theater */}
+  <script slot="head" is:inline data-not-with="t q play theater" set:html={pageComes} />
   <main id="main">
     <div class="page-part">
       <TalkPage client:load {...content} base="/talks" marks={page.marks}>

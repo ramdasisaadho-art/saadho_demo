@@ -216,9 +216,9 @@ design isn't listed there.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
   `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others: `'foot'` is the bottom bar).
 - `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
-- As one comes to the page the head arrives, once: the title, the search, the beads one by one, then the list, and behind them the dawn (`dawn.js`;
+- As one comes to the page the head arrives, once: the title, the search, the beads one by one, then the list, and behind them the dawn (`components/arrive/pageComes.js`;
   `find-daybreak.css`, "The page opens"). It moves the search's place by `transform` and `opacity`, never the design itself. Tags of another design are there at
-  once, unless they say `animation: var(--opens, none) …` as `bead-row.css` does. The studies and the playground leave it out.
+  once, unless they say `animation: var(--arrives, none) …` as `bead-row.css` does. The studies and the playground leave it out.
 - The sky moves by itself: as something is chosen it follows the words in the mist, down or up (measured, so they may be as many
   lines as they like, and the sun always stands `--rise` over the first), and a little up while something is found. Night is behind the search, morning behind the tags:
   `--on-dark` over the one, `--ink` over the other.
