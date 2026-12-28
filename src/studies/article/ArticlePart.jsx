@@ -44,8 +44,8 @@ export function BetweenPart({ isSmall }) {
   const { arrived, mark } = useArrival(ref, 0);
   const [design, { Between }] = useDesign('between');
   useEffect(() => {
-    // (The first small one stands right under the name of its part)
-    const all = [...ref.current.closest('.article-text').querySelectorAll('.article-between')].filter((one) => !one.closest('h2 + h3'));
+    // Only those that are seen count: none is drawn after what is a pause already (between.css)
+    const all = [...ref.current.closest('.article-text').querySelectorAll('.article-between')].filter((one) => one.closest(':not(.study-article__part, figure, blockquote, hr, h2) + :is(h2, h3)'));
     setNth(all.indexOf(ref.current.closest('.article-between')) + 1);
   }, []);
   return (
