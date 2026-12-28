@@ -17,7 +17,9 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
+import { ArticlesCards } from './articles/ArticlesCards.jsx';
 import { ArticlesPrints } from './articles/ArticlesPrints.jsx';
+import { ArticlesRows } from './articles/ArticlesRows.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -271,6 +273,10 @@ export const STUDIES = {
   },
   // The page of the articles, whole: its head and its list. What each is given is said in src/sections/Articles/ArticlesList.jsx
   articles: {
+    // As a blog's main page: the newest article large, its photo beside its words, and all others under it as cards, three in a row
+    cards: [ArticlesCards],
+    // A quiet journal: one article under another, its photo on the left, its title and first lines beside it
+    rows: [ArticlesRows],
     // Every photo printed in one earth-red ink, large, two beside each other; under the pointer its own colours come up
     prints: [ArticlesPrints],
   },

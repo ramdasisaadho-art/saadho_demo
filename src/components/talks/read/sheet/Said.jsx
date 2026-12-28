@@ -33,8 +33,8 @@ export const Said = ({ ref, reading, isFull, hasTimes, times, className }) => {
   );
 };
 
-/** Says of each sentence whether it is in sight of its room, or within a room of that (data-in-sight): on those the light turns (skies.css),
-    and only they have their time beside them (sentence.css). */
+/** Says of each sentence whether it is in sight of its room, or within a room of that (data-in-sight): those go softly into full
+    ink, and only they have their time beside them (sentence.css). */
 function useLightInSight(list, pieces) {
   useLayoutEffect(() => {
     const seen = new IntersectionObserver((all) => all.forEach(({ target, isIntersecting }) => target.toggleAttribute('data-in-sight', isIntersecting)), {

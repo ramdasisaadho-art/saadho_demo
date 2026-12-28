@@ -1,0 +1,151 @@
+/* The page of the articles as a blog's (ArticlesCards.jsx): the newest large, its photo beside its words, and the others in a
+   grid. In a row all begin at one height, and their small lines stand on one line at its foot, however long the titles are */
+
+.articles-cards {
+  --cards-gap: var(--section-item-gap);
+  --cards-row-gap: var(--section-band-y);
+}
+
+/* Short, so that the newest is seen as the page opens */
+.articles-cards__head {
+  margin-bottom: calc(var(--section-head-gap) * 0.75);
+}
+
+.articles-cards__others {
+  display: grid;
+  gap: var(--cards-row-gap) var(--cards-gap);
+  margin-top: var(--cards-row-gap);
+}
+
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-title-gap);
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Its own calm colour, until the picture is there */
+.article-card__picture {
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--paper-3));
+}
+
+.article-card__picture img {
+  transition: scale var(--dur-settle) var(--ease);
+}
+
+.article-card__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.article-card__title {
+  color: var(--section-ink);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+
+.article-card__title:lang(hi) {
+  line-height: var(--type-hindi-line-lh);
+}
+
+/* The link is the whole card */
+.article-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.article-card__link:focus-visible {
+  outline: none;
+}
+
+.article-card:has(.article-card__link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: var(--r-md);
+}
+
+.article-card__opening {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Beside the small body, Hindi as much larger as it is beside the body */
+.article-card__opening.t-body-s {
+  --type-hindi-size: calc(var(--type-body-s-size) * 1.12);
+}
+
+.article-card__about {
+  margin-top: auto;
+  padding-top: var(--section-text-gap);
+  color: var(--ink-3);
+}
+
+/* The newest: photo and words in one piece */
+.article-card--large {
+  overflow: hidden;
+  height: auto;
+  gap: 0;
+}
+
+.article-card--large .article-card__picture {
+  border-radius: 0;
+}
+
+.article-card--large .article-card__words {
+  padding: var(--card-pad);
+}
+
+@media (hover: hover) {
+  .article-card:hover .article-card__title {
+    color: var(--clay-600);
+  }
+
+  .article-card:hover .article-card__picture img {
+    scale: calc(1 + 0.03 * var(--motion));
+  }
+}
+
+@media (min-width: 700px) {
+  .articles-cards__others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .article-card--large {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+
+  /* As high as its words, where they are higher than the photo */
+  .article-card--large .article-card__picture {
+    align-self: stretch;
+  }
+
+  .article-card--large .article-card__words {
+    justify-content: center;
+  }
+
+  .article-card--large .article-card__about {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1000px) {
+  .articles-cards__others {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .article-card--large .article-card__words {
+    padding-inline: calc(var(--card-pad) * 1.5);
+  }
+}

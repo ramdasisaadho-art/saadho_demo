@@ -1,0 +1,141 @@
+/* The page of the articles as a quiet journal (ArticlesRows.jsx). Between the rows there is only room */
+
+/* It has no hero: its name stands a breath under the header, so that the first articles are in sight at once */
+.articles-rows {
+  padding-top: calc(var(--nav-h) + var(--section-item-gap));
+}
+
+.articles-rows__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.articles-rows__all {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+/* On a phone the photo over its words */
+.articles-rows__one {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+
+/* Its own calm colour, until the photo is there */
+.articles-rows__photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  margin-bottom: var(--section-title-gap);
+  border-radius: var(--r-md);
+  background: var(--tint, var(--paper-3));
+}
+
+.articles-rows__photo img {
+  transition: scale var(--dur-settle) var(--ease);
+}
+
+.articles-rows__title {
+  color: var(--section-ink);
+  text-wrap: balance;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.articles-rows__title:lang(hi) {
+  line-height: var(--type-hindi-line-lh);
+}
+
+.articles-rows__opening {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.articles-rows__about {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-3);
+}
+
+/* The link is the whole row */
+.articles-rows__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.articles-rows__link:focus-visible {
+  outline: none;
+}
+
+.articles-rows__one:has(.articles-rows__link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: var(--r-md);
+}
+
+@media (hover: hover) {
+  .articles-rows__one:hover .articles-rows__title {
+    color: var(--clay-600);
+  }
+
+  .articles-rows__one:hover .articles-rows__photo img {
+    scale: calc(1 + 0.03 * var(--motion));
+  }
+}
+
+/* A small photo beside the title, the lines under both */
+@media (min-width: 480px) and (max-width: 767px) {
+  .articles-rows__one {
+    grid-template-columns: 2fr 3fr;
+    column-gap: var(--section-flow-gap);
+  }
+
+  .articles-rows__photo {
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .articles-rows__title {
+    align-self: center;
+  }
+
+  .articles-rows__opening,
+  .articles-rows__about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The photo two fifths of the row, the words in the middle of its height */
+@media (min-width: 768px) {
+  .articles-rows__one {
+    grid-template: 1fr auto auto auto 1fr / 2fr 3fr;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .articles-rows__photo {
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .articles-rows__title,
+  .articles-rows__opening,
+  .articles-rows__about {
+    grid-column: 2;
+    max-width: var(--measure);
+  }
+
+  .articles-rows__title {
+    grid-row: 2;
+  }
+
+  .articles-rows__opening {
+    grid-row: 3;
+  }
+
+  .articles-rows__about {
+    grid-row: 4;
+  }
+}

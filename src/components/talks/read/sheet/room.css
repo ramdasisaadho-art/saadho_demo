@@ -71,7 +71,7 @@
 
 /* ---------- What is pressed ----------
    It is ink, as quiet as the words around it; the one accent is the ring's, and while he speaks the word's that he says. Both go over
-   softly, by numbers (skies.css): a pointer is near (--reading-sky-near), he speaks (--reading-sky-speaks) */
+   softly, by numbers: a pointer is near (--reading-sky-near), he speaks (--reading-sky-speaks) */
 @property --reading-sky-near {
   syntax: '<number>';
   inherits: false;
@@ -237,6 +237,7 @@
   position: relative;
   width: var(--words-w);
   min-height: 0;
+  will-change: opacity;
   /* As the sheet opens, once the film is nearly there */
   transition: opacity var(--dur-slow) var(--ease-tone) 320ms;
 }
