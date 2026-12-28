@@ -267,7 +267,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
         q,
         fromBar,
         wake: () => {
-          importFound().catch(() => {});
+          importFound().then(({ makeReady }) => makeReady(topics, words.features.said)).catch(() => {});
           ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
         },
         // What useFound is given of the page, for a search that shows an answer of its own

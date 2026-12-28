@@ -10,6 +10,9 @@ import { FoundGroup } from './FoundGroup.jsx';
 import { useFound } from './useFound.js';
 import './found.css';
 
+// With what draws the finds comes what finds them (useTalksPage.js, `wake`)
+export { makeReady } from './ready.js';
+
 // Only where the feature "ask" is on
 const FormButton = lazy(() => import('#forms/FormButton.jsx').then((m) => ({ default: m.FormButton })));
 
