@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { GROWTH } from '#components/icons/growth.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { GalleryBead } from '#studies/gallery/GalleryBead.jsx';
-import { GROWTH, STAMPS } from '#studies/night/marks.js';
+import { STAMPS } from '#studies/night/marks.js';
 import './night-icons.css';
 
 const photos = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'];

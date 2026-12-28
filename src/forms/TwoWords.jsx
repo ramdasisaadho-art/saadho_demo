@@ -1,9 +1,8 @@
-import { BrushLine } from '#components/icons/BrushLine.jsx';
-import { cx } from '#lib/cx.js';
+import { ChoiceIcon } from '#components/icons/PenIcon.jsx';
 import './two-words.css';
 
 /**
- * A question answered yes or no, in two quiet words. The one chosen has the brush's line; pressed again it is taken off.
+ * A question answered yes or no, in two quiet words. A bead lies in the ring of the one chosen; pressed again it is taken out.
  * words: { question, yes, no };  value: true, false, or null while it is unanswered
  */
 export function TwoWords({ id, words, value, onChange }) {
@@ -15,14 +14,12 @@ export function TwoWords({ id, words, value, onChange }) {
           <button
             key={String(says)}
             type="button"
-            className={cx('two-words__one t-body', value === says && 'is-on')}
+            className="two-words__one t-body"
             aria-pressed={value === says}
             onClick={() => onChange(value === says ? null : says)}
           >
-            <span>
-              {says ? words.yes : words.no}
-              <BrushLine />
-            </span>
+            <ChoiceIcon either />
+            {says ? words.yes : words.no}
           </button>
         ))}
       </div>

@@ -36,7 +36,7 @@ import { GalleryWindowLater } from './gallery/GalleryWindowLater.jsx';
 import { GalleryWindowLegend } from './gallery/GalleryWindowLegend.jsx';
 import { GalleryWindowMala } from './gallery/GalleryWindowMala.jsx';
 import { GalleryWindowNumeral } from './gallery/GalleryWindowNumeral.jsx';
-import { GROWTH, STAMPS } from './night/marks.js';
+import { STAMPS } from './night/marks.js';
 import { ProcessLedger } from './process/ProcessLedger.jsx';
 import { ProcessPath } from './process/ProcessPath.jsx';
 import { ProcessRows } from './process/ProcessRows.jsx';
@@ -310,10 +310,12 @@ export const STUDIES = {
     layered: [RelatedLayered],
   },
   process: {
-    // A seed opening into a lotus along the line
-    brush: [ProcessLine, { ground: true, markers: GROWTH }],
+    // The line with a dot at each step and a small flame at the last
+    'dots-and-flame': [ProcessLine, { ground: true, drawings: undefined }],
+    // A seed opening into a lotus along the line: Mahashivratri's own
+    brush: [ProcessLine, { ground: true, drawings: 'seed-to-lotus' }],
     // Four clay prints for intent, review, confirmation and participation
-    clay: [ProcessLine, { ground: true, markers: STAMPS }],
+    clay: [ProcessLine, { ground: true, drawings: undefined, markers: STAMPS }],
     // Entries in a ledger; a way winding up to a lamp on the summit
     ledger: [ProcessLedger],
     path: [ProcessPath],

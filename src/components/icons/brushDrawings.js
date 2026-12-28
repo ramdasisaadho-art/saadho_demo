@@ -1,4 +1,4 @@
-import { CLAY, GOLD, HOME, PAPER, group, pose, stroke, trace } from './strokes.js';
+import { CLAY, GOLD, HOME, PAPER, group, hair, laid, pose, stroke, trace } from './strokes.js';
 
 /*
   The site's icons, drawn with the dry brush of the logo, a touch of gold where the brush went twice. What each is used for:
@@ -362,3 +362,38 @@ export const instagramPrint = inPrint(networks.instagram);
 export const facebookPrint = inPrint(networks.facebook);
 export const linkedinPrint = inPrint(networks.linkedin);
 export const emailPrint = inPrint(networks.email);
+
+/* ---------- What is chosen among answers: empty, and once it is put down (.icon-choice, icon.css) ---------- */
+
+/** A frame, for one of those of which several may be chosen. */
+export const frame = stroke(
+  'M4.2 7.4Q4.3 3.7 7.6 3.5L25 2.8 22.6 3.4Q28.4 2.9 28.6 6.4L29.2 24 28.7 21.4 28.9 25.6Q28.9 28.8 25.6 29L8 29.6 10.8 29.1Q3.8 29.6 3.7 26L3.4 15ZM6.5 7.6L6 24.8Q6 27 8.2 27L24.7 26.5Q26.6 26.4 26.6 24.7L26.1 7.2Q26 5.4 24.2 5.4L8.5 5.8Q6.5 5.8 6.5 7.6Z',
+);
+
+/** The brush's tick: down, and up in one go, its hairs leaving the paper one after another. */
+export const tickHairs = (color, light, from = 0) =>
+  hair('M8.4 17.6Q11.6 19.8 13.8 24Q18 15.8 25.4 9.4', { width: 1.8, color, from, to: 0.86 }) +
+  hair('M7.4 16Q11.8 18.4 14 22.6Q19 13.4 27.6 6.6', { width: 2, color, from, to: 0.94 }) +
+  hair('M9 15.4Q12.4 17.6 14 20.8Q19.6 11.4 29.6 4', { width: 1.6, color, from }) +
+  hair('M16.2 21.8Q19.8 15.6 24.6 11.4', { width: 0.9, color: light, from: from + 0.25 });
+
+/** The frame filled by a print in clay, and the tick left bare in it. */
+export const tickInPrint = {
+  art:
+    frame +
+    laid(`<g transform="translate(.9 .8) scale(.76)">${stroke(print.path, { fill: 'var(--clay-600)' })}${stroke(print.light, { fill: GOLD, light: 0.55 })}</g>`, 1.14) +
+    laid(`<g transform="translate(-.2 1.2) scale(.92)">${tickHairs(PAPER, GOLD, 0.3)}</g>`),
+  move() {},
+};
+
+/** A ring, for one of those of which only one is chosen, and a bead of clay pressed into it. */
+export const beadInRing = {
+  art:
+    stroke('M15.8 2.6C24 2 29.6 8.4 29.4 16.2 29.2 24 23.4 29.6 15.6 29.4 8 29.2 2.4 23.6 2.6 15.6 2.8 8.4 8 3.2 15.8 2.6ZM16.2 4.8C9.4 4.8 5 9.6 5 16 5 22.6 9.6 27.2 16 27.2 22.6 27.2 27.2 22.8 27.2 16 27.2 9.6 22.6 4.8 16.2 4.8Z') +
+    laid(
+      stroke('M16.2 7.6C21.6 7.4 24.6 11.2 24.5 16 24.4 21.2 20.8 24.5 15.8 24.5 10.6 24.5 7.4 20.8 7.5 15.8 7.6 10.8 11.1 7.8 16.2 7.6Z', { fill: 'var(--clay-600)' }) +
+        stroke('M10 14.6Q11 9.9 16.4 9.6 12.8 11 11.6 15.2 10.5 16.6 10 14.6Z', { fill: GOLD }),
+      1.3,
+    ),
+  move() {},
+};
