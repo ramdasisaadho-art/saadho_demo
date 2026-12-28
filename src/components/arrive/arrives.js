@@ -26,6 +26,9 @@ import './arrive.css';
 
   One who hurries on is not kept waiting: the faster row follows row, the quicker each comes, and only a few wait for each other. After a
   leap (Back, a jump to a year, the end of the page) all is simply there; so is what the keyboard comes to.
+
+  What is put in where one is looking (what a search finds, letter by letter) is there at once with `arrives`. With `arrivesHere` it comes
+  too, in the same order and quicker. Not for what the built page has: that would go, and come again.
 */
 
 // The line that is crossed, from the foot of the screen, and how far up the region over it goes: further than any page, so that what one
@@ -36,13 +39,22 @@ const A_LEAP = 0.6;
 // From one to the next, in --stagger, and how many at most wait for each other
 const STEP = 3;
 const AT_MOST = 3;
-// Rows that come less than this apart take as much less time to arrive, down to a share of it
+// Rows that come less than this apart take as much less time to arrive, down to a share of it; what is put in where one looks, never more
+// than this much
 const AT_EASE_MS = 400;
 const QUICKEST = 0.35;
+const PUT_IN = 0.6;
 
 const waiting = new Set();
+// Those that were put in where one looks (arrivesHere)
+const here = new WeakSet();
 let watcher = null;
 let cameAt = -Infinity;
+
+function waits(el) {
+  waiting.add(el);
+  el.dataset.below = el.querySelector('[data-lights], [data-rises]') ? 'parts' : 'whole';
+}
 
 /** It waits no longer. */
 function isThere(el) {
@@ -71,18 +83,16 @@ function noticed(entries) {
     if (isIntersecting && waiting.has(target)) reached.push({ target, at });
     // It was there before script came, or was put in where one looks
     else if (isIntersecting) watcher.unobserve(target);
-    else {
-      waiting.add(target);
-      target.dataset.below = target.querySelector('[data-lights], [data-rises]') ? 'parts' : 'whole';
-    }
+    else waits(target);
   }
   if (!reached.length) return;
+  // Found far into the screen, or over it, they weren't scrolled to
+  const far = reached.filter(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
+  const leapt = isStill() || far.some(({ target }) => !here.has(target));
   const now = performance.now();
-  const pace = Math.max(QUICKEST, Math.min(1, (now - cameAt) / AT_EASE_MS));
+  const pace = Math.max(QUICKEST, Math.min(far.length ? PUT_IN : 1, (now - cameAt) / AT_EASE_MS));
   cameAt = now;
   if (pace < 1) hurry(1 / pace);
-  // Found far into the screen, or over it, they weren't scrolled to
-  const leapt = isStill() || reached.some(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
   reached
     .sort((a, b) => a.at.top - b.at.top || a.at.left - b.at.left)
     .forEach(({ target }, i) => (leapt || target.contains(document.activeElement) ? isThere(target) : comes(target, Math.min(i, AT_MOST), pace)));
@@ -109,6 +119,16 @@ export function arrives(el) {
   if (!watcher) watch();
   watcher.observe(el);
   return () => isThere(el);
+}
+
+/** …and one that comes too where one is looking. */
+export function arrivesHere(el) {
+  const ends = arrives(el);
+  if (!ends) return undefined;
+  here.add(el);
+  // Before it is drawn
+  waits(el);
+  return ends;
 }
 
 /**

@@ -15,11 +15,12 @@ import './face-card.css';
  * sign:   what lies on the still beside the sign that plays
  * isUp:   its film is over the page, in the theater, and is pressed there though the card is open
  * foot:   what stands at the foot of the open card, across from the small film; its way to the talk's page if not said
+ * comes:  how it arrives, `arrivesHere` where it is put in while one looks (components/arrive/arrives.js)
  */
-export function FaceCard({ design, face, sign, isUp = false, foot, soon, children }) {
+export function FaceCard({ design, face, sign, isUp = false, foot, soon, comes = arrives, children }) {
   const { words } = useTalksContext();
   const { talk, card, box, isCut, isOpen, isTurning, film, turn } = face;
-  useLayoutEffect(() => arrives(card.current), [card]);
+  useLayoutEffect(() => comes(card.current), [card, comes]);
   return (
     <article
       className={cx('face', `card-${design}`, isOpen && 'is-open')}

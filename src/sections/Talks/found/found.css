@@ -14,15 +14,6 @@
   margin-top: 12px;
 }
 
-/* The first come one row after another, from the field down */
-.found .talk-list > :nth-child(n + 3) {
-  --arrive-after: 90ms;
-}
-
-.found .talk-list > :nth-child(n + 5) {
-  --arrive-after: 180ms;
-}
-
 .found__kinds {
   margin-top: 6px;
 }
