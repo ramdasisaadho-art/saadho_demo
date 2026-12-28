@@ -5,4 +5,4 @@ import Between from './StudyBetween.astro';
 const { id } = Astro.props;
 ---
 
-<h2 id={id} data-part="headings"><Between /><slot /></h2>
+<h2 id={id} data-part="headings"><Between /><span class="article-name"><slot /></span></h2>

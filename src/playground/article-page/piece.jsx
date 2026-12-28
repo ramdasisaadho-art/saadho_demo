@@ -22,7 +22,7 @@ export default {
     walks: 'You walk a little, rest, and walk on. There are no headings between the paragraphs: each part is known by its first words, in clay, and a stroke of the brush is the pause before the next. A quotation or a photo stands where such a stroke would. Watch the strokes being drawn as you come to them.',
     letter: 'Someone wrote to you and had time: one narrow column with very open lines, on paler paper, and the photo laid in like a print. The day stands at the top right, the name at the bottom right. Read down to it: the brush draws its stroke slowly.',
   },
-  uses: { now: '/articles/profound-life-lessons-i-learnt-from-the-ocean' },
+  uses: { now: '/articles/profound-life-lessons-i-learnt-from-the-ocean', margin: '/study/articles/profound-life-lessons-i-learnt-from-the-ocean?set=margin' },
   on: ['paper'],
   wide: 'page',
   screen: true,

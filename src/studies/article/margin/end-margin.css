@@ -1,0 +1,97 @@
+/* How an article ends, as its last lesson: data-article-end="margin". One long stroke over the margin and the text; under it the blessing in the
+   margin, where a name would be, and who gives it at the text's edge, with Save and Share at the end of that line (components/articles/article-end.css) */
+[data-article-end='margin'] .article-end {
+  /* The name is as large as the blessing */
+  --type-statement-l-size: clamp(1.5rem, 1.5rem + 9 * var(--type-grow), 1.875rem);
+  --type-statement-l-lh: 1.42;
+  --type-author-size: var(--type-statement-l-size);
+  --type-author-lh: var(--type-statement-l-lh);
+  --type-author-weight: 400;
+  --type-author-track: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 80px;
+}
+
+[data-article-end='margin'] .article-page .article-end {
+  padding-left: 0;
+}
+
+/* One place for both: Save and Share are on the last line of what is said */
+[data-article-end='margin'] .article-end:has(.article-end__blessing, .article-end__name) > * {
+  grid-area: 1 / 1;
+}
+
+[data-article-end='margin'] .article-end__tools {
+  place-self: end;
+}
+
+[data-article-end='margin'] .article-end__signed {
+  display: grid;
+  row-gap: 0;
+}
+
+[data-article-end='margin'] .article-end__signed:lang(hi) {
+  --type-statement-l-lh: 1.6;
+  --type-author-size: var(--type-statement-l-size);
+  --type-author-weight: 400;
+}
+
+[data-article-end='margin'] .article-end__blessing {
+  margin-top: 24px;
+  color: var(--clay-600);
+}
+
+/* (Its own drawing is a short one, and would grow as thick as it is long) */
+[data-article-end='margin'] .article-end__line {
+  order: -1;
+  width: 100%;
+  height: 9px;
+  margin: 0;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+[data-article-end='margin'] .article-end__line > * {
+  display: none;
+}
+
+[data-article-end='margin'] .article-end__name {
+  margin-top: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-axes);
+  text-transform: none;
+}
+
+[data-article-end='margin'] .article-end__signed:lang(hi) > .article-end__name {
+  font-family: var(--font-devanagari);
+  font-variation-settings: var(--serif-axes);
+}
+
+@media (min-width: 860px) {
+  [data-article-end='margin'] .article-end {
+    margin-top: 96px;
+  }
+
+  [data-article-end='margin'] .article-end__signed {
+    grid-template-columns: var(--margin-side) minmax(0, 1fr);
+    column-gap: var(--margin-gap);
+    align-items: first baseline;
+  }
+
+  [data-article-end='margin'] .article-end__line {
+    grid-column: 1 / -1;
+  }
+
+  [data-article-end='margin'] .article-end__blessing {
+    grid-column: 1;
+    margin-top: 32px;
+    text-align: right;
+    text-wrap: balance;
+  }
+
+  [data-article-end='margin'] .article-end__name {
+    grid-column: 2;
+    margin-top: 32px;
+  }
+}

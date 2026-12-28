@@ -34,6 +34,12 @@ const READY_SETS = {
       about: 'Numbered chapters, the first line of each paragraph set in, and quiet quotations.',
       asks: 'letters=book&headings=numbered&quote=set-in&start=letter',
     },
+    {
+      name: 'margin',
+      title: 'Names in the margin',
+      about: 'Each heading stands at the left, beside its words, and stays there while one reads them. Quotations begin there too.',
+      asks: 'head=margin&letters=airy&headings=margin&between=margin&quote=margin&end=margin',
+    },
   ],
 };
 
