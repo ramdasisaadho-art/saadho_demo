@@ -1,6 +1,6 @@
 /* The smallest names an article has stand in the margin, beside their words, and stay there for as long as those are read:
-   data-article-headings="margin". What they are is said once more in script, with how many paragraphs each stands beside (beside.js: --rows,
-   data-beside); before that a name is beside the first. In a narrow window each stands over its words */
+   data-article-headings="margin". Which bold lines are names too (data-beside), and beside how many paragraphs each name stands (--rows), is said as the
+   page is built (lib/articles/places.js). In a narrow window each stands over its words */
 [data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]) {
   --type-heading-size: 1.3125rem;
   --type-heading-lh: 1.32;
@@ -23,11 +23,11 @@
   font-variation-settings: inherit;
 }
 
-[data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.study-article__part, figure) {
+[data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.article-text__apart, figure) {
   margin-top: 10px;
 }
 
-[data-article-headings='margin'] .article-text:lang(hi) > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.study-article__part, figure) {
+[data-article-headings='margin'] .article-text:lang(hi) > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.article-text__apart, figure) {
   margin-top: 14px;
 }
 
@@ -57,7 +57,7 @@
   }
 
   /* What is a rest never shares its line with a name */
-  [data-article-headings='margin'] .article-text > :is(.study-article__part, figure, hr) {
+  [data-article-headings='margin'] .article-text > :is(.article-text__apart, figure, hr) {
     grid-column: 1 / -1;
   }
 
@@ -87,15 +87,15 @@
   /* ---------- The room over each ----------
      A name has the same as what is beside it. In a grid rooms are added up, where in a column the larger one holds: after a rest there is its own alone */
   [data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]),
-  [data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.study-article__part, figure),
-  [data-article-headings='margin'] .article-text:lang(hi) > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.study-article__part, figure) {
+  [data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.article-text__apart, figure),
+  [data-article-headings='margin'] .article-text:lang(hi) > :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.article-text__apart, figure) {
     margin-top: 48px;
   }
 
   [data-article-headings='margin'] .article-text > h2 + h3,
   [data-article-headings='margin'] .article-text:lang(hi) > h2 + h3,
-  [data-article-headings='margin'] .article-text > h2 + h3 + :not(.study-article__part, figure),
-  [data-article-headings='margin'] .article-text:lang(hi) > h2 + h3 + :not(.study-article__part, figure) {
+  [data-article-headings='margin'] .article-text > h2 + h3 + :not(.article-text__apart, figure),
+  [data-article-headings='margin'] .article-text:lang(hi) > h2 + h3 + :not(.article-text__apart, figure) {
     margin-top: 32px;
   }
 
@@ -103,27 +103,27 @@
     margin-top: 88px;
   }
 
-  [data-article-headings='margin'] .article-text:has(> h3) > :is(.study-article__part, figure, blockquote, hr) + h2 {
+  [data-article-headings='margin'] .article-text:has(> h3) > :is(.article-text__apart, figure, blockquote, hr) + h2 {
     margin-top: 28px;
   }
 
-  [data-article-headings='margin'] .article-text > :is(.study-article__part, figure, blockquote, hr) + :not(h2),
-  [data-article-headings='margin'] .article-text:not(:has(> h3)) > :is(.study-article__part, figure, blockquote, hr) + h2,
-  [data-article-headings='margin'] .article-text > :is(.study-article__part, figure, blockquote, hr) + :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.study-article__part, figure),
-  [data-article-headings='margin'] .article-text:lang(hi) > :is(.study-article__part, figure, blockquote, hr) + :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.study-article__part, figure),
+  [data-article-headings='margin'] .article-text > :is(.article-text__apart, figure, blockquote, hr) + :not(h2),
+  [data-article-headings='margin'] .article-text:not(:has(> h3)) > :is(.article-text__apart, figure, blockquote, hr) + h2,
+  [data-article-headings='margin'] .article-text > :is(.article-text__apart, figure, blockquote, hr) + :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.article-text__apart, figure),
+  [data-article-headings='margin'] .article-text:lang(hi) > :is(.article-text__apart, figure, blockquote, hr) + :is(h3, :not(:has(> h3)) > h2, [data-beside]) + :not(.article-text__apart, figure),
   [data-article-headings='margin'] .article-text > :first-child,
-  [data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]):first-child + :not(.study-article__part, figure) {
+  [data-article-headings='margin'] .article-text > :is(h3, :not(:has(> h3)) > h2, [data-beside]):first-child + :not(.article-text__apart, figure) {
     margin-top: 0;
   }
 
   /* ---------- With something drawn between the parts (between.css) ----------
      It stands over the words and not over their name, and doesn't go along with that */
-  [data-article-headings='margin'][data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.study-article__part, figure, blockquote, hr, h2) + :is(h3, :not(:has(> h3)) > h2),
-  [data-article-headings='margin'][data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.study-article__part, figure, blockquote, hr, h2) + :is(h3, :not(:has(> h3)) > h2) + :not(.study-article__part, figure) {
+  [data-article-headings='margin'][data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.article-text__apart, figure, blockquote, hr, h2) + :is(h3, :not(:has(> h3)) > h2),
+  [data-article-headings='margin'][data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.article-text__apart, figure, blockquote, hr, h2) + :is(h3, :not(:has(> h3)) > h2) + :not(.article-text__apart, figure) {
     margin-top: calc(var(--pause) + 20px + var(--pause-under));
   }
 
-  [data-article-headings='margin'][data-article-between] .article-text > :not(.study-article__part, figure, blockquote, hr, h2) + :is(h3, :not(:has(> h3)) > h2) > .article-between {
+  [data-article-headings='margin'][data-article-between] .article-text > :not(.article-text__apart, figure, blockquote, hr, h2) + :is(h3, :not(:has(> h3)) > h2) > .article-between {
     position: absolute;
     right: 0;
     left: var(--aside);

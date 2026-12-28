@@ -1,8 +1,9 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
+import './between-row.css';
 
 /*
   What may stand between two parts of an article's text, all of it the brush's own (components/icons/ornaments.js). Its room and where it
-  lies: between.css. What each is given: BetweenPart, ArticlePart.jsx.
+  lies: components/articles/look/between.css. What each is given: BetweenPlace.jsx beside that.
 */
 
 /** Several, put down one after another. names: the ornaments, from the left */

@@ -43,20 +43,4 @@
   :is([data-article-headings='margin'], [data-article-between='margin'], [data-article-quote='margin'], [data-article-end='margin'])[data-article-head='left'] .article-head__photo {
     --photo-w: 100%;
   }
-
-  /* The marked one is as wide as the two together: at the text's edge its title would have no room beside the photo */
-  :is([data-article-headings='margin'], [data-article-between='margin'], [data-article-quote='margin'], [data-article-end='margin'])[data-article-head='marked'] .article-page > .article-page__opening {
-    --beyond: 0px;
-    max-width: var(--pair);
-  }
-
-  /* ---------- An end in the middle keeps the page's axis ---------- */
-  [data-article-end='land'] .article-page .article-end {
-    padding-left: 0;
-  }
-}
-
-/* So does a quotation in the middle (land/quote-clay.css), which is wider than the text */
-.article-text .quote-clay {
-  translate: calc(var(--aside, 0px) / -2);
 }

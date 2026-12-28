@@ -1,0 +1,9 @@
+---
+import { articleLook } from './look/articleLook.js';
+import StartLetter from './look/StartLetter.astro';
+
+/** <Start>, before the first word of an article's text (lib/articles/places.js): what the articles' look has there, for the eye only. */
+const { start } = await articleLook();
+---
+
+{start === 'letter' && <StartLetter {...Astro.props} />}

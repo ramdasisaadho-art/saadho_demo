@@ -47,7 +47,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   the section. Say what is wrong in words an editor understands.
 - No component asks which page it is on, or tests for a particular key or label. If it needs to know
   something, the content says it.
-- A page names its own look: `theme` and `marks` in its front matter, `design` on each section.
+- A page names its own look: `theme` and `marks` in its front matter, `design` on each section. The articles have one look for all of them: `look` in
+  `content/site/articles.yaml`, part by part, out of the designs in `src/components/articles/look/parts.js`.
 - An image is used by its name in `assets/images.yaml`, which also holds its alt text and framing. The page is sent AVIFs made from it, in several
   widths (`src/lib/images.js`): its `<img>` takes `srcSet` as well as `src`, and says in `sizes` how wide the picture is drawn (`src/lib/coverSizes.js`).
 - Approved wording is never changed in passing, typographic marks included.
@@ -141,7 +142,7 @@ from `images.yaml`; decoration has none.
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`), and an article's,
-`/study/articles/<slug>`: its quotations and its bold words (`src/studies/article/ArticlePart.jsx`).
+`/study/articles/<slug>`: every part of it, from its head to its end (`src/studies/article/ArticlePart.jsx`).
 While you work (`make dev`) four words stand low in a corner of every page, `Studies`, `Playground`, `Board` and `Tasks`: the ways there. The number of what waits for the owner stands at `Board`. The heads of `/playground`, `/board` and `/tasks` lead to one another by the same three words (`src/studies/toolWays.js`, `playground/tools/ToolLinks.jsx`).
 
 - **The panel:** Studies opens it: one line for everything that can be changed on this page, in the page's order and in
@@ -152,7 +153,8 @@ While you work (`make dev`) four words stand low in a corner of every page, `Stu
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
 - **Ready looks,** the panel's first line where a page has them: several choices kept together under one name, `?set=ink` for short; a choice written beside it wins.
-  To keep a combination, add its name, a sentence and its choices, as the address has them, to its kind of page in `src/studies/looks/readySets.js`.
+  To keep a combination, add its name, a sentence and its choices, as the address has them, to its kind of page in `src/studies/looks/readySets.js`: every part, also what is the page's own today, so that
+  the look stays as it is when the page changes. “Save this look” does so too.
   The owner keeps their own with “Save this look”, on any page that has a study: they lie in `tasks/looks.json`, for you to read, and are asked for by their names just so.
   Never write there by hand while a server runs; to try it, work on a copy of the folder (`TASKS_DIR`).
 - **A section of several parts** (the talks: how one is found, how each stands in the list) has a line for each, and
@@ -172,7 +174,8 @@ To work on a design:
   `read` gives, and is in the panel by its name, after the page's own; the comment over its line is what the panel says of it. Nothing
   else. Never change a picked design to try something: add one beside it.
 - **Pick:** move it to `src/sections/<Kind>/`, give it its island, add its name to the kind's
-  `designs`, and name it in the page's MDX.
+  `designs`, and name it in the page's MDX. An article's goes to `src/components/articles/look/`: its name and what the panel says of it to `parts.js` there,
+  what draws it to that part's `Article….astro`, and its name to `content/site/articles.yaml`.
 - **Set aside:** take its line out and move its files to `archive/`.
 
 ### 9. The playground

@@ -78,3 +78,10 @@
     opacity: 1;
   }
 }
+
+/* With a margin beside the text it keeps the page's axis (components/articles/look/margin.css) */
+@media (min-width: 860px) {
+  [data-article-end='land'] .article-page .article-end {
+    padding-left: 0;
+  }
+}

@@ -3,6 +3,17 @@
 # Drafts, until they are approved. What stands in {curly brackets} is filled in by the page.
 # The subjects' own names are in taxonomy.yaml: the page offers those that have an article.
 
+# How the page an article is read on looks, part by part. What isn't named here is plain. To try others, and to see what each is:
+# /study/articles/<an article> while you work. The names there are: src/components/articles/look/parts.js
+look:
+  start: letter
+  quote: full
+  bold: brush-stroke
+  head: left
+  headings: margin
+  between: dry
+  letters: serif
+
 # Shorter names, where a few subjects stand in one line
 short:
   guru-discipleship: Guru

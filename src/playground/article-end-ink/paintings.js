@@ -1,4 +1,4 @@
-import { clamp, noiseOf, ramp, strokeOf } from '#studies/article/ink/pigment.js';
+import { clamp, noiseOf, ramp, strokeOf } from '#components/articles/ink/pigment.js';
 
 /* What is painted where an article ends, each by one movement of the hand (Painting.jsx). Sizes are those of the box, px. */
 

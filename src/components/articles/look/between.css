@@ -1,0 +1,33 @@
+/* Between two parts of an article's text (BetweenPlace.jsx): data-article-between names the design, and without it there is only the text's own room.
+   After what is a pause already (a quotation, a verse, a photo), and right under the name of a part, there is none. A stroke in the margin goes by its own sheet (the studies’ margin/between-margin.css) */
+.article-between {
+  display: none;
+}
+
+/* (What is drawn has its own word on that: with names that run into their text the place itself is always there, the studies’ headings-run-in.css) */
+.article-between__mark {
+  display: none;
+  place-items: center;
+}
+
+[data-article-between] .article-text {
+  /* Over what is drawn; and under it, where a name on a line of its own follows, which leads on */
+  --pause: clamp(2.5rem, 2.5rem + 12 * var(--type-grow), 3.25rem);
+  --pause-under: calc(var(--pause) * 0.7);
+}
+
+[data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.article-text__apart, figure, blockquote, hr, h2) + :is(h2, h3) {
+  margin-top: 0;
+}
+
+[data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.article-text__apart, figure, blockquote, hr, h2) + :is(h2, h3) > .article-between {
+  display: block;
+  margin-block: var(--pause) var(--pause-under);
+  color: var(--clay-500);
+}
+
+/* One height for all, so that one can be changed for another and the text stays where it is */
+[data-article-between]:where(:not([data-article-between='margin'])) .article-text > :not(.article-text__apart, figure, blockquote, hr, h2) + :is(h2, h3) .article-between__mark {
+  display: grid;
+  min-height: 20px;
+}

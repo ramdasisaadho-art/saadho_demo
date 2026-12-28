@@ -106,4 +106,10 @@
     aspect-ratio: max(var(--shape), 0.7);
     margin-top: 0;
   }
+
+  /* With a margin beside the text it is as wide as the two together: at the text's edge its title would have no room beside the photo (components/articles/look/margin.css) */
+  :is([data-article-headings='margin'], [data-article-between='margin'], [data-article-quote='margin'], [data-article-end='margin'])[data-article-head='marked'] .article-page > .article-page__opening {
+    --beyond: 0px;
+    max-width: var(--pair);
+  }
 }

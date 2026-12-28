@@ -169,16 +169,21 @@
 }
 
 /* ---------- A sentence set apart (Quote) ---------- */
-.article-text__quote {
+.article-text > .article-text__apart {
   margin-block: var(--section-head-gap);
 }
 
+/* (Its room is its place's, whatever its design is) */
+.article-text__apart .article-text__quote {
+  margin-block: 0;
+}
+
 /* As the last of the text it leaves the stroke to what comes under it, which closes them both (article-end.css) */
-.article-text > .article-text__quote:last-child {
+.article-text > .article-text__apart:last-child {
   margin-bottom: 0;
 }
 
-.article-text > .article-text__quote:last-child:not(:has(figcaption)) {
+.article-text > .article-text__apart:last-child:not(:has(figcaption)) {
   --quotation-line: none;
 }
 

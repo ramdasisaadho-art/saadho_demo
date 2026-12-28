@@ -33,13 +33,10 @@ function sentenceOf(panel, gone) {
   return [changed.length && `${begins(changed.join(', '), 'toUpperCase')}.`, ...lost].filter(Boolean).join(' ');
 }
 
-/** The choices that make the page what it is now, as an address has them. */
-function asksNow(groups, choices) {
+/** The choices that make the page what it is now, as an address has them: also those that are the page's own today, for that may change. */
+function asksNow(groups) {
   const asks = new URLSearchParams();
-  for (const { keys, current, own, options } of groups) {
-    if (keys.length === 1 && current === own) continue;
-    for (const key of keys) if (options.some(({ name }) => name === choices.get(key))) asks.set(key, choices.get(key));
-  }
+  for (const { key, current, options } of groups) if (options.some(({ name }) => name === current)) asks.set(key, current);
   return asks.toString();
 }
 
@@ -79,7 +76,7 @@ export function setRow(panel, choices, sections, page) {
       current: on?.name,
       options,
       // What can be kept: a mix of one's own
-      asks: on ? undefined : asksNow(all, choices),
+      asks: on ? undefined : asksNow(all),
       // It takes the place of all that was chosen
       changes: (name) => ({ ...Object.fromEntries(all.flatMap((g) => g.keys).map((key) => [key, null])), set: name || null }),
     },

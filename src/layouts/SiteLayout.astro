@@ -26,15 +26,16 @@ import Icons from './Icons.astro';
  *          as the page is, and a page of one subject of the talks as the talks
  * foot:    'light', where the page is known to end on a light ground: a list, a talk, an article (footer/painted-footer.css says why)
  * change:  how one page becomes the other on the way to this one and from it: 'fade' (page-fade.css) or 'breath' (breath.css)
+ * look:    { 'data-article-head': 'left' }: what else <html> says for the page's sheets (components/articles/look/parts.js)
  * slot "head": what a page needs in its head besides
  */
-const { page, address = '/', foot, change = 'fade' } = Astro.props;
+const { page, address = '/', foot, change = 'fade', look } = Astro.props;
 const { title, description, theme, marks, section, draft } = page;
 const { nav, footer } = await readNav(section);
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme} data-change={change}>
+<html lang="en" data-theme={theme} data-change={change} {...look}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

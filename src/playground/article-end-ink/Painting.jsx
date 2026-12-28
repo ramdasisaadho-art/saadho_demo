@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { token } from '#lib/motion.js';
-import { colourOf, mixed } from '#studies/article/ink/colour.js';
-import { turnsOf } from '#studies/article/ink/turns.js';
+import { colourOf, mixed } from '#components/articles/ink/colour.js';
+import { turnsOf } from '#components/articles/ink/turns.js';
 
 /** The picture, worked out in small portions; null if it was no longer wanted. */
 async function pictureOf({ pigment, at }, width, height, fine, signal) {

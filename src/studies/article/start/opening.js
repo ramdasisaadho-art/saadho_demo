@@ -1,22 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
+import { firstOf } from '#lib/articles/firstOf.js';
 
 /*
   What the designs of an article's first paragraph take hold of (StartPart.jsx): its first letter, its first words, its words one by one.
   They are only put into spans, and taken out of them again: what is read aloud, found and copied stays the words as they are written.
 */
-
-/** A letter of Devanagari is a piece: consonants joined to the last, and every sign on it. */
-const HINDI = /^(?:[\u0915-\u0939\u0958-\u095f]\u093c?\u094d\u200d?)*[\u0904-\u0939\u0958-\u0961][\u093c\u093e-\u094c\u0900-\u0903\u0962\u0963]*/u;
-/** A quotation mark or a bracket before the first letter. */
-const OPENS = /^[“”‘’"'«(\[]*/u;
-
-/** What a text begins with: { before: “, letter: E, with a figure all of it, alone: it is a word by itself (I, A) }, or null. */
-export function firstOf(text) {
-  const [before] = text.match(OPENS);
-  const from = text.slice(before.length);
-  const [letter] = from.match(HINDI) ?? from.match(/^\p{N}+/u) ?? from.match(/^\p{L}\p{M}*/u) ?? [];
-  return letter ? { before, letter, alone: /^\s/.test(from.slice(letter.length)) } : null;
-}
 
 /** How long the words are that begin it: to the first pause, if that comes soon; else some three words. */
 export function wordsLength(text) {
@@ -32,7 +20,7 @@ export function wordsLength(text) {
 }
 
 const textsOf = (el) => {
-  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, (node) => (node.parentElement.closest('.article-start, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, (node) => (node.parentElement.closest('.article-start, .start-letter, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
   const all = [];
   while (walker.nextNode()) if (walker.currentNode.data.trim()) all.push(walker.currentNode);
   return all;
@@ -101,8 +89,8 @@ export const takeEach = (count) => (texts) => {
   return spans;
 };
 
-/** What a paragraph begins with (firstOf), read once. */
-export const useFirst = (paragraph) => useState(() => firstOf(paragraph.textContent.trimStart()))[0];
+/** What a paragraph begins with (lib/articles/firstOf.js), read once. */
+export const useFirst = (paragraph) => useState(() => firstOf(textsOf(paragraph).map(({ data }) => data).join('').trimStart()))[0];
 
 /** Calls back once, and whenever the paragraph is another width, or its letters are others. */
 export function useShapeOf(paragraph, tell) {

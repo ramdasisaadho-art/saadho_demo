@@ -30,14 +30,14 @@
   color: var(--ink-2);
 }
 
-.article-text > .study-article__part:has(.quote-margin) {
+.article-text > .article-text__apart:has(.quote-margin) {
   margin-block: 60px;
 }
 
-.article-text > .study-article__part:first-child:has(.quote-margin) {
+.article-text > .article-text__apart:first-child:has(.quote-margin) {
   margin-top: 0;
 }
 
-.article-text > .study-article__part:last-child:has(.quote-margin) {
+.article-text > .article-text__apart:last-child:has(.quote-margin) {
   margin-bottom: 0;
 }

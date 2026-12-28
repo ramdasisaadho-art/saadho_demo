@@ -17,18 +17,23 @@
   margin-top: 18px;
 }
 
+/* Before script has said how wide its words are, there is no paint, nor a box for it, which could reach over the page's edge */
+.painted:not([style*='--says']) > .big-stroke {
+  display: none;
+}
+
 /* On paint its name is a little darker than on the page */
 .painted > .big-stroke ~ .painted__by {
   color: var(--ink-2);
 }
 
-.painted > :is(.painted__says, .painted__by) {
+.painted:not(.painted--said) > :is(.painted__says, .painted__by) {
   opacity: 0;
-  transition: opacity var(--dur-bloom) var(--ease-tone) var(--says-at, 300ms);
 }
 
 .painted.is-here > :is(.painted__says, .painted__by) {
   opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--says-at, 300ms);
 }
 
 .painted.is-here > .painted__by {
@@ -42,7 +47,7 @@
 
 /* Reduced motion: it is there */
 @media (prefers-reduced-motion: reduce) {
-  .painted > :is(.painted__says, .painted__by) {
+  .painted.painted > :is(.painted__says, .painted__by) {
     opacity: 1;
     transition: none;
   }

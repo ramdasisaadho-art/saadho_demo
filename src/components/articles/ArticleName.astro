@@ -1,0 +1,11 @@
+---
+import ArticleBetween from './ArticleBetween.astro';
+
+/**
+ * A part's name in an article's text, and in it, over the words, what stands between it and the part before.
+ * tag: 'h3' for a smaller part;  slot "between": what stands there in place of what the articles' look has
+ */
+const { tag: Tag = 'h2', ...rest } = Astro.props;
+---
+
+<Tag {...rest} data-part="headings"><slot name="between"><ArticleBetween /></slot><span class="article-name"><slot /></span></Tag>

@@ -1,8 +1,8 @@
 ---
+import ArticleName from '#components/articles/ArticleName.astro';
 import Between from './StudyBetween.astro';
 
 /** The same of a smaller part (StudyPartName.astro). */
-const { id } = Astro.props;
 ---
 
-<h3 id={id} data-part="headings"><Between isSmall /><span class="article-name"><slot /></span></h3>
+<ArticleName {...Astro.props} tag="h3"><Between slot="between" isSmall /><slot /></ArticleName>

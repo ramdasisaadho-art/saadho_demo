@@ -1,5 +1,5 @@
-import { InkMark } from './ink/InkMark.jsx';
-import { handOf, ramp, strokeOf } from './ink/pigment.js';
+import { InkMark } from '#components/articles/ink/InkMark.jsx';
+import { handOf, ramp, strokeOf } from '#components/articles/ink/pigment.js';
 
 const TURN = 2 * Math.PI;
 

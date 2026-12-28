@@ -1,4 +1,4 @@
-import { clamp, noiseOf, ramp } from './pigment.js';
+import { clamp, noiseOf, ramp } from '#components/articles/ink/pigment.js';
 
 /*
   A full brush by its outline: what lies inside is one even paint, and only where the brush leaves the paper does it part into a few broad

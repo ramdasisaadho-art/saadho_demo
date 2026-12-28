@@ -1,0 +1,48 @@
+/* What may stand between two parts of an article's text, out of the brush's own small things (Between.jsx). Its place: components/articles/look/between.css */
+.article-between__mark .ornament {
+  --ornament-paint: var(--dur-settle);
+}
+
+.article-between__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.article-between__row > span {
+  --delay: calc(var(--nth) * 140ms);
+}
+
+.article-between__touches {
+  gap: 20px;
+}
+
+.article-between__touches .ornament,
+.article-between__beads .ornament {
+  --ornament-paint: var(--dur-slow);
+}
+
+/* As close as on their thread */
+.article-between__beads {
+  gap: 5px;
+}
+
+.article-between__beads > span {
+  --delay: calc(var(--nth) * 70ms);
+}
+
+.article-between__lamp {
+  gap: 16px;
+}
+
+/* Large enough to be seen for what it is, alone in so much room */
+.article-between__lamp [data-draw='dab'] {
+  width: 14px;
+}
+
+.article-between__horizon {
+  width: 100%;
+  height: 10px;
+  color: color-mix(in srgb, var(--clay-500) 55%, transparent);
+}

@@ -53,8 +53,9 @@
   margin-inline: 0.35em;
 }
 
-/* Save and Share (their island is no box of its own) */
-[data-article-head='left'] .article-page__top > astro-island > * {
+/* Save and Share (their island, where they are one, is no box of its own) */
+[data-article-head='left'] .article-page__top > astro-island > *,
+[data-article-head='left'] .article-page__top > :not(.article-page__back) {
   order: 4;
 }
 

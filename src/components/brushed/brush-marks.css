@@ -20,6 +20,18 @@
   font-variation-settings: 'wght' var(--type-read-hindi-weight);
 }
 
+/* Without script there is no brush, and the letters say it */
+@media (scripting: none) {
+  .brushed-words {
+    font-weight: inherit;
+  }
+
+  .brushed-words:lang(hi) {
+    font-weight: inherit;
+    font-variation-settings: inherit;
+  }
+}
+
 .brush-marks {
   position: absolute;
   inset: 0;

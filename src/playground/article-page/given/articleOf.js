@@ -1,7 +1,7 @@
 import { partsOf } from '#lib/articles/partsOf.js';
 import { fetched } from '#lib/fetched.js';
 import { say } from '#lib/talks/tell.js';
-import { blocksOf, signatureOf } from './blocksOf.js';
+import { blocksOf, onlyWords, signatureOf } from './blocksOf.js';
 
 const BASE = '/articles';
 const kept = new Map();
@@ -18,9 +18,11 @@ export function articleOf(slug) {
 async function read(slug) {
   const [pages, page] = await Promise.all([fetched('/playground/article-pages.json'), pageAt(`${BASE}/${slug}`)]);
   if (!pages[slug]) throw new Error(`there is no article “${slug}” with a text in content/articles`);
-  const { article, next, words, theme, marks } = pages[slug];
+  const { article, next, words, theme, marks, look } = pages[slug];
   const { lang, title, href, topics, topicKeys, published, day, minutes, from, picture } = article;
   const text = page.querySelector('.article-text');
+  const textHtml = text.outerHTML;
+  onlyWords(text);
   const headings = [...text.querySelectorAll('h2')].map(({ id, textContent }) => ({ depth: 2, slug: id, text: textContent }));
   return {
     title,
@@ -46,7 +48,8 @@ async function read(slug) {
       words,
       tools: { article: { slug, title, href }, words: { talk: words.talk, sharing: words.sharing } },
       signed: signatureOf(page),
-      textHtml: text.outerHTML,
+      look,
+      textHtml,
     },
   };
 }

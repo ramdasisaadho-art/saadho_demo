@@ -8,7 +8,7 @@
   --before: clamp(20px, 8vw - 20px, 72px);
   --beyond: clamp(60px, 18vw, 210px);
   --says-at: 1.2s;
-  /* The words leave it room, where the page has none beside its text (less at the right, where that has a margin at its left: margin/margin.css).
+  /* The words leave it room, where the page has none beside its text (less at the right, where that has a margin at its left: margin.css).
      --in: how far they stand in from the text's edge */
   --in: 0px;
   padding: var(--over) max(0px, var(--beyond) + 8px - (100vw - 100% - var(--aside, 0px)) / 2) var(--under) var(--in);
