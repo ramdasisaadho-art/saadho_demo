@@ -105,7 +105,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   );
   const tools = { talk, share, nearShare: near };
   return (
-    <article data-film={staying.film} data-film-low={staying.isLow || undefined} className={cx('talk-page container', About.root, isRead && Read.root)}>
+    <article data-film={staying.film} data-film-low={staying.isLow || undefined} className={cx('talk-page page-entry container', About.root, isRead && Read.root)}>
       <div className="talk-page__top">
         <a className="talk-page__back t-meta" href={base} hidden={isAlone}>
           <ArrowIcon /> {words.talk.back}

@@ -195,7 +195,9 @@ export function useFilm({ talk, onTime, onEnd }) {
       if (is) return;
       if (isMuted.current) command('unMute');
       isMuted.current = false;
-      if (asks.current && now.current !== 'still' && said.current.playerState !== undefined) begin();
+      // A film still buffering needs only its sound. One we stopped at its first frame needs to be started again.
+      const { playerState } = said.current;
+      if (asks.current && now.current !== 'still' && playerState !== undefined && playerState !== BUFFERING) begin();
     },
     [begin, command],
   );
@@ -252,6 +254,8 @@ export function useFilm({ talk, onTime, onEnd }) {
     const hears = (state) => {
       clearTimeout(stands);
       if (state === BUFFERING) {
+        // It heard the press. Stop the retries and leave any stall to goesOn.
+        rest();
         stands = setTimeout(goesOn, STANDS_MS);
         // Though it was given up, it comes
         if (asks.current) happens('asked');

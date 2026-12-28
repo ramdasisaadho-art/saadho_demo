@@ -159,8 +159,8 @@
    the first moment. Behind them the light comes up over the hills, and the painting out of it, more slowly.
    What moves here is never what the scroll or a search moves: the name within the title, the search within its dock, each bead in its
    row. And here it is `transform`, there `translate`.
-   Each part of the list says itself that it arrives so (`animation: var(--arrives, none) …`, styles/motion.css), and at which of these times */
-:root[data-page-comes~='parts'] .find-daybreak {
+   The head takes its animations from .page-entry (styles/motion.css). Each part of the list takes its own time below. */
+.find-daybreak {
   --count-at: 0.54s;
   --year-at: 0.62s;
   --films-at: 0.7s;

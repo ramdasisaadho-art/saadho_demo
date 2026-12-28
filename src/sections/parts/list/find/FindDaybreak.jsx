@@ -148,7 +148,7 @@ export function FindDaybreak({ list, parts, ...given }) {
       data-nav={Search.onNight && finds ? 'dark' : undefined}
       style={{ '--night': picture.night, '--valley': `url(${picture.src})` }}
     >
-      <div className="find-daybreak__head" data-part="find" ref={head}>
+      <div className="find-daybreak__head page-entry" data-part="find" ref={head}>
         <div className="find-daybreak__sky">
           <div className="find-daybreak__dawn" style={{ '--tint': picture.tint }}>
             <img src={picture.src} srcSet={picture.srcSet} sizes={picture.sizes} alt={picture.alt ?? ''} decoding="async" fetchPriority="high" />

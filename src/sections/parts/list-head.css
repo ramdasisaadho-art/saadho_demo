@@ -54,7 +54,7 @@
 
 /* ---------- The page opens (components/arrive/pageComes.js) ----------
    The title comes into focus, then the search, the subjects one by one; behind them the picture, more slowly */
-:root[data-page-comes~='parts'] :where(.list-head) {
+:where(.list-head) {
   --search-at: 0.14s;
   --tags-at: 0.28s;
   --tag-step: 0.06s;
