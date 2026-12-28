@@ -33,12 +33,6 @@ for (const pictures of Object.values(MADE)) pictures.sort((a, b) => a.width - b.
 
 const srcSetOf = (pictures) => pictures.map(({ url, width }) => `${url} ${width}w`).join(', ');
 
-/** The AVIFs made of a picture: [{ width, url }], from the smallest. more: what else is done with it (imageService.js) */
-const avifsOf = (own, quality, more) =>
-  Promise.all(
-    [...WIDTHS.filter((w) => w < own.width * NEAR), own.width].map(async (width) => ({ width, url: (await getImage({ src: own, width, format: 'avif', quality, ...more })).src })),
-  );
-
 /** { src, srcSet?, width, height, tint? } of a file of assets/, whose own picture is `own`. src is the widest there is. */
 async function sent(file, own) {
   const { width, height, format } = own;
@@ -51,7 +45,10 @@ async function sent(file, own) {
   const { size: bytes } = statSync(`./assets/${file}`);
   if (format === 'svg' || (bytes * 8) / (width * height) < LIGHT) return { src: own.src, ...size, tint };
 
-  const pictures = await avifsOf(own, QUALITY[folder]);
+  const widths = [...WIDTHS.filter((w) => w < width * NEAR), width];
+  const pictures = await Promise.all(
+    widths.map(async (w) => ({ width: w, url: (await getImage({ src: own, width: w, format: 'avif', quality: QUALITY[folder] })).src })),
+  );
   return { src: pictures.at(-1).url, srcSet: srcSetOf(pictures), ...size, tint };
 }
 
@@ -91,17 +88,6 @@ export async function photoNamed(name) {
   const photo = await imageNamed(name);
   if (!photo.alt) throw new Error(`the photo "${name}" needs its alt in assets/images.yaml: what it shows, for people who can't see it`);
   return photo;
-}
-
-/**
- * The same photograph printed in one ink on our paper (print.js), to lie where the photo lies: { src, srcSet }. Always AVIFs of our own,
- * however light the file is.
- */
-export async function printNamed(name) {
-  const { file } = (await getEntry('images', name)).data;
-  const own = FILES[`/assets/${file}`];
-  const pictures = await avifsOf(own, QUALITY[file.split('/')[0]], { print: true });
-  return { src: pictures.at(-1).url, srcSet: srcSetOf(pictures) };
 }
 
 /** The images of a section's small tags of one kind (<Photo name="…" />), in order. */

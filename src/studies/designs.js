@@ -18,7 +18,6 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { ArticlesCards } from './articles/ArticlesCards.jsx';
-import { ArticlesPrints } from './articles/ArticlesPrints.jsx';
 import { ArticlesRows } from './articles/ArticlesRows.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
@@ -277,8 +276,6 @@ export const STUDIES = {
     cards: [ArticlesCards],
     // A quiet journal: one article under another, its photo on the left, its title and first lines beside it
     rows: [ArticlesRows],
-    // Every photo printed in one earth-red ink, large, two beside each other; under the pointer its own colours come up
-    prints: [ArticlesPrints],
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
