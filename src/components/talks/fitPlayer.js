@@ -49,17 +49,11 @@ async function atRest(box) {
 
 /**
  * Chrome draws a frame of another site by itself: made larger, its old picture is seen for a moment, small in the corner of its new place. So the
- * picture that was there is held over it meanwhile (a view transition of the film alone). Safari needs none of it: there both change at once.
+ * picture that was there is held over it meanwhile: a view transition of the film alone, and not of the page, for of that one Chrome shows nothing
+ * where the film lies in the top layer (a card's theater), neither the film nor the words. Safari needs none of it: there both change at once.
  */
 function held(film, change) {
-  if (!navigator.userAgentData || !document.startViewTransition || document.activeViewTransition) return change();
-  const root = document.documentElement;
-  root.dataset.filmHeld = '';
-  film.style.viewTransitionName = 'film-held';
-  const over = document.startViewTransition(change);
-  over.ready.then(() => root.animate({ opacity: [1, 1] }, { duration: HELD_MS, pseudoElement: '::view-transition-old(film-held)' })).catch(() => {});
-  return over.finished.finally(() => {
-    delete root.dataset.filmHeld;
-    film.style.viewTransitionName = '';
-  });
+  if (!navigator.userAgentData || !film.startViewTransition || document.activeViewTransition) return change();
+  const { ready } = film.startViewTransition(change);
+  ready.then(() => film.animate({ opacity: [1, 1] }, { duration: HELD_MS, pseudoElement: '::view-transition-old(root)' })).catch(() => {});
 }

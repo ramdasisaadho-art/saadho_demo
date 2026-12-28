@@ -21,7 +21,7 @@ It is then in the Studies panel of `/study/talks/<slug>`, and `?read=below` show
 | `text.built` | the words as the page was built with them. **Draw it while `lines` is `null`**, in the first drawing too, even in something that is shut: it is where `lines` comes from, what a search engine reads, and what is there without script |
 | `text.begins` | its first sentence, there from the first drawing, before `lines` |
 | `text.languages` | `[{ key, name, isRaw, isOn, choose() }]`, the talk's own first. `text.language` is the key of the one chosen, for `lang`; `text.isRaw`: it was written down by machine |
-| `film` | `{ isOn, isPlaying, isWaiting, isOver, second, now, play(second), pause(), subtitles(shown), clock() }`. `isOn`: the player is there; `isWaiting`: it was pressed and can't play yet; `isOver`: it was seen to its end; `second`: where it is or will begin, `null` at its beginning; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `clock()`: the exact second, for what moves in every frame; `subtitles(false)` keeps YouTube's own off the film while the same words stand beside it, `subtitles(true)` gives them back as the viewer had them |
+| `film` | `{ is, isOn, isPlaying, begun, isOver, isWaiting, second, now, play(second), pause(), ready(second), holdBack(is), subtitles(shown), clock() }`. `is`: what it does, in one word (`../phases.js`), which `isOn` (it was pressed), `isPlaying`, `begun` (there is something to see in its player) and `isOver` (it was seen to its end) say too; `isWaiting`: it can't play yet, or needs more of the film before it goes on; `second`: where it is or will begin, `null` at its beginning; `now`: the number of the line being said, -1 for none; `play()` goes on, `play(16)` goes there; `ready()` has its player made ahead, unseen; `holdBack(true)` keeps it from beginning until `holdBack(false)`; `clock()`: the exact second, for what moves in every frame; `subtitles(false)` keeps YouTube's own off the film while the same words stand beside it, `subtitles(true)` gives them back as the viewer had them |
 | `find` | a word in the talk: `isOpen`, `query`, `type(words)`, `open()`, `close()`, `step(1)` to the next, `step(-1)` to the one before; `count` (`null`: no answer yet), `at` (from 0), `marks` (`Map`: a line's number → `[[from, to], …]`), `looked` (`{ line, n }`, the one looked at). `open()` puts the focus in `find.field`, a ref for the input, `close()` on `find.button`, one for what opens it |
 | `asked` | `{ q, at }`: the reader comes from a search, for this word at this second, and the words are what they came for; else `null`. `find` is open with it from the first |
 | `share(button, { at, text })` | shares a line; `undefined` while that is switched off |
@@ -105,8 +105,10 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 - `<ReadingSheet reading={reading}>`: the sheet. In it the design puts an empty box where the film is to lie
   (`ref={reading.place}`), and `Hold`, `Other`, `ToNow`, `Leave`: play and pause, the other language, the ways back. The field that
   finds is `FindIn`, as `Room` has it; the playground's `reading/Find.jsx` is the word that opens it with it.
+- **Its phases,** from the press to the night, are told in `../theater/README.md`. `useReadingSheet` returns the one it is in (`phase`), and the sheet
+  has it as `data-phase`: what goes by what the film does follows that.
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
-  `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-waits`, `--film-comes`).
+  `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
 - `useWordLight`: the light on the word being said.
@@ -161,7 +163,7 @@ Space plays and pauses; Esc shuts the field, then the sheet.
 
 ### The evening
 
-As in a hall before the film: one presses play, and the light goes down over the valley until it is night, in 4 seconds; one
+As in a hall: the film begins, and the light goes down over the valley until it is night, in 4 seconds; one
 stops, and in 2 and a half it is day. `sheet/useRoomLight.js` says when, `valley/ValleyNight.jsx` is the painting, `valley/hours.js` has what
 comes at which hour, and `/playground/valley-night` shows it by itself.
 
@@ -173,12 +175,12 @@ comes at which hour, and `/playground/valley-night` shows it by itself.
   last of it a second after the light has gone.
 - The words turn from ink to cream in a fifth of a second, just where both are read equally well; how much of it the quiet ones have goes on
   slowly meanwhile (`sheet/skies.css`).
-- It sets out at the press itself, before the film has begun. Only a pause and the end turn it back, from where it is: not a film that waits,
-  an arrow, a sentence, the other language or the field that finds.
-- Opened while the film plays, the sheet comes by day, and the evening begins. Left by night, one goes out into the day: the light comes up
+- It sets out once the film plays, not at the press: refused, it would have to turn back. Only a pause and the end do that, from where it is: not a film
+  that waits for more, an arrow, a sentence, the other language or the field that finds.
+- Opened while the film plays, the sheet comes by day, and the evening begins once it is there. Left by night, one goes out into the day: the light comes up
   while the film goes home, his words go with the dark, and out of the rosy light comes the page (`--lingers`, `reading-sheet.css`; `LEAVES_MS`,
   `useRoomLight.js`). The room is never seen empty for more than a fifth of a second.
-- Its pictures, 310 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or at a press on play, but
+- Its pictures, 310 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or as the film begins, but
   always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
 - Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").

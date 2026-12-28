@@ -133,21 +133,16 @@
   pointer-events: auto;
 }
 
-/* Its picture is held while the player is laid out anew (fitPlayer.js): it alone, and nothing else of the page */
-:root[data-film-held],
-:root[data-film-held] .talk-page__screen {
-  view-transition-name: none;
-}
-
-::view-transition-group(film-held),
-::view-transition-image-pair(film-held),
-::view-transition-old(film-held),
-::view-transition-new(film-held) {
+/* Its picture is held while the player is laid out anew (fitPlayer.js): here `root` is the film */
+.film::view-transition-group(root),
+.film::view-transition-image-pair(root),
+.film::view-transition-old(root),
+.film::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-::view-transition-old(film-held) {
+.film::view-transition-old(root) {
   z-index: 1;
 }
 

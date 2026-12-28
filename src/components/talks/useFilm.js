@@ -88,7 +88,8 @@ export function useFilm({ talk, onTime, onEnd }) {
 
   // To '*': as it loads its page has no address yet, and what is sent to YouTube's is dropped. Nothing said here is a secret
   const say = useCallback((message) => frame.current?.contentWindow?.postMessage(JSON.stringify(message), '*'), []);
-  const command = useCallback((func, args = []) => say({ event: 'command', func, args }), [say]);
+  // Only once it has spoken: a command that comes while its page is still being made leaves it dumb for good (tried in Chrome, December 2026)
+  const command = useCallback((func, args = []) => said.current.playerState !== undefined && say({ event: 'command', func, args }), [say]);
   const greet = useCallback(() => say({ event: 'listening', id: 1 }), [say]);
 
   const happens = useCallback((what) => {
@@ -239,9 +240,9 @@ export function useFilm({ talk, onTime, onEnd }) {
       }
       if (!info) return;
       const isFirst = said.current.playerState === undefined;
-      if (isFirst) command('addEventListener', ['onAutoplayBlocked']);
       said.current = { ...said.current, ...info };
       clearInterval(greets);
+      if (isFirst) command('addEventListener', ['onAutoplayBlocked']);
       // As long as it still counts as pressed, one of those tells it
       if (isFirst && info.playerState !== undefined && now.current === 'comes' && !tries.current.length) begin();
       if (info.currentTime !== undefined && isBare.current) subtitles(false);

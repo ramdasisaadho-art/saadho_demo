@@ -119,7 +119,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
     return () => document.removeEventListener('keydown', heard);
   }, [isEvening]);
 
-  const onFocus = useKeysBack({ film: page.film, isOpen: isEvening, isThere: film.isOn, first: focusFirst });
+  const onFocus = useKeysBack({ film: page.film, isOpen: isEvening, isThere: film.begun, first: focusFirst });
 
   // Left finding, one stays where one was led
   const stopFinding = () => {

@@ -13,7 +13,7 @@
 const LASTS = 4000;
 /** So much of that is the way back into the day: one has stopped, and looks up. */
 const BACK = 0.625;
-/** It sets out softly at the press, and has its pace after so much of its time. Turned round, it has lost the one it had just as soon… */
+/** It sets out softly, and has its pace after so much of its time. Turned round, it has lost the one it had just as soon… */
 const SETS_OUT = 0.12;
 /** …and for so much of its time it comes to rest. */
 const RESTS = 0.6;
