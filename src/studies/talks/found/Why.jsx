@@ -29,11 +29,11 @@ export function Why({ why: { kind, name, text, marks }, id, role = 't-body-s', m
 }
 
 function Found({ text, marks, role, most, id }) {
-  const cut = useCutToFit(text, marks, most, BEFORE);
+  const cut = useCutToFit(text, most);
   return (
     <p className={cx('why__found', role)} id={id} lang={langOf(text)}>
       <span className="why__text" ref={cut.ref}>
-        <Marked text={text} marks={marks} most={cut.most} before={cut.before} />
+        <Marked text={text} marks={marks} most={cut.most} before={Math.round(cut.most * BEFORE)} />
       </span>
     </p>
   );

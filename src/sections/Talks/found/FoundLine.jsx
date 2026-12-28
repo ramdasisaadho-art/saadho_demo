@@ -6,7 +6,7 @@ import { langOf, say, timeOf } from '#lib/talks/tell.js';
 import { useCutToFit } from './useCutToFit.js';
 import './found-line.css';
 
-/** How much of what is quoted may stand before the word: little enough that it is on the first line of them. */
+/** How much of what is quoted stands before the word: little enough that it is on the first line of them. */
 const BEFORE = 0.3;
 
 /** What stands over the words, by the kind of what was found. */
@@ -25,7 +25,7 @@ export function FoundLine({ tells, lead: given, id, className, children }) {
   const { words } = useTalksContext();
   const { kind, text, marks } = tells;
   const lead = given === undefined ? leadOf(tells, words) : given;
-  const cut = useCutToFit(text, marks, lead ? 140 : 210, BEFORE);
+  const cut = useCutToFit(text, lead ? 140 : 210);
   return (
     <div className={cx('found-line', `found-line--${kind}`, className)}>
       <p className="found-line__place t-body-s" id={id}>
@@ -36,8 +36,8 @@ export function FoundLine({ tells, lead: given, id, className, children }) {
               {lead}{' '}
             </span>
           )}
-          <span lang={langOf(text)} data-cut>
-            <Marked text={text} marks={marks} most={cut.most} before={cut.before} />
+          <span lang={langOf(text)}>
+            <Marked text={text} marks={marks} most={cut.most} before={Math.round(cut.most * BEFORE)} />
           </span>
           {children && <span className="found-line__room" />}
         </span>

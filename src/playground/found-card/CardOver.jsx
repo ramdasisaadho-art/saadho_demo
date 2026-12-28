@@ -85,11 +85,11 @@ export function CardOver(props) {
 }
 
 function Words({ text, marks, way }) {
-  const cut = useCutToFit(text, marks, 190, 0.45);
+  const cut = useCutToFit(text, 190);
   return (
     <p className="card-over__words t-statement-s" lang={langOf(text)} style={{ '--way': way }}>
       <span ref={cut.ref}>
-        <Marked text={text} marks={marks} most={cut.most} before={cut.before} />
+        <Marked text={text} marks={marks} most={cut.most} before={Math.round(cut.most * 0.45)} />
       </span>
     </p>
   );
