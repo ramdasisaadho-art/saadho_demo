@@ -18,6 +18,10 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
+import { BetweenDry } from './article/BetweenDry.jsx';
+import { BetweenPair } from './article/BetweenPair.jsx';
+import { BetweenRound } from './article/BetweenRound.jsx';
+import { BetweenWash } from './article/BetweenWash.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { QuoteBetween } from './article/QuoteBetween.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
@@ -309,6 +313,14 @@ export const STUDIES = {
       beads: { Between: BetweenBeads },
       // A flame between two strokes before a part, and the flame alone before a smaller one
       lamp: { Between: BetweenLamp },
+      // A stroke of clay with little ink: full where the brush is set down, then its hairs part and it leaves the paper
+      dry: { Between: BetweenDry },
+      // An open round in dark ink, made in one breath
+      round: { Between: BetweenRound },
+      // One wet stroke: clay that ran into ochre, darker at its edge where it dried, and hardly more than water at the end
+      wash: { Between: BetweenWash },
+      // Two strokes: a short, heavy one in dark ink, and under it a long, light one in gold
+      two: { Between: BetweenPair },
     },
     // The text's letters: article/letters-serif.css
     letters: {
