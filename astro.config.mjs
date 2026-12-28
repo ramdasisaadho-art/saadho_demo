@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import { satteri } from '@astrojs/markdown-satteri';
+import { typeset } from './src/lib/articles/typeset.js';
 import { FACES } from './src/styles/faces.js';
 import { taskServer } from './src/tasks/server/answer.js';
 
@@ -71,8 +72,8 @@ export default defineConfig({
   fonts: FACES,
   // How the pictures are made in the sizes they are seen at (src/lib/images.js says which)
   image: { service: { entrypoint: './src/lib/imageService.js' } },
-  // The words are shown as they are written: no quotes or dashes changed on the way
-  markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
+  // The words are shown as they are written: nothing is changed on the way but an article's quotation marks
+  markdown: { processor: satteri({ features: { smartPunctuation: false }, hastPlugins: [typeset] }) },
   integrations: [react(), mdx(), studies()],
   vite: {
     build: {

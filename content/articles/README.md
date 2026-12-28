@@ -77,8 +77,13 @@ Write it as you would in any text editor. Between lines, leave an empty line.
 Two signs are written with a `\` before them, or the site stops and says so: `\{` for a curly bracket, and
 `\<` for a "less than" that is not a tag (an address between `<` and `>` is written as a link instead).
 
-The words are the writer's own: the site shows them as they are written, with no quotation marks or dashes
-changed.
+The words are the writer's own: the site shows them as they are written. Only quotation marks are made alike: straight ones
+(`"…"`, `'…'`) are shown as typographic ones (“…”, ‘…’), and those round all of a `<Quote>` are left out, for it is drawn with a mark of
+its own.
+
+The last lines may be a blessing and who gives it, `Om Tat Sat, Sri Anish`, or each on its own line. The page
+ends with them, as a letter does. What comes after them, a `<Quote>` say, is
+shown after them, and then they are a line like any other: put them last.
 
 ## If it does not build
 

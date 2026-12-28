@@ -1,11 +1,11 @@
 ---
-import { Quote } from '#components/Quote.jsx';
+import { Quotation } from '#components/Quotation.jsx';
 
 /**
- * <Quote>…</Quote> in an article: a sentence set large, over a stroke of the brush.
- * name: whose words they are, under the stroke, where they aren't Gurudev's own
+ * <Quote>…</Quote> in an article: a sentence set apart, as its card shows one.
+ * name: whose words they are, where they aren't Gurudev's own
  */
 const { name } = Astro.props;
 ---
 
-<Quote name={name} size="l" align="center" sign="brush" className="article-text__quote"><slot /></Quote>
+<Quotation name={name} className="article-text__quote"><slot /></Quotation>
