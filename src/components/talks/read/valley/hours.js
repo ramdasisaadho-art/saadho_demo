@@ -26,8 +26,9 @@ const MOMENTS = ['day', 'late', 'rose', 'violet', 'night'];
 /** From this hour on it is dark enough for a lamp, a moon and stars. */
 export const DARK = 0.6;
 
-/** From this hour on what is read over it is cream, and before it ink (sheet/skies.css): on the ground there is just then, both are read equally well. */
-const TURNS = 0.5;
+/** From the first of these hours to the second what is read over it goes over from ink to cream, and on the way back from cream to ink (sheet/useInk.js):
+    before, cream can't be read on the ground there is, and after, ink can't. */
+const TURNS = [0.35, 0.75];
 /** What isn't there is there by so little that nobody sees it. Were it hidden, or at nothing, the browser would let go of what it has drawn of it,
     and have it to do again in the midst of the evening: a blink. */
 const UNSEEN = 0.002;
@@ -40,7 +41,7 @@ const UNSEEN = 0.002;
  *           passes through the blue hour too: straight from the rose it would turn brown on its way
  *   whole   through all of them, for a hand that leads it
  *   still   reduced motion: through the blue hour alone, for from cream straight to midnight all would be grey. Nothing travels
- * turns: the hour at which what is read over it turns from ink to cream
+ * turns: from when to when what is read over it goes over from ink to cream
  * joins: so far before and after a moment two passages run into each other, the one losing its pace as the other gains it
  */
 export const EVENINGS = {
@@ -56,7 +57,7 @@ export const EVENINGS = {
     land: { late: 0.066, rose: 0.36, violet: 0.7, night: 0.98 },
     joins: 0.035,
   }),
-  still: evening({ sky: { violet: 0.5, night: 1 }, peaks: { violet: 0.5, night: 1 }, land: { violet: 0.5, night: 1 }, joins: 0, drifts: 0, turns: 0.35 }),
+  still: evening({ sky: { violet: 0.5, night: 1 }, peaks: { violet: 0.5, night: 1 }, land: { violet: 0.5, night: 1 }, joins: 0, drifts: 0, turns: [0.15, 0.65] }),
 };
 
 /**
@@ -166,5 +167,5 @@ export function wayOf({ from: begins, pace = 0, to, whole = to > begins ? LASTS 
   return { lasts, at, paceAt, when };
 }
 
-/** The light it is read in at an hour. */
-export const lightAt = (hour) => (hour < TURNS ? 'day' : 'night');
+/** The light it is read in at an hour, where it stands. */
+export const lightAt = (hour) => (hour < (TURNS[0] + TURNS[1]) / 2 ? 'day' : 'night');

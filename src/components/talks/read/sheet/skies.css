@@ -7,7 +7,7 @@
      wash             how much light a word found has behind it
      lamp, gold       the light round the play button, in which its stroke begins;  the bead on it
    There are two lights, day and night: data-sky (the sheet's `sky`) says which it is. They don't turn from one into the other: every letter would be
-   drawn anew for it, in every picture, while the evening goes over the valley. What is written goes out and comes back in the other light (useInk.js).
+   drawn anew for it, in every picture, while the evening goes over the valley. For as long as that lasts what is written lies there in both (useInk.js).
    So what is drawn with them has no `transition: color`: how lit, how near a thing is, is a number (sentence.css, room.css) */
 
 /* Day: the sheet the footer's valley is painted on, whatever the page's paper is. Lit 14 to 1, quiet 5.4 */
@@ -51,7 +51,7 @@
 }
 
 /* …and those by which the parts shared with the page know them (the field that finds, a word found) */
-:where([data-sky] > *) {
+:where([data-sky] > :not([data-sky])) {
   --clay-600: var(--sign);
   --clay-700: var(--sign-lit);
   --on-clay: var(--ground);

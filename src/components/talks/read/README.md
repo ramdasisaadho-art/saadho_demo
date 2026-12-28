@@ -115,8 +115,8 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
   is told the browser once for the whole sentence: while he speaks nothing is styled or drawn for it. The other sentences are plain text.
 
 **The light.** Every colour on the sheet is one of those in `sheet/skies.css`, and has a tone for each of two lights: `day` and `night`. The sheet's
-`sky` says which it is. The colours don't turn from one into the other: all that is written would be drawn anew in every picture while night falls. It
-goes out, and comes back in the other light, by its opacity alone (`sheet/useInk.js`). So what is drawn on the sheet takes `--ground`, `--lit`, `--quiet`,
+`sky` says which it is. The colours don't turn from one into the other: all that is written would be drawn anew in every picture while night falls. For
+that long all of it lies there in both, and the edge of the dusk goes down over it (`sheet/useInk.js`). So what is drawn on the sheet takes `--ground`, `--lit`, `--quiet`,
 `--read`, `--sign` and has no `transition: color` of its own: how lit or how near a thing is, is a number, and that has the transition (`sentence.css`,
 `room.css`).
 
@@ -170,10 +170,11 @@ comes at which hour, and `/playground/valley-night` shows it by itself.
   (`wayOf`). To make it quicker or slower change one number, `LASTS`: the way back and the words' lights go along.
 - Once it is dark enough (`DARK`) the lamp is lit and the moon and the stars come, by themselves and in their own time (`valley-night.css`): the
   last of it a second after the light has gone.
-- The words go out in ink halfway, where ink and cream are read equally well, and come back in cream (`TURNS`; `sheet/useInk.js`).
+- What is written goes over from ink to cream as the dusk comes down over it, line after line, while both can be read on the ground there is (`TURNS`;
+  `sheet/useInk.js`). By day it goes up again, and so it does turned round.
 - **All that moves is opacity and `translate`, on layers that are there already.** Before night falls each painting of the evening has been drawn once
   in its place, at an opacity nobody sees (`drawnAhead`, `UNSEEN`), and it stays so until the theater is left. Hidden until its turn, it would
-  be drawn in the midst of the evening, and blink. Nothing else is done meanwhile: the browser's own bar gets its new colour once, with the words.
+  be drawn in the midst of the evening, and blink. Nothing else is done meanwhile: the browser's own bar gets its new colour once.
 - It sets out two seconds after the still has melted into the film (`WATCHED_MS`), when YouTube's player has become quiet, and once its pictures are
   drawn. Only a pause and the end turn it back, from where it is: not a film
   that waits for more, an arrow, a sentence, the other language or the field that finds.

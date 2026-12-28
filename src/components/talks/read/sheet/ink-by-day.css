@@ -1,0 +1,20 @@
+/* What is written over the valley once more, in the day's ink, while the dusk goes over it (useInk.js) */
+.ink-by-day {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  /* The night's isn't for it (skies.css) */
+  --icon-clay: initial;
+}
+
+.ink-by-day > div {
+  position: relative;
+}
+
+/* What moves in it is told by script, as far on its way as where it was taken from: nothing begins anew */
+.ink-by-day > div *,
+.ink-by-day > div *::before,
+.ink-by-day > div *::after {
+  animation: none !important;
+  transition: none !important;
+}
