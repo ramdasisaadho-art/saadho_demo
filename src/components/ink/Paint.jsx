@@ -22,16 +22,17 @@ function pathsOf(how) {
     body,
     // Where one piece of a long way goes on from another there is no edge, and so no shadow
     rim: only?.[0] > 0 ? stroke({ ...how, only: [only[0] + 26 / length, only[1]] }) : body,
-    furrows: stroke({ ...how, seed: seed + 31, from: -0.96, to: 0.96, ink: 0.17, dries: 0.94, hair: hair * 1.6, streak: 130, weight: 0.3, after: 10 }),
+    furrows: stroke({ ...how, seed: seed + 31, from: -0.96, to: 0.96, ink: 0.17, dries: 0.94, hair: hair * 1.6, streak: 130, weight: 0.3, after: 10, ...how.furrow }),
   };
 }
 
 /**
  * Thick white paint that fills its box, whatever size that comes to. One sees it by what paint has: a rim with a breath of shadow at the
  * side away from the light, and furrows, each with a lit edge. It is laid like ink (Ink.jsx), in as many movements as the hand made.
- * draw(width, height)  those movements, one after another, each lying over the one before: what stroke() takes but its seed (brush.js), and
+ * draw(width, height, end)  those movements, one after another, each lying over the one before: what stroke() takes but its seed (brush.js), and
  *                      way   which way it is uncovered: right, left, down or up
  *                      pools where paint gathers in it, if anywhere: poolOf
+ *                      furrow what is otherwise in its furrows: as stroke() takes it
  *                      at    when, ms;  takes: how long that takes, ms
  * seed                 which of many: another in each quotation of a page
  */
@@ -39,8 +40,8 @@ export function Paint({ draw, seed = 1, className }) {
   const box = useRef(null);
   const room = useRoom(box);
   const laid = useMemo(
-    () => (room?.width && room.height ? draw(room.width, room.height).map((one) => ({ ...one, ...pathsOf({ ...one, seed: seed + (one.seed ?? 0) + room.nth * 7 }) })) : []),
-    [room?.width, room?.height, room?.nth], // eslint-disable-line react-hooks/exhaustive-deps
+    () => (room?.width && room.height ? draw(room.width, room.height, room.end).map((one) => ({ ...one, ...pathsOf({ ...one, seed: seed + (one.seed ?? 0) + room.nth * 7 }) })) : []),
+    [room?.width, room?.height, room?.end, room?.nth], // eslint-disable-line react-hooks/exhaustive-deps
   );
   return (
     <span className={cx('paint', className)} ref={box} aria-hidden="true">

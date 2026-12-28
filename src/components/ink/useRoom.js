@@ -4,7 +4,8 @@ import { useLayoutEffect, useState } from 'react';
 const OUT = 24;
 
 /**
- * How large the box is that a stroke is painted for, and again whenever that changes: { width, height, before, after, nth }, or null at first.
+ * How large the box is that a stroke is painted for, and again whenever that changes: { width, height, end, before, after, nth }, or null at first.
+ * end: its padding at the end: so much of it is beyond what lies on it
  * before, after: how far the picture may stand out at its sides;  nth: which of the page's quotations it is in, for a stroke of its own
  */
 export function useRoom(box) {
@@ -15,7 +16,7 @@ export function useRoom(box) {
     const measure = () => {
       const { left, right } = el.getBoundingClientRect();
       const free = (space) => Math.max(0, Math.min(OUT, Math.floor(space)));
-      setRoom({ width: Math.round(el.offsetWidth), height: Math.round(el.offsetHeight), before: free(left), after: free(document.documentElement.clientWidth - right), nth });
+      setRoom({ width: Math.round(el.offsetWidth), height: Math.round(el.offsetHeight), end: parseFloat(getComputedStyle(el).paddingInlineEnd), before: free(left), after: free(document.documentElement.clientWidth - right), nth });
     };
     measure();
     const watch = new ResizeObserver(measure);
