@@ -5,8 +5,6 @@ import { cx } from '#lib/cx.js';
 import { withAccent } from '#lib/withAccent.jsx';
 import './page-hero.css';
 
-// TODO(perf, low): the photograph is what the page is seen by, and the browser learns that only once it has laid it out. Give it
-// fetchPriority="high" (Photo.jsx takes none yet), so that it goes before the scripts and the paintings further down.
 /**
  * A page's opening: one full screen, the photo edge to edge under a dark fade at the top (so
  * the header reads) and at the foot. The title comes into focus word by word, then the byline
@@ -48,7 +46,7 @@ export function PageHero({ content: hero, align = 'start', actions = [], facts, 
       {/* The wrapper drifts with scroll (CSS); the photo inside does its slow settle on load */}
       <div className="hero__media" style={{ '--pos': hero.photo?.position, '--pos-narrow': hero.photo?.positionNarrow, '--lift-asked': hero.photo?.lift, '--lift-asked-narrow': hero.photo?.liftNarrow }}>
         {/* Photo sets its position inline, so it reads the one page-hero.css picked for this layout */}
-        <Photo photo={hero.photo} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager />
+        <Photo photo={hero.photo} className="hero__img" style={{ objectPosition: 'var(--pos-now)' }} eager fetchPriority="high" />
       </div>
       {/* Over the photo, dark fades where the words and the header sit */}
       <div className="hero__shade" aria-hidden="true" />
