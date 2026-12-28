@@ -208,6 +208,17 @@ article-fear:
   alt: 'A single lotus flower in black and white against a white background'
   position: '55% 50%'
 
+# The hand and the golden dust of glimpse-offering, cut wide
+article-ancestors:
+  file: photos/glimpses/offering.jpg
+  alt: 'An offering falls like golden dust from a hand onto the Shivalinga and its silver serpent, lit in the dark'
+  position: '50% 42%'
+
+# A part of the footer's painting (footer-painting.svg), cut to a card's shape
+article-nature:
+  file: articles/lessons-from-a-virus.jpg
+  alt: 'A painting of the ashram’s round pavilion among autumn trees, green hills and snow-covered mountains behind it'
+
 # ---------- Paintings: decorative, behind or above the words ----------
 
 ardhanarishvara:
