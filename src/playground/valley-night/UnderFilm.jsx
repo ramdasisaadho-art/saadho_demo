@@ -8,7 +8,7 @@ import '#components/talks/read/sheet/skies.css';
 import './under-film.css';
 
 const TALK = { id: 'the-mask-has-become-your-identity' };
-const WRITTEN = { parts: '.under-film__ring, .under-film__said' };
+const WRITTEN = { written: '.under-film__all' };
 const WORDS = { play: 'Play', pause: 'Pause', again: 'Play again' };
 
 /** The valley as it is on the page, with little over it: a film, its button and one sentence. Playing, it goes into the night; paused, back into the day. */

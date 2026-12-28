@@ -23,7 +23,8 @@ const STILL_LASTS = 1400;
  * isSoon:    the evening's paintings are fetched and drawn ahead, once the day's is there: said when nothing moves. Without it they come as
  *            they are asked for, and by day they are let go
  * lasts:     the whole way, ms, if not as hours.js has it
- * onLight:   (light) => void: what is read over it is to change its colour, for the `day` or the `night` (sheet/useInk.js)
+ * onLight:   (light, lasts) => void: what is read over it is to change its colour, for the `day` or the `night`, in so many ms; at once without that
+ *            (sheet/useInk.js)
  *
  * Returns { hours: the evening it is, one of EVENINGS; root; put(name): the ref for what changes; first: the hour it is drawn at first;
  * isWanted: the evening's paintings are to be there; isThere: the painting it begins with can be seen; isDark: the lamp, the moon and the
@@ -98,7 +99,8 @@ export function useNightfall({ isNight = false, at, isWhole = false, isSoon = fa
       moves.push(clock);
       clock.finished.then(does, () => {});
     };
-    after(way.when(hours.turns), () => latest.current.onLight?.(lightAt(hour)));
+    const [sets, ends] = (hour ? hours.turns : hours.turns.toReversed()).map(way.when);
+    after(sets, () => latest.current.onLight?.(lightAt(hour), ends - sets));
     if (hour) after(way.when(DARK), () => setDark(true));
     else setDark(false);
     // Cancelled, it has set out anew
