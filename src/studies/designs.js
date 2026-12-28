@@ -36,6 +36,8 @@ import { StartLetter } from './article/start/StartLetter.jsx';
 import { StartMargin } from './article/start/StartMargin.jsx';
 import { StartPainted } from './article/start/StartPainted.jsx';
 import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
+import { BetweenMargin } from './article/margin/BetweenMargin.jsx';
+import { QuoteMargin } from './article/margin/QuoteMargin.jsx';
 import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
 import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
 import { BetweenWave } from './article/signs/BetweenWave.jsx';
@@ -323,6 +325,8 @@ export const STUDIES = {
       'set-in': { Quote: QuoteSetIn },
       // Large, in clay, in the middle, with a wide rest round it; a short stroke of the brush closes it
       clay: { Quote: QuoteClay },
+      // It begins in the margin and goes over the text’s edge: large, in clay, with nothing drawn
+      margin: { Quote: QuoteMargin },
     },
     // What is leant on in the running text: { Bold }
     bold: {
@@ -336,11 +340,15 @@ export const STUDIES = {
       left: {},
       // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
       land: {},
+      // The title at the text’s edge; its subject and its day in the margin beside it: article/margin/head-margin.css
+      margin: {},
     },
     // How the page ends: article/land/end-land.css
     end: {
       // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
       land: {},
+      // As one lesson more: a long stroke, the blessing in the margin, and the name at the text’s edge: article/margin/end-margin.css
+      margin: {},
     },
     // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {
@@ -350,6 +358,8 @@ export const STUDIES = {
       numbered: {},
       // All of them in the middle, with a wide rest before each: article/land/headings-centred.css
       centred: {},
+      // In the margin, in clay, each beside its own words for as long as one reads them; in a narrow window over them: article/margin/headings-margin.css
+      margin: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {
@@ -381,6 +391,8 @@ export const STUDIES = {
       mountains: { Between: BetweenMountains },
       // A wave in two strokes of dark ink: one rises and turns over, a drier one runs on under it
       wave: { Between: BetweenWave },
+      // A long, thin stroke in the margin, beside the name of a large part. An article with one kind of headings has none where those stand in the margin
+      margin: { Between: BetweenMargin },
     },
     // The text's letters: article/letters-serif.css, letters-book.css
     letters: {
@@ -388,6 +400,8 @@ export const STUDIES = {
       serif: {},
       // As a small book is set: the serif, larger still, in lines of some 55 letters. No gap between paragraphs, but the first line of each set in
       book: {},
+      // The site’s sans, a little smaller, in shorter lines with more light between them; what stands before a line of a list is outside the text’s edge: article/letters-airy.css
+      airy: {},
     },
   },
   flow: {

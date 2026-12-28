@@ -1,3 +1,5 @@
+@import './list-dot.css';
+
 /* An article's text as a small book sets it: data-article-letters="book". Short lines, and paragraphs that follow without a gap, each but the
    first with its first line set in, so that what lies between two names is one calm grey. The playground's book takes its text from here too
    (playground/article-page/styles/book) */
@@ -67,7 +69,7 @@
   content: counter(list-item, devanagari);
 }
 
-/* (The brush's own dot: components/icons/ornaments.js) */
+/* (The dot: list-dot.css) */
 [data-article-letters='book'] .article-text ul > li::before {
   content: '';
   position: absolute;
@@ -76,7 +78,7 @@
   width: 11px;
   height: 11px;
   background: var(--clay-500);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M6.81 4L6.66 4.67L6.33 5.25L5.88 5.76L5.34 6.16L4.69 6.39L4 6.42L3.34 6.3L2.72 6.06L2.18 5.7L1.76 5.21L1.47 4.63L1.31 4L1.29 3.32L1.52 2.66L2.01 2.15L2.66 1.84L3.34 1.69L4 1.66L4.64 1.76L5.25 1.98L5.81 2.31L6.31 2.76L6.69 3.33Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: var(--list-dot) center / contain no-repeat;
 }
 
 /* ---------- A verse, or a question: in the text's own size, and the white round it is enough ---------- */

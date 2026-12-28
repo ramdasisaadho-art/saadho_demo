@@ -51,8 +51,8 @@ export const article = {
 /** Each part's own design, by name. */
 export const OWN = Object.fromEntries(Object.entries(article.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 
-/** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. */
-export const LOOKS = ['head', 'end', 'headings', 'between', 'letters'];
+/** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. (A quotation is drawn by its design; the sheets only have to know of one in the margin.) */
+export const LOOKS = ['head', 'end', 'headings', 'between', 'letters', 'quote'];
 
 const SETS = Object.fromEntries(setsAt('/articles/any').map((set) => [set.name, asksOf(set)]));
 
