@@ -69,7 +69,13 @@ export const PARTS = {
     },
   },
   article: {
+    'The page': {
+      head: { name: 'Head', about: 'The title, what stands round it, and the photo.' },
+    },
     'The text': {
+      letters: { name: 'Letters' },
+      headings: { name: 'Small headings', about: 'Where an article has two kinds of headings, only the smaller ones change.' },
+      between: { name: 'Between the parts', about: 'After a quotation or a photo there is none: that is a pause already.' },
       start: { name: 'First paragraph' },
       quote: { name: 'Quotations' },
       bold: { name: 'Bold words' },

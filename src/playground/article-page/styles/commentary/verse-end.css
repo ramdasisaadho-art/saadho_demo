@@ -1,0 +1,18 @@
+/* What closes a verse (VerseEnd.jsx) */
+.verse-end__bars {
+  --bar: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  height: var(--bar);
+  margin-inline: 6px;
+}
+
+/* A level rule stood upright: its length is the bar's height, and it takes no more room than it is thick */
+.verse-end__bars > .ornament {
+  width: var(--bar);
+  max-width: none;
+  height: 7px;
+  margin: calc((var(--bar) - 7px) / 2) calc((7px - var(--bar)) / 2);
+  rotate: 90deg;
+}

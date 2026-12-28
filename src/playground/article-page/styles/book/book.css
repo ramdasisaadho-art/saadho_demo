@@ -1,0 +1,385 @@
+/* A small book (Book.jsx): its lines are short and its paragraphs follow without a gap, so each chapter is one calm grey with white round it */
+.book {
+  --book-text: 400 clamp(1.25rem, 1.19rem + 0.18vw, 1.3125rem) / 1.62 var(--font-serif);
+  --book-title: 400 clamp(1.75rem, 1.52rem + 0.68vw, 2rem) / 1.32 var(--font-serif);
+  --book-name: 400 clamp(1.375rem, 1.31rem + 0.18vw, 1.4375rem) / 1.42 var(--font-serif);
+  --book-small: 400 1.0625rem / 1.6 var(--font-serif);
+  --book-lines: 500px;
+  --book-indent: 1.6em;
+  /* The white before a chapter */
+  --book-white: clamp(84px, 68px + 2.9vw, 104px);
+  padding: calc(var(--nav-h) + 4px) 0 var(--section-y-half);
+  background: var(--paper-2);
+  /* The sand goes on under the page's last room, which the bottom bar has on a phone */
+  box-shadow: 0 120px var(--paper-2);
+}
+
+/* ---------- On the sand, over the sheet ---------- */
+.book__over,
+.book__sheet {
+  width: min(100% - 32px, 760px);
+  margin-inline: auto;
+}
+
+.book__over {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.book__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.book__back .icon-arrow {
+  width: 16px;
+  scale: -1 1;
+}
+
+/* ---------- The sheet: its margins as a book's page has them, narrow over the words, wide under them ---------- */
+.book__sheet {
+  margin-top: 12px;
+  padding: clamp(64px, 40px + 5vw, 104px) clamp(24px, 8vw, 64px) clamp(56px, 40px + 3vw, 80px);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+  color: var(--ink-read);
+  font: var(--book-text);
+  overflow-wrap: break-word;
+}
+
+.book__sheet > * {
+  max-width: var(--book-lines);
+  margin-inline: auto;
+}
+
+.book .book__head {
+  max-width: 580px;
+  text-align: center;
+}
+
+.book__title {
+  color: var(--ink);
+  font: var(--book-title);
+  text-wrap: balance;
+}
+
+.book__facts {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+/* A plate: an upright one is narrower, a wide one lower, and to the eye they are of one size */
+.book__plate {
+  display: block;
+  isolation: isolate;
+  aspect-ratio: var(--book-shape);
+  background: var(--paper-sheet);
+}
+
+/* (white in it is the sheet's own) */
+.book__plate > .photo {
+  mix-blend-mode: multiply;
+}
+
+.book__plate--first {
+  width: min(100%, 280px + 80px * var(--book-shape));
+  margin: clamp(44px, 32px + 2.4vw, 60px) auto 0;
+}
+
+/* ---------- What is in it ---------- */
+.book__contents {
+  margin-top: 56px;
+  color: var(--ink-2);
+  font: var(--book-small);
+}
+
+.book__contents ol {
+  display: grid;
+  gap: 4px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  counter-reset: book-part;
+}
+
+.book__contents li {
+  display: grid;
+  grid-template-columns: 1.9em 1fr;
+  align-items: baseline;
+  counter-increment: book-part;
+}
+
+.book__contents li::before {
+  content: counter(book-part);
+  color: var(--clay-600);
+}
+
+.book__contents a {
+  padding-block: 4px;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .book__contents a:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* ---------- Its words ---------- */
+.book__text {
+  counter-reset: book-chapter;
+  margin-top: clamp(56px, 44px + 2.2vw, 72px);
+}
+
+.book__paragraph + .book__paragraph {
+  text-indent: var(--book-indent);
+}
+
+.book__text :is(strong, em) {
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.book .book__paragraph--name {
+  margin-top: 1.4em;
+  color: var(--clay-700);
+  text-indent: 0;
+}
+
+.book__paragraph--name + .book__paragraph {
+  text-indent: 0;
+}
+
+.book__paragraph--name strong {
+  color: inherit;
+}
+
+/* ---------- Chapters: a figure, a little white, the name ---------- */
+.book__heading {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.book__chapter,
+.book__part {
+  max-width: 400px;
+  margin: var(--book-white) auto 26px;
+  font: var(--book-name);
+  text-align: center;
+}
+
+.book__chapter {
+  counter-increment: book-chapter;
+}
+
+.book__chapter::before {
+  content: counter(book-chapter);
+  display: block;
+  margin-bottom: 14px;
+  font-size: 1.2em;
+  color: var(--clay-600);
+}
+
+/* A lone name with chapters after it stands over all of them */
+.book__part:has(~ .book__chapter) {
+  font: var(--book-title);
+}
+
+.book__part + .book__chapter {
+  margin-top: 60px;
+}
+
+.book__thing {
+  margin: 2em 0 0.5em;
+  color: var(--clay-700);
+  font: var(--book-text);
+  font-weight: 500;
+}
+
+/* ---------- Another's words: set in, in the red ink of old books ---------- */
+.book__quotation {
+  margin: 1.7em 40px;
+}
+
+.book__says {
+  margin: 0;
+  color: var(--clay-700);
+}
+
+.book__says p + p,
+.book__verse p + p {
+  margin-top: 0.6em;
+}
+
+.book__by {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font: var(--book-small);
+}
+
+/* Before the first word: as a motto stands, small, at the right */
+.book__quotation--opens {
+  margin: 0 0 clamp(48px, 40px + 1.6vw, 60px) 30%;
+  font: var(--book-small);
+}
+
+.book__verse {
+  margin: 1.9em auto;
+  color: var(--ink);
+  text-align: center;
+}
+
+.book__verse p {
+  text-wrap: balance;
+}
+
+.book__verse > p:first-child:has(+ p) > strong:only-child {
+  color: var(--clay-700);
+}
+
+.book__verse:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Lists: each a paragraph, with its figure in the indent ---------- */
+.book__list {
+  margin: 0.9em 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book__item {
+  position: relative;
+  padding-left: var(--book-indent);
+  counter-increment: book-item;
+}
+
+.book__item + .book__item {
+  margin-top: 0.5em;
+}
+
+.book__list--numbered > .book__item::before {
+  content: counter(book-item);
+  position: absolute;
+  left: 0;
+  color: var(--clay-600);
+}
+
+.book__dot {
+  position: absolute;
+  top: calc((1lh - 7px) / 2);
+  left: 6px;
+  width: 7px;
+  color: var(--clay-500);
+}
+
+.book__picture {
+  margin: 2em 0;
+}
+
+.book__picture .book__by {
+  text-align: center;
+}
+
+.book__pause {
+  margin: 2.4em auto;
+  color: var(--clay-500);
+}
+
+/* ---------- The end, and the wide foot of the page ---------- */
+.book__signed {
+  display: grid;
+  margin-top: clamp(56px, 44px + 2.2vw, 72px);
+  gap: 0.35em;
+  color: var(--clay-700);
+  font: var(--book-title);
+}
+
+.book__name {
+  justify-self: end;
+}
+
+.book__foot {
+  margin-top: clamp(150px, 120px + 5vw, 190px);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.book__bead {
+  margin: 0 auto 14px;
+  color: var(--clay-500);
+}
+
+.book__foot a:hover {
+  color: var(--clay-700);
+}
+
+/* On the sand again */
+.book__under {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* ---------- Hindi ---------- */
+.book :is(.book__title, .book__contents, .book__text, .book__signed):lang(hi) {
+  --book-text: 400 clamp(1.25rem, 1.19rem + 0.18vw, 1.3125rem) / 1.84 var(--font-devanagari);
+  --book-title: 400 clamp(1.75rem, 1.52rem + 0.68vw, 2rem) / 1.5 var(--font-devanagari);
+  --book-name: 400 clamp(1.375rem, 1.31rem + 0.18vw, 1.4375rem) / 1.6 var(--font-devanagari);
+  --book-small: 400 1.0625rem / 1.75 var(--font-devanagari);
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+.book__text:lang(hi) {
+  font: var(--book-text);
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+.book__text:lang(hi) :is(strong, .book__thing) {
+  font-variation-settings: 'wght' var(--type-read-strong-weight);
+}
+
+.book__contents:lang(hi) li::before {
+  content: counter(book-part, devanagari);
+}
+
+.book__chapter:lang(hi)::before {
+  content: counter(book-chapter, devanagari);
+}
+
+.book__list--numbered:lang(hi) > .book__item::before {
+  content: counter(book-item, devanagari);
+}
+
+/* ---------- It comes: the sheet is laid down, and its last words are written one after the other ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .book__sheet {
+    animation: comes-softly var(--dur-bloom) var(--ease-calm) backwards;
+  }
+
+  .book__head,
+  .book__text,
+  .book__contents {
+    animation: comes-lit var(--dur-settle) var(--ease-tone) 0.3s backwards;
+  }
+
+  .book__signed > * {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-tone) 0.1s;
+  }
+
+  .book__name {
+    transition-delay: 0.7s;
+  }
+
+  .book__signed.is-here > * {
+    opacity: 1;
+  }
+}

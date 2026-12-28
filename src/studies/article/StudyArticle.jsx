@@ -1,13 +1,21 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import Study from '../Study.jsx';
-import { join } from '../study.js';
+import { chosen, join, useChoices } from '../study.js';
 import { DESIGNS } from './ArticlePart.jsx';
-import { OWN } from './article.js';
+import { LOOKS, OWN } from './article.js';
 import { StartPart } from './start/StartPart.jsx';
 
-/** An article's study's controls: every other study's, and in their panel the parts of the text, each of which stands on the page more than once. */
+/** An article's study's controls: every other study's, and in their panel the parts of the page, some of which stand on it more than once. */
 export default function StudyArticle(props) {
+  const choices = useChoices();
   useEffect(() => join({ kind: 'article', design: OWN, designs: DESIGNS, part: document.querySelector('.page-part'), isBuilt: true }), []);
+  useLayoutEffect(() => {
+    for (const part of LOOKS) {
+      const name = chosen(choices, part, DESIGNS[part], OWN[part]);
+      document.documentElement.toggleAttribute(`data-article-${part}`, name !== OWN[part]);
+      if (name !== OWN[part]) document.documentElement.setAttribute(`data-article-${part}`, name);
+    }
+  }, [choices]);
   return (
     <>
       <StartPart />

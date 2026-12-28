@@ -1,0 +1,87 @@
+/* A verse (Verse.jsx) */
+.verse {
+  --verse-size: var(--commentary-verse);
+  --verse-lh: 1.46;
+  text-align: center;
+}
+
+.verse--first {
+  --verse-size: calc(var(--commentary-verse) * 1.14);
+  --verse-lh: 1.4;
+}
+
+.verse--long {
+  --verse-size: calc(var(--commentary-verse) * 0.86);
+  --verse-lh: 1.54;
+}
+
+.verse__says {
+  margin: 0;
+  color: var(--ink);
+  font: 400 var(--verse-size) / var(--verse-lh) var(--font-serif);
+  font-variation-settings: var(--commentary-axes);
+  letter-spacing: -0.005em;
+}
+
+.verse__says > p {
+  text-wrap: balance;
+}
+
+.verse__says > p + p {
+  margin-top: 0.5em;
+}
+
+.verse__end {
+  --strokes-gap: 12px;
+  --strokes-delay: 1.5s;
+  margin-top: 1.6rem;
+  color: var(--clay-600);
+}
+
+.verse__end .verse-end__bars > .ornament {
+  --delay: 1.1s;
+}
+
+.verse__end .verse-end__bars > .ornament + .ornament {
+  --delay: 1.3s;
+}
+
+.verse:lang(hi) {
+  --verse-lh: 1.72;
+}
+
+.verse:lang(hi) > .verse__says {
+  font-family: var(--font-devanagari);
+  letter-spacing: 0;
+}
+
+/* ---------- It comes, line by line ----------
+   A soft edge goes down over it, once */
+.verse__says {
+  mask: linear-gradient(#000 40%, transparent 60%) 0 100% / 100% 250% no-repeat;
+}
+
+.verse.is-here > .verse__says {
+  mask-position: 0 0;
+  transition: mask-position 2.2s var(--ease-calm) 0.1s;
+}
+
+.verse__end > .verse-end__name {
+  opacity: 0;
+}
+
+.verse.is-here .verse-end__name {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) 1.1s;
+}
+
+/* Reduced motion: all of it is there */
+@media (prefers-reduced-motion: reduce) {
+  .verse > .verse__says {
+    mask: none;
+  }
+
+  .verse .verse-end__name {
+    opacity: 1;
+  }
+}

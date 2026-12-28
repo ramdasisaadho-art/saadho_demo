@@ -1,0 +1,8 @@
+---
+import Between from './StudyBetween.astro';
+
+/** The same of a smaller part (StudyPartName.astro). */
+const { id } = Astro.props;
+---
+
+<h3 id={id} data-part="headings"><Between isSmall /><slot /></h3>

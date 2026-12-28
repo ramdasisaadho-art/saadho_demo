@@ -23,7 +23,7 @@ import { NEAR } from '#lib/near.js';
  * page, entry, article, next, words: as lib/articles/articlePages.js gives them
  * tags:   what draws a tag of its text in another way than the site does, by the tag's name: { Quote: … }
  * base:   the address of the list it is one of
- * slot:   what stands beside the page
+ * slot:   what stands beside the page;  "head": what it needs in its head besides
  */
 const { page, entry, article, next, words, tags, base = '/articles' } = Astro.props;
 const { slug, title, href, lang, picture } = article;
@@ -38,17 +38,20 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
   {picture?.position && <style slot="head" is:inline set:html={`:root { --way-at: ${picture.position}; }`} />}
   <script slot="head" is:inline set:html={COMES} />
   <script slot="head" is:inline set:html={pageComes} />
+  <slot name="head" slot="head" />
   <main id="main">
     <div class="page-part">
       <article class="article-page container">
         <HowFar />
-        <div class="article-page__top" data-share-in>
-          <a class="article-page__back t-meta" href={base} data-yields><ArrowIcon /> {words.article.back}</a>
-          <ArticleTools client:load {...tools} />
+        <div class="article-page__opening" data-part="head" data-share-in>
+          <div class="article-page__top">
+            <a class="article-page__back t-meta" href={base} data-yields><ArrowIcon /> {words.article.back}</a>
+            <ArticleTools client:load {...tools} />
+          </div>
+          <ArticleHead article={article} words={words} base={base} />
         </div>
-        <ArticleHead article={article} words={words} base={base} />
         {parts && <ArticleParts client:visible={NEAR} parts={parts} name={words.article.parts[lang]} lang={lang} />}
-        <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang}>
+        <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-part="letters">
           <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, ...tags }} />
         </div>
         <ArticleEnd client:visible={NEAR} {...tools} signed={signed} lang={lang} />

@@ -1,0 +1,21 @@
+/* A quotation between two strokes (QuoteBetween.jsx) */
+.quote-between {
+  --quotation-side: center;
+  --says-at: 420ms;
+  padding: 62px 0;
+  text-align: center;
+}
+
+.quote-between > .quote-between__stroke {
+  --ink-takes: 1.1s;
+  top: 0;
+  left: 0;
+  width: 84%;
+  height: 34px;
+  color: var(--clay-600);
+}
+
+.quote-between > .quote-between__stroke--closes {
+  --ink-at: 700ms;
+  inset: auto 0 0 auto;
+}

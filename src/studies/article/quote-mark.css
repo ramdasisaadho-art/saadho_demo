@@ -1,0 +1,23 @@
+/* A quotation under a great mark in dry brush (QuoteMark.jsx) */
+.quote-mark {
+  --sign: clamp(88px, 52px + 8vw, 142px);
+  --says-at: 420ms;
+  padding: calc(var(--sign) * 0.74) 0 0 calc(var(--sign) * 0.62);
+}
+
+.quote-mark > .quote-mark__sign {
+  --ink-body: 0.4;
+  --ink-wet: 0.24;
+  --ink-gold-light: 0.5;
+  --ink-takes: 900ms;
+  top: 0;
+  left: calc(var(--sign) * -0.12);
+  width: var(--sign);
+  height: calc(var(--sign) * 1.36);
+  color: var(--clay-300);
+}
+
+.quote-mark > .quote-mark__sign + .quote-mark__sign {
+  --ink-at: 320ms;
+  left: calc(var(--sign) * 0.86);
+}

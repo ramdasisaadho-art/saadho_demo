@@ -1,0 +1,8 @@
+---
+import { BetweenPart } from './ArticlePart.jsx';
+
+/** The place between two parts of the text (between.css), and in it the design that is asked for. It stands inside the name it is over, so that the text's own rooms hold. */
+const { isSmall } = Astro.props;
+---
+
+<span class="article-between" data-part="between" aria-hidden="true"><BetweenPart client:only="react" isSmall={isSmall} /></span>

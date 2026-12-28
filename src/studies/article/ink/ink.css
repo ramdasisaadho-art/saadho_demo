@@ -1,0 +1,77 @@
+/* A stroke of ink (Ink.jsx). The parent gives it its place and size, and may set:
+     --ink-body, --ink-wet   how dense it lies, and how much denser where it is wettest
+     --ink-thin              the colour of what shows through where it lies thinner, if anything does
+     --ink-gold-light        how much of the gold is seen
+     --ink-at, --ink-takes   when it is painted, and how long that takes */
+.ink {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ink__paint {
+  display: block;
+  max-width: none;
+  fill: currentColor;
+}
+
+.ink__body {
+  opacity: var(--ink-body, 0.86);
+}
+
+.ink__wet {
+  opacity: var(--ink-wet, 0.4);
+}
+
+.ink__thin {
+  fill: var(--ink-thin, none);
+}
+
+.ink__gold {
+  fill: var(--pigment-gold);
+  opacity: var(--ink-gold-light, 0.7);
+}
+
+/* ---------- It is painted ----------
+   A soft edge goes along it, as a line under a word is uncovered (components/icons/brush-line.css) */
+.ink {
+  --ink-side: 90deg;
+  --ink-cover: 250% 100%;
+  --ink-hidden: 100% 0;
+  --ink-seen: 0 0;
+}
+
+.ink[data-way='left'] {
+  --ink-side: 270deg;
+  --ink-hidden: 0 0;
+  --ink-seen: 100% 0;
+}
+
+.ink[data-way='down'] {
+  --ink-side: 180deg;
+  --ink-cover: 100% 250%;
+  --ink-hidden: 0 100%;
+}
+
+.ink[data-way='up'] {
+  --ink-side: 0deg;
+  --ink-cover: 100% 250%;
+  --ink-hidden: 0 0;
+  --ink-seen: 0 100%;
+}
+
+.ink__paint {
+  mask: linear-gradient(var(--ink-side), #000 40%, transparent 60%) var(--ink-hidden) / var(--ink-cover) no-repeat;
+  transition: mask-position var(--ink-takes, 1.1s) var(--ease-calm) var(--ink-at, 0ms);
+}
+
+.is-here > .ink > .ink__paint {
+  mask-position: var(--ink-seen);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .ink__paint {
+    mask: none;
+    transition: none;
+  }
+}

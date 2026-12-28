@@ -17,6 +17,13 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
+import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
+import { BoldBrushed } from './article/BoldBrushed.jsx';
+import { QuoteBetween } from './article/QuoteBetween.jsx';
+import { QuoteMark } from './article/QuoteMark.jsx';
+import { QuoteNight } from './article/QuoteNight.jsx';
+import { QuoteUpright } from './article/QuoteUpright.jsx';
+import { QuoteWash } from './article/QuoteWash.jsx';
 import { StartCalm } from './article/start/StartCalm.jsx';
 import { StartCapitals } from './article/start/StartCapitals.jsx';
 import { StartFlower } from './article/start/StartFlower.jsx';
@@ -283,9 +290,52 @@ export const STUDIES = {
       flower: { Start: StartFlower },
     },
     // A sentence set apart from the text: { Quote }
-    quote: {},
+    quote: {
+      // A very large quotation mark in dry brush, pale; the first words lie on its foot
+      mark: { Quote: QuoteMark },
+      // One long upright stroke beside the words, as long as they are: its ink runs out on the way down
+      upright: { Quote: QuoteUpright },
+      // The words on a pale wash. The brush goes there and back, as often as they need, with gold where it went twice
+      wash: { Quote: QuoteWash },
+      // One dark sweep of a very broad brush, with the words in the colour of the paper on it
+      night: { Quote: QuoteNight },
+      // Two strokes: one opens it from the left, the other closes it from the right
+      between: { Quote: QuoteBetween },
+    },
     // What is leant on in the running text: { Bold }
-    bold: {},
+    bold: {
+      // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
+      // than the rest
+      'brush-stroke': { Bold: BoldBrushed },
+    },
+    // How the page begins: article/head-left.css
+    head: {
+      // The title large at the text's own edge; under it the subject, the day and the minutes, with Save and Share at the end of that line; then the photo
+      left: {},
+    },
+    // The smallest names in the text: article/headings-run-in.css
+    headings: {
+      // The first words of their paragraph, in clay. Over a list a name keeps its line
+      'run-in': {},
+    },
+    // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
+    between: {
+      // One short stroke of the brush, painted on as one comes to it
+      stroke: { Between: BetweenStroke },
+      // Three touches of the brush, side by side: the lightest
+      touches: { Between: BetweenTouches },
+      // One long, pale stroke from edge to edge of the text
+      horizon: { Between: BetweenHorizon },
+      // Beads of a mala, one more at each part: one after the first, ten before the last of a long article
+      beads: { Between: BetweenBeads },
+      // A flame between two strokes before a part, and the flame alone before a smaller one
+      lamp: { Between: BetweenLamp },
+    },
+    // The text's letters: article/letters-serif.css
+    letters: {
+      // The titles' serif, a little larger, with more room between shorter lines of some 60 letters
+      serif: {},
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to

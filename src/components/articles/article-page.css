@@ -4,6 +4,12 @@
   padding-top: calc(var(--nav-h) + 4px);
 }
 
+/* All that is over its text, no wider than its photo may be */
+.article-page__opening {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
 /* The way back, and across from it what one can do with it */
 .article-page__top {
   display: flex;

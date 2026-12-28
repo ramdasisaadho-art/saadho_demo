@@ -5,11 +5,19 @@ import { articlePages } from '#lib/articles/articlePages.js';
 import StudyArticle from './article/StudyArticle.jsx';
 import StudyBold from './article/StudyBold.astro';
 import StudyQuote from './article/StudyQuote.astro';
+import StudyPartName from './article/StudyPartName.astro';
+import StudySmallName from './article/StudySmallName.astro';
+import { LOOKS_FIRST } from './article/article.js';
 import './article/study-article.css';
+import './article/head-left.css';
+import './article/headings-run-in.css';
+import './article/between.css';
+import './article/letters-serif.css';
 
 /**
  * An article's own page with the designs of its parts to choose between, at /study/articles/ and the article's name: the finished page
- * itself, in whose text a quotation and words in bold are drawn as the address asks for (article/ArticlePart.jsx).
+ * itself, in whose text a quotation, words in bold and what is between two parts are drawn as the address asks for (article/ArticlePart.jsx),
+ * and whose head, headings and letters are as its sheets say for it (LOOKS, article/article.js).
  */
 export const getStaticPaths = articlePages;
 
@@ -22,8 +30,9 @@ const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
   {...props}
   page={{ ...page, title: `Study: ${page.title}` }}
   next={next.map((one) => ({ ...one, href: `/study${one.href}` }))}
-  tags={{ Quote: StudyQuote, strong: StudyBold }}
+  tags={{ Quote: StudyQuote, strong: StudyBold, h2: StudyPartName, h3: StudySmallName }}
   base="/study/articles"
 >
+  <script slot="head" is:inline set:html={LOOKS_FIRST} />
   <StudyArticle client:only="react" page={{ theme, marks }} pages={pages} />
 </ArticlePage>
