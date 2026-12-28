@@ -1,10 +1,9 @@
 import { parse } from 'yaml';
-import taxonomy from '/content/site/taxonomy.yaml?raw';
-import wordsOfTalks from '/content/site/talks.yaml?raw';
 import { lengthToSeconds } from '#lib/talks/length.js';
+import { words } from './words.js';
 
-/* What a piece with talks in it takes from content/, as the talks' pages have it: the real talks, their words, and what a page of talks
-   gives its cards. A piece only names its talks. */
+/* What a piece with talks in it takes from content/, as the talks' pages have it: the real talks and what is said in them.
+   A piece only names its talks. Their words, and what a page of talks gives its cards, are in words.js. */
 
 /** Real talks, each hard in its own way. Written out: the bundler reads these names */
 const FILES = import.meta.glob(
@@ -40,21 +39,6 @@ export function talkNamed(id) {
   return { ...said, id, seconds: lengthToSeconds(length), published: String(published) };
 }
 
-export const words = parse(wordsOfTalks);
-const { topics, tags } = parse(taxonomy);
-const NAMES = new Map([...topics, ...tags].map(({ key, name }) => [key, name]));
-
-/**
- * What a page of talks gives its cards (TalksContext).
- * resume: whether this device remembers the films (it doesn't, unless the piece is about that);  href(key): where a subject leads
- * words: the page's, with what a piece has added
- */
-export const contextOf = ({ words: own = words, resume = false, href = (key) => `/talks/on/${key}` } = {}) => ({
-  words: own,
-  features: { ...own.features, resume },
-  subject: (key) => ({ key, name: NAMES.get(key) ?? key, link: { href: href(key) } }),
-});
-
 /** What is said is fetched as it is wanted, as it would be on the page. */
 const SAID = import.meta.glob('/content/transcripts/*.yaml', { query: '?raw', import: 'default' });
 const pathOf = (id) => `/content/transcripts/${id}.yaml`;
@@ -73,4 +57,4 @@ export async function linesOf(id) {
 /** As the page hands them to what is read (useReading.jsx). */
 export const readWords = { ...words.read, playFrom: words.talk.playFrom };
 
-export const CONTEXT = contextOf();
+export { CONTEXT, contextOf, words } from './words.js';

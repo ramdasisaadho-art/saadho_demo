@@ -1,10 +1,7 @@
-import { parse } from 'yaml';
-import page from '/content/site/talks.yaml?raw';
 import { FoundStage as Stage } from '../tools/shared/FoundStage.jsx';
+import { words } from '../tools/shared/words.js';
 import finds from './finds.json';
 import './found-stage.css';
-
-const words = parse(page);
 
 /**
  * What a search finds, in one of the designs, as the page would show it.

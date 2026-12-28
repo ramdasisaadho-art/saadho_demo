@@ -1,11 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { parse } from 'yaml';
-import talks from '/content/site/talks.yaml?raw';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { words } from '../tools/shared/words.js';
 import './pebble-field.css';
-
-const words = parse(talks);
 
 /* TODO(component, low): `uses` says that `middle` is on the site, but what is seen is the drawing it was chosen by, not
    BarPebble and PebbleField. So the playground and the board show an old state as the real one (AGENTS.md 9, 5). Take

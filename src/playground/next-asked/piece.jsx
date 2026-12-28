@@ -1,11 +1,9 @@
-import { parse } from 'yaml';
-import talksWords from '/content/site/talks.yaml?raw';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { AskedVoice } from '#studies/talk/AskedVoice.jsx';
+import { words } from '../tools/shared/words.js';
 import { AskedList } from './AskedList.jsx';
 import talks from './talks.json';
 
-const words = parse(talksWords);
 const context = { words, features: words.features };
 
 const near = (Asked) => ({ of = 'a plain reason' }) => (
