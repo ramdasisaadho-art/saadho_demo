@@ -2,6 +2,7 @@
 import { readSection } from '#lib/readSection.js';
 import { talks } from './talks.js';
 import TalksPage from './TalksPage.jsx';
+import dawn from './find/dawn.js?raw';
 import litInSight from './find/litInSight.js?raw';
 
 const { design, content, props } = await readSection(Astro, talks);
@@ -14,6 +15,7 @@ const { rest, ...given } = props;
     <Study kind={talks} design={design} content={{ ...content, base: `/study${content.base}` }} />
   ) : (
     <Fragment>
+      <script is:inline set:html={dawn} />
       <TalksPage client:load {...given} />
       <script is:inline set:html={litInSight} />
       {rest.length > 0 && (
