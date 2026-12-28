@@ -81,6 +81,7 @@ export function iconGroups(choices, sections) {
     keys.push('share');
     if (list || talk.talk.questions?.length || talk.forNext?.asked?.length) keys.push('questions');
     if (talk?.ask) keys.push('invitation');
+    if (list) keys.push('autoload');
   }
   keys.push('social');
   return Object.fromEntries(keys.map((key) => {

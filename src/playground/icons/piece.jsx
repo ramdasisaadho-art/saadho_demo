@@ -13,6 +13,7 @@ import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 import { ICON_SET } from '#components/icons/iconSet.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
+import { MORE } from '#studies/icons/showIcons.js';
 import './icons.css';
 
 const BRUSH = { you: YouIcon, lines: LinesIcon, quote: QuoteIcon };
@@ -58,7 +59,7 @@ export default {
   ways: [['not yet', 'drawn']],
   wide: true,
   versions: {
-    icons: all(Object.keys(ICON_SET), PenIcon),
+    icons: all(Object.keys(ICON_SET).filter((name) => !(name in MORE)), PenIcon),
     brush: all(Object.keys(BRUSH), ({ name }) => { const Icon = BRUSH[name]; return <Icon />; }),
     brands: all(BRAND_NAMES, BrandIcon),
     ornaments: all([...Object.keys(ORNAMENTS), ...Object.keys(GOLD_MARKS)], Ornament),

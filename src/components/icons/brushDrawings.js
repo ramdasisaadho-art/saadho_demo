@@ -236,6 +236,31 @@ export const picture = {
   },
 };
 
+/* ---------- On or off ---------- */
+
+const RIM = 'M17 1 Q32 .2 45 1.1 C65 2 64 29.6 45 30.6 L17 31 C-5 31.6 -4 1.6 17 1Z';
+const BEAD = 'M15 5.7 C21 5 26.3 9 26.5 15.5 C27 21.1 22 26.7 15.5 26.4 C2 26 2.4 7 15 5.7Z';
+
+/** How far on it is, --icon-filled its clay and --icon-across its bead, the button it stands in says (icon.css). It moves with that, and not as a hand comes near. */
+export const beadAcross = {
+  // Drawn 60 wide, and laid in the middle of the square
+  art: `<g transform="translate(0 7.5) scale(.5333)">${
+    stroke(RIM + 'M16 4.3 Q29 3.4 44 4 C59 4 60 26.5 44 27 Q27 28 16 27.3 C.3 27 1.5 5.2 16 4.3Z') +
+    `<g style="opacity:var(--icon-filled)">${
+      stroke(RIM, { fill: 'var(--clay-600)' }) +
+      stroke('M3 13 Q6 2 17 2 L45 2 Q55 3 58 13 Q48 7 32 11 Q13 16 3 13', { fill: CLAY }) +
+      stroke('M7 10 Q11 3 28 6 Q13 6 7 10 M9 11 Q12 8 18 8Z', { fill: GOLD })
+    }</g>` +
+    stroke('M2 11 Q5 .1 21 .1 L32 .6 Q8 .4 2 11 M29 31 Q53 30 57 21 Q54 33 29 31Z M44 32 Q51 32 55 28 Q52 32 44 32', { fill: 'var(--ochre)' }) +
+    `<g style="transform:translateX(calc(28px * var(--icon-across)))">${
+      stroke(BEAD, { fill: 'var(--ink-2)' }) +
+      `<g style="opacity:var(--icon-filled)">${stroke(BEAD, { fill: PAPER })}</g>` +
+      stroke('M7 19 Q10 25 19 23 Q23 22 25 18 C23 28 10 28 7 19 M8 12 Q10 6 18 7 Q12 8 8 12', { fill: GOLD })
+    }</g>`
+  }</g>`,
+  move() {},
+};
+
 /* ---------- The footer's: a print in clay, and in it the network's own sign, in paper ---------- */
 
 const CLAY_PRINT =

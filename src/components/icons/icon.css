@@ -14,8 +14,10 @@
   overflow: hidden;
 }
 
-/* How full what is kept is painted (brushDrawings.js, ribbon): 0 or 1, on the icon or round it */
+/* What an icon says of its button, 0 or 1, on the icon or round it: how full it is painted (what is kept, what is on), and how far a
+   switch's bead has gone across. A drawing on the sheet is reached by no selector, only by what it inherits */
 @property --icon-filled { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --icon-across { syntax: '<number>'; inherits: true; initial-value: 0; }
 
 /* While it moves its strokes stand here themselves (moveIcon.js) */
 .icon[data-moving] > use {
@@ -62,4 +64,25 @@
 .icon-invitation {
   width: 36px;
   height: 36px;
+}
+
+/* A switch, half as high as it is wide in the middle of its square; its button says whether it is on (role="switch") */
+.icon-switch {
+  width: 30px;
+  height: 30px;
+  transition:
+    --icon-filled var(--dur-release) var(--ease-tone),
+    --icon-across var(--dur-fold) var(--ease);
+}
+
+[aria-checked='true'] > .icon-switch {
+  --icon-filled: 1;
+  --icon-across: 1;
+}
+
+/* Reduced motion: the bead is on the other side at once, and the clay still comes slowly */
+@media (prefers-reduced-motion: reduce) {
+  .icon-switch {
+    transition-property: --icon-filled;
+  }
 }

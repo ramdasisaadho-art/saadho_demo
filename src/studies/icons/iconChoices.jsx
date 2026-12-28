@@ -3,6 +3,7 @@ import { ClaySeal } from '../talk/ClaySeal.jsx';
 import { flame, penDrawings as pen, softArrow, softDoor } from './penDrawings.js';
 import { RingSign } from './RingSign.jsx';
 import { showIcons } from './showIcons.js';
+import { TrackSwitch } from './TrackSwitch.jsx';
 import { onGold, questions, sharing } from './studyDrawings.js';
 
 const NETWORKS = Object.keys(onGold);
@@ -55,6 +56,13 @@ export const ICONS = {
     at: '.talk-page__ask',
     own: ['dialogue', 'Dialogue'],
     options: each({ flame, ...questions }, 'invitation'),
+  },
+  autoload: {
+    name: 'Automatic loading',
+    at: '.by-self-switch',
+    about: 'The switch under the last row of talks. Turn it on to load more as you scroll.',
+    own: ['brush', 'Clay and gold'],
+    options: { track: ['Plain track, as before', { switch: TrackSwitch }] },
   },
   social: {
     name: 'Footer social icons',

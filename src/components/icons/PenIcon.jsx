@@ -6,3 +6,6 @@ export const PenIcon = ({ name, className }) => <Icon name={name} className={cx(
 
 /** Play, on a film. The parent gives its width. */
 export const PlayIcon = () => <Icon name="play" className="play-icon" />;
+
+/** On or off, in a button that says which it is: role="switch", aria-checked. */
+export const SwitchIcon = () => <Icon name="switch" className="icon-switch" />;

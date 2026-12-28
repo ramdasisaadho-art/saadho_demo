@@ -9,7 +9,7 @@ import { penDrawings } from './penDrawings.js';
 */
 
 /** What only studies ask for. */
-const MORE = { lines: penDrawings.lines, widen: penDrawings.widen };
+export const MORE = { lines: penDrawings.lines, widen: penDrawings.widen };
 const SITE = { ...MORE, ...ICON_SET };
 
 const SVG = 'http://www.w3.org/2000/svg';

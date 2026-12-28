@@ -37,6 +37,9 @@ export const ICON_SET = {
   link: brush.chain,
   tick: brush.check,
 
+  // On or off, wherever something is switched
+  switch: brush.beadAcross,
+
   // Beside words
   question: brush.dialogue,
   invitation: brush.dialogue,
