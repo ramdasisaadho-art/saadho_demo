@@ -8,6 +8,7 @@ import { useFrame } from './useFrame.js';
 import { useSize } from './useSize.js';
 import './stage.css';
 import './close-up.css';
+import './words.css';
 
 /** The window a small thing stands in by itself; the narrowest one for what fills a page: narrower, its versions become alike, and that is
     what the screens are for; and how tall a frame is at first and at most (px). */

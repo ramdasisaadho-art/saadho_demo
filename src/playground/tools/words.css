@@ -1,0 +1,24 @@
+/* The plain words of a tool (the board's too): a link, what is quiet, what is new */
+.playground__link {
+  color: var(--clay-600);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.playground__link:hover {
+  text-decoration-color: currentcolor;
+}
+
+.playground__quiet {
+  color: var(--ink-3);
+}
+
+.playground__new {
+  color: var(--clay-600);
+}
+
+/* A piece with a mistake in it says so in its own frame (alone.css) */
+vite-error-overlay {
+  display: none;
+}
