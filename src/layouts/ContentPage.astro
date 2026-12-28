@@ -2,6 +2,10 @@
 import { render } from 'astro:content';
 import { checkTags } from '#lib/pageTags.js';
 import SiteLayout from './SiteLayout.astro';
+// What the sections share, after the layout's styles and before their own, which come with the route's tags
+import '#sections/parts/section.css';
+import '#sections/parts/section-head.css';
+import '#sections/parts/lines.css';
 
 /**
  * A page of content/pages, as its route draws it.
