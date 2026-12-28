@@ -1,26 +1,10 @@
 ---
-import { render } from 'astro:content';
+import ContentPage from '#layouts/ContentPage.astro';
 import { sitePages } from '#lib/pages.js';
-import { checkTags } from '#lib/pageTags.js';
-import SiteLayout from '#layouts/SiteLayout.astro';
-// TODO(perf, mid): one route draws every page, so each is sent the CSS of all sections, whichever it has: 176 KB (34 KB sent), of which
-// /satsang uses 4 KB and a program 40. More than half is the talks' (sections/Talks). Give the talks' list a route of its own, with its tag, and take
-// Talks out of the TAGS of this one: Astro then sends each only its own. No design changes, but the order of the sheets may: look at both.
 import { TAGS } from '#sections/tags.js';
 
-/** Every page in content/pages, at the address of its file, and those it stands for (lib/pages.js). */
-export const getStaticPaths = sitePages;
-
-const { page, data, subject } = Astro.props;
-// As it is written now, while you work: the build has checked it already (content.config.js)
-if (import.meta.env.DEV) await checkTags(page);
-const { Content } = await render(page);
-// For its sections (lib/readSection.js)
-Astro.locals.page = { id: page.id, ...data, subject };
+/** Every page in content/pages at the address of its file, but the talks', which have a route of their own (talks/[...on].astro). */
+export const getStaticPaths = async () => (await sitePages()).filter(({ props }) => props.page.id !== 'talks');
 ---
 
-<SiteLayout page={data} address={`/${page.id}`}>
-  <main id="main">
-    <Content components={TAGS} />
-  </main>
-</SiteLayout>
+<ContentPage {...Astro.props} tags={TAGS} />

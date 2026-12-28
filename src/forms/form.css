@@ -42,10 +42,9 @@
   gap: 6px;
 }
 
-/* A digit is as large as the serif's highlight, a touch firmer, so that one figure holds its box */
 .field__otp input {
   height: 50px;
   padding: 0;
   text-align: center;
-  font: 500 var(--type-highlight-size) / 1 var(--font-serif);
+  font: var(--type-digit-weight) var(--type-highlight-size) / 1 var(--font-serif);
 }

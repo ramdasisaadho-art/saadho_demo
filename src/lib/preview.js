@@ -13,7 +13,10 @@ import { stored } from './stored.js';
 
 const asked = (name) => new URLSearchParams(window.location.search).get(name);
 
-/** Prototype: the time now, moved to the one the address asks for; null in the built HTML. */
+/** Prototype: the time now, moved to the one the address asks for. Only for the browser. */
+export const previewNow = () => new Date(Date.now() + shift());
+
+/** The same, as it goes on; null in the built HTML. */
 export function usePreviewNow() {
   const hydrated = useHydrated();
   const now = useNow();

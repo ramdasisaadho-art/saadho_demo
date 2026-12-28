@@ -33,14 +33,11 @@
 /* The title is the mantra in Devanagari, larger, in the section's accent and in the face that has
    its letters (the serif has none); its name in English stands under it, a step smaller, in the
    words' ink, on a line of its own */
-/* TODO(style, low): type values still written in components, against AGENTS.md 3: here `font-size: calc(var(--type-title-size) * 1.6)` with weight 700, `font: 700 1.125rem / 1`
-   (the ring's letters) and `font-size: 1.15em` (.mantra-mandala__meaning-sa), and `font: 500 var(--type-highlight-size) / 1` for the code digits in forms/form.css (50).
-   Name the ones that stay (a role or token each in tokens.css), so a change of typeface moves them too. */
 .mantra-mandala__head .section-head__title {
   font-family: var(--font-devanagari);
-  font-size: calc(var(--type-title-size) * 1.6);
-  font-weight: 700;
-  line-height: 1.05;
+  font-size: var(--type-mantra-size);
+  font-weight: var(--type-mantra-weight);
+  line-height: var(--type-mantra-lh);
   /* the letters' own head (the mark over the Om) rises past the line box, so the eyebrow needs room */
   padding-top: 0.25em;
   color: var(--section-accent);
@@ -235,7 +232,7 @@
   border-radius: 50%;
   background: none;
   color: var(--section-ink-2);
-  font: 700 1.125rem / 1 var(--font-devanagari);
+  font: var(--type-mantra-weight) var(--type-syllable-size) / 1 var(--font-devanagari);
   cursor: pointer;
   transition: border-color var(--dur-quick) var(--ease-calm), color var(--dur-quick) var(--ease-calm), background-color var(--dur-quick) var(--ease-calm);
 }
@@ -278,7 +275,7 @@
 .mantra-mandala__meaning-sa {
   color: var(--ochre);
   font-family: var(--font-devanagari);
-  font-size: 1.15em;
+  font-size: var(--type-hindi-beside);
 }
 
 /* A reading rises a little as it comes in (still, with reduced motion) */
