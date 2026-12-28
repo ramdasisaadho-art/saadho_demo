@@ -15,12 +15,24 @@
   width: calc(100% + var(--end, 0px));
   max-width: none;
   /* A soft edge goes along with the brush, slanting as the brush is held */
-  mask: linear-gradient(97deg, #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
+  mask: linear-gradient(var(--stroke-side, 97deg), #000 42%, transparent 58%) var(--stroke-hidden, 100%) 0 / 250% 100% no-repeat;
   transition: mask-position var(--stroke-takes, 1.5s) var(--ease-calm);
 }
 
+/* From right to left */
+.big-stroke[data-way='left'] {
+  --stroke-side: 277deg;
+  --stroke-hidden: 0%;
+  --stroke-seen: 100%;
+  padding-inline: var(--end, 0px) 0;
+}
+
+.big-stroke[data-way='left'] > .big-stroke__paint {
+  margin-left: calc(-1 * var(--end, 0px));
+}
+
 .is-here > .big-stroke.is-painted > .big-stroke__paint {
-  mask-position: 0 0;
+  mask-position: var(--stroke-seen, 0%) 0;
 }
 
 /* Reduced motion: it is there */

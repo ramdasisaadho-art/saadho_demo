@@ -17,9 +17,11 @@ const MOST_RISE = 38;
  * rises    how much higher it ends than it began, as a share of its height;  bends: how far its middle lies over that line, the same.
  *          (It rises no more than MOST_RISE, px: a high one would leave its first words on the paper)
  * lifts    how slanting it leaves the paper: how much sooner its lower edge does, as a share of its height
+ * leans    1: its upper edge begins first and leaves last, as when a right hand draws to the right; -1: its lower edge does
+ * solid    true: closed and even up to `full`, without a hair to be seen; and then its hairs part in a few broad tufts
  * Gives (x, y) => [how much paint lies there, how much of that is its dried rim], each 0 to 1.
  */
-export function bigStroke({ width, height, full, seed, wet = 1, rises: rise = 0, bends = 0, lifts = 0.3 }) {
+export function bigStroke({ width, height, full, seed, wet = 1, rises: rise = 0, bends = 0, lifts = 0.3, leans = 1, solid = false }) {
   const noise = noiseOf(seed);
   const rises = Math.min(rise, MOST_RISE / height);
   const slack = Math.abs(rises) + Math.abs(bends) * 0.6;
@@ -39,6 +41,20 @@ export function bigStroke({ width, height, full, seed, wet = 1, rises: rise = 0,
     };
   };
 
+  /** What is there when it is solid: nothing but paint, and past `full` its hairs, each for as long as it has some. */
+  const closedAt = (x, y, v, hair, inside) => {
+    const tooth = noise(x / 3.2 + 700, y / 1.1) * 0.6 + noise(x / 1.2 + 800, y / 1.2) * 0.4 - 0.5;
+    const shape = ramp(inside + 0.4 * tooth, -0.5, 0.7);
+    const rim = 0.55 * Math.exp(-(((inside - 1.2) / 1.6) ** 2)) * ramp(noise(x / 60 + 900, y / 40), 0.2, 0.8);
+    // (a little later above than below)
+    const from = full + 0.2 * (width - full) * (0.5 - 0.5 * v);
+    if (x <= from) return [shape, rim];
+    const gone = clamp((x - from) / (width - Math.min(height * lifts, (width - full) * 0.45) * (0.5 + 0.5 * v) - from));
+    const holds = 0.28 * noise(hair / 40 + 300, x / 700) + 0.38 * noise(hair / 13 + 400, x / 640) + 0.26 * noise(hair / 4.6 + 500, x / 560) + 0.08 * noise(hair / 1.6 + 600, x / 420);
+    const lies = ramp(holds + (0.05 + 0.24 * gone) * tooth - (0.12 + 0.26 * ramp(gone, 0, 0.34) + 0.36 * gone ** 1.5 + 0.3 * ramp(gone, 0.75, 1)), -0.03, 0.06);
+    return [shape * lies, rim * (1 - gone)];
+  };
+
   let column = NaN;
   let hand;
   return (x, y) => {
@@ -50,9 +66,10 @@ export function bigStroke({ width, height, full, seed, wet = 1, rises: rise = 0,
     // A hair keeps its place in the brush, however broad that lies
     const hair = v * most;
     // Set down round, and a little slanting, as a brush held in the right hand is
-    const begins = nose * (1 - Math.max(0, 1 - Math.abs(v) ** 2.4) ** (1 / 2.4)) + nose * 0.55 * clamp(0.5 + 0.5 * v) ** 1.5 + 2.2 * (noise(hair / 19, 40) - 0.5) + 0.8 * (noise(hair / 3, 41) - 0.5);
+    const begins = nose * (1 - Math.max(0, 1 - Math.abs(v) ** 2.4) ** (1 / 2.4)) + nose * 0.55 * clamp(0.5 + 0.5 * v * leans) ** 1.5 + 2.2 * (noise(hair / 19, 40) - 0.5) + 0.8 * (noise(hair / 3, 41) - 0.5);
     const inside = Math.min(x - begins, reach - Math.abs(off));
     if (inside < -1) return NONE;
+    if (solid) return closedAt(x, y, v * leans, hair, inside);
 
     // How much each hair holds: in broad tufts, in fine ones, and one by one
     const tuft = noise(hair / 34 + 300, x / 700);
