@@ -111,6 +111,31 @@
   animation-play-state: var(--runs);
 }
 
+/* And it asks for a press: as from one (PlayRing.jsx) a ripple goes out from it, three times. Then there is only the light, for who reads */
+.play-ring__invite::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--lamp);
+  border-radius: inherit;
+  opacity: 0;
+}
+
+.play-ring:not(.is-begun) .play-ring__invite::after {
+  animation: play-ring-asks calc(4 * var(--dur-settle)) var(--ease-calm) var(--dur-settle) 3 var(--runs);
+}
+
+@keyframes play-ring-asks {
+  0% {
+    opacity: 0.9;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    scale: calc(1 + 0.6 * var(--motion));
+  }
+}
+
 /* Nothing runs where it isn't seen */
 .play-ring.is-away,
 [inert] .play-ring {

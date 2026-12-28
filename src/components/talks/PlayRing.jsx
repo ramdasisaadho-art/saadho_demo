@@ -21,7 +21,7 @@ const RIPPLE = { opacity: [0.9, 0.5, 0], scale: ['1', 'calc(1 + 0.32 * var(--mot
 export function PlayRing({ film, of, words, onPress, className, ref, Face: own }) {
   const Face = useIconDesign('reader') ?? own;
   const { isOn, isPlaying, isWaiting, isOver, second } = film;
-  const mode = isOver ? 'stopped' : isPlaying ? 'playing' : isOn || second > 0 ? 'paused' : 'ready';
+  const mode = isOver ? 'stopped' : isPlaying ? 'playing' : isOn ? 'paused' : 'ready';
   const ring = useRef(null);
   const ripples = useRef([]);
   const turn = useRef(0);
@@ -42,7 +42,7 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face: own }
       ref={ref}
       className={cx(
         'play-ring',
-        (isOn || isOver || second > 0) && 'is-begun',
+        (isOn || isOver) && 'is-begun',
         isPlaying && 'is-playing',
         isWaiting && 'is-waiting',
         isOver && 'is-over',

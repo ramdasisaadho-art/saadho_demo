@@ -9,18 +9,18 @@ const MOST_GUESSED = 0.5;
  * at: the second to begin at, if not where it was left
  * Returns:
  *   film       the props of its <Film> (useTalkFilm)
- *   second     where it is, or will begin; null at its beginning
- *   isOn       the player is there
+ *   is         what it does, in one word (phases.js); the four that follow say the same of it
+ *   isOn       it was pressed: it comes, plays or is paused
  *   isPlaying  it runs just now
  *   isWaiting  it was asked to, and can't yet
  *   isOver     it was seen to its end, and nothing has been pressed since
- *   play(at), pause(), subtitles(shown): useFilm's
+ *   second     where it is, or will begin; null at its beginning
+ *   hasPlayer  the player is there, seen or not
+ *   play(at), pause(), ready(at), holdBack(is), subtitles(shown): useFilm's
  *   clock()    the exact second, for what moves with it: to be asked in each frame
  */
 export function usePlaying(talk, at) {
   const [heard, hear] = useState(null);
-  const [isPlaying, setPlaying] = useState(false);
-  const [isWaiting, setWaiting] = useState(false);
   const told = useRef({ second: 0, when: 0, runs: false });
   const clock = useCallback(() => {
     const { second, when, runs } = told.current;
@@ -31,16 +31,15 @@ export function usePlaying(talk, at) {
       told.current = { ...told.current, second, when: performance.now() };
       hear(Math.floor(second));
     },
-    onPlaying(runs) {
-      told.current = { second: clock(), when: performance.now(), runs };
-      setPlaying(runs);
-    },
-    onWaiting: setWaiting,
   });
-  const { on, isOver, play: start, pause, subtitles } = film.film;
+  const { is, on, begun, isOver, isWaiting, hasPlayer, play: start, pause, ready, holdBack, subtitles } = film.film;
+  const isPlaying = is === 'plays';
   useEffect(() => {
-    if (!on) hear(null);
-  }, [on]);
+    told.current = { second: clock(), when: performance.now(), runs: isPlaying };
+  }, [isPlaying, clock]);
+  useEffect(() => {
+    if (!hasPlayer) hear(null);
+  }, [hasPlayer]);
   const play = useCallback(
     (from) => {
       if (from !== undefined) {
@@ -51,6 +50,24 @@ export function usePlaying(talk, at) {
     },
     [start],
   );
-  // Whoever plays it, the still's own sign too, says so here first: the words go there at once
-  return { film: { ...film, film: { ...film.film, play } }, isOn: on, second: (on ? heard : null) ?? (film.from || null), isPlaying: on && isPlaying, isWaiting: on && isWaiting, isOver, play, pause, subtitles, clock };
+  // Whoever plays it, the still's own sign too, says so here first: the words go there at once. A film that was to begin somewhere and wasn't
+  // let begins there by that sign too
+  const asked = begun ? null : heard;
+  const playStill = useCallback((from) => play(asked ?? from), [play, asked]);
+  return {
+    film: { ...film, film: { ...film.film, play: playStill } },
+    is,
+    isOn: on,
+    isPlaying,
+    isWaiting,
+    isOver,
+    second: (hasPlayer ? heard : null) ?? (film.from || null),
+    hasPlayer,
+    play,
+    pause,
+    ready,
+    holdBack,
+    subtitles,
+    clock,
+  };
 }

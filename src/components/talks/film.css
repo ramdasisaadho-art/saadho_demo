@@ -1,8 +1,7 @@
 /* A talk's film (Film.jsx), over its still. A card may set the sign's light (--sign-light), its size
    (--sign), where it stands (--sign-left, --sign-right, --sign-bottom), how far it is drawn from there (--sign-to) and what it is made of
    (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is), and lift it over what lies on the still
-   (--sign-over, a z-index). It may leave the still in sight until the film itself is seen (--film-waits: 0), and say how slowly
-   that comes up out of it (--film-comes) */
+   (--sign-over, a z-index), and say how slowly the film comes up out of its still (--film-comes) */
 .film__play {
   position: absolute;
   z-index: var(--sign-over, auto);
@@ -63,18 +62,31 @@
   border-radius: inherit;
 }
 
-.film:is(.is-on, .is-over) .film__play {
+/* The film comes up over it */
+.film:is(.has-begun, .is-over) .film__play {
   visibility: hidden;
+  transition: visibility 0s var(--film-comes, var(--dur-slow));
+}
+
+/* Pressed, it says as long as it takes that the film is on its way */
+.film.is-on:not(.has-begun) .film__sign {
+  animation: film-comes calc(2 * var(--dur-bloom)) var(--ease-tone) var(--dur) infinite alternate;
+}
+
+@keyframes film-comes {
+  to {
+    opacity: calc(0.4 * var(--sign-light, 1));
+  }
 }
 
 /* The player lies on the still in one cell, and not by position: absolute. Safari's engine often gives an absolute frame
    that is added after a press no size at all: the film is heard and not seen (December 2026) */
-.film.is-on {
+.film:has(> .film__frame) {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
-.film.is-on > :is(picture, .film__frame) {
+.film > :is(picture, .film__frame) {
   grid-area: 1 / 1;
   min-width: 0;
   min-height: 0;
@@ -86,18 +98,15 @@
   height: 100%;
   border: 0;
   background: var(--shade);
-  opacity: var(--film-waits, 1);
+  /* Its still is seen until the film plays, and so long a press is the still's: nothing of what YouTube shows as it loads, or isn't let begin */
+  opacity: 0;
+  pointer-events: none;
   transition: opacity var(--film-comes, var(--dur-slow)) var(--ease-tone);
 }
 
 .film.has-begun > .film__frame {
   opacity: 1;
-}
-
-@starting-style {
-  .film__frame {
-    opacity: 0;
-  }
+  pointer-events: auto;
 }
 
 /* Without script the title leads to the talk */

@@ -15,9 +15,9 @@ const NONE = [];
  * The theater over a page with other talks: the sheet of a talk's own page (../read/, "The room"), given the film of a
  * card or a row. What that page has in its HTML is fetched here, and the film is lifted another way (inTopLayer.js); all else is the same.
  * talk; playing: its film (usePlaying);  box: a ref to what is lifted;  door: useTheater's
- * asked: { q, at }, the words that were searched for, or null;  isIn: it is open, or is to be;  onUp(isUp): the film has been lifted, or is home
+ * asked: { q, at }, the words that were searched for, or null;  isIn: it is open, or is to be
  */
-export default function Theater({ talk, playing, box, door, asked, isIn, onUp }) {
+export default function Theater({ talk, playing, box, door, asked, isIn }) {
   const { words, features } = useTalksContext();
   const { said, isLost } = useSaid(talk, isIn);
   const { share, panel } = useSharing(talk);
@@ -34,7 +34,7 @@ export default function Theater({ talk, playing, box, door, asked, isIn, onUp })
     words: { ...reading.words, title: `${words.theater.name}: ${talk.title}` },
     text: { ...reading.text, isLost },
     talk,
-    page: useMemo(() => ({ film: box, lifts: inTopLayer(onUp) }), [box, onUp]),
+    page: useMemo(() => ({ film: box, lifts: inTopLayer }), [box]),
   };
   const sentences = useSentences(given);
   return createPortal(

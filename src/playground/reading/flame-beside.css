@@ -29,7 +29,7 @@
     opacity var(--dur-bloom) var(--ease-tone);
 }
 
-.is-playing .flame-beside__flame {
+[data-phase='plays'] .flame-beside__flame {
   scale: 1;
   opacity: 1;
 }

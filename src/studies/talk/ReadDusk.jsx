@@ -58,7 +58,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
   const hold = useRef(null);
   const close = useRef(null);
   const evening = useEvening({ sheet, place, film: page.film });
-  const isEvening = evening.is === 'evening';
+  const isEvening = evening.isOpen;
   // The words are drawn as one comes near what opens them, and stay
   const [isDrawn, setDrawn] = useState(false);
   const draw = () => setDrawn(true);
@@ -71,7 +71,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
 
   const open = () => {
     const byKeys = opener.current.matches(':focus-visible');
-    const isNew = evening.is === 'day';
+    const isNew = evening.is === 'shut';
     draw();
     evening.fall();
     focusFirst(byKeys);
@@ -207,7 +207,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
             <PenIcon name="close" />
           </button>
           <div className={cx('read-dusk__words no-bar', isTurning && 'is-turning')} ref={room}>
-            {pieces && (isDrawn || evening.is !== 'day') && (
+            {pieces && (isDrawn || evening.is !== 'shut') && (
               <DuskWords
                 key={text.language}
                 ref={list}

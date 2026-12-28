@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react';
+import { phaseOf } from '../../phases.js';
 import { marksIn } from '../piecesOf.js';
 import { useEvening } from './useEvening.js';
 import { useKeysBack } from './useKeysBack.js';
@@ -9,12 +10,13 @@ const NONE = new Map();
  * What every sheet for reading has in common, whatever it looks like: the talk's film lifted onto it from the page and
  * back (useEvening), the word looked for, the other language, and the keyboard. It is opened from its door on the page.
  * given:    all that a design of `read` is given (README.md), with what the door hands on (Doored.jsx): `sentences`, and
- *           `door`, { button: its button, pressed: { byKeys }, new with each press, setOpen(boolean) }. Where the page itself
- *           says when one leaves (the browser's Back does), also { onLeave(byKeys): it is asked to, left: { byKeys }, new each time it does }
+ *           `door`, { button: its button, pressed: { byKeys }, new with each press, tell(is): where the sheet is just now (THEATER in
+ *           ../../phases.js) }. Where the page itself says when one leaves (the browser's Back does), also { onLeave(byKeys): it is asked to,
+ *           left: { byKeys }, new each time it does }
  * opened(): the sheet has just been opened;  toNow(): one goes back to what is being said (a press on a sentence does)
  * keys:     { ArrowDown: () => … }, more keys while it is open
  * comes:    who comes from a search (`asked`) finds it open, at the words they came for; not where the page says when one leaves: it says when it opens too
- * Returns what ReadingSheet draws with, and the design.
+ * Returns what ReadingSheet draws with, and the design; phase: what one sees just now (../../phases.js), which its light and its ring follow.
  */
 export function useReadingSheet(given, { opened, toNow, keys: more, comes = false } = {}) {
   const { film, find, page, asked, sentences, door } = given;
@@ -33,15 +35,31 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   const place = useRef(null);
   const hold = useRef(null);
   const evening = useEvening({ sheet, place, film: page.film, lifts: page.lifts });
-  const isOpen = evening.is === 'evening';
-  const { button, pressed, left, setOpen, onLeave } = door;
+  const { is, isOpen } = evening;
+  const phase = phaseOf(is, film.is);
+  const { button, pressed, left, tell, onLeave } = door;
   useLayoutEffect(() => {
-    setOpen(isOpen);
-    return () => setOpen(false);
-  }, [isOpen, setOpen]);
+    tell(is);
+    return () => tell('shut');
+  }, [is, tell]);
+
+  // On its way, there or home, a film doesn't begin: nobody is to hear a picture that is still flying. One that plays goes on
+  const { holdBack, ready } = film;
+  const flies = is === 'opens' || is === 'leaves';
+  useLayoutEffect(() => {
+    if (!flies) return undefined;
+    holdBack(true);
+    return () => holdBack(false);
+  }, [flies, holdBack]);
+  // At rest its player comes, unseen: so one press is enough (../../useFilm.js)
+  const isAtRest = phase === 'still';
+  const begins = useEffectEvent(() => film.second ?? 0);
+  useEffect(() => {
+    if (isAtRest) ready(begins());
+  }, [isAtRest, ready]);
 
   const open = (byKeys = false) => {
-    const isNew = evening.is === 'day';
+    const isNew = is === 'shut';
     evening.fall();
     if (!sheet.current) return; // it has gone in the same moment (useEvening.js)
     hold.current.focus({ preventScroll: true, focusVisible: byKeys });
@@ -112,5 +130,5 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
   }, [isOpen]);
 
   const onFocus = useKeysBack({ film: page.film, isOpen, isThere: film.isOn, first: (focusVisible = Boolean(pressed?.byKeys)) => hold.current.focus({ preventScroll: true, focusVisible }) });
-  return { given, pieces, now, marks, looked, isFinding, sheet, place, hold, onFocus, evening, isOpen, leave: askToLeave, goOn, press };
+  return { given, pieces, now, marks, looked, isFinding, sheet, place, hold, onFocus, phase, isOpen, leave: askToLeave, goOn, press };
 }
