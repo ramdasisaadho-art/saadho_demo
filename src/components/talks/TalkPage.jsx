@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { arrives } from '#components/arrive/arrives.js';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -139,7 +140,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
         </div>
       )}
       {ask && (
-        <section className="talk-page__ask" hidden={isAlone}>
+        <section className="talk-page__ask" ref={arrives} hidden={isAlone}>
           <QuestionMark invitation />
           <h2 className="t-heading">{words.talk.question}</h2>
           <FormButton form={ask} label={words.talk.ask} />

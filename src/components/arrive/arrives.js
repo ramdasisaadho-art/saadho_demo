@@ -1,5 +1,5 @@
 import { ms, token } from '#lib/motion.js';
-import { beStill, isStill, onItsWay } from './onItsWay.js';
+import { beStill, hurry, isStill, onItsWay } from './onItsWay.js';
 import './arrive.css';
 
 /*
@@ -24,25 +24,45 @@ import './arrive.css';
   lets go of a thing that has arrived, with nothing left on it. Only what lies wholly below the screen as script comes to it ever waits,
   so what the built page shows stays as it is, and without script, and in print, all is there.
 
-  One who hurries on is not kept waiting: the faster row follows row, the quicker each comes, and only a few wait for each other. After a
-  leap (Back, a jump to a year, the end of the page) all is simply there; so is what the keyboard comes to.
+  One who hurries on is not kept waiting: the faster row follows row, the quicker each comes, and only a few wait for each other. One who
+  flies by sees all of it there, until they slow down. After a leap (Back, a jump to a year, the end of the page) all is simply there; so is
+  what the keyboard comes to.
+
+  What is put in where one is looking (what a search finds, letter by letter) is there at once with `arrives`. With `arrivesHere` it comes
+  too, in the same order and quicker. Not for what the built page has: that would go, and come again.
 */
 
-// The line that is crossed, from the foot of the screen, and how far up the region over it goes: further than any page, so that what one
-// flies past counts too
-const REGION = '1000000px 0px -4% 0px';
-// A step of the page this large, as a share of the screen, is a leap and no scrolling
+// The line that is crossed, as a share of the screen from its foot, or from the phone's bottom bar: what comes is to be seen over that
+const LINE = 0.04;
+// How far up the region over it goes, in px: further than any page, so that what one flies past counts too
+const FAR = 1000000;
+// A step of the page this large, as a share of the screen, is a leap and no scrolling; as much within about this time, and one flies by
 const A_LEAP = 0.6;
+const FLIES_MS = 200;
 // From one to the next, in --stagger, and how many at most wait for each other
 const STEP = 3;
 const AT_MOST = 3;
-// Rows that come less than this apart take as much less time to arrive, down to a share of it
+// Rows that come less than this apart take as much less time to arrive, down to a share of it; what is put in where one looks, never more
+// than this much
 const AT_EASE_MS = 400;
 const QUICKEST = 0.35;
+const PUT_IN = 0.6;
 
 const waiting = new Set();
+// Those that were put in where one looks (arrivesHere)
+const here = new WeakSet();
 let watcher = null;
 let cameAt = -Infinity;
+// How far one has gone just now, and when that was
+let went = 0;
+let wentAt = 0;
+const goneBy = (now) => went * Math.exp((wentAt - now) / FLIES_MS);
+const flies = () => goneBy(performance.now()) > window.innerHeight * A_LEAP;
+
+function waits(el) {
+  waiting.add(el);
+  el.dataset.below = el.querySelector('[data-lights], [data-rises]') ? 'parts' : 'whole';
+}
 
 /** It waits no longer. */
 function isThere(el) {
@@ -68,35 +88,43 @@ function comes(el, after, pace) {
 function noticed(entries) {
   const reached = [];
   for (const { target, isIntersecting, boundingClientRect: at } of entries) {
-    if (isIntersecting && waiting.has(target)) reached.push({ target, at });
-    // It was there before script came, or was put in where one looks
-    else if (isIntersecting) watcher.unobserve(target);
-    else {
-      waiting.add(target);
-      target.dataset.below = target.querySelector('[data-lights], [data-rises]') ? 'parts' : 'whole';
+    if (waiting.has(target)) {
+      if (isIntersecting) reached.push({ target, at });
     }
+    // It was there before script came, or was put in where one looks
+    else if (at.top < window.innerHeight) watcher.unobserve(target);
+    else waits(target);
   }
   if (!reached.length) return;
-  const now = performance.now();
-  const pace = Math.max(QUICKEST, Math.min(1, (now - cameAt) / AT_EASE_MS));
-  cameAt = now;
   // Found far into the screen, or over it, they weren't scrolled to
-  const leapt = isStill() || reached.some(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
+  const far = reached.filter(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
+  const leapt = isStill() || flies() || far.some(({ target }) => !here.has(target));
+  const now = performance.now();
+  const pace = Math.max(QUICKEST, Math.min(far.length ? PUT_IN : 1, (now - cameAt) / AT_EASE_MS));
+  cameAt = now;
+  if (pace < 1) hurry(1 / pace);
   reached
     .sort((a, b) => a.at.top - b.at.top || a.at.left - b.at.left)
     .forEach(({ target }, i) => (leapt || target.contains(document.activeElement) ? isThere(target) : comes(target, Math.min(i, AT_MOST), pace)));
 }
 
 function watch() {
-  watcher = new IntersectionObserver(noticed, { rootMargin: REGION });
+  const line = Math.round(window.innerHeight * LINE) + (document.querySelector('.tabbar')?.offsetHeight ?? 0);
+  watcher = new IntersectionObserver(noticed, { rootMargin: `${FAR}px 0px -${line}px 0px` });
   let was = window.scrollY;
   // The page's own leaps are told of before they are drawn, sooner than by the observer
   window.addEventListener(
     'scroll',
     () => {
       const y = window.scrollY;
-      if (Math.abs(y - was) > window.innerHeight * A_LEAP) allThere();
+      const now = performance.now();
+      const by = Math.abs(y - was);
+      const isLeap = by > window.innerHeight * A_LEAP;
+      went = isLeap ? 0 : goneBy(now) + by;
+      wentAt = now;
       was = y;
+      if (isLeap) allThere();
+      else if (flies()) hurry(1 / QUICKEST);
     },
     { passive: true },
   );
@@ -108,6 +136,16 @@ export function arrives(el) {
   if (!watcher) watch();
   watcher.observe(el);
   return () => isThere(el);
+}
+
+/** …and one that comes too where one is looking. */
+export function arrivesHere(el) {
+  const ends = arrives(el);
+  if (!ends) return undefined;
+  here.add(el);
+  // Before it is drawn
+  waits(el);
+  return ends;
 }
 
 /**

@@ -79,8 +79,8 @@
 .find-daybreak__dawn {
   position: absolute;
   inset: 0 0 -400px;
-  /* What goes on over the painting, and under it */
-  background: linear-gradient(var(--night) var(--sun), var(--paper) 0);
+  /* What goes on over the painting, and under it; behind it, until it comes up, a dusk in its own colour */
+  background: linear-gradient(var(--night) calc(var(--sun) - 0.4 * var(--tall)), var(--tint, var(--paper-3)) var(--sun), var(--paper) calc(var(--sun) + 0.34 * var(--tall)));
   translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
   transition: translate var(--sky);
 }
@@ -120,6 +120,13 @@
   height: var(--tall);
   translate: -49.5% 0;
   mask-image: linear-gradient(transparent, #000 40px);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* Until the whole of it is there (dawn.js) */
+:root[data-dawns] .find-daybreak__dawn img {
+  opacity: 0;
+  transition: none;
 }
 
 .find-daybreak__dawn::after {

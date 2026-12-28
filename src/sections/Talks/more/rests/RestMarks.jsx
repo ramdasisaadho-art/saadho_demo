@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { arrives } from '#components/arrive/arrives.js';
 import { TimeHead } from '../TimeHead.jsx';
 import { nameOf } from './steps.js';
 import './rest-marks.css';
@@ -30,7 +31,7 @@ export function RestMarks({ talks, at, rested, times }) {
   return (
     <div ref={all} aria-hidden="true">
       {here.map((one) => (
-        <TimeHead key={one} name={nameOf(talks[one - at].published.slice(0, 7))} className="rest-mark" data-at={one - at} />
+        <TimeHead key={one} ref={arrives} name={nameOf(talks[one - at].published.slice(0, 7))} className="rest-mark" data-at={one - at} />
       ))}
     </div>
   );

@@ -27,6 +27,8 @@
   width: calc(var(--row) * 16 / 9);
   margin-left: calc(var(--cut) * var(--left) * -1);
   clip-path: inset(0px calc(var(--cut) * (1 - var(--left))) 0px calc(var(--cut) * var(--left)) round 10px);
+  /* The picture's own colour, until it comes up in it */
+  background: var(--tint, var(--paper-3));
 }
 
 /* The cut has the corners. Up in the theater the film has its own (theater/inTopLayer.js) */

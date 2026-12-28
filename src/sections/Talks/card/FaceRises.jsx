@@ -9,7 +9,7 @@ import './face-rises.css';
  */
 export function FaceRises({ face, shut, read, tells, children }) {
   return (
-    <div className="face-rises face__moves">
+    <div className="face-rises face__moves" data-lights="1">
       {children}
       <div className="face-rises__slot">
         <div className="face-rises__words" inert={!face.isOpen}>

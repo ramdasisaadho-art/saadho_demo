@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { allThere } from '#components/arrive/arrives.js';
 import { goBack, takePlace } from '#lib/keptPlace.js';
 import { laidIn } from '#lib/laidIn.js';
 import { px } from '#lib/motion.js';
@@ -43,6 +44,11 @@ export function useFindsPlace({ finds, fromBar, view, asked, place, films }) {
     else films.current.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [finds, fromBar, view, place, films]);
 
+  // The list comes back by its own light, with all that is in sight of it
+  useLayoutEffect(() => {
+    if (!finds) allThere();
+  }, [finds]);
+
   // Other words, written while one was further down in what was found: that begins anew
   const last = useRef(asked);
   useLayoutEffect(() => {
@@ -70,7 +76,7 @@ const underHeader = () => px('--nav-h') + UNDER;
 /** Goes there, or as soon as the page is long enough. Returns what stops it. */
 function goTo(y) {
   window.scrollTo({ top: y, behavior: 'instant' });
-  return Math.abs(window.scrollY - y) > 1 ? goBack(y) : null;
+  return Math.abs(window.scrollY - y) > 1 ? goBack(y, allThere) : null;
 }
 
 /** To where it is laid, whatever moves it just now (a sky that goes down). */

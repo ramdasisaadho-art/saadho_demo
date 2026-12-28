@@ -74,6 +74,8 @@
   flex: none;
   overflow: hidden;
   border-radius: var(--r-md);
+  /* The still comes up by light in it (data-lights) */
+  background: var(--tint, var(--paper-3));
   transform-origin: 0 0;
   /* On its way back it lets the words go first */
   transition:

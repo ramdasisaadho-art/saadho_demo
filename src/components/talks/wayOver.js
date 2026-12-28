@@ -1,3 +1,4 @@
+import { allThere } from '#components/arrive/arrives.js';
 import { isPlainClick } from '#lib/links.js';
 import { px } from '#lib/motion.js';
 import { restUnseen, wake } from './restUnseen.js';
@@ -44,6 +45,8 @@ const press = (e) => {
   // (A card has links to its subjects too)
   if (!link || !/\/talks\/[^/]+$/.test(link.pathname) || !isPlainClick(e)) return;
   const next = link.closest('[data-next]');
+  // The browser is about to take its picture of the page: nothing in it is half on its way
+  allThere();
   letGoOver(next.querySelector('[data-becomes-film]') ?? next.querySelector('.talk-still'), link.pathname);
   restUnseen(document.querySelectorAll('[data-next]'));
 };

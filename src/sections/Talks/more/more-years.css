@@ -114,3 +114,10 @@
   --pen: 14px;
   padding-inline: 10px;
 }
+
+/* Without script the name only says it */
+@media (scripting: none) {
+  .more-years__open .pen-icon {
+    display: none;
+  }
+}

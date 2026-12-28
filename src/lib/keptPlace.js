@@ -20,12 +20,13 @@ export function takePlace() {
   return y;
 }
 
-/** Goes to a place once the page is long enough for it, unless the reader moves first. Returns what stops it. */
-export function goBack(y) {
+/** Goes to a place once the page is long enough for it, unless the reader moves first; there(): called as it is there. Returns what stops it. */
+export function goBack(y, there) {
   const ends = new AbortController();
   const go = () => {
     if (document.documentElement.scrollHeight < y + window.innerHeight) return;
     window.scrollTo({ top: y, behavior: 'instant' });
+    there?.();
     ends.abort();
   };
   const watch = new ResizeObserver(go);

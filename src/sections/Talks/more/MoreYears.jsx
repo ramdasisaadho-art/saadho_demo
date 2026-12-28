@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { arrives } from '#components/arrive/arrives.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { useOpens } from '#lib/hooks.js';
@@ -35,6 +36,7 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
             {chapter && (
               <TimeHead
                 as="h2"
+                ref={arrives}
                 name={timeInWords(chapter.time)}
                 className="more-years__name"
                 data-part="more"

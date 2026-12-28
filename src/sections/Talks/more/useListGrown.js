@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { allThere } from '#components/arrive/arrives.js';
 
 const firstLink = (article) => article?.querySelector('a, button');
 
@@ -29,6 +30,7 @@ export function useListGrown(within, count, moves) {
     asked.current = null;
     if (way === 'newer') window.scrollBy({ top: now[count - had].getBoundingClientRect().top - top, behavior: 'instant' });
     if (begins) within.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (way !== 'older') allThere();
     if (way !== 'again' && !bySelf) firstLink(now[{ older: had, newer: count - had - 1, begin: 0 }[way]])?.focus({ preventScroll: true });
     if (way === 'older' || way === 'begin') moves?.current?.comes([...now].slice(way === 'older' ? had : 0), way);
   });
