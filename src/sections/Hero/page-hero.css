@@ -36,8 +36,13 @@
   color: var(--on-dark);
 }
 
-:where([data-opening~='words']) .hero {
+:where([data-opening~='words'], [data-opening~='place']) .hero {
   --arrive-play: paused;
+}
+
+/* They may still be moved by what comes under them */
+:where([data-opening~='place']) .hero__copy {
+  opacity: 0;
 }
 
 /* ---------- The scene ---------- */

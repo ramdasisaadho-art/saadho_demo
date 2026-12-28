@@ -5,12 +5,13 @@
   Hero.astro writes this into the page itself, just after the hero, so it runs before the first paint, long
   before React. Without script nothing waits, and a photograph that is there already doesn't either.
 
-  What is still waiting stands on <html>, data-opening="words scene facts":
+  What is still waiting stands on <html>, data-opening="words scene facts", or place:
     words   the title's own face, briefly; with reduced motion they are simply there
     scene   the photograph
     facts   where the browser completes them (Satsang's: the next one's day), which says so by
-            <script data-completed>. The words wait for that as well where they would else be seen to move: on a
-            narrow screen a fact may take another row, and does so for the time where the reader is, outside India
+            <script data-completed>
+    place   the words and the facts both, where a fact completed may take another row and move the words over it:
+            on a narrow screen, outside India, whose reader is told the time where they are
 */
 
 {
@@ -41,10 +42,10 @@
   // the whole list, the browser fetches the Hindi face too, and the title waits for it
   const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(title);
   const letters = document.fonts.load(`${fontStyle} ${fontWeight} ${fontSize} ${fontFamily.split(',')[0]}`, title.textContent);
-  if (mayMove) wait('words', Promise.all([letters, completed]), FACTS_MS);
+  if (mayMove) wait('place', Promise.all([letters, completed]), FACTS_MS);
   else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) wait('words', letters, WORDS_MS);
 
   if (photo && !photo.complete) wait('scene', photo.decode());
-  if (completed) wait('facts', completed, FACTS_MS);
+  if (completed && !mayMove) wait('facts', completed, FACTS_MS);
   tell();
 }
