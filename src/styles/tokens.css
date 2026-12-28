@@ -53,12 +53,12 @@
      And beside a role: strong (a small word you act on, a field's name), hindi (a passage in
      Devanagari). */
 
-  /* The faces. Changing typeface: --font-serif with its axes here, and the roles' weights
-     below. Hindi words among English ones (a talk's title) are in the serif made for them, last
+  /* The faces (--face-…: styles/faces.js: Literata, Newsreader, Plus Jakarta Sans, Noto Serif Devanagari).
+     Changing typeface: there, --font-serif with its axes here, and the roles' weights below. Hindi words among English ones (a talk's title) are in the serif made for them, last
      before the generic one, so it is asked only for the letters the others lack. */
-  --font-serif: 'Literata', 'Iowan Old Style', Georgia, 'Noto Serif Devanagari', serif;
+  --font-serif: var(--face-serif), 'Iowan Old Style', Georgia, var(--face-devanagari), serif;
   /* Italics: always Newsreader's, wherever the page sets one (the closing's accent line) */
-  --font-italic: 'Newsreader', var(--font-serif);
+  --font-italic: var(--face-italic), var(--font-serif);
   /* The serif's own variation axes, so changing typeface is one edit (with --font-serif).
      Literata has weight and optical size only, so `normal`; optical size stays automatic
      (font-optical-sizing in base.css). */
@@ -66,12 +66,12 @@
   /* The hero title's own axes: a separate token, because a font with axes would join them
      with commas, and a comma-joined var() breaks on `normal`. */
   --serif-axes-display: normal;
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--face-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   /* Sacred lines in Devanagari (a mantra, an invocation): the serif has none, so a serif made
      for it, whose light weight sits with the serif's lightest. The browser
-     fetches its files (about 65KB a weight) only where such a line shows. It leads the
+     fetches its file (127KB) only where such a line shows. It leads the
      stack: after the serif, the generic `serif` would answer first with a system face */
-  --font-devanagari: 'Noto Serif Devanagari', var(--font-serif);
+  --font-devanagari: var(--face-devanagari), var(--font-serif);
 
   /* The scale. Small steps sit a major second apart (×1.125, rounded to whole pixels)
      around the 17px body: close steps, because a quiet page tells things apart by voice
