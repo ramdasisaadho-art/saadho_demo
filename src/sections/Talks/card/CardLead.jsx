@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { FaceCard, FaceTitle } from './FaceCard.jsx';
 import { FaceRises } from './FaceRises.jsx';
 import { FaceSays } from './FaceSays.jsx';
@@ -12,7 +13,7 @@ import './card-lead.css';
  * first words lies on the other half of the paper, as on two pages of an open book. Narrower, it is a card like the
  * others, with a larger title. Its way into the theater says its name.
  */
-export function CardLead({ soon, ...props }) {
+export const CardLead = memo(function CardLead({ soon, ...props }) {
   const face = useFace(props);
   const { way, theater, ...given } = useWayOn(face, { isNamed: true });
   return (
@@ -26,4 +27,4 @@ export function CardLead({ soon, ...props }) {
       {theater}
     </FaceCard>
   );
-}
+});

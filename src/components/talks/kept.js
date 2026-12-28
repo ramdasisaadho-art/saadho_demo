@@ -19,12 +19,10 @@ const own = stored('saadho-talks', (found) => ({ ...NOTHING, ...found }));
 const { read } = own;
 const keep = (change) => own.write({ ...read(), ...change });
 
-// TODO(perf, mid): everyone who asks is told of every change. A film that plays writes its second every 4 seconds (leftAt), and
-// the whole talks page is drawn again each time, for useTalksPage.js asks too, and so does each card (useTalkFilm.js): 22 ms of script
-// with 200 cards, and as many `storage` listeners. Let one ask for a part, useKept((kept) => kept.at[id]), which is only told when that
-// changes, with one `storage` listener for all; the page itself needs `saved`, and `at` only of the last one watched.
-/** What is remembered, as it changes; nothing in the built page. */
-export const useKept = () => useSyncExternalStore(own.follow, read, () => NOTHING);
+const all = (kept) => kept;
+/** What is remembered, as it changes; nothing in the built page. pick(kept): the part one asks for, useKept((kept) => kept.saved): one is
+    told only when that is another. It gives what is kept itself or a plain value, never an object made anew. */
+export const useKept = (pick = all) => useSyncExternalStore(own.follow, () => pick(read()), () => pick(NOTHING));
 
 /** A film is at this second: written down from time to time, and forgotten once it is seen to its end. */
 export function leftAt({ id, seconds }, second) {
@@ -50,3 +48,5 @@ export const letBySelf = (comesBySelf) => keep({ comesBySelf });
 
 /** Where a talk's film goes on from, and how much of it has been watched in %, if it was left part way. */
 export const placeIn = ({ at }, { id, seconds }) => (at[id] ? { from: at[id], done: Math.round((at[id] / seconds) * 100) } : { from: 0 });
+/** …for one talk, told only when its own changes. */
+export const usePlaceIn = (talk) => placeIn({ at: { [talk.id]: useKept((kept) => kept.at[talk.id]) } }, talk);
