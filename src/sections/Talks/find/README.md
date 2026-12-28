@@ -179,7 +179,7 @@ design isn't listed there.
   and takes its colours from `--field-*`. If it shows something while `held`, a press elsewhere and Esc call `close()`
   (`useLeave`, `lib/hooks.js`). A design whose field goes away gives the focus back to what opened it.
   - **It shows an answer of its own** with `useFound(asked, { ...search.scope, kind: null, most: 4 })` (`found/useFound.js`), drawn once
-    something is asked, and `Place` (`found/FoundTalk.jsx`) for where a talk was found: `{ place, talk, text, asked, most }`. Kept
+    something is asked, and `Place` (`studies/talks/FoundTalk.jsx`) for where a talk was found: `{ place, talk, text, asked, most }`. Kept
     from `search.type`, the page's own search doesn't begin.
   - **`Search.saysEvery = true`**: it holds "Every subject" itself, so the count's line leaves it out at every width, but not once
     a subject is chosen, where the search isn't in sight.
@@ -191,7 +191,7 @@ design isn't listed there.
   - **`Search.More`**: a component of its own for more words, given what the search is given and `said`, how many of `first` the tags
     say already. It stands with the tags, goes up with them and fades with them; placed by `position: absolute; top: 100%` it is in
     the room that opens under them as the sky is lifted.
-  - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`found/found.css`,
+  - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`studies/talks/search-sky.css`,
     `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
     height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
     stays. `--valley` is the painting, for a background.

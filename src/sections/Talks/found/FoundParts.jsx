@@ -3,6 +3,7 @@ import { QuestionMark } from '#components/talks/QuestionMark.jsx';
 import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
+import { TalkSubjects } from '#components/talks/TalkWords.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { langOf, say, timeOf } from '#lib/talks/tell.js';
@@ -28,7 +29,7 @@ export function partsOf({ talk, finds, said, now, goTo, way, first = [] }) {
     subtitle && { kind: 'title', tells: <Words {...subtitle} /> },
     isAbout && about,
     finds.said && { kind: 'said', count: finds.said.along.length, tells: <Moments {...{ said, now, goTo, way }} count={finds.said.along.length} /> },
-    subject && { kind: 'subject', tells: <Subject lit={finds.subject} tags={talk.tags} /> },
+    subject && { kind: 'subject', tells: <TalkSubjects talk={talk} lit={subject} /> },
     !isAbout && about,
   ].filter(Boolean);
   const place = ({ kind }) => (first.includes(kind) ? first.indexOf(kind) : first.length);
@@ -65,10 +66,6 @@ const Words = ({ text, marks }) => (
   </p>
 );
 
-/* TODO(component, low): Questions and Subject below are TalkQuestion and TalkSubjects (components/talks/TalkWords.jsx)
-   with the words found lit; found-parts.css repeats their CSS, one or two pixels apart. Give TalkQuestion the marked
-   words and TalkSubjects a `lit` subject, and use both here, so that a question and a subject look the same in the list
-   and in what is found. */
 const Questions = ({ questions }) => (
   <ul className="found-parts__questions">
     {questions.map(({ text, marks }) => (
@@ -117,22 +114,5 @@ function Moments({ said: { list, rest, all }, count, now, goTo, way }) {
       </ol>
       {rest > 0 && <MoreLink className="found-parts__rest" label={say(words.found.card.all, { n: count })} onClick={showAll} />}
     </>
-  );
-}
-
-/** lit: the subject it was found by, which may be the broad one its own belong to */
-function Subject({ lit, tags }) {
-  const { subject } = useTalksContext();
-  return (
-    <p className="found-parts__subjects t-body-s">
-      {[...new Set([lit, ...tags])].map((key) => {
-        const { name, link } = subject(key);
-        return (
-          <a key={key} {...link}>
-            {key === lit ? <mark className="marked">{name}</mark> : name}
-          </a>
-        );
-      })}
-    </p>
   );
 }

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { lineWords } from '#lib/talks/transcript.js';
+import { lineWords } from '#lib/talks/saidLine.js';
 import { ENGLISH_SHARE, HINDI_LETTERS_LINES, englishInHindiLetters, hindiLettersLines } from '#lib/talks/scriptShare.js';
 
 /* Whether a machine's captions are worth showing. YouTube writes captions for every film, and for

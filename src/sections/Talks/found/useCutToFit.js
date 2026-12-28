@@ -1,9 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-// TODO(perf, mid): it takes five letters off, draws, measures, and does so again until it fits: 120 ms for the first answer with a list of
-// 204 cards under it. Find the length in one go before React draws: halve between 0 and `most` with a Range on the text (its getClientRects says
-// on which line a letter is), then set it once.
-/** How much shorter it is tried each time it doesn't fit, in letters. */
+/** How much shorter it is tried each time it doesn't fit, in letters. So little that mostly the same words are lit: the page is
+    slow where one of them comes or goes, not where its text is cut and measured. Halving the way, or all lengths at once beside it, took longer. */
 const STEP = 5;
 
 /**
