@@ -25,6 +25,12 @@ import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
+import { StartCalm } from './article/start/StartCalm.jsx';
+import { StartCapitals } from './article/start/StartCapitals.jsx';
+import { StartFlower } from './article/start/StartFlower.jsx';
+import { StartLetter } from './article/start/StartLetter.jsx';
+import { StartMargin } from './article/start/StartMargin.jsx';
+import { StartPainted } from './article/start/StartPainted.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -269,6 +275,21 @@ export const STUDIES = {
   },
   // An article's text (article/ArticlePart.jsx says what each is given)
   article: {
+    // How the first paragraph begins: { Start } (article/start/StartPart.jsx)
+    start: {
+      // A large letter in clay, three lines high, set into the text. In Hindi it hangs from the text’s own upper line
+      letter: { Start: StartLetter },
+      // The large letter stands in the margin, and the text keeps its edge. In a narrow window the paragraph steps aside for it
+      margin: { Start: StartMargin },
+      // The first letter painted with the brush of our icons, in clay with a little gold
+      painted: { Start: StartPainted },
+      // The first words in small spaced capitals; in Hindi, which has none, in red ink
+      capitals: { Start: StartCapitals },
+      // It begins large, and each word is a little calmer than the one before, until it is the text
+      calm: { Start: StartCalm },
+      // A small painted flower before the first word, as Indian manuscripts have
+      flower: { Start: StartFlower },
+    },
     // A sentence set apart from the text: { Quote }
     quote: {
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
