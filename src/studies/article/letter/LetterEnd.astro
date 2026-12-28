@@ -1,0 +1,12 @@
+---
+import { render } from 'astro:content';
+import { NEAR } from '#lib/near.js';
+import LetterEnd from './LetterEnd.jsx';
+import './end-letter.css';
+
+/** An article's end as a letter's, on its study page: it stands after the page's own, and is seen in place of that where it is asked for (end-letter.css). What it is given: StudyArticle.astro */
+const { entry, article: { slug, title, href, lang }, words, marks } = Astro.props;
+const { remarkPluginFrontmatter: { signed } } = await render(entry);
+---
+
+<LetterEnd client:visible={NEAR} article={{ slug, title, href }} words={{ talk: words.talk, sharing: words.sharing }} {signed} {lang} {marks} />

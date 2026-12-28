@@ -20,6 +20,11 @@ export const article = {
       // A heavier letter in a darker ink
       heavier: { Bold: ({ children }) => children },
     },
+    // What stands in slanted letters in the Markdown, *so*, and links in the text: { Underline }
+    underline: {
+      // Nothing is underlined but a link, with a fine line: the words are in a darker ink
+      none: { Underline: ({ children }) => children },
+    },
     // How the page begins. All of it is in the sheet: LOOKS, below
     head: {
       // All on the page's axis: the subject, the title, the day, the photo; Save and Share at the top
@@ -51,8 +56,8 @@ export const article = {
 /** Each part's own design, by name. */
 export const OWN = Object.fromEntries(Object.entries(article.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 
-/** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. */
-export const LOOKS = ['head', 'end', 'headings', 'between', 'letters'];
+/** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. (A quotation is drawn by its design; the sheets only have to know of one in the margin.) */
+export const LOOKS = ['head', 'end', 'headings', 'between', 'letters', 'quote'];
 
 const SETS = Object.fromEntries(setsAt('/articles/any').map((set) => [set.name, asksOf(set)]));
 

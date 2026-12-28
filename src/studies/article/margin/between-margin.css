@@ -1,0 +1,51 @@
+/* A stroke in the margin, on the first line of a large part's name (BetweenMargin.jsx): data-article-between="margin". In a narrow window it is short, and
+   stands over the name. A smaller name has none, nor one that stands in the margin itself (headings-margin.css) */
+.between-margin {
+  display: block;
+  width: 100%;
+  height: 9px;
+}
+
+[data-article-between='margin'] .article-text > * + h2 > .article-between {
+  display: contents;
+}
+
+[data-article-between='margin'][data-article-headings='margin'] .article-text:not(:has(> h3)) > h2 > .article-between {
+  display: none;
+}
+
+[data-article-between='margin'] .article-text > h2 > .article-between .article-between__mark {
+  display: block;
+  width: 96px;
+  margin-bottom: 14px;
+  color: var(--clay-500);
+}
+
+[data-article-between='margin']:is([data-article-headings='centred'], [data-article-headings='numbered']) .article-text > h2 > .article-between .article-between__mark {
+  margin-inline: auto;
+}
+
+@media (min-width: 860px) {
+  [data-article-between='margin'] .article-text > h2 {
+    position: relative;
+  }
+
+  [data-article-between='margin'] .article-text > h2 > .article-between .article-between__mark {
+    position: absolute;
+    top: calc((1lh - 9px) / 2);
+    left: calc(var(--aside) * -1);
+    width: var(--margin-side);
+    margin: 0;
+  }
+
+  /* Names in the middle are as wide as the text there, so that it finds the margin */
+  [data-article-between='margin']:is([data-article-headings='centred'], [data-article-headings='numbered']) .article-text > h2 {
+    --name-w: 640px;
+    max-width: none;
+    padding-inline: max(0px, (100% - var(--name-w)) / 2);
+  }
+
+  [data-article-between='margin'][data-article-headings='numbered'] .article-text > h2 {
+    --name-w: 400px;
+  }
+}

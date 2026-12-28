@@ -5,7 +5,7 @@ import { DesignGuard } from '../DesignGuard.jsx';
 import { STUDIES } from '../designs.js';
 import { OWN, article } from './article.js';
 
-/** A part's designs by name, the page's own first, each what draws it: { Quote }, { Bold }, { Start } or { Between }, or nothing where the sheets do (LOOKS). */
+/** A part's designs by name, the page's own first, each what draws it: { Quote }, { Bold }, { Underline }, { Start } or { Between }, or nothing where the sheets do (LOOKS). */
 const designsOf = (part) => ({ ...article.parts[part], ...STUDIES.article[part] });
 
 /** The names of every part's designs, as the panel lists them. */
@@ -44,8 +44,8 @@ export function BetweenPart({ isSmall }) {
   const { arrived, mark } = useArrival(ref, 0);
   const [design, { Between }] = useDesign('between');
   useEffect(() => {
-    // (The first small one stands right under the name of its part)
-    const all = [...ref.current.closest('.article-text').querySelectorAll('.article-between')].filter((one) => !one.closest('h2 + h3'));
+    // Only those that are seen count: none is drawn after what is a pause already (between.css)
+    const all = [...ref.current.closest('.article-text').querySelectorAll('.article-between')].filter((one) => one.closest(':not(.study-article__part, figure, blockquote, hr, h2) + :is(h2, h3)'));
     setNth(all.indexOf(ref.current.closest('.article-between')) + 1);
   }, []);
   return (
@@ -63,6 +63,16 @@ export function BoldPart({ children }) {
   return (
     <DesignGuard key={design} name={design}>
       <Bold>{children}</Bold>
+    </DesignGuard>
+  );
+}
+
+/** Words the Markdown has as *slanted*, and a link's (?underline=…). A design is given the words, `children`, inside the text's own <em> or <a>, and `isLink`. */
+export function UnderlinePart({ isLink, children }) {
+  const [design, { Underline }] = useDesign('underline');
+  return (
+    <DesignGuard key={design} name={design}>
+      <Underline isLink={isLink}>{children}</Underline>
     </DesignGuard>
   );
 }

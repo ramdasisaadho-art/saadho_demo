@@ -1,3 +1,4 @@
+import { ArticleHead } from '#components/articles/ArticleHead.jsx';
 import { ArticleNext } from '#components/articles/ArticleNext.jsx';
 import { ArticleTools } from '#components/articles/ArticleTools.jsx';
 import { BrushMarks } from '#components/brushed/BrushMarks.jsx';
@@ -6,6 +7,8 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
 import { Words } from '../../given/Words.jsx';
+import '#components/articles/article-page.css';
+import '#studies/article/marked/head-marked.css';
 import './marked.css';
 
 /** A short touch of the same brush: before a thing in a list, and as a pause. */
@@ -62,29 +65,22 @@ const DRAWN = {
 };
 
 /** A page someone read before you, and marked for you with a brush: what is bold, what is quoted and the last words. */
-export default function Marked({ title, lang, photo, facts, blocks, site: { base, next, words, tools } }) {
-  const { subject, day, date, minutes, language, from } = facts;
+export default function Marked({ lang, photo, blocks, site: { base, article, next, words, tools } }) {
   return (
     <article className="marked container">
       <div className="marked__page">
-        <div className="marked__top" data-share-in>
-          <a className="marked__back t-meta" href={base} data-yields><ArrowIcon /> {words.article.back}</a>
-          <ArticleTools {...tools} />
-        </div>
-        <header className={cx('marked__head', photo && photo.width < photo.height && 'marked__head--beside')}>
-          <div className="marked__says">
-            <h1 className="marked__title t-title" lang={lang}><span data-brush="title">{title}</span></h1>
-            <p className="marked__facts t-meta">
-              <a href={subject.href}>{subject.name}</a>
-              {[day, minutes, language].filter(Boolean).map((fact) => (
-                <span key={fact}>{fact === day ? <time dateTime={date}>{day}</time> : fact}</span>
-              ))}
-              {from && <span>{from}</span>}
-            </p>
+        <div data-article-head="marked" data-article-photo={photo && photo.width < photo.height ? 'upright' : undefined}>
+          <div className="article-page marked__opening">
+            <div className="article-page__opening" data-share-in>
+              <div className="article-page__top">
+                <a className="article-page__back t-meta" href={base} data-yields><ArrowIcon /> {words.article.back}</a>
+                <ArticleTools {...tools} />
+              </div>
+              <ArticleHead article={article} words={words} base={base} />
+              <BrushMarks kind="title" marks=".article-head__title" />
+            </div>
           </div>
-          {photo && <Photo photo={photo} sizes="min(100vw, 640px)" className="marked__photo marked__opening" style={{ '--shape': photo.width / photo.height }} eager />}
-          <BrushMarks marks="strong, [data-brush]" />
-        </header>
+        </div>
         <div className={cx('marked__text t-body', lang === 'hi' && 't-hindi')} lang={lang}>
           {blocks.map(({ kind, ...block }, i) => {
             const Block = DRAWN[kind];

@@ -1,127 +1,92 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import { ArticleEnd } from '#components/articles/ArticleEnd.jsx';
+import { ArticleHead } from '#components/articles/ArticleHead.jsx';
 import { ArticleNext } from '#components/articles/ArticleNext.jsx';
 import { ArticleTools } from '#components/articles/ArticleTools.jsx';
+import { HowFar } from '#components/articles/HowFar.jsx';
+import '#components/articles/article-page.css';
+import '#components/articles/article-text.css';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
 import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
-import { useInView } from '#lib/hooks.js';
+import { useArrival } from '#lib/hooks.js';
+import { setBeside } from '#studies/article/margin/beside.js';
+import { BetweenMargin } from '#studies/article/margin/BetweenMargin.jsx';
+import { QuoteMargin } from '#studies/article/margin/QuoteMargin.jsx';
+import '#studies/article/study-article.css';
+import '#studies/article/between.css';
+import '#studies/article/letters-airy.css';
+import '#studies/article/margin/margin.css';
+import '#studies/article/margin/head-margin.css';
+import '#studies/article/margin/headings-margin.css';
+import '#studies/article/margin/end-margin.css';
 import { Words } from '../../given/Words.jsx';
-import { lessonsOf } from './lessonsOf.js';
-import './margin.css';
 
-/** A stroke of the brush along its place, laid as one comes to it. */
-function Stroke({ className }) {
+/** A name, and in it the place over it, as an article's study has them (studies/article/StudyPartName.astro). */
+function Name({ as: Tag, id, html }) {
   const place = useRef(null);
-  const isHere = useInView(place);
+  const { arrived, mark } = useArrival(place, 0);
   return (
-    <span ref={place} className={cx('margin__stroke', className)}>
-      <Ornament name="rule-l" stretch drawn={isHere} />
-    </span>
+    <Tag id={id}>
+      <span className="article-between" aria-hidden="true">
+        <span ref={place} className="article-between__mark" data-arrived={mark}><BetweenMargin drawn={arrived} /></span>
+      </span>
+      <Words as="span" className="article-name" html={html} />
+    </Tag>
   );
 }
 
-/** What stands in the text's own column (given/blocksOf.js). */
-const IN_TEXT = {
+/** How each kind of block is drawn (given/blocksOf.js): as the article's own page has it, so that the studies' sheets set it. */
+const DRAWN = {
   paragraph: ({ html }) => <Words html={html} />,
-  verse: ({ html }) => <Words as="blockquote" className="margin__verse t-highlight" html={html} />,
-  list: ({ items, isNumbered, start }) => {
-    const List = isNumbered ? 'ol' : 'ul';
-    return (
-      <List className="margin__list" start={isNumbered ? start : undefined}>
-        {items.map((html, i) => (
-          <li key={i}>
-            <span className="margin__sign" aria-hidden="true">{isNumbered ? (start ?? 1) + i : <Ornament name="dot" />}</span>
-            <Words as="div" html={html} />
-          </li>
-        ))}
-      </List>
-    );
-  },
-};
-
-/** What goes over both columns. */
-const WIDE = {
+  heading: (name) => <Name as="h2" {...name} />,
+  'small-heading': (name) => <Name as="h3" {...name} />,
   quotation: ({ html, name }) => (
-    <figure className="margin__quotation">
-      <Words as="blockquote" className="t-statement-l" html={html} />
-      {name && <figcaption className="t-meta">{name}</figcaption>}
-    </figure>
+    <div className="study-article__part">
+      <QuoteMargin name={name} className="article-text__quote"><Words as="div" html={html} /></QuoteMargin>
+    </div>
   ),
+  verse: ({ html }) => <Words as="blockquote" html={html} />,
+  list: ({ items, isNumbered, start }) => {
+    const Tag = isNumbered ? 'ol' : 'ul';
+    return <Tag start={isNumbered ? start : undefined}>{items.map((html, i) => <Words key={i} as="li" html={html} />)}</Tag>;
+  },
   photo: ({ photo, caption }) => (
-    <figure className="margin__row margin__picture">
-      {caption && <figcaption className="margin__side t-meta">{caption}</figcaption>}
-      <Photo photo={photo} sizes="min(92vw, 600px)" className="margin__photo" />
+    <figure className="article-text__photo" style={{ '--own': `${photo.width}px`, '--shape': photo.width / photo.height }}>
+      <Photo photo={photo} sizes="min(92vw, 680px)" />
+      {caption && <figcaption className="t-meta">{caption}</figcaption>}
     </figure>
   ),
-  stroke: () => <Stroke className="margin__pause" />,
+  stroke: () => <hr />,
 };
 
-const Lesson = ({ name, id, as, blocks }) => (
-  <section className="margin__row margin__lesson">
-    {name && <Words as={as} id={id} className="margin__side margin__name t-heading" html={name} />}
-    <div className="margin__text">
-      {blocks.map(({ kind, ...block }, i) => {
-        const Block = IN_TEXT[kind];
-        return <Block key={i} {...block} />;
-      })}
-    </div>
-  </section>
-);
+/** The studies this style is made of now (#studies/article/margin), as an address would ask for them. */
+const CHOICES = Object.fromEntries(['head', 'headings', 'between', 'quote', 'end'].map((part) => [`data-article-${part}`, 'margin']));
 
-const Part = ({ html, id }) => (
-  <div className="margin__row margin__part">
-    <Stroke className="margin__lead" />
-    <Words as="h2" id={id} className="margin__part-name t-title-s" html={html} />
-  </div>
-);
-
-/** The last lesson: its name is the blessing, and its text who gives it. */
-const Close = ({ blessing, name, tools }) => (
-  <div className="margin__close">
-    <Stroke />
-    <div className="margin__row margin__signed">
-      {blessing && <p className="margin__side margin__blessing t-statement-l">{blessing}</p>}
-      <div className="margin__by" data-share-in>
-        {name && <p className="t-statement-l">{name}</p>}
-        <ArticleTools {...tools} />
-      </div>
-    </div>
-  </div>
-);
-
-/** A quiet study book: the names of the lessons stand in the margin, beside their text, and stay there as long as it is read. */
-export default function Margin({ title, lang, photo, facts, blocks, site: { base, next, words, tools } }) {
-  const { subject, day, date, minutes, language, from } = facts;
+/** A quiet study book: the names of the lessons stand in the margin, beside their text, and stay there as long as it is read. It is the page of the site, with six of its parts in other designs. */
+export default function Margin({ lang, blocks, site: { base, article, next, words, tools, signed } }) {
+  const text = useRef(null);
+  useLayoutEffect(() => setBeside(text.current), []);
   return (
-    <article className="margin container">
-      <div className="margin__page">
-        <div className="margin__top" data-share-in>
-          <a className="margin__back t-meta" href={base} data-yields><ArrowIcon /> {words.article.back}</a>
-          <ArticleTools {...tools} />
-        </div>
-        <header className="margin__row margin__head">
-          <h1 className="margin__title t-title" lang={lang}>{title}</h1>
-          <div className="margin__side margin__facts t-meta">
-            <a className="margin__subject t-label" href={subject.href}>{subject.name}</a>
-            <time dateTime={date}>{day}</time>
-            <span>{[minutes, language].filter(Boolean).join(' · ')}</span>
-            {from && <span>{from}</span>}
+    <div {...CHOICES} data-article-letters="airy">
+      <article className="article-page container">
+        <HowFar />
+        <div className="article-page__opening" data-share-in>
+          <div className="article-page__top">
+            <a className="article-page__back t-meta" href={base} data-yields><ArrowIcon /> {words.article.back}</a>
+            <ArticleTools {...tools} />
           </div>
-          {photo && <Photo photo={photo} sizes="min(100vw, 600px)" className="margin__photo margin__opening" style={{ '--shape': photo.width / photo.height }} eager />}
-        </header>
-        <div className={cx('margin__body t-body', lang === 'hi' && 't-hindi')} lang={lang}>
-          {lessonsOf(blocks).map(({ part, wide, ...lesson }, i) => {
-            if (part) return <Part key={i} {...part} />;
-            if (!wide) return <Lesson key={i} {...lesson} />;
-            const { kind, ...block } = wide;
-            if (kind === 'signature') return <Close key={i} {...block} tools={tools} />;
-            const Block = WIDE[kind];
+          <ArticleHead article={article} words={words} base={base} />
+        </div>
+        <div ref={text} className={cx('article-page__text article-text t-body', lang === 'hi' && 't-hindi')} lang={lang}>
+          {blocks.filter(({ kind }) => kind !== 'signature').map(({ kind, ...block }, i) => {
+            const Block = DRAWN[kind];
             return <Block key={i} {...block} />;
           })}
         </div>
-      </div>
-      <ArticleNext articles={next} words={{ article: words.article, card: words.card }} base={base} />
-    </article>
+        <ArticleEnd {...tools} signed={signed} lang={lang} />
+        <ArticleNext articles={next} words={{ article: words.article, card: words.card }} base={base} />
+      </article>
+    </div>
   );
 }

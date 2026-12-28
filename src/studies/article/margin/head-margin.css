@@ -1,0 +1,90 @@
+/* How an article begins, with a margin: data-article-head="margin". The title at the text's edge, and in the margin, from the title's first line on,
+   its subject, its day, and where it stood first; the photo is as wide as the text. The same parts as the page's own head (components/articles/article-head.css) */
+[data-article-head='margin'] :is(.article-page__opening, .article-page__top) {
+  max-width: var(--pair);
+}
+
+[data-article-head='margin'] .article-head {
+  --type-title-size: clamp(1.875rem, 1.875rem + 12 * var(--type-grow), 2.5rem);
+  --type-title-lh: 1.18;
+  --type-title-s-size: var(--type-title-size);
+  --type-title-s-lh: var(--type-title-lh);
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  padding-top: var(--section-item-gap);
+  text-align: start;
+}
+
+[data-article-head='margin'] .article-head__title {
+  order: -1;
+  flex: 0 0 100%;
+  max-width: none;
+  margin: 0 0 12px;
+}
+
+[data-article-head='margin'] .article-head__title:lang(hi) {
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+[data-article-head='margin'] .article-head__day {
+  margin-top: 0;
+}
+
+[data-article-head='margin'] .article-head__from {
+  color: var(--ink-2);
+}
+
+/* An upright one is let in no higher than it is wide */
+[data-article-head='margin'] .article-head__photo {
+  flex: none;
+  width: 100%;
+  aspect-ratio: max(var(--shape), 1);
+  margin: 26px 0 0;
+  border-radius: var(--r-sm);
+}
+
+@media (min-width: 860px) {
+  [data-article-head='margin'] .article-head {
+    display: grid;
+    /* (the title's other lines are the row that gives way) */
+    grid-template: auto auto auto 1fr auto / var(--margin-side) minmax(0, 1fr);
+    gap: 0 var(--margin-gap);
+    padding-top: 44px;
+  }
+
+  [data-article-head='margin'] .article-head__title {
+    grid-area: 1 / 2 / span 4;
+    align-self: first baseline;
+    margin: 0;
+  }
+
+  [data-article-head='margin'] :is(.article-head__subject, .article-head__day, .article-head__from) {
+    grid-column: 1;
+    text-align: right;
+    text-wrap: balance;
+  }
+
+  [data-article-head='margin'] .article-head__subject {
+    grid-row: 1;
+    align-self: first baseline;
+  }
+
+  [data-article-head='margin'] .article-head__day {
+    grid-row: 2;
+    margin-top: 2px;
+  }
+
+  [data-article-head='margin'] .article-head__from {
+    grid-row: 3;
+  }
+
+  [data-article-head='margin'] .article-head__photo {
+    grid-area: 5 / 2;
+    margin-top: 36px;
+  }
+
+  [data-article-head='margin'] .article-page:not(:has(.article-parts)) .article-page__text {
+    margin-top: 64px;
+  }
+}
