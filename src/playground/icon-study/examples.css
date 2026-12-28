@@ -70,11 +70,11 @@
   --runs: paused;
   --motion: 0;
   --at: 0;
-  --line: var(--study-clay);
-  --sign-lit: var(--study-clay);
+  --line: var(--icon-clay);
+  --sign-lit: var(--icon-clay);
   --drawn: var(--study-ink);
   --ground: var(--study-cream);
-  --lamp: var(--study-gold);
+  --lamp: var(--icon-gold);
   position: relative;
   width: 48px;
   aspect-ratio: 1;
@@ -82,7 +82,7 @@
 
 .icon-examples__more {
   margin-left: auto;
-  color: var(--study-clay);
+  color: var(--icon-clay);
 }
 
 .icon-examples__land {
@@ -94,8 +94,8 @@
 }
 
 .icon-examples__search {
-  --study-clay: var(--paper-dawn);
-  --study-gold: var(--pigment-gold);
+  --icon-clay: var(--paper-dawn);
+  --icon-gold: var(--pigment-gold);
   padding: 18px 12px;
   color: var(--cream-light);
   background: linear-gradient(160deg, var(--night-deep), var(--bark-2));

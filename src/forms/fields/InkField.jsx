@@ -1,9 +1,10 @@
 import { cx } from '#lib/cx.js';
 import { InkLine } from '#components/icons/BrushIcons.jsx';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import './ink-field.css';
 
 export function FieldChevron() {
-  return <svg className="hp-field__chevron" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1.2Q3.4 3.4 5.5 5.4Q7.8 3 10 1.2" /></svg>;
+  return <PenIcon name="down" className="hp-field__chevron" />;
 }
 
 /** name: what it asks for. Its line goes by that name where the sheet carries it to another place (UnfoldMotion.change) */

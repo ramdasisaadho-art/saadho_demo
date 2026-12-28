@@ -8,6 +8,7 @@ import '#studies/theme-studies.css';
 import '#studies/tool.css';
 import favicon from '#assets/brand/favicon.svg?url';
 import Fonts from '#layouts/Fonts.astro';
+import Icons from '#layouts/Icons.astro';
 
 /** The frame of the playground's pages: the site's colours, type and paper, and nothing else of it. */
 const { title } = Astro.props;
@@ -24,8 +25,14 @@ const { title } = Astro.props;
     <Fonts />
   </head>
   <body>
+    <Icons />
     <div class="site">
       <slot />
     </div>
+    <script>
+      import { showIcons } from '#studies/icons/showIcons.js';
+      // And what only the studies ask for
+      showIcons();
+    </script>
   </body>
 </html>

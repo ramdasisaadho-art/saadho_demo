@@ -1,6 +1,6 @@
 /* Sign out (SignOutButton.jsx): small capitals beside a door, in quiet ink. Hover or focus
-   turns it clay as the arrow steps out of the door (brush-icons.css); a press sinks it and
-   the arrow steps a little further. Parents set its place and spacing. */
+   turns it clay as the arrow steps out of the door (icons/iconSet.js); a press sinks it.
+   Parents set its place and spacing. */
 
 .sign-out {
   display: inline-flex;
@@ -12,19 +12,13 @@
 
 .sign-out:focus-visible,
 .sign-out:active {
-  --lean: 1;
   color: var(--clay-600);
 }
 
 @media (hover: hover) {
   .sign-out:hover {
-    --lean: 1;
     color: var(--clay-600);
   }
-}
-
-.sign-out:active {
-  --push: 1;
 }
 
 .sign-out > span,

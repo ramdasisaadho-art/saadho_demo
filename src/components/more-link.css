@@ -1,7 +1,7 @@
 /* A quiet line (.t-meta) with a link in it (.t-strong) (MoreLink.jsx), as designed in
    saadho-animations/buttons.
-   Hover, in one movement: the arrow leans on and the link's clay deepens. Pressing, the
-   link sinks as the pills do and the arrow steps a little further (brush-icons.css). */
+   Hover, in one movement: the arrow's strokes move (icons/iconSet.js) and the link's clay deepens. Pressing, the
+   link sinks as the pills do. */
 
 .more-link {
   display: inline-flex;
@@ -23,16 +23,9 @@
 }
 
 @media (hover: hover) {
-  .more-link:hover {
-    --lean: 1;
-  }
   .more-link:hover > span {
     color: var(--clay-700);
   }
-}
-
-.more-link:active {
-  --push: 1;
 }
 
 .more-link:active > span {

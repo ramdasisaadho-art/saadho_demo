@@ -97,9 +97,10 @@ ol {
 }
 
 /* On a dark ground (the ones the header turns light over, data-nav="dark") the clay ring is too
-   faint to find, so it takes the gold the night's own labels are lit in */
+   faint to find, so it takes the gold the night's own labels are lit in; and the icons' clay is lit too */
 [data-nav='dark'] {
   --focus-ring: 2px solid var(--ochre);
+  --icon-clay: var(--clay-lit);
 }
 
 ::selection {

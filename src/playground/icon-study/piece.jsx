@@ -10,7 +10,7 @@ const pages = {
   social: ['Footer', 'Social icons', 'Choose a row to see all five icons beneath the Saadho wordmark.'],
   theater: ['Play & Theater', 'Play & Theater', 'Choose a name for a pair, or mix the two columns. The same icons appear with and without the Theater label.'],
   share: ['Share', 'The Share icon', 'Choose a drawing to try it with the Brush set, alone beside a sentence and with its label under a talk.'],
-  compare: ['All controls', 'Arrows & everyday icons', 'Choose a whole column or an individual icon. “Site” shows the current drawings.'],
+  compare: ['All controls', 'Arrows & everyday icons', 'Choose a whole column or an individual icon. The Brush column is on the site.'],
 };
 
 const study = (view) => function IconStudy({ on }) {
@@ -46,13 +46,14 @@ export default {
   tab: 'The Brush set',
   names: { questions: 'Questions and invitation', social: 'Social icons', theater: 'Play and Theater', share: 'Five ways to share', compare: 'All twelve controls' },
   notes: {
-    questions: 'Try the leaf beside each question and the diya over the invitation. Each has five alternatives to the original flame.',
-    social: 'Test the five footer marks together. The shape of the brush around them changes how much they stand out.',
-    theater: 'Compare a wide screen, four corners, curtains, a print and two side strokes over the same two talks.',
-    share: 'Try the five Share drawings beside Save and in the Brush set. The smaller one stands alone beside each sentence.',
-    compare: 'Try a tapered reed, a lotus petal, a gold bead, a dry brush or a solid clay stamp. The first column keeps the drawings on the site.',
+    questions: 'The two speech marks, Dialogue, are on the site, beside each question and over the invitation. Try the others in their place, or the flame that stood there before.',
+    social: 'The clay stamp is on the site. The shape of the brush around the marks changes how much they stand out.',
+    theater: 'The wide screen is on the site. Compare it with four corners, curtains, a print and two side strokes, over the same two talks.',
+    share: 'The bowl, Offering, is on the site. Try the five Share drawings beside Save; the smaller one stands alone beside each sentence.',
+    compare: 'Try a tapered reed, a lotus petal, a gold bead, a dry brush or a solid clay stamp. The Brush column is on the site; the first keeps the fine pen that was there before.',
   },
   about: 'Still drawings in the brush of the Saadho wordmark, on paper and at night.',
+  uses: '/talks',
   plays: null,
   on: ['paper', 'night'],
   wide: 'page',

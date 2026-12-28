@@ -7,7 +7,7 @@ import './place-topics.css';
 
 /**
  * What is in one of the five places: a line to each of its topics, and the topic's subjects beside it. A topic can be
- * chosen too, for all that is in it: an arrow is drawn on after it, for the hand in its line and the keyboard. The one that is chosen has the brush's line.
+ * chosen too, for all that is in it: an arrow comes after it, for the hand in its line and the keyboard. The one that is chosen has the brush's line.
  * Where there is little room (steps) the topics stand alone, and a press on one unfolds its subjects under it; the word
  * `all` before them leads to all that is in it.
  * It stands in what unfolds, a `.place-topics__room` (useUnfolds); what it is given beside `all`: useOpenPlace.js

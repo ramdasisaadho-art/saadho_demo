@@ -6,7 +6,7 @@ import { films } from '#studies/icons/filmMarks.js';
 import { useDrawing } from './useDrawing.js';
 import './film-choices.css';
 
-const pairs = { site: { title: 'Site' }, ...films };
+const pairs = { before: { title: 'Fine pen' }, ...films };
 const dark = { id: 'kali-maa-ki-tasveer-ghar-mein' };
 
 export function FilmChoices() {
