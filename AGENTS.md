@@ -311,4 +311,5 @@ It lies on a darker line now. Look at the second picture.
   `make dev`, the owner's, has React as visitors get it, for its true smoothness; it says little of what is wrong. So look for
   warnings with `npx astro dev --port …`, and judge a movement with `LIGHT=1` before it (or on the built site).
 - Say plainly what changed on purpose, and what you haven't checked.
-- Nothing is pushed, or merged to `main`, until it has been seen on the local site and approved.
+- This is a demo: what is finished, builds and has been looked at goes straight to `main`, without waiting for a yes. No other branch is pushed.
+  The repository is public: first see that nothing private goes along (`tasks/`, spreadsheets, names, paths of a computer).
