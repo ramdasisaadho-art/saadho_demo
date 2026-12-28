@@ -1,39 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { placeIn, useKept } from '#components/talks/kept.js';
-import { beforeStepIn, pageAddress } from '#components/talks/theater/step.js';
 import { NAV_COMPACT, ONE_COLUMN } from '#lib/breakpoints.js';
 import { fetched } from '#lib/fetched.js';
-import { followers } from '#lib/followers.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { keepPlace } from '#lib/keptPlace.js';
 import { isPlainClick } from '#lib/links.js';
-import { NOTHING, addressOf, readAddress, subjectOf } from '#lib/talks/address.js';
+import { NOTHING, addressOf, subjectOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { say } from '#lib/talks/tell.js';
 import { partOf, startAt, timesOf } from '#lib/talks/times.js';
+import { toldOf, topicsBy, waysOf } from './headOf.js';
 import { useReturn } from './useReturn.js';
+import { useStep, write } from './useStep.js';
 import { useAllTalks, useTexts } from './useTalksData.js';
-
-/* The page's address changes under it, by this hook or by the browser's Back */
-const { follow, tell } = followers('popstate');
-/** push: a step of its own, which Back undoes;  state: { topic, searching, fromBar, begun, more, newer, rested }, kept with the step
-    (and what useReturn keeps there) */
-function write(address, push, state) {
-  const now = window.history.state;
-  if (push) window.history.pushState(state, '', address);
-  // The theater lies over the list, and the address is its own
-  else if (now?.under) window.history.replaceState({ ...now, ...state, under: address }, '');
-  else window.history.replaceState({ ...now, ...state }, '', address);
-  tell();
-}
-
-/** How long the typing rests before its words are in the address, in ms: Safari lets it change only so often. */
-const REST = 400;
 
 /** What draws what is found, fetched as the search is first touched. */
 export const importFound = () => import('./found/Found.jsx');
-
-const NO_RESTS = [];
 
 /** What a list is chosen by, as one word. */
 const viewOf = ({ topic, tag, among, saved, language, length }) => JSON.stringify([tag ?? topic, among, saved, language, length]);
@@ -44,9 +26,6 @@ const STEP = 12;
 /** A list as long as this is gone through by hand: longer ones offer their years to go to. */
 const SHORT_LIST = 24;
 
-/* TODO(code, mid): 330 lines that do three things. Take out useStep.js: follow and write above, `where`, more, newer, rested, fromBar, what is typed, and the listeners to popstate;
-   and headOf.js: `way`, `told`, the subjects (`topics` and `index` below are the same four lines with other counts: one function of the counts). What stays is the choice
-   and the list, about 150 lines. No change in what it returns. */
 /**
  * What is chosen on the talks page and what follows from it. The choice is the address (address.js),
  * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
@@ -64,55 +43,15 @@ const SHORT_LIST = 24;
  * what their pieces share (TalksContext).
  */
 export function useTalksPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Tags, Cards, More, Bar }) {
-  const where = useSyncExternalStore(
-    follow,
-    pageAddress,
-    () => `${base}${builtOn ? `/on/${builtOn}` : ''}`,
-  );
-  // How many "Show more talks" has added, and "Show newer talks": kept with the step, so coming back
-  // finds them there
-  const more = useSyncExternalStore(follow, () => window.history.state?.more ?? 0, () => 0);
-  const newer = useSyncExternalStore(follow, () => window.history.state?.newer ?? 0, () => 0);
-  // …and where in the list one pressed to go on
-  const rested = useSyncExternalStore(follow, () => window.history.state?.rested ?? NO_RESTS, () => NO_RESTS);
-  // …and that the search it stands for began in the bar that stays, deep in the list
-  const fromBar = useSyncExternalStore(follow, () => Boolean(window.history.state?.fromBar), () => false);
+  const { where, choice, setTyped, more, newer, rested, fromBar } = useStep({ base, topics, builtOn });
   useReturn();
-  const written = useMemo(() => {
-    const [pathname, search = ''] = where.split('?');
-    // A tag may be filed under two topics: the one it was met under is kept with the step
-    const from = typeof window === 'undefined' ? null : window.history.state?.topic;
-    return readAddress({ pathname, search }, { base, topics }, from);
-  }, [where, base, topics]);
-  // Words typed and not yet in the address
-  const [typed, setTyped] = useState(null);
-  const choice = useMemo(() => (typed ? { ...written, ...typed } : written), [written, typed]);
-  useEffect(() => {
-    if (!typed) return;
-    const put = () => {
-      write(addressOf({ ...written, ...typed }, base, window.location.search), false, { topic: written.topic });
-      setTyped(null);
-    };
-    const rest = setTimeout(put, REST);
-    // Gone into the theater of what they have just found, one comes back to them
-    const stop = beforeStepIn(put);
-    return () => {
-      clearTimeout(rest);
-      stop();
-    };
-  }, [typed, written, base]);
-  useEffect(() => {
-    const back = () => setTyped(null);
-    window.addEventListener('popstate', back);
-    return () => window.removeEventListener('popstate', back);
-  }, []);
   const talks = useAllTalks();
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
-  const kept = useKept();
+  const keeps = useKept((kept) => kept.saved);
   const { topic, tag, among, language, length, q, place } = choice;
   const saved = words.features.save && choice.saved;
-  const only = useMemo(() => (saved ? new Set(kept.saved) : undefined), [saved, kept.saved]);
+  const only = useMemo(() => (saved ? new Set(keeps) : undefined), [saved, keeps]);
   const chosen = tag ?? topic;
   const within = useMemo(() => ({ topic, tag, among, only, language, length }), [topic, tag, among, only, language, length]);
   const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, within) : built.counts), [talks, topics, tags, within, built]);
@@ -143,10 +82,18 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
 
   // That the list changes by a choice made here, and not by the browser's Back or as the page wakes (useListTurn)
   const asked = useRef(false);
+  // What a press goes by is read as it comes. So `choose` and `link` stay the same while one types, and the cards, which have
+  // links to subjects (`context`), aren't drawn again with each letter
+  const latest = useRef(null);
+  useLayoutEffect(() => {
+    latest.current = { choice, fromBar };
+  });
   /** Makes a choice. Another subject is a step that Back undoes, and starts at the top; where the head stays
       (Tags.stays) the page keeps its place, and the list says where it begins. */
   const choose = useCallback(
     (change) => {
+      const { choice, fromBar } = latest.current;
+      const { language, length } = choice;
       const moves = ['topic', 'tag', 'among', 'saved'].some((key) => key in change);
       const next = moves ? { ...NOTHING, language, length, ...change } : { ...choice, ...change };
       setTyped(null);
@@ -159,7 +106,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       // From the bar's finds the list turns first, and then begins under the header (ListOrFound)
       if (moves && !Tags.stays && !fromBar) window.scrollTo({ top: 0, behavior: 'instant' });
     },
-    [Find, Tags, choice, base, language, length, fromBar],
+    [Find, Tags, base, setTyped],
   );
 
   /** Begins the list at a time (times.js), a step that Back undoes; with none, at its newest. */
@@ -173,10 +120,12 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     [choice, base, topic],
   );
 
+  // What else the address holds, which a link keeps
+  const others = addressOf(NOTHING, '', where.split('?')[1]).slice(1);
   /** A choice as a true link: it opens in a new tab too, and works before the script does. */
   const link = useCallback(
     (change, isOn) => ({
-      href: addressOf({ ...NOTHING, language, length, ...change }, base, where.split('?')[1]),
+      href: addressOf({ ...NOTHING, language, length, ...change }, base, others),
       'aria-current': isOn ? 'true' : undefined,
       onClick: (e) => {
         if (!isPlainClick(e)) return;
@@ -184,7 +133,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
         choose(change);
       },
     }),
-    [choose, base, where, language, length],
+    [choose, base, others, language, length],
   );
 
   const subject = useCallback(
@@ -198,38 +147,29 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   // Where the staying bar has room for the way through the list (StayingBar)
   const [bar, setBar] = useState(null);
   const wide = Boolean(Find.wide);
-  // TODO(perf, high): with each letter typed `choice` is new, so `choose`, `link`, `subject` and this context are too, and every card in
-  // the list is drawn again: a context goes through the <Still> of ListOrFound.jsx, which says that typing doesn't wait for the list. With 204 cards the
-  // first letters take 280 to 510 ms, with 13 about 130. Let `choose` and `link` read `choice` and `where` from a ref, and give the cards
-  // a context that stays the same while one types (words, features, subject's name and link); `bar`, `setBar` and the counts in another.
+  // Every card has it: it changes only when something in it does, never with a letter
   const context = useMemo(() => ({ words, features: words.features, subject, wide, bar, setBar }), [words, subject, wide, bar]);
 
-  const way = (key, options, now) => {
-    const all = Object.values(options).reduce((a, b) => a + b, 0);
-    return {
-      key,
-      name: words.subjects[key],
-      value: now,
-      options: [
-        { value: null, label: words.subjects.any, count: all },
-        ...Object.entries(options).map(([value, count]) => ({ value, label: words.subjects[value], lang: value === 'hi' ? 'hi' : undefined, count })),
-      ],
-      said: now ? words.sentence[now] : null,
-    };
-  };
   const isAll = !chosen && !among && !saved;
   // The talk that was left part way, while nothing is chosen
-  const left = words.features.resume && !narrowed && kept.at[kept.last] ? talks?.find(({ id }) => id === kept.last) : null;
-  const { hi = 0, en = 0 } = counts.languages;
-  const ways = [words.features.lang && way('language', { hi, en }, language), words.features.length && way('length', counts.lengths, length)].filter(Boolean);
-  const standing = first.map((key) => subject(key)).filter(({ key }) => built.counts.tags[key] || built.counts.topics[key]);
-  const offered = first.map((key) => subject(key)).filter(({ count }) => count);
-  // What a search stays in, told: "Anger, English, Under 10"
-  const told = [
-    ...(saved ? [words.subjects.saved] : []),
-    ...(chosen ? [chosen] : (among ?? [])).map((key) => names[key]),
-    ...ways.filter(({ value }) => value).map(({ value, options }) => options.find((option) => option.value === value).label),
-  ];
+  const last = useKept((kept) => kept.last);
+  const second = useKept((kept) => kept.at[kept.last]);
+  const goOn = useMemo(() => {
+    const left = words.features.resume && !narrowed && second && talks?.find(({ id }) => id === last);
+    return left ? { talk: left, ...placeIn({ at: { [last]: second } }, left) } : null;
+  }, [words, narrowed, talks, last, second]);
+  const ways = waysOf({ words, counts, language, length });
+  const told = toldOf({ words, names, ways, saved, chosen, among });
+  const by = useMemo(() => {
+    const all = first.map((key) => subject(key));
+    return {
+      topics: topicsBy(counts, { topics, subject, open: topic }),
+      // With the topics and tags that have no talk just now, so nothing moves as the others are counted
+      index: topicsBy(built.counts, { topics, subject, open: topic }),
+      first: all.filter(({ count }) => count),
+      standing: all.filter(({ key }) => built.counts.tags[key] || built.counts.topics[key]),
+    };
+  }, [first, counts, built, topics, subject, topic]);
   const type = (q) => (q || Find.keepsList || fromBar || window.matchMedia(NAV_COMPACT).matches ? setTyped({ q }) : close());
   // Opened as a step, it closes as Back would. Where the list stood there all the while and the reader has
   // moved on through it, they stay where they are
@@ -248,21 +188,13 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       words,
       subject: chosen ? { ...subject(chosen), isTag: Boolean(tag) } : null,
       everything: { name: words.subjects.everything, change: { topic: null, tag: null }, count: everything, on: isAll, link: link({ topic: null, tag: null }, isAll) },
-      saved: words.features.save && (kept.saved.length || saved) ? { name: words.subjects.saved, count: kept.saved.length, on: saved, link: link({ saved: true }, saved) } : null,
+      saved: words.features.save && (keeps.length || saved) ? { name: words.subjects.saved, count: keeps.length, on: saved, link: link({ saved: true }, saved) } : null,
       among,
-      topics: topics
-        .filter((t) => counts.topics[t.key])
-        .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => counts.tags[key]).map((key) => subject(key, t.key)) })),
-      // With the topics and tags that have no talk just now, so nothing moves as the others are counted
-      index: topics
-        .filter((t) => built.counts.topics[t.key])
-        .map((t) => ({ ...subject(t.key), open: t.key === topic, tags: t.tags.filter((key) => built.counts.tags[key]).map((key) => subject(key, t.key)) })),
-      first: offered,
-      standing,
+      ...by,
       ways,
       choose,
       count: total,
-      goOn: left && { talk: left, ...placeIn(kept, left) },
+      goOn,
       search: {
         q,
         fromBar,
@@ -271,7 +203,7 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
           ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
         },
         // What useFound is given of the page, for a search that shows an answer of its own
-        scope: { talks, topics, chosen: within, narrowed: told.length > 0, inFilms: words.features.said },
+        scope: { talks, topics, chosen: within, narrowed: Boolean(told), inFilms: words.features.said },
         // atTop: also where the list stays, the page goes to its top;  fromBar: nothing changes, whatever the head,
         // until there is an answer (ListOrFound)
         open: ({ fromBar = false, atTop = !Find.keepsList && !fromBar } = {}) => {
@@ -289,9 +221,9 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
       q,
       talks,
       chosen: within,
-      within: told.join(', ') || null,
+      within: told,
       topics,
-      first: offered,
+      first: by.first,
       kind: place,
       choose,
       type,

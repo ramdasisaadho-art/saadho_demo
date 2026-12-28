@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
@@ -87,6 +87,9 @@ export function TalksPage({
   // The talk left part way stands over the list, unless it is the one right under it
   const isFirst = Boolean(Cards.saysGoOn && list.lead && head.goOn?.talk.id === list.talks[0]?.id);
   const goOn = isFirst ? null : head.goOn;
+  const { from, done } = (isFirst && head.goOn) || {};
+  // The same object while it says the same, so the card isn't drawn again (card/CardLead.jsx)
+  const onFirst = useMemo(() => (done === undefined ? undefined : { from, done }), [from, done]);
   const bar = {
     Bar,
     head: { ...head, search: { ...head.search, finds, isBars: fromBar && !Find.takesBarSearch } },
@@ -136,15 +139,13 @@ export function TalksPage({
         </span>
         {!unsaid && (
           <span className="talks__end">
-          {/* TODO(motion, high): fault: on /talks a press on a subject's bead: "Language, length" jumps to the left in one frame (137px at 1130px), as "Show everything" takes its place at the
-              line's end; back again as everything is shown. It is the only thing there that doesn't go by light. Put `talks__clear` before `{end}`, so that what stays keeps its place and
-              what comes, comes beside it; or let it glide there (--dur-draw, --ease-calm). Check both ways, and at 556px, where the shorter words stand. */}
-            {end}
+            {/* Before what stands there always, so that keeps its place as this comes and goes */}
             {narrowed && (
               <button type="button" className="talks__clear" onClick={showAll}>
                 <PhoneWords short={words.subjects.everything}>{words.list.everything}</PhoneWords>
               </button>
             )}
+            {end}
           </span>
         )}
       </div>
@@ -157,7 +158,7 @@ export function TalksPage({
             words={words}
             draw={(talks) => {
               const begins = talks[0] === list.talks[0];
-              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} goOn={isFirst && begins ? { from: head.goOn.from, done: head.goOn.done } : undefined} />;
+              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} goOn={begins ? onFirst : undefined} />;
             }}
           />
         )}
