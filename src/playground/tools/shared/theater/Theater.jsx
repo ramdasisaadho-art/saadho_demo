@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { OpenCircle } from '#components/talks/OpenCircle.jsx';
+import { ClaySun } from '#components/talks/ClaySun.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { Said } from '#components/talks/read/sheet/Said.jsx';
 import { useHandAtRest } from '#components/talks/read/sheet/useHandAtRest.js';
@@ -97,7 +97,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
             <Arrow by={-1} label={readWords.before} isOut={!pieces || now === 0} onPress={step} />
             <PlayRing
               ref={ref}
-              Face={OpenCircle}
+              Face={ClaySun}
               className="reading__hold"
               film={film}
               of={talk.seconds}

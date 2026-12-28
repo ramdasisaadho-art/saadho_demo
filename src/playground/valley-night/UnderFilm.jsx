@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { OpenCircle } from '#components/talks/OpenCircle.jsx';
+import { ClaySun } from '#components/talks/ClaySun.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { useInk } from '#components/talks/read/sheet/useInk.js';
 import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
@@ -20,7 +20,7 @@ export function UnderFilm({ at, isNight = false, onPress }) {
       <ValleyNight at={at} isNight={isNight} isSoon onLight={onLight} />
       <div className="under-film__all">
         <TalkStill talk={TALK} soon className="under-film__film" />
-        <PlayRing className="under-film__ring" Face={OpenCircle} film={{ isOn: true, isPlaying: isNight, second: 572 }} of={735} words={WORDS} onPress={onPress} />
+        <PlayRing className="under-film__ring" Face={ClaySun} film={{ isOn: true, isPlaying: isNight, second: 572 }} of={735} words={WORDS} onPress={onPress} />
         <p className="under-film__said t-statement-m">So do not take your speech lightly.</p>
       </div>
     </div>

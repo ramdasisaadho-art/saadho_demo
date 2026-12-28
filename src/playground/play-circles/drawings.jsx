@@ -1,16 +1,11 @@
 import { CUTOUTS } from '#components/icons/playRing.js';
+import { bead } from '#components/talks/ClaySun.jsx';
 import { OpenCircle } from '#components/talks/OpenCircle.jsx';
 
 /* The opening travels with the bead at (78, 17). Only the centre stays upright.
    Use the reader's own layers so a tap, a wait and a return all move as they do there. */
 const gold = 'var(--pigment-gold)';
 const clay = 'var(--sign)';
-export const bead = (
-  <>
-    <path fill={gold} d="M72.6 17.6C72 10.2 82.4 9.7 83.2 16.3C84.1 23.6 73.5 24.7 72.6 17.6Z" />
-    <path fill="var(--sign-lit)" opacity=".72" d="M73 16C74 11 80 10 82.4 14.3Q77.8 11.6 73 16Z" />
-  </>
-);
 
 function circle({ ink, ...marks }) {
   const drawn = {

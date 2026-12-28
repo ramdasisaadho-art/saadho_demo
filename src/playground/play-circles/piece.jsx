@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import { ClaySun } from '#components/talks/ClaySun.jsx';
 import { OpenCircle } from '#components/talks/OpenCircle.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import '#components/talks/read/sheet/skies.css';
 import { pageWords, talk } from '../tools/shared/talkToRead.js';
 import { useClock } from '../tools/shared/useClock.js';
 import { QuietArc, TwinStrokes, FoldedLeaf, InkLoop } from './drawings.jsx';
-import { ClaySun } from './ClaySun.jsx';
 import './piece.css';
 
 const faces = { current: OpenCircle, quiet: QuietArc, twin: TwinStrokes, sun: ClaySun, leaf: FoldedLeaf, ink: InkLoop };
@@ -94,17 +94,18 @@ const second = talk.seconds * .55;
 const piece = {
   part: ['talk/play-ring'],
   tab: 'Five variations of the open circle',
-  names: { compare: 'Side by side', current: 'Current', quiet: 'Quiet Arc', twin: 'Twin Strokes', sun: 'Clay Sun', leaf: 'Folded Leaf', ink: 'Ink Loop' },
+  names: { compare: 'Side by side', current: 'The one before', quiet: 'Quiet Arc', twin: 'Twin Strokes', sun: 'Clay Sun', leaf: 'Folded Leaf', ink: 'Ink Loop' },
   about: 'The play button in the talk reader. Press to try the motion in silence.',
   notes: {
     compare: 'Press any button to switch all six together. Choose a drawing to see it between the reader’s arrows.',
-    current: 'The button on the site. Several dry strokes circle a dark triangle.',
+    current: 'The button the site had before. Several dry strokes circle a dark triangle.',
     quiet: 'One tapered line and a soft clay triangle leave more paper around the play sign.',
     twin: 'Two separate strokes frame a broad play sign. A sliver of gold shows along its edge.',
-    sun: 'Press to open the triangle into two strokes. Pause to hold the gold bead in place. The arrows take you to the start and end of a silent 24-second preview.',
+    sun: 'The button on the site. Press to open the triangle into two strokes. Pause to hold the gold bead in place. The arrows take you to the start and end of a silent 24-second preview.',
     leaf: 'Two folds of colour form the play sign. A fine line of paper separates them.',
     ink: 'A hollow triangle gives the brush more room. Gold picks out the lower edge.',
   },
+  uses: { sun: '/talks/the-mask-has-become-your-identity' },
   on: ['paper', 'night'],
   plays: null,
   states: {

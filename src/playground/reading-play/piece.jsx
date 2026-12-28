@@ -23,7 +23,7 @@ export default {
     circle: 'The gold dot holds your place while paused. Watch the two strokes as the talk ends. They meet in a square, then the play sign returns.',
     seal: 'The seal straightens as you press play. A gold mark travels along the lower edge and glows where you pause. The last two strokes leave a small square before the seal tips back.',
   },
-  uses: { circle: '/talks/the-mask-has-become-your-identity' },
+  uses: {},
   on: ['paper', 'night'],
   plays: ['ready', 'playing'],
   states: {

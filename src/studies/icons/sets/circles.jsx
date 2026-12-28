@@ -2,7 +2,7 @@ import { OpenCircle } from '#components/talks/OpenCircle.jsx';
 import { reedStroke } from './nib.js';
 
 /*
-  The theater's play button in the hand of a set: the site's own (components/talks/OpenCircle.jsx) with other strokes, so that it opens, turns, waits and
+  The theater's play button in the hand of a set: the open circle (components/talks/OpenCircle.jsx) with other strokes, so that it opens, turns, waits and
   tells the time as that does. A square of 100; the bead stands at 78 17.
 */
 

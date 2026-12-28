@@ -1,13 +1,16 @@
-.clay-sun {
+/* Its layers lie on each other as OpenCircle's do (open-circle.css), drawn twice as large as they are seen for the same reason */
+.open-circle .clay-sun {
   --clay-sun-shadow: color-mix(in srgb, var(--clay-500) 58%, var(--bark));
   --sun-breath: calc(5 * var(--dur-settle));
   --sun-open: calc(var(--dur-draw) * var(--motion)) var(--ease-calm);
-  pointer-events: none;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  scale: 0.5;
 }
 
 /* The gold at the edge turns towards the light, then eases home on pause. */
 .clay-sun__rim {
-  transform-origin: center;
   transform: rotate(calc(-14deg * var(--motion)));
   transition: transform var(--dur-bloom) var(--ease-unfold);
 }
@@ -29,44 +32,56 @@
 
 /* One cut pivots about each corner of the triangle. In reduced motion the
    geometry changes instantly, leaving just the light to arrive and recede. */
+.clay-sun__cut {
+  --closed: rotate(var(--slope));
+}
+
 .clay-sun__cut--top {
-  --closed: rotate(30deg);
-  transform-origin: 38px 31px;
+  --slope: 30deg;
+  clip-path: inset(31% 0 -21%);
+  transform-origin: 38% 31%;
 }
 
 .clay-sun__cut--bottom {
-  --closed: rotate(-30deg);
-  transform-origin: 38px 69px;
+  --slope: -30deg;
+  clip-path: inset(-21% 0 31%);
+  transform-origin: 38% 69%;
 }
 
-.clay-sun__stroke--left {
-  --closed: translateX(1px) scaleX(2.03);
-  --joined: translateX(-2px) scale(1.87, .79);
-  transform-origin: 37px 50px;
+/* As fast as its cut, about the same corner: what is in it stands still */
+.clay-sun__upright {
+  --closed: rotate(calc(-1 * var(--slope)));
+  transform-origin: inherit;
 }
 
-.clay-sun__stroke--right {
-  --closed: translateX(-1px) scaleX(2.04);
-  --joined: translateX(-5px) scale(1.8, .79);
-  transform-origin: 54.5px 50px;
+.clay-sun__left,
+.clay-sun__right {
+  --opened: scaleY(.9);
 }
 
-.clay-sun__stroke {
-  --sun-open-stroke: scaleY(.9);
+.clay-sun__left {
+  --closed: translateX(1%) scaleX(2.03);
+  --joined: translateX(-2%) scale(1.87, .79);
+  transform-origin: 37% 50%;
 }
 
-.clay-sun__stroke,
-.clay-sun__cut {
+.clay-sun__right {
+  --closed: translateX(-1%) scaleX(2.04);
+  --joined: translateX(-5%) scale(1.8, .79);
+  transform-origin: 54.5% 50%;
+}
+
+.clay-sun :is(.clay-sun__cut, .clay-sun__upright, .clay-sun__left, .clay-sun__right) {
   transform: var(--closed);
   transition: transform var(--sun-open);
 }
 
-.clay-sun[data-mode='playing'] .clay-sun__cut {
-  transform: none;
+.clay-sun[data-mode='playing'] :is(.clay-sun__cut, .clay-sun__upright, .clay-sun__left, .clay-sun__right) {
+  transform: var(--opened, none);
 }
 
-.clay-sun[data-mode='playing'] .clay-sun__stroke {
-  transform: var(--sun-open-stroke);
+.clay-sun__mark {
+  fill: var(--paper-painted);
 }
 
 .clay-sun__grain {
@@ -79,10 +94,6 @@
 }
 
 /* A small lift before the first press. While paused only the bead glows. */
-.clay-sun__mark {
-  transform-origin: center;
-}
-
 .clay-sun[data-mode='ready'] .clay-sun__mark {
   animation: clay-sun-invite var(--sun-breath) var(--ease-tone) infinite var(--runs);
 }
@@ -93,13 +104,12 @@
 }
 
 /* The last two strokes join into a square, hold, then fold back into play. */
-.clay-sun[data-mode='stopped'] .clay-sun__stroke,
-.clay-sun[data-mode='stopped'] .clay-sun__cut {
+.clay-sun[data-mode='stopped'] :is(.clay-sun__cut, .clay-sun__upright, .clay-sun__left, .clay-sun__right) {
   animation: clay-sun-finish calc(var(--dur-settle) * var(--motion)) var(--ease-calm);
 }
 
 @keyframes clay-sun-finish {
-  0% { transform: var(--sun-open-stroke, none); }
+  0% { transform: var(--opened, none); }
   24%, 56% { transform: var(--joined, none); }
   94%, 100% { transform: var(--closed); }
 }
