@@ -17,7 +17,7 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
-import { BoldClay, BoldDip, BoldHalf, BoldLine, BoldStroke } from './article/BoldBrushed.jsx';
+import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -266,16 +266,9 @@ export const STUDIES = {
     quote: {},
     // What is leant on in the running text: { Bold }
     bold: {
-      // A stroke of our icons' dry brush in ochre behind the words, line by line; the letters are no thicker than the rest
-      stroke: { Bold: BoldStroke },
-      // The same stroke, only as high as the lower half of the letters: quieter
-      half: { Bold: BoldHalf },
-      // The brush is dipped once for a sentence: full of paint where it begins, nearly dry where it ends
-      dip: { Bold: BoldDip },
-      // Very pale clay, with fine streaks of the icons' gold where the brush went twice
-      clay: { Bold: BoldClay },
-      // Nothing behind the letters: a thin stroke of clay runs under them
-      line: { Bold: BoldLine },
+      // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
+      // than the rest
+      'brush-stroke': { Bold: BoldBrushed },
     },
   },
   flow: {

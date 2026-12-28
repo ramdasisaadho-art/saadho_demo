@@ -118,8 +118,15 @@ export function BrushMarks({ kind = 'full', marks, laid }) {
     };
     // (again when its height changes too: a photo has come, the letters are there)
     const watch = new ResizeObserver(draw);
-    watch.observe(boxAround(ground));
+    const box = boxAround(ground);
+    watch.observe(box);
+    // …and when the words beside it have changed, which can break its lines elsewhere though the box stays as large
+    const beside = new MutationObserver((changes) => {
+      if (changes.some(({ target }) => !target.closest?.('.brush-marks'))) draw();
+    });
+    beside.observe(box, { childList: true, subtree: true });
     document.fonts.ready.then(draw);
+    document.fonts.addEventListener('loadingdone', draw);
     const reach = new IntersectionObserver(
       (seen) => {
         const now = seen.filter((one) => one.isIntersecting).map((one) => found.indexOf(one.target));
@@ -132,12 +139,15 @@ export function BrushMarks({ kind = 'full', marks, laid }) {
     for (const el of found) reach.observe(el);
     return () => {
       watch.disconnect();
+      beside.disconnect();
+      document.fonts.removeEventListener('loadingdone', draw);
       reach.disconnect();
     };
   }, [kind, marks]);
 
   return (
-    <div ref={layer} className="brush-marks" aria-hidden="true">
+    // (a span: it may stand in a paragraph)
+    <span ref={layer} className="brush-marks" aria-hidden="true">
       {drawn.map(({ how, strokes }, i) =>
         strokes.map(({ x, y, width, height, paint, gold }, line) => (
           <svg
@@ -153,6 +163,6 @@ export function BrushMarks({ kind = 'full', marks, laid }) {
           </svg>
         )),
       )}
-    </div>
+    </span>
   );
 }

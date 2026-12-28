@@ -209,11 +209,14 @@
 .margin__sign {
   position: absolute;
   left: 0;
+  /* (it may stand outside the list, where there is no width to share) */
+  width: max-content;
   color: var(--clay-600);
   font-family: var(--font-serif);
 }
 
 .margin__sign > .ornament {
+  max-width: none;
   margin-top: calc((1lh - 100%) / 2);
 }
 
@@ -253,6 +256,14 @@
 
 .margin__body:lang(hi) strong {
   font-variation-settings: 'wght' var(--type-read-strong-weight);
+}
+
+.margin__body:lang(hi) .margin__name strong {
+  font-variation-settings: inherit;
+}
+
+.margin__name:lang(hi) {
+  margin-bottom: 14px;
 }
 
 /* ---------- Two columns ---------- */

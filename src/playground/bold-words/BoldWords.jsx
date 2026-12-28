@@ -1,4 +1,3 @@
-import { useLayoutEffect } from 'react';
 import '#components/articles/article-text.css';
 import { BrushedWords } from '#components/brushed/BrushedWords.jsx';
 import { cx } from '#lib/cx.js';
@@ -35,10 +34,6 @@ const Bold = ({ brush, laid, children }) => (
  * brush: one of BrushMarks' kinds; left out, it is bold;  laid: false: the brush hasn't come yet
  */
 export function BoldWords({ brush, lang = 'en', laid }) {
-  // In the colours of the articles' pages (content/pages/articles.mdx), unless the address asks for others
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme ??= 'dusk';
-  }, []);
   return (
     <div className="bold-words">
       <div className={cx('article-text t-body', lang === 'hi' && 't-hindi')} lang={lang}>

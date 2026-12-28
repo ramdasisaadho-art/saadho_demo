@@ -29,6 +29,8 @@
 }
 
 .marked__touch {
+  /* (it may stand outside its list, where there is no width to share) */
+  max-width: none;
   overflow: visible;
   fill: color-mix(in srgb, var(--pigment-gold) 78%, transparent);
 }
