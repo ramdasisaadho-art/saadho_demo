@@ -1,5 +1,4 @@
 import { ArticlesList } from '#sections/Articles/ArticlesList.jsx';
-import { ArticlesCards } from './articles/ArticlesCards.jsx';
 import { ProgramClosing } from '#sections/Closing/ProgramClosing.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { FlowScenes } from '#sections/Flow/FlowScenes.jsx';
@@ -18,6 +17,8 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
+import { ArticlesCards } from './articles/ArticlesCards.jsx';
+import { ArticlesRows } from './articles/ArticlesRows.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -273,6 +274,8 @@ export const STUDIES = {
   articles: {
     // As a blog's main page: the newest article large, its photo beside its words, and all others under it as cards, three in a row
     cards: [ArticlesCards],
+    // A quiet journal: one article under another, its photo on the left, its title and first lines beside it
+    rows: [ArticlesRows],
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
