@@ -1,9 +1,7 @@
-import { parse } from 'yaml';
-import talks from '/content/site/talks.yaml?raw';
 import { NextOnward } from '#studies/talk/NextOnward.jsx';
 import cases from '../tools/shared/afterCases.js';
+import { words } from '../tools/shared/words.js';
 
-const words = parse(talks);
 /** Drawn anew for each talk, as its page would. */
 const looking = (look) => ({ of }) => (
   <div className="container" style={{ paddingBlock: '8px 72px' }}>

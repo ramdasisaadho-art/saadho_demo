@@ -6,7 +6,6 @@
 .thread.is-open.is-open .chooser__row {
   flex: 1;
   overflow: auto hidden;
-  scrollbar-width: none;
   overscroll-behavior-x: contain;
   mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 90px), transparent);
 }
@@ -52,7 +51,6 @@
   .thread__places {
     overflow: auto hidden;
     margin-right: calc(-1 * var(--gutter));
-    scrollbar-width: none;
   }
 
   .chooser--beads .thread__places {

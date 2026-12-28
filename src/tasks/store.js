@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { followers } from '#lib/followers.js';
 import { changed } from './changes.js';
 import { giveBack } from './drafts.js';
 import { kept } from './kept.js';
@@ -16,7 +17,7 @@ const API = '/tasks/api';
 const AGAIN = 2000;
 
 const unsent = kept('saadho-tasks-unsent');
-const listeners = new Set();
+const { follow, tell: tellListeners } = followers();
 let files = null;
 let isAway = false;
 let isSending = false;
@@ -38,7 +39,7 @@ function tell() {
     // What was pressed or written and couldn't be done: { why, change, draft }
     refused,
   };
-  listeners.forEach((l) => l());
+  tellListeners();
 }
 
 /** The newest answer counts, whichever comes last. */
@@ -139,11 +140,6 @@ export function takeBack(id, back) {
 export function forgetRefused() {
   refused = null;
   tell();
-}
-
-function follow(l) {
-  listeners.add(l);
-  return () => listeners.delete(l);
 }
 
 tell();

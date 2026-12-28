@@ -96,7 +96,7 @@
   height: 24px;
   padding: 4px 9px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 62%, transparent);
+  background: var(--frost-dark);
   color: var(--cream-light);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -109,7 +109,7 @@
 }
 
 .turning__title a:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 /* …and what that puts over it and under it is taken back, so that it stands on its neighbours' line */

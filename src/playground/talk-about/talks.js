@@ -1,9 +1,9 @@
 import { parse } from 'yaml';
-import page from '/content/site/talks.yaml?raw';
 import taxonomy from '/content/site/taxonomy.yaml?raw';
 import valley from '/assets/paintings/valley-by-day.webp?url';
 import { lengthToSeconds } from '#lib/talks/length.js';
 import { transcriptsToRead } from '#lib/talks/load.js';
+import { words } from '../tools/shared/words.js';
 
 /* Talks as their pages have them, from their own files: the one it is drawn with, and those that are hard to stand well. */
 
@@ -41,5 +41,4 @@ export const talks = Object.fromEntries(
   }),
 );
 
-const words = parse(page);
 export const pageWords = { ...words, skies: { valley: { painting: { src: valley } } } };

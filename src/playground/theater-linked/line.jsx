@@ -1,6 +1,6 @@
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
-import { words } from '../tools/shared/theater/talks.js';
+import { words } from '../tools/shared/talks.js';
 import './line.css';
 
 /** "Theater" at the end of the small line under the title; as the video plays, "Go on in the theater". Nothing stands behind it that would

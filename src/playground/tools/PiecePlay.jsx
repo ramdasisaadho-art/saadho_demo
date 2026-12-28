@@ -81,7 +81,7 @@ function Head({ piece, part }) {
       <h1 className="t-title-s" tabIndex={-1}>{name}</h1>
       <p className="piece__about t-body-s">{piece.about ?? about}</p>
       {pieces.length > 1 && (
-        <nav className="piece__tabs" ref={tabs} aria-label={`Made for ${name}`}>
+        <nav className="piece__tabs no-bar" ref={tabs} aria-label={`Made for ${name}`}>
           {pieces.map((one) => (
             <a key={one.name} className="piece__tab t-body-s" {...link(hrefOf(one))} aria-current={one === piece ? 'page' : undefined}>
               {one.tab}{isNew(one) && <span className="playground__new t-meta"> new</span>}

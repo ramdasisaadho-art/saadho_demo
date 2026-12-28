@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { piecesOf } from '#components/talks/read/piecesOf.js';
-import { linesOf } from './talks.js';
+import { linesOf } from '../talks.js';
 
 const kept = new Map();
 

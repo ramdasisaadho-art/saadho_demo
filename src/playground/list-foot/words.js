@@ -1,6 +1,4 @@
-import { parse } from 'yaml';
-import taxonomy from '/content/site/taxonomy.yaml?raw';
-import wordsOfTalks from '/content/site/talks.yaml?raw';
+import { contextOf, words as own } from '../tools/shared/talks.js';
 
 /* Drafts: what the other feet say that content/site/talks.yaml has no words for, under `foot` */
 const FOOT = {
@@ -13,15 +11,6 @@ const FOOT = {
   seen: 'all on show',
 };
 
-const own = parse(wordsOfTalks);
 export const words = { ...own, foot: { ...own.foot, ...FOOT } };
 
-const { topics, tags } = parse(taxonomy);
-const NAMES = new Map([...topics, ...tags].map(({ key, name }) => [key, name]));
-
-/** What a page of talks gives its cards (TalksContext). Nothing that this device remembers of the films is read or written here. */
-export const CONTEXT = {
-  words,
-  features: { ...own.features, resume: false },
-  subject: (key) => ({ key, name: NAMES.get(key) ?? key, link: { href: `/talks/on/${key}` } }),
-};
+export const CONTEXT = contextOf({ words });

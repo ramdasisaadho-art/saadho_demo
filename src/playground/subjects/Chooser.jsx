@@ -51,7 +51,7 @@ export function Chooser({ words, row, pen, open, view = open, press, toggle, clo
   return (
     <div className={cx('chooser', beads && 'chooser--beads', isOpen && 'is-open', className)} ref={root}>
       <div className="chooser__line">
-        <ul className="chooser__row" ref={line} onKeyDown={arrowsAlong} aria-label={words.search.subjects}>
+        <ul className="chooser__row no-bar" ref={line} onKeyDown={arrowsAlong} aria-label={words.search.subjects}>
           {[...row, ...met.filter(({ key }) => !inRow.has(key))].map((item) => (
             <Fragment key={item.key}>
               {item.begins && inRow.has(item.key) && <li className="chooser__turn" aria-hidden="true" />}

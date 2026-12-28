@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
@@ -71,18 +71,17 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
   });
 
   // Another state of the piece
-  const go = useRef(null);
-  useLayoutEffect(() => {
-    go.current = () => {
-      if (at.asked === asked || !total) return;
-      setAt((was) => ({ ...was, asked }));
-      const isSame = of === at.asked.split(',')[0];
-      if (isSame && from !== at.from) leap(from);
-      else if (isSame && shown === stepTo(list, end, STEP)) older(shown);
-      else setAt({ asked, from, end: shown, cut: null, came: null, rested: [] });
-    };
+  const go = useEffectEvent(() => {
+    if (at.asked === asked || !total) return;
+    setAt((was) => ({ ...was, asked }));
+    const isSame = of === at.asked.split(',')[0];
+    if (isSame && from !== at.from) leap(from);
+    else if (isSame && shown === stepTo(list, end, STEP)) older(shown);
+    else setAt({ asked, from, end: shown, cut: null, came: null, rested: [] });
   });
-  useLayoutEffect(() => go.current(), [asked, total]);
+  useLayoutEffect(() => {
+    go();
+  }, [asked, total]);
 
   const timeOf = (time) => (time === times[0]?.key ? null : time);
   const way = {

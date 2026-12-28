@@ -1,6 +1,6 @@
 import { waysOnRow } from '#components/talks/rows/useRowWay.jsx';
 import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
-import { words } from '../tools/shared/theater/talks.js';
+import { words } from '../tools/shared/talks.js';
 import './picture.css';
 
 /** On the closed row the small picture leads there, and the words beside it open the row. The open one has the list's sign beside play. */
