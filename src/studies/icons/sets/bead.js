@@ -1,0 +1,55 @@
+import * as brush from '#components/icons/brushDrawings.js';
+import { GOLD, group } from '#components/icons/strokes.js';
+import { BeadCircle } from './circles.jsx';
+import { across, bead, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+
+/** A smooth, round thread. */
+const thread = (d, name) => line(d, { width: 2.8, name });
+const fine = (d, name) => line(d, { width: 1.5, name });
+
+const RIBBON = 'M11 4.5H7.8V28L16 21.8L24.2 28V4.5H21';
+
+const question = (draw, size) =>
+  draw('M15.8 3.6C23.4 3.4 28.8 8.4 28.8 14.6C28.8 21 23.2 25.4 16 25.4C14.2 25.4 12.6 25.1 11.2 24.6L5 27.8L6.6 22C4.4 20.2 3.2 17.6 3.2 14.6C3.2 8.4 8.4 3.8 15.8 3.6Z') +
+  draw('M12.2 11.6C12.4 8 19.7 7.8 19.7 11.7C19.7 13.8 16.8 13.9 16.1 16', 'hook') +
+  group('dot', bead(16.1, 20.6, size));
+
+/** A round thread with one gold bead on it, always one. */
+export default {
+  name: 'bead',
+  title: 'Bead',
+  about: 'A smooth thread with a single gold bead on each, as on a mala. Look for the bead: it is always where something happens.',
+  playButton: BeadCircle,
+  drawings: {
+    forward: like(brush.arrow, bead(4, 16, 2.7) + thread('M10.4 16H28', 'shaft') + thread('M20.4 8.4Q24 13 29.6 16Q24 19 20.4 23.6', 'head')),
+    step: like(brush.steps, group('back', bead(9, 16)) + thread('M14 6.9Q19.6 12.9 24.8 16Q19.6 19.1 14 25.1', 'front')),
+    down: like(brush.chevron, group('fold', thread('M4.4 11.8Q10.4 16.2 16 22.6Q21.6 16.2 27.6 11.8') + bead(16, 11))),
+    exit: like(brush.door, thread('M20 5.2C.8 -.6 .2 32.6 20 26.8', 'door') + group('leave', thread('M15.6 16H29M23 9.8L29.2 16L23 22.2')) + bead(9.8, 16, 2.7)),
+
+    search: like(brush.lens, group('glass', thread('M14 3.6C.6 3 .6 23 14 22.4C19.2 22.2 23.2 18 22.8 12.4M20.4 20L28.4 28') + bead(20.2, 6, 2.7))),
+    narrow: like(brush.lines, thread('M3.4 10.4H15M25.6 10.4H28.6M3.4 21.6H6.4M17 21.6H28.6') + group('near', bead(20.3, 10.4, 3.4)) + group('far', dot(11.7, 21.6, 3.4)), slide(3)),
+    close: like(brush.cross, group('left', thread('M6 6L12 12M20 20L26 26')) + group('right', thread('M6 26L12 20M20 12L26 6')) + bead(16, 16, 2.7)),
+
+    play: like(brush.sail, playOf(thread('M21.4 12.4L8.4 4.8V27.2L21.4 19.6') + bead(26, 16, 3), thread('M10.6 5.6V26.4', 'first'), thread('M21.4 5.6V26.4', 'last'))),
+    again: like(brush.round, group('turn', thread('M26.4 21.2C21 32.4 4.2 28.4 4.2 16C4.2 4 20.2 .4 26.2 10.8M27 4.2V11.9H19.4')) + bead(15.8, 16.2, 3)),
+    theater: like(brush.wideScreen, thread('M10.4 25H3.4V7H28.6V25H21.6', 'frame') + `<g data-stroke="triangle">${thread('M14 12.4L19.4 15.6L14 18.8Z')}</g>` + bead(16, 25, 2.9)),
+
+    save: like(brush.ribbon, paint('M7.8 4.5V28L16 21.8L24.2 28V4.5Z') + thread(RIBBON) + bead(16, 5, 2.7)),
+    share: like(brush.bowl, group('lift', thread('M7.6 16L23.4 6.8M7.6 16L23.4 25.2') + dot(24, 6.4, 3.7) + dot(24, 25.6, 3.7)) + bead(7.2, 16, 4)),
+    link: like(brush.chain, thread('M11.2 16.2L6.2 21.2C.8 26.6 8.8 31.8 13 27.2L18.9 21.3', 'lower') + thread('M20.8 15.8L26 10.6C31 5.6 24.2 .4 19.4 4.8L13.1 10.7', 'upper') + group('catch', bead(16, 16))),
+    tick: like(brush.check, thread('M4.8 15.6L12.6 24.6Q17.6 16 23.6 10') + bead(27.4, 5.8, 2.7)),
+
+    switch: like(brush.beadAcross, line('M9.4 8.4H22.6C32.8 8.4 32.8 23.6 22.6 23.6H9.4C-.8 23.6 -.8 8.4 9.4 8.4Z', { width: 2.2 }) + across(dot(9.6, 16, 3.9) + whenOn(dot(9.6, 16, 4.6, GOLD)), 12.8)),
+
+    question: like(brush.dialogue, question((d, name) => line(d, { width: 2.3, name }), 2.1)),
+    invitation: like(brush.dialogue, question(fine, 1.8)),
+    time: like(brush.clock, thread('M19.6 4.4C-2.6 -1.6 -.2 28.2 16 28.2C26.4 28.2 30.6 18.4 27 11.2') + thread('M16 9.4V16.4', 'long') + thread('M16 16.4L20.6 19', 'short') + bead(24.2, 6.9, 2.7)),
+    picture: like(brush.picture, thread('M4 6.4H28V25.6H4ZM4.6 22.6L11.8 15L20.4 25') + group('sun', bead(21.2, 13, 2.8))),
+
+    ...networksBy(
+      { path: thread, full: thread, point: (x, y, name) => group(name, dot(x, y, 2)) },
+      (sign) => fine('M22.8 2.4A15.2 15.2 0 1 0 28.4 7.2') + bead(26, 4.6, 2) + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
+      brush.networks,
+    ),
+  },
+};

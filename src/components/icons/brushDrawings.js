@@ -2,7 +2,7 @@ import { CLAY, GOLD, HOME, PAPER, group, pose, stroke, trace } from './strokes.j
 
 /*
   The site's icons, drawn with the dry brush of the logo, a touch of gold where the brush went twice. What each is used for:
-  iconSet.js. How one is written down: strokes.js. Others that were tried are in src/studies/icons/.
+  iconSet.js. How one is written down: strokes.js. Other sets that are being tried: src/studies/icons/sets.js.
 */
 
 /** The brush's second pass, which catches the light. */

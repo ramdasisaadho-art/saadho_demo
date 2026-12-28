@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { iconGroups, pageGroups } from './choiceGroups.js';
-import { useIconChoices } from './icons/iconChoices.jsx';
+import { pageGroups } from './choiceGroups.js';
+import { setNamed } from './icons/sets.js';
+import { showIcons } from './icons/showIcons.js';
 import { cx } from '#lib/cx.js';
 import { keepChoices } from './keepChoices.js';
 import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
@@ -21,7 +22,7 @@ import './theme-studies.css';
 /**
  * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
  * be changed on the page, the way to this page in the playground, and to the board and the tasks. On the page itself there is nothing. Puts the theme
- * the address asks for on <html>, as a page's layout does, and its card in the bar.
+ * the address asks for on <html>, as a page's layout does, its icons on every icon's place, and its card in the bar.
  * page: { theme, marks }: the page's own look
  */
 export default function Study({ page }) {
@@ -35,10 +36,9 @@ export default function Study({ page }) {
   // Which line of the panel is opened: kept while the panel is closed to see the page
   const [at, setAt] = useState(null);
   const looks = pageGroups(choices, page);
-  const icons = useMemo(() => iconGroups(choices, sections), [choices, sections]);
-  useIconChoices(icons);
   const theme = looks.theme.current;
   const tray = looks.tray.current;
+  const icons = looks.icons.current;
 
   useLayoutEffect(() => {
     // A page may wear no theme: the site's own colours
@@ -46,6 +46,7 @@ export default function Study({ page }) {
     else document.documentElement.dataset.theme = theme;
   }, [theme]);
   useLayoutEffect(() => showTray(tray), [tray]);
+  useLayoutEffect(() => showIcons(setNamed(icons)), [icons]);
   useEffect(keepChoices, []);
   useKeysOrPointer(bar);
 
@@ -58,7 +59,7 @@ export default function Study({ page }) {
     return () => window.removeEventListener('pagehide', leaving);
   }, []);
 
-  const groups = useMemo(() => panelRows(choices, sections, looks, icons), [choices, sections, icons]); // eslint-disable-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => panelRows(choices, sections, looks), [choices, sections]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!offersStudies()) return null;
   const all = groups.flatMap((g) => g.rows.map((row) => row.group));
   const isChanged = all.some((g) => g.current !== g.own);

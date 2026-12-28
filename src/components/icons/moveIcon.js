@@ -22,6 +22,8 @@ function handOn(icon, strokes) {
   const moving = [];
   const play = (name, frames, long, { at = 0, curve = calm, about: place } = {}) => {
     const el = strokes.querySelector(`[data-stroke="${name}"]`);
+    // Another hand's drawing may move as this one does, and do without a stroke of it (studies/icons/sets/)
+    if (!el) return;
     if (place) Object.assign(el.style, about(place));
     moving.push(el.animate(frames, { duration: long * beat, delay: at * beat, easing: curve }));
   };
