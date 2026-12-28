@@ -1,6 +1,7 @@
 /* The language and the length (Ways.jsx): words in one calm row, as the Tabs', a size smaller. --ways-name: how wide the name's
    column is */
 .ways {
+  --ways-lit: color-mix(in srgb, var(--clay-600) 10%, transparent);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -18,6 +19,7 @@
   flex: 1;
   display: grid;
   grid-auto-flow: column;
+  position: relative;
   min-width: 0;
   padding: 3px;
   border: 1px solid var(--line-strong);
@@ -48,8 +50,33 @@
 }
 
 .ways__one:has(:checked) {
-  background: color-mix(in srgb, var(--clay-600) 10%, transparent);
+  background: var(--ways-lit);
   color: var(--clay-600);
+}
+
+/* The one light, cut to the chosen one (useLightGlides.js). Until its place is known, that one has a light of its own */
+.ways__light {
+  display: none;
+  position: absolute;
+  inset: 3px 0;
+  background: var(--ways-lit);
+  clip-path: inset(0 var(--light-to, 0px) 0 var(--light-from, 0px) round var(--r-pill));
+  pointer-events: none;
+  transition: clip-path var(--dur-fold) var(--ease-calm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ways:not(.ways--quiet) > [data-light] > .ways__light {
+    display: block;
+  }
+
+  .ways:not(.ways--quiet) > [data-light] > .ways__one:has(:checked) {
+    background: none;
+  }
+
+  .ways:not(.ways--quiet) > [data-light] > .ways__one {
+    transition: color var(--dur-slow) var(--ease-tone);
+  }
 }
 
 .ways__one:has(:disabled) {

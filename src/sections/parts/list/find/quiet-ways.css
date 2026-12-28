@@ -26,48 +26,152 @@
   }
 }
 
-/* Its top is where the line ends; its sides are those of the positioned element around it */
-.quiet-ways__all {
-  position: absolute;
+/* ---------- The word, and the paper that grows out of it ----------
+   One window on the paper is all that changes shape, from the word's box to the whole (useGrowsFromWord.js has the numbers), as the
+   pill's does; so a press halfway turns it from where it is. Under it a shadow with a fine edge is scaled in one step with it.
+   Reduced motion: the shape is there at once, and all of it comes and goes by light */
+.quiet-ways__whole {
+  /* How far in the rows stand, as in the pill's menu; and how far the paper reaches out over the word's end */
+  --pad: 30px;
+  --beyond: 20px;
+  --wide: min(480px, var(--around, 100vw) + 2 * var(--beyond));
+  --round: calc(var(--tap) / 2);
+  /* Folding: the rows go first, and the light of the paper last */
+  --folded: calc(50ms + var(--dur-draw));
+  --pace: var(--dur-draw) var(--ease-fold) 50ms;
+  --light: var(--dur-go) var(--ease-tone) calc(var(--folded) - var(--dur-go));
+  position: relative;
+}
+
+.quiet-ways__whole[data-open] {
+  --pace: var(--dur-fold) var(--ease-unfold);
+  --light: var(--dur-go) var(--ease-tone);
+}
+
+.quiet-ways__whole[data-shown] {
   z-index: var(--z-page-bar);
-  inset-inline: 0;
-  padding-inline: var(--gutter);
+}
+
+.quiet-ways__word {
+  /* From one choice to another (Turns) */
+  --word-goes: var(--dur-quick) var(--ease-tone);
+  --word-comes: var(--dur-draw) var(--ease-tone) var(--dur-go);
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.quiet-ways__paper,
+.quiet-ways__shade {
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--beyond));
+  width: var(--wide);
+  border-radius: var(--round);
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-  /* It comes and goes by light: called back on the way, from as much as it has */
-  transition:
-    opacity var(--dur-quick) var(--ease-tone),
-    visibility 0s var(--dur-quick);
 }
 
-.quiet-ways__all[data-open] {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--dur) var(--ease-tone);
-}
-
-.quiet-ways__rows {
+.quiet-ways__paper {
   display: grid;
   gap: 8px;
-  max-width: 440px;
-  margin-left: auto;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  padding: calc(var(--tap) + 8px) var(--pad) 26px;
   background: var(--paper-sheet);
-  box-shadow: var(--shadow-md);
+  clip-path: inset(0 0 calc(var(--paper-h, 0px) - var(--tap)) calc(var(--paper-w, 0px) - var(--word-w, 0px) - 2 * var(--beyond)) round var(--round));
+  transition:
+    clip-path var(--pace),
+    opacity var(--light),
+    visibility 0s var(--folded);
 }
 
-[data-open] > .quiet-ways__rows {
-  pointer-events: auto;
+.quiet-ways__shade {
+  height: var(--paper-h, 0);
+  /* Of the paper's colour, or what is behind would show between its scaled corners and the paper's */
+  background: var(--paper-sheet);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-md);
+  transform: scale(var(--small-x, 1), var(--small-y, 1));
+  transform-origin: 100% 0;
+  pointer-events: none;
+  transition:
+    transform var(--pace),
+    opacity var(--pace),
+    visibility 0s var(--folded);
 }
 
-/* A phone's rows need nearly all of its width */
-@media (max-width: 480px) {
-  .quiet-ways__all {
-    inset-inline: calc(8px - var(--gutter));
-    padding-inline: 0;
+[data-open] > .quiet-ways__paper,
+[data-open] > .quiet-ways__shade {
+  opacity: 1;
+  visibility: visible;
+}
+
+[data-open] > .quiet-ways__paper {
+  clip-path: inset(0 0 0 0 round var(--round));
+  transition:
+    clip-path var(--pace),
+    opacity var(--light);
+}
+
+[data-open] > .quiet-ways__shade {
+  transform: none;
+  transition:
+    transform var(--pace),
+    opacity var(--pace);
+}
+
+/* One after another, as the paper has come to them; the last goes first */
+.quiet-ways__row {
+  min-width: 0;
+  opacity: 0;
+  translate: 0 calc(8px * var(--motion));
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    translate 0s var(--dur-draw);
+}
+
+.quiet-ways__row:not(:last-child) {
+  transition-delay: 30ms, var(--dur-draw);
+}
+
+[data-open] > .quiet-ways__paper > .quiet-ways__row {
+  --comes: calc(190ms + 60ms * var(--nth));
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur) var(--ease-tone) var(--comes),
+    translate var(--dur-draw) var(--ease) var(--comes);
+}
+
+/* As wide as the list, or nearly, it takes all of the line for its head: from edge to edge, as the pill's paper */
+@media (max-width: 679px) {
+  .quiet-ways__whole {
+    /* What is on it begins and ends where the list does: a phone's rows need all of that */
+    --beyond: calc(var(--gutter) - 8px);
+    --pad: var(--beyond);
+    --wide: calc(var(--around, 100vw) + 2 * var(--beyond));
+  }
+
+  .quiet-ways-beside:has(~ * .quiet-ways__whole[data-shown]) {
+    position: relative;
+    z-index: calc(var(--z-page-bar) + 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet-ways__whole {
+    --pace: 0s linear var(--dur-quick);
+    --light: var(--dur-quick) var(--ease-tone);
+  }
+
+  .quiet-ways__whole[data-open] {
+    --pace: 0s;
+  }
+
+  .quiet-ways__shade {
+    transition: transform var(--pace), opacity var(--light), visibility 0s var(--folded);
+  }
+
+  [data-open] > .quiet-ways__paper > .quiet-ways__row {
+    --comes: 0s;
   }
 }
 
