@@ -26,6 +26,33 @@ const play = (el, ...how) => {
   return playing.get(el);
 };
 
+/** What lies on a film and keeps its size, and the light each has */
+const signsOn = (film, signs) =>
+  [...(signs ? film.querySelectorAll(signs) : [])].map((el) => {
+    const { visibility, opacity } = getComputedStyle(el);
+    return { el, light: visibility === 'hidden' ? 0 : +opacity };
+  });
+
+/** How far a movement is at each of `n` steps of its time */
+function along(easing, n = 30) {
+  const way = new Animation(new KeyframeEffect(null, [], { duration: n, easing, fill: 'both' }));
+  return Array.from({ length: n + 1 }, (_, i) => {
+    way.currentTime = i;
+    return way.effect.getComputedTiming().progress;
+  });
+}
+
+/** A sign keeps its size and its place in the film's corner while that is drawn larger or smaller (`from` its size). As the film grows it
+    comes once there is room for it; as it folds, it goes. */
+function keepsSize({ el, light }, from, { duration, easing }) {
+  const film = el.closest('.film');
+  const transformOrigin = `${-el.offsetLeft}px ${film.offsetHeight - el.offsetTop}px`;
+  el.animate({ transform: along(easing).map((e) => `scale(${1 / (from + (1 - from) * e)})`), transformOrigin: [transformOrigin, transformOrigin] }, { duration });
+  const tone = token('--ease-tone');
+  if (from < 1) play(el, [{ opacity: light }, { opacity: light, offset: 0.5 }, {}], { duration, easing: tone });
+  else play(el, { opacity: [light, 0] }, { duration: ms('--dur'), easing: tone });
+}
+
 /** How wide its title is laid: with that the lines of a card's words are the same, or others. */
 const linesOf = (words) => words.querySelector('h2').offsetWidth;
 
@@ -67,12 +94,13 @@ function leaving(card) {
  * pace:    { duration, easing }, if not a sheet's
  * passes:  its words pass from the old lines to the new by light, on their way with the film, where they
  *          are laid anew. Without it they are gone at once, and come by light
+ * signs:   a selector for what lies on a film and is to keep its size while the film changes its own
  * A card's film is marked data-settle="film", its words data-settle="words", and those that stand apart
  * from them, if it has any, data-settle="more". The film is given --from, the scale it begins at.
  *
  * Reduced motion: everything takes its new place at once, and the cards that changed come up by light.
  */
-export function settle(card, change, others = [], { stays = false, clears = false, holds, placed, pace, passes = false } = {}) {
+export function settle(card, change, others = [], { stays = false, clears = false, holds, placed, pace, passes = false, signs } = {}) {
   const changing = [card, ...others];
   const lists = [...new Set(changing.map((el) => el.parentElement))];
   const cards = lists.flatMap(cardsOf);
@@ -81,7 +109,7 @@ export function settle(card, change, others = [], { stays = false, clears = fals
   const measure = () => new Map(everything.map((el) => [el, laid(el)]));
   const was = measure();
   const { height } = seen(card);
-  const films = changing.map((el) => ({ el: part(el, 'film'), on: el, ...onCard(part(el, 'film')) }));
+  const films = changing.map((el) => ({ el: part(el, 'film'), on: el, signs: signsOn(part(el, 'film'), signs), ...onCard(part(el, 'film')) }));
   const isStill = prefersReducedMotion();
   const left = passes && !isStill ? changing.map(leaving) : [];
 
@@ -132,10 +160,6 @@ export function settle(card, change, others = [], { stays = false, clears = fals
     const to = onCard(film.el);
     const { x, y } = cardWay(film.on);
     // For what lies on it and goes with the press: how much smaller it all is there at first
-    // TODO(motion, high): fault: on a talk's page, under "Close to this talk", a press on the arrow of a row that is open: the play sign jumps from 48px to about 150px in one frame and
-    // fades there, huge. The film is scaled by --from (over 3 as it folds) with all that lies on it, and no stylesheet of the site reads --from. As it opens the sign comes too small, and cut
-    // by the film's left edge. Let what lies on the film (`.film__sign` in ../film.css) scale by 1 / --from along with this motion; or let it be gone at once as it folds, and come
-    // only when the film is there. Check at 556 and 1130px, at a tenth of the speed: the sign is 48px in every frame.
     film.el.style.setProperty('--from', film.width / to.width);
     const move = {
       transform: [`translate(${film.left - to.left + x}px, ${film.top - to.top + y}px) scale(${film.width / to.width})`, 'none'],
@@ -145,6 +169,7 @@ export function settle(card, change, others = [], { stays = false, clears = fals
     // The cut round the film is told in the film's own measure, which is scaled with it
     if (film.clip !== 'none') move.clipPath = [film.clip.replace(/([\d.]+)px/g, (_, px) => `${(px * to.width) / film.laid}px`), to.clip];
     play(film.el, move, way);
+    film.signs.forEach((sign) => keepsSize(sign, film.width / to.width, way));
   }
 
   if (!passes) {
