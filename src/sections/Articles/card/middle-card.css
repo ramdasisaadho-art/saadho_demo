@@ -133,3 +133,15 @@
     opacity var(--dur-slow) var(--ease-tone) var(--at),
     translate var(--dur-slow) var(--ease) var(--at);
 }
+
+/* Without script nothing opens it, and they are there */
+@media (scripting: none) {
+  .middle__sign {
+    display: none;
+  }
+
+  .middle__points > li {
+    opacity: 1;
+    translate: none;
+  }
+}

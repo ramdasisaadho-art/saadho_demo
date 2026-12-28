@@ -2,15 +2,16 @@ import { useId, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { SwapWords } from '#components/talks/SwapWords.jsx';
 import { cx } from '#lib/cx.js';
-import { BlogCard, CardDay, CardSubject, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
+import { BlogCard, CardDay, CardSubject, CardTitle } from './BlogCard.jsx';
 import './middle-card.css';
 
 /*
-  An article's card with everything in the middle, that opens to three or four points of what the article says. What the five designs of it
-  share: two things to press, the sign that opens it and shuts it again, and all the rest of the card, which is the article. How it opens is
-  each design's own. A card is given { article, words, soon }, as any (sections/Articles/card/BlogCard.jsx), and
+  An article's card with everything in the middle, that opens to three or four points of what the article says. What the designs of it
+  share (CardBand.jsx, the page's; those it was chosen from: src/playground/article-middle): two things to press, the sign that opens it and
+  shuts it again, and all the rest of the card, which is the article, once it has an `href`. How it opens is each design's own. A card is
+  given { article, words, soon }, as any (BlogCard.jsx), and
     article.summary, article.points   what its writer says of it
-    words                             beside those of a card: inShort, close: the sign's, as it is shut and open;  read: on to the article
+    words                             beside those of a card: inShort, close: the sign's, as it is shut and open
     isOpen, onTurn                    whether it is open, and what a press on the sign asks for; without them it keeps that itself
   All that moves does so by CSS transitions, so that a press halfway turns it round where it is.
 */

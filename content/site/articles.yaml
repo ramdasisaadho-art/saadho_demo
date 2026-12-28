@@ -71,5 +71,6 @@ found:
 card:
   # After the number of minutes it takes to read one
   minutes: min
-  # Where its few words fade
-  readOn: Read on
+  # What opens it to its few points, and shuts it again
+  inShort: In short
+  close: Close

@@ -1,7 +1,7 @@
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { CardPhoto } from '#sections/Articles/card/BlogCard.jsx';
-import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from './MiddleCard.jsx';
+import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from '#sections/Articles/card/MiddleCard.jsx';
 import './middle-paper.css';
 
 /** A sheet of sand waits at the card's foot, and rises over all of it: the points have the whole card. */

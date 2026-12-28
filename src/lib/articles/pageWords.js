@@ -15,5 +15,5 @@ export const articlesPage = strictObject("The articles' page", {
   foot: words('The foot of the list', 'came'),
   search: words('The search', 'label withinThese withinOne leave items everywhere elsewhere elsewhereOne'),
   found: strictObject('Where an article was found', { kinds: words('The kinds of place', 'title subject description') }),
-  card: words('A card', 'minutes readOn'),
+  card: words('A card', 'minutes inShort close'),
 });
