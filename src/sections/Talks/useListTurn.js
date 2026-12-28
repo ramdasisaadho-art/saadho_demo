@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { allThere } from '#components/arrive/arrives.js';
 import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /** How long talks that have yet to come are waited for, in ms. */
@@ -49,9 +50,12 @@ export function useListTurn({ on, now, place, films }) {
   useLayoutEffect(() => {
     if (drawn.current === seen) return;
     drawn.current = seen;
-    if (!asked.current) return;
-    const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + parseFloat(getComputedStyle(films.current).scrollMarginTop);
-    if (films.current.getBoundingClientRect().top < top - 1) films.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (asked.current) {
+      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + parseFloat(getComputedStyle(films.current).scrollMarginTop);
+      if (films.current.getBoundingClientRect().top < top - 1) films.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    // The list comes by its own light, with all that is in sight of it
+    allThere();
   }, [seen, asked, films]);
 
   return { shown: turns ? last.current : now, turns };

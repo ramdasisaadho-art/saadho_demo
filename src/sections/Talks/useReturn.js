@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { allThere } from '#components/arrive/arrives.js';
 import { goBack, takePlace } from '#lib/keptPlace.js';
 
 /**
@@ -18,7 +19,7 @@ export function useReturn() {
       if (window.history.state?.turns) return;
       const y = takePlace();
       // Once the list of that step is drawn
-      if (y !== undefined) requestAnimationFrame(() => (stop = goBack(y)));
+      if (y !== undefined) requestAnimationFrame(() => (stop = goBack(y, allThere)));
     };
     window.addEventListener('popstate', back);
     return () => {
@@ -34,7 +35,7 @@ export function useReturn() {
     const isBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
     // Left to us, the browser doesn't do it on a reload either
     const isOurs = isBack || window.history.scrollRestoration === 'manual';
-    const stop = y && isOurs ? goBack(y) : null;
+    const stop = y && isOurs ? goBack(y, allThere) : null;
     return () => {
       window.removeEventListener('pagehide', leave);
       stop?.();

@@ -161,3 +161,10 @@
   --after: 3;
   margin-top: 4px;
 }
+
+/* Without script nothing comes from here */
+@media (scripting: none) {
+  .foot-rests-place {
+    display: none;
+  }
+}

@@ -40,6 +40,8 @@ export function letGoOver(picture, to) {
 const press = (e) => {
   const link = e.target.closest?.('a[href]');
   if (!link || link.origin !== window.location.origin || link.pathname === window.location.pathname || !isPlainClick(e)) return;
+  // The browser is about to take its picture of the page: nothing in it is half on its way
+  allThere();
   restUnseen(document.querySelectorAll('[data-next]'));
   const next = link.closest('[data-next]');
   // (A card has links to its subjects too)
@@ -108,8 +110,6 @@ let isKept = false;
 
 function leave({ viewTransition: over, activation }) {
   isKept = true;
-  // The browser is about to take its picture of the page: nothing in it is half on its way
-  allThere();
   if (!over) return;
   const film = document.querySelector('.talk-page__film');
   // Where to, the browser doesn't always say of a step back or forward: whether the video goes back into a picture, the page that comes knows

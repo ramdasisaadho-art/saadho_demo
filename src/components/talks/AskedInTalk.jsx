@@ -1,5 +1,6 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { arrives } from '#components/arrive/arrives.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Turns } from '#components/Turns.jsx';
 import { cx } from '#lib/cx.js';
@@ -23,6 +24,7 @@ export function AskedInTalk({ questions, words }) {
   const [isOpen, setOpen] = useState(false);
   const { says, isCut } = useIsCut(questions[0], { guess: false, held: isOpen });
   const more = questions.length - 1;
+  useLayoutEffect(() => arrives(root.current), []);
   const change = () => {
     const was = button.current.offsetWidth;
     flushSync(() => setOpen(!isOpen));

@@ -97,5 +97,10 @@ const { nav, footer } = await readNav(section);
     <script>
       import '#lib/softWheel.js';
     </script>
+    {/* The browser takes its picture of the page as it is left (page-fade.css): nothing in it is half on its way */}
+    <script>
+      import { allThere } from '#components/arrive/arrives.js';
+      addEventListener('pageswap', allThere);
+    </script>
   </body>
 </html>

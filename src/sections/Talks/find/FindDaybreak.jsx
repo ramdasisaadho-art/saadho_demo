@@ -147,7 +147,7 @@ export function FindDaybreak({ list, parts, ...given }) {
     >
       <div className="find-daybreak__head" data-part="find" ref={head}>
         <div className="find-daybreak__sky" aria-hidden="true">
-          <div className="find-daybreak__dawn">
+          <div className="find-daybreak__dawn" style={{ '--tint': words.daybreak.painting.tint }}>
             <img src={words.daybreak.painting.src} alt="" decoding="async" fetchPriority="high" />
           </div>
           <div className="find-daybreak__night" data-nav="dark" />

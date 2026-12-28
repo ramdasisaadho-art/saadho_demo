@@ -16,7 +16,7 @@
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: var(--r-md);
-  background: var(--still-ground, var(--paper-3));
+  background: var(--still-ground, var(--tint, var(--paper-3)));
 }
 
 .talk-still picture {

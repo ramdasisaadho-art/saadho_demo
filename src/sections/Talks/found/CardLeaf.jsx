@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { flushSync } from 'react-dom';
+import { arrivesHere } from '#components/arrive/arrives.js';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { SoftScroll } from '#components/SoftScroll.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
@@ -95,7 +96,7 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, 
     </div>
   );
   return (
-    <FaceCard design="leaf" face={face} sign={way.sign} isUp={way.isUp} foot={way.foot}>
+    <FaceCard design="leaf" face={face} sign={way.sign} isUp={way.isUp} foot={way.foot} comes={arrivesHere}>
       <FaceRises face={face} shut={way.under ? way.under(shut) : shut} read={read}>
         <FaceTitle talk={talk}>
           <Marked text={talk.title} marks={finds.title} />

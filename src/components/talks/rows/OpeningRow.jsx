@@ -1,4 +1,5 @@
-import { useId, useRef } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
+import { arrives } from '#components/arrive/arrives.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { isPlainClick } from '#lib/links.js';
@@ -36,6 +37,7 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
   const { film, ...place } = played;
   const { summary, questions = [] } = talk;
   const asked = questions.slice(0, summary ? 1 : 2);
+  useLayoutEffect(() => arrives(card.current), []);
 
   function turn() {
     // What had the keyboard's focus may be about to go
@@ -54,7 +56,7 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
   return (
     <>
       <article
-        className={cx('opening-row', 'arrive', open && 'is-open')}
+        className={cx('opening-row', open && 'is-open')}
         ref={card}
         style={{ '--face': talk.face }}
         {...rest}
@@ -65,7 +67,7 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
           turn();
         }}
       >
-        <div className="opening-row__film" data-settle="film" data-becomes-film inert={!open}>
+        <div className="opening-row__film" data-settle="film" data-becomes-film data-rises style={{ '--tint': talk.tint }} inert={!open}>
           <div className="opening-row__box" ref={box}>
             <Film film={film} {...place} soon={soon}>
               {sign}
@@ -73,7 +75,7 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
           </div>
         </div>
         {over}
-        <div className="opening-row__text" data-settle="words">
+        <div className="opening-row__text" data-settle="words" data-rises data-lights="1">
           <div className="opening-row__head">
             <h2 className={cx('opening-row__title', open ? 't-heading' : 't-statement-s')}>
               <a
