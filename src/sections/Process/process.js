@@ -20,9 +20,13 @@ export const process = {
     // The same line on the plain page, standing on one centred axis on a phone
     'line-centred': { stacked: 'centred' },
   },
-  attrs: { painting: z.string().optional() },
+  attrs: {
+    painting: z.string().optional(),
+    // What stands at each step: a plant that grows from a seed to a lotus. Without it, dots and a flame
+    drawings: z.enum(['seed-to-lotus']).optional(),
+  },
   holds: { opening: Infinity, items: 1, itemParts: { Figure: 1 }, parts: { Cta: 1, Note: 1 } },
-  async read({ opening, items, parts }, { painting }, page) {
+  async read({ opening, items, parts }, { painting, drawings }, page) {
     if (!items.length) throw new Error('needs a step: a line that starts with ###');
     return {
       intro: toLines(opening),
@@ -32,6 +36,7 @@ export const process = {
         text: s.paragraphs[0]?.text,
         figure: figureOf(s.parts.find((p) => p.is === 'Figure')),
       })),
+      drawings,
       cta: await callIn(parts, page),
       note: noteIn(parts),
       backdrop: painting && (await paintingNamed(painting)),

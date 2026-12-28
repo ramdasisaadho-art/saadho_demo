@@ -10,9 +10,8 @@ const rectAtHome = (box) => box.parentElement.getBoundingClientRect();
  * How the film of a card, or of a row, is taken over the page (useEvening.js, `onThePage`). A card cuts off what it holds, and its list has layers of its
  * own; and moved in the document, the player would begin anew. So its box is shown in the browser's top layer, from where it stands
  * (a popover), and a transform takes it from there: the player goes on, there and back.
- * tell(isUp): it has been taken up, or is home again
  */
-export const inTopLayer = (tell) => ({
+export const inTopLayer = {
   to,
   up(box) {
     const { offsetWidth: w, offsetHeight: h } = box;
@@ -21,7 +20,6 @@ export const inTopLayer = (tell) => ({
     box.parentElement.style.aspectRatio = `${w} / ${h}`;
     box.setAttribute('popover', 'manual');
     box.showPopover();
-    tell(true);
   },
   home(box) {
     const rect = rectAtHome(box);
@@ -34,6 +32,5 @@ export const inTopLayer = (tell) => ({
     delete box.dataset.lifted;
     Object.assign(box.style, { width: '', height: '', clipPath: '', transform: '', transition: '' });
     box.parentElement.style.aspectRatio = '';
-    tell(false);
   },
-});
+};

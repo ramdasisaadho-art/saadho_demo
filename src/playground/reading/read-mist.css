@@ -80,7 +80,7 @@
   animation-direction: alternate-reverse;
 }
 
-.is-playing.is-open .read-mist__bank {
+[data-phase='plays'] .read-mist__bank {
   animation-play-state: running;
 }
 

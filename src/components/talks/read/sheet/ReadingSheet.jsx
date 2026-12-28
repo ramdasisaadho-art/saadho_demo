@@ -11,13 +11,14 @@ import './reading-sheet.css';
 
 /**
  * The sheet over the page on which what is said is read, and the film finds its place. What is on it is the design's.
- * reading: useReadingSheet's;  className: the design's own;  children: what is on the sheet
+ * reading: useReadingSheet's. Its `phase` stands on the sheet as data-phase (../../phases.js): what is to look otherwise in one of them follows that
+ * className: the design's own;  children: what is on the sheet
  * isAway: one reads elsewhere than where he is: what is pressed doesn't go to rest, the way back is among it
  * sky: the light one reads by (skies.css)
  * other, isOther: a second place for the film (useFilmPlaces.js)
  */
 export function ReadingSheet({ reading, isAway = false, sky = 'day', className, style, other, isOther, children }) {
-  const { given, sheet, place, onFocus, isOpen } = reading;
+  const { given, sheet, place, onFocus, isOpen, phase } = reading;
   const { words, film, find } = given;
   useFilmPlaces({ sheet, place, other, box: given.page.film, isOther, isOpen });
   const isAtRest = useHandAtRest(sheet, isOpen && film.isPlaying && !isAway && !(find.isOpen && find.isOwn));
@@ -30,7 +31,8 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
       role="dialog"
       aria-label={words.title}
       inert={!isOpen}
-      className={cx('reading', className, isOpen && 'is-open', isAtRest && 'is-at-rest', isWoken && 'is-woken', film.isPlaying && 'is-playing', find.isOpen && 'is-finding')}
+      className={cx('reading', className, isOpen && 'is-open', isAtRest && 'is-at-rest', isWoken && 'is-woken', find.isOpen && 'is-finding')}
+      data-phase={phase}
       data-sky={sky}
       style={style}
       onFocus={onFocus}
@@ -40,10 +42,12 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
   );
 }
 
-/** Play and pause, and how far he has come: the one place that says it. Face: how it is drawn (../../PlayRing.jsx) */
+/** Play and pause, and how far he has come: the one place that says it. On the way to the theater it doesn't say yet that the film is waited
+    for: most are ready by then. Face: how it is drawn (../../PlayRing.jsx) */
 export const Hold = ({ reading, className, of, Face }) => {
-  const { given, hold, goOn } = reading;
-  return <PlayRing ref={hold} Face={Face} className={cx('reading__hold', className)} film={given.film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
+  const { given, hold, goOn, phase } = reading;
+  const film = phase === 'opens' ? { ...given.film, isWaiting: false } : given.film;
+  return <PlayRing ref={hold} Face={Face} className={cx('reading__hold', className)} film={film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
 };
 
 /** The way out. */

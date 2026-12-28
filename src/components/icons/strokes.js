@@ -27,6 +27,17 @@ export const group = (name, body, light) => `<g${said({ 'data-stroke': name, opa
 export const trace = (d, { width = 1.7, name = 'trace', color = GOLD } = {}) =>
   `<path data-stroke="${name}" d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`;
 
+/** How far a mark is put down between two moments of its way, 0 to 1 (--icon-drawn, icon.css). */
+const between = (from, to) => `clamp(0,(var(--icon-drawn) - ${from})/${(to - from).toFixed(2)},1)`;
+
+/** A hair of the brush, which runs along as a mark is put down, from one moment of its way to another. Several beside each other, each ending where it likes, are a stroke. */
+export const hair = (d, { width, color, from = 0, to = 1 }) =>
+  `<path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" style="stroke-dashoffset:calc(1.001 - ${between(from, to)});opacity:${between(from, from + 0.04)}"/>`;
+
+/** What is there once a mark is put down. It comes down a little larger than it lies (size), as a stamp does. */
+export const laid = (body, size = 1) =>
+  `<g style="opacity:var(--icon-filled);transform-box:view-box;transform-origin:16px 16px;transform:scale(calc(${size} + ${(1 - size).toFixed(2)}*var(--icon-drawn)))">${body}</g>`;
+
 /** What a drawing is made of: at rest, or with all that comes while it moves. */
 export const artOf = ({ art }, isMoving = false) => (typeof art === 'function' ? art(isMoving) : art);
 

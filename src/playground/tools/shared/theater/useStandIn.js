@@ -49,5 +49,5 @@ export function useStandIn(talk) {
     setBegun(true);
     tell();
   };
-  return { ...playing, play, stop, film: { on: isOn, begun: isOn && begun, play, pause, stop, frame: { ref: frame, title: talk.title, srcDoc, onLoad } } };
+  return { ...playing, play, stop, film: { on: isOn, begun: isOn && begun, play, pause, stop, frame: isOn && { ref: frame, title: talk.title, srcDoc, onLoad } } };
 }

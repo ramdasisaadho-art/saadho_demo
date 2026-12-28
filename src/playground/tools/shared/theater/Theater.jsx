@@ -82,7 +82,8 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
       role="dialog"
       aria-label={`${words.theater.name}: ${talk.title}`}
       popover="manual"
-      className={cx('theater reading reading-sky reading-sky--flow', `theater--${opens}`, isOpen && 'is-open', isAtRest && 'is-at-rest', film.isPlaying && 'is-playing')}
+      className={cx('theater reading reading-sky reading-sky--flow', `theater--${opens}`, isOpen && 'is-open', isAtRest && 'is-at-rest')}
+      data-phase={isOpen ? film.is : undefined}
       data-sky={sky}
       style={from && { '--from': `inset(${from.top}px ${from.right}px ${from.bottom}px ${from.left}px round ${from.round})` }}
     >

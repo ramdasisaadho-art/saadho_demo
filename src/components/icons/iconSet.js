@@ -46,6 +46,10 @@ export const ICON_SET = {
   // On or off, wherever something is switched
   switch: brush.beadAcross,
 
+  // An answer in a form: one of which several may be chosen; one of two
+  choice: brush.tickInPrint,
+  either: brush.beadInRing,
+
   // Beside words
   question: brush.dialogue,
   invitation: brush.dialogue,

@@ -5,8 +5,8 @@ talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies ov
 
 - **What one presses:** the small sign beside play (`TheaterSign`), "Go on in the theater" under a video that plays (`UnderFilm`), and
   "Theater" at the foot of an open card (`TheaterAtFoot`). A talk without words to read (`isUnread`) has none.
-- **The press** plays the video first, in the press itself, or Safari gives it no sound; everything else may come later (`useTheater.jsx`).
-  Its code and his words (`/talks/read/<talk>.json`) are fetched as a hand comes near.
+- **The press** tells the video to play, in the press itself, or Safari gives it no sound; everything else may come later (`useTheater.jsx`).
+  Its code, his words (`/talks/read/<talk>.json`) and YouTube's player are fetched as a hand comes near.
 - **To a moment:** `to(moment)`. A line of what is said holds several sentences, so where the wanted one begins is known only with his words. Until then he
   begins with the line, and goes on to the sentence once the video runs, never back.
 - **The way over:** the player can't be moved in the document, it would begin anew. So its box is shown in the browser's top layer from
@@ -14,6 +14,35 @@ talk's own page (`../read/sheet/FlowSheet.jsx`), not another one, and it lies ov
 - **What is open is the browser's step** (`step.js`): `/talks/<talk>?theater`, over the page, whose address is kept as `under`; with words that were
   searched for, `?theater&t=101&q=bhakti`. ×, Esc and Back are all one step back. A reload or a link that was given opens the talk's page with its
   theater open (`lib/talks/theaterMark.js`).
+
+## From the press to the night
+
+One press, and then calm phases. Each begins when the one before has really happened: the player says that it plays, the browser that the picture has
+come to its place. `../phases.js` has the two tables of what leads where, one for the video (`../useFilm.js`) and one for the theater
+(`../read/sheet/useEvening.js`). What one sees is both together, in one word. It stands on the sheet as `data-phase`, and the light, the ring
+and the video's picture follow it.
+
+| `data-phase` | What one sees | What ends it |
+|---|---|---|
+| `opens` | by day: the video's own picture goes to its place, the painting and the words come up | it is there |
+| `still` | by day, complete and at rest: our ring asks for a press | a press |
+| `comes` | the same, and the ring says that the video is on its way. If that is quick, nobody sees this one | it plays; or the browser doesn't let it, or it takes too long: `still` again |
+| `plays` | the picture melts into the video, his words go along, and night falls | a pause, or its end |
+| `paused`, `over` | the day comes back | a press |
+| `leaves` | the video goes home, and the page comes back; `shut`: it is there | |
+
+Every one of them can be turned round in the middle, by ×, Esc, Back, a pause or another video.
+
+- **Nothing of YouTube's is seen before the video plays.** Its picture stays over the player until then, in a card and on the talk's page too
+  (`../film.css`).
+- **The sound.** Nobody hears a picture that is still flying. A video that could begin by then is told to all the same, for only now does the press count; but
+  without its sound, and it is stopped at its first moment. It goes on from there, and is heard, once the theater has come to rest (`holdBack`).
+  One that played already goes on as it is, and nothing is laid over it.
+- **Where the browser doesn't let it begin** the theater rests by day, and one press on our ring starts the video. Safari lets one with sound begin only
+  within a second of a press, and the first time YouTube's player often comes later than that. So it is made ahead, unseen and silent (`ready`): as a
+  hand comes near the way there, and wherever a theater rests. A press then reaches it at once.
+- **YouTube's own button** is seen only where ours can't do it: a press on ours reached the player in vain, or the player never says a word.
+- **By its address,** and from one theater to the next at a video's end, nobody has pressed anything on this page yet: it opens in `still`, and nothing is tried.
 
 Who has it: the cards of the list (`src/sections/Talks/card/useWayOn.jsx`), what a search finds (`src/sections/Talks/found/useWayFound.jsx`),
 and the rows that open where they stand, at the end of a talk's page (`../rows/useRowWay.jsx`).

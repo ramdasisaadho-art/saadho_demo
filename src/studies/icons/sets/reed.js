@@ -1,8 +1,8 @@
 import * as brush from '#components/icons/brushDrawings.js';
-import { CLAY, group } from '#components/icons/strokes.js';
+import { CLAY, group, laid } from '#components/icons/strokes.js';
 import { ReedCircle } from './circles.jsx';
-import { across, like, networksBy, paint, playOf, slide, whenOn } from './hands.js';
-import { reedStroke } from './nib.js';
+import { across, answer, like, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { reedHairs, reedStroke } from './nib.js';
 import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
 
 const reed = (d, name) => reedStroke(d, { name });
@@ -57,6 +57,12 @@ export default {
       (sign) => RING + `<g transform="translate(7.2 7.2) scale(.55)">${sign}</g>`,
       brush.networks,
     ),
+
+    choice: answer(
+      reedStroke('M5 5.2L27.2 4.8L27 27L4.8 27.2Z', { nib: 0.8, least: 1.1 }),
+      reedHairs('M9 15.4Q12.6 18.4 14.8 23.4Q19.6 12.4 28.4 4.6', { color: 'var(--clay-600)' }),
+    ),
+    either: answer(reedStroke('M16.3 3.4C23.6 3.2 28.8 8.6 28.6 16C28.4 23.4 23.2 28.8 15.8 28.6C8.4 28.4 3.2 23.2 3.4 15.8C3.6 8.6 8.8 3.6 16.3 3.4Z', { nib: 0.95, least: 1.1 }), laid('<path fill="var(--clay-600)" d="M16.6 7.4Q19.8 12.4 24.8 15.6Q19.4 19.4 15.6 24.8Q12.6 19.8 7.4 16.6Q12.8 12.6 16.6 7.4Z"/>', 1.3)),
 
     playButton: ReedCircle,
     // One movement of the pen: down along its edge, and set down broad

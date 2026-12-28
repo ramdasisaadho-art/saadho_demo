@@ -24,6 +24,9 @@ export const paint = (d, fill = 'currentColor') => `<path data-stroke="paint" fi
 export const whenOn = (art) => `<g style="opacity:var(--icon-filled)">${art}</g>`;
 export const across = (art, far) => `<g style="transform:translateX(calc(${far}px * var(--icon-across)))">${art}</g>`;
 
+/** An answer's mark (components/icons/icon.css, .icon-choice): what it is drawn on, and what is put down as it is chosen. It moves by its own press, and not as a hand comes near. */
+export const answer = (empty, chosen) => ({ art: empty + chosen, move() {} });
+
 /** Play, and the two bars it is for a moment while a hand is near. */
 export const playOf = (triangle, first, last) => (isMoving) => group('triangle', triangle) + (isMoving ? group('bars', first + last, 0) : '');
 

@@ -1,7 +1,7 @@
 import * as brush from '#components/icons/brushDrawings.js';
-import { CLAY, GOLD, PAPER, group, stroke } from '#components/icons/strokes.js';
+import { CLAY, GOLD, group, hair, laid, PAPER, stroke } from '#components/icons/strokes.js';
 import { StampCircle } from './circles.jsx';
-import { across, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { across, answer, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
 import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
 
 /** A cut shape, printed full; what is cut out of it is the ground. */
@@ -54,6 +54,17 @@ export default {
       },
       (sign) => BLOCK + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
       brush.networks,
+    ),
+
+    // Hollow, and full once it is chosen
+    choice: answer(
+      line('M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z', { width: 2.7 }),
+      laid(stroke('M8.6 2.8Q16 2.2 23.6 2.7C27.8 3 29.2 4.4 29.4 8.6Q29.8 16 29.3 23.6C29 27.8 27.6 29.2 23.4 29.4Q16 29.8 8.4 29.3C4.2 29 2.8 27.6 2.6 23.4Q2.2 16 2.7 8.4C3 4.4 4.4 3 8.6 2.8Z', { fill: 'var(--clay-600)' }) + edge('M4.4 12.6C4.4 6.4 6 4.8 12.6 4.6Q6.6 6.4 4.4 12.6Z'), 1.14) +
+        hair('M9.4 16.4L14.2 21.4L22.8 10.6', { width: 4, color: PAPER, from: 0.3 }),
+    ),
+    either: answer(
+      line('M16.3 3.4C23.6 3.2 28.8 8.6 28.6 16C28.4 23.4 23.2 28.8 15.8 28.6C8.4 28.4 3.2 23.2 3.4 15.8C3.6 8.6 8.8 3.6 16.3 3.4Z', { width: 2.7 }),
+      laid(stroke('M16.4 2C24.4 1.8 30.2 7.8 30 16C29.8 24.2 24 30.2 15.8 30C7.6 29.8 1.8 24 2 15.8C2.2 7.8 8.2 2.2 16.4 2Z', { fill: 'var(--clay-600)' }) + edge('M3.8 14.4Q5 5.6 13.6 3.8Q7 7 3.8 14.4Z') + dot(16, 16, 4.6, PAPER), 1.14),
     ),
 
     playButton: StampCircle,

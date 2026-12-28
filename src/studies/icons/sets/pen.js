@@ -1,7 +1,7 @@
 import * as brush from '#components/icons/brushDrawings.js';
-import { group } from '#components/icons/strokes.js';
+import { group, hair, laid } from '#components/icons/strokes.js';
 import { PenCircle } from './circles.jsx';
-import { across, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { across, answer, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
 import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
 
 /** One thin line, never quite straight. */
@@ -60,6 +60,9 @@ export default {
       (sign) => RING + `<g transform="translate(7.2 7.2) scale(.55)">${sign}</g>`,
       brush.networks,
     ),
+
+    choice: answer(line('M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z', { width: 1.6 }), laid(`<path fill="currentColor" opacity=".16" d="M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z"/>`) + hair('M9.4 16.6Q12.8 19 14.6 23Q19.4 12.6 29 4.6', { width: 2.9, color: 'var(--clay-600)' })),
+    either: answer(line('M16.3 3.4C23.6 3.2 28.8 8.6 28.6 16C28.4 23.4 23.2 28.8 15.8 28.6C8.4 28.4 3.2 23.2 3.4 15.8C3.6 8.6 8.8 3.6 16.3 3.4Z', { width: 1.6 }), laid(dot(16, 16, 6.2, 'var(--clay-600)'), 1.3)),
 
     playButton: PenCircle,
     quotation: quotationOf(line('M12.8 2.4Q3 6 2.7 15.4C2.6 19.6 5 21.8 8 21.7C11.1 21.6 13.3 19.4 13.1 16.5C12.9 13.7 10.8 11.8 8.1 12Q8.5 6.6 12.8 2.4Z', { width: 1.5 })),

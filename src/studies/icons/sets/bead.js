@@ -1,7 +1,7 @@
 import * as brush from '#components/icons/brushDrawings.js';
-import { GOLD, group } from '#components/icons/strokes.js';
+import { GOLD, group, hair, laid } from '#components/icons/strokes.js';
 import { BeadCircle } from './circles.jsx';
-import { across, bead, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { across, answer, bead, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
 import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
 
 /** A smooth, round thread. */
@@ -52,6 +52,12 @@ export default {
       (sign) => RING + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
       brush.networks,
     ),
+
+    choice: answer(
+      line('M21 4.6H9.6Q4.6 4.6 4.6 9.6V22.4Q4.6 27.4 9.6 27.4H22.4Q27.4 27.4 27.4 22.4V13', { width: 1.7 }),
+      hair('M9.8 16.4L14.8 21.8L24.4 9.6', { width: 2.8, color: 'var(--clay-600)' }) + laid(bead(26.4, 6.4, 3.9), 1.3),
+    ),
+    either: answer(line('M16 3.6A12.4 12.4 0 1 1 16 28.4A12.4 12.4 0 1 1 16 3.6Z', { width: 1.7 }), laid(bead(16, 16, 7), 1.3)),
 
     playButton: BeadCircle,
     quotation: quotationOf(line('M3 12.4Q4 5.4 12.2 2.4', { width: 2 }) + bead(7.6, 16.6, 5)),

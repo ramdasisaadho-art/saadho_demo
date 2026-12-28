@@ -1,3 +1,5 @@
+import { hair } from '#components/icons/strokes.js';
+
 /*
   The broad nib of a reed pen. It is held at one angle, whichever way it goes: so a line down to the right is as thick as the nib is wide, and one up to the
   right is only its edge. Drawing is moving it: the outline of a stroke is its line moved half a nib one way, and back along the line moved half a nib the other way.
@@ -53,3 +55,9 @@ export function reedStroke(d, { name, nib = 1.45, least = 1.55, fill = 'currentC
   const paths = strokesOf(d).map((stroke) => `<path d="${outline(stroke, dx, dy)}"/>`).join('');
   return `<g${name ? ` data-stroke="${name}"` : ''} fill="${fill}" stroke="${fill}" stroke-width="${least}" stroke-linejoin="round" fill-rule="evenodd">${paths}</g>`;
 }
+
+/** A stroke of the nib that runs along as it is written (components/icons/strokes.js, hair): lines close beside each other, from one end of the nib to the other. */
+export const reedHairs = (d, { nib = 1.9, color, from = 0 }) =>
+  [-1, -0.5, 0, 0.5, 1]
+    .map((side) => `<g transform="translate(${round(side * nib * Math.cos(ANGLE))} ${round(side * nib * Math.sin(ANGLE))})">${hair(d, { width: 1.5, color, from })}</g>`)
+    .join('');

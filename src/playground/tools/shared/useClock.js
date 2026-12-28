@@ -27,5 +27,6 @@ export function useClock(seconds, { first, end = 0 } = {}) {
     const tick = setInterval(() => (clock() >= seconds ? goTo(end, { isOver: true }) : set((was) => ({ ...was, second: Math.floor(clock()) }))), TICK_MS);
     return () => clearInterval(tick);
   }, [isPlaying, clock, goTo, seconds, end]);
-  return { film: { ...film, isWaiting: false, play, pause, clock, subtitles: NOTHING }, goTo };
+  const is = film.isOver ? 'over' : isPlaying ? 'plays' : film.isOn ? 'paused' : 'still';
+  return { film: { ...film, is, begun: film.isOn, isWaiting: false, play, pause, clock, subtitles: NOTHING, ready: NOTHING, holdBack: NOTHING }, goTo };
 }

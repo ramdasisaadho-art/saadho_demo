@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isOpenAt } from '../phases.js';
 import { useSentences } from './useSentences.js';
 import './doored.css';
 
@@ -19,7 +20,8 @@ export function Doored({ Sheet, fetch, Door, opens, onClosed, ...given }) {
   const button = useRef(null);
   const [isNear, setNear] = useState(false);
   const [pressed, press] = useState(null);
-  const [isOpen, setOpen] = useState(false);
+  const [sheetIs, tell] = useState('shut');
+  const isOpen = isOpenAt(sheetIs);
   const near = useCallback(() => {
     fetch?.();
     setNear(true);
@@ -56,7 +58,7 @@ export function Doored({ Sheet, fetch, Door, opens, onClosed, ...given }) {
       />
       <h2 className="doored__name t-heading">{words.title}</h2>
       {!text.lines && <div className="doored__built">{text.built}</div>}
-      {isNear && pieces && Sheet && <Sheet {...given} sentences={sentences} door={{ button, pressed, setOpen }} />}
+      {isNear && pieces && Sheet && <Sheet {...given} sentences={sentences} door={{ button, pressed, tell }} />}
     </section>
   );
 }

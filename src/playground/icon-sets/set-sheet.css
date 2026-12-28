@@ -24,6 +24,7 @@
 .set-sheet [data-on] {
   --icon-filled: 1;
   --icon-across: 1;
+  --icon-drawn: 1;
 }
 
 .set-sheet [data-lent] {

@@ -63,8 +63,8 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   // &q=: what was searched for, by someone who comes from there
   const q = link.get('q');
   const asked = useMemo(() => (isAt && q ? { q, at } : null), [isAt, q, at]);
-  const { film, second, isPlaying, isWaiting, isOver, play, pause, subtitles, clock } = usePlaying(talk, isAt ? at : undefined);
-  const { on } = film.film;
+  const playing = usePlaying(talk, isAt ? at : undefined);
+  const { film, isOn, play } = playing;
   // &play: from a press on that moment, which was the press to play. Once: not when the page is come back to
   useEffect(() => {
     const address = new URL(window.location);
@@ -81,8 +81,8 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   const sill = useRef(null);
   const about = useRef(null);
   const body = useRef(null);
-  const staying = useStayingFilm({ place, screen, under: body }, { isOn: on, isPlaying, isWaiting });
-  const filmGiven = { isOn: on, isPlaying, isWaiting, isOver, stays: staying.film === 'stays', second, play, pause, subtitles, clock };
+  const staying = useStayingFilm({ place, screen, under: body }, playing);
+  const filmGiven = { ...playing, stays: staying.film === 'stays' };
   const reading = useReading({
     said,
     built: lines,
@@ -114,7 +114,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
       <div className="talk-page__film" id="film" ref={place} data-part="end">
         <div className="talk-page__screen" ref={screen}>
           <Film {...film} AtEnd={AtEnd} soon="first">
-            {!on && (
+            {!isOn && (
               <span className="talk-page__from t-meta">
                 {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
               </span>
@@ -146,7 +146,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
           <FormButton form={ask} label={words.talk.ask} />
         </section>
       )}
-      {panel(second)}
+      {panel(playing.second)}
     </article>
   );
 }

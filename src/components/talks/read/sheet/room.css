@@ -163,7 +163,7 @@
   transition: --reading-sky-speaks var(--dur-bloom) var(--ease-tone);
 }
 
-.reading-sky.is-playing .reading__hold {
+.reading-sky[data-phase='plays'] .reading__hold {
   --reading-sky-speaks: 1;
 }
 
