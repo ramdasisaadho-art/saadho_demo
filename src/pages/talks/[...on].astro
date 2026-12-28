@@ -1,0 +1,14 @@
+---
+import ContentPage from '#layouts/ContentPage.astro';
+import { sitePages } from '#lib/pages.js';
+import Talks from '#sections/Talks/Talks.astro';
+
+/** The page of the talks (content/pages/talks.mdx), and the one of each subject, /talks/on/anger. By themselves, because their CSS
+    is as much as all other sections' together: so they aren't sent the others', nor the others theirs. */
+export const getStaticPaths = async () =>
+  (await sitePages())
+    .filter(({ props }) => props.page.id === 'talks')
+    .map(({ params, props }) => ({ params: { on: params.slug.slice('talks/'.length) || undefined }, props }));
+---
+
+<ContentPage {...Astro.props} tags={{ Talks }} />

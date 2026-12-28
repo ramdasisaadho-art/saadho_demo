@@ -3,30 +3,38 @@ import { cx } from '#lib/cx.js';
 import { GOLD_MARKS } from './goldMarks.js';
 import { MARK_SETS, MarkSetContext } from './markSets.js';
 import { ORNAMENTS } from './ornaments.js';
+import { useBuiltDrawing } from './useBuiltDrawing.js';
 import './ornament.css';
+
+/** What is inside a traced SVG. */
+const insideOf = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '');
 
 /** A traced SVG as an ornament: its viewBox, its size (a marker's is its brush marker's box,
     which the viewBox's own units are fitted to), how it is painted on (from the left, unless
     it says), and what is inside it. */
 const ornamentOf = (svg) => {
   const attr = (name) => svg.match(new RegExp(`<svg[^>]*\\s${name}="([^"]+)"`))?.[1];
-  return {
-    viewBox: attr('viewBox'),
-    width: attr('width'),
-    height: attr('height'),
-    draw: attr('data-draw') ?? 'start',
-    inner: svg.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, ''),
-  };
+  return { viewBox: attr('viewBox'), width: attr('width'), height: attr('height'), draw: attr('data-draw') ?? 'start', inner: insideOf(svg) };
 };
 
 // The brush's ornaments, and the client's gold-leaf marks beside them, by name
-const DRAWINGS = { ...ORNAMENTS };
+const DRAWINGS = { ...ORNAMENTS, ...GOLD_MARKS };
 
-/** Adds drawings, { name: its SVG as markup }: the pages' below, the studies' with them. */
+/** Adds drawings, { name: its SVG as markup }: the studies'. */
 export function addDrawings(marks) {
   for (const [name, svg] of Object.entries(marks)) DRAWINGS[name] = ornamentOf(svg);
 }
-addDrawings(GOLD_MARKS);
+
+/** The <svg> of a gold-leaf mark, whose paint is in the page's HTML and not in its script. */
+function GoldMark({ name, id, svg, file, ...props }) {
+  const paint = useBuiltDrawing({
+    name,
+    id,
+    built: svg && insideOf(svg),
+    load: () => fetch(file).then((r) => (r.ok ? r.text() : Promise.reject())).then(insideOf),
+  });
+  return <svg {...props} {...paint} />;
+}
 
 /**
  * An ornament drawn with the logo's brush (ornaments.js, from saadho-animations): the marks
@@ -77,29 +85,28 @@ export function Ornament({ name, drawn, stretch, className }) {
   const drawing = set?.[name] ?? name;
   const ornament = DRAWINGS[drawing];
   if (!ornament) return null;
-  const { viewBox, draw, inner } = ornament;
+  const { viewBox, draw, inner, svg, file } = ornament;
   const [, , boxWidth, boxHeight] = viewBox.split(' ');
   const { width = boxWidth, height = boxHeight } = ornament;
-  return (
-    <svg
-      className={cx(
-        'ornament',
-        stretch === 'down' && 'ornament--down',
-        drawn !== undefined && 'ornament--paint',
-        drawn && 'is-drawn',
-        className,
-      )}
-      viewBox={viewBox}
-      width={width}
-      height={height}
-      preserveAspectRatio={stretch ? 'none' : undefined}
-      data-draw={draw}
-      data-mark={drawing}
-      aria-hidden="true"
-      focusable="false"
-      // Our own drawings, generated from saadho-animations (scripts/sync-ornaments.mjs), and
-      // the client's traced (scripts/trace-gold-marks.py)
-      dangerouslySetInnerHTML={{ __html: inner.replaceAll('__ID__', id) }}
-    />
-  );
+  const props = {
+    className: cx(
+      'ornament',
+      stretch === 'down' && 'ornament--down',
+      drawn !== undefined && 'ornament--paint',
+      drawn && 'is-drawn',
+      className,
+    ),
+    viewBox,
+    width,
+    height,
+    preserveAspectRatio: stretch ? 'none' : undefined,
+    'data-draw': draw,
+    'data-mark': drawing,
+    'aria-hidden': 'true',
+    focusable: 'false',
+  };
+  if (file) return <GoldMark key={drawing} name={drawing} id={id} svg={svg} file={file} {...props} />;
+  // Our own drawings, generated from saadho-animations (scripts/sync-ornaments.mjs), and
+  // the client's traced (scripts/trace-gold-marks.py)
+  return <svg {...props} dangerouslySetInnerHTML={{ __html: inner.replaceAll('__ID__', id) }} />;
 }
