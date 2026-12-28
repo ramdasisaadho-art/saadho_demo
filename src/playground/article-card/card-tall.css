@@ -1,0 +1,33 @@
+/* A tall photo and a large title, on the bare page (CardTall.jsx) */
+.card-tall {
+  --ring-off: 8px;
+}
+
+.card-tall__photo {
+  border-radius: var(--r-lg);
+}
+
+.card-tall__words {
+  padding-top: var(--section-flow-gap);
+}
+
+/* The brush draws a line under each of its lines */
+.card-tall__title span {
+  padding-bottom: 3px;
+  background: var(--clay-stroke) 0 100% / calc(100% * var(--card-near)) 5px no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size var(--dur-slow) var(--ease-calm);
+}
+
+.card-tall__day {
+  margin-top: 12px;
+  color: var(--ink-3);
+}
+
+/* Reduced motion: the line is there at once */
+@media (prefers-reduced-motion: reduce) {
+  .card-tall__title span {
+    transition: none;
+  }
+}

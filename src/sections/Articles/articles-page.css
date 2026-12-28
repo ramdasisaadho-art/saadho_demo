@@ -1,0 +1,11 @@
+/* The page of the articles (ArticlesPage.jsx) */
+
+/* Right under the head, whose foot is this page's paper already */
+.articles-page:not(:first-child) {
+  padding-top: 0;
+}
+
+/* Another list than the page opened with comes by its light */
+.articles-page__list[data-turned] {
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}

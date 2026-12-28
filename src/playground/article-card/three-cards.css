@@ -1,0 +1,28 @@
+/* Three cards beside each other, as in the articles' grid (ThreeCards.jsx) */
+.three-cards {
+  display: grid;
+  gap: var(--section-item-gap);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.three-cards[data-bare] {
+  row-gap: calc(var(--section-item-gap) * 1.75);
+}
+
+.three-cards > li {
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .three-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .three-cards[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
