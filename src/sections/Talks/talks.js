@@ -36,6 +36,8 @@ export const talks = {
       // Under the title begins what was asked; pressed, it rises and goes on, and the film waits small (card/)
       details: {},
     },
+    // How a video comes up out of its picture in the theater: they melt into each other
+    film: { now: {} },
     // How one goes on through the list
     more: {
       // The list in chapters, a year each, which goes on by itself and then rests, at the name of what comes next: October, or

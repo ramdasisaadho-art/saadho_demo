@@ -14,6 +14,8 @@ export const talk = {
       // One sentence at a time in the open sky over the footer's valley
       sky: {},
     },
+    // How the film comes up out of its still in the theater: they melt into each other
+    film: { now: {} },
     // What lies on the film once it is over, here and wherever a talk's film plays (next/README.md, "At the film's end")
     end: {
       // Its picture at dusk, one ripple, a silence, and the whole picture of the next talk, with its title on it

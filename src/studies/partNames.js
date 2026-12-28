@@ -51,6 +51,7 @@ export const PARTS = {
     },
     'The list': {
       card: { name: 'Cards' },
+      film: { name: 'From picture to video', about: 'Press “Theater” on a video, and watch its picture as it arrives.' },
       more: { name: 'Getting to older talks', about: 'At the list’s foot, or all along it.' },
     },
     'Once scrolled': {
@@ -64,6 +65,7 @@ export const PARTS = {
     'This page': {
       about: { name: 'Title and what it is about', about: 'What stands under the video: before it plays, and while he speaks.' },
       read: { name: 'Reading what is said' },
+      film: { name: 'From picture to video', about: 'Play the video in the theater, and watch its picture as it arrives.' },
       end: { name: 'When the video is over', about: 'It is seen once the video has been watched to its end.' },
       next: { name: 'After the talk' },
     },

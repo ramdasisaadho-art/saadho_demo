@@ -1,0 +1,61 @@
+/* The dark a video comes up out of (FilmDusk.jsx), over its picture and under its player. It only fades, so it may turn round in the middle.
+   The whole goes along with the theater; the dark in it, with the film. A version sets
+     --hall   the colour of the dark
+     --dims   how much of it lies on the picture until the video is there
+   and, below, how the video comes */
+.film-dusk {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.film-dusk--soft {
+  --hall: color-mix(in oklab, var(--shade) 78%, var(--pigment-umber));
+  --dims: 0.62;
+}
+
+.film-dusk--cinema {
+  --hall: var(--shade);
+  --dims: 0.95;
+}
+
+/* In the last part of the flight (--dur-bloom, useEvening.js), and done as the picture is there */
+[data-lifted] .film-dusk {
+  opacity: 1;
+  transition: opacity calc(0.55 * var(--dur-bloom)) var(--ease-tone) calc(0.4 * var(--dur-bloom));
+}
+
+/* On the way home the light comes up again */
+:root:has(.reading[data-phase='leaves']) .film-dusk {
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.film-dusk::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hall);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.film.is-on > .film-dusk::before {
+  opacity: var(--dims);
+}
+
+/* The video is there: what is left of the picture goes first */
+.film.has-begun > .film-dusk::before {
+  opacity: 1;
+  transition-duration: var(--dur-quick);
+}
+
+[data-lifted] .film.has-begun > .film-dusk--soft ~ .film__frame {
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-go);
+}
+
+[data-lifted] .film.has-begun > .film-dusk--cinema ~ .film__frame {
+  transition: opacity var(--dur-unfold) var(--ease-tone);
+}
