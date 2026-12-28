@@ -46,10 +46,13 @@ How long it takes to read is not written: it is counted from the words, at 200 w
 Write it as you would in any text editor. Between lines, leave an empty line.
 
 * A paragraph is lines of words, with an empty line before and after it.
-* `## A heading` makes a heading. (One level only: the title is the article's own.)
-* `**bold**` and `*italic*`. A list is lines that begin with `- ` (or `1. `, `2. ` for one that counts).
+* `## A heading` makes a heading. (The title is the article's own.) `### A small heading` names one thing of several under it.
+  A line that is a name is written so, never as a whole line in bold.
+* `**bold**` and `*italic*`: for the few words that carry the thought, not for whole paragraphs. A list is lines that begin with `- ` (or `1. `, `2. ` for one that counts).
 * `[the words](https://address)` makes a link.
 * A line that ends with a `\` goes on at the next line without a new paragraph: for a verse.
+* Lines that begin with `> ` are a verse, a mantra or a seeker's question: they stand in the middle, between two strokes of the brush.
+* `---` on a line of its own is a stroke of the brush: a pause.
 * `<Quote>` … `</Quote>` around a sentence that is set apart, as a quotation, on its own lines:
 
       <Quote>
@@ -65,6 +68,8 @@ Write it as you would in any text editor. Between lines, leave an empty line.
   The name is in the article's own language, in straight quotes. Gurudev's own words have no name. If you aren't sure whose they
   are, leave it out.
 
+  Two or three in an article are enough, each where one would pause.
+
 * `<Photo name="article-ocean" caption="The sea at Gokarna" />` puts a picture here, in the
   middle of the text. The name is one in `assets/images.yaml`; the caption is optional. The article's own picture
   (`picture`) is at its head already, so it is not put again.
@@ -72,8 +77,13 @@ Write it as you would in any text editor. Between lines, leave an empty line.
 Two signs are written with a `\` before them, or the site stops and says so: `\{` for a curly bracket, and
 `\<` for a "less than" that is not a tag (an address between `<` and `>` is written as a link instead).
 
-The words are the writer's own: the site shows them as they are written, with no quotation marks or dashes
-changed.
+The words are the writer's own: the site shows them as they are written. Only quotation marks are made alike: straight ones
+(`"…"`, `'…'`) are shown as typographic ones (“…”, ‘…’), and those round all of a `<Quote>` are left out, for it is drawn with a mark of
+its own.
+
+The last lines may be a blessing and who gives it, `Om Tat Sat, Sri Anish`, or each on its own line. The page
+ends with them, as a letter does. What comes after them, a `<Quote>` say, is
+shown after them, and then they are a line like any other: put them last.
 
 ## If it does not build
 

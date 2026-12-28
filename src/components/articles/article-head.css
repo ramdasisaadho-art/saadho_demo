@@ -40,10 +40,10 @@
   text-wrap: pretty;
 }
 
+/* In a narrow window a short one is larger than a title elsewhere: a long one is as large as that already, and leads the headings in the text */
 @media (max-width: 699px) {
   .article-head {
-    --type-title-s-size: var(--type-heading-l-size);
-    --type-title-s-lh: var(--type-heading-l-lh);
+    --type-title-size: calc(var(--type-title-s-size) * 1.2);
   }
 }
 
@@ -83,20 +83,26 @@
 }
 
 /* ---------- The page opens ----------
-   As a talk's does (talk-page.css): one after another, and nothing where the pressed photo grows into this one */
+   As a talk's does (talk-page.css): one after another, once the page before has gone (--arrives-after, layouts/breath.css). Where the pressed
+   photo grows into this one, it is there */
 .article-head__title {
-  animation: var(--arrives-focus, none) var(--dur-bloom) var(--ease-calm) 0.06s backwards;
+  animation: var(--arrives-focus, none) var(--dur-bloom) var(--ease-calm) calc(var(--arrives-after, 0s) + 0.06s) backwards;
 }
 
 .article-head :is(.article-head__subject, .article-head__day, .article-head__from) {
-  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--head-at, 0s) backwards;
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) calc(var(--arrives-after, 0s) + var(--head-at, 0s)) backwards;
 }
 
 .article-head :is(.article-head__day, .article-head__from) {
   --head-at: 0.2s;
 }
 
+/* Its place, and the picture in it once it is there */
+.article-head__photo {
+  animation: var(--arrives-lit, none) var(--dur-slow) var(--ease-calm) calc(var(--arrives-after, 0s) + 0.28s) backwards;
+}
+
 .article-head__photo > .photo {
-  animation: var(--arrives-lit, none) var(--dur-bloom) var(--ease-calm) 0.28s backwards;
+  animation: var(--arrives-lit, none) var(--dur-bloom) var(--ease-calm) calc(var(--arrives-after, 0s) + 0.28s) backwards;
   animation-play-state: var(--arrives-picture, running);
 }

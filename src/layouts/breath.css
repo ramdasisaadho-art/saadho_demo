@@ -1,0 +1,45 @@
+/*
+  From one page to another in one breath: the page that is left goes first, then the one that is led to comes, its opening lines one after
+  another; their words are never read through each other. The header and the phone's bar are in the picture of the old page and in the new
+  one alike, and stay as they are.
+
+  A page asks for it by one word, `<SiteLayout change="breath">`, and has it whichever way one goes, to it or from it; every other change is
+  a page-fade.css. breath.js says so on the page that comes (data-breathes), before it is first drawn. A picture that goes over
+  (components/talks/way-over.css) sets out at once, as the words round it go, and those of the page that comes are there as it arrives.
+
+  Nothing here holds a page back but the animation itself, which ends whatever becomes of the script.
+*/
+:root {
+  /* When the new page begins: the old one is all but gone. It has come as a picture that goes over arrives (--dur-unfold), not later: that
+     one stands in the page from then on */
+  --breath-in: 260ms;
+}
+
+:root[data-breathes] {
+  --page-goes: var(--dur-fold);
+  --page-goes-at: 0s;
+}
+
+:root[data-breathes] #page {
+  animation: comes-lit var(--dur-draw) var(--ease-tone) var(--breath-in) backwards;
+}
+
+/* A page that breathes itself has an opening (styles/motion.css), and it waits for its turn; but not as one comes back to it */
+:root[data-change='breath'][data-breathes]:not([data-breathes='whole']) {
+  --arrives: comes-softly;
+  --arrives-focus: comes-into-focus;
+  --arrives-after: var(--breath-in);
+}
+
+:root[data-change='breath'][data-breathes='alone'] {
+  --arrives-lit: comes-lit;
+}
+
+/* A picture that has no other to become goes, or comes, with its page */
+:root[data-breathes]::view-transition-old(film):only-child {
+  animation: comes-lit var(--page-goes) var(--ease-tone) reverse both;
+}
+
+:root[data-breathes]::view-transition-new(film):only-child {
+  animation: comes-lit var(--dur-draw) var(--ease-tone) var(--breath-in) both;
+}

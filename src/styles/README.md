@@ -17,7 +17,7 @@ The class goes in the JSX. The serif names and speaks; the sans is read and pres
 | an item's name; on a feature card, with its words | `t-heading`; `t-heading-l`, `t-body-l` | see `tokens.css` |
 | a second name under it | `t-heading-s` | 17 → 20 |
 | the line the paragraphs turn on; a page's last words | `t-highlight`; `t-highlight-l` | 20; as a heading |
-| a quote; who said it | `t-statement-m`; `t-author` | `Quote` has both |
+| a quote; who said it | `t-statement-m`; `t-author` | `Quote` has both. A sentence set apart in an article or its card is `Quotation`, whose name is a `t-label` |
 | a note under a call, a hint, a field's name | `t-body-s`, `t-meta` | 15 |
 
 Hindi: a passage is `t-hindi` beside its role, with a line height of `--type-hindi-lh` (1.7). A name or a question in Hindi keeps its

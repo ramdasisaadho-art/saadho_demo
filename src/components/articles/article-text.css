@@ -37,15 +37,21 @@
   color: var(--ink);
 }
 
-/* ---------- Its parts' names ---------- */
+/* ---------- Its parts' names ----------
+   Two steps above the text, each nearer to its own words than to those before it: far for a part, half as far for a thing in it */
 .article-text h2,
 .article-text h3 {
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .article-text h2 {
   --type-heading-size: var(--type-read-heading-size);
   --type-heading-lh: var(--type-heading-l-lh);
+}
+
+.article-text h3 {
+  --type-heading-size: var(--type-read-heading-s-size);
 }
 
 .article-text:lang(hi) :is(h2, h3) {
@@ -57,16 +63,29 @@
 }
 
 .article-text > * + h3 {
-  margin-top: var(--section-item-gap);
+  margin-top: calc(var(--section-item-gap) + var(--line-gap));
 }
 
-.article-text > :is(h2, h3) + * {
-  margin-top: var(--section-title-gap);
+.article-text > h2 + * {
+  margin-top: var(--section-text-gap);
+}
+
+.article-text > h2 + h3 {
+  margin-top: var(--section-flow-gap);
+}
+
+.article-text > h3 + * {
+  margin-top: var(--line-gap);
 }
 
 /* ---------- Lists ---------- */
 .article-text :is(ul, ol) {
   padding-left: 1.5em;
+}
+
+/* Nearer to the line that leads into it */
+.article-text > p + :is(ul, ol) {
+  margin-top: 0.8em;
 }
 
 .article-text ul {
@@ -83,6 +102,10 @@
 
 .article-text li + li {
   margin-top: 0.6em;
+}
+
+.article-text li > p + p {
+  margin-top: 0.4em;
 }
 
 .article-text li::marker {
@@ -109,6 +132,12 @@
 
 .article-text > blockquote p + p {
   margin-top: 0.7em;
+}
+
+/* What it is ("A question"), where that stands over it in bold */
+.article-text > blockquote > p:first-child:has(+ p) > strong:only-child {
+  color: var(--clay-600);
+  font-size: var(--type-body-size);
 }
 
 .article-text > blockquote::before,
@@ -139,35 +168,18 @@
   margin-block: 2.6em;
 }
 
-/* ---------- Its last words, as a letter is signed ---------- */
-.article-text[data-signed] > p:last-child {
-  margin-top: var(--section-item-gap);
-  color: var(--clay-600);
-  text-align: center;
-  font: var(--type-highlight-weight) var(--type-highlight-size) / var(--type-highlight-lh) var(--font-serif);
-}
-
-.article-text[data-signed]:lang(hi) > p:last-child {
-  font-family: var(--font-devanagari);
-  line-height: var(--type-hindi-lh);
-}
-
-/* ---------- A sentence set large (Quote) ---------- */
-.article-text .article-text__quote {
-  --quote-name: var(--clay-600);
+/* ---------- A sentence set apart (Quote) ---------- */
+.article-text__quote {
   margin-block: var(--section-head-gap);
-  color: var(--clay-700);
-  text-wrap: balance;
 }
 
-.article-text:lang(hi) .article-text__quote {
-  --type-statement-l-lh: var(--type-hindi-line-lh);
-  /* A name in Hindi has no capitals to be small in, and its letters hang from one line, which spacing would break: it is set as a passage is */
-  --font-sans: var(--font-devanagari);
-  --type-author-size: var(--type-body-size);
-  --type-author-weight: var(--type-hindi-weight);
-  --type-author-lh: var(--type-hindi-line-lh);
-  --type-author-track: 0;
+/* As the last of the text it leaves the stroke to what comes under it, which closes them both (article-end.css) */
+.article-text > .article-text__quote:last-child {
+  margin-bottom: 0;
+}
+
+.article-text > .article-text__quote:last-child:not(:has(figcaption)) {
+  --quotation-line: none;
 }
 
 /* ---------- A photo and what it shows ---------- */

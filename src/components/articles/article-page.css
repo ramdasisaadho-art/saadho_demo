@@ -32,6 +32,12 @@
   margin-top: 56px;
 }
 
+/* All that is under its photo (its islands are no boxes of their own) is the last to come as the page opens (article-head.css) */
+.article-page__text,
+.article-page > astro-island > * {
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) calc(var(--arrives-after, 0s) + 0.4s) backwards;
+}
+
 @media (max-width: 559px) {
   .article-page__text {
     margin-top: 36px;

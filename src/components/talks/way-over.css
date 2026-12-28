@@ -36,7 +36,7 @@
 ::view-transition-group(bar) {
   z-index: 2;
   backdrop-filter: var(--glass-milky-filter);
-  animation: way-light var(--dur) var(--ease-tone) calc((var(--dur-unfold) - var(--dur)) / 2) reverse both;
+  animation: way-light var(--page-goes, var(--dur)) var(--ease-tone) var(--page-goes-at, calc((var(--dur-unfold) - var(--dur)) / 2)) reverse both;
 }
 
 :root[data-film-comes='back']::view-transition-group(header),
@@ -102,10 +102,11 @@
   }
 }
 
-/* The one page goes as the other comes, quickly in the middle of the way, so their words are not read through each other */
+/* The one page goes as the other comes, quickly in the middle of the way, so their words are not read through each other; or first of all
+   (layouts/breath.css) */
 :root[data-film-comes]::view-transition-old(root),
 :root[data-film-comes]::view-transition-old(.page) {
-  animation-duration: var(--dur);
-  animation-delay: calc((var(--dur-unfold) - var(--dur)) / 2);
+  animation-duration: var(--page-goes, var(--dur));
+  animation-delay: var(--page-goes-at, calc((var(--dur-unfold) - var(--dur)) / 2));
   animation-timing-function: var(--ease-tone);
 }

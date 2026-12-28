@@ -185,7 +185,8 @@
      body, with more air between its lines, and what stands among it larger with it: its parts' names, a verse. In --ink-read */
   --type-read-size: clamp(1.1875rem, 1.1875rem + 1 * var(--type-grow), 1.25rem);      /* 19 → 20 */
   --type-read-lh: 1.6;
-  --type-read-heading-size: clamp(1.4rem, 1.4rem + 6.4 * var(--type-grow), 1.8rem);   /* 22.4 → 28.8 */
+  --type-read-heading-size: clamp(1.625rem, 1.625rem + 6 * var(--type-grow), 2rem);   /* 26 → 32 */
+  --type-read-heading-s-size: clamp(1.375rem, 1.375rem + 2 * var(--type-grow), 1.5rem);  /* 22 → 24 */
   --type-read-highlight-size: clamp(1.3125rem, 1.3125rem + 1.4 * var(--type-grow), 1.4rem); /* 21 → 22.4 */
   /* The writer leans on whole paragraphs: at the full weight they would shout */
   --type-read-strong-weight: 560;

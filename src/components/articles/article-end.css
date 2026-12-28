@@ -1,12 +1,81 @@
-/* Where an article ends (ArticleEnd.jsx) */
+/* Where an article ends (ArticleEnd.jsx): on the text's two edges */
 .article-end {
-  display: grid;
-  justify-items: center;
-  gap: var(--section-flow-gap);
+  /* The letters of the article's text, whose width it keeps (article-text.css) */
+  --type-body-size: var(--type-read-size);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--section-text-gap) var(--section-flow-gap);
   max-width: var(--measure);
   margin: var(--section-head-gap) auto 0;
 }
 
-.article-end__mark {
-  color: var(--clay-600);
+/* Save and Share are on the name's line, whatever the room for a finger */
+.article-end:has(.article-end__name) {
+  align-items: end;
+}
+
+.article-end:has(.article-end__name) > .article-end__tools {
+  margin-bottom: calc((var(--type-author-size) * var(--type-author-lh) - var(--tap)) / 2);
+}
+
+.article-end__blessing {
+  color: var(--clay-700);
+}
+
+.article-end__line {
+  color: var(--clay-500);
+}
+
+.article-end__blessing + .article-end__line {
+  margin-top: 14px;
+}
+
+.article-end__name {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+/* As a quotation's (components/quotation.css) */
+.article-end__signed:lang(hi) {
+  --type-statement-l-lh: var(--type-hindi-line-lh);
+  --type-author-size: var(--type-body-s-size);
+  --type-author-weight: var(--type-hindi-weight);
+  --type-author-track: 0;
+  --serif-axes: 'wght' var(--type-read-hindi-weight);
+}
+
+.article-end__signed:lang(hi) > .article-end__name {
+  font-variation-settings: 'wght' var(--type-read-strong-weight);
+}
+
+/* ---------- It comes ---------- */
+.article-end__signed > :is(.article-end__blessing, .article-end__name) {
+  opacity: 0;
+  translate: 0 calc(10px * var(--motion));
+}
+
+.article-end__signed.is-here > :is(.article-end__blessing, .article-end__name) {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone) var(--at, 120ms),
+    translate var(--dur-bloom) var(--ease-calm) var(--at, 120ms);
+}
+
+.article-end__line {
+  --delay: 620ms;
+}
+
+.article-end__name {
+  --at: 1000ms;
+}
+
+/* Without script nothing says when, and it is there */
+@media (scripting: none) {
+  .article-end__signed > :is(.article-end__blessing, .article-end__name) {
+    opacity: 1;
+    translate: none;
+  }
 }

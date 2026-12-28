@@ -6,6 +6,7 @@ import '#styles/stand-ins.css';
 import '#styles/base.css';
 import '#styles/motion.css';
 import './page-fade.css';
+import './breath.css';
 import favicon from '#assets/brand/favicon.svg?url';
 import PaintedFooter from '#footer/PaintedFooter.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
@@ -13,6 +14,7 @@ import { NEAR } from '#lib/near.js';
 import firstPaint from '#nav/firstPaint.js?raw';
 import { readNav } from '#nav/readNav.js';
 import SiteChrome from '#nav/SiteChrome.jsx';
+import breath from './breath.js?raw';
 import Fonts from './Fonts.astro';
 import Icons from './Icons.astro';
 
@@ -23,15 +25,16 @@ import Icons from './Icons.astro';
  * address: the page the navigation marks as this one: the content's own, so a study of a page is marked
  *          as the page is, and a page of one subject of the talks as the talks
  * foot:    'light', where the page is known to end on a light ground: a list, a talk, an article (footer/painted-footer.css says why)
+ * change:  how one page becomes the other on the way to this one and from it: 'fade' (page-fade.css) or 'breath' (breath.css)
  * slot "head": what a page needs in its head besides
  */
-const { page, address = '/', foot } = Astro.props;
+const { page, address = '/', foot, change = 'fade' } = Astro.props;
 const { title, description, theme, marks, section, draft } = page;
 const { nav, footer } = await readNav(section);
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme}>
+<html lang="en" data-theme={theme} data-change={change}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -65,6 +68,7 @@ const { nav, footer } = await readNav(section);
         if (isBack && history.state?.y) addEventListener('pagereveal', (e) => e.viewTransition?.skipTransition(), { once: true });
       }
     </script>
+    <script is:inline set:html={breath} />
     <slot name="head" />
     {/* The navigation's layout, before the first paint (nav/useNavLayout.js takes it from here) */}
     <script is:inline define:vars={{ NAV_COMPACT }}>
@@ -97,6 +101,10 @@ const { nav, footer } = await readNav(section);
     {/* A clicking wheel glides in Safari, on every page; without this line it is the browser's own */}
     <script>
       import '#lib/softWheel.js';
+    </script>
+    {/* A page is fetched as one is about to go to it */}
+    <script>
+      import '#lib/fetchAhead.js';
     </script>
     {/* The browser takes its picture of the page as it is left (page-fade.css): nothing in it is half on its way */}
     <script>

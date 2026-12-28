@@ -22,15 +22,15 @@ import { NEAR } from '#lib/near.js';
 /** A page for each article that has a text (content/articles). */
 export const getStaticPaths = articlePages;
 
-const { page, entry, article, next, signed, words } = Astro.props;
+const { page, entry, article, next, words } = Astro.props;
 const { slug, title, href, lang, picture } = article;
-const { Content, headings } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter: { signed } } = await render(entry);
 const parts = partsOf(headings);
 const base = '/articles';
 const tools = { article: { slug, title, href }, words: { talk: words.talk, sharing: words.sharing }, marks: page.marks };
 ---
 
-<SiteLayout page={page} address={base} foot="light">
+<SiteLayout page={page} address={base} foot="light" change="breath">
   {/* The page isn't shown before its photo is there, for the one on the page before may become it (components/talks/wayOver.js) */}
   {picture && <link slot="head" rel="expect" href="#photo" blocking="render" />}
   {picture?.position && <style slot="head" is:inline set:html={`:root { --way-at: ${picture.position}; }`} />}
@@ -46,10 +46,10 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
         </div>
         <ArticleHead article={article} words={words} base={base} />
         {parts && <ArticleParts client:visible={NEAR} parts={parts} name={words.article.parts[lang]} lang={lang} />}
-        <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-signed={signed}>
+        <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang}>
           <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink }} />
         </div>
-        <ArticleEnd client:visible={NEAR} {...tools} />
+        <ArticleEnd client:visible={NEAR} {...tools} signed={signed} lang={lang} />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />
       </article>
     </div>
