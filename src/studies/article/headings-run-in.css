@@ -4,7 +4,8 @@
 [data-article-headings='run-in'] .article-text:not(:has(> h3)) > h2 {
   --type-heading-size: 1em;
   --type-heading-lh: inherit;
-  --type-heading-weight: var(--type-strong-weight);
+  /* The colour alone tells it from the text */
+  --type-heading-weight: inherit;
   --type-heading-track: 0;
   color: var(--clay-600);
   font-family: inherit;
@@ -19,12 +20,6 @@
 [data-article-headings='run-in'] .article-text > h3 + p,
 [data-article-headings='run-in'] .article-text:not(:has(> h3)) > h2 + p {
   display: inline;
-}
-
-/* (The Hindi face's weights between are asked for by its axis: components/articles/article-text.css) */
-[data-article-headings='run-in'] .article-text:lang(hi) > h3,
-[data-article-headings='run-in'] .article-text:lang(hi):not(:has(> h3)) > h2 {
-  font-variation-settings: 'wght' var(--type-read-strong-weight);
 }
 
 /* What is inline has no room over it: the place between the parts, a block in it, keeps that, and parts one paragraph from the next */
