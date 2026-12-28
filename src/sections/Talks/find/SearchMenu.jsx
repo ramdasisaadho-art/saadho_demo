@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
+import { Still } from '#components/Still.jsx';
 import { useLeave } from '#lib/hooks.js';
-import { Still } from '../ListOrFound.jsx';
 import { placesWith, pressed } from './inPlaces.js';
 import { linkWithin } from './linkWithin.js';
 import { PlaceDoors } from './PlaceDoors.jsx';

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { Still } from '#components/Still.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
@@ -9,7 +10,6 @@ import { useLeave, useMediaQuery } from '#lib/hooks.js';
 import { useNavGives, useNavPlace } from '#nav/useNavGives.js';
 import { ON, useFoldsAsOneGoes } from '../find/useFoldsAsOneGoes.js';
 import { useGoneBy } from '../find/useGoneBy.js';
-import { Still } from '../ListOrFound.jsx';
 import { PebbleField } from './PebbleField.jsx';
 import { PebbleSubjects } from './PebbleSubjects.jsx';
 import { PebbleWays } from './PebbleWays.jsx';

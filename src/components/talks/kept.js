@@ -19,10 +19,9 @@ const own = stored('saadho-talks', (found) => ({ ...NOTHING, ...found }));
 const { read } = own;
 const keep = (change) => own.write({ ...read(), ...change });
 
-const all = (kept) => kept;
 /** What is remembered, as it changes; nothing in the built page. pick(kept): the part one asks for, useKept((kept) => kept.saved): one is
     told only when that is another. It gives what is kept itself or a plain value, never an object made anew. */
-export const useKept = (pick = all) => useSyncExternalStore(own.follow, () => pick(read()), () => pick(NOTHING));
+export const useKept = (pick) => useSyncExternalStore(own.follow, () => pick(read()), () => pick(NOTHING));
 
 /** A film is at this second: written down from time to time, and forgotten once it is seen to its end. */
 export function leftAt({ id, seconds }, second) {
