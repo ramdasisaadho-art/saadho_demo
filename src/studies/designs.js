@@ -29,6 +29,7 @@ import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
+import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
 import { QuoteFlying, QuoteFull, QuoteSlanting } from './article/QuoteStroke.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
@@ -311,6 +312,12 @@ export const STUDIES = {
       flying: { Quote: QuoteFlying },
       // The same brush as the arm swings: the stroke rises to the right, in a slight bend
       slanting: { Quote: QuoteSlanting },
+      // One solid white stroke, as the character for “one” is written: heavy at both ends, slender between them
+      waist: { Quote: QuoteWaist },
+      // One solid white stroke that begins as thin as the brush’s tip, swells under the words and leaves in a sharp, lifted point
+      leaf: { Quote: QuoteLeaf },
+      // One heavy, round touch of the brush, lifted away at the upper right, with the words in its middle
+      drop: { Quote: QuoteDrop },
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
       mark: { Quote: QuoteMark },
       // One long upright stroke beside the words, as long as they are: its ink runs out on the way down

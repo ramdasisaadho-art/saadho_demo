@@ -1,0 +1,57 @@
+/* A quotation on a solid white stroke that has a shape of its own (QuoteShape.jsx). How far it goes beyond the words, on each side: */
+.quote-shape {
+  --before: clamp(24px, 12vw - 46px, 90px);
+  --beyond: clamp(60px, 17vw - 14px, 170px);
+  --over: 84px;
+  --under: 78px;
+  --says-at: 1.2s;
+  /* The words leave it room at the right, where the page has none beside its text (quote-stroke.css) */
+  padding: var(--over) max(0px, var(--beyond) + 8px - (100vw - 100% - var(--aside, 0px)) / 2) var(--under) 0;
+}
+
+.quote-shape > .quote-shape__paint {
+  inset-block: 0;
+  left: calc(-1 * var(--before));
+  width: calc(var(--before) + var(--says, 100%) + var(--beyond));
+  padding: var(--over) var(--beyond) var(--under) var(--before);
+}
+
+.quote-shape > .quote-shape__sign {
+  position: absolute;
+  top: 0;
+  left: -8px;
+  margin: 0;
+}
+
+.quote-shape--leaf {
+  --before: clamp(26px, 19vw - 80px, 130px);
+  --beyond: clamp(90px, 22vw - 16px, 240px);
+  --over: 92px;
+  --under: 54px;
+}
+
+/* The words stand in its middle, and it in the middle of the text */
+.quote-shape--drop {
+  --before: clamp(36px, 13vw - 10px, 84px);
+  --beyond: clamp(38px, 15vw - 20px, 150px);
+  --over: 104px;
+  --under: 66px;
+  --goes: 62deg;
+  align-items: center;
+  padding-inline: 0;
+  text-align: center;
+}
+
+.quote-shape--drop > .painted__says {
+  max-width: min(100% - 40px, 380px);
+}
+
+.quote-shape--drop > .quote-shape__paint {
+  left: calc(50% - var(--says, 100%) / 2 - var(--before));
+}
+
+.quote-shape--drop > .quote-shape__sign {
+  top: 26px;
+  left: 50%;
+  translate: -50%;
+}
