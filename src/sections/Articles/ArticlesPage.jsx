@@ -6,7 +6,6 @@ import { watchTheWayOver } from '#components/talks/wayOver.js';
 import { island } from '#lib/island.jsx';
 import { FoundGroup } from '#sections/parts/list/found/FoundGroup.jsx';
 import { ListPage } from '#sections/parts/list/ListPage.jsx';
-import { MoreOn } from '#sections/parts/list/more/MoreRests.jsx';
 import { ArticlesGrid } from './ArticlesGrid.jsx';
 import './articles-look.css';
 
@@ -32,7 +31,7 @@ export function ArticlesPage({ articles, ...content }) {
   const items = useMemo(() => articles.map(asItem), [articles]);
   const saved = useKept((kept) => kept.saved);
   useEffect(watchTheWayOver, []);
-  return <ListPage items={items} step={6} short={6} look="articles-look" Cards={Cards} Finds={Finds} More={MoreOn} {...{ saved, loadSource, Still, hrefOf }} {...content} />;
+  return <ListPage items={items} step={6} short={6} look="articles-look" Cards={Cards} Finds={Finds} {...{ saved, loadSource, Still, hrefOf }} {...content} />;
 }
 
 export default island(ArticlesPage);

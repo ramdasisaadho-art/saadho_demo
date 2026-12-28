@@ -30,9 +30,11 @@
   --melts: calc(var(--words) + 14px);
   --pause: calc(0.1 * var(--tall) + 12px);
   --under: calc(0.1 * var(--tall) + 22px);
-  /* From the line to the first card it is as far as on the talks' page, where a year stands between them */
+  /* From the line to the first card it is as far as where a year stands between them */
   --list-top: 36px;
   --dusk: 100%;
+  /* Between the rows there is room for a month's name, as on the talks' page */
+  --list-row: 48px;
 }
 
 /* …and nearer from the name over what is found */

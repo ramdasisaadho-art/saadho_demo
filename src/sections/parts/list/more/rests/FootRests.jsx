@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { SwapWords } from '#components/talks/SwapWords.jsx';
+import { useHydrated } from '#lib/hooks.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { BySelfSwitch } from '../BySelfSwitch.jsx';
 import { partOf } from './becomes.js';
@@ -50,7 +51,9 @@ export function FootRests({ bySelf, preload, ...way }) {
     },
   });
   const rest = next && !next.begins ? year.at + year.count - end : 0;
-  useWholeRow(foot, older && areHere && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${items[0]?.id} ${end} ${areHere}`);
+  // Not before the page is awake: until then it doesn't know what its address asks for, and would write over it
+  const isReady = useHydrated() && areHere;
+  useWholeRow(foot, older && isReady && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${items[0]?.id} ${end} ${isReady}`);
   const goOn = () => {
     if (isComing) return;
     setHad(null);

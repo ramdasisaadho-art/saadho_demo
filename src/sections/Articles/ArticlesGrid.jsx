@@ -8,7 +8,7 @@ import './articles-grid.css';
  * after another as one scrolls.
  * articles, words: ArticlesPage.jsx, `words.card`: a card's, by the language of its article
  * isFirst: they begin the list; else they go on with it, and none is large
- * even:    where two stand in a row a third doesn't stand alone under them: it is left out there
+ * even:    where two stand in a row a third doesn't stand alone under them: it is left out there. Else what is left for a last row stands in its middle
  * Card:    how one stands in it (card/BlogCard.jsx says what it is given). The page's card is the one named here
  */
 export function ArticlesGrid({ articles, words, isFirst = true, even, Card = CardBand }) {

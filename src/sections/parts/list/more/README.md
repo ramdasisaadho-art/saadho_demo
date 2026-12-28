@@ -46,7 +46,7 @@ history state), so coming back from a talk finds the same list, at the same plac
 | `older()`, `newer()` | adds a step of talks after those on show, or before them; `null` where there are none. The page keeps still, and the keyboard goes to the nearest of what came. `older({ to, bySelf, inSight })`: until so many stand on show, counted as `end` is; nobody pressed for them, so the keyboard stays where it is; and they come in sight all the same, with the motions (`moves`) and the sign (`rested`) of a press |
 | `step`, `isComing` | how many a step is (fewer on a phone); that some were asked for which are still being fetched |
 | `narrowed` | it isn't the list of all the talks: something is chosen |
-| `times` | the list's years, newest first: `[{ key: '2021', count, at, months: [{ key: '2021-12', count, at }] }]`, `at` how many talks stand before its first. Empty while there is nowhere far to go: a list of 24 or fewer, or of one year, and until every talk has come |
+| `times` | the list's years, newest first: `[{ key: '2021', count, at, months: [{ key: '2021-12', count, at }] }]`, `at` how many talks stand before its first. Empty while there is nowhere far to go: a list no longer than the page's `short` (24 of the talks, 6 of the articles), or of one year, and until every talk has come |
 | `link(time)` | the way to a time, for an `<a>` as it is: `<a {...link('2021')}>`; `link(null)` to the newest. It opens in a new tab too |
 | `goTo(time)` | the same, for a press that is no link |
 | `began` | where the reader landed: `{ at, time }`, its place among those on show; `null` where the list begins at its newest. What is drawn breaks there, or newer talks added before it would push it into the other column |
@@ -61,8 +61,6 @@ A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 over its chapters is `TimeHead`, a small name and the brush's line, the same for a year as for the month the foot leaves behind
 (`rests/RestMarks.jsx`). Its parts are named (`data-becomes`, the head itself `data-head`), so that what stands in a foot can become them. `Foot.Marks`, if it has one, stands in each chapter,
 over its talks: `{ items, at, times, rested }`, `at` how many of the list stand before the chapter's. `data-list` is on what holds all of it, the foot too.
-
-**A short list** has `MoreOn` (`MoreRests.jsx`): the same foot without chapters; only the pill has its years.
 
 **Shared:** `MoreFoot`, the button and the count under the list; `NewerItems`, what stands over a list that begins further on;
 `piecesOf(talks, began, byYear)`; `MonthName`, a month's short name and its whole one. In `../bar/`: `useMonth({ within, talks })`, the month one

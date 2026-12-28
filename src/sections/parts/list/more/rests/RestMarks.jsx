@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { arrives } from '#components/arrive/arrives.js';
 import { TimeHead } from '../TimeHead.jsx';
+import { placeOf } from './placeOf.js';
 import { nameOf } from './steps.js';
 import './rest-marks.css';
 
@@ -19,8 +20,11 @@ export function RestMarks({ items, at, rested, times }) {
     const put = () => {
       const articles = chapter.querySelectorAll('article');
       for (const mark of all.current.children) {
-        const { offsetTop, offsetLeft } = articles[mark.dataset.at];
-        Object.assign(mark.style, { top: `${offsetTop}px`, left: `${offsetLeft}px` });
+        const own = placeOf(articles[mark.dataset.at]);
+        // Over a whole row it begins at the list's edge, also where the row stands in the middle
+        const isFirst = own.previousElementSibling?.offsetTop !== own.offsetTop;
+        const { offsetLeft } = isFirst ? own.parentElement : own;
+        Object.assign(mark.style, { top: `${own.offsetTop}px`, left: `${offsetLeft}px` });
       }
     };
     put();
