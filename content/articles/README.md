@@ -82,7 +82,8 @@ The words are the writer's own: the site shows them as they are written. Only qu
 its own.
 
 The last lines may be a blessing and who gives it, `Om Tat Sat, Sri Anish`, or each on its own line. The page
-ends with them, as a letter does. If a `<Quote>` comes after them, it is shown before them.
+ends with them, as a letter does. What comes after them, a `<Quote>` say, is
+shown after them, and then they are a line like any other: put them last.
 
 ## If it does not build
 

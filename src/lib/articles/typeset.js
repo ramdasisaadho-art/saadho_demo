@@ -61,13 +61,14 @@ export const typeset = {
   before(root, ctx) {
     if (!ctx.fileURL?.pathname.includes('/content/articles/')) return;
 
-    // The signature is the last of the text, or stands before a quotation that ends it
-    const blocks = root.children.filter(({ type }) => type === 'element' || type === 'mdxJsxFlowElement');
-    const last = blocks.at(-1)?.name === 'Quote' ? blocks.at(-2) : blocks.at(-1);
+    // Only where it is the last of the text: with a quotation after it, it stays where the writer put it
+    const [last, before] = root.children.filter(({ type }) => type === 'element' || type === 'mdxJsxFlowElement').reverse();
     const signed = last?.tagName === 'p' ? signatureIn(textOf(runsIn(last).flat())) : undefined;
     if (signed) {
       ctx.data.astro.frontmatter.signed = signed;
       ctx.removeNode(last);
+      // A line drawn between the text and it: the end has a stroke of its own
+      if (before?.tagName === 'hr') ctx.removeNode(before);
     }
 
     for (const run of runsIn({ children: root.children.filter((node) => !signed || node !== last) })) {
@@ -77,7 +78,7 @@ export const typeset = {
       for (const { node, text } of run) {
         const from = at;
         at += text.length;
-        const set = [...words.slice(from, at).split('')].filter((_, i) => !pair?.includes(from + i)).join('');
+        const set = words.slice(from, at).split('').filter((_, i) => !pair?.includes(from + i)).join('');
         if (node && set !== text) ctx.setField(node, 'value', set);
       }
     }

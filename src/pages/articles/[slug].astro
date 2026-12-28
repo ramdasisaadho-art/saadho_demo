@@ -46,7 +46,7 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
         </div>
         <ArticleHead article={article} words={words} base={base} />
         {parts && <ArticleParts client:visible={NEAR} parts={parts} name={words.article.parts[lang]} lang={lang} />}
-        <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-signed={!!signed}>
+        <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang}>
           <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink }} />
         </div>
         <ArticleEnd client:visible={NEAR} {...tools} signed={signed} lang={lang} />

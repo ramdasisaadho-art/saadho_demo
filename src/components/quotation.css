@@ -18,8 +18,9 @@
   margin: 12px 0 0;
 }
 
-.quotation__says,
-.quotation__says p {
+/* (over the role's own, whichever sheet comes first) */
+.quotation > .quotation__says,
+.quotation > .quotation__says p {
   text-wrap: balance;
 }
 

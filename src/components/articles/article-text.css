@@ -173,10 +173,13 @@
   margin-block: var(--section-head-gap);
 }
 
-/* The last of a signed article: the stroke is under the signature, which closes them both (article-end.css) */
-.article-text[data-signed='true'] > .article-text__quote:last-child {
-  --quotation-line: none;
+/* As the last of the text it leaves the stroke to what comes under it, which closes them both (article-end.css) */
+.article-text > .article-text__quote:last-child {
   margin-bottom: 0;
+}
+
+.article-text > .article-text__quote:last-child:not(:has(figcaption)) {
+  --quotation-line: none;
 }
 
 /* ---------- A photo and what it shows ---------- */
