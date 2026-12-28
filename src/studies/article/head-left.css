@@ -1,0 +1,78 @@
+/* How an article begins, at the text's own edge: data-article-head="left". The title, large; under it its subject, its day and its minutes, and at the
+   end of that line Save and Share; then its photo. The same parts as the page's own head, in another order (components/articles/article-head.css) */
+[data-article-head='left'] .article-page {
+  /* The same width for the title and for all that is read: a length, for each has letters of its own size */
+  --measure: calc(var(--line-of, 34) * var(--type-read-size));
+}
+
+[data-article-head='left'] .article-page__opening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: var(--measure);
+}
+
+[data-article-head='left'] :is(.article-page__top, .article-head) {
+  display: contents;
+}
+
+[data-article-head='left'] .article-head {
+  --type-title-size: clamp(1.85rem, 1.85rem + 16 * var(--type-grow), 2.75rem);
+  --type-title-lh: 1.18;
+  --type-title-s-size: var(--type-title-size);
+  --type-title-s-lh: var(--type-title-lh);
+  text-align: start;
+}
+
+[data-article-head='left'] .article-head__title {
+  order: 1;
+  flex: 0 0 100%;
+  max-width: none;
+  margin-block: var(--section-item-gap) var(--section-text-gap);
+}
+
+/* On the day's line, and in its letters */
+[data-article-head='left'] .article-head__subject {
+  --type-label-size: var(--type-meta-size);
+  --type-label-weight: var(--type-meta-weight);
+  --type-label-lh: var(--type-meta-lh);
+  --type-label-track: var(--type-meta-track);
+  order: 2;
+  text-transform: none;
+}
+
+[data-article-head='left'] .article-head__day {
+  order: 3;
+  flex-grow: 1;
+  margin: 0 var(--section-flow-gap) 0 0;
+}
+
+/* (After the subject, not before the day: that may begin a line) */
+[data-article-head='left'] .article-head__subject::after {
+  content: '·';
+  margin-inline: 0.35em;
+}
+
+/* Save and Share (their island is no box of its own) */
+[data-article-head='left'] .article-page__top > astro-island > * {
+  order: 4;
+}
+
+[data-article-head='left'] .article-head__from {
+  order: 5;
+  flex: 0 0 100%;
+  margin-bottom: var(--line-gap);
+}
+
+/* As wide as the text; or, where there is room for all of it, plainly wider, and never by a little */
+[data-article-head='left'] .article-head__photo {
+  --beyond: 160px;
+  --room: calc(min(var(--own), 78svh * var(--shape), 100vw - 2 * var(--gutter)) - 100%);
+  --photo-w: calc(100% + round(down, clamp(0px, var(--room), var(--beyond)), var(--beyond)));
+  order: 6;
+  flex: none;
+  width: var(--photo-w);
+  aspect-ratio: max(var(--shape), 0.9);
+  margin: var(--section-text-gap) calc((100% - var(--photo-w)) / 2) 0;
+  border-radius: var(--r-sm);
+}

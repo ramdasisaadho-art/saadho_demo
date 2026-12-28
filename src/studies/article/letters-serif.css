@@ -1,0 +1,18 @@
+/* An article's text in the serif: data-article-letters="serif". Its parts' names over it, its end and what comes after it keep to the same width */
+[data-article-letters='serif'] .article-page {
+  --type-read-size: clamp(1.15rem, 1.15rem + 2.2 * var(--type-grow), 1.3rem);   /* 18.4 → 20.8 */
+  --type-read-lh: 1.65;
+  --type-read-hindi-lh: 1.85;
+  --type-hindi-size: var(--type-read-size);
+  --line-of: 27;
+  --measure: calc(var(--line-of) * var(--type-read-size));
+}
+
+/* (Hindi has a serif of its own already) */
+[data-article-letters='serif'] .article-text:not(:lang(hi)) {
+  --type-read-strong-weight: 500;
+  --type-strong-weight: 500;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-axes);
+  font-variant-numeric: oldstyle-nums;
+}

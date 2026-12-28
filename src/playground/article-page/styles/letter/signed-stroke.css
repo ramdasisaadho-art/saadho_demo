@@ -1,0 +1,30 @@
+/* The stroke under a letter's name (SignedStroke.jsx). The parent may set --delay, when it begins */
+.signed-stroke {
+  --stroke-pass: 2.4s;
+  display: block;
+  overflow: visible;
+  fill: currentcolor;
+}
+
+/* The ink is seen where the brush has been */
+.signed-stroke__way {
+  fill: none;
+  stroke: white;
+  stroke-width: 26;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+}
+
+.signed-stroke.is-drawn .signed-stroke__way {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--stroke-pass) var(--ease-calm) var(--delay, 0ms);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .signed-stroke .signed-stroke__way {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}

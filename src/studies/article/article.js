@@ -14,8 +14,40 @@ export const article = {
       // A heavier letter in a darker ink
       heavier: { Bold: ({ children }) => children },
     },
+    // How the page begins. All of it is in the sheet: LOOKS, below
+    head: {
+      // All on the page's axis: the subject, the title, the day, the photo; Save and Share at the top
+      centred: {},
+    },
+    // How the smallest names an article has stand to their words. In its sheet too
+    headings: {
+      // Each on a line of its own, in the serif
+      line: {},
+    },
+    // What stands between two parts of the text: { Between }
+    between: {
+      // Nothing but room
+      room: { Between: () => null },
+    },
+    // What the text is set in. In its sheet too
+    letters: {
+      // The site's sans, 20px on a laptop, in lines of some 75 letters
+      sans: {},
+    },
   },
 };
 
 /** Each part's own design, by name. */
 export const OWN = Object.fromEntries(Object.entries(article.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
+
+/** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. */
+export const LOOKS = ['head', 'headings', 'between', 'letters'];
+
+/** For the head of the page: what the address asks for is there before anything is drawn, so that the photo that comes over finds its place. */
+export const LOOKS_FIRST = `{
+  const asked = new URLSearchParams(location.search);
+  for (const [part, own] of ${JSON.stringify(LOOKS.map((part) => [part, OWN[part]]))}) {
+    const name = asked.get(part);
+    if (name && name !== own) document.documentElement.setAttribute('data-article-' + part, name);
+  }
+}`;

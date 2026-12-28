@@ -1,0 +1,331 @@
+/* A verse and its commentary (Commentary.jsx) */
+.commentary {
+  /* The two voices: in a window of 556 and of 1130, 17.5 and 18 for what explains, 26 and 31 for what is explained */
+  --commentary-size: clamp(1.0625rem, 1.08rem + 1 * var(--type-grow), 1.125rem);
+  --commentary-verse: clamp(1.5rem, 1.5rem + 9.5 * var(--type-grow), 2.05rem);
+  --commentary-narrow: min(560px, 82vw);
+  --commentary-wide: 780px;
+  /* The Devanagari has all weights between its two: they are asked for by its axis, each time `font` has reset it (styles/faces.js) */
+  --commentary-axes: normal;
+  position: relative;
+  /* The light under a verse lies over the page's ground and under all words */
+  isolation: isolate;
+  overflow-x: clip;
+  padding-top: calc(var(--nav-h) + 4px);
+}
+
+/* ---------- Its head ---------- */
+.commentary__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.commentary__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.commentary__back .icon-arrow {
+  width: 16px;
+  scale: -1 1;
+}
+
+.commentary__head {
+  max-width: 640px;
+  margin: var(--section-item-gap) auto 0;
+  text-align: center;
+}
+
+.commentary__subject {
+  color: var(--clay-600);
+}
+
+/* As easy to press as it is small */
+.commentary__subject a {
+  position: relative;
+}
+
+.commentary__subject a::after {
+  content: '';
+  position: absolute;
+  inset: calc((1lh - var(--tap)) / 2) -12px;
+}
+
+.commentary__title {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink);
+  font: 400 calc(var(--commentary-size) * 1.4) / 1.35 var(--font-serif);
+  text-wrap: balance;
+}
+
+.commentary__facts {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+/* ---------- What explains ---------- */
+.commentary__text {
+  margin-top: 6.5rem;
+  color: var(--ink-read);
+  font: 400 var(--commentary-size) / 1.68 var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+.commentary__text > * {
+  max-width: var(--commentary-narrow);
+  margin-inline: auto;
+}
+
+.commentary__text > * + * {
+  margin-top: 1.05em;
+}
+
+/* The words the commentary leans on are in the verse's voice */
+.commentary__text :is(strong, em) {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.05em;
+  font-style: normal;
+  font-weight: 500;
+  /* (or its larger letters would part the lines) */
+  line-height: 1;
+}
+
+/* ---------- What is explained: the page opens ---------- */
+.commentary__text > .verse {
+  max-width: var(--commentary-wide);
+  margin-block: 7rem 6.5rem;
+}
+
+.commentary__text > .verse:first-child {
+  margin-top: 0;
+}
+
+.commentary__text > .verse + h2 {
+  margin-top: 8.5rem;
+}
+
+/* A breath of light behind it, and behind the last words: wider than they are, and gone before it has an edge */
+.commentary__text > :is(.verse, .commentary__signed) {
+  position: relative;
+}
+
+.commentary__text > :is(.verse, .commentary__signed)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -5.5rem max(calc(50% - 50vw), -12rem);
+  background: radial-gradient(
+    closest-side,
+    var(--surface),
+    color-mix(in srgb, var(--surface) 78%, transparent) 28%,
+    color-mix(in srgb, var(--surface) 38%, transparent) 54%,
+    color-mix(in srgb, var(--surface) 11%, transparent) 79%,
+    transparent
+  );
+}
+
+/* Where no quotation opens it: a short first sentence, a step below a verse */
+.commentary__text > .commentary__opening {
+  max-width: 640px;
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+  font: 400 calc(var(--commentary-verse) * 0.86) / 1.5 var(--font-serif);
+  font-variation-settings: var(--commentary-axes);
+}
+
+/* A part's name, and a thing in it: each is a line that is then explained, so they stand on the axis too */
+.commentary__text :is(h2, h3) {
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+  font: 400 1.34em / 1.4 var(--font-serif);
+  font-variation-settings: var(--commentary-axes);
+}
+
+.commentary__text h2 {
+  color: var(--clay-700);
+  font-size: 1.6em;
+  line-height: 1.32;
+}
+
+.commentary__text > * + h2 {
+  margin-top: 5.5rem;
+}
+
+.commentary__text > * + h3 {
+  margin-top: 4rem;
+}
+
+.commentary__text > h2 + * {
+  margin-top: 1.75rem;
+}
+
+.commentary__text > h2 + h3 {
+  margin-top: 2.5rem;
+}
+
+.commentary__text > h3 + * {
+  margin-top: 1rem;
+}
+
+/* What a seeker asked: on the axis as a verse, but no larger than it needs */
+.commentary__text > .commentary__asked {
+  max-width: 640px;
+  margin-block: 3.5rem;
+  color: var(--ink);
+  text-align: center;
+  font: 400 1.3em / 1.55 var(--font-serif);
+  font-variation-settings: var(--commentary-axes);
+}
+
+.commentary__asked > p {
+  text-wrap: balance;
+}
+
+.commentary__asked > p + p {
+  margin-top: 0.5em;
+}
+
+.commentary__asked > p:first-child:has(+ p) > strong:only-child,
+.commentary__who > strong {
+  color: var(--clay-600);
+}
+
+.commentary__text > .commentary__who + * {
+  margin-top: 0.4em;
+}
+
+/* A pause, and the end where nobody signs */
+.commentary__text > .commentary__pause {
+  margin-block: 4rem;
+  color: var(--clay-600);
+}
+
+/* Small verses under each other */
+.commentary__list > li {
+  position: relative;
+  color: var(--ink);
+  font: 400 1.08em / 1.62 var(--font-serif);
+  font-variation-settings: var(--commentary-axes);
+}
+
+.commentary__list strong {
+  font-size: 1em;
+}
+
+.commentary__text > .commentary__list {
+  margin-block: 2.25rem;
+}
+
+.commentary__list > li + li {
+  margin-top: 1.1em;
+}
+
+.commentary__number {
+  position: absolute;
+  right: calc(100% + 0.8em);
+  color: var(--clay-600);
+}
+
+.commentary__text > .commentary__photo {
+  width: min(100%, var(--own), 76svh * var(--shape));
+  max-width: var(--commentary-wide);
+  margin-block: 5rem;
+}
+
+.commentary__photo > .photo {
+  height: auto;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--paper-3));
+}
+
+.commentary__photo > figcaption {
+  margin-top: 12px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* ---------- The last verse ---------- */
+.commentary__text > .commentary__signed {
+  max-width: var(--commentary-wide);
+  margin-block: 9rem 3rem;
+  color: var(--clay-600);
+  text-align: center;
+  font-family: var(--font-serif);
+}
+
+.commentary__blessing {
+  color: var(--clay-700);
+  font-size: calc(var(--commentary-verse) * 1.34);
+  line-height: 1.4;
+}
+
+.commentary__signed-by {
+  --strokes-gap: 16px;
+  --strokes-delay: 1s;
+  margin-top: 0.9rem;
+  font-size: calc(var(--commentary-size) * 1.45);
+}
+
+.commentary__signed :is(.commentary__blessing, .verse-end__name) {
+  opacity: 0;
+}
+
+.commentary__signed.is-here :is(.commentary__blessing, .verse-end__name) {
+  opacity: 1;
+  transition: opacity 1.4s var(--ease-tone) var(--at, 0.1s);
+}
+
+.commentary__signed .verse-end__name {
+  --at: 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commentary__signed :is(.commentary__blessing, .verse-end__name) {
+    opacity: 1;
+  }
+}
+
+/* ---------- In Hindi ---------- */
+.commentary__text:lang(hi) {
+  --commentary-axes: 'wght' var(--type-read-hindi-weight);
+  font: 400 calc(var(--commentary-size) * 1.06) / 1.85 var(--font-devanagari);
+  font-variation-settings: var(--commentary-axes);
+}
+
+.commentary__text:lang(hi) :is(h2, h3, li, strong, .commentary__asked, .commentary__opening),
+.commentary__title:lang(hi),
+.commentary__signed:lang(hi) {
+  font-family: var(--font-devanagari);
+}
+
+.commentary__title:lang(hi),
+.commentary__text:lang(hi) :is(h2, h3) {
+  line-height: var(--type-hindi-line-lh);
+}
+
+.commentary__text:lang(hi) > .commentary__opening {
+  line-height: 1.75;
+}
+
+.commentary__title:lang(hi) {
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+.commentary__text:lang(hi) strong {
+  font-variation-settings: 'wght' var(--type-read-strong-weight);
+}
+
+/* ---------- After it ---------- */
+.commentary > .article-next {
+  --words-w: min(100%, 560px);
+}

@@ -1,9 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
+import { useArrival } from '#lib/hooks.js';
 import { chosen, useChoices } from '../study.js';
 import { DesignGuard } from '../DesignGuard.jsx';
 import { STUDIES } from '../designs.js';
 import { OWN, article } from './article.js';
 
-/** A part's designs by name, the page's own first, each what draws it: { Quote } or { Bold }. */
+/** A part's designs by name, the page's own first, each what draws it: { Quote }, { Bold } or { Between }, or nothing where the sheets do (LOOKS). */
 const designsOf = (part) => ({ ...article.parts[part], ...STUDIES.article[part] });
 
 /** The names of every part's designs, as the panel lists them. */
@@ -26,6 +28,31 @@ export function QuotePart({ name, children }) {
     <DesignGuard key={design} name={design}>
       <Quote name={name} className="article-text__quote">{children}</Quote>
     </DesignGuard>
+  );
+}
+
+/**
+ * What stands between two parts of the text (?between=…), over the name of the second. A design is given
+ *   drawn    whether one has come to it: the brush paints it then
+ *   nth      which one it is in the article, from 1
+ *   isSmall  it is before a smaller part
+ */
+export function BetweenPart({ isSmall }) {
+  const ref = useRef(null);
+  const [nth, setNth] = useState(1);
+  const { arrived, mark } = useArrival(ref, 0);
+  const [design, { Between }] = useDesign('between');
+  useEffect(() => {
+    // (The first small one stands right under the name of its part)
+    const all = [...ref.current.closest('.article-text').querySelectorAll('.article-between')].filter((one) => !one.closest('h2 + h3'));
+    setNth(all.indexOf(ref.current.closest('.article-between')) + 1);
+  }, []);
+  return (
+    <span ref={ref} className="article-between__mark" data-arrived={mark}>
+      <DesignGuard key={design} name={design}>
+        <Between drawn={arrived} nth={nth} isSmall={isSmall} />
+      </DesignGuard>
+    </span>
   );
 }
 
