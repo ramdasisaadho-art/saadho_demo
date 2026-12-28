@@ -1,0 +1,126 @@
+/* The blessing, a line and the name in one movement (LineEnd.jsx) */
+.line-end {
+  --tools-at: 3.8s;
+  /* How long the pen writes, and how soft the edge is where the ink is still coming */
+  --writes: 3.6s;
+  --wet: 110px;
+  margin-top: var(--section-y);
+}
+
+/* What the pen hasn't come to is beyond the text's edges (a little further out, for a letter that reaches over them) */
+.line-end .lit-ending__words {
+  margin-inline: -6px;
+  padding-inline: 6px;
+  overflow-x: clip;
+}
+
+.line-end__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+.line-end__blessing {
+  color: var(--clay-700);
+}
+
+.line-end__stroke {
+  flex: 1 1 56px;
+  min-width: 0;
+  height: 4px;
+  fill: var(--ink-gold);
+}
+
+.line-end__name {
+  color: var(--ink);
+}
+
+.line-end > .ending__tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--section-item-gap);
+}
+
+/* ---------- It is written ----------
+   A window with a soft edge goes over the words from left to right, and they go against it by as much, so that they stand still:
+   only two transforms */
+.line-end__pen {
+  position: relative;
+  width: calc(100% + var(--wet));
+  translate: calc(-100% * var(--motion));
+}
+
+.line-end__written {
+  overflow: clip;
+  mask: linear-gradient(to right, black calc(100% - var(--wet)), transparent) no-repeat;
+}
+
+.line-end__line {
+  box-sizing: border-box;
+  padding-right: var(--wet);
+  translate: calc(100% * var(--motion));
+}
+
+.line-end.is-here :is(.line-end__pen, .line-end__line) {
+  translate: none;
+  transition: translate var(--writes) var(--ease-tone) 200ms;
+}
+
+.line-end.is-still :is(.line-end__pen, .line-end__line) {
+  transition: none;
+}
+
+/* The light at its tip, gone before it comes to the text's edge */
+.line-end__tip {
+  --wide: 48px;
+  --high: 34px;
+  --light: radial-gradient(
+    closest-side,
+    var(--surface),
+    color-mix(in srgb, var(--surface) 80%, transparent) 26%,
+    color-mix(in srgb, color-mix(in srgb, var(--pigment-gold) 40%, var(--surface)) 28%, transparent) 56%,
+    transparent
+  );
+  top: 64%;
+  right: calc(var(--wet) * 0.6);
+}
+
+.line-end.is-here:not(.is-still) .line-end__tip {
+  animation: line-end-tip var(--writes) var(--ease-tone) 200ms;
+}
+
+@keyframes line-end-tip {
+  20%,
+  42% {
+    opacity: 1;
+  }
+
+  58%,
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: nothing is written; it comes as light does, all of it at once */
+@media (prefers-reduced-motion: reduce) {
+  .line-end__line {
+    opacity: 0;
+  }
+
+  .line-end.is-here .line-end__line {
+    opacity: 1;
+    transition: opacity 1.6s var(--ease-tone);
+  }
+
+  .line-end.is-here .line-end__tip {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .line-end :is(.line-end__pen, .line-end__line) {
+    opacity: 1;
+    translate: none;
+  }
+}

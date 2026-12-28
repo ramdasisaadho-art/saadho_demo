@@ -1,0 +1,87 @@
+/* A light behind the blessing (LampEnd.jsx) */
+.lamp-end {
+  --comes: 1.8s;
+  --from: 0 0;
+  --tools-at: 3.4s;
+  margin-top: calc(var(--section-y) * 1.5);
+  text-align: center;
+}
+
+.lamp-end__blessing {
+  color: var(--clay-700);
+}
+
+.lamp-end__blessing + .lamp-end__name {
+  margin-top: 14px;
+}
+
+.lamp-end__name {
+  color: var(--ink);
+}
+
+.lamp-end > .ending__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(var(--section-y) * 1.1);
+}
+
+/* The warm air round the light, and the light */
+.lamp-end__halo,
+.lamp-end__flame {
+  top: 50%;
+  left: 50%;
+}
+
+/* (Never darker than the paper: gold with much light in it) */
+.lamp-end__halo {
+  --wide: min(50vw, 400px);
+  --high: 200px;
+  --glow: color-mix(in srgb, var(--pigment-gold) 34%, var(--surface));
+  --light: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 50%, transparent),
+    color-mix(in srgb, var(--glow) 40%, transparent) 30%,
+    color-mix(in srgb, var(--glow) 18%, transparent) 58%,
+    color-mix(in srgb, var(--glow) 4%, transparent) 82%,
+    transparent
+  );
+  scale: calc(1 - 0.25 * var(--motion));
+}
+
+.lamp-end__flame {
+  --wide: min(48vw, 320px);
+  --high: 156px;
+  --light: radial-gradient(
+    closest-side,
+    var(--surface),
+    color-mix(in srgb, var(--surface) 90%, transparent) 24%,
+    color-mix(in srgb, var(--surface) 52%, transparent) 50%,
+    color-mix(in srgb, var(--surface) 15%, transparent) 77%,
+    transparent
+  );
+  translate: 0 calc(60px * var(--motion));
+  scale: calc(1 - 0.55 * var(--motion));
+}
+
+/* ---------- It is lit ---------- */
+.lamp-end.is-here .end-light {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+  transition:
+    opacity 2.6s var(--ease-tone) var(--lit-at, 0s),
+    translate 3.2s var(--ease-calm) var(--lit-at, 0s),
+    scale 3.2s var(--ease-calm) var(--lit-at, 0s);
+}
+
+.lamp-end__halo {
+  --lit-at: 0.5s;
+}
+
+@media (scripting: none) {
+  .lamp-end .end-light {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+  }
+}

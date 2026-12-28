@@ -1,0 +1,26 @@
+/* What the ends that light comes to have in common (LitEnding.jsx) */
+.lit-ending {
+  position: relative;
+  isolation: isolate;
+}
+
+.lit-ending__words {
+  position: relative;
+}
+
+/* A point, and the light is painted out of it as the image of its border: so it may reach over the page's edge and never makes the page wider */
+.end-light {
+  position: absolute;
+  z-index: -1;
+  width: 2px;
+  height: 2px;
+  margin: -1px;
+  border-image: var(--light) fill 0 / 0 / var(--high) var(--wide);
+  opacity: 0;
+}
+
+/* Reached unseen: all of it is there */
+.lit-ending.is-still :is(.ending__says, .end-light, .ending__tools:not(:hover, :focus-within)) {
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
