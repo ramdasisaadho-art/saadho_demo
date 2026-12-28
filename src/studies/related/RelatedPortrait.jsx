@@ -4,7 +4,7 @@ import { useArrival } from '#lib/hooks.js';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { RelatedWords } from './RelatedWords.jsx';
 import './related-portrait.css';
 
 /**
@@ -45,17 +45,7 @@ export function RelatedPortrait({ id, eyebrow, title, titleEm, lede, body, note,
         </div>
       )}
       <div className="related-portrait__words">
-        <SectionHead className="related-portrait__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
-        {note && <p className="related-portrait__note t-label">{note}</p>}
-        {body?.length > 0 && (
-          <div className="related-portrait__body">
-            {body.map((p, i) => (
-              <p key={i} className="t-body">
-                {p}
-              </p>
-            ))}
-          </div>
-        )}
+        <RelatedWords block="related-portrait" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} lede={lede} note={note} body={body} />
         <a className="related-portrait__page" href={page.href}>
           <span className="related-portrait__name t-heading">{page.title}</span>
           {page.text && <span className="related-portrait__text t-meta">{page.text}</span>}

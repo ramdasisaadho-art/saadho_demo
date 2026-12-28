@@ -19,28 +19,6 @@
   text-align: center;
 }
 
-/* The head runs on into the line under it, so the words read as one passage */
-.related-path__head {
-  margin-bottom: 0;
-}
-
-/* The line that stands out: the clay capitals of a label, on a line of its own */
-.related-path__note {
-  margin-top: var(--section-item-gap);
-  color: var(--section-accent);
-  text-wrap: balance;
-}
-
-.related-path__body {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink);
-  text-wrap: pretty;
-}
-
-.related-path__body > * + * {
-  margin-top: var(--section-para-gap);
-}
-
 /* ---------- The card ----------
    A sheet a shade lighter than the page with the photograph printed on it, inset by a margin
    of the sheet as a print on a card is; its own stacking context, so the print's blend stays
