@@ -4,6 +4,7 @@ import { holdPage, putAway } from '#lib/holdPage.js';
 import { laidIn } from '#lib/laidIn.js';
 import { afterTransitions, comesUp, ms, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { seenRoom } from '#lib/seenRoom.js';
+import { fitPlayer } from '../../fitPlayer.js';
 import { takeFromTheater } from './fromTheater.js';
 
 /**
@@ -34,7 +35,11 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
   }, [sheet]);
 
   /** Where the film goes. */
-  const measured = useCallback(() => lifts.to(film.current, place.current.getBoundingClientRect()), [place, film, lifts]);
+  const measured = useCallback(() => {
+    const room = place.current.getBoundingClientRect();
+    fitPlayer(film.current, room.width / film.current.offsetWidth);
+    return lifts.to(film.current, room);
+  }, [place, film, lifts]);
 
   const lift = useCallback(() => {
     lifts.up(film.current);
@@ -44,6 +49,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
   const putDown = useCallback(() => {
     aim.current = '';
     lifts.down(film.current);
+    fitPlayer(film.current);
   }, [film, lifts]);
 
   const fall = useCallback(() => {
@@ -142,6 +148,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
       }
       now.current = 'day';
       lifts.down(box);
+      fitPlayer(box);
     };
   }, [film, lifts]);
 

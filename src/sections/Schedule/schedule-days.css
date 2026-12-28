@@ -64,6 +64,8 @@
 
 .schedule-days__text {
   max-width: 24em;
+  /* Narrower than its row below the laptop's columns, so it stands in the row's middle */
+  margin-inline: auto;
   margin-top: var(--line-gap);
   color: var(--section-ink-2);
   text-wrap: balance;
