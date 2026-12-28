@@ -19,7 +19,6 @@
   border-radius: var(--r-pill);
   background: var(--paper-2);
   overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .pills__one {

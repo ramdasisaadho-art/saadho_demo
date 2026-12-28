@@ -347,21 +347,6 @@ export function useOpens() {
   return { whole, button, isOpen, turn: () => setOpen(!isOpen), close };
 }
 
-/** The same as useLeave, for those who have not moved to it yet. It also closes by a press in a dialog over it, and by the Escape that is meant for that. */
-export function useDismiss(ref, open, onClose) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    const onDown = (e) => ref.current && !ref.current.contains(e.target) && onClose();
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onDown);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onDown);
-    };
-  }, [ref, open, onClose]);
-}
-
 /** Holds the page still while `locked` is true (drawers, full-screen menus). */
 export function useScrollLock(locked) {
   useEffect(() => (locked ? holdPage() : undefined), [locked]);

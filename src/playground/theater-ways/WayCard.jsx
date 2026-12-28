@@ -9,7 +9,7 @@ import { useFace } from '#sections/Talks/card/useFace.js';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import '#sections/Talks/card/card-lead.css';
-import { words } from '../tools/shared/theater/talks.js';
+import { words } from '../tools/shared/talks.js';
 import { Theater } from '../tools/shared/theater/Theater.jsx';
 import { useLift } from '../tools/shared/theater/useLift.js';
 import { useSaid } from '../tools/shared/theater/useSaid.js';

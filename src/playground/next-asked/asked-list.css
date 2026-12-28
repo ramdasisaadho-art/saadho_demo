@@ -1,0 +1,58 @@
+/* The questions that unfold to their films, as every look of them has it (AskedList.jsx): its length unfolds; what is on it is only
+   covered while it is shut */
+.asked-list {
+  container: asked / inline-size;
+}
+
+.asked-list__paper {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fold),
+    opacity var(--dur-fold) var(--ease-tone),
+    visibility 0s var(--dur-fold);
+}
+
+.is-open .asked-list__paper {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-press);
+}
+
+.asked-list__in {
+  min-height: 0;
+  overflow: hidden;
+  /* The keyboard's ring round the film isn't cut */
+  clip-path: inset(-6px);
+}
+
+.asked-list__in > * {
+  padding-block: 6px 22px;
+}
+
+@container asked (min-width: 600px) {
+  .asked-list__in {
+    --asked-film: minmax(0, 420px) minmax(0, 1fr);
+  }
+}
+
+/* Reduced motion: the paper doesn't unfold, it is there or not, and its light comes up */
+@media (prefers-reduced-motion: reduce) {
+  .asked-list__paper,
+  .is-open .asked-list__paper {
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+}
+
+@media (scripting: none) {
+  .asked-list__paper {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}

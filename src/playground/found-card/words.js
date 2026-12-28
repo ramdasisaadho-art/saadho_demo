@@ -1,7 +1,4 @@
-import { parse } from 'yaml';
-import page from '/content/site/talks.yaml?raw';
-
-const words = parse(page);
+import { words } from '../tools/shared/words.js';
 
 /* The page's own words for what was found are in content/site/talks.yaml, found.card. These are drafts, for the other
    versions alone. */

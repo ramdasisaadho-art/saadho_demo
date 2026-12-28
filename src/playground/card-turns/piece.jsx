@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { TalksContext } from '#components/talks/TalksContext.js';
+import { contextOf, talkNamed } from '../tools/shared/talks.js';
 import { CardsAside } from './CardsAside.jsx';
 import { CardsCentres } from './CardsCentres.jsx';
 import { CardsDraws } from './CardsDraws.jsx';
 import { CardsPushes } from './CardsPushes.jsx';
 import { CardsWidens } from './CardsWidens.jsx';
-import { context, talkNamed } from './talks.js';
+
+/** As on the page, a film is gone on with where it was stopped */
+const context = contextOf({ resume: true, href: (key) => `/talks?on=${key}` });
 
 const KALI = 'kali-maa-ki-tasveer-ghar-mein';
 const LONELY = 'why-is-the-west-so-lonely';

@@ -26,7 +26,7 @@ export function Choices({ label, options, value, onChoose, children }) {
   return (
     <span className="choices" role="radiogroup" aria-labelledby={id}>
       <span className="choices__label t-meta" id={id}>{label}</span>
-      <span className="pills">
+      <span className="pills no-bar">
         {options.map(([name, said]) => (
           <label key={name} className="pills__one t-meta">
             <input type="radio" name={id} className="pills__radio" checked={name === value} onChange={() => onChoose(name)} />

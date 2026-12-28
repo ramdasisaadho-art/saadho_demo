@@ -74,8 +74,8 @@
   display: flex;
   align-items: center;
   padding: 0 calc(var(--disc) + 10px) 0 20px;
-  background: color-mix(in srgb, var(--shade) 62%, transparent);
-  backdrop-filter: var(--frost-filter);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
   clip-path: inset(0 0 0 calc((100% - var(--disc)) * (1 - var(--face-near, 0))) round var(--r-pill));
   opacity: var(--face-near, 0);
   pointer-events: auto;

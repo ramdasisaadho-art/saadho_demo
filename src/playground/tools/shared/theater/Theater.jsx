@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { OpenCircle } from '#components/talks/OpenCircle.jsx';
@@ -13,7 +13,7 @@ import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import { timeOf } from '#lib/talks/tell.js';
-import { readWords, words } from './talks.js';
+import { readWords, words } from '../talks.js';
 import '#components/talks/read/sheet/skies.css';
 import '#components/talks/read/sheet/reading-sheet.css';
 import '#components/talks/read/sheet/room.css';
@@ -45,12 +45,10 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
   const along = useWordsAlong({ room, list, now, isOn: isOpen && Boolean(pieces), isPlaying: film.isPlaying });
   const isAtRest = useHandAtRest(sheet, isOpen && film.isPlaying && !along.isAway);
   const { put } = along;
-  const latest = useRef(null);
+  const putNow = useEffectEvent(() => put(now));
+  const leaveByKeys = useEffectEvent(() => onLeave(true));
   useLayoutEffect(() => {
-    latest.current = { now, leave: onLeave };
-  });
-  useLayoutEffect(() => {
-    if (pieces && isOpen) put(latest.current.now);
+    if (pieces && isOpen) putNow();
   }, [pieces, isOpen, put]);
 
   // It becomes evening once the video plays here. Until then it stands at the hour it begins at. One leaves it into the day, as on the talk's
@@ -67,7 +65,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
     const heard = (e) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
-      latest.current.leave(true);
+      leaveByKeys();
     };
     document.addEventListener('keydown', heard);
     return () => document.removeEventListener('keydown', heard);

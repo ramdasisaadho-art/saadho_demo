@@ -1,23 +1,16 @@
-import { useCallback, useId, useRef, useState } from 'react';
-import { useDismiss } from '#lib/hooks.js';
+import { useId } from 'react';
+import { useOpens } from '#lib/hooks.js';
 import { ARCHIVE } from './changes.js';
 import { TABS } from './places.js';
 import './move-to.css';
 
 /** Takes a task to another tab by hand. */
 export function MoveTo({ tab, onMove }) {
-  const [isOpen, setOpen] = useState(false);
   const id = useId();
-  const root = useRef(null);
-  const button = useRef(null);
-  const close = useCallback(() => {
-    if (root.current.contains(document.activeElement)) button.current.focus({ preventScroll: true });
-    setOpen(false);
-  }, []);
-  useDismiss(root, isOpen, close);
+  const { whole, button, isOpen, turn } = useOpens();
   return (
-    <div className="move-to" ref={root}>
-      <button type="button" ref={button} className="foot__quiet move-to__press t-body-s" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} onClick={() => setOpen(!isOpen)}>
+    <div className="move-to" ref={whole}>
+      <button type="button" ref={button} className="foot__quiet move-to__press t-body-s" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} onClick={turn}>
         Move <span className="chevron" aria-hidden="true" />
       </button>
       {isOpen && (

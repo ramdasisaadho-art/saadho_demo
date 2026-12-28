@@ -32,7 +32,7 @@ export function Alternatives({ piece, look, hrefOf, again }) {
     list.current.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   }, [version]);
   return (
-    <ul className="alternatives" ref={list} style={{ '--columns': columns, '--rows': Math.ceil(piece.versions.length / columns) }} aria-label="Alternatives" onKeyDown={along}>
+    <ul className="alternatives no-bar" ref={list} style={{ '--columns': columns, '--rows': Math.ceil(piece.versions.length / columns) }} aria-label="Alternatives" onKeyDown={along}>
       {piece.versions.map((one) => (
         <Alternative key={`${piece.name} ${one}`} {...{ piece, look }} version={one} onShape={one === piece.versions[0] ? setShape : undefined} isShown={one === version} to={one === version ? { href: hrefOf(one), onClick: (e) => (e.preventDefault(), again()) } : link(hrefOf(one))} />
       ))}

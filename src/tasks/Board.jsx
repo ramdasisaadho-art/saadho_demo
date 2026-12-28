@@ -14,6 +14,7 @@ import { Task } from './Task.jsx';
 import { TaskList } from './TaskList.jsx';
 import { useHeld } from './useHeld.js';
 import '../playground/tools/playground.css';
+import '../playground/tools/words.css';
 import '../playground/tools/list.css';
 import './board.css';
 
