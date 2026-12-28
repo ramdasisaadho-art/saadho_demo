@@ -1,24 +1,13 @@
-import { parse } from 'yaml';
-import taxonomy from '/content/site/taxonomy.yaml?raw';
-import talks from '/content/site/talks.yaml?raw';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
+import { CONTEXT } from '../tools/shared/talks.js';
 import { FILMS } from './films.js';
 import { FirstQuestion } from './FirstQuestion.jsx';
 import { FirstWide } from './FirstWide.jsx';
 
-const words = parse(talks);
-const NAMES = Object.fromEntries(Object.values(parse(taxonomy)).flat().map(({ key, name }) => [key, name]));
-// Nothing that this device remembers of the films is read or written here
-const context = {
-  words,
-  features: { ...words.features, resume: false },
-  subject: (key) => ({ key, name: NAMES[key] ?? key, link: { href: `/talks/on/${key}` } }),
-};
-
 /** As it stands on the talks' page, at the page's own width. */
 const onPage = (First) => ({ film, goOn }) => (
-  <TalksContext.Provider value={context}>
+  <TalksContext.Provider value={CONTEXT}>
     <div className="container" style={{ paddingBlock: '20px 28px' }}>
       <First key={film.id} talk={film} goOn={goOn} />
     </div>

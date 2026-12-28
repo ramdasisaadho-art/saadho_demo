@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { TalksContext } from '#components/talks/TalksContext.js';
-import { CONTEXT, words } from '../tools/shared/theater/talks.js';
+import { CONTEXT, words } from '../tools/shared/talks.js';
 import { TALKS } from './talks.js';
 import { WayRow } from './WayRow.jsx';
 import '#components/talks/next/next-opens.css';

@@ -13,7 +13,7 @@ import { ValleyNight } from '#components/talks/read/valley/ValleyNight.jsx';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import { timeOf } from '#lib/talks/tell.js';
-import { readWords, words } from './talks.js';
+import { readWords, words } from '../talks.js';
 import '#components/talks/read/sheet/skies.css';
 import '#components/talks/read/sheet/reading-sheet.css';
 import '#components/talks/read/sheet/room.css';

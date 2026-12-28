@@ -3,7 +3,7 @@ import { TalkList } from '#components/talks/TalkList.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import '#sections/Talks/found/finds-leaf.css';
 import '#sections/Talks/found/found-ink.css';
-import { CONTEXT } from '../tools/shared/theater/talks.js';
+import { CONTEXT } from '../tools/shared/talks.js';
 import { findsOf } from './finds.js';
 import { ResultCard } from './ResultCard.jsx';
 import './results.css';
