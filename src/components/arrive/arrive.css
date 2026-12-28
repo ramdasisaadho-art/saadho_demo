@@ -1,0 +1,17 @@
+/*
+  What has not come yet: a picture on its way (data-coming, litWhenLoaded.js), and the things of a list one hasn't scrolled down to
+  (data-below, arrives.js). Script alone says so, and takes it away as they come: they move from here to where they are. What the
+  keyboard is in is there at once, and so is all that is printed.
+*/
+@media screen {
+  img[data-coming],
+  [data-below='whole']:not(:focus-within),
+  [data-below='parts']:not(:focus-within) [data-lights] {
+    opacity: 0;
+  }
+
+  [data-below='whole']:not(:focus-within),
+  [data-below='parts']:not(:focus-within) [data-rises] {
+    translate: 0 calc(var(--arrive-rise, 14px) * var(--motion));
+  }
+}
