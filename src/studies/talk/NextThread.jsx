@@ -3,7 +3,7 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { FullTalk } from '#components/talks/next/FullTalk.jsx';
-import { placeIn, useKept } from '#components/talks/kept.js';
+import { placeIn, usePlaceIn, useKept } from '#components/talks/kept.js';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
 import { useArrival, useHydrated } from '#lib/hooks.js';
@@ -183,7 +183,7 @@ const yearOf = ({ published }) => published.slice(0, 4);
 /** The beads of one thread, each with its talk's year where that is the first of it. They come one after another,
     from this talk outwards. at: the one in the middle */
 function Beads({ talks, own, at }) {
-  const kept = useKept();
+  const left = useKept((kept) => kept.at);
   const [isStrung, setStrung] = useState(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() => setStrung(true));
@@ -192,7 +192,7 @@ function Beads({ talks, own, at }) {
   return (
     <span className={cx('next-thread__beads', isStrung && 'is-strung')}>
       {talks.map((film, i) => {
-        const { done } = placeIn(kept, film);
+        const { done } = placeIn({ at: left }, film);
         return (
           <span key={film.id} className={cx('next-thread__bead', i === own && 'is-own', i === at && 'is-at')} data-bead style={{ '--i': i, '--from-own': Math.abs(i - own) }}>
             <span className="next-thread__seed">
@@ -210,7 +210,7 @@ function Beads({ talks, own, at }) {
 /** One film's picture among those that lie over one another. */
 function Picture({ film, hold }) {
   const ref = useMemo(() => hold(film.id), [hold, film.id]);
-  const { done } = placeIn(useKept(), film);
+  const { done } = usePlaceIn(film);
   return (
     <span ref={ref} className="next-thread__light">
       <TalkStill talk={film} done={done} />
