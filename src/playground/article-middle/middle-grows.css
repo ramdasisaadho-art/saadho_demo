@@ -1,0 +1,103 @@
+/* The card grows downward (MiddleGrows.jsx). It stands in two rows of the list it is in: its body in the one all bodies of a row share,
+   and what comes out under it in the next, which has no height until then. So the neighbours stay as they are, and what is under the row
+   goes down. The list says so: middle-cards.css, .middle-cards > li */
+.middle-grows {
+  --sign: 44px;
+  --points-at: 260ms;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  /* Round both, as one paper */
+  filter: drop-shadow(0 0 0.5px color-mix(in srgb, var(--ink) 30%, transparent)) drop-shadow(0 2px 5px color-mix(in srgb, var(--ink) 7%, transparent));
+}
+
+.middle-grows__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: calc(var(--sign) / 2 + 14px);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.middle-grows:has(.blog-card__link:focus-visible) {
+  outline: none;
+}
+
+.middle-grows:has(.blog-card__link:focus-visible) > .middle-grows__body {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.middle-grows__photo {
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.middle-grows .middle__day {
+  padding-top: 18px;
+}
+
+/* It begins under the round foot of the body, and is hidden there while the card is shut */
+.middle-grows__more {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  align-self: start;
+  min-width: 0;
+  margin-top: calc(var(--r-lg) * -1);
+  padding-top: var(--r-lg);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--surface);
+  transition: grid-template-rows var(--turns);
+}
+
+.is-open > .middle-grows__more {
+  grid-template-rows: 1fr;
+}
+
+.middle-grows__room {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.middle-grows .middle__points {
+  padding: 6px var(--pad) calc(var(--sign) / 2 + 20px);
+}
+
+.middle-grows__bead {
+  margin: 14px auto 10px;
+  color: var(--clay-500);
+}
+
+.middle-grows li:first-child > .middle-grows__bead {
+  margin-top: 0;
+}
+
+.middle-grows__sign {
+  position: absolute;
+  bottom: calc(var(--sign) / -2);
+  left: calc(50% - var(--sign) / 2);
+  z-index: 3;
+  width: var(--sign);
+  border-radius: 50%;
+  background: var(--paper-2);
+}
+
+.middle-grows__sign:focus-visible {
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .middle-grows__sign:hover {
+    background: var(--paper-3);
+  }
+}
+
+/* Reduced motion: it is as long as it will be at once, and the points come by light */
+@media (prefers-reduced-motion: reduce) {
+  .middle-grows__more {
+    transition: none;
+  }
+}
