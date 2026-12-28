@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { TABBAR_HIDDEN } from '#lib/breakpoints.js';
 import { useMediaQuery, useScrollState, useSurfaceUnder } from '#lib/hooks.js';
 import { island } from '#lib/island.jsx';
-import { usePreviewNow, usePreviewPerson } from '#lib/preview.js';
+import { previewNow, usePreviewPerson } from '#lib/preview.js';
 import { sessionStatus, upcomingSatsangs } from '#lib/satsang.js';
 import { Navbar } from './header/Navbar.jsx';
 import { MenuOverlay } from './menu/MenuOverlay.jsx';
@@ -19,6 +19,17 @@ const onArrival = (tell) => {
   return () => document.removeEventListener('readystatechange', tell);
 };
 const usePageArrived = () => useSyncExternalStore(onArrival, () => document.readyState !== 'loading', () => false);
+
+// Whether the Satsang is on: from Sunday 7:30 AM IST, as the doors open, until it ends. Asked every half minute, and only its
+// answer is kept, so the navigation is drawn anew twice a week and not each time
+const everyHalfMinute = (tell) => {
+  const id = setInterval(tell, 30000);
+  return () => clearInterval(id);
+};
+const isLive = () => {
+  const now = previewNow();
+  return sessionStatus(upcomingSatsangs(now, 1)[0], now) !== 'upcoming';
+};
 
 /**
  * Everything that stands round a page and moves together: the header, the phone menu and the bottom
@@ -37,11 +48,7 @@ export function SiteChrome({ nav: content, section, address }) {
   const nav = useMemo(() => completed(content), [content]);
   const arrived = usePageArrived();
   const { user, signIn, signOut } = usePreviewPerson();
-  // TODO(perf, low): the time is state here, so the whole navigation is drawn again every 30 seconds on every page, for one word, "Live".
-  // Keep only whether it is live as the state (a hook of its own, useIsLive), which changes twice a week.
-  const now = usePreviewNow();
-  // From Sunday 7:30 AM IST, as the doors open, until the Satsang ends
-  const live = now !== null && sessionStatus(upcomingSatsangs(now, 1)[0], now) !== 'upcoming';
+  const live = useSyncExternalStore(everyHalfMinute, isLive, () => false);
 
   const scrolled = useScrollState(80, 32);
   const surface = useSurfaceUnder(40);
@@ -49,6 +56,10 @@ export function SiteChrome({ nav: content, section, address }) {
   // The full header, or logo · Sign in with the phone menu and the bottom bar
   const navRow = useRef(null);
   const compact = useNavLayout(navRow);
+  // The menu and the bar are drawn once the compact layout is there, and not at all on a laptop that never has it. From then
+  // on they stay, so a window made wider and narrower again finds them as they were
+  const [wasCompact, setWasCompact] = useState(false);
+  if (compact && !wasCompact) setWasCompact(true);
   // The bar's Menu is the way into the menu, and the header's ☰ only the open menu's ×; except on a
   // phone on its side, where the bar steps aside and the ☰ stays
   const menuInBar = !useMediaQuery(TABBAR_HIDDEN);
@@ -108,11 +119,7 @@ export function SiteChrome({ nav: content, section, address }) {
         menuInBar={menuInBar}
         pulse={menuOpen ? menuPulse : null}
       />
-      {/* TODO(perf, mid): the phone's menu with all its levels, and the bottom bar, are drawn on a laptop too, where neither is ever seen: most
-         of the 40 to 48 arrows of a page (3 KB each) are copies in it, and its code is in the 40 KB (13 KB sent) every page starts with, the
-         sign-in form's 10 KB among them. Draw them only while `compact`, and fetch the menu (lib/useFetched.js) as the page has come to rest or a
-         hand comes near its button. The header must still be able to turn compact at any width (useNavLayout.js). */}
-      {arrived &&
+      {arrived && wasCompact &&
         createPortal(
           <>
             <MenuOverlay
