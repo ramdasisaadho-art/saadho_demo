@@ -40,7 +40,7 @@ import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
 import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
 import { BetweenWave } from './article/signs/BetweenWave.jsx';
 import { QuoteRound } from './article/QuoteRound.jsx';
-import { QuoteSweep } from './article/QuoteSweep.jsx';
+import { QuoteWhite, QuoteWhiteDry } from './article/QuoteWhite.jsx';
 import { QuoteWhitewash } from './article/QuoteWhitewash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
@@ -303,8 +303,10 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
-      // Thick white paint: one broad sweep, there and back, under the whole quotation; a clay mark at its beginning, half on the paint
-      'white-sweep': { Quote: QuoteSweep },
+      // Thick white paint: one pull of a very broad brush, from left to right, under the whole quotation; a clay mark at its beginning, half on the paint
+      white: { Quote: QuoteWhite },
+      // The same pull with less paint on the brush: it is streaked at its edges, and runs dry in long hairs
+      'white-dry': { Quote: QuoteWhiteDry },
       // White paint again, as a wall is whitewashed: stroke beside stroke, from above down, with the mark over the words
       whitewash: { Quote: QuoteWhitewash },
       // White paint in one round sweep, like a pebble, only as wide as the words

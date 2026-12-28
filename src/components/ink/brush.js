@@ -38,18 +38,23 @@ const outline = (run) => {
  * breadth(s)  how broad the brush lies there, px
  * seed        which stroke
  * ink         how full the brush is: 1, or less for one that is dry from the start
- * dries       from where on its ink runs out, 0 to 1
+ * dries       from where on its ink runs out, 0 to 1;  uses: how much of it is used up from there to the end
  * from, to    which of its hairs, -1 to 1 across: the second pass of a brush has only a few
  * hair        how far apart they are, px
  * ragged      how unevenly it is set down, px
  * after       how far from its beginning it is set down, px: a pass that lies on another
+ * parts       how much its hairs part as it runs out, 0 to 1: at 1 each runs out at a place of its own, some at once and a few at the very end,
+ *             and those above later than those below. At 0 all of them grow thin together
+ * uneven      how unevenly its hairs stand, 0 to 1
+ * edges       how much less ink the hairs at both its edges hold
+ * tuft        how broad the tufts are that its hairs stand in, px: each holds more ink or less, and goes on longer or not
  * streak      how long the hairs hold together, and let go, px
  * weight      how thick each hair is: 1, where they run together
  * nose        how round it is set down: 0 (all hairs at once) to 1 (as the half of a circle)
  * only        no more of it than what lies between these two places, 0 to 1: a long way is painted piece by piece, and the pieces fit
  * steps       how many places along its way are looked at; as its length asks for, if left out
  */
-export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, from = -1, to = 1, hair = 3, nose = 0.7, ragged = 5, after = 0, streak = 70, weight = 1, only, steps = clamp(Math.round(length / 10), 14, 84) }) {
+export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, uses = 1.15, parts = 0, uneven = 0, edges = 0.24, tuft: tufts = 11, from = -1, to = 1, hair = 3, nose = 0.7, ragged = 5, after = 0, streak = 70, weight = 1, only, steps = clamp(Math.round(length / 10), 14, 84) }) {
   const widest = Math.max(breadth(0.2), breadth(0.5), breadth(0.8));
   const hairs = Math.max(3, Math.round((widest * (to - from)) / 2 / hair));
   const place = (s) => {
@@ -64,15 +69,18 @@ export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, from
 
   const drawn = [];
   for (let h = 0; h < hairs; h++) {
-    const v = from + ((h + 0.5) / hairs) * (to - from);
+    const v = from + ((h + 0.5 + uneven * (chance(seed + 9, h) - 0.5)) / hairs) * (to - from);
     const mine = seed * 97 + h;
     const edge = ramp(Math.abs(v), 0.8, 1);
     // Hairs hold their ink in tufts, and those at the edges hold less
-    const tuft = 0.5 + 0.5 * drift(seed + 5, h * hair * 0.09);
-    const holds = ink * (0.42 + 0.38 * tuft + 0.3 * chance(seed + 1, h)) - 0.24 * edge * chance(seed + 4, h);
+    const tuft = 0.5 + 0.5 * drift(seed + 5, (h * hair) / tufts);
+    const holds = ink * (0.42 + 0.38 * tuft + 0.3 * chance(seed + 1, h)) - edges * edge * chance(seed + 4, h);
     // Set down as a round brush is, and lifted unevenly
     const sets = ((widest / 2) * nose * (1 - Math.sqrt(1 - v * v)) + ragged * (0.6 * tuft + chance(seed + 2, h) ** 2) + after * (1 + chance(seed + 6, h))) * px;
     const lifts = 1 - (0.02 + 0.13 * chance(seed + 3, h) * (1 - 0.6 * tuft)) * Math.min(1, widest * 3 * px + 0.25);
+    // Where its ink begins to run out, and where it is gone
+    const alone = parts * (1 - dries) * clamp(0.25 * tuft + 0.8 * chance(seed + 8, h) ** 1.5 - 0.14 * v);
+    const [thins, gone] = [dries + alone, parts ? dries + alone + 0.45 * (1 - dries) : 1.08];
     let run = [];
     const end = () => {
       if (run.length > 1) drawn.push(outline(run));
@@ -88,7 +96,7 @@ export function stroke({ line, length, breadth, seed, ink = 1, dries = 0.6, from
       mineToo = [...[a, b].filter((s) => s > sets && s < lifts).map(place), ...mineToo.filter(({ s }) => s >= a && s <= b)].sort((one, other) => one.s - other.s);
     }
     for (const { s, x, y, nx, ny, half } of mineToo) {
-      const used = 1.15 * ramp(s, dries, 1.08);
+      const used = uses * ramp(s, thins, gone);
       const left = holds + (0.26 + 0.2 * edge) * drift(mine, (s * length) / streak) + 0.1 * drift(mine + 0.5, (s * length) / 17) - used;
       const full = clamp(left * 3.4) * clamp(0.35 + (s - sets) / (7 * px)) * (0.12 + 0.88 * clamp((lifts - s) / (12 * px)));
       if (full < 0.07) {
