@@ -1,0 +1,78 @@
+/* What is drawn before an article's first word (Drawn.jsx) */
+.article-start {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- A large first letter ----------
+   Its box begins with a line of the paragraph's own, and the drawing hangs from where that line stands: so it is exact in every browser */
+.first-letter {
+  float: left;
+  display: block;
+  width: var(--w, 0);
+  height: calc(var(--h, 1) * 1lh);
+}
+
+.first-letter__drawn {
+  /* One pixel that takes no room: of no size at all, nothing of it is drawn */
+  display: inline;
+  overflow: visible;
+  width: 1px;
+  height: 1px;
+  margin: 0 -1px 0 0;
+  vertical-align: baseline;
+}
+
+.first-letter__letter {
+  fill: currentColor;
+}
+
+.first-letter__mark {
+  fill: currentColor;
+  font-family: var(--font-serif);
+}
+
+/* In Hindi the line the letter hangs from goes on into the word's own */
+.first-letter__line {
+  fill: currentColor;
+}
+
+/* It stays in the text, for all but the eye */
+.has-letter .article-start__plain {
+  font-size: 0;
+}
+
+/* Never less high than the letter in it */
+.has-letter {
+  display: flow-root;
+}
+
+/* Of a single line: the letter stands on it, and rises over it */
+.has-letter--rises {
+  padding-top: 1lh;
+}
+
+.has-letter:has(> .first-letter--margin) {
+  position: relative;
+}
+
+.first-letter--margin {
+  position: absolute;
+  float: none;
+  top: 0;
+  right: 100%;
+}
+
+.has-letter--rises > .first-letter--margin {
+  top: 1lh;
+}
+
+/* No margin to stand in: the paragraph steps aside */
+.has-letter--beside {
+  padding-left: var(--letter-room);
+}
+
+.has-letter--beside > .first-letter--margin {
+  right: auto;
+  left: 0;
+}

@@ -1,0 +1,7 @@
+/* A small mark of ink (InkMark.jsx). Its picture is larger than what is seen in it, so it takes no more room than a line does */
+.ink-mark {
+  display: block;
+  max-width: none;
+  margin-block: -20px;
+  pointer-events: none;
+}

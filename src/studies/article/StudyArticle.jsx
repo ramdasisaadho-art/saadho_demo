@@ -3,6 +3,7 @@ import Study from '../Study.jsx';
 import { chosen, join, useChoices } from '../study.js';
 import { DESIGNS } from './ArticlePart.jsx';
 import { LOOKS, OWN } from './article.js';
+import { StartPart } from './start/StartPart.jsx';
 
 /** An article's study's controls: every other study's, and in their panel the parts of the page, some of which stand on it more than once. */
 export default function StudyArticle(props) {
@@ -26,5 +27,10 @@ export default function StudyArticle(props) {
       photo.sizes = own;
     };
   }, [isWide]);
-  return <Study {...props} />;
+  return (
+    <>
+      <StartPart />
+      <Study {...props} />
+    </>
+  );
 }

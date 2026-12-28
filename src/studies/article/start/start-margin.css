@@ -1,0 +1,4 @@
+/* A large letter beside the text (StartMargin.jsx) */
+.start-margin > .first-letter {
+  color: var(--clay-500);
+}

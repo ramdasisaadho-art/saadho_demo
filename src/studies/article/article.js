@@ -4,6 +4,11 @@ import { Quotation } from '#components/Quotation.jsx';
 export const article = {
   name: 'Article',
   parts: {
+    // How the first paragraph begins: { Start }
+    start: {
+      // As every other paragraph
+      plain: { Start: () => null },
+    },
     // A sentence set apart from the text: { Quote }
     quote: {
       // A small drawn quotation mark, the words, and a short stroke of the brush under them

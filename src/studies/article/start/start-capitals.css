@@ -1,0 +1,18 @@
+/* The first words in small capitals (StartCapitals.jsx). They are capitals by the letters' form only, so they are copied as they are written */
+.start-capitals .article-start__words {
+  color: var(--clay-600);
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  /* A small capital is seven tenths of a capital: a little more than the small letters beside it */
+  font-size: 1.16em;
+  line-height: 0;
+  letter-spacing: 0.085em;
+}
+
+/* Nothing may come between the letters, which hang from one line */
+.start-capitals:lang(hi) .article-start__words {
+  font-variant-caps: normal;
+  font-variation-settings: 'wght' 560;
+  font-size: 1.14em;
+  letter-spacing: 0;
+}
