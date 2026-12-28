@@ -1,4 +1,4 @@
-import { memo, useRef, useState } from 'react';
+import { Fragment, memo, useMemo, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
@@ -19,9 +19,10 @@ import './sentence.css';
  */
 export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, marks, looked, clock, words, share, play, time, isTold, className }) {
   const { at, text } = piece;
-  // Once it has been lit its words stay apart, and its sign stays, so that both can go as softly as they came
-  const [wasLit, setWasLit] = useState(isNow);
-  if (isNow && !wasLit) setWasLit(true);
+  // Its light, and its sign, stay until they have gone as softly as they came; then it is plain words again
+  const [hasLight, setLight] = useState(isNow);
+  if (isNow && !hasLight) setLight(true);
+  const plain = marks ? <Marked text={text} marks={marks} at={looked} /> : text;
   return (
     <Tag className={cx('sentence', isNow && 'is-now', className)} data-piece={n} data-yields="lines" aria-current={isNow || undefined}>
       {/* The button says it aloud already */}
@@ -33,9 +34,15 @@ export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until
       <button type="button" className="sentence__play visually-hidden" tabIndex={isNow ? 0 : -1} aria-label={say(words.playFrom, { time: timeOf(at) })} onClick={() => play(n)} />
       {/* The button is for the keyboard and a screen reader; a press on the words does the same, unless it was to choose some of them */}
       <span className="sentence__words" onClick={() => window.getSelection().isCollapsed && play(n)}>
-        {marks ? <Marked text={text} marks={marks} at={looked} /> : wasLit ? <Lit {...{ text, isSaid, clock }} from={at} to={until} /> : text}
+        {hasLight ? (
+          <span className="sentence__lit" onTransitionEnd={(e) => e.target === e.currentTarget && !isNow && setLight(false)}>
+            {marks ? plain : <Words {...{ text, isSaid, clock }} from={at} to={until} />}
+          </span>
+        ) : (
+          plain
+        )}
       </span>
-      {wasLit && <ShareSentence {...{ share, words, piece }} isGone={!isNow} />}
+      {hasLight && <ShareSentence {...{ share, words, piece }} isGone={!isNow} />}
     </Tag>
   );
 });
@@ -52,10 +59,25 @@ export const ShareSentence = ({ share, words, piece: { at, text }, isGone = fals
     </span>
   );
 
-function Lit({ text, isSaid, from, to, clock }) {
+/** A word as far as a line may be broken in it, so that each lies on one line: "self-", "knowledge". */
+const WORD = /[–—]|[^\s–—/-]+[/-]*|[/-]+/g;
+
+/** Its words, each with its light: the same word in gold over it, which the stylesheet draws from data-word. */
+function Words({ text, isSaid, from, to, clock }) {
   const said = useRef(null);
-  useWordLight(said, { text, isSaid, from, to, clock });
-  return <span ref={said}>{text.split(' ').map((word, i) => <span key={i}>{i ? ` ${word}` : word}</span>)}</span>;
+  const words = useMemo(() => [...text.matchAll(WORD)].map(({ 0: word, index }) => ({ word, index, end: index + word.length })), [text]);
+  const ends = useMemo(() => words.map(({ end }) => end), [words]);
+  useWordLight(said, { ends, isSaid, from, to, clock });
+  return (
+    <span ref={said}>
+      {words.map(({ word, index }, i) => (
+        <Fragment key={index}>
+          {i > 0 && index > ends[i - 1] && ' '}
+          <span className="sentence__word" data-word={word}>{word}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
 }
 
 /** What Sentence is given of a sentence by its number, from what a sheet knows (useReadingSheet). */

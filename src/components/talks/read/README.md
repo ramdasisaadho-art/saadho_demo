@@ -111,7 +111,8 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
   `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
   the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
-- `useWordLight`: the light on the word being said.
+- `useWordLight`: the light on the word being said. Each word of the lit sentence has itself in gold over it, and the way of both, by their opacity,
+  is told the browser once for the whole sentence: while he speaks nothing is styled or drawn for it. The other sentences are plain text.
 
 **The light.** Every colour on the sheet is one of those in `sheet/skies.css`, and has a tone for each of two lights: `day` and `night`. The sheet's
 `sky` says which it is. The colours don't turn from one into the other: all that is written would be drawn anew in every picture while night falls. It
