@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { piecesOf } from './piecesOf.js';
+import { endsSentence, piecesOf } from './piecesOf.js';
 import { useSaying } from './useSaying.js';
 
 /**
@@ -22,7 +22,7 @@ function together(pieces) {
   const whole = [];
   for (const piece of pieces) {
     const before = whole.at(-1);
-    if (!before || /[.?!।…]["”’)\]]*$/.test(before.text)) {
+    if (!before || endsSentence(before.text)) {
       whole.push({ ...piece });
       continue;
     }
