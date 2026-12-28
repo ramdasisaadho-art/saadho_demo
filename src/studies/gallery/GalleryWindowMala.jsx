@@ -9,6 +9,7 @@ import { MalaCount } from './MalaCount.jsx';
 import { useWindow } from './useWindow.js';
 import { WindowStage } from './WindowStage.jsx';
 import { shapeOf, widestOf } from './photoShape.js';
+import { Captions } from './Captions.jsx';
 import './gallery-window-mala.css';
 
 /**
@@ -94,29 +95,19 @@ export function GalleryWindowMala({ id, eyebrow, title, intro, photos }) {
         hint={hint}
       />
       {captioned && (
-        <div
-          className="gallery-window-mala__captions"
+        <Captions
+          block="gallery-window-mala"
+          photos={photos}
+          at={at}
+          isShown={(i) => arrived && !dragging && i === at}
           data-arrived={unmoved ? 'still' : undefined}
           // Let go by a hand, the stage has only the rest of its way to go: the caption comes as
           // much sooner
           style={{ '--mala-release': release ?? 1 }}
-        >
-          {photos.map(
-            (photo, i) =>
-              photo.caption && (
-                <p
-                  key={i}
-                  className={cx('gallery-window-mala__caption t-meta', arrived && !dragging && i === at && 'is-shown')}
-                  // Written in from the side its photo came from: going on (and the first), from
-                  // the left as it is read; going back, from the right
-                  data-from={dir < 0 ? 'back' : 'on'}
-                  aria-hidden={i !== at || undefined}
-                >
-                  {photo.caption}
-                </p>
-              ),
-          )}
-        </div>
+          // Written in from the side its photo came from: going on (and the first), from
+          // the left as it is read; going back, from the right
+          item={() => ({ 'data-from': dir < 0 ? 'back' : 'on' })}
+        />
       )}
       {many && (
         <>

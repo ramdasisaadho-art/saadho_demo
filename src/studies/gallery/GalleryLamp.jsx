@@ -10,6 +10,7 @@ import { GalleryStatus } from '#sections/Gallery/GalleryStatus.jsx';
 import { useCentre } from '#sections/Gallery/useCentre.js';
 import { useLampRoom } from './useLampRoom.js';
 import { shapeOf, widestOf } from './photoShape.js';
+import { Captions } from './Captions.jsx';
 import './gallery-lamp.css';
 
 /**
@@ -99,16 +100,7 @@ export function GalleryLamp({ id, eyebrow, title, titleEm, intro, photos }) {
           })}
         </ol>
         {captioned && (
-          <div className="gallery-lamp__captions" aria-hidden="true">
-            {photos.map(
-              (photo, i) =>
-                photo.caption && (
-                  <p key={i} className={cx('gallery-lamp__caption t-meta', i === at && resting && 'is-shown')}>
-                    {photo.caption}
-                  </p>
-                ),
-            )}
-          </div>
+          <Captions block="gallery-lamp" photos={photos} at={at} isShown={(i) => i === at && resting} hidden />
         )}
       </div>
       {many && (

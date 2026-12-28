@@ -7,7 +7,7 @@ import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, SectionIntro, headingId } from '#sections/parts/SectionHead.jsx';
 import { GalleryStatus } from '#sections/Gallery/GalleryStatus.jsx';
 import { LegendLines } from './LegendLines.jsx';
-import { useLegendHint } from './useLegendHint.js';
+import { useWayHint } from './useWayHint.js';
 import { useWindow } from './useWindow.js';
 import { WindowStage } from './WindowStage.jsx';
 import { shapeOf, widestOf } from './photoShape.js';
@@ -80,7 +80,7 @@ export function GalleryWindowLegend({ id, eyebrow, title, intro, photos }) {
   const dragging = win.dragging ?? false;
   const atStart = at === 0;
   const atEnd = at === count - 1;
-  const { hint, wayProps } = useLegendHint(atStart, atEnd);
+  const { hint, wayProps } = useWayHint(atStart, atEnd);
   // The shape the stage's height is fitted to: its widest photo, a landscape at most
   const widest = widestOf(shapes);
   // Reached unseen, what stands under the stage is there at once, as the stage is, until the
