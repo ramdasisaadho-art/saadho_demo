@@ -1,3 +1,4 @@
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { FoundList } from '#sections/Talks/found/FoundList.jsx';
 import { FoundTalk } from './FoundTalk.jsx';
@@ -8,7 +9,7 @@ const QUOTED = { narrow: 62, wide: 84 };
 /** What is found as rows, each with a line that says where. Its props: src/sections/Talks/found/README.md */
 export function FindsRows({ talk, ...found }) {
   const { list, asked } = found.answer;
-  const quoted = useMediaQuery('(min-width: 700px)') ? QUOTED.wide : QUOTED.narrow;
+  const quoted = !useMediaQuery(ONE_COLUMN) ? QUOTED.wide : QUOTED.narrow;
   return (
     <FoundList {...found} quotes={list.some(({ places }) => places[0].kind === 'said')}>
       {list.map((hit) => (

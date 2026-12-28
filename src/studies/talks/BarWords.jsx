@@ -1,14 +1,12 @@
 import { useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext, useTalksContext } from '#components/talks/TalksContext.js';
+import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { Turns } from '#sections/Talks/bar/Turns.jsx';
 import { useMonth } from '#sections/Talks/bar/useReading.js';
 import './bar-words.css';
-
-/** Where there is room for one thing that is chosen, and all of it stands together. */
-const NARROW = '(max-width: 599px)';
 
 /**
  * What a bar that stays says: the year one is in, then the subject, and what else is chosen. The year is the way
@@ -19,7 +17,7 @@ const NARROW = '(max-width: 599px)';
 export function BarWords({ now, change, onChange, className }) {
   const { words, setBar } = useTalksContext();
   const { chosen, reading } = useBarContext();
-  const narrow = useMediaQuery(NARROW);
+  const narrow = useMediaQuery(PHONE);
   const subject = useRef(null);
   const { ways } = chosen;
   const together = narrow && ways.length > 0;
