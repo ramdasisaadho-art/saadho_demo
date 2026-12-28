@@ -4,12 +4,13 @@ import { parse } from 'yaml';
 /*
   An article's words, before anything is made of them: what MDX would stop at in the words of a
   compiler, said as an editor can follow it: "content/articles/<slug>.mdx, line 14: …".
-  The article's Markdown may hold two tags: <Quote>…</Quote> and <Photo name="…" caption="…" />.
+  The article's Markdown may hold two tags: <Quote>…</Quote>, with a name="…" where the words are someone else's, and
+  <Photo name="…" caption="…" />.
 */
 
 /** What each tag may be given: its attributes, whether it has words inside it. */
 const TAGS = {
-  Quote: { attrs: [], holds: true },
+  Quote: { attrs: ['name'], holds: true },
   Photo: { attrs: ['name', 'caption'], holds: false },
 };
 
@@ -85,6 +86,7 @@ export function checkBody(article, file) {
       } else if (alone) {
         fail(`<${tag} /> has no words inside it. Write <${tag}>the words</${tag}>`, from);
       } else {
+        if ('name' in attrs && !attrs.name.trim?.()) fail(`<${tag}> has a name that says nobody. Write <${tag} name="Swami Vivekananda">, or leave the name out`, from);
         if (open.length) fail(`<${tag}> starts before <${open.at(-1).tag}> has ended. Put </${open.at(-1).tag}> before it`, from);
         open.push({ tag, at: from });
       }

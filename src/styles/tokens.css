@@ -181,6 +181,18 @@
   --type-body-l-track: 0;
   --type-body-l-weight: 400;
 
+  /* Long reading: an article's text, read for many minutes where a page's paragraph is read in one. A step larger than the
+     body, with more air between its lines, and what stands among it larger with it: its parts' names, a verse. In --ink-read */
+  --type-read-size: clamp(1.1875rem, 1.1875rem + 1 * var(--type-grow), 1.25rem);      /* 19 → 20 */
+  --type-read-lh: 1.6;
+  --type-read-heading-size: clamp(1.4rem, 1.4rem + 6.4 * var(--type-grow), 1.8rem);   /* 22.4 → 28.8 */
+  --type-read-highlight-size: clamp(1.3125rem, 1.3125rem + 1.4 * var(--type-grow), 1.4rem); /* 21 → 22.4 */
+  /* The writer leans on whole paragraphs: at the full weight they would shout */
+  --type-read-strong-weight: 560;
+  /* In Hindi its size stays (--type-hindi-size, as large already); it is a little sturdier instead */
+  --type-read-hindi-lh: 1.8;
+  --type-read-hindi-weight: 380;
+
   --type-body-s-size: var(--fs-sm);                                                   /* 15 */
   --type-body-s-lh: 1.55;
   --type-body-s-track: 0;
