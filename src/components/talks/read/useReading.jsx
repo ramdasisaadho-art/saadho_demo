@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTalksContext } from '../TalksContext.js';
 import { lineAt } from './lineAt.js';
@@ -10,10 +10,18 @@ import { useFindIn } from './useFindIn.js';
  * said:  the languages there are: [{ language, isRaw, begins: the first sentence }];  built: their lines, as the page was built with them
  * fetched: or the lines themselves, a list for each language, where the page hasn't got them in its HTML (components/talks/theater/Theater.jsx)
  * film:  usePlaying's: { is, isOn, isPlaying, begun, isOver, isWaiting, second, play, pause, ready, holdBack, subtitles, clock }
+ * title: the sheet's name where it includes the talk's own
  * asked: { q, at } from a search, or null;  share, shareTalk: useShare's, for a line and for the talk, or undefined
  */
-export function useReading({ said, built, fetched, film, asked, share, shareTalk }) {
+export function useReading({ said, built, fetched, film, title, asked, share, shareTalk }) {
   const { words } = useTalksContext();
+  // Every sentence gets these labels. Keep them the same as the film's time and the light change, so only the lit sentences render again.
+  const labels = useMemo(() => ({
+    ...words.read,
+    title: title ?? words.read.title,
+    playFrom: words.talk.playFrom,
+    shareLine: words.sharing.line,
+  }), [words, title]);
 
   // The words are in the page once, in its HTML: they are read from there when a design first wants them
   const holder = useRef(null);
@@ -42,7 +50,7 @@ export function useReading({ said, built, fetched, film, asked, share, shareTalk
   const button = useRef(null);
 
   return {
-    words: { ...words.read, playFrom: words.talk.playFrom, shareLine: words.sharing.line },
+    words: labels,
     text: {
       languages: said.map((one) => ({
         key: one.language,

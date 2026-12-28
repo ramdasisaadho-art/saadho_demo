@@ -25,13 +25,13 @@ export default function Theater({ talk, playing, box, door, asked, isIn }) {
     said: said ?? NONE,
     fetched: useMemo(() => said?.map(({ lines }) => lines), [said]),
     film: playing,
+    title: `${words.theater.name}: ${talk.title}`,
     asked,
     share: features.line ? share : undefined,
     shareTalk: features.share ? share : undefined,
   });
   const given = {
     ...reading,
-    words: { ...reading.words, title: `${words.theater.name}: ${talk.title}` },
     text: { ...reading.text, isLost },
     talk,
     page: useMemo(() => ({ film: box, lifts: inTopLayer }), [box]),

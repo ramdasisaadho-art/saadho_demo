@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { ms, token } from '#lib/motion.js';
 
 /** As the sentences are (useSaying.js): the light is there a little before the voice. */
@@ -19,7 +19,11 @@ const OFF_MS = 150;
  * from, to: the second it begins at, and the next one;  clock(): the exact second the film is at
  */
 export function useWordLight(said, { ends, isSaid, from, to, clock }) {
+  const wasSaid = useRef(false);
   useLayoutEffect(() => {
+    // A new line is already at rest. Reading every word's opacity here would force layout of the whole transcript as it opens.
+    if (!isSaid && !wasSaid.current) return;
+    wasSaid.current = isSaid;
     if (!isSaid) return tell(said.current, ends.map(() => 0));
     const letters = ends.at(-1) + 1;
     const lasts = Math.min(to - from, letters / SLOWEST) * 1000;
