@@ -1,0 +1,30 @@
+.brush-switch {
+  flex: none;
+  overflow: visible;
+}
+
+.brush-switch__light {
+  opacity: 0;
+  transition: opacity var(--dur-release) var(--ease-tone);
+}
+
+.brush-switch__bead {
+  transition: transform var(--dur-fold) var(--ease-icon);
+}
+
+.brush-switch[data-on='true'] {
+  .brush-switch__light {
+    opacity: 1;
+  }
+
+  .brush-switch__bead {
+    transform: translateX(28px);
+  }
+}
+
+/* Reduced motion: the bead changes sides immediately. The wash still fades. */
+@media (prefers-reduced-motion: reduce) {
+  .brush-switch__bead {
+    transition: none;
+  }
+}
