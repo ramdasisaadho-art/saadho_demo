@@ -7,6 +7,7 @@ import { keepChoices } from './keepChoices.js';
 import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
 import { panelRows } from './parts.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
+import { setRow, tellMistakes } from './setRow.js';
 import { showPart } from './showPart.js';
 import { takeBack, useChoices, useSections } from './study.js';
 import { StudyPanel } from './StudyPanel.jsx';
@@ -18,6 +19,9 @@ import { showWaits } from '../tasks/waits.js';
 import './tool.css';
 import './tool-bar.css';
 import './theme-studies.css';
+
+/** So long after the last section has come, the page has all it will have (ms). */
+const ALL_THERE = 1000;
 
 /**
  * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
@@ -60,7 +64,16 @@ export default function Study({ page, pages }) {
     return () => window.removeEventListener('pagehide', leaving);
   }, []);
 
-  const groups = useMemo(() => panelRows(choices, sections, looks), [choices, sections]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const told = setTimeout(() => tellMistakes(choices, sections, looks), ALL_THERE);
+    return () => clearTimeout(told);
+  }, [sections]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const groups = useMemo(() => {
+    const panel = panelRows(choices, sections, looks);
+    const ready = setRow(panel, sections, page);
+    return ready ? [{ rows: [ready] }, ...panel] : panel;
+  }, [choices, sections]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!offersStudies()) return null;
   const all = groups.flatMap((g) => g.rows.map((row) => row.group));
   const isChanged = all.some((g) => g.current !== g.own);

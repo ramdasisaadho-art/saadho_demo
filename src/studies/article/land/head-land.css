@@ -1,0 +1,130 @@
+/* How an article begins, "Land and sky": data-article-head="land". Its photo as wide as the page, whose foot goes into the paper (place.css), and on the
+   paper under it the title, its subject and its day, and what one can do with it. The same parts as the page's own head, in another order
+   (components/articles/article-head.css) */
+[data-article-head='land'] #main {
+  /* The photo's own air lies on the paper under it, and is gone where one has read a little */
+  --place-air: linear-gradient(color-mix(in srgb, var(--place-tint, var(--paper)) 12%, transparent) 46svh, transparent calc(74svh + 620px));
+  /* (what is as wide as the window is wider than the page by its scroll bar) */
+  overflow-x: clip;
+  background: var(--place-air);
+}
+
+[data-article-head='land'] .article-page:has(.article-head__photo) {
+  padding-top: 0;
+}
+
+[data-article-head='land'] .article-page__opening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-article-head='land'] :is(.article-page__top, .article-head) {
+  display: contents;
+}
+
+[data-article-head='land'] .article-head {
+  --type-title-size: clamp(1.875rem, 1.875rem + 12 * var(--type-grow), 2.625rem);
+  --type-title-lh: 1.22;
+  --type-title-s-size: var(--type-title-size);
+  --type-title-s-lh: var(--type-title-lh);
+}
+
+[data-article-head='land'] .article-head__photo {
+  order: 0;
+  flex: none;
+  width: 100vw;
+  aspect-ratio: auto;
+  margin: 0 calc(50% - 50vw);
+  border-radius: 0;
+  background: none;
+}
+
+/* Over the phone's bar one sees the title and all that is under it */
+[data-article-head='land'][data-nav-layout='compact'] .article-head__photo {
+  --place-h: min(66svh, 98vw, 135vw / var(--shape));
+}
+
+[data-article-head='land'] .article-head__title {
+  order: 1;
+  flex: 0 0 100%;
+  max-width: none;
+  margin: 8px 0 var(--section-title-gap);
+  padding-inline: max(0px, (100% - 20em) / 2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* On the day's line, and in its letters */
+[data-article-head='land'] .article-head__subject {
+  --type-label-size: var(--type-meta-size);
+  --type-label-weight: var(--type-meta-weight);
+  --type-label-lh: var(--type-meta-lh);
+  --type-label-track: var(--type-meta-track);
+  order: 2;
+  text-transform: none;
+}
+
+[data-article-head='land'] .article-head__subject::after {
+  content: '·';
+  margin-inline: 0.35em;
+}
+
+[data-article-head='land'] .article-head__day {
+  order: 2;
+  margin: 0;
+}
+
+[data-article-head='land'] .article-head__from {
+  order: 3;
+  flex: 0 0 100%;
+  text-align: center;
+}
+
+/* The way back, Save and Share, on a line of their own (their island is no box of its own) */
+[data-article-head='land'] .article-page__opening::after {
+  content: '';
+  order: 3;
+  flex: 0 0 100%;
+  height: var(--section-text-gap);
+}
+
+[data-article-head='land'] .article-page__back {
+  order: 4;
+  margin-right: var(--section-flow-gap);
+}
+
+[data-article-head='land'] .article-page__top > astro-island > * {
+  order: 4;
+}
+
+[data-article-head='land'] .article-page:not(:has(.article-parts)) .article-page__text {
+  margin-top: var(--land-rest);
+}
+
+[data-article-head='land'] .article-parts {
+  margin-top: calc(var(--land-rest) * 0.6);
+}
+
+/* ---------- The way over from a card (components/talks/way-over.css) ----------
+   The browser's picture of it has the paper in it: the card's photo, whole to the end, would else be seen through what is mist in this one */
+[data-article-head='land'][data-film-comes] .article-head__photo {
+  background: var(--place-air), var(--paper);
+  /* (the browser would lay all that goes over on the page left behind in the same way) */
+  mix-blend-mode: normal;
+}
+
+[data-article-head='land'][data-film-comes] .article-head__photo > .photo {
+  mix-blend-mode: multiply;
+}
+
+/* It arrives under the header, which comes up over it by its light, and has no glass at the top of a page */
+[data-article-head='land'][data-film-comes] .nav {
+  view-transition-name: header;
+}
+
+[data-article-head='land'][data-film-comes]::view-transition-group(header) {
+  backdrop-filter: none;
+  animation-direction: normal;
+}

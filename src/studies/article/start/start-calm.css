@@ -1,0 +1,19 @@
+/* Words that grow calm (StartCalm.jsx), as Irish scribes wrote them after a great letter. --at: 0 for the first of them, 1 where the text is itself */
+.start-calm {
+  --louder: 0.62;
+}
+
+.start-calm:lang(hi) {
+  --louder: 0.5;
+}
+
+.start-calm .article-start__word {
+  --still: calc((1 - var(--at)) * (1 - 0.35 * var(--at)));
+  color: color-mix(in srgb, var(--ink) calc(100% * (1 - var(--at))), currentColor);
+  font-size: calc(1em * (1 + var(--louder) * var(--still)));
+  line-height: calc(var(--type-body-lh) - 0.3 * var(--still));
+}
+
+.start-calm:lang(hi) .article-start__word {
+  line-height: calc(var(--type-hindi-lh) - 0.3 * var(--still));
+}

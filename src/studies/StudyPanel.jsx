@@ -13,14 +13,15 @@ const RESTS = 450;
 /** How long a part that has just been chosen keeps its line, before it is to be seen as it is (ms). */
 const SHOWS = 1400;
 
-const labelOf = ({ options, current }) => options.find((o) => o.name === current).label;
-const isChanged = ({ current, own }) => current !== own;
+const labelOf = ({ options, current }) => options.find((o) => o.name === current)?.label ?? 'a mix of your own';
+const isChanged = ({ current, own }) => current !== undefined && current !== own;
+const partialWords = ' It draws only these: the rest stays as on the site.';
 
 /**
  * Everything that can be changed on a page, one line for each: what it is, and what is chosen. Going over a
  * line, or the keyboard on it, draws a line round its part of the page. A press opens it: its designs, in place
  * of the list, and the part in sight. The arrow keys go from line to line, and from design to design.
- * groups:       [{ title, rows }] (parts.js)
+ * groups:       [{ title?, rows }] (parts.js, setRow.js)
  * at, onAt:     the key of the line that is opened, or null for the list
  * children:     what stands at the list's foot
  */
@@ -35,8 +36,9 @@ export function StudyPanel({ id, groups, at, onAt, onClose, children }) {
 
   // The keyboard goes along: into what is opened, and back to its line
   useEffect(() => {
-    const to = open ? ':checked' : back.current && `[data-key="${CSS.escape(back.current)}"]`;
-    if (to) panel.current.querySelector(to)?.focus({ preventScroll: true });
+    const find = (what) => panel.current.querySelector(what);
+    const to = open ? (find(':checked') ?? find('input')) : back.current && find(`[data-key="${CSS.escape(back.current)}"]`);
+    to?.focus({ preventScroll: true });
     if (open) back.current = open.group.key;
   }, [open?.group.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -61,8 +63,8 @@ export function StudyPanel({ id, groups, at, onAt, onClose, children }) {
         <>
           <div className="study-panel__scrolls" onPointerLeave={() => point(null)} onBlur={() => point(null)} onKeyDown={alongLines}>
             {groups.map(({ title, rows: own }) => (
-              <section key={title} className="study-panel__group">
-                <h2 className="study-panel__title t-meta tool__quiet">{title}</h2>
+              <section key={title ?? 'ready'} className="study-panel__group">
+                {title && <h2 className="study-panel__title t-meta tool__quiet">{title}</h2>}
                 {own.map((row) => (
                   <Line key={row.group.key} row={row} isUnder={row === under} onPoint={point} onOpen={() => go(row.group.key)} />
                 ))}
@@ -173,7 +175,7 @@ function Designs({ row, onBack }) {
       <div className="study-panel__scrolls" role="radiogroup" aria-labelledby={id} ref={scroller} data-pictures={group.options.some((o) => o.preview) || undefined}>
         {group.options.map((o) => {
           const isOn = o.name === group.current;
-          const words = isOn && (o.set ? `${o.set.about}${o.set.isPartial ? ' It draws only these: the rest stays as on the site.' : ''}` : wordsOf(path, o.name));
+          const words = o.about ?? (isOn && (o.set ? o.set.about + (o.set.isPartial ? partialWords : '') : wordsOf(path, o.name)));
           return (
             <label key={o.name} className="tool__press study-panel__choice t-meta">
               <input type="radio" className="study-panel__radio" name={id} checked={isOn} onChange={() => choose(group, o.name)} />
@@ -181,7 +183,7 @@ function Designs({ row, onBack }) {
               <span className="study-panel__name">{o.label}</span>
               {o.note && <span className="study-panel__note">{o.note}</span>}
               {o.set && <SetSample set={o.set} />}
-              {words && <span className="study-panel__words">{words}</span>}
+              {words && <span className={cx('study-panel__words', !isOn && 'tool__quiet')}>{words}</span>}
             </label>
           );
         })}

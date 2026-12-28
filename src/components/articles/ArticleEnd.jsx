@@ -17,7 +17,7 @@ export function ArticleEnd({ article, words, signed, lang }) {
   const isHere = useInView(close, 1);
   return (
     // (t-body: the measure is so many of the body's letters)
-    <div className="article-end t-body" data-share-in>
+    <div className="article-end t-body" data-part="end" data-share-in>
       <div ref={close} className={cx('article-end__signed', isHere && 'is-here')} lang={lang}>
         {signed && <p className="article-end__blessing t-statement-l">{signed.blessing}</p>}
         <Ornament name="rule-s" drawn={isHere} className="article-end__line" />

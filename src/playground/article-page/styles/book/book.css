@@ -2,12 +2,8 @@
 .book {
   --book-text: 400 clamp(1.25rem, 1.19rem + 0.18vw, 1.3125rem) / 1.62 var(--font-serif);
   --book-title: 400 clamp(1.75rem, 1.52rem + 0.68vw, 2rem) / 1.32 var(--font-serif);
-  --book-name: 400 clamp(1.375rem, 1.31rem + 0.18vw, 1.4375rem) / 1.42 var(--font-serif);
   --book-small: 400 1.0625rem / 1.6 var(--font-serif);
   --book-lines: 500px;
-  --book-indent: 1.6em;
-  /* The white before a chapter */
-  --book-white: clamp(84px, 68px + 2.9vw, 104px);
   padding: calc(var(--nav-h) + 4px) 0 var(--section-y-half);
   background: var(--paper-2);
   /* The sand goes on under the page's last room, which the bottom bar has on a phone */
@@ -52,12 +48,12 @@
   overflow-wrap: break-word;
 }
 
-.book__sheet > * {
+.book .book__sheet > * {
   max-width: var(--book-lines);
   margin-inline: auto;
 }
 
-.book .book__head {
+.book .book__sheet > .book__head {
   max-width: 580px;
   text-align: center;
 }
@@ -131,91 +127,24 @@
   }
 }
 
-/* ---------- Its words ---------- */
-.book__text {
-  counter-reset: book-chapter;
+/* ---------- Its words: set as the article's page sets them in these studies (Book.jsx) ---------- */
+.book .book__text {
   margin-top: clamp(56px, 44px + 2.2vw, 72px);
 }
 
-.book__paragraph + .book__paragraph {
-  text-indent: var(--book-indent);
-}
-
-.book__text :is(strong, em) {
-  color: var(--ink);
-  font-style: normal;
-  font-weight: 500;
-}
-
-.book .book__paragraph--name {
+/* A line all in bold is the name of what follows */
+.book .book__text > .book__name-over {
   margin-top: 1.4em;
   color: var(--clay-700);
   text-indent: 0;
 }
 
-.book__paragraph--name + .book__paragraph {
+.book .book__text > .book__name-over + p {
   text-indent: 0;
 }
 
-.book__paragraph--name strong {
+.book__name-over strong {
   color: inherit;
-}
-
-/* ---------- Chapters: a figure, a little white, the name ---------- */
-.book__heading {
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-.book__chapter,
-.book__part {
-  max-width: 400px;
-  margin: var(--book-white) auto 26px;
-  font: var(--book-name);
-  text-align: center;
-}
-
-.book__chapter {
-  counter-increment: book-chapter;
-}
-
-.book__chapter::before {
-  content: counter(book-chapter);
-  display: block;
-  margin-bottom: 14px;
-  font-size: 1.2em;
-  color: var(--clay-600);
-}
-
-/* A lone name with chapters after it stands over all of them */
-.book__part:has(~ .book__chapter) {
-  font: var(--book-title);
-}
-
-.book__part + .book__chapter {
-  margin-top: 60px;
-}
-
-.book__thing {
-  margin: 2em 0 0.5em;
-  color: var(--clay-700);
-  font: var(--book-text);
-  font-weight: 500;
-}
-
-/* ---------- Another's words: set in, in the red ink of old books ---------- */
-.book__quotation {
-  margin: 1.7em 40px;
-}
-
-.book__says {
-  margin: 0;
-  color: var(--clay-700);
-}
-
-.book__says p + p,
-.book__verse p + p {
-  margin-top: 0.6em;
 }
 
 .book__by {
@@ -224,63 +153,7 @@
   font: var(--book-small);
 }
 
-/* Before the first word: as a motto stands, small, at the right */
-.book__quotation--opens {
-  margin: 0 0 clamp(48px, 40px + 1.6vw, 60px) 30%;
-  font: var(--book-small);
-}
-
-.book__verse {
-  margin: 1.9em auto;
-  color: var(--ink);
-  text-align: center;
-}
-
-.book__verse p {
-  text-wrap: balance;
-}
-
-.book__verse > p:first-child:has(+ p) > strong:only-child {
-  color: var(--clay-700);
-}
-
-.book__verse:first-child {
-  margin-top: 0;
-}
-
-/* ---------- Lists: each a paragraph, with its figure in the indent ---------- */
-.book__list {
-  margin: 0.9em 0;
-  padding: 0;
-  list-style: none;
-}
-
-.book__item {
-  position: relative;
-  padding-left: var(--book-indent);
-  counter-increment: book-item;
-}
-
-.book__item + .book__item {
-  margin-top: 0.5em;
-}
-
-.book__list--numbered > .book__item::before {
-  content: counter(book-item);
-  position: absolute;
-  left: 0;
-  color: var(--clay-600);
-}
-
-.book__dot {
-  position: absolute;
-  top: calc((1lh - 7px) / 2);
-  left: 6px;
-  width: 7px;
-  color: var(--clay-500);
-}
-
-.book__picture {
+.book .book__picture {
   margin: 2em 0;
 }
 
@@ -288,7 +161,7 @@
   text-align: center;
 }
 
-.book__pause {
+.book .book__pause {
   margin: 2.4em auto;
   color: var(--clay-500);
 }
@@ -329,33 +202,15 @@
 }
 
 /* ---------- Hindi ---------- */
-.book :is(.book__title, .book__contents, .book__text, .book__signed):lang(hi) {
+.book :is(.book__title, .book__contents, .book__signed):lang(hi) {
   --book-text: 400 clamp(1.25rem, 1.19rem + 0.18vw, 1.3125rem) / 1.84 var(--font-devanagari);
   --book-title: 400 clamp(1.75rem, 1.52rem + 0.68vw, 2rem) / 1.5 var(--font-devanagari);
-  --book-name: 400 clamp(1.375rem, 1.31rem + 0.18vw, 1.4375rem) / 1.6 var(--font-devanagari);
   --book-small: 400 1.0625rem / 1.75 var(--font-devanagari);
   font-variation-settings: 'wght' var(--type-read-hindi-weight);
 }
 
-.book__text:lang(hi) {
-  font: var(--book-text);
-  font-variation-settings: 'wght' var(--type-read-hindi-weight);
-}
-
-.book__text:lang(hi) :is(strong, .book__thing) {
-  font-variation-settings: 'wght' var(--type-read-strong-weight);
-}
-
 .book__contents:lang(hi) li::before {
   content: counter(book-part, devanagari);
-}
-
-.book__chapter:lang(hi)::before {
-  content: counter(book-chapter, devanagari);
-}
-
-.book__list--numbered:lang(hi) > .book__item::before {
-  content: counter(book-item, devanagari);
 }
 
 /* ---------- It comes: the sheet is laid down, and its last words are written one after the other ---------- */

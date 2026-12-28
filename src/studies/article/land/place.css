@@ -1,0 +1,98 @@
+/* A photo one stands in (Place.jsx); and the photo of an article's page, where its head asks for that (head-land.css). Both have --own, --shape (its size),
+   --place-x and --place-focus (focus.js) */
+.place,
+[data-article-head='land'] .article-head__photo {
+  --place-h: min(74svh, 98vw, 135vw / var(--shape));
+  /* How far down in it its subject is */
+  --place-low: 0.72;
+  /* Paper over it, where the header lies: it goes into that too, and no head stands there */
+  --place-over: calc(var(--nav-h) * 0.64);
+  container-type: inline-size;
+  overflow: hidden;
+  height: var(--place-h);
+  /* It lies on the paper as paint does: what is white in it is paper */
+  mix-blend-mode: multiply;
+}
+
+.place > .photo,
+[data-article-head='land'] .article-head__photo > .photo {
+  /* As wide as the page, but no larger than half as large again as it is: a small one would only be a blur */
+  --w: min(100cqw, var(--own) * 1.5);
+  /* As high as it is drawn, of which one sees --place-h */
+  --drawn: max(var(--place-h), var(--w) / var(--shape));
+  --y: clamp(var(--place-h) - var(--drawn), var(--place-low) * var(--place-h) - var(--place-focus) * var(--drawn), var(--place-over));
+  /* …and where it is not as wide as the page its sides go into the paper too */
+  --sides: clamp(0px, (100cqw - var(--w)) * 9, 22cqw);
+  display: block;
+  width: var(--w);
+  height: var(--place-h);
+  margin-inline: auto;
+  /* (over the photo's own, which stands on it) */
+  object-position: var(--place-x) var(--y) !important;
+  mask-image:
+    linear-gradient(transparent var(--place-over), rgb(0 0 0 / 0.14) calc(var(--place-over) * 1.2), rgb(0 0 0 / 0.5) calc(var(--place-over) * 1.55), rgb(0 0 0 / 0.86) calc(var(--place-over) * 2), #000 calc(var(--place-over) * 2.5)),
+    linear-gradient(#000 50%, rgb(0 0 0 / 0.93) 59%, rgb(0 0 0 / 0.76) 68%, rgb(0 0 0 / 0.5) 77%, rgb(0 0 0 / 0.24) 86%, rgb(0 0 0 / 0.07) 94%, transparent),
+    linear-gradient(90deg, transparent, #000 var(--sides), #000 calc(100% - var(--sides)), transparent);
+  mask-composite: intersect;
+}
+
+/* ---------- Among the words ---------- */
+.place--within {
+  --place-over: 0px;
+  height: auto;
+}
+
+/* (cqw is of what holds it, so its height is worked out inside) */
+.place--within > .photo {
+  --place-h: min(100cqw / var(--shape), 84svh);
+  --w: min(100cqw, var(--own) * 1.5, var(--place-h) * var(--shape));
+  mask-image:
+    linear-gradient(transparent, rgb(0 0 0 / 0.5) 7%, #000 16%, #000 76%, rgb(0 0 0 / 0.5) 90%, transparent),
+    linear-gradient(90deg, transparent, #000 var(--sides), #000 calc(100% - var(--sides)), transparent);
+}
+
+/* ---------- The land at the end ---------- */
+.place--land {
+  --place-h: var(--land-h, clamp(240px, 40vw, 460px));
+  --place-low: 0.6;
+  --place-over: calc(var(--place-h) * 0.13);
+}
+
+.place--land > .photo {
+  opacity: 0.42;
+  mask-image:
+    linear-gradient(transparent 3%, rgb(0 0 0 / 0.04) 13%, rgb(0 0 0 / 0.3) 22%, rgb(0 0 0 / 0.74) 34%, #000 46%, #000 60%, rgb(0 0 0 / 0.8) 71%, rgb(0 0 0 / 0.4) 84%, rgb(0 0 0 / 0.1) 94%, transparent),
+    linear-gradient(90deg, transparent, #000 var(--sides), #000 calc(100% - var(--sides)), transparent);
+}
+
+/* ---------- After a portrait ----------
+   Land and sky with nothing in them: one long stroke of the brush, the evening's light over it, and a little of that under it, as on water */
+.place--dusk {
+  --light: color-mix(in srgb, var(--ochre) 62%, var(--clay-300));
+  --sky-h: 64%;
+  position: relative;
+  height: var(--land-h, clamp(170px, 24vw, 260px));
+}
+
+.place--dusk::before,
+.place--dusk::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 calc(100% - var(--sky-h));
+  background: radial-gradient(min(46vw, 440px) 100% at 50% 100%, color-mix(in srgb, var(--light) 46%, transparent), color-mix(in srgb, var(--light) 27%, transparent) 32%, color-mix(in srgb, var(--light) 9%, transparent) 66%, transparent);
+}
+
+.place--dusk::after {
+  inset: var(--sky-h) 0 0;
+  opacity: 0.5;
+  background: radial-gradient(min(38vw, 360px) 100% at 50% 0, color-mix(in srgb, var(--light) 46%, transparent), color-mix(in srgb, var(--light) 14%, transparent) 50%, transparent);
+}
+
+.place__horizon {
+  position: absolute;
+  top: calc(var(--sky-h) - 5px);
+  left: calc(50% - min(46vw, 440px));
+  width: min(92vw, 880px);
+  height: 10px;
+  color: color-mix(in srgb, var(--clay-500) 55%, transparent);
+}

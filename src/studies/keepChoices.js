@@ -1,5 +1,6 @@
 import { OWN_SET, setNamed } from './icons/sets.js';
 import { onStudyPage } from './place.js';
+import { choicesOf } from './readySets.js';
 
 /*
   What goes along as one follows a link from a study page.
@@ -21,7 +22,7 @@ function onward(link, pages) {
   const chosen = new URLSearchParams(here.search);
   const add = (key, value) => !url.searchParams.has(key) && url.searchParams.set(key, value);
 
-  const set = setNamed(chosen.get('icons')).name;
+  const set = setNamed(choicesOf(here).get('icons')).name;
   const path = url.pathname.replace(/^\/study(?=\/)/, '').replace(/(.)\/$/, '$1');
   if (set !== OWN_SET && (pages.includes(path) || /^\/(talks|articles)\//.test(path))) {
     url.pathname = `/study${path}`;

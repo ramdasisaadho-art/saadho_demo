@@ -1,0 +1,114 @@
+/* An article's text as a small book sets it: data-article-letters="book". Short lines, and paragraphs that follow without a gap, each but the
+   first with its first line set in, so that what lies between two names is one calm grey. The playground's book takes its text from here too
+   (playground/article-page/styles/book) */
+[data-article-letters='book'] :is(.article-page, .article-text) {
+  --type-read-size: clamp(1.25rem, 1.19rem + 0.18vw, 1.3125rem);   /* 20 → 21 */
+  --type-read-lh: 1.62;
+  --type-read-hindi-lh: 1.84;
+  --type-hindi-size: var(--type-read-size);
+  --line-of: 24;
+  --measure: calc(var(--line-of) * var(--type-read-size));
+  /* How far a first line is set in, and what is in a list */
+  --set-in: 1.6em;
+}
+
+/* In a narrow window as wide as there is room, on the edges of what stands over it */
+@media (max-width: 599px) {
+  [data-article-letters='book'] :is(.article-page, .article-text) {
+    --line-of: 28;
+  }
+}
+
+/* (Hindi has a serif of its own already) */
+[data-article-letters='book'] .article-text:not(:lang(hi)) {
+  --type-read-strong-weight: 500;
+  --type-strong-weight: 500;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-axes);
+}
+
+[data-article-letters='book'] .article-text > p + p {
+  margin-top: 0;
+  text-indent: var(--set-in);
+}
+
+[data-article-letters='book'] .article-text em {
+  font-weight: var(--type-strong-weight);
+}
+
+/* ---------- Lists: each thing a paragraph, with its figure or its dot where a first line is set in ---------- */
+[data-article-letters='book'] .article-text :is(ul, ol) {
+  margin-block: 0.9em;
+  padding: 0;
+  list-style: none;
+}
+
+[data-article-letters='book'] .article-text li {
+  position: relative;
+  padding-left: var(--set-in);
+}
+
+[data-article-letters='book'] .article-text li + li {
+  margin-top: 0.5em;
+}
+
+[data-article-letters='book'] .article-text li > p + p {
+  margin-top: 0;
+}
+
+[data-article-letters='book'] .article-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  color: var(--clay-600);
+}
+
+[data-article-letters='book'] .article-text:lang(hi) ol > li::before {
+  content: counter(list-item, devanagari);
+}
+
+/* (The brush's own dot: components/icons/ornaments.js) */
+[data-article-letters='book'] .article-text ul > li::before {
+  content: '';
+  position: absolute;
+  top: calc((1lh - 11px) / 2);
+  left: 5px;
+  width: 11px;
+  height: 11px;
+  background: var(--clay-500);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M6.81 4L6.66 4.67L6.33 5.25L5.88 5.76L5.34 6.16L4.69 6.39L4 6.42L3.34 6.3L2.72 6.06L2.18 5.7L1.76 5.21L1.47 4.63L1.31 4L1.29 3.32L1.52 2.66L2.01 2.15L2.66 1.84L3.34 1.69L4 1.66L4.64 1.76L5.25 1.98L5.81 2.31L6.31 2.76L6.69 3.33Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- A verse, or a question: in the text's own size, and the white round it is enough ---------- */
+[data-article-letters='book'] .article-text > blockquote {
+  margin-block: 1.9em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+[data-article-letters='book'] .article-text:lang(hi) > blockquote {
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+[data-article-letters='book'] .article-text > blockquote:first-child {
+  margin-top: 0;
+}
+
+[data-article-letters='book'] .article-text > blockquote::before,
+[data-article-letters='book'] .article-text > blockquote::after {
+  content: none;
+}
+
+[data-article-letters='book'] .article-text__photo > figcaption {
+  font-family: inherit;
+}
+
+/* ---------- The photo over it (the page's own head): as wide as these lines, or plainly wider, and never by a little ---------- */
+@media (min-width: 560px) {
+  [data-article-letters='book']:not([data-article-head]) .article-head__photo {
+    --whole: min(100%, 880px, var(--own), 78svh * var(--shape));
+    --beyond: 160px;
+    --photo-w: min(100%, var(--measure) + round(down, max(0px, var(--whole) - var(--measure)), var(--beyond)));
+    aspect-ratio: max(var(--shape), 0.9);
+  }
+}
