@@ -10,7 +10,7 @@ a book, a chapter for each year, with a foot of its own (`rests/`), whose name o
     STUDIES.talks.more = { thread: { More: MoreThread } }
 
 It is then in the Studies panel of `/study/talks`, and `?more=thread` shows it; `?more=years` is `MoreYears.jsx` with
-a plain button at its foot, and `?more=button` `MoreButton.jsx`, the page's own before. One that goes to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
+a plain button at its foot, and `?more=button` `studies/talks/MoreButton.jsx`, the page's own before. One that goes to a time says so, `MoreYears.jumps = true`; without it the address's `from` is not heeded and `times` is empty. A bar that opens the
 years itself says it for any of them (`Bar.opensYears`, find/README.md): so each design draws what stands over a list that begins further on.
 
 **They wait for a press.** That is so until someone turns on the switch (`BySelfSwitch.jsx`), which this device then remembers
