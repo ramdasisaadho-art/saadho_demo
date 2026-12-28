@@ -4,6 +4,7 @@ import { cx } from '#lib/cx.js';
 import { useArrivals } from '#lib/hooks.js';
 import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
+import { growthOf } from '#components/icons/growth.js';
 import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
@@ -36,10 +37,13 @@ import './process-line.css';
  *          behind the whole section from edge to edge, on the paper it is painted on, the steps
  *          over its sky and peaks (line-misty). Without a backdrop there is none.
  * Figure: what sets a step's figure (the study pages try others: studies/process/prices.js).
- * markers: an optional set of ornaments in step order, used when the whole sequence fits.
+ * drawings: 'seed-to-lotus' (the content's): a plant at each step in place of the dots and the flame, a
+ *          seed at the first and the open lotus at the last (growthOf), all out of one ground, which is
+ *          the line. Where the line arrives the plant grows; the last has a little light behind it.
+ * markers: other ornaments in step order, used when there is one for every step.
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */
-export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure, markers }) {
+export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure, drawings, markers }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
@@ -47,7 +51,9 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
   const last = steps.length - 1;
   const centred = stacked === 'centred';
   const painted = ground && Boolean(backdrop);
-  const illustrated = markers?.length === steps.length;
+  const growing = drawings === 'seed-to-lotus';
+  const signs = growing ? growthOf(steps.length) : markers;
+  const illustrated = signs?.length === steps.length;
   const LineMark = useIconDesign('trail') ?? Ornament;
   return (
     <Section
@@ -55,7 +61,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       surface="sand"
       column={false}
       foot={painted ? backdrop : undefined}
-      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground', illustrated && 'process-line--illustrated')}
+      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground', illustrated && 'process-line--illustrated', growing && 'process-line--growing')}
     >
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-line__head" />
       <ol
@@ -68,7 +74,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       >
         {steps.map((s, i) => {
           const arrival = i === last;
-          const marker = illustrated ? markers[i] : arrival ? 'flame' : 'dot';
+          const marker = illustrated ? signs[i] : arrival ? 'flame' : 'dot';
           return (
             <li
               key={i}
@@ -77,6 +83,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               style={{ '--i': i }}
             >
               <span className="process-line__mark" data-arrived={walk.mark(i)} aria-hidden="true">
+                {growing && arrival && <span className={cx('process-line__light', i < walk.reached && 'is-lit')} />}
                 <LineMark
                   className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
                   name={marker}

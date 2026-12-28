@@ -123,6 +123,59 @@
   color: var(--section-accent);
 }
 
+/* ---------- A plant at each step (drawings="seed-to-lotus") ----------
+   One ground for all of them: the line runs under each from middle to middle, and in the same
+   warm earth, whole and not see-through, so where it goes into a plant's own stroke of earth no
+   seam is seen */
+.process-line--growing {
+  --earth: color-mix(in srgb, color-mix(in srgb, var(--pigment-umber), var(--clay-500) 35%) 72%, var(--paper-painted));
+  --mark-w: clamp(42px, 38px + 1.4vw, 54px);
+  /* How far down its box a plant's ground lies (growth.js: 43.7 of 48) */
+  --ground-at: calc(var(--mark-h) * 0.91);
+  --stroke-ink: var(--earth);
+  /* A plant takes its time, and the line is on its way to the next while it opens */
+  --grow: var(--dur-settle);
+}
+
+.process-line--growing .process-line__marker {
+  --ornament-paint: var(--grow);
+  color: var(--earth);
+}
+
+.process-line--growing .process-line__mark {
+  isolation: isolate;
+}
+
+/* A little light behind the last, once it has opened */
+.process-line__light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: calc(var(--mark-w) * 2.3);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--pigment-gold) 40%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 18%, transparent) 42%,
+    color-mix(in srgb, var(--pigment-gold) 5%, transparent) 72%,
+    transparent
+  );
+  opacity: 0;
+}
+
+.process-line__light.is-lit {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-tone) calc(var(--wait) + var(--pace) + var(--grow));
+}
+
+@media (scripting: none) {
+  .process-line__light {
+    opacity: 1;
+  }
+}
+
 /* The stroke on to the next mark, timed as that step is: drawn as it is reached */
 .process-line__leg {
   --wait: calc(max(0, var(--i) + 1 - var(--from)) * var(--pace));
@@ -190,6 +243,18 @@
   max-width: none;
 }
 
+/* Plants: nearer to the label over them, for the first ones are low and leave air of their own; the line at
+   their foot, from the middle of one to the middle of the next */
+.process-line--growing .process-line__steps:is([data-layout='row'], [data-measuring]) > .process-line__step {
+  --line-top: calc(var(--label-h) + var(--section-text-gap));
+}
+
+.process-line--growing .process-line__steps[data-layout='row'] .process-line__leg {
+  top: calc(var(--line-top) + var(--ground-at) - var(--stroke-h) / 2);
+  left: 50%;
+  right: calc(-50% - var(--col-gap));
+}
+
 /* ---------- Stacked: the line running down beside the steps ---------- */
 .process-line__steps[data-layout='column']:not([data-measuring]) {
   display: grid;
@@ -206,6 +271,21 @@
 .process-line__steps[data-layout='column']:not([data-measuring]) .process-line__mark {
   top: var(--mark-top);
   left: 0;
+}
+
+/* Plants: the ground on the line the title stands on, so each rises beside its label and title */
+.process-line--growing .process-line__steps[data-layout='column']:not([data-measuring]) {
+  --mark-gap: 20px;
+  --leg-gap: 4px;
+}
+
+.process-line--growing .process-line__steps[data-layout='column']:not([data-measuring]) > .process-line__step {
+  --title-foot: calc(var(--type-label-size) * 0.7 + var(--section-text-gap) + var(--type-heading-size) * 0.7);
+  --mark-top: calc(var(--title-foot) - var(--ground-at));
+}
+
+.process-line--growing .process-line__steps[data-layout='column']:not([data-measuring]) > .process-line__step--bare {
+  --title-foot: calc(var(--type-heading-size) * 0.7);
 }
 
 /* From just under this mark, down the gap, to just above the next */

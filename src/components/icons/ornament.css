@@ -126,6 +126,29 @@
     calc(var(--delay, 0ms) + var(--t) * var(--ornament-paint));
 }
 
+/* ---------- Grown out of the ground (data-draw 'grow') ----------
+   A plant on its stroke of earth (growth.js): the earth is laid down with the whole, and what grows
+   (o-grow) comes up out of it from its foot, each part in its own time (--t), a petal opening
+   outwards from the middle (--turn). Undrawn, it is small again once the drawing has faded */
+.ornament .o-grow {
+  transform-origin: 24px 43px;
+}
+
+.ornament--paint[data-draw='grow']:not(.is-drawn) .o-grow {
+  opacity: 0;
+  transform: rotate(calc(var(--turn) * var(--motion))) scale(calc(1 - 0.75 * var(--motion)));
+  transition:
+    opacity 0s linear var(--dur),
+    transform 0s linear var(--dur);
+}
+
+.ornament--paint[data-draw='grow'].is-drawn .o-grow {
+  --grow-at: calc(var(--delay, 0ms) + var(--t) * var(--ornament-paint));
+  transition:
+    opacity calc(var(--ornament-paint) * 0.6) var(--ease-tone) var(--grow-at),
+    transform var(--ornament-paint) var(--ease-calm) var(--grow-at);
+}
+
 /* Reduced motion: a wipe travels, so a rule fades in over the same stretch instead; and a
    stroke drawn along its line is there whole, fading in with the rest */
 @media (prefers-reduced-motion: reduce) {
@@ -136,5 +159,16 @@
   .ornament.ornament--paint .o-k {
     stroke-dashoffset: 0;
     transition: none;
+  }
+}
+
+/* Without script nobody says when: it stands drawn */
+@media (scripting: none) {
+  .ornament.ornament--paint[data-draw],
+  .ornament.ornament--paint[data-draw] :is(.o-dab, .o-grow, .o-k) {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    stroke-dashoffset: 0;
   }
 }
