@@ -37,8 +37,9 @@ const BRUSHED = {
  * Each thing that moves is a layer. A browser turns a whole box, or lets it fade, without drawing it anew, and goes on evenly while the page
  * is busy, as it is just after a press, when YouTube's player comes. What moves within a drawing would stand still for so long.
  *
- * drawn: the strokes, where another hand draws them (studies/icons/sets/): as BRUSHED has them. */
-export function OpenCircle({ mode, isLed, isRound, arrive, drawn = BRUSHED }) {
+ * drawn: the strokes, where another hand draws them (studies/icons/sets/): as BRUSHED has them.
+ * children: a centre with its own motion, inside the same moving rim and bead. */
+export function OpenCircle({ mode, isLed, isRound, arrive, drawn = BRUSHED, children }) {
   const id = useId();
   const brushed = `url(#${id})`;
 
@@ -68,6 +69,14 @@ export function OpenCircle({ mode, isLed, isRound, arrive, drawn = BRUSHED }) {
         </span>
       </span>
 
+      {children ?? <Centre drawn={drawn} />}
+    </span>
+  );
+}
+
+function Centre({ drawn }) {
+  return (
+    <>
       <span className="open-circle__play">
         <Layer name="tip">
           {drawn.play}
@@ -84,6 +93,6 @@ export function OpenCircle({ mode, isLed, isRound, arrive, drawn = BRUSHED }) {
       <Layer name="stop">
         {drawn.stop}
       </Layer>
-    </span>
+    </>
   );
 }
