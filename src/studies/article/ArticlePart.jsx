@@ -3,13 +3,14 @@ import { DesignGuard } from '../DesignGuard.jsx';
 import { STUDIES } from '../designs.js';
 import { OWN, article } from './article.js';
 
-/** A part's designs by name, the page's own first, each what draws it: { Quote } or { Bold }. */
+/** A part's designs by name, the page's own first, each what draws it: { Quote }, { Bold }, { Start }. */
 const designsOf = (part) => ({ ...article.parts[part], ...STUDIES.article[part] });
 
 /** The names of every part's designs, as the panel lists them. */
 export const DESIGNS = Object.fromEntries(Object.keys(article.parts).map((part) => [part, Object.keys(designsOf(part))]));
 
-const useDesign = (part) => {
+/** Which design of a part the address asks for: [its name, what draws it]. The first paragraph's: start/StartPart.jsx. */
+export const useDesign = (part) => {
   const name = chosen(useChoices(), part, DESIGNS[part], OWN[part]);
   return [name, designsOf(part)[name]];
 };

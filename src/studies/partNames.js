@@ -70,6 +70,7 @@ export const PARTS = {
   },
   article: {
     'The text': {
+      start: { name: 'First paragraph' },
       quote: { name: 'Quotations' },
       bold: { name: 'Bold words' },
     },
