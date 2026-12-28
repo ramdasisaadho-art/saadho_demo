@@ -38,14 +38,9 @@
   padding: 18px var(--pad) 8px;
 }
 
-/* A fine line of the brush between them */
-.card-band__line {
-  display: block;
-  width: 56px;
-  height: 5px;
-  margin: 7px auto 5px;
-  background: var(--clay-300);
-  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+/* Open, what leads on is first, and Close is quiet */
+.card-band.is-open .middle__sign:not(:hover) {
+  color: var(--ink-3);
 }
 
 /* ---------- Upright: all goes up ---------- */
@@ -59,7 +54,7 @@
   }
 }
 
-.card-band__points {
+.card-band__short {
   position: absolute;
   inset: var(--from, 50%) var(--pad) auto;
   transition: translate var(--turns);
@@ -78,7 +73,7 @@
   translate: 0 calc(var(--up) * -1 * var(--photo-y));
 }
 
-.is-open > :is(.card-band__words, .card-band__points) {
+.is-open > :is(.card-band__words, .card-band__short) {
   translate: 0 calc(var(--up) * -1);
 }
 
@@ -88,12 +83,11 @@
 }
 
 /* ---------- Laid wide: all goes aside ----------
-   The words go as far as they are wide, and the points lie under them, over the foot, which stays: the sign is still under the hand.
+   The words go as far as they are wide, and the short text lies under them, over the foot, which stays: the sign is still under the hand.
    --stays: what is left of the photo then, as a share of it */
 @media (min-width: 700px) {
   .card-band.blog-card--large {
     --stays: calc(100% / 6);
-    --points-at: 280ms;
     grid-template: 'photo words' 1fr 'photo foot' auto / minmax(0, 6fr) minmax(0, 5fr);
   }
 
@@ -114,7 +108,7 @@
     grid-area: foot;
   }
 
-  .blog-card--large > .card-band__points {
+  .blog-card--large > .card-band__short {
     position: static;
     grid-area: words;
     align-self: center;
@@ -133,7 +127,7 @@
     translate: -100%;
   }
 
-  .blog-card--large.is-open > .card-band__points {
+  .blog-card--large.is-open > .card-band__short {
     translate: none;
   }
 
@@ -155,16 +149,16 @@
 /* Reduced motion: all is in its new place at once, and what came comes by light */
 @media (prefers-reduced-motion: reduce) {
   .card-band__words,
-  .card-band__points,
+  .card-band__short,
   .card-band__photo,
   .card-band__photo > .photo {
     transition: none;
   }
 }
 
-/* Nothing opens it: the points stand under the rest */
+/* Nothing opens it: the short text stands under the rest */
 @media (scripting: none) {
-  .card-band > .card-band__points {
+  .card-band > .card-band__short {
     position: static;
     grid-area: auto / 1 / auto / -1;
     padding: 8px var(--pad) 24px;

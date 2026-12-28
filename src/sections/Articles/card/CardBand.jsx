@@ -1,6 +1,8 @@
 import { CardPhoto } from './BlogCard.jsx';
-import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from './MiddleCard.jsx';
+import { CardWay, MiddleCard, MiddleDay, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from './MiddleCard.jsx';
+import { shortOf } from './shorts.js';
 import { useBand } from './useBand.js';
+import { WayIn } from './WayIn.jsx';
 import './card-band.css';
 
 /** What stays of a photo in the band, as its framing says (assets/images.yaml, band, else position): how far across it, and how far down, from 0 to 1. */
@@ -9,15 +11,13 @@ const seenIn = ({ position = '50% 50%', band = position } = {}) => {
   return { '--photo-x': x, '--photo-y': y };
 };
 
-const Points = (given) => <MiddlePoints {...given} mark={(i) => i > 0 && <span className="card-band__line" />} />;
-
 /**
- * The card of the articles' page. Opened, it keeps its size: the photo draws up to a low band, the title goes up with it, and the points
- * take the summary's place. Laid wide (IsLarge, BlogCard.jsx) the photo draws aside to a narrow one, the words follow it, and the points
- * have the place where they were. What it is given: MiddleCard.jsx.
- * Short: what one reads in it once it is open, given { className, article, opening };  Day: the line over its sign, given { article, words }
+ * The card of the articles' page. Opened, it keeps its size: the photo draws up to a low band, the title goes up with it, and what the
+ * article says in short takes the summary's place. Laid wide (IsLarge, BlogCard.jsx) the photo draws aside to a narrow one, the words follow
+ * it, and the short has the place where they were. What it is given: MiddleCard.jsx.
+ * Short: the kind of it, by what the article has (shorts.js), or one that is being tried. Without any the card doesn't open.
  */
-export function CardBand({ article, words, soon, Short = Points, Day = MiddleDay, ...given }) {
+export function CardBand({ article, words, soon, Short = shortOf(article), ...given }) {
   const opening = useTurn(given);
   const card = useBand();
   return (
@@ -29,10 +29,10 @@ export function CardBand({ article, words, soon, Short = Points, Day = MiddleDay
         <MiddleSummary article={article} />
       </div>
       <div className="card-band__foot">
-        <Day article={article} words={words} />
-        {article.points?.length > 0 && <MiddleSign article={article} words={words} opening={opening} />}
+        {Short ? <WayIn article={article} words={words} /> : <MiddleDay article={article} words={words} />}
+        {Short && <MiddleSign article={article} words={words} opening={opening} />}
       </div>
-      <Short className="card-band__points" article={article} opening={opening} />
+      {Short && <Short className="card-band__short" article={article} opening={opening} words={words} />}
       <CardWay article={article} />
     </MiddleCard>
   );

@@ -1,9 +1,12 @@
 import { parse } from 'yaml';
 import taxonomy from '/content/site/taxonomy.yaml?raw';
+import wordsOfArticles from '/content/site/articles.yaml?raw';
 import wordsOfTalks from '/content/site/talks.yaml?raw';
 
 /** The words of the talks' page, as content/site/talks.yaml has them. */
 export const words = parse(wordsOfTalks);
+/** Those of an article's card, by its language: content/site/articles.yaml. */
+export const cardWords = parse(wordsOfArticles).card;
 const { topics, tags } = parse(taxonomy);
 const NAMES = new Map([...topics, ...tags].map(({ key, name }) => [key, name]));
 
