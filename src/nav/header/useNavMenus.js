@@ -80,7 +80,8 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
     }
     if (e.type === 'pointermove') {
       const from = resting.current;
-      if (!from || (from.x === x && from.y === y)) return;
+      // (Come to in one stride it moves no more; that stride is told here alone, never as it enters)
+      if (!from || (from.x === x && from.y === y && !e.movementX && !e.movementY)) return;
     }
     resting.current = null;
     clearTimeout(timer.current);
