@@ -52,10 +52,10 @@ function Lost({ onAnswer }) {
  * Find:  the head's design, given the list to stand where it likes. It may say of itself what it asks of
  *        the page around it (find/README.md)
  * Tags, Search: the parts of a head that is made of them (find/README.md, "Its parts")
- * Cards: how the items stand in the list: { items, lead, cell }, `lead` when the first is the newest of
- *        all and stands large, `cell` something of the head's own to stand among them. It may say of itself that it needs the summaries and questions
+ * Cards: how the items stand in the list: { items, lead, cell }, `lead` when the first stands large (whatever is
+ *        chosen), `cell` something of the head's own to stand among them. It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), how many are enough at a time on a phone (Cards.phoneStep), and that the
- *        newest, large, says itself that it was left part way (Cards.saysGoOn): then it is given `goOn`,
+ *        newest of all, large, says itself that it was left part way (Cards.saysGoOn): then it is given `goOn`,
  *        { from, done }, and the count's line doesn't show the same film again
  * More:  how one goes on through the list, given the items to draw where it likes (more/README.md)
  * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
