@@ -5,7 +5,7 @@
   isolation: isolate;
 }
 
-.painted > :is(.ink, .paint, .painted-sign) {
+.painted > :is(.ink, .big-stroke, .painted-sign, .ink-mark) {
   z-index: -1;
 }
 
@@ -18,7 +18,7 @@
 }
 
 /* On paint its name is a little darker than on the page */
-.painted > .paint ~ .painted__by {
+.painted > .big-stroke ~ .painted__by {
   color: var(--ink-2);
 }
 

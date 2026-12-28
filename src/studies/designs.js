@@ -27,6 +27,7 @@ import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
+import { QuoteFlying, QuoteFull, QuoteSlanting } from './article/QuoteStroke.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
 import { StartCalm } from './article/start/StartCalm.jsx';
@@ -39,9 +40,6 @@ import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
 import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
 import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
 import { BetweenWave } from './article/signs/BetweenWave.jsx';
-import { QuoteRound } from './article/QuoteRound.jsx';
-import { QuoteWhite, QuoteWhiteDry } from './article/QuoteWhite.jsx';
-import { QuoteWhitewash } from './article/QuoteWhitewash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -303,14 +301,12 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
-      // Thick white paint: one pull of a very broad brush, from left to right, under the whole quotation; a clay mark at its beginning, half on the paint
-      white: { Quote: QuoteWhite },
-      // The same pull with less paint on the brush: it is streaked at its edges, and runs dry in long hairs
-      'white-dry': { Quote: QuoteWhiteDry },
-      // White paint again, as a wall is whitewashed: stroke beside stroke, from above down, with the mark over the words
-      whitewash: { Quote: QuoteWhitewash },
-      // White paint in one round sweep, like a pebble, only as wide as the words
-      'white-round': { Quote: QuoteRound },
+      // One white stroke of a very large calligraphy brush under the words, full and wet: it runs dry only behind them. A clay mark at its beginning
+      full: { Quote: QuoteFull },
+      // The same brush with less on it: from the middle on the paper shows between its hairs, in long fine streaks
+      flying: { Quote: QuoteFlying },
+      // The same brush as the arm swings: the stroke rises to the right, in a slight bend
+      slanting: { Quote: QuoteSlanting },
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
       mark: { Quote: QuoteMark },
       // One long upright stroke beside the words, as long as they are: its ink runs out on the way down

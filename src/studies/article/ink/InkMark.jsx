@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { cx } from '#lib/cx.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { colourOf } from './colour.js';
 import { clamp, ramp } from './pigment.js';
+import { turnsOf } from './turns.js';
 import './ink-mark.css';
 
 /** Points to a px: as fine as the sharpest screens, and never coarse. */
@@ -9,19 +12,17 @@ const FINE = 2.5;
 const SOFT = 0.22;
 
 /** A colour of the theme as numbers. */
-function numbers(name) {
-  const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
-  context.fillStyle = token(name);
-  context.fillRect(0, 0, 1, 1);
-  return context.getImageData(0, 0, 1, 1).data;
-}
+const numbers = (name) => colourOf(token(name));
 
-/** All the points of a mark that have ink: which, how much (0 to 1), when (0 to 1), and the pigment. */
-function pointsOf({ width, height, layers }) {
+/** All the points of a mark that have ink: which, how much (0 to 1), when (0 to 1), and the pigment. Null if it is no longer wanted. */
+async function pointsOf({ width, height, layers }, signal) {
   const [across, down] = [Math.round(width * FINE), Math.round(height * FINE)];
-  const points = layers.map(({ at, pigment }) => {
+  const goesOn = turnsOf(signal);
+  const points = [];
+  for (const { at, pigment } of layers) {
     const [which, much, when] = [[], [], []];
     for (let row = 0; row < down; row++) {
+      if (!(await goesOn())) return null;
       for (let column = 0; column < across; column++) {
         const [amount, comes] = at((column + 0.5) / FINE - width / 2, (row + 0.5) / FINE - height / 2);
         if (amount < 0.01) continue;
@@ -30,8 +31,8 @@ function pointsOf({ width, height, layers }) {
         when.push(clamp(comes) * (1 - SOFT));
       }
     }
-    return { which, much, when, pigment };
-  });
+    points.push({ which, much, when, pigment });
+  }
   return { across, down, points };
 }
 
@@ -59,32 +60,42 @@ function lay(context, { across, down, points }, colours, moment) {
  * paint(seed)  the mark: { width, height, layers }, px. A layer is one pigment, { pigment: [thin, full], at }: two colours of the theme by
  *              name, and at(x, y), from the middle of the picture, giving [how much, when], each 0 to 1 (pigment.js)
  * nth          which one of the page it is: each has a hand of its own
+ * waits        how long the brush waits before it comes, ms
  */
-export function InkMark({ paint, nth, drawn }) {
+export function InkMark({ paint, nth, drawn, waits = 0, className }) {
   const ref = useRef(null);
   const mark = useMemo(() => paint(nth), [paint, nth]);
   useEffect(() => {
     if (!drawn) return undefined;
+    const wanted = new AbortController();
     const canvas = ref.current;
-    const points = pointsOf(mark);
-    const colours = mark.layers.map(({ pigment: [thin, full] }) => ({ thin: numbers(thin), full: numbers(full) }));
-    canvas.width = points.across;
-    canvas.height = points.down;
-    const context = canvas.getContext('2d');
-    if (prefersReducedMotion() || canvas.closest('[data-arrived="still"]')) {
-      lay(context, points, colours, 1);
-      return undefined;
-    }
-    const takes = ms('--dur-settle');
-    let began;
-    let frame = requestAnimationFrame(function next(now) {
-      began ??= now;
-      const gone = clamp((now - began) / takes);
-      // Quick to begin and slow to leave, as a hand is
-      lay(context, points, colours, 1 - (1 - gone) ** 2);
-      if (gone < 1) frame = requestAnimationFrame(next);
+    const isStill = prefersReducedMotion() || Boolean(canvas.closest('[data-arrived="still"]'));
+    const comes = performance.now() + waits;
+    let frame;
+    pointsOf(mark, wanted.signal).then((points) => {
+      if (!points) return;
+      const colours = mark.layers.map(({ pigment: [thin, full] }) => ({ thin: numbers(thin), full: numbers(full) }));
+      canvas.width = points.across;
+      canvas.height = points.down;
+      const context = canvas.getContext('2d');
+      if (isStill) {
+        lay(context, points, colours, 1);
+        return;
+      }
+      const takes = ms('--dur-settle');
+      let began;
+      frame = requestAnimationFrame(function next(now) {
+        began ??= Math.max(now, comes);
+        const gone = clamp((now - began) / takes);
+        // Quick to begin and slow to leave, as a hand is
+        if (gone > 0) lay(context, points, colours, 1 - (1 - gone) ** 2);
+        if (gone < 1) frame = requestAnimationFrame(next);
+      });
     });
-    return () => cancelAnimationFrame(frame);
-  }, [mark, drawn]);
-  return <canvas ref={ref} className="ink-mark" style={{ width: mark.width, height: mark.height }} />;
+    return () => {
+      wanted.abort();
+      cancelAnimationFrame(frame);
+    };
+  }, [mark, drawn, waits]);
+  return <canvas ref={ref} className={cx('ink-mark', className)} style={{ width: mark.width, height: mark.height }} />;
 }

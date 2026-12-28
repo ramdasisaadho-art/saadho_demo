@@ -1,0 +1,36 @@
+/* A quotation on one white stroke of a very large brush (QuoteStroke.jsx) */
+.quote-stroke {
+  --before: clamp(20px, 8vw - 20px, 72px);
+  /* Where it runs dry, right of the words: the words leave it room, where the page has none beside its text */
+  --beyond: clamp(60px, 18vw, 210px);
+  --says-at: 1.2s;
+  padding: 60px max(0px, var(--beyond) + 6px - (100vw - 100%) / 2) 54px 0;
+}
+
+.quote-stroke--flying {
+  --beyond: clamp(60px, 24vw - 40px, 250px);
+}
+
+/* The arm's swing needs room over the words and under them */
+.quote-stroke--slanting {
+  padding-block: 84px 78px;
+}
+
+/* As wide as the words are, and shorter after a few of them */
+.quote-stroke > .quote-stroke__paint {
+  --end: min(var(--beyond), 60px + var(--says, 100%) * 0.4);
+  inset-block: 0;
+  left: calc(-1 * var(--before));
+  width: calc(var(--before) + var(--says, 100%) + var(--end));
+}
+
+.quote-stroke > .quote-stroke__sign {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  margin: 0;
+}
+
+.quote-stroke--slanting > .quote-stroke__sign {
+  top: 12px;
+}

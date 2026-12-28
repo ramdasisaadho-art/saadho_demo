@@ -1,0 +1,32 @@
+/* A white stroke of a very large brush (BigStroke.jsx). The parent gives it its place and size, and may set
+     --end           how much of its width is beyond the words, where it runs dry
+     --stroke-takes  how long the brush is on its way */
+.big-stroke {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-inline-end: var(--end, 0px);
+  pointer-events: none;
+}
+
+.big-stroke__paint {
+  flex: none;
+  width: calc(100% + var(--end, 0px));
+  max-width: none;
+  /* A soft edge goes along with the brush, slanting as the brush is held */
+  mask: linear-gradient(97deg, #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
+  transition: mask-position var(--stroke-takes, 1.5s) var(--ease-calm);
+}
+
+.is-here > .big-stroke.is-painted > .big-stroke__paint {
+  mask-position: 0 0;
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .big-stroke__paint {
+    mask: none;
+    transition: none;
+  }
+}
