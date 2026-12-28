@@ -273,7 +273,7 @@
   outline-color: currentcolor;
 }
 
-.goes-up {
+.goes-up > .find-daybreak__head {
   /* How far the page is scrolled as the field comes to the bar's place */
   --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
 }
@@ -520,7 +520,8 @@
 /* Reduced motion: the sky stands where a search lifts it at once, for the room that opens there is needed;
    the words come and go by light */
 @media (prefers-reduced-motion: reduce) {
-  .find-daybreak {
+  .find-daybreak,
+  .find-daybreak__head {
     --sky: 0s !important;
   }
 }

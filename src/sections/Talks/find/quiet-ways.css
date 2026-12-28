@@ -1,13 +1,4 @@
 /* The language and the length behind one quiet line (QuietWays.jsx) */
-.quiet-ways__open {
-  --pen: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: var(--tap);
-  color: var(--ink-2);
-}
-
 .quiet-ways__saved {
   display: inline-flex;
   align-items: center;
@@ -25,22 +16,12 @@
   }
 }
 
-.quiet-ways__saved,
-.quiet-ways__open.is-set {
+.quiet-ways__saved {
   color: var(--clay-600);
 }
 
-.quiet-ways__open .pen-icon {
-  transition: rotate var(--dur-release) var(--ease);
-}
-
-.quiet-ways__open[aria-expanded='true'] .pen-icon {
-  rotate: 180deg;
-}
-
 @media (hover: hover) {
-  .quiet-ways__saved:hover,
-  .quiet-ways__open:hover {
+  .quiet-ways__saved:hover {
     color: var(--clay-700);
   }
 }
@@ -51,7 +32,19 @@
   z-index: var(--z-page-bar);
   inset-inline: 0;
   padding-inline: var(--gutter);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  /* It comes and goes by light: called back on the way, from as much as it has */
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.quiet-ways__all[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur) var(--ease-tone);
 }
 
 .quiet-ways__rows {
@@ -64,6 +57,9 @@
   border-radius: var(--r-lg);
   background: var(--paper-sheet);
   box-shadow: var(--shadow-md);
+}
+
+[data-open] > .quiet-ways__rows {
   pointer-events: auto;
 }
 

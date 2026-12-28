@@ -1,16 +1,12 @@
 import { useId } from 'react';
-import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { useOpens } from '#lib/hooks.js';
+import { EveryWord } from './EveryWord.jsx';
 import { Ways } from './Ways.jsx';
 import './quiet-ways.css';
 
-/* TODO(component, mid): its button is EveryWord.jsx written again: the same pen of 13px, gap, 44px, inks, `is-set` and
-   turned sign (every-word.css, quiet-ways.css); only the turn's time differs. Use <EveryWord isOpen={open} isSet={isSet}>
-   with `ref` and `aria-controls` let through. The same button is written by hand in ../bar/SearchOnPaper.jsx
-   (`on-paper__narrow`) and in studies/talks/FindPoem, FindLeaf and FindCorner. */
 /**
  * The language and the length, seldom wanted, behind one quiet word at the end of the count's line.
  * A press lays them over the list, under the line, as wide as what is around it (the nearest
@@ -21,21 +17,16 @@ import './quiet-ways.css';
 export function QuietWays({ words, saved, ways, choose }) {
   const { whole, button, isOpen, turn } = useOpens();
   const id = useId();
-  const isSet = ways.some((way) => way.value);
   return (
     <div className="quiet-ways" ref={whole}>
       <SavedWord saved={saved} />
       {ways.length > 0 && (
-        <button type="button" className={cx('quiet-ways__open t-body-s', isSet && 'is-set')} aria-expanded={isOpen} aria-controls={id} onClick={turn} ref={button}>
+        <EveryWord className="quiet-ways__open" isOpen={isOpen} isSet={ways.some((way) => way.value)} aria-controls={id} onClick={turn} ref={button}>
           {saidOf(ways, words)}
-          <PenIcon name="down" />
-        </button>
+        </EveryWord>
       )}
-      {/* TODO(motion, mid): fault: "Language, length" over the list of /talks: its paper comes by light, but goes in one frame (`hidden`, and the key draws it anew). Let it go by light as well, --dur-quick,
-          and only then be hidden: keep it in place, `visibility` and `opacity` in quiet-ways.css, `inert` while it is shut. Then a press halfway turns it round, too. Check Esc, a press elsewhere,
-          a second press on the word. */}
-      <div className="quiet-ways__all" id={id} hidden={!isOpen}>
-        <div className="quiet-ways__rows arrive" key={isOpen}>
+      <div className="quiet-ways__all" id={id} data-open={isOpen || undefined} inert={!isOpen}>
+        <div className="quiet-ways__rows">
           <Ways ways={ways} choose={choose} />
         </div>
       </div>

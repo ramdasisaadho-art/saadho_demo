@@ -1,5 +1,5 @@
 /* What stands in the search's glass as it has grown (SearchMenu.jsx). Its shape, and its pace, are the glass's (search-rise.css).
-   Reduced motion: the glass is there at once, and what is in it comes and goes by light */
+   Reduced motion: the glass and what is in it come and go by light, together */
 .search-menu {
   /* From the glass's edge to the words: where the magnifier stands */
   --pad: 24px;
@@ -57,10 +57,10 @@
   transition: opacity var(--dur-draw) var(--ease-tone) calc(200ms + 50ms * var(--nth));
 }
 
-/* Where the glass is folded at once, they are gone with it */
 @media (prefers-reduced-motion: reduce) {
-  .search-menu .place-doors__one {
-    transition: none;
+  .search-menu .place-doors__one,
+  .has-menu > .search-menu .place-doors__one {
+    transition: opacity var(--dur) var(--ease-tone);
   }
 }
 
