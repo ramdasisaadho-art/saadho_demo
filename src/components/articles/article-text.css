@@ -37,15 +37,21 @@
   color: var(--ink);
 }
 
-/* ---------- Its parts' names ---------- */
+/* ---------- Its parts' names ----------
+   Two steps above the text, each nearer to its own words than to those before it: far for a part, half as far for a thing in it */
 .article-text h2,
 .article-text h3 {
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .article-text h2 {
   --type-heading-size: var(--type-read-heading-size);
   --type-heading-lh: var(--type-heading-l-lh);
+}
+
+.article-text h3 {
+  --type-heading-size: var(--type-read-heading-s-size);
 }
 
 .article-text:lang(hi) :is(h2, h3) {
@@ -57,16 +63,29 @@
 }
 
 .article-text > * + h3 {
-  margin-top: var(--section-item-gap);
+  margin-top: calc(var(--section-item-gap) + var(--line-gap));
 }
 
-.article-text > :is(h2, h3) + * {
-  margin-top: var(--section-title-gap);
+.article-text > h2 + * {
+  margin-top: var(--section-text-gap);
+}
+
+.article-text > h2 + h3 {
+  margin-top: var(--section-flow-gap);
+}
+
+.article-text > h3 + * {
+  margin-top: var(--line-gap);
 }
 
 /* ---------- Lists ---------- */
 .article-text :is(ul, ol) {
   padding-left: 1.5em;
+}
+
+/* Nearer to the line that leads into it */
+.article-text > p + :is(ul, ol) {
+  margin-top: 0.8em;
 }
 
 .article-text ul {
@@ -83,6 +102,10 @@
 
 .article-text li + li {
   margin-top: 0.6em;
+}
+
+.article-text li > p + p {
+  margin-top: 0.4em;
 }
 
 .article-text li::marker {
@@ -109,6 +132,12 @@
 
 .article-text > blockquote p + p {
   margin-top: 0.7em;
+}
+
+/* What it is ("A question"), where that stands over it in bold */
+.article-text > blockquote > p:first-child:has(+ p) > strong:only-child {
+  color: var(--clay-600);
+  font-size: var(--type-body-size);
 }
 
 .article-text > blockquote::before,
