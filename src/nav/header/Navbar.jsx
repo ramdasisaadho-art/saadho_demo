@@ -13,6 +13,7 @@ import { AccountMenu } from './AccountMenu.jsx';
 import { SignInMenu } from './SignInMenu.jsx';
 import { MenuButton } from './MenuButton.jsx';
 import { PulseEcho } from './PulseEcho.jsx';
+import { WashLogo } from './WashLogo.jsx';
 import './navbar.css';
 
 /**
@@ -153,7 +154,7 @@ export function Navbar({
       <div className="nav__ripple" aria-hidden="true" />
       <div ref={rowRef} className="container nav__inner">
         <a ref={logo} className="nav__logo" href="/" aria-label="Saadho home">
-          <Logo />
+          <WashLogo />
           {echoes?.logo && (
             <PulseEcho style={echoes.logo}>
               <Logo />

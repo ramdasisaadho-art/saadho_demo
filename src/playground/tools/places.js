@@ -69,6 +69,7 @@ export const PAGES = {
     says: 'Header, footer, buttons and icons, seen here on the Satsang page',
     address: '/satsang',
     parts: {
+      logo: { name: 'Header logo', about: 'How the Saadho lettering changes color as you scroll.', address: '/talks', at: '.nav__logo' },
       button: { name: 'Button', about: 'Something to do.', at: '#main .btn--primary' },
       'word-button': { name: 'Small buttons made of words', about: '“Read on”, “Find in this talk”.', address: '/talks/the-mask-has-become-your-identity', at: '.reading .word-button', opens: '[data-part="read"] button', seen: 'while reading' },
       bar: { name: 'Bottom bar on a phone', about: 'Home, Satsang, Programs, Teachings, Menu. On narrow windows.', at: '.tabbar' },

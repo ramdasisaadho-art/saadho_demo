@@ -319,6 +319,7 @@
 }
 
 .nav--light .nav__logo {
+  --logo-on-dark: 1;
   color: var(--on-dark);
 }
 
@@ -412,6 +413,7 @@
 }
 
 :root[data-nav-gives~='paper'] .nav:not(.nav--menu) .nav__logo {
+  --logo-on-dark: 0;
   color: var(--clay-600);
 }
 
