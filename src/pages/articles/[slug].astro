@@ -27,7 +27,7 @@ const base = '/articles';
 const tools = { article: { slug, title, href }, words: { talk: words.talk, sharing: words.sharing }, marks: page.marks };
 ---
 
-<SiteLayout page={page} address={base}>
+<SiteLayout page={page} address={base} foot="light">
   {/* The page isn't shown before its photo is there, for the one on the page before may become it (components/talks/wayOver.js) */}
   {picture && <link slot="head" rel="expect" href="#photo" blocking="render" />}
   {picture?.position && <style slot="head" is:inline set:html={`:root { --way-at: ${picture.position}; }`} />}

@@ -7,13 +7,15 @@ import { useTalksContext } from '../TalksContext.js';
 import { askedNow, followStep, stepIn, stepOut, theaterNow } from './step.js';
 
 const importTheater = () => import('./Theater.jsx');
+/** Where the browser doesn't tell when it is quiet (Safari), it is so long after the page has come alive, in ms. */
+const LATER = 1200;
 /** The list has many ways in. Fetch the shared code in a quiet moment, without mounting a sheet or asking YouTube for a player. */
 export function prepareTheater() {
   if (navigator.connection?.saveData) return undefined;
   const load = () => importTheater().catch(() => {});
   if (!window.requestIdleCallback) {
-    const frame = requestAnimationFrame(load);
-    return () => cancelAnimationFrame(frame);
+    const later = setTimeout(load, LATER);
+    return () => clearTimeout(later);
   }
   const idle = requestIdleCallback(load);
   return () => cancelIdleCallback(idle);
