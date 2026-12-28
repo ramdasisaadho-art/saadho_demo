@@ -8,23 +8,21 @@
 
 .two-words__row {
   display: flex;
+  gap: 8px;
   margin-left: -14px;
 }
 
 .two-words__one {
-  min-width: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   min-height: var(--tap);
   padding-inline: 14px;
   color: var(--ink-2);
   transition: color var(--dur-slow) var(--ease-tone);
 }
 
-.two-words__one > span {
-  position: relative;
-}
-
-.two-words__one.is-on {
-  --near: 1;
+.two-words__one[aria-pressed='true'] {
   color: var(--clay-600);
 }
 

@@ -15,9 +15,10 @@
 }
 
 /* What an icon says of its button, 0 or 1, on the icon or round it: how full it is painted (what is kept, what is on), and how far a
-   switch's bead has gone across. A drawing on the sheet is reached by no selector, only by what it inherits */
+   switch's bead has gone across, or a mark that is put down has been drawn. A drawing on the sheet is reached by no selector, only by what it inherits */
 @property --icon-filled { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --icon-across { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --icon-drawn { syntax: '<number>'; inherits: true; initial-value: 0; }
 
 /* While it moves its strokes stand here themselves (moveIcon.js) */
 .icon[data-moving] > use {
@@ -80,9 +81,51 @@
   --icon-across: 1;
 }
 
+/* An answer's mark: empty, in a clay as light as a line may be; put down as it is chosen. Taken off, it goes by light and is then ready to be drawn again */
+.icon-choice {
+  width: 26px;
+  height: 26px;
+  color: color-mix(in srgb, var(--clay-500) 62%, var(--clay-300));
+  transition:
+    color var(--dur) var(--ease-tone),
+    scale var(--dur-release) var(--ease),
+    --icon-filled var(--dur-quick) var(--ease-tone),
+    --icon-drawn 0s var(--dur-quick);
+}
+
+:checked ~ .icon-choice,
+[aria-pressed='true'] > .icon-choice {
+  --icon-filled: 1;
+  --icon-drawn: 1;
+  color: var(--clay-600);
+  transition-duration: var(--dur), var(--dur-release), var(--dur-go), var(--dur-draw);
+  transition-timing-function: var(--ease-tone), var(--ease), var(--ease-tone), var(--ease-calm);
+  transition-delay: 0s;
+}
+
+[aria-invalid='true'] ~ .icon-choice {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  :is(label, button):hover > .icon-choice {
+    color: var(--clay-600);
+  }
+}
+
+:is(label, button):active > .icon-choice {
+  scale: calc(1 - 0.08 * var(--motion));
+}
+
 /* Reduced motion: the bead is on the other side at once, and the clay still comes slowly */
 @media (prefers-reduced-motion: reduce) {
   .icon-switch {
     transition-property: --icon-filled;
+  }
+
+  /* Reduced motion: the whole mark comes and goes by light */
+  .icon-choice {
+    --icon-drawn: 1;
+    transition-property: color, scale, --icon-filled;
   }
 }
