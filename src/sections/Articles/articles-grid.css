@@ -26,6 +26,12 @@
   }
 }
 
+@media (min-width: 700px) and (max-width: 999.98px) {
+  .articles-grid__others[data-even] > :nth-child(3) {
+    display: none;
+  }
+}
+
 @media (min-width: 1000px) {
   .articles-grid__others[data-columns='3'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));

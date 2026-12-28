@@ -60,7 +60,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
       <div class="study-talk" aria-hidden="true">
         <div class="talk-page container">
           <div class="talk-page__top"><span class="talk-page__back"></span></div>
-          <div class="talk-page__film" id="film-waits"><div class="talk-page__screen"><TalkStill talk={content.talk} className="film" soon /></div></div>
+          <div class="talk-page__film" id="film-waits"><div class="talk-page__screen" data-way-place><TalkStill talk={content.talk} className="film" soon /></div></div>
         </div>
       </div>
       <script is:inline>

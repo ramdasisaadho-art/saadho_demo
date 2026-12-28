@@ -20,8 +20,8 @@ export async function listedArticles() {
     const { title, language, published, topics: keys, tags, opening, line = firstOf(opening), summary, short, from, picture } = entry.data;
     return {
       slug: entry.id,
-      // Where it is read: `/articles/${entry.id}`, once it has a page
-      href: undefined,
+      // Where it is read, once it has a text
+      href: entry.body?.trim() ? `/articles/${entry.id}` : undefined,
       title,
       lang: language,
       published,

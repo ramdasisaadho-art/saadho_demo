@@ -112,7 +112,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
         </a>
       </div>
       <div className="talk-page__film" id="film" ref={place} data-part="end">
-        <div className="talk-page__screen" ref={screen}>
+        <div className="talk-page__screen" ref={screen} data-way-place>
           <Film {...film} AtEnd={AtEnd} soon="first">
             {!isOn && (
               <span className="talk-page__from t-meta">

@@ -1,6 +1,6 @@
-/* The way to a talk's page and back (wayOver.js), what it looks like. A page has it whichever way one goes: the one that is left names
+/* The way to a talk's page, or an article's, and back (wayOver.js), what it looks like. A page has it whichever way one goes: the one that is left names
    what goes over, the one that comes says how. With no picture to go over, and for all that isn't said here: layouts/page-fade.css. */
-.talk-page__screen {
+[data-way-place] {
   view-transition-name: film;
 }
 
@@ -14,7 +14,7 @@
   isolation: isolate;
 }
 
-:root[data-way-over] .talk-page__screen {
+:root[data-way-over] [data-way-place] {
   view-transition-name: none;
 }
 
@@ -55,7 +55,7 @@
 
 /* The signs on the picture go with the page that is left; those of the page that comes are there once it has come to rest, by their light
    (film.css). Both at once would be seen double */
-:root[data-film-comes] :is(.talk-page__screen, [data-goes-over]) {
+:root[data-film-comes] :is([data-way-place], [data-goes-over]) {
   --sign-light: 0;
 }
 
@@ -66,12 +66,14 @@
 }
 
 /* One picture throughout: the pressed one stays whole, and the film comes over it. Each fills the place,
-   however it was cut (both of a browser's own would melt into each other, and be too bright between) */
+   however it was cut (both of a browser's own would melt into each other, and be too bright between).
+   --way-at: which part of it, where the one is cut and the other whole: the picture stands still in its frame as that changes */
 ::view-transition-old(film),
 ::view-transition-new(film) {
   overflow: clip;
   height: 100%;
   object-fit: cover;
+  object-position: var(--way-at, 50% 50%);
   mix-blend-mode: normal;
 }
 

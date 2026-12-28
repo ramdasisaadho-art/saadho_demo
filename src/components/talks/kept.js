@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { stored } from '#lib/stored.js';
+import { stored, turned } from '#lib/stored.js';
 
 /*
   What this device remembers of the talks, and nothing else does: where each film was left, the last
@@ -37,10 +37,7 @@ export function leftAt({ id, seconds }, second) {
 }
 
 /** Saves a talk for later, or takes it off the list again. */
-export function save(id) {
-  const { saved } = read();
-  keep({ saved: saved.includes(id) ? saved.filter((one) => one !== id) : [id, ...saved] });
-}
+export const save = (id) => keep({ saved: turned(read().saved, id) });
 
 /** Whether more talks come by themselves as one goes down the list: only for whoever has asked for it. */
 export const letBySelf = (comesBySelf) => keep({ comesBySelf });

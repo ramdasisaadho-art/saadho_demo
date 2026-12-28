@@ -55,6 +55,9 @@ export function stored(key, from = (found) => found) {
   };
 }
 
+/** A list with this one put first in it, or taken out if it is there. */
+export const turned = (list, one) => (list.includes(one) ? list.filter((other) => other !== one) : [one, ...list]);
+
 /** Nothing, too, if it can't be read. */
 function parsed(text) {
   try {

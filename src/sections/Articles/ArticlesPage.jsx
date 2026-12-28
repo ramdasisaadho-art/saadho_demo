@@ -1,6 +1,8 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Photo } from '#components/Photo.jsx';
 import { useListContext } from '#components/ListContext.js';
+import { useKept } from '#components/articles/kept.js';
+import { watchTheWayOver } from '#components/talks/wayOver.js';
 import { island } from '#lib/island.jsx';
 import { FoundGroup } from '#sections/parts/list/found/FoundGroup.jsx';
 import { ListPage } from '#sections/parts/list/ListPage.jsx';
@@ -12,7 +14,7 @@ import './articles-look.css';
  * The articles: a page that is a list (parts/list/ListPage.jsx), as the talks' is, of articles.
  *   articles   all of them, newest first, each
  *     slug        its name, for a key
- *     href        where it is read: undefined for now. Without it an article is no link, and nothing to press or focus
+ *     href        where it is read: undefined until it has a text. Without it an article is no link, and nothing to press or focus
  *     title       up to about 100 letters
  *     lang        'en' | 'hi': what it is written in, for `lang` on its title and opening
  *     day         '21 Jun 2023';  published: '2023-06-21', for <time dateTime>
@@ -28,7 +30,9 @@ import './articles-look.css';
  */
 export function ArticlesPage({ articles, ...content }) {
   const items = useMemo(() => articles.map(asItem), [articles]);
-  return <ListPage items={items} step={6} short={6} look="articles-look" Cards={Cards} Finds={Finds} More={MoreOn} {...{ loadSource, Still, hrefOf }} {...content} />;
+  const saved = useKept((kept) => kept.saved);
+  useEffect(watchTheWayOver, []);
+  return <ListPage items={items} step={6} short={6} look="articles-look" Cards={Cards} Finds={Finds} More={MoreOn} {...{ saved, loadSource, Still, hrefOf }} {...content} />;
 }
 
 export default island(ArticlesPage);

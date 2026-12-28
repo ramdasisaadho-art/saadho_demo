@@ -1,0 +1,12 @@
+/* Where an article ends (ArticleEnd.jsx) */
+.article-end {
+  display: grid;
+  justify-items: center;
+  gap: var(--section-flow-gap);
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+}
+
+.article-end__mark {
+  color: var(--clay-600);
+}
