@@ -18,3 +18,13 @@ function dry(seed) {
 
 /** One stroke of a brush with little ink on it: full where it is set down, then its hairs spread and part, and it leaves the paper. */
 export const BetweenDry = ({ drawn, nth }) => <InkMark paint={dry} nth={nth} drawn={drawn} />;
+
+/** Every second one from right to left. */
+function alternating(nth) {
+  const mark = dry(nth);
+  if (nth % 2 === 1) return mark;
+  return { ...mark, layers: mark.layers.map(({ at, ...layer }) => ({ ...layer, at: (x, y) => at(-x, y) })) };
+}
+
+/** The same stroke, once from left to right and once from right to left, as a hand goes there and back. */
+export const BetweenDryAlternating = ({ drawn, nth }) => <InkMark paint={alternating} nth={nth} drawn={drawn} />;
