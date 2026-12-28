@@ -1,0 +1,24 @@
+/* The blessing and the name alone in the middle (AlonePair.jsx) */
+.alone-pair {
+  --tools-at: 2.8s;
+  margin-top: calc(var(--section-y) * 1.4);
+  text-align: center;
+}
+
+.alone-pair__blessing {
+  color: var(--clay-600);
+}
+
+.alone-pair__blessing + .alone-pair__name {
+  margin-top: var(--section-item-gap);
+}
+
+.alone-pair__name {
+  color: var(--ink);
+}
+
+.alone-pair > .ending__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-y);
+}

@@ -1,0 +1,52 @@
+/* The last words down some steps (DownSteps.jsx) */
+.down-steps {
+  /* Down onto its step */
+  --from: 0 calc(-14px * var(--motion));
+  --tools-at: 3.2s;
+  position: relative;
+  margin-top: calc(var(--section-head-gap) * 1.5);
+}
+
+/* Each begins where the one before it has ended */
+.down-steps__words {
+  display: grid;
+  grid-auto-columns: auto;
+  justify-content: space-between;
+  row-gap: 0.1em;
+  color: var(--clay-600);
+}
+
+/* (Longer words: on a phone too they come to the other edge) */
+.down-steps__words:lang(hi) {
+  --type-title-size: var(--type-statement-l-size);
+}
+
+.down-steps__step {
+  white-space: nowrap;
+}
+
+.down-steps__step:nth-child(1) { grid-area: 1 / 1; }
+.down-steps__step:nth-child(2) { grid-area: 2 / 2; }
+.down-steps__step:nth-child(3) { grid-area: 3 / 3; }
+.down-steps__step:nth-child(4) { grid-area: 4 / 4; }
+.down-steps__step:nth-child(5) { grid-area: 5 / 5; }
+.down-steps__step:nth-child(6) { grid-area: 6 / 6; }
+
+.down-steps__step--name {
+  color: var(--ink);
+}
+
+/* In the corner that stays free, on the last step's line */
+.down-steps > .ending__tools {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* On a phone the corner is too small for them */
+@media (max-width: 479px) {
+  .down-steps > .ending__tools {
+    position: static;
+    margin-top: var(--section-item-gap);
+  }
+}
