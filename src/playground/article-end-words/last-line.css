@@ -1,0 +1,35 @@
+/* The last words as the last line of the text (LastLine.jsx) */
+.last-line {
+  /* It is part of the text, so nothing travels: it only comes to light */
+  --from: 0 0;
+  --tools-at: 1.8s;
+  /* As the text has them (article-text.css) */
+  --type-highlight-size: var(--type-read-size);
+  --type-highlight-lh: var(--type-read-lh);
+  margin-top: calc(1.15 * var(--type-read-size));
+}
+
+.last-line__words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--section-flow-gap);
+}
+
+.last-line__words:lang(hi) {
+  --type-highlight-lh: var(--type-read-hindi-lh);
+}
+
+.last-line__blessing {
+  color: var(--clay-600);
+}
+
+/* At the right edge, also where it has a line to itself */
+.last-line__name {
+  margin-left: auto;
+  color: var(--ink);
+}
+
+.last-line > .ending__tools {
+  margin-top: var(--section-item-gap);
+}

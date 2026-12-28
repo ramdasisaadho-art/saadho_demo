@@ -1,0 +1,61 @@
+/* The blessing in the page's margin, the name on the text's edge (InMargin.jsx) */
+.in-margin {
+  --tools-at: 2s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: var(--section-text-gap) var(--section-flow-gap);
+  margin-top: var(--section-head-gap);
+}
+
+/* As the names of the parts are (components/articles/look/headings-margin.css) */
+.in-margin__blessing {
+  --type-heading-size: 1.3125rem;
+  color: var(--clay-600);
+}
+
+.in-margin__blessing:lang(hi) {
+  --type-heading-size: 1.4375rem;
+}
+
+.in-margin__name {
+  color: var(--ink);
+}
+
+@media (max-width: 859px) {
+  .in-margin__blessing + .in-margin__name {
+    margin-top: 10px;
+  }
+}
+
+/* There is a margin (components/articles/look/margin.css) */
+@media (min-width: 860px) {
+  .in-margin {
+    /* The margin's own gap is in the words' columns */
+    column-gap: 0;
+  }
+
+  /* Out to the left, over both */
+  .in-margin > .ending__words {
+    display: grid;
+    grid-template-columns: var(--margin-side) auto;
+    column-gap: var(--margin-gap);
+    align-items: baseline;
+    margin-left: calc(-1 * var(--aside));
+  }
+
+  .in-margin__blessing {
+    text-align: right;
+    text-wrap: balance;
+  }
+
+  .in-margin__name {
+    grid-column: 2;
+  }
+
+  /* With no name they are what stands beside the blessing */
+  .in-margin--no-name {
+    justify-content: start;
+  }
+}

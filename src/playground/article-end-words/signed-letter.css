@@ -1,0 +1,28 @@
+/* Signed at the lower right, as a letter (SignedLetter.jsx) */
+.signed-letter {
+  --tools-at: 2.1s;
+  display: flex;
+  flex-flow: row-reverse wrap;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: var(--section-text-gap) var(--section-flow-gap);
+  margin-top: calc(var(--section-head-gap) * 1.25);
+}
+
+.signed-letter > .ending__words:lang(hi) {
+  --type-title-s-lh: var(--type-hindi-line-lh);
+  --type-title-s-track: 0;
+  --type-highlight-lh: var(--type-hindi-line-lh);
+}
+
+.signed-letter__blessing {
+  color: var(--clay-600);
+}
+
+.signed-letter__blessing + .signed-letter__name {
+  margin-top: 6px;
+}
+
+.signed-letter__name {
+  color: var(--ink);
+}

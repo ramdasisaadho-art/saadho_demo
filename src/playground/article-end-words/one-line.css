@@ -1,0 +1,37 @@
+/* The last words in one line, in the middle (OneLine.jsx) */
+.one-line {
+  --from: 0 0;
+  --tools-at: 2.4s;
+  margin-top: calc(var(--section-head-gap) * 1.25);
+}
+
+.one-line__words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 18px;
+}
+
+.one-line__words:lang(hi) {
+  --type-highlight-l-lh: var(--type-hindi-line-lh);
+}
+
+.one-line__blessing {
+  color: var(--clay-600);
+}
+
+.one-line__stroke {
+  --delay: 900ms;
+  color: var(--clay-500);
+}
+
+.one-line__name {
+  color: var(--ink);
+}
+
+.one-line > .ending__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-text-gap);
+}
