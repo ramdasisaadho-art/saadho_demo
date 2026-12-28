@@ -1,4 +1,4 @@
-import { GOLD, group } from '#components/icons/strokes.js';
+import { GOLD, group, HOME, pose } from '#components/icons/strokes.js';
 
 /*
   What the hands of the sets (../sets.js) have in common. A drawing is written as the site's are (components/icons/strokes.js). Its strokes have the
@@ -50,16 +50,30 @@ const NETWORKS = {
   email: ({ path }) => path('M3.4 7.2Q16 6.8 28.6 7.2Q29 16 28.6 24.8Q16 25.2 3.4 24.8Q3 16 3.4 7.2Z', 'body') + path('M4 8L16 17.8L28 8', 'flap'),
 };
 
-/** The site's envelope opens and shows its letter; one of a few lines only lifts its flap a little, and is an envelope all the while. */
+/** An envelope of a few lines lifts its flap a little, and is an envelope all the while. */
 const liftFlap = (hand) => {
   hand.move('flap', ['scaleY(1)', 'scaleY(.5)', 'scaleY(1.1)', 'scaleY(1)'], 1.15, { about: 'top' });
   hand.pulse('body', 'translate(0px,1px)', 1.15);
+};
+
+/** How the others move: the triangle leans on, the lens closes and opens, the letter turns, the dot jumps. */
+const MOVES = {
+  youtube: (hand) => hand.move('triangle', [HOME, pose(-0.8), pose(2, 0, 1.12), HOME], 1.14, { at: 0.05 }),
+  instagram: (hand) => {
+    hand.move('lens', [HOME, pose(0, 0, 0.68), pose(0, 0, 1.06), HOME], 1.05, { at: 0.06 });
+    hand.pulse('flash', pose(0, 0, 1.45), 0.63, 0.18);
+  },
+  facebook: (hand) => hand.move('sign', [HOME, pose(0, -0.3, 1.04, -6), pose(0, -1.3, 1.04, 1.5), HOME], 1.23),
+  linkedin: (hand) => {
+    hand.move('dot', [HOME, pose(0, 1.1, 0.9), pose(0, -4, 1.12), pose(0, 0.25), HOME], 1.15, { at: 0.05 });
+    hand.move('arch', ['scaleY(1)', 'scaleY(.79)', 'scaleY(1.07)', 'scaleY(1)'], 1.08, { at: 0.14, about: 'bottom' });
+  },
+  email: liftFlap,
 };
 
 /**
  * The five in one hand.
  * hand:  { path(d, name): a stroke, full(d, name): a small shape filled, point(x, y, name): a dot }
  * place: (sign) => the drawing: what the sign lies on, and how large it is there
- * own:   the site's, whose movements they have (brushDrawings.js, networks)
  */
-export const networksBy = (hand, place, own) => Object.fromEntries(Object.entries(NETWORKS).map(([name, draw]) => [name, like(own[name], place(group('sign', draw(hand))), name === 'email' ? liftFlap : own[name].move)]));
+export const networksBy = (hand, place) => Object.fromEntries(Object.entries(NETWORKS).map(([name, draw]) => [name, { art: place(group('sign', draw(hand))), move: MOVES[name] }]));

@@ -50,7 +50,6 @@ export default {
     ...networksBy(
       { path: thread, full: thread, point: (x, y, name) => group(name, dot(x, y, 2)) },
       (sign) => RING + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
-      brush.networks,
     ),
 
     choice: answer(

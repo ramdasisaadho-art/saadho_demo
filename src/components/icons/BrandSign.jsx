@@ -3,8 +3,8 @@ import { BrandIcon } from './BrandIcon.jsx';
 import './brand-sign.css';
 
 /**
- * A brand's mark on its round ground, a small lamp: near, its light comes up and the brush goes round it once;
- * pressed, it sinks; let go, a drop's ring goes out. It stands in a link or button with data-greets.
+ * A brand's mark on its round ground, a small lamp: near, its light comes up, and the brush goes round it once and writes
+ * the mark again (BrandIcon.jsx); pressed, it sinks; let go, a drop's ring goes out. It stands in a link or button with data-greets.
  * name:   BrandIcon's
  * ground: ring, a thin line on the bare paper (the footer) | disc, gold (the share menu). Lit, both look alike
  */

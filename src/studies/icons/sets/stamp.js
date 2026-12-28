@@ -53,7 +53,6 @@ export default {
         point: (x, y, name) => group(name, dot(x, y, 2.6, PAPER)),
       },
       (sign) => BLOCK + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
-      brush.networks,
     ),
 
     // Hollow, and full once it is chosen
