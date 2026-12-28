@@ -1,0 +1,20 @@
+import { useEffect, useState } from 'react';
+import { DesignGuard } from '../../DesignGuard.jsx';
+import { useDesign } from '../ArticlePart.jsx';
+
+/**
+ * How an article's first paragraph begins (?start=…): the first of its text, under the opening quotation if it has one. The paragraph is
+ * the built page's own. A design is a component that draws nothing itself: it is given
+ *   paragraph  its element, whose words it may take hold of (opening.js) and beside which it may put a drawing (Drawn.jsx)
+ *   lang       'en' or 'hi': each design has a way for either
+ */
+export function StartPart() {
+  const [paragraph] = useState(() => document.querySelector('.article-text > p'));
+  const [design, { Start }] = useDesign('start');
+  useEffect(() => paragraph?.setAttribute('data-part', 'start'), [paragraph]);
+  return paragraph && (
+    <DesignGuard key={design} name={design}>
+      <Start paragraph={paragraph} lang={paragraph.closest('[lang]').lang} />
+    </DesignGuard>
+  );
+}

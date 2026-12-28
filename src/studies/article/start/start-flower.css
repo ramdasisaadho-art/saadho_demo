@@ -1,0 +1,21 @@
+/* A painted flower before the first word (StartFlower.jsx) */
+.start-flower__drawn {
+  /* A little larger than a capital, and in the middle of its height */
+  --size: 1.25em;
+  display: inline;
+  overflow: visible;
+  width: var(--size);
+  height: var(--size);
+  margin-right: 0.5em;
+  vertical-align: calc((1cap - var(--size)) / 2);
+  fill: var(--clay-600);
+}
+
+/* Hindi letters hang from their line, and are less high */
+.start-flower:lang(hi) .start-flower__drawn {
+  vertical-align: calc((0.62em - var(--size)) / 2);
+}
+
+.start-flower__gold {
+  fill: var(--pigment-gold);
+}

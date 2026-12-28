@@ -1,0 +1,12 @@
+/* A first letter painted with the brush (StartPainted.jsx) */
+.start-painted > .first-letter {
+  color: var(--clay-600);
+}
+
+.start-painted__ink {
+  fill: currentColor;
+}
+
+.start-painted__gold {
+  fill: var(--pigment-gold);
+}
