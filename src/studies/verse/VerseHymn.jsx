@@ -40,7 +40,7 @@ export function VerseHymn({ id, eyebrow, title, titleEm, lines, name, backdrop, 
                 {line}
               </p>
             ))}
-            <div ref={markRef} className="verse-hymn__mark" aria-hidden="true" data-arrived={painted.still ? 'still' : undefined}>
+            <div ref={markRef} className="verse-hymn__mark" aria-hidden="true" data-arrived={painted.mark}>
               <Ornament className="verse-hymn__tripundra" name="tripundra" drawn={painted.arrived} />
             </div>
             <p className="verse-hymn__line verse-hymn__line--close t-statement-l">{close}</p>

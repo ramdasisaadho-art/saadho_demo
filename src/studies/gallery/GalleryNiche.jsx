@@ -7,15 +7,12 @@ import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { GalleryCount } from './GalleryCount.jsx';
 import { GalleryStatus } from '#sections/Gallery/GalleryStatus.jsx';
 import { useCentre } from '#sections/Gallery/useCentre.js';
+import { Captions } from './Captions.jsx';
 import './gallery-niche.css';
 
 // Shown whole, a photo rests in the middle of its niche: its framing position is for a crop
 const WHOLE = { objectPosition: '50% 50%' };
 
-/* TODO(component, mid): the caption under the photos (all of them laid in one place, so that it keeps the height of the
-   longest, the one on show lit) is made again in GalleryLamp, GalleryCandle, GalleryWindow, GalleryWindowMala and
-   GalleryWindowNumeral, each with its CSS. Make Captions.jsx here, given `photos`, `at` and `isShown`. The row and its
-   items above are those of sections/Gallery/GalleryCards.jsx, and could be one Row too. */
 /**
  * The gallery as a row of lamp niches on the night, as in a temple's wall: the head centred,
  * then one row of frames all of one upright shape, spaced in one calm rhythm, with one at the
@@ -100,16 +97,7 @@ export function GalleryNiche({ id, eyebrow, title, titleEm, intro, photos }) {
         {captioned && (
           // Every caption in one place, all but the centre's unseen: the place keeps the room
           // of the longest
-          <div className="gallery-niche__captions" aria-hidden="true">
-            {photos.map(
-              (photo, i) =>
-                photo.caption && (
-                  <p key={i} className={cx('gallery-niche__caption t-meta', lit && i === at && 'is-shown')}>
-                    {photo.caption}
-                  </p>
-                ),
-            )}
-          </div>
+          <Captions block="gallery-niche" photos={photos} at={at} isShown={(i) => lit && i === at} hidden />
         )}
         {!alone && <GalleryCount className="gallery-niche__count" at={at} count={photos.length} onStep={step} atStart={atStart} atEnd={atEnd} />}
       </div>

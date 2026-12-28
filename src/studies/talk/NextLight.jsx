@@ -2,8 +2,8 @@ import { useId, useRef } from 'react';
 import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
+import { useArrival } from '#lib/hooks.js';
 import { langOf, lengthInWords } from '#lib/talks/tell.js';
-import { useArrivalOnce } from './useArrivalOnce.js';
 import { useLit } from './useLit.js';
 import './next-light.css';
 
@@ -20,14 +20,14 @@ const SAID_AT_REST = ['goesOn', 'later'];
 export function NextLight({ next, fullTalk, words, within = false, first = false }) {
   const name = useId();
   const row = useRef(null);
-  const { arrived, still } = useArrivalOnce(row);
+  const { arrived, mark } = useArrival(row);
   const { lit, touch, leave } = useLit(row, first ? 0 : null);
   const some = lit !== null;
   return (
     <section className={cx('next-light', within && 'next-light--within')} aria-labelledby={name}>
       <h2 className="next-light__name t-label" id={name}>{words.talk.next}</h2>
       <div className="next-light__room">
-        <ul className={cx('next-light__row', arrived && 'is-here', some && 'has-lit')} data-arrived={still ? 'still' : undefined} ref={row} onPointerLeave={leave} onBlur={leave}>
+        <ul className={cx('next-light__row', arrived && 'is-here', some && 'has-lit')} data-arrived={mark} ref={row} onPointerLeave={leave} onBlur={leave}>
           {next.map(({ talk, kind, reason, href }, i) => (
             <li key={talk.id} style={{ '--i': i, '--face': talk.face, '--past': some && i > lit ? 1 : 0 }}>
               <a className={cx('next-light__one', i === lit && 'is-lit')} href={href} data-next onPointerEnter={(e) => e.pointerType === 'mouse' && touch(i)} onFocus={() => touch(i)}>

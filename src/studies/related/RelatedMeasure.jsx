@@ -3,17 +3,13 @@ import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { RelatedWords } from './RelatedWords.jsx';
 import './related-measure.css';
 
 // A name that opens with a figure, its length ("42 Day Panchakshari Naad Sadhana"): the figure,
 // and the rest of the name
 const LEADING_FIGURE = /^(\d[\d.,]*)\s+(\S.*)$/;
 
-/* TODO(component, mid): all nine designs in this folder write the same words by hand: SectionHead, the paragraphs of
-   `body`, in six of them the note between; and at the end of the link its title, text and label with the arrow. Their
-   stylesheets share 15 to 38 lines, two by two. Make RelatedWords.jsx and RelatedLink.jsx here with a stylesheet each,
-   and keep in every design only how its picture and its words stand. */
 /**
  * Related as a measure: the path to another page told by how long it is, in type alone. The
  * words, then the page they point to with no photograph: where its name opens with a figure,
@@ -40,17 +36,7 @@ export function RelatedMeasure({ id, eyebrow, title, titleEm, lede, body, note, 
       <div className="related-measure__frame">
         <div className="related-measure__spread">
           <div className="related-measure__words">
-            <SectionHead className="related-measure__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
-            {note && <p className="related-measure__note t-label">{note}</p>}
-            {body?.length > 0 && (
-              <div className="related-measure__body">
-                {body.map((p, i) => (
-                  <p key={i} className="t-body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            )}
+            <RelatedWords block="related-measure" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} lede={lede} note={note} body={body} />
           </div>
           <a className="related-measure__page" href={page.href}>
             {figure ? (
@@ -58,7 +44,7 @@ export function RelatedMeasure({ id, eyebrow, title, titleEm, lede, body, note, 
                 <span
                   ref={figureRef}
                   className={cx('related-measure__figure t-display', inked.arrived && 'is-inked')}
-                  data-arrived={inked.still ? 'still' : undefined}
+                  data-arrived={inked.mark}
                 >
                   {figure}
                 </span>{' '}

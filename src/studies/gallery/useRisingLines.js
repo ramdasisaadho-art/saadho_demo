@@ -60,16 +60,11 @@ export function useRisingLines(ref, text, { arrived, still }) {
   // differently). None to find (an empty title), it is simply shown
   useEffect(() => {
     if (!rises || lines || risen) return;
-    let live = true;
-    document.fonts.ready.then(() => {
-      if (!live) return;
+    return onceDone(document.fonts.ready, () => {
       const found = linesOf(ref.current);
       if (found) setLines(found);
       else setRisen(true);
     });
-    return () => {
-      live = false;
-    };
   }, [rises, lines, risen, ref]);
 
   // Every line has risen: back to the plain text, which breaks where the lines did

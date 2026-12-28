@@ -5,7 +5,7 @@
   the footer all wear it; the roles in theme.css are built from the palette, so they follow.
   Dusk and Nightfall, the themes pages wear, are in theme.css (Page themes); this one is still
   under study, over the base. Once decided, its values go into theme.css, or, if set aside,
-  into src/archive/themes.css.
+  into archive/.
 
   It keeps the logo's rust (--clay-600 and its family) and makes the page the paper the
   footer's valley is painted on (--paper-painted), so the page runs into the painting with no

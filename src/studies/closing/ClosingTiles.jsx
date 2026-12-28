@@ -37,7 +37,7 @@ export function ClosingTiles({ text, note, cta, after, quote, mark }) {
         <div
           ref={ref}
           className={cx('closing-tiles__grid', `closing-tiles__grid--${sides}`, laid.arrived && 'is-laid')}
-          data-arrived={laid.still ? 'still' : undefined}
+          data-arrived={laid.mark}
         >
           <div className="closing-tiles__tile closing-tiles__tile--call" style={{ '--i': 0 }}>
             {mark && <Ornament className="closing-tiles__mark" name={mark} drawn={laid.arrived} />}

@@ -2,7 +2,7 @@ import { cx } from '#lib/cx.js';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { Section } from '#sections/parts/Section.jsx';
-import { SectionHead } from '#sections/parts/SectionHead.jsx';
+import { RelatedWords } from './RelatedWords.jsx';
 import './related-pane.css';
 
 /**
@@ -29,17 +29,7 @@ export function RelatedPane({ id, eyebrow, title, titleEm, lede, body, note, pag
       <div className="related-pane__frame">
         <div className="related-pane__spread">
           <div className="related-pane__words">
-            <SectionHead className="related-pane__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} />
-            {note && <p className="related-pane__note t-label">{note}</p>}
-            {body?.length > 0 && (
-              <div className="related-pane__body">
-                {body.map((p, i) => (
-                  <p key={i} className="t-body">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            )}
+            <RelatedWords block="related-pane" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} lede={lede} note={note} body={body} />
           </div>
           <a className={cx('related-pane__card', photo && 'related-pane__card--photo')} href={page.href}>
             {/* The pane's words already name the page, so its photo would only repeat them in the

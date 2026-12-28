@@ -51,7 +51,7 @@
 .read-dusk__said :lang(hi) {
   font-family: var(--font-devanagari);
   font-variation-settings: 'wght' 400;
-  line-height: 1.7;
+  line-height: var(--type-hindi-lh);
 }
 
 .read-dusk__name,

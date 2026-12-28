@@ -24,11 +24,7 @@ export function useInkWords(inkRef, { arrived, still }) {
   // Arrived in sight: the words are drawn apart once the face they are set in is in
   useEffect(() => {
     if (!arrived || still || phase !== 'wait') return;
-    let live = true;
-    document.fonts.ready.then(() => live && setPhase('ink'));
-    return () => {
-      live = false;
-    };
+    return onceDone(document.fonts.ready, () => setPhase('ink'));
   }, [arrived, still, phase]);
 
   // Every word has settled: back to the plain text (where nothing ran, at once)

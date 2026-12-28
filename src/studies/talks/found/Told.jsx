@@ -3,7 +3,7 @@ import { PlayIcon } from '#components/icons/PenIcon.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { TalkOnward } from '#components/talks/TalkWords.jsx';
+import { TalkOnward, TalkSubjects } from '#components/talks/TalkWords.jsx';
 import { cx } from '#lib/cx.js';
 import { langOf, say, timeOf } from '#lib/talks/tell.js';
 import './told.css';
@@ -18,10 +18,8 @@ const OTHERS = 2;
 /** Whether there are words to show in which something was found, besides the title and the subject's name. */
 export const hasFinds = ({ said, subtitle, questions, summary }) => Boolean(said || subtitle || summary?.marks || questions.some(({ marks }) => marks));
 
-/* TODO(component, mid): its Questions, Moments, Subjects and Words are an older state of
-   sections/Talks/found/FoundParts.jsx, and told.css repeats about 25 lines of found-parts.css. Export those four there
-   and use them here, with the lengths they quote (HIS, ASKED) as props. What stays is this one's own: the order, `only`,
-   `without` and `hangs`. */
+/* Its Questions, Moments and Words are written here and not taken from sections/Talks/found/FoundParts.jsx: the lengths
+   it quotes (HIS, ASKED), its moments' room and its order of parts are its own. */
 /**
  * Everything a talk was found by, and then what else it is about, the words searched for lit in all of it: the questions
  * asked in it, the moments he says it at (pressed, the film plays from there), its description, its subjects, and the way
@@ -35,7 +33,7 @@ export const hasFinds = ({ said, subtitle, questions, summary }) => Boolean(said
  * children: what lies behind it
  */
 export function Told({ talk, finds, said, now, goTo, only, without = false, hangs, comes = false, className, children }) {
-  const { words, subject } = useTalksContext();
+  const { words } = useTalksContext();
   const { title: inTitle, description: inDescription } = words.found.at;
   const { why, subtitle, questions, summary } = finds;
   const isSaid = (kind) => without && why.kind === kind;
@@ -55,7 +53,7 @@ export function Told({ talk, finds, said, now, goTo, only, without = false, hang
     only !== 'found' && [
       summary && !isDescribed && description(words.card.aboutTalk),
       others.length > 0 && { kind: 'others', name: words.talk.asked, tells: <Questions questions={others} {...OTHER} /> },
-      { kind: 'subject', name: words.search.subjects, isUnsaid: true, tells: <Subjects talk={talk} lit={finds.subject} subject={subject} /> },
+      { kind: 'subject', name: words.search.subjects, isUnsaid: true, tells: <TalkSubjects talk={talk} lit={finds.subject} /> },
     ],
   ]
     .flat()
@@ -120,21 +118,5 @@ function Moments({ moments, said: { rest, all }, now, goTo }) {
       </ol>
       {rest > 0 && <MoreLink className="told__rest" label={rest === 1 ? once : say(times, { n: rest })} onClick={all} />}
     </>
-  );
-}
-
-/** lit: the subject it was found by, which may be the broad one its own belong to */
-function Subjects({ talk, lit, subject }) {
-  return (
-    <p className="told__subjects t-body-s">
-      {[...new Set([...(lit ? [lit] : []), ...talk.tags])].map((key) => {
-        const { name, link } = subject(key);
-        return (
-          <a key={key} {...link}>
-            {key === lit ? <mark className="marked">{name}</mark> : name}
-          </a>
-        );
-      })}
-    </p>
   );
 }

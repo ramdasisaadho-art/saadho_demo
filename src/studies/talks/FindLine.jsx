@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useBarContext } from '#components/talks/TalksContext.js';
@@ -266,22 +266,19 @@ function usePinned(head, finding, finds) {
 
 /** An empty search closes as one leaves it: by a press elsewhere, by the keyboard, or as a phone's goes down. */
 function useLeftEmpty(head, on, close) {
-  const latest = useRef(close);
-  useEffect(() => {
-    latest.current = close;
-  });
+  const closes = useEffectEvent(close);
   useEffect(() => {
     if (!on) return;
     const within = head.current;
     let pressed = -Infinity;
     const press = (e) => {
       pressed = e.timeStamp;
-      if (!within.contains(e.target)) latest.current();
+      if (!within.contains(e.target)) closes();
     };
     const leave = (e) => {
       // What a press does to the focus is no leaving: Safari takes it from the field for any button
       const isPress = !e.relatedTarget && e.timeStamp - pressed < 1000;
-      if (!isPress && document.hasFocus() && !within.contains(e.relatedTarget)) latest.current();
+      if (!isPress && document.hasFocus() && !within.contains(e.relatedTarget)) closes();
     };
     document.addEventListener('pointerdown', press, true);
     within.addEventListener('focusout', leave);

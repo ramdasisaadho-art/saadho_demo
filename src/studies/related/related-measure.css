@@ -20,25 +20,9 @@
   text-align: center;
 }
 
-/* The head runs on into the line under it, so the words read as one passage */
-.related-measure__head {
-  margin-bottom: 0;
-}
-
-/* The line that stands out: the clay capitals of a label, on a line of its own */
-.related-measure__note {
-  margin-top: var(--section-item-gap);
-  color: var(--section-accent);
-  text-wrap: balance;
-}
-
+/* The lines break as they fall: RelatedWords sets the paragraphs pretty */
 .related-measure__body {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink);
-}
-
-.related-measure__body > * + * {
-  margin-top: var(--section-para-gap);
+  text-wrap: wrap;
 }
 
 /* ---------- The measure ----------

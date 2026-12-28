@@ -3,9 +3,9 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { FullTalk } from '#components/talks/next/FullTalk.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { cx } from '#lib/cx.js';
+import { useArrival } from '#lib/hooks.js';
 import { langOf, lengthInWords } from '#lib/talks/tell.js';
 import { TalkPlace } from './TalkPlace.jsx';
-import { useArrivalOnce } from './useArrivalOnce.js';
 import './next-onward.css';
 
 /** The film melts only where his face is about the middle: further out there are two people, or lettering, to lose. */
@@ -21,10 +21,10 @@ const canMelt = (talk) => talk.face >= 0.46 && talk.face <= 0.66;
 export function NextOnward({ talk, next: [one, ...others], fullTalk, words, look = 'melts' }) {
   const name = useId();
   const root = useRef(null);
-  const { arrived, still } = useArrivalOnce(root);
+  const { arrived, mark } = useArrival(root);
   const long = (of) => lengthInWords(of.seconds, words.list);
   return (
-    <section className={cx('next-onward', `next-onward--${look === 'melts' && !canMelt(one.talk) ? 'beside' : look}`, arrived && 'is-here')} data-arrived={still ? 'still' : undefined} aria-labelledby={name} ref={root}>
+    <section className={cx('next-onward', `next-onward--${look === 'melts' && !canMelt(one.talk) ? 'beside' : look}`, arrived && 'is-here')} data-arrived={mark} aria-labelledby={name} ref={root}>
       <h2 className="visually-hidden" id={name}>{words.talk.next}</h2>
       <div className="next-onward__head">
         <TalkPlace talk={talk} next={one.talk} fullTalk={fullTalk} words={words} drawn={arrived} />

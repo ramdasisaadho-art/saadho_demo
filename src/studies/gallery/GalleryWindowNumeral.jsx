@@ -11,6 +11,7 @@ import { useRisingLines } from './useRisingLines.js';
 import { useWindow } from './useWindow.js';
 import { WindowStage } from './WindowStage.jsx';
 import { shapeOf, widestOf } from './photoShape.js';
+import { Captions } from './Captions.jsx';
 import './gallery-window-numeral.css';
 
 /**
@@ -75,7 +76,7 @@ export function GalleryWindowNumeral({ id, eyebrow, title, intro, photos }) {
       <div
         ref={opening}
         className="gallery-window-numeral__opening"
-        data-arrived={head.still ? 'still' : undefined}
+        data-arrived={head.mark}
         // How many lines the title rises in, so the line under it waits for the last
         style={{ '--lines': lines?.length ?? 1 }}
       >
@@ -101,24 +102,13 @@ export function GalleryWindowNumeral({ id, eyebrow, title, intro, photos }) {
       />
       <div className="gallery-window-numeral__foot" data-arrived={unseen ? 'still' : undefined}>
         {captioned && (
-          <div className="gallery-window-numeral__captions">
-            {photos.map(
-              (photo, i) =>
-                photo.caption && (
-                  <p
-                    key={i}
-                    className={cx(
-                      'gallery-window-numeral__caption t-meta',
-                      arrived && i === turn.at && 'is-shown',
-                      i === turn.left && 'is-leaving',
-                    )}
-                    aria-hidden={i !== turn.at || undefined}
-                  >
-                    {photo.caption}
-                  </p>
-                ),
-            )}
-          </div>
+          <Captions
+            block="gallery-window-numeral"
+            photos={photos}
+            at={turn.at}
+            isShown={(i) => arrived && i === turn.at}
+            item={(i) => ({ className: i === turn.left && 'is-leaving' })}
+          />
         )}
         {many && (
           <>

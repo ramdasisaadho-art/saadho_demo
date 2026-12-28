@@ -1,8 +1,5 @@
 /* Reading what is said as a page (ReadText.jsx): on the paper, without a box. `is-shut`, its beginning, or `is-open` */
-/* TODO(style, low): `--soft` is a registered `<length>` for the whole site, whichever file registers it (AGENTS.md 3), and sections/Talks/find/bead-thread.css sets
-   `--soft: 30%`, playground/card-turns/turning.css `--soft: 14px`: on any /study page that loads this file, the first one is an invalid value and becomes 0.
-   Name it `--read-text-soft` (here and in the rules that read it). */
-@property --soft {
+@property --read-text-soft {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
@@ -33,7 +30,7 @@
 }
 
 .is-shut > .read-text__place {
-  --soft: 0px;
+  --read-text-soft: 0px;
   flex: 1 0 var(--rest);
   height: 0;
   /* Room for the flame, which the edge would cut */
@@ -41,12 +38,12 @@
   padding-left: calc(var(--margin) + 24px);
   overflow: clip;
   /* It dissolves into the paper, and at its head too once it has begun to move up */
-  mask-image: linear-gradient(transparent, #000 var(--soft), #000 40%, transparent);
-  transition: --soft var(--dur-bloom) var(--ease-tone);
+  mask-image: linear-gradient(transparent, #000 var(--read-text-soft), #000 40%, transparent);
+  transition: --read-text-soft var(--dur-bloom) var(--ease-tone);
 }
 
 .is-shut > .is-within {
-  --soft: 10px;
+  --read-text-soft: 10px;
 }
 
 .read-text__runs {

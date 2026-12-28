@@ -18,7 +18,7 @@
 }
 
 .asked-film__title:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .asked-film__line {

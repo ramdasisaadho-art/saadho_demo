@@ -9,6 +9,7 @@ import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { GalleryCount } from './GalleryCount.jsx';
 import { useCandle } from './useCandle.js';
 import { shapeOf } from './photoShape.js';
+import { Captions } from './Captions.jsx';
 import './gallery-candle.css';
 
 /** What a photo is called where it is named on its own (a frame in the rail, the live region). */
@@ -50,8 +51,7 @@ export function GalleryCandle({ id, eyebrow, title, titleEm, intro, photos }) {
   const count = photos.length;
   const many = count > 1;
   const { at, go, step, near, moved, stageProps } = useCandle(count, rail, frames);
-  const { arrived, still } = useArrival(stage);
-  const arrival = still ? 'still' : undefined;
+  const { arrived, mark: arrival } = useArrival(stage);
   const captioned = photos.some((photo) => photo.caption);
 
   return (
@@ -92,16 +92,7 @@ export function GalleryCandle({ id, eyebrow, title, titleEm, intro, photos }) {
         {/* Every caption in one place, so the controls under them keep still as they change; the
             one on show is read after the stage, as it is seen */}
         {captioned && (
-          <div className="gallery-candle__captions">
-            {photos.map(
-              (photo, i) =>
-                photo.caption && (
-                  <p key={i} className={cx('gallery-candle__caption t-meta', i === at && 'is-shown')} aria-hidden={i !== at || undefined}>
-                    {photo.caption}
-                  </p>
-                ),
-            )}
-          </div>
+          <Captions block="gallery-candle" photos={photos} at={at} isShown={(i) => i === at} />
         )}
         {many && (
           <>

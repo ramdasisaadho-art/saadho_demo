@@ -49,13 +49,7 @@ export function useNumeralCount(digitsRef, ruleRef, { value, places, dir, ready 
   const rolling = figure.cells.some((glyphs) => glyphs.length > 1);
   useEffect(() => {
     if (!rolling) return;
-    let live = true;
-    afterTransitions(digitsRef.current).then(() => {
-      if (live) setFigure((had) => ({ ...had, cells: had.cells.map((glyphs) => glyphs.filter((g) => !g.leaving)) }));
-    });
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(digitsRef.current), () => setFigure((had) => ({ ...had, cells: had.cells.map((glyphs) => glyphs.filter((g) => !g.leaving)) })));
   }, [figure, rolling, digitsRef]);
 
   // The rule is painted for one number: when it changes, it fades away, and once it has gone
