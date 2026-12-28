@@ -2,6 +2,7 @@ import { arrives } from '#components/arrive/arrives.js';
 import { Photo } from '#components/Photo.jsx';
 import { cutBy } from '#lib/coverSizes.js';
 import { cx } from '#lib/cx.js';
+import { ArticlesMore } from '#sections/Articles/ArticlesMore.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import '#sections/parts/quiet-card.css';
@@ -47,18 +48,24 @@ function ArticleCard({ article, words, large = false, soon = false }) {
 
 /** The page of the articles as a blog's: the newest large, the others under it as cards. What it is given: ArticlesList.jsx. */
 export function ArticlesCards({ id, eyebrow, title, titleEm, intro, articles, words }) {
-  const [newest, ...others] = articles;
   return (
     <Section id={id} column={false} className="articles-cards">
       <SectionHead id={id} as="h1" className="articles-cards__head" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
-      {newest && <ArticleCard article={newest} words={words} large soon />}
-      <ul className="articles-cards__others">
-        {others.map((article) => (
-          <li key={article.slug} ref={arrives}>
-            <ArticleCard article={article} words={words} />
-          </li>
-        ))}
-      </ul>
+      <ArticlesMore articles={articles} words={words} draw={(shown, { first }) => {
+        const [newest, others] = first ? [null, shown] : [shown[0], shown.slice(1)];
+        return (
+          <>
+            {newest && <ArticleCard article={newest} words={words} large soon />}
+            <ul className="articles-cards__others">
+              {others.map((article) => (
+                <li key={article.slug} ref={arrives}>
+                  <ArticleCard article={article} words={words} />
+                </li>
+              ))}
+            </ul>
+          </>
+        );
+      }} />
     </Section>
   );
 }

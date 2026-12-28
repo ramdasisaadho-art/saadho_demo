@@ -3,13 +3,14 @@ import { Photo } from '#components/Photo.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import '#sections/parts/section-item.css';
+import { ArticlesMore } from './ArticlesMore.jsx';
 import './articles-list.css';
 
 /**
  * The page of the articles as a bare list. Every design of it is given the same:
  *
  *   id, eyebrow?, title, titleEm?, intro?     the page's head, for SectionHead (its title is the page's h1)
- *   words      { minutes: 'min', from: 'First published in' }: before or after what they are about
+ *   words      { minutes: 'min', from: 'First published in' }: before or after what they are about; and the foot's (ArticlesMore.jsx)
  *   articles   all of them, newest first, each
  *     slug        its name, for a key
  *     href        where it is read: undefined for now. Without it an article is no link, and nothing to press or focus
@@ -27,28 +28,32 @@ export function ArticlesList({ id, eyebrow, title, titleEm, intro, articles, wor
   return (
     <Section id={id} column={false} className="articles-list">
       <SectionHead id={id} as="h1" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
-      <ul className="articles-list__all">
-        {articles.map((article, i) => (
-          <li key={article.slug} className="articles-list__one">
-            {article.picture && (
-              <div className="articles-list__picture" style={{ '--tint': article.picture.tint }}>
-                <Photo photo={article.picture} sizes="(min-width: 768px) 20rem, 90vw" eager={i === 0} />
-              </div>
-            )}
-            <div className="articles-list__words">
-              <h2 className="section-item__name t-heading" lang={article.lang}>
-                {article.href ? <a href={article.href}>{article.title}</a> : article.title}
-              </h2>
-              <p className="section-item__words t-body" lang={article.lang}>{article.opening}</p>
-              <p className="articles-list__about t-meta">
-                <time dateTime={article.published}>{article.day}</time>
-                {` · ${article.minutes} ${words.minutes}`}
-                {article.from && ` · ${words.from} ${article.from}`}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ArticlesMore articles={articles} words={words} draw={(shown, { first }) => (
+        <ul className="articles-list__all">
+          {shown.map((article, i) => (
+            <li key={article.slug}>
+              <article className="articles-list__one">
+                {article.picture && (
+                  <div className="articles-list__picture" style={{ '--tint': article.picture.tint }}>
+                    <Photo photo={article.picture} sizes="(min-width: 768px) 20rem, 90vw" eager={first + i === 0} />
+                  </div>
+                )}
+                <div className="articles-list__words">
+                  <h2 className="section-item__name t-heading" lang={article.lang}>
+                    {article.href ? <a href={article.href}>{article.title}</a> : article.title}
+                  </h2>
+                  <p className="section-item__words t-body" lang={article.lang}>{article.opening}</p>
+                  <p className="articles-list__about t-meta">
+                    <time dateTime={article.published}>{article.day}</time>
+                    {` · ${article.minutes} ${words.minutes}`}
+                    {article.from && ` · ${words.from} ${article.from}`}
+                  </p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )} />
     </Section>
   );
 }

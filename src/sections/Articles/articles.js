@@ -14,9 +14,17 @@ export const articles = {
     minutes: z.string(),
     // Before the name of the paper it stood in first
     from: z.string(),
+    // The foot under the list: the button, which of all are on show ({n} of {all}), what stands in its place while more are
+    // coming, and what is said of the end ({time}, {n}) and read aloud as more came ({n})
+    more: z.string(),
+    shown: z.string(),
+    coming: z.string(),
+    began: z.string(),
+    allOf: z.string(),
+    came: z.string(),
   },
   holds: { opening: 1 },
   async read({ opening }, words) {
-    return { intro: toLines(opening), articles: await listedArticles(), words: { minutes: words.minutes, from: words.from } };
+    return { intro: toLines(opening), articles: await listedArticles(), words: Object.fromEntries(['minutes', 'from', 'more', 'shown', 'coming', 'began', 'allOf', 'came'].map((name) => [name, words[name]])) };
   },
 };

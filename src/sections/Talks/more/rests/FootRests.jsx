@@ -28,9 +28,10 @@ const SOON = 6;
  * only as one comes up to it from the footer.
  * bySelf: { isOn, set(boolean), waits }, whether they come by themselves, and that they don't just now, for what is found stands
  *         there instead of the list; left out, they never do, and nothing is said of it
+ * preload(talk): the address of a picture to fetch before one is pressed for it, for the films it brings first; `null` where there are none
  * What else it is given: src/sections/Talks/more/README.md
  */
-export function FootRests({ bySelf, ...way }) {
+export function FootRests({ bySelf, preload = stillOf, ...way }) {
   const { words, talks, times, link, older, first, end, total, step, all, isComing, narrowed, moves } = way;
   const foot = useRef(null);
   const next = nextOf(way, end);
@@ -108,7 +109,7 @@ export function FootRests({ bySelf, ...way }) {
 
   // The pictures of the films it brings first are there before the press
   const up = useRef(null);
-  useComesUp(up, () => all.slice(end, end + SOON).forEach((talk) => (new Image().src = stillOf(talk))));
+  useComesUp(up, () => preload && all.slice(end, end + SOON).forEach((talk) => (new Image().src = preload(talk))));
 
   // All of it was there from the first: nothing goes on, and nothing ends
   if (!older && total <= step) return null;
@@ -145,6 +146,7 @@ export function FootRests({ bySelf, ...way }) {
 /** What stands over the first of the films that came: its year's head, or the name that stays where one went on (RestMarks). */
 function headOf(article) {
   const chapter = article.closest('section');
+  if (!chapter) return null;
   const at = [...chapter.querySelectorAll('article')].indexOf(article);
   return chapter.querySelector(at ? `[data-at="${at}"]` : '[data-head]');
 }
