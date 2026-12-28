@@ -19,6 +19,7 @@ import './articles-list.css';
  *     minutes     5
  *     topics      ['Mind', 'Emotions']: one or two names
  *     opening     one to three sentences
+ *     line        one sentence of Gurudev's from it, in the article's language. This list doesn't show it
  *     from?       'First Post': the paper it stood in first
  *     picture?    for <Photo photo={picture} sizes="…" />, in a place painted with var(--tint): picture.tint. Not every one has it
  */

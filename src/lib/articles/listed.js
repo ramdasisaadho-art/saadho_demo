@@ -7,13 +7,16 @@ const pictureOf = ({ id, data }) => photoNamed(data.picture).catch((e) => {
   throw new Error(`content/articles/${id}.yaml, picture: ${e.message}`);
 });
 
+/** The first sentence of a few, with the quotation mark that closes it; Hindi ends one with । */
+const firstOf = (sentences) => /^.*?[.!?।]+[”’"]*(?=\s|$)/s.exec(sentences)?.[0] ?? sentences;
+
 /** The articles as a page shows them, newest first. What each has is said in src/sections/Articles/ArticlesList.jsx. */
 export async function listedArticles() {
   const { topics } = (await getEntry('taxonomy', 'taxonomy')).data;
   const nameOf = (key) => topics.find((topic) => topic.key === key).name;
   const entries = (await getCollection('articles')).sort((a, b) => b.data.published.localeCompare(a.data.published) || a.id.localeCompare(b.id));
   return Promise.all(entries.map(async (entry) => {
-    const { title, language, published, minutes, topics: keys, opening, from, picture } = entry.data;
+    const { title, language, published, minutes, topics: keys, opening, line = firstOf(opening), from, picture } = entry.data;
     return {
       slug: entry.id,
       // Where it is read: `/articles/${entry.id}`, once it has a page
@@ -25,6 +28,7 @@ export async function listedArticles() {
       minutes,
       topics: keys.map(nameOf),
       opening,
+      line,
       from,
       picture: picture && (await pictureOf(entry)),
     };

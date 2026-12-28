@@ -17,6 +17,8 @@ export const article = strictObject('An article', {
   tags: keys('tags', 1, 3),
   // Its first sentences, or what it is about: one to three sentences
   opening: words('Every article needs its opening, one to three sentences'),
+  // One sentence of Gurudev's from it, word for word. Without one, the first of the opening stands for it
+  line: words('Leave it out if there is none').optional(),
   // The paper it stood in first
   from: words('Leave it out if there is none').optional(),
   picture: words('Leave it out if there is none').optional(),
