@@ -2,7 +2,6 @@ import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useS
 import { fetched } from '#lib/fetched.js';
 import { followers } from '#lib/followers.js';
 import { isByKeys } from '#lib/links.js';
-import { afterTransitions } from '#lib/motion.js';
 import { useFetched } from '#lib/useFetched.js';
 import { useTalksContext } from '../TalksContext.js';
 import { askedNow, followStep, stepIn, stepOut, theaterNow } from './step.js';
@@ -27,7 +26,8 @@ const ALONE = {};
 /**
  * The way from a talk among others, a card or a row, into the theater, where his words run beside the film over the valley, and back. It is
  * the same theater as on the talk's own page (Theater.jsx). Its code and his words are fetched as a hand or the keyboard comes near the way
- * there, or at the press; the player is made in the press itself, which is what lets it begin with its sound.
+ * there, and its player as a hand does; or else at the press. The press itself tells it to play, which is what lets it begin with its sound;
+ * but it is held back until the theater is there (../phases.js).
  * What is open is the browser's step (step.js): a press only asks for it, and so do ×, Esc and Back.
  * talk, playing: the talk, and its film (usePlaying);  from: the second that begins at if nothing else is said
  * box:   a ref to what is lifted: the film alone lies in it, and what it stands in has its size
@@ -45,7 +45,8 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
   const isIn = useSyncExternalStore(followStep, () => theaterNow() === talk.id, never);
   const isNear = useSyncExternalStore(follow, () => nearest === talk.id, never);
   const [Theater, fetchTheater] = useFetched(importTheater);
-  const [isUp, setUp] = useState(false);
+  // Where the theater is, as its sheet tells it
+  const [place, tellPlace] = useState('shut');
   const button = useRef(null);
   const pressed = useRef(null);
   const byKeys = useRef(false);
@@ -60,6 +61,8 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
     [fetchTheater, talk],
   );
 
+  const secondOf = (moment) => (moment ? (moment.begins ?? moment.at) : from);
+
   // What was asked for while its code is on the way: { asked }
   const [waits, wait] = useState(null);
   // Where he was let begin before his sentence was known: { at, begins }
@@ -68,25 +71,33 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
   const enter = (e, moment) => {
     byKeys.current = isByKeys(e);
     pressed.current = e.currentTarget;
-    const at = moment && (moment.begins ?? moment.at);
-    // Before anything else: this is the press the player needs
-    if (moment) playing.play(at);
-    else if (!playing.isOn) playing.play(from);
-    else if (!playing.isPlaying && !playing.isWaiting) playing.play();
+    const at = moment && secondOf(moment);
+    // Before anything else: this is the press the player needs. One that plays already goes on as it is
+    playing.holdBack(true);
+    if (moment || !playing.isOn) playing.play(secondOf(moment));
+    else if (!playing.isPlaying) playing.play();
     near(moment);
     latest.current = moment;
     setLate(null);
     if (moment && moment.begins === undefined) moment.find().then((begins) => latest.current === moment && setLate({ at, begins }), () => {});
     const asked = q ? { q, at: Math.floor(Math.max(at ?? playing.second ?? from, moment?.at ?? 0)) } : null;
-    if (Theater) stepIn(talk.id, asked);
-    else wait({ asked });
+    if (Theater) return stepIn(talk.id, asked);
+    wait({ asked });
+    importTheater().catch(() => wait(null));
   };
-  // Until its code is there the film plays in the card; stopped meanwhile, it stays there
+  // Its code has come. If another film was started meanwhile, this one has no player any more, and one stays there
   useEffect(() => {
     if (!waits || !Theater) return;
     wait(null);
-    if (playing.isOn) stepIn(talk.id, waits.asked);
-  }, [waits, Theater, playing.isOn, talk.id]);
+    if (playing.hasPlayer) stepIn(talk.id, waits.asked);
+  }, [waits, Theater, playing.hasPlayer, talk.id]);
+  // From the press on the film is held back for the theater, and as that is there it is let go (useReadingSheet.js). If it doesn't come to that,
+  // the film plays here
+  const isAwaited = Boolean(waits) || isIn;
+  const { holdBack } = playing;
+  useEffect(() => {
+    if (place === 'shut' && !isAwaited) holdBack(false);
+  }, [place, isAwaited, holdBack]);
   // The player goes to a place only once it runs. Never back, nor from somewhere one has gone meanwhile
   const { isPlaying, clock, play } = playing;
   useEffect(() => {
@@ -96,7 +107,9 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
   }, [late, isPlaying, clock, play]);
 
   const tellCard = useEffectEvent((what) => card[what]?.());
-  const rests = useEffectEvent(() => isIn && card.isThere?.());
+  useEffect(() => {
+    if (place === 'there') tellCard('isThere');
+  }, [place]);
   // What the sheet hears of it (useReadingSheet.js, `door`), and what was searched for by who went in
   const [turns, setTurns] = useState({ pressed: null, left: null, asked: null });
   const wasIn = useRef(false);
@@ -125,7 +138,7 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
           return isInSight(pressed.current) ? pressed.current : button.current;
         },
       },
-      setOpen() {},
+      tell: tellPlace,
       onLeave(keys) {
         byKeys.current = keys;
         stepOut();
@@ -141,19 +154,21 @@ export function useTheater({ talk, playing, from = 0, box, q, card = ALONE }) {
     return () => (document.title = was);
   }, [isIn, talk.title]);
 
-  useEffect(() => {
-    if (isUp) afterTransitions(box.current, (motion) => motion.effect.target === box.current).then(() => rests());
-  }, [isUp, box]);
-
   if (!features.read || talk.isUnread) return null;
+  const isUp = place !== 'shut';
   return {
     to(moment) {
       const comes = () => near(moment);
-      return { onClick: (e) => enter(e, moment), onPointerEnter: comes, onPointerDown: comes, onFocus: comes };
+      // Not for the keyboard, which goes through all of them
+      const hand = () => {
+        comes();
+        playing.ready(secondOf(moment));
+      };
+      return { onClick: (e) => enter(e, moment), onPointerEnter: hand, onPointerDown: hand, onFocus: comes };
     },
     ref: button,
     isUp,
-    drawn: Theater && (isNear || isIn || isUp) && <Theater talk={talk} playing={playing} box={box} door={door} asked={turns.asked} isIn={isIn} onUp={setUp} />,
+    drawn: Theater && (isNear || isIn || isUp) && <Theater talk={talk} playing={playing} box={box} door={door} asked={turns.asked} isIn={isIn} />,
   };
 }
 

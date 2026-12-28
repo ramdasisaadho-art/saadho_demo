@@ -24,6 +24,10 @@
 /* Nothing lies over a player, nor over what its end shows */
 .film:is(.is-on, .is-over) > .theater-sign {
   visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
 }
 
 /* A finger has more room than is seen */

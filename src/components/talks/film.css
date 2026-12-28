@@ -1,8 +1,7 @@
 /* A talk's film (Film.jsx), over its still. A card may set the sign's light (--sign-light), its size
    (--sign), where it stands (--sign-left, --sign-right, --sign-bottom), how far it is drawn from there (--sign-to) and what it is made of
    (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is), and lift it over what lies on the still
-   (--sign-over, a z-index). It may leave the still in sight until the film itself is seen (--film-waits: 0), and say how slowly
-   that comes up out of it (--film-comes).
+   (--sign-over, a z-index), and say how slowly the film comes up out of its still (--film-comes).
    How large YouTube's own buttons are is said here too, once for every place (--film-signs, below); what draws the film larger or
    smaller than it is laid out calls fitPlayer.js */
 .film__play {
@@ -65,18 +64,31 @@
   border-radius: inherit;
 }
 
-.film:is(.is-on, .is-over) .film__play {
+/* The film comes up over it */
+.film:is(.has-begun, .is-over) .film__play {
   visibility: hidden;
+  transition: visibility 0s var(--film-comes, var(--dur-slow));
+}
+
+/* Pressed, it says as long as it takes that the film is on its way */
+.film.is-on:not(.has-begun) .film__sign {
+  animation: film-comes calc(2 * var(--dur-bloom)) var(--ease-tone) var(--dur) infinite alternate;
+}
+
+@keyframes film-comes {
+  to {
+    opacity: calc(0.4 * var(--sign-light, 1));
+  }
 }
 
 /* The player lies on the still in one cell, and not by position: absolute. Safari's engine often gives an absolute frame
    that is added after a press no size at all: the film is heard and not seen (December 2026) */
-.film.is-on {
+.film:has(> .film__frame) {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
-.film.is-on > :is(picture, .film__frame) {
+.film > :is(picture, .film__frame) {
   grid-area: 1 / 1;
   min-width: 0;
   min-height: 0;
@@ -110,35 +122,27 @@
   transform-origin: 0 0;
   border: 0;
   background: var(--shade);
-  opacity: var(--film-waits, 1);
+  /* Its still is seen until the film plays, and so long a press is the still's: nothing of what YouTube shows as it loads, or isn't let begin */
+  opacity: 0;
+  pointer-events: none;
   transition: opacity var(--film-comes, var(--dur-slow)) var(--ease-tone);
 }
 
 .film.has-begun > .film__frame {
   opacity: 1;
+  pointer-events: auto;
 }
 
-@starting-style {
-  .film__frame {
-    opacity: 0;
-  }
-}
-
-/* Its picture is held while the player is laid out anew (fitPlayer.js): it alone, and nothing else of the page */
-:root[data-film-held],
-:root[data-film-held] .talk-page__screen {
-  view-transition-name: none;
-}
-
-::view-transition-group(film-held),
-::view-transition-image-pair(film-held),
-::view-transition-old(film-held),
-::view-transition-new(film-held) {
+/* Its picture is held while the player is laid out anew (fitPlayer.js): here `root` is the film */
+.film::view-transition-group(root),
+.film::view-transition-image-pair(root),
+.film::view-transition-old(root),
+.film::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-::view-transition-old(film-held) {
+.film::view-transition-old(root) {
   z-index: 1;
 }
 
