@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { afterTransitions, onceDone } from '#lib/motion.js';
+import { afterTransitions, onceDone, prefersReducedMotion } from '#lib/motion.js';
 
 /** Finer than this the ring isn't drawn anew: under a third of a pixel, so once in some seconds. */
 const STEPS = 600;
@@ -27,18 +27,16 @@ export function useRingPlace({ at, of, ring }) {
   return shown;
 }
 
-/* TODO(code, mid): with reduced motion base.css ends a keyframe play at once, so `arrive` is called only while the film is still waited for, and does nothing: isRound
-   then stays true for good, and nothing says that the film is loading. Let isRound go when the wait is over if prefersReducedMotion(), and give
-   `.open-circle[data-waiting] .open-circle__wait` (open-circle.css) a held light for it. */
 /**
  * The light goes round the ring while the film is waited for: { isRound, arrive }. It never turns back halfway:
  * `arrive` is to be called each time it has come round, and lets it rest if the wait is over.
  * isLed: it is on its way to another place, and sets out from there
+ * Reduced motion: it doesn't set out. The light round the ring is held a little brighter, and says it (play-ring.css, is-waiting)
  */
 export function useRounds(isWaiting, isLed) {
   const [isRound, setRound] = useState(false);
   useEffect(() => {
-    if (!isWaiting || isLed) return;
+    if (!isWaiting || isLed || prefersReducedMotion()) return;
     const wait = setTimeout(() => setRound(true), SETS_OUT_MS);
     return () => clearTimeout(wait);
   }, [isWaiting, isLed]);
