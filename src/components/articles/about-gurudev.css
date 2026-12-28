@@ -1,0 +1,42 @@
+/* Who Gurudev is, at an article's end (AboutGurudev.jsx) */
+.about-gurudev {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.about-gurudev__face {
+  position: relative;
+  overflow: hidden;
+  width: 88px;
+  margin-top: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tint, var(--paper-3));
+}
+
+/* The whole photo, so many times larger than the circle, his face in its middle */
+.about-gurudev__face > .photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: calc(100% * var(--near));
+  aspect-ratio: var(--shape);
+  transform: translate(calc(-1 * var(--across)), calc(-1 * var(--down)));
+}
+
+.about-gurudev__says {
+  max-width: 30em;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.about-gurudev__on {
+  justify-content: center;
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: 12px;
+}

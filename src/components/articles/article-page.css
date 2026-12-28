@@ -38,6 +38,11 @@
   }
 }
 
+/* Under the names of its parts, which stand close over it */
+.article-page:has(.article-parts) .article-page__text {
+  margin-top: var(--section-title-gap);
+}
+
 @media (min-width: 1024px) {
   .article-page {
     padding-top: calc(var(--nav-h) + 24px);
