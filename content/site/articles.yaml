@@ -7,7 +7,7 @@
 # /study/articles/<an article> while you work. The names there are: src/components/articles/look/parts.js
 look:
   start: letter
-  quote: full
+  quote: mark-edge
   bold: brush-stroke
   head: left
   headings: margin

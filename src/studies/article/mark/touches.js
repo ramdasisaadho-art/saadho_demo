@@ -1,9 +1,6 @@
-import { along, touch } from './touch.js';
+import { between, painted } from '#components/articles/ink/touch.js';
 
-/* The touches the large marks are painted with (GreatMark.jsx), each in a room of its own size: { width, height, body, thin, gold } */
-
-const between = (outer, inner) => ({ outer: along(outer), inner: along(inner) });
-const painted = (width, height, how) => ({ width, height, ...touch(how) });
+/* The touches the marks being tried are painted with (QuoteMarks.jsx) */
 
 /** Large and full, with a long tail swung up to the right. */
 const swung = between(
@@ -11,13 +8,6 @@ const swung = between(
   [[86, 146], [[104, 126], [104, 96], [84, 80]], [[64, 64], [82, 28], [138, 6]]],
 );
 export const SWUNG = painted(140, 164, { ...swung, seed: 4, parts: 0.6, hairs: 34, gold: [[0.62, 0.9], [0.54, 0.84]] });
-
-/** Plump and quiet, solid to its tip. */
-const calm = between(
-  [[78, 118], [[60, 140], [2, 134], [2, 84]], [[2, 40], [40, 12], [92, 1]]],
-  [[78, 118], [[96, 98], [94, 74], [76, 62]], [[60, 51], [62, 26], [92, 1]]],
-);
-export const CALM = [1, 2].map((seed) => painted(96, 134, { ...calm, seed, parts: 1 }));
 
 /** Full below, its tail parted into a few hairs. */
 const full = between(
