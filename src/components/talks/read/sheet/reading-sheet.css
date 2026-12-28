@@ -43,6 +43,12 @@
   --lingers: calc(0.2 * var(--dur-bloom));
 }
 
+/* Laid out and drawn before it comes, for its first picture to be the beginning of the way (useEvening.js) */
+.reading[data-phase='laid'] {
+  visibility: visible;
+  transition: none;
+}
+
 /* The paper's grain, as long as there is light to see it by */
 .reading::before {
   content: '';
@@ -120,7 +126,7 @@
 }
 
 /* It invites once one has arrived */
-.reading[data-phase='opens'] .reading__hold {
+.reading:is([data-phase='laid'], [data-phase='opens']) .reading__hold {
   --runs: paused;
 }
 

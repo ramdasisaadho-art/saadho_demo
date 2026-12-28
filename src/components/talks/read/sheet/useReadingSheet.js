@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react';
-import { phaseOf } from '../../phases.js';
+import { isOnWay, phaseOf } from '../../phases.js';
 import { marksIn } from '../piecesOf.js';
 import { useEvening } from './useEvening.js';
 import { useKeysBack } from './useKeysBack.js';
@@ -45,7 +45,7 @@ export function useReadingSheet(given, { opened, toNow, keys: more, comes = fals
 
   // On its way, there or home, a film doesn't begin: nobody is to hear a picture that is still flying. One that plays goes on
   const { holdBack, ready } = film;
-  const flies = is === 'opens' || is === 'leaves';
+  const flies = isOnWay(is);
   useLayoutEffect(() => {
     if (!flies) return undefined;
     holdBack(true);

@@ -175,12 +175,12 @@ comes at which hour, and `/playground/valley-night` shows it by itself.
   last of it a second after the light has gone.
 - The words turn from ink to cream in a fifth of a second, just where both are read equally well; how much of it the quiet ones have goes on
   slowly meanwhile (`sheet/skies.css`).
-- It sets out once the film plays, not at the press: refused, it would have to turn back. Only a pause and the end do that, from where it is: not a film
+- It sets out once the still has melted into the film, not at the press: refused, it would have to turn back. Only a pause and the end do that, from where it is: not a film
   that waits for more, an arrow, a sentence, the other language or the field that finds.
-- Opened while the film plays, the sheet comes by day, and the evening begins once it is there. Left by night, one goes out into the day: the light comes up
+- Opened while the film plays, the sheet comes by day, and the evening begins once it is there and the film can be seen. Left by night, one goes out into the day: the light comes up
   while the film goes home, his words go with the dark, and out of the rosy light comes the page (`--lingers`, `reading-sheet.css`; `LEAVES_MS`,
   `useRoomLight.js`). The room is never seen empty for more than a fifth of a second.
-- Its pictures, 310 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or as the film begins, but
+- Its pictures, 310 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or as the evening begins, but
   always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
 - Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").

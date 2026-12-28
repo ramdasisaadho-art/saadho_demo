@@ -18,7 +18,9 @@ import { takeFromTheater } from './fromTheater.js';
  *
  * sheet: the night;  place: the empty room for the film on it;  film: the film on the page. All refs
  * lifts: how the film is taken up and moved, where its page isn't a talk's own (onThePage, below; another's: ../../theater/inTopLayer.js)
- * Returns { is: `shut`, `opens`, `there` or `leaves` (THEATER in ../../phases.js), isOpen: it lies over the page, fall(), leave() }.
+ * Before anything moves all is laid out and drawn once, unseen (`laid`): a movement's time runs from when it is asked for, and one that is asked for
+ * together with all that work is part of the way on in its first picture.
+ * Returns { is: `shut`, `laid`, `opens`, `there` or `leaves` (THEATER in ../../phases.js), isOpen: it lies over the page, fall(), leave() }.
  * Meanwhile the page is held where it is and all of it but the night and the film is out of reach.
  * Reduced motion: the film doesn't travel. It goes under the night, and its light comes up in its place.
  */
@@ -60,15 +62,9 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     if (now.current === 'opens') happens('arrived');
   }, [sheet, film, happens]);
 
-  const fall = useCallback(() => {
-    // One that has gone since it was asked for would hold the page, with nobody there to let it go
-    if (isOpenAt(now.current) || !sheet.current) return;
-    const isNew = now.current === 'shut';
+  /** All is laid out: now it moves. */
+  const setOut = useCallback(() => {
     const box = film.current;
-    // Turned back while it was leaving: what is still held is given back first, or it would be taken for the page's own
-    if (!isNew) held.current.scroll();
-    held.current = holdStill([sheet.current, box]);
-    if (!happens('entered')) return;
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
         if (now.current !== 'opens') return;
@@ -80,7 +76,6 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
       });
       return;
     }
-    if (isNew) lift();
     aim.current = measured();
     Object.assign(box.style, {
       transition: 'transform var(--dur-bloom) var(--ease-unfold), clip-path var(--dur-bloom) var(--ease-unfold)',
@@ -88,7 +83,21 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
       clipPath: 'inset(0px 0 0)',
     });
     arrive();
-  }, [sheet, film, happens, lift, measured, arrive]);
+  }, [sheet, film, lift, measured, arrive]);
+
+  const fall = useCallback(() => {
+    // One that has gone since it was asked for would hold the page, with nobody there to let it go
+    if (isOpenAt(now.current) || !sheet.current) return;
+    const isNew = now.current === 'shut';
+    const box = film.current;
+    // Turned back while it was leaving: what is still held is given back first, or it would be taken for the page's own
+    if (!isNew) held.current.scroll();
+    held.current = holdStill([sheet.current, box]);
+    if (!happens('entered')) return;
+    if (!isNew) return setOut();
+    if (!prefersReducedMotion()) lift();
+    drawn().then(() => now.current === 'laid' && happens('drawn') && setOut());
+  }, [sheet, film, happens, lift, setOut]);
 
   const leave = useCallback(() => {
     if (!isOpenAt(now.current)) return;
@@ -165,6 +174,9 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
 
   return { is, isOpen, fall, leave };
 }
+
+/** Once the browser has drawn what was changed just now. */
+const drawn = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 
 const itself = (el) => (motion) => motion.effect.target === el && !motion.effect.pseudoElement;
 /** What moves is the film's place, or how far it or the sheet has come up; and not the light one reads by, which turns on the sheet too. */
