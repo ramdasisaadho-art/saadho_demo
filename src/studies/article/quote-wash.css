@@ -1,0 +1,31 @@
+/* A quotation on a pale wash (QuoteWash.jsx) */
+.quote-wash {
+  --says-at: 420ms;
+  --wash-out: clamp(12px, 5vw, 44px);
+  padding: 42px 14px 46px;
+}
+
+.quote-wash > .quote-wash__room {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.quote-wash > .quote-wash__pass {
+  --ink-body: 0.3;
+  --ink-wet: 0.14;
+  --ink-gold-light: 0.5;
+  --ink-takes: 900ms;
+  --ink-at: calc(var(--nth) * 380ms);
+  /* Each goes a little over the one before */
+  --each: calc(100% / var(--of));
+  top: calc(var(--each) * var(--nth) - 8px);
+  right: calc(-1 * var(--wash-out));
+  left: calc(-1 * var(--wash-out));
+  height: calc(var(--each) + 16px);
+  color: color-mix(in oklab, var(--clay-300), var(--ochre) 46%);
+}
+
+.quote-wash > .painted__by {
+  color: var(--ink-2);
+}

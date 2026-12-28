@@ -1,0 +1,44 @@
+/* A quotation in ink (Painted.jsx). A design may set --says-at, when its words come */
+.quotation.painted {
+  position: relative;
+  /* The ink lies under its words and over nothing else of the page */
+  isolation: isolate;
+}
+
+.painted > .ink {
+  z-index: -1;
+}
+
+.painted > .painted__says {
+  margin-top: 0;
+}
+
+.painted > .painted__by {
+  margin-top: 18px;
+}
+
+.painted > :is(.painted__says, .painted__by) {
+  opacity: 0;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--says-at, 300ms);
+}
+
+.painted.is-here > :is(.painted__says, .painted__by) {
+  opacity: 1;
+}
+
+.painted.is-here > .painted__by {
+  transition-delay: calc(var(--says-at, 300ms) + var(--dur-fold));
+}
+
+/* Larger words, in Hindi too (components/quotation.css has the middle size) */
+.painted:lang(hi) {
+  --type-statement-l-lh: var(--type-hindi-line-lh);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .painted > :is(.painted__says, .painted__by) {
+    opacity: 1;
+    transition: none;
+  }
+}
