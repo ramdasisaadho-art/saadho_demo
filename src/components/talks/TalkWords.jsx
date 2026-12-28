@@ -2,6 +2,7 @@ import { Button } from '#components/Button.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { QuestionMark } from './QuestionMark.jsx';
+import { cx } from '#lib/cx.js';
 import { langOf } from '#lib/talks/tell.js';
 import { useTalksContext } from './TalksContext.js';
 import './talk-words.css';
@@ -41,10 +42,10 @@ export function TalkQuestion({ question, named = false, children, ref }) {
 }
 
 /** On to its page (href, if not as it is). second: where its title, beside this, is a link too (MoreLink) */
-export function TalkOnward({ talk, href = `/talks/${talk.id}`, label, second }) {
+export function TalkOnward({ talk, href = `/talks/${talk.id}`, label, second, className }) {
   return (
     <MoreLink
-      className="talk-onward"
+      className={cx('talk-onward', className)}
       href={href}
       second={second}
       label={

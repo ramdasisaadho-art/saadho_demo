@@ -16,7 +16,7 @@ import { unroll } from './unroll.js';
 import { useColumns } from './useColumns.js';
 import { useCutAt } from './useCutAt.js';
 import { useGrowingFilm } from './useGrowingFilm.js';
-import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
+import { useOpenRows } from '#components/rows/useOpenRows.js';
 import './cards-words.css';
 
 // More than this many questions, and the card shows the first of them and the way to all
@@ -47,7 +47,7 @@ const FIRST = 3;
  */
 export function CardsWords({ items: talks, lead, cell }) {
   const list = useRef(null);
-  const { open, turn } = useOpenTalks(talks);
+  const { open, turn } = useOpenRows(talks);
   const { flow, inTheWay } = useColumns(list);
   // What is open over a card whose film grows, and in its way
   const folds = useCallback(

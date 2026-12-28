@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { CardDrawer } from './still/CardDrawer.jsx';
-import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
+import { useOpenRows } from '#components/rows/useOpenRows.js';
 
 /**
  * The talks, one under another, each film whole on a sheet of paper that slides out from under it once one asks for more
@@ -11,7 +11,7 @@ import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
  */
 export function CardsDrawer({ items: talks, lead, cell }) {
   const list = useRef(null);
-  const { open, turn } = useOpenTalks(talks);
+  const { open, turn } = useOpenRows(talks);
   return (
     <TalkList className={CardDrawer.list} ref={list} lead={lead} cell={cell}>
       {talks.map((talk, i) => (

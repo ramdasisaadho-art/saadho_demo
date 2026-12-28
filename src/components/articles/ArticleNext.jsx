@@ -1,22 +1,27 @@
-import { arrives } from '#components/arrive/arrives.js';
+import { useMemo } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
+import { NextRows } from '#components/rows/NextRows.jsx';
+import { useOpenRows } from '#components/rows/useOpenRows.js';
 import { island } from '#lib/island.jsx';
-import { ArticlesGrid } from '#sections/Articles/ArticlesGrid.jsx';
+import { ArticleOpening } from './ArticleOpening.jsx';
 import './article-next.css';
 
-/** What comes after an article: those close to it, as the cards of the articles' page, and the way back to all.
+/** What comes after an article: those close to it, as rows that open where they stand, as after a talk, and the way back to all.
     articles, words, base: as ArticleHead.jsx */
 export function ArticleNext({ articles, words, base }) {
+  const rows = useMemo(() => articles.map(({ slug }) => ({ id: slug })), [articles]);
+  const { open, turn } = useOpenRows(rows);
   return (
-    <section className="article-next" aria-labelledby="next">
-      {articles.length > 0 && (
-        <>
-          <h2 className="article-next__name t-title-s" id="next" ref={arrives} data-yields>{words.article.next}</h2>
-          <ArticlesGrid articles={articles} words={words.card} isFirst={false} even />
-        </>
-      )}
-      <MoreLink className="article-next__all" label={words.article.back} href={base} />
-    </section>
+    <NextRows
+      // (t-body: the measure is so many of the body's letters)
+      className="article-next t-body"
+      name={words.article.next}
+      foot={<MoreLink className="next-rows__onward" label={words.article.back} href={base} />}
+    >
+      {articles.map((article) => (
+        <ArticleOpening key={article.slug} article={article} words={words.card[article.lang]} open={open.has(article.slug)} onTurn={turn} />
+      ))}
+    </NextRows>
   );
 }
 

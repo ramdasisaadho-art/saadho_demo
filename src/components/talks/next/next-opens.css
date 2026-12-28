@@ -1,21 +1,4 @@
-/* What comes after a talk, as rows that open (NextOpens.jsx) */
+/* What comes after a talk (NextOpens.jsx): a row that opens clears the film that stays, and what the words fade in under it (talk-page.css) */
 .next-opens {
-  container-type: inline-size;
-  /* On the words' edge */
-  width: var(--words-w);
-  margin: var(--part-space) auto 0;
-  /* A row that opens clears the film that stays, and what the words fade in under it (talk-page.css) */
   --row-clear: calc(var(--film-foot) + 20px);
-}
-
-.next-opens__name {
-  margin-bottom: var(--section-title-gap);
-  color: var(--clay-600);
-}
-
-/* Easy to meet with a finger */
-.next-opens__full {
-  align-items: center;
-  min-height: var(--tap);
-  margin-top: 4px;
 }

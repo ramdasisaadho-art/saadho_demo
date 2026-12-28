@@ -1,0 +1,13 @@
+/* A talk as a row that opens (TalkOpening.jsx): the sign on its film is there once the row is open */
+.talk-opening {
+  --sign-light: 0;
+}
+
+.talk-opening.is-open {
+  --sign-light: 1;
+}
+
+/* The row's cut has the corners. Up in the theater the film has its own (theater/inTopLayer.js) */
+.talk-opening .film {
+  border-radius: inherit;
+}

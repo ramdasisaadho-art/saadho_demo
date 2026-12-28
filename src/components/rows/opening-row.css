@@ -1,8 +1,9 @@
-/* A talk as a row that opens where it stands (OpeningRow.jsx), in a list that is a container for its width.
+/* A row that opens where it stands (OpeningRow.jsx), in a list that is a container for its width. Its picture is 16:9.
+   --face, how far across the picture the face is, or --left, how far along it the square is cut, both from 0 to 1, are its filler's to say.
    --row-clear: how far down the page's head reaches, where more stays there than the header */
 .opening-row {
   --row: 104px;
-  /* What of the film's width a row doesn't show */
+  /* What of the picture's width a row doesn't show */
   --cut: calc(var(--row) * 7 / 9);
   /* How much of that is at the left of it: the square has his face in its middle, as far as the picture goes */
   --left: calc((var(--face, 0.5) - 9 / 32) * 16 / 7);
@@ -19,21 +20,16 @@
   overflow-anchor: none;
 }
 
-/* In a row the film already has its whole shape, with only a square of it showing round the face, so
-   it can grow with its picture the same */
+/* In a row the picture already has its whole shape, with only a square of it showing round the face, so
+   it can grow and stay the same */
 .opening-row__film {
-  --sign-light: 0;
+  align-self: start;
   z-index: 1;
   width: calc(var(--row) * 16 / 9);
   margin-left: calc(var(--cut) * var(--left) * -1);
   clip-path: inset(0px calc(var(--cut) * (1 - var(--left))) 0px calc(var(--cut) * var(--left)) round 10px);
   /* The picture's own colour, until it comes up in it */
   background: var(--tint, var(--paper-3));
-}
-
-/* The cut has the corners. Up in the theater the film has its own (theater/inTopLayer.js) */
-.opening-row__film .film {
-  border-radius: inherit;
 }
 
 .opening-row__box[data-lifted] {
@@ -119,12 +115,23 @@
   margin-top: 8px;
 }
 
+/* Nothing opens it: what is told stands under its small line */
+@media (scripting: none) {
+  .opening-row .opening-row__more[hidden] {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+  }
+}
+
 .opening-row__summary {
   max-width: var(--measure);
   color: var(--ink-2);
 }
 
-.opening-row__more .talk-onward {
+.opening-row__more > .opening-row__onward {
+  align-items: center;
+  min-height: var(--tap);
   margin-top: -6px;
 }
 
@@ -135,7 +142,6 @@
 }
 
 .is-open .opening-row__film {
-  --sign-light: 1;
   width: 100%;
   margin-left: 0;
   clip-path: inset(0px 0px 0px 0px round 16px);
@@ -161,7 +167,7 @@
   }
 }
 
-/* On the way over to its talk's page (wayOver.js) the square is a box of its own and not a cut in the film: what the browser
+/* On the way over to its own page (talks/wayOver.js) the square is a box of its own and not a cut in the picture: what the browser
    carries is the box. It looks the same */
 .opening-row:not(.is-open) .opening-row__film[data-goes-over] {
   overflow: hidden;
@@ -171,7 +177,7 @@
   clip-path: none;
 }
 
-.opening-row:not(.is-open) .opening-row__film[data-goes-over] .film {
+.opening-row:not(.is-open) .opening-row__film[data-goes-over] .opening-row__box {
   width: calc(var(--row) * 16 / 9);
   margin-left: calc(var(--cut) * var(--left) * -1);
 }

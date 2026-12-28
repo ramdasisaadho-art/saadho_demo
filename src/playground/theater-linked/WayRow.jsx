@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import { OpeningRow } from '#components/talks/rows/OpeningRow.jsx';
+import { TalkOpening } from '#components/talks/rows/TalkOpening.jsx';
 import { isByKeys } from '#lib/links.js';
 import { afterTransitions } from '#lib/motion.js';
 import { words } from '../tools/shared/talks.js';
@@ -13,8 +13,8 @@ import { useStandIn } from '../tools/shared/theater/useStandIn.js';
 const LOOKS = 1300;
 
 /**
- * A linked talk's row as its page has it (OpeningRow), with a way into the theater. What the way is, is the version's: a function that
- * is given what is known here and returns what the row has room for (OpeningRow, `useWay`):
+ * A linked talk's row as its page has it (TalkOpening), with a way into the theater. What the way is, is the version's: a function that
+ * is given what is known here and returns what the row has room for (TalkOpening, `useWay`):
  *   { talk, film, pieces, isOpen, isOn, enter: onClick, way: a ref for the button that leads there }
  * One that goes in from the closed row comes back to the open one, its video playing. A talk without words has no way.
  * want: { isOpen, where: 'rest' | 'here' | 'theater', at, isHeld }: where a state of the piece wants it
@@ -135,7 +135,7 @@ export function WayRow({ talk, version, want, onGo }) {
   }
   return (
     <>
-      <OpeningRow talk={talk} open={isOpen} onTurn={turn} soon useWay={useWay} />
+      <TalkOpening talk={talk} open={isOpen} onTurn={turn} soon useWay={useWay} />
       {isUp && createPortal(<Theater {...{ talk, film, pieces, lift, sheet, place }} ref={ring} onLeave={leave} />, document.body)}
     </>
   );

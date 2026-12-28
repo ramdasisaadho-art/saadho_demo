@@ -1,6 +1,9 @@
 /* Three things on a thread (ShortThread.jsx). --bead-at: the middle of a bead, from the top of its words */
 .short-thread {
   --bead: 11px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: var(--short-side, center);
   text-align: start;
 }
 
@@ -18,7 +21,7 @@
   display: grid;
   gap: 14px;
   width: fit-content;
-  margin: 14px auto 0;
+  margin-top: 14px;
 }
 
 .short-thread__thing {
