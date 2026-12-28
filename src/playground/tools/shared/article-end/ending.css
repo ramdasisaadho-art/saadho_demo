@@ -2,8 +2,10 @@
 .ending {
   /* The letters of the article's text, whose width it keeps (article-text.css) */
   --type-body-size: var(--type-read-size);
-  max-width: var(--measure);
+  /* On the text's own edge, beside its margin (components/articles/look/margin.css) */
+  max-width: var(--pair, var(--measure));
   margin-inline: auto;
+  padding-left: var(--aside, 0px);
 }
 
 /* Quieter than the words, and as clear as elsewhere once one is near them */
