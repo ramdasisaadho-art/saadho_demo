@@ -51,9 +51,6 @@
   transform-origin: 50% 40%;
 }
 
-/* TODO(perf, mid): `mask-image` is on the hero photo whatever `--raise` is; with no lift it is `#000 100%, transparent`, a mask that does nothing but force the full-screen photo into
-   a render surface, which is then moved and scaled by hero-settle and by hero-drift while the page is scrolled. Set the mask only for the pages that ask for a lift (a class from the
-   content's `photo.lift`, as `.hero--lifted`), a guess to check in the profiler on the first screen of /programs/panchakshari. */
 .hero__img {
   position: absolute;
   inset: 0;

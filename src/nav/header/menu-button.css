@@ -26,7 +26,7 @@
 /* The ripple starts right here, so the icon turns to clay at once rather than with
    the rest of the header (which waits for the ripple to reach it) */
 .nav--menu .nav__burger {
-  transition: color 200ms var(--ease-tone);
+  transition: color var(--dur-quick) var(--ease-tone);
 }
 
 .nav__burger::before {
@@ -97,7 +97,7 @@
    appears where Sign in was */
 .nav--menu .nav__burger--close-only {
   transition:
-    color 200ms var(--ease-tone),
+    color var(--dur-quick) var(--ease-tone),
     opacity var(--tone-t);
 }
 

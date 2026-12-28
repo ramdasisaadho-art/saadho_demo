@@ -5,50 +5,32 @@ import { FactStrip } from '#components/FactStrip.jsx';
 // Keeps a line's place until there is something to say on it, so the words above don't move
 const TO_COME = '\u00a0';
 
-/* TODO(component, mid): the words of these four facts, the hours and “Link opens 7:30 AM IST” among them, are in the
-   code, so an editor can't change them (AGENTS.md 1). Put them in the content of the Satsang hero and pass them in. Words
-   are also in parts/CarouselControls.jsx (Previous, Next), Gallery/GalleryCards.jsx (Photo 1 of 9),
-   Mantra/MantraMandala.jsx (The syllables), footer/FooterLinks.jsx (Follow Saadho) and components/Avatar.jsx (Signed in).
-   */
 /**
- * The next Satsang as four facts (FactStrip):
+ * The next Satsang as four facts (FactStrip), as the page's `facts` say them of every Satsang, in this order:
  *   date      · countdown (or "The doors are open" / "Live now")
  *   time      · "Every Sunday" (or the viewer's own time, outside India)
  *   language  · the following Sunday's language, so the alternation reads naturally
  *   format    · when the link opens
- * Without a session (the built HTML, which is the same on every day) it says only what is true of
- * every Satsang.
+ * Without a session (the built HTML, which is the same on every day) it says only that.
+ * words: { facts, label, yourTime, noLanguage }: the page's, and what stands by a time of the viewer's own, and for
+ *        a language that isn't known yet
  * arrive and className pass through to FactStrip.
  */
-export function SatsangStrip({ session, following, status, now, ...strip }) {
+export function SatsangStrip({ words, session, following, status, now, ...strip }) {
   const zone = useViewerZone();
-  const facts = [
-    {
-      label: 'Next Satsang',
-      value: session ? formatDay(session.start) : 'Every Sunday',
-      sub: session ? formatWhen(session, status, now) : TO_COME,
-    },
-    {
-      label: 'Time',
-      value: '8:00 – 9:00 AM IST',
-      sub: session ? timeNote(session, zone) : TO_COME,
-    },
-    {
-      label: 'Language',
-      value: session ? (session.language ?? 'To be shared') : 'Hindi and English',
-      sub: session ? languageNote(following) : TO_COME,
-    },
-    {
-      label: 'Format',
-      value: 'Live · Online · Free',
-      sub: 'Link opens 7:30 AM IST',
-    },
-  ];
+  const [date, time, language, format] = words.facts;
+  const facts = session
+    ? [
+        { ...date, value: formatDay(session.start), sub: formatWhen(session, status, now) },
+        isIndia(zone) ? time : { ...time, sub: `${formatLocalStart(session.start, zone)}, ${words.yourTime}` },
+        {
+          ...language,
+          value: session.language ?? words.noLanguage,
+          sub: following.language ? `${following.language} on ${formatShortDay(following.start)}` : language.sub,
+        },
+        format,
+      ]
+    : [{ ...date, sub: TO_COME }, { ...time, sub: TO_COME }, { ...language, sub: TO_COME }, format];
 
-  return <FactStrip facts={facts} aria-label="Next Satsang" {...strip} />;
+  return <FactStrip facts={facts} aria-label={words.label} {...strip} />;
 }
-
-const timeNote = (session, zone) => (isIndia(zone) ? 'Every Sunday' : `${formatLocalStart(session.start, zone)}, your time`);
-
-const languageNote = (following) =>
-  following.language ? `${following.language} on ${formatShortDay(following.start)}` : 'Hindi and English alternate';

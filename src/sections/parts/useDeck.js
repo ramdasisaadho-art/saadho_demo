@@ -17,9 +17,9 @@ const WHOLE = 0.98;
  * rowRef:    the scrolling row
  * sheetsRef: its sheets, in order
  * count:     how many sheets there are (watched again when it changes)
- * Returns { shown: boolean[], ready, atStart, atEnd, step(dir), goTo(i) }: ready is false until the
- * sheets have been seen once (before that, atStart and atEnd say nothing), dir is -1 or 1; goTo
- * brings sheet i to the row's start, or as near as the row's end allows (a carousel's dots).
+ * Returns { shown: boolean[], controls, atStart, atEnd, goTo(i) }: goTo brings sheet i to the row's start, or as near as the row's
+ * end allows; controls: what stands under the row to leaf through it, as CarouselControls takes it, or null where the whole row is
+ * in view and there is nothing to leaf through.
  */
 export function useDeck(rowRef, sheetsRef, count) {
   const [ratios, setRatios] = useState([]);
@@ -64,12 +64,11 @@ export function useDeck(rowRef, sheetsRef, count) {
     [rowRef, sheetsRef],
   );
 
-  return {
-    shown: ratios.map((r) => r >= SHOWN),
-    ready: ratios.length > 0,
-    atStart: (ratios[0] ?? 1) >= WHOLE,
-    atEnd: (ratios[count - 1] ?? 1) >= WHOLE,
-    step,
-    goTo,
-  };
+  // Until the sheets have been seen once, neither end says anything
+  const isReady = ratios.length > 0;
+  const shown = ratios.map((r) => r >= SHOWN);
+  const atStart = (ratios[0] ?? 1) >= WHOLE;
+  const atEnd = (ratios[count - 1] ?? 1) >= WHOLE;
+  const controls = isReady && atStart && atEnd ? null : { isOn: (i) => shown[i], onStep: step, onGo: goTo, atStart, atEnd, pending: !isReady };
+  return { shown, controls, atStart, atEnd, goTo };
 }

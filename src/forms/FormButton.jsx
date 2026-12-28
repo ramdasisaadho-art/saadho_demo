@@ -2,12 +2,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '#components/Button.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+import { NEAR } from '#lib/near.js';
 
-// TODO(perf, mid): each button fetches its panel as soon as it is there, in the midst of the page's start, also at a talk's foot,
-// where few come: about 30 KB sent on /satsang and on every talk page, 20 of them the nine emblems (components/icons/Emblem.jsx). Fetch it as a hand or the
-// keyboard comes near the button, or as it comes into sight; a press that is faster is kept already (`pressed`).
-/* What each kind of form (its `kind` in content/forms) is drawn with: its panel, fetched once the
-   page is up so that a page only carries the forms it has, and the button the panel unfolds from,
+/* What each kind of form (its `kind` in content/forms) is drawn with: its panel, fetched as its button
+   comes near the screen so that a page only carries the forms one may open, and the button the panel unfolds from,
    which is part of its motion. */
 const KINDS = {
   // Clay, which becomes the panel's own button
@@ -42,6 +40,7 @@ export function FormButton({ form, label, when, link, column, onActiveChange, id
   const ownId = useId();
   const panelId = id ?? `${form.name}-panel${ownId}`;
   const { panel, button } = KINDS[form.kind];
+  const place = useRef(null);
   const words = useRef(null);
   const line = useRef(null);
   const sheet = useRef(null);
@@ -55,7 +54,13 @@ export function FormButton({ form, label, when, link, column, onActiveChange, id
   // If it can't be fetched (the connection dropped), the next press tries again
   const fetchPanel = () => panel().then((P) => setPanel(() => P), () => {});
   useEffect(() => {
-    fetchPanel();
+    const near = new IntersectionObserver(([{ isIntersecting }]) => {
+      if (!isIntersecting) return;
+      near.disconnect();
+      fetchPanel();
+    }, NEAR);
+    near.observe(place.current);
+    return () => near.disconnect();
   }, []);
 
   useEffect(() => {
@@ -85,12 +90,13 @@ export function FormButton({ form, label, when, link, column, onActiveChange, id
   return (
     <>
       {link && state === 'closed' ? (
-        <Button {...button} href={link.href}>
+        <Button {...button} ref={place} href={link.href}>
           {link.label}
         </Button>
       ) : (
         <Button
           {...button}
+          ref={place}
           labelRef={words}
           lineRef={line}
           onClick={open}
