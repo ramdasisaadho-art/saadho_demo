@@ -66,6 +66,8 @@ export default defineConfig({
   server: { port: 5170 },
   devToolbar: { enabled: false },
   fonts: FACES,
+  // How the pictures are made in the sizes they are seen at (src/lib/images.js says which)
+  image: { service: { entrypoint: './src/lib/imageService.js' } },
   // The words are shown as they are written: no quotes or dashes changed on the way
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   integrations: [react(), mdx(), studies()],

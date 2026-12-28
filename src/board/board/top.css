@@ -38,9 +38,20 @@
 }
 
 .top__back {
+  flex: none;
   color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .top__back:hover {
   color: var(--ink);
+}
+
+/* Where the tools and the way back don't both fit one line: the way back first, as over the tasks and the playground */
+@media (max-width: 30rem) {
+  .top__row--tools {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0;
+  }
 }

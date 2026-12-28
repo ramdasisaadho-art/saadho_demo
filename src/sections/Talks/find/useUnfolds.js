@@ -7,8 +7,8 @@ const AWAY = 140;
 /** What was opened stands at least this far from the edges of what it slides in, in px. */
 const CLEAR = 14;
 /** What comes beside those that go aside begins so many px before they are clear of it: they have gone those before it is light
-    enough to be seen, and the side isn't left empty for longer. */
-const SOONER = 34;
+    enough to be seen. */
+const SOONER = 10;
 
 /**
  * As one of several parts unfolds and another folds, what stands under them glides to its new place from where it is
@@ -27,7 +27,8 @@ const SOONER = 34;
  * Where all of it has room, that says `data-moves` meanwhile: its CSS cuts nothing off at its foot then.
  * The CSS of `whole` says --opens, the pace; and on what comes, --comes-from, where from; --comes, how long and how;
  * --comes-wait, ms at least before any; --comes-step, ms from one to the next in a line; and --comes-by, ms from one
- * group to the next (--nth). Turned on the way, all goes on from where it is. Reduced motion: light alone.
+ * group to the next (--nth). Where it says --by-frame: 1, what they stand on is drawn anew for each frame (its clip, its height), while an
+ * animation of `transform` runs ahead of that by itself, by a frame: so they are moved by --unfolds-x and --unfolds-y there, in one step with it. Turned on the way, all goes on from where it is. Reduced motion: light alone.
  */
 export function useUnfolds(whole, { follows, told }) {
   const last = useRef(told);
@@ -59,6 +60,8 @@ export function useUnfolds(whole, { follows, told }) {
     const still = prefersReducedMotion();
     const pace = paceOf(root, '--opens');
     const glide = { duration: still ? 0 : pace.ms, easing: pace.css };
+    const byFrame = getComputedStyle(root).getPropertyValue('--by-frame').trim() === '1';
+    const move = (el, x, y) => play(el, byFrame ? { '--unfolds-x': [`${x}px`, '0px'], '--unfolds-y': [`${y}px`, '0px'] } : { transform: [`translate(${x}px, ${y}px)`, 'none'] }, glide);
     const shifts = [...root.querySelectorAll('[data-shifts]')].filter((el) => was.sides.has(el)).map((el) => ({ el, x: was.sides.get(el).left - now.sides.get(el).left }));
     const by = new Map([...now.parts].map(([el, { said }]) => [el, (was.parts.get(el)?.said ?? said) - said]));
     const all = [...now.parts.keys()];
@@ -70,10 +73,12 @@ export function useUnfolds(whole, { follows, told }) {
       while (room && !was.parts.has(partOf(room))) room = room.parentElement.closest('[data-unfolds]');
       return room;
     };
+    /** How far a name reaches: the open one's sign comes after it */
+    const endOf = (el) => Math.max(...[el, ...(el.closest('[data-open]') ? el.children : [])].map((one) => one.getBoundingClientRect().right));
     /** How far the names have to have gone aside until they are clear of a room beside them: 0 to 1 */
     const clear = (room) => {
       const { left } = room.getBoundingClientRect();
-      return Math.max(0, ...shifts.filter(({ el, x }) => x > 0 && el.matches('[data-said]')).map(({ el, x }) => (now.sides.get(el).right + x - SOONER - left) / x));
+      return Math.max(0, ...shifts.filter(({ el, x }) => x > 0 && el.matches('[data-said]')).map(({ el, x }) => (endOf(el) + x - SOONER - left) / x));
     };
     const coming = [...root.querySelectorAll('[data-comes]')].filter((el) => el.offsetParent && !el.closest('[data-away]') && (was.light.get(el)?.goes ?? true));
     const rooms = [...root.querySelectorAll('[data-unfolds]')].filter((room) => room.offsetParent && was.parts.has(partOf(room)) && now.parts.has(partOf(room))).map((room) => {
@@ -100,15 +105,15 @@ export function useUnfolds(whole, { follows, told }) {
     const glides = [];
     if (was.under && now.under) {
       const [x, y] = [was.under.left - now.under.left, was.under.top - now.under.top];
-      if (Math.hypot(x, y) > 0.5) glides.push(play(follows.current, { transform: [`translate(${x}px, ${y}px)`, 'none'] }, glide));
+      if (Math.hypot(x, y) > 0.5) glides.push(move(follows.current, x, y));
     }
     for (const [el, y] of by) {
       // What is new comes with what it stands in
       if (!was.parts.has(el)) continue;
       const own = y - (by.get(el.parentElement.closest('[data-glides]')) ?? 0);
-      if (Math.abs(own) > 0.5) glides.push(play(el, { transform: [`translateY(${own}px)`, 'none'] }, glide));
+      if (Math.abs(own) > 0.5) glides.push(move(el, 0, own));
     }
-    for (const { el, x } of shifts) if (Math.abs(x) > 0.5) play(el, { translate: [`${x}px 0`, '0 0'] }, glide);
+    for (const { el, x } of shifts) if (Math.abs(x) > 0.5) move(el, x, 0);
     for (const { room, has, full, isBeside, lines } of rooms) {
       // What folds stays where it is seen, where its part's own line is higher or lower now
       const lower = was.open.has(room) && !full ? was.open.get(room) - under.get(room) : 0;

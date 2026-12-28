@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
+import { coverSizes, cutBy } from '#lib/coverSizes.js';
 import { useArrivals, useReducedMotion } from '#lib/hooks.js';
+import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
@@ -129,7 +131,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
                 )}
                 {/* Its painting, lit as it comes into view. Fetched with the page, after what matters
                     first: small, and never late, however fast the reader comes back up to it */}
-                {m.backdrop && <NightPainting className="flow-scenes__scene" backdrop={m.backdrop} eager fetchPriority="low" />}
+                {m.backdrop && <NightPainting className="flow-scenes__scene" backdrop={m.backdrop} sizes="(min-width: 48rem) 42rem, clamp(34rem, 150vw, 44rem)" eager fetchPriority="low" />}
                 {m.photos.length > 0 && <Photos photos={m.photos} arrived={i < reached} mark={walk.mark(i)} />}
               </li>
             );
@@ -147,6 +149,8 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
 function Dawn({ backdrop, sunrise }) {
   const ref = useRef(null);
   const sun = useSunrise(ref, sunrise);
+  // Both the same, so that one picture does for both
+  const sizing = { sizes: backdrop.srcSet && coverSizes(backdrop, '100vw', '26rem'), srcSet: backdrop.srcSet };
   return (
     <div
       ref={ref}
@@ -163,12 +167,13 @@ function Dawn({ backdrop, sunrise }) {
         ...(backdrop.width && { '--dawn-shape': backdrop.height / backdrop.width }),
       }}
     >
-      <img className="flow-scenes__daybreak" src={backdrop.src} alt="" fetchPriority="low" decoding="async" />
+      <img ref={litWhenLoaded} className="flow-scenes__daybreak" {...sizing} src={backdrop.src} alt="" fetchPriority="low" decoding="async" />
       {sunrise && (
         <>
           <span className="flow-scenes__night" />
           <img
             className="flow-scenes__daybreak flow-scenes__daybreak--fold"
+            {...sizing}
             src={backdrop.src}
             alt=""
             fetchPriority="low"
@@ -181,9 +186,17 @@ function Dawn({ backdrop, sunrise }) {
   );
 }
 
+/** How wide the k-th of a moment's photographs is drawn: one alone, and the first of three, are the large ones (flow-scenes.css). They stand
+    square, so a wide one is cut at its sides. */
+const sizesOf = (photo, count, k) => {
+  const [wide, narrow] = count === 1 ? [24, 10] : count === 3 && k === 0 ? [24, 18] : [15, 10];
+  const cut = cutBy(photo, 1);
+  return `(min-width: 48rem) ${wide * cut}rem, ${narrow * cut}rem`;
+};
+
 /** A moment's photographs, small, in one frame under its words or across from them: one,
     two side by side, or three with the first across the top. They come up with their moment, or
-    are there at once when it was reached unseen. */
+    are there at once when it was reached unseen; one still on its way then, once it is there. */
 function Photos({ photos, arrived, mark }) {
   return (
     <div
@@ -193,6 +206,9 @@ function Photos({ photos, arrived, mark }) {
       {photos.map((p, k) => (
         <img
           key={k}
+          ref={litWhenLoaded}
+          sizes={p.srcSet && sizesOf(p, photos.length, k)}
+          srcSet={p.srcSet}
           src={p.src}
           alt={p.alt}
           width={p.width}

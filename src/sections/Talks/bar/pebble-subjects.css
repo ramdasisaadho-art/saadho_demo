@@ -1,6 +1,8 @@
 /* The pebble grown into every subject (PebbleSubjects.jsx) */
 .pebble-subjects {
   --opens: var(--pace);
+  /* The paper is a clip */
+  --by-frame: 1;
 }
 
 .pebble-subjects__places {
@@ -35,6 +37,8 @@
 
 .pebble-subjects__foot {
   --comes: 260ms;
+  /* It goes with what unfolds over it (useUnfolds) */
+  transform: translate(var(--unfolds-x), var(--unfolds-y));
   flex: none;
   width: max-content;
   padding: 0 var(--pad) 8px;

@@ -44,7 +44,7 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
           ))}
         </div>
       )}
-      {backdrop && <NightPainting className="prose-shrine__painting" backdrop={backdrop} />}
+      {backdrop && <NightPainting className="prose-shrine__painting" backdrop={backdrop} sizes="clamp(700px, 100vw, 1400px)" />}
       {quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} />}
     </Section>
   );

@@ -1,6 +1,6 @@
 ---
 import { readSection } from '#lib/readSection.js';
-import opening from '#sections/Hero/opening.js?raw';
+import Opening from '#sections/Hero/Opening.astro';
 import SatsangHero from './SatsangHero.jsx';
 import { satsangHero } from './satsang-hero.js';
 
@@ -9,6 +9,5 @@ const Study = Astro.locals.study;
 ---
 
 <div class="page-part">
-  {Study ? <Study kind={satsangHero} design={design} content={content} /> : <SatsangHero client:load {...props} />}
-  {!Study && <script is:inline data-completed set:html={opening} />}
+  {Study ? <Study kind={satsangHero} design={design} content={content} /> : <Opening completed><SatsangHero client:load {...props} /></Opening>}
 </div>

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { island } from '#lib/island.jsx';
 import { useViewerZone } from '#lib/viewerZone.js';
+import { arrives } from '#components/arrive/arrives.js';
 import { Tabs } from '#components/Tabs.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
@@ -16,7 +17,8 @@ import './schedule-days.css';
  * The schedule, led by its days: a stroke under its title, the batches, chosen with tabs, and the
  * chosen one's sessions in the order their days come, each a few lines between hairlines: the day
  * of the sadhana it is (`day`, a small label), its days, its time (the viewer's own first where it
- * differs, ScheduleTime), what it is and, where there is one, what happens (`text`). Then the link
+ * differs, ScheduleTime), what it is and, where there is one, what happens (`text`). They arrive one after
+ * another as one scrolls down to them (arrives). Then the link
  * to the batch's own time, the call and its note.
  */
 export function ScheduleDays({ id, eyebrow, title, titleEm, zone, batches, batchesLabel, notes, cta, note }) {
@@ -33,7 +35,7 @@ export function ScheduleDays({ id, eyebrow, title, titleEm, zone, batches, batch
       <Tabs label={batchesLabel} items={batches} value={batch.id} onChange={choose}>
         <ol className="schedule-days__list">
           {sessions.map((s, i) => (
-            <li key={i} className="schedule-days__row">
+            <li key={i} ref={arrives} className="schedule-days__row">
               {s.day && <p className="schedule-days__day t-label">{s.day}</p>}
               <p className="schedule-days__when t-heading">{formatDays(s.on)}</p>
               <ScheduleTime className="schedule-days__time" session={s} zone={zone} />

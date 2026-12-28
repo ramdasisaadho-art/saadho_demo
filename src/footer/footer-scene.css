@@ -7,10 +7,13 @@
   overflow: hidden;
   pointer-events: none;
   user-select: none;
+  /* It comes up by its light once both layers are there; none of it is seen before, and what was is gone at once */
+  transition: opacity var(--dur-bloom) var(--ease-tone);
 }
 
 .footer-scene.is-coming {
-  visibility: hidden;
+  opacity: 0;
+  transition: none;
 }
 
 .footer-scene__layer {

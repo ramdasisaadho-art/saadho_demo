@@ -1,4 +1,6 @@
 import { cx } from '#lib/cx.js';
+import { coverSizes } from '#lib/coverSizes.js';
+import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
 import { headingId } from './SectionHead.jsx';
 import './section.css';
 
@@ -51,7 +53,7 @@ export function Section({ id, surface = 'paper', column = true, foot, runsOn = f
       data-nav={surface === 'night' ? 'dark' : undefined}
     >
       {/* Fetched with the page at low priority, so it is never late, however fast the reader comes to it */}
-      {foot && <img className="program-section__foot" src={foot.src} alt="" fetchPriority="low" decoding="async" aria-hidden="true" />}
+      {foot && <img ref={litWhenLoaded} className="program-section__foot" sizes={foot.srcSet && coverSizes(foot, '100vw', '100vh')} srcSet={foot.srcSet} src={foot.src} alt="" fetchPriority="low" decoding="async" aria-hidden="true" />}
       <div className="container">
         <div className={cx('program-section__body', column && 'program-section__body--column')}>{children}</div>
       </div>

@@ -47,7 +47,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 - No component asks which page it is on, or tests for a particular key or label. If it needs to know
   something, the content says it.
 - A page names its own look: `theme` and `marks` in its front matter, `design` on each section.
-- An image is used by its name in `assets/images.yaml`, which also holds its alt text and framing.
+- An image is used by its name in `assets/images.yaml`, which also holds its alt text and framing. The page is sent AVIFs made from it, in several
+  widths (`src/lib/images.js`): its `<img>` takes `srcSet` as well as `src`, and says in `sizes` how wide the picture is drawn (`src/lib/coverSizes.js`).
 - Approved wording is never changed in passing, typographic marks included.
 
 ### 2. React for the parts, Astro for the pages
@@ -136,7 +137,7 @@ from `images.yaml`; decoration has none.
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`).
-While you work (`make dev`) three words stand low in a corner of every page, `Studies`, `Playground` and `Tasks`: the ways there.
+While you work (`make dev`) four words stand low in a corner of every page, `Studies`, `Playground`, `Board` and `Tasks`: the ways there. The number of what waits for the owner stands at `Board`. The heads of `/playground`, `/board` and `/tasks` lead to one another by the same three words (`src/studies/toolWays.js`, `playground/tools/ToolLinks.jsx`).
 
 - **The panel:** Studies opens it: one line for everything that can be changed on this page, in the page's order and in
   plain words (`src/studies/parts.js` has the names), with what is chosen, in gold where it isn't the page's own. On the

@@ -23,6 +23,8 @@ const CLOSE = 48;
 const SAME = 6;
 /** The last way of saying less that says "Every subject", and what is chosen with its ×. */
 const WHOLE = 2;
+/** What moves of an open paper, its shadow and its ×. */
+const MOVES = ['clip-path', 'left', 'right', 'width', 'height'];
 /** The widest it is ever at rest, in px: it hangs in the header's middle, and is no second row of links. */
 const MOST = 720;
 
@@ -76,15 +78,21 @@ function opened(at, { open, was, page, shade }) {
   // What is on it is as wide in both shapes, and stands still: the smaller paper shows the middle of it
   const small = !isPhone && on.querySelector('[data-small]') ? fit(SMALL[open], SMALL[open], before?.small) : null;
   const beside = small ? (broad - small) / 2 : 0;
-  if (!before) page.style.transition = 'none';
-  put(page, { w: broad, in: beside, l: (width - broad) / 2 + beside, room: roomUnder(t, edge) });
-  if (!before) {
-    page.getBoundingClientRect();
-    page.style.transition = '';
-  }
+  put(page, { w: broad, room: roomUnder(t, edge) });
   const paper = small ?? broad;
   const l = (width - paper) / 2;
   const high = on.offsetHeight;
+  const place = { in: beside, l: (width - broad) / 2 + beside };
+  if (!before) {
+    page.style.transition = 'none';
+    put(page, place);
+    page.getBoundingClientRect();
+    page.style.transition = '';
+  } else {
+    // Turned midway it goes back at the full pace, as the words on it do (useUnfolds): a transition by itself would hurry
+    if (before.paper !== paper || before.high !== high) holdAsSeen([page.parentElement, shade, close]);
+    put(page, place);
+  }
   put(shade, { l, t, w: paper, h: high });
   const words = from.map((x) => start + x);
   return {
@@ -93,8 +101,21 @@ function opened(at, { open, was, page, shade }) {
     widens: Boolean(before),
     pebble: { l, t, h: high, right: l, r: 24, ...sign(start) },
     words,
-    kept: { open, width, stand: words, w: broad, small: small ?? before?.small },
+    kept: { open, width, stand: words, w: broad, small: small ?? before?.small, paper, high },
   };
+}
+
+/** Each of these that is on its way stands where it is seen just now, and what it is given next begins there. */
+function holdAsSeen(parts) {
+  const held = parts.flatMap((el) => {
+    const css = getComputedStyle(el);
+    const looks = el.getAnimations().filter(({ transitionProperty }) => MOVES.includes(transitionProperty)).map(({ transitionProperty: name }) => [name, css.getPropertyValue(name)]);
+    return looks.length ? [{ el, css, looks }] : [];
+  });
+  held.forEach(({ el, looks }) => looks.forEach(([name, value]) => el.style.setProperty(name, value)));
+  // Asked for, it is so: a transition ends where it is given the very place it has come to
+  held.forEach(({ css, looks }) => looks.forEach(([name]) => css.getPropertyValue(name)));
+  held.forEach(({ el, looks }) => looks.forEach(([name]) => el.style.removeProperty(name)));
 }
 
 const put = (el, values) => Object.entries(values).forEach(([name, px]) => el.style.setProperty(`--${name}`, `${Math.round(px)}px`));
@@ -194,7 +215,9 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
     };
     const grown = new ResizeObserver(soon);
     grown.observe(written);
-    if (page) grown.observe(page.firstElementChild);
+    // In the same frame as the words on it, so that they go down together
+    const higher = new ResizeObserver(measure);
+    if (page) higher.observe(page.firstElementChild);
     // They say something else, or have their letters now. That they say less by this itself is no news
     const words = new ResizeObserver(() => row.isKnown() || anew());
     row.ones().forEach((one) => words.observe(one));
@@ -207,7 +230,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
     window.visualViewport.addEventListener('resize', soon);
     return () => {
       cancelAnimationFrame(frame);
-      [grown, words, shape, layout].forEach((one) => one.disconnect());
+      [grown, higher, words, shape, layout].forEach((one) => one.disconnect());
       window.removeEventListener('resize', anew);
       window.visualViewport.removeEventListener('resize', soon);
     };

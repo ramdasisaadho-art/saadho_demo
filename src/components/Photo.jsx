@@ -1,4 +1,5 @@
 import { cx } from '#lib/cx.js';
+import { litWhenLoaded } from './arrive/litWhenLoaded.js';
 import { PenIcon } from './icons/PenIcon.jsx';
 import './photo.css';
 
@@ -6,13 +7,18 @@ import './photo.css';
  * A photo, or a labelled placeholder that says which photo belongs here.
  * `photo` is a photo as photoNamed gives it (lib/images.js): its size (`width`,
  * `height`), when it has one, goes on the <img>, so the browser keeps its shape while it loads.
- * eager: fetched with the page. fetchPriority: 'high' for the one a page is seen by.
+ * sizes: how wide it is drawn, for the browser to choose by (lib/coverSizes.js).
+ * It comes up by its light once it is there, out of what its place is painted with (litWhenLoaded).
+ * eager: fetched with the page, and nothing holds it back. fetchPriority: 'high' for the one a page is seen by.
  */
-export function Photo({ photo, className, style, eager = false, fetchPriority }) {
+export function Photo({ photo, sizes, className, style, eager = false, fetchPriority }) {
   if (photo?.src) {
     return (
       <img
+        ref={eager ? undefined : litWhenLoaded}
         className={cx('photo', className)}
+        sizes={photo.srcSet && sizes}
+        srcSet={photo.srcSet}
         src={photo.src}
         alt={photo.alt ?? ''}
         width={photo.width}

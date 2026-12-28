@@ -1,10 +1,10 @@
 /* =========================================================
    A page's opening (PageHero.jsx): one full screen, the photo edge to edge, the words on its dark fades.
-   Arriving: the photo settles slowly out of a little closeness while the title's words
-   come into focus one after another, then the byline and the lede, the calls one by one,
-   the facts' hairline drawn and the facts. One thing at a time, in reading order;
-   everything is readable by about 3s. If the photo or the title's font is late, the first
-   frame holds (briefly, opening.js) so no word arrives before the scene it belongs to.
+   Arriving: the title's words come into focus one after another, then the byline and the
+   lede, the calls one by one, the facts' hairline drawn and the facts. One thing at a time, in
+   reading order, on the hero's own dark; everything is readable by about 2s. The photo comes up
+   behind them by its light as soon as the whole of it is there (opening.js), at once if it is
+   there already, and settles slowly out of a little closeness.
    Scrolling away (where scroll timelines exist): the photo drifts down at about a third
    of the page's speed and eases in a little. Nothing is pinned.
    Reduced motion: the arrivals are keyframe plays, which end at once (base.css), and
@@ -14,14 +14,14 @@
 .hero {
   /* Its choreography: when each part arrives */
   --settle: 9s;          /* the photo settling, like breath slowing down */
-  --words-at: 0.2s;      /* the title's first word… */
+  --words-at: 0s;        /* the title's first word… */
   --word-step: 0.1s;     /* …and each next one */
-  --byline-at: 0.45s;
-  --lede-at: 0.6s;
-  --calls-at: 0.85s;     /* the first call; each next a moment after */
+  --byline-at: 0.25s;
+  --lede-at: 0.4s;
+  --calls-at: 0.65s;     /* the first call; each next a moment after */
   --call-step: 0.1s;
-  --facts-at: 1.15s;     /* the hairline drawn, then the facts (FactStrip); timed for two calls */
-  /* Every arrival holds its first frame while the opening waits (data-opening, opening.js);
+  --facts-at: 0.95s;     /* the hairline drawn, then the facts (FactStrip); timed for two calls */
+  /* The words hold their first frame while they wait for their letters (data-opening, opening.js);
      the facts read it too */
   --arrive-play: running;
 
@@ -36,8 +36,13 @@
   color: var(--on-dark);
 }
 
-:where([data-opening='waiting']) .hero {
+:where([data-opening~='words'], [data-opening~='place']) .hero {
   --arrive-play: paused;
+}
+
+/* They may still be moved by what comes under them */
+:where([data-opening~='place']) .hero__copy {
+  opacity: 0;
 }
 
 /* ---------- The scene ---------- */
@@ -49,6 +54,13 @@
   inset: 0;
   z-index: -2;
   transform-origin: 50% 40%;
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* The photo is still on its way: none of it is seen, and what was is gone at once */
+:where([data-opening~='scene']) .hero__media {
+  opacity: 0;
+  transition: none;
 }
 
 .hero__img {
@@ -64,7 +76,10 @@
   translate: 0 calc(var(--raise, 0) * -100%);
   mask-image: linear-gradient(#000 calc(100% - var(--raise, 0) * 300%), transparent);
   animation: hero-settle var(--settle) var(--ease) both;
-  animation-play-state: var(--arrive-play);
+}
+
+:where([data-opening~='scene']) .hero__img {
+  animation-play-state: paused;
 }
 
 /* Out of a little closeness and a little dim, as a breath slows */
@@ -215,12 +230,19 @@
 
 .hero__strip {
   --arrive: var(--facts-at);
+  transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-/* A word comes into focus: out of a soft blur, rising a little */
+/* Not complete yet (opening.js). Nearly always they are before it is their turn, and nobody sees this */
+:where([data-opening~='facts']) .hero__strip {
+  opacity: 0;
+}
+
+/* A word comes into focus: out of a soft blur, rising a little. It is there from the first moment, faint in the dark,
+   so the page is never without its name */
 @keyframes hero-focus {
   from {
-    opacity: 0;
+    opacity: 0.3;
     filter: blur(8px);
     transform: translateY(calc(0.16em * var(--motion)));
   }

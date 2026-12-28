@@ -11,7 +11,7 @@ export const stillOf = ({ id }) => `/talks/stills/${id}.avif`;
  * half the screen wide or more, and over the film that plays in its place (data-nav="picture", lib/marksUnder.js).
  * square: on a narrow screen, the one cut square round the face, for a row; wide, it is whole
  * done:   how much of the film has been watched, in %, as a line along its foot
- * soon:   it is on screen as the page opens, so it doesn't wait to be near
+ * soon:   it is on screen as the page opens, so it doesn't wait to be near; 'first': it is what the page is seen by, and is fetched before all else
  * children: what lies on it
  */
 export function TalkStill({ talk, square = false, done, soon = false, className, children }) {
@@ -25,7 +25,14 @@ export function TalkStill({ talk, square = false, done, soon = false, className,
     >
       <picture>
         {square && <source media="(min-width: 1024px)" srcSet={wide} />}
-        <img ref={soon ? undefined : litWhenLoaded} src={square ? `/talks/stills/${talk.id}-square.avif` : wide} alt="" loading={soon ? undefined : 'lazy'} decoding="async" />
+        <img
+          ref={soon ? undefined : litWhenLoaded}
+          src={square ? `/talks/stills/${talk.id}-square.avif` : wide}
+          alt=""
+          loading={soon ? undefined : 'lazy'}
+          fetchPriority={soon === 'first' ? 'high' : undefined}
+          decoding="async"
+        />
       </picture>
       {children}
     </span>
