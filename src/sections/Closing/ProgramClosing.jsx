@@ -17,7 +17,7 @@ import './program-closing.css';
  * light it (ClosingMark: the flame put down in gold, its light coming up around it);
  * without either this is the plain call.
  *
- * text, note?, cta?: as ClosingCall; painting?: { src, alt?, width?, height?, blank? } (paintingNamed,
+ * text, note?, cta?: as ClosingCall; painting?: { src, srcSet?, alt?, width?, height?, blank? } (paintingNamed,
  * lib/images.js; `blank` is its paper above and below its subject, as shares of its height: the
  * close takes it back so the subject sits --icon-gap-above and -below from what is round it); mark?: 'dot' | 'drop' | 'flame' (icons/Ornament), drawn when there is no painting.
  */
@@ -30,6 +30,9 @@ export function ProgramClosing({ painting, mark, ...call }) {
       <img
         className={cx('program-closing__painting', lit && 'is-lit')}
         src={painting.src}
+        srcSet={painting.srcSet}
+        // --closing-w: 40rem, or the column
+        sizes="min(40rem, 100vw)"
         alt={painting.alt ?? ''}
         width={painting.width}
         height={painting.height}

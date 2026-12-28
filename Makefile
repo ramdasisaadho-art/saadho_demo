@@ -12,6 +12,9 @@ PORT         ?= 5170
 PREVIEW_PORT ?= 5175
 P            ?=
 WITH         ?=
+# React as visitors get it, so that what moves is as smooth as on the finished pages; `make dev LIGHT=` is React's own
+# development build, which swaps a saved component in its place and says at length what is wrong (astro.config.mjs)
+LIGHT        ?= 1
 OPEN         := open $(if $(WITH),-a "$(WITH)")
 
 ASTRO := node_modules/.bin/astro
@@ -27,6 +30,7 @@ help:
 	@echo "Saadho: make <name>"
 	@echo
 	@printf '  %-16s %s\n' dev 'Run the site and open it. It updates as you edit'
+	@printf '  %-16s %s\n' 'dev LIGHT=' 'The same with all that React says of mistakes; slower (make stop first)'
 	@printf '  %-16s %s\n' mahashivratri 'Open the Mahashivratri page'
 	@printf '  %-16s %s\n' naad 'Open the Panchakshari Naad Sadhana page'
 	@printf '  %-16s %s\n' satsang 'Open the Satsang page (a draft)'
@@ -58,7 +62,7 @@ node_modules/.installed: package.json package-lock.json
 
 .PHONY: server
 server: node_modules/.installed
-	@$(ASTRO) dev --background --port $(PORT) >/dev/null || { $(ASTRO) dev logs; exit 1; }
+	@LIGHT=$(LIGHT) $(ASTRO) dev --background --port $(PORT) >/dev/null || { $(ASTRO) dev logs; exit 1; }
 
 dev: server
 	@echo "Running at $(SITE)   (make stop ends it, make logs shows what it says)"

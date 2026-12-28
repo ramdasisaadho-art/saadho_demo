@@ -1,0 +1,26 @@
+/* The footer's painting (FooterScene.jsx): as tall as --scene-h, which the footer sets; cropped at the sides to the hall. Its layers
+   share one cell of a grid: nothing here is positioned, for the footer's words rise onto the painting's foot and lie over it. */
+.footer-scene {
+  display: grid;
+  grid-template: 100% / 100%;
+  height: var(--scene-h);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-scene.is-coming {
+  visibility: hidden;
+}
+
+.footer-scene__layer {
+  display: contents;
+}
+
+.footer-scene__picture {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 71% 50%; /* the hall */
+}
