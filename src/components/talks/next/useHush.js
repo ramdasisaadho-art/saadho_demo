@@ -3,7 +3,7 @@ import { isPlainClick } from '#lib/links.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { isTheater } from '#lib/talks/theaterMark.js';
 import { keepTheater } from '../read/sheet/fromTheater.js';
-import { letBecomeFilm } from './letBecomeFilm.js';
+import { letGoOver } from '../wayOver.js';
 
 /**
  * What script does for the silence after a film (its times are the CSS's own):
@@ -53,7 +53,7 @@ export function useHush(next, grown) {
     if (prefersReducedMotion()) return;
     e.preventDefault();
     const { fills, about = fills, closer = {}, looks } = grown;
-    const { href } = e.currentTarget;
+    const { href, pathname } = e.currentTarget;
     const how = { duration: ms('--dur-unfold'), easing: token('--ease-unfold'), fill: 'forwards' };
     const place = root.current.getBoundingClientRect();
     const picture = root.current.querySelector(fills);
@@ -77,7 +77,7 @@ export function useHush(next, grown) {
       ),
     ];
     Promise.all(growing.current.map((one) => one.finished)).then(() => {
-      letBecomeFilm(picture);
+      letGoOver(picture, pathname);
       window.location.assign(href);
     }, () => {});
   };
