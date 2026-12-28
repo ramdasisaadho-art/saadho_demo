@@ -43,6 +43,22 @@
   flex: none;
 }
 
+/* As the page opens they come one by one, from the left, each with its piece of the thread (find-daybreak.css) */
+.bead-row__one,
+.bead-row__beads::before,
+.bead-row__beads::after {
+  animation: var(--opens, none) var(--dur-slow) var(--ease-calm) calc(var(--tags-at, 0s) + var(--i, 0) * var(--tag-step, 0s)) backwards;
+}
+
+.bead-row__beads::after {
+  --i: 6;
+}
+
+/* One that comes later has a way of its own (useLastComes.js) */
+.bead-room[data-goes] .bead-row__last {
+  animation: none;
+}
+
 .bead-row__one > .bead {
   pointer-events: auto;
 }
