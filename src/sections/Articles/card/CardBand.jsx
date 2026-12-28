@@ -3,9 +3,9 @@ import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject
 import { useBand } from './useBand.js';
 import './card-band.css';
 
-/** What a photo is of, as its framing says (assets/images.yaml, position): how far across it, and how far down, from 0 to 1. */
-const seenIn = ({ position = '50% 50%' } = {}) => {
-  const [x, y] = position.split(' ').map((part) => parseFloat(part) / 100);
+/** What stays of a photo in the band, as its framing says (assets/images.yaml, band, else position): how far across it, and how far down, from 0 to 1. */
+const seenIn = ({ position = '50% 50%', band = position } = {}) => {
+  const [x, y] = band.split(' ').map((part) => parseFloat(part) / 100);
   return { '--photo-x': x, '--photo-y': y };
 };
 

@@ -63,6 +63,7 @@ export const image = z.strictObject({
   alt: z.string().optional(),
   position: share.optional(),
   positionNarrow: share.optional(),
+  band: share.optional(),
   focus: share.optional(),
   width: z.number().positive().optional(),
   height: z.number().positive().optional(),

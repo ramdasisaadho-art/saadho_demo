@@ -4,6 +4,8 @@
 #                 and have none
 #   position      how it is framed when it is cropped (across, then down);
 #                 positionNarrow on phones and tablets
+#   band          the same for the low band an open article's card leaves of it (down), and the large card's
+#                 narrow one (across), where `position` would cut a head: what is to be seen in it
 #   focus         where its subject is, when that isn't the centre
 #   width, height its size; read from the file where it isn't said
 #   lift          (the hero) how far it slides up, as a share of the screen; liftNarrow on phones
@@ -29,6 +31,7 @@ receiving:
   file: photos/receiving.jpg
   alt: 'Gurudev with folded hands and eyes closed'
   position: '50% 30%'
+  band: '63% 14%'
   positionNarrow: '56% 100%'
 
 satsang-hero:
@@ -49,6 +52,7 @@ inner-preparation:
   width: 1200
   height: 800
   position: '45% 50%'
+  band: '41% 22%'
 
 flow-abhishekam:
   file: photos/flow/abhishekam.jpg
@@ -150,6 +154,7 @@ nav-teachings:
   file: photos/nav-teachings.jpg
   alt: 'Books by Gurudev, an open book on a stand, lamp light'
   position: '40% 65%'
+  band: '48% 82%'
   focus: '50% 60%'
 
 # ---------- Photographs of the articles (the library) ----------
@@ -158,6 +163,7 @@ article-pitru-paksha:
   file: articles/pitru-paksha-mahalaya-amavasya.jpg
   alt: 'Gurudev Sri Anish making an offering into a small sacred fire at the Mahalaya Amavasya yagna, with others sitting close around him'
   position: '70% 35%'
+  band: '70% 18%'
 
 article-meditation:
   file: articles/is-meditation-thoughtless-state.jpg
@@ -168,11 +174,13 @@ article-monkey-mind:
   file: articles/taming-the-monkey-mind-hindi.jpg
   alt: 'Gurudev Sri Anish seated in a bright room, speaking into a microphone with one hand open'
   position: '62% 28%'
+  band: '73% 8%'
 
 article-vivekananda:
   file: articles/swami-vivekananda-a-young-man-of-30-years-and-130-years-of-impact.jpg
   alt: 'A coloured portrait of Swami Vivekananda in an orange turban and a red coat, against a deep red background'
   position: '59% 35%'
+  band: '70% 35%'
 
 article-full-moon:
   file: articles/a-profound-lesson-from-full-moon-journey-towards-spiritual-completion.jpeg
@@ -183,21 +191,25 @@ article-guru-purnima:
   file: articles/guru-purnima-celebrating-the-great-bhartiya-spiritual-tradition.jpg
   alt: 'A clay sculpture of a bearded teacher and two young disciples seated with manuscripts in a small, softly lit hut'
   position: '45% 45%'
+  band: '12% 14%'
 
 article-kabir:
   file: articles/becoming-the-perfect-master.jpg
   alt: 'An illustrated portrait of Sant Kabir with a peacock feather in his red turban, a white beard and lowered eyes'
   position: '55% 40%'
+  band: '52% 46%'
 
 article-mothers-day:
   file: articles/mothers-day-from-the-church-to-a-flourishing-business.jpg
   alt: 'A mother, in silhouette, lifts her small child high against a golden sunset over the sea'
   position: '35% 40%'
+  band: '25% 20%'
 
 article-board-room-himalayas:
   file: articles/sri-anish-a-journey-from-the-board-room-to-the-himalayas-and-back.jpg
   alt: 'Gurudev Sri Anish speaking with a hand raised, a microphone before him and a bright orange curtain behind'
   position: '43% 30%'
+  band: '48% 8%'
 
 article-mad-man:
   file: articles/lessons-i-learnt-from-a-mad-man.jpg
@@ -208,6 +220,7 @@ article-ocean:
   file: articles/profound-life-lessons-i-learnt-from-the-ocean.jpg
   alt: 'A person in cream clothes sits on dark rocks at the edge of the sea, looking out at the waves under a hazy sun'
   position: '82% 60%'
+  band: '95% 60%'
 
 article-fear:
   file: articles/fear-can-make-things-worse.jpg
@@ -224,6 +237,7 @@ article-ancestors:
 article-nature:
   file: articles/lessons-from-a-virus.jpg
   alt: 'A painting of the ashram’s round pavilion among autumn trees, green hills and snow-covered mountains behind it'
+  band: '74% 72%'
 
 # ---------- Paintings: decorative, behind or above the words ----------
 
