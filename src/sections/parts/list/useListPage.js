@@ -31,7 +31,7 @@ const areWhole = () => WHOLE;
  *        list has the page's whole width (wide), or stays while nothing is typed (keepsList)
  * Tags:  the head's ways to subjects, which may say that the head stays as it is with one chosen (stays)
  * Cards: the list's design, which may say how many are enough at a time (phoneStep), that it needs the
- *        texts (needsTexts), and that the newest stands as the others do (allAlike)
+ *        texts (needsTexts), and that the first stands as the others do (allAlike)
  * More:  the design of the way through it, which may say that it goes to a time (more/README.md)
  * Bar:   what stays at hand, which may say that the years open from it (Bar.opensYears)
  * Returns { head, list, found, context }: what the head is given (find/README.md), what the list is,
@@ -62,11 +62,11 @@ export function useListPage({
   const from = jumps ? choice.from : null;
   const at = on ? startAt(on, from) : 0;
   const total = on ? on.length : built.total;
-  // One more where the newest takes a whole row, one fewer where the head has a place in it, so the rows
+  // One more where the first takes a whole row, one fewer where the head has a place in it, so the rows
   // are whole
   const compact = useMediaQuery(NAV_COMPACT);
   // On a phone they stand in one column, and there are as many as it asks for
-  const large = !narrowed && !(oneColumn && Cards.phoneStep) && !Cards.allAlike;
+  const large = !(oneColumn && Cards.phoneStep) && !Cards.allAlike;
   const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
   const listed = (on ?? built.items).slice(part.first, part.end);
   // Nobody has asked for another list than the page was built with
@@ -77,6 +77,8 @@ export function useListPage({
     return isBuilts && !from ? built.times : [];
   }, [jumps, total, short, on, isBuilts, from, built]);
   const texts = useTexts(built, Cards.needsTexts && listed);
+  // The large card is the first thing seen: another list waits for the words it tells, so they don't come after it
+  const leadLacks = Boolean(Cards.needsTexts && !part.first && listed.length && !texts.has(listed[0].id));
 
   useEffect(() => {
     const now = chosen ? say(words.titleOn, { subject: names[chosen] }) : title;
@@ -230,8 +232,8 @@ export function useListPage({
     list: {
       // Which list it is: another view is another list, more of the same is not
       view: viewOf(choice),
-      // Others were asked for, and they haven't come
-      isAwaited: !items && !isBuilts,
+      // Others were asked for, and they haven't come; or the words of the one that stands first
+      isAwaited: (!items && !isBuilts) || leadLacks,
       asked,
       items: listed.map((item) => texts.get(item.id) ?? item),
       all: on ?? listed,
@@ -242,8 +244,8 @@ export function useListPage({
       isComing: listed.length < part.end - part.first,
       clear: () => choose({ topic: null, tag: null, language: null, length: null }),
       first: part.first,
-      // It stands large where nothing is chosen, at the head of the whole list
-      lead: !narrowed && !part.first,
+      // The first stands large, whatever is chosen, at the head of the list
+      lead: !part.first,
       waiting: Boolean(from && !items),
       showMore: part.end < total ? (by = step, restedAt) => write(where, false, { more: more + by, ...(restedAt && { rested: [...rested, restedAt] }) }) : null,
       rested,
