@@ -1,4 +1,4 @@
-import { ICON_SET } from '#components/icons/iconSet.js';
+import { ICON_SET, SIGNS } from '#components/icons/iconSet.js';
 import { artOf } from '#components/icons/strokes.js';
 import { showIconDesigns } from '#components/icons/iconDesign.jsx';
 import { MORE } from './more.js';
@@ -13,10 +13,10 @@ const SITE = { ...MORE, ...setNamed(OWN_SET).drawings };
 
 const SVG = 'http://www.w3.org/2000/svg';
 
-export function showIcons({ name, drawings, playButton } = setNamed(OWN_SET)) {
+export function showIcons({ drawings } = setNamed(OWN_SET)) {
   const defs = document.querySelector('.icon-sheet defs');
   for (const [use, own] of Object.entries(SITE)) {
-    const drawing = drawings[use]?.art ? drawings[use] : own;
+    const drawing = drawings[use] ?? own;
     if (ICON_SET[use] === drawing) continue;
     // Whoever moves them looks here
     ICON_SET[use] = drawing;
@@ -28,7 +28,6 @@ export function showIcons({ name, drawings, playButton } = setNamed(OWN_SET)) {
     }
     there.innerHTML = artOf(drawing);
   }
-  // What is a component is told by its name. The page gives its own itself
-  const components = Object.entries(drawings).filter(([, drawing]) => !drawing.art);
-  showIconDesigns(name === OWN_SET ? {} : { ...Object.fromEntries(components), reader: playButton });
+  // The page gives its own itself, where a set hasn't it
+  showIconDesigns(Object.fromEntries(Object.keys(SIGNS).map((sign) => [sign, drawings[sign]])));
 }

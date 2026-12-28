@@ -51,5 +51,5 @@ function outline({ from, parts, isClosed }, dx, dy) {
 export function reedStroke(d, { name, nib = 1.45, least = 1.55, fill = 'currentColor' }) {
   const [dx, dy] = [nib * Math.cos(ANGLE), nib * Math.sin(ANGLE)];
   const paths = strokesOf(d).map((stroke) => `<path d="${outline(stroke, dx, dy)}"/>`).join('');
-  return `<g${name ? ` data-stroke="${name}"` : ''} fill="${fill}" stroke="${fill}" stroke-width="${least}" stroke-linejoin="round">${paths}</g>`;
+  return `<g${name ? ` data-stroke="${name}"` : ''} fill="${fill}" stroke="${fill}" stroke-width="${least}" stroke-linejoin="round" fill-rule="evenodd">${paths}</g>`;
 }

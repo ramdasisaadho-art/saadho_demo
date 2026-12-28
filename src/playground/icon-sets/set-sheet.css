@@ -34,3 +34,7 @@
   grid-row: span 2;
   --size: 64px;
 }
+
+.set-sheet__row {
+  display: flex;
+}

@@ -17,9 +17,7 @@ addDrawings({
   </svg>`,
 });
 
-const trail = { dot: 'trail-bead', flame: 'trail-light', 'rule-l': 'trail-stroke' };
-
 /** The line still stretches and paints with its parent, including down the side on a phone. */
-export function TrailMark({ name, ...props }) {
-  return <Ornament name={trail[name] ?? name} {...props} />;
-}
+export const TrailBead = (props) => <Ornament {...props} name="trail-bead" />;
+export const TrailLight = (props) => <Ornament {...props} name="trail-light" />;
+export const TrailStroke = (props) => <Ornament {...props} name="trail-stroke" />;

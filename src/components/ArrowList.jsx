@@ -1,6 +1,6 @@
 import { cx } from '#lib/cx.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { StepBead } from '#components/icons/StepMark.jsx';
 import { LinkGroups } from './LinkGroups.jsx';
 import { LinkName } from './LinkName.jsx';
 import './arrow-list.css';
@@ -17,7 +17,7 @@ function Rows({ items, from, type, current, onNavigate }) {
         return (
           <li key={l.href + l.label} style={{ '--i': from + i }}>
             <a className={type} href={l.href} aria-current={here ? 'page' : undefined} onClick={onNavigate}>
-              {here && <Ornament name="dot" className="arrow-list__here" />}
+              {here && <StepBead className="arrow-list__here" />}
               <span>
                 <LinkName link={l} />
               </span>

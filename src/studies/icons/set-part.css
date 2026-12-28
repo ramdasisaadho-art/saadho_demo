@@ -6,11 +6,22 @@
   display: grid;
   place-items: center;
   width: var(--part);
-  aspect-ratio: 1;
+  height: var(--part);
 }
 
 .set-part > svg {
   width: var(--part);
   height: var(--part);
   fill: currentColor;
+}
+
+/* A line is as thick as it is, whatever its length; a dot is seen as it is on a page, enlarged only where there is room */
+.set-part > [data-mark$='thread'],
+.set-part > [data-mark='trail-stroke'],
+.set-part > [data-mark='rule-l'] {
+  height: 6px;
+}
+
+.set-part > .row-dot {
+  zoom: max(1, calc(var(--part) / 30px));
 }

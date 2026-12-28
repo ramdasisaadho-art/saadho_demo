@@ -4,7 +4,7 @@ import { cx } from '#lib/cx.js';
 import { useArrivals } from '#lib/hooks.js';
 import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { useIconDesign } from '#components/icons/iconDesign.jsx';
+import { StepBead, StepFlame, StepThread } from '#components/icons/StepMark.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
@@ -48,7 +48,6 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
   const centred = stacked === 'centred';
   const painted = ground && Boolean(backdrop);
   const illustrated = markers?.length === steps.length;
-  const LineMark = useIconDesign('trail') ?? Ornament;
   return (
     <Section
       id={id}
@@ -68,7 +67,8 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       >
         {steps.map((s, i) => {
           const arrival = i === last;
-          const marker = illustrated ? markers[i] : arrival ? 'flame' : 'dot';
+          const marker = illustrated ? markers[i] : undefined;
+          const Marker = marker ? Ornament : arrival ? StepFlame : StepBead;
           return (
             <li
               key={i}
@@ -77,7 +77,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               style={{ '--i': i }}
             >
               <span className="process-line__mark" data-arrived={walk.mark(i)} aria-hidden="true">
-                <LineMark
+                <Marker
                   className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
                   name={marker}
                   drawn={i < walk.reached}
@@ -86,13 +86,13 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               {/* Stacked and centred, the brush's divider stands in the marks' place between steps */}
               {centred && i > 0 && (
                 <StrokesAround className="process-line__divider" drawn={i < walk.reached} aria-hidden="true">
-                  <LineMark className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={marker} drawn={i < walk.reached} />
+                  <Marker className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={marker} drawn={i < walk.reached} />
                 </StrokesAround>
               )}
               {/* The stroke on to the next step's mark, drawn as that step is reached */}
               {!arrival && (
                 <span className="process-line__leg" data-arrived={walk.mark(i + 1)} aria-hidden="true">
-                  <LineMark className="process-line__stroke" name="rule-l" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
+                  <StepThread className="process-line__stroke" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
                 </span>
               )}
               {s.label && <p className="process-line__label t-label">{s.label}</p>}

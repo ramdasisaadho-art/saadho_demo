@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
+import { StepFlame } from '#components/icons/StepMark.jsx';
 import { cx } from '#lib/cx.js';
 import { dayOf, langOf, lengthInWords, timeOf } from '#lib/talks/tell.js';
 import { DoorButton } from './DoorButton.jsx';
@@ -76,7 +77,7 @@ function BookDoor({ said, lang, sentences: { pieces, now }, film, isGone, ...but
       <div className="book-door__foot">
         <DoorButton {...button} />
         <p className="book-door__time t-meta" aria-hidden="true" data-yields>
-          <Ornament name="flame" /> {timeOf(pieces?.[now].at ?? 0)}
+          <StepFlame /> {timeOf(pieces?.[now].at ?? 0)}
         </p>
       </div>
     </div>

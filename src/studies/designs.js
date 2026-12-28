@@ -21,7 +21,6 @@ import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
 import { ClosingTiles } from './closing/ClosingTiles.jsx';
 import { ClosingWord } from './closing/ClosingWord.jsx';
-import { GalleryBead } from './gallery/GalleryBead.jsx';
 import { GalleryCandle } from './gallery/GalleryCandle.jsx';
 import { GalleryGlow } from './gallery/GalleryGlow.jsx';
 import { GalleryIndex } from './gallery/GalleryIndex.jsx';
@@ -336,8 +335,6 @@ export const STUDIES = {
     sentence: [ProcessSentence],
   },
   gallery: {
-    // A short painted stroke under the chosen photograph, between single brush arrows
-    brush: [GalleryCards, { surface: 'paper', pager: { Dot: GalleryBead, single: true } }],
     // A strip of film on the night; a ring the page's scroll turns; the cards on the night
     strip: [GalleryStrip],
     ring: [GalleryRing],

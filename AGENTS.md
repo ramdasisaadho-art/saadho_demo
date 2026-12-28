@@ -106,7 +106,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   `bead`); the page's `marks` say how it is drawn. The one exception is another brand's mark (WhatsApp, Facebook),
   which keeps its own true shape: `components/icons/BrandIcon.jsx`.
 - Which drawing stands for which icon, on every page, is one list: `components/icons/iconSet.js`. A component asks by what it is for
-  (`<PenIcon name="search" />`), and never draws a sign of its own; to change an icon, or the whole set, change that list. Other sets are tried whole (8).
+  (`<PenIcon name="search" />`), and never draws a sign of its own; to change an icon, or the whole set, change that list. Signs that do more than a drawing can (quotation marks,
+  the line of steps, a row's dots) are components, named in the same file (`SIGNS`), which also says what is no icon. Other sets are tried whole (8).
 - Stateful behaviour lives in named hooks, documented at the top.
 - `block__element`, `block--variant`, `is-*` and `data-*` for state. Flat selectors. Join with `cx()`.
 
@@ -152,6 +153,7 @@ While you work (`make dev`) four words stand low in a corner of every page, `Stu
   `data-part="card"`: that is all the page's own code knows of the panel. A new part has its name in `parts.js` too.
 - **Icons are chosen as a set,** never one by one: `?icons=reed`. A set is one hand's drawing of every icon in the site's list, or says that it draws only some; `src/studies/icons/sets.js` has them,
   and says how one is added and how one becomes the site's own. `/playground/icon-sets` shows every icon of each.
+  The set goes along as one follows links from page to page, wherever that page has a study (`src/studies/keepChoices.js`).
 - **For a screenshot,** `?studies=0` leaves all of it out, on any page.
 - Finished pages never import `src/studies`, and `make html` leaves all of it out.
 

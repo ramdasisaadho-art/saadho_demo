@@ -2,10 +2,6 @@
    one size under every row, arrows and dots in the one colour, the section's accent unless the
    section gives its own (`color` on the className) */
 .carousel-controls {
-  /* A dot, and the length one on show is drawn out to: short enough that a few side by side
-     still read as dots (geometry) */
-  --dot: 8px;
-  --dot-long: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -23,39 +19,14 @@
   min-width: 0;
 }
 
+/* As tall as a finger's reach though drawn small (icons/RowDot.jsx), so they lie close without a miss, and the row gives up room evenly on
+   a narrow phone */
 .carousel-controls__dot {
   position: relative;
-  width: calc(var(--dot) + 16px);
+  width: 24px;
   height: var(--tap);
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-}
-
-/* Each as tall as a finger's reach though drawn small, so they lie close without a miss, and the
-   row gives up room evenly on a narrow phone. Those on show are solid, drawn out into a short
-   stroke, which gives way before it would touch the next. Width is geometry on a small shape, so
-   it is the one that animates, quickly */
-.carousel-controls__dot:empty::before {
-  content: '';
-  position: absolute;
-  inset-block: calc(50% - var(--dot) / 2);
-  inset-inline: calc(50% - var(--dot) / 2);
-  border-radius: var(--dot);
-  border: 1.5px solid color-mix(in srgb, currentColor 70%, transparent);
-  transition:
-    inset-inline var(--dur) var(--ease),
-    background-color var(--dur) var(--ease-tone),
-    border-color var(--dur) var(--ease-tone);
-}
-
-.carousel-controls__dot:hover::before {
-  border-color: currentColor;
-}
-
-.carousel-controls__dot.is-on::before {
-  inset-inline: max(2px, calc(50% - var(--dot-long) / 2));
-  border-color: currentColor;
-  background: currentColor;
 }

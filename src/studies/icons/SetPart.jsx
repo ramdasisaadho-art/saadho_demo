@@ -1,13 +1,27 @@
+import { BrandSign } from '#components/icons/BrandSign.jsx';
+import { YouIcon } from '#components/icons/BrushIcons.jsx';
+import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
+import { DrawnDot } from '#components/icons/RowDot.jsx';
+import { StepBead, StepFlame, StepThread } from '#components/icons/StepMark.jsx';
+import { OpenCircle } from '#components/talks/OpenCircle.jsx';
 import '#components/icons/brush-icons.css';
-import { PARTS } from './sets.js';
 import './set-part.css';
 
-/** What a set draws as a component (sets.js, PARTS), by itself, as SetIcon shows a drawing. */
-export function SetPart({ set, name, size = 20 }) {
-  const Part = set.drawings[name];
+/** The site's own, by the names of iconSet.js, SIGNS. */
+export const OWN_PARTS = { quotation: QuoteIcon, profile: YouIcon, shareSign: BrandSign, stepBead: StepBead, stepFlame: StepFlame, stepThread: StepThread, rowDot: DrawnDot, playButton: OpenCircle };
+
+/** What each is given where it is shown by itself. */
+const GIVEN = {
+  shareSign: { name: 'facebook', ground: 'disc' },
+  stepThread: { stretch: true },
+};
+
+/** One of a set's signs that are components, by itself, as SetIcon shows a drawing.  isActive: of a row's dot, the one on show */
+export function SetPart({ set, name, size = 20, isActive }) {
+  const Part = set.drawings[name] ?? OWN_PARTS[name];
   return (
-    <span className="set-part" style={{ '--part': `${size}px` }}>
-      <Part {...PARTS[name].props} />
+    <span className="set-part" data-part-of={name} style={{ '--part': `${size}px` }}>
+      <Part {...GIVEN[name]} active={isActive} />
     </span>
   );
 }

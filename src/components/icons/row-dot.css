@@ -1,0 +1,47 @@
+/* A dot of a row that is leafed through (RowDot.jsx): its ring closes as its stroke is drawn out of the same middle, and the other way round */
+.row-dot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  pointer-events: none;
+}
+
+.row-dot > * {
+  grid-area: 1 / 1;
+  /* On a narrow phone they give way before they would touch the next */
+  max-width: calc(100% - 6px);
+  overflow: visible;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    transform var(--dur) var(--ease);
+}
+
+.row-dot__ring {
+  opacity: 0.76;
+}
+
+.row-dot__stroke,
+.row-dot.is-active .row-dot__ring {
+  opacity: 0;
+}
+
+.row-dot__stroke {
+  transform: scaleX(calc(1 - 0.55 * var(--motion)));
+}
+
+.row-dot.is-active .row-dot__ring {
+  transform: scaleX(calc(1 + 0.5 * var(--motion)));
+}
+
+.row-dot.is-active .row-dot__stroke {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  :hover > .row-dot:not(.is-active) .row-dot__ring {
+    opacity: 1;
+  }
+}

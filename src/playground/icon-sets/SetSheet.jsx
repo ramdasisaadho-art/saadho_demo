@@ -1,7 +1,7 @@
+import { SIGNS } from '#components/icons/iconSet.js';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { SetIcon } from '#studies/icons/SetIcon.jsx';
-import { SetPart } from '#studies/icons/SetPart.jsx';
-import { OWN_SET, PARTS, setNamed } from '#studies/icons/sets.js';
+import { OWN_PARTS, SetPart } from '#studies/icons/SetPart.jsx';
 import './set-sheet.css';
 
 /** Every name of the site's list, in the order it is looked at, and how large it is where it mostly stands (px). */
@@ -11,6 +11,8 @@ const SIZES = {
   question: 15, invitation: 36, time: 18, picture: 20, switch: 30,
   youtube: 40, instagram: 40, facebook: 40, linkedin: 40, email: 40,
 };
+/** The same for the signs that are components. */
+const PART_SIZES = { quotation: 28, profile: 22, shareSign: 44, stepBead: 8, stepFlame: 14, stepThread: 44, rowDot: 24 };
 const RING = { isOn: true, isPlaying: false, second: 0 };
 
 /** Sets under each other. Two switches: off, and on. What a partial set hasn't is the site's, and pale. */
@@ -26,16 +28,16 @@ export function SetSheet({ sets }) {
             {name}
           </li>
         ))}
-        {Object.keys(PARTS).filter((name) => set.drawings[name]).map((name) => (
-          <li key={name} className="t-meta">
-            <SetPart set={set} name={name} size={48} />
-            <SetPart set={set} name={name} size={22} />
-            {PARTS[name].title}
+        {Object.entries(PART_SIZES).map(([name, size]) => (
+          <li key={name} className="t-meta" data-lent={(set.isPartial && !set.drawings[name]) || undefined}>
+            <SetPart set={set} name={name} size={48} isActive />
+            {name === 'rowDot' ? <span className="set-sheet__row">{[0, 1, 2].map((i) => <SetPart key={i} set={set} name={name} size={24} isActive={i === 1} />)}</span> : <SetPart set={set} name={name} size={size} />}
+            {SIGNS[name]}
           </li>
         ))}
-        <li className="t-meta set-sheet__ring" data-lent={!set.playButton || undefined}>
-          <PlayRing Face={set.playButton ?? setNamed(OWN_SET).playButton} film={RING} of={600} words={{ play: `Play, ${set.title}` }} onPress={() => {}} />
-          play button
+        <li className="t-meta set-sheet__ring" data-lent={(set.isPartial && !set.drawings.playButton) || undefined}>
+          <PlayRing Face={set.drawings.playButton ?? OWN_PARTS.playButton} film={RING} of={600} words={{ play: `Play, ${set.title}` }} onPress={() => {}} />
+          {SIGNS.playButton}
         </li>
       </ul>
     </section>

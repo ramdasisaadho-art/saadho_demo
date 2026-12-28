@@ -19,7 +19,7 @@ export const SignOutIcon = ({ className }) => <Icon name="exit" className={cx('i
 /** You: head and shoulders, the same quiet figure for everyone (i-head, i-body). */
 export const YouIcon = withIconDesign(
   ({ className }) => <BrushIcon name="you" className={cx('icon-you', className)} />,
-  () => 'profile',
+  'profile',
 );
 
 /** The line under a text button: the logo's lower wave pressed flat (l-base, l-ink). */

@@ -1,0 +1,39 @@
+/* What a brand's mark lies on in Share, in the hand of a set (signs.jsx). Near, it warms to clay; a full one turns a little, as a block set down anew */
+.share-ground {
+  display: grid;
+  place-items: center;
+  width: var(--sign, 48px);
+  aspect-ratio: 1;
+  color: var(--ink-2);
+  transition:
+    transform var(--dur-release) var(--ease),
+    color var(--dur) var(--ease-tone);
+}
+
+.share-ground > * {
+  grid-area: 1 / 1;
+}
+
+.share-ground__paint {
+  width: 100%;
+  overflow: visible;
+}
+
+.share-ground--full {
+  /* The envelope's fold is mixed with what lies under it (brand-icon.css) */
+  --surface: var(--clay-600);
+  color: var(--paper-painted);
+}
+
+[data-greets]:is(:hover, :focus-visible) .share-ground:not(.share-ground--full) {
+  color: var(--clay-600);
+}
+
+[data-greets]:is(:hover, :focus-visible) .share-ground--full {
+  transform: rotate(calc(3deg * var(--motion)));
+}
+
+[data-greets]:active .share-ground {
+  transform: scale(calc(1 - 0.06 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
