@@ -57,7 +57,7 @@
 }
 
 .told__question:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .told__flame {
@@ -128,21 +128,17 @@
   margin-block: -6px -12px;
 }
 
-/* ---------- Its subjects, and the way to its page ---------- */
-.told__subjects {
-  display: flex;
-  flex-wrap: wrap;
+/* ---------- Its subjects (TalkSubjects), and the way to its page ---------- */
+.told .talk-subjects {
   gap: 6px 18px;
 }
 
-.told__subjects a {
-  position: relative;
+/* No deeper clay as it is pointed at: here the colour is the card's own */
+.told .talk-subjects a:is(*, :hover) {
   color: var(--act);
 }
 
-.told__subjects a::after {
-  content: '';
-  position: absolute;
+.told .talk-subjects a::after {
   inset: -11px -8px;
 }
 
