@@ -13,7 +13,7 @@ const face = (name, cssVariable, options) => ({
   name,
   cssVariable,
   subsets: ['latin', 'latin-ext'],
-  // The faces that stand in are in tokens.css, as they are, not fitted to these
+  // What stands in is in stand-ins.css, fitted to these. Astro's own would end each list with `serif`, before the face made for Hindi (tokens.css)
   fallbacks: [],
   ...options,
 });

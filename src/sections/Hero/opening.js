@@ -1,35 +1,50 @@
 /*
-  Holds the opening's first frame. A page's hero arrives in a set order (page-hero.css); if its photo
-  or its title's font came in late, the words would arrive on an empty scene and the photo pop in
-  after them. So it waits, briefly, until both can be shown. Hero.astro writes this into the page
-  itself, just after the hero, so it runs before the first paint, long before React. Without
-  script, or with reduced motion, nothing waits.
+  How a page's hero begins. What is there is seen at once: the ground, the header, and the words, which
+  come one after another (page-hero.css) as soon as their letters are there. The photograph takes no part in
+  that: it comes up behind them by its light when the whole of it is there, never from the top down.
+  Hero.astro writes this into the page itself, just after the hero, so it runs before the first paint, long
+  before React. Without script nothing waits, and a photograph that is there already doesn't either.
 
-  An opening whose words the browser completes (Satsang's: the next one's day) says so,
-  <script data-completed>, and waits for that as well, with reduced motion too: a longer line may
-  take another row on a phone, and the words above it must not be seen to move.
+  What is still waiting stands on <html>, data-opening="words scene facts":
+    words   the title's own face, briefly; with reduced motion they are simply there
+    scene   the photograph
+    facts   where the browser completes them (Satsang's: the next one's day), which says so by
+            <script data-completed>. The words wait for that as well where they would else be seen to move: on a
+            narrow screen a fact may take another row, and does so for the time where the reader is, outside India
 */
 
 {
-  // The longest it waits, so a slow connection still sees the words in good time
-  const LONGEST_MS = 1000;
+  // The longest the words and the facts wait, so a slow line still sees them in good time
+  const WORDS_MS = 600;
+  const FACTS_MS = 1500;
+  // Where the facts stand on more than one row (fact-strip.css), and India's time, in minutes from it to UTC
+  const NARROW = '(max-width: 860px)';
+  const INDIA = -330;
 
   const root = document.documentElement;
   const photo = document.querySelector('.hero__img');
   const title = document.querySelector('.hero__title');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const completed = 'completed' in document.currentScript.dataset;
+  const waiting = new Set();
+  const tell = () => (waiting.size ? (root.dataset.opening = [...waiting].join(' ')) : delete root.dataset.opening);
+  const wait = (part, there, longest) => {
+    waiting.add(part);
+    const go = () => waiting.delete(part) && tell();
+    there.then(go, go);
+    if (longest) setTimeout(go, longest);
+  };
 
-  if (!still || completed) {
-    root.dataset.opening = 'waiting';
-    const open = () => delete root.dataset.opening;
-    // The title's own face, read from its style, so the typeface stays the CSS's choice
-    const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(title);
-    Promise.allSettled([
-      photo?.decode(),
-      document.fonts.load(`${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`, title.textContent),
-      completed && new Promise((ready) => title.closest('astro-island').addEventListener('astro:hydrate', ready, { once: true })),
-    ]).then(open);
-    setTimeout(open, LONGEST_MS);
-  }
+  const isCompleted = 'completed' in document.currentScript.dataset;
+  const completed = isCompleted && new Promise((ready) => title.closest('astro-island').addEventListener('astro:hydrate', ready, { once: true }));
+  const mayMove = isCompleted && matchMedia(NARROW).matches && new Date().getTimezoneOffset() !== INDIA;
+
+  // The title's own face, read from its style, so the typeface stays the CSS's choice. The first of its list alone: asked for
+  // the whole list, the browser fetches the Hindi face too, and the title waits for it
+  const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(title);
+  const letters = document.fonts.load(`${fontStyle} ${fontWeight} ${fontSize} ${fontFamily.split(',')[0]}`, title.textContent);
+  if (mayMove) wait('words', Promise.all([letters, completed]), FACTS_MS);
+  else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) wait('words', letters, WORDS_MS);
+
+  if (photo && !photo.complete) wait('scene', photo.decode());
+  if (completed) wait('facts', completed, FACTS_MS);
+  tell();
 }

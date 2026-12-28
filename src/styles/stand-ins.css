@@ -1,0 +1,46 @@
+/*
+  What stands in for the site's faces while they are on their way (faces.js), on a slow line: a face every computer has, set as wide
+  and as high as ours, so no line breaks anew and nothing moves as ours takes its place. tokens.css (Type) names them after ours.
+  Measured on a paragraph of the site at 17 to 64px: how wide ours is beside it (size-adjust), and ours' height over and under
+  the line, which is counted in the adjusted size. Anew with another typeface.
+*/
+
+@font-face {
+  font-family: 'Serif stand-in';
+  src: local('Georgia');
+  font-weight: 400 500;
+  size-adjust: 106%;
+  ascent-override: 111%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Serif stand-in';
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  font-weight: 600 700;
+  size-adjust: 95%;
+  ascent-override: 124%;
+  descent-override: 33%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sans stand-in';
+  src: local('Arial'), local('ArialMT'), local('Roboto');
+  font-weight: 400 500;
+  size-adjust: 105%;
+  ascent-override: 99%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sans stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 700;
+  size-adjust: 99.6%;
+  ascent-override: 104%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}

@@ -56,7 +56,7 @@
   /* The faces (--face-…: styles/faces.js: Literata, Newsreader, Plus Jakarta Sans, Noto Serif Devanagari).
      Changing typeface: there, --font-serif with its axes here, and the roles' weights below. Hindi words among English ones (a talk's title) are in the serif made for them, last
      before the generic one, so it is asked only for the letters the others lack. */
-  --font-serif: var(--face-serif), 'Iowan Old Style', Georgia, var(--face-devanagari), serif;
+  --font-serif: var(--face-serif), 'Serif stand-in', 'Iowan Old Style', Georgia, var(--face-devanagari), serif;
   /* Italics: always Newsreader's, wherever the page sets one (the closing's accent line) */
   --font-italic: var(--face-italic), var(--font-serif);
   /* The serif's own variation axes, so changing typeface is one edit (with --font-serif).
@@ -66,7 +66,7 @@
   /* The hero title's own axes: a separate token, because a font with axes would join them
      with commas, and a comma-joined var() breaks on `normal`. */
   --serif-axes-display: normal;
-  --font-sans: var(--face-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--face-sans), 'Sans stand-in', ui-sans-serif, system-ui, -apple-system, sans-serif;
   /* Sacred lines in Devanagari (a mantra, an invocation): the serif has none, so a serif made
      for it, whose light weight sits with the serif's lightest. The browser
      fetches its file (127KB) only where such a line shows. It leads the
