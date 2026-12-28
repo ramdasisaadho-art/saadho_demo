@@ -81,8 +81,19 @@
   margin-bottom: calc(var(--section-title-gap) - var(--shrine-slot) * 0.1);
 }
 
-/* The diya over his words, with its light turned down: the
-   painting is the glow here, the lamp only warms the words */
+/* Leave the halo clear of the opening lines. Below, let the stones fade to night
+   before the flame. The fade grows with the painting, the gap after it stays the same. */
+.prose-shrine__painting--above-lamp {
+  --shrine-fade: calc(var(--shrine-slot) / 3);
+  --painting-mask: radial-gradient(
+    50% calc(var(--shrine-slot) / 2 + var(--shrine-fade)) at var(--focus-x, 50%) var(--focus-y, 50%),
+    currentColor 60%,
+    transparent
+  );
+  margin-block: var(--section-item-gap) calc(var(--shrine-fade) + var(--section-text-gap));
+}
+
+/* The diya and its light belong with his words. */
 .prose-shrine__voice {
   max-width: var(--letter-w);
   margin-inline: auto;
@@ -92,7 +103,7 @@
   --lamp-reach: 30rem;
   --lamp-at: 42%;
   --diya: clamp(40px, 40px + 12 * var(--type-grow), 52px);
-  --diya-burning: clamp(70px, 70px + 24 * var(--type-grow), 94px);
+  --diya-burning: clamp(60px, 60px + 16 * var(--type-grow), 76px);
   --diya-ink: var(--on-dark);
   --quote-name: var(--ochre);
 }

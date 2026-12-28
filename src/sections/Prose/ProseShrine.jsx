@@ -1,5 +1,6 @@
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
+import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { TitleMark } from '#sections/parts/TitleMark.jsx';
@@ -11,10 +12,9 @@ import './prose-shrine.css';
 /**
  * Prose as a letter read in a shrine at night: everything on one centred axis, our words, then the
  * passage's painting (its `backdrop`) set into the night, then Gurudev's words. The painting's
- * subject (its centre, or its `focus`) glows faintly there, and his words are read beneath it, under
- * the diya (LampVoice), whose own light is turned down so the painting stays the one glow. It
- * is lit as it arrives and dissolves into the night at its edges, under the words around it
- * (NightPainting). Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
+ * subject (its centre, or its `focus`) glows as it arrives (NightPainting). Where the diya above
+ * his words burns (LampVoice), the painting fades into the dark before the flame.
+ * Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
  */
 export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop }) {
   return (
@@ -44,7 +44,13 @@ export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide
           ))}
         </div>
       )}
-      {backdrop && <NightPainting className="prose-shrine__painting" backdrop={backdrop} sizes="clamp(700px, 100vw, 1400px)" />}
+      {backdrop && (
+        <NightPainting
+          className={cx('prose-shrine__painting', quote && emblem in PAINTED_ICONS && 'prose-shrine__painting--above-lamp')}
+          backdrop={backdrop}
+          sizes="clamp(700px, 100vw, 1400px)"
+        />
+      )}
       {quote && <LampVoice className="prose-shrine__voice" quote={quote} emblem={emblem} />}
     </Section>
   );

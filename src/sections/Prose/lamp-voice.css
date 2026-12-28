@@ -38,10 +38,9 @@
    it is tuned here, over what a parent says of the other (hence the two classes): a parent says only --diya-burning */
 .lamp-voice.lamp-voice--burns {
   --diya: var(--diya-burning, 80px);
-  --diya-rise: calc(var(--diya) * -0.3);
-  --diya-gap: calc(var(--quote-name-gap) * 1.5);
+  --diya-rise: 0px;
   /* The middle of the flame, in the painting (geometry) */
-  --lamp-at: calc(var(--diya-rise) + var(--diya) * 0.32);
+  --lamp-at: calc(var(--diya) * 0.32);
   --lamp-reach: 44rem;
   --lamp-shape: 1;
   --lamp-falloff: radial-gradient(
