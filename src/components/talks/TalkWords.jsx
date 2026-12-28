@@ -8,16 +8,16 @@ import './talk-words.css';
 
 /* What a card says of a talk besides its title. */
 
-/** Its subjects, as links. */
-export function TalkSubjects({ talk }) {
+/** Its subjects, as links. lit: the one it was found by, which may be the broad one its own belong to */
+export function TalkSubjects({ talk, lit }) {
   const { subject } = useTalksContext();
   return (
     <p className="talk-subjects t-body-s">
-      {talk.tags.map((key) => {
+      {[...new Set(lit ? [lit, ...talk.tags] : talk.tags)].map((key) => {
         const { name, link } = subject(key);
         return (
           <a key={key} {...link}>
-            {name}
+            {key === lit ? <mark className="marked">{name}</mark> : name}
           </a>
         );
       })}

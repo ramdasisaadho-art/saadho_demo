@@ -57,12 +57,13 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, childre
   );
 }
 
-/** Its title, which leads to its page. role: the type it wears, where it isn't a card among others */
-export function FaceTitle({ talk, role = 't-highlight', className }) {
+/** Its title, which leads to its page. role: the type it wears, where it isn't a card among others;
+    children: it, with words in it lit */
+export function FaceTitle({ talk, role = 't-highlight', className, children = talk.title }) {
   return (
     <h2 className={cx('face__title', role, className)}>
       <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
-        {talk.title}
+        {children}
       </a>
     </h2>
   );

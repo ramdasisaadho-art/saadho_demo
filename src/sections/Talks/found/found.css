@@ -52,7 +52,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 8px;
-  margin-top: 14px;
+  margin-top: var(--section-text-gap);
 }
 
 .found__all {
@@ -65,22 +65,22 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding-top: 30px;
+  padding-top: var(--section-item-gap);
   color: var(--ink-2);
 }
 
 .found__nothing > p {
-  margin: 12px 0 22px;
+  margin: var(--section-text-gap) 0 var(--section-flow-gap);
   color: var(--ink-2);
 }
 
 .found__nothing > h3 {
-  margin-top: 26px;
+  margin-top: var(--section-flow-gap);
   color: var(--ink-2);
 }
 
 .found__ask {
-  margin-top: 30px;
+  margin-top: var(--section-item-gap);
 }
 
 @media (min-width: 1024px) {
