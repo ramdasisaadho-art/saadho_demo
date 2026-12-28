@@ -14,10 +14,6 @@ import '#sections/parts/deck.css';
 import '#sections/parts/section-item.css';
 import './list-carousel.css';
 
-/* TODO(component, mid): Voices/VoicesCarousel.jsx has the same frame: refs for the row and its slides, useDeck, the
-   `deck` <ol> that takes the keyboard, `!ready || !(atStart && atEnd)`, and CarouselControls with eight props. Make it
-   sections/parts/Deck.jsx, which is given `items`, `labels`, the row's and the slide's class and a function that draws
-   one, and imports deck.css itself. Then a third carousel is a few lines. */
 /**
  * A list as a carousel on the night: each experience its icon, brushed in gold and giving off
  * light (a soft orange halo round its strokes, gold dust drifting in it: GoldDust), with its name in
@@ -38,7 +34,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
   const row = useRef(null);
   const slides = useRef([]);
   const seen = useInView(row, 0.4);
-  const { shown, ready, atStart, atEnd, step, goTo } = useDeck(row, slides, items.length);
+  const { shown, controls } = useDeck(row, slides, items.length);
 
   return (
     <Section id={id} surface="night" column={false} className="list-carousel">
@@ -66,18 +62,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
           })}
         </ol>
       </div>
-      {(!ready || !(atStart && atEnd)) && (
-        <CarouselControls
-          className="list-carousel__controls"
-          labels={items.map((item) => item.name ?? item.text)}
-          isOn={(i) => shown[i]}
-          onStep={step}
-          onGo={goTo}
-          atStart={atStart}
-          atEnd={atEnd}
-          pending={!ready}
-        />
-      )}
+      {controls && <CarouselControls className="list-carousel__controls" labels={items.map((item) => item.name ?? item.text)} {...controls} />}
       {outro && <p className="list-carousel__outro t-highlight"><Lines value={outro} /></p>}
       {cta && <SectionCta cta={cta} />}
     </Section>

@@ -34,7 +34,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
   const { words, features } = useTalksContext();
   const panel = useRef(null);
   const [fromHere, setFromHere] = useState(false);
-  const [copying, copy] = useCopied();
+  const [copying, copy, forget] = useCopied();
   // The place it has been sent to: its sign moves once, and then the paper folds
   const [sent, setSent] = useState(null);
   // Where the film was as it was opened: it may be playing
@@ -98,7 +98,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
           <span className="visually-hidden" role="status">{isCopied && words.sharing.copied}</span>
           {features.line && !line && here > 0 && (
             <label className="share-panel__begin t-body-s">
-              <input type="checkbox" className="visually-hidden" checked={fromHere} onChange={(e) => { setFromHere(e.target.checked); setCopying(null); }} />
+              <input type="checkbox" className="visually-hidden" checked={fromHere} onChange={(e) => { setFromHere(e.target.checked); forget(); }} />
               <span className="share-panel__box">
                 <PenIcon name="tick" />
               </span>

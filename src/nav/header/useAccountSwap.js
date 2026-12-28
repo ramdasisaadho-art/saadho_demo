@@ -1,9 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { afterAnimations, afterTransitions, onceDone, prefersReducedMotion } from '#lib/motion.js';
-
-/* TODO(code, low): a duration said in script, beside a curve that is read from the tokens. Make it a pace of the element's own in the CSS and read it with paceOf() (lib/pace.js). */
-/** How long the right end's width glides when "Sign in" and your circle trade places. */
-const GLIDE_MS = 700;
+import { paceOf } from '#lib/pace.js';
 
 /** The right end's size (width and left margin); null where it isn't shown (phones). */
 function sizeOf(el) {
@@ -69,13 +66,13 @@ export function useAccountSwap(signedIn, closeCard) {
     const el = itemRef.current;
     const size = sizeOf(el);
     if (!from || !size || prefersReducedMotion()) return;
+    const glide = paceOf(el, '--swap-glide');
     el.animate(
       [
         { width: `${from.w}px`, marginLeft: `${from.ml}px` },
         { width: `${size.w}px`, marginLeft: `${size.ml}px` },
       ],
-      // The sheet's curve, read from the tokens so the two never drift apart
-      { duration: GLIDE_MS, easing: getComputedStyle(el).getPropertyValue('--ease-unfold').trim() || 'ease' },
+      { duration: glide.ms, easing: glide.css },
     );
   }, [signedIn]);
 

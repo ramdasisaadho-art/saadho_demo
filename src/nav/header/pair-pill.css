@@ -5,8 +5,6 @@
    cream marks, as on the links.
    ========================================================= */
 
-/* TODO(style, low): `-webkit-backdrop-filter` is named in this transition list. The build adds the prefix to declarations only, never to a name in `transition`, and AGENTS.md 3
-   says to write backdrop-filter alone: delete the line, `backdrop-filter var(--tone-t)` above covers it. */
 .nav__pair-pill {
   transition:
     color var(--tone-t),
@@ -14,7 +12,6 @@
     background-color var(--tone-t),
     text-shadow var(--tone-t),
     backdrop-filter var(--tone-t),
-    -webkit-backdrop-filter var(--tone-t),
     transform var(--dur-release) var(--ease);
 }
 

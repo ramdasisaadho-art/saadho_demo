@@ -7,7 +7,8 @@ function beside(el, next) {
   const all = [];
   for (let at = el; at && at !== document.body; at = at.parentElement) {
     for (let one = at[next]; one; one = one[next]) {
-      if (!FLOATS.includes(getComputedStyle(one).position)) all.push(one);
+      // What takes no room has nothing to make room with; the phone's bottom bar stands on the screen in such a holder, and would go along
+      if (one.offsetHeight !== 0 && !FLOATS.includes(getComputedStyle(one).position)) all.push(one);
     }
   }
   return all;

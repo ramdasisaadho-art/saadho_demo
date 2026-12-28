@@ -21,8 +21,6 @@
   height: auto;
   translate: calc(-1 * var(--focus-x, 50%)) calc(-1 * var(--focus-y, 50%));
   --painting-round: radial-gradient(closest-side at var(--focus-x, 50%) var(--focus-y, 50%), #000 var(--painting-hold, 50%), transparent);
-  -webkit-mask-image: var(--painting-mask, var(--painting-round));
-  -webkit-mask-composite: source-in;
   mask-image: var(--painting-mask, var(--painting-round));
   mask-composite: intersect;
   pointer-events: none;
