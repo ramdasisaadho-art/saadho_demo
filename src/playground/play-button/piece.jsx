@@ -18,6 +18,7 @@ const drawn = (Button) => ({ go, state, on, size, ...film }) => (
 
 export default {
   part: ['talk/play-ring'],
+  uses: {},
   tab: 'Five play buttons',
   names: {
     strings: 'Two strings, one drawn aside',
