@@ -25,6 +25,10 @@
   color: var(--ink);
 }
 
+.list__tools {
+  padding-inline-start: 10px;
+}
+
 .list__name {
   display: block;
   padding-inline: 10px;

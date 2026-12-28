@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { go, link, useAddress } from '../playground/tools/address.js';
 import { BACK } from '../playground/tools/back.js';
+import { ToolLinks } from '../playground/tools/ToolLinks.jsx';
 import { ARCHIVE, LOOKS_GOOD } from './changes.js';
 import { NEW, useDrafts, writeDraft } from './drafts.js';
 import { Empty } from './Empty.jsx';
@@ -109,6 +110,7 @@ export default function Board() {
       <div className="list tasks__side">
         <header className="tasks__head">
           <a className="list__back t-meta" href={BACK}><span className="chevron chevron--back" aria-hidden="true" /> Back to the site</a>
+          <ToolLinks is="tasks" className="list__tools" />
           <h1 className="list__name t-heading">Tasks</h1>
           <NewTask onAdd={add} />
         </header>

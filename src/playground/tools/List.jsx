@@ -4,6 +4,7 @@ import { BACK } from './back.js';
 import { partsOf } from './pieces.js';
 import { FIRST_PAGE, PAGES } from './places.js';
 import { isNew } from './seen.js';
+import { ToolLinks } from './ToolLinks.jsx';
 import './list.css';
 
 /** Where a part is opened: its first piece, on the page one comes from. */
@@ -25,6 +26,7 @@ export function List({ page, part }) {
   return (
     <nav className="list" aria-label="Playground" ref={list}>
       <a className="list__back t-meta" href={BACK}><span className="chevron chevron--back" aria-hidden="true" /> Back to the site</a>
+      <ToolLinks is="playground" className="list__tools" />
       <a className="list__name t-heading" {...link('/playground')}>Playground</a>
       <input type="search" className="list__field t-body-s" placeholder="Find a part" aria-label="Find a part by its name" value={words} onChange={(e) => setWords(e.target.value)} />
       {sought ? (

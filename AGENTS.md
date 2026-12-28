@@ -137,7 +137,7 @@ from `images.yaml`; decoration has none.
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
 A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`).
-While you work (`make dev`) three words stand low in a corner of every page, `Studies`, `Playground` and `Tasks`: the ways there.
+While you work (`make dev`) four words stand low in a corner of every page, `Studies`, `Playground`, `Board` and `Tasks`: the ways there. The number of what waits for the owner stands at `Board`. The heads of `/playground`, `/board` and `/tasks` lead to one another by the same three words (`src/studies/toolWays.js`, `playground/tools/ToolLinks.jsx`).
 
 - **The panel:** Studies opens it: one line for everything that can be changed on this page, in the page's order and in
   plain words (`src/studies/parts.js` has the names), with what is chosen, in gold where it isn't the page's own. On the

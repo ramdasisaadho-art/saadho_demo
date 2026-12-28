@@ -1,15 +1,15 @@
 import { findPlace, markPlace, onStudyPage, otherAddress } from './place.js';
-import { playgroundOf } from '../playground/tools/places.js';
 import { offersStudies, openPanel } from './panelState.js';
 import { showPart } from './showPart.js';
 import { showWaits } from '../tasks/waits.js';
+import { toolWays, WAITS_AT } from './toolWays.js';
 import './tool.css';
 import './tool-bar.css';
 
 /*
   The way to the tools on the finished pages, where it is on their study pages (Study.jsx): Studies opens
   this page's study page at the same place, with its panel open; Playground, this page in the playground, which leads back
-  to a part of it (showPart.js); Tasks, the board, with how many wait to be reviewed. Only while you work: astro.config.mjs puts this script on every page in `make dev`, so no page knows of it.
+  to a part of it (showPart.js); Board and Tasks, with how many wait to be reviewed at Board. Only while you work: astro.config.mjs puts this script on every page in `make dev`, so no page knows of it.
 */
 if (!onStudyPage() && !/^\/(playground|tasks|board)(\/|$)/.test(window.location.pathname) && offersStudies()) {
   // A page of no sections (one that isn't found) has no study page
@@ -18,8 +18,7 @@ if (!onStudyPage() && !/^\/(playground|tasks|board)(\/|$)/.test(window.location.
   bar.className = 'study-bar tool';
   bar.innerHTML = `<div class="study-bar__pill tool__glass">
     ${hasStudy ? '<button type="button" class="tool__press study-bar__studies t-meta">Studies</button>' : ''}
-    <a class="tool__press t-meta" href="${playgroundOf(window.location.pathname)}">Playground</a>
-    <a class="tool__press study-bar__tasks t-meta" href="/tasks">Tasks</a>
+    ${toolWays(window.location.pathname).map(({ key, name, href }) => `<a class="tool__press t-meta${key === WAITS_AT ? ' study-bar__waits' : ''}" href="${href}">${name}</a>`).join('')}
   </div>`;
   showPart();
   if (hasStudy) {
@@ -32,6 +31,6 @@ if (!onStudyPage() && !/^\/(playground|tasks|board)(\/|$)/.test(window.location.
     });
   }
   bar.addEventListener('click', (e) => hasStudy && e.target.closest('a') && markPlace(window.location.href));
-  showWaits(bar.querySelector('.study-bar__tasks'));
+  showWaits(bar.querySelector('.study-bar__waits'));
   document.body.append(bar);
 }

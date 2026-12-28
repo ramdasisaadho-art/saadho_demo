@@ -1,5 +1,5 @@
 /* The way to the tools, low in a corner of every page while one works: the Studies button and the ways to
-   the playground and the task board in one pill, and over it the studies' panel (Study.jsx; finishedPage.js). Above the
+   the playground, the board and the tasks in one pill, and over it the studies' panel (Study.jsx; finishedPage.js). Above the
    phone's bottom bar (--tabbar-room, 0 where there is none), in its layer, so nothing of the page covers it */
 .study-bar {
   --below: calc(8px + var(--tabbar-room, 0px) + var(--step) + 8px);
@@ -30,13 +30,24 @@
   border-radius: var(--r-pill);
 }
 
+/* Four words in the width of a phone: a step smaller, and closer, as the fine pointer's own are (tool.css); the 44px stays */
+@media (max-width: 30rem) {
+  .study-bar.tool {
+    --type-meta-size: 0.8125rem;
+  }
+
+  .study-bar__pill > * {
+    --aside: 8px;
+  }
+}
+
 /* How many wait to be reviewed (src/tasks/waits.js) */
 .study-bar__number {
   color: var(--ochre);
   font-variant-numeric: tabular-nums;
 }
 
-.study-bar__tasks {
+.study-bar__waits {
   gap: 6px;
 }
 
