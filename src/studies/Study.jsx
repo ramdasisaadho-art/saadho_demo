@@ -24,7 +24,7 @@ import './theme-studies.css';
  * be changed on the page, the way to this page in the playground, and to the board and the tasks. On the page itself there is nothing. Puts the theme
  * the address asks for on <html>, as a page's layout does, its icons on every icon's place, and its card in the bar.
  * page:  { theme, marks }: the page's own look
- * pages: the addresses that have a study, besides the talks' own: a chosen icon set goes along to them (keepChoices.js)
+ * pages: the addresses that have a study, besides the talks' and the articles' own: a chosen icon set goes along to them (keepChoices.js)
  */
 export default function Study({ page, pages }) {
   const choices = useChoices();

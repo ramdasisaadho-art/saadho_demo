@@ -39,6 +39,7 @@ const studies = () => ({
       if (command !== 'dev') return;
       injectRoute({ pattern: '/study/[...slug]', entrypoint: './src/studies/StudyPage.astro' });
       injectRoute({ pattern: '/study/talks/[slug]', entrypoint: './src/studies/StudyTalk.astro' });
+      injectRoute({ pattern: '/study/articles/[slug]', entrypoint: './src/studies/StudyArticle.astro' });
       injectRoute({ pattern: '/playground', entrypoint: './src/playground/tools/CollectionPage.astro' });
       injectRoute({ pattern: '/playground/articles.json', entrypoint: './src/playground/tools/shared/articles.json.js' });
       injectRoute({ pattern: '/playground/article-pages.json', entrypoint: './src/playground/tools/shared/article-pages.json.js' });
