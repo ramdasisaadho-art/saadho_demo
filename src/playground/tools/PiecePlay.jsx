@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { link, withChanges, write } from './address.js';
 import { Alternatives } from './Alternatives.jsx';
 import { CloseUp } from './CloseUp.jsx';
-import { lookOf, REAL } from './look.js';
+import { isWholePage, lookOf, REAL } from './look.js';
 import { More } from './More.jsx';
 import { OnScreen } from './OnScreen.jsx';
 import { nameOfVersion, noteOf } from './pieces.js';
 import { PAGES } from './places.js';
-import { ScreenChoice } from './ScreenChoice.jsx';
+import { FullPageWay, ScreenChoice } from './ScreenChoice.jsx';
 import { isNew, markSeen } from './seen.js';
 import { Status } from './Status.jsx';
 import { FIRST } from './turns.js';
@@ -48,6 +48,7 @@ export function PiecePlay({ piece, part, address, where }) {
           </div>
           <div className="piece__bar">
             <ScreenChoice look={look} address={address} />
+            {isWholePage(piece) && <FullPageWay address={address} />}
             {way && <button type="button" className="piece__again t-meta" onClick={again}><span className="piece__sign" aria-hidden="true" />Play again</button>}
             {fills && <a className="playground__link t-meta" {...link(withChanges(address, { fill: null }))}>Back</a>}
           </div>
