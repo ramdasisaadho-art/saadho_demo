@@ -259,6 +259,13 @@ export const STUDIES = {
       asked: { Next: NextAsked },
     },
   },
+  // An article's text (article/ArticlePart.jsx says what each is given)
+  article: {
+    // A sentence set apart from the text: { Quote }
+    quote: {},
+    // What is leant on in the running text: { Bold }
+    bold: {},
+  },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
     // scroll through (rising); or that with every scene on one side, right of its words (beside)

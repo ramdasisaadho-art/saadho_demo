@@ -64,7 +64,9 @@ export function panelRows(choices, sections, looks) {
     if (Array.isArray(section.designs)) own.rows.push(...rowsOfSection(section, groups, sections.filter((s) => s.kind === section.kind).length > 1));
     else titled.push(...rowsOfParts(section, groups));
   }
-  const whole = Object.entries(WHOLE).map(([key, { at, ...said }]) => ({ ...said, group: looks[key], at: () => at && [...document.querySelectorAll(at)].find(isSeen) }));
+  // A page whose parts are built HTML can't put on other marks
+  const isBuilt = sections.some((section) => section.isBuilt);
+  const whole = Object.entries(WHOLE).filter(([key]) => !(isBuilt && key === 'marks')).map(([key, { at, ...said }]) => ({ ...said, group: looks[key], at: () => at && [...document.querySelectorAll(at)].find(isSeen) }));
   return [own, ...titled, { title: 'The whole page', rows: whole }]
     .map(({ title, rows }) => ({ title, rows: rows.filter(({ group }) => group && isChoice(group)) }))
     .filter(({ rows }) => rows.length);

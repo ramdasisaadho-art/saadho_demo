@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '#components/articles/ArticlePage.astro';
+import { articlePages } from '#lib/articles/articlePages.js';
+import StudyArticle from './article/StudyArticle.jsx';
+import StudyBold from './article/StudyBold.astro';
+import StudyQuote from './article/StudyQuote.astro';
+import './article/study-article.css';
+
+/**
+ * An article's own page with the designs of its parts to choose between, at /study/articles/ and the article's name: the finished page
+ * itself, in whose text a quotation and words in bold are drawn as the address asks for (article/ArticlePart.jsx).
+ */
+export const getStaticPaths = articlePages;
+
+const { page, next, ...props } = Astro.props;
+const { theme, marks } = page;
+const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
+---
+
+<ArticlePage
+  {...props}
+  page={{ ...page, title: `Study: ${page.title}` }}
+  next={next.map((one) => ({ ...one, href: `/study${one.href}` }))}
+  tags={{ Quote: StudyQuote, strong: StudyBold }}
+  base="/study/articles"
+>
+  <StudyArticle client:only="react" page={{ theme, marks }} pages={pages} />
+</ArticlePage>

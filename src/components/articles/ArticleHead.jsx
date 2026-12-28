@@ -27,7 +27,7 @@ export function ArticleHead({ article, words, base }) {
       </p>
       {from && <p className="article-head__from t-meta" data-yields>{say(words.article.from, { paper: from })}</p>}
       {picture && (
-        // (id: the page waits for it before it is shown, pages/articles/[slug].astro)
+        // (id: the page waits for it before it is shown, ArticlePage.astro)
         <div className="article-head__photo" id="photo" data-way-place style={{ '--own': `${picture.width}px`, '--shape': picture.width / picture.height, '--tint': picture.tint }}>
           <Photo photo={picture} sizes={`min(100vw, 880px, ${picture.width}px)`} eager fetchPriority="high" />
         </div>
