@@ -1,0 +1,155 @@
+/* The card opens to its side (MiddleWide.jsx) */
+.middle-wide {
+  --points-at: 280ms;
+  filter: drop-shadow(0 0 0.5px color-mix(in srgb, var(--ink) 30%, transparent)) drop-shadow(0 2px 5px color-mix(in srgb, var(--ink) 7%, transparent));
+}
+
+.middle-wide__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 8px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.middle-wide__photo {
+  align-self: stretch;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  transition: border-radius var(--turns);
+}
+
+.middle-wide .middle__day {
+  padding-top: 18px;
+}
+
+.middle-wide .middle__points {
+  display: grid;
+  gap: 20px;
+  text-align: start;
+}
+
+.middle-wide .middle__points > li {
+  display: grid;
+  grid-template-columns: 1.1em minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+}
+
+.middle-wide__figure {
+  color: var(--clay-600);
+}
+
+/* ---------- On a phone: under it ---------- */
+@media (max-width: 699px) {
+  .middle-wide__aside {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: calc(var(--r-lg) * -1);
+    padding-top: var(--r-lg);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+    background: var(--surface);
+    transition: grid-template-rows var(--turns);
+  }
+
+  .is-open > .middle-wide__aside {
+    grid-template-rows: 1fr;
+  }
+
+  .middle-wide__page {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .middle-wide .middle__points {
+    padding: 12px var(--card-pad) var(--card-pad);
+  }
+}
+
+/* ---------- Beside it, where there is room ---------- */
+@media (min-width: 700px) {
+  .middle-wide {
+    --arrow: -90deg;
+    --from: -100%;
+    /* How far under the card the page begins, so that no gap shows at the card's round corners */
+    --under: var(--r-lg);
+    /* It lies over its neighbour until it is shut */
+    z-index: 0;
+    transition:
+      scale var(--dur-release) var(--ease),
+      z-index 0s var(--dur-fold);
+  }
+
+  .middle-wide[data-side='left'] {
+    --arrow: 90deg;
+    --from: 100%;
+  }
+
+  .middle-wide.is-open {
+    z-index: 2;
+    transition: scale var(--dur-release) var(--ease);
+  }
+
+  /* All but what would be seen on the card's other side */
+  .middle-wide__aside {
+    position: absolute;
+    inset: 0 auto 0 calc(100% - var(--under));
+    width: calc(100% + var(--under) + var(--section-item-gap));
+    clip-path: inset(-60px -60px -60px 0);
+    visibility: hidden;
+    transition: visibility 0s var(--dur-fold);
+  }
+
+  [data-side='left'] > .middle-wide__aside {
+    inset: 0 calc(100% - var(--under)) 0 auto;
+    clip-path: inset(-60px 0 -60px -60px);
+  }
+
+  .is-open > .middle-wide__aside {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .middle-wide__page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: var(--card-pad) var(--card-pad) var(--card-pad) calc(var(--card-pad) + var(--under));
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    background: var(--surface);
+    translate: var(--from);
+    transition: translate var(--turns);
+  }
+
+  [data-side='left'] .middle-wide__page {
+    padding: var(--card-pad) calc(var(--card-pad) + var(--under)) var(--card-pad) var(--card-pad);
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+  }
+
+  .is-open .middle-wide__page {
+    translate: none;
+  }
+
+  /* Its photo goes on to where the page begins */
+  .is-open .middle-wide__photo {
+    border-top-right-radius: 0;
+  }
+
+  [data-side='left'].is-open .middle-wide__photo {
+    border-radius: 0 var(--r-lg) 0 0;
+  }
+}
+
+/* Reduced motion: the page is there at once, and the points come by light */
+@media (prefers-reduced-motion: reduce) {
+  .middle-wide .middle-wide__aside,
+  .middle-wide .middle-wide__page,
+  .middle-wide .middle-wide__photo {
+    transition: none;
+  }
+}

@@ -1,0 +1,134 @@
+/* The sign's beads rise to the points (MiddleBeads.jsx). --up: how far the words go up over the photo, if they must (useRoom.js);
+   --x, --y: how far each bead goes */
+.middle-beads {
+  --bead: 10px;
+  --points-at: 260ms;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.middle-beads__photo {
+  clip-path: inset(0);
+  transition: clip-path var(--turns);
+}
+
+/* It ends under the words' edge: else a hair of it shows down the card's side */
+.is-open > .middle-beads__photo {
+  clip-path: inset(0 0 max(0px, var(--up) - 2px));
+}
+
+.middle-beads__photo > .photo {
+  transition:
+    scale var(--dur-settle) var(--ease),
+    translate var(--turns);
+}
+
+.is-open > .middle-beads__photo > .photo {
+  translate: 0 calc(var(--up) * -0.5);
+}
+
+.middle-beads__words {
+  position: relative;
+  background: var(--surface);
+  transition: translate var(--turns);
+}
+
+.is-open > .middle-beads__words {
+  translate: 0 calc(var(--up) * -1);
+}
+
+.middle-beads__turns {
+  position: relative;
+  align-self: stretch;
+}
+
+.middle-beads__first {
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-quick);
+}
+
+.is-open .middle-beads__first {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.middle-beads .middle__points {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  text-align: start;
+}
+
+.middle-beads .middle__points > li {
+  padding-left: calc(var(--bead) + 12px);
+}
+
+.middle-beads__foot {
+  position: relative;
+  z-index: 2;
+  padding: 18px var(--pad) 8px;
+  pointer-events: none;
+}
+
+.middle-beads__sign {
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.middle-beads__row {
+  display: flex;
+  gap: 5px;
+}
+
+.middle-beads__bead {
+  width: var(--bead);
+  height: var(--bead);
+}
+
+.middle-beads__bead,
+.middle-beads__bead > .ornament {
+  transition: translate var(--turns);
+  transition-delay: calc(var(--i) * var(--stagger));
+}
+
+/* Up and across each at its own pace, so that they go in a curve */
+.is-open .middle-beads__bead {
+  translate: 0 var(--y);
+}
+
+.middle-beads__bead > .ornament {
+  transition-timing-function: var(--ease-calm);
+}
+
+.is-open .middle-beads__bead > .ornament {
+  translate: var(--x);
+}
+
+/* Once they are gone the word stands in the middle */
+.middle-beads__name {
+  transition: translate var(--turns);
+}
+
+.is-open .middle-beads__name {
+  translate: calc((var(--count) * (var(--bead) + 5px) + 7px) / -2);
+}
+
+@media (hover: hover) {
+  .middle-beads:hover {
+    box-shadow: var(--shadow-card-lift);
+  }
+}
+
+/* Reduced motion: all is in its new place at once, and what came comes by light */
+@media (prefers-reduced-motion: reduce) {
+  .middle-beads__words,
+  .middle-beads__photo,
+  .middle-beads__photo > .photo,
+  .middle-beads__name,
+  .middle-beads__bead,
+  .middle-beads__bead > .ornament {
+    transition: none;
+  }
+}
