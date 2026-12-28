@@ -3,7 +3,7 @@ import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { marksOf } from '#components/talks/read/sheet/ReadingSheet.jsx';
+import { marksOf } from '#components/talks/read/piecesOf.js';
 import './sentences.css';
 
 /**
@@ -42,7 +42,7 @@ export function Sentences({ ref, reading, isFull, onReach, className, children }
             isNow={n === now}
             isPast={n < now}
             isStop={n === stop}
-            marks={marks.has(n) ? marksOf(marks, n) : undefined}
+            marks={marksOf(marks, n)}
             looked={looked?.piece === n ? looked.n : undefined}
           />
         ))}

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { PlayRing } from '../../PlayRing.jsx';
-import { FindIn } from '../FindIn.jsx';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import { WordButton } from './WordButton.jsx';
@@ -41,12 +40,7 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
   );
 }
 
-/** The words found in a piece, as Marked takes them. */
-export const marksOf = (marks, n) => marks.get(n)?.map(({ mark }) => mark);
-
-/* TODO(component, low): `Hold` passes on an undefined `Face` for playground/reading/, and so keeps the old FineRing in PlayRing.jsx. Let `Face` be OpenCircle here
-   if none is given. Goes with the TODO over FineRing. */
-/** Play and pause, and how far he has come: the one place that says it. */
+/** Play and pause, and how far he has come: the one place that says it. Face: how it is drawn (../../PlayRing.jsx) */
 export const Hold = ({ reading, className, of, Face }) => {
   const { given, hold, goOn } = reading;
   return <PlayRing ref={hold} Face={Face} className={cx('reading__hold', className)} film={given.film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
@@ -58,22 +52,6 @@ export const Leave = ({ reading, className }) => (
     <PenIcon name="close" />
   </button>
 );
-
-/* TODO(component, low): `Find` is used by no page: Room.jsx takes Hold, Leave, Other and ToNow. Only playground/reading/ has it. Move it there (or to src/studies/talk, if
-   ReadDusk.jsx is built on this file as its TODO says), and FindIn's part in this sheet with it, if the page's own search no longer opens on the sheet. */
-/** "Find a word", or, once it is asked for, its field. */
-export const Find = ({ reading, className }) => {
-  const { words, find } = reading.given;
-  return find.isOpen ? (
-    <div className={cx('reading__field', className)}>
-      <FindIn words={words} find={find} line />
-    </div>
-  ) : (
-    <WordButton className={className} ref={find.button} icon={<PenIcon name="search" />} onClick={find.open}>
-      {words.find}
-    </WordButton>
-  );
-};
 
 /** The other language of what is said; nothing where there is one. */
 export const Other = ({ reading, className }) => {

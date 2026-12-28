@@ -8,6 +8,10 @@
   --dawns: calc(var(--dur-bloom) * 0.85);
   --lingers: 0s;
   --corner: 10px;
+  /* The page's, which change at the press on play, as its film begins to stay (talk-page.css). They end here: every sentence would be styled anew
+     for them, and the press wait for that */
+  --film-foot: initial;
+  --said-top: initial;
   /* Its colours: skies.css */
   /* The film's shadow on the paper: warm, and close under it */
   --lies: 0 1px 2px color-mix(in srgb, var(--pigment-umber) 22%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--pigment-umber) 55%, transparent);
@@ -16,7 +20,8 @@
   /* Over the header and the bottom bar; the film lies one above it */
   z-index: calc(var(--z-tabbar) + 1);
   overflow: hidden;
-  background: var(--ground);
+  /* Not --ground, which turns: this one lies under the valley, which has grounds of its own, and the sheet would be drawn anew for it all the while */
+  background: var(--sky-ground);
   color: var(--read);
   visibility: hidden;
   opacity: 0;
@@ -122,12 +127,6 @@
   width: var(--tap);
   height: var(--tap);
   color: var(--sign);
-}
-
-.reading__field {
-  flex: 1;
-  min-width: 0;
-  max-width: 420px;
 }
 
 .reading__to-now {

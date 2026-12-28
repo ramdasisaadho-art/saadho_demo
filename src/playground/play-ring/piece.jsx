@@ -1,4 +1,5 @@
 import { PlayRing } from '#components/talks/PlayRing.jsx';
+import { FineRing } from '#studies/talk/FineRing.jsx';
 
 const words = { play: 'Play', pause: 'Pause', again: 'Play again' };
 const GOLD = { '--ring': 'var(--ochre)', '--mark': 'var(--cream-light)', '--disc': 'color-mix(in srgb, var(--night-painted) 60%, transparent)' };
@@ -23,7 +24,7 @@ export default {
   ways: [['not begun', 'waited for'], ['waited for', 'playing'], ['playing', 'paused'], ['playing', 'further on'], ['playing', 'over']],
   draw: ({ go, state, ...film }) => (
     <div style={GOLD}>
-      <PlayRing film={film} of={735} words={words} onPress={() => go(film.isPlaying ? 'paused' : 'playing')} />
+      <PlayRing Face={FineRing} film={film} of={735} words={words} onPress={() => go(film.isPlaying ? 'paused' : 'playing')} />
     </div>
   ),
 };
