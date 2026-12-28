@@ -1,6 +1,5 @@
-/* TODO(style, mid): 40 of this sheet's 54 declarations equal sections/Talks/found/found-parts.css (the grid and its gap, a part's name and words, the moment's wash and
-   `--out`), with `--told-*` for `--parts-*`. Let Told.jsx wrap the site's FoundParts with the study's
-   settings, or move the shared rules to one file both import, so that a change of the site's reaches the study. */
+/* Kept beside sections/Talks/found/found-parts.css and not wrapped round it: this one's moments are 8px high and its wash
+   and timings are its own (--told-*), so FoundParts would need an option for each. */
 /* Everything a talk was found by, and what it is about (Told.jsx). What it stands in may set
      --told-ink, --told-quiet   its words, and the names of its parts
      --told-act                 what can be pressed
