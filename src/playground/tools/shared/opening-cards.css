@@ -1,6 +1,6 @@
-/* Three cards in a row, as in the articles' grid (MiddleCards.jsx). Each has two rows: one for the card, and one, without height, for what
+/* Three cards in a row, as in the articles' grid (OpeningCards.jsx). Each has two rows: one for the card, and one, without height, for what
    comes out under it (middle-grows.css) */
-.middle-cards {
+.opening-cards {
   display: grid;
   align-content: start;
   gap: 0 var(--section-item-gap);
@@ -9,7 +9,7 @@
   margin-inline: auto;
 }
 
-.middle-cards > li {
+.opening-cards > li {
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
@@ -19,13 +19,13 @@
 }
 
 @media (min-width: 700px) {
-  .middle-cards {
+  .opening-cards:not([data-large]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1000px) {
-  .middle-cards {
+  .opening-cards:not([data-large]) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

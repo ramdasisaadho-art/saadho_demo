@@ -1,22 +1,20 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { fetched } from '#lib/fetched.js';
-import './middle-cards.css';
+import { IsLarge } from '#sections/Articles/card/BlogCard.jsx';
+import { THREE_ARTICLES } from './threeArticles.js';
+import './opening-cards.css';
 
-/** A long title, one in Hindi, a short one: there before the piece is, so that the playground finds what is to be pressed (tools/asIf.js). */
-const SLUGS = ['pitra-moksha-amavasya-how-life-is-a-continuum', 'is-meditation-thoughtless-state', 'becoming-a-human-being-again'];
-const all = await fetched('/playground/articles.json');
-const ARTICLES = SLUGS.map((slug) => all.find((article) => article.slug === slug)).filter(Boolean);
 const WORDS = { minutes: 'min', inShort: 'In short', close: 'Close', read: 'Read the article' };
 
 /**
  * The same three articles on the cards of one design, in a row.
- * isOpen: the playground asks for an open one: the first is, if none is yet;  go: tells it what a press has done
+ * isOpen: the playground asks for an open one: the first is, if none is yet; 'all': every one;  go: tells it what a press has done
  * oneAtATime: they would lie over each other
+ * isLarge: the first alone, laid wide, as it begins the articles' page
  */
-export function MiddleCards({ Card, isOpen = false, go, oneAtATime = false }) {
+export function OpeningCards({ Card, isOpen = false, go, oneAtATime = false, isLarge = false }) {
   const [open, setOpen] = useState([]);
   useLayoutEffect(() => {
-    setOpen((now) => (isOpen ? (now.length ? now : [SLUGS[0]]) : []));
+    setOpen((now) => (isOpen === 'all' ? THREE_ARTICLES.map(({ slug }) => slug) : isOpen ? (now.length ? now : [THREE_ARTICLES[0].slug]) : []));
   }, [isOpen]);
   // The stage has what it shows in its middle: the list stays as high as it has been, so that a card that grows doesn't go up as well
   const list = useRef(null);
@@ -38,11 +36,13 @@ export function MiddleCards({ Card, isOpen = false, go, oneAtATime = false }) {
     go(next.length ? 'open' : 'closed');
   };
   return (
-    <ul className="middle-cards" ref={list}>
-      {ARTICLES.map((article) => (
+    <ul className="opening-cards" ref={list} data-large={isLarge || undefined}>
+      {(isLarge ? THREE_ARTICLES.slice(0, 1) : THREE_ARTICLES).map((article) => (
         <li key={article.slug}>
           {/* It leads nowhere yet: here it has a link all the same, so that the keyboard finds it */}
-          <Card article={{ ...article, href: '#' }} words={WORDS} soon isOpen={open.includes(article.slug)} onTurn={() => turn(article.slug)} />
+          <IsLarge value={isLarge}>
+            <Card article={{ ...article, href: '#' }} words={WORDS} soon isOpen={open.includes(article.slug)} onTurn={() => turn(article.slug)} />
+          </IsLarge>
         </li>
       ))}
     </ul>

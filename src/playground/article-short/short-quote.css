@@ -1,0 +1,49 @@
+/* One sentence of Gurudev’s (ShortQuote.jsx): the mark is put down, the sentence comes, the brush signs it */
+.short-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.short-quote__mark {
+  width: 34px;
+  color: var(--clay-300);
+  opacity: 0;
+  scale: calc(1 - 0.3 * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    scale 0s var(--dur-quick);
+}
+
+.is-open > .short-quote > .short-quote__mark {
+  opacity: 1;
+  scale: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) 180ms,
+    scale var(--dur-slow) var(--ease) 180ms;
+}
+
+.short-quote__says {
+  margin: 12px 0 0;
+  text-wrap: balance;
+}
+
+.short-quote__line {
+  --delay: 620ms;
+  margin-top: 16px;
+  color: var(--clay-500);
+}
+
+.short-quote__by {
+  margin-top: 10px;
+  color: var(--ink-3);
+}
+
+/* Devanagari has no capitals to set apart */
+.short-quote__by:lang(hi) {
+  letter-spacing: normal;
+}
+
+.is-open:has(> .short-quote) {
+  --read-at: 1000ms;
+}

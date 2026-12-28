@@ -106,6 +106,8 @@
   .blog-card--large > .card-band__words {
     z-index: 1;
     grid-area: words;
+    /* They never lie over the photo, and are gone before the points come */
+    background: none;
   }
 
   .blog-card--large > .card-band__foot {

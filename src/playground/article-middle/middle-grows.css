@@ -1,6 +1,6 @@
 /* The card grows downward (MiddleGrows.jsx). It stands in two rows of the list it is in: its body in the one all bodies of a row share,
    and what comes out under it in the next, which has no height until then. So the neighbours stay as they are, and what is under the row
-   goes down. The list says so: middle-cards.css, .middle-cards > li */
+   goes down. The list says so: opening-cards.css, .opening-cards > li */
 .middle-grows {
   --sign: 44px;
   --points-at: 260ms;
