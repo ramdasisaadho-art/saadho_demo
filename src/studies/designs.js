@@ -65,7 +65,6 @@ import { CardsDrawer } from './talks/CardsDrawer.jsx';
 import { CardsOpens } from './talks/CardsOpens.jsx';
 import { CardsPlain } from './talks/CardPlain.jsx';
 import { CardsWords } from './talks/CardsWords.jsx';
-import { FiltersLeaf } from './talks/FiltersLeaf.jsx';
 import { FindsMoments } from './talks/FindsMoments.jsx';
 import { FindsPlaces } from './talks/FindsPlaces.jsx';
 import { FindsRows } from './talks/FindsRows.jsx';
@@ -147,7 +146,7 @@ export const STUDIES = {
       // The same; what is looked for is written where the title stood, in its letters, on the words' own line
       'line-title': { Find: FindLineTitle },
     },
-    // The three parts of the head `daybreak`, given what src/sections/parts/list/find/README.md says ("Its parts").
+    // The two parts of the head `daybreak`, given what src/sections/parts/list/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
     tags: {
       // What people come with, in a few plain words
@@ -165,11 +164,6 @@ export const STUDIES = {
       paper: { Search: SearchPaper },
       // One looks up: the valley sinks, and there is only night, a line to write on, and words
       sky: { Search: SearchSky },
-    },
-    // How every subject, language and length open: { Filters }
-    filters: {
-      // On a sheet across the page, every name in one look
-      leaf: { Filters: FiltersLeaf },
     },
     // How a talk stands in the list: { Cards }
     card: {

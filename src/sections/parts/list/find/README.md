@@ -126,23 +126,22 @@ In `src/studies/talks/`, for heads being tried:
   takes the lines between the topics away; `--subject-words` is the colour of the tags to press.
 - Without script a laptop shows the list of every subject at the page's foot too (`#every-subject`): there the head can lead.
 
-## Its parts: `tags`, `search`, `filters`
+## Its parts: `tags`, `search`
 
-The head `daybreak` is a sky with a title in its night. What else stands in it are three parts, each chosen by itself
-(`<Talks find="daybreak" tags="beads" search="rise" filters="sheet" />`), so any goes with any.
+The head `daybreak` is a sky with a title in its night. What else stands in it are two parts, each chosen by itself
+(`<Talks find="daybreak" tags="beads" search="rise" />`), so any goes with any.
 
 | Part | What it is | The page's own |
 |---|---|---|
 | `tags` | how one comes to subjects quickly | `TagsBeads`: small beads of dark glass on a gold thread, in one row under the search; the thread is wound round the chosen one. Studied, the page's own until then: `TagsPlaces`, five names in the mist |
 | `search` | the search at rest, and how it changes as it is pressed and written in | `SearchRise`: one pill with "Every subject", for which its glass grows; pressed, the dawn rises into the title's place. Studied, the page's own until then: `SearchNight`, a field in the night |
-| `filters` | how every subject, language and length open | `FiltersSheet`: a paper unfolding from what was pressed, as wide as the page's column, a subject to a line; on a narrow screen the sheet at its foot. Studied: `FiltersLeaf`, in columns |
 
-**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchDeep.jsx`, `FiltersFold.jsx`) with its stylesheet, and
+**Try another:** a file in `src/studies/talks/` (`TagsRail.jsx`, `SearchDeep.jsx`) with its stylesheet, and
 a line in `src/studies/designs.js`. Nothing else is touched, `FindDaybreak` least of all.
 
     STUDIES.talks.search = { deep: { Search: SearchDeep } }
 
-It is then in the Studies panel of `/study/talks`, and `?search=deep` shows it, beside `?tags=rail&filters=leaf`. A part with one
+It is then in the Studies panel of `/study/talks`, and `?search=deep` shows it, beside `?tags=rail`. A part with one
 design isn't listed there.
 
 **Each is given** all that the head is given (the table at the top: `words`, `topics`, `first`, `ways`, `choose`, `search` …), and:
@@ -199,12 +198,10 @@ design isn't listed there.
     `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
     height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
     stays. `--valley` is the page's picture, for a background.
-- **`Filters`**: is there, once, wherever something can open it (the head's or the bar's "Every subject", unless both have their own way), at the top of the list and as wide as it, and draws nothing until it is opened: give
-  `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
-  page may stand where it is. The word that opens it, at the end of the count's line, is `FiltersLine`: one door, "Subjects,
-  language, length", or what is set of the last two; so what opens has all three. Or its own `Filters.Line`: given all of the
-  above, and `everySaid` (`'phone'` or `'always'`: the head says "Every subject" itself, and `FiltersLine` has only "Language,
-  length" there, `QuietWays`). That line is 44px high, one row at 360 too, and gone while something is searched for.
+- **The filters' sheet** (`FiltersSheet`, not a part to choose): is there, once, wherever something can open it (the head's or the bar's "Every subject", unless both have their own way), at the top of the list and as wide as it, and draws nothing until it is opened: it has
+  `controllerRef.current` with `open({ button, touch })` and `close()`, and goes into `document.body`. The word that opens it, at the end of the count's line, is `FiltersLine`: one door, "Subjects,
+  language, length", or what is set of the last two. With `everySaid` (`'phone'` or `'always'`) the head says "Every subject" itself, and `FiltersLine` has only "Language,
+  length" there (`QuietWays`). That line is 44px high, one row at 360 too, and gone while something is searched for.
 
 **What the head promises**
 

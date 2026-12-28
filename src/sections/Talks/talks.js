@@ -31,11 +31,6 @@ export const talks = {
       // One pill with "Every subject"; pressed, the whole dawn rises into the title's place, and more words come
       rise: {},
     },
-    // How every subject, language and length open
-    filters: {
-      // On the forms' sheet, unfolding from what was pressed
-      sheet: {},
-    },
     // How a talk stands in the list
     card: {
       // Under the title begins what was asked; pressed, it rises and goes on, and the film waits small (card/)
