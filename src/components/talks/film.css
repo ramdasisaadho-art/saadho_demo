@@ -2,7 +2,9 @@
    (--sign), where it stands (--sign-left, --sign-right, --sign-bottom), how far it is drawn from there (--sign-to) and what it is made of
    (--sign-fill, --sign-ink, --sign-shadow; --sail, how wide its sail is), and lift it over what lies on the still
    (--sign-over, a z-index). It may leave the still in sight until the film itself is seen (--film-waits: 0), and say how slowly
-   that comes up out of it (--film-comes) */
+   that comes up out of it (--film-comes).
+   How large YouTube's own buttons are is said here too, once for every place (--film-signs, below); what draws the film larger or
+   smaller than it is laid out calls fitPlayer.js */
 .film__play {
   position: absolute;
   z-index: var(--sign-over, auto);
@@ -80,10 +82,32 @@
   min-height: 0;
 }
 
+/* YouTube's buttons and letters have one size, however large its player is, and nothing of ours reaches into it. So the player
+   is laid out larger than its place and drawn smaller, to fill it: its buttons are then --film-signs of the size YouTube gives them (48px
+   to press, 18px letters), and it plays a finer picture. A finger needs more room than a pointer.
+   --film-grows: how many times larger than it is laid out the film is drawn just now, where a transform does that (the theater, the film
+   that stays under the header). fitPlayer.js says so, once it stands still.
+   A little of it goes over the still's edge, which cuts it off: no part of a pixel stays open there. In steps of 4px, or Chrome draws a hair's
+   line across the picture's middle while the buttons are seen. A transform, and not `scale`: the browser takes that one away by itself
+   when the player goes full screen */
+.film {
+  --film-signs: 0.75;
+}
+
+@media (pointer: coarse) {
+  .film {
+    --film-signs: 0.9;
+  }
+}
+
 .film__frame {
+  --drawn: calc(var(--film-signs) / var(--film-grows, 1));
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: round(up, 100% / var(--drawn) + 0.5px, 4px);
+  aspect-ratio: 16 / 9;
+  transform: scale(var(--drawn));
+  transform-origin: 0 0;
   border: 0;
   background: var(--shade);
   opacity: var(--film-waits, 1);
@@ -98,6 +122,24 @@
   .film__frame {
     opacity: 0;
   }
+}
+
+/* Its picture is held while the player is laid out anew (fitPlayer.js): it alone, and nothing else of the page */
+:root[data-film-held],
+:root[data-film-held] .talk-page__screen {
+  view-transition-name: none;
+}
+
+::view-transition-group(film-held),
+::view-transition-image-pair(film-held),
+::view-transition-old(film-held),
+::view-transition-new(film-held) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(film-held) {
+  z-index: 1;
 }
 
 /* Without script the title leads to the talk */

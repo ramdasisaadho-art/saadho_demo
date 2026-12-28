@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { fitPlayer } from './fitPlayer.js';
 
 /** A paused film stays until its reader has gone on by so much of the window. */
 const GONE_ON = 0.5;
@@ -42,8 +43,9 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
     const isLow = room <= low;
     const height = isLow ? low : prefersReducedMotion() ? high : Math.min(high, room);
     place.current.style.setProperty('--film-scale', height / high);
+    fitPlayer(screen.current);
     setLow(isLow);
-  }, [place, under]);
+  }, [place, screen, under]);
 
   const measure = useCallback(() => {
     const high = screen.current.offsetHeight;
@@ -75,6 +77,7 @@ export function useStayingFilm({ place, screen, under }, { isOn, isPlaying, isWa
     at.moves = [];
     if (film === 'home') {
       place.current.style.removeProperty('--film-scale');
+      fitPlayer(screen.current);
       setLow(false);
     } else measure();
     const el = screen.current;
