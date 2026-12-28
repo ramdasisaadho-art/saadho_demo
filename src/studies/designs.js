@@ -17,6 +17,7 @@ import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
+import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -264,7 +265,11 @@ export const STUDIES = {
     // A sentence set apart from the text: { Quote }
     quote: {},
     // What is leant on in the running text: { Bold }
-    bold: {},
+    bold: {
+      // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
+      // than the rest
+      'brush-stroke': { Bold: BoldBrushed },
+    },
   },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
