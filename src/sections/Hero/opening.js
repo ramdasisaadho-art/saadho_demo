@@ -2,7 +2,7 @@
   How a page's hero begins. What is there is seen at once: the ground, the header, and the words, which
   come one after another (page-hero.css) as soon as their letters are there. The photograph takes no part in
   that: it comes up behind them by its light when the whole of it is there, never from the top down.
-  Hero.astro writes this into the page itself, just after the hero, so it runs before the first paint, long
+  Opening.astro writes this into the page itself, just after the hero, so it runs before the first paint, long
   before React. Without script nothing waits, and a photograph that is there already doesn't either.
 
   What is still waiting stands on <html>, data-opening="words scene facts", or place:

@@ -1,0 +1,18 @@
+---
+import opening from './opening.js?raw';
+
+/**
+ * A hero (its slot), and the script that begins it (opening.js), written into the page itself.
+ * completed: the browser completes its facts, and it waits for them
+ */
+const { completed = false } = Astro.props;
+---
+
+{/* Before the hero: on a slow line the browser may paint what it has of it before the script after it has come. The header
+    over it is light from the first, for the same reason (nav/firstPaint.js, at the page's end, says it for every page) */}
+<script is:inline>
+  document.documentElement.dataset.opening = 'words scene';
+  document.querySelector('.nav').classList.add('nav--light');
+</script>
+<slot />
+<script is:inline data-completed={completed || undefined} set:html={opening} />

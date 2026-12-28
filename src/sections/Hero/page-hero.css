@@ -57,9 +57,10 @@
   transition: opacity var(--dur-bloom) var(--ease-tone);
 }
 
-/* The photo is still on its way */
+/* The photo is still on its way: none of it is seen, and what was is gone at once */
 :where([data-opening~='scene']) .hero__media {
   opacity: 0;
+  transition: none;
 }
 
 .hero__img {

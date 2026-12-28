@@ -1,9 +1,9 @@
 ---
 import { fontData } from 'astro:assets';
 import { readSection } from '#lib/readSection.js';
+import Opening from './Opening.astro';
 import ProgramHero from './ProgramHero.jsx';
 import { hero } from './hero.js';
-import opening from './opening.js?raw';
 
 const { design, content, props } = await readSection(Astro, hero);
 const Study = Astro.locals.study;
@@ -13,6 +13,5 @@ const letters = design === 'centred' && fontData['--face-serif'].find(({ weight,
 
 <div class="page-part">
   {letters && <link rel="preload" href={letters.src[0].url} as="font" type="font/woff2" crossorigin />}
-  {Study ? <Study kind={hero} design={design} content={content} /> : <ProgramHero client:load {...props} />}
-  {!Study && <script is:inline set:html={opening} />}
+  {Study ? <Study kind={hero} design={design} content={content} /> : <Opening><ProgramHero client:load {...props} /></Opening>}
 </div>
