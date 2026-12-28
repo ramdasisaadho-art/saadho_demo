@@ -6,7 +6,8 @@ import './talk-still.css';
 export const stillOf = ({ id }) => `/talks/stills/${id}.avif`;
 
 /**
- * A talk's picture, a still of its film (pages/talks/stills). The bottom bar turns dark over one
+ * A talk's picture, a still of its film (pages/talks/stills). Its place has the picture's own colour, out of which it comes up by its
+ * light once it is loaded, or as one scrolls down to its card (components/arrive). The bottom bar turns dark over one
  * half the screen wide or more, and over the film that plays in its place (data-nav="picture", lib/marksUnder.js).
  * square: on a narrow screen, the one cut square round the face, for a row; wide, it is whole
  * done:   how much of the film has been watched, in %, as a line along its foot

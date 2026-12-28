@@ -31,9 +31,10 @@ import './arrive.css';
   too, in the same order and quicker. Not for what the built page has: that would go, and come again.
 */
 
-// The line that is crossed, from the foot of the screen, and how far up the region over it goes: further than any page, so that what one
-// flies past counts too
-const REGION = '1000000px 0px -4% 0px';
+// The line that is crossed, as a share of the screen from its foot, or from the phone's bottom bar: what comes is to be seen over that
+const LINE = 0.04;
+// How far up the region over it goes, in px: further than any page, so that what one flies past counts too
+const FAR = 1000000;
 // A step of the page this large, as a share of the screen, is a leap and no scrolling
 const A_LEAP = 0.6;
 // From one to the next, in --stagger, and how many at most wait for each other
@@ -80,9 +81,11 @@ function comes(el, after, pace) {
 function noticed(entries) {
   const reached = [];
   for (const { target, isIntersecting, boundingClientRect: at } of entries) {
-    if (isIntersecting && waiting.has(target)) reached.push({ target, at });
+    if (waiting.has(target)) {
+      if (isIntersecting) reached.push({ target, at });
+    }
     // It was there before script came, or was put in where one looks
-    else if (isIntersecting) watcher.unobserve(target);
+    else if (at.top < window.innerHeight) watcher.unobserve(target);
     else waits(target);
   }
   if (!reached.length) return;
@@ -99,7 +102,8 @@ function noticed(entries) {
 }
 
 function watch() {
-  watcher = new IntersectionObserver(noticed, { rootMargin: REGION });
+  const line = Math.round(window.innerHeight * LINE) + (document.querySelector('.tabbar')?.offsetHeight ?? 0);
+  watcher = new IntersectionObserver(noticed, { rootMargin: `${FAR}px 0px -${line}px 0px` });
   let was = window.scrollY;
   // The page's own leaps are told of before they are drawn, sooner than by the observer
   window.addEventListener(

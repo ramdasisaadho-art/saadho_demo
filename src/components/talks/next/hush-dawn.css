@@ -10,6 +10,8 @@
 }
 
 .hush-dawn__still {
+  /* It dawns out of the evening, though the picture may not be there yet */
+  --still-ground: color-mix(in srgb, var(--tint, var(--paper-3)) 40%, var(--night-deep));
   height: 100%;
   border-radius: 0;
   transition: opacity 1800ms var(--ease-tone) var(--silence);
