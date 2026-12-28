@@ -1,5 +1,5 @@
-/* The board's own ground (App.jsx): plain and quiet, a tool's small letters on the site's paper. Its links and chevrons are the
-   playground's (playground.css) */
+/* The board's own ground (App.jsx): plain and quiet, a tool's small letters on the site's paper. Its links are the
+   tools' (playground/tools/words.css) */
 .board {
   --type-meta-size: .8125rem;
   --type-meta-lh: 1.4;
@@ -21,21 +21,6 @@
   .board {
     --side: 20px;
   }
-}
-
-/* TODO(style, low): this 6px chevron (a rotated border) is the same as `.tool__chevron` in studies/tool.css (the look of every tool, AGENTS.md 8) and `.chevron` in
-   playground/tools/playground.css. Use the one of tool.css here. */
-.board .chevron {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border: solid currentcolor;
-  border-width: 1.5px 1.5px 0 0;
-  rotate: 45deg;
-}
-
-.board .chevron--back {
-  rotate: 225deg;
 }
 
 .board h1:focus {

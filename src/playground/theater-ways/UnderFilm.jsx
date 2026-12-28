@@ -1,6 +1,6 @@
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { TheaterIcon } from '#components/talks/theater/TheaterIcon.jsx';
-import { words } from '../tools/shared/theater/talks.js';
+import { words } from '../tools/shared/talks.js';
 import { SAYS } from './talks.js';
 import './under-film.css';
 

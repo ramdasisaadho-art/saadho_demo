@@ -223,13 +223,6 @@
     --reading-sky-near: 1;
   }
 
-  .reading-sky__arrow:not([aria-disabled]):hover {
-    --lean: 1;
-  }
-}
-
-.reading-sky__arrow:not([aria-disabled]):active {
-  --push: 1;
 }
 
 .reading-sky__leave {

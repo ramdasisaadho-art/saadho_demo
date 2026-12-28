@@ -1,14 +1,12 @@
-import { parse } from 'yaml';
-import talksWords from '/content/site/talks.yaml?raw';
 import { Film } from '#components/talks/Film.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import HushDawn from '#components/talks/next/HushDawn.jsx';
 import { withFace } from '#lib/talks/faces.js';
+import { words } from '../tools/shared/words.js';
 import { HushLeaf } from './HushLeaf.jsx';
 import { HushMoon } from './HushMoon.jsx';
 import talks from './talks.json';
 
-const words = parse(talksWords);
 const context = { words, features: words.features };
 /** A film as its page has it, over or not. YouTube's player is no part of this. */
 const over = (Hush) => {

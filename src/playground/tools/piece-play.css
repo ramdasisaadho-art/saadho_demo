@@ -38,7 +38,6 @@
   gap: 20px;
   margin-top: 12px;
   overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .piece__tab {

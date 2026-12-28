@@ -1,9 +1,7 @@
-import { parse } from 'yaml';
-import talks from '/content/site/talks.yaml?raw';
 import { NextLight } from '#studies/talk/NextLight.jsx';
 import cases from '../tools/shared/afterCases.js';
+import { words } from '../tools/shared/words.js';
 
-const words = parse(talks);
 /** Drawn anew for each talk, as its page would. */
 const with_ = (look) => ({ of, go: _, state: __, ...props }) => (
   <div className="container" style={{ paddingBlock: '24px 72px' }}>

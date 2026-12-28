@@ -8,6 +8,7 @@ import { partOf, partsOf, usePieces } from './pieces.js';
 import { FIRST_PAGE, PAGES } from './places.js';
 import { onlyStudied } from './studied.js';
 import './playground.css';
+import './words.css';
 
 /**
  * /playground: at the left the pages of the site and the parts of the one that is open, at the right one component at a time, with

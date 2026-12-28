@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 import { CloseUp } from '../../playground/tools/CloseUp.jsx';
 import { frames } from '../../playground/tools/time.js';
 import { FIRST } from '../../playground/tools/turns.js';
@@ -34,11 +34,7 @@ export function Layer({ id, piece, version, look, address, size, high, stage, hr
   if (!isChanging) kept.current = { version, look };
   useEffect(() => {
     if (!isChanging) return undefined;
-    let isOver = false;
-    frames(1).then(() => afterTransitions(root.current)).then(() => isOver || setShown(version));
-    return () => {
-      isOver = true;
-    };
+    return onceDone(frames(1).then(() => afterTransitions(root.current)), () => setShown(version));
   }, [isChanging, version]);
   const now = kept.current;
 

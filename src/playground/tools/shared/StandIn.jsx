@@ -8,6 +8,7 @@ import { cx } from '#lib/cx.js';
 import { ReadDoor } from '#studies/talk/about/ReadDoor.jsx';
 import { painting, pageWords, said, talk } from './talkToRead.js';
 import { useClock } from './useClock.js';
+import './brand-colours.css';
 import './stand-in.css';
 
 /** How far a hand scrolls away. */

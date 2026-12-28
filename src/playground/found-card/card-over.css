@@ -107,7 +107,7 @@
 }
 
 .card-over__words:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 /* From the side it is on its way to */

@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { LinkGroups } from '#components/LinkGroups.jsx';
 import { LinkName } from '#components/LinkName.jsx';
 import { Logo } from '#components/Logo.jsx';
 import { Button } from '#components/Button.jsx';
-import { BrandSign } from '#components/icons/BrandSign.jsx';
+import { GreetingIcon } from '#components/icons/GreetingIcon.jsx';
 import { cx } from '#lib/cx.js';
-import { useHydrated, useInView } from '#lib/hooks.js';
+import { useHydrated } from '#lib/hooks.js';
 import './footer-links.css';
 
 /** A list of links, plain (a page's note after its name: LinkName). */
@@ -31,15 +31,13 @@ const LinkList = ({ items }) => (
  * where script can open them again, so the built HTML is right at once and every link is there to
  * read without it.
  *
- * As the marks come into sight each greets once, one after another: what a phone sees of what a pointer finds.
+ * As the marks come into sight each moves once, one after another: what a phone sees of what a pointer finds.
  *
  * footer: { quote, social, moreLinks, fewerLinks, copyright, plain, columns } (nav/readNav.js)
  * year:   the year the page was built, until the browser says which it is now
  */
 export function FooterLinks({ footer, year }) {
   const [open, setOpen] = useState(false);
-  const marks = useRef(null);
-  const isSeen = useInView(marks, 1);
   const thisYear = useHydrated() ? new Date().getFullYear() : year;
   return (
     <>
@@ -48,16 +46,16 @@ export function FooterLinks({ footer, year }) {
           <Logo className="footer-links__logo" />
           <p className="footer-links__quote t-statement-s">{footer.quote}</p>
           {footer.social.length > 0 && (
-            <ul className={cx('footer-links__social', isSeen && 'greets-seen')} aria-label="Follow Saadho" ref={marks}>
-              {footer.social.map((s, i) => (
-                <li key={s.key} style={{ '--i': i }}>
+            <ul className="footer-links__social" aria-label="Follow Saadho">
+              {footer.social.map((s) => (
+                <li key={s.key}>
                   {s.href ? (
                     <a href={s.href} aria-label={s.label} data-greets="" {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
-                      <BrandSign name={s.key} />
+                      <GreetingIcon name={s.key} className="footer-links__sign" />
                     </a>
                   ) : (
                     <span aria-label={s.label} role="img" data-greets="">
-                      <BrandSign name={s.key} />
+                      <GreetingIcon name={s.key} className="footer-links__sign" />
                     </span>
                   )}
                 </li>

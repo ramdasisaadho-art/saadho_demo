@@ -97,29 +97,18 @@
   opacity: 0.5;
 }
 
-/* ---------- The arrow after a topic's name: there is none until the hand is in its line, or the keyboard on it. Then it is
-   drawn on as in the header's lists (arrow-list.css): the shaft reaches out, and the head lands ---------- */
+/* ---------- The arrow after a topic's name: there is none until the hand is in its line, or the keyboard on it. Then it
+   comes as in the header's lists (arrow-list.css) ---------- */
 .place-topics__goes {
   position: absolute;
   top: calc(50% - 4px);
   left: calc(100% + 5px);
   color: var(--line-on);
-}
-
-.place-topics__goes .a-shaft {
-  transform: scaleX(0.001);
   opacity: 0;
-  transition:
-    transform var(--dur-release) var(--ease-calm),
-    opacity 0s linear var(--dur-release);
-}
-
-.place-topics__goes .a-head {
-  opacity: 0;
-  transform: translateX(calc(-4px * var(--motion)));
+  translate: calc(-4px * var(--motion)) 0;
   transition:
     opacity var(--dur-quick) var(--ease-tone),
-    transform var(--dur-release) var(--ease-calm);
+    translate var(--dur-release) var(--ease-calm);
 }
 
 /* Clear of the ring */
@@ -127,44 +116,25 @@
   left: calc(100% + 9px);
 }
 
-.place-topics__name:focus-visible .a-shaft {
-  transform: none;
+.place-topics__name:focus-visible .place-topics__goes {
   opacity: 1;
-  transition: transform var(--dur-draw) var(--ease-calm);
-}
-
-.place-topics__name:focus-visible .a-head {
-  opacity: 1;
-  transform: none;
+  translate: none;
   transition:
-    opacity var(--dur) var(--ease-tone) var(--dur-quick),
-    transform var(--dur-draw) var(--ease-calm) var(--dur-quick);
+    opacity var(--dur) var(--ease-tone),
+    translate var(--dur-draw) var(--ease-calm);
 }
 
 @media (hover: hover) {
-  .place-topics__topic:hover > .place-topics__name:not([aria-disabled]) .a-shaft {
-    transform: none;
+  .place-topics__topic:hover > .place-topics__name:not([aria-disabled]) .place-topics__goes {
     opacity: 1;
-    transition: transform var(--dur-draw) var(--ease-calm);
-  }
-
-  .place-topics__topic:hover > .place-topics__name:not([aria-disabled]) .a-head {
-    opacity: 1;
-    transform: none;
+    translate: none;
     transition:
-      opacity var(--dur) var(--ease-tone) var(--dur-quick),
-      transform var(--dur-draw) var(--ease-calm) var(--dur-quick);
+      opacity var(--dur) var(--ease-tone),
+      translate var(--dur-draw) var(--ease-calm);
   }
 
   .place-topics__one:not([aria-disabled]):hover {
     color: var(--line-on);
-  }
-}
-
-/* Reduced motion: it is simply there with the hand */
-@media (prefers-reduced-motion: reduce) {
-  .place-topics__goes .a-shaft {
-    transform: none;
   }
 }
 

@@ -1,0 +1,44 @@
+/* TrackSwitch.jsx: off, an empty track with its bead at the beginning; on, filled */
+.track-switch {
+  --bead: 10px;
+  --way: 14px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: calc(var(--bead) + var(--way) + 6px);
+  height: calc(var(--bead) + 6px);
+  padding-inline: 2px;
+  border: 1px solid currentcolor;
+  border-radius: var(--r-pill);
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.track-switch::before {
+  content: '';
+  width: var(--bead);
+  height: var(--bead);
+  border-radius: 50%;
+  background: currentcolor;
+  transition:
+    translate var(--dur-release) var(--ease),
+    background-color var(--dur) var(--ease-tone);
+}
+
+[aria-checked='true'] > .track-switch {
+  border-color: var(--clay-600);
+  background: var(--clay-600);
+}
+
+/* Where it is says whether it is on, so it goes there with reduced motion too, at once */
+[aria-checked='true'] > .track-switch::before {
+  background: var(--paper);
+  translate: var(--way) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-switch::before {
+    transition-property: background-color;
+  }
+}

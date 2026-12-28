@@ -5,7 +5,7 @@ import './button.css';
 /**
  * variant: primary | tint (clay wash in a clay outline: Donate) | text (draws its own hairline, InkLine) |
  *   gold (what leads in a small paper, quietly: on the gold the signs there stand on) | line (what stands beside it)
- * iconAfter: usually <ArrowIcon />, which leans forward on hover
+ * iconAfter: usually <ArrowIcon />, whose strokes move on hover
  * faces / face: alternate contents keyed by name, with the active key in `face`: { sign, label, icon }, a sign before
  *   the label, an icon after it.
  * size: md | sm

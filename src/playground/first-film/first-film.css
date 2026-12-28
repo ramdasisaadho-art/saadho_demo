@@ -26,7 +26,7 @@
 }
 
 .first-film__title a:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 @media (hover: hover) {

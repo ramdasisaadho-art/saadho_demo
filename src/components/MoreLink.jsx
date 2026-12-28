@@ -6,7 +6,7 @@ const SECOND = { tabIndex: -1, 'aria-hidden': true };
 
 /**
  * A quiet line with a link in it, under a list: "Not sure where to begin? Program
- * Finder →". The hint is quiet ink and the link clay; hover leans its arrow on and
+ * Finder →". The hint is quiet ink and the link clay; hover moves its arrow and
  * deepens the clay; a press sinks it (more-link.css). Without `href` it is a button
  * that brings more in place. Parents place it (className, style).
  * second: a title beside it already leads there. This one is for the eye and the finger; Tab and a

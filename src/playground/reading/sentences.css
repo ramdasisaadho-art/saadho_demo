@@ -30,7 +30,7 @@
 }
 
 .sentences :lang(hi) {
-  line-height: 1.7;
+  line-height: var(--type-hindi-lh);
 }
 
 .sentences__one {

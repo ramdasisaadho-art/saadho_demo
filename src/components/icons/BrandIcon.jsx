@@ -3,7 +3,7 @@ import { cx } from '#lib/cx.js';
 import './brand-icon.css';
 
 /* The brands' own marks, in the colour round them: each brand's true shape, solid but for Instagram's, which is lines. The
-   one place they are drawn, for the footer and for sharing. Each box is cut so that, set to one width, they all
+   one place they are drawn, for sharing (the footer has its own prints: iconSet.js). Each box is cut so that, set to one width, they all
    look one size. What can move by itself is a part of its own (brand-icon.css). The envelope and the link are nobody's
    brand, but stand among them. A mark is [its box, its parts]; one with something cut out of it that moves is a function,
    given an id for its mask. */
@@ -95,7 +95,7 @@ const MARKS = {
       <circle className="brand-icon__part brand-icon__glint" cx="17.2" cy="6.8" r="0.6" />
     </g>,
   ],
-  // The pen's own (PenIcon.jsx): two halves, and the tick that says it is copied (data-done)
+  // Two halves, and the tick that says it is copied (data-done). Only the playground's rows of signs show it: the site has its own icon for a link (iconSet.js)
   link: [
     '0 0 20 20',
     <g key="link" className="brand-icon__pen">

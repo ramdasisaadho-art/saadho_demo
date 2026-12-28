@@ -66,7 +66,7 @@ export function Screen({ room, piece, version, look, place, isShown, isSettled, 
       inert={!isShown}
       style={{ width: wide, height: seen, '--scale': place?.scale ?? 0.3, transform: `translate(${place?.x ?? 0}px, ${place?.y ?? 0}px) scale(${place?.scale ?? 0.3})` }}
     >
-      <div className="screen-glass__room" data-long={(!isWhole && tall > seen + 1) || undefined}>
+      <div className="screen-glass__room no-bar" data-long={(!isWhole && tall > seen + 1) || undefined}>
         <div className="screen-glass__cut" style={{ height: tall ?? seen }}>
           <iframe className="screen-glass__window" ref={ref} src={src ?? undefined} title={`${piece.tab}, ${name}`} width={wide} height={height} scrolling={isWhole ? undefined : 'no'} style={{ translate: `0 ${-top}px` }} />
         </div>

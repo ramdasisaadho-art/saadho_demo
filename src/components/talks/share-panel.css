@@ -206,15 +206,12 @@
 }
 
 .share-panel__close .pen-icon {
-  stroke-dasharray: 18 40;
   transition:
-    stroke-dashoffset var(--dur-draw) var(--ease-calm) 160ms,
     opacity var(--dur-quick) var(--ease-tone) 160ms,
     scale var(--dur-release) var(--ease);
 }
 
 .share-panel:not(.is-open) .share-panel__close .pen-icon {
-  stroke-dashoffset: calc(18 * var(--motion));
   opacity: 0;
   transition-duration: var(--dur-quick);
   transition-delay: 0s;
@@ -307,13 +304,8 @@
 }
 
 .share-panel__box .pen-icon {
-  stroke-width: 2;
-  stroke-dasharray: 20 40;
-  stroke-dashoffset: calc(20 * var(--motion));
   opacity: 0;
-  transition:
-    stroke-dashoffset var(--dur-draw) var(--ease-calm),
-    opacity var(--dur-quick) var(--ease-tone);
+  transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
 :checked + .share-panel__box {
@@ -321,7 +313,6 @@
 }
 
 :checked + .share-panel__box .pen-icon {
-  stroke-dashoffset: 0;
   opacity: 1;
 }
 

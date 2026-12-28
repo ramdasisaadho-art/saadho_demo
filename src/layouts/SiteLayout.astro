@@ -12,6 +12,7 @@ import firstPaint from '#nav/firstPaint.js?raw';
 import { readNav } from '#nav/readNav.js';
 import SiteChrome from '#nav/SiteChrome.jsx';
 import Fonts from './Fonts.astro';
+import Icons from './Icons.astro';
 
 /**
  * Every page's frame: its head, its look (on <html>, so the header, the menus and the footer wear
@@ -52,6 +53,7 @@ const { nav, footer } = await readNav(section);
     </script>
   </head>
   <body>
+    <Icons />
     <div class="site">
       <a class="skip-link" href="#main">Skip to content</a>
       <SiteChrome client:load nav={nav} section={section} address={address} marks={marks} />
