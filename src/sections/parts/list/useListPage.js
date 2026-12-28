@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { placeIn, useKept } from '#components/talks/kept.js';
 import { NAV_COMPACT, ONE_COLUMN } from '#lib/breakpoints.js';
-import { fetched } from '#lib/fetched.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { keepPlace } from '#lib/keptPlace.js';
 import { isPlainClick } from '#lib/links.js';
@@ -12,7 +10,6 @@ import { partOf, startAt, timesOf } from '#lib/talks/times.js';
 import { toldOf, topicsBy, waysOf } from './choicesOf.js';
 import { useReturn } from './useReturn.js';
 import { useStep, write } from './useStep.js';
-import { useAllTalks, useTexts } from '#sections/Talks/useTalksData.js';
 
 /** What draws what is found, fetched as the search is first touched. */
 export const importFound = () => import('./found/Found.jsx');
@@ -20,16 +17,15 @@ export const importFound = () => import('./found/Found.jsx');
 /** What a list is chosen by, as one word. */
 const viewOf = ({ topic, tag, among, saved, language, length }) => JSON.stringify([tag ?? topic, among, saved, language, length]);
 
-/** How many talks are shown at first, and how many "Show more talks" adds. */
-const STEP = 12;
-
-/** A list as long as this is gone through by hand: longer ones offer their years to go to. */
-const SHORT_LIST = 24;
+/** A page that keeps nothing for the reader, and whose items are whole from the first. */
+const NONE = [];
+const WHOLE = new Map();
+const areWhole = () => WHOLE;
 
 /**
- * What is chosen on the talks page and what follows from it. The choice is the address (address.js),
- * so a link shows it and Back undoes it. The page is built with its first talks (`built`); the rest
- * are fetched as it wakes, and from then on everything is worked out here.
+ * What is chosen on a list's page and what follows from it. The choice is the address (address.js),
+ * so a link shows it and Back undoes it. The page is built with its first items (`built`); once all of them (`items`)
+ * are there, everything is worked out here. What the page hands it: ListPage.jsx.
  *
  * Find:  the head's design, which may say that it has a place among the talks (keepsCell), and that the
  *        list has the page's whole width (wide), or stays while nothing is typed (keepsList)
@@ -42,25 +38,26 @@ const SHORT_LIST = 24;
  * what the search is given (found/Found.jsx; null while nothing is searched for), and
  * what their pieces share (ListContext).
  */
-export function useListPage({ base, title, subject: builtOn, topics, tags, first, words, built }, { Find, Tags, Cards, More, Bar }) {
+export function useListPage({
+  base, title, subject: builtOn, topics, tags, first, words, features, built, items, picture, look, Still, hrefOf, stillOf, loadSource,
+  step: usual = 12, short = 24, saved: keeps = NONE, last = null, useTexts = areWhole,
+}, { Find, Tags, Cards, More, Bar }) {
   const { where, choice, setTyped, more, newer, rested, fromBar } = useStep({ base, topics, builtOn });
   useReturn();
-  const talks = useAllTalks();
   const names = useMemo(() => Object.fromEntries([...topics, ...tags].map(({ key, name }) => [key, name])), [topics, tags]);
 
-  const keeps = useKept((kept) => kept.saved);
   const { topic, tag, among, language, length, q, place } = choice;
-  const saved = words.features.save && choice.saved;
+  const saved = features.save && choice.saved;
   const only = useMemo(() => (saved ? new Set(keeps) : undefined), [saved, keeps]);
   const chosen = tag ?? topic;
   const within = useMemo(() => ({ topic, tag, among, only, language, length }), [topic, tag, among, only, language, length]);
-  const counts = useMemo(() => (talks ? countChoices(talks, topics, tags, within) : built.counts), [talks, topics, tags, within, built]);
-  const on = useMemo(() => talks?.filter((talk) => passes(talk, within)), [talks, within]);
-  const everything = useMemo(() => (talks ? talks.filter((talk) => passes(talk, { language, length })).length : built.all), [talks, language, length, built]);
+  const counts = useMemo(() => (items ? countChoices(items, topics, tags, within) : built.counts), [items, topics, tags, within, built]);
+  const on = useMemo(() => items?.filter((item) => passes(item, within)), [items, within]);
+  const everything = useMemo(() => (items ? items.filter((item) => passes(item, { language, length })).length : built.all), [items, language, length, built]);
 
   const narrowed = Boolean(chosen || among || saved || language || length);
   const oneColumn = useMediaQuery(ONE_COLUMN);
-  const step = (oneColumn && Cards.phoneStep) || STEP;
+  const step = (oneColumn && Cards.phoneStep) || usual;
   const jumps = More.jumps || Bar.opensYears;
   const from = jumps ? choice.from : null;
   const at = on ? startAt(on, from) : 0;
@@ -68,16 +65,17 @@ export function useListPage({ base, title, subject: builtOn, topics, tags, first
   // One more where the newest takes a whole row, one fewer where the head has a place in it, so the rows
   // are whole
   const compact = useMediaQuery(NAV_COMPACT);
-  const large = !narrowed && !oneColumn && !Cards.allAlike;
+  // On a phone they stand in one column, and there are as many as it asks for
+  const large = !narrowed && !(oneColumn && Cards.phoneStep) && !Cards.allAlike;
   const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
-  const listed = (on ?? built.talks).slice(part.first, part.end);
+  const listed = (on ?? built.items).slice(part.first, part.end);
   // Nobody has asked for another list than the page was built with
   const isBuilts = viewOf(choice) === viewOf({ ...NOTHING, ...subjectOf(topics, builtOn) });
   const times = useMemo(() => {
-    if (!jumps || total <= SHORT_LIST) return [];
+    if (!jumps || total <= short) return NONE;
     if (on) return timesOf(on);
     return isBuilts && !from ? built.times : [];
-  }, [jumps, total, on, isBuilts, from, built]);
+  }, [jumps, total, short, on, isBuilts, from, built]);
   const texts = useTexts(built, Cards.needsTexts && listed);
 
   useEffect(() => {
@@ -154,17 +152,10 @@ export function useListPage({ base, title, subject: builtOn, topics, tags, first
   const [bar, setBar] = useState(null);
   const wide = Boolean(Find.wide);
   // Every card has it: it changes only when something in it does, never with a letter
-  const context = useMemo(() => ({ words, features: words.features, subject, wide, bar, setBar }), [words, subject, wide, bar]);
+  const context = useMemo(() => ({ words, features, subject, wide, bar, setBar, picture, look, Still, hrefOf, stillOf }), [words, features, subject, wide, bar, picture, look, Still, hrefOf, stillOf]);
 
   const isAll = !chosen && !among && !saved;
-  // The talk that was left part way, while nothing is chosen
-  const last = useKept((kept) => kept.last);
-  const second = useKept((kept) => kept.at[kept.last]);
-  const goOn = useMemo(() => {
-    const left = words.features.resume && !narrowed && second && talks?.find(({ id }) => id === last);
-    return left ? { talk: left, ...placeIn({ at: { [last]: second } }, left) } : null;
-  }, [words, narrowed, talks, last, second]);
-  const ways = waysOf({ words, counts, language, length });
+  const ways = waysOf({ words, features, counts, language, length });
   const told = toldOf({ words, names, ways, saved, chosen, among });
   const by = useMemo(() => {
     const all = first.map((key) => subject(key));
@@ -194,22 +185,23 @@ export function useListPage({ base, title, subject: builtOn, topics, tags, first
       words,
       subject: chosen ? { ...subject(chosen), isTag: Boolean(tag) } : null,
       everything: { name: words.subjects.everything, change: { topic: null, tag: null }, count: everything, on: isAll, link: link({ topic: null, tag: null }, isAll) },
-      saved: words.features.save && (keeps.length || saved) ? { name: words.subjects.saved, count: keeps.length, on: saved, link: link({ saved: true }, saved) } : null,
+      saved: features.save && (keeps.length || saved) ? { name: words.subjects.saved, count: keeps.length, on: saved, link: link({ saved: true }, saved) } : null,
       among,
       ...by,
       ways,
       choose,
       count: total,
-      goOn,
+      // What was left part way, while nothing is chosen
+      goOn: features.resume && !narrowed ? last : null,
       search: {
         q,
         fromBar,
         wake: () => {
-          importFound().then(({ makeReady }) => makeReady(topics, words.features.said)).catch(() => {});
-          ['/talks/subjects.json', '/talks/texts.json'].forEach((address) => fetched(address).catch(() => {}));
+          importFound().catch(() => {});
+          loadSource().then(({ makeReady }) => makeReady?.({ items, topics, tags, inFilms: features.said })).catch(() => {});
         },
         // What useFound is given of the page, for a search that shows an answer of its own
-        scope: { talks, topics, chosen: within, narrowed: Boolean(told), inFilms: words.features.said },
+        scope: { items, topics, tags, chosen: within, narrowed: Boolean(told), inFilms: features.said, loadSource },
         // atTop: also where the list stays, the page goes to its top;  fromBar: nothing changes, whatever the head,
         // until there is an answer (ListOrFound)
         open: ({ fromBar = false, atTop = !Find.keepsList && !fromBar } = {}) => {
@@ -225,7 +217,7 @@ export function useListPage({ base, title, subject: builtOn, topics, tags, first
     },
     found: q === null ? null : {
       q,
-      talks,
+      items,
       chosen: within,
       within: told,
       topics,
@@ -238,10 +230,10 @@ export function useListPage({ base, title, subject: builtOn, topics, tags, first
     list: {
       // Which list it is: another view is another list, more of the same is not
       view: viewOf(choice),
-      // Other talks were asked for, and they haven't come
-      isAwaited: !talks && !isBuilts,
+      // Others were asked for, and they haven't come
+      isAwaited: !items && !isBuilts,
       asked,
-      talks: listed.map((talk) => texts.get(talk.id) ?? talk),
+      items: listed.map((item) => texts.get(item.id) ?? item),
       all: on ?? listed,
       total,
       narrowed,
@@ -252,7 +244,7 @@ export function useListPage({ base, title, subject: builtOn, topics, tags, first
       first: part.first,
       // It stands large where nothing is chosen, at the head of the whole list
       lead: !narrowed && !part.first,
-      waiting: Boolean(from && !talks),
+      waiting: Boolean(from && !items),
       showMore: part.end < total ? (by = step, restedAt) => write(where, false, { more: more + by, ...(restedAt && { rested: [...rested, restedAt] }) }) : null,
       rested,
       showNewer: part.first ? () => write(where, false, { newer: newer + step }) : null,

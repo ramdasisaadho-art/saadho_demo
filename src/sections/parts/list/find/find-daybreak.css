@@ -1,4 +1,5 @@
-/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night, and --valley, its painting).
+/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night, and --valley, its picture).
+   What a page may set of its colours and of where its picture stands: ../look.css.
    Its measures give way to a class of any of its parts (README.md, "Its parts"): so :where. Those a list's head has on every
    page (--lead, --gap, --field-h, --title-h, --search), its title and the times it arrives at are in sections/parts/list-head.css */
 :where(.find-daybreak) {
@@ -11,12 +12,15 @@
   --list-top: 12px;
   /* How high the sun stands over the words in the mist */
   --rise: 52px;
-  /* The painting's height, three times as wide; its sun is at 49.5% 64% */
+  /* The picture's height */
   --tall: 350px;
   /* How much lower than the words ask the night comes as a place opens */
   --deeper: 0px;
   /* How much of the night lies behind the title and the search */
   --dusk: 45%;
+  /* Where the mist begins to rise before the picture, and where it is half the page's paper */
+  --mist: calc(var(--sun) + 10px);
+  --melts: var(--words);
   /* How far the sky goes on under the words in the mist, fading into the page */
   --under: 40px;
 
@@ -76,7 +80,7 @@
   position: absolute;
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it; behind it, until it comes up, a dusk in its own colour */
-  background: linear-gradient(var(--night) calc(var(--sun) - 0.4 * var(--tall)), var(--tint, var(--paper-3)) var(--sun), var(--paper) calc(var(--sun) + 0.34 * var(--tall)));
+  background: linear-gradient(var(--night) calc(var(--sun) - min(0.4, var(--picture-y)) * var(--tall)), var(--tint, var(--paper-3)) var(--sun), var(--paper) calc(var(--sun) + 0.34 * var(--tall)));
   translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
   transition: translate var(--sky);
 }
@@ -109,12 +113,12 @@
 
 .find-daybreak__dawn img {
   position: absolute;
-  top: calc(var(--sun) - 0.64 * var(--tall));
+  top: calc(var(--sun) - var(--picture-y) * var(--tall));
   left: 50%;
-  width: calc(3 * var(--tall));
+  width: calc(var(--picture-wide) * var(--tall));
   max-width: none;
   height: var(--tall);
-  translate: -49.5% 0;
+  translate: calc(-1 * var(--picture-x)) 0;
   mask-image: linear-gradient(transparent, #000 40px);
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
@@ -141,11 +145,12 @@
       transparent calc(var(--dimmed) + 60px)
     ),
     linear-gradient(
-      transparent calc(var(--sun) + 10px),
-      color-mix(in srgb, var(--paper) 50%, transparent) var(--words),
-      color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--words) + 40px),
-      var(--paper) calc(var(--words) + 0.1 * var(--tall))
-    );
+      transparent var(--mist),
+      color-mix(in srgb, var(--paper) 50%, transparent) var(--melts),
+      color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--melts) + 40px),
+      var(--paper) calc(var(--melts) + 0.1 * var(--tall))
+    ),
+    var(--look-glow);
 }
 
 /* ---------- The page opens ----------
@@ -178,7 +183,7 @@
 }
 
 :root[data-page-comes~='parts'] .find-daybreak__dawn img {
-  transform-origin: 49.5% 64%;
+  transform-origin: var(--picture-x) calc(100% * var(--picture-y));
   animation: list-head-picture-comes var(--dawns) var(--ease-tone) backwards;
   animation-play-state: var(--arrives-picture, running);
 }
@@ -291,7 +296,7 @@
 .find-daybreak__dock {
   position: relative;
   z-index: 1;
-  color: var(--on-dark);
+  color: var(--look-ink);
 }
 
 .find-daybreak__dock :focus-visible {

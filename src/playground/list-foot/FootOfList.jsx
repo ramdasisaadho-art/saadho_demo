@@ -36,7 +36,7 @@ export function FootOfList({ Foot, comes = false, isComing = false, of, from, sh
       },
     };
   });
-  const { times, talks, end } = way;
+  const { times, items: talks, end } = way;
   // A chapter's name stands over its talks where it begins; what is cut off over these has its own further up
   const chapterAt = (talk) => times.find(({ at }) => at === stands + talks.indexOf(talk));
   return (
@@ -47,9 +47,9 @@ export function FootOfList({ Foot, comes = false, isComing = false, of, from, sh
             <NewerItems {...way} />
             {isHere && piecesOf(talks, way.began, times.length > 0).map((piece) => (
               <section key={piece.key}>
-                {(chapterAt(piece.talks[0]) || piece.time?.length > 4) && <Head time={piece.time} count={chapterAt(piece.talks[0])?.count} />}
-                <CardsDetails talks={piece.talks} />
-                {Foot.Marks && <Foot.Marks talks={piece.talks} at={stands + talks.indexOf(piece.talks[0])} {...{ times }} rested={way.rested} />}
+                {(chapterAt(piece.items[0]) || piece.time?.length > 4) && <Head time={piece.time} count={chapterAt(piece.items[0])?.count} />}
+                <CardsDetails items={piece.items} />
+                {Foot.Marks && <Foot.Marks items={piece.items} at={stands + talks.indexOf(piece.items[0])} {...{ times }} rested={way.rested} />}
               </section>
             ))}
           </div>

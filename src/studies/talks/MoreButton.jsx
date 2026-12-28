@@ -11,8 +11,8 @@ export function MoreButton({ draw, ...way }) {
   return (
     <>
       <NewerItems {...way} />
-      {piecesOf(way.talks, way.began, false).map(({ key, talks }) => (
-        <Fragment key={key}>{draw(talks)}</Fragment>
+      {piecesOf(way.items, way.began, false).map(({ key, items }) => (
+        <Fragment key={key}>{draw(items)}</Fragment>
       ))}
       <MoreFoot {...way} />
     </>

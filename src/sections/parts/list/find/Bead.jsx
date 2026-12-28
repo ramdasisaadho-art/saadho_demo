@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import '../look.css';
 import './bead.css';
 
 /**

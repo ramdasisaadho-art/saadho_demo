@@ -9,9 +9,9 @@ import './rest-marks.css';
  * there is between two rows, so nothing moves for it. Where a year begins its own head says it.
  * talks: a chapter's, as they are drawn;  at: how many of the list stand before them;  rested, times: src/sections/parts/list/more/README.md
  */
-export function RestMarks({ talks, at, rested, times }) {
+export function RestMarks({ items, at, rested, times }) {
   const all = useRef(null);
-  const here = times.length ? rested.filter((one) => one > at && one < at + talks.length) : [];
+  const here = times.length ? rested.filter((one) => one > at && one < at + items.length) : [];
   const shown = here.join();
   useLayoutEffect(() => {
     if (!shown) return undefined;
@@ -31,7 +31,7 @@ export function RestMarks({ talks, at, rested, times }) {
   return (
     <div ref={all} aria-hidden="true">
       {here.map((one) => (
-        <TimeHead key={one} ref={arrives} name={nameOf(talks[one - at].published.slice(0, 7))} className="rest-mark" data-at={one - at} />
+        <TimeHead key={one} ref={arrives} name={nameOf(items[one - at].published.slice(0, 7))} className="rest-mark" data-at={one - at} />
       ))}
     </div>
   );

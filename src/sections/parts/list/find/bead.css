@@ -2,13 +2,13 @@
    (bead-thread.css), which may set these on the row */
 :where(.bead-room) {
   /* Its word, and the lit one's */
-  --bead-word: var(--on-dark);
-  --bead-lit: var(--cream-light);
+  --bead-word: var(--look-ink);
+  --bead-lit: var(--look-lit);
   /* What it is made of, and near */
-  --bead-glass: color-mix(in srgb, var(--night) 68%, transparent);
+  --bead-glass: color-mix(in srgb, var(--night) calc(var(--look-glass) - 2%), transparent);
   --bead-glass-near: color-mix(in srgb, var(--night) 90%, transparent);
   /* The keyboard's ring */
-  --bead-ring: var(--on-dark);
+  --bead-ring: var(--look-ink);
 }
 
 .bead {

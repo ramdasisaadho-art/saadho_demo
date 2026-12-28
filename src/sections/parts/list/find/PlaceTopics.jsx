@@ -10,6 +10,7 @@ import './place-topics.css';
  * chosen too, for all that is in it: an arrow comes after it, for the hand in its line and the keyboard. The one that is chosen has the brush's line.
  * Where there is little room (steps) the topics stand alone, and a press on one unfolds its subjects under it; the word
  * `all` before them leads to all that is in it.
+ * One with no subjects of its own is chosen at once.
  * It stands in what unfolds, a `.place-topics__room` (useUnfolds); what it is given beside `all`: useOpenPlace.js
  *   name, topics    the place's name; [{ key, name, count, on, link, tags: [the same] }], pale without talks just now
  *   isAway          it is folding;  shown, press(key): with steps, the topic that is unfolded, and the press on one
@@ -19,7 +20,7 @@ export function PlaceTopics({ name, topics, all, isAway, steps, shown, press }) 
   return (
     <div className="place-topics" role="group" aria-label={name} data-away={isAway || undefined} data-steps={steps || undefined} inert={isAway}>
       {topics.map((topic, i) => (
-        <Topic key={topic.key} {...{ topic, all }} nth={i} step={steps && { isShown: topic.key === shown, press: () => press(topic.key) }} />
+        <Topic key={topic.key} {...{ topic, all }} nth={i} step={steps && topic.tags.length > 0 && { isShown: topic.key === shown, press: () => press(topic.key) }} />
       ))}
     </div>
   );

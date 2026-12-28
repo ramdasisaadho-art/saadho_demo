@@ -11,10 +11,10 @@ export const topicsBy = (counts, { topics, subject, open }) =>
     .filter(({ key }) => counts.topics[key])
     .map(({ key, tags }) => ({ ...subject(key), open: key === open, tags: tags.filter((tag) => counts.tags[tag]).map((tag) => subject(tag, key)) }));
 
-/** The ways the list is narrowed that the site has, each with its choices: the language, the length. */
-export function waysOf({ words, counts, language, length }) {
+/** The ways the list is narrowed that the page has, each with its choices: the language, the length. */
+export function waysOf({ words, features, counts, language, length }) {
   const { hi = 0, en = 0 } = counts.languages;
-  const { lang, length: hasLength } = words.features;
+  const { lang, length: hasLength } = features;
   return [lang && wayOf('language', { hi, en }, language, words), hasLength && wayOf('length', counts.lengths, length, words)].filter(Boolean);
 }
 

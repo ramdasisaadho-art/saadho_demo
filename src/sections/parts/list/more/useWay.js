@@ -7,10 +7,10 @@ import { useListGrown } from './useListGrown.js';
  * What a design of the way through the list is given (README.md), from the page's list (useListPage)
  * and where it stands: `within`, a ref.
  */
-export function useWay({ view, talks, total, first, times, began, step, isComing, rested, narrowed, all, showMore, showNewer, begin, addressAt }, within) {
+export function useWay({ view, items, total, first, times, began, step, isComing, rested, narrowed, all, showMore, showNewer, begin, addressAt }, within) {
   const moves = useRef(null);
-  const grown = useListGrown(within, talks.length, moves);
-  const end = first + talks.length;
+  const grown = useListGrown(within, items.length, moves);
+  const end = first + items.length;
   // The first of the years is where the list begins of itself
   const timeOf = (time) => (time === times[0]?.key || time === times[0]?.months[0].key ? null : time);
   const { isAway, leap } = useLeap({
@@ -22,7 +22,7 @@ export function useWay({ view, talks, total, first, times, began, step, isComing
     },
   });
   return {
-    talks,
+    items,
     all,
     first,
     end,

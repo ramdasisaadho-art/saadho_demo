@@ -18,6 +18,7 @@ import { PebbleYears } from './PebbleYears.jsx';
 import { useHeldPage } from './paperRoom.js';
 import { usePebbleShape } from './usePebbleShape.js';
 import { useMonth } from './useReading.js';
+import '../look.css';
 import './bar-pebble.css';
 
 /** How much of the head must be in sight again before the pebble is gone, in px. */
@@ -52,7 +53,7 @@ const PAGES = { years: PebbleYears, subjects: PebbleSubjects, ways: PebbleWays }
  * where the head is, and what is on show.
  */
 export function BarPebble({ head, instead, away, now, change, takes }) {
-  const { words } = useListContext();
+  const { words, picture, look } = useListContext();
   const { head: given, way, reading } = useBarContext();
   const place = useNavPlace();
   const isPhone = useMediaQuery(PHONE);
@@ -205,14 +206,14 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   if (!place) return null;
   return createPortal(
     <div
-      className={cx('pebble', on && 'is-here', open && 'is-open')}
+      className={cx('pebble', look, on && 'is-here', open && 'is-open')}
       data-open={open ?? undefined}
       data-field={field ?? undefined}
       data-written={written || undefined}
       data-turns={turns || undefined}
       data-from-head={takes?.isField || undefined}
       data-comes={comes ?? undefined}
-      style={{ '--night-of-head': words.daybreak.night }}
+      style={{ '--night-of-head': picture.night }}
       ref={whole}
       inert={!on}
     >

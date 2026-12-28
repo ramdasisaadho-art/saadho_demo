@@ -65,7 +65,7 @@ export function BarWords({ now, change, onChange, className }) {
 }
 
 /** The year of the talk one looks at, where the way through the list doesn't say it. */
-function Told({ within, talks }) {
-  const year = useMonth({ within, talks })?.slice(0, 4);
+function Told({ within, items }) {
+  const year = useMonth({ within, items })?.slice(0, 4);
   return year && <span className="bar-words__told t-heading"><Turns is={year}>{year}</Turns></span>;
 }

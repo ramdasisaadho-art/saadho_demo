@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { stillOf } from '#components/talks/TalkStill.jsx';
 import { FootRests } from '#sections/parts/list/more/rests/FootRests.jsx';
 import { RestMarks } from '#sections/parts/list/more/rests/RestMarks.jsx';
 import { FootMist } from './FootMist.jsx';
@@ -10,7 +11,7 @@ import { FootVessels } from './FootVessels.jsx';
 /** The switch is off, as on the page; here nothing is remembered of it. */
 function Rests(way) {
   const [isOn, set] = useState(false);
-  return <FootRests {...way} bySelf={{ isOn, set }} />;
+  return <FootRests {...way} preload={stillOf} bySelf={{ isOn, set }} />;
 }
 
 Rests.Marks = RestMarks;

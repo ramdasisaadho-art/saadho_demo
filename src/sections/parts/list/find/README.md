@@ -1,4 +1,8 @@
-# The head of the talks: what a design is given
+# The head of a list: what a design is given
+
+The talks' page and the articles' are both a list with this head, the pill (`../bar/`) and the foot (`../more/`). What a page hands them,
+its items, words, picture and what is only its own, is told in `../ListPage.jsx`; its colours, and where its picture stands, in `../look.css`.
+Nothing here asks which page it is on. It was made for the talks: where these pages say a talk or a film, it is one item of the list.
 
 The talks page is a head that finds a talk, and a list. The head is the part `find` of the section
 (`<Talks find="daybreak" />`); each design of it is one React component that takes the props below and
@@ -13,7 +17,7 @@ It is then in the Studies panel of `/study/talks`, and `?find=doors` shows it. T
 
 | Prop | What it is |
 |---|---|
-| `words` | `content/site/talks.yaml`: `words.sentence`, `.subjects`, `.list`, `.search`; `words.features` are the switches. New words go in that file, and their names in `src/lib/talks/features.js` |
+| `words` | the page's, in the groups of `content/site/talks.yaml`: `words.sentence`, `.subjects`, `.list`, `.search`; `features`, of the context, are the switches. New words go in that file, and their names in `src/lib/talks/features.js` |
 | `subject` | what is chosen, `null` for everything: a subject (below), and `isTag` |
 | `everything` | the choice of no subject: `{ name, count, on, link }` |
 | `saved` | the reader's own list, kept on their device: `{ name, count, on, link }`; `null` while there is none, and without the feature `save`. `subject` is `null` when it is on show |
@@ -27,7 +31,7 @@ It is then in the Studies panel of `/study/talks`, and `?find=doors` shows it. T
 | `count` | how many talks are on show |
 | `search` | `{ q, type(words), close(), open(), wake() }`: `q` is `null` while nothing is searched for; then what is found stands in place of the list. `open()` begins with an empty field, at the page's top, as a step that Back undoes: for a phone, where searching takes the page. `wake()` fetches what the search needs, just before it is used (`SearchField` does it). `finds`: what is found stands there. `scope`: what `useFound` is given of the page ("Its parts", `Search`) |
 | `children` | the count, the list and "Show more talks": the head decides where they stand |
-| `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`../GoOn.jsx`), or `null`. The count's line says it, unless that talk stands right under it and says so itself (`Cards.saysGoOn`); a head with `saysCount` may |
+| `goOn` | the talk that was left part way, for `<GoOn {...goOn} />` (`GoOn`, the page's own: `sections/Talks/GoOn.jsx`), or `null`. The count's line says it, unless that talk stands right under it and says so itself (`Cards.saysGoOn`); a head with `saysCount` may |
 | `list(end)` | the same, for a head with something of its own at the right end of the count's line, 44px high: `{list(<QuietWays … />)}` in place of `{children}`. After it is narrowed, "Show everything" stands before it; what has no room goes to a line under it |
 | `list(end, { cell })` | the same, with something of the head's own **among the talks**: `list(null, { cell: <Head … /> })`. From 1024px it is the last place of the first row; where the newest stands large, that is over the film's words, which keep clear of it however high it is. Below that it has a row of its own: after the newest where that stands large, else before the talks (always so with the cards `opens`, which are all alike). In the page's order it stands there too. It keeps its place where no talk is found; while the page is searched there is no list, and no cell |
 
@@ -194,7 +198,7 @@ design isn't listed there.
   - **`Search.onNight = true`**: what is found stands on the night the design lays under it, and wears its colours (`studies/talks/search-sky.css`,
     `data-found`). Its ground, and the sky (`.find-daybreak__sky`: its
     height, its paper `::after`), are the design's to change; the head counts as dark then, for the header, the bottom bar and the bar that
-    stays. `--valley` is the painting, for a background.
+    stays. `--valley` is the page's picture, for a background.
 - **`Filters`**: is there, once, wherever something can open it (the head's or the bar's "Every subject", unless both have their own way), at the top of the list and as wide as it, and draws nothing until it is opened: give
   `controllerRef.current` an `open({ button, touch })` and a `close()`. A sheet goes into `document.body`; what unfolds in the
   page may stand where it is. The word that opens it, at the end of the count's line, is `FiltersLine`: one door, "Subjects,

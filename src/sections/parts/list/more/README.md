@@ -40,8 +40,8 @@ history state), so coming back from a talk finds the same list, at the same plac
 
 | Prop | What it is |
 |---|---|
-| `draw(talks)` | draws talks as the cards that are chosen: all of `talks`, or a piece of them at a time, in order |
-| `talks` | those on show, newest first |
+| `draw(items)` | draws them as the cards that are chosen: all of `items`, or a piece of them at a time, in order |
+| `items` | those on show, newest first |
 | `first`, `end`, `total` | how many of the list stand before the first on show, how many with those on show, and how many it has in all |
 | `older()`, `newer()` | adds a step of talks after those on show, or before them; `null` where there are none. The page keeps still, and the keyboard goes to the nearest of what came. `older({ to, bySelf, inSight })`: until so many stand on show, counted as `end` is; nobody pressed for them, so the keyboard stays where it is; and they come in sight all the same, with the motions (`moves`) and the sign (`rested`) of a press |
 | `step`, `isComing` | how many a step is (fewer on a phone); that some were asked for which are still being fetched |
@@ -53,14 +53,16 @@ history state), so coming back from a talk finds the same list, at the same plac
 | `all` | the whole list, for what isn't on show yet; until every talk has come, only those on show |
 | `rested` | where one pressed to go on, or came to the foot and it opened by itself, each as `end` was then: a design may leave a sign there. Kept with the step, as what was added is |
 | `moves` | a ref, for a design with motions of its own: `{ leaves(way), comes(articles, way) }`, set in a layout effect and taken back as it goes. `leaves` is called at the press, or as the foot opens by itself, before the list changes; `comes` once what came stands in its place: `articles`, those that are new. `way`: `'older'`, or `'begin'` at another time, where the list changes two frames later, so that what goes is on its way by then (`useLeap.js`; `isAway` meanwhile) |
-| `words` | `content/site/talks.yaml`: `words.list`, `words.more`. New words go in that file, and their names in `src/lib/talks/features.js` |
+| `words` | the page's, in the groups of `content/site/talks.yaml`: `words.list`, `words.more`. New words go in that file, and their names in `src/lib/talks/features.js` |
 
 A time is "2021" or "2021-03"; `timeInWords` (`src/lib/talks/tell.js`) says it.
 
 `MoreYears` takes another foot in place of `MoreFoot`: `<MoreYears {...way} Foot={…} />`, given the same props. What stands
 over its chapters is `TimeHead`, a small name and the brush's line, the same for a year as for the month the foot leaves behind
 (`rests/RestMarks.jsx`). Its parts are named (`data-becomes`, the head itself `data-head`), so that what stands in a foot can become them. `Foot.Marks`, if it has one, stands in each chapter,
-over its talks: `{ talks, at, times, rested }`, `at` how many of the list stand before the chapter's. `data-list` is on what holds all of it, the foot too.
+over its talks: `{ items, at, times, rested }`, `at` how many of the list stand before the chapter's. `data-list` is on what holds all of it, the foot too.
+
+**A short list** has `MoreOn` (`MoreRests.jsx`): the same foot without chapters; only the pill has its years.
 
 **Shared:** `MoreFoot`, the button and the count under the list; `NewerItems`, what stands over a list that begins further on;
 `piecesOf(talks, began, byYear)`; `MonthName`, a month's short name and its whole one. In `../bar/`: `useMonth({ within, talks })`, the month one

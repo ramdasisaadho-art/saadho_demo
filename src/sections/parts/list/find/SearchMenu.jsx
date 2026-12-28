@@ -6,6 +6,7 @@ import { linkWithin } from './linkWithin.js';
 import { PlaceDoors } from './PlaceDoors.jsx';
 import { useFoldsAsOneGoes } from './useFoldsAsOneGoes.js';
 import { useMenuRoom } from './useMenuRoom.js';
+import '../look.css';
 import './search-menu.css';
 
 /**

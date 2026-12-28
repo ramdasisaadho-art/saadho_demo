@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
-import { useBarContext } from '#components/ListContext.js';
+import { useBarContext, useListContext } from '#components/ListContext.js';
 import { cx } from '#lib/cx.js';
 import { say } from '#lib/talks/tell.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
@@ -16,10 +16,11 @@ import { usePlaces } from './usePlaces.js';
 import { useSeek } from './useSeek.js';
 import { useUntilFolded } from './useUntilFolded.js';
 import '#sections/parts/list-head.css';
+import '../look.css';
 import './find-daybreak.css';
 
 /**
- * The head of the talks as one sky from night to morning: the title and the search in the night, the
+ * The head of a list as one sky from night to morning: the title and the search in the night, the
  * ways to subjects in the mist, which becomes the page. Choosing one is going in: the night comes
  * down, its name stands in it and the subjects near it in the mist. The head never gets shorter than it
  * was, so no film comes under the finger that pressed. Searching, all of it stays until there is an answer;
@@ -124,13 +125,14 @@ export function FindDaybreak({ list, parts, ...given }) {
   });
   const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
   const { Bar, reading, way } = useBarContext();
+  const { picture, look } = useListContext();
   // Every subject opens in the search's glass and in a bar that has its own: then nothing opens the sheet, and it isn't drawn
   const opensSheet = !every || !Bar.takes;
   const root = useRef(null);
   const fits = useRef(null);
   // Gone in, the head has another top, without a field
   const isField = Boolean(Bar.takes && Search.goesUp && !within);
-  const up = useGoesUp({ root, dock, fits, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.talks[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
+  const up = useGoesUp({ root, dock, fits, is: Boolean(Bar.takes), goesUp: isField, asked: `${reading?.items[0]?.id}|${way.times.length}|${count}|${Boolean(over)}|${finds}` });
   // The bar waits for a glass that is open still, or folding
   const gone = { ...up, field: up.field && !isChoosing };
   const Inside = Tags.Inside ?? SubjectWords;
@@ -138,18 +140,18 @@ export function FindDaybreak({ list, parts, ...given }) {
 
   return (
     <div
-      className={cx('list-head find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root, Filters.root)}
+      className={cx('list-head find-daybreak', look, within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-thrown={gone.thrown || undefined}
       ref={root}
       data-found={cx('plain', Search.onNight && 'night')}
       data-nav={Search.onNight && finds ? 'dark' : undefined}
-      style={{ '--night': words.daybreak.night, '--valley': `url(${words.daybreak.painting.src})` }}
+      style={{ '--night': picture.night, '--valley': `url(${picture.src})` }}
     >
       <div className="find-daybreak__head" data-part="find" ref={head}>
-        <div className="find-daybreak__sky" aria-hidden="true">
-          <div className="find-daybreak__dawn" style={{ '--tint': words.daybreak.painting.tint }}>
-            <img src={words.daybreak.painting.src} alt="" decoding="async" fetchPriority="high" />
+        <div className="find-daybreak__sky">
+          <div className="find-daybreak__dawn" style={{ '--tint': picture.tint }}>
+            <img src={picture.src} srcSet={picture.srcSet} sizes={picture.sizes} alt={picture.alt ?? ''} decoding="async" fetchPriority="high" />
           </div>
           <div className="find-daybreak__night" data-nav="dark" />
         </div>

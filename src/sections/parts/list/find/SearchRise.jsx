@@ -13,6 +13,7 @@ import { quickWords } from './quickWords.js';
 import { useOpensUnseen } from './useOpensUnseen.js';
 import { useSearchInUse } from './useSearchInUse.js';
 import { useWordsThatFit } from './useWordsThatFit.js';
+import '../look.css';
 import './search-rise.css';
 
 /** What moves as the pill gets another width, or goes up; and what the scroll draws together as it goes into the bar (search-rise.css). */

@@ -79,11 +79,11 @@
 /* Over the night; and until it is there, for the head's field is dark that it takes the place of. Where it comes by light, that
    is far away: then it has the colours of its own ground from the first */
 .pebble[data-from-head]:not(.is-open):is(.nav--light *, :not(.is-here, [data-comes='light'])) {
-  --quiet: var(--on-dark);
-  --sign: var(--on-dark);
-  --ground: color-mix(in srgb, var(--night-of-head) 70%, transparent);
-  --edge: color-mix(in srgb, var(--cream-light) 40%, transparent);
-  color: var(--on-dark);
+  --quiet: var(--look-ink);
+  --sign: var(--look-ink);
+  --ground: color-mix(in srgb, var(--night-of-head) var(--look-glass), transparent);
+  --edge: var(--look-edge);
+  color: var(--look-ink);
 }
 
 /* …and all it says */
@@ -94,7 +94,7 @@
 
 /* Words go by under it: it lets less of them through than the field did, over which none went */
 .pebble[data-from-head].is-here:not(.is-open):is(.nav--light *) {
-  --ground: color-mix(in srgb, var(--night-of-head) 90%, transparent);
+  --ground: color-mix(in srgb, var(--night-of-head) calc(var(--look-glass) + 20%), transparent);
 }
 
 .pebble__beside {
@@ -204,6 +204,8 @@
   border-radius: var(--r-pill);
   opacity: 0;
   pointer-events: none;
+  /* A layer of its own: at some widths Chrome else draws the paper under it with square corners */
+  will-change: opacity;
   transition:
     left var(--pace),
     right var(--pace),

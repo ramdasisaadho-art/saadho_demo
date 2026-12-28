@@ -15,7 +15,7 @@ import './more-thread.css';
  * What it is given: src/sections/parts/list/more/README.md
  */
 export function MoreThread({ draw, ...way }) {
-  const { words, talks, first, times, began, link, goTo } = way;
+  const { words, items: talks, first, times, began, link, goTo } = way;
   const list = useRef(null);
   const at = first + Math.max(useReading(list, talks.length), 0);
   const here = Math.max(0, times.findLastIndex((year) => year.at <= at));
@@ -26,7 +26,7 @@ export function MoreThread({ draw, ...way }) {
     <div className="more-thread">
       <div className="more-thread__list" ref={list}>
         <NewerItems {...way} />
-        {piecesOf(talks, began).map(({ key, time, talks: own }) => (
+        {piecesOf(talks, began).map(({ key, time, items: own }) => (
           <section key={key} aria-label={time ? timeInWords(time) : undefined}>
             {draw(own)}
           </section>

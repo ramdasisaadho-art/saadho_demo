@@ -52,8 +52,8 @@ export const PAGES = {
     address: '/articles',
     isAt: /^\/articles/,
     parts: {
-      cards: { name: 'The articles', about: 'How the articles stand on their page, and how each comes as one scrolls.', at: '#articles ul', study: 'articles' },
-      card: { name: 'An article in the list', about: 'One article among the others: its photo, its title and a few words.', at: '#articles li article', study: 'articles' },
+      cards: { name: 'The articles', about: 'How the articles stand on their page, and how each comes as one scrolls.', at: '.articles-grid__others', study: 'articles' },
+      card: { name: 'An article in the list', about: 'One article among the others: its photo, its title and a few words.', at: '.articles-grid__others article', study: 'articles' },
     },
   },
   satsang: {

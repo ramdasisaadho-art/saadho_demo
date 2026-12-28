@@ -1,23 +1,18 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
-import { TalkList } from '#components/talks/TalkList.jsx';
-import { watchTheWayOver } from '#components/talks/wayOver.js';
 import { BarContext, ListContext, useListContext } from '#components/ListContext.js';
 import { cx } from '#lib/cx.js';
-import { island } from '#lib/island.jsx';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
 import { Section } from '#sections/parts/Section.jsx';
 import { headingId } from '#sections/parts/SectionHead.jsx';
 import { BarPebble } from './bar/BarPebble.jsx';
 import { CloseTo } from './CloseTo.jsx';
-import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
 import { FiltersSheet } from './find/FiltersSheet.jsx';
 import { FindDaybreak } from './find/FindDaybreak.jsx';
 import { SearchRise } from './find/SearchRise.jsx';
 import { TagsBeads } from './find/TagsBeads.jsx';
-import { GoOn } from '#sections/Talks/GoOn.jsx';
 import { ListOrFound, useAnswered, useTurn } from './ListOrFound.jsx';
 import { MoreRests } from './more/MoreRests.jsx';
 import { useWay } from './more/useWay.js';
@@ -34,26 +29,43 @@ function Lost({ onAnswer }) {
 }
 
 /**
- * The talks: a head that says what is on show and finds a talk (`Find`), the list under it, or
- * beside it (`Cards`), and at the foot every subject.
+ * A page that is a list: a head that says what is on show and finds one of it (`Find`), the list under it, or
+ * beside it (`Cards`), and at the foot every subject. The talks' page and the articles' are this (sections/Talks/TalksPage.jsx,
+ * sections/Articles/ArticlesPage.jsx): each hands it its items, its words, its picture and what is only its own. What the comments of the
+ * parts call a talk, or a film, is one item of the list.
+ *
+ * What a page says of itself:
+ *   base, title, subject   its address, its name, and the subject it was built with, or null
+ *   items     all there are, newest first, or null until they have come, each at least { id, title, published: '2023-06-21',
+ *             topics, tags: keys, language: 'en' | 'hi' }, and `seconds` with the feature `length`
+ *   built     what the page was built with, until `items` are there: { items, total, all, counts, times } (Talks/talks.js)
+ *   topics, tags, first    the taxonomy's, and the subjects to offer first, by keys
+ *   words     its words, in the groups of content/site/talks.yaml;  features  what it has: { lang, length, save, said, resume }
+ *   picture   its head's: { src, srcSet?, sizes?, alt?, tint, night: the dark over it };  look  a class with its colours (look.css)
+ *   step, short    how many are shown at first and with each press; a list no longer than `short` has no years to go to
+ *   loadSource()   brings what searches it: { wakeSearch({ items, topics, tags }), wakeTexts?(), textOf?(id), searchSaid?(words),
+ *             makeReady?({ items, topics, tags, inFilms }) } (Talks/found/ready.js). It is called again and again: what it fetches is kept
+ *   Still, hrefOf(item), stillOf?(item)   an item's small picture in the pill, { item }; its address, if it has one; its picture's
+ *   and, if it has them: useTexts(built, needed), a hook that gives Map(id: the item with its texts) for a list that needs them; saved, the ids
+ *   the reader keeps; last, { id, … }, what was left part way, and GoOn, which says so; ask, the form for a question
+ *
+ * How it looks:
  * Find:  the head's design, given the list to stand where it likes. It may say of itself what it asks of
  *        the page around it (find/README.md)
  * Tags, Search, Filters: the parts of a head that is made of them (find/README.md, "Its parts")
- * Cards: how the talks stand in the list: { talks, lead, cell }, `lead` when the first is the newest of
- *        all and stands large, `cell` something of the head's own to stand among them (both are for
- *        TalkList). It may say of itself that it needs the summaries and questions
+ * Cards: how the items stand in the list: { items, lead, cell }, `lead` when the first is the newest of
+ *        all and stands large, `cell` something of the head's own to stand among them. It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), how many are enough at a time on a phone (Cards.phoneStep), and that the
  *        newest, large, says itself that it was left part way (Cards.saysGoOn): then it is given `goOn`,
  *        { from, done }, and the count's line doesn't show the same film again
- * More:  how one goes on through the list, given the talks to draw where it likes (more/README.md)
+ * More:  how one goes on through the list, given the items to draw where it likes (more/README.md)
  * Bar:   what stays at hand once the head has gone by (find/README.md, "The bar that stays")
  * Finds: how what a search finds is shown (found/README.md)
  * What each of them draws says which it is (data-part), for the studies.
- * The rest is the content (talks.js).
  */
 export function ListPage({
   Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise, Filters = FiltersSheet,
-  Cards = CardsDetails, More = MoreRests, Bar = BarPebble, Finds, ...content
+  Cards, More = MoreRests, Bar = BarPebble, Finds, GoOn, ...content
 }) {
   const { context, head, list: chosen, found } = useListPage(content, { Find, Tags, Cards, More, Bar });
   const { words } = context;
@@ -73,7 +85,6 @@ export function ListPage({
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
   const finds = keeps ? turn.finds : Boolean(found);
   const keepFilm = useFindsPlace({ finds, fromBar, view: chosen.view, asked: answer?.asked, place, films: cards });
-  useEffect(watchTheWayOver, []);
   useEffect(() => {
     keep.current = keepFilm;
   });
@@ -84,10 +95,10 @@ export function ListPage({
     films: cards,
   });
   const { list, subject, topic, saved } = listTurn.shown;
-  const { total, narrowed } = list;
+  const { items, total, narrowed } = list;
   const way = useWay(list, cards);
-  // The talk left part way stands over the list, unless it is the one right under it
-  const isFirst = Boolean(Cards.saysGoOn && list.lead && head.goOn?.talk.id === list.talks[0]?.id);
+  // What was left part way stands over the list, unless it is the one right under it
+  const isFirst = Boolean(Cards.saysGoOn && list.lead && head.goOn?.id === items[0]?.id);
   const goOn = isFirst ? null : head.goOn;
   const { from, done } = (isFirst && head.goOn) || {};
   // The same object while it says the same, so the card isn't drawn again (card/CardLead.jsx)
@@ -103,7 +114,7 @@ export function ListPage({
       ways: head.ways.filter((way) => way.value).map(({ key, said }) => ({ key, said, off: () => head.choose({ [key]: null }) })),
       clear: chosen.clear,
     },
-    reading: finds || More.saysTime ? null : { within: cards, talks: list.talks },
+    reading: finds || More.saysTime ? null : { within: cards, items },
   };
   // How many there are is the head's to say, if it asks; that there are none is said here
   const unsaid = Find.saysCount && total > 0;
@@ -120,11 +131,11 @@ export function ListPage({
     if (!e.detail) said.current.focus({ preventScroll: true });
   };
 
-  // The list, with something of the head's own at the end of its first line, or among the talks; or what
+  // The list, with something of the head's own at the end of its first line, or among the items; or what
   // is found
   const results = found && (
     <div className="list-page__found" data-part="found">
-      {Found && <Found {...found} Finds={Finds} ask={content.ask} onAnswer={Find.keepsList || Bar.searches ? answered : undefined} bare={Find.saysSubjects && !fromBar} />}
+      {Found && <Found {...found} Finds={Finds} tags={content.tags} loadSource={content.loadSource} ask={content.ask} onAnswer={Find.keepsList || Bar.searches ? answered : undefined} bare={Find.saysSubjects && !fromBar} />}
     </div>
   );
   const listed = (end, { cell } = {}) => (
@@ -153,14 +164,14 @@ export function ListPage({
       </div>
       <div className="list-page__list" data-part="card" ref={cards} aria-busy={list.waiting || undefined}>
         {cell && !total ? (
-          <TalkList cell={cell} />
+          <Cards items={[]} cell={cell} />
         ) : (
           <More
             {...way}
             words={words}
-            draw={(talks) => {
-              const begins = talks[0] === list.talks[0];
-              return <Cards talks={talks} lead={list.lead && begins} cell={begins && cell} goOn={begins ? onFirst : undefined} />;
+            draw={(some) => {
+              const begins = some[0] === items[0];
+              return <Cards items={some} lead={list.lead && begins} cell={begins && cell} goOn={begins ? onFirst : undefined} />;
             }}
           />
         )}
@@ -206,5 +217,3 @@ export function ListPage({
     </ListContext.Provider>
   );
 }
-
-export default island(ListPage);

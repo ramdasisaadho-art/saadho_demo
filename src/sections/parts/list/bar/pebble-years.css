@@ -76,7 +76,7 @@
   gap: 8px;
 }
 
-.pebble-years__film .talk-still {
+.pebble-years__film > :first-child {
   border-radius: var(--r-sm);
 }
 

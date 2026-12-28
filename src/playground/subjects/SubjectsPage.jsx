@@ -18,7 +18,7 @@ import { Valley } from './Valley.jsx';
 import './subjects-page.css';
 
 const FIRST = 7;
-const NOTHING = { talks: [] };
+const NOTHING = { items: [] };
 const ALL_WAYS = { language: null, length: null };
 
 /**
@@ -83,7 +83,7 @@ export function SubjectsPage({ Way, step = 'rest', picked = null, on }) {
   const Films = !pebble && open !== null && Way.Films;
   const films = (
     <div className={cx('subjects-page__films', Films && 'is-given')} key={Films ? 'given' : (chosen ?? 'all')}>
-      {Films ? <Films {...{ data, open, show, chosen, choose }} /> : <CardsDetails talks={listed} lead={wide && !chosen} />}
+      {Films ? <Films {...{ data, open, show, chosen, choose }} /> : <CardsDetails items={listed} lead={wide && !chosen} />}
     </div>
   );
 

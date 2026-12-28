@@ -15,8 +15,8 @@
 
 .bead-thread {
   --between: 12px;
-  --gold: var(--pigment-gold);
-  --gold-light: color-mix(in srgb, var(--pigment-gold) 58%, var(--cream-light));
+  --gold: var(--look-gold);
+  --gold-light: color-mix(in srgb, var(--look-gold) 58%, var(--look-lit));
   --bead-glass-lit: color-mix(in srgb, var(--night) 88%, transparent);
   --bead-thread-at: var(--at);
   --bead-thread-up: 1;
@@ -39,7 +39,7 @@
 
 /* Those that aren't chosen say their word a little more quietly */
 .bead-thread:has(.bead[data-lit]) {
-  --bead-word: color-mix(in srgb, var(--on-dark) 80%, var(--night));
+  --bead-word: color-mix(in srgb, var(--look-ink) 80%, var(--night));
 }
 
 /* ---------- The thread ----------

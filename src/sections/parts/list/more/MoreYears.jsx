@@ -20,16 +20,16 @@ import './more-years.css';
  * What it is given: README.md. Foot: what stands under the list, given the same
  */
 export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
-  const { words, talks, times, began, link, rested, isAway } = way;
+  const { words, items, times, began, link, rested, isAway } = way;
   const { bar } = useListContext();
   const list = useRef(null);
-  const years = { words, times, link, reading: { within: list, talks } };
+  const years = { words, times, link, reading: { within: list, items } };
   let at = way.first;
 
   return (
     <div className="more-years" ref={list} data-list="" data-away={isAway || undefined}>
       <NewerItems {...way} />
-      {piecesOf(talks, began, times.length > 0).map(({ key, time, talks: own }) => {
+      {piecesOf(items, began, times.length > 0).map(({ key, time, items: own }) => {
         const chapter = time && times.length > 0 ? chapterOf(own, time.length, times, words) : null;
         return (
           <section className="more-years__year" key={key} aria-label={chapter ? timeInWords(chapter.time) : undefined}>
@@ -47,12 +47,12 @@ export function MoreYears({ draw, Foot = MoreFoot, ...way }) {
               </TimeHead>
             )}
             {draw(own)}
-            {Foot.Marks && <Foot.Marks {...{ talks: own, times, rested }} at={(at += own.length) - own.length} />}
+            {Foot.Marks && <Foot.Marks {...{ items: own, times, rested }} at={(at += own.length) - own.length} />}
           </section>
         );
       })}
       <Foot {...way} />
-      {bar && times.length > 0 && talks.length > 0 && createPortal(<HereYears {...years} />, bar)}
+      {bar && times.length > 0 && items.length > 0 && createPortal(<HereYears {...years} />, bar)}
     </div>
   );
 }

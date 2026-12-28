@@ -10,7 +10,7 @@ import { stepTo } from '#sections/parts/list/more/rests/steps.js';
 
 /** How many talks a press adds. */
 const STEP = 12;
-const NOT_BUILT = { talks: [], newest: null };
+const NOT_BUILT = { items: [], newest: null };
 /** A list as long as this is gone through by hand (useListPage.js). */
 const SHORT_LIST = 24;
 
@@ -85,7 +85,7 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
 
   const timeOf = (time) => (time === times[0]?.key ? null : time);
   const way = {
-    talks: onShow,
+    items: onShow,
     first: begins,
     end,
     total,

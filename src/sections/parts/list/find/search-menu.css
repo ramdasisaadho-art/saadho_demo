@@ -35,12 +35,12 @@
 }
 
 .search-menu__places {
-  --door-name: var(--cream-light);
+  --door-name: var(--look-lit);
   --door-hint: var(--on-dark-2);
-  --door-on: var(--pigment-gold);
-  --line-name: var(--cream-light);
-  --line-word: var(--on-dark);
-  --line-on: var(--pigment-gold);
+  --door-on: var(--look-gold);
+  --line-name: var(--look-lit);
+  --line-word: var(--look-ink);
+  --line-on: var(--look-gold);
   --clay-stroke: var(--light-stroke);
   --after: 14px;
   padding: 4px var(--pad) 18px;

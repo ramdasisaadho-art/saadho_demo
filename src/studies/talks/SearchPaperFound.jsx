@@ -26,7 +26,7 @@ const QUOTED = { narrow: 24, wide: 48 };
  */
 export default function SearchPaperFound({ words, asked, search, choose, first, within, most, onAnswer, onMeant }) {
   const { subject } = useTalksContext();
-  const { talks, narrowed } = search.scope;
+  const { items: talks, narrowed } = search.scope;
   const answer = useFound(asked, { ...search.scope, kind: null, most });
   const byId = useMemo(() => new Map(talks?.map((talk) => [talk.id, talk])), [talks]);
   const begun = useRef(null);

@@ -31,7 +31,7 @@ export function FootMist({ isComing, all, ...way }) {
             <span className="t-meta foot-mist__count">{say(words.more.items, { n: next.year.count })}</span>
           </p>
         )}
-        <CardsDetails talks={all.slice(end, end + 2)} />
+        <CardsDetails items={all.slice(end, end + 2)} />
       </div>
       <div className="foot-mist__on">
         <Button className="foot-mist__press" iconAfter={<DownArrow />} aria-busy={isComing || undefined} onClick={() => older()}>{label}</Button>

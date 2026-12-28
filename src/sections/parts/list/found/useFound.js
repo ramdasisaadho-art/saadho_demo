@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { passes } from '#lib/talks/filters.js';
 import { byKind, onlyIn, surer, together } from '#lib/talks/places.js';
-import { searchSaid, textOf, wakeSearch, wakeTexts } from '#sections/Talks/found/ready.js';
 
 /** How many talks two answers have together. */
 const countOf = ([found, heard]) => together(found.talks, heard.talks).counts.all;
@@ -13,30 +12,31 @@ const PATIENCE = 1500;
 const SILENCE = { talks: [], isGuess: false };
 
 /**
- * The answer to the words asked for, from all that is written of the talks and what is said in them.
+ * The answer to the words asked for, from all that is written of the items and what is said in them.
  * It comes whole, so that nothing on the page moves twice; until it is there, the one before it stands.
  *
- * asked: the words;  talks, topics: all there are;  chosen: what the search stays in
+ * asked: the words;  items, topics, tags: all there are;  chosen: what the search stays in
  * kind:  only where it is found there (places.js), or null
  * most:  how many to bring; or how many of each kind, { title: 2, said: 4, … }, each talk under its strongest place:
  *        an object that stays the same while its numbers do
  * inFilms: whether what is said is searched (the feature "said")
+ * loadSource: brings the page's own search (ListPage.jsx)
  * Returns null until there is one, then { asked, failed } or
  *   { asked, kind, counts, led, list, total, subjects, near, beyond }
  * list: the first `most` as [{ id, places, text }], a place that is said with its { at, text, marks },
  *   and read(n), a promise of the same for the n-th of its moments (`along`, said.js);  led: how many talks each kind leads;
  * kind: the one asked for, unless nothing is found there;  beyond: how many more every talk would have.
  */
-export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, inFilms }) {
+export function useFound(asked, { items, topics, tags, chosen, narrowed, kind, most, inFilms, loadSource }) {
   const [answer, setAnswer] = useState(null);
   const last = useRef(null);
   useEffect(() => {
-    if (!talks) return;
+    if (!items) return;
     let here = true;
 
-    async function put(search, answered) {
+    async function put({ search, textOf }, answered) {
       const [found, heard] = surer(search.find(asked, chosen), answered);
-      const isIn = new Set(talks.filter((talk) => passes(talk, chosen)).map(({ id }) => id));
+      const isIn = new Set(items.filter((item) => passes(item, chosen)).map(({ id }) => id));
       const heardIn = heard.talks.filter(({ id }) => isIn.has(id));
       const all = together(found.talks, heardIn);
       const kindNow = all.counts[kind] ? kind : null;
@@ -47,7 +47,7 @@ export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, i
         some.map(async ({ id, places }) => ({
           id,
           places: await Promise.all(places.map(async (place) => (place.kind === 'said' ? { ...place, ...(await heard.read(id)), read: (n) => heard.read(id, n) } : place))),
-          text: textOf(id),
+          text: textOf?.(id) ?? {},
         })),
       );
       const led = Object.fromEntries(Object.entries(groups).map(([one, talks]) => [one, talks.length]));
@@ -57,27 +57,28 @@ export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, i
     }
 
     // Without a connection what is written still stands
-    const putAll = (search, heard) => put(search, heard).catch(() => put(search, SILENCE));
+    const putAll = (from, heard) => put(from, heard).catch(() => put(from, SILENCE));
 
     async function look() {
-      let search;
+      let from;
       try {
-        search = await wakeSearch(topics);
+        const source = await loadSource();
+        from = { ...source, search: await source.wakeSearch({ items, topics, tags }) };
       } catch {
         if (here) setAnswer({ asked, failed: true });
         return;
       }
-      const both = Promise.all([inFilms ? searchSaid(asked).catch(() => SILENCE) : SILENCE, wakeTexts().catch(() => {})]);
+      const both = Promise.all([inFilms ? from.searchSaid(asked).catch(() => SILENCE) : SILENCE, from.wakeTexts?.().catch(() => {})]);
       const inTime = await Promise.race([both, new Promise((late) => setTimeout(late, PATIENCE))]);
       if (!here) return;
-      if (!inTime) await put(search, SILENCE);
-      if (here) await putAll(search, (await both)[0]);
+      if (!inTime) await put(from, SILENCE);
+      if (here) await putAll(from, (await both)[0]);
     }
     const rest = setTimeout(look, last.current === asked ? 0 : REST);
     return () => {
       here = false;
       clearTimeout(rest);
     };
-  }, [asked, talks, topics, chosen, narrowed, kind, most, inFilms]);
+  }, [asked, items, topics, tags, chosen, narrowed, kind, most, inFilms, loadSource]);
   return answer;
 }

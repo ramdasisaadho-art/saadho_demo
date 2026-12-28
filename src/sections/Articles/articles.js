@@ -1,12 +1,17 @@
 import { getEntry } from 'astro:content';
 import { z } from 'astro/zod';
 import { listedArticles, subjectsOf } from '#lib/articles/listed.js';
+import { coverSizes } from '#lib/coverSizes.js';
 import { photoNamed } from '#lib/images.js';
-import { toLines } from '#lib/readSection.js';
+import { countChoices } from '#lib/talks/filters.js';
 
-/** The articles: the whole of their page, its name and all of them (content/articles), newest first. Its small words are in content/site/articles.yaml. */
+/** The groups of words every list has. What isn't said of articles is as the talks' page says it (content/site/talks.yaml). */
+const GROUPS = ['sentence', 'subjects', 'list', 'more', 'foot', 'search', 'heads', 'bar'];
+
+/** The articles: the page that finds them, with all of them (content/articles), newest first. Its words are in content/site/articles.yaml. */
 export const articles = {
   name: 'Articles',
+  titled: false,
   designs: {
     // The newest large, its photo beside its words, and the others under it as cards, three in a row
     cards: {},
@@ -15,16 +20,33 @@ export const articles = {
     // The photograph at the page's head, by its name in assets/images.yaml
     picture: z.string(),
   },
-  holds: { opening: 1 },
-  async read({ opening }, { picture }, page) {
+  holds: { title: false },
+  async read(_, { picture: name }, page) {
     const articles = await listedArticles();
+    const { topics, tags } = await subjectsOf(articles);
+    const common = (await getEntry('talksPage', 'talks')).data;
+    const own = (await getEntry('articlesPage', 'articles')).data;
+    const picture = await photoNamed(name);
+    const isHere = (key) => topics.some((topic) => topic.key === key);
     return {
       base: `/${page.id}`,
-      intro: toLines(opening),
-      picture: await photoNamed(picture),
+      // With a subject its title is the subject's
+      title: page.ownTitle,
+      subject: page.subject ?? null,
+      picture: { ...picture, sizes: coverSizes(picture, '100vw', '667px') },
       articles,
-      words: (await getEntry('articlesPage', 'articles')).data,
-      find: await subjectsOf(articles),
+      topics,
+      tags,
+      // Those with the most articles first
+      first: topics.map(({ key }) => key),
+      words: {
+        ...own,
+        ...Object.fromEntries(GROUPS.map((group) => [group, { ...common[group], ...own[group] }])),
+        // The talks' five places, with the subjects that have an article
+        places: common.places.map((place) => ({ ...place, subjects: place.subjects.filter(isHere) })).filter(({ subjects }) => subjects.length),
+      },
+      features: { lang: true },
+      built: { counts: countChoices(articles.map(({ topicKeys, tagKeys, lang }) => ({ topics: topicKeys, tags: tagKeys, language: lang })), topics, tags) },
     };
   },
 };

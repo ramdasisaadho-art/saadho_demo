@@ -4,18 +4,18 @@
  * landed, so newer talks added before it never push it out of its columns; and byYear, with each year.
  * began: { at, time } or null (src/sections/parts/list/more/README.md)
  */
-export function piecesOf(talks, began, byYear) {
+export function piecesOf(items, began, byYear) {
   const pieces = [];
-  talks.forEach((talk, i) => {
+  items.forEach((talk, i) => {
     const year = talk.published.slice(0, 4);
     const landed = i === began?.at;
-    const turns = byYear && year !== talks[i - 1]?.published.slice(0, 4);
+    const turns = byYear && year !== items[i - 1]?.published.slice(0, 4);
     if (!i || landed || turns) {
       const time = landed ? began.time : turns ? year : null;
       // The same before the years are known and after: its films stay, and the page with them
-      pieces.push({ key: time ?? year, time, talks: [] });
+      pieces.push({ key: time ?? year, time, items: [] });
     }
-    pieces.at(-1).talks.push(talk);
+    pieces.at(-1).items.push(talk);
   });
   return pieces;
 }

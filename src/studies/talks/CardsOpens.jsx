@@ -10,9 +10,9 @@ import './cards-opens.css';
  * The talks as rows, each of which opens where it stands: its film, and all that is told of it, with
  * nothing cut. Any number are open at once, and each folds by its own press. Where there is width for
  * columns each flows on its own, so opening one moves only what is under it.
- * talks, cell: as every list of cards takes them (TalksPage); the newest is a row like the others
+ * items (the talks), cell: as every list of cards takes them (ListPage); the newest is a row like the others
  */
-export function CardsOpens({ talks: given, cell }) {
+export function CardsOpens({ items: given, cell }) {
   const list = useRef(null);
   // The page's list comes without it: picked, each talk brings its own from the build
   const talks = useMemo(() => given.map(withFace), [given]);

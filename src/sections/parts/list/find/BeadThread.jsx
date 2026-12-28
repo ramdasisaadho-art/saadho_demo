@@ -3,6 +3,7 @@ import rimMiddle from '#assets/marks/bead-rim-middle.svg?url';
 import rimRight from '#assets/marks/bead-rim-right.svg?url';
 import threadEnd from '#assets/marks/bead-thread-end.svg?url';
 import thread from '#assets/marks/bead-thread.svg?url';
+import '../look.css';
 import './bead-thread.css';
 
 const Gold = () => (

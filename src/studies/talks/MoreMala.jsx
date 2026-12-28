@@ -12,7 +12,7 @@ import './more-mala.css';
  * What it is given: src/sections/parts/list/more/README.md
  */
 export function MoreMala({ draw, ...way }) {
-  const { talks, times, began } = way;
+  const { items: talks, times, began } = way;
   const shown = [talks[0], talks.at(-1)].map((talk) => talk?.published.slice(0, 7));
   const mala = (here) => times.length > 0 && <MonthMala {...way} key={here} here={here} shown={shown} />;
 
@@ -20,7 +20,7 @@ export function MoreMala({ draw, ...way }) {
     <div className="more-mala">
       {mala(shown[0])}
       <NewerItems {...way} />
-      {piecesOf(talks, began).map(({ key, time, talks: own }) => (
+      {piecesOf(talks, began).map(({ key, time, items: own }) => (
         <section key={key} aria-label={time ? timeInWords(time) : undefined}>
           {draw(own)}
         </section>

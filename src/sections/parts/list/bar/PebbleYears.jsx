@@ -1,31 +1,32 @@
 import { useId, useState } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
-import { TalkStill } from '#components/talks/TalkStill.jsx';
+import { useListContext } from '#components/ListContext.js';
 import { letBySelf, useKept } from '#components/talks/kept.js';
 import { langOf, say } from '#lib/talks/tell.js';
 import { BySelfSwitch } from '../more/BySelfSwitch.jsx';
 import { MonthName } from '../more/MonthName.jsx';
 import './pebble-years.css';
 
-/** How many films of a year are shown. */
-const FILMS = 4;
+/** How many of a year are shown. */
+const FEW = 4;
 
-/** A few of a year's talks, from all through it. */
-const someOf = (talks) => (talks.length <= FILMS ? talks : Array.from({ length: FILMS }, (_, i) => talks[Math.floor((i * talks.length) / FILMS)]));
+/** A few of a year's items, from all through it. */
+const someOf = (items) => (items.length <= FEW ? items : Array.from({ length: FEW }, (_, i) => items[Math.floor((i * items.length) / FEW)]));
 
 /**
  * The pebble grown into the years: all of them in a row, and of the one looked at its months and a few films. A press
- * on a year shows it, the arrows go along them; a month, or "Go to 2019", goes there in the list; a film to its page.
+ * on a year shows it, the arrows go along them; a month, or "Go to 2019", goes there in the list; one of the few to its page, if it has one.
  * Last, where the list can go on by itself (way.comesBySelf), the switch for that, the same as at the list's foot. It leaves the paper open.
  * What it is given: BarPebble.jsx
  */
 export function PebbleYears({ words, way, month, fold }) {
   const { times, link, all } = way;
+  const { Still, hrefOf } = useListContext();
   const comesBySelf = useKept((kept) => kept.comesBySelf);
   const id = useId();
   const [looked, look] = useState(month.slice(0, 4));
   const year = times.find(({ key }) => key === looked) ?? times[0];
-  const talks = all.slice(year.at, year.at + year.count);
+  const items = all.slice(year.at, year.at + year.count);
   const going = (time) => {
     const { onClick, ...rest } = link(time);
     return {
@@ -79,11 +80,11 @@ export function PebbleYears({ words, way, month, fold }) {
           ))}
         </ul>
         <ul className="pebble-years__films no-bar pebble__comes" key={year.key} data-scrolls>
-          {someOf(talks).map((talk) => (
-            <li key={talk.id} className="pebble-years__film">
-              <TalkStill talk={talk} soon />
-              <a className="pebble-years__title t-meta" href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
-                {talk.title}
+          {someOf(items).map((one) => (
+            <li key={one.id} className="pebble-years__film">
+              <Still item={one} />
+              <a className="pebble-years__title t-meta" href={hrefOf(one)} lang={langOf(one.title)}>
+                {one.title}
               </a>
             </li>
           ))}

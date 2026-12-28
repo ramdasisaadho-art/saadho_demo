@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { SwapWords } from '#components/talks/SwapWords.jsx';
-import { stillOf } from '#components/talks/TalkStill.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { BySelfSwitch } from '../BySelfSwitch.jsx';
 import { partOf } from './becomes.js';
@@ -28,11 +27,11 @@ const SOON = 6;
  * only as one comes up to it from the footer.
  * bySelf: { isOn, set(boolean), waits }, whether they come by themselves, and that they don't just now, for what is found stands
  *         there instead of the list; left out, they never do, and nothing is said of it
- * preload(talk): the address of a picture to fetch before one is pressed for it, for the films it brings first; `null` where there are none
+ * preload(item): the address of a picture to fetch before one presses, for those it brings first; left out, none is fetched
  * What else it is given: src/sections/parts/list/more/README.md
  */
-export function FootRests({ bySelf, preload = stillOf, ...way }) {
-  const { words, talks, times, link, older, first, end, total, step, all, isComing, narrowed, moves } = way;
+export function FootRests({ bySelf, preload, ...way }) {
+  const { words, items, times, link, older, first, end, total, step, all, isComing, narrowed, moves } = way;
   const foot = useRef(null);
   const next = nextOf(way, end);
   const year = next?.year;
@@ -51,7 +50,7 @@ export function FootRests({ bySelf, preload = stillOf, ...way }) {
     },
   });
   const rest = next && !next.begins ? year.at + year.count - end : 0;
-  useWholeRow(foot, older && areHere && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${talks[0]?.id} ${end} ${areHere}`);
+  useWholeRow(foot, older && areHere && rest ? (count) => older({ to: end + Math.min(count, rest), bySelf: true }) : null, `${items[0]?.id} ${end} ${areHere}`);
   const goOn = () => {
     if (isComing) return;
     setHad(null);
@@ -83,7 +82,7 @@ export function FootRests({ bySelf, preload = stillOf, ...way }) {
   useLayoutEffect(() => {
     if (!foot.current) return;
     // While they are awaited it says so, and it is from there that the list opens
-    if (isComing && talks.length) from.current = look(foot.current);
+    if (isComing && items.length) from.current = look(foot.current);
     moves.current = {
       leaves: (how) => {
         if (how === 'older') from.current = look(foot.current);
@@ -137,7 +136,7 @@ export function FootRests({ bySelf, preload = stillOf, ...way }) {
         </div>
       )}
       <p className="visually-hidden" role="status">
-        {had !== null && had >= first && end > had && say(words.foot.came, { n: end - had, time: timeInWords(talks.at(-1).published.slice(0, 7)) })}
+        {had !== null && had >= first && end > had && say(words.foot.came, { n: end - had, time: timeInWords(items.at(-1).published.slice(0, 7)) })}
       </p>
     </div>
   );

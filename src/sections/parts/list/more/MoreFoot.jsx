@@ -6,9 +6,9 @@ import './more-foot.css';
  * The foot of the list: the button that adds the next talks, and which of all are on show.
  * What it is given: README.md
  */
-export function MoreFoot({ words, talks, first, total, older, children }) {
+export function MoreFoot({ words, items, first, total, older, children }) {
   if (!older && !children) return null;
-  const shown = { n: talks.length, first: first + 1, last: first + talks.length, all: total };
+  const shown = { n: items.length, first: first + 1, last: first + items.length, all: total };
   return (
     <div className="more-foot" data-part="more">
       {older && (

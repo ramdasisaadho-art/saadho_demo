@@ -60,16 +60,16 @@ export function useReading(within, count) {
   return at;
 }
 
-const NOWHERE = { within: { current: null }, talks: [] };
+const NOWHERE = { within: { current: null }, items: [] };
 
 /**
  * The month of the talk one looks at, "2021-03": whoever asks is drawn again only when that is another.
  * reading: { within, talks }, the bar's own (ListContext) or a list's, or null;  isAsked: while it isn't, the month stays as it was
  */
 export function useMonth(reading, isAsked = true) {
-  const { within, talks } = reading ?? NOWHERE;
-  const monthAt = (at) => talks[Math.max(at, 0)]?.published.slice(0, 7);
+  const { within, items } = reading ?? NOWHERE;
+  const monthAt = (at) => items[Math.max(at, 0)]?.published.slice(0, 7);
   const [month, setMonth] = useState(() => monthAt(0));
-  useLooks(within, `${talks[0]?.id} ${talks.at(-1)?.id} ${talks.length}`, (at) => setMonth(monthAt(at)), Boolean(reading) && isAsked);
-  return talks.length ? month : undefined;
+  useLooks(within, `${items[0]?.id} ${items.at(-1)?.id} ${items.length}`, (at) => setMonth(monthAt(at)), Boolean(reading) && isAsked);
+  return items.length ? month : undefined;
 }

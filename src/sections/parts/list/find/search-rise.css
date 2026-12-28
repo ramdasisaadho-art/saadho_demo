@@ -79,13 +79,13 @@
   /* The glass gets higher by its height, for what unfolds under a place */
   --by-frame: 1;
   --round: calc(var(--field-h) / 2);
-  --dark: 70%;
+  --dark: var(--look-glass);
   position: relative;
   width: var(--wide);
   height: var(--field-h);
   margin-inline: auto;
   translate: 0 0;
-  color: var(--on-dark);
+  color: var(--look-ink);
   text-align: start;
 }
 
@@ -166,7 +166,7 @@
   inset-block: 0;
   left: 0;
   width: 200%;
-  border: 1px solid color-mix(in srgb, var(--cream-light) 40%, transparent);
+  border: 1px solid var(--look-edge);
   border-radius: var(--round);
   background: color-mix(in srgb, var(--night) var(--dark), transparent);
   translate: var(--ends) 0;
@@ -182,7 +182,7 @@
 }
 
 .search-rise:is(.is-open, :has(input:focus)) .search-rise__glass > span::before {
-  border-color: var(--on-dark);
+  border-color: var(--look-ink);
 }
 
 /* ---------- Up into the bar ----------
@@ -335,9 +335,9 @@
 .search-rise__field {
   --field-edge: transparent;
   --field-fill: none;
-  --field-ink: var(--on-dark);
-  --field-quiet: var(--on-dark);
-  --field-sign: var(--on-dark);
+  --field-ink: var(--look-ink);
+  --field-quiet: var(--look-ink);
+  --field-sign: var(--look-ink);
   width: var(--wide);
   min-height: var(--field-h);
   padding-right: 56px;
@@ -429,8 +429,8 @@
 
 /* A fine stroke of the brush stands before it */
 .search-rise__every {
-  --ink-2: var(--on-dark);
-  --clay-700: var(--cream-light);
+  --ink-2: var(--look-ink);
+  --clay-700: var(--look-lit);
   position: relative;
   flex: none;
   padding-inline: 14px 16px;
@@ -449,7 +449,7 @@
   left: -14px;
   width: 28px;
   height: 4px;
-  background: color-mix(in srgb, var(--cream-light) 60%, transparent);
+  background: color-mix(in srgb, var(--look-lit) 60%, transparent);
   mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
   rotate: 90deg;
 }
@@ -531,7 +531,7 @@
     right: var(--ends);
     left: var(--ends);
     height: calc(var(--field-h) + var(--menu-h, 0px));
-    border: 1px solid color-mix(in srgb, var(--cream-light) 40%, transparent);
+    border: 1px solid var(--look-edge);
     border-radius: var(--round);
     background: var(--night);
     opacity: 0;
