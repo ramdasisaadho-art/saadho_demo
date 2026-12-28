@@ -16,7 +16,7 @@ export async function listedArticles() {
   const nameOf = (key) => topics.find((topic) => topic.key === key).name;
   const entries = (await getCollection('articles')).sort((a, b) => b.data.published.localeCompare(a.data.published) || a.id.localeCompare(b.id));
   return Promise.all(entries.map(async (entry) => {
-    const { title, language, published, minutes, topics: keys, tags, opening, line = firstOf(opening), from, picture } = entry.data;
+    const { title, language, published, minutes, topics: keys, tags, opening, line = firstOf(opening), summary, points, from, picture } = entry.data;
     return {
       slug: entry.id,
       // Where it is read: `/articles/${entry.id}`, once it has a page
@@ -31,6 +31,8 @@ export async function listedArticles() {
       tagKeys: tags,
       opening,
       line,
+      summary,
+      points,
       from,
       picture: picture && (await pictureOf(entry)),
     };

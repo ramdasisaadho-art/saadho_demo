@@ -19,6 +19,21 @@ export const article = strictObject('An article', {
   opening: words('Every article needs its opening, one to three sentences'),
   // One sentence of Gurudev's from it, word for word. Without one, the first of the opening stands for it
   line: words('Leave it out if there is none').optional(),
+  // What it is about, in one or two sentences, as the writer puts it: at most 25 words. Leave it out if it isn't written
+  summary: words('Leave it out if there is none')
+    .refine((text) => text.split(/\s+/).length <= 25, 'is long: at most 25 words, one or two sentences')
+    .optional(),
+  // Three or four short thoughts of it, shown when the card opens: at most 12 words each, no question, no full stop
+  points: z
+    .array(
+      words('Leave a point out rather than empty')
+        .refine((text) => text.split(/\s+/).length <= 12, 'is long: a point is at most 12 words')
+        .refine((text) => !/[?？]\s*$/.test(text), 'is a question: a point says what the article says')
+        .refine((text) => !/[.।]\s*$/.test(text), 'ends with a full stop: leave it off'),
+    )
+    .min(3, 'has too few: three or four, or leave them out')
+    .max(4, 'has too many: three or four')
+    .optional(),
   // The paper it stood in first
   from: words('Leave it out if there is none').optional(),
   picture: words('Leave it out if there is none').optional(),
