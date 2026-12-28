@@ -8,7 +8,7 @@ import './way-over.css';
   The way to a talk's page, from the list, from another talk, from what a video's end shows, and to an article's: the picture that was
   pressed becomes the video, or the photo, on the page it leads to ([data-way-place]), and as one comes back from there it goes back into its place. The browser carries it between the
   two pages; here the picture is only given the name the video has (way-over.css). Where it isn't sure, the one page melts into the other
-  as all pages do (layouts/page-fade.css): a page the browser hasn't kept is built anew, and may not have that picture yet. Where a
+  as all pages do (layouts/page-fade.css), or goes before the other comes (layouts/breath.css): a page the browser hasn't kept is built anew, and may not have that picture yet. Where a
   browser can't, and with reduced motion, the page simply changes.
 
   What holds a link to a talk or an article and its picture has `data-next`; the picture is the one with `data-becomes-film` in it,
@@ -85,7 +85,7 @@ const name = (picture, isFarDown = false) => {
     isFarDown && 'page',
   ].filter(Boolean).join(' ');
   if (isFarDown)
-    seenIn(document.querySelector('main')).forEach((piece, i) => {
+    seenIn(document.getElementById('page')).forEach((piece, i) => {
       piece.dataset.goesWithPage = '';
       piece.style.viewTransitionName = `page-${i}`;
     });
@@ -124,8 +124,10 @@ function leave({ viewTransition: over, activation }) {
   const to = isStep ? null : pathOf(activation.entry.url);
   if (!isStep && pressed?.to === to && pressed.picture && isInSight(pressed.picture)) return name(pressed.picture, isDeep());
   // With no picture to go over, the one video melts into the other where it stands, if it is in sight. To any other page it goes with its own
-  const mayMelt = isStep || pressed?.to === to || folderOf(to) === folderOf(window.location.pathname);
-  if (film && !(mayMelt && isInSight(film))) name(null);
+  // or in a breath (layouts/breath.css), which is seen only if the browser has a picture of the page to let go
+  const isBreath = root().dataset.change === 'breath';
+  const mayMelt = isStep || pressed?.to === to || (!isBreath && folderOf(to) === folderOf(window.location.pathname));
+  if (film ? !(mayMelt && isInSight(film)) : isBreath) name(null, isBreath && isDeep());
 }
 
 /** Come back to as it was left, its picture is where it was: the video goes back into it. */

@@ -65,6 +65,8 @@ export default defineConfig({
     '/satsang/live': '/satsang',
   },
   server: { port: 5170 },
+  // Only what src/lib/fetchAhead.js asks for: no link says it by itself
+  prefetch: true,
   devToolbar: { enabled: false },
   fonts: FACES,
   // How the pictures are made in the sizes they are seen at (src/lib/images.js says which)
