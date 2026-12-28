@@ -25,7 +25,7 @@ export async function readTalks() {
 }
 
 /**
- * What comes first after each talk, as a video's end says it: [{ id, next }], next: { talk: { id, title, seconds, isUnread }, reason },
+ * What comes first after each talk, as a video's end says it: [{ id, next }], next: { talk: { id, title, seconds, tint, isUnread }, reason },
  * or null where nothing does, or without the feature "next". The drafts too, where they have a page.
  */
 export async function firstNexts() {
@@ -35,7 +35,7 @@ export async function firstNexts() {
   return talksForPage(await getCollection('talks'), drafts).map(({ id }) => {
     const [first] = nextOf?.(id) ?? [];
     if (!first) return { id, next: null };
-    const [{ id: next, title, seconds, isUnread }] = withUnread([first.talk], transcripts, two);
-    return { id, next: { talk: { id: next, title, seconds, isUnread }, reason: first.reason } };
+    const [{ id: next, title, seconds, tint, isUnread }] = withUnread([first.talk], transcripts, two);
+    return { id, next: { talk: { id: next, title, seconds, tint, isUnread }, reason: first.reason } };
   });
 }

@@ -1,4 +1,5 @@
 import { getEntry } from 'astro:content';
+import { tintOf } from './tint.js';
 
 // TODO(perf, high): nearly every picture is sent as it lies in assets/: one size for all screens, and often PNG. A program page's first
 // view asks for 2.2 to 2.5 MB of them; satsang-hero.jpg is 2560 wide (450 KB) on a phone too. The way is there: a line in PICTURES of
@@ -19,10 +20,18 @@ for (const [file, url] of Object.entries(import.meta.glob('/assets/{photos,paint
 }
 for (const pictures of Object.values(SIZED)) pictures.sort((a, b) => a.width - b.width);
 
+/** Each image's colour, worked out once: by its file. */
+const tints = new Map();
+const tintOfFile = (file) => {
+  if (!tints.has(file)) tints.set(file, tintOf(`./assets/${file}`));
+  return tints.get(file);
+};
+
 /**
- * An image by its name in assets/images.yaml: { src, srcSet?, alt?, position?, focus?, … }, as the
+ * An image by its name in assets/images.yaml: { src, srcSet?, tint?, alt?, position?, focus?, … }, as the
  * components take a photo or a painting. srcSet, where it has been made in several widths (above): the <img> then says
- * in `sizes` how wide it is seen, and src is the widest. A name or a file that isn't there stops the build.
+ * in `sizes` how wide it is seen, and src is the widest. tint: the calm colour for its place until it is there (tint.js); a picture
+ * one sees through, and an icon, have none. A name or a file that isn't there stops the build.
  */
 export async function imageNamed(name) {
   const entry = await getEntry('images', name);
@@ -30,9 +39,10 @@ export async function imageNamed(name) {
   const { file, ...about } = entry.data;
   const src = URLS[`/assets/${file}`];
   if (!src) throw new Error(`the image "${name}" is in assets/images.yaml, but its file assets/${file} isn't there`);
+  const tint = file.startsWith('icons/') ? undefined : await tintOfFile(file);
   const sized = SIZED[`/assets/${file.replace(/\.\w+$/, '')}`];
-  if (!sized) return { src, ...about };
-  return { src: sized.at(-1).url, srcSet: sized.map(({ width, url }) => `${url} ${width}w`).join(', '), ...about };
+  if (!sized) return { src, tint, ...about };
+  return { src: sized.at(-1).url, srcSet: sized.map(({ width, url }) => `${url} ${width}w`).join(', '), tint, ...about };
 }
 
 /** Where a painting's subject is ("50% 23%": across, then down), as { x, y }. */

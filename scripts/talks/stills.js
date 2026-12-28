@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { parse } from 'yaml';
+import { tintOf } from '../../src/lib/tint.js';
 import { best } from './stillPick.js';
 import { qualityOf } from './stillPick.js';
 import { CACHE, frame, seeFaces, smallFrames } from './stillsFrom.js';
@@ -10,13 +11,16 @@ import { CACHE, frame, seeFaces, smallFrames } from './stillsFrom.js';
      <slug>.avif          wide, 1280 x 720: a phone's whole width at 3x, and the laptop's large picture
      <slug>-square.avif   square, 360 x 360, cut around the face, for the rows
      faces.json           where that square was cut, for the pages that cut the wide one themselves (src/lib/talks/faces.js)
+     tints.json           the colour that stands in the wide one's place until it is there (src/lib/tint.js)
 
    Of YouTube's three frames the best is chosen (a face, no slide, not dark or blurred); a talk's file
    can say `still: 2` where that chose badly. A picture that is there is left alone, unless --again.
-     node scripts/talks/stills.js [slug …] [--again] */
+     node scripts/talks/stills.js [slug …] [--again]
+     node scripts/talks/stills.js --tints      the colours alone, of all the pictures there are */
 
 const OUT = 'assets/talks';
 const FACES = `${OUT}/faces.json`;
+const TINTS = `${OUT}/tints.json`;
 const WIDE = { width: 1280, height: 720 };
 const SQUARE = 360;
 const AVIF = { wide: { quality: 38, effort: 4 }, square: { quality: 46, effort: 4 } };
@@ -47,11 +51,18 @@ async function squareOf(wide, at) {
   return sharp(wide).extract({ left: Math.round(at * (width - height)), top: 0, width: height, height }).resize(SQUARE).avif(AVIF.square).toBuffer();
 }
 
-/** Notes where the squares were cut, in %: { slug: 39 }, in the order of the names. */
-function noteFaces(found) {
-  const all = { ...(existsSync(FACES) && JSON.parse(readFileSync(FACES, 'utf8'))), ...found };
+/** Adds what was found of some talks to what is noted of all, { slug: … }, in the order of the names. */
+function note(file, found) {
+  if (!Object.keys(found).length) return;
+  const all = { ...(existsSync(file) && JSON.parse(readFileSync(file, 'utf8'))), ...found };
   const inOrder = Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)));
-  writeFileSync(FACES, `${JSON.stringify(inOrder, null, 2)}\n`);
+  writeFileSync(file, `${JSON.stringify(inOrder, null, 2)}\n`);
+}
+
+/** Notes the colour of each picture that is there. */
+async function noteTints() {
+  const slugs = readdirSync(OUT).filter((f) => f.endsWith('.avif') && !f.endsWith('-square.avif')).map((f) => f.slice(0, -'.avif'.length));
+  note(TINTS, Object.fromEntries(await Promise.all(slugs.map(async (slug) => [slug, await tintOf(`${OUT}/${slug}.avif`, { short: true })]))));
 }
 
 /**
@@ -63,7 +74,9 @@ export async function makeStills(talks) {
   await smallFrames(talks.map((t) => t.youtube));
   const seen = seeFaces(talks.map((t) => t.youtube));
   const log = [];
+  // In %
   const faces = {};
+  const tints = {};
   for (const t of talks) {
     const frames = await Promise.all(seen[t.youtube].map(async (s) => ({ seen: s, quality: await qualityOf(readFileSync(`${CACHE}/${t.youtube}-${s.n}.jpg`)) })));
     const chosen = t.still ? frames.find((f) => f.seen.n === t.still) : best(frames);
@@ -75,13 +88,16 @@ export async function makeStills(talks) {
     writeFileSync(`${OUT}/${t.slug}.avif`, pictures[0]);
     writeFileSync(`${OUT}/${t.slug}-square.avif`, pictures[1]);
     faces[t.slug] = Math.round(at * 100);
+    tints[t.slug] = await tintOf(pictures[0], { short: true });
     log.push(`${t.slug}: frame ${chosen.seen.n}${t.still ? ' (asked for)' : ''}${big.size === 'maxres' ? '' : `, only ${big.size} size`}`);
   }
-  if (Object.keys(faces).length) noteFaces(faces);
+  note(FACES, faces);
+  note(TINTS, tints);
   return log;
 }
 
 export async function run(argv) {
+  if (argv.includes('--tints')) return noteTints();
   const again = argv.includes('--again');
   const only = argv.filter((a) => !a.startsWith('--'));
   const talks = readdirSync('content/talks')
