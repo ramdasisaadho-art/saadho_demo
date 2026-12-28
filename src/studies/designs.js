@@ -1,3 +1,4 @@
+import { ArticlesList } from '#sections/Articles/ArticlesList.jsx';
 import { ProgramClosing } from '#sections/Closing/ProgramClosing.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { FlowScenes } from '#sections/Flow/FlowScenes.jsx';
@@ -126,6 +127,7 @@ export const PICKED = {
   satsanghero: SatsangHero,
   talks: TalksPage,
   talk: TalkPage,
+  articles: ArticlesList,
 };
 
 /** The designs under study, by kind and name: [what draws it, the props that make its look]. Of a
@@ -266,6 +268,8 @@ export const STUDIES = {
       asked: { Next: NextAsked },
     },
   },
+  // The page of the articles, whole: its head and its list. What each is given is said in src/sections/Articles/ArticlesList.jsx
+  articles: {},
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
     // scroll through (rising); or that with every scene on one side, right of its words (beside)

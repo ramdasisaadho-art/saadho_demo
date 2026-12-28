@@ -1,20 +1,11 @@
 import { z } from 'astro/zod';
 import { day } from './day.js';
+import { keys, words } from './fields.js';
 import { lengthToSeconds } from './length.js';
 import { strictObject } from './strictObject.js';
 
 /* A talk: content/talks/<slug>.yaml. The slug is its address, /talks/<slug>, fixed once made. The
    topics and tags are keys of content/site/taxonomy.yaml, checked in check.js. */
-
-const words = (what) => z.string().trim().min(1, `is empty. ${what}`);
-const keys = (name, min, max) =>
-  z
-    .array(z.string().min(1, 'has an empty place'), {
-      error: (issue) => (issue.code === 'invalid_type' ? `${issue.input === undefined ? 'is missing' : 'is not a list'}: write it like ${name}: [${name === 'topics' ? 'mind, emotions' : 'anger, peace'}]` : undefined),
-    })
-    .min(min, `has none: a talk has at least ${min} of them`)
-    .max(max, { error: (issue) => `has ${issue.input.length}, and a talk has at most ${max}. Keep the ones that say most` })
-    .refine((list) => new Set(list).size === list.length, 'names one twice');
 
 const other = z.string({ error: 'is the name of a talk’s file, like the-mask-has-become-your-identity' }).min(1, 'is empty. Leave it out if there is none');
 const place = z

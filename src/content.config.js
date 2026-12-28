@@ -3,6 +3,8 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MARK_SETS } from '#components/icons/markSets.js';
 import { formWords } from '#forms/words.js';
+import { article } from '#lib/articles/article.js';
+import { articleFiles } from '#lib/articles/loaders.js';
 import { checkTags } from '#lib/pageTags.js';
 import { talkFiles, transcriptFiles } from '#lib/talks/loaders.js';
 import { talk } from '#lib/talks/talk.js';
@@ -87,4 +89,7 @@ const talksPage = siteFile('talks', talksPageWords);
 const talks = defineCollection({ loader: talkFiles(), schema: talk });
 const transcripts = defineCollection({ loader: transcriptFiles(), schema: transcript });
 
-export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, talks, transcripts };
+/** An article: content/articles/<slug>.yaml. */
+const articles = defineCollection({ loader: articleFiles(), schema: article });
+
+export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, talks, transcripts, articles };

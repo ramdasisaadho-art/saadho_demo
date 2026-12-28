@@ -1,0 +1,32 @@
+import { getCollection, getEntry } from 'astro:content';
+import { photoNamed } from '#lib/images.js';
+import { dayOf } from '#lib/talks/tell.js';
+
+/** Its picture by its name, or a stop that names the article's file. */
+const pictureOf = ({ id, data }) => photoNamed(data.picture).catch((e) => {
+  throw new Error(`content/articles/${id}.yaml, picture: ${e.message}`);
+});
+
+/** The articles as a page shows them, newest first. What each has is said in src/sections/Articles/ArticlesList.jsx. */
+export async function listedArticles() {
+  const { topics } = (await getEntry('taxonomy', 'taxonomy')).data;
+  const nameOf = (key) => topics.find((topic) => topic.key === key).name;
+  const entries = (await getCollection('articles')).sort((a, b) => b.data.published.localeCompare(a.data.published) || a.id.localeCompare(b.id));
+  return Promise.all(entries.map(async (entry) => {
+    const { title, language, published, minutes, topics: keys, opening, from, picture } = entry.data;
+    return {
+      slug: entry.id,
+      // Where it is read: `/articles/${entry.id}`, once it has a page
+      href: undefined,
+      title,
+      lang: language,
+      published,
+      day: dayOf(published),
+      minutes,
+      topics: keys.map(nameOf),
+      opening,
+      from,
+      picture: picture && (await pictureOf(entry)),
+    };
+  }));
+}

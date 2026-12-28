@@ -1,0 +1,13 @@
+---
+import { readSection } from '#lib/readSection.js';
+import { articles } from './articles.js';
+import ArticlesList from './ArticlesList.jsx';
+
+const { design, content, props } = await readSection(Astro, articles);
+const Study = Astro.locals.study;
+---
+
+{/* Nothing in the list moves, so it ships no script. A design that does is client:load: it is on screen at once */}
+<div class="page-part">
+  {Study ? <Study kind={articles} design={design} content={content} /> : <ArticlesList {...props} />}
+</div>

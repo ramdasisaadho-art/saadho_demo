@@ -8,10 +8,10 @@ import { taxonomy } from './taxonomy.js';
 /* The talks' files, checked against each other as they are read (the way pageFiles() does the
    pages': each file against its schema by Astro, the rest here). */
 
-const entries = (context) => [...context.store.values()].map(({ id, data }) => ({ id, data }));
+export const entries = (context) => [...context.store.values()].map(({ id, data }) => ({ id, data }));
 
-// The id is the file's name as it is: "slug.en" would lose its dot to the default
-const files = (folder) => {
+/** A loader of content/<folder>/*.yaml. The id is the file's name as it is: "slug.en" would lose its dot to the default */
+export const files = (folder) => {
   const loader = glob({ base: `./content/${folder}`, pattern: '*.yaml', generateId: ({ entry }) => entry.replace(/\.yaml$/, '') });
   // Astro's complaints about a file are said as the other mistakes are (plainly.js)
   return {
@@ -27,7 +27,7 @@ const files = (folder) => {
 };
 
 /** The taxonomy as its file says it, once it is known to be whole. */
-function readTaxonomy() {
+export function readTaxonomy() {
   const read = taxonomy.safeParse(parse(readFileSync('./content/site/taxonomy.yaml', 'utf8')));
   if (!read.success) {
     throw new Error(`content/site/taxonomy.yaml:\n${read.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('\n')}`);

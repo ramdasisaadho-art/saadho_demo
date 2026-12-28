@@ -55,21 +55,37 @@ export function checkFirst(first, { topics, tags }, list = 'first') {
   return first.filter((key) => !keys.includes(key)).map((key) => `content/site/talks.yaml, ${list}: "${key}" is no topic and no tag.${didYouMean(key, keys)} They are in ${TAXONOMY}`);
 }
 
+/** What a talk's file and an article's have alike: a name that is an address, and topics and tags there are.
+    said: takes each mistake. like: a name as it should be */
+export function checkFiled({ id, data }, taxonomy, said, like) {
+  if (!SLUG.test(id) || id.length > 80) said(`its name is its address: small letters, numbers and dashes, like "${like}"`);
+  const topicKeys = taxonomy.topics.map((t) => t.key);
+  const tagKeys = taxonomy.tags.map((t) => t.key);
+  for (const topic of data.topics) {
+    if (topicKeys.includes(topic)) continue;
+    const tagInstead = tagKeys.includes(topic) ? ` "${topic}" is a tag: it goes under tags.` : keyOf(topic, taxonomy.topics, 'topic') || didYouMean(topic, topicKeys);
+    said(`topics: "${topic}" is not a topic.${tagInstead} The topics are in ${TAXONOMY}`);
+  }
+  for (const tag of data.tags) {
+    if (tagKeys.includes(tag)) continue;
+    const topicInstead = topicKeys.includes(tag) ? ` "${tag}" is a topic: it goes under topics.` : keyOf(tag, taxonomy.tags, 'tag') || didYouMean(tag, tagKeys);
+    said(`tags: "${tag}" is not a tag.${topicInstead} The tags are in ${TAXONOMY}`);
+  }
+}
+
 /**
  * The talks, against the taxonomy and each other.
  * talks:     [{ id (the file's name), data }]
  */
 export function checkTalks({ talks, taxonomy }) {
   const problems = [];
-  const topicKeys = taxonomy.topics.map((t) => t.key);
-  const tagKeys = taxonomy.tags.map((t) => t.key);
   const films = new Map();
   const lengths = new Map(talks.map(({ id, data }) => [id, lengthToSeconds(data.length)]));
   const names = [...lengths.keys()];
   const byFilm = new Map(talks.map(({ id, data }) => [data.youtube, id]));
   for (const { id, data } of talks) {
     const said = (what) => problems.push(`content/talks/${id}.yaml, ${what}`);
-    if (!SLUG.test(id) || id.length > 80) said('its name is its address: small letters, numbers and dashes, like "the-mask-has-become-your-identity"');
+    checkFiled({ id, data }, taxonomy, said, 'the-mask-has-become-your-identity');
 
     if (films.has(data.youtube)) said(`has the film ${data.youtube}, and so has content/talks/${films.get(data.youtube)}.yaml. A film is one talk`);
     else films.set(data.youtube, id);
@@ -81,17 +97,6 @@ export function checkTalks({ talks, taxonomy }) {
       }
     }
     if (data.fullTalk?.to > lengths.get(data.fullTalk?.talk)) said(`fullTalk: ends at ${secondsToLength(data.fullTalk.to)}, after the end of "${data.fullTalk.talk}" (${secondsToLength(lengths.get(data.fullTalk.talk))})`);
-
-    for (const topic of data.topics) {
-      if (topicKeys.includes(topic)) continue;
-      const tagInstead = tagKeys.includes(topic) ? ` "${topic}" is a tag: it goes under tags.` : keyOf(topic, taxonomy.topics, 'topic') || didYouMean(topic, topicKeys);
-      said(`topics: "${topic}" is not a topic.${tagInstead} The topics are in ${TAXONOMY}`);
-    }
-    for (const tag of data.tags) {
-      if (tagKeys.includes(tag)) continue;
-      const topicInstead = topicKeys.includes(tag) ? ` "${tag}" is a topic: it goes under topics.` : keyOf(tag, taxonomy.tags, 'tag') || didYouMean(tag, tagKeys);
-      said(`tags: "${tag}" is not a tag.${topicInstead} The tags are in ${TAXONOMY}`);
-    }
   }
   return problems;
 }
@@ -137,7 +142,7 @@ export function checkTranscripts({ transcripts, talks }) {
   return problems;
 }
 
-/** Stops with every mistake found, one to a line. */
-export function stopFor(problems) {
-  if (problems.length) throw new Error(`${problems.length === 1 ? 'A mistake' : `${problems.length} mistakes`} in the talks' files:\n${problems.join('\n')}`);
+/** Stops with every mistake found, one to a line. whose: the files they are in, 'talks' or 'articles' */
+export function stopFor(problems, whose = 'talks') {
+  if (problems.length) throw new Error(`${problems.length === 1 ? 'A mistake' : `${problems.length} mistakes`} in the ${whose}' files:\n${problems.join('\n')}`);
 }

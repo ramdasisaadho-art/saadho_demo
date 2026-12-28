@@ -34,7 +34,7 @@ export const day = z
       return z.NEVER;
     }
     if (text > lastDay()) {
-      ctx.addIssue({ code: 'custom', message: `is ${text}, which is still to come. A talk is dated the day it was put up` });
+      ctx.addIssue({ code: 'custom', message: `is ${text}, which is still to come. It is the day it was published` });
       return z.NEVER;
     }
     return text;
