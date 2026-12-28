@@ -1,0 +1,80 @@
+/* How an article ends, "Land and sky": data-article-end="land". Its blessing and who gives it, in the middle, and under them the place it began in once
+   more, pale and low (Place.jsx, Land; it stands after the page's own end, StudyArticle.astro), with Save and Share where that goes into the paper.
+   An article nobody signs ends as on its own page, but in the middle */
+.article-land {
+  display: none;
+}
+
+[data-article-end='land'] .article-page {
+  --land-h: clamp(240px, 40vw, 460px);
+  /* How much of its foot, which is all but paper, Save and Share lie on */
+  --land-under: 56px;
+}
+
+/* (An empty horizon needs less room) */
+[data-article-end='land'] .article-page:has(.place--dusk) {
+  --land-h: clamp(190px, 26vw, 280px);
+}
+
+[data-article-end='land'] .article-end {
+  position: relative;
+  /* Over the land */
+  z-index: 1;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--land-rest) * 1.35);
+  text-align: center;
+}
+
+[data-article-end='land'] .article-end__blessing {
+  --type-statement-l-size: var(--type-read-heading-size);
+}
+
+/* The land is what closes it */
+[data-article-end='land'] .article-end__blessing + .article-end__line {
+  display: none;
+}
+
+[data-article-end='land'] .article-end__line {
+  margin-inline: auto;
+}
+
+[data-article-end='land'] .article-end__name {
+  --type-author-size: var(--type-read-heading-s-size);
+  --type-author-weight: 400;
+  --type-author-track: 0;
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  text-transform: none;
+}
+
+[data-article-end='land'] .article-end__signed:lang(hi) > .article-end__name {
+  font-family: var(--font-devanagari);
+}
+
+[data-article-end='land'] .article-end:has(.article-end__blessing) > .article-end__tools {
+  margin: calc(var(--land-h) - var(--land-under)) 0 0;
+}
+
+[data-article-end='land'] .article-page:has(.article-end__blessing) > .article-land {
+  display: block;
+  width: 100vw;
+  margin: calc(-1 * (var(--land-h) - var(--land-under) + var(--tap))) calc(50% - 50vw) calc(var(--tap) - var(--land-under));
+  pointer-events: none;
+}
+
+[data-article-end='land'] #main {
+  overflow-x: clip;
+}
+
+/* It comes up as the last words have come (components/articles/article-end.css) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .article-land {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-tone) 0.7s;
+  }
+
+  .article-page:has(.article-end__signed.is-here) > .article-land {
+    opacity: 1;
+  }
+}

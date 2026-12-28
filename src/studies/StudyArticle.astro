@@ -13,16 +13,25 @@ import './article/head-left.css';
 import './article/headings-run-in.css';
 import './article/between.css';
 import './article/letters-serif.css';
+import './article/land/rest.css';
+import './article/land/head-land.css';
+import './article/land/headings-centred.css';
+import './article/land/end-land.css';
+import { focusOf } from './article/land/focus.js';
+import { Land } from './article/land/Place.jsx';
 
 /**
  * An article's own page with the designs of its parts to choose between, at /study/articles/ and the article's name: the finished page
  * itself, in whose text a quotation, words in bold and what is between two parts are drawn as the address asks for (article/ArticlePart.jsx),
- * and whose head, headings and letters are as its sheets say for it (LOOKS, article/article.js).
+ * and whose head, end, headings and letters are as its sheets say for it (LOOKS, article/article.js).
  */
 export const getStaticPaths = articlePages;
 
 const { page, next, ...props } = Astro.props;
 const { theme, marks } = page;
+const { picture } = props.article;
+// What the sheets of "Land and sky" have to know of the photo
+const place = picture && Object.entries({ ...focusOf(picture.position), '--place-tint': picture.tint }).map((said) => said.join(':')).join(';');
 const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
 ---
 
@@ -34,5 +43,7 @@ const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
   base="/study/articles"
 >
   <script slot="head" is:inline set:html={LOOKS_FIRST} />
+  {place && <style slot="head" is:inline set:html={`:root{${place}}`} />}
+  {picture && <div slot="after-end" class="article-land"><Land photo={picture} /></div>}
   <StudyArticle client:only="react" page={{ theme, marks }} pages={pages} />
 </ArticlePage>

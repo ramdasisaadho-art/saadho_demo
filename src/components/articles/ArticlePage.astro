@@ -23,7 +23,7 @@ import { NEAR } from '#lib/near.js';
  * page, entry, article, next, words: as lib/articles/articlePages.js gives them
  * tags:   what draws a tag of its text in another way than the site does, by the tag's name: { Quote: … }
  * base:   the address of the list it is one of
- * slot:   what stands beside the page;  "head": what it needs in its head besides
+ * slot:   what stands beside the page;  "head": what it needs in its head besides;  "after-end": what stands right after its end
  */
 const { page, entry, article, next, words, tags, base = '/articles' } = Astro.props;
 const { slug, title, href, lang, picture } = article;
@@ -55,6 +55,7 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
           <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, ...tags }} />
         </div>
         <ArticleEnd client:visible={NEAR} {...tools} signed={signed} lang={lang} />
+        <slot name="after-end" />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />
       </article>
     </div>

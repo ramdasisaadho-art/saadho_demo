@@ -20,6 +20,7 @@ import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { QuoteBetween } from './article/QuoteBetween.jsx';
+import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
@@ -280,6 +281,8 @@ export const STUDIES = {
       night: { Quote: QuoteNight },
       // Two strokes: one opens it from the left, the other closes it from the right
       between: { Quote: QuoteBetween },
+      // Large, in clay, in the middle, with a wide rest round it; a short stroke of the brush closes it
+      clay: { Quote: QuoteClay },
     },
     // What is leant on in the running text: { Bold }
     bold: {
@@ -291,11 +294,20 @@ export const STUDIES = {
     head: {
       // The title large at the text's own edge; under it the subject, the day and the minutes, with Save and Share at the end of that line; then the photo
       left: {},
+      // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
+      land: {},
+    },
+    // How the page ends: article/land/end-land.css
+    end: {
+      // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
+      land: {},
     },
     // The smallest names in the text: article/headings-run-in.css
     headings: {
       // The first words of their paragraph, in clay. Over a list a name keeps its line
       'run-in': {},
+      // All of them in the middle, with a wide rest before each: article/land/headings-centred.css
+      centred: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {
