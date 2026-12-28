@@ -14,8 +14,10 @@
   margin-top: 1.15em;
 }
 
-.article-text strong {
+/* What is leant on stands in a darker ink: the site has no slanted letters */
+.article-text :is(strong, em) {
   color: var(--ink);
+  font-style: normal;
 }
 
 /* Beside its light letters a strong one is dark sooner */
@@ -80,7 +82,7 @@
   color: var(--clay-600);
 }
 
-/* ---------- A verse, or another's words ----------
+/* ---------- A verse, or a seeker's question ----------
    On the page's axis, in the serif, between two strokes of the brush */
 .article-text > blockquote {
   margin: 2.2em 0;
