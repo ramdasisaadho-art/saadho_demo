@@ -48,29 +48,12 @@
   text-overflow: ellipsis;
 }
 
-/* The brush's line under the chosen one. It goes from word to word (useStroke.js).
-   Reduced motion: it goes by light under the one, and comes under the other */
-.word-line__word::after {
-  content: '';
-  position: absolute;
-  inset: auto calc(var(--word-gap) / 2) calc(50% - var(--type-body-s-size) * var(--type-body-s-lh) / 2 - 2px);
-  height: 5px;
-  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
-  opacity: 0;
-  transform-origin: 0 50%;
-  transition: opacity calc(var(--dur-draw) * (1 - var(--motion))) var(--ease-tone);
-}
-
 .is-on > .word-line__word {
   color: var(--clay-600);
 }
 
-.is-on > .word-line__word::after {
-  opacity: 1;
-}
-
-/* It is the line one writes on */
-.is-bare .word-line__word::after {
+/* The brush's line under it (stroked-word.css) is the line one writes on */
+.is-bare .is-on > .word-line__word::after {
   opacity: 0;
 }
 

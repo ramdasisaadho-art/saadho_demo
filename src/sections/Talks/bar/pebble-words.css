@@ -53,6 +53,7 @@
 
 .pebble__word .pen-icon {
   color: var(--sign);
+  transition: color var(--tone);
 }
 
 /* All of them speak in one voice, for each opens a menu. The year is in ink, for it says where one is; what isn't chosen
@@ -63,6 +64,7 @@
 
 .pebble__name {
   color: var(--sign);
+  transition: color var(--tone);
 }
 
 /* They change by light, in one place: only the one that is read has room there */
@@ -135,6 +137,7 @@
 
   & .pebble__said[data-chosen] {
     --type-body-s-size: var(--type-meta-size);
+    /* Two lines of it stand within the pebble's height */
     --type-body-s-lh: 1.25;
   }
 
@@ -202,7 +205,8 @@
   transform-origin: 50% 50%;
   transition:
     rotate var(--dur-release) var(--ease),
-    translate var(--dur) var(--ease);
+    translate var(--dur) var(--ease),
+    color var(--tone);
 }
 
 .pebble__word[aria-expanded='true'] > .pen-icon {
@@ -221,12 +225,14 @@
 .pebble__one button {
   transition:
     scale var(--dur-release) var(--ease),
-    color var(--dur) var(--ease-tone);
+    color var(--tone);
 }
 
 .pebble__one button:active {
   scale: calc(1 - 0.04 * var(--motion));
-  transition-duration: var(--dur-press), var(--dur);
+  transition:
+    scale var(--dur-press) var(--ease),
+    color var(--tone);
 }
 
 @media (hover: hover) {

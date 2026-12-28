@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { readPace } from '#lib/pace.js';
+import './stroked-word.css';
 
 /** How much of its way the stroke is longer by while it goes. */
 const DRAWN_OUT = 0.3;
@@ -14,7 +15,8 @@ const BOW = 3;
  * Where the words can be searched in, it rises from under the word and is drawn out to the line one writes on,
  * and comes down again under the word on show. The words bow as it passes. Turned on the way, it goes on from
  * where it is.
- * line: a ref to the list, whose words are marked with data-key; the line is the ::after of each word's link
+ * line: a ref to the list, whose words are marked with data-key; the line is the ::after of each word's
+ *       own element, which has the class `stroked-word`
  * key:  the chosen one's;  fit: which words stand there (useWordsThatFit). It is told where they are after they
  *       have begun to glide to their places (useWordsGlide), and goes along
  *       Without a chosen one there is no line: it is drawn under the first that is chosen, and goes the way it came

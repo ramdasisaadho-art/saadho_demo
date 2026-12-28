@@ -57,8 +57,8 @@ export function SearchRise({ words, index, search, choose, places, one, hint, op
     const el = root.current;
     const every = el.querySelector('.search-rise__every');
     const watch = new ResizeObserver(() => {
-      /* TODO(code, high): offsetParent is null while this isn't drawn (display: none somewhere above it), and that throws in the observer: seen on /playground at 556 wide.
-         Return early where there is none; the observer tells again once it has a size. */
+      // Not drawn, it stands nowhere: this is told again once it has a size
+      if (!every.offsetParent) return;
       const begins = every.offsetParent.offsetLeft + every.offsetLeft + every.firstElementChild.offsetLeft;
       el.style.setProperty('--own-word', `${Math.round(begins - el.offsetWidth / 2)}px`);
     });

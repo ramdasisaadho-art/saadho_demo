@@ -1,0 +1,17 @@
+/* A word with the brush's line under it while it is chosen (`.is-on` on what it stands in). The line is drawn, and goes, by
+   useStroke, whose words all have this class. Reduced motion: it comes and goes by light.
+   --word-gap: the room between two of them, half of it on each side of a word;  --stroke-line: how high a line of its type is */
+.stroked-word::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--word-gap) / 2) calc(50% - var(--stroke-line, var(--type-body-s-size) * var(--type-body-s-lh)) / 2 - 2px);
+  height: 5px;
+  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
+  opacity: 0;
+  transform-origin: 0 50%;
+  transition: opacity calc(var(--dur-draw) * (1 - var(--motion))) var(--ease-tone);
+}
+
+.is-on > .stroked-word::after {
+  opacity: 1;
+}

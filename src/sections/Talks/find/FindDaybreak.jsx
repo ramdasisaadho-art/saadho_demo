@@ -4,24 +4,19 @@ import { useBarContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { say } from '#lib/talks/tell.js';
 import { useEscape, useHydrated, useMediaQuery } from '#lib/hooks.js';
+import { carryWord } from './carryWord.js';
 import { FiltersLine } from './FiltersLine.jsx';
 import { StayingBar } from './StayingBar.jsx';
 import { SubjectWords } from './SubjectWords.jsx';
 import { TopBar } from './TopBar.jsx';
 import { useEverySubject } from './useEverySubject.js';
 import { useFocusAlong } from './useFocusAlong.js';
-import { carryWord } from './rowTurns.js';
 import { useGoesUp } from './useGoesUp.js';
 import { usePlaces } from './usePlaces.js';
 import { useSeek } from './useSeek.js';
 import { useUntilFolded } from './useUntilFolded.js';
 import './find-daybreak.css';
 
-/* TODO(component, mid): <Filters> is always drawn, and on /talks nothing can open it: SearchRise.opens gives `every`, so
-   `openAll` never is `openSheet`, and the pebble (bar/BarPebble.jsx) takes no `onChange`. So the page builds a hidden
-   dialog with every subject and tag, about 90 links, and draws it again with each choice. Draw it only where `every` is
-   null or the bar doesn't take the head (`!Bar.takes`), as in the studies; then FiltersSheet can be fetched there, too.
-   */
 /**
  * The head of the talks as one sky from night to morning: the title and the search in the night, the
  * ways to subjects in the mist, which becomes the page. Choosing one is going in: the night comes
@@ -124,6 +119,8 @@ export function FindDaybreak({ list, parts, ...given }) {
   useEscape(finding && !every?.isOpen, at.close);
   const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
   const { Bar, reading, way } = useBarContext();
+  // Every subject opens in the search's glass and in a bar that has its own: then nothing opens the sheet, and it isn't drawn
+  const opensSheet = !every || !Bar.takes;
   const root = useRef(null);
   const fits = useRef(null);
   // Gone in, the head has another top, without a field
@@ -198,7 +195,7 @@ export function FindDaybreak({ list, parts, ...given }) {
         )}
       </div>
       <div className="find-daybreak__list container" inert={listGives}>
-        <Filters {...at} controllerRef={filters} />
+        {opensSheet && <Filters {...at} controllerRef={filters} />}
         {list(
           <Line {...at} everySaid={!within && (Search.saysEvery || Tags.saysEvery === 'always') ? 'always' : Tags.saysEvery && 'phone'} />,
         )}
