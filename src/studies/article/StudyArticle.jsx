@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import Study from '../Study.jsx';
 import { chosen, join, useChoices } from '../study.js';
-import { DESIGNS } from './ArticlePart.jsx';
+import { DESIGNS, useDesign } from './ArticlePart.jsx';
 import { LOOKS, OWN } from './article.js';
 import { setBeside } from './margin/beside.js';
 import { StartPart } from './start/StartPart.jsx';
@@ -30,9 +30,11 @@ export default function StudyArticle(props) {
       photo.sizes = own;
     };
   }, [isWide]);
+  const [, { Over }] = useDesign('head');
   return (
     <>
       <StartPart />
+      {Over && <Over />}
       <Study {...props} />
     </>
   );

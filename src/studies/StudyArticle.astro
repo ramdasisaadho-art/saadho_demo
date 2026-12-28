@@ -8,6 +8,8 @@ import StudyQuote from './article/StudyQuote.astro';
 import StudyPartName from './article/StudyPartName.astro';
 import StudySmallName from './article/StudySmallName.astro';
 import { LOOKS_FIRST } from './article/article.js';
+import StudyLeantOn from './article/underline/StudyLeantOn.astro';
+import StudyLink from './article/underline/StudyLink.astro';
 import './article/study-article.css';
 import './article/head-left.css';
 import './article/headings-run-in.css';
@@ -24,6 +26,8 @@ import './article/margin/margin.css';
 import './article/margin/head-margin.css';
 import './article/margin/headings-margin.css';
 import './article/margin/end-margin.css';
+import './article/marked/head-marked.css';
+import LetterEnd from './article/letter/LetterEnd.astro';
 import { focusOf } from './article/land/focus.js';
 import { Land } from './article/land/Place.jsx';
 
@@ -39,6 +43,8 @@ const { theme, marks } = page;
 const { picture } = props.article;
 // What the sheets of "Land and sky" have to know of the photo
 const place = picture && Object.entries({ ...focusOf(picture.position), '--place-tint': picture.tint }).map((said) => said.join(':')).join(';');
+// …and that of "Marked by hand"
+const UPRIGHT = `document.documentElement.dataset.articlePhoto = 'upright'`;
 const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
 ---
 
@@ -46,11 +52,13 @@ const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
   {...props}
   page={{ ...page, title: `Study: ${page.title}` }}
   next={next.map((one) => ({ ...one, href: `/study${one.href}` }))}
-  tags={{ Quote: StudyQuote, strong: StudyBold, h2: StudyPartName, h3: StudySmallName }}
+  tags={{ Quote: StudyQuote, strong: StudyBold, h2: StudyPartName, h3: StudySmallName, em: StudyLeantOn, a: StudyLink }}
   base="/study/articles"
 >
   <script slot="head" is:inline set:html={LOOKS_FIRST} />
   {place && <style slot="head" is:inline set:html={`:root{${place}}`} />}
+  {picture?.width < picture?.height && <script slot="head" is:inline set:html={UPRIGHT} />}
+  <LetterEnd slot="after-end" {...props} marks={marks} />
   {picture && <div slot="after-end" class="article-land"><Land photo={picture} /></div>}
   <StudyArticle client:only="react" page={{ theme, marks }} pages={pages} />
 </ArticlePage>

@@ -23,6 +23,8 @@ import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
+import { TitleMarks } from './article/marked/TitleMarks.jsx';
+import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
@@ -333,6 +335,13 @@ export const STUDIES = {
       // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
       // than the rest
       'brush-stroke': { Bold: BoldBrushed },
+      // The site’s brush line under the words, in clay; the letters are no thicker than the rest
+      'brush-line': { Bold: BoldLined },
+    },
+    // Words in slanted letters, and links: { Underline }
+    underline: {
+      // The site’s brush line, in clay: drawn once as one comes to the words, and there from the start under a link. The words stay upright
+      brush: { Underline: Underlined },
     },
     // How the page begins: article/head-left.css
     head: {
@@ -342,6 +351,8 @@ export const STUDIES = {
       land: {},
       // The title at the text’s edge; its subject and its day in the margin beside it: article/margin/head-margin.css
       margin: {},
+      // The title low at the left, beside an upright photo, with a stroke of ochre under each of its lines. A wide photo stands under it: article/marked/head-marked.css
+      marked: { Over: TitleMarks },
     },
     // How the page ends: article/land/end-land.css
     end: {
@@ -349,6 +360,8 @@ export const STUDIES = {
       land: {},
       // As one lesson more: a long stroke, the blessing in the margin, and the name at the text’s edge: article/margin/end-margin.css
       margin: {},
+      // As a letter: the blessing at the left, the name large at the right in clay, and one long stroke of the brush drawn slowly under it: article/letter/
+      letter: {},
     },
     // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {

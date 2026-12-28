@@ -3,8 +3,8 @@ import { ArticleTools } from '#components/articles/ArticleTools.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
+import { LetterClose } from '#studies/article/letter/LetterClose.jsx';
 import { Words } from '../../given/Words.jsx';
-import { LetterClose } from './LetterClose.jsx';
 import './letter.css';
 
 const LaidIn = ({ photo, caption, eager }) => (

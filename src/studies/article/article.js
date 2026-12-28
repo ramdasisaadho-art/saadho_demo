@@ -20,6 +20,11 @@ export const article = {
       // A heavier letter in a darker ink
       heavier: { Bold: ({ children }) => children },
     },
+    // What stands in slanted letters in the Markdown, *so*, and links in the text: { Underline }
+    underline: {
+      // Nothing is underlined but a link, with a fine line: the words are in a darker ink
+      none: { Underline: ({ children }) => children },
+    },
     // How the page begins. All of it is in the sheet: LOOKS, below
     head: {
       // All on the page's axis: the subject, the title, the day, the photo; Save and Share at the top

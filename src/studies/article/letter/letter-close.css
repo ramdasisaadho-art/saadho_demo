@@ -1,4 +1,4 @@
-/* The end of the letter (LetterClose.jsx). Its letters are the letter's own (letter.css) */
+/* The end of a letter (LetterClose.jsx). What it stands in says its letters: --letter-size, --letter-line (how high a line is) and --letter-face */
 .letter-close {
   display: flex;
   flex-direction: column;

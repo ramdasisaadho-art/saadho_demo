@@ -1,0 +1,8 @@
+---
+import ArticleLink from '#components/articles/ArticleLink.astro';
+import { UnderlinePart } from '../ArticlePart.jsx';
+
+/** The same in a link: the text's own (articles/ArticleLink.astro). */
+---
+
+<ArticleLink {...Astro.props} data-part="underline"><UnderlinePart client:only="react" isLink><slot /><Fragment slot="fallback"><slot /></Fragment></UnderlinePart></ArticleLink>
