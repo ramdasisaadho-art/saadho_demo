@@ -1,12 +1,11 @@
 import { cx } from '#lib/cx.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { ShortText, smallBody } from './ShortCard.jsx';
-import { shortOf } from './shortWords.js';
+import { ShortText, smallBody } from './ShortText.jsx';
 import './short-question.css';
 
 /** The question the article answers, and how the answer begins: it fades into the way to the article. */
 export function ShortQuestion({ article, opening, className }) {
-  const { question, begins } = shortOf(article);
+  const { question, begins } = article.short;
   return (
     <ShortText article={article} opening={opening} className={cx('short-question', className)}>
       <PenIcon name="question" className="short__part" />

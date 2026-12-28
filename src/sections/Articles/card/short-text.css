@@ -1,0 +1,36 @@
+/* What an open card says (ShortText.jsx): its parts come one after the other, and the way in last (way-in.css). They go together.
+     --i          a part's place in the order;  --first, --between: when the first comes after the press, and how long after it each next */
+.short {
+  --first: 220ms;
+  --between: 130ms;
+  color: var(--ink);
+}
+
+.short:lang(hi) :is(.t-heading, .t-highlight, .t-statement-m, .t-statement-s) {
+  line-height: var(--type-hindi-line-lh);
+}
+
+.short__part {
+  opacity: 0;
+  translate: 0 calc(10px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--dur-fold) var(--ease);
+}
+
+.is-open > .short .short__part {
+  --at: calc(var(--first) + var(--i, 0) * var(--between));
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--at),
+    translate var(--dur-slow) var(--ease) var(--at);
+}
+
+/* Without script nothing opens it, and it is there */
+@media (scripting: none) {
+  .short__part {
+    opacity: 1;
+    translate: none;
+  }
+}

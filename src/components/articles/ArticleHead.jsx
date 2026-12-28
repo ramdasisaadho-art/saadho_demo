@@ -9,7 +9,7 @@ const LONG = 40;
 /**
  * An article's name, on one axis: its subject, its title, when it was written and how long it takes, where it stood first, and its photo,
  * whole and never larger than it is. Ships no script. What Share's panel would cover a half of gives way to it (data-yields).
- * article: as lib/articles/listed.js gives it;  words: { article, card }, card with the languages' names;  base: the articles' address
+ * article: as lib/articles/listed.js gives it;  words: { article, card, language }: the page's, a card's by language, and the name of Hindi;  base: the articles' address
  */
 export function ArticleHead({ article, words, base }) {
   const { title, lang, topics, topicKeys, published, day, minutes, from, picture } = article;
@@ -22,8 +22,8 @@ export function ArticleHead({ article, words, base }) {
       <h1 className={cx('article-head__title', isLong ? 't-title-s' : 't-title')} lang={lang} data-yields>{title}</h1>
       <p className="article-head__day t-meta" data-yields>
         <time dateTime={published}>{day}</time>
-        {` · ${minutes} ${words.card.minutes}`}
-        {lang === 'hi' && ` · ${words.card.hi}`}
+        {` · ${minutes} ${words.card[lang].minutes}`}
+        {lang === 'hi' && ` · ${words.language.hi}`}
       </p>
       {from && <p className="article-head__from t-meta" data-yields>{say(words.article.from, { paper: from })}</p>}
       {picture && (

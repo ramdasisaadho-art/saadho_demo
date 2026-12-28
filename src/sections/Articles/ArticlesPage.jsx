@@ -24,6 +24,7 @@ import './articles-look.css';
  *     line        one sentence of Gurudev's from it, in the article's language
  *     from?       'First Post': the paper it stood in first
  *     summary?    what it is about, in the writer's words
+ *     short?      what its card says once it is open, one of the kinds in card/shorts.js. Without it the card doesn't open
  *     picture?    for <Photo photo={picture} sizes="…" />, in a place painted with var(--tint): picture.tint. Not every one has it
  * The rest is the content (articles.js).
  */

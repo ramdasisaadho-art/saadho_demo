@@ -35,7 +35,7 @@ export async function articlePages() {
   const { theme, marks, section } = (await getEntry('pages', 'articles')).data;
   const { card, talk, sharing } = (await getEntry('talksPage', 'talks')).data;
   const own = (await getEntry('articlesPage', 'articles')).data;
-  const words = { article: own.article, card: { ...own.card, hi: card.hi }, talk: { save: talk.save, saved: talk.saved }, sharing: { ...sharing, ...own.sharing } };
+  const words = { article: own.article, card: own.card, language: { hi: card.hi }, talk: { save: talk.save, saved: talk.saved }, sharing: { ...sharing, ...own.sharing } };
   return articles.filter(({ href }) => href).map((article) => ({
     params: { slug: article.slug },
     props: {

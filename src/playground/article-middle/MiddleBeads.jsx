@@ -1,7 +1,8 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { laidIn } from '#lib/laidIn.js';
 import { CardPhoto } from '#sections/Articles/card/BlogCard.jsx';
-import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, SignWords, useTurn } from '#sections/Articles/card/MiddleCard.jsx';
+import { CardWay, MiddleCard, MiddleDay, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, SignWords, useTurn } from '#sections/Articles/card/MiddleCard.jsx';
+import { MiddlePoints } from './MiddlePoints.jsx';
 import { useRoom } from './useRoom.js';
 import './middle-beads.css';
 

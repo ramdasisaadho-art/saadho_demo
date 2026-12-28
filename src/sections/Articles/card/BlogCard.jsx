@@ -10,7 +10,7 @@ import './blog-card.css';
   What the blog cards share: the whole card is one thing to press, and what it says of an article. How a card looks, and in what order
   its parts stand, is each design's own (CardBand.jsx; others: src/playground/article-card). Every design is given
   { article, words, soon }, as the grid of the articles' page gives it (../ArticlesGrid.jsx, which names the one that is used):
-    article  as lib/articles/listed.js has it;  words: `card` in content/site/articles.yaml
+    article  as lib/articles/listed.js has it;  words: `card` in content/site/articles.yaml, those of its language
     soon     it is on screen as the page opens
   It may say how many stand in a row on a laptop (Card.columns, else three), and that it has no ground of its own (Card.isBare).
   The photo of the one that is pressed grows into the article's page (data-next, data-becomes-film: components/talks/wayOver.js).

@@ -63,6 +63,7 @@ export const image = z.strictObject({
   alt: z.string().optional(),
   position: share.optional(),
   positionNarrow: share.optional(),
+  band: share.optional(),
   focus: share.optional(),
   width: z.number().positive().optional(),
   height: z.number().positive().optional(),
@@ -91,7 +92,7 @@ const articlesPage = siteFile('articles', articlesPageWords);
 const talks = defineCollection({ loader: talkFiles(), schema: talk });
 const transcripts = defineCollection({ loader: transcriptFiles(), schema: transcript });
 
-/** An article: content/articles/<slug>.yaml. */
+/** An article: content/articles/<slug>.mdx, its front matter and its words. */
 const articles = defineCollection({ loader: articleFiles(), schema: article });
 
 export const collections = { pages, images, forms, navigation, footer, signIn, notReady, taxonomy, talksPage, articlesPage, talks, transcripts, articles };

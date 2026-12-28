@@ -38,3 +38,7 @@
   opacity: 0;
   transition: opacity var(--word-goes, var(--dur) var(--ease-tone));
 }
+
+.turns--at-end > .turns__one[data-goes] {
+  right: 0;
+}

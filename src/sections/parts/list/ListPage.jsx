@@ -141,7 +141,7 @@ export function ListPage({
     <>
       <div className={unsaid ? 'visually-hidden' : 'list-page__count t-body-s'}>
         {!unsaid && goOn && <GoOn {...goOn} />}
-        <span role="status" ref={said} tabIndex={-1} className={cx('list-page__tally', goOn && 'visually-hidden')}>
+        <span role="status" ref={said} tabIndex={-1} className={cx('list-page__tally', goOn ? 'visually-hidden' : 'quiet-ways-beside')}>
           {named ? (
             <>
               <span aria-hidden="true"><PhoneWords short={total === 1 ? words.list.one : say(words.more.items, { n: total })}>{named}</PhoneWords></span>

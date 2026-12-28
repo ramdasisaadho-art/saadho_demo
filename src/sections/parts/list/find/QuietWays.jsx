@@ -1,33 +1,58 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { useListContext } from '#components/ListContext.js';
+import { Turns } from '#components/Turns.jsx';
 import { cx } from '#lib/cx.js';
 import { useOpens } from '#lib/hooks.js';
 import { EveryWord } from './EveryWord.jsx';
+import { useFoldsAsOneGoes } from './useFoldsAsOneGoes.js';
+import { useGrowsFromWord } from './useGrowsFromWord.js';
+import { useUntilFolded } from './useUntilFolded.js';
 import { Ways } from './Ways.jsx';
 import './quiet-ways.css';
 
 /**
  * The language and the length, seldom wanted, behind one quiet word at the end of the count's line.
- * A press lays them over the list, under the line, as wide as what is around it (the nearest
- * positioned element). Once something is set, that is the word.
+ * Pressed, the word becomes the head of a paper that grows out of it, down and to the left over the list, and folds back into
+ * it: by the word again, Esc, a press beside it, or as one scrolls on. The word stays where it is. Once something is set, that is the word.
+ * On a phone the paper is as wide as the list, and all of the line is its head: what else of that is still to be read has the class
+ * `quiet-ways-beside` (ListPage.jsx).
  * Before it, the reader's own list, once there is one.
  * words, saved, ways, choose: the head's own (README.md)
  */
 export function QuietWays({ words, saved, ways, choose }) {
-  const { whole, button, isOpen, turn } = useOpens();
+  const { whole, button, isOpen, turn, close } = useOpens();
+  const paper = useRef(null);
   const id = useId();
+  const isShown = useUntilFolded(whole, isOpen);
+  const hidden = useGrowsFromWord(whole, button, paper);
+  const again = useFoldsAsOneGoes(isOpen, close, hidden);
+  const set = ways.filter((way) => way.value).map((way) => way.options.find(({ value }) => value === way.value));
   return (
-    <div className="quiet-ways" ref={whole}>
+    <div className="quiet-ways">
       <SavedWord saved={saved} />
-      {ways.length > 0 && (
-        <EveryWord className="quiet-ways__open" isOpen={isOpen} isSet={ways.some((way) => way.value)} aria-controls={id} onClick={turn} ref={button}>
-          {saidOf(ways, words)}
-        </EveryWord>
-      )}
-      <div className="quiet-ways__all" id={id} data-open={isOpen || undefined} inert={!isOpen}>
-        <div className="quiet-ways__rows">
-          <Ways ways={ways} choose={choose} />
+      <div className="quiet-ways__whole" ref={whole} data-open={isOpen || undefined} data-shown={isShown || undefined}>
+        {ways.length > 0 && (
+          <EveryWord className="quiet-ways__word" isOpen={isOpen} isSet={set.length > 0} aria-controls={id} onClick={turn} ref={button}>
+            <Turns is={set.map(({ label }) => label).join(', ')} atEnd>
+              {set.length ? set.map(({ label, lang }, i) => <span key={label} lang={lang}>{i > 0 && ',\u00a0'}{label}</span>) : saidOf(ways, words)}
+            </Turns>
+          </EveryWord>
+        )}
+        <span className="quiet-ways__shade" />
+        <div className="quiet-ways__paper" id={id} inert={!isOpen} ref={paper}>
+          {ways.map((way, i) => (
+            <div key={way.key} className="quiet-ways__row" style={{ '--nth': i }}>
+              <Ways
+                ways={[way]}
+                choose={(change) => {
+                  // The list may begin anew: that is no scrolling on
+                  again();
+                  choose(change);
+                }}
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>

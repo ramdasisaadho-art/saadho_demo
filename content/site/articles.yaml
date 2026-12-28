@@ -68,13 +68,27 @@ found:
     subject: Subject
     description: Its own words
 
-# On each card
+# On each card, in the language of its article
 card:
-  # After the number of minutes it takes to read one
-  minutes: min
-  # What opens it to its few points, and shuts it again
-  inShort: In short
-  close: Close
+  en:
+    # After the number of minutes it takes to read one
+    minutes: min
+    # What opens it to what the article says in short, and shuts it again
+    inShort: In short
+    close: Close
+    # Open, what leads into the article
+    read: Read the article
+    # Over three things one will understand from it
+    things: What you will see
+    # Under a sentence of Gurudev's
+    by: Gurudev Sri Anish
+  hi:
+    minutes: मिनट
+    inShort: संक्षेप में
+    close: बंद करें
+    read: पूरा लेख पढ़ें
+    things: इस लेख में
+    by: गुरुदेव श्री अनीश
 
 # The page an article is read on
 article:

@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { CardPhoto } from '#sections/Articles/card/BlogCard.jsx';
 import { whenSized } from '#components/talks/whenSized.js';
-import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from '#sections/Articles/card/MiddleCard.jsx';
+import { CardWay, MiddleCard, MiddleDay, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from '#sections/Articles/card/MiddleCard.jsx';
+import { MiddlePoints } from './MiddlePoints.jsx';
 import './middle-wide.css';
 
 /** The card opens to its side, over its neighbour's place: a second page with the points. The last of a row opens to the left; on a
