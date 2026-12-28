@@ -84,7 +84,7 @@ export function CloseUp({ piece, version, look, address, isPicture = false, hasP
   const air = isCut && wide !== 'page' ? Math.min(inset, SHADOW) : 0;
   return (
     <div
-      className={cx('close-up', 'stage', `stage--${on}`, isDark && 'stage--dark', className)}
+      className={cx('close-up', 'no-bar', 'stage', `stage--${on}`, isDark && 'stage--dark', className)}
       ref={box}
       inert={isPicture}
       style={picture && { '--picture': `url("${picture}")` }}
