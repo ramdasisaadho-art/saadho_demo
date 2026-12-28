@@ -66,7 +66,8 @@ one with a face of a good size, little lettering, not dark, not soft (the faces 
 found by macOS's Vision, `see-faces.jxa`, so this runs on a Mac). It makes a wide picture
 (1280 × 720) and a square (360 × 360) cut around the face, both AVIF, about 21 KB and 7 KB each;
 all 449 talks come to 12 MB. Where the square was cut it notes in `assets/talks/faces.json`, for the places that cut
-the wide picture round his face themselves (`src/lib/talks/faces.js`); a talk that isn't there is cut in the middle. Frames are kept in `node_modules/.cache/talks/stills`.
+the wide picture round his face themselves (`src/lib/talks/faces.js`); a talk that isn't there is cut in the middle. The colour that stands in the wide picture's place until it is there it notes in
+`assets/talks/tints.json`. Frames are kept in `node_modules/.cache/talks/stills`.
 
 Where another frame is better, put `still: 2` (1, 2 or 3) in the talk's file and run it again with
 `--again <slug>`. 32 talks have one (frames that were a slide, an end card, a stranger, stock film).
