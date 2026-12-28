@@ -7,7 +7,6 @@ import { FormButton } from '#forms/FormButton.jsx';
 import { island } from '#lib/island.jsx';
 import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { isTheater, takeMarkOff } from '#lib/talks/theaterMark.js';
-import { useFetched } from '#lib/useFetched.js';
 import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
 import { Film } from './Film.jsx';
@@ -18,13 +17,10 @@ import { TalksContext } from './TalksContext.js';
 import { standOnPageOf } from './theater/step.js';
 import { usePlaying } from './usePlaying.js';
 import { useSetting } from './useSetting.js';
-import { useShare } from './useShare.js';
+import { useSharing } from './useSharing.jsx';
 import { useStayingFilm } from './useStayingFilm.js';
 import { watchTheWayOver } from './wayOver.js';
 import './talk-page.css';
-
-// Only for someone who shares
-const importPanel = () => import('./SharePanel.jsx');
 
 /**
  * A talk's own page: its film, its title, what it is about and what is asked in it.
@@ -77,11 +73,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
     play(at);
   }, [isAt, at, play]);
   const { features } = words;
-  const { share, asked: sharing, end } = useShare(talk);
-  const [SharePanel, fetchPanel] = useFetched(importPanel);
-  useEffect(() => {
-    if (sharing) fetchPanel();
-  }, [sharing, fetchPanel]);
+  const { share, near, panel } = useSharing(talk);
   const isRead = said.length > 0;
   const place = useRef(null);
   const screen = useRef(null);
@@ -106,11 +98,11 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
   // The way into reading stands in what the talk is about; a design that has none, because it is on the page itself, comes after it
   const holdsRead = isRead && Boolean(Read.hasDoor);
   const drawRead = (Door) => (
-    <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? fetchPanel : undefined}>
+    <div className="talk-page__read" data-part="read" data-share-in data-yields={Door ? undefined : 'small'} onPointerEnter={features.share ? near : undefined}>
       <Read {...reading} Door={Door} PlayFace={PlayFace} opens={isTheater(address ?? '')} onClosed={takeMarkOff} talk={talk} page={{ film: screen, sill, about, isLow: staying.isLow, isAlone, setAlone }} />
     </div>
   );
-  const tools = { talk, share, nearShare: fetchPanel };
+  const tools = { talk, share, nearShare: near };
   return (
     <article data-film={staying.film} data-film-low={staying.isLow || undefined} className={cx('talk-page container', About.root, isRead && Read.root)}>
       <div className="talk-page__top">
@@ -153,9 +145,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
           <FormButton form={ask} label={words.talk.ask} />
         </section>
       )}
-      {sharing && SharePanel && (
-        <SharePanel key={sharing.line?.at ?? 'talk'} talk={talk} {...sharing} second={second} onEnd={end} />
-      )}
+      {panel(second)}
     </article>
   );
 }

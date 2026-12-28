@@ -1,6 +1,6 @@
 import { cx } from '#lib/cx.js';
 import { langOf, metaOf } from '#lib/talks/tell.js';
-import { placeIn, useKept } from './kept.js';
+import { usePlaceIn } from './kept.js';
 import { TalkStill } from './TalkStill.jsx';
 import { useTalksContext } from './TalksContext.js';
 import './talk-row.css';
@@ -16,7 +16,7 @@ import './talk-row.css';
  */
 export function TalkRow({ talk, large = false, soon = false, title, href = `/talks/${talk.id}`, describedBy, children, ...rest }) {
   const { words, features } = useTalksContext();
-  const { done } = placeIn(useKept(), talk);
+  const { done } = usePlaceIn(talk);
   return (
     <article className={cx('talk-row', 'arrive', large && 'talk-row--large')} {...rest}>
       <TalkStill talk={talk} square={!large} done={features.resume ? done : undefined} soon={soon} />

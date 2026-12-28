@@ -103,10 +103,11 @@
   backdrop-filter: var(--frost-dark-filter);
   color: var(--cream-light);
   pointer-events: none;
+  /* It goes with the sign (film.css) */
+  opacity: var(--sign-light, 1);
   transition: opacity var(--dur) var(--ease-tone);
 }
 
-.is-open .face__length,
 .film:is(.is-on, .is-over) .face__length,
 [data-lifted] .face__length {
   opacity: 0;

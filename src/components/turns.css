@@ -4,6 +4,10 @@
   display: inline-flex;
 }
 
+.turns--wide {
+  display: block;
+}
+
 .turns__one {
   display: inline-flex;
   align-items: center;
@@ -14,6 +18,19 @@
   .turns__one {
     opacity: 0;
   }
+}
+
+.turns--wide > .turns__one {
+  display: block;
+}
+
+.turns--wide > .turns__one[data-goes] {
+  inset: 0 0 auto;
+}
+
+/* Its own width, for the place may already be narrower than it */
+.turns:not(.turns--wide) > .turns__one[data-goes] {
+  width: max-content;
 }
 
 .turns__one[data-goes] {

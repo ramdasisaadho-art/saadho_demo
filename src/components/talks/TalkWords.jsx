@@ -25,14 +25,14 @@ export function TalkSubjects({ talk, lit }) {
   );
 }
 
-/** A question asked in it, by its flame. named: a heading over it says already what it is;  children: what follows its last word */
-export function TalkQuestion({ question, named = false, children }) {
+/** A question asked in it, by its flame. named: a heading over it says already what it is;  children: what follows its last word;  ref: to its words */
+export function TalkQuestion({ question, named = false, children, ref }) {
   const { words } = useTalksContext();
   return (
     <p className="talk-question t-statement-s" lang={langOf(question)}>
       <QuestionMark className="talk-question__flame" />
       {!named && <span className="visually-hidden">{words.card.asked}: </span>}
-      <span className="cut">
+      <span className="cut" ref={ref}>
         {question}
         {children}
       </span>

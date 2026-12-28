@@ -47,11 +47,10 @@ talk's page; `null` leaves the still as it was. To pick one: `importOwn` in `use
 **Something only a design being tried needs** is made in `src/studies/StudyTalk.astro`, in `forNext`: each thing in it is a
 prop. So no finished page carries it. When the design is picked it moves to `talkPages.js`.
 
-**The way over.** The pressed picture becomes the film on the next page (`../wayOver.js`). A design does nothing for it but
-say which picture: `data-next` on what holds the link and its picture, and `data-becomes-film` on the picture, if it isn't
-the only `TalkStill` there. That one is shown as it is at the moment the page is left. From a page that isn't a talk's own the
-picture at a film's end goes over in the same way, for that one time (`letBecomeFilm.js`); and from one theater to the next the film stays
-where it is (`../read/sheet/fromTheater.js`).
+**The way over.** The pressed picture becomes the film on the next page (`../wayOver.js`), as a card's in the list does. A design does
+nothing for it but say which picture: `data-next` on what holds the link and its picture, and `data-becomes-film` on the picture, if it
+isn't the only `TalkStill` there. That one is shown as it is at the moment the page is left. What leaves the page by script says so itself
+(`letGoOver`; at a film's end `useHush.js` does). From one theater to the next the film stays where it is (`../read/sheet/fromTheater.js`).
 
 **Its room** is as wide as the page, which is as wide as its film. One that wants to be on the words' edge has
 `width: var(--words-w)`, one that needs more takes it itself. The room over it is the design's own too: `--part-space`, as the

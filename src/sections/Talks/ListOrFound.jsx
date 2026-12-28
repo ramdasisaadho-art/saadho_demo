@@ -1,4 +1,5 @@
-import { memo, useCallback, useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
+import { Still } from '#components/Still.jsx';
 import { useHydrated } from '#lib/hooks.js';
 import { afterTransitions, onceDone } from '#lib/motion.js';
 import './list-or-found.css';
@@ -40,8 +41,7 @@ export function ListOrFound({ list, found, finds, fromBar, turns, listTurns, pla
   );
 }
 
-/** While `on`, what it holds stays as it was last drawn. */
-export const Still = memo(({ children }) => children, (_, { on }) => on);
+export { Still };
 
 /**
  * Whether what is typed has had an answer since something was typed at all: other letters keep the answer
