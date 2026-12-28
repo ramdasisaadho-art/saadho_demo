@@ -24,8 +24,9 @@ import './arrive.css';
   lets go of a thing that has arrived, with nothing left on it. Only what lies wholly below the screen as script comes to it ever waits,
   so what the built page shows stays as it is, and without script, and in print, all is there.
 
-  One who hurries on is not kept waiting: the faster row follows row, the quicker each comes, and only a few wait for each other. After a
-  leap (Back, a jump to a year, the end of the page) all is simply there; so is what the keyboard comes to.
+  One who hurries on is not kept waiting: the faster row follows row, the quicker each comes, and only a few wait for each other. One who
+  flies by sees all of it there, until they slow down. After a leap (Back, a jump to a year, the end of the page) all is simply there; so is
+  what the keyboard comes to.
 
   What is put in where one is looking (what a search finds, letter by letter) is there at once with `arrives`. With `arrivesHere` it comes
   too, in the same order and quicker. Not for what the built page has: that would go, and come again.
@@ -35,8 +36,9 @@ import './arrive.css';
 const LINE = 0.04;
 // How far up the region over it goes, in px: further than any page, so that what one flies past counts too
 const FAR = 1000000;
-// A step of the page this large, as a share of the screen, is a leap and no scrolling
+// A step of the page this large, as a share of the screen, is a leap and no scrolling; as much within about this time, and one flies by
 const A_LEAP = 0.6;
+const FLIES_MS = 200;
 // From one to the next, in --stagger, and how many at most wait for each other
 const STEP = 3;
 const AT_MOST = 3;
@@ -105,13 +107,21 @@ function watch() {
   const line = Math.round(window.innerHeight * LINE) + (document.querySelector('.tabbar')?.offsetHeight ?? 0);
   watcher = new IntersectionObserver(noticed, { rootMargin: `${FAR}px 0px -${line}px 0px` });
   let was = window.scrollY;
+  let at = 0;
+  // How far one has gone just now
+  let went = 0;
   // The page's own leaps are told of before they are drawn, sooner than by the observer
   window.addEventListener(
     'scroll',
     () => {
       const y = window.scrollY;
-      if (Math.abs(y - was) > window.innerHeight * A_LEAP) allThere();
+      const now = performance.now();
+      const by = Math.abs(y - was);
+      went = went * Math.exp((at - now) / FLIES_MS) + by;
+      if (by > window.innerHeight * A_LEAP) allThere();
+      else if (went > window.innerHeight * A_LEAP) beStill();
       was = y;
+      at = now;
     },
     { passive: true },
   );
