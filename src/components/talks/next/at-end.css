@@ -24,7 +24,7 @@
 
 /* The next talk's picture goes over to its page (../wayOver.js), and its place is left empty: what it lay on would stay behind there as a
    dark patch */
-.film:has(> .at-end [data-goes-over]) {
+.film[data-lets-go] {
   visibility: hidden;
 }
 

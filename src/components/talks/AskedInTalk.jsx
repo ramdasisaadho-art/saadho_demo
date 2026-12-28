@@ -28,7 +28,7 @@ export function AskedInTalk({ questions, words }) {
     flushSync(() => setOpen(!isOpen));
     // Its arrow stands after the words, and these are longer now, or shorter
     const by = (was - button.current.offsetWidth) * token('--motion');
-    button.current.querySelector('.pen-icon').animate({ translate: [`${by}px`, '0'] }, { duration: ms('--dur-unfold'), easing: token('--ease-unfold') });
+    button.current.lastElementChild.animate({ translate: [`${by}px`, '0'] }, { duration: ms('--dur-unfold'), easing: token('--ease-unfold') });
   };
   const turn = () => unfold(list.current, change, { top: () => parseFloat(getComputedStyle(root.current).scrollMarginTop) + list.current.offsetTop - root.current.offsetTop });
   return (
