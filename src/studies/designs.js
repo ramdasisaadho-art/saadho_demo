@@ -26,7 +26,7 @@ import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
-import { QuoteMarkBoth, QuoteMarkEdge, QuoteMarkGold, QuoteMarkOne, QuoteMarkTurn, QuoteMarkWhite } from './article/mark/QuoteMarks.jsx';
+import { QuoteMarkBoth, QuoteMarkGold, QuoteMarkOne, QuoteMarkTurn, QuoteMarkWhite } from './article/mark/QuoteMarks.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
@@ -312,8 +312,6 @@ export const STUDIES = {
       mark: { Quote: QuoteMark },
       // The same as one single drop, very large, with a long tail swung up to the right
       'mark-one': { Quote: QuoteMarkOne },
-      // Two quiet drops, solid to the tip, out in the margin; only their feet reach under the words
-      'mark-edge': { Quote: QuoteMarkEdge },
       // One that opens at the upper left, and its partner that closes at the lower right
       'mark-both': { Quote: QuoteMarkBoth },
       // Two slender strokes in pale gold, drawn up in one long breath

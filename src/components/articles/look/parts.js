@@ -17,6 +17,8 @@ export const look = {
     quote: {
       // A small drawn quotation mark, the words, and a short stroke of the brush under them
       sign: {},
+      // A very large, pale quotation mark in clay, out in the margin: two quiet drops of a full brush. Only the second’s foot reaches under the words
+      'mark-edge': {},
       // Each quotation of an article on a white stroke that goes another way: to the right, in a bow, to the left, rising, and so on
       'every-way': {},
       // One white stroke of a very large calligraphy brush, solid and even under all the words. It leaves the paper behind them, in long and short streaks

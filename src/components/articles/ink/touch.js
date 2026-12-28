@@ -20,7 +20,7 @@ const drift = (seed, x) => {
 };
 
 /** (s) => the point there, s from 0 to 1 along a line of curves: where it begins, then for each [towards, from where, to], as SVG's C has them. */
-export const along = ([from, ...curves]) => (s) => {
+const along = ([from, ...curves]) => (s) => {
   const which = Math.min(curves.length - 1, Math.floor(s * curves.length));
   const t = s * curves.length - which;
   const [b, c, d] = curves[which];
@@ -38,7 +38,7 @@ const written = (points) => `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFi
  * gold          where a little gold went in: [[from, to] across, 0 (outer) to 1, [from, to] along]
  * Gives { body, thin, gold }, each the `d` of a path: thin is where the paper is seen between two hairs.
  */
-export function touch({ outer: outside, inner: inside, seed, parts = 0.6, hairs = 30, gold }) {
+function touch({ outer: outside, inner: inside, seed, parts = 0.6, hairs = 30, gold }) {
   // No hand draws an even curve: each edge gives way a little, but at its two ends
   const byHand = (edge, mine) => (s) => edge(s).map((n, i) => n + 2.6 * Math.sin(Math.PI * s) * (drift(mine + i, s * 7) - 0.5));
   const [outer, inner] = [byHand(outside, seed + 40), byHand(inside, seed + 50)];
@@ -85,3 +85,9 @@ export function touch({ outer: outside, inner: inside, seed, parts = 0.6, hairs 
   }) : [];
   return { body: drawn.join(''), thin: thin.join(''), gold: golden?.join('') };
 }
+
+/** The two edges of a touch, each a line of curves (along). */
+export const between = (outer, inner) => ({ outer: along(outer), inner: along(inner) });
+
+/** A touch as GreatMark.jsx takes it, in a room of its own size: { width, height, body, thin, gold }. how: what touch() takes */
+export const painted = (width, height, how) => ({ width, height, ...touch(how) });

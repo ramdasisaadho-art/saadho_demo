@@ -2,6 +2,7 @@ import { Quotation } from '#components/Quotation.jsx';
 import { BetweenDry } from '#components/articles/look/BetweenDry.jsx';
 import { BoldBrushed } from '#components/articles/look/BoldBrushed.jsx';
 import { PARTS, PLAIN, SHEETED, designsOf } from '#components/articles/look/parts.js';
+import { QuoteMarkEdge } from '#components/articles/look/QuoteMarkEdge.jsx';
 import { QUOTES } from '#components/articles/look/QuoteStroke.jsx';
 import { asksOf, setsAt } from '../looks/readySets.js';
 import { StartLetter } from './start/StartLetter.jsx';
@@ -12,7 +13,7 @@ const nothing = () => null;
 /** What draws each of the site's own designs, where a sheet doesn't. What one is given: ArticlePart.jsx */
 const DRAWN = {
   start: { plain: { Start: nothing }, letter: { Start: StartLetter } },
-  quote: { sign: { Quote: Quotation }, ...Object.fromEntries(Object.entries(QUOTES).map(([name, Quote]) => [name, { Quote }])) },
+  quote: { sign: { Quote: Quotation }, 'mark-edge': { Quote: QuoteMarkEdge }, ...Object.fromEntries(Object.entries(QUOTES).map(([name, Quote]) => [name, { Quote }])) },
   bold: { heavier: { Bold: asIs }, 'brush-stroke': { Bold: BoldBrushed } },
   underline: { none: { Underline: asIs } },
   between: { room: { Between: nothing }, dry: { Between: BetweenDry } },
