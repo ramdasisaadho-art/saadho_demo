@@ -26,9 +26,9 @@ const agree = (rule) => {
 /** A way over that is skipped, here or by the browser, says so by its promises: nobody need hear of it. */
 const hush = (over) => [over?.ready, over?.finished].forEach((promise) => promise?.catch(() => {}));
 
-/** For the head of a talk's page. A browser that waited too long for the page skips the way over before it is ever shown, so it is
-    hushed at once, and not only as it is shown. On the way there is nothing on the picture (data-film-comes, way-over.css). Built anew for someone who comes back, the page may stand anywhere: it simply changes. */
-export const COMES = `{ (${agree})(${JSON.stringify(AGREES)}); const hush = ${hush}; hush(document.activeViewTransition); addEventListener('pagereveal', ({ viewTransition: over }) => { if (!over) return; hush(over); if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return over.skipTransition(); const { dataset } = document.documentElement; dataset.filmComes = ''; const come = () => delete dataset.filmComes; over.finished.then(come, come); }, { once: true }); }`;
+/** For the head of a talk's page. (What the browser skips before the page is ever shown is hushed in SiteLayout, for every page.) On the way
+    there is nothing on the picture (data-film-comes, way-over.css). Built anew for someone who comes back, the page may stand anywhere: it simply changes. */
+export const COMES = `{ (${agree})(${JSON.stringify(AGREES)}); const hush = ${hush}; addEventListener('pagereveal', ({ viewTransition: over }) => { if (!over) return; hush(over); if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return over.skipTransition(); const { dataset } = document.documentElement; dataset.filmComes = ''; const come = () => delete dataset.filmComes; over.finished.then(come, come); }, { once: true }); }`;
 
 let isAgreed = false;
 /** What was pressed last, or was it that one came back from: { picture, to: the address of its talk's page }. */
