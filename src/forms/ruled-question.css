@@ -41,7 +41,6 @@
 /* Longer than the page: no scrollbar across the rules, the words fade where there are more */
 .hp-write textarea.is-long {
   overflow-y: auto;
-  -webkit-mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
   mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
 }
 

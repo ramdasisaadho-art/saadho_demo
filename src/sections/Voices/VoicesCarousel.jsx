@@ -22,7 +22,7 @@ import './voices-carousel.css';
 export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
   const row = useRef(null);
   const cards = useRef([]);
-  const { shown, ready, atStart, atEnd, step, goTo } = useDeck(row, cards, items.length);
+  const { controls } = useDeck(row, cards, items.length);
   return (
     <Section id={id} surface="sand" column={false} className="voices-carousel">
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} align="center" wide />
@@ -39,17 +39,7 @@ export function VoicesCarousel({ id, eyebrow, title, titleEm, items }) {
           </li>
         ))}
       </ol>
-      {(!ready || !(atStart && atEnd)) && (
-        <CarouselControls
-          labels={items.map((v) => v.name)}
-          isOn={(i) => shown[i]}
-          onStep={step}
-          onGo={goTo}
-          atStart={atStart}
-          atEnd={atEnd}
-          pending={!ready}
-        />
-      )}
+      {controls && <CarouselControls labels={items.map((v) => v.name)} {...controls} />}
     </Section>
   );
 }

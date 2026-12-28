@@ -19,7 +19,6 @@
   inset: 0;
   pointer-events: none;
   --rip: 0px;
-  -webkit-mask: radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--pulse-edge)), transparent var(--rip));
   mask: radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--pulse-edge)), transparent var(--rip));
   animation: ripple-out var(--pulse-pace) var(--pulse-at) both;
 }
@@ -30,15 +29,6 @@
     var(--paper-grain),
     radial-gradient(circle at var(--px) var(--py), var(--clay-700) 0, var(--clay-600) calc(var(--rip) * 0.72), var(--clay-500) var(--rip));
   background-blend-mode: multiply, normal;
-  -webkit-mask: radial-gradient(
-    circle at var(--px) var(--py),
-    #000 calc(var(--rip) - var(--pulse-edge)),
-    transparent var(--rip),
-    transparent calc(var(--rip) + 5px),
-    rgb(0 0 0 / 0.3) calc(var(--rip) + 6px),
-    rgb(0 0 0 / 0.3) calc(var(--rip) + 7.5px),
-    transparent calc(var(--rip) + 8.5px)
-  );
   mask: radial-gradient(
     circle at var(--px) var(--py),
     #000 calc(var(--rip) - var(--pulse-edge)),

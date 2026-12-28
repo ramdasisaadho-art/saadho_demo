@@ -5,7 +5,8 @@
    gold with a little orange light round it (--dust, --dust-glow). Lit, the field comes up after
    what it lights (--dust-kindle), and each speck drifts slowly up and aside while it glints
    in and out, over a life of its own, already part way through when it arrives. Unlit, the
-   field fades and the specks hold where they are, so nothing jumps as it goes.
+   field fades and the specks hold where they are, so nothing jumps as it goes; off the screen
+   they hold too (is-adrift: lit and near it).
    Reduced motion: the drift's play ends at once (base.css), so each speck stands still at its
    place and its glint. */
 
@@ -42,7 +43,7 @@
   animation: gold-dust-drift var(--life) var(--ease-tone) var(--delay) infinite paused;
 }
 
-.gold-dust.is-lit .gold-dust__mote {
+.gold-dust.is-adrift .gold-dust__mote {
   animation-play-state: running;
 }
 
