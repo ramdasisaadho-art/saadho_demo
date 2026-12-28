@@ -86,6 +86,9 @@
 .film:has(> .film__frame) {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  container-type: size;
+  /* Focusing the larger player mustn't scroll the picture inside its corners. */
+  overflow: clip;
 }
 
 .film > :is(picture, .film__frame) {
@@ -99,7 +102,7 @@
    to press, 18px letters), and it plays a finer picture. A finger needs more room than a pointer.
    --film-grows: how many times larger than it is laid out the film is drawn just now, where a transform does that (the theater, the film
    that stays under the header). fitPlayer.js says so, once it stands still.
-   A little of it goes over the still's edge, which cuts it off: no part of a pixel stays open there. In steps of 4px, or Chrome draws a hair's
+   The picture covers the still by half a pixel. Only the player's layout is rounded to steps of 4px, or Chrome draws a hair's
    line across the picture's middle while the buttons are seen. A transform, and not `scale`: the browser takes that one away by itself
    when the player goes full screen */
 .film {
@@ -114,9 +117,11 @@
 
 .film__frame {
   --drawn: calc(var(--film-signs) / var(--film-grows, 1));
+  --picture-h: calc(100cqh + 0.5px);
+  --player-h: round(up, var(--picture-h) / var(--drawn), 4px);
   position: relative;
   width: auto;
-  height: round(up, 100% / var(--drawn) + 0.5px, 4px);
+  height: var(--player-h);
   aspect-ratio: 16 / 9;
   transform: scale(var(--drawn));
   transform-origin: 0 0;
@@ -126,6 +131,13 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--film-comes, var(--dur-slow)) var(--ease-tone);
+}
+
+/* Undo the rounding too, so resizing YouTube's controls after a move doesn't nudge the picture. */
+@supports (transform: scale(calc(1px / 1px))) {
+  .film__frame {
+    transform: scale(calc(var(--picture-h) / var(--player-h)));
+  }
 }
 
 .film.has-begun > .film__frame {

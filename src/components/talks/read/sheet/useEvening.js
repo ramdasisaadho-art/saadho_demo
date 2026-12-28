@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { holdPage, putAway } from '#lib/holdPage.js';
-import { laidIn } from '#lib/laidIn.js';
 import { afterTransitions, comesUp, drawn, ms, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { seenRoom } from '#lib/seenRoom.js';
-import { fitPlayer } from '../../fitPlayer.js';
+import { fitPlayer, playerScale } from '../../fitPlayer.js';
 import { isOpenAt, leads, THEATER } from '../../phases.js';
 import { takeFromTheater } from './fromTheater.js';
 
@@ -40,8 +39,11 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
   /** Where the film goes. */
   const measured = useCallback(() => {
     const room = place.current.getBoundingClientRect();
-    fitPlayer(film.current, room.width / film.current.offsetWidth);
-    return lifts.to(film.current, room);
+    const box = film.current;
+    const scale = playerScale(box, room);
+    const to = lifts.to(box, room, scale);
+    fitPlayer(box, scale);
+    return to;
   }, [place, film, lifts]);
 
   const lift = useCallback(() => {
@@ -70,8 +72,8 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     drawn().then(() => held.current === current && isOpenAt(now.current) && current.away());
     if (prefersReducedMotion()) {
       afterTransitions(sheet.current, itself(sheet.current)).then(() => {
-        if (now.current !== 'opens') return;
-        lift();
+        if (held.current !== current || now.current !== 'opens') return;
+        if (!aim.current) lift();
         aim.current = measured();
         Object.assign(box.style, { clipPath: 'none', transform: aim.current });
         comesUp(box);
@@ -105,11 +107,17 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
   const leave = useCallback(() => {
     if (!isOpenAt(now.current)) return;
     const box = film.current;
-    held.current.reach();
+    const { current } = held;
+    current.reach();
     if (!happens('left')) return;
+    // A quick Back and Forward can bring it up again before the old fade is done.
+    const leaving = () => held.current === current && now.current === 'leaves';
     let gone;
     if (prefersReducedMotion()) {
-      gone = box.style.transform ? box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: token('--ease-tone') }).finished.then(putDown) : null;
+      if (box.style.transform) {
+        const fade = box.animate({ opacity: [1, 0] }, { duration: ms('--dur-quick'), easing: token('--ease-tone') });
+        gone = fade.finished.then(() => leaving() && putDown());
+      }
     } else {
       Object.assign(box.style, {
         transition: 'transform calc(var(--dur-bloom) * 0.85) var(--ease-fold), clip-path calc(var(--dur-bloom) * 0.85) var(--ease-fold)',
@@ -118,8 +126,8 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
       gone = afterTransitions(box, itself(box));
     }
     Promise.all([gone, afterTransitions(sheet.current, itself(sheet.current))]).then(() => {
-      if (now.current !== 'leaves') return;
-      held.current.scroll();
+      if (!leaving()) return;
+      current.scroll();
       putDown();
       happens('home');
     });
@@ -182,14 +190,14 @@ const itself = (el) => (motion) => motion.effect.target === el && !motion.effect
 /** What moves is the film's place, or how far it or the sheet has come up; and not the light one reads by, which turns on the sheet too. */
 const carries = ({ transitionProperty: moves }) => !moves || ['transform', 'clip-path', 'opacity'].includes(moves);
 
-/** Where the film lies on the screen without its transform: the middle of its top, how wide it is laid out, and its scale. */
+/** The film is centred at the top of its place, even when sticky. Measure that place without the film's transform. */
 function restOf(el) {
-  const { x, y } = laidIn(el);
-  return { middle: x - window.scrollX + el.offsetWidth / 2, y: y - window.scrollY, w: el.offsetWidth, scale: Number(getComputedStyle(el).scale) || 1 };
+  const { left, top, width } = el.parentElement.getBoundingClientRect();
+  return { middle: left + width / 2, y: top, scale: Number(getComputedStyle(el).scale) || 1 };
 }
 
 /**
- * How a film is taken up from its page, and goes from there: up(box), taken over the page where it lies; to(box, rect), the transform that
+ * How a film is taken up from its page, and goes from there: up(box), taken over the page where it lies; to(box, rect, grows), the transform that
  * takes it there; home(box), what it has where it came from; down(box), the page's again. This is a talk's own page's: nothing its film stands
  * in has layers of its own, so it lies over all of it by its z-index.
  */
@@ -201,10 +209,11 @@ const onThePage = {
     box.dataset.lifted = '';
     Object.assign(box.style, { zIndex: 'calc(var(--z-tabbar) + 2)', clipPath, ...(stood && { transform: this.to(box, stood) }) });
   },
-  to(box, { left, top, width }) {
-    const { middle, y, w, scale } = restOf(box);
+  to(box, rect, grows = playerScale(box, rect)) {
+    const { left, top, width } = rect;
+    const { middle, y, scale } = restOf(box);
     // Within its own scale, and like it from the middle of its top
-    return `translate(${(left + width / 2 - middle) / scale}px, ${(top - y) / scale}px) scale(${width / w / scale})`;
+    return `translate(${(left + width / 2 - middle) / scale}px, ${(top - y) / scale}px) scale(${grows / scale})`;
   },
   home: (box) => ({ transform: 'none', clipPath: `inset(${headerOver(restOf(box).y)}px 0 0)` }),
   down(box) {

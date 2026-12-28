@@ -12,6 +12,9 @@ const HELD_MS = 140;
 
 const waiting = new Set();
 
+/** The size it is drawn at, relative to its layout. Keep fractions of a pixel through the move and when the controls catch up. */
+export const playerScale = (box, rect) => rect.width / parseFloat(getComputedStyle(box).width);
+
 /**
  * The film in this box is drawn at another size, or is about to be: once it stands still its player is laid out for it.
  * box: what is moved, scaled or taken elsewhere, with one film in it
@@ -20,20 +23,22 @@ const waiting = new Set();
 export async function fitPlayer(box, to) {
   const film = box.querySelector('.film');
   if (!film) return;
-  if (to && !hasBegun(film)) put(film, to);
+  if (to && Math.abs(changeInSize(film, to)) < WORTH) return;
+  if (to && !hasBegun(film)) return put(film, to);
   if (waiting.has(box)) return;
   waiting.add(box);
   await atRest(box);
   waiting.delete(box);
   if (!film.isConnected || !box.offsetWidth) return;
-  const is = box.getBoundingClientRect().width / box.offsetWidth;
-  const was = Number(film.style.getPropertyValue('--film-grows')) || 1;
-  if (Math.abs(is / was - 1) < WORTH) return;
-  if (is > was && hasBegun(film)) held(film, () => put(film, is));
+  const is = playerScale(box, box.getBoundingClientRect());
+  const change = changeInSize(film, is);
+  if (Math.abs(change) < WORTH) return;
+  if (change > 0 && hasBegun(film)) held(film, () => put(film, is));
   else put(film, is);
 }
 
 const hasBegun = (film) => film.classList.contains('has-begun');
+const changeInSize = (film, scale) => scale / (Number(film.style.getPropertyValue('--film-grows')) || 1) - 1;
 const put = (film, grows) => film.style.setProperty('--film-grows', grows.toFixed(4));
 
 async function atRest(box) {
