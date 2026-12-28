@@ -1,0 +1,62 @@
+/* The ground grows light under the last words (DawnEnd.jsx) */
+.dawn-end {
+  --comes: 2s;
+  --from: 0 0;
+  --tools-at: 4.2s;
+  margin-top: calc(var(--section-y) * 1.7);
+  padding-bottom: var(--section-y);
+}
+
+.dawn-end__line {
+  color: var(--clay-700);
+}
+
+.dawn-end__word {
+  display: inline-block;
+}
+
+.dawn-end__name {
+  margin-left: 0.12em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dawn-end > .ending__tools {
+  margin-top: var(--section-item-gap);
+}
+
+/* From one side of the page to the other: the first light, and under it the rose it comes out of. Above and below it is the paper again */
+.dawn-end__sky {
+  --wide: 50vw;
+  --high: 250px;
+  --light: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--surface) 14%, transparent) 10%,
+    color-mix(in srgb, var(--surface) 62%, transparent) 28%,
+    color-mix(in srgb, var(--surface) 90%, transparent) 42%,
+    color-mix(in srgb, color-mix(in srgb, var(--surface) 76%, var(--paper-dawn)) 78%, transparent) 54%,
+    color-mix(in srgb, color-mix(in srgb, var(--surface) 22%, var(--paper-dawn)) 42%, transparent) 66%,
+    color-mix(in srgb, var(--paper-dawn) 25%, transparent) 77%,
+    color-mix(in srgb, var(--paper-dawn) 8%, transparent) 90%,
+    transparent
+  );
+  top: calc(50% + 55px);
+  /* (The middle of the page: the words stand beside its margin) */
+  left: calc(50% - var(--aside, 0px) / 2);
+  translate: 0 calc(70px * var(--motion));
+}
+
+.dawn-end.is-here .dawn-end__sky {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 3.2s var(--ease-tone),
+    translate 4.4s var(--ease-calm);
+}
+
+@media (scripting: none) {
+  .dawn-end .dawn-end__sky {
+    opacity: 1;
+    translate: none;
+  }
+}

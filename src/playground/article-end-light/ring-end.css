@@ -1,0 +1,73 @@
+/* One ring of light from the last word (RingEnd.jsx) */
+.ring-end {
+  --comes: 1.6s;
+  --from: 0 0;
+  --tools-at: 3.4s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--section-text-gap) var(--section-flow-gap);
+  margin-top: var(--section-y);
+}
+
+.ring-end__blessing {
+  position: relative;
+  width: fit-content;
+  color: var(--clay-700);
+}
+
+.ring-end__name {
+  margin-top: 14px;
+  color: var(--ink);
+}
+
+/* On the name's line, whatever the room for a finger */
+.ring-end:has(.ring-end__name) > .ending__tools {
+  margin-bottom: calc((var(--type-heading-size) * var(--type-heading-lh) - var(--tap)) / 2);
+}
+
+/* Seen from the side, as one sees water: light on the ring, and warm at its two edges */
+.ring-end__ring {
+  --wide: 420px;
+  --high: 160px;
+  --warm: color-mix(in srgb, var(--pigment-gold) 22%, transparent);
+  --light: radial-gradient(
+    closest-side,
+    transparent 60%,
+    color-mix(in srgb, var(--surface) 40%, transparent) 72%,
+    var(--warm) 84%,
+    var(--surface) 89%,
+    var(--surface) 91%,
+    var(--warm) 95%,
+    transparent
+  );
+  top: 56%;
+  right: 0.6em;
+}
+
+.ring-end.is-here:not(.is-still) .ring-end__ring {
+  animation: ring-end-goes 4.8s var(--ease-calm) 1.2s;
+}
+
+@keyframes ring-end-goes {
+  from {
+    opacity: 0;
+    scale: 0.04;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 0.9;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Reduced motion: there is no ring (an animation is over at once then, styles/base.css), only the words */
