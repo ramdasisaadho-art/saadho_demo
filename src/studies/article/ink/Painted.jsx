@@ -5,13 +5,17 @@ import { letterBoxes } from '#lib/letterBoxes.js';
 import '#components/quotation.css';
 import './painted.css';
 
-/** How wide the longest line of its words is, as `--says` on the figure: what lies under them can be as wide as they are. */
+/** How wide the longest line of its words is, as `--says` on the figure: what lies under them can be as wide as they are. `--tall`: how high all it says is, as a share of that. */
 function useSaysWidth(figure) {
   useLayoutEffect(() => {
     const el = figure.current;
     const measure = () => {
       const lines = letterBoxes(el.querySelector('.painted__says'));
-      if (lines.length) el.style.setProperty('--says', `${Math.ceil(Math.max(...lines.map(({ right }) => right)) - Math.min(...lines.map(({ left }) => left)))}px`);
+      if (!lines.length) return;
+      const wide = Math.ceil(Math.max(...lines.map(({ right }) => right)) - Math.min(...lines.map(({ left }) => left)));
+      el.style.setProperty('--says', `${wide}px`);
+      const { paddingTop, paddingBottom } = getComputedStyle(el);
+      el.style.setProperty('--tall', ((el.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom)) / wide).toFixed(3));
     };
     const watch = new ResizeObserver(measure);
     watch.observe(el);

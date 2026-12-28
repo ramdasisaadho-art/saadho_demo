@@ -1,35 +1,26 @@
-/* A white stroke of a very large brush (BigStroke.jsx). The parent gives it its place and size, and may set
-     --end           how much of its width is beyond the words, where it runs dry
+/* A white stroke of a very large brush (BigStroke.jsx). The parent gives it its place and size, its padding is the room it has round the words.
+   It may set
      --stroke-takes  how long the brush is on its way
-     --stroke-goes   with a way of its own, which way that is, as a gradient's angle: 90deg is to the right */
+     --stroke-goes   which way that is, as a gradient's angle: 90deg is to the right
+     --stroke-hidden, --stroke-seen   where its cover begins and ends, if it doesn't go to the right */
 .big-stroke {
   position: absolute;
-  display: flex;
-  align-items: center;
   box-sizing: border-box;
-  padding-inline-end: var(--end, 0px);
   pointer-events: none;
 }
 
 .big-stroke__paint {
-  flex: none;
-  width: calc(100% + var(--end, 0px));
-  max-width: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin-block: auto;
   /* A soft edge goes along with the brush, slanting as the brush is held */
-  mask: linear-gradient(97deg, #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
+  mask: linear-gradient(var(--stroke-goes, 97deg), #000 42%, transparent 58%) var(--stroke-hidden, 100% 100%) / 250% 100% no-repeat;
   transition: mask-position var(--stroke-takes, 1.5s) var(--ease-calm);
 }
 
 .is-here > .big-stroke.is-painted > .big-stroke__paint {
-  mask-position: 0 0;
-}
-
-/* With a way of its own it has the whole box, and is uncovered along that way */
-.big-stroke--way > .big-stroke__paint {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  mask: linear-gradient(var(--stroke-goes, 90deg), #000 38%, transparent 60%) 100% 100% / 300% 100% no-repeat;
+  mask-position: var(--stroke-seen, 0 0);
 }
 
 /* Reduced motion: it is there */

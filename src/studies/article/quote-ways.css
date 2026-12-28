@@ -1,25 +1,9 @@
-/* A quotation on one white stroke that goes another way than to the right (QuoteStroke.jsx, ink/brushWays.js). The brush is as broad as the
-   words need, and round them is the room for it:
-     --over, --under, --before, --beyond   from the words to the edge of the paint's box: more where the brush rises or bends
-     --starts                              how far the words are set in, where the page has no such room at its left */
+/* A quotation on one white stroke that isn't straight (QuoteStroke.jsx, ink/brushWays.js). The brush is as broad as the words need, and where it rises
+   or bends there is more room round them (quote-stroke.css) */
 .quote-stroke:is(.quote-stroke--down, .quote-stroke--rising, .quote-stroke--bow) {
   --stroke-takes: 2.4s;
   --says-at: 1.35s;
-  --starts: max(0px, var(--before) + 4px - (100vw - 100% + var(--aside, 0px)) / 2);
-  padding: var(--over) max(0px, var(--beyond) + 8px - (100vw - 100% - var(--aside, 0px)) / 2) var(--under) var(--starts);
-}
-
-.quote-stroke:is(.quote-stroke--down, .quote-stroke--rising, .quote-stroke--bow) > .quote-stroke__paint {
-  inset-block: 0;
-  left: calc(var(--starts) - var(--before));
-  width: calc(var(--before) + var(--says, 100%) + var(--beyond));
-  padding: var(--over) var(--beyond) var(--under) var(--before);
-}
-
-/* The mark stands half on the paint's upper edge, over the first words */
-.quote-stroke:is(.quote-stroke--down, .quote-stroke--rising, .quote-stroke--bow) > .quote-stroke__sign {
-  top: calc(var(--over) - 72px);
-  left: calc(var(--starts) - 10px);
+  --in: max(0px, var(--before) + 4px - (100vw - 100% + var(--aside, 0px)) / 2);
 }
 
 .quote-stroke--down {
@@ -41,8 +25,10 @@
 
 .quote-stroke--rising {
   --stroke-goes: 80deg;
-  --over: calc(60px + var(--says, 100%) * 0.25);
-  --under: calc(56px + var(--says, 100%) * 0.25);
+  /* (less steep under many lines, as in brushWays.js: --tall is how high the words are, as a share of their width) */
+  --rise: min(0.25, 0.09 / var(--tall, 0.36));
+  --over: calc(60px + var(--says, 100%) * var(--rise));
+  --under: calc(56px + var(--says, 100%) * var(--rise));
   --before: clamp(44px, 10vw - 10px, 84px);
 }
 

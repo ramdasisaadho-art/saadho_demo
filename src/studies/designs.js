@@ -29,7 +29,7 @@ import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
-import { QuoteBow, QuoteDown, QuoteFlying, QuoteFull, QuoteRising, QuoteSlanting } from './article/QuoteStroke.jsx';
+import { QuoteBow, QuoteDown, QuoteEveryWay, QuoteFlying, QuoteFull, QuoteRising, QuoteSlanting, QuoteSolid, QuoteSolidAlternating, QuoteSolidLeft } from './article/QuoteStroke.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
 import { StartCalm } from './article/start/StartCalm.jsx';
@@ -305,6 +305,14 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
+      // Each quotation of an article on a white stroke that goes another way: to the right, in a bow, to the left, rising, and so on
+      'every-way': { Quote: QuoteEveryWay },
+      // One white stroke of a very large calligraphy brush, solid and even under all the words. It leaves the paper behind them, in long and short streaks
+      solid: { Quote: QuoteSolid },
+      // The same brush drawn from right to left: it is set down round behind the words, and runs dry before the first of them
+      'solid-left': { Quote: QuoteSolidLeft },
+      // One quotation to the right, the next to the left, and so on down the article
+      'solid-alternating': { Quote: QuoteSolidAlternating },
       // One white stroke of a very large calligraphy brush under the words, full and wet: it runs dry only behind them. A clay mark at its beginning
       full: { Quote: QuoteFull },
       // The same brush with less on it: from the middle on the paper shows between its hairs, in long fine streaks
