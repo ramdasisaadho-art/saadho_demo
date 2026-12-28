@@ -65,7 +65,7 @@ export default {
     envelopes: 'Only the envelope, in three ways: how the letter in it shows as you come near.',
   },
   tile: { state: 'near' },
-  about: 'The brands’ marks, as in the footer (a ring) and in the share menu (gold). Each is a small lamp, with one movement that tells what it is.',
+  about: 'The brands’ marks on gold, as in the share menu, and in a ring, as the footer had them before its clay stamps. Each is a small lamp, with one movement that tells what it is.',
   uses: { lamp: '/talks/the-mask-has-become-your-identity' },
   on: ['paper', 'sand'],
   states: { 'at rest': {}, near: { as: 'hover' }, pressed: { as: 'hover active' }, gone: { as: 'hover', isSent: true }, 'by keyboard': { as: 'focus-visible' }, copied: { as: 'hover', isDone: true } },
