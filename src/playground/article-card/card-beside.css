@@ -1,0 +1,64 @@
+/* The photo beside the words (CardBeside.jsx) */
+.card-beside {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-card);
+}
+
+/* As high as the words, and never low */
+.card-beside__photo {
+  aspect-ratio: auto;
+  min-height: 160px;
+}
+
+.card-beside__photo > .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.card-beside__words {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+}
+
+.card-beside__title {
+  margin-block: 6px auto;
+}
+
+.card-beside__day {
+  padding-top: var(--section-text-gap);
+  color: var(--ink-3);
+}
+
+@media (max-width: 699px) {
+  .card-beside {
+    grid-template-columns: 34% minmax(0, 1fr);
+  }
+
+  .card-beside__title {
+    --type-heading-size: var(--type-statement-s-size);
+  }
+}
+
+@media (min-width: 1000px) {
+  .card-beside__photo {
+    min-height: 260px;
+  }
+
+  .card-beside__words {
+    padding: var(--card-pad) var(--card-pad) 22px;
+  }
+
+  .card-beside__title {
+    margin-top: var(--line-gap);
+  }
+}
+
+@media (hover: hover) {
+  .card-beside:hover {
+    box-shadow: var(--shadow-card-lift);
+  }
+}

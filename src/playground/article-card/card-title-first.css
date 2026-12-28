@@ -1,0 +1,40 @@
+/* Its words first, its photo last (CardTitleFirst.jsx) */
+.card-title-first {
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.card-title-first__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--card-pad);
+}
+
+.card-title-first__title {
+  margin-block: var(--line-gap) auto;
+}
+
+.card-title-first__day {
+  padding-top: var(--section-title-gap);
+  color: var(--ink-3);
+}
+
+.card-title-first__sign {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) {
+  .card-title-first:hover {
+    background: var(--paper-sheet);
+  }
+}

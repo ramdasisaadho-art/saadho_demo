@@ -1,0 +1,45 @@
+/* Flat, on sand, its photo set into it (CardSand.jsx) */
+.card-sand {
+  --inset: 12px;
+  padding: var(--inset);
+  background: var(--paper-2);
+}
+
+/* Its corners lie even with the card's */
+.card-sand__photo {
+  border-radius: calc(var(--r-lg) - var(--inset) + 2px);
+}
+
+.card-sand__subject {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 3px 12px;
+  border-radius: var(--r-pill);
+  background: var(--frost-dark);
+  backdrop-filter: var(--frost-dark-filter);
+  color: var(--cream-light);
+}
+
+.card-sand__words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 12px 10px;
+}
+
+.card-sand__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--section-flow-gap);
+  color: var(--ink-2);
+}
+
+/* The sand grows deeper */
+@media (hover: hover) {
+  .card-sand:hover {
+    background: var(--paper-3);
+  }
+}
