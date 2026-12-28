@@ -53,6 +53,11 @@ const waiting = new Set();
 const here = new WeakSet();
 let watcher = null;
 let cameAt = -Infinity;
+// How far one has gone just now, and when that was
+let went = 0;
+let wentAt = 0;
+const goneBy = (now) => went * Math.exp((wentAt - now) / FLIES_MS);
+const flies = () => goneBy(performance.now()) > window.innerHeight * A_LEAP;
 
 function waits(el) {
   waiting.add(el);
@@ -93,7 +98,7 @@ function noticed(entries) {
   if (!reached.length) return;
   // Found far into the screen, or over it, they weren't scrolled to
   const far = reached.filter(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
-  const leapt = isStill() || far.some(({ target }) => !here.has(target));
+  const leapt = isStill() || flies() || far.some(({ target }) => !here.has(target));
   const now = performance.now();
   const pace = Math.max(QUICKEST, Math.min(far.length ? PUT_IN : 1, (now - cameAt) / AT_EASE_MS));
   cameAt = now;
@@ -107,9 +112,6 @@ function watch() {
   const line = Math.round(window.innerHeight * LINE) + (document.querySelector('.tabbar')?.offsetHeight ?? 0);
   watcher = new IntersectionObserver(noticed, { rootMargin: `${FAR}px 0px -${line}px 0px` });
   let was = window.scrollY;
-  let at = 0;
-  // How far one has gone just now
-  let went = 0;
   // The page's own leaps are told of before they are drawn, sooner than by the observer
   window.addEventListener(
     'scroll',
@@ -117,11 +119,12 @@ function watch() {
       const y = window.scrollY;
       const now = performance.now();
       const by = Math.abs(y - was);
-      went = went * Math.exp((at - now) / FLIES_MS) + by;
-      if (by > window.innerHeight * A_LEAP) allThere();
-      else if (went > window.innerHeight * A_LEAP) beStill();
+      const isLeap = by > window.innerHeight * A_LEAP;
+      went = isLeap ? 0 : goneBy(now) + by;
+      wentAt = now;
       was = y;
-      at = now;
+      if (isLeap) allThere();
+      else if (flies()) hurry(1 / QUICKEST);
     },
     { passive: true },
   );
