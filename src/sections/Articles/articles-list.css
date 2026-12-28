@@ -7,6 +7,11 @@
   max-width: 60rem;
 }
 
+/* Another list than the page opened with comes by its light */
+.articles-list__all[data-turned] {
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
 .articles-list__one {
   display: grid;
   gap: var(--section-title-gap) var(--section-item-gap);

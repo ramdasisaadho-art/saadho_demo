@@ -3,6 +3,9 @@ import { Photo } from '#components/Photo.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import '#sections/parts/section-item.css';
+import { ArticlesCount } from './ArticlesCount.jsx';
+import { ArticlesFind } from './ArticlesFind.jsx';
+import { useArticlesFind } from './useArticlesFind.js';
 import './articles-list.css';
 
 /**
@@ -17,17 +20,21 @@ import './articles-list.css';
  *     lang        'en' | 'hi': what it is written in, for `lang` on its title and opening
  *     day         '21 Jun 2023';  published: '2023-06-21', for <time dateTime>
  *     minutes     5
- *     topics      ['Mind', 'Emotions']: one or two names
+ *     topics      ['Mind', 'Emotions']: one or two names;  topicKeys, tagKeys: what it is filed under, by keys
  *     opening     one to three sentences
  *     line        one sentence of Gurudev's from it, in the article's language. This list doesn't show it
  *     from?       'First Post': the paper it stood in first
  *     picture?    for <Photo photo={picture} sizes="…" />, in a place painted with var(--tint): picture.tint. Not every one has it
+ *   base, find  for useArticlesFind, which gives the articles that are left
  */
-export function ArticlesList({ id, eyebrow, title, titleEm, intro, articles, words }) {
+export function ArticlesList({ id, eyebrow, title, titleEm, intro, base, articles: all, words, find: finds }) {
+  const { articles, view, turned, find, count } = useArticlesFind({ base, articles: all, find: finds });
   return (
     <Section id={id} column={false} className="articles-list">
       <SectionHead id={id} as="h1" eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
-      <ul className="articles-list__all">
+      <ArticlesFind {...find} />
+      <ArticlesCount {...count} />
+      <ul className="articles-list__all" key={view} data-turned={turned || undefined}>
         {articles.map((article, i) => (
           <li key={article.slug} className="articles-list__one">
             {article.picture && (

@@ -16,7 +16,7 @@ export async function listedArticles() {
   const nameOf = (key) => topics.find((topic) => topic.key === key).name;
   const entries = (await getCollection('articles')).sort((a, b) => b.data.published.localeCompare(a.data.published) || a.id.localeCompare(b.id));
   return Promise.all(entries.map(async (entry) => {
-    const { title, language, published, minutes, topics: keys, opening, line = firstOf(opening), from, picture } = entry.data;
+    const { title, language, published, minutes, topics: keys, tags, opening, line = firstOf(opening), from, picture } = entry.data;
     return {
       slug: entry.id,
       // Where it is read: `/articles/${entry.id}`, once it has a page
@@ -27,10 +27,23 @@ export async function listedArticles() {
       day: dayOf(published),
       minutes,
       topics: keys.map(nameOf),
+      topicKeys: keys,
+      tagKeys: tags,
       opening,
       line,
       from,
       picture: picture && (await pictureOf(entry)),
     };
   }));
+}
+
+/** The subjects these articles have, as the page offers them (useArticlesFind.js): { topics, tags }, the topics with the most articles first. */
+export async function subjectsOf(articles) {
+  const { topics, tags } = (await getEntry('taxonomy', 'taxonomy')).data;
+  const howMany = ({ key }) => articles.filter(({ topicKeys }) => topicKeys.includes(key)).length;
+  return {
+    // No tags under them: a tag only leads the search to an article
+    topics: topics.filter(howMany).sort((a, b) => howMany(b) - howMany(a)).map(({ key, name }) => ({ key, name, tags: [] })),
+    tags: tags.filter(({ key }) => articles.some(({ tagKeys }) => tagKeys.includes(key))),
+  };
 }

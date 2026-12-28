@@ -7,7 +7,7 @@ const { design, content, props } = await readSection(Astro, articles);
 const Study = Astro.locals.study;
 ---
 
-{/* Nothing in the list moves, so it ships no script. A design that does is client:load: it is on screen at once */}
+{/* The search and the subjects are on screen at once */}
 <div class="page-part">
-  {Study ? <Study kind={articles} design={design} content={content} /> : <ArticlesList {...props} />}
+  {Study ? <Study kind={articles} design={design} content={{ ...content, base: `/study${content.base}` }} /> : <ArticlesList client:load {...props} />}
 </div>

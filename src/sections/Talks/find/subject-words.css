@@ -22,6 +22,11 @@
   --near: 1;
 }
 
+/* Nothing is on it just now */
+.subject-words__word[aria-disabled] {
+  opacity: 0.4;
+}
+
 /* No room for it in the one line (useWordsThatFit) */
 .subject-words > [data-out] {
   position: absolute;
@@ -29,7 +34,7 @@
 }
 
 @media (hover: hover) {
-  .subject-words__word:hover {
+  .subject-words__word:not([aria-disabled]):hover {
     --near: 1;
   }
 }

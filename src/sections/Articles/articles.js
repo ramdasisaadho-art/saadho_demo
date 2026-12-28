@@ -1,5 +1,6 @@
+import { getEntry } from 'astro:content';
 import { z } from 'astro/zod';
-import { listedArticles } from '#lib/articles/listed.js';
+import { listedArticles, subjectsOf } from '#lib/articles/listed.js';
 import { toLines } from '#lib/readSection.js';
 
 /** The articles: the whole of their page, its name and all of them (content/articles), newest first. */
@@ -16,7 +17,14 @@ export const articles = {
     from: z.string(),
   },
   holds: { opening: 1 },
-  async read({ opening }, words) {
-    return { intro: toLines(opening), articles: await listedArticles(), words: { minutes: words.minutes, from: words.from } };
+  async read({ opening }, words, page) {
+    const articles = await listedArticles();
+    return {
+      base: `/${page.id}`,
+      intro: toLines(opening),
+      articles,
+      words: { minutes: words.minutes, from: words.from },
+      find: { words: (await getEntry('articlesPage', 'articles')).data, ...(await subjectsOf(articles)) },
+    };
   },
 };

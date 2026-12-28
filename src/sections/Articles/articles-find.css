@@ -1,0 +1,79 @@
+/* How an article is found (ArticlesFind.jsx). Where it lies on a dark ground, its colours are the night's */
+.articles-find {
+  display: grid;
+  gap: 12px 24px;
+  margin-bottom: var(--section-title-gap);
+}
+
+.articles-find--night {
+  --field-edge: color-mix(in srgb, var(--on-dark) 45%, transparent);
+  --field-fill: color-mix(in srgb, var(--glass-smoky) 45%, transparent);
+  --field-ink: var(--on-dark);
+  --field-quiet: var(--on-dark-2);
+  --field-sign: var(--on-dark);
+  --line-strong: var(--field-edge);
+  --ink-2: var(--on-dark);
+  --ink-3: var(--on-dark-2);
+  --clay-600: var(--on-dark);
+  color: var(--on-dark);
+}
+
+.articles-find__subjects {
+  color: var(--ink-2);
+}
+
+.articles-find__subjects .subject-words {
+  --pen: 11px;
+}
+
+.articles-find__subjects .is-on {
+  position: relative;
+  color: var(--clay-600);
+}
+
+/* Its × stands in the room before the next, so nothing moves */
+.articles-find__subjects .is-on > .pen-icon {
+  position: absolute;
+  left: calc(100% + 5px);
+  align-self: center;
+}
+
+/* A phone's one line of subjects slides, and goes out softly at the page's edges */
+@media (max-width: 767px) {
+  .articles-find__subjects {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: 56px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2 * var(--gutter)), transparent);
+  }
+
+  .articles-find__subjects .subject-words {
+    flex-wrap: nowrap;
+    width: max-content;
+    padding-right: var(--gutter);
+  }
+}
+
+@media (min-width: 600px) {
+  .articles-find {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .articles-find__language {
+    min-width: 330px;
+  }
+
+  .articles-find__subjects {
+    grid-column: 1 / -1;
+  }
+}
+
+/* It can find nothing without script: every article is in the list */
+@media (scripting: none) {
+  .articles-find {
+    display: none;
+  }
+}

@@ -1,0 +1,33 @@
+# The words with which an article is found on the articles' page (src/sections/Articles/ArticlesFind.jsx, ArticlesCount.jsx).
+# Drafts, until they are approved. What stands in {curly brackets} is filled in by the page.
+# The subjects' own names are in taxonomy.yaml: the page offers those that have an article.
+
+search:
+  # Read aloud
+  label: Search the articles
+  placeholder: Search in English or हिन्दी
+  stop: Stop searching
+
+# Read aloud, over the subjects
+subjects: Subjects
+
+language:
+  name: Language
+  all: All
+  en: English
+  hi: हिन्दी
+
+count:
+  all: "{n} articles, newest first"
+  some: "{n} articles"
+  one: 1 article
+  # With a subject chosen
+  someOn: "{n} articles on {subject}"
+  oneOn: 1 article on {subject}
+  everything: Show everything
+
+# When nothing is found: with words searched for, and without
+none:
+  words: Nothing yet on “{words}”
+  chosen: No article is all of this yet
+  hint: Try one word, in English or Hindi, or see all that is written.
