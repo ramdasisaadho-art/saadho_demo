@@ -9,8 +9,8 @@ import { changeLooks } from './savedLooks.js';
 import './looks.css';
 
 /**
- * The panel's line "Ready looks", opened (setRow.js): those there are, under them the owner's own, which can be called something else or
- * taken away; and, while the page shows a mix of one's own, the way to keep that. row, onBack: as every line has them (StudyPanel.jsx)
+ * The panel's line "Ready looks", opened (setRow.js): the owner's own first, which can be called something else or taken away, then those
+ * that are ready; and, while the page shows a mix of one's own, the way to keep that. row, onBack: as every line has them (StudyPanel.jsx)
  */
 export function Looks({ row: { name, about, group }, onBack }) {
   const id = useId();
@@ -21,7 +21,7 @@ export function Looks({ row: { name, about, group }, onBack }) {
   const [gone, setGone] = useState(null);
   // Where the keyboard is to go once it is there
   const [goes, goTo] = useState(null);
-  const ready = group.options.filter(({ look }) => !look.isYours);
+  const [asItIs, ...ready] = group.options.filter(({ look }) => !look.isYours);
   const yours = group.options.filter(({ look }) => look.isYours);
   const reads = useAWhile(gone, () => {
     // Not from under the keyboard
@@ -93,6 +93,7 @@ export function Looks({ row: { name, about, group }, onBack }) {
         </span>
       </div>
     ));
+  const hasOwn = own.length > 0 || gone;
   return (
     <div className="looks" ref={root}>
       <div className="study-panel__head">
@@ -103,9 +104,11 @@ export function Looks({ row: { name, about, group }, onBack }) {
           : <button type="button" className="tool__press looks__save t-meta" data-begins onClick={() => setWrites(SAVES)}>Save this look</button>)}
       </div>
       <div className="study-panel__scrolls" role="radiogroup" aria-labelledby={id}>
-        {ready.map(choice)}
-        {(own.length > 0 || gone) && <h2 className="study-panel__title t-meta tool__quiet">Yours</h2>}
+        {choice(asItIs)}
+        {hasOwn && <h2 className="study-panel__title t-meta tool__quiet">Yours</h2>}
         {gone ? own.toSpliced(gone.wrong ? gone.to + 1 : gone.to, 0, removed) : own}
+        {hasOwn && ready.length > 0 && <h2 className="study-panel__title t-meta tool__quiet">Ready</h2>}
+        {ready.map(choice)}
       </div>
     </div>
   );
