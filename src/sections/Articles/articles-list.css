@@ -1,6 +1,11 @@
 /* The page of the articles as a bare list (ArticlesList.jsx): the words on the left, the picture on the right; on a phone
    the picture over them */
 
+/* Under the head, whose foot is paper already */
+.articles-list:not(:first-child) {
+  padding-top: var(--section-title-gap);
+}
+
 .articles-list__all {
   display: grid;
   gap: var(--section-head-gap);

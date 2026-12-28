@@ -15,6 +15,7 @@ import { useGoesUp } from './useGoesUp.js';
 import { usePlaces } from './usePlaces.js';
 import { useSeek } from './useSeek.js';
 import { useUntilFolded } from './useUntilFolded.js';
+import '#sections/parts/list-head.css';
 import './find-daybreak.css';
 
 /**
@@ -137,7 +138,7 @@ export function FindDaybreak({ list, parts, ...given }) {
 
   return (
     <div
-      className={cx('find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root, Filters.root)}
+      className={cx('list-head find-daybreak', within && 'is-within', tagsSay && 'keeps-tags', held && 'is-held', finding && 'is-finding', answered && 'is-answered', finds && 'is-found', search.fromBar && 'is-from-bar', answered !== finds && 'is-turning', isField && 'goes-up', gone.field && 'is-up', isChoosing && 'is-choosing', Tags.root, Search.root, Filters.root)}
       data-over={over}
       data-thrown={gone.thrown || undefined}
       ref={root}
@@ -154,8 +155,8 @@ export function FindDaybreak({ list, parts, ...given }) {
         </div>
 
         <div className="find-daybreak__whole" inert={within}>
-          <div className="find-daybreak__top container">
-            <Title is={!within} said={stays && subject ? say(words.titleOn, { subject: subject.name }) : null} className="find-daybreak__title">
+          <div className="list-head__top find-daybreak__top container">
+            <Title is={!within} said={stays && subject ? say(words.titleOn, { subject: subject.name }) : null} className="list-head__title find-daybreak__title">
               {saved?.on && !stays ? saved.name : words.heads.title}
             </Title>
           </div>
@@ -176,9 +177,9 @@ export function FindDaybreak({ list, parts, ...given }) {
 
         {room && (
           <div className="find-daybreak__room" inert={!within}>
-            <div className="find-daybreak__top container">
+            <div className="list-head__top find-daybreak__top container">
               <TopBar words={words} onNear={search.wake} onSearch={seek} to={room.back.to} back={room.back.link} />
-              <Title is className="find-daybreak__title arrive" key={room.name}>{room.name}</Title>
+              <Title is className="list-head__title find-daybreak__title arrive" key={room.name}>{room.name}</Title>
             </div>
             <div className="find-daybreak__inside container" data-mist>
               <Inside key={room.name} subjects={room.inside} counts={room.counts} backTo={room.back.link} className="arrive" />
@@ -228,7 +229,7 @@ FindDaybreak.takesBarSearch = true;
 function Title({ is, said, className, children }) {
   const Tag = is ? 'h1' : 'h2';
   return <Tag className={cx(className, children.length > 16 ? 't-title' : 't-display')} tabIndex={-1}>
-    <span className="find-daybreak__name" aria-hidden={said ? true : undefined}>{children}</span>
+    <span className="list-head__name" aria-hidden={said ? true : undefined}>{children}</span>
     {said && <span className="visually-hidden">{said}</span>}
   </Tag>;
 }

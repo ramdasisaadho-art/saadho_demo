@@ -37,6 +37,12 @@ satsang-hero:
   position: '24% 22%'
   positionNarrow: '40% 30%'
 
+# The head of the articles
+books-by-lamplight:
+  file: photos/books-by-lamplight.jpg
+  alt: 'Framed photographs of Gurudev Sri Anish on a shelf, in the warm light of two lamps'
+  night: '#17100b'
+
 inner-preparation:
   file: photos/inner-preparation.jpg
   alt: 'Gurudev Sri Anish seated in meditation, eyes closed, wrapped in a brown shawl, trees in soft light behind him'
