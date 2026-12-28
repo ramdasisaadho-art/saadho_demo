@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
@@ -13,8 +14,8 @@ import './room.css';
 
 /**
  * The room in which a talk is read: the film, what is for it in a row at its foot, the words, with what is for them at their head, and
- * the footer's valley, which nothing lies on. The ring stands in the middle of the row and never moves; what comes and goes (the field
- * that finds, the way back) has places of its own at the head and the foot of the words, where nothing gives way to it.
+ * the footer's valley, which nothing lies on. The ring stands in the middle of the row; only the field that finds, which opens in the row out
+ * of its magnifier, sends it to the left edge. The way back has a place of its own at the foot of the words.
  * As he speaks it becomes evening over the valley, and night (useRoomLight.js).
  * name:     the design's (FlowSheet.jsx is the page's; the playground's `reading-sky` has others)
  * open:     useOpenRoom's
@@ -35,13 +36,9 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
         <div className="reading-sky__film" ref={reading.place} />
         <Row open={open} labels={labels ?? words} />
         <ForWords reading={reading} />
+        <Field {...reading.given} />
         {over}
         <div className="reading-sky__words" data-share-in="screen">
-          {find.isOpen && (
-            <div className="reading-sky__field arrive">
-              <FindIn words={words} find={find} line />
-            </div>
-          )}
           <div className={cx('reading-sky__room', flows && 'reading-sky__room--flows no-bar')} ref={room} data-said-room>
             {children}
           </div>
@@ -75,8 +72,8 @@ function Row({ open: { reading, step, canStep }, labels }) {
   );
 }
 
-/** What is for his words: finding one, and the other language. Beside the film it is the head of their column, and the field opens in its
-    place; where they run under the film it stands in the row, right over them. */
+/** What is for his words: finding one, and the other language. Beside the film it is the head of their column; where they run under the film
+    it stands in the row, right over them. The field opens in the same line, and the magnifier goes along as its sign. */
 function ForWords({ reading }) {
   const { words, find } = reading.given;
   return (
@@ -87,6 +84,23 @@ function ForWords({ reading }) {
       <Other reading={reading} />
     </div>
   );
+}
+
+/** The field that finds. It is always there, shut, so that it can close the way it opened, and be turned round on its way. */
+function Field({ words, find }) {
+  return (
+    <div className="reading-sky__field reading__hand" inert={!find.isOpen}>
+      <FindIn words={words} find={useKept(find)} line />
+    </div>
+  );
+}
+
+/** What was looked for stays in the field while it closes. */
+function useKept(find) {
+  const { isOpen, query, count, at } = find;
+  const [kept, keep] = useState({ query, count, at });
+  if (isOpen && (kept.query !== query || kept.count !== count || kept.at !== at)) keep({ query, count, at });
+  return isOpen ? find : { ...find, ...kept };
 }
 
 /** Shares the talk; its panel comes out of it (../../useSharePanel.js). */

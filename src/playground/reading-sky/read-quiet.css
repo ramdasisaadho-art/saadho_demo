@@ -16,7 +16,6 @@
   justify-items: center;
   gap: 6px;
   text-align: center;
-  transition: translate var(--dur-slow) var(--ease);
 }
 
 .read-quiet__said {
@@ -62,16 +61,6 @@
   .read-quiet__line button:hover {
     color: var(--lit);
   }
-}
-
-/* The field stands where the line before was, and the rest where it is */
-.is-finding .read-quiet > .read-quiet__line:first-child {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.is-finding .read-quiet {
-  translate: 0 14px;
 }
 
 @media (max-width: 599px) {
