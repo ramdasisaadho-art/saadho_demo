@@ -4,6 +4,7 @@ import { cx } from '#lib/cx.js';
 import { useArrivals } from '#lib/hooks.js';
 import { StrokesAround } from '#components/StrokesAround.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
+import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
@@ -35,9 +36,10 @@ import './process-line.css';
  *          behind the whole section from edge to edge, on the paper it is painted on, the steps
  *          over its sky and peaks (line-misty). Without a backdrop there is none.
  * Figure: what sets a step's figure (the study pages try others: studies/process/prices.js).
+ * markers: an optional set of ornaments in step order, used when the whole sequence fits.
  * Reduced motion: nothing travels; the strokes fade in where they would be drawn.
  */
-export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure }) {
+export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, note, backdrop, ground = false, stacked = 'line', Figure = ProcessFigure, markers }) {
   const list = useRef(null);
   const items = useRef([]);
   const row = useRowFits(list);
@@ -45,13 +47,15 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
   const last = steps.length - 1;
   const centred = stacked === 'centred';
   const painted = ground && Boolean(backdrop);
+  const illustrated = markers?.length === steps.length;
+  const LineMark = useIconDesign('trail') ?? Ornament;
   return (
     <Section
       id={id}
       surface="sand"
       column={false}
       foot={painted ? backdrop : undefined}
-      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground')}
+      className={cx('process-line', centred && 'process-line--centred', painted && 'process-line--ground', illustrated && 'process-line--illustrated')}
     >
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} align="center" className="process-line__head" />
       <ol
@@ -64,6 +68,7 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
       >
         {steps.map((s, i) => {
           const arrival = i === last;
+          const marker = illustrated ? markers[i] : arrival ? 'flame' : 'dot';
           return (
             <li
               key={i}
@@ -72,22 +77,22 @@ export function ProcessLine({ id, eyebrow, title, titleEm, intro, steps, cta, no
               style={{ '--i': i }}
             >
               <span className="process-line__mark" data-arrived={walk.mark(i)} aria-hidden="true">
-                <Ornament
+                <LineMark
                   className={cx('process-line__marker', arrival && 'process-line__marker--arrival')}
-                  name={arrival ? 'flame' : 'dot'}
+                  name={marker}
                   drawn={i < walk.reached}
                 />
               </span>
               {/* Stacked and centred, the brush's divider stands in the marks' place between steps */}
               {centred && i > 0 && (
                 <StrokesAround className="process-line__divider" drawn={i < walk.reached} aria-hidden="true">
-                  <Ornament className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={arrival ? 'flame' : 'dot'} drawn={i < walk.reached} />
+                  <LineMark className={cx('process-line__dab', arrival && 'process-line__dab--arrival')} name={marker} drawn={i < walk.reached} />
                 </StrokesAround>
               )}
               {/* The stroke on to the next step's mark, drawn as that step is reached */}
               {!arrival && (
                 <span className="process-line__leg" data-arrived={walk.mark(i + 1)} aria-hidden="true">
-                  <Ornament className="process-line__stroke" name="rule-l" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
+                  <LineMark className="process-line__stroke" name="rule-l" stretch={row || 'down'} drawn={i + 1 < walk.reached} />
                 </span>
               )}
               {s.label && <p className="process-line__label t-label">{s.label}</p>}

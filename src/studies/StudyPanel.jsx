@@ -3,6 +3,7 @@ import { cx } from '#lib/cx.js';
 import { bringIntoSight, useIsThere } from './onPage.js';
 import { PartOutline } from './PartOutline.jsx';
 import { usePiecesOf } from './piecesOf.js';
+import { SetSample } from './icons/SetSample.jsx';
 import { choose } from './study.js';
 import { wordsOf } from './wordsOf.js';
 import './study-panel.css';
@@ -53,7 +54,7 @@ export function StudyPanel({ id, groups, at, onAt, onClose, children }) {
   const onPointerDown = (e) => e.stopPropagation();
 
   return (
-    <div className="study-panel tool__glass" data-at={open?.group.key} id={id} ref={panel} role="group" aria-label="What can be changed on this page" {...{ onKeyDown, onPointerDown }}>
+    <div className="study-panel tool__glass" id={id} ref={panel} role="group" aria-label="What can be changed on this page" {...{ onKeyDown, onPointerDown }}>
       {open ? (
         <Designs key={open.group.key} row={open} onBack={() => onAt(null)} />
       ) : (
@@ -136,10 +137,10 @@ function Designs({ row, onBack }) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
       const part = at();
-      if (part) bringIntoSight(part, undefined, row.isIcon && scroller.current?.closest('.study-panel'));
+      if (part) bringIntoSight(part);
     }));
     return () => cancelAnimationFrame(frame);
-  }, [at, group.current, row.isIcon]);
+  }, [at, group.current]);
   useEffect(() => {
     if (goes && !at()) show[1]();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -149,10 +150,10 @@ function Designs({ row, onBack }) {
     const seen = setTimeout(() => outline(false), SHOWS);
     return () => clearTimeout(seen);
   }, [isThere]);
-  // The one on show stays in sight in a long list
+  // The one on show stays in sight in a long list, also as the pieces come in under it
   useEffect(() => {
     scroller.current.querySelector(':checked')?.parentElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  }, [group.current]);
+  }, [group.current, pieces.length]);
 
   return (
     <>
@@ -172,13 +173,14 @@ function Designs({ row, onBack }) {
       <div className="study-panel__scrolls" role="radiogroup" aria-labelledby={id} ref={scroller} data-pictures={group.options.some((o) => o.preview) || undefined}>
         {group.options.map((o) => {
           const isOn = o.name === group.current;
-          const words = isOn && wordsOf(path, o.name);
+          const words = isOn && (o.set ? `${o.set.about}${o.set.isPartial ? ' It draws only these: the rest stays as on the site.' : ''}` : wordsOf(path, o.name));
           return (
             <label key={o.name} className="tool__press study-panel__choice t-meta">
               <input type="radio" className="study-panel__radio" name={id} checked={isOn} onChange={() => choose(group, o.name)} />
               {o.preview && <img className="study-panel__picture" src={o.preview} alt="" width="28" height="28" />}
               <span className="study-panel__name">{o.label}</span>
               {o.note && <span className="study-panel__note">{o.note}</span>}
+              {o.set && <SetSample set={o.set} />}
               {words && <span className="study-panel__words">{words}</span>}
             </label>
           );

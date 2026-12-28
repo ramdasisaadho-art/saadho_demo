@@ -37,7 +37,7 @@
    row gives up room evenly on a narrow phone. Those on show are solid, drawn out into a short
    stroke, which gives way before it would touch the next. Width is geometry on a small shape, so
    it is the one that animates, quickly */
-.carousel-controls__dot::before {
+.carousel-controls__dot:empty::before {
   content: '';
   position: absolute;
   inset-block: calc(50% - var(--dot) / 2);

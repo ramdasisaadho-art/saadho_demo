@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { cx } from '#lib/cx.js';
+import { useNear } from '#lib/hooks.js';
 import './gold-dust.css';
 
 /**
@@ -17,16 +18,9 @@ import './gold-dust.css';
 export function GoldDust({ lit, seed = 0, count = 14, className }) {
   const motes = useMemo(() => scatter(seed, count), [seed, count]);
   const field = useRef(null);
-  const [isNear, setNear] = useState(false);
-  useEffect(() => {
-    if (!lit) return undefined;
-    // Out of sight they would cost as much on every frame of the page's scroll
-    const watch = new IntersectionObserver((seen) => setNear(seen.at(-1).isIntersecting), { rootMargin: '100px' });
-    watch.observe(field.current);
-    return () => watch.disconnect();
-  }, [lit]);
+  const isNear = useNear(field, lit);
   return (
-    <span ref={field} className={cx('gold-dust', lit && 'is-lit', lit && isNear && 'is-adrift', className)} aria-hidden="true">
+    <span ref={field} className={cx('gold-dust', lit && 'is-lit', isNear && 'is-adrift', className)} aria-hidden="true">
       {motes.map((style, i) => (
         <span key={i} className="gold-dust__mote" style={style} />
       ))}

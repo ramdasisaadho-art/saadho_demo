@@ -45,7 +45,7 @@ const sizesOf = (photo) => {
  * width, a sliver of each neighbour at the edges; on a wide one about a quarter, one neighbour
  * whole each side. Photos are set in one upright frame (5:6), cropped by their own `position`.
  */
-export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surface = backdrop ? 'dawn' : 'night' }) {
+export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surface = backdrop ? 'dawn' : 'night', pager }) {
   const row = useRef(null);
   const items = useRef([]);
   // Opens on the second photo, the first beside it on the left and the third on the right, so
@@ -87,6 +87,7 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
         </ol>
         {!alone && (
           <CarouselControls
+            {...pager}
             labels={photos.map((photo, i) => `Photo ${i + 1} of ${photos.length}`)}
             isOn={(i) => i === at}
             onStep={step}

@@ -1,0 +1,69 @@
+.night-icons {
+  --section-accent: var(--clay-600);
+  --section-item-gap: 12px;
+  container-type: inline-size;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 8px 0;
+}
+
+.night-icons__gold,
+.night-icons__row,
+.night-icons__tag,
+.night-icons__steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.night-icons__pair {
+  --section-accent: var(--pigment-gold);
+  --section-item-gap: 0px;
+  background: var(--bark);
+  margin-top: 10px;
+  padding-block: 6px;
+  border-radius: var(--r-md);
+}
+
+.night-icons__gold {
+  justify-content: space-evenly;
+  padding-block: 22px;
+  background: radial-gradient(ellipse at bottom, var(--night-painted), var(--night-deep));
+  border-radius: var(--r-md);
+}
+
+.night-icons__painting {
+  width: min(22cqi, 76px);
+}
+
+.night-icons__row {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 5cqi;
+  gap: 8px;
+}
+
+.night-icons__tag {
+  gap: 7px;
+  min-width: 7rem;
+  padding: 8px 12px;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  border: 1px solid color-mix(in srgb, var(--ochre) 70%, transparent);
+}
+
+.night-icons__steps {
+  width: 62%;
+  color: var(--section-accent);
+}
+
+@container (max-width: 23rem) {
+  .night-icons__row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .night-icons__steps {
+    width: 100%;
+    max-width: 16rem;
+  }
+}

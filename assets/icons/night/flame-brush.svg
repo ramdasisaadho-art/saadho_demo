@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="fire" x1=".2" y1="0" x2=".53" y2="1">
+      <stop stop-color="#ffefbe"/><stop offset=".59" stop-color="#ffbc4c"/><stop offset="1" stop-color="#ee6b20"/>
+    </linearGradient>
+  </defs>
+  <!-- Two tongues around the rising sun. -->
+  <path fill="url(#fire)" d="M48 4C66 25 17 41 32 69L27 62L30 70C0 42 52 29 48 4ZM58 17C79 34 57 41 73 52Q80 48 80 40C87 52 81 65 70 71Q72 62 63 52L66 53C51 43 65 34 58 17Z"/>
+  <path fill="#fff0bc" d="M37 48Q37 37 53 25C55 33 46 43 37 48ZM19 47Q21 37 41 23L29 35Z"/>
+  <path fill="#ffce6f" d="M35 70C33 51 63 47 65 69Q53 72 35 70Z"/>
+  <path fill="#f18726" d="M37 67Q43 54 56 59Q43 49 37 67Z"/>
+  <path fill="url(#fire)" d="M7 74Q30 73 43 76L39 77Q61 73 94 75L83 78L86 78Q48 85 7 74ZM25 85Q41 84 53 87L75 84Q51 99 25 85Z"/>
+</svg>

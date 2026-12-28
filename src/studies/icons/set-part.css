@@ -1,0 +1,16 @@
+/* A component of a set, in the square of an icon (SetPart.jsx): --part, from whoever shows it */
+.set-part {
+  --sign: var(--part);
+  --brand: calc(var(--part) * 0.56);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--part);
+  aspect-ratio: 1;
+}
+
+.set-part > svg {
+  width: var(--part);
+  height: var(--part);
+  fill: currentColor;
+}

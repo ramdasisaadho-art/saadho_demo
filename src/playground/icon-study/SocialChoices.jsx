@@ -3,7 +3,7 @@ import site from '/content/site/footer.yaml?raw';
 import { Logo } from '#components/Logo.jsx';
 import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { networks } from '#components/icons/brushDrawings.js';
-import { grounds } from '#studies/icons/socialMarks.js';
+import { grounds } from './socialMarks.js';
 import { useDrawing } from './useDrawing.js';
 import './social-choices.css';
 

@@ -127,15 +127,15 @@
 }
 
 /* Come to from another page that melts into this one (layouts/page-fade.css), it stays where it was on that: it is simply there, and
-   doesn't greet again. (Drawn by script, it is a moment later than the page: the other page's is still seen then) */
+   doesn't greet again; only the drawing of this page's place then comes alight (useAlight). (Drawn by script, it is a moment later than the page: the other page's is still seen then) */
 :root:active-view-transition .tabbar.is-greeting,
 :root:active-view-transition .tabbar.is-greeting *,
 :root:active-view-transition .tabbar.is-greeting ::before,
 :root:active-view-transition .tabbar.is-greeting ::after,
 :root:active-view-transition .tabbar.is-greeting::before,
 :root:active-view-transition .tabbar.is-greeting::after {
+  --coin-greet: none;
   transition: none;
-  animation: none;
 }
 
 /* A page's own part has the whole screen (useNavGives.js): it goes far enough for the coin over it too */
@@ -308,6 +308,7 @@
 }
 
 /* ---------- Touch, selection and release ----------
+   The current page's place comes alight once the page is there (is-unlit until then: useAlight).
    With a card open, only its tab carries the brushstroke. Dismissing the card
    returns it to the current page, however the card was closed. */
 @media (hover: hover) and (pointer: fine) {
@@ -317,7 +318,7 @@
   }
 }
 
-.tabbar.is-shown:not(.is-tray-open) .tabbar__item[aria-current='page'],
+.tabbar.is-shown:not(.is-tray-open, .is-unlit) .tabbar__item[aria-current='page'],
 .tabbar__item[aria-expanded='true'] {
   --tab-lit: 1;
 }

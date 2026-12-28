@@ -1,6 +1,4 @@
 .share-choices {
-  --share-large: 60px;
-  --share-small: 30px;
   color: var(--study-ink);
 }
 
@@ -60,11 +58,6 @@
 }
 
 @media (max-width: 639px) {
-  .share-choices {
-    --share-large: 44px;
-    --share-small: 26px;
-  }
-
   .share-choices__row {
     grid-template-columns: minmax(0, 1fr) 22% 18% 27%;
     min-height: 64px;

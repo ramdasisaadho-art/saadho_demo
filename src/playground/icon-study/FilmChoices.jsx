@@ -2,7 +2,7 @@ import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { pageWords, talk } from '../tools/shared/talkToRead.js';
 import { write } from '../tools/address.js';
 import { FilmMark } from './FilmMark.jsx';
-import { films } from '#studies/icons/filmMarks.js';
+import { films } from './filmMarks.js';
 import { useDrawing } from './useDrawing.js';
 import './film-choices.css';
 

@@ -1,7 +1,7 @@
 import { isZone } from '#lib/viewerZone.js';
 import { SITE_TRAY } from '#nav/tabbar/trayDesign.js';
 import { MARK_SET_NAMES } from './marks.js';
-import { ICONS } from './icons/iconChoices.jsx';
+import { OWN_SET, SETS } from './icons/sets.js';
 import { drawingsFor, placesOf } from './night/icons.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
 import { PRICES, hasFigure } from './process/prices.js';
@@ -13,7 +13,7 @@ import { TRAYS } from './trays/trays.js';
   Everything a study page lets you choose, as groups of choices: what the panel (StudyPanel) lists
   and what the page is drawn by. A group:
     label     what is chosen ('Design', 'Time zone')
-    options   [{ name, label, note, preview? }]: the name in the address and how it is listed
+    options   [{ name, label, note, preview?, set? }]: the name in the address and how it is listed; set: an icon set, which shows itself (icons/sets.js)
     current   the name on show;  own: the page's own
     keys      where the address may say it, the narrowest first
     key       where a choice is written;  unsaid: the name on show without it there
@@ -47,14 +47,16 @@ const ZONES = {
 };
 
 /**
- * What is chosen once for the whole page, by its key in the address. The first three are the
+ * What is chosen once for the whole page, by its key in the address. The first four are the
  * whole page's; the others are listed with the section they show in (sectionGroups).
  * page: { theme, marks }: the page's own look
  */
 export function pageGroups(choices, page) {
   const one = (key, label, names, own, more) => group(choices, { label, keys: [key], names, own, ...more });
   const zone = choices.get('tz');
+  const icons = one('icons', 'Icons', SETS.map((set) => set.name), OWN_SET);
   return {
+    icons: { ...icons, options: icons.options.map((option, i) => ({ ...option, label: SETS[i].title, set: SETS[i] })) },
     theme: page.theme ? one('theme', 'Theme', THEMES, page.theme) : one('theme', 'Theme', [NO_THEME, ...THEMES], NO_THEME, { labels: { [NO_THEME]: 'the site’s' } }),
     marks: one('marks', 'Marks', MARK_SET_NAMES, page.marks),
     tray: one('tray', 'Bar card', TRAYS, SITE_TRAY.name),
@@ -69,28 +71,6 @@ export function pageGroups(choices, page) {
 }
 
 const DRAWN = { diya: 'Diya', lotus: 'Lotus', flame: 'Flame' };
-
-/** The icon sets can be combined. A page with no talks still has its controls and footer. */
-export function iconGroups(choices, sections) {
-  const talk = sections.find(({ kind }) => kind === 'talk')?.content;
-  const list = sections.some(({ kind }) => kind === 'talks');
-  const keys = ['icons'];
-  if (talk || list) {
-    keys.push('video');
-    if (list || talk.said?.length) keys.push('reader');
-    keys.push('share');
-    if (list || talk.talk.questions?.length || talk.forNext?.asked?.length) keys.push('questions');
-    if (talk?.ask) keys.push('invitation');
-    if (list) keys.push('autoload');
-  }
-  keys.push('social');
-  return Object.fromEntries(keys.map((key) => {
-    const { name, options, own: [own, itsName] = ['site', 'Current'] } = ICONS[key];
-    const labels = { [own]: itsName, ...Object.fromEntries(Object.entries(options).map(([id, [label]]) => [id, label])) };
-    const keys = key === 'reader' ? [key, 'read'] : [key];
-    return [key, group(choices, { label: name, keys, names: Object.keys(labels), labels, own })];
-  }));
-}
 
 /**
  * What can be tried on one section: its designs first, then whatever else shows in it. Of one of several

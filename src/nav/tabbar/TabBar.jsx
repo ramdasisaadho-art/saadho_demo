@@ -5,6 +5,7 @@ import { afterAnimations, onceDone } from '#lib/motion.js';
 import { useNavContent } from '#nav/navContent.js';
 import { middleOf, TabItem } from './TabItem.jsx';
 import { useTrayDesign } from './trayDesign.js';
+import { useAlight } from './useAlight.js';
 import { useGround } from './useGround.js';
 import { useTabTray } from './useTabTray.js';
 
@@ -15,7 +16,8 @@ import { useTabTray } from './useTabTray.js';
  * The coin (tab-coin.css) always stands in the middle of the bar, on every page, so the bar keeps
  * its balance: it belongs to the middle place, whichever that is, and says nothing of where you
  * are. The place whose key is `active`, the current page's section, is marked by its words and
- * its drawing, lit (tabbar.css, tab-icon.css); on a page of no section, none is.
+ * its drawing, lit (tabbar.css, tab-icon.css); on a page of no section, none is. It comes alight by its
+ * own movement, once, as one arrives (useAlight).
  *
  * It is glass like the header, light over the cream page and dark over dark sections, and darker
  * still over a picture, as a talk's film is (useGround).
@@ -58,6 +60,8 @@ export function TabBar({
     return onceDone(afterAnimations(bar.current), () => setGreeting('done'));
   }, [greeting]);
 
+  const isAlight = useAlight(bar, shown);
+
   // The card of pages open over the bar, if any. A design whose paper the bar becomes (joinsBar)
   // keeps it so while its card is open and until it has gone
   const trays = useTabTray(shown);
@@ -69,6 +73,7 @@ export function TabBar({
     ground !== null && ground !== 'light' && !joined && 'tabbar--dark',
     ground === 'picture' && !joined && 'tabbar--deep',
     greeting === 'playing' && 'is-greeting',
+    !isAlight && 'is-unlit',
     trays.openKey !== null && 'is-tray-open',
     joined && 'is-joined',
   );

@@ -274,7 +274,7 @@
   outline: none;
 }
 
-.share-panel__place:focus-visible .brand-sign {
+.share-panel__place:focus-visible > :first-child {
   outline: var(--focus-ring);
   outline-offset: 3px;
 }

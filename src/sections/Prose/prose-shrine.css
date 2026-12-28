@@ -92,6 +92,7 @@
   --lamp-reach: 30rem;
   --lamp-at: 42%;
   --diya: clamp(40px, 40px + 12 * var(--type-grow), 52px);
+  --diya-burning: clamp(70px, 70px + 24 * var(--type-grow), 94px);
   --diya-ink: var(--on-dark);
   --quote-name: var(--ochre);
 }
