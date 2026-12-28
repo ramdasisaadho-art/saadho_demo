@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { PlayRing } from '../../PlayRing.jsx';
+import { isOnWay } from '../../phases.js';
 import { cx } from '#lib/cx.js';
 import { isByKeys } from '#lib/links.js';
 import { WordButton } from './WordButton.jsx';
@@ -31,7 +32,7 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
       role="dialog"
       aria-label={words.title}
       inert={!isOpen}
-      className={cx('reading', className, isOpen && 'is-open', isAtRest && 'is-at-rest', isWoken && 'is-woken', find.isOpen && 'is-finding')}
+      className={cx('reading', className, isOpen && phase !== 'laid' && 'is-open', isAtRest && 'is-at-rest', isWoken && 'is-woken', find.isOpen && 'is-finding')}
       data-phase={phase}
       data-sky={sky}
       style={style}
@@ -46,7 +47,7 @@ export function ReadingSheet({ reading, isAway = false, sky = 'day', className, 
     for: most are ready by then. Face: how it is drawn (../../PlayRing.jsx) */
 export const Hold = ({ reading, className, of, Face }) => {
   const { given, hold, goOn, phase } = reading;
-  const film = phase === 'opens' ? { ...given.film, isWaiting: false } : given.film;
+  const film = isOnWay(phase) ? { ...given.film, isWaiting: false } : given.film;
   return <PlayRing ref={hold} Face={Face} className={cx('reading__hold', className)} film={film} of={of ?? given.talk.seconds} words={given.words} onPress={goOn} />;
 };
 

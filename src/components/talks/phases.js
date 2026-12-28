@@ -25,9 +25,11 @@ export const FILM = {
   over: { asked: 'comes', taken: 'still' },
 };
 
-/** Where the theater is (read/sheet/useEvening.js): there is only the page; its film is on the way up from there; it is there; it goes home. */
+/** Where the theater is (read/sheet/useEvening.js): there is only the page; all is laid out for the way, unseen, and nothing moves yet; its film is
+    on the way up from there; it is there; it goes home. */
 export const THEATER = {
-  shut: { entered: 'opens' },
+  shut: { entered: 'laid' },
+  laid: { drawn: 'opens', left: 'leaves' },
   opens: { arrived: 'there', left: 'leaves' },
   there: { left: 'leaves' },
   leaves: { entered: 'opens', home: 'shut' },
@@ -36,16 +38,20 @@ export const THEATER = {
 /** The word that comes after `now` once that has happened. */
 export const leads = (table, now, happened) => table[now][happened] ?? now;
 
-/** The sheet lies over the page: on its way there, or there. */
-export const isOpenAt = (theater) => theater === 'opens' || theater === 'there';
+/** The sheet lies over the page: about to come there, on its way, or there. */
+export const isOpenAt = (theater) => ['laid', 'opens', 'there'].includes(theater);
+
+/** It moves, or is about to: meanwhile no film begins to be heard. */
+export const isOnWay = (theater) => ['laid', 'opens', 'leaves'].includes(theater);
 
 /**
  * What one sees, as the theater's sheet has it in data-phase (read/sheet/ReadingSheet.jsx):
+ *   laid           still the page, for a moment: the sheet is laid out over it, unseen, so that nothing is left to do as it sets out
  *   opens          by day: the film's picture goes to its place, the painting and the words come up. A film that could begin by then is held
  *                  back until it is there: nobody hears a picture that is still flying
  *   still          by day: the ring invites a press
  *   comes          by day: the picture stays as it is, and the ring says that the film is on its way
- *   plays          the picture melts into the film, his words go along, and night falls
+ *   plays          the picture melts into the film and his words go along; once it has melted, night falls
  *   paused, over   the day comes back
  *   leaves         the film goes home, and the page comes back;  shut: it is there
  */

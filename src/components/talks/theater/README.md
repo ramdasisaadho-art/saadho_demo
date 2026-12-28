@@ -24,10 +24,11 @@ and the video's picture follow it.
 
 | `data-phase` | What one sees | What ends it |
 |---|---|---|
+| `laid` | still the page. The sheet is laid out over it, unseen, and the page is held: what all this takes is over before anything moves | it is drawn |
 | `opens` | by day: the video's own picture goes to its place, the painting and the words come up | it is there |
 | `still` | by day, complete and at rest: our ring asks for a press | a press |
 | `comes` | the same, and the ring says that the video is on its way. If that is quick, nobody sees this one | it plays; or the browser doesn't let it, or it takes too long: `still` again |
-| `plays` | the picture melts into the video, his words go along, and night falls | a pause, or its end |
+| `plays` | the picture melts into the video and his words go along; once it has melted, night falls | a pause, or its end |
 | `paused`, `over` | the day comes back | a press |
 | `leaves` | the video goes home, and the page comes back; `shut`: it is there | |
 
@@ -40,7 +41,9 @@ Every one of them can be turned round in the middle, by ×, Esc, Back, a pause o
   One that played already goes on as it is, and nothing is laid over it.
 - **Where the browser doesn't let it begin** the theater rests by day, and one press on our ring starts the video. Safari lets one with sound begin only
   within a second of a press, and the first time YouTube's player often comes later than that. So it is made ahead, unseen and silent (`ready`): as a
-  hand comes near the way there, and wherever a theater rests. A press then reaches it at once.
+  hand comes near the way there, and wherever a theater rests. A press then reaches it at once. It can't wait
+  until the way is over, or the press would no longer count: so the first time, in Safari, YouTube's page is still at work in our thread on the way.
+  The video's picture and the light are carried by the browser itself, and go on evenly meanwhile.
 - **YouTube's own button** is seen only where ours can't do it: a press on ours reached the player in vain, or the player never says a word.
 - **By its address,** and from one theater to the next at a video's end, nobody has pressed anything on this page yet: it opens in `still`, and nothing is tried.
 
