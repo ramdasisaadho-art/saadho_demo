@@ -22,45 +22,10 @@
 }
 
 .ink-end__painting {
-  --takes: 2.2s;
   display: block;
   z-index: -1;
   max-width: none;
   pointer-events: none;
-}
-
-/* ---------- One long stroke: the blessing stands on it ---------- */
-.ink-end--closing > .ink-end__signed {
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 100%;
-}
-
-.ink-end--closing .ink-end__painting {
-  order: 1;
-  width: calc(100% + 28px);
-  height: 46px;
-  margin: 10px -14px 2px;
-}
-
-.ink-end--closing .ink-end__name {
-  order: 2;
-  --at: 1500ms;
-}
-
-.ink-end--closing .ink-end__blessing {
-  --at: 500ms;
-}
-
-/* On the name's line, at the other edge */
-.ink-end--closing.article-end {
-  position: relative;
-}
-
-.ink-end--closing > .ink-end__tools {
-  position: absolute;
-  right: 0;
-  bottom: 0;
 }
 
 /* ---------- A sun: the words are in it ---------- */
@@ -92,64 +57,7 @@
   --at: 1300ms;
 }
 
-/* ---------- A seal: after the words, as on a scroll ---------- */
-.ink-end--seal > .ink-end__signed {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: end;
-  column-gap: 30px;
-}
-
-.ink-end--seal .ink-end__painting {
-  grid-area: 1 / 2 / 3;
-  width: 72px;
-  height: 72px;
-}
-
-.ink-end--seal .ink-end__name {
-  --at: 500ms;
-}
-
-/* ---------- A mountain: the words at its foot ---------- */
-.ink-end--mountain > .ink-end__signed {
-  flex: 0 0 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  min-height: clamp(150px, 26vw, 200px);
-}
-
-.ink-end--mountain .ink-end__painting {
-  position: absolute;
-  right: -14px;
-  bottom: -6px;
-  width: 72%;
-  height: 100%;
-}
-
-.ink-end--mountain .ink-end__blessing {
-  --at: 700ms;
-}
-
-.ink-end--mountain .ink-end__name {
-  --at: 1100ms;
-}
-
-.ink-end--mountain > .ink-end__tools {
-  margin: 0;
-}
-
 /* ---------- It is painted ---------- */
-/* A soft edge goes along with the brush */
-:is(.ink-end--closing, .ink-end--mountain) .ink-end__painting {
-  mask: linear-gradient(97deg, #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
-}
-
-.is-here > .ink-end__painting.is-painted {
-  mask-position: 0 0;
-  transition: mask-position var(--takes) var(--ease-calm);
-}
-
 /* Round from where it was set down (SETS_OUT, paintings.js, and a little on, as its beginning is a curve; a conic gradient begins at twelve
    o'clock). Its middle, where the hairs only turn on their place, spreads by itself: else one would see a slice */
 .ink-end--sun .ink-end__painting {
@@ -165,20 +73,6 @@
   transition:
     --ink-end-turn var(--takes) var(--ease-calm),
     --ink-end-core calc(var(--takes) * 0.6) var(--ease-calm);
-}
-
-/* Pressed, not drawn: it comes down on the paper, and the clay takes */
-.ink-end--seal .ink-end__painting {
-  opacity: 0;
-  scale: calc(1 + 0.09 * var(--motion));
-}
-
-.ink-end--seal .is-here > .ink-end__painting.is-painted {
-  opacity: 1;
-  scale: 1;
-  transition:
-    opacity var(--dur-bloom) var(--ease-tone) 1.2s,
-    scale var(--dur-bloom) var(--ease-calm) 1.2s;
 }
 
 /* Reduced motion: it is there */

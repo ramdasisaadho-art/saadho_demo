@@ -1,9 +1,9 @@
 import { AlonePair } from './AlonePair.jsx';
 import { DownSteps } from './DownSteps.jsx';
-import { Now } from './Now.jsx';
+import { Now } from '../tools/shared/article-end/Now.jsx';
 import { PaleBlessing } from './PaleBlessing.jsx';
 import { ThreeBreaths } from './ThreeBreaths.jsx';
-import { UnderText } from './UnderText.jsx';
+import { UnderText } from '../tools/shared/article-end/UnderText.jsx';
 
 const under = (End) => ({ slug, isHere, state, on, go }) => <UnderText End={End} slug={slug} isHere={isHere} />;
 
