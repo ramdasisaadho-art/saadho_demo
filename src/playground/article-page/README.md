@@ -51,5 +51,6 @@ From the site, by their own files:
 ## Seeing it
 
 - As a real page: `/playground/article-page?version=<name>&tools=0`, and `&state=` one of `ocean` (English), `vivekananda` (three quotations, a
-  list), `hindi`, `board-room` (a photo in the text, a list).
+  list), `hindi`, `board-room` (a photo in the text, a list), `verse`
+  (Hindi, eight headings, a verse).
 - Beside the others: `/playground/article-page?version=<name>`; `&room=phone`, `tablet`, `laptop`, `all` or a width, `556`.

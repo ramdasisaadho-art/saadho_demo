@@ -9,7 +9,7 @@ export default {
     plain: 'Only the words',
   },
   notes: {
-    now: 'The page one reads on today, to compare the others with. Scroll through it as on the site; under “More about it” are three other articles, one of them in Hindi.',
+    now: 'The page one reads on today, to compare the others with. Scroll through it as on the site; under “More about it” are four other articles, two of them in Hindi.',
     plain: 'Nothing but the text in one column: a trial of the place itself. It goes when the real styles come.',
   },
   uses: { now: '/articles/profound-life-lessons-i-learnt-from-the-ocean' },
@@ -22,6 +22,7 @@ export default {
     vivekananda: { slug: 'swami-vivekananda-a-young-man-of-30-years-and-130-years-of-impact' },
     hindi: { slug: 'taming-the-monkey-mind-hindi' },
     'board-room': { slug: 'sri-anish-a-journey-from-the-board-room-to-the-himalayas-and-back' },
+    verse: { slug: 'is-meditation-thoughtless-state' },
   },
   versions: STYLES,
 };
