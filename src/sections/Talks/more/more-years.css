@@ -124,26 +124,6 @@
   margin-left: auto;
 }
 
-/* ---------- No such bar: the name stays, and the talks go under it into the paper ---------- */
-[data-stays='names'] .more-years__name {
-  position: sticky;
-  z-index: 3;
-  top: var(--nav-h);
-}
-
-/* Over the next year's name, which comes up under it */
-[data-stays='names'] .more-years__name:has([aria-expanded='true']) {
-  z-index: 4;
-}
-
-[data-stays='names'] .more-years__name::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 -12px -14px;
-  background: linear-gradient(var(--paper) 76%, transparent);
-}
-
 @media (max-width: 379px) {
   .staying-bar .more-years__here .pen-icon {
     display: none;

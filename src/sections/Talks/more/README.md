@@ -63,7 +63,8 @@ over its chapters is `TimeHead`, a small name and the brush's line, the same for
 over its talks: `{ talks, at, times, rested }`, `at` how many of the list stand before the chapter's. `data-list` is on what holds all of it, the foot too.
 
 **Shared:** `MoreFoot`, the button and the count under the list; `NewerTalks`, what stands over a list that begins further on;
-`piecesOf(talks, began, byYear)`. In `../bar/`: `useReading(list, count)`, which talk is being looked at.
+`piecesOf(talks, began, byYear)`; `MonthName`, a month's short name and its whole one. In `../bar/`: `useMonth({ within, talks })`, the month one
+is at, for the small part that shows it, and `useReading(list, count)`, which talk: what asks for that is drawn again with each that goes by.
 The bar that stays under the header has room before its search: `createPortal(…, bar)`, `bar` from `useTalksContext()`;
 it is `null` where the head has no such bar. A bar may open the years in a way of its
 own (`Bar.Years`, find/README.md). A design that always shows where one is in time says so, `MoreThread.saysTime = true`:

@@ -1,4 +1,4 @@
-import { under } from '#lib/around.js';
+import { over, under } from '#lib/around.js';
 import { ms, token } from '#lib/motion.js';
 import './leaf.css';
 
@@ -34,8 +34,14 @@ export function layFor(within, el, animations) {
   return el;
 }
 
-/** What stands on the page under `el`. An island has no box of its own: what is in it moves, and not the island. */
-export const standsUnder = (el) => under(el).flatMap((one) => (getComputedStyle(one).display === 'contents' ? [...one.children] : one));
+/** An island has no box of its own: what is in it moves, and not the island. What is fixed to the screen is of no page. */
+const boxesOf = (all) =>
+  all
+    .flatMap((one) => (getComputedStyle(one).display === 'contents' ? [...one.children] : one))
+    .filter((one) => getComputedStyle(one).position !== 'fixed');
+/** What stands on the page under `el`; and over it, from the page's top down. */
+export const standsUnder = (el) => boxesOf(under(el));
+export const standsOver = (el) => boxesOf(over(el)).reverse();
 
 /** What an element looks like now, for the eye alone: it is there whole from the first, and no film plays in it. */
 export function likenessOf(el) {

@@ -15,7 +15,7 @@ MoreRests.comesBySelf = true;
 
 /** They come by themselves only once that is turned on, which this device remembers. While one searches from the bar, or what is found stands there, none do. */
 function Foot(way) {
-  const { comesBySelf } = useKept();
+  const comesBySelf = useKept((kept) => kept.comesBySelf);
   const { finds, fromBar } = useBarContext().head.search;
   return <FootRests {...way} bySelf={{ isOn: comesBySelf, set: letBySelf, waits: finds || fromBar }} />;
 }

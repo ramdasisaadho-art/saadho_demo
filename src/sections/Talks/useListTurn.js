@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /** How long talks that have yet to come are waited for, in ms. */
 const PATIENCE = 4000;
@@ -36,15 +36,13 @@ export function useListTurn({ on, now, place, films }) {
   }, [turns, isAwaited, asked, view, place, films]);
 
   useEffect(() => {
-    if (!turns) return;
-    let here = true;
-    const turn = () => here && setSeen(view);
-    const wait = isAwaited && setTimeout(turn, PATIENCE);
-    if (!isAwaited) afterTransitions(films.current, (t) => t.transitionProperty === 'opacity' && t.effect.target === films.current).then(turn);
-    return () => {
-      here = false;
-      clearTimeout(wait);
-    };
+    if (!turns) return undefined;
+    const turn = () => setSeen(view);
+    if (isAwaited) {
+      const wait = setTimeout(turn, PATIENCE);
+      return () => clearTimeout(wait);
+    }
+    return onceDone(afterTransitions(films.current, (t) => t.transitionProperty === 'opacity' && t.effect.target === films.current), turn);
   }, [turns, isAwaited, view, films]);
 
   const drawn = useRef(seen);
