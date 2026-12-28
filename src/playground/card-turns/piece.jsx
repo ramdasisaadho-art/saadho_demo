@@ -53,6 +53,7 @@ const among = (Cards, first = TALKS.slice(0, 1)) =>
 
 export default {
   part: ['talks/card'],
+  uses: {},
   tab: 'Opens, video moves',
   names: {
     aside: 'Video steps aside',

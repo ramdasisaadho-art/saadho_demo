@@ -1,0 +1,43 @@
+/* A quotation that begins in the margin (QuoteMargin.jsx) */
+.quote-margin {
+  --type-statement-l-size: clamp(1.5rem, 1.5rem + 9 * var(--type-grow), 1.875rem);
+  --type-statement-l-lh: 1.42;
+  margin: 0 0 0 calc(var(--aside, 0px) * -1);
+}
+
+.quote-margin:lang(hi) {
+  --type-statement-l-lh: 1.6;
+  /* (As sturdy as the Hindi round it: articles/article-text.css) */
+  --serif-axes: 'wght' var(--type-read-hindi-weight);
+}
+
+.quote-margin__says {
+  margin: 0;
+  color: var(--clay-700);
+}
+
+.quote-margin__says,
+.quote-margin__says p {
+  text-wrap: balance;
+}
+
+.quote-margin__says p + p {
+  margin-top: 0.6em;
+}
+
+.quote-margin__by {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+.article-text > .study-article__part:has(.quote-margin) {
+  margin-block: 60px;
+}
+
+.article-text > .study-article__part:first-child:has(.quote-margin) {
+  margin-top: 0;
+}
+
+.article-text > .study-article__part:last-child:has(.quote-margin) {
+  margin-bottom: 0;
+}

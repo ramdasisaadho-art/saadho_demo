@@ -1,0 +1,56 @@
+/* A page with a margin: as soon as one of its parts stands in it (data-article-…="margin"), all that is read keeps one edge, and the margin lies
+   to the left of it. The two together are in the middle of the page. In a narrow window there is none, and what would stand in it stands over
+   its words.
+     --aside   from the margin's edge to the text's: 0 where there is no margin
+     --pair    the margin and the text together */
+:is([data-article-head='margin'], [data-article-headings='margin'], [data-article-between='margin'], [data-article-quote='margin'], [data-article-end='margin']) .article-page {
+  --margin-side: 0px;
+  --margin-gap: 0px;
+  --aside: calc(var(--margin-side) + var(--margin-gap));
+  /* A length, for each part has letters of its own size */
+  --measure: calc(var(--line-of, 34) * var(--type-read-size));
+  --pair: calc(var(--aside) + var(--measure));
+}
+
+.article-page :is(.article-text, .article-parts, .article-end) {
+  max-width: var(--pair, var(--measure));
+  padding-left: var(--aside, 0px);
+}
+
+/* What comes after it begins at the margin's edge */
+.article-page .article-next {
+  --words-w: min(100%, var(--pair, var(--measure)));
+}
+
+@media (min-width: 860px) {
+  :is([data-article-head='margin'], [data-article-headings='margin'], [data-article-between='margin'], [data-article-quote='margin'], [data-article-end='margin']) .article-page {
+    --margin-side: min(216px, 22vw);
+    --margin-gap: 48px;
+  }
+
+  /* ---------- The other heads ----------
+     On the page's axis: as wide as the two together */
+  :root:not([data-article-head]) :is(.article-page__opening, .article-page__top) {
+    max-width: var(--pair, 880px);
+  }
+
+  /* At the text's edge: there, and its photo is no wider than the text */
+  [data-article-head='left'] .article-page > .article-page__opening {
+    max-width: var(--pair, var(--measure));
+    padding-left: var(--aside, 0px);
+  }
+
+  :is([data-article-headings='margin'], [data-article-between='margin'], [data-article-quote='margin'], [data-article-end='margin'])[data-article-head='left'] .article-head__photo {
+    --photo-w: 100%;
+  }
+
+  /* ---------- An end in the middle keeps the page's axis ---------- */
+  [data-article-end='land'] .article-page .article-end {
+    padding-left: 0;
+  }
+}
+
+/* So does a quotation in the middle (land/quote-clay.css), which is wider than the text */
+.article-text .quote-clay {
+  translate: calc(var(--aside, 0px) / -2);
+}

@@ -18,7 +18,7 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
-import { BetweenDry } from './article/BetweenDry.jsx';
+import { BetweenDry, BetweenDryAlternating } from './article/BetweenDry.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
@@ -38,11 +38,13 @@ import { StartLetter } from './article/start/StartLetter.jsx';
 import { StartMargin } from './article/start/StartMargin.jsx';
 import { StartPainted } from './article/start/StartPainted.jsx';
 import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
+import { BetweenMargin } from './article/margin/BetweenMargin.jsx';
+import { QuoteMargin } from './article/margin/QuoteMargin.jsx';
 import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
 import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
 import { BetweenWave } from './article/signs/BetweenWave.jsx';
 import { QuoteRound } from './article/QuoteRound.jsx';
-import { QuoteSweep } from './article/QuoteSweep.jsx';
+import { QuoteWhite, QuoteWhiteDry } from './article/QuoteWhite.jsx';
 import { QuoteWhitewash } from './article/QuoteWhitewash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
@@ -305,8 +307,10 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
-      // Thick white paint: one broad sweep, there and back, under the whole quotation; a clay mark at its beginning, half on the paint
-      'white-sweep': { Quote: QuoteSweep },
+      // Thick white paint: one pull of a very broad brush, from left to right, under the whole quotation; a clay mark at its beginning, half on the paint
+      white: { Quote: QuoteWhite },
+      // The same pull with less paint on the brush: it is streaked at its edges, and runs dry in long hairs
+      'white-dry': { Quote: QuoteWhiteDry },
       // White paint again, as a wall is whitewashed: stroke beside stroke, from above down, with the mark over the words
       whitewash: { Quote: QuoteWhitewash },
       // White paint in one round sweep, like a pebble, only as wide as the words
@@ -323,6 +327,8 @@ export const STUDIES = {
       'set-in': { Quote: QuoteSetIn },
       // Large, in clay, in the middle, with a wide rest round it; a short stroke of the brush closes it
       clay: { Quote: QuoteClay },
+      // It begins in the margin and goes over the text’s edge: large, in clay, with nothing drawn
+      margin: { Quote: QuoteMargin },
     },
     // What is leant on in the running text: { Bold }
     bold: {
@@ -343,6 +349,8 @@ export const STUDIES = {
       left: {},
       // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
       land: {},
+      // The title at the text’s edge; its subject and its day in the margin beside it: article/margin/head-margin.css
+      margin: {},
       // The title low at the left, beside an upright photo, with a stroke of ochre under each of its lines. A wide photo stands under it: article/marked/head-marked.css
       marked: { Over: TitleMarks },
     },
@@ -350,6 +358,8 @@ export const STUDIES = {
     end: {
       // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
       land: {},
+      // As one lesson more: a long stroke, the blessing in the margin, and the name at the text’s edge: article/margin/end-margin.css
+      margin: {},
       // As a letter: the blessing at the left, the name large at the right in clay, and one long stroke of the brush drawn slowly under it: article/letter/
       letter: {},
     },
@@ -361,6 +371,8 @@ export const STUDIES = {
       numbered: {},
       // All of them in the middle, with a wide rest before each: article/land/headings-centred.css
       centred: {},
+      // In the margin, in clay, each beside its own words for as long as one reads them; in a narrow window over them: article/margin/headings-margin.css
+      margin: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {
@@ -376,6 +388,8 @@ export const STUDIES = {
       lamp: { Between: BetweenLamp },
       // A stroke of clay with little ink: full where the brush is set down, then its hairs part and it leaves the paper
       dry: { Between: BetweenDry },
+      // The same stroke, but every second one goes the other way, from right to left
+      'dry-alternating': { Between: BetweenDryAlternating },
       // An open round in dark ink, made in one breath
       round: { Between: BetweenRound },
       // One wet stroke: clay that ran into ochre, darker at its edge where it dried, and hardly more than water at the end
@@ -390,6 +404,8 @@ export const STUDIES = {
       mountains: { Between: BetweenMountains },
       // A wave in two strokes of dark ink: one rises and turns over, a drier one runs on under it
       wave: { Between: BetweenWave },
+      // A long, thin stroke in the margin, beside the name of a large part. An article with one kind of headings has none where those stand in the margin
+      margin: { Between: BetweenMargin },
     },
     // The text's letters: article/letters-serif.css, letters-book.css
     letters: {
@@ -397,6 +413,8 @@ export const STUDIES = {
       serif: {},
       // As a small book is set: the serif, larger still, in lines of some 55 letters. No gap between paragraphs, but the first line of each set in
       book: {},
+      // The site’s sans, a little smaller, in shorter lines with more light between them; what stands before a line of a list is outside the text’s edge: article/letters-airy.css
+      airy: {},
     },
   },
   flow: {

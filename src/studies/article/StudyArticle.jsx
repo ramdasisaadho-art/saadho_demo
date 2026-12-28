@@ -3,6 +3,7 @@ import Study from '../Study.jsx';
 import { chosen, join, useChoices } from '../study.js';
 import { DESIGNS, useDesign } from './ArticlePart.jsx';
 import { LOOKS, OWN } from './article.js';
+import { setBeside } from './margin/beside.js';
 import { StartPart } from './start/StartPart.jsx';
 
 /** An article's study's controls: every other study's, and in their panel the parts of the page, some of which stand on it more than once. */
@@ -16,6 +17,8 @@ export default function StudyArticle(props) {
       if (name !== OWN[part]) document.documentElement.setAttribute(`data-article-${part}`, name);
     }
   }, [choices]);
+  const isBeside = chosen(choices, 'headings', DESIGNS.headings, OWN.headings) === 'margin';
+  useLayoutEffect(() => (isBeside ? setBeside(document.querySelector('.article-text')) : undefined), [isBeside]);
   // As wide as the page, the photo is fetched for that
   const isWide = chosen(choices, 'head', DESIGNS.head, OWN.head) === 'land';
   useEffect(() => {

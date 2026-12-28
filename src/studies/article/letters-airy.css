@@ -1,0 +1,91 @@
+@import './list-dot.css';
+
+/* An article's text in the site's sans, a step smaller, in shorter lines with more light between them: data-article-letters="airy". All of it has one
+   edge, before which the figures and the dots of a list stand, and a verse is only darker and larger */
+[data-article-letters='airy'] .article-page {
+  --type-read-size: 1.125rem;
+  --type-read-lh: 1.62;
+  --type-read-highlight-size: 1.25rem;
+  --type-read-strong-weight: 600;
+  --line-of: 36;
+  --measure: calc(var(--line-of) * var(--type-read-size));
+}
+
+[data-article-letters='airy'] .article-text > :is(p, ul, ol, blockquote) + :where(p, ul, ol) {
+  margin-top: 1.1em;
+}
+
+/* It is heavier, and needs no darker ink */
+[data-article-letters='airy'] .article-text :is(strong, em) {
+  color: inherit;
+}
+
+/* ---------- Lists ---------- */
+[data-article-letters='airy'] .article-text :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+[data-article-letters='airy'] .article-text li {
+  position: relative;
+  padding-left: 30px;
+}
+
+[data-article-letters='airy'] .article-text li + li {
+  margin-top: 0.75em;
+}
+
+[data-article-letters='airy'] .article-text ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  color: var(--clay-600);
+  font-family: var(--font-serif);
+}
+
+[data-article-letters='airy'] .article-text ul > li::before {
+  content: '';
+  position: absolute;
+  top: calc((1lh - 8px) / 2);
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--clay-600);
+  mask: var(--list-dot) center / contain no-repeat;
+}
+
+/* ---------- A verse, or a question ---------- */
+[data-article-letters='airy'] .article-text > blockquote {
+  margin-block: 1.1em;
+  text-align: start;
+  line-height: var(--type-highlight-lh);
+}
+
+[data-article-letters='airy'] .article-text:lang(hi) > blockquote {
+  line-height: var(--type-hindi-lh);
+}
+
+[data-article-letters='airy'] .article-text > blockquote p {
+  text-wrap: pretty;
+}
+
+[data-article-letters='airy'] .article-text > blockquote::before,
+[data-article-letters='airy'] .article-text > blockquote::after {
+  content: none;
+}
+
+@media (min-width: 860px) {
+  [data-article-letters='airy'] .article-page {
+    --type-read-size: 1.1875rem;
+    --line-of: 30.5;
+  }
+
+  [data-article-letters='airy'] .article-text li {
+    padding-left: 0;
+  }
+
+  [data-article-letters='airy'] .article-text :is(ul, ol) > li::before {
+    right: calc(100% + 16px);
+    left: auto;
+  }
+}

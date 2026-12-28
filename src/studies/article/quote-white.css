@@ -1,0 +1,31 @@
+/* A quotation on one pull of white paint (QuoteWhite.jsx) */
+.quote-white {
+  --before: clamp(20px, 8vw - 20px, 68px);
+  /* Where it runs dry, right of the words: the words leave it room, where the page has none beside its text */
+  --beyond: clamp(60px, 16vw + 4px, 190px);
+  --of-words: 0.4;
+  --says-at: 1.5s;
+  padding: 54px max(0px, var(--beyond) + 6px - (100vw - 100%) / 2) 50px 0;
+}
+
+.quote-white--dry {
+  --beyond: clamp(76px, 30vw - 62px, 290px);
+  --of-words: 0.6;
+}
+
+/* As wide as the words are, and shorter after a few of them */
+.quote-white > .quote-white__paint {
+  inset-block: 0;
+  left: calc(-1 * var(--before));
+  box-sizing: border-box;
+  width: calc(var(--before) + var(--says, 100%) + var(--end));
+  --end: min(var(--beyond), 44px + var(--says, 100%) * var(--of-words));
+  padding-inline-end: var(--end);
+}
+
+.quote-white > .quote-white__sign {
+  --sign: clamp(34px, 25px + 1.8vw, 46px);
+  --sign-at: 1.15s;
+  top: calc(var(--sign) * -0.6);
+  left: -4px;
+}
