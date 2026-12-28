@@ -55,6 +55,7 @@ export const PAGES = {
       cards: { name: 'The articles', about: 'How the articles stand on their page, and how each comes as one scrolls.', at: '.articles-grid__others', study: 'articles' },
       card: { name: 'An article in the list', about: 'One article among the others: its photo, its title and a few words.', at: '.articles-grid__others article', study: 'articles' },
       page: { name: 'The page of an article', about: 'Where one reads: the title, the photo, the text with its quotations, and how it ends.', at: '.article-page', address: '/articles/profound-life-lessons-i-learnt-from-the-ocean' },
+      end: { name: 'How an article ends', about: 'The blessing and the name under the text, with Save and Share.', at: '[data-part="end"]', address: '/articles/profound-life-lessons-i-learnt-from-the-ocean' },
     },
   },
   satsang: {

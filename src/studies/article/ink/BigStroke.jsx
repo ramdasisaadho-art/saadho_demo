@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { token } from '#lib/motion.js';
-import { bigStroke } from './bigBrush.js';
+import { strokeOn } from './brushWays.js';
 import { colourOf, mixed } from './colour.js';
 import { turnsOf } from './turns.js';
 import './big-stroke.css';
-
-/** No higher than this share of its length: more would be a painted patch and no stroke. The words then stand out over it and under it. */
-const HIGHEST = 0.7;
-/** The stroke as a picture, worked out in small portions; null if it was no longer wanted. */
-async function pictureOf(how, fine, signal) {
-  const [across, down] = [Math.round(how.width * fine), Math.round(how.height * fine)];
+/** The stroke (at: what bigStroke() gives, bigBrush.js) as a picture, worked out in small portions; null if it was no longer wanted. */
+async function pictureOf(at, { width, height }, fine, signal) {
+  const [across, down] = [Math.round(width * fine), Math.round(height * fine)];
   const picture = new ImageData(across, down);
   const white = mixed(colourOf(token('--surface')), [255, 255, 255], 0.6);
   const rim = mixed(white, colourOf(token('--ochre')), 0.3);
-  const at = bigStroke(how);
   const goesOn = turnsOf(signal);
   // (column by column: a column has much in common)
   for (let i = 0; i < across; i++) {
@@ -30,11 +26,15 @@ async function pictureOf(how, fine, signal) {
   return picture;
 }
 
+/** Which of the page's quotations something stands in, from 0. */
+export const nthOf = (el) => [...document.querySelectorAll('.quotation')].indexOf(el.closest('.quotation'));
+
 /**
  * One white stroke of a very large brush, under the words of a quotation (Painted.jsx). It is painted once, a screen before one comes to it,
- * and then only uncovered, from left to right. When its box changes, the old one stays until the new one is there.
- * brush    how the brush is held: what bigStroke() takes (bigBrush.js), but its size and seed; full there is a share of the words' width
- * Its box has the words' width and, as its padding at the end, what it goes on beyond them.
+ * and then only uncovered, the way the brush went. When its box changes, the old one stays until the new one is there.
+ * brush    how the brush is held, and which way it goes: what strokeOn() takes (brushWays.js), but its size. seed is left out unless its strokes are to
+ *          be others than those of the same brush elsewhere on the page
+ * Its padding is the room round the words on all sides: where the brush is set down, and where it runs dry.
  */
 export function BigStroke({ brush, className }) {
   const ref = useRef(null);
@@ -42,17 +42,19 @@ export function BigStroke({ brush, className }) {
   useEffect(() => {
     const box = ref.current;
     const canvas = box.firstChild;
-    const nth = [...document.querySelectorAll('.quotation')].indexOf(box.closest('.quotation'));
+    const nth = nthOf(box);
     let [isNear, was, painting] = [false, '', new AbortController()];
     const paint = async () => {
       const [width, room] = [box.offsetWidth, box.offsetHeight];
-      const height = Math.min(room, Math.round(width * HIGHEST));
-      const words = width - parseFloat(getComputedStyle(box).paddingInlineEnd);
-      if (!isNear || !height || was === `${width} ${height} ${words}`) return;
-      was = `${width} ${height} ${words}`;
+      const { paddingTop, paddingRight, paddingBottom, paddingLeft } = getComputedStyle(box);
+      const words = { left: parseFloat(paddingLeft), top: parseFloat(paddingTop), right: width - parseFloat(paddingRight), bottom: room - parseFloat(paddingBottom) };
+      const now = [width, room, ...Object.values(words)].join(' ');
+      if (!isNear || !room || was === now) return;
+      was = now;
       painting.abort();
       painting = new AbortController();
-      const picture = await pictureOf({ ...brush, width, height, full: words * brush.full, seed: 3 + nth * 7 }, Math.min(2, Math.max(1.5, devicePixelRatio)), painting.signal);
+      const [height, at] = strokeOn({ ...brush, width, height: room, words, seed: (brush.seed ?? 3) + nth * 7 });
+      const picture = await pictureOf(at, { width, height }, Math.min(2, Math.max(1.5, devicePixelRatio)), painting.signal);
       if (!picture) return;
       canvas.width = picture.width;
       canvas.height = picture.height;

@@ -1,0 +1,32 @@
+/* The blessing large and pale, the name at its feet (PaleBlessing.jsx) */
+.pale-blessing {
+  --tools-at: 2.6s;
+  margin-top: var(--section-head-gap);
+}
+
+.pale-blessing > .ending__words {
+  container-type: inline-size;
+}
+
+.pale-blessing__blessing {
+  --from: 0 0;
+  --comes: 2.6s;
+  --type-display-size: calc(100cqw / var(--ems, 5.4));
+  color: color-mix(in srgb, var(--clay-300) 46%, transparent);
+  white-space: nowrap;
+}
+
+.pale-blessing__blessing > span {
+  display: inline-block;
+}
+
+.pale-blessing__name {
+  color: var(--ink);
+  text-align: center;
+}
+
+.pale-blessing > .ending__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-head-gap);
+}

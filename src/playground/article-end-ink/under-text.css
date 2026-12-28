@@ -1,0 +1,11 @@
+/* The last lines of an article (UnderText.jsx), with the page's own margins at its sides and its room under it */
+.under-text {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px 48px;
+}
+
+/* One comes from further up: its first paragraph is only a memory */
+.under-text__line:first-child {
+  opacity: 0.45;
+}

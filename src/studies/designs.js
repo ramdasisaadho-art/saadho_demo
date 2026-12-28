@@ -29,6 +29,7 @@ import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
+import { QuoteBow, QuoteDown, QuoteEveryWay, QuoteFlying, QuoteFull, QuoteRising, QuoteSlanting, QuoteSolid, QuoteSolidAlternating, QuoteSolidLeft } from './article/QuoteStroke.jsx';
 import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
 import { QuoteFlying, QuoteFull, QuoteSlanting } from './article/QuoteStroke.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
@@ -306,12 +307,26 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
+      // Each quotation of an article on a white stroke that goes another way: to the right, in a bow, to the left, rising, and so on
+      'every-way': { Quote: QuoteEveryWay },
+      // One white stroke of a very large calligraphy brush, solid and even under all the words. It leaves the paper behind them, in long and short streaks
+      solid: { Quote: QuoteSolid },
+      // The same brush drawn from right to left: it is set down round behind the words, and runs dry before the first of them
+      'solid-left': { Quote: QuoteSolidLeft },
+      // One quotation to the right, the next to the left, and so on down the article
+      'solid-alternating': { Quote: QuoteSolidAlternating },
       // One white stroke of a very large calligraphy brush under the words, full and wet: it runs dry only behind them. A clay mark at its beginning
       full: { Quote: QuoteFull },
       // The same brush with less on it: from the middle on the paper shows between its hairs, in long fine streaks
       flying: { Quote: QuoteFlying },
       // The same brush as the arm swings: the stroke rises to the right, in a slight bend
       slanting: { Quote: QuoteSlanting },
+      // The same brush pulled down the page: set down round over the words, and dry under them, in long upright streaks
+      down: { Quote: QuoteDown },
+      // The same brush going up steeply, from the lower left to the upper right: one sees at once where it went
+      rising: { Quote: QuoteRising },
+      // The same brush in one wide, calm bow over the words, as the arm swings from the shoulder
+      bow: { Quote: QuoteBow },
       // One solid white stroke, as the character for “one” is written: heavy at both ends, slender between them
       waist: { Quote: QuoteWaist },
       // One solid white stroke that begins as thin as the brush’s tip, swells under the words and leaves in a sharp, lifted point
