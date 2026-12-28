@@ -9,6 +9,7 @@ import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { SaidLines } from '#components/talks/read/SaidLines.jsx';
 import { talk } from '#components/talks/talk.js';
 import { COMES } from '#components/talks/wayOver.js';
+import { LOOKS_AT } from './looks/readySets.js';
 import Study from './Study.jsx';
 import { askedAfter } from './talk/askedAfter.js';
 import StudySection from './StudySection.jsx';
@@ -51,6 +52,7 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
 ---
 
 <SiteLayout page={{ ...page, title: `Study: ${page.title}` }} address="/talks">
+  <script slot="head" is:inline src={LOOKS_AT} />
   <link slot="head" rel="expect" href="#film-waits" blocking="render" />
   <script slot="head" is:inline set:html={COMES} />
   <main id="main">

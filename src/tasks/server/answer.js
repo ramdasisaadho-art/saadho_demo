@@ -1,9 +1,11 @@
 import { sep } from 'node:path';
 import { MOST_PICTURE, NO_PICTURE, TOO_LARGE } from '../pictureRules.js';
 import { CHANGED } from '../waits.js';
-import { Refused, tasksIn } from './files.js';
+import { tasksIn } from './files.js';
 import { tasksFolder } from './folder.js';
+import { looksIn } from './looks.js';
 import { partsKnown } from './parts.js';
+import { Refused } from './writing.js';
 
 /*
   The board's own small address on the dev server, /tasks/api: the page reads the tasks here, and what is pressed or written
@@ -15,6 +17,9 @@ import { partsKnown } from './parts.js';
     GET  /tasks/api/references/<file>
     GET  /tasks/api/stills           the small pictures of components there are: { stills: { 'play-button/strings': when it was made } }
     GET  /tasks/api/stills/<piece>/<version>
+    GET  /tasks/api/looks            { looks }: those kept in the studies (looks.js)
+    GET  /tasks/api/looks.js         the same as a script, for the head of a study page: they are there before anything is drawn
+    POST /tasks/api/looks            one change to them (looks.js, change); answers as GET, with the look's name
     POST /tasks/api/change           one change (files.js, change); answers as `all`, with the task's name
     POST /tasks/api/references       a picture of an idea, itself the body: ?task=…&file=leaf.jpg&says=…, or ?part=…&title=… for a task
 */
@@ -91,6 +96,7 @@ export function taskServer() {
     configureServer(server) {
       const folder = tasksFolder(server.config.root);
       const tasks = tasksIn(folder, { isKnown: partsKnown(server.config.root) });
+      const looks = looksIn(folder);
       // In a worktree it is outside of what is watched
       if (!folder.startsWith(server.config.root + sep)) server.watcher.add(folder);
 
@@ -107,6 +113,9 @@ export function taskServer() {
           if (!picture) throw new Refused('There is no such picture.', 404);
           return picture;
         }
+        if (asked === 'GET looks') return looks.all();
+        if (asked === 'GET looks.js') return { type: 'text/javascript; charset=utf-8', bytes: looks.script() };
+        if (asked === 'POST looks') return { name: looks.change(await bodyOf(req)), ...looks.all() };
         if (asked === 'POST change') {
           const name = tasks.change(await bodyOf(req));
           return { name, ...(await tasks.all()) };

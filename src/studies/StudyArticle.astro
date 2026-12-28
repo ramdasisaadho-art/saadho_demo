@@ -7,6 +7,7 @@ import StudyBold from './article/StudyBold.astro';
 import StudyQuote from './article/StudyQuote.astro';
 import StudyPartName from './article/StudyPartName.astro';
 import StudySmallName from './article/StudySmallName.astro';
+import { LOOKS_AT } from './looks/readySets.js';
 import { LOOKS_FIRST } from './article/article.js';
 import StudyLeantOn from './article/underline/StudyLeantOn.astro';
 import StudyLink from './article/underline/StudyLink.astro';
@@ -55,6 +56,7 @@ const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
   tags={{ Quote: StudyQuote, strong: StudyBold, h2: StudyPartName, h3: StudySmallName, em: StudyLeantOn, a: StudyLink }}
   base="/study/articles"
 >
+  <script slot="head" is:inline src={LOOKS_AT} />
   <script slot="head" is:inline set:html={LOOKS_FIRST} />
   {place && <style slot="head" is:inline set:html={`:root{${place}}`} />}
   {picture?.width < picture?.height && <script slot="head" is:inline set:html={UPRIGHT} />}

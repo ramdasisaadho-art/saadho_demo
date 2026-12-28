@@ -1,6 +1,6 @@
 import { OWN_SET, setNamed } from './icons/sets.js';
 import { onStudyPage } from './place.js';
-import { choicesOf } from './readySets.js';
+import { choicesOf, kindOf } from './looks/readySets.js';
 
 /*
   What goes along as one follows a link from a study page.
@@ -30,7 +30,7 @@ function onward(link, pages) {
   }
   const list = listOf(url.pathname);
   if (list && here.pathname.startsWith(`/study/${list}`)) {
-    for (const [key, value] of chosen) if (!OF_THE_TALK.includes(key)) add(key, value);
+    for (const [key, value] of chosen) if (!OF_THE_TALK.includes(key) && (key !== 'set' || kindOf(url.pathname) === kindOf(here.pathname))) add(key, value);
   }
   return url.href === link.href ? undefined : url.href;
 }

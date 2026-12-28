@@ -1,5 +1,5 @@
 import { Quotation } from '#components/Quotation.jsx';
-import { asksOf, setsAt } from '../readySets.js';
+import { asksOf, setsAt } from '../looks/readySets.js';
 
 /** The parts of an article's page that can be exchanged, each with what the page has. What a design of one is given: ArticlePart.jsx. */
 export const article = {
@@ -59,12 +59,17 @@ export const OWN = Object.fromEntries(Object.entries(article.parts).map(([part, 
 /** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. (A quotation is drawn by its design; the sheets only have to know of one in the margin.) */
 export const LOOKS = ['head', 'end', 'headings', 'between', 'letters', 'quote'];
 
-const SETS = Object.fromEntries(setsAt('/articles/any').map((set) => [set.name, asksOf(set)]));
+/** (The owner's own aren't known here, but by the script before this one: LOOKS_AT) */
+const KIND = '/articles/';
+const SETS = Object.fromEntries(setsAt(`${KIND}any`).map((set) => [set.name, asksOf(set)]));
 
 /** For the head of the page: what the address asks for is there before anything is drawn, so that the photo that comes over finds its place. */
 export const LOOKS_FIRST = `{
   const asked = new URLSearchParams(location.search);
-  const set = ${JSON.stringify(SETS)}[asked.get('set')];
+  const named = asked.get('set');
+  const yours = window.saadhoLooks?.['${KIND}'] ?? [];
+  const mine = yours.find((look) => look.name === named) ?? yours.find((look) => look.was?.includes(named));
+  const set = ${JSON.stringify(SETS)}[named] ?? (mine && Object.fromEntries(new URLSearchParams(mine.asks)));
   for (const [part, own] of ${JSON.stringify(LOOKS.map((part) => [part, OWN[part]]))}) {
     const name = asked.get(part) ?? set?.[part];
     if (name && name !== own) document.documentElement.setAttribute('data-article-' + part, name);
