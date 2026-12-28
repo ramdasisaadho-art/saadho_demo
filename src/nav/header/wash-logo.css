@@ -1,0 +1,84 @@
+/* The header's logo turning from clay to cream and back (WashLogo.jsx): 900 ms in all.
+   There are no keyframes: what lies under it is one number, --night, everything below is worked out from it, and
+   transitions carry each part from one state to the other. So a header that changes its mind half way turns the
+   ripple round where it is. */
+.wash-logo {
+  --night: var(--logo-on-dark, 0);
+  /* With the header's words and its glass, which may wait for a sheet to fold up or the menu to spread */
+  --start: var(--tone-delay, 0ms);
+  /* From the drop to its first wave, and from that to the second: 60 ms */
+  --wave-gap: calc(2 * var(--stagger));
+  /* The drop and each wave settle in this time, so that the last one, two gaps behind, comes to rest as the gold
+     leaves the last letter */
+  --return: calc(var(--dur-bloom) - 2 * var(--wave-gap));
+}
+
+/* One picture, before the letters are cut out of it (WashLogo.jsx says why) */
+.wash-logo__paint {
+  isolation: isolate;
+}
+
+/* Under both inks, a warm gold-brown that can be read on dark and on light: it is what one sees of a letter that the
+   old ink has left and the new one hasn't reached */
+.wash-logo__ground {
+  fill: color-mix(in srgb, var(--clay-500) 58%, var(--pigment-gold));
+}
+
+/* An ink is a circle round the drop that grows over all the letters, a rim of gold in front. The one that leaves
+   fades much sooner than it shrinks, and isn't seen drawing back. */
+.wash-logo__ink {
+  --present: calc(1 - var(--night));
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(var(--present) * var(--motion)));
+  opacity: var(--present);
+  transition:
+    transform var(--dur-bloom) linear var(--start),
+    opacity var(--dur-draw) var(--ease-tone) var(--start);
+}
+
+.wash-logo__ink--cream {
+  --present: var(--night);
+}
+
+/* A fine line inside the letters' edge takes the new colour first, as quickly as the header's words: it keeps the
+   letters clear for the moment in which the glass is as bright as the old ink */
+.wash-logo__edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--on-dark) calc(100% * var(--night)), var(--clay-600));
+  stroke-width: 3.2;
+  transition: stroke var(--dur-go) var(--ease-icon) var(--start);
+}
+
+/* The drop, then its two waves. `translate` and `transform` move each by the same way in opposite directions, so at
+   rest they cancel out and it stands where it is drawn. `transform` is the quicker: between the two it goes up on
+   the way to dark, down on the way to light, and comes back. */
+.wash-logo__mark {
+  --lift: calc(9px * var(--motion) * var(--night));
+  --wait: var(--start);
+  translate: 0 var(--lift);
+  transform: translateY(calc(-1 * var(--lift)));
+  transition:
+    translate var(--return) var(--ease-tone) var(--wait),
+    transform var(--dur-release) var(--ease-tone) var(--wait);
+}
+
+.wash-logo__mark--upper {
+  --wait: calc(var(--start) + var(--wave-gap));
+}
+
+.wash-logo__mark--lower {
+  --wait: calc(var(--start) + 2 * var(--wave-gap));
+}
+
+/* Reduced motion: no ripple. The letters are one colour, the link's own, which fades with the header's words. */
+@media (prefers-reduced-motion: reduce) {
+  .wash-logo__ground {
+    fill: currentColor;
+  }
+
+  .wash-logo__ink,
+  .wash-logo__edge {
+    display: none;
+  }
+}

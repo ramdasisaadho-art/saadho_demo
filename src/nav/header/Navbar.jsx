@@ -13,10 +13,11 @@ import { AccountMenu } from './AccountMenu.jsx';
 import { SignInMenu } from './SignInMenu.jsx';
 import { MenuButton } from './MenuButton.jsx';
 import { PulseEcho } from './PulseEcho.jsx';
+import { WashLogo } from './WashLogo.jsx';
 import './navbar.css';
 
 /**
- * A still header. Nothing moves; only light changes.
+ * A still header. Only light changes, and in the logo the new colour spreads as a ripple (WashLogo).
  *
  * Laptop: logo · the section links · Donate · Sign in (or, once signed in, your circle), always in place.
  * Phone:  logo · Sign in (or your circle) · ☰, always (after scrolling, the bottom bar rises
@@ -153,7 +154,7 @@ export function Navbar({
       <div className="nav__ripple" aria-hidden="true" />
       <div ref={rowRef} className="container nav__inner">
         <a ref={logo} className="nav__logo" href="/" aria-label="Saadho home">
-          <Logo />
+          <WashLogo />
           {echoes?.logo && (
             <PulseEcho style={echoes.logo}>
               <Logo />

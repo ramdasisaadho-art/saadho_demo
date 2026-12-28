@@ -1,0 +1,52 @@
+.logo-sample {
+  --fade: var(--dur-quick) var(--ease-tone);
+  display: grid;
+  place-items: center;
+  width: min(320px, 85vw);
+  min-height: 144px;
+  padding: var(--tap);
+  border-radius: var(--r-md);
+  color: var(--clay-600);
+  background-color: var(--paper-painted);
+  transition: color var(--fade), background-color var(--fade);
+}
+
+.logo-sample[data-dark='true'] {
+  --logo-on-dark: 1;
+  color: var(--on-dark);
+  background-color: var(--night-painted);
+}
+
+/* Stand in for the sky and paper scrolling under the header. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-sample[data-ripple='true'] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .logo-sample[data-ripple='true']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -220%;
+    background: linear-gradient(
+      var(--night-painted) 31%,
+      color-mix(in srgb, var(--night-painted) 75%, var(--valley-rose)) 41%,
+      color-mix(in srgb, var(--valley-rose) 85%, var(--night-painted)) 51%,
+      var(--paper-dawn) 62%,
+      var(--paper-painted) 69%
+    );
+    transform: translateY(calc(-68.75% * var(--motion)));
+    transition: transform var(--dur-unfold) var(--ease-calm);
+  }
+
+  .logo-sample[data-ripple='true'][data-dark='true']::before {
+    transform: translateY(0);
+  }
+}
+
+.logo-sample svg {
+  width: 100%;
+  height: auto;
+}

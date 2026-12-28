@@ -1,5 +1,5 @@
 /* =========================================================
-   Header shell (Navbar.jsx): still. Nothing moves; only light changes.
+   Header shell (Navbar.jsx): still. Only light changes; the logo's ripple is in wash-logo.css.
 
    .nav--light       over a dark surface (photo, dark sections): cream text
    .nav--glass       scrolled: a pane of glass behind the bar
@@ -319,6 +319,7 @@
 }
 
 .nav--light .nav__logo {
+  --logo-on-dark: 1;
   color: var(--on-dark);
 }
 
@@ -412,6 +413,7 @@
 }
 
 :root[data-nav-gives~='paper'] .nav:not(.nav--menu) .nav__logo {
+  --logo-on-dark: 0;
   color: var(--clay-600);
 }
 
