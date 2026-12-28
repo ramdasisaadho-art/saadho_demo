@@ -5,7 +5,7 @@ import { LampEnd } from './LampEnd.jsx';
 import { LineEnd } from './LineEnd.jsx';
 import { RingEnd } from './RingEnd.jsx';
 
-const under = (End) => ({ slug, isHere, state, on, go }) => <UnderText End={End} slug={slug} isHere={isHere} />;
+const under = (End) => ({ slug, isHere }) => <UnderText End={End} slug={slug} isHere={isHere} />;
 
 export default {
   part: ['articles/end'],
