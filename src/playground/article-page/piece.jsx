@@ -8,13 +8,11 @@ export default {
     now: 'As it is on the site',
     plain: 'Only the words',
     walks: 'Short walks',
-    lamplight: 'By lamplight',
   },
   notes: {
     now: 'The page one reads on today, to compare the others with. Scroll through it as on the site; under “More about it” are four other articles, two of them in Hindi.',
     plain: 'Nothing but the text in one column: a trial of the place itself. It goes when the real styles come.',
     walks: 'You walk a little, rest, and walk on. There are no headings between the paragraphs: each part is known by its first words, in clay, and a stroke of the brush is the pause before the next. A quotation or a photo stands where such a stroke would. Watch the strokes being drawn as you come to them.',
-    lamplight: 'Evening. Large pale letters on a warm dark ground, and one lesson after another comes into the light as you scroll. What is important isn’t bold, only warmer. Go to the very end: a small lamp burns over the blessing, and then the night turns back into paper.',
   },
   uses: { now: '/articles/profound-life-lessons-i-learnt-from-the-ocean' },
   on: ['paper'],
