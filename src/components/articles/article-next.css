@@ -1,5 +1,7 @@
 /* What comes after an article (ArticleNext.jsx) */
 .article-next {
+  /* The letters of the article's text, whose edge the rows keep (article-text.css) */
+  --type-body-size: var(--type-read-size);
   --words-w: min(100%, var(--measure));
   --part-space: var(--section-y);
   padding-bottom: var(--section-y-half);
