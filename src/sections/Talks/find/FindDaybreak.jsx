@@ -223,16 +223,13 @@ FindDaybreak.takesTurns = true;
 FindDaybreak.takesBarSearch = true;
 
 /** The page's h1 is the name of what is on show (that of a place one has left is hidden with it). A
-    long one is set smaller. said: what is read aloud in its place */
+    long one is set smaller. said: what is read aloud in its place.
+    Its name arrives by itself as the page opens: the title around it gives way to a search */
 function Title({ is, said, className, children }) {
   const Tag = is ? 'h1' : 'h2';
   return <Tag className={cx(className, children.length > 16 ? 't-title' : 't-display')} tabIndex={-1}>
-    {said ? (
-      <>
-        <span aria-hidden="true">{children}</span>
-        <span className="visually-hidden">{said}</span>
-      </>
-    ) : children}
+    <span className="find-daybreak__name" aria-hidden={said ? true : undefined}>{children}</span>
+    {said && <span className="visually-hidden">{said}</span>}
   </Tag>;
 }
 

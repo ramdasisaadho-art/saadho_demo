@@ -17,6 +17,16 @@
   color: var(--ink-2);
 }
 
+/* As the page opens (find-daybreak.css). Only its light: what opens from it is placed by the list, and lies over it */
+.talks__count:not(:has([data-open])) {
+  animation: var(--opens-lit, none) var(--dur-slow) var(--ease-tone) var(--count-at, 0s) backwards;
+}
+
+/* Another list than the page opened with comes by its own light */
+[data-turned]:not([data-turns]) .talks__list {
+  --opens: none;
+}
+
 /* What stands at the line's end: the way back to everything, and the head's own */
 .talks__end {
   display: flex;
