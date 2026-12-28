@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cutBy } from '#lib/coverSizes.js';
 import { cx } from '#lib/cx.js';
+import { arrives } from '#components/arrive/arrives.js';
 import { Photo } from '#components/Photo.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -9,6 +10,9 @@ import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { GalleryStatus } from './GalleryStatus.jsx';
 import { useCentre } from './useCentre.js';
 import './gallery-cards.css';
+
+/** So many cards, at most, come one after another: no more are in sight, and one swiped to is there. */
+const IN_SIGHT = 3;
 
 /** How wide a card's photograph is drawn: --card-w, which it fills at 5 to 6 (gallery-cards.css). On a phone, less than its fine pixels could show. */
 const sizesOf = (photo) => {
@@ -31,6 +35,8 @@ const sizesOf = (photo) => {
  * runs while it moves; where the browser has none, the card at the centre is full size and the
  * rest smaller. Reduced motion: nothing grows, and the row jumps rather than glides.
  *
+ * As one scrolls down to it the row rises a little, and its cards come up by their light from the left (arrives).
+ *
  * With a `backdrop` the section stands on the dawn's paper and the painting lies along its foot
  * (Section's `foot`); without, on the night, or on another surface alone when `surface` says
  * so (the page's paper, the cream the painted footer's valley is painted on).
@@ -50,10 +56,11 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
   return (
     <Section id={id} surface={surface} column={false} foot={backdrop} className={cx('gallery-cards', backdrop && 'gallery-cards--painted')}>
       <SectionHead align="center" id={id} eyebrow={eyebrow} title={title} intro={intro} />
-      <div className="gallery-cards__gallery">
+      <div ref={arrives} className="gallery-cards__gallery">
         <ol
           ref={row}
           className="gallery-cards__row no-bar"
+          data-rises
           data-nav="picture"
           tabIndex={alone ? undefined : 0}
           onKeyDown={alone ? undefined : onKeyDown}
@@ -67,9 +74,10 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
               ref={(el) => (items.current[i] = el)}
               className={cx('gallery-cards__item', i === at && 'is-centre')}
               style={{ '--away': i - at }}
+              data-lights={Math.min(i, IN_SIGHT)}
               onClick={i === at ? undefined : () => goTo(i)}
             >
-              <figure className="gallery-cards__card">
+              <figure className="gallery-cards__card" style={{ '--tint': photo.tint }}>
                 <Photo className="gallery-cards__photo" photo={photo} sizes={sizesOf(photo)} />
                 {/* Read with its photo; the cards carry no words on them */}
                 {photo.caption && <figcaption className="visually-hidden">{photo.caption}</figcaption>}

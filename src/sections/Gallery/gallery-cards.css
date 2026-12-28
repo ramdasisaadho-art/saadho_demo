@@ -81,7 +81,8 @@
   pointer-events: auto;
   overflow: hidden;
   border-radius: var(--r-md);
-  background: var(--night-deep);
+  /* Its photograph's own calm colour, until that is there */
+  background: var(--tint, var(--night-deep));
   border: 1px solid var(--photo-edge);
   /* Grows from its middle, so the cards stand on one line as they grow */
   transform-origin: 50% 50%;
