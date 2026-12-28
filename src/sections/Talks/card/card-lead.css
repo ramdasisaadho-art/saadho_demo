@@ -39,7 +39,7 @@
   }
 
   .card-lead .face-rises__slot {
-    margin-top: 14px;
+    margin-top: var(--section-text-gap);
   }
 
   /* As much is left under them as over them */
@@ -80,6 +80,7 @@
   /* What is asked is a step larger than among the others */
   .card-lead .face-rises {
     --type-statement-s-size: var(--type-highlight-size);
+    --type-statement-s-lh: var(--type-highlight-lh);
     --type-body-s-size: var(--type-body-size);
     --type-body-s-lh: var(--type-body-lh);
     --first-lines: 4;
@@ -102,8 +103,8 @@
 /* Room for a larger title */
 @container (min-width: 780px) {
   .card-lead .face__title {
-    --type-heading-size: var(--type-statement-l-size);
-    --type-heading-lh: var(--type-statement-l-lh);
+    --type-heading-size: var(--type-heading-l-size);
+    --type-heading-lh: var(--type-heading-l-lh);
   }
 }
 
