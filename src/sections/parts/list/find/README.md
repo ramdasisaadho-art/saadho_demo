@@ -65,8 +65,11 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
   everything). A topic that no place names stands in the first.
 - `TopBar`: the way back and the search, over what is open; given children, its name between them.
   `SubjectWords`: subjects as words in a picture. `EveryWord`: "Every subject", to be pressed.
-- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. Its
-  rows lie over the list, as wide as the nearest positioned element.
+- `QuietWays`, given to `list(…)`: "Language, length", and the reader's saved talks (`SavedWord`), on the count's line. The
+  word becomes the head of a paper that grows out of it over the list, and folds back into it (`useGrowsFromWord` has the numbers, quiet-ways.css the
+  movement: one clip, and a shadow scaled with it). On a phone that is as wide as the list, the nearest positioned element, and what else is to be
+  read on the line has the class `quiet-ways-beside`.
+- `Ways`: the language and the length, a row of a few words each. One light lies behind the chosen word and glides to the next (`useLightGlides`), here and in the pill.
 - `Ways` with `plain`: the language and the length as plain words, nothing marked while nothing is chosen (`PlainWay`). `--way-gap` is the
   room between two words, `--way-name` the width of a name that stands in a column.
 - `BrushLine` (`src/components/icons`): the brush's line under a word, drawn as one is near it. What it stands in says `--near: 1`.
