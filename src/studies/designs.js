@@ -1,4 +1,5 @@
 import { ArticlesList } from '#sections/Articles/ArticlesList.jsx';
+import { ArticlesCards } from './articles/ArticlesCards.jsx';
 import { ProgramClosing } from '#sections/Closing/ProgramClosing.jsx';
 import { FaqAsk } from '#sections/Faq/FaqAsk.jsx';
 import { FlowScenes } from '#sections/Flow/FlowScenes.jsx';
@@ -269,7 +270,10 @@ export const STUDIES = {
     },
   },
   // The page of the articles, whole: its head and its list. What each is given is said in src/sections/Articles/ArticlesList.jsx
-  articles: {},
+  articles: {
+    // As a blog's main page: the newest article large, its photo beside its words, and all others under it as cards, three in a row
+    cards: [ArticlesCards],
+  },
   flow: {
     // The night in its painted scenes, a painting glowing by each moment; its dawn a sunrise to
     // scroll through (rising); or that with every scene on one side, right of its words (beside)
