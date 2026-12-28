@@ -47,6 +47,14 @@ export const PAGES = {
       signs: { name: 'YouTube, WhatsApp and other icons', about: 'In the footer, and in the share menu.', at: '.footer-links__social' },
     },
   },
+  articles: {
+    name: 'Articles',
+    address: '/articles',
+    isAt: /^\/articles/,
+    parts: {
+      cards: { name: 'The articles', about: 'How the articles stand on their page, and how each comes as one scrolls.', at: '#articles ul', study: 'articles' },
+    },
+  },
   satsang: {
     name: 'Satsang',
     address: '/satsang',
