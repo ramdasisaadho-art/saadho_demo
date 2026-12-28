@@ -38,10 +38,9 @@
   --sentence-lit: 1;
 }
 
-/* Among all that is said (Said.jsx) the one in sight goes with the light by itself, and into full ink; the rest are at once as they will be (skies.css) */
+/* Among all that is said (Said.jsx) those in sight go softly into full ink; the rest are at once as they will be */
 .sentence[data-in-sight] {
   transition:
-    var(--light-turns),
     --sentence-full var(--dur-bloom) var(--ease-tone),
     --sentence-lit var(--sentence-goes) var(--ease-tone);
 }

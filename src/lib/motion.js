@@ -59,6 +59,9 @@ export function onceDone(over, act) {
   };
 }
 
+/** Once the browser has drawn what was changed just now. */
+export const drawn = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+
 /** Whether someone has asked for reduced motion (for motion run from script; in React, useReducedMotion of hooks.js). */
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

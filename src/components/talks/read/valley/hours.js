@@ -21,14 +21,16 @@ const RESTS = 0.6;
 const LEAST = 0.35;
 
 /** The moments there are paintings of. */
-export const MOMENTS = ['day', 'late', 'rose', 'violet', 'night'];
+const MOMENTS = ['day', 'late', 'rose', 'violet', 'night'];
 
 /** From this hour on it is dark enough for a lamp, a moon and stars. */
 export const DARK = 0.6;
 
-/** What is read over it goes along, in a light of its own for each moment (sheet/skies.css): from when on that is. At the third, ink and
-    cream are read equally well on the ground: up to there the words are dark, and after it light. */
-const LIGHTS = { late: 0.08, rose: 0.26, violet: 0.52, night: 0.815 };
+/** From this hour on what is read over it is cream, and before it ink (sheet/skies.css): on the ground there is just then, both are read equally well. */
+const TURNS = 0.5;
+/** What isn't there is there by so little that nobody sees it. Were it hidden, or at nothing, the browser would let go of what it has drawn of it,
+    and have it to do again in the midst of the evening: a blink. */
+const UNSEEN = 0.002;
 
 /**
  * The evenings there are. For each plane: the moments it goes through, and by when it has come to each. The further apart two of them are, the
@@ -38,6 +40,7 @@ const LIGHTS = { late: 0.08, rose: 0.26, violet: 0.52, night: 0.815 };
  *           passes through the blue hour too: straight from the rose it would turn brown on its way
  *   whole   through all of them, for a hand that leads it
  *   still   reduced motion: through the blue hour alone, for from cream straight to midnight all would be grey. Nothing travels
+ * turns: the hour at which what is read over it turns from ink to cream
  * joins: so far before and after a moment two passages run into each other, the one losing its pace as the other gains it
  */
 export const EVENINGS = {
@@ -53,7 +56,7 @@ export const EVENINGS = {
     land: { late: 0.066, rose: 0.36, violet: 0.7, night: 0.98 },
     joins: 0.035,
   }),
-  still: evening({ sky: { violet: 0.5, night: 1 }, peaks: { violet: 0.5, night: 1 }, land: { violet: 0.5, night: 1 }, joins: 0, drifts: 0 }),
+  still: evening({ sky: { violet: 0.5, night: 1 }, peaks: { violet: 0.5, night: 1 }, land: { violet: 0.5, night: 1 }, joins: 0, drifts: 0, turns: 0.35 }),
 };
 
 /**
@@ -62,11 +65,10 @@ export const EVENINGS = {
  *   planes                { sky, peaks, land }: the moments each goes through, the day first
  *   moments               all of those, in their order
  *   names                 all that changes: ground-rose …, day-sky, rose-sky …, clouds
- *   styleAt(name, hour)   how one of them stands at an hour. What isn't there is hidden, and takes no memory
- *   groundAt(hour, grounds)  the ground at an hour, of the grounds of all the sky's moments: [red, green, blue] each
- *   neededAt(moment)      the hour from which its paintings are needed
+ *   styleAt(name, hour)   how one of them stands at an hour
+ *   turns                 as above
  */
-function evening({ joins, drifts = 0.62, ...byPlane }) {
+function evening({ joins, drifts = 0.62, turns = TURNS, ...byPlane }) {
   const ways = Object.fromEntries(Object.entries(byPlane).map(([plane, by]) => [plane, passages({ day: 0, ...by }, joins)]));
   const planes = Object.fromEntries(Object.entries(ways).map(([plane, way]) => [plane, way.moments]));
   const much = Object.fromEntries([
@@ -79,15 +81,13 @@ function evening({ joins, drifts = 0.62, ...byPlane }) {
     names: [...Object.keys(much), 'clouds'],
     styleAt(name, hour) {
       if (name === 'clouds') return { translate: `${round(drifts * hour)}% 0` };
-      const opacity = round(much[name](hour));
-      return { opacity, visibility: opacity ? 'visible' : 'hidden' };
+      return { opacity: Math.max(UNSEEN, round(much[name](hour))) };
     },
-    groundAt: (hour, grounds) => grounds.reduce((under, ground, n) => under.map((v, i) => v + (ground[i] - v) * ways.sky.comes(planes.sky[n], hour))),
-    neededAt: (moment) => Math.min(...Object.values(ways).filter((way) => way.moments.includes(moment)).map((way) => way.beginsAt(moment))),
+    turns,
   };
 }
 
-/** One plane's way through its moments: { moments, beginsAt(moment), comes(moment, hour), goes(moment, hour): how far it has, 0 to 1 }. */
+/** One plane's way through its moments: { moments, comes(moment, hour), goes(moment, hour): how far it has, 0 to 1 }. */
 function passages(by, joins) {
   const moments = Object.keys(by);
   const last = moments.at(-1);
@@ -97,7 +97,6 @@ function passages(by, joins) {
   const wholeAt = (moment) => by[moment] + (moment === last ? 0 : joins);
   return {
     moments,
-    beginsAt,
     // At both ends of the evening it is the way that is soft (wayOf), and the passage hardly so
     comes(moment, hour) {
       if (moment === 'day') return 1;
@@ -138,8 +137,7 @@ const NIGHT = 0.985;
  * The way from one hour to another in time. It sets out with the `pace` it has (hours in a millisecond), so that to who presses twice the
  * light turns, and doesn't jump; and it arrives slowly. whole: how long all of it would take, ms, if not as above
  *
- * Returns { lasts: ms; at(t), paceAt(t): after so many ms; when(hour): how many ms until it passes there; lights: [{ light, at: ms }],
- * those it comes through (LIGHTS) }
+ * Returns { lasts: ms; at(t), paceAt(t): after so many ms; when(hour): how many ms until it passes there }
  */
 export function wayOf({ from: begins, pace = 0, to, whole = to > begins ? LASTS : BACK * LASTS }) {
   const from = to < begins && !pace ? Math.min(begins, NIGHT) : begins;
@@ -165,9 +163,8 @@ export function wayOf({ from: begins, pace = 0, to, whole = to > begins ? LASTS 
     while (t < lasts && !isPast(hour, t)) t += 16;
     return t;
   };
-  const lights = Object.entries(LIGHTS).flatMap(([light, hour], n) => (isPast(hour, 0) || !isPast(hour, lasts) ? [] : [{ light: to > from ? light : MOMENTS[n], at: when(hour) }]));
-  return { lasts, at, paceAt, when, lights };
+  return { lasts, at, paceAt, when };
 }
 
 /** The light it is read in at an hour. */
-export const lightAt = (hour) => MOMENTS.findLast((moment) => hour >= (LIGHTS[moment] ?? 0));
+export const lightAt = (hour) => (hour < TURNS ? 'day' : 'night');
