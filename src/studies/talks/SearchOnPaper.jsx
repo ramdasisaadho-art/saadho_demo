@@ -5,8 +5,8 @@ import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
-import { EveryWord } from '../find/EveryWord.jsx';
-import { Ways } from '../find/Ways.jsx';
+import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
+import { Ways } from '#sections/Talks/find/Ways.jsx';
 import './search-on-paper.css';
 
 // If it can't be fetched, the words say so
@@ -22,9 +22,6 @@ export function useFinds(isOpen) {
   return [Found, fetchFound];
 }
 
-/* TODO(code, low): no page of the site has this any more, only studies and the playground. The same is true of SearchPaperFound.jsx, useArrowKeys.js and usePaperRoom() here, of ../find/{PlaceLines, PlaceWords,
-   SearchNight, TagsPlaces}.jsx, useRoomOpens.js and useRowTurns.js, and of ../found/FoundTalk.jsx. Move them, with their CSS, to studies/talks (roomUnder and useHeldPage stay):
-   who works on the site then reads only what the site has. */
 /** Where there is room for a fourth talk. */
 const TALL = '(min-width: 600px) and (min-height: 700px)';
 

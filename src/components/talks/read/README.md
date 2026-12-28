@@ -44,6 +44,7 @@ word's the same way (`sheet/useWordLight.js`).
   The play button has its own icon study (`?reader=clay-seal`). The earlier `?read=clay-seal` link also works.
   The opening and its gold bead follow the talk together. The bead rests there on pause, and the strokes meet briefly
   in a square when the talk ends. The button's size and colours are in `play-ring.css`, the drawing's motion in `open-circle.css`.
+  The first drawing of it, a fine line with a bead, is the study `dusk`'s (`src/studies/talk/FineRing.jsx`).
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
 - `ToNow` (`src/studies/talk/`, as `useInSight` is: no design on the page needs them now), the way back to what is being said, `<ToNow isOn={isAway} words={words} page={page} onClick={back} />`. It stands
@@ -102,8 +103,8 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
   looked for, the other language, the keyboard. It hands the keyboard on, and takes it back from YouTube's player
   (`useKeysBack.js`). `comes`: who comes from a search finds it open.
 - `<ReadingSheet reading={reading}>`: the sheet. In it the design puts an empty box where the film is to lie
-  (`ref={reading.place}`), and `Hold`, `Find`, `Other`, `ToNow`, `Leave`: play and pause, the field that finds, the other
-  language, the ways back.
+  (`ref={reading.place}`), and `Hold`, `Other`, `ToNow`, `Leave`: play and pause, the other language, the ways back. The field that
+  finds is `FindIn`, as `Room` has it; the playground's `reading/Find.jsx` is the word that opens it with it.
 - **There is one play button.** While the film is lifted its own sign, and what it says in its corner, are gone (`--sign-light`,
   `reading-sheet.css`). And as it begins its picture comes slowly out of the still (`--film-waits`, `--film-comes`).
 - What has the class `reading__hand` goes to rest while he speaks and nothing is touched (`useHandAtRest.js`), and comes back with
@@ -115,6 +116,11 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
 third of a second, for halfway there nothing can be read. So what is drawn on it takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and
 has no `transition: color` of its own, which would lag behind: how lit or how near a thing is, is a number, and that has the transition
 (`sentence.css`, `room.css`).
+
+What takes such a colour from the sheet is styled anew at every picture while it turns. A talk has up to a thousand sentences, so they don't:
+those in sight turn each by itself (`data-in-sight`, `sheet/Said.jsx`), and the rest are at once as they will be. What turns on the sheet has
+therefore to be named for the words too (`skies.css`, As they are used), or it reaches all of them again. And whatever stands beside each
+sentence, as its time does, is there only for those: seen or not, the browser goes through it at every picture.
 
 ### The room
 

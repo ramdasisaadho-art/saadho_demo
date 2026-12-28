@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { inOrder, talksForPage, textForSearch, transcriptsInOrder } from '#lib/talks/load.js';
 import { makeSaid } from '#lib/talks/said.js';
 import { LINES_IN_PIECE, saidPieces } from '#lib/talks/saidPieces.js';
-import { readLine } from '#lib/talks/transcript.js';
+import { readLine } from '#lib/talks/saidLine.js';
 
 /** A search over transcripts made up here, and the pieces it fetched. */
 function saying(transcripts) {

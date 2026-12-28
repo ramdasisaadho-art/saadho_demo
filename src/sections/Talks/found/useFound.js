@@ -1,37 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { fetched } from '#lib/fetched.js';
 import { passes } from '#lib/talks/filters.js';
 import { byKind, onlyIn, surer, together } from '#lib/talks/places.js';
-import { makeSearch } from '#lib/talks/search.js';
-
-// TODO(perf, mid): the search is made (makeSearch, 10 to 18 ms) and given its texts (addText, 25 to 31 ms) only after the first letters, in the same
-// breath as the list is drawn: about 60 ms on a fast laptop, perhaps 300 on a phone (a guess). The files are there sooner: `wake` in useTalksPage.js
-// fetches them as the field is touched. Make both there, in idle time (requestIdleCallback, or a timer in Safari), one after the other.
-/* The search (lib/talks/search.js), made once from what it needs, and what is said (said.js) */
-let search = null;
-let said = null;
-
-async function wakeSearch(topics) {
-  const [talks, tags] = await Promise.all([fetched('/talks/list.json'), fetched('/talks/subjects.json')]);
-  search ??= makeSearch({ talks, topics, tags });
-  return search;
-}
-
-/** The questions and summaries, in the search too: Map(id → { questions, summary }). */
-let texts = null;
-async function wakeTexts() {
-  const all = await fetched('/talks/texts.json');
-  if (!texts) {
-    search.addText(all);
-    texts = new Map(all.map((text) => [text.id, text]));
-  }
-}
-
-async function searchSaid(words) {
-  const { makeSaid } = await import('#lib/talks/said.js');
-  said ??= makeSaid((piece) => fetched(`/talks/said/${piece}.json`));
-  return said(words, search.fits);
-}
+import { searchSaid, textOf, wakeSearch, wakeTexts } from './ready.js';
 
 /** How many talks two answers have together. */
 const countOf = ([found, heard]) => together(found.talks, heard.talks).counts.all;
@@ -64,7 +34,7 @@ export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, i
     if (!talks) return;
     let here = true;
 
-    async function put(answered) {
+    async function put(search, answered) {
       const [found, heard] = surer(search.find(asked, chosen), answered);
       const isIn = new Set(talks.filter((talk) => passes(talk, chosen)).map(({ id }) => id));
       const heardIn = heard.talks.filter(({ id }) => isIn.has(id));
@@ -77,7 +47,7 @@ export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, i
         some.map(async ({ id, places }) => ({
           id,
           places: await Promise.all(places.map(async (place) => (place.kind === 'said' ? { ...place, ...(await heard.read(id)), read: (n) => heard.read(id, n) } : place))),
-          text: texts?.get(id) ?? {},
+          text: textOf(id),
         })),
       );
       const led = Object.fromEntries(Object.entries(groups).map(([one, talks]) => [one, talks.length]));
@@ -87,11 +57,12 @@ export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, i
     }
 
     // Without a connection what is written still stands
-    const putAll = (heard) => put(heard).catch(() => put(SILENCE));
+    const putAll = (search, heard) => put(search, heard).catch(() => put(search, SILENCE));
 
     async function look() {
+      let search;
       try {
-        await wakeSearch(topics);
+        search = await wakeSearch(topics);
       } catch {
         if (here) setAnswer({ asked, failed: true });
         return;
@@ -99,8 +70,8 @@ export function useFound(asked, { talks, topics, chosen, narrowed, kind, most, i
       const both = Promise.all([inFilms ? searchSaid(asked).catch(() => SILENCE) : SILENCE, wakeTexts().catch(() => {})]);
       const inTime = await Promise.race([both, new Promise((late) => setTimeout(late, PATIENCE))]);
       if (!here) return;
-      if (!inTime) await put(SILENCE);
-      if (here) await putAll((await both)[0]);
+      if (!inTime) await put(search, SILENCE);
+      if (here) await putAll(search, (await both)[0]);
     }
     const rest = setTimeout(look, last.current === asked ? 0 : REST);
     return () => {

@@ -4,7 +4,7 @@
      ink              the others, and what is pressed;  quiet: how much of it they have;  read: and how much all of them have, while someone
                       reads elsewhere or looks for a word
      sign, sign-lit   the one accent: the word he says, the ring at rest, a way back;  under the pointer
-     now              the light on what is being said;  wash: how much of one a word found has
+     wash             how much light a word found has behind it
      lamp, gold       the light round the play button, in which its stroke begins;  the bead on it
    There are five lights, the moments of the valley's evening (../valley/hours.js): data-sky (the sheet's `sky`) says which it is, and
    changes as the painting's ground does. What is written is seen through, so that it is as far from its ground all the way from one to
@@ -66,12 +66,6 @@
   initial-value: transparent;
 }
 
-@property --reading-now {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: transparent;
-}
-
 @property --reading-wash {
   syntax: '<percentage>';
   inherits: true;
@@ -82,98 +76,120 @@
 
 /* Day: the sheet the footer's valley is painted on, whatever the page's paper is. Lit 14 to 1, quiet 5.4 */
 :where([data-sky='day']) {
-  --reading-ground: var(--paper-painted);
-  --reading-lit: var(--ink);
-  --reading-ink: var(--ink);
-  --reading-quiet: 69%;
-  --reading-read: 89%;
-  --reading-sign: var(--clay-600);
-  --reading-sign-lit: var(--clay-700);
-  --reading-lamp: var(--ochre);
-  --reading-gold: var(--pigment-gold);
-  /* Morning light on the paper */
-  --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
-  --reading-wash: 9%;
+  --sky-ground: var(--paper-painted);
+  --sky-lit: var(--ink);
+  --sky-ink: var(--ink);
+  --sky-quiet: 69%;
+  --sky-read: 89%;
+  --sky-sign: var(--clay-600);
+  --sky-sign-lit: var(--clay-700);
+  --sky-lamp: var(--ochre);
+  --sky-gold: var(--pigment-gold);
+  --sky-wash: 9%;
 }
 
 /* Late light. Lit 12 to 8, quiet 8 to 5 */
 :where([data-sky='late']) {
-  --reading-ground: var(--valley-late);
-  --reading-lit: var(--ink);
-  --reading-ink: var(--ink);
-  --reading-quiet: 80%;
-  --reading-read: 92%;
-  --reading-sign: var(--clay-700);
-  --reading-sign-lit: var(--ink);
-  --reading-lamp: var(--pigment-gold);
-  --reading-gold: color-mix(in srgb, var(--pigment-gold) 76%, var(--clay-600));
-  --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
-  --reading-wash: 14%;
+  --sky-ground: var(--valley-late);
+  --sky-lit: var(--ink);
+  --sky-ink: var(--ink);
+  --sky-quiet: 80%;
+  --sky-read: 92%;
+  --sky-sign: var(--clay-700);
+  --sky-sign-lit: var(--ink);
+  --sky-lamp: var(--pigment-gold);
+  --sky-gold: color-mix(in srgb, var(--pigment-gold) 76%, var(--clay-600));
+  --sky-wash: 14%;
 }
 
 /* The rose hour: as dark as can be. Lit 8 to 4.3, quiet 7 to 4 */
 :where([data-sky='rose']) {
-  --reading-ground: var(--valley-rose);
-  --reading-lit: var(--shade);
-  --reading-ink: var(--shade);
-  --reading-quiet: 90%;
-  --reading-read: 100%;
-  --reading-sign: color-mix(in srgb, var(--clay-700) 40%, var(--shade));
-  --reading-sign-lit: var(--shade);
-  --reading-lamp: var(--ochre);
-  --reading-gold: color-mix(in srgb, var(--pigment-gold) 72%, var(--cream-light));
-  --reading-now: color-mix(in srgb, var(--pigment-gold) 30%, transparent);
-  --reading-wash: 18%;
+  --sky-ground: var(--valley-rose);
+  --sky-lit: var(--shade);
+  --sky-ink: var(--shade);
+  --sky-quiet: 90%;
+  --sky-read: 100%;
+  --sky-sign: color-mix(in srgb, var(--clay-700) 40%, var(--shade));
+  --sky-sign-lit: var(--shade);
+  --sky-lamp: var(--ochre);
+  --sky-gold: color-mix(in srgb, var(--pigment-gold) 72%, var(--cream-light));
+  --sky-wash: 18%;
 }
 
 /* ---------- Cream on the dark ---------- */
 
 /* The blue hour: as light as can be. Lit 4.3 to 11, quiet 3.5 to 8.5 */
 :where([data-sky='violet']) {
-  --reading-ground: var(--valley-violet);
-  --reading-lit: var(--cream-light);
-  --reading-ink: var(--on-dark);
-  --reading-quiet: 90%;
-  --reading-read: 100%;
-  --reading-sign: color-mix(in srgb, var(--pigment-gold) 35%, var(--cream-light));
-  --reading-sign-lit: var(--cream-light);
-  --reading-lamp: var(--ochre);
-  --reading-gold: var(--pigment-gold);
-  --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
-  --reading-wash: 10%;
+  --sky-ground: var(--valley-violet);
+  --sky-lit: var(--cream-light);
+  --sky-ink: var(--on-dark);
+  --sky-quiet: 90%;
+  --sky-read: 100%;
+  --sky-sign: color-mix(in srgb, var(--pigment-gold) 35%, var(--cream-light));
+  --sky-sign-lit: var(--cream-light);
+  --sky-lamp: var(--ochre);
+  --sky-gold: var(--pigment-gold);
+  --sky-wash: 10%;
 }
 
 /* Night. Lit 17 to 1, quiet 5.7 */
 :where([data-sky='night']) {
-  --reading-ground: var(--valley-night);
-  --reading-lit: var(--cream-light);
-  --reading-ink: var(--on-dark);
-  --reading-quiet: 57%;
-  --reading-read: 86%;
-  --reading-sign: var(--ochre);
-  --reading-sign-lit: var(--cream-light);
-  --reading-lamp: var(--ochre);
-  --reading-gold: var(--pigment-gold);
-  --reading-now: color-mix(in srgb, var(--ochre) 30%, transparent);
+  --sky-ground: var(--valley-night);
+  --sky-lit: var(--cream-light);
+  --sky-ink: var(--on-dark);
+  --sky-quiet: 57%;
+  --sky-read: 86%;
+  --sky-sign: var(--ochre);
+  --sky-sign-lit: var(--cream-light);
+  --sky-lamp: var(--ochre);
+  --sky-gold: var(--pigment-gold);
   /* A word found is gold, and needs none */
-  --reading-wash: 0%;
+  --sky-wash: 0%;
 }
 
-/* The names they are used by */
-:where([data-sky]) {
+/* ---------- As they are used ----------
+   What is drawn takes the short names. They are made from the colours as they turn (--reading-…), which go after the light's own (--sky-…).
+   His words are apart. What inherits a colour that turns is styled anew at each of its steps, sixty times a second, and a talk has up to a
+   thousand sentences: so the list of them has each light at once, and only the sentences in sight turn (data-in-sight: Said.jsx), each by itself
+   and in step with the sheet. Whatever turns on the sheet has to be named for the list too, or it reaches all of them again */
+
+:where([data-sky], .said, .sentence[data-in-sight]) {
+  --reading-ground: var(--sky-ground);
+  --reading-lit: var(--sky-lit);
+  --reading-ink: var(--sky-ink);
+  --reading-quiet: var(--sky-quiet);
+  --reading-read: var(--sky-read);
+  --reading-sign: var(--sky-sign);
+  --reading-sign-lit: var(--sky-sign-lit);
+  --reading-lamp: var(--sky-lamp);
+  --reading-gold: var(--sky-gold);
+  --reading-wash: var(--sky-wash);
   --ground: var(--reading-ground);
   --lit: var(--reading-lit);
   --quiet: color-mix(in srgb, var(--reading-ink) var(--reading-quiet), transparent);
   --read: color-mix(in srgb, var(--reading-ink) var(--reading-read), transparent);
   --sign: var(--reading-sign);
   --sign-lit: var(--reading-sign-lit);
-  --now: var(--reading-now);
-  /* From one light to the next: for the sheet's `transition` */
+}
+
+/* …and those by which the parts shared with the page know them (the field that finds, a word found) */
+:where([data-sky] > *, .said, .sentence[data-in-sight]) {
+  --clay-600: var(--sign);
+  --clay-700: var(--sign-lit);
+  --on-clay: var(--ground);
+  --ink: var(--lit);
+  --ink-3: var(--quiet);
+  --found-light: var(--reading-wash);
+}
+
+/* ---------- From one light to the next ----------
+   --light-turns is the `transition` of what turns: the sheet, and a sentence in sight */
+:where([data-sky]) {
   --turns: var(--dur-bloom) var(--ease-tone);
   --inks-turn: var(--turns);
   --light-turns:
-    --reading-ground var(--turns), --reading-wash var(--turns), --reading-now var(--turns), --reading-quiet var(--turns), --reading-read var(--turns), --reading-lamp var(--turns),
-    --reading-gold var(--turns), --reading-lit var(--inks-turn), --reading-ink var(--inks-turn), --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn);
+    --reading-ground var(--turns), --reading-lit var(--inks-turn), --reading-ink var(--inks-turn), --reading-quiet var(--turns), --reading-read var(--turns),
+    --reading-sign var(--inks-turn), --reading-sign-lit var(--inks-turn), --reading-lamp var(--turns), --reading-gold var(--turns), --reading-wash var(--turns);
 }
 
 /* Ink gives way to cream, and cream to ink, quickly: halfway there is nothing to be read. How much of it there is goes on as slowly as ever */
@@ -186,14 +202,4 @@
   :where([data-sky]) {
     --inks-turn: var(--dur-quick) var(--ease-tone);
   }
-}
-
-/* …and those by which the parts shared with the page know them (the field that finds, a word found) */
-:where([data-sky] > *) {
-  --clay-600: var(--sign);
-  --clay-700: var(--sign-lit);
-  --on-clay: var(--ground);
-  --ink: var(--lit);
-  --ink-3: var(--quiet);
-  --found-light: var(--reading-wash);
 }

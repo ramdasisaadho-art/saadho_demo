@@ -3,6 +3,7 @@ import { usePlaying } from '#components/talks/usePlaying.js';
 import { afterTransitions, onceDone } from '#lib/motion.js';
 import { beginsWith } from '#lib/talks/tell.js';
 import { useIsCut } from './useIsCut.js';
+import { whenSized } from './whenSized.js';
 
 /**
  * A talk's card of two faces, whichever way its closed one is drawn (FaceCard.jsx): its film, which is held while
@@ -77,10 +78,6 @@ export function useFace({ talk, goOn, isOpen: given, onTurn }) {
   return { talk, card, box, playing, door, doorOn, told, onward, says, isCut, isOpen, isTurning, turn, hold, film: { film, ...place, ...(!film.on && goOn) } };
 }
 
-// TODO(perf, mid): each card measures and then writes as it is made, so the next one's measuring lays the page out anew; and each has
-// a ResizeObserver of its own, as each useIsCut.js has: 848 parts observed at 206 cards. A window 20px narrower costs 95 ms at 200 cards, 454 on a
-// phone's width. One observer for all cards, which reads all that changed and then writes all in one frame, would do for both hooks;
-// or measure only as a card is pressed or neared, for --k, --x and --y are of use only then (not on the closed card: check the design's CSS).
 /** Where what moves goes to: the film onto what stands for it in the corner (.face__rest), told as how far (--x, --y)
     and how small (--k); and how far from the card's corner the words are that rise (--from-left, --from-top). Where
     all that is, is the design's CSS to say. */
@@ -88,19 +85,15 @@ function usePlaces(card) {
   useLayoutEffect(() => {
     const el = card.current;
     const [film, rest, words] = ['.face__film', '.face__rest', '.face-rises'].map((part) => el.querySelector(part));
-    const tell = () => {
-      if (!film.offsetWidth) return;
-      el.style.setProperty('--k', rest.offsetWidth / film.offsetWidth);
-      el.style.setProperty('--x', `${rest.offsetLeft - film.offsetLeft}px`);
-      el.style.setProperty('--y', `${rest.offsetTop - film.offsetTop}px`);
-      if (!words) return;
-      el.style.setProperty('--from-left', `${words.offsetLeft}px`);
-      el.style.setProperty('--from-top', `${words.offsetTop}px`);
-    };
-    tell();
-    // In the next frame: what it says changes the card again
-    const watch = new ResizeObserver(() => requestAnimationFrame(tell));
-    [el, words].forEach((part) => part && watch.observe(part));
-    return () => watch.disconnect();
+    return whenSized([el, words].filter(Boolean), () => {
+      if (!film.offsetWidth) return undefined;
+      const places = {
+        '--k': rest.offsetWidth / film.offsetWidth,
+        '--x': `${rest.offsetLeft - film.offsetLeft}px`,
+        '--y': `${rest.offsetTop - film.offsetTop}px`,
+        ...(words && { '--from-left': `${words.offsetLeft}px`, '--from-top': `${words.offsetTop}px` }),
+      };
+      return () => Object.entries(places).forEach(([name, value]) => el.style.setProperty(name, value));
+    });
   }, [card]);
 }

@@ -1,0 +1,59 @@
+/* The five places as words on paper (PlaceWords.jsx). --word-gap: the room between two, all of it to press */
+.place-words {
+  --word-gap: 28px;
+  position: relative;
+  display: flex;
+  margin-inline: calc(var(--word-gap) / -2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  color: var(--ink);
+}
+
+.place-words[data-away] {
+  visibility: hidden;
+}
+
+.place-words > li {
+  flex: none;
+}
+
+.place-words__one {
+  --stroke-line: calc(var(--type-body-size) * var(--type-body-lh));
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: calc(var(--word-gap) / 2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.is-on > .place-words__one {
+  color: var(--clay-600);
+}
+
+.place-words__one:focus-visible {
+  outline-offset: -4px;
+}
+
+/* All five have room on a tablet */
+@media (min-width: 600px) and (max-width: 899px) {
+  .place-words {
+    --word-gap: 18px;
+  }
+}
+
+/* Where they slide they go out softly: there is more */
+@media (max-width: 599px) {
+  .place-words {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+
+  .place-words > :last-child {
+    padding-right: 28px;
+  }
+}
+
+@media (hover: hover) {
+  .place-words__one:hover {
+    color: var(--clay-600);
+  }
+}

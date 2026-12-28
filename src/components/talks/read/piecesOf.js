@@ -134,3 +134,6 @@ export function marksIn(pieces, marks) {
     }),
   );
 }
+
+/** Those in one piece, as Marked takes them; undefined where there are none. marks: marksIn's */
+export const marksOf = (marks, n) => marks.get(n)?.map(({ mark }) => mark);

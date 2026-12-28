@@ -11,9 +11,9 @@ import { SatsangStrip } from './SatsangStrip.jsx';
  * opens its form from its button, and while one is open the words dissolve and the photo stays.
  * From half an hour before a Satsang until it ends, Join leads to it instead (live).
  *
- * content: PageHero's; join, ask: { form, label }; live: { label, href }
+ * content: PageHero's; join, ask: { form, label }; live: { label, href }; words: SatsangStrip's
  */
-export function SatsangHero({ content, join, ask, live }) {
+export function SatsangHero({ content, join, ask, live, words }) {
   // Nothing until the browser is there: what depends on the day is then filled in at once
   const now = usePreviewNow();
   // The next Sunday, and the one after it (the strip names its language)
@@ -42,7 +42,7 @@ export function SatsangHero({ content, join, ask, live }) {
         />,
         <FormButton key="ask" id="satsang-ask-panel" {...ask} column={column} onActiveChange={during('ask')} />,
       ]}
-      facts={<SatsangStrip session={next} following={following} status={status} now={now} arrive />}
+      facts={<SatsangStrip words={words} session={next} following={following} status={status} now={now} arrive />}
     />
   );
 }

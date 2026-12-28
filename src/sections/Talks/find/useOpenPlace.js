@@ -9,7 +9,7 @@ import { useUnfolds } from './useUnfolds.js';
  * Returns topicsOf(place): what PlaceTopics is given for it, or null while there is nothing of it to be seen
  */
 export function useOpenPlace(whole, { places, open, follows }) {
-  const steps = useSteps(whole);
+  const steps = useSaysOne(whole, '[data-unfolds]', '--steps');
   const [now, setNow] = useState({ place: open, topic: chosenIn(places, open) });
   // The one before is there until it has gone by light
   const [was, setWas] = useState(null);
@@ -33,16 +33,14 @@ export function useOpenPlace(whole, { places, open, follows }) {
 }
 
 /** The topic of a place that what is chosen stands in. */
-const chosenIn = (places, name) => places.find((place) => place.name === name)?.topics.find(({ on, tags }) => on || tags.some((tag) => tag.on))?.key ?? null;
+export const chosenIn = (places, name) => places.find((place) => place.name === name)?.topics.find(({ on, tags }) => on || tags.some((tag) => tag.on))?.key ?? null;
 
-/* TODO(code, low): useOneByOne of playground/subject-menu/SubjectMenu.jsx is this hook with another property, and `chosenIn` above is there too, word for word.
-   Give this the element and the name of the property, export both, and take them from here. */
-/** Whether there is so little room that a topic is one more step: the CSS says so of the room they unfold in (--steps). */
-function useSteps(whole) {
+/** Whether there is so little room that a topic is one more step: the CSS says 1 for the property `name` of the first `which` in `whole`. */
+export function useSaysOne(whole, which, name) {
   const [is, set] = useState(false);
   useLayoutEffect(() => {
-    const room = whole.current.querySelector('[data-unfolds]');
-    const ask = () => set(getComputedStyle(room).getPropertyValue('--steps').trim() === '1');
+    const room = whole.current.querySelector(which);
+    const ask = () => set(getComputedStyle(room).getPropertyValue(name).trim() === '1');
     ask();
     // It changes how high they are, so not while that is being seen
     let frame = 0;
@@ -55,6 +53,6 @@ function useSteps(whole) {
       cancelAnimationFrame(frame);
       seen.disconnect();
     };
-  }, [whole]);
+  }, [whole, which, name]);
   return is;
 }

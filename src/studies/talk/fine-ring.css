@@ -1,0 +1,158 @@
+/* A fine line and a bead on it (FineRing.jsx), in the colours of its button (components/talks/play-ring.css), whose state is on it.
+   Reduced motion: the bead is put at its new place and waits where it is, the sign is another at once and comes up in its light */
+
+/* ---------- The line, and the thread the bead leaves ---------- */
+.fine-ring__line {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.95;
+  stroke-linecap: round;
+}
+
+.fine-ring__line > path {
+  opacity: 0.75;
+  /* Open at its top */
+  stroke-dasharray: 91 100;
+  stroke-dashoffset: -4.5;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    stroke-dasharray var(--dur-bloom) var(--ease-calm),
+    stroke-dashoffset var(--dur-bloom) var(--ease-calm);
+}
+
+.play-ring.is-begun .fine-ring__line > path {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 0;
+}
+
+.fine-ring__thread {
+  stroke: var(--light);
+}
+
+.fine-ring__thread path {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100px * (1 - var(--at)));
+}
+
+.fine-ring__bead {
+  rotate: calc(var(--at) * 1turn);
+}
+
+.fine-ring__bead::after {
+  content: '';
+  position: absolute;
+  top: calc(100% / 60);
+  left: 50%;
+  width: 7.5%;
+  height: 7.5%;
+  border-radius: 50%;
+  background: var(--light);
+  translate: -50% -50%;
+  transition: scale var(--dur-slow) var(--ease-tone);
+}
+
+/* To another place in the talk it goes along the ring */
+.play-ring.is-led :is(.fine-ring__thread path, .fine-ring__bead) {
+  transition:
+    stroke-dashoffset calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold),
+    rotate calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold);
+}
+
+/* ---------- The film is waited for ----------
+   The bead goes round once, with a tail of light, and rests where it was: --round is its way with that rest */
+.fine-ring__round {
+  --round: 3600ms;
+}
+
+.play-ring.is-round .fine-ring__round {
+  animation: fine-ring-round var(--round) infinite var(--runs);
+}
+
+.fine-ring__bead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 210deg, var(--light) 345deg);
+  mask-image: radial-gradient(closest-side, transparent calc(94.5% - 0.8px), #000 calc(94.5% - 0.2px), #000 97%, transparent calc(97% + 0.6px));
+  opacity: 0;
+}
+
+.play-ring.is-round .fine-ring__bead::before {
+  animation: fine-ring-trail var(--round) infinite var(--runs);
+}
+
+@keyframes fine-ring-round {
+  0% {
+    rotate: 0turn;
+    animation-timing-function: var(--ease-tone);
+  }
+  80%,
+  100% {
+    rotate: 1turn;
+  }
+}
+
+@keyframes fine-ring-trail {
+  0%,
+  8%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  34%,
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- The sign ----------
+   The sail parts into the two strokes, and they come together again; pressed halfway, they turn round there */
+.fine-ring__sign {
+  inset: 29%;
+  border-radius: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    scale var(--dur-slow) var(--ease);
+}
+
+.fine-ring__sign > span {
+  border-radius: 0;
+  background: var(--drawn);
+  clip-path: var(--sail);
+  transition: clip-path calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
+}
+
+.play-ring.is-playing .fine-ring__sign > span {
+  clip-path: var(--stroke);
+}
+
+/* The one a moment after the other */
+.fine-ring__sign > span:last-child {
+  transition-delay: 50ms;
+}
+
+/* He hasn't begun to speak yet */
+.play-ring.is-waiting:not(.is-playing) .fine-ring__sign {
+  opacity: 0.64;
+  transition-delay: 300ms;
+}
+
+/* ---------- While he speaks ---------- */
+.play-ring.is-playing .fine-ring__line > path {
+  opacity: 0.86;
+}
+
+/* ---------- Near ---------- */
+@media (hover: hover) {
+  .play-ring:hover .fine-ring__line > path {
+    opacity: 1;
+  }
+
+  .play-ring:hover .fine-ring__bead::after {
+    scale: calc(1 + 0.3 * var(--motion));
+  }
+}

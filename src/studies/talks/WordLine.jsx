@@ -55,7 +55,7 @@ export function WordLine({ words, other, found, quiet, stroke, isWriting, away, 
               className={cx('word-line__item', word.key === on?.key && 'is-on')}
               data-out={out.includes(word) || undefined}
             >
-              <Tag className="word-line__word" {...word.link} aria-current={word.on ? 'true' : undefined}>
+              <Tag className="word-line__word stroked-word" {...word.link} aria-current={word.on ? 'true' : undefined}>
                 <span className="word-line__name">{word.name}</span>
                 {counted !== undefined && <span className={cx('word-line__count', isAnswer && 'is-told')}>{counted}</span>}
               </Tag>

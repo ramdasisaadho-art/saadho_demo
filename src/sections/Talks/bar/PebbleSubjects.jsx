@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
-import { isPlainClick } from '#lib/links.js';
-import { byPlace } from '../find/inPlaces.js';
+import { placesWith, pressed } from '../find/inPlaces.js';
 import { PlaceDoors } from '../find/PlaceDoors.jsx';
 import { SavedWord } from '../find/QuietWays.jsx';
 import './pebble-subjects.css';
@@ -14,18 +13,12 @@ import './pebble-subjects.css';
 export function PebbleSubjects({ words, given, chosen, fold }) {
   const { saved, index } = given;
   const foot = useRef(null);
-  const closing = (one) => ({
-    ...one,
-    link: {
-      ...one.link,
-      onClick: (e) => {
-        if (!isPlainClick(e)) return;
-        chosen(() => one.link.onClick(e));
-        fold(e.detail ? 'focus' : 'key');
-      },
-    },
-  });
-  const places = byPlace(index, words.places).map((one) => ({ ...one, topics: one.topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
+  const closing = (one) =>
+    pressed(one, (e) => {
+      chosen(() => one.link.onClick(e));
+      fold(e.detail ? 'focus' : 'key');
+    });
+  const places = placesWith(index, words.places, closing);
   const [place, setPlace] = useState(() => places.find(({ topics }) => topics.some((topic) => topic.open))?.name ?? null);
   return (
     <div className="pebble-subjects" data-small={place ? undefined : ''}>

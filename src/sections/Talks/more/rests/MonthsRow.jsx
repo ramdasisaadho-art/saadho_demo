@@ -1,5 +1,6 @@
 import { BrushLine } from '#components/icons/BrushLine.jsx';
-import { say, timeInWords } from '#lib/talks/tell.js';
+import { say } from '#lib/talks/tell.js';
+import { MonthName } from '../MonthName.jsx';
 import './months-row.css';
 
 /**
@@ -15,8 +16,7 @@ export function MonthsRow({ year, after, words, link, className }) {
         {months.map(({ key }) => (
           <li key={key}>
             <a className="months-row__month" {...link(key)}>
-              <span className="months-row__name" aria-hidden="true">{timeInWords(key, { short: true })}<BrushLine /></span>
-              <span className="visually-hidden">{timeInWords(key)}</span>
+              <MonthName time={key} className="months-row__name"><BrushLine /></MonthName>
             </a>
           </li>
         ))}

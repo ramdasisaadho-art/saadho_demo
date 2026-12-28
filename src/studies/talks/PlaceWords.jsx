@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { prefersReducedMotion } from '#lib/motion.js';
-import { arrowsAlong } from './arrowsAlong.js';
-import { useStroke } from './useStroke.js';
+import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
+import { useStroke } from '#sections/Talks/find/useStroke.js';
 import './place-words.css';
 
 /* They stand where they stand: there is nothing to measure (useStroke) */
@@ -27,7 +27,7 @@ export function PlaceWords({ places, open, show, label, away, className, ref }) 
     <ul className={cx('place-words no-bar', 't-body', className)} ref={row} aria-label={label} data-away={away || undefined} inert={away} onKeyDown={arrowsAlong}>
       {places.map(({ name }, i) => (
         <li key={name} data-key={name} className={cx(name === open && 'is-on')}>
-          <button type="button" className="place-words__one" aria-expanded={name === open} data-first={!i || undefined} onClick={() => show(name)}>
+          <button type="button" className="place-words__one stroked-word" aria-expanded={name === open} data-first={!i || undefined} onClick={() => show(name)}>
             {name}
           </button>
         </li>

@@ -29,12 +29,21 @@
 
 .sentence {
   --sentence-ink: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-lit)), color-mix(in srgb, var(--read) calc(100% * var(--sentence-full)), var(--quiet)));
+  --sentence-goes: var(--dur-bloom);
   color: var(--sentence-ink);
-  transition: --sentence-lit var(--dur-bloom) var(--ease-tone);
+  transition: --sentence-lit var(--sentence-goes) var(--ease-tone);
 }
 
 .sentence.is-now {
   --sentence-lit: 1;
+}
+
+/* Among all that is said (Said.jsx) the one in sight goes with the light by itself, and into full ink; the rest are at once as they will be (skies.css) */
+.sentence[data-in-sight] {
+  transition:
+    var(--light-turns),
+    --sentence-full var(--dur-bloom) var(--ease-tone),
+    --sentence-lit var(--sentence-goes) var(--ease-tone);
 }
 
 .sentence__words {
@@ -45,7 +54,7 @@
 @media (hover: hover) {
   :where(.reading:not(.is-at-rest)) .sentence:not(.is-now):has(:is(.sentence__words, .sentence__figures):hover) {
     --sentence-lit: 0.6;
-    transition-duration: var(--dur);
+    --sentence-goes: var(--dur);
   }
 }
 
@@ -123,6 +132,12 @@
 .sentence__time--near {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Far from what is in sight (Said.jsx) it isn't there: each is three layers, seen or not, and the browser goes through all of them at every
+   picture. A talk has up to a thousand */
+.said > :not([data-in-sight]) .sentence__time {
+  display: none;
 }
 
 @media (hover: hover) {

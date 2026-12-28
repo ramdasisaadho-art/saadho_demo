@@ -2,8 +2,9 @@ import { useId, useState } from 'react';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { letBySelf, useKept } from '#components/talks/kept.js';
-import { langOf, say, timeInWords } from '#lib/talks/tell.js';
+import { langOf, say } from '#lib/talks/tell.js';
 import { BySelfSwitch } from '../more/BySelfSwitch.jsx';
+import { MonthName } from '../more/MonthName.jsx';
 import './pebble-years.css';
 
 /** How many films of a year are shown. */
@@ -20,7 +21,7 @@ const someOf = (talks) => (talks.length <= FILMS ? talks : Array.from({ length: 
  */
 export function PebbleYears({ words, way, month, fold }) {
   const { times, link, all } = way;
-  const { comesBySelf } = useKept();
+  const comesBySelf = useKept((kept) => kept.comesBySelf);
   const id = useId();
   const [looked, look] = useState(month.slice(0, 4));
   const year = times.find(({ key }) => key === looked) ?? times[0];
@@ -72,8 +73,7 @@ export function PebbleYears({ words, way, month, fold }) {
           {year.months.map(({ key }) => (
             <li key={key}>
               <a className="pebble-years__month t-body-s" {...going(key)} aria-current={key === month ? 'true' : undefined}>
-                <span aria-hidden="true">{timeInWords(key, { short: true })}</span>
-                <span className="visually-hidden">{timeInWords(key)}</span>
+                <MonthName time={key} />
               </a>
             </li>
           ))}

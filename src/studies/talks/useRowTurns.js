@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { turnRow } from './rowTurns.js';
+import { turnRow } from './turnRow.js';
 
 /**
  * A row of words turns into the five places as "Every subject" opens, and back (turnRow); and the keyboard goes along,

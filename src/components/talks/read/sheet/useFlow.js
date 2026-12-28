@@ -76,9 +76,6 @@ export function useFlow(given, { opened, ...more } = {}) {
     ['touchend', 'touchcancel'].forEach((name) => on(name, () => (isDown = false)));
     on('scroll', () => {
       if (!list.current) return;
-      // TODO(perf, low): at each scroll event of the sheet atRest looks up every sentence and asks one after another where it lies, after
-      // reading the room's style: up to some hundreds in a long talk. Not measured: a guess. Keep their places once they are laid out (new with
-      // the room's size, the language and the fonts), and halve the list to find the one, as sections/Talks/bar/useReading.js does.
       seen.current = atRest(el, list.current);
       turn();
     });
@@ -119,10 +116,15 @@ export function useFlow(given, { opened, ...more } = {}) {
   return { open, along, room, list };
 }
 
-/** The number of the sentence that lies where the lit one rests. */
+/** The number of the sentence that lies where the lit one rests. The list is halved to find it: there may be a thousand, and a scroll asks again and again. */
 export function atRest(room, list) {
   const at = restIn(room, list).resting(room.scrollTop);
-  const all = [...list.querySelectorAll('[data-piece]')];
-  const n = all.findIndex((el) => el.offsetTop + el.offsetHeight > at);
-  return n < 0 ? all.length - 1 : n;
+  const all = list.querySelectorAll('[data-piece]');
+  let [first, last] = [0, all.length - 1];
+  while (first < last) {
+    const middle = Math.floor((first + last) / 2);
+    if (all[middle].offsetTop + all[middle].offsetHeight > at) last = middle;
+    else first = middle + 1;
+  }
+  return first;
 }

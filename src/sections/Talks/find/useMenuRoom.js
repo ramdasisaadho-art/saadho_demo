@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect } from 'react';
-import { roomUnder } from '../bar/usePaperRoom.js';
+import { roomUnder } from '../bar/paperRoom.js';
 
 /** How far the glass stays from the window's foot, in px. */
 const EDGE = 12;

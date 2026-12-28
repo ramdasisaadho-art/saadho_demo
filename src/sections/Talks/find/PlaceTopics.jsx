@@ -57,7 +57,7 @@ function Topic({ topic, all, nth, step }) {
   );
 }
 
-/** A topic or a subject. The word is its first, to be taken along to where it is said next (rowTurns.js, `carryWord`). */
+/** A topic or a subject. The word is its first, to be taken along to where it is said next (carryWord.js). */
 function One({ one: { key, name, count, on, link }, goes, after, className, ...rest }) {
   const isPale = count === 0 && !on;
   return (

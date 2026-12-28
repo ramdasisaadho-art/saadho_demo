@@ -1,10 +1,9 @@
-import { say, timeInWords } from '#lib/talks/tell.js';
+import { say } from '#lib/talks/tell.js';
 import { cx } from '#lib/cx.js';
+import { MonthName } from './MonthName.jsx';
 import { useEvenRows } from './useEvenRows.js';
 import './years-panel.css';
 
-/* TODO(component, low): a year's months as links, each short for the eye and whole for a screen reader, are made here, in rests/MonthsRow.jsx and in ../bar/PebbleYears.jsx.
-   Make MonthLink.jsx of the link's inside (the short name, hidden from a screen reader, and the whole one) and use it in the three; their rows and looks stay their own. */
 /**
  * Every year of the list, each its name and how many talks it has, and the months of the one being
  * read. Each is a link to there.
@@ -47,8 +46,7 @@ export function YearsPanel({ id, open, words, times, link, read, onGone, bare = 
           {here.months.map(({ key }) => (
             <li key={key}>
               <a className="years-panel__month t-body-s" {...to(key)} aria-current={key === read ? 'true' : undefined}>
-                <span aria-hidden="true">{timeInWords(key, { short: true })}</span>
-                <span className="visually-hidden">{timeInWords(key)}</span>
+                <MonthName time={key} />
               </a>
             </li>
           ))}

@@ -5,6 +5,7 @@ import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { UnfoldSheet } from '#forms/sheet/UnfoldSheet.jsx';
 import { cx } from '#lib/cx.js';
 import { say } from '#lib/talks/tell.js';
+import { pressed } from './inPlaces.js';
 import { Ways } from './Ways.jsx';
 import './subject-sheet.css';
 
@@ -23,16 +24,11 @@ export function SubjectSheet({ controllerRef, words, everything, saved, topics, 
   const id = useId();
   const chosen = ways.some((way) => way.value);
   // The sheet folds back into what was pressed, then the page changes under it
-  const closing = (subject) => ({
-    ...subject,
-    link: {
-      ...subject.link,
-      onClick: (e) => {
-        subject.link.onClick(e);
-        if (e.defaultPrevented) controllerRef.current.close();
-      },
-    },
-  });
+  const closing = (subject) =>
+    pressed(subject, (e) => {
+      subject.link.onClick(e);
+      controllerRef.current.close();
+    });
   const show = count === 1 ? words.subjects.showOne : say(words.subjects.show, { n: count });
   const close = () => controllerRef.current.close();
   const all = [everything, saved].filter(Boolean).map(closing);
