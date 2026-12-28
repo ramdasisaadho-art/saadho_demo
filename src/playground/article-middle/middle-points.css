@@ -1,0 +1,30 @@
+/* The points of the designs here (MiddlePoints.jsx): one after the other; they go together. --points-at: when the first comes, after the press */
+.middle__points {
+  text-wrap: pretty;
+  color: var(--ink);
+}
+
+.middle__points > li {
+  opacity: 0;
+  translate: 0 calc(10px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--dur-fold) var(--ease);
+}
+
+.is-open .middle__points > li {
+  --at: calc(var(--points-at, 200ms) + var(--i) * 3 * var(--stagger));
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--at),
+    translate var(--dur-slow) var(--ease) var(--at);
+}
+
+/* Without script nothing opens it, and they are there */
+@media (scripting: none) {
+  .middle__points > li {
+    opacity: 1;
+    translate: none;
+  }
+}

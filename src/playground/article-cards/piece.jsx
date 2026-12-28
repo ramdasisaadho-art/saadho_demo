@@ -1,16 +1,14 @@
 import { ArticlesGrid } from '#sections/Articles/ArticlesGrid.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { useArticles } from '../tools/shared/useArticles.js';
-
-/** As content/site/articles.yaml has them. */
-const WORDS = { minutes: 'min', inShort: 'In short', close: 'Close' };
+import { cardWords } from '../tools/shared/words.js';
 
 /** All the articles in the grid of their page, without the page's head. */
 function All() {
   const articles = useArticles();
   return articles && (
     <Section id="articles" column={false}>
-      <ArticlesGrid articles={articles} words={WORDS} />
+      <ArticlesGrid articles={articles} words={cardWords} />
     </Section>
   );
 }

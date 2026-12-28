@@ -1,12 +1,11 @@
 import { cx } from '#lib/cx.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
-import { ShortText, smallBody } from './ShortCard.jsx';
-import { shortOf } from './shortWords.js';
+import { ShortText, smallBody } from '#sections/Articles/card/ShortText.jsx';
 import './short-for.css';
 
 /** Whom it is for, when to read it and what one takes along, on a sheet of sand that rises from the card's foot. */
 export function ShortFor({ article, opening, className }) {
-  const { whom, when, stays } = shortOf(article);
+  const { whom, when, stays } = article.short;
   return (
     <ShortText article={article} opening={opening} className={cx('short-for', className)}>
       <p className="short__part t-highlight">{whom}</p>

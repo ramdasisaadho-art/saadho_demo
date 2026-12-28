@@ -1,0 +1,42 @@
+/* What leads on, in the day's place once the card is open (WayIn.jsx). --read-at: when it comes, after what the card says; that sets it */
+.way-in {
+  display: grid;
+  justify-items: center;
+}
+
+.way-in > * {
+  grid-area: 1 / 1;
+}
+
+.way-in > .middle__day {
+  transition: opacity var(--dur-fold) var(--ease-tone) var(--dur-quick);
+}
+
+.way-in__read {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--clay-600);
+  opacity: 0;
+  translate: calc(-8px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--dur-fold) var(--ease);
+}
+
+.way-in__read > .icon {
+  margin-left: 6px;
+}
+
+.is-open .way-in > .middle__day {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-open .way-in__read {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--read-at, 760ms),
+    translate var(--dur-slow) var(--ease) var(--read-at, 760ms);
+}

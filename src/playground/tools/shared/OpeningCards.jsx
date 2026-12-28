@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { IsLarge } from '#sections/Articles/card/BlogCard.jsx';
 import { THREE_ARTICLES } from './threeArticles.js';
+import { cardWords } from './words.js';
 import './opening-cards.css';
-
-const WORDS = { minutes: 'min', inShort: 'In short', close: 'Close', read: 'Read the article' };
 
 /**
  * The same three articles on the cards of one design, in a row.
@@ -41,7 +40,7 @@ export function OpeningCards({ Card, isOpen = false, go, oneAtATime = false, isL
         <li key={article.slug}>
           {/* It leads nowhere yet: here it has a link all the same, so that the keyboard finds it */}
           <IsLarge value={isLarge}>
-            <Card article={{ ...article, href: '#' }} words={WORDS} soon isOpen={open.includes(article.slug)} onTurn={() => turn(article.slug)} />
+            <Card article={{ ...article, href: '#' }} words={cardWords[article.lang]} soon isOpen={open.includes(article.slug)} onTurn={() => turn(article.slug)} />
           </IsLarge>
         </li>
       ))}

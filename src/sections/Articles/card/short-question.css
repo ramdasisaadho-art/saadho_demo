@@ -41,3 +41,11 @@
 .is-open:has(> .short-question) {
   --read-at: 1100ms;
 }
+
+@media (scripting: none) {
+  .short-question > .short-question__begins {
+    max-height: none;
+    mask: none;
+    opacity: 1;
+  }
+}
