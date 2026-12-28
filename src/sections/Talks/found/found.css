@@ -52,7 +52,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 8px;
-  margin-top: 14px;
+  margin-top: var(--section-text-gap);
 }
 
 .found__all {
@@ -65,22 +65,22 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding-top: 30px;
+  padding-top: var(--section-item-gap);
   color: var(--ink-2);
 }
 
 .found__nothing > p {
-  margin: 12px 0 22px;
+  margin: var(--section-text-gap) 0 var(--section-flow-gap);
   color: var(--ink-2);
 }
 
 .found__nothing > h3 {
-  margin-top: 26px;
+  margin-top: var(--section-flow-gap);
   color: var(--ink-2);
 }
 
 .found__ask {
-  margin-top: 30px;
+  margin-top: var(--section-item-gap);
 }
 
 @media (min-width: 1024px) {
@@ -106,30 +106,4 @@
   [data-found~='plain'] .found + .found {
     margin-top: 16px;
   }
-}
-
-/* night: it stands on the night, and all of it in the night's colours, the bar that stays over it too */
-[data-found~='night'] .list-or-found__found,
-[data-found~='night'][data-nav='dark'] > .staying-bar {
-  --ink: var(--on-dark);
-  --ink-2: var(--on-dark-2);
-  --ink-3: var(--on-dark-2);
-  --clay-500: var(--ochre);
-  --clay-600: var(--ochre);
-  --clay-700: var(--ochre-soft);
-  --clay-stroke: var(--light-stroke);
-  --clay-50: color-mix(in srgb, var(--ochre) 16%, transparent);
-  --clay-100: var(--clay-50);
-  --clay-outline: color-mix(in srgb, var(--ochre) 50%, transparent);
-  --line: var(--line-dark);
-  --line-strong: color-mix(in srgb, var(--on-dark) 28%, transparent);
-  --surface: color-mix(in srgb, var(--on-dark) 6%, transparent);
-  --paper-sheet: var(--surface);
-  color: var(--ink);
-}
-
-[data-found~='night'][data-nav='dark'] > .staying-bar {
-  --paper-sheet: var(--night);
-  --glass-milky-filter: var(--glass-smoky-filter);
-  --edge-soft: var(--line);
 }

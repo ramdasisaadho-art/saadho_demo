@@ -1,6 +1,6 @@
 import { useMediaQuery } from '#lib/hooks.js';
 import { FoundList } from '#sections/Talks/found/FoundList.jsx';
-import { FoundTalk } from '#sections/Talks/found/FoundTalk.jsx';
+import { FoundTalk } from './FoundTalk.jsx';
 
 /** About how many letters are quoted of a text the words were found in: on a narrow screen three lines. */
 const QUOTED = { narrow: 62, wide: 84 };

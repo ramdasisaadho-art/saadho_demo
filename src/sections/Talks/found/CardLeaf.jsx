@@ -4,10 +4,11 @@ import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { SoftScroll } from '#components/SoftScroll.jsx';
 import { Marked } from '#components/talks/Marked.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
-import { ms, prefersReducedMotion, token } from '#lib/motion.js';
-import { langOf, monthOf } from '#lib/talks/tell.js';
-import { FaceCard } from '../card/FaceCard.jsx';
+import { prefersReducedMotion } from '#lib/motion.js';
+import { monthOf } from '#lib/talks/tell.js';
+import { FaceCard, FaceTitle } from '../card/FaceCard.jsx';
 import { FaceRises } from '../card/FaceRises.jsx';
+import { footGoesAlong } from '../card/footGoesAlong.js';
 import { useFace } from '../card/useFace.js';
 import { FoundLine } from './FoundLine.jsx';
 import { FoundParts, partsOf } from './FoundParts.jsx';
@@ -24,10 +25,6 @@ const PATIENCE = 600;
 /** How many moments stand on an open card before "All 29 times": one more alone isn't worth a press. */
 const few = (all) => (all > 4 ? 3 : 4);
 
-/* TODO(component, mid): this reaches into the card it is made of. It writes FaceCard's title by hand (`face__title`,
-   though card/FaceCard.jsx exports FaceTitle), and `grow()` below looks for `.face__sheet`, `.face__foot`, `.face__rest`
-   and SoftScroll's `.soft-scroll__view`. Give FaceTitle `children` for the marked words, and let useFace hand out refs or
-   a `grow` of its own: then the card can change its inside without breaking what is found. */
 /**
  * A talk that was found is the same card as in the list of talks (card/CardDetails.jsx), closed and open: where that
  * has the first words of what was asked, this has the words that were found, and "Details" in the place of "Read on".
@@ -49,7 +46,7 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, 
   const { words } = useTalksContext();
   const finds = useFinds(hit, talk, asked, kind);
   const own = useFace({ talk, isOpen: given, onTurn: turn && (() => turn(hit.id)) });
-  const turned = { ...own, turn: () => grow(own.card.current, () => flushSync(own.turn)) };
+  const turned = { ...own, turn: () => grow(own.card.current, own.told.current, () => flushSync(own.turn)) };
   const best = bestOf(finds, kind);
   const way = useWay({ face: turned, finds, tells: best, asked });
   const face = way.film ? { ...turned, film: { ...turned.film, film: way.film } } : turned;
@@ -100,11 +97,9 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, 
   return (
     <FaceCard design="leaf" face={face} sign={way.sign} isUp={way.isUp} foot={way.foot}>
       <FaceRises face={face} shut={way.under ? way.under(shut) : shut} read={read}>
-        <h2 className="face__title t-highlight">
-          <a href={`/talks/${talk.id}`} lang={langOf(talk.title)}>
-            <Marked text={talk.title} marks={finds.title} />
-          </a>
-        </h2>
+        <FaceTitle talk={talk}>
+          <Marked text={talk.title} marks={finds.title} />
+        </FaceTitle>
       </FaceRises>
       {way.theater}
     </FaceCard>
@@ -113,20 +108,16 @@ export function CardLeaf({ hit, talk, asked, kind, isOpen: given, turn, onFilm, 
 
 /**
  * The card opens, or folds (apply). Where it is higher open (card-leaf.css), and by no more than its words need (--needs),
- * what is under it glides, and its paper and what stands at its foot go along.
+ * what is under it glides, and its paper and what stands at its foot go along. words: what scrolls in it
  */
-function grow(card, apply) {
+function grow(card, words, apply) {
   const was = card.offsetHeight;
   makeRoomFor(card, () => {
     card.style.setProperty('--needs', '0px');
     apply();
-    const words = card.querySelector('.card-leaf__told .soft-scroll__view');
     const lacks = words.scrollHeight - words.clientHeight - parseFloat(words.style.getPropertyValue('--pushed') || 0);
     card.style.setProperty('--needs', `${was + Math.max(0, lacks)}px`);
   });
   const by = was - card.offsetHeight;
-  if (!by || prefersReducedMotion()) return;
-  const way = { duration: ms('--dur-unfold'), easing: token('--ease-unfold') };
-  card.querySelector('.face__sheet').animate({ marginBottom: [`${-by}px`, '0px'] }, way);
-  card.querySelectorAll('.face__foot, .face__rest').forEach((el) => el.animate({ transform: [`translateY(${by}px)`, 'none'] }, way));
+  if (by && !prefersReducedMotion()) footGoesAlong(card, by);
 }

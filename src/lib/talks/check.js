@@ -1,7 +1,7 @@
 import { ENGLISH_SHARE, HINDI_LETTERS_LINES, englishInHindiLetters, hindiLettersLines } from './scriptShare.js';
 import { lengthToSeconds, secondsToLength } from './length.js';
 import { didYouMean } from './didYouMean.js';
-import { lineWords } from './transcript.js';
+import { lineWords } from './saidLine.js';
 
 /* What no one file can say about itself: whether its topics exist, whether another file has the
    same film, whether a transcript has its talk. Each returns the mistakes found, as a list of
