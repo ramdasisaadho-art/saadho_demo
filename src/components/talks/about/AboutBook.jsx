@@ -4,7 +4,7 @@ import { cx } from '#lib/cx.js';
 import { dayOf, langOf, lengthInWords, timeOf } from '#lib/talks/tell.js';
 import { DoorButton } from './DoorButton.jsx';
 import { SaidNow } from './SaidNow.jsx';
-import { SubjectWords } from './SubjectWords.jsx';
+import { SubjectsInLine } from './SubjectsInLine.jsx';
 import { TalkTools } from './TalkTools.jsx';
 import { useSaidOnce } from './useSaidOnce.js';
 import { useSpeaks } from './useSpeaks.js';
@@ -33,7 +33,7 @@ export function AboutBook({ talk, tags, base, words, tools, film, read }) {
           <span className="about-book__dot" aria-hidden="true">{'\u00a0·'}</span>
         </p>
         <p className="about-book__subjects t-meta" data-yields>
-          <SubjectWords tags={tags} base={base} />
+          <SubjectsInLine tags={tags} base={base} />
         </p>
         <TalkTools {...tools} bare="narrow" className="about-book__tools" />
       </div>

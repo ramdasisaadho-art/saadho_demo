@@ -9,7 +9,7 @@
 }
 
 .next-opens__name {
-  margin-bottom: 18px;
+  margin-bottom: var(--section-title-gap);
   color: var(--clay-600);
 }
 

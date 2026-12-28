@@ -12,7 +12,7 @@ import './go-on.css';
 export function GoOn({ talk, from, done }) {
   const { words } = useTalksContext();
   return (
-    <a className="go-on arrive" href={`/talks/${talk.id}`}>
+    <a className="go-on arrive" data-next href={`/talks/${talk.id}`}>
       <span className="go-on__press">
         <TalkStill talk={talk} done={done} soon className="go-on__still" />
         <span className="go-on__from">

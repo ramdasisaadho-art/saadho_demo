@@ -27,7 +27,7 @@ to `--film-keeps`), how wide the page stays all the same (`--page-least`), and t
 
 ## Its pieces
 
-- `DoorButton`, "Read what is said"; `SaidNow`, the sentence in a place as high as `--lines` (the longest in the talks has 163 letters); `SubjectWords`, the subjects as words in a line.
+- `DoorButton`, "Read what is said"; `SaidNow`, the sentence in a place as high as `--lines` (the longest in the talks has 163 letters); `SubjectsInLine`, the subjects as words in a line.
 - `useSpeaks(film)`: whether it is his words that stand there now. `useSaidOnce(place, film, isGone)`: YouTube's own subtitles are
   kept off the film while the same words stand under it.
 - What a study alone uses is with it, in `src/studies/talk/about/`: the small window on the valley (`ReadDoor.jsx`), what folds and unfolds by

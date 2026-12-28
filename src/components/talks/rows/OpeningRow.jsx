@@ -47,10 +47,7 @@ export function OpeningRow({ talk, href = `/talks/${talk.id}`, open, soon, onTur
         if (open) film.stop();
       },
       [],
-      // TODO(motion, high): fault: as a row opens, and as it folds, its title, date and arrow are gone in one frame, and beside the picture the row is empty for about 200 ms. settle() can let
-      // the old words go by light on their way with the film: `passes: true` (said over settle.js; so far only a study uses it, studies/talks/useGrowingFilm.js). Give it here. Check both ways at
-      // a tenth of the speed, a second press halfway, and the first and last row of the list.
-      { stays: true, clears },
+      { stays: true, clears, passes: true, signs: '.film__sign, .theater-sign' },
     );
   }
 

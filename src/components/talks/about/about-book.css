@@ -47,16 +47,16 @@
 }
 
 .about-book__title:lang(hi) {
-  line-height: 1.4;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .about-book__subtitle {
-  margin-top: 6px;
+  margin-top: var(--line-gap);
   color: var(--ink-2);
 }
 
 .about-book__day {
-  margin-top: 10px;
+  margin-top: var(--line-gap);
   color: var(--ink-2);
 }
 

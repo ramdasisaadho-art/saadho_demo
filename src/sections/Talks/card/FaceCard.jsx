@@ -22,6 +22,7 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, childre
       className={cx('face', `card-${design}`, 'arrive', isOpen && 'is-open')}
       ref={card}
       data-talk={talk.id}
+      data-next
       data-cut={isCut || undefined}
       data-said={!talk.questions?.length || undefined}
       data-turning={isTurning || undefined}
@@ -34,7 +35,7 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, childre
     >
       <div className="face__in">
         <span className="face__sheet" />
-        <div className="face__film" inert={isOpen && !isUp}>
+        <div className="face__film" data-becomes-film inert={isOpen && !isUp}>
           <div className="face__box" ref={box}>
             <Film {...film} soon={soon}>
               {sign}

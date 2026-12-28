@@ -1,23 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useFetched } from '#lib/useFetched.js';
 import { FlowSheet } from '../read/sheet/FlowSheet.jsx';
 import { useReading } from '../read/useReading.jsx';
 import { useSentences } from '../read/useSentences.js';
 import { useTalksContext } from '../TalksContext.js';
-import { useShare } from '../useShare.js';
+import { useSharing } from '../useSharing.jsx';
 import { inTopLayer } from './inTopLayer.js';
 import { saidIn } from './useTheater.jsx';
 import './theater.css';
 
-// Only for someone who shares
-const importPanel = () => import('../SharePanel.jsx');
 const NONE = [];
 
-/* TODO(component, mid): the share panel is brought in here just as in components/talks/TalkPage.jsx: importPanel,
-   useFetched, an effect that fetches it once something is asked for, and <SharePanel key={asked.line?.at ?? 'talk'} …>.
-   Make one component of it beside SharePanel.jsx (<Sharing talk asked second onEnd />, with its `fetch` for the pointer
-   that comes near) and use it in both, so that a change to sharing reaches the theater. */
 /**
  * The theater over a page with other talks: the sheet of a talk's own page (../read/, "The room"), given the film of a
  * card or a row. What that page has in its HTML is fetched here, and the film is lifted another way (inTopLayer.js); all else is the same.
@@ -27,12 +20,7 @@ const NONE = [];
 export default function Theater({ talk, playing, box, door, asked, isIn, onUp }) {
   const { words, features } = useTalksContext();
   const { said, isLost } = useSaid(talk, isIn);
-  const { share, asked: sharing, end } = useShare(talk);
-  const [SharePanel, fetchPanel] = useFetched(importPanel);
-  useEffect(() => {
-    if (sharing) fetchPanel();
-  }, [sharing, fetchPanel]);
-
+  const { share, panel } = useSharing(talk);
   const reading = useReading({
     said: said ?? NONE,
     fetched: useMemo(() => said?.map(({ lines }) => lines), [said]),
@@ -52,7 +40,7 @@ export default function Theater({ talk, playing, box, door, asked, isIn, onUp })
   return createPortal(
     <>
       <FlowSheet {...given} sentences={sentences} door={door} />
-      {sharing && SharePanel && <SharePanel key={sharing.line?.at ?? 'talk'} talk={talk} {...sharing} second={playing.second} onEnd={end} />}
+      {panel(playing.second)}
     </>,
     document.body,
   );
