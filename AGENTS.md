@@ -126,7 +126,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 - Script never repeats a CSS duration: wait for the real thing (`afterTransitions()`, `lib/motion.js`).
 - In Safari a mouse's clicking wheel glides, for up to 400 ms after a notch (`lib/softWheel.js`). Script that moves the page at once
   (`behavior: 'instant'`) wins over it; so does a press or a key.
-- From page to page the old one melts into the new (`layouts/page-fade.css`), on every page; a talk's picture has a way of its own (`components/talks/wayOver.js`).
+- From page to page the old one melts into the new (`layouts/page-fade.css`). To and from an article the old one goes first, then the new
+  one comes (`layouts/breath.css`): a page asks for it by `change="breath"` on its `SiteLayout`. A picture that is pressed has a way of its own (`components/talks/wayOver.js`).
 - Reduced motion is one policy: nothing travels, light still changes. Every distance is multiplied
   by `--motion`. A wipe that can't stop says what it does instead under a `Reduced motion:` comment.
 

@@ -5,7 +5,7 @@
   itself from its first moment (SiteLayout), under the pointer too, and its opening begins as ever.
 
   Both pages have to say it; one that doesn't, another site, an older browser and reduced motion change as pages do. A picture that
-  goes over to a talk's page has a way of its own (components/talks/way-over.css).
+  goes over to a talk's page has a way of its own (components/talks/way-over.css), and where one page goes before the other comes: breath.css.
 */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -19,6 +19,10 @@
 ::view-transition-new(*) {
   animation-duration: var(--dur);
   animation-timing-function: var(--ease-tone);
+}
+
+::view-transition-old(root) {
+  animation-duration: var(--page-goes, var(--dur));
 }
 
 /* What lies over the page lets a press through */
