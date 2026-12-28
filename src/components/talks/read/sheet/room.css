@@ -13,8 +13,13 @@
   --side-w: calc((var(--row-w) - var(--hold-w)) / 2);
   --words: 176px;
   --clear: 32px;
-  /* How far down their room the field that finds stands */
-  --field-at: 0px;
+  /* The field that finds has the row, but for the ring at its left edge */
+  --ring-w: 48px;
+  --field-w: calc(var(--row-w) - var(--ring-w) - 22px);
+  /* All that moves as it opens goes together. What stands in its way goes first, and comes back last */
+  --opens: var(--dur-fold) var(--ease-calm);
+  --gives-way: opacity var(--dur-quick) var(--ease-tone), visibility 0s var(--dur-quick);
+  --comes-back: opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur)), visibility 0s;
   --land: clamp(21dvh, 13vw, 26dvh);
   /* At the film's sides: room for the way out */
   --aside: 62px;
@@ -88,14 +93,22 @@
   color: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-near)), var(--quiet));
 }
 
-:is(.reading-sky__share, .reading-sky__for-words .word-button, .reading-sky__arrow) {
+.reading-sky__share {
   transition: --reading-sky-near var(--dur) var(--ease-tone);
+}
+
+:is(.reading-sky__arrow, .reading-sky__for-words .reading__other) {
+  transition: --reading-sky-near var(--dur) var(--ease-tone), var(--comes-back);
+}
+
+.reading-sky__for-film {
+  transition: var(--comes-back);
 }
 
 .reading-sky__row {
   grid-area: row;
   display: grid;
-  /* Its sides are as wide as each other, whatever stands there: the ring is always in the middle */
+  /* Its sides are as wide as each other, whatever stands there: the ring is in the middle */
   grid-template-columns: minmax(0, 1fr) var(--hold-w) minmax(0, 1fr);
   align-items: center;
   width: var(--row-w);
@@ -147,6 +160,17 @@
   --reading-sky-near: 1;
 }
 
+.reading-sky__for-words .reading-sky__find {
+  transition:
+    --reading-sky-near var(--dur) var(--ease-tone),
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--opens);
+}
+
+.reading-sky__find .word-button__words {
+  transition: scale var(--dur-release) var(--ease), var(--comes-back);
+}
+
 .reading-sky__hold {
   display: flex;
   align-items: center;
@@ -155,12 +179,14 @@
 
 /* While he speaks the accent is the word's */
 .reading-sky .reading__hold {
-  --size: 48px;
+  --size: var(--ring-w);
   --ring: color-mix(in srgb, color-mix(in srgb, var(--lit) 62%, var(--ground)) calc(100% * var(--reading-sky-speaks)), var(--sign));
   --bead: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-speaks)), var(--sign));
   /* The evening is to be seen through it */
   --disc: transparent;
-  transition: --reading-sky-speaks var(--dur-bloom) var(--ease-tone);
+  transition:
+    --reading-sky-speaks var(--dur-bloom) var(--ease-tone),
+    translate var(--opens);
 }
 
 .reading-sky[data-phase='plays'] .reading__hold {
@@ -231,6 +257,145 @@
   right: 14px;
 }
 
+/* ---------- The field that finds ----------
+   It grows out of the magnifier, in the row: that goes to the left as its sign, with the words after it and the brush's line drawn under it,
+   and the ring makes room at the row's left edge. Shut it lies there clipped to nothing, at the magnifier's place */
+.reading-sky__field {
+  --pen: 17px;
+  --find-sign: 0;
+  grid-area: row;
+  z-index: 1;
+  align-self: center;
+  justify-self: end;
+  width: var(--field-w);
+  margin-right: calc((100% - var(--row-w)) / 2);
+  container-type: inline-size;
+}
+
+.reading-sky__field > .find-in {
+  clip-path: inset(-8px 0 -12px calc(100% - var(--word-w, 0px)));
+  transition: clip-path var(--opens);
+}
+
+.is-finding .reading-sky__field > .find-in {
+  clip-path: inset(-8px -8px -12px);
+}
+
+.reading-sky__field .find-in__words {
+  translate: calc((var(--field-w) - var(--pen) - var(--word-w, 0px)) * var(--motion)) 0;
+  transition: translate var(--opens);
+}
+
+.is-finding .reading-sky__field .find-in__words {
+  translate: none;
+}
+
+.reading-sky__field :is(.find-in__press, .find-in__count) {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-finding .reading-sky__field :is(.find-in__press, .find-in__count) {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur));
+
+  /* The way from one to the next comes with the first answer */
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Where the row has room for it (600px, below) its word stands beside the magnifier, about so long: the field begins before it, and comes by light */
+@container (width >= 530px) {
+  .reading-sky__field > .find-in {
+    --word-w: 88px;
+    opacity: 0;
+    transition:
+      clip-path var(--opens),
+      opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur));
+  }
+
+  .is-finding .reading-sky__field > .find-in {
+    opacity: 1;
+    transition:
+      clip-path var(--opens),
+      opacity var(--dur-quick) var(--ease-tone);
+  }
+}
+
+@container (width < 340px) {
+  .reading-sky__field > .find-in {
+    --find-press: 32px;
+  }
+}
+
+/* Its left edge comes to the field's, however long the word beside it is */
+.is-finding .reading-sky__find {
+  translate: calc(100% - 18px - var(--field-w)) 0;
+}
+
+.is-finding .reading__hold {
+  translate: calc((var(--ring-w) - var(--row-w)) / 2) 0;
+}
+
+.is-finding :is(.reading-sky__for-film, .reading-sky__arrow, .reading-sky__find .word-button__words, .reading-sky__for-words .reading__other) {
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--gives-way);
+}
+
+/* Of what lies over the field only the sign itself is pressed */
+.is-finding :is(.reading-sky__for-words, .reading-sky__find) {
+  pointer-events: none;
+}
+
+.is-finding .reading-sky__find::after {
+  right: auto;
+  width: 36px;
+  pointer-events: auto;
+}
+
+/* Reduced motion: nothing goes over. What has another place comes up there by its light, and so does the field */
+@media (prefers-reduced-motion: reduce) {
+  .reading-sky {
+    --opens: 0s;
+  }
+
+  .reading-sky__field > .find-in {
+    opacity: 0;
+    transition:
+      opacity var(--dur-quick) var(--ease-tone),
+      clip-path 0s var(--dur-quick);
+  }
+
+  .is-finding .reading-sky__field > .find-in {
+    opacity: 1;
+    transition: opacity var(--dur-fold) var(--ease-tone);
+  }
+
+  .reading-sky :is(.reading__hold, .reading-sky__find) {
+    animation: reading-sky-returns var(--dur-fold) var(--ease-tone);
+    animation-duration: var(--dur-fold) !important;
+  }
+
+  .reading-sky.is-finding :is(.reading__hold, .reading-sky__find) {
+    animation-name: reading-sky-parts;
+  }
+}
+
+@keyframes reading-sky-parts {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The same: only another name begins anew */
+@keyframes reading-sky-returns {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ---------- The words ---------- */
 .reading-sky__words {
   grid-area: words;
@@ -251,15 +416,6 @@
 .reading-sky__room {
   position: relative;
   height: 100%;
-}
-
-/* The field that finds stands at their head, and they go a little lower for it */
-.reading-sky__field {
-  position: absolute;
-  inset: var(--field-at) 0 auto;
-  z-index: 1;
-  width: min(100%, 420px);
-  margin-inline: auto;
 }
 
 /* In the sky between the words and the peaks */
@@ -308,7 +464,7 @@
   mask-image: linear-gradient(transparent, #000 var(--fades, 17%), #000 var(--goes), transparent var(--gone, 92%));
 }
 
-/* The way back, or the field, has its own room there */
+/* The way back has its own room there */
 .reading-sky__words:has(.reading-sky__back > button) > .reading-sky__room--flows {
   --goes: calc(100% - var(--clear) - 70px);
   --gone: calc(100% - var(--clear) - 8px);
@@ -317,10 +473,6 @@
 /* …and behind it is only sky. A ground of its own would be seen by evening, when the sky is still on its way to that colour */
 .reading-sky__room--flows ~ .reading-sky__back > button {
   background: none;
-}
-
-.is-finding .reading-sky__room--flows {
-  mask-image: linear-gradient(transparent calc(var(--field-at) + 52px), #000 calc(var(--field-at) + 64px), #000 var(--goes), transparent var(--gone, 94%));
 }
 
 /* Where a side of the row is short the signs say it alone */
