@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { FilmComes } from '#components/talks/Film.jsx';
+import { FilmDark } from '#components/talks/FilmDark.jsx';
 import { MarkSetContext } from '#components/icons/markSets.js';
 import { ViewerZoneContext } from '#lib/viewerZone.js';
 import { OWN_ZONE, pageGroups, sectionGroups } from './choiceGroups.js';
@@ -51,6 +53,8 @@ export default function StudySection({ kind, picked, design, content, page, ...b
     [Design, look] = studied[names[0]] ?? [Design, picked[names[0]]];
   }
 
+  // How a video comes in the theater isn't given to the page: it is each film's (components/talks/Film.jsx)
+  const { Comes = FilmDark, ...given } = look ?? {};
   const { theme, marks, shrine, daybreak, price, tz } = looks;
   const painted = repainted(kind, content, { theme: theme.current, shrine: shrine.current, daybreak: daybreak.current });
   const redrew = redrawn(kind, painted, groups);
@@ -64,7 +68,9 @@ export default function StudySection({ kind, picked, design, content, page, ...b
           {/* Drawn anew with each design, as the page would draw it; of a section in parts, only the
               part that changes, so what was chosen and opened on it stays */}
           <DesignGuard key={inParts ? kind : name} name={name}>
-            <Design {...drawn} {...built} {...look} />
+            <FilmComes.Provider value={Comes}>
+              <Design {...drawn} {...built} {...given} />
+            </FilmComes.Provider>
           </DesignGuard>
         </ViewerZoneContext.Provider>
       </MarkSetContext.Provider>

@@ -21,13 +21,13 @@ export function useRoomLight({ given: { hour, page }, sheet, isOpen, phase }) {
     if (sheet.current.dataset.phase !== 'shut') document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(sheet.current).backgroundColor);
   }, [sheet]);
   const [sky, onLight] = useInk(sheet, { begins: lightAt(hour ?? 0), turned: tint });
-  // One thing after another: night waits until the still has melted into the film, and a little longer
+  // One thing after another: night waits until the film has come up, and a little longer
   const plays = phase === 'plays';
   const [isSeen, setSeen] = useState(false);
   useEffect(() => {
     if (!plays) return undefined;
     let watched;
-    const leave = onceDone(afterTransitions(page.film.current, isMelting), () => {
+    const leave = onceDone(afterTransitions(page.film.current, isComing), () => {
       watched = setTimeout(() => setSeen(true), WATCHED_MS);
     });
     return () => {
@@ -47,5 +47,5 @@ export function useRoomLight({ given: { hour, page }, sheet, isOpen, phase }) {
   return { sky, valley };
 }
 
-/** The player comes up out of its still (film.css). */
-const isMelting = ({ transitionProperty, effect }) => transitionProperty === 'opacity' && effect.target.matches('.film__frame');
+/** The player comes up (film.css). */
+const isComing = ({ transitionProperty, effect }) => transitionProperty === 'opacity' && effect.target.matches('.film__frame');

@@ -86,7 +86,7 @@ import { NextOnward } from './talk/NextOnward.jsx';
 import { NextRows } from './talk/NextRows.jsx';
 import { NextThread } from './talk/NextThread.jsx';
 import { ReadBeads } from './talk/ReadBeads.jsx';
-import { FilmCinema, FilmSoft } from './talk/FilmDusk.jsx';
+import { FilmMelts, FilmSoft } from './talk/FilmComes.jsx';
 import { ReadDusk, ReadValley } from './talk/ReadDusk.jsx';
 import { ReadPanel } from './talk/ReadPanel.jsx';
 import { ReadText } from './talk/ReadText.jsx';
@@ -163,12 +163,12 @@ export const PICKED = {
     section of several parts, by part and name: the props that make its look. */
 export const STUDIES = {
   talks: {
-    // How a video comes up out of its picture as the theater opens: { Comes } (talk/FilmDusk.jsx)
+    // How a video comes up out of its picture as the theater opens: { Comes } (talk/FilmComes.jsx)
     film: {
       // The picture’s light goes down, warm, and what is left of it is gone before the video comes
       soft: { Comes: FilmSoft },
-      // As in a cinema: nearly all dark, then the video
-      cinema: { Comes: FilmCinema },
+      // Picture and video melt into each other, and for a moment both are seen. The page's own before `cinema`
+      melts: { Comes: FilmMelts },
     },
     // How a talk is found: { Find }, given what src/sections/parts/list/find/README.md says
     find: {
@@ -250,12 +250,12 @@ export const STUDIES = {
     },
   },
   talk: {
-    // How a video comes up out of its picture as the theater opens: { Comes } (talk/FilmDusk.jsx)
+    // How a video comes up out of its picture as the theater opens: { Comes } (talk/FilmComes.jsx)
     film: {
       // The picture’s light goes down, warm, and what is left of it is gone before the video comes
       soft: { Comes: FilmSoft },
-      // As in a cinema: nearly all dark, then the video
-      cinema: { Comes: FilmCinema },
+      // Picture and video melt into each other, and for a moment both are seen. The page's own before `cinema`
+      melts: { Comes: FilmMelts },
     },
     // Its title and what it is about, right under the film: { About }, given what src/components/talks/about/README.md says
     about: {

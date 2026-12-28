@@ -10,7 +10,7 @@ import { lengthInWords, say, timeOf } from '#lib/talks/tell.js';
 import { isTheater, takeMarkOff } from '#lib/talks/theaterMark.js';
 import { AboutBook } from './about/AboutBook.jsx';
 import { AskedInTalk } from './AskedInTalk.jsx';
-import { Film, FilmComes } from './Film.jsx';
+import { Film } from './Film.jsx';
 import { NextOpens } from './next/NextOpens.jsx';
 import { ReadSky } from './read/ReadSky.jsx';
 import { useReading } from './read/useReading.jsx';
@@ -32,14 +32,13 @@ import './talk-page.css';
  * PlayFace: an optional drawing for the reader's play button, so it can change while the sheet stays open
  * Next:  the design of what comes after it, given all that next/README.md says; forNext: what a study's needs besides
  * AtEnd: another design of what lies on the film's still once it is over (next/README.md); null: nothing. Left out, it is Film's own
- * Comes: another design of how the film comes up out of its still (FilmComes, Film.jsx)
  * said:  the languages what is said can be read in: [{ language, isRaw, begins }];  lines: the words, as Astro built them
  * next:  what comes after it, [{ talk, kind, reason }]; none without the feature "next"
  * names: the names of their subjects, by key
  * fullTalk: the longer talk it was cut from, or null
  * ask:   the form for a question, null without the feature "ask"
  */
-export function TalkPage({ Comes = null, ...props }) {
+export function TalkPage(props) {
   const { words, names, base } = props;
   const context = useMemo(
     () => ({ words, features: words.features, subject: (key) => ({ key, name: names[key], link: { href: `${base}/on/${key}` } }) }),
@@ -47,9 +46,7 @@ export function TalkPage({ Comes = null, ...props }) {
   );
   return (
     <TalksContext.Provider value={context}>
-      <FilmComes.Provider value={Comes}>
-        <Talk {...props} />
-      </FilmComes.Provider>
+      <Talk {...props} />
     </TalksContext.Provider>
   );
 }
