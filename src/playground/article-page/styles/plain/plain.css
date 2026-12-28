@@ -1,0 +1,32 @@
+/* Only the words (Plain.jsx) */
+.plain {
+  display: grid;
+  gap: 1.15em;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--nav-h) var(--gutter) var(--section-y);
+  color: var(--ink-read);
+}
+
+.plain blockquote,
+.plain figure {
+  margin: 0;
+}
+
+.plain .plain__quotation {
+  padding-left: 1.5em;
+  color: var(--clay-700);
+}
+
+.plain__list {
+  padding-left: 1.5em;
+  list-style: disc;
+}
+
+.plain ol {
+  list-style: decimal;
+}
+
+.plain__photo {
+  height: auto;
+}
