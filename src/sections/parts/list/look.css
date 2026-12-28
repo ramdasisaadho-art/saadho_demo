@@ -14,11 +14,10 @@
   --look-edge: color-mix(in srgb, var(--cream-light) 40%, transparent);
   /* How much of the night is in their glass, and in the beads' (at most 80%: over the page's words the pill has 20% more) */
   --look-glass: 70%;
-  /* A light of the picture's own, laid over it: a gradient */
-  --look-glow: none;
 
   /* Where the picture stands: how many times as wide as it is high (its height is the head's --tall), and which point of it is in the
-     middle of the window and as high as --sun, the place where the light comes up */
+     middle of the window and as high as --sun, the place where the light comes up. What is measured by --tall, how its foot melts and
+     where the first light is, stands at the top of find/find-daybreak.css */
   --picture-wide: 3;
   --picture-x: 49.5%;
   --picture-y: 0.64;

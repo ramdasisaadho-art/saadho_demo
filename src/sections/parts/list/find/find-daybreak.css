@@ -23,6 +23,20 @@
   --melts: var(--words);
   /* How far the sky goes on under the words in the mist, fading into the page */
   --under: 40px;
+  /* How much of the picture's foot melts by itself, where it has little mist before it; and for one with its things at its two ends
+     (`ends` in assets/images.yaml), how far from the left the one end melts into the other */
+  --picture-melts: 0px;
+  --ends-meet: 50vw;
+  /* Behind the picture, until it is there: how far down it is all night, and where all paper. In between, at the sun, the picture's own
+     tone, or a page's (--dawn-tone) */
+  --night-ends: calc(var(--sun) - min(0.4, var(--picture-y)) * var(--tall));
+  --paper-begins: calc(var(--sun) + 0.34 * var(--tall));
+  /* The first light as one comes to the page: its middle, across the window and under the sun's height, its size, and how far it rises */
+  --light-x: 50%;
+  --light-y: 0px;
+  --light-wide: calc(2.4 * var(--tall));
+  --light-high: calc(0.8 * var(--tall));
+  --light-rises: calc(0.12 * var(--tall));
 
   /* How far under the field what is found begins; under tags that stay, how far under them */
   --found: 34px;
@@ -80,7 +94,7 @@
   position: absolute;
   inset: 0 0 -400px;
   /* What goes on over the painting, and under it; behind it, until it comes up, a dusk in its own colour */
-  background: linear-gradient(var(--night) calc(var(--sun) - min(0.4, var(--picture-y)) * var(--tall)), var(--tint, var(--paper-3)) var(--sun), var(--paper) calc(var(--sun) + 0.34 * var(--tall)));
+  background: linear-gradient(var(--night) var(--night-ends), var(--dawn-tone, var(--tint, var(--paper-3))) var(--sun), var(--paper) var(--paper-begins));
   translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
   transition: translate var(--sky);
 }
@@ -111,7 +125,7 @@
   opacity: 1;
 }
 
-.find-daybreak__dawn img {
+.find-daybreak__picture {
   position: absolute;
   top: calc(var(--sun) - var(--picture-y) * var(--tall));
   left: 50%;
@@ -119,12 +133,36 @@
   max-width: none;
   height: var(--tall);
   translate: calc(-1 * var(--picture-x)) 0;
-  mask-image: linear-gradient(transparent, #000 40px);
+  mask-image: linear-gradient(transparent, #000 40px, #000 calc(100% - var(--picture-melts)), transparent);
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
+/* Its left end and, over it, its right end */
+.find-daybreak__picture--ends {
+  --picture-x: 50%;
+  left: 0;
+  width: 100%;
+  translate: none;
+}
+
+.find-daybreak__picture--ends > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--picture-wide) * var(--tall));
+  max-width: none;
+  height: 100%;
+}
+
+.find-daybreak__picture--ends > :last-child {
+  right: 0;
+  left: auto;
+  /* From the right, as the window is: the left end is seen as far as --ends-meet, and melts there */
+  mask-image: linear-gradient(to left, #000 calc(100vw - var(--ends-meet) - 9vw), transparent calc(100vw - var(--ends-meet) + 9vw));
+}
+
 /* Until the whole of it is there, where the page doesn't open with it (components/arrive/pageComes.js) */
-:root[data-page-comes='picture'] .find-daybreak__dawn img {
+:root[data-page-comes='picture'] .find-daybreak__picture {
   opacity: 0;
   transition: none;
 }
@@ -149,8 +187,7 @@
       color-mix(in srgb, var(--paper) 50%, transparent) var(--melts),
       color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--melts) + 40px),
       var(--paper) calc(var(--melts) + 0.1 * var(--tall))
-    ),
-    var(--look-glow);
+    );
 }
 
 /* ---------- The page opens ----------
@@ -170,19 +207,19 @@
   animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
 }
 
-/* The first light, along the hills. The painting comes over it */
+/* The first light, along the hills, or where the page's picture has its own (--light-…). The painting comes over it */
 :root[data-page-comes~='parts'] .find-daybreak__dawn::before {
   content: '';
   position: absolute;
-  top: calc(var(--sun) - 0.4 * var(--tall));
-  left: calc(50% - 1.2 * var(--tall));
-  width: calc(2.4 * var(--tall));
-  height: calc(0.8 * var(--tall));
+  top: calc(var(--sun) + var(--light-y) - var(--light-high) / 2);
+  left: calc(var(--light-x) - var(--light-wide) / 2);
+  width: var(--light-wide);
+  height: var(--light-high);
   background: radial-gradient(closest-side, var(--cream-light), color-mix(in srgb, var(--pigment-gold) 60%, transparent) 25%, color-mix(in srgb, var(--pigment-ember) 30%, transparent) 55%, transparent);
   animation: find-daybreak-light-comes var(--dur-settle) var(--ease-tone) both;
 }
 
-:root[data-page-comes~='parts'] .find-daybreak__dawn img {
+:root[data-page-comes~='parts'] .find-daybreak__picture {
   transform-origin: var(--picture-x) calc(100% * var(--picture-y));
   animation: list-head-picture-comes var(--dawns) var(--ease-tone) backwards;
   animation-play-state: var(--arrives-picture, running);
@@ -191,7 +228,7 @@
 @keyframes find-daybreak-light-comes {
   from {
     opacity: 0;
-    transform: translateY(calc(0.12 * var(--tall) * var(--motion))) scale(0.4);
+    transform: translateY(calc(var(--light-rises) * var(--motion))) scale(0.4);
   }
 }
 

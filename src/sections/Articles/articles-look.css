@@ -1,40 +1,52 @@
-/* The look of the articles' head and pill (what each is: sections/parts/list/look.css), and where their photograph stands: a shelf by lamplight,
-   whose faces are between 12% and 26% of its height. They stand free under the beads, and no words lie over them */
-.articles-look {
-  /* From the lamp: the chosen words, and the line round the glass, a little golden; and more of the dark in it, for frames go by behind */
-  --look-lit: color-mix(in srgb, var(--pigment-gold) 24%, var(--cream-light));
-  --look-edge: color-mix(in srgb, var(--pigment-gold) 52%, transparent);
-  --look-glass: 78%;
-  /* The lamp is all white in the photograph: here it has its light */
-  --look-glow: radial-gradient(
-    calc(0.36 * var(--tall)) calc(0.3 * var(--tall)) at calc(50% + 0.21 * var(--picture-wide) * var(--tall) - var(--picture-x)) calc(var(--sun) + 0.17 * var(--tall)),
-    color-mix(in srgb, var(--pigment-gold) 14%, transparent),
-    color-mix(in srgb, var(--pigment-gold) 34%, transparent) 50%,
-    transparent
-  );
-}
-
-/* Over the measures of the head's parts */
+/* The look of the articles' head (what each is: sections/parts/list/look.css, and the top of find/find-daybreak.css there): a painting with a lamp at its left end and an open book at
+   its right, which stand free under the beads. Its colours, and the pill's, are those the talks' page has */
 .list-head.articles-look {
-  --picture-wide: 1.5;
-  /* On a narrow window a third of what is cut off is cut on the left: the two nearest portraits stay in the middle */
-  --picture-x: calc(0.33 * var(--picture-wide) * var(--tall) + 17vw);
-  --picture-y: 0.12;
-  --tall: calc(max(1000px, 100vw) / 1.5);
+  /* As wide as the window, or wider: then each end keeps to its side */
+  --tall: 300px;
+  /* The book is wider than the lamp */
+  --ends-meet: 40vw;
+  /* From the lamp's top to the painting's foot, with the glow over it */
+  --lamp: calc(0.32 * var(--tall));
+  /* The beads' row, a little air, and the lamp. The painting's foot is where the head's words end */
+  --open: calc(64px + var(--lamp));
+  --picture-y: 0.7;
+  --rise: calc(0.3 * var(--tall));
+  /* Behind the title and the search it is dark from the first, and all paper where the painting melts */
+  --night-ends: calc(var(--words) - 0.55 * var(--tall));
+  --dawn-tone: var(--valley-rose);
+  --paper-begins: calc(var(--words) - 0.06 * var(--tall));
+  /* It is nearly the page's paper there by itself: it melts over its last strip, under the lamp and the book, with no mist before them */
+  --picture-melts: calc(0.05 * var(--tall));
+  --mist: calc(var(--words) - 0.02 * var(--tall));
+  --melts: var(--words);
+  /* So far under it the sky ends, for its own fading not to reach them */
+  --under: 90px;
+  --pause: 16px;
 
-  --faces: calc(0.17 * var(--tall));
-  --open: calc(56px + var(--faces));
-  --rise: var(--faces);
-  /* Under the faces it melts, over a tenth of its height and a little more, and is all paper before the line begins */
-  --mist: calc(var(--words) - 14px);
-  --melts: calc(var(--words) + 14px);
-  --pause: calc(0.1 * var(--tall) + 12px);
-  --under: calc(0.1 * var(--tall) + 22px);
+  /* The first light is the lamp's: it grows from there, over to the book */
+  --light-x: calc(0.061 * var(--picture-wide) * var(--tall));
+  --light-y: calc(0.065 * var(--tall));
+  --light-wide: 170vw;
+  --light-high: calc(0.8 * var(--tall));
+  --light-rises: 0px;
+
   /* From the line to the first card it is as far as where a year stands between them */
   --list-top: 36px;
-  --dusk: 100%;
   /* Between the rows there is room for a month's name, as on the talks' page */
   --list-row: 48px;
+}
+
+@media (min-width: 600px) {
+  .list-head.articles-look {
+    --tall: 400px;
+    --ends-meet: 50vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .list-head.articles-look {
+    --tall: max(480px, 33.4vw);
+  }
 }
 
 /* …and nearer from the name over what is found */

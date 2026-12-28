@@ -70,6 +70,7 @@ export const image = z.strictObject({
   lift: z.number().optional(),
   liftNarrow: z.number().optional(),
   night: z.string().regex(/^#[0-9a-f]{6}$/i, 'is a colour, like "#1a242a"').optional(),
+  ends: z.boolean().optional(),
   blank: z.strictObject({ top: z.number(), bottom: z.number() }).optional(),
 });
 const images = defineCollection({ loader: file('assets/images.yaml'), schema: image });
