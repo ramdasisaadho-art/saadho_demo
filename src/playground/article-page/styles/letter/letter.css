@@ -1,0 +1,258 @@
+/* The article as a letter (Letter.jsx) */
+.letter {
+  /* 19 in a window of 556, 21 in one of 1130; a line nearly twice as high as its letters */
+  --letter-size: clamp(1.15rem, 1.14rem + 3.8 * var(--type-grow), 1.3125rem);
+  --letter-lh: 1.88;
+  --letter-line: calc(var(--letter-size) * var(--letter-lh));
+  --letter-face: var(--font-serif);
+  --letter-w: calc(var(--letter-size) * 28.6);
+  /* Wider margins in a narrow window than the site's own: a letter is never written to the edge */
+  --gutter: clamp(24px, 7vw, 40px);
+  /* The Devanagari has all weights between its two: they are asked for by its axis, each time `font` has reset it (styles/faces.js) */
+  --letter-axes: normal;
+}
+
+/* The sheet: paler than the page, with the page's grain, and at its foot it goes over into the page */
+.letter__sheet {
+  position: relative;
+  padding: calc(var(--nav-h) + var(--letter-line) * 1.6) var(--gutter) calc(var(--letter-line) * 5);
+  background: linear-gradient(var(--paper-sheet) calc(100% - 9rem), transparent);
+}
+
+.letter__sheet > * {
+  max-width: var(--letter-w);
+  margin-inline: auto;
+}
+
+/* ---------- Its head ---------- */
+.letter__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--section-flow-gap);
+  color: var(--ink-2);
+}
+
+.letter__subject {
+  position: relative;
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+/* As easy to press as it is small */
+.letter__subject::after {
+  content: '';
+  position: absolute;
+  inset: calc((1lh - var(--tap)) / 2) -12px;
+}
+
+@media (hover: hover) {
+  .letter__subject:hover {
+    color: var(--clay-700);
+  }
+}
+
+.letter__title {
+  margin-top: calc(var(--letter-line) * 1.6);
+  color: var(--ink);
+  font: 400 calc(var(--letter-size) * 1.62) / 1.32 var(--letter-face);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.letter__from {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+/* ---------- What it says ---------- */
+.letter__text {
+  margin-top: calc(var(--letter-line) * 1.5);
+  color: var(--ink-read);
+  font: 400 var(--letter-size) / var(--letter-lh) var(--letter-face);
+  overflow-wrap: break-word;
+}
+
+.letter__text > * + * {
+  margin-top: calc(var(--letter-size) * 1.25);
+}
+
+/* Leant on, as one leans on a word in speaking: a little firmer, no more */
+.letter__text :is(strong, em) {
+  color: var(--ink);
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* A part is named in the title's ink; a thing in it only by its colour, as large as the text: a letter has no chapters */
+.letter__text :is(h2, h3) {
+  color: var(--ink);
+  font: 400 1.36em / 1.36 var(--letter-face);
+  font-variation-settings: var(--letter-axes);
+  text-wrap: balance;
+}
+
+.letter__text h3 {
+  color: var(--clay-700);
+  font-size: 1em;
+  line-height: 1.55;
+}
+
+.letter__text > * + h2 {
+  margin-top: calc(var(--letter-line) * 2.2);
+}
+
+.letter__text > * + h3 {
+  margin-top: calc(var(--letter-line) * 1.7);
+}
+
+.letter__text > h2 + * {
+  margin-top: calc(var(--letter-size) * 0.9);
+}
+
+.letter__text > h2 + h3 {
+  margin-top: calc(var(--letter-size) * 1.6);
+}
+
+.letter__text > h3 + * {
+  margin-top: calc(var(--letter-size) * 0.55);
+}
+
+/* Room alone sets a quotation apart */
+.letter__text > .letter__quotation {
+  margin: calc(var(--letter-line) * 1.5) 0;
+  color: var(--clay-700);
+}
+
+.letter__text > .letter__quotation:first-child {
+  margin-top: 0;
+}
+
+.letter__text > .letter__quotation:last-child {
+  margin-bottom: 0;
+}
+
+.letter__quotation > blockquote {
+  margin: 0;
+  font-size: 1.24em;
+  line-height: 1.62;
+}
+
+.letter__quotation p {
+  text-wrap: pretty;
+}
+
+.letter__quotation > figcaption {
+  margin-top: calc(var(--letter-size) * 0.6);
+  color: var(--ink-2);
+}
+
+/* Someone else speaks: moved in, as in a letter that copies out a verse */
+.letter__text > .letter__verse {
+  margin: calc(var(--letter-line) * 1.2) 0;
+  padding-left: calc(var(--letter-size) * 2.2);
+  color: var(--ink);
+}
+
+.letter__verse > p + p {
+  margin-top: 0.3em;
+}
+
+.letter__verse > p:first-child:has(+ p) > strong:only-child,
+.letter__who > strong {
+  color: var(--clay-700);
+}
+
+.letter__text > .letter__who + * {
+  margin-top: calc(var(--letter-size) * 0.3);
+}
+
+/* A drawn dot, outside the column's edge */
+.letter__list > li {
+  position: relative;
+}
+
+.letter__list > li + li {
+  margin-top: calc(var(--letter-size) * 0.8);
+}
+
+.letter__dot,
+.letter__number {
+  position: absolute;
+  right: calc(100% + var(--letter-size) * 0.55);
+  color: var(--clay-600);
+}
+
+.letter__dot {
+  top: calc((1lh - 8px) / 2 + 1px);
+  width: 8px;
+}
+
+.letter__pause {
+  color: var(--clay-500);
+}
+
+.letter__text > .letter__pause {
+  margin-block: calc(var(--letter-line) * 1.4);
+}
+
+/* A print laid in, with its white edge */
+.letter__photo {
+  --print-edge: calc(var(--letter-size) * 0.5);
+  width: min(100%, var(--own), 62svh * var(--shape));
+}
+
+.letter__text > .letter__photo {
+  margin: calc(var(--letter-line) * 1.4) 0;
+}
+
+.letter__photo > .photo {
+  height: auto;
+  border: var(--print-edge) solid var(--surface);
+  border-radius: 3px;
+  background: var(--tint, var(--paper-3));
+  box-shadow:
+    0 0 0 1px var(--edge-soft),
+    0 14px 30px -18px color-mix(in srgb, var(--shade) 45%, transparent);
+}
+
+.letter__photo > figcaption {
+  margin-top: var(--section-eyebrow-gap);
+  color: var(--ink-2);
+  font: var(--font-body-s);
+}
+
+/* ---------- In Hindi ---------- */
+.letter__sheet > :is(.letter__text, .letter-close):lang(hi),
+.letter__title:lang(hi) {
+  --letter-face: var(--font-devanagari);
+  --letter-lh: 2;
+  --letter-axes: 'wght' var(--type-read-hindi-weight);
+  font-variation-settings: var(--letter-axes);
+}
+
+.letter__title:lang(hi) {
+  font-size: calc(var(--letter-size) * 1.5);
+  line-height: var(--type-hindi-line-lh);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.letter__text:lang(hi) strong {
+  font-variation-settings: 'wght' var(--type-read-strong-weight);
+}
+
+.letter__quotation:lang(hi) > blockquote {
+  line-height: 1.75;
+}
+
+/* ---------- Once it is read ---------- */
+.letter__tools {
+  display: flex;
+  max-width: var(--letter-w);
+  margin-inline: auto;
+}
+
+.letter__after .article-next {
+  --words-w: min(100%, var(--letter-w));
+}
