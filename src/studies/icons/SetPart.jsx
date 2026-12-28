@@ -3,12 +3,12 @@ import { YouIcon } from '#components/icons/BrushIcons.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
 import { DrawnDot } from '#components/icons/RowDot.jsx';
 import { StepBead, StepFlame, StepThread } from '#components/icons/StepMark.jsx';
-import { OpenCircle } from '#components/talks/OpenCircle.jsx';
+import { ClaySun } from '#components/talks/ClaySun.jsx';
 import '#components/icons/brush-icons.css';
 import './set-part.css';
 
 /** The site's own, by the names of iconSet.js, SIGNS. */
-export const OWN_PARTS = { quotation: QuoteIcon, profile: YouIcon, shareSign: BrandSign, stepBead: StepBead, stepFlame: StepFlame, stepThread: StepThread, rowDot: DrawnDot, playButton: OpenCircle };
+export const OWN_PARTS = { quotation: QuoteIcon, profile: YouIcon, shareSign: BrandSign, stepBead: StepBead, stepFlame: StepFlame, stepThread: StepThread, rowDot: DrawnDot, playButton: ClaySun };
 
 /** What each is given where it is shown by itself. */
 const GIVEN = {

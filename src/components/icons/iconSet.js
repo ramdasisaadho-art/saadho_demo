@@ -77,5 +77,5 @@ export const SIGNS = {
   stepFlame: 'last step',
   stepThread: 'line of steps',
   rowDot: 'gallery dots', // RowDot.jsx
-  playButton: 'play button', // talks/OpenCircle.jsx, in talks/PlayRing.jsx
+  playButton: 'play button', // talks/ClaySun.jsx, in talks/PlayRing.jsx
 };

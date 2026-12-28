@@ -3,7 +3,7 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { say, timeOf } from '#lib/talks/tell.js';
-import { OpenCircle } from '../../OpenCircle.jsx';
+import { ClaySun } from '../../ClaySun.jsx';
 import { useTalksContext } from '../../TalksContext.js';
 import { FindIn } from '../FindIn.jsx';
 import { ValleyNight } from '../valley/ValleyNight.jsx';
@@ -56,7 +56,7 @@ export function Room({ name, open, isAway, onBack, room, flows, labels, over, ch
 /** What is for the film: sharing the talk, the ring between its arrows, and how far he has come. The ring is in the middle; where the rest
     stands is the stylesheet's, and what changes its length grows into the room between. */
 function Row({ open: { reading, step, canStep }, labels }) {
-  const { shareTalk, PlayFace = OpenCircle } = reading.given;
+  const { shareTalk, PlayFace = ClaySun } = reading.given;
   return (
     <div className="reading-sky__row reading__hand" data-share-in="screen">
       <div className="reading-sky__for-film">

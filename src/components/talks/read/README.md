@@ -40,10 +40,12 @@ word's the same way (`sheet/useWordLight.js`).
   `back()` is the way back. `list` is a ref to the element whose children are the lines, one each,
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come; `pace`: how long a way to a line takes, in ms, else as the browser does it.
-- `PlayRing` (`../PlayRing.jsx`) handles play, pause and replay. The reader passes `PlayFace` through `Hold`, defaulting to `OpenCircle`.
+- `PlayRing` (`../PlayRing.jsx`) handles play, pause and replay. The reader passes `PlayFace` through `Hold`, defaulting to `ClaySun`: a sun of clay in
+  the rim of `OpenCircle`.
   In a study it is drawn by the hand of the icon set that is chosen (`?icons=reed`, `src/studies/icons/sets.js`): `OpenCircle` with other strokes, `drawn`.
   The opening and its gold bead follow the talk together. The bead rests there on pause, and the strokes meet briefly
-  in a square when the talk ends. The button's size and colours are in `play-ring.css`, the drawing's motion in `open-circle.css`.
+  in a square when the talk ends. The button's size and colours are in `play-ring.css`, the rim's motion in `open-circle.css`,
+  the sun's in `clay-sun.css`.
   The first drawing of it, a fine line with a bead, is the study `dusk`'s (`src/studies/talk/FineRing.jsx`).
 - `SaidLines`, the lines with their times, `<SaidLines ref={list} {...given} />`; `FindIn`, the field that finds
   (`bare`: its words alone, without the box).
