@@ -6,10 +6,10 @@ import '#footer/painted-footer.css';
 import { ms } from '#lib/motion.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
-import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
-import { piecesOf } from '#sections/Talks/more/piecesOf.js';
-import { layFor, likenessOf, move } from '#sections/Talks/more/rests/leaf.js';
-import { lands, leaves } from '#sections/Talks/more/rests/leaves.js';
+import { NewerItems } from '#sections/parts/list/more/NewerItems.jsx';
+import { piecesOf } from '#sections/parts/list/more/piecesOf.js';
+import { layFor, likenessOf, move } from '#sections/parts/list/more/rests/leaf.js';
+import { lands, leaves } from '#sections/parts/list/more/rests/leaves.js';
 import { rise } from './rise.js';
 import { useListHere } from './useListHere.js';
 import { CONTEXT, words } from './words.js';
@@ -18,7 +18,7 @@ import './foot-of-list.css';
 /**
  * A foot where it stands on the talks' page: under the last two rows of films, over the footer.
  * Foot: the design. It may say how the films it asked for come: Foot.brings(articles), those that are new; or have motions of
- * its own (`moves`, src/sections/Talks/more/README.md)
+ * its own (`moves`, src/sections/parts/list/more/README.md)
  * comes: the talks come by themselves here, for a design that lets them;  isComing: they were asked for and aren't there yet
  */
 export function FootOfList({ Foot, comes = false, isComing = false, of, from, shown }) {
@@ -36,7 +36,7 @@ export function FootOfList({ Foot, comes = false, isComing = false, of, from, sh
       },
     };
   });
-  const { times, talks, end } = way;
+  const { times, items: talks, end } = way;
   // A chapter's name stands over its talks where it begins; what is cut off over these has its own further up
   const chapterAt = (talk) => times.find(({ at }) => at === stands + talks.indexOf(talk));
   return (
@@ -44,12 +44,12 @@ export function FootOfList({ Foot, comes = false, isComing = false, of, from, sh
       <div className="foot-of-list">
         <div className="container foot-of-list__whole" ref={whole} data-list="" data-away={way.isAway || undefined}>
           <div className="foot-of-list__talks" ref={list}>
-            <NewerTalks {...way} />
+            <NewerItems {...way} />
             {isHere && piecesOf(talks, way.began, times.length > 0).map((piece) => (
               <section key={piece.key}>
-                {(chapterAt(piece.talks[0]) || piece.time?.length > 4) && <Head time={piece.time} count={chapterAt(piece.talks[0])?.count} />}
-                <CardsDetails talks={piece.talks} />
-                {Foot.Marks && <Foot.Marks talks={piece.talks} at={stands + talks.indexOf(piece.talks[0])} {...{ times }} rested={way.rested} />}
+                {(chapterAt(piece.items[0]) || piece.time?.length > 4) && <Head time={piece.time} count={chapterAt(piece.items[0])?.count} />}
+                <CardsDetails items={piece.items} />
+                {Foot.Marks && <Foot.Marks items={piece.items} at={stands + talks.indexOf(piece.items[0])} {...{ times }} rested={way.rested} />}
               </section>
             ))}
           </div>
@@ -71,7 +71,7 @@ const Head = ({ time, count }) => (
   <h2 className="foot-of-list__head" data-head={time}>
     <span className="t-title" data-becomes="name">{timeInWords(time)}</span>
     <span className="foot-of-list__rule" data-becomes="rule"><Ornament name="rule-l" stretch /></span>
-    {count && <span className="t-meta foot-of-list__count" data-becomes="count">{say(words.more.talks, { n: count })}</span>}
+    {count && <span className="t-meta foot-of-list__count" data-becomes="count">{say(words.more.items, { n: count })}</span>}
   </h2>
 );
 

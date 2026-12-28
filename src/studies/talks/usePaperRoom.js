@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { useScrollLock } from '#lib/hooks.js';
 import { seenRoom } from '#lib/seenRoom.js';
-import { EDGE, roomUnder, useHeldPage } from '#sections/Talks/bar/paperRoom.js';
+import { EDGE, roomUnder, useHeldPage } from '#sections/parts/list/bar/paperRoom.js';
 
 /**
  * How high the search's paper stands, and how high it may, in px, written on its place:

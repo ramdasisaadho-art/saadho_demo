@@ -3,11 +3,11 @@ import { createPortal } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
-import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
-import { useSeek } from '#sections/Talks/find/useSeek.js';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
+import { StayingBar } from '#sections/parts/list/find/StayingBar.jsx';
+import { SubjectSheet } from '#sections/parts/list/find/SubjectSheet.jsx';
+import { useFocusAlong } from '#sections/parts/list/find/useFocusAlong.js';
+import { useSeek } from '#sections/parts/list/find/useSeek.js';
 import './find-leaf.css';
 
 /** A name of more letters than this is set smaller on a phone, so it keeps to one line. */
@@ -18,7 +18,7 @@ const LONG = 16;
  * right under it. All there is to choose lies behind the one word, on a wide sheet over the films. What
  * is chosen becomes the title, with a × for the way back. The search takes the row for its field. Deep in
  * the list there are only films; the row comes back, as a thin bar, on the way up.
- * What it is given: src/sections/Talks/find/README.md.
+ * What it is given: src/sections/parts/list/find/README.md.
  */
 export function FindLeaf({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, list }) {
   const hydrated = useHydrated();
@@ -51,7 +51,7 @@ export function FindLeaf({ words, subject, everything, saved, topics, index, amo
             <span className="arrive" key={name}>{name}</span>
           </h1>
           {one && !finding && (
-            <a className="find-leaf__back" {...everything.link} aria-label={`${words.heads.back} ${words.heads.allTalks}`}>
+            <a className="find-leaf__back" {...everything.link} aria-label={`${words.heads.back} ${words.heads.all}`}>
               <PenIcon name="close" />
             </a>
           )}

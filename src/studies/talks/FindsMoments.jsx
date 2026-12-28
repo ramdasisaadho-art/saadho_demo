@@ -5,7 +5,7 @@ import { useTalksContext } from '#components/talks/TalksContext.js';
 import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
-import { useListGrown } from '#sections/Talks/more/useListGrown.js';
+import { useListGrown } from '#sections/parts/list/more/useListGrown.js';
 import { FoundCard } from './FoundCard.jsx';
 import './finds-moments.css';
 

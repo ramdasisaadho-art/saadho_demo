@@ -5,13 +5,13 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { NAV_COMPACT } from '#lib/breakpoints.js';
 import { useHydrated, useMediaQuery } from '#lib/hooks.js';
-import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
-import { QuietWays } from '#sections/Talks/find/QuietWays.jsx';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { TopBar } from '#sections/Talks/find/TopBar.jsx';
-import { useFocusAlong } from '#sections/Talks/find/useFocusAlong.js';
-import { useSeek } from '#sections/Talks/find/useSeek.js';
+import { SubjectSheet } from '#sections/parts/list/find/SubjectSheet.jsx';
+import { QuietWays } from '#sections/parts/list/find/QuietWays.jsx';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
+import { StayingBar } from '#sections/parts/list/find/StayingBar.jsx';
+import { TopBar } from '#sections/parts/list/find/TopBar.jsx';
+import { useFocusAlong } from '#sections/parts/list/find/useFocusAlong.js';
+import { useSeek } from '#sections/parts/list/find/useSeek.js';
 import './find-poem.css';
 
 /**
@@ -19,7 +19,7 @@ import './find-poem.css';
  * and an open line for one's own. No picture and no box. A word pressed stands alone, with those near
  * it under it. Every other subject is one press away, on the site's sheet.
  * The words are `poem` in content/site/talks.yaml.
- * What it is given: src/sections/Talks/find/README.md.
+ * What it is given: src/sections/parts/list/find/README.md.
  */
 export function FindPoem({ words, subject, everything, saved, topics, among, ways, choose, count, search, list }) {
   const topic = topics.find((t) => t.open);
@@ -67,7 +67,7 @@ export function FindPoem({ words, subject, everything, saved, topics, among, way
               words={words}
               onNear={search.wake}
               onSearch={seek}
-              {...(subject?.isTag && topic ? { to: topic.name, back: topic.link } : { to: words.heads.allTalks, back: everything.link })}
+              {...(subject?.isTag && topic ? { to: topic.name, back: topic.link } : { to: words.heads.all, back: everything.link })}
             />
             <div className="find-poem__one arrive" key={one.key}>
               <h1 className={one.name.length > 16 ? 't-title' : 't-display'} tabIndex={-1}>{one.name}</h1>
@@ -100,7 +100,7 @@ export function FindPoem({ words, subject, everything, saved, topics, among, way
       <div className="find-poem__list">{list(<QuietWays {...{ words, saved, ways, choose }} />)}</div>
       <StayingBar
         head={head}
-        now={one?.name ?? words.heads.allTalks}
+        now={one?.name ?? words.heads.all}
         change={words.sentence.change}
         search={words.search.open}
         onChange={openSheet}

@@ -10,11 +10,15 @@
   height: 100%;
   border-radius: var(--card-round, var(--r-lg));
   color: var(--ink);
-  cursor: pointer;
   transition:
     scale var(--dur-release) var(--ease),
     background-color var(--dur-fold) var(--ease-tone),
     box-shadow var(--dur-fold) var(--ease-tone);
+}
+
+/* Without an address it is nothing to press */
+.blog-card:has(a) {
+  cursor: pointer;
 }
 
 .blog-card:has(:focus-visible) {
@@ -29,7 +33,7 @@
   }
 }
 
-.blog-card:active {
+.blog-card:has(a):active {
   scale: calc(1 - 0.015 * var(--motion));
   transition-duration: var(--dur-press), var(--dur-quick), var(--dur-quick);
 }

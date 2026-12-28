@@ -23,7 +23,7 @@ Where the card quotes what he says it tells when, "Theater 1:35", and nothing st
 back to it open, the film held in its corner. `CardLeaf` takes another hook in its place, `useWay`: the ways that weren't picked are in
 `src/playground/theater-found/`.
 
-**What it is found with** (`ready.js`): the search in what is written (`src/lib/talks/search.js`) and the one in what is said (`said.js`), with what
+**What it is found with** (`ready.js`, handed to the list's page as `loadSource`: `parts/list/ListPage.jsx`): the search in what is written (`src/lib/talks/search.js`) and the one in what is said (`said.js`), with what
 they need. All of it is fetched and made in idle moments once a hand or the keyboard comes near the field (`makeReady`, called by the page's
 `wake`), so none of it is made while the first letters are typed. Whoever never comes near it fetches none of it.
 

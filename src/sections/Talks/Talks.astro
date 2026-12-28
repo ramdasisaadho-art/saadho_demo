@@ -3,7 +3,7 @@ import pageComes from '#components/arrive/pageComes.js?raw';
 import { readSection } from '#lib/readSection.js';
 import { talks } from './talks.js';
 import TalksPage from './TalksPage.jsx';
-import litInSight from './find/litInSight.js?raw';
+import litInSight from '#sections/parts/list/find/litInSight.js?raw';
 
 const { design, content, props } = await readSection(Astro, talks);
 const Study = Astro.locals.study;

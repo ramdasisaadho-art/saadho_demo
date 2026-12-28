@@ -12,7 +12,7 @@ import { RelatedSheet } from '#sections/Related/RelatedSheet.jsx';
 import { SatsangHero } from '#sections/SatsangHero/SatsangHero.jsx';
 import { ScheduleDays } from '#sections/Schedule/ScheduleDays.jsx';
 import { StepsVerses } from '#sections/Steps/StepsVerses.jsx';
-import { MoreYears } from '#sections/Talks/more/MoreYears.jsx';
+import { MoreYears } from '#sections/parts/list/more/MoreYears.jsx';
 import { TalksPage } from '#sections/Talks/TalksPage.jsx';
 import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
@@ -133,7 +133,7 @@ export const PICKED = {
     section of several parts, by part and name: the props that make its look. */
 export const STUDIES = {
   talks: {
-    // How a talk is found: { Find }, given what src/sections/Talks/find/README.md says
+    // How a talk is found: { Find }, given what src/sections/parts/list/find/README.md says
     find: {
       // A title, a word and the search in one row over the films; the word opens every subject on a wide sheet
       leaf: { Find: FindLeaf },
@@ -147,7 +147,7 @@ export const STUDIES = {
       // The same; what is looked for is written where the title stood, in its letters, on the words' own line
       'line-title': { Find: FindLineTitle },
     },
-    // The three parts of the head `daybreak`, given what src/sections/Talks/find/README.md says ("Its parts").
+    // The three parts of the head `daybreak`, given what src/sections/parts/list/find/README.md says ("Its parts").
     // How one comes to subjects from it: { Tags }
     tags: {
       // What people come with, in a few plain words
@@ -183,7 +183,7 @@ export const STUDIES = {
       // What it is about leads; its film stands whole beside it, growing out of the paper
       words: { Cards: CardsWords },
     },
-    // How one goes on through the list: { More }, given what src/sections/Talks/more/README.md says
+    // How one goes on through the list: { More }, given what src/sections/parts/list/more/README.md says
     more: {
       // The same chapters, and a plain button at their foot. The page's own before `rests`
       years: { More: MoreYears },

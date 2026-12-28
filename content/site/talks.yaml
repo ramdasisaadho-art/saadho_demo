@@ -44,7 +44,7 @@ descriptionOn: Gurudev Sri Anish on {subject}. {n} talks to watch, in Hindi and 
 
 # What is on show, said in a sentence: "Talks on grief in Hindi, under 10 minutes"
 sentence:
-  talksOn: Talks on
+  on: Talks on
   hi: in Hindi
   en: in English
   short: under 10 minutes
@@ -75,7 +75,7 @@ subjects:
 list:
   count: "{n} talks, newest first"
   one: 1 talk
-  # Drafts: the same with a subject chosen, where the head goes on saying "Talks" (src/sections/Talks/find/TagsBeads.jsx)
+  # Drafts: the same with a subject chosen, where the head goes on saying "Talks" (src/sections/parts/list/find/TagsBeads.jsx)
   countOn: "{n} talks on {subject}"
   oneOn: 1 talk on {subject}
   none: No talk is all of this yet
@@ -102,7 +102,7 @@ more:
   # Which of all are on show, once the list begins further on
   shown: "{first}–{last} of {all}"
   goTo: Go to {time}
-  talks: "{n} talks"
+  items: "{n} talks"
   # Over the months of the year one is in
   yearMonths: The months of {year}
   # Read aloud
@@ -112,7 +112,7 @@ more:
   monthOlder: A month older
   from: You are in {time}
 
-# The foot of the list that goes on by itself and then rests (src/sections/Talks/more/MoreRests.jsx). Drafts
+# The foot of the list that goes on by itself and then rests (src/sections/parts/list/more/MoreRests.jsx). Drafts
 foot:
   # Over the name of what comes next, large: "October", or "2025"
   onTo: Go on to
@@ -133,7 +133,7 @@ search:
   # The same beside the magnifier, where a phone has less room
   placeholderShort: English or हिन्दी
   within: Search in it
-  # Drafts: the same, where what is chosen is lit right under the field (src/sections/Talks/find/TagsBeads.jsx)
+  # Drafts: the same, where what is chosen is lit right under the field (src/sections/parts/list/find/TagsBeads.jsx)
   withinThese: Search in these {n} talks
   withinOne: Search in this one talk
   open: Search
@@ -142,11 +142,11 @@ search:
   leave: Search every talk instead
   begin: Begin with a word
   subjects: Subjects
-  talks: Talks
+  items: Talks
   # Under the first few, on the search's paper (src/studies/talks/SearchPaper.jsx): all that are found
   all: All {n} talks
   saidNote: Written down by machine, so a word may be misheard.
-  everyTalk: Search every talk
+  everywhere: Search every talk
   beyond: "{n} beyond {subject}"
   nothing: Nothing yet on “{words}”
   nothingIn: Nothing on “{words}” in {subject}
@@ -364,7 +364,7 @@ sharing:
 
 heads:
   title: Talks
-  allTalks: All talks
+  all: All talks
   # Read aloud, before the name of what a press leads back to
   back: Back to
   # The quiet line that opens them: "Language, length"

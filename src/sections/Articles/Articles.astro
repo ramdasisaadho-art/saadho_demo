@@ -1,15 +1,32 @@
 ---
 import pageComes from '#components/arrive/pageComes.js?raw';
 import { readSection } from '#lib/readSection.js';
+import litInSight from '#sections/parts/list/find/litInSight.js?raw';
 import { articles } from './articles.js';
+import { ArticlesGrid } from './ArticlesGrid.jsx';
 import ArticlesPage from './ArticlesPage.jsx';
 
 const { design, content, props } = await readSection(Astro, articles);
 const Study = Astro.locals.study;
+const { subject, articles: all, words } = props;
+// Without script there is no way to more of them: all of the subject's stand here
+const on = all.filter(({ topicKeys }) => !subject || topicKeys.includes(subject));
+const rest = on.slice(subject ? 6 : 7);
 ---
 
-{/* The search and the subjects are on screen at once */}
 <div class="page-part">
-  <script is:inline set:html={pageComes} />
-  {Study ? <Study kind={articles} design={design} content={{ ...content, base: `/study${content.base}` }} /> : <ArticlesPage client:load {...props} />}
+  {Study ? (
+    <Study kind={articles} design={design} content={{ ...content, base: `/study${content.base}` }} />
+  ) : (
+    <Fragment>
+      <script is:inline set:html={pageComes} />
+      <ArticlesPage client:load {...props} />
+      <script is:inline set:html={litInSight} />
+      {rest.length > 0 && (
+        <noscript>
+          <div class="container"><ArticlesGrid articles={rest} words={words.card} isFirst={false} /></div>
+        </noscript>
+      )}
+    </Fragment>
+  )}
 </div>

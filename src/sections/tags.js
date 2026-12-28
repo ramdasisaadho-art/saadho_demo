@@ -1,5 +1,4 @@
 import { PART_TAGS } from '#lib/smallTags.js';
-import Articles from './Articles/Articles.astro';
 import Closing from './Closing/Closing.astro';
 import Faq from './Faq/Faq.astro';
 import Flow from './Flow/Flow.astro';
@@ -17,7 +16,7 @@ import Verse from './Verse/Verse.astro';
 import Voices from './Voices/Voices.astro';
 
 /**
- * The tags a page's MDX may use, without importing them: its sections, and the small tags inside them. <Talks> is only on the page of
- * the talks, whose route gives it (pages/talks/[...on].astro).
+ * The tags a page's MDX may use, without importing them: its sections, and the small tags inside them. <Talks> and
+ * <Articles> are each only on their own page, whose route gives it (pages/talks/[...on].astro, pages/articles/[...on].astro).
  */
-export const TAGS = { Hero, Prose, Flow, Verse, Related, Process, Gallery, Faq, Mantra, List, Steps, Voices, Schedule, Closing, SatsangHero, Articles, ...PART_TAGS };
+export const TAGS = { Hero, Prose, Flow, Verse, Related, Process, Gallery, Faq, Mantra, List, Steps, Voices, Schedule, Closing, SatsangHero, ...PART_TAGS };

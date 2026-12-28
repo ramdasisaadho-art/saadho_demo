@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
+import { BeadRow } from '#sections/parts/list/find/BeadRow.jsx';
 import { Close } from '../tools/shared/Close.jsx';
 import { LampFlame } from './LampFlame.jsx';
 import { useLightPasses } from './useLightPasses.js';

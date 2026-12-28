@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { useNavGives } from '#nav/useNavGives.js';
 import { Turns } from '#components/Turns.jsx';
-import { YearsPanel } from '#sections/Talks/more/YearsPanel.jsx';
+import { YearsPanel } from '#sections/parts/list/more/YearsPanel.jsx';
 import { useYearsOpen } from './useYearsOpen.js';
 import './years-fold.css';
 

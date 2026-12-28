@@ -1,0 +1,44 @@
+/* The look of the articles' head and pill (what each is: sections/parts/list/look.css), and where their photograph stands: a shelf by lamplight,
+   whose faces are between 12% and 26% of its height. They stand free under the beads, and no words lie over them */
+.articles-look {
+  /* From the lamp: the chosen words, and the line round the glass, a little golden; and more of the dark in it, for frames go by behind */
+  --look-lit: color-mix(in srgb, var(--pigment-gold) 24%, var(--cream-light));
+  --look-edge: color-mix(in srgb, var(--pigment-gold) 52%, transparent);
+  --look-glass: 78%;
+  /* The lamp is all white in the photograph: here it has its light */
+  --look-glow: radial-gradient(
+    calc(0.36 * var(--tall)) calc(0.3 * var(--tall)) at calc(50% + 0.21 * var(--picture-wide) * var(--tall) - var(--picture-x)) calc(var(--sun) + 0.17 * var(--tall)),
+    color-mix(in srgb, var(--pigment-gold) 14%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 34%, transparent) 50%,
+    transparent
+  );
+}
+
+/* Over the measures of the head's parts */
+.list-head.articles-look {
+  --picture-wide: 1.5;
+  /* On a narrow window a third of what is cut off is cut on the left: the two nearest portraits stay in the middle */
+  --picture-x: calc(0.33 * var(--picture-wide) * var(--tall) + 17vw);
+  --picture-y: 0.12;
+  --tall: calc(max(1000px, 100vw) / 1.5);
+
+  --faces: calc(0.17 * var(--tall));
+  --open: calc(56px + var(--faces));
+  --rise: var(--faces);
+  --under: 96px;
+  --mist: calc(var(--words) + 10px);
+  --melts: calc(var(--words) + 32px);
+  --dusk: 100%;
+}
+
+.article-still {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--tint, var(--paper-3));
+}
+
+.article-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

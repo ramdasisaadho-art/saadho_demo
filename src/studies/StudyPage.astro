@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { sitePages } from '#lib/pages.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
+import Articles from '#sections/Articles/Articles.astro';
 import Talks from '#sections/Talks/Talks.astro';
 import { TAGS } from '#sections/tags.js';
 import Study from './Study.jsx';
@@ -26,7 +27,7 @@ Astro.locals.study = StudySection;
   {/* Its script draws the designs that are asked for: until then there is nothing for the page before to melt into (layouts/page-fade.css) */}
   <script slot="head" is:inline>addEventListener('pagereveal', (e) => e.viewTransition?.skipTransition(), { once: true });</script>
   <main id="main">
-    <Content components={{ ...TAGS, Talks }} />
+    <Content components={{ ...TAGS, Talks, Articles }} />
   </main>
   <Study client:only="react" page={{ theme, marks }} pages={pages} />
 </SiteLayout>

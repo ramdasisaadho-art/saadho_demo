@@ -1,13 +1,19 @@
+import { z } from 'astro/zod';
 import { strictObject } from '../talks/strictObject.js';
 import { line, words } from '../talks/features.js';
 
-/** content/site/articles.yaml: the small words of the articles' page. */
+/** content/site/articles.yaml: the small words of the articles' page, those that aren't the talks' page's too. */
 export const articlesPage = strictObject("The articles' page", {
-  search: words('The search', 'label placeholder stop'),
-  subjects: line,
-  language: words('The language', 'name all en hi'),
-  count: words('How many there are', 'all some one someOn oneOn everything'),
-  none: words('When nothing is found', 'words chosen hint'),
-  card: words('A card', 'minutes readOn'),
-  foot: words('The foot of the list', 'more shown coming began allOf came'),
+  short: z.record(z.string(), line),
+  titleOn: line,
+  descriptionOn: line,
+  heads: words('The heads', 'title all'),
+  sentence: words('The sentence', 'on'),
+  subjects: words('The subjects', 'language show showOne'),
+  list: words('The list', 'count one countOn oneOn none more'),
+  more: words('The way through the list', 'newer items'),
+  foot: words('The foot of the list', 'came'),
+  search: words('The search', 'label withinThese withinOne leave items everywhere elsewhere elsewhereOne'),
+  found: strictObject('Where an article was found', { kinds: words('The kinds of place', 'title subject description') }),
+  card: words('A card', 'minutes inShort close'),
 });

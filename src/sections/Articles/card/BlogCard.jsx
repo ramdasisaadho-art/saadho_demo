@@ -8,9 +8,9 @@ import './blog-card.css';
 
 /*
   What the blog cards share: the whole card is one thing to press, and what it says of an article. How a card looks, and in what order
-  its parts stand, is each design's own (CardSheet.jsx; those to choose from: src/playground/article-card). Every design is given
+  its parts stand, is each design's own (CardBand.jsx; others: src/playground/article-card). Every design is given
   { article, words, soon }, as the grid of the articles' page gives it (../ArticlesGrid.jsx, which names the one that is used):
-    article  as lib/articles/listed.js has it;  words: { minutes: 'min', readOn }
+    article  as lib/articles/listed.js has it;  words: `card` in content/site/articles.yaml
     soon     it is on screen as the page opens
   It may say how many stand in a row on a laptop (Card.columns, else three), and that it has no ground of its own (Card.isBare).
   How it comes into view is said on its parts, data-rises and data-lights (components/arrive/arrives.js).

@@ -9,21 +9,21 @@ import { useNavGives } from '#nav/useNavGives.js';
 import { isPlainClick } from '#lib/links.js';
 import { afterTransitions, ms, onceDone, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { Still } from '#components/Still.jsx';
-import { StayingBar } from '#sections/Talks/find/StayingBar.jsx';
-import { SubjectSheet } from '#sections/Talks/find/SubjectSheet.jsx';
+import { StayingBar } from '#sections/parts/list/find/StayingBar.jsx';
+import { SubjectSheet } from '#sections/parts/list/find/SubjectSheet.jsx';
 import { SearchLine } from './SearchLine.jsx';
 import { WordLine } from './WordLine.jsx';
 import { WrittenTitle } from './WrittenTitle.jsx';
-import { byPlace, inPlaces } from '#sections/Talks/find/inPlaces.js';
+import { byPlace, inPlaces } from '#sections/parts/list/find/inPlaces.js';
 import { PlaceLines } from './PlaceLines.jsx';
 import { PlaceWords } from './PlaceWords.jsx';
-import { SavedWord } from '#sections/Talks/find/QuietWays.jsx';
-import { carryWord } from '#sections/Talks/find/carryWord.js';
-import { useEverySubject } from '#sections/Talks/find/useEverySubject.js';
+import { SavedWord } from '#sections/parts/list/find/QuietWays.jsx';
+import { carryWord } from '#sections/parts/list/find/carryWord.js';
+import { useEverySubject } from '#sections/parts/list/find/useEverySubject.js';
 import { useRoomOpens } from './useRoomOpens.js';
 import { useRowTurns } from './useRowTurns.js';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
-import { useSeek } from '#sections/Talks/find/useSeek.js';
+import { Ways } from '#sections/parts/list/find/Ways.jsx';
+import { useSeek } from '#sections/parts/list/find/useSeek.js';
 import { useAnsweringWords } from './useAnsweringWords.js';
 import './find-line.css';
 
@@ -41,7 +41,7 @@ import './find-line.css';
  * large: what is looked for is written where the title stood, in its letters, and the brush's line comes for it
  *        from under the word on show, and goes back there
  * The words are `line` in content/site/talks.yaml.
- * What it is given: src/sections/Talks/find/README.md.
+ * What it is given: src/sections/parts/list/find/README.md.
  */
 export function FindLine({ words, subject, everything, saved, topics, index, among, ways, choose, count, search, list, large }) {
   const hydrated = useHydrated();
@@ -149,7 +149,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
     <div className={cx('find-line', 'container', finding && 'is-finding', search.finds && 'has-found', inHeader && 'is-in-header', pin.name)} ref={root}>
       <div className="find-line__head" data-part="find" ref={head}>
         <SearchLine ref={field} {...{ words, choose }} search={{ ...search, type }} subject={one} finding={finding} large={large} stroke={stroke} onOpen={seek} className="find-line__row">
-          <WrittenTitle title={words.heads.title} of={words.sentence.talksOn} name={one?.name} className="find-line__title t-title" tabIndex={-1} />
+          <WrittenTitle title={words.heads.title} of={words.sentence.on} name={one?.name} className="find-line__title t-title" tabIndex={-1} />
           {set.length > 0 && (
             // Another name before them: they come after it anew
             <p className="find-line__set t-body-s arrive" key={one?.key}>
@@ -211,7 +211,7 @@ export function FindLine({ words, subject, everything, saved, topics, index, amo
         instead={pin.name === 'is-leaving'}
         away={inHeader && finding}
         head={isOpen ? under : head}
-        now={one?.name ?? words.heads.allTalks}
+        now={one?.name ?? words.heads.all}
         every={words.subjects.every}
         search={words.search.open}
         onChange={openSheet}

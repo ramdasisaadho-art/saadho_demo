@@ -1,0 +1,162 @@
+/* Beads on a gold thread (BeadThread.jsx). Two things move, both the row's: --bead-thread-at, how far along the row the gold
+   is (0 the first bead, 1 the second…), and --bead-thread-up, how far it has come up from the bead's foot, where there was
+   none. Each bead shows as much of its rim as the gold has reached: so it runs through those between */
+@property --bead-thread-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --bead-thread-up {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.bead-thread {
+  --between: 12px;
+  --gold: var(--look-gold);
+  --gold-light: color-mix(in srgb, var(--look-gold) 58%, var(--look-lit));
+  --bead-glass-lit: color-mix(in srgb, var(--night) 88%, transparent);
+  --bead-thread-at: var(--at);
+  --bead-thread-up: 1;
+  /* The gold's pace is as even as a hand's, and the farther it goes the longer it takes: so it never races through those
+     between. The one that is chosen has its own light, and its word, at once */
+  --pace: cubic-bezier(0.37, 0, 0.63, 1);
+  transition:
+    --bead-thread-at calc(var(--dur-fold) + (var(--far) - 1) * var(--dur-quick)) var(--pace),
+    --bead-thread-up var(--dur-fold) var(--ease-calm);
+}
+
+.bead-thread:not(:has(.bead[data-lit])) {
+  --bead-thread-up: 0;
+}
+
+/* Where there was none, it comes up where it is wanted */
+.bead-thread[data-goes='up'] {
+  transition-duration: 0s, var(--dur-fold);
+}
+
+/* Those that aren't chosen say their word a little more quietly */
+.bead-thread:has(.bead[data-lit]) {
+  --bead-word: color-mix(in srgb, var(--look-ink) 80%, var(--night));
+}
+
+/* ---------- The thread ----------
+   One long stroke of the brush: between two beads a piece of it is seen, each another. It goes a little under both */
+.bead-thread .bead-row__one:not(:first-child)::before,
+.bead-thread .bead-row__beads::before,
+.bead-thread .bead-row__beads::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - 3px);
+  height: 6px;
+  background: var(--gold);
+  opacity: 0.75;
+}
+
+.bead-thread .bead-row__one:not(:first-child)::before {
+  right: calc(100% - 1px);
+  width: calc(var(--between) + 2px);
+  mask: var(--thread) calc(var(--i) * -31px) 0 / 240px 100% no-repeat;
+}
+
+/* At both ends it is drawn from nothing */
+.bead-thread .bead-row__beads::before,
+.bead-thread .bead-row__beads::after {
+  --long: min(36px, var(--ends));
+  left: calc(var(--ends) + 1px - var(--long));
+  width: var(--long);
+  mask: var(--thread-end) 0 0 / 100% 100% no-repeat;
+}
+
+.bead-thread .bead-row__beads::after {
+  left: auto;
+  right: calc(var(--ends) + 1px - var(--long));
+  scale: -1 1;
+}
+
+/* ---------- The rim ---------- */
+.bead-thread .bead {
+  --off: clamp(-1, var(--bead-thread-at) - var(--i), 1);
+}
+
+.bead-thread .bead[data-lit] > .bead__glass {
+  background: var(--bead-glass-lit);
+}
+
+/* As the dawn is under it, its light stands in the glass at the foot of the one that is chosen */
+.bead-thread__foot {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: radial-gradient(62% 80% at 50% 112%, color-mix(in srgb, var(--pigment-ember) 62%, transparent), transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.bead[data-lit] > .bead-thread__foot {
+  opacity: 1;
+}
+
+.bead-thread__rim,
+.bead-thread__rim::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.bead-thread__rim {
+  /* How soft the gold begins and ends on its way */
+  --soft: 30%;
+  --way: calc(var(--off) * (100% + var(--soft)));
+  opacity: 0.55;
+  mask:
+    linear-gradient(90deg, transparent calc(var(--way) - var(--soft)), #000 var(--way) calc(100% + var(--way)), transparent calc(100% + var(--soft) + var(--way))),
+    linear-gradient(0deg, #000 calc(var(--bead-thread-up) * 150% - 50%), transparent calc(var(--bead-thread-up) * 150%));
+  mask-composite: intersect;
+  transition: opacity var(--dur-fold) var(--ease-tone);
+}
+
+.bead[data-lit] > .bead-thread__rim {
+  opacity: 1;
+}
+
+/* The gold too is lightest at its foot */
+.bead-thread__rim::before {
+  content: '';
+  background: linear-gradient(var(--gold) 30%, var(--gold-light) 85%);
+  mask:
+    var(--rim-left) 0 0 / 19px 100% no-repeat,
+    var(--rim-middle) 50% 0 / calc(100% - 34px) 100% no-repeat,
+    var(--rim-right) 100% 0 / 19px 100% no-repeat;
+}
+
+@media (hover: hover) {
+  .bead-thread .bead[data-lit]:hover > .bead-thread__rim {
+    opacity: 0.75;
+  }
+}
+
+.bead-thread .bead[data-lit]:active > .bead-thread__rim {
+  opacity: 0.5;
+  transition-duration: var(--dur-press);
+}
+
+/* Reduced motion: each rim comes and goes by light */
+@media (prefers-reduced-motion: reduce) {
+  .bead-thread {
+    transition: none;
+  }
+
+  .bead-thread__rim {
+    mask: none;
+  }
+
+  .bead:not([data-lit]) > .bead-thread__rim {
+    opacity: 0;
+  }
+}

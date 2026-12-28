@@ -1,6 +1,6 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { CardPhoto } from '#sections/Articles/card/BlogCard.jsx';
-import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from './MiddleCard.jsx';
+import { CardWay, MiddleCard, MiddleDay, MiddlePoints, MiddleSign, MiddleSubject, MiddleSummary, MiddleTitle, useTurn } from '#sections/Articles/card/MiddleCard.jsx';
 import './middle-grows.css';
 
 /** The card grows downward, and draws the round sign on its lower edge along. Its neighbours stay as high as they are. */

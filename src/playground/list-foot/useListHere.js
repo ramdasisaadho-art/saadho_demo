@@ -3,15 +3,15 @@ import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { isPlainClick } from '#lib/links.js';
 import { startAt, timesOf } from '#lib/talks/times.js';
-import { useLeap } from '#sections/Talks/more/useLeap.js';
-import { useListGrown } from '#sections/Talks/more/useListGrown.js';
+import { useLeap } from '#sections/parts/list/more/useLeap.js';
+import { useListGrown } from '#sections/parts/list/more/useListGrown.js';
 import { useAllTalks, useTexts } from '#sections/Talks/useTalksData.js';
-import { stepTo } from '#sections/Talks/more/rests/steps.js';
+import { stepTo } from '#sections/parts/list/more/rests/steps.js';
 
 /** How many talks a press adds. */
 const STEP = 12;
-const NOT_BUILT = { talks: [], newest: null };
-/** A list as long as this is gone through by hand (useTalksPage.js). */
+const NOT_BUILT = { items: [], newest: null };
+/** A list as long as this is gone through by hand (useListPage.js). */
 const SHORT_LIST = 24;
 
 /** The lists there are to stand under. No subject has 44 talks in three years today: these are as many real ones. */
@@ -22,7 +22,7 @@ const LISTS = {
 };
 
 /**
- * The page's list, in small: what a foot is given (src/sections/Talks/more/README.md), and the way it goes on.
+ * The page's list, in small: what a foot is given (src/sections/parts/list/more/README.md), and the way it goes on.
  * now: the piece's state, { of, from, shown }: which list, the time it was begun at, and how many talks of the list stand
  *      before its foot. Gone to by a way, it goes on or leaps there as by a press
  * within: a ref to what holds the talks
@@ -85,7 +85,7 @@ export function useListHere({ of = 'all', from = null, shown }, { within }) {
 
   const timeOf = (time) => (time === times[0]?.key ? null : time);
   const way = {
-    talks: onShow,
+    items: onShow,
     first: begins,
     end,
     total,

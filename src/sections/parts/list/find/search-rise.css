@@ -1,0 +1,550 @@
+/* One pill, with which the whole dawn rises (SearchRise.jsx) */
+.search-rise-root {
+  /* As far as the title's place */
+  --up: calc(var(--title-h) + var(--gap));
+  /* What is found begins as far under the pill as it would have, had it not risen */
+  --found: calc(34px - var(--up));
+  --risen: var(--up);
+  --clear: calc(var(--open) * 0.6);
+  /* What comes waits until the way is nearly done */
+  --rise-wait: 260ms;
+}
+
+/* A phone's keyboard leaves little to see */
+@media (max-width: 599px) {
+  .search-rise-root {
+    --up: calc(var(--title-h) + var(--gap) + 10px);
+    --found: calc(20px - var(--up));
+  }
+}
+
+/* What changes as the search is used is said of the head alone, never of the root: that holds the whole list too, and every
+   card in it would be looked at again */
+/* On the way back the title comes last */
+.search-rise-root:not(.is-held, .is-finding, .is-found) > [data-part='find'] {
+  --wait: var(--rise-wait);
+}
+
+.search-rise-root:is(.is-held, .is-finding, .is-found) > [data-part='find'] {
+  --lift: var(--up);
+  --raised: var(--up);
+  --sky: var(--unfold);
+  --gives: var(--dur-quick) var(--ease-tone);
+}
+
+/* While what is found goes, the sky stays as far up as it was: then all comes down as one. Where the tags stay it went no
+   further up than they did */
+.search-rise-root.is-found:not(.is-answered, .keeps-tags) > [data-part='find'] {
+  --lift: calc(var(--up) + var(--clear) * var(--motion));
+}
+
+.search-rise-root:not(.is-held, .is-finding, .is-found, .is-within) > [data-part='find']:has(.search-rise.is-used) {
+  --sky: var(--fold);
+}
+
+.search-rise-root > [data-part='find']:has(.search-rise[data-arrived='still']) {
+  --sky: 0s;
+  --gives: 0s;
+}
+
+/* From the title's place it comes down as the menu opens in it */
+.search-rise-root > [data-part='find']:has(.search-rise.is-used.has-menu) {
+  --sky: var(--unfold);
+}
+
+/* ---------- The pill ----------
+   All in it is laid out for its open width; the glass for the widest it ever is, with a place open in its menu (SearchMenu.jsx).
+   How far its ends stand in from there is --ends, whatever it is just now */
+.search-rise-root .find-daybreak__search {
+  container-type: inline-size;
+}
+
+.search-rise {
+  --wide: min(100cqw, 600px);
+  --rest: 480px;
+  --grows: max(0px, (var(--wide) - var(--rest)) / 2);
+  /* On a narrow screen it comes nearer to its edges for that */
+  --most: min(100cqw + 2 * (var(--gutter) - 8px), var(--places-wide));
+  /* The widest is wider than the open pill by so much at each end, and than the pill at rest */
+  --beyond: calc((var(--most) - var(--wide)) / 2);
+  --rests: calc(var(--beyond) + var(--grows));
+  --ends: var(--rests);
+  /* How the glass gets higher and lower with its menu, and how its ends and what goes with them move (useFromSeen) */
+  --pace: var(--fold);
+  --moves: var(--sky);
+  /* What the bar doesn't say has gone before the ends come to it; it comes back with them */
+  --lights: var(--dur-quick) var(--ease-tone);
+  /* …and how the places in it do (PlaceDoors) */
+  --opens: var(--unfold);
+  /* The glass gets higher by its height, for what unfolds under a place */
+  --by-frame: 1;
+  --round: calc(var(--field-h) / 2);
+  --dark: var(--look-glass);
+  position: relative;
+  width: var(--wide);
+  height: var(--field-h);
+  margin-inline: auto;
+  translate: 0 0;
+  color: var(--look-ink);
+  text-align: start;
+}
+
+.search-rise.is-open {
+  --ends: var(--beyond);
+  translate: 0 calc(-1 * var(--up));
+}
+
+.search-rise.has-menu {
+  --pace: var(--unfold);
+  --dark: 100%;
+  pointer-events: none;
+}
+
+.search-rise.is-wide {
+  --ends: 0px;
+}
+
+.search-rise:is(.has-menu, .is-open) {
+  --lights: var(--moves);
+}
+
+/* The glass gets wider and narrower with its menu; as the field is written in instead, with the sky */
+.search-rise.shows-menu:not(.is-open) {
+  --moves: var(--pace);
+}
+
+.search-rise.is-open {
+  --pace: var(--unfold);
+}
+
+/* With room at the side the places go a long way as it gets wider for one, and back: as slowly as in the bar's pebble. Its ends
+   are moved by an animation then, and so are the places */
+@container (min-width: 620px) {
+  .search-rise {
+    --by-frame: 0;
+  }
+
+  .search-rise.widens {
+    --pace: var(--widen);
+    --moves: var(--pace);
+    --opens: var(--widen);
+  }
+}
+
+/* Two halves of the glass, each a whole pill cut at the middle, so the ends keep their round and their edge
+   as they draw apart; and as it grows down its corners are the pill's own */
+.search-rise__glass {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--beyond));
+  width: var(--most);
+  height: var(--field-h);
+  transform-origin: 50% calc(var(--field-h) / 2);
+  transition: height var(--pace);
+}
+
+.has-menu > .search-rise__glass {
+  height: calc(var(--field-h) + var(--menu-h, 0px));
+}
+
+.search-rise__glass > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+}
+
+.search-rise__glass > :last-child {
+  left: auto;
+  right: 0;
+}
+
+.search-rise__glass > span::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 200%;
+  border: 1px solid var(--look-edge);
+  border-radius: var(--round);
+  background: color-mix(in srgb, var(--night) var(--dark), transparent);
+  translate: var(--ends) 0;
+  transition:
+    background-color var(--pace),
+    border-color var(--dur) var(--ease-tone);
+}
+
+.search-rise__glass > :last-child::before {
+  left: auto;
+  right: 0;
+  translate: calc(-1 * var(--ends)) 0;
+}
+
+.search-rise:is(.is-open, :has(input:focus)) .search-rise__glass > span::before {
+  border-color: var(--look-ink);
+}
+
+/* ---------- Up into the bar ----------
+   The hand itself draws it together, as it nears the header: its ends come in to the bar's shape, what one may write
+   goes, and the magnifier and "Every subject" go with them. Nothing of it is by the clock, so it may stand still anywhere on
+   the way, and turn back (README.md, "From the head into the bar"; usePebbleShape tells --bar-*).
+   Reduced motion, or a browser that can't: it stays as it is, and the bar comes in its place by light */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goes-up .search-rise {
+      /* How far the page is scrolled as it is as narrow as the bar: in a header that has the bar in its own line,
+         before it comes to its place */
+      --drawn: calc(var(--stands) - (var(--nav-h) + 7px - var(--bar-mid)) * 1.2);
+      --from: max(0px, var(--drawn) - 150px);
+      --narrow: calc((var(--most) - var(--bar-w, 200px)) / 2);
+    }
+
+    .goes-up .search-rise,
+    .goes-up .search-rise__glass,
+    .goes-up .search-rise__glass > span::before,
+    .goes-up .search-rise__every::before,
+    .goes-up .search-rise__every .pen-icon,
+    .goes-up :is(.search-rise__line, .search-rise__stop, .search-rise__said, .search-rise__every) {
+      /* Each by itself: the build would put `animation` and the timeline into one, which no browser reads */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: var(--from) var(--drawn);
+    }
+
+    .goes-up .search-rise {
+      animation-name: search-rise-aside;
+    }
+
+    .goes-up .search-rise__glass {
+      animation-name: search-rise-lower;
+    }
+
+    .goes-up .search-rise__glass > span::before {
+      animation-name: search-rise-in;
+    }
+
+    .goes-up .search-rise__glass > :last-child::before {
+      animation-name: search-rise-back;
+    }
+
+    .goes-up .search-rise__stop {
+      animation-name: search-rise-stop;
+    }
+
+    .goes-up .search-rise__line {
+      animation-name: search-rise-sign;
+    }
+
+    .goes-up .search-rise__every {
+      animation-name: search-rise-word;
+    }
+
+    .goes-up .search-rise__every::before,
+    .goes-up [data-bar-signs='2'] .search-rise__every .pen-icon {
+      animation-name: search-rise-goes;
+    }
+
+    .goes-up .search-rise__said {
+      animation-name: search-rise-goes, search-rise-hint;
+    }
+
+    /* With its menu open it is as wide as that, wherever the page is (useFromSeen) */
+    .goes-up .search-rise.has-menu,
+    .goes-up .has-menu > .search-rise__glass,
+    .goes-up .has-menu > .search-rise__glass > span::before,
+    .goes-up .has-menu > :is(.search-rise__line, .search-rise__stop),
+    .goes-up .has-menu > .search-rise__rest > *,
+    .goes-up .has-menu > .search-rise__rest > .search-rise__every::before,
+    .goes-up .has-menu > .search-rise__rest > .search-rise__every .pen-icon {
+      animation-name: none;
+    }
+  }
+}
+
+@keyframes search-rise-aside {
+  to {
+    translate: var(--bar-off, 0) calc(-1 * var(--raised));
+  }
+}
+
+@keyframes search-rise-lower {
+  to {
+    /* From --field-h */
+    scale: 1 calc(var(--bar-high, 46) / 52);
+  }
+}
+
+@keyframes search-rise-in {
+  to {
+    translate: var(--narrow) 0;
+  }
+}
+
+@keyframes search-rise-back {
+  to {
+    translate: calc(-1 * var(--narrow)) 0;
+  }
+}
+
+@keyframes search-rise-stop {
+  to {
+    translate: calc(var(--beyond) - var(--narrow)) 0;
+  }
+}
+
+/* The field's own magnifier stands 4px further in than the bar's */
+@keyframes search-rise-sign {
+  to {
+    clip-path: inset(0 calc(2 * var(--narrow)) 0 0);
+    translate: calc(var(--narrow) - 4px) 0;
+  }
+}
+
+/* What is said in it stands in what is laid out for its rest: `--rests` further in than its ends */
+@keyframes search-rise-hint {
+  to {
+    translate: calc(var(--narrow) - var(--rests)) 0;
+  }
+}
+
+@keyframes search-rise-word {
+  to {
+    translate: calc(var(--bar-word, 0px) - var(--own-word, 0px)) 0;
+  }
+}
+
+@keyframes search-rise-goes {
+  30%,
+  to {
+    opacity: 0;
+  }
+}
+
+/* The sign and what is written go with the left end. At rest nothing beyond the pill's right end is pressed */
+.search-rise__line {
+  position: relative;
+  left: calc(-1 * var(--beyond));
+  width: var(--most);
+  clip-path: inset(0 calc(2 * var(--ends)) 0 0);
+  translate: var(--ends) 0;
+  pointer-events: auto;
+}
+
+.search-rise__field {
+  --field-edge: transparent;
+  --field-fill: none;
+  --field-ink: var(--look-ink);
+  --field-quiet: var(--look-ink);
+  --field-sign: var(--look-ink);
+  width: var(--wide);
+  min-height: var(--field-h);
+  padding-right: 56px;
+  caret-color: var(--ochre);
+}
+
+.search-rise__field:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.search-rise__stop {
+  --pen: 16px;
+  position: absolute;
+  top: calc((100% - var(--tap)) / 2);
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  opacity: 0;
+  pointer-events: auto;
+  translate: calc(var(--beyond) - var(--ends)) 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+/* Its ring keeps inside the pill's round end */
+.search-rise__stop:focus-visible {
+  border-radius: var(--r-pill);
+  outline-offset: -5px;
+}
+
+.is-in-use > .search-rise__stop {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur);
+}
+
+/* What the pill says at rest: what one may write, and "Every subject" */
+.search-rise__rest {
+  position: absolute;
+  inset: 0 var(--grows);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.search-rise__said {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  /* Where the field's words begin */
+  padding-left: 53px;
+  white-space: nowrap;
+  translate: calc(var(--ends) - var(--rests)) 0;
+}
+
+.search-rise__said > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Other words come once those before them have gone */
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-quick);
+}
+
+.is-written .search-rise__hint {
+  opacity: 0;
+}
+
+.search-rise__gone {
+  opacity: 0;
+}
+
+.search-rise:not(.is-in-use) .search-rise__gone {
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-in-use .search-rise__gone {
+  opacity: 1;
+  visibility: hidden;
+}
+
+.is-in-use .search-rise__said > span {
+  transition: none;
+}
+
+.search-rise__long {
+  display: none;
+}
+
+/* A fine stroke of the brush stands before it */
+.search-rise__every {
+  --ink-2: var(--look-ink);
+  --clay-700: var(--look-lit);
+  position: relative;
+  flex: none;
+  padding-inline: 14px 16px;
+  pointer-events: auto;
+  transition: opacity var(--dur) var(--ease-tone) var(--rise-wait);
+}
+
+.is-wide .search-rise__every {
+  translate: var(--rests) 0;
+}
+
+.search-rise__every::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 2px);
+  left: -14px;
+  width: 28px;
+  height: 4px;
+  background: color-mix(in srgb, var(--look-lit) 60%, transparent);
+  mask: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+  rotate: 90deg;
+}
+
+.is-open .search-rise__every {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+@container (min-width: 420px) {
+  .search-rise__every {
+    padding-inline: 18px;
+  }
+
+  .search-rise__short {
+    display: none;
+  }
+
+  .search-rise__long {
+    display: inline;
+  }
+}
+
+/* ---------- More words, in the room that opens ---------- */
+.search-rise-more {
+  position: absolute;
+  /* A little of the room over them, the rest under them */
+  inset: calc(100% + (var(--up) - 44px) / 4) var(--gutter) auto;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.search-rise-more[data-open] {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--rise-wait);
+}
+
+[data-part='find']:has(.search-rise[data-arrived='still']) .search-rise-more {
+  transition: none;
+}
+
+.search-rise-more__words {
+  --between: 30px;
+  flex-wrap: nowrap;
+  gap: 0;
+  justify-content: center;
+  align-items: baseline;
+  margin-inline: calc(var(--between) / -2);
+  white-space: nowrap;
+}
+
+.search-rise-more__words > li {
+  padding-inline: calc(var(--between) / 2);
+}
+
+/* Reduced motion: the pill stays, and the glass with the menu in it, which has its shape at once, comes over it by light and
+   goes so; only then does it get smaller */
+@media (prefers-reduced-motion: reduce) {
+  .search-rise-root .search-rise {
+    --pace: 0s linear var(--dur);
+  }
+
+  .search-rise-root .search-rise.has-menu {
+    --pace: 0s;
+  }
+
+  .has-menu > .search-rise__glass {
+    height: var(--field-h);
+  }
+
+  .search-rise__glass > span::before {
+    transition: background-color var(--dur) var(--ease-tone), border-color var(--dur) var(--ease-tone);
+  }
+
+  .search-rise__glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: var(--ends);
+    left: var(--ends);
+    height: calc(var(--field-h) + var(--menu-h, 0px));
+    border: 1px solid var(--look-edge);
+    border-radius: var(--round);
+    background: var(--night);
+    opacity: 0;
+    /* Unseen it still lies over the head and the list: a press there is theirs */
+    pointer-events: none;
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      left var(--pace),
+      right var(--pace);
+  }
+
+  .has-menu > .search-rise__glass::after {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

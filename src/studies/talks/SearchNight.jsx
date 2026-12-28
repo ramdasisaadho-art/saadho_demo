@@ -1,5 +1,5 @@
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { useHintComes } from '#sections/Talks/find/useHintComes.js';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
+import { useHintComes } from '#sections/parts/list/find/useHintComes.js';
 import './search-night.css';
 
 /**

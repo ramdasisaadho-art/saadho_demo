@@ -1,20 +1,15 @@
+import { useMemo } from 'react';
+import { Photo } from '#components/Photo.jsx';
+import { useListContext } from '#components/ListContext.js';
 import { island } from '#lib/island.jsx';
-import { Section } from '#sections/parts/Section.jsx';
-import { ArticlesCount } from './ArticlesCount.jsx';
-import { ArticlesFind } from './ArticlesFind.jsx';
+import { FoundGroup } from '#sections/parts/list/found/FoundGroup.jsx';
+import { ListPage } from '#sections/parts/list/ListPage.jsx';
+import { MoreOn } from '#sections/parts/list/more/MoreRests.jsx';
 import { ArticlesGrid } from './ArticlesGrid.jsx';
-import { ArticlesHero } from './ArticlesHero.jsx';
-import { ArticlesMore } from './ArticlesMore.jsx';
-import { useArticlesFind } from './useArticlesFind.js';
-import './articles-page.css';
+import './articles-look.css';
 
 /**
- * The page of the articles: its head, with the search and the subjects in the dark over the photograph; how many there are, and
- * the language; the newest large and the others as cards, a few at a time.
- *
- *   id, title, intro?, picture   the head's (ArticlesHero.jsx)
- *   base, find  for useArticlesFind.js, which gives the articles that are left
- *   words      content/site/articles.yaml
+ * The articles: a page that is a list (parts/list/ListPage.jsx), as the talks' is, of articles.
  *   articles   all of them, newest first, each
  *     slug        its name, for a key
  *     href        where it is read: undefined for now. Without it an article is no link, and nothing to press or focus
@@ -26,31 +21,42 @@ import './articles-page.css';
  *     opening     one to three sentences
  *     line        one sentence of Gurudev's from it, in the article's language
  *     from?       'First Post': the paper it stood in first
+ *     summary?    what it is about, in the writer's words
  *     picture?    for <Photo photo={picture} sizes="…" />, in a place painted with var(--tint): picture.tint. Not every one has it
- *   Card       another card than the grid's own (ArticlesGrid.jsx)
+ * The rest is the content (articles.js).
  */
-export function ArticlesPage({ id, title, intro, picture, base, articles: all, words, find: finds, Card }) {
-  const { articles, view, turned, find, count } = useArticlesFind({ base, articles: all, words, find: finds });
-  return (
-    <>
-      <ArticlesHero id={id} title={title} intro={intro} picture={picture}>
-        <ArticlesFind {...find} />
-      </ArticlesHero>
-      <Section id={id} column={false} className="articles-page">
-        <ArticlesCount {...count} />
-        {articles.length > 0 && (
-          <div className="articles-page__list" key={view} data-turned={turned || undefined}>
-            <ArticlesMore
-              articles={articles}
-              words={words.foot}
-              narrowed={count.narrowed}
-              draw={(shown, { first }) => <ArticlesGrid articles={shown} words={words.card} isFirst={!first} Card={Card} />}
-            />
-          </div>
-        )}
-      </Section>
-    </>
-  );
+export function ArticlesPage({ articles, ...content }) {
+  const items = useMemo(() => articles.map(asItem), [articles]);
+  return <ListPage items={items} step={6} short={6} look="articles-look" Cards={Cards} Finds={Finds} More={MoreOn} {...{ loadSource, Still, hrefOf }} {...content} />;
 }
 
 export default island(ArticlesPage);
+
+/** An article as a list knows its items: all that is written of it can be searched. */
+const asItem = (article) => {
+  const { slug, title, summary, opening, line, topicKeys, tagKeys, lang, published } = article;
+  return { id: slug, title, summary: [summary, opening, line].filter(Boolean).join(' '), topics: topicKeys, tags: tagKeys, language: lang, published, article };
+};
+
+const loadSource = () => import('./ready.js');
+const hrefOf = ({ article }) => article.href;
+
+const Still = ({ item: { article: { picture } } }) => (
+  <span className="article-still" style={{ '--tint': picture?.tint }}>
+    {/* Its title stands under it */}
+    {picture && <Photo photo={{ ...picture, alt: '' }} sizes="180px" />}
+  </span>
+);
+
+const Cards = ({ items, lead }) => <ArticlesGrid articles={items.map(({ article }) => article)} words={useListContext().words.card} isFirst={Boolean(lead)} />;
+
+/** What is found: the same cards, the best first. */
+function Finds({ answer: { list, counts }, talk }) {
+  return (
+    <FoundGroup name={useListContext().words.search.items} count={counts.all}>
+      <Cards items={list.map(({ id }) => talk(id))} />
+    </FoundGroup>
+  );
+}
+// There are few enough for all to be there
+Finds.few = () => Infinity;

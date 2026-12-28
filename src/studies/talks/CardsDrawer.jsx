@@ -7,9 +7,9 @@ import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
  * The talks, one under another, each film whole on a sheet of paper that slides out from under it once one asks for more
  * (CardDrawer). Beside their words the films stand by turns on the left and on the right; on a tablet two stand in a row,
  * under the newest, each in a place of its own, which it keeps while a film beside it takes the whole width.
- * talks, lead, cell: as every list of cards takes them (TalksPage). A film left part way says so itself, the newest too
+ * items (the talks), lead, cell: as every list of cards takes them (ListPage). A film left part way says so itself, the newest too
  */
-export function CardsDrawer({ talks, lead, cell }) {
+export function CardsDrawer({ items: talks, lead, cell }) {
   const list = useRef(null);
   const { open, turn } = useOpenTalks(talks);
   return (
