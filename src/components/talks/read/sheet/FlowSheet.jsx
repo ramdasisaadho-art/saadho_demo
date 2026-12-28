@@ -20,18 +20,18 @@ const HOUR = 3600;
  * The page's own way of reading what is said: the film in the open paper over the footer's valley, and his words running by, under it,
  * or beside it where the window is wide (flow-sheet.css). The sentence he says is lit and stays at one height; by hand one reads on.
  * Given: README.md, with what the door hands on (useReadingSheet.js);  hour: one of the evening's, at which it stands (useRoomLight.js)
- * hasTimes: where something new begins its time stands beside it, small, and any other sentence's comes with the pointer
+ * Where something new begins its time stands with it, small; what else has one, and when: README.md, "The times"
  */
-export function FlowSheet({ hasTimes = false, ...given }) {
+export function FlowSheet(given) {
   const { open, along, room, list } = useFlow(given);
   const { reading, led } = open;
   const { pieces } = reading;
-  const times = useMemo(() => (hasTimes && pieces ? timesOf(pieces) : undefined), [hasTimes, pieces]);
+  const times = useMemo(() => pieces && timesOf(pieces), [pieces]);
   return (
     <Room name="flow" open={open} isAway={along.isAway} onBack={along.back} room={room} flows>
       {!pieces && <Awaited words={given.words} isLost={given.text.isLost} />}
       {pieces && (
-        <Said key={given.text.language} ref={list} reading={reading} isFull={along.isFree || led !== null} hasTimes times={times} className={cx('flow-sheet t-highlight', times && 'flow-sheet--timed', times && given.talk.seconds >= HOUR && 'flow-sheet--hours')} />
+        <Said key={given.text.language} ref={list} reading={reading} isFull={along.isFree || led !== null} hasTimes times={times} className={cx('flow-sheet t-highlight', given.talk.seconds >= HOUR && 'flow-sheet--hours')} />
       )}
     </Room>
   );

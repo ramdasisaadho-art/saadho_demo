@@ -15,9 +15,8 @@ import './sentence.css';
  * as:            the element it is: `li`, or `span` in a paragraph
  * time:          its time, a press on which plays it too: `near`, it comes beside it with the pointer; `stays`, it is always there;
  *                `often`, that is for the design to say
- * isTold:        its time is a little stronger, for he is saying what began with it
  */
-export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, marks, looked, clock, words, share, play, time, isTold, className }) {
+export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until, isNow, isSaid, marks, looked, clock, words, share, play, time, className }) {
   const { at, text } = piece;
   // Its light, and its sign, stay until they have gone as softly as they came; then it is plain words again
   const [hasLight, setLight] = useState(isNow);
@@ -27,7 +26,7 @@ export const Sentence = memo(function Sentence({ as: Tag = 'li', n, piece, until
     <Tag className={cx('sentence', isNow && 'is-now', className)} data-piece={n} data-yields="lines" aria-current={isNow || undefined}>
       {/* The button says it aloud already */}
       {time && (
-        <span className={cx('sentence__time', `sentence__time--${time}`, isTold && 'is-told')} aria-hidden="true">
+        <span className={cx('sentence__time', `sentence__time--${time}`)} aria-hidden="true">
           <span className="sentence__figures t-meta" onClick={() => play(n)}>{timeOf(at)}</span>
         </span>
       )}
