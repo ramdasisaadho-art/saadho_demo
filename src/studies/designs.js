@@ -24,6 +24,10 @@ import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
+import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
+import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
+import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
+import { BetweenWave } from './article/signs/BetweenWave.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -309,6 +313,14 @@ export const STUDIES = {
       beads: { Between: BetweenBeads },
       // A flame between two strokes before a part, and the flame alone before a smaller one
       lamp: { Between: BetweenLamp },
+      // A leaf of the bilva, which is laid before Shiva: three leaflets, each one touch of the brush
+      bilva: { Between: BetweenBilva },
+      // The young moon in one stroke of ochre, and a breath of cloud under it
+      moon: { Between: BetweenMoon },
+      // The Himalayas as one line of clay, heavy as it comes down from the peak and dry where it runs out
+      mountains: { Between: BetweenMountains },
+      // A wave in two strokes of dark ink: one rises and turns over, a drier one runs on under it
+      wave: { Between: BetweenWave },
     },
     // The text's letters: article/letters-serif.css
     letters: {

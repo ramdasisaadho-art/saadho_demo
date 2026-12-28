@@ -1,0 +1,35 @@
+/* A small sign in ink between two parts of an article (Sign.jsx) */
+.sign {
+  display: block;
+  overflow: visible;
+  /* It may be taller than what else stands here, and the text stays where it is (../between.css) */
+  margin-block: calc((20px - var(--sign-tall)) / 2);
+}
+
+/* Each stroke is seen through a line that goes the way the brush went */
+.sign__way {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.001;
+  opacity: 0;
+}
+
+.sign.is-drawn .sign__way {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset var(--takes) var(--ease-calm) var(--at),
+    opacity var(--dur-quick) var(--ease-tone) var(--at);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .sign .sign__way {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: none;
+  }
+}
