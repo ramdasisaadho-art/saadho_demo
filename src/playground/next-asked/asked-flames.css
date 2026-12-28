@@ -19,7 +19,7 @@
 }
 
 .asked-flames__question:lang(hi) button {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .asked-flames__flame {
