@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
+import { cutBy } from '#lib/coverSizes.js';
 import { cx } from '#lib/cx.js';
 import { Photo } from '#components/Photo.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
@@ -8,6 +9,12 @@ import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { GalleryStatus } from './GalleryStatus.jsx';
 import { useCentre } from './useCentre.js';
 import './gallery-cards.css';
+
+/** How wide a card's photograph is drawn: --card-w, which it fills at 5 to 6 (gallery-cards.css). On a phone, less than its fine pixels could show. */
+const sizesOf = (photo) => {
+  const cut = cutBy(photo, 5 / 6);
+  return `(min-aspect-ratio: 1 / 1) and (min-width: 40rem) calc(${cut} * min(30vw, 28rem)), (min-resolution: 2.5dppx) calc(${cut} * 50vw), calc(${cut} * 62vw)`;
+};
 
 /**
  * The gallery as a row of cards, as an app's events carousel is: each a photograph in a thin
@@ -63,7 +70,7 @@ export function GalleryCards({ id, eyebrow, title, intro, photos, backdrop, surf
               onClick={i === at ? undefined : () => goTo(i)}
             >
               <figure className="gallery-cards__card">
-                <Photo className="gallery-cards__photo" photo={photo} />
+                <Photo className="gallery-cards__photo" photo={photo} sizes={sizesOf(photo)} />
                 {/* Read with its photo; the cards carry no words on them */}
                 {photo.caption && <figcaption className="visually-hidden">{photo.caption}</figcaption>}
               </figure>

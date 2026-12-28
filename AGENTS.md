@@ -47,7 +47,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
 - No component asks which page it is on, or tests for a particular key or label. If it needs to know
   something, the content says it.
 - A page names its own look: `theme` and `marks` in its front matter, `design` on each section.
-- An image is used by its name in `assets/images.yaml`, which also holds its alt text and framing.
+- An image is used by its name in `assets/images.yaml`, which also holds its alt text and framing. The page is sent AVIFs made from it, in several
+  widths (`src/lib/images.js`): its `<img>` takes `srcSet` as well as `src`, and says in `sizes` how wide the picture is drawn (`src/lib/coverSizes.js`).
 - Approved wording is never changed in passing, typographic marks included.
 
 ### 2. React for the parts, Astro for the pages

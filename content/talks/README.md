@@ -9,7 +9,7 @@ address: `/talks/<slug>`):
 * `content/talks/<slug>.yaml`: what the talk is. This folder. The only file you write by hand.
 * `content/transcripts/<slug>.yaml`: what is said in it, made from YouTube's captions.
 * `assets/talks/<slug>.avif` and `<slug>-square.avif`: its two pictures, taken from the film. Where his face is in
-  them stands in `assets/talks/faces.json`; the script that makes the pictures writes it there.
+  them stands in `assets/talks/faces.json`, its colour in `tints.json`; the script that makes the pictures writes both.
 
 ## Adding a video
 

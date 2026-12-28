@@ -19,10 +19,11 @@ const SEEN_AT = 0.4;
  *
  * Its picture is fetched as one comes near: as the browser does it, and at the latest as its
  * section's script begins (NEAR), for Safari waits until it is almost in sight. eager: with the page.
+ * sizes: --painting-w, for the browser to choose the picture by.
  * children: a light over it. fetchPriority: the image's.
  * The parent sets its size and light in CSS (night-painting.css).
  */
-export function NightPainting({ backdrop, className, lit, eager = false, fetchPriority, children }) {
+export function NightPainting({ backdrop, sizes, className, lit, eager = false, fetchPriority, children }) {
   const ref = useRef(null);
   const isNear = useHydrated();
   const [isThere, setThere] = useState(false);
@@ -39,7 +40,11 @@ export function NightPainting({ backdrop, className, lit, eager = false, fetchPr
         // It may have come before the script did
         ref={(image) => image?.complete && setThere(true)}
         className="night-painting__image"
+        sizes={backdrop.srcSet && sizes}
+        srcSet={backdrop.srcSet}
         src={backdrop.src}
+        width={backdrop.width}
+        height={backdrop.height}
         alt=""
         loading={eager || isNear ? 'eager' : 'lazy'}
         fetchPriority={fetchPriority}

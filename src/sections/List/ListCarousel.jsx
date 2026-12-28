@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
-import { useInView } from '#lib/hooks.js';
+import { useHydrated, useInView } from '#lib/hooks.js';
 import { withAccent } from '#lib/withAccent.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
 import { GoldDust } from '#sections/parts/GoldDust.jsx';
@@ -34,6 +34,8 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
   const row = useRef(null);
   const slides = useRef([]);
   const seen = useInView(row, 0.4);
+  // Its icons are fetched as one comes near (NEAR), all of them: those further along the row, too
+  const isNear = useHydrated();
   const { shown, controls } = useDeck(row, slides, items.length);
 
   return (
@@ -50,7 +52,7 @@ export function ListCarousel({ id, eyebrow, title, titleEm, intro, items, outro,
                   <span className="list-carousel__light" aria-hidden="true">
                     {/* Its glow wraps it, so it is brushed on with it but not cut by the sweep's mask */}
                     <span className="list-carousel__glow">
-                      <img className="list-carousel__icon" src={item.icon} alt="" decoding="async" />
+                      <img className="list-carousel__icon" loading={isNear ? 'eager' : 'lazy'} src={item.icon} alt="" decoding="async" />
                     </span>
                     <GoldDust lit={lit} seed={i} />
                   </span>

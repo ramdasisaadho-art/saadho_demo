@@ -112,7 +112,7 @@ function Talk({ talk, tags, said, lines, next, fullTalk, ask, base, words, About
       </div>
       <div className="talk-page__film" id="film" ref={place} data-part="end">
         <div className="talk-page__screen" ref={screen}>
-          <Film {...film} AtEnd={AtEnd} soon>
+          <Film {...film} AtEnd={AtEnd} soon="first">
             {!on && (
               <span className="talk-page__from t-meta">
                 {film.from > 0 ? say(isAt ? words.talk.playFrom : words.talk.goOnFrom, { time: timeOf(film.from) }) : lengthInWords(talk.seconds, words.list)}
