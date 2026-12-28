@@ -82,7 +82,7 @@
   transition: color var(--dur) var(--ease);
 }
 
-/* Hovered or focused, the arrow leans on and the clay deepens, and the card is lifted a little
+/* Hovered or focused, the clay deepens, and the card is lifted a little
    further off the page by its shadow (a change of light, not a movement) */
 @media (hover: hover) {
   .related-path__card:hover {
