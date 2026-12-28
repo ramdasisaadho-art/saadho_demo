@@ -9,12 +9,15 @@ const seenIn = ({ position = '50% 50%' } = {}) => {
   return { '--photo-x': x, '--photo-y': y };
 };
 
+const Points = (given) => <MiddlePoints {...given} mark={(i) => i > 0 && <span className="card-band__line" />} />;
+
 /**
  * The card of the articles' page. Opened, it keeps its size: the photo draws up to a low band, the title goes up with it, and the points
  * take the summary's place. Laid wide (IsLarge, BlogCard.jsx) the photo draws aside to a narrow one, the words follow it, and the points
  * have the place where they were. What it is given: MiddleCard.jsx.
+ * Short: what one reads in it once it is open, given { className, article, opening };  Day: the line over its sign, given { article, words }
  */
-export function CardBand({ article, words, soon, ...given }) {
+export function CardBand({ article, words, soon, Short = Points, Day = MiddleDay, ...given }) {
   const opening = useTurn(given);
   const card = useBand();
   return (
@@ -26,10 +29,10 @@ export function CardBand({ article, words, soon, ...given }) {
         <MiddleSummary article={article} />
       </div>
       <div className="card-band__foot">
-        <MiddleDay article={article} words={words} />
+        <Day article={article} words={words} />
         {article.points?.length > 0 && <MiddleSign article={article} words={words} opening={opening} />}
       </div>
-      <MiddlePoints className="card-band__points" article={article} opening={opening} mark={(i) => i > 0 && <span className="card-band__line" />} />
+      <Short className="card-band__points" article={article} opening={opening} />
       <CardWay article={article} />
     </MiddleCard>
   );
