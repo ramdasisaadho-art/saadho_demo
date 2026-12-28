@@ -26,7 +26,7 @@ import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
-import { QuoteMarkBoth, QuoteMarkEdge, QuoteMarkGold, QuoteMarkOne, QuoteMarkTurn, QuoteMarkWhite } from './article/mark/QuoteMarks.jsx';
+import { QuoteMarkBoth, QuoteMarkGold, QuoteMarkOne, QuoteMarkTurn, QuoteMarkWhite } from './article/mark/QuoteMarks.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
@@ -37,6 +37,10 @@ import { StartCapitals } from './article/start/StartCapitals.jsx';
 import { StartFlower } from './article/start/StartFlower.jsx';
 import { StartMargin } from './article/start/StartMargin.jsx';
 import { StartPainted } from './article/start/StartPainted.jsx';
+import { DawnEnd } from './article/light/DawnEnd.jsx';
+import { LampEnd } from './article/light/LampEnd.jsx';
+import { LineEnd } from './article/light/LineEnd.jsx';
+import { LetterEnd } from './article/letter/LetterEnd.jsx';
 import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
 import { BetweenMargin } from './article/margin/BetweenMargin.jsx';
 import { QuoteMargin } from './article/margin/QuoteMargin.jsx';
@@ -312,8 +316,6 @@ export const STUDIES = {
       mark: { Quote: QuoteMark },
       // The same as one single drop, very large, with a long tail swung up to the right
       'mark-one': { Quote: QuoteMarkOne },
-      // Two quiet drops, solid to the tip, out in the margin; only their feet reach under the words
-      'mark-edge': { Quote: QuoteMarkEdge },
       // One that opens at the upper left, and its partner that closes at the lower right
       'mark-both': { Quote: QuoteMarkBoth },
       // Two slender strokes in pale gold, drawn up in one long breath
@@ -361,7 +363,13 @@ export const STUDIES = {
       // As one lesson more: a long stroke, the blessing in the margin, and the name at the text’s edge: article/margin/end-margin.css
       margin: {},
       // As a letter: the blessing at the left, the name large at the right in clay, and one long stroke of the brush drawn slowly under it: article/letter/
-      letter: {},
+      letter: { End: LetterEnd },
+      // The blessing is written from left to right, and the pen goes on in a fine gold line that thins away until it is the name: article/light/
+      line: { End: LineEnd },
+      // A soft light rises in the paper behind the blessing and the name, in the middle, and stays, very faint
+      lamp: { End: LampEnd },
+      // The paper grows lighter across the whole page, with a little rose under it, and the last words are breathed into it one after another
+      dawn: { End: DawnEnd },
     },
     // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {

@@ -4,9 +4,12 @@
   --ink-thin: color-mix(in srgb, var(--paper) 45%, transparent);
   --ink-gold-light: 0.5;
   position: absolute;
+  top: 0;
+  left: 0;
   z-index: -1;
   width: calc(var(--w) * var(--unit));
   height: calc(var(--h) * var(--unit));
+  color: var(--clay-300);
   pointer-events: none;
 }
 
@@ -16,7 +19,7 @@
 
 .great-mark > .great-mark__touch {
   --ink-takes: var(--sign-takes, 900ms);
-  --ink-at: calc(var(--sign-at, 0ms) + var(--nth) * 320ms);
+  --ink-at: calc(var(--sign-at, 0ms) + var(--nth) * var(--sign-next, 320ms));
   top: 0;
   left: calc(var(--x) * var(--unit));
   width: calc(var(--wide) * var(--unit));
@@ -35,4 +38,11 @@
 
 .great-mark__tip {
   stop-opacity: var(--mark-tail, 0.36);
+}
+
+/* Without script nothing uncovers it, and it is there */
+@media (scripting: none) {
+  .great-mark__touch > .ink__paint {
+    mask: none;
+  }
 }

@@ -18,7 +18,7 @@ export default {
     steps: 'Down four steps',
   },
   notes: {
-    now: 'The blessing at the left with a short stroke under it, the name in small capitals, Save and Share across from them. To compare the others with.',
+    now: 'The blessing with the name under it, Save and Share across from them. As one gets there a ring of light goes out from the last word and is gone. To compare the others with.',
     alone: 'The text ends, and for a while there is nothing. Then the blessing, small, in the middle, and a breath later the name, which is the larger of the two. Save and Share wait far below.',
     breaths: 'The blessing is as wide as the text, each word in a place of its own, and they come as slowly as one says them. The name stands under the middle one, Save and Share out at the two edges.',
     pale: 'The blessing fills the width of the text in very large, pale letters, as if it were in the paper. The name stands close at its feet, small and dark: nothing is on it, so both are easy to read. Watch the pale words come up like light.',

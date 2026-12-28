@@ -1,14 +1,6 @@
 /* Quotations over a very large, pale mark (QuoteMarks.jsx) */
 .quote-marks {
   --says-at: 420ms;
-  /* How far it is from the text's edge to the window's */
-  --free: calc((100vw - 100% + var(--aside, 0px)) / 2);
-}
-
-.quote-marks > .great-mark {
-  top: 0;
-  left: 0;
-  color: var(--clay-300);
 }
 
 /* ---------- One single drop ---------- */
@@ -20,19 +12,6 @@
 .quote-marks--one > .great-mark {
   --sign-takes: 1.2s;
   left: calc(var(--sign) * -0.1);
-}
-
-/* ---------- In the margin ----------
-   As far out as there is room, and its feet a little way under the words */
-.quote-marks--edge {
-  --sign: clamp(84px, 52px + 7vw, 124px);
-  padding-top: calc(var(--sign) * 0.62);
-}
-
-.quote-marks--edge > .great-mark {
-  --mark-body: 0.44;
-  --mark-tail: 0.44;
-  left: max(var(--sign) * -1.52, 14px - var(--free));
 }
 
 /* ---------- It opens and it closes ---------- */

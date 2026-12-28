@@ -17,6 +17,8 @@ export const look = {
     quote: {
       // A small drawn quotation mark, the words, and a short stroke of the brush under them
       sign: {},
+      // A very large, pale quotation mark in clay, out in the margin: two quiet drops of a full brush. Only the second’s foot reaches under the words
+      'mark-edge': {},
       // Each quotation of an article on a white stroke that goes another way: to the right, in a bow, to the left, rising, and so on
       'every-way': {},
       // One white stroke of a very large calligraphy brush, solid and even under all the words. It leaves the paper behind them, in long and short streaks
@@ -62,6 +64,8 @@ export const look = {
     end: {
       // On the text's two edges: the blessing and the name at one, Save and Share at the other
       edges: {},
+      // The blessing with the name under it, and one ring of light that goes out from the last word as one gets there, as on still water. Then there are only the words
+      ring: {},
     },
     // How the smallest names an article has stand to their words
     headings: {

@@ -1,8 +1,8 @@
 /* The ground grows light under the last words (DawnEnd.jsx) */
 .dawn-end {
-  --comes: 2s;
+  --comes: 1.3s;
   --from: 0 0;
-  --tools-at: 4.2s;
+  --tools-at: 2.7s;
   margin-top: calc(var(--section-y) * 1.7);
   padding-bottom: var(--section-y);
 }
@@ -50,8 +50,8 @@
   opacity: 1;
   translate: none;
   transition:
-    opacity 3.2s var(--ease-tone),
-    translate 4.4s var(--ease-calm);
+    opacity 2.1s var(--ease-tone),
+    translate 2.9s var(--ease-calm);
 }
 
 @media (scripting: none) {

@@ -1,8 +1,8 @@
 /* A light behind the blessing (LampEnd.jsx) */
 .lamp-end {
-  --comes: 1.8s;
+  --comes: 1.2s;
   --from: 0 0;
-  --tools-at: 3.4s;
+  --tools-at: 2.2s;
   margin-top: calc(var(--section-y) * 1.5);
   text-align: center;
 }
@@ -69,13 +69,13 @@
   translate: none;
   scale: 1;
   transition:
-    opacity 2.6s var(--ease-tone) var(--lit-at, 0s),
-    translate 3.2s var(--ease-calm) var(--lit-at, 0s),
-    scale 3.2s var(--ease-calm) var(--lit-at, 0s);
+    opacity 1.7s var(--ease-tone) var(--lit-at, 0s),
+    translate 2.1s var(--ease-calm) var(--lit-at, 0s),
+    scale 2.1s var(--ease-calm) var(--lit-at, 0s);
 }
 
 .lamp-end__halo {
-  --lit-at: 0.5s;
+  --lit-at: 0.3s;
 }
 
 @media (scripting: none) {

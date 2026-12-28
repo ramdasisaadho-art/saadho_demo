@@ -1,8 +1,8 @@
 /* The blessing, a line and the name in one movement (LineEnd.jsx) */
 .line-end {
-  --tools-at: 3.8s;
+  --tools-at: 2.4s;
   /* How long the pen writes, and how soft the edge is where the ink is still coming */
-  --writes: 3.6s;
+  --writes: 2.4s;
   --wet: 110px;
   margin-top: var(--section-y);
 }
@@ -64,7 +64,7 @@
 
 .line-end.is-here :is(.line-end__pen, .line-end__line) {
   translate: none;
-  transition: translate var(--writes) var(--ease-tone) 200ms;
+  transition: translate var(--writes) var(--ease-tone) 100ms;
 }
 
 .line-end.is-still :is(.line-end__pen, .line-end__line) {
@@ -87,7 +87,7 @@
 }
 
 .line-end.is-here:not(.is-still) .line-end__tip {
-  animation: line-end-tip var(--writes) var(--ease-tone) 200ms;
+  animation: line-end-tip var(--writes) var(--ease-tone) 100ms;
 }
 
 @keyframes line-end-tip {
@@ -110,7 +110,7 @@
 
   .line-end.is-here .line-end__line {
     opacity: 1;
-    transition: opacity 1.6s var(--ease-tone);
+    transition: opacity 1.1s var(--ease-tone);
   }
 
   .line-end.is-here .line-end__tip {

@@ -1,4 +1,4 @@
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './in-margin.css';
 
 /** The blessing in the margin, where the names of the parts stand, and the name beside it on the text's edge. In a narrow window it stands over the name, as they do over their words. */

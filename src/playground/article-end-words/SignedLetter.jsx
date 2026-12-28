@@ -1,4 +1,4 @@
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './signed-letter.css';
 
 /** Signed as a letter is, low at the right: the blessing small, the name larger under it. Save and Share are at the left, on the name's line. */

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './pale-blessing.css';
 
 /** The blessing in very large, pale letters, as wide as the text whatever it says, and the name small at its feet. */

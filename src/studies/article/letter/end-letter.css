@@ -1,10 +1,9 @@
-/* How an article ends, as a letter: data-article-end="letter" (LetterEnd.jsx, letter-close.css). On the page's own paper, as wide as the text */
+/* How an article ends, as a letter (LetterEnd.jsx, letter-close.css). On the page's own paper, as wide as the text */
 .letter-end {
   --type-body-size: var(--type-read-size);
   --letter-size: var(--type-read-size);
   --letter-line: calc(var(--letter-size) * 1.88);
   --letter-face: var(--font-serif);
-  display: none;
   max-width: var(--measure);
   margin-inline: auto;
 }
@@ -13,14 +12,6 @@
   --letter-line: calc(var(--letter-size) * 2);
   --letter-face: var(--font-devanagari);
   --serif-axes: 'wght' var(--type-read-hindi-weight);
-}
-
-[data-article-end='letter'] .letter-end {
-  display: block;
-}
-
-[data-article-end='letter'] .article-end {
-  display: none;
 }
 
 .letter-end__tools {

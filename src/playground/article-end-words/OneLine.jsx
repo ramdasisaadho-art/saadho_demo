@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { useInView } from '#lib/hooks.js';
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './one-line.css';
 
 /** All in one line in the middle, the blessing, a short stroke and the name, with Save and Share close under it: what a book says on its last page. */

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { useArrival } from '#lib/hooks.js';
-import { Ending } from '../tools/shared/article-end/Ending.jsx';
+import { Ending } from './Ending.jsx';
 import './lit-ending.css';
 
 /** An end that light comes to, once, as one gets there. Who leaps past it, or comes back up to it from below, finds it as it is at rest. Its props: Ending.jsx */

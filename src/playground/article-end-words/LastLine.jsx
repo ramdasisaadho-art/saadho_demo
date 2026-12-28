@@ -1,4 +1,4 @@
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './last-line.css';
 
 /** The text's own last line, in its letters and as near as its next paragraph: the blessing at one edge, the name at the other, as a verse is closed. */

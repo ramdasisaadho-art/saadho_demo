@@ -18,7 +18,7 @@ export default {
     flame: 'A small flame between the words',
   },
   notes: {
-    now: 'The blessing at the left with a short stroke under it, the name below, Save and Share across from them. To compare the others with.',
+    now: 'The blessing with the name under it, Save and Share across from them. As one gets there a ring of light goes out from the last word and is gone. To compare the others with.',
     stop: 'The brush touches the paper once, in the middle: the full stop of the whole article. The blessing and the name come under it. Watch the dot spread from where the tip came down.',
     turn: 'A circle no larger than a thumb, drawn in one turn and left open. The blessing and the name stand beside it, Save and Share across. Watch it go round: it is full where it begins, and its last hairs part.',
     strokes: 'The blessing and the name on one line, and after them two upright strokes, as old Sanskrit manuscripts close a verse (॥). Here the words come first, and then the brush closes them, one stroke after the other.',

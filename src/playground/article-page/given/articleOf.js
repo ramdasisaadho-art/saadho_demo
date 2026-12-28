@@ -1,7 +1,8 @@
 import { partsOf } from '#lib/articles/partsOf.js';
 import { fetched } from '#lib/fetched.js';
 import { say } from '#lib/talks/tell.js';
-import { blocksOf, onlyWords, signatureOf } from './blocksOf.js';
+import { signatureOf } from '../../tools/shared/article-end/signatureOf.js';
+import { blocksOf, onlyWords } from './blocksOf.js';
 
 const BASE = '/articles';
 const kept = new Map();

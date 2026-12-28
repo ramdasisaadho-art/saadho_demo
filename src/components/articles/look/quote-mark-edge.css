@@ -1,0 +1,19 @@
+/* A quotation with a great pale mark in the margin (QuoteMarkEdge.jsx) */
+.quote-mark-edge {
+  --sign: clamp(84px, 52px + 7vw, 124px);
+  /* It is all there in little more than a second: nobody who reads on misses it */
+  --says-at: 160ms;
+  /* Never lower than the drops are: after a single line, what comes next (a name in the margin, too) keeps its distance from their feet */
+  box-sizing: border-box;
+  min-height: calc(var(--sign) * 1.34);
+  padding-top: calc(var(--sign) * 0.62);
+}
+
+/* As far out as there is room: in a narrow window it lies under the first words */
+.quote-mark-edge > .great-mark {
+  --mark-body: 0.44;
+  --mark-tail: 0.44;
+  --sign-takes: 800ms;
+  --sign-next: 200ms;
+  left: max(var(--sign) * -1.52, 14px - (100vw - 100% + var(--aside, 0px)) / 2);
+}

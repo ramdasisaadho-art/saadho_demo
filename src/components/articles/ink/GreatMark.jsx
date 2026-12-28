@@ -7,8 +7,8 @@ import './great-mark.css';
  * A very large quotation mark painted with a full brush, one touch after the other. Its parent gives it its place, its colour, and
  *   --sign       how wide 100 of a touch's own units are
  *   --mark-body  how dense its paint lies at the foot;  --mark-tail: and at the tip
- *   --sign-at    when the first touch is put down;  --sign-takes: how long each takes
- * touches   its touches (touches.js), from left to right
+ *   --sign-at    when the first touch is put down;  --sign-next: how long after it the second is;  --sign-takes: how long each takes
+ * touches   its touches (painted(), touch.js), from left to right
  * step      how far it is from one to the next, in the same units
  * way       which way it is uncovered (components/ink/ink.css)
  * isClosing it stands on its head, as the one that closes does
