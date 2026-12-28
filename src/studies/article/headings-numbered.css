@@ -1,0 +1,93 @@
+/* An article's names as the chapters of a small book: data-article-headings="numbered". A figure, a little white and the name, in the middle,
+   with white round them. Chapters are the larger names, where there are several, or else the smaller; a lone one is only a name, and has no
+   figure. The figure stands in the place that is kept between two parts (between.css), and so under what is drawn there. The playground's
+   book takes its chapters from here too (playground/article-page/styles/book) */
+[data-article-headings='numbered'] .article-text {
+  --chapter-size: clamp(1.375rem, 1.31rem + 0.18vw, 1.4375rem);   /* 22 → 23 */
+  --chapter-white: clamp(84px, 68px + 2.9vw, 104px);
+  --chapter-under: 26px;
+  counter-reset: chapter;
+}
+
+[data-article-headings='numbered'] .article-text > h2,
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 {
+  --type-heading-size: var(--chapter-size);
+  --type-heading-lh: 1.42;
+  --type-heading-track: 0;
+  max-width: 400px;
+  margin: var(--chapter-white) auto 0;
+  text-align: center;
+}
+
+[data-article-headings='numbered'] .article-text:lang(hi) > :is(h2, h3) {
+  --type-heading-lh: 1.6;
+}
+
+[data-article-headings='numbered'] .article-text > h2 + *,
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 + * {
+  margin-top: var(--chapter-under);
+}
+
+/* A lone name with chapters after it stands over all of them */
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)) > h2:has(~ h3 ~ h3) {
+  --type-heading-size: clamp(1.75rem, 1.52rem + 0.68vw, 2rem);
+  --type-heading-lh: 1.32;
+  max-width: none;
+}
+
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h2 + h3 {
+  margin-top: 60px;
+}
+
+[data-article-headings='numbered'] .article-text > :is(h2, h3):first-child {
+  margin-top: 0;
+}
+
+/* The figure */
+[data-article-headings='numbered'] .article-text:has(> h2 ~ h2) > h2,
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 {
+  counter-increment: chapter;
+}
+
+[data-article-headings='numbered'] .article-text:has(> h2 ~ h2) > h2 > .article-between,
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 > .article-between {
+  display: block;
+  margin-bottom: 14px;
+}
+
+[data-article-headings='numbered'] .article-text:has(> h2 ~ h2) > h2 > .article-between::after,
+[data-article-headings='numbered'] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 > .article-between::after {
+  content: counter(chapter);
+  display: block;
+  color: var(--clay-600);
+  font-size: 1.2em;
+}
+
+[data-article-headings='numbered'] .article-text:lang(hi):has(> h2 ~ h2) > h2 > .article-between::after,
+[data-article-headings='numbered'] .article-text:lang(hi):not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 > .article-between::after {
+  content: counter(chapter, devanagari);
+}
+
+/* With something drawn over it (its island is between the two), that has its room, and the figure stays by its name */
+[data-article-headings='numbered'][data-article-between] .article-text:has(> h2 ~ h2) > h2 > .article-between,
+[data-article-headings='numbered'][data-article-between] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 > .article-between {
+  margin-bottom: 14px;
+}
+
+[data-article-headings='numbered'][data-article-between] .article-text:has(> h2 ~ h2) > h2 > .article-between .article-between__mark,
+[data-article-headings='numbered'][data-article-between] .article-text:not(:has(> h2 ~ h2)):has(> h3 ~ h3) > h3 > .article-between .article-between__mark {
+  margin-bottom: var(--pause-under);
+}
+
+/* ---------- A smaller name inside a chapter: in the text's own size, at its edge ---------- */
+[data-article-headings='numbered'] .article-text:has(> h2 ~ h2) > h3 {
+  --type-heading-size: 1em;
+  --type-heading-weight: 500;
+  --type-heading-track: 0;
+  margin-top: 2em;
+  color: var(--clay-700);
+}
+
+[data-article-headings='numbered'] .article-text:has(> h2 ~ h2) > h3 + * {
+  margin-top: 0.5em;
+}

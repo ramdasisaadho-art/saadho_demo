@@ -22,6 +22,7 @@ import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { QuoteBetween } from './article/QuoteBetween.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
+import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
@@ -280,6 +281,8 @@ export const STUDIES = {
       night: { Quote: QuoteNight },
       // Two strokes: one opens it from the left, the other closes it from the right
       between: { Quote: QuoteBetween },
+      // As a small book has it: no larger than the text, set in from both edges, in clay. The one an article opens with stands small, at the right
+      'set-in': { Quote: QuoteSetIn },
     },
     // What is leant on in the running text: { Bold }
     bold: {
@@ -292,10 +295,12 @@ export const STUDIES = {
       // The title large at the text's own edge; under it the subject, the day and the minutes, with Save and Share at the end of that line; then the photo
       left: {},
     },
-    // The smallest names in the text: article/headings-run-in.css
+    // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {
-      // The first words of their paragraph, in clay. Over a list a name keeps its line
+      // The first words of their paragraph, in clay. Over a list a name keeps its line. Where an article has two kinds of headings, only the smaller ones change
       'run-in': {},
+      // As the chapters of a small book: a number, a little white and the name, in the middle, with much white over them. A single heading has no number
+      numbered: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {
@@ -310,10 +315,12 @@ export const STUDIES = {
       // A flame between two strokes before a part, and the flame alone before a smaller one
       lamp: { Between: BetweenLamp },
     },
-    // The text's letters: article/letters-serif.css
+    // The text's letters: article/letters-serif.css, letters-book.css
     letters: {
       // The titles' serif, a little larger, with more room between shorter lines of some 60 letters
       serif: {},
+      // As a small book is set: the serif, larger still, in lines of some 55 letters. No gap between paragraphs, but the first line of each set in
+      book: {},
     },
   },
   flow: {
