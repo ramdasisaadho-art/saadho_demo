@@ -29,13 +29,14 @@ The article is always as it is now in `content/articles`: what is known of it co
 | `parts` | `[{ id, name }]`, the names of its parts, where it has four or more |
 | `site` | what the site's own components take (below) |
 
-A block's `html` is drawn by `<Words as="p" html={html} />` (`given/Words.jsx`). A quotation comes without the quotation marks round it, so
-that each style draws its own or none.
+A block's `html` is drawn by `<Words as="p" html={html} />` (`given/Words.jsx`). A quotation comes without quotation marks round it, so
+that each style draws its own or none. The signature is the last block, its blessing and its name apart; some articles have none.
 
 From the site, by their own files:
 
 - `#components/Photo.jsx`: `<Photo photo={photo} sizes="min(92vw, 640px)" />`; `eager` for the one at the top.
 - `#components/StrokesAround.jsx` round `#components/icons/Ornament.jsx`: `<StrokesAround as="div"><Ornament name="bead" /></StrokesAround>`.
+- `#components/Quotation.jsx`, a quotation as the site has it, if a style wants that one: `<Quotation name={name}>…</Quotation>`.
 - `#components/articles/ArticleTools.jsx`, Save and Share: `<ArticleTools {...site.tools} />`.
 - `#components/articles/ArticleNext.jsx`, the articles after it: `<ArticleNext articles={site.next} words={site.words} base={site.base} />`.
 - `#components/articles/HowFar.jsx`, how far one has read; `how-far.css` says what the text needs for it.
@@ -49,6 +50,6 @@ From the site, by their own files:
 
 ## Seeing it
 
-- As a real page: `/playground/article-page?version=<name>&tools=0`, and `&state=` one of `ocean` (English), `vivekananda` (five quotations, a
+- As a real page: `/playground/article-page?version=<name>&tools=0`, and `&state=` one of `ocean` (English), `vivekananda` (three quotations, a
   list), `hindi`, `board-room` (a photo in the text, a list).
 - Beside the others: `/playground/article-page?version=<name>`; `&room=phone`, `tablet`, `laptop`, `all` or a width, `556`.

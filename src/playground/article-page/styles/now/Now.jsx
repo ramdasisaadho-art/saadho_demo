@@ -6,8 +6,9 @@ import { ArticleTools } from '#components/articles/ArticleTools.jsx';
 import { HowFar } from '#components/articles/HowFar.jsx';
 import '#components/articles/article-page.css';
 import '#components/articles/article-text.css';
-import '#components/quote.css';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
+// (its text is markup, and brings no component)
+import '#components/quotation.css';
 
 /** The page as it is on the site, out of its own components, in the order of pages/articles/[slug].astro. Its text is the finished page's own. */
 export default function Now({ lang, parts, site: { base, article, next, words, tools, signed, textHtml } }) {
