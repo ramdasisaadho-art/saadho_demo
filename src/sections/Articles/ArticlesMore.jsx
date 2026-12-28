@@ -15,7 +15,7 @@ const noLink = () => ({});
  * are on show, and at the end a word that these are all. What comes, comes as it does there. Another list begins again at the first.
  * articles: the list, newest first
  * draw(items, { first }): draws them, in a grid or a column; `first` how many of the list stand before the first of them. Each is an <article>
- * words: { more, shown, coming, began, allOf, came }, the foot's: content/pages/articles.mdx
+ * words: { more, shown, coming, began, allOf, came }, the foot's: content/site/articles.yaml
  * narrowed: it isn't the list of all the articles, something is chosen: the end then says how many there are, and not where it began
  * Without script all of them are there: the rest stand in <noscript>.
  */

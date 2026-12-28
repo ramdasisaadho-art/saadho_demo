@@ -10,7 +10,7 @@ const pictureOf = ({ id, data }) => photoNamed(data.picture).catch((e) => {
 /** The first sentence of a few, with the quotation mark that closes it; Hindi ends one with । */
 const firstOf = (sentences) => /^.*?[.!?।]+[”’"]*(?=\s|$)/s.exec(sentences)?.[0] ?? sentences;
 
-/** The articles as a page shows them, newest first. What each has is said in src/sections/Articles/ArticlesList.jsx. */
+/** The articles as a page shows them, newest first. What each has is said in src/sections/Articles/ArticlesPage.jsx. */
 export async function listedArticles() {
   const { topics } = (await getEntry('taxonomy', 'taxonomy')).data;
   const nameOf = (key) => topics.find((topic) => topic.key === key).name;

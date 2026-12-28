@@ -1,4 +1,4 @@
-import { BlogCard, CardDay, CardPhoto, CardText, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardDay, CardPhoto, CardText, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-like-video.css';
 
 /** A sister of the videos' cards: a wide photo with its day and minutes in the corner, a title, and two lines that end in "Read on". */
@@ -17,3 +17,5 @@ export function CardLikeVideo({ article, words, soon }) {
     </BlogCard>
   );
 }
+CardLikeVideo.columns = 2;
+CardLikeVideo.isBare = true;

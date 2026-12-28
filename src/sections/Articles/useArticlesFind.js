@@ -18,7 +18,7 @@ const asTalk = ({ slug, title, opening, topicKeys, tagKeys, lang, published }) =
  *
  * base:     the page's own address, "/articles"
  * articles: all of them, newest first (lib/articles/listed.js)
- * find:     { words, topics, tags }: what articles.js reads for it
+ * words:    content/site/articles.yaml;  find: { topics, tags }, those that have an article (lib/articles/listed.js)
  * Returns:
  *   articles  those that are left: newest first, or while something is searched for, the best first
  *   view      which list it is, as one word: another one is another list, to be begun at its top
@@ -26,7 +26,7 @@ const asTalk = ({ slug, title, opening, topicKeys, tagKeys, lang, published }) =
  *   find      what ArticlesFind is given
  *   count     what ArticlesCount is given
  */
-export function useArticlesFind({ base, articles, find: { words, topics, tags } }) {
+export function useArticlesFind({ base, articles, words, find: { topics, tags } }) {
   const { choice, setTyped } = useStep({ base, topics });
   const { among, language, q } = choice;
   const asked = q?.trim() || null;
@@ -82,6 +82,12 @@ export function useArticlesFind({ base, articles, find: { words, topics, tags } 
         const count = counts.topics[key];
         return { key, name, count, on, isPale: !count && !on, link: { ...link({ among: on ? null : [key] }), 'aria-current': on ? 'true' : undefined } };
       }),
+    },
+    count: {
+      words,
+      n: left.length,
+      subject: chosen.map(({ name }) => name).join(', ') || null,
+      asked,
       language: {
         key: 'language',
         name: words.language.name,
@@ -93,12 +99,6 @@ export function useArticlesFind({ base, articles, find: { words, topics, tags } 
         ],
       },
       choose,
-    },
-    count: {
-      words,
-      n: left.length,
-      subject: chosen.map(({ name }) => name).join(', ') || null,
-      asked,
       narrowed: Boolean(among || language || asked),
       clear: () => choose({ among: null, language: null, q: null }),
     },

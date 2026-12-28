@@ -1,4 +1,4 @@
-import { BlogCard, CardDay, CardPhoto, CardSubject, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardDay, CardPhoto, CardSubject, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-middle.css';
 
 /** All in the middle: a square photo, the subject in small capitals, a large title, the day. */

@@ -1,34 +1,36 @@
-/* How an article is found (ArticlesFind.jsx). Where it lies on a dark ground, its colours are the night's */
-.articles-find {
-  display: grid;
-  gap: 12px 24px;
-  margin-bottom: var(--section-title-gap);
+/* The search and the subjects in the dark of the articles' head (ArticlesFind.jsx). When each arrives: parts/list-head.css */
+.articles-find__field {
+  --field-edge: color-mix(in srgb, var(--on-dark) 45%, transparent);
+  --field-fill: transparent;
+  --field-ink: var(--on-dark);
+  --field-quiet: color-mix(in srgb, var(--on-dark) 84%, transparent);
+  --field-sign: var(--on-dark);
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: start;
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
 }
 
-.articles-find--night {
-  --field-edge: color-mix(in srgb, var(--on-dark) 45%, transparent);
-  --field-fill: color-mix(in srgb, var(--glass-smoky) 45%, transparent);
-  --field-ink: var(--on-dark);
-  --field-quiet: var(--on-dark-2);
-  --field-sign: var(--on-dark);
-  --line-strong: var(--field-edge);
-  --ink-2: var(--on-dark);
-  --ink-3: var(--on-dark-2);
-  --clay-600: var(--on-dark);
-  color: var(--on-dark);
+.articles-find__field:focus-within {
+  border-color: var(--on-dark);
 }
 
 .articles-find__subjects {
-  color: var(--ink-2);
+  margin-top: 6px;
+  /* To the photographs */
+  padding-bottom: 10px;
+  color: var(--on-dark);
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--tags-at, 0s) backwards;
 }
 
 .articles-find__subjects .subject-words {
   --pen: 11px;
+  justify-content: center;
+  column-gap: 24px;
 }
 
 .articles-find__subjects .is-on {
   position: relative;
-  color: var(--clay-600);
 }
 
 /* Its × stands in the room before the next, so nothing moves */
@@ -38,8 +40,8 @@
   align-self: center;
 }
 
-/* A phone's one line of subjects slides, and goes out softly at the page's edges */
-@media (max-width: 767px) {
+/* Where two lines have no room for them they stand on one, which slides and goes out softly at the page's edges */
+@media (max-width: 1259px) {
   .articles-find__subjects {
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
@@ -53,21 +55,6 @@
     flex-wrap: nowrap;
     width: max-content;
     padding-right: var(--gutter);
-  }
-}
-
-@media (min-width: 600px) {
-  .articles-find {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-
-  .articles-find__language {
-    min-width: 330px;
-  }
-
-  .articles-find__subjects {
-    grid-column: 1 / -1;
   }
 }
 

@@ -1,18 +1,27 @@
-/* The line over the list of articles (ArticlesCount.jsx) */
+/* The line over the list of articles (ArticlesCount.jsx). On a phone the language stands over how many there are */
 .articles-count {
+  display: grid;
+  gap: 8px 24px;
+  margin-bottom: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.articles-count__said {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0 20px;
   min-height: var(--tap);
-  margin-bottom: var(--section-text-gap);
-  color: var(--ink-2);
 }
 
 .articles-count__clear {
   min-height: var(--tap);
   color: var(--clay-600);
+}
+
+.articles-count__language {
+  --ways-name: 76px;
 }
 
 @media (hover: hover) {
@@ -21,13 +30,32 @@
   }
 }
 
-/* Nothing is found: it stands where the list would, with room around it, and the footer keeps out of sight */
+@media (min-width: 700px) {
+  .articles-count {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: center;
+  }
+
+  .articles-count__language {
+    order: 1;
+  }
+
+  .articles-count__said {
+    justify-content: flex-start;
+  }
+}
+
+/* Nothing is found: it is said where the list would stand, with room around it, and the footer keeps out of sight */
 .articles-count[data-none] {
+  align-content: start;
+  min-height: 60svh;
+}
+
+[data-none] > .articles-count__said {
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
-  min-height: 50svh;
-  padding-top: var(--section-item-gap);
+  gap: var(--section-text-gap);
+  padding-block: var(--section-item-gap);
   animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
 }
 
@@ -35,6 +63,8 @@
   color: var(--ink);
 }
 
-.articles-count__hint {
-  margin-block: var(--section-text-gap);
+@media (min-width: 700px) {
+  .articles-count[data-none] {
+    align-items: start;
+  }
 }

@@ -1,4 +1,4 @@
-# The words with which an article is found on the articles' page (src/sections/Articles/ArticlesFind.jsx, ArticlesCount.jsx).
+# The small words of the articles' page (src/sections/Articles/ArticlesPage.jsx).
 # Drafts, until they are approved. What stands in {curly brackets} is filled in by the page.
 # The subjects' own names are in taxonomy.yaml: the page offers those that have an article.
 
@@ -31,3 +31,22 @@ none:
   words: Nothing yet on “{words}”
   chosen: No article is all of this yet
   hint: Try one word, in English or Hindi, or see all that is written.
+
+# On each card
+card:
+  # After the number of minutes it takes to read one
+  minutes: min
+  # Where its few words fade
+  readOn: Read on
+
+# Under the list
+foot:
+  more: Show more articles
+  shown: "{n} of {all}"
+  # In the button's place, while more are on their way
+  coming: More are coming
+  # At the end: the first there was; how many there are of what is chosen
+  began: Here it began, in {time}
+  allOf: These are all {n}
+  # Read aloud, as more have come
+  came: "{n} more articles"

@@ -1,33 +1,27 @@
 import { useRef } from 'react';
-import { cx } from '#lib/cx.js';
 import { SearchField } from '#sections/Talks/find/SearchField.jsx';
 import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
 import { useInSight } from '#sections/Talks/find/useInSight.js';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
 import './articles-find.css';
 
 /**
- * How an article is found: the search, the language beside it, and under them the subjects that have an article, the
- * largest first. A subject pressed again is let go. It is made of the talks' own parts, and stands on the page's paper or,
- * `onNight`, on a dark ground or a photo.
- * words, search, subjects, language, choose: `find` of useArticlesFind.js
+ * How an article is found, in the dark of the page's head: the search, and under it the subjects that have an article, the
+ * largest first. A subject pressed again is let go. It is made of the talks' own parts.
+ * words, search, subjects: `find` of useArticlesFind.js
  */
-export function ArticlesFind({ words, search, subjects, language, choose, onNight = false, className }) {
+export function ArticlesFind({ words, search, subjects }) {
   const field = useRef(null);
   const row = useRef(null);
   useInSight(row, subjects.filter(({ on }) => on).map(({ key }) => key).join());
-  const written = Boolean(search.q);
+  const stop = () => {
+    search.stop();
+    field.current.focus();
+  };
   return (
-    <div className={cx('articles-find', onNight && 'articles-find--night', className)} data-part="find">
-      <SearchField ref={field} words={words} search={search} open={written} onClose={() => {
-        search.stop();
-        field.current.focus();
-      }} className="articles-find__field" />
-      <div className="articles-find__language">
-        <Ways ways={[language]} choose={choose} />
-      </div>
-      <nav className="articles-find__subjects no-bar" ref={row} aria-label={words.subjects}>
-        <SubjectWords subjects={subjects} counts role="t-body" ink={onNight} closes />
+    <div className="articles-find" data-part="find">
+      <SearchField ref={field} words={words} search={search} open={Boolean(search.q)} onClose={stop} className="articles-find__field" />
+      <nav className="articles-find__subjects no-bar" aria-label={words.subjects} ref={row}>
+        <SubjectWords subjects={subjects} role="t-body-s" ink closes />
       </nav>
     </div>
   );

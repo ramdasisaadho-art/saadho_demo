@@ -1,4 +1,4 @@
-import { BlogCard, CardDay, CardPhoto, CardSubject, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardDay, CardPhoto, CardSubject, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-beside.css';
 
 /** The photo beside the words, in one low card: two in a row on a laptop, and on a phone more of them on one screen. */
@@ -14,3 +14,4 @@ export function CardBeside({ article, words, soon }) {
     </BlogCard>
   );
 }
+CardBeside.columns = 2;
