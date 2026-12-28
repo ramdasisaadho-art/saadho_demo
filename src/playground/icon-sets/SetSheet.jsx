@@ -8,7 +8,7 @@ import './set-sheet.css';
 const SIZES = {
   search: 20, narrow: 20, close: 16, down: 13, forward: 18, step: 21, exit: 21,
   play: 19, theater: 19, again: 20, save: 18, share: 18, link: 18, tick: 18,
-  question: 15, invitation: 36, time: 18, picture: 20, switch: 30, choice: 26, either: 26,
+  question: 16, invitation: 36, time: 18, picture: 20, switch: 30, choice: 26, either: 26,
   youtube: 40, instagram: 40, facebook: 40, linkedin: 40, email: 40,
 };
 /** Those that are seen in two ways, and what the second is called. */

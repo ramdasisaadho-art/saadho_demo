@@ -45,7 +45,7 @@ export default {
   tab: 'Tried in the brush',
   names: { questions: 'Questions and invitation', social: 'Social icons', theater: 'Play and Theater', share: 'Five ways to share' },
   notes: {
-    questions: 'The two speech marks, Dialogue, are on the site, beside each question and over the invitation. Try the others in their place, or the flame that stood there before.',
+    questions: 'The full speech mark, Dialogue, is on the site, beside each question and larger over the invitation. Try the others in its place, the outline or the flame that stood there before.',
     social: 'The clay stamp is on the site. The shape of the brush around the marks changes how much they stand out.',
     theater: 'The wide screen is on the site. Compare it with four corners, curtains, a print and two side strokes, over the same two talks.',
     share: 'The bowl, Offering, is on the site. Try the five Share drawings among the other icons; the smaller one stands alone beside each sentence.',

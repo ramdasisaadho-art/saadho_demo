@@ -36,7 +36,7 @@ export const SETS = [
   {
     name: 'bold',
     title: 'Bold brush and clay',
-    about: 'The site’s brush, fuller where a sign is small. Look at the question marks and Share.',
+    about: 'The site’s brush, fuller where a sign is small. Look at Share and the quotation marks.',
     drawings: boldSet,
     isPartial: true,
   },

@@ -11,8 +11,8 @@ import './question-choices.css';
 const { questions } = parse(file);
 const words = pageWords.talk;
 const before = { title: 'Small flame', art: flame.art };
-const small = { before, dialogue: invitations.dialogue, ...bullets };
-const large = { before, ...invitations };
+const small = { before, ...bullets };
+const large = { before, outline: bullets.outline, ...invitations };
 
 const choices = (title, marks, selected, choose) => (
   <div className="question-choices__options" role="group" aria-label={title}>
@@ -37,7 +37,7 @@ export function QuestionChoices() {
           <ul>
             {questions.map((question) => (
               <li key={question} className="question-choices__item t-statement-s">
-                <span><QuestionMark mark={small[bullet]} size={15} /></span>
+                <span><QuestionMark mark={small[bullet]} size={16} /></span>
                 {question}
               </li>
             ))}

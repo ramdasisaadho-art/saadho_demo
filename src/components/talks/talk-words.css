@@ -29,9 +29,10 @@
   color: var(--question-ink, var(--ink));
 }
 
+/* In the middle of the first line, however large the question is */
 .talk-question__flame {
   position: absolute;
-  top: 4px;
+  top: calc((1lh - 16px) / 2);
   left: 0;
 }
 

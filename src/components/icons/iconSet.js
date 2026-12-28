@@ -51,7 +51,7 @@ export const ICON_SET = {
   either: brush.beadInRing,
 
   // Beside words
-  question: brush.dialogue,
+  question: brush.dialogueSmall,
   invitation: brush.dialogue,
   time: brush.clock,
   picture: brush.picture,

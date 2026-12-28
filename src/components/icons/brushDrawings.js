@@ -202,17 +202,32 @@ export const bowl = {
   },
 };
 
-/** A question, spoken. */
+/* A question, spoken: a full bubble of clay, and its sign in paper. Full on every ground, the night's too, or the sign would be lost in it */
+const BUBBLE = stroke('M15 2C34 0 37 23 19 26L13 26L3 31L5 23C-3 15 1 4 15 2Z', { fill: 'var(--clay-600)' });
+
+const speaks = (hand) => {
+  hand.pulse('hook', pose(0, -1, 1.19, 12), 1.13);
+  hand.move('dot', [HOME, pose(0, 1, 0.38), pose(0, 0.5, 1.35), HOME], 1.03, { at: 0.13 });
+};
+
+/** Over the invitation to ask, at 36px: room for the brush's dry edge. */
 export const dialogue = {
   art:
-    stroke('M15 3C28.7 1.7 36.4 18.3 23 24Q16 27 12.4 25L3 29.7 5.8 21C-2 14 4.4 3 15 3ZM15 5.9C4.9 6.6 1.7 15.4 9.2 20L8 24.5 12.5 21.8C29.4 26.4 33.9 4.6 15 5.9Z', { fill: CLAY }) +
-    stroke('M4.7 8Q9.2 1 20.1 2Q8.5 3.4 4.7 8Z', { fill: GOLD }) +
-    stroke('M13 12C10.5 10.2 17.1 6.1 20 10C22.5 13.9 16.3 14.1 16.2 16.3Q14.2 15 17.1 12.7Q19.6 10.4 15.4 10.7Z', { fill: GOLD, name: 'hook' }) +
-    stroke('M14.3 18.4C14 16.5 17.2 16.1 17.4 18.2C17.6 20.7 14.1 20.5 14.3 18.4Z', { fill: GOLD, name: 'dot' }),
-  move(hand) {
-    hand.pulse('hook', pose(0, -1, 1.19, 12), 1.13);
-    hand.move('dot', [HOME, pose(0, 1, 0.38), pose(0, 0.5, 1.35), HOME], 1.03, { at: 0.13 });
-  },
+    BUBBLE +
+    stroke('M2.4 12.4Q4 2.6 17 2.6Q7 5 2.4 12.4ZM29.6 17Q27 23.6 18.6 24.8Q26 22 29.6 17Z', { fill: GOLD }) +
+    stroke('M10.6 11C11.2 4.6 22.4 5 21.6 11.4C21.2 14.6 17.4 14.6 17.4 17.2L14.6 17C14 13.4 18.6 13.4 18.8 10.9Q18.2 7.6 13.6 11.6Z', { fill: PAPER, name: 'hook' }) +
+    stroke('M16 19.2C18.7 19.2 18.7 22.9 16 22.9C13.3 22.9 13.3 19.2 16 19.2Z', { fill: PAPER, name: 'dot' }),
+  move: speaks,
+};
+
+/** Beside a question, at 16px: a thicker hook, and a full pixel of clay under it. */
+export const dialogueSmall = {
+  art:
+    BUBBLE +
+    stroke('M2 12Q4 1 20 2Q8 3 2 12Z', { fill: GOLD }) +
+    stroke('M9 11C10 3 24 4 23 11C23 15 18 15 18 17L14 17C13 13 19 13 18.5 10.5Q17 7 13 12Z', { fill: PAPER, name: 'hook' }) +
+    stroke('M16 18.5C19.5 18.5 19.5 23.5 16 23.5C12.5 23.5 12.5 18.5 16 18.5Z', { fill: PAPER, name: 'dot' }),
+  move: speaks,
 };
 
 export const clock = {
