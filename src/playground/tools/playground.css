@@ -31,21 +31,6 @@
   color: var(--ink-2);
 }
 
-/* A plain chevron, a tool's: pointing on, or back */
-.playground .chevron {
-  flex: none;
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border: solid currentcolor;
-  border-width: 1.5px 1.5px 0 0;
-  rotate: 45deg;
-}
-
-.playground .chevron--back {
-  rotate: 225deg;
-}
-
 .map-slot[data-small] {
   /* A window's, as its page is seen in it (PageMap.jsx) */
   aspect-ratio: 1010 / 790;

@@ -1,4 +1,4 @@
-/* The plain words of a tool (the board's too): a link, what is quiet, what is new */
+/* The plain words of a tool (the board's too): a link, what is quiet, what is new, and a chevron */
 .playground__link {
   color: var(--clay-600);
   text-decoration: underline;
@@ -16,6 +16,24 @@
 
 .playground__new {
   color: var(--clay-600);
+}
+
+/* A plain chevron, a tool's: pointing on, or back */
+.playground .chevron {
+  flex: none;
+}
+
+:is(.playground, .board) .chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+}
+
+:is(.playground, .board) .chevron--back {
+  rotate: 225deg;
 }
 
 /* A piece with a mistake in it says so in its own frame (alone.css) */

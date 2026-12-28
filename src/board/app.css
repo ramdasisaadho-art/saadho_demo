@@ -23,20 +23,6 @@
   }
 }
 
-/* A plain 6px chevron, a tool's: pointing on, or back */
-.board .chevron {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border: solid currentcolor;
-  border-width: 1.5px 1.5px 0 0;
-  rotate: 45deg;
-}
-
-.board .chevron--back {
-  rotate: 225deg;
-}
-
 .board h1:focus {
   outline: 0;
 }
