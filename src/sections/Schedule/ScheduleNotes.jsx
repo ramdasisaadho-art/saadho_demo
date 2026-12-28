@@ -1,4 +1,5 @@
 import { cx } from '#lib/cx.js';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { RichText } from '#components/RichText.jsx';
 import '#sections/parts/quiet-card.css';
 import './schedule-notes.css';
@@ -20,9 +21,7 @@ export function ScheduleNotes({ localTime, notes, localShown, className }) {
           {notes.map((n) => (
             <div key={n.label} className="schedule-notes__note quiet-card">
               <dt className="schedule-notes__label t-highlight">
-                <svg className="schedule-notes__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                  <path d="M10.1 2.4C14.3 2.3 17.7 5.8 17.6 10 17.5 14.3 14.1 17.7 9.9 17.6 5.7 17.5 2.3 14.1 2.4 9.9 2.5 5.7 5.9 2.5 10.1 2.4ZM10 5.4Q9.8 7.8 10 10.2 11.6 11.2 13.2 11.8" />
-                </svg>
+                <PenIcon name="time" className="schedule-notes__icon" />
                 <span>{n.label}</span>
               </dt>
               <dd className="schedule-notes__text t-body-s">{n.text}</dd>

@@ -160,7 +160,6 @@
 @media (max-width: 599px) {
   .chooser__row {
     overflow: auto hidden;
-    scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
 

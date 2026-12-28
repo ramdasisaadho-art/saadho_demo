@@ -104,6 +104,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   hairline or a generic icon set where a brush version exists. A design names the marker (`flame`,
   `bead`); the page's `marks` say how it is drawn. The one exception is another brand's mark (WhatsApp, Facebook),
   which keeps its own true shape: `components/icons/BrandIcon.jsx`.
+- Which drawing stands for which icon, on every page, is one list: `components/icons/iconSet.js`. A component asks by what it is for
+  (`<PenIcon name="search" />`), and never draws a sign of its own; to change an icon, or the whole set, change that list.
 - Stateful behaviour lives in named hooks, documented at the top.
 - `block__element`, `block--variant`, `is-*` and `data-*` for state. Flat selectors. Join with `cx()`.
 
@@ -299,5 +301,7 @@ It lies on a darker line now. Look at the second picture.
 - **No tests.** This is a demo website: don't write tests, and don't run or extend the ones in `checks/`.
   Instead, make sure it builds (`npx astro build`), and look at what you changed in the browser, on a phone's
   width and a laptop's. No errors or hydration warnings in the browser's console.
+  `make dev`, the owner's, has React as visitors get it, for its true smoothness; it says little of what is wrong. So look for
+  warnings with `npx astro dev --port …`, and judge a movement with `LIGHT=1` before it (or on the built site).
 - Say plainly what changed on purpose, and what you haven't checked.
 - Nothing is pushed, or merged to `main`, until it has been seen on the local site and approved.

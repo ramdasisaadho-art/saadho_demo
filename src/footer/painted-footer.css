@@ -16,15 +16,6 @@
   color: var(--ink-2);
 }
 
-.painted-footer__scene {
-  width: 100%;
-  height: var(--scene-h);
-  object-fit: cover;
-  object-position: 71% 50%; /* the hall */
-  pointer-events: none;
-  user-select: none;
-}
-
 /* After the night, or a dark photograph (whose foot is the same bark), the painting's sky begins on
    that dark: its first strokes lie on it, and its paper begins under them, its edge their own
    (footer-sky-paper.svg, made from the painting; its size is the painting's top, 320 of 1049, and it

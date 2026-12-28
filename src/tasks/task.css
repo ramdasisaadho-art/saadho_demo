@@ -96,7 +96,6 @@
 
 @media (hover: hover) {
   .task__pill:hover {
-    --lean: 1;
     border-color: var(--clay-600);
   }
 }

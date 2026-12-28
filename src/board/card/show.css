@@ -90,7 +90,6 @@
 /* More than fits is gone through here, not in the window of the component */
 .screen-glass__room[data-long] {
   overflow-y: auto;
-  scrollbar-width: none;
 }
 
 .screen-glass__cut {

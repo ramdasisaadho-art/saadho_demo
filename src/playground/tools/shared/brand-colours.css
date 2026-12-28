@@ -1,0 +1,11 @@
+/* The networks' own colours. Only the playground tries them (social-icons, share-buttons, the stand-in for a player): the
+   site's marks keep its own inks. WhatsApp's is its deeper green, which is seen on paper */
+:root {
+  --brand-youtube: #ff0000;
+  --brand-instagram: #e4405f;
+  --brand-facebook: #1877f2;
+  --brand-linkedin: #0a66c2;
+  --brand-whatsapp: #128c7e;
+  --brand-telegram: #229ed9;
+  --brand-x: #0f0f0f;
+}

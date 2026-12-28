@@ -1,6 +1,6 @@
 import { findIn } from '#lib/talks/findIn.js';
 import { marksIn } from '#components/talks/read/piecesOf.js';
-import { linesOf } from '../tools/shared/theater/talks.js';
+import { linesOf } from '../tools/shared/talks.js';
 import told from './finds.json';
 
 /** What the search answers to these words (finds.json), as useFound gives it, each with its talk; and `from`: Map(the second a moment is

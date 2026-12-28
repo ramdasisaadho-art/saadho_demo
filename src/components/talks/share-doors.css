@@ -30,6 +30,11 @@
   width: var(--brand);
 }
 
+.share-doors__sign > .icon {
+  width: var(--brand);
+  height: var(--brand);
+}
+
 /* Sent: a ring goes out from the sign */
 .share-doors__sign::before {
   content: '';

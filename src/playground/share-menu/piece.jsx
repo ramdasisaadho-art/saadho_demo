@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { parse } from 'yaml';
-import talks from '/content/site/talks.yaml?raw';
 import SharePanel from '#components/talks/SharePanel.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { TalkTool } from '#components/talks/TalkTool.jsx';
+import { words } from '../tools/shared/words.js';
 
-const words = parse(talks);
 const context = { words, features: words.features };
 const talk = { id: 'authenticity-leads-to-bliss', title: 'Authenticity leads to bliss' };
 

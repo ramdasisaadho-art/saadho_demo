@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
-import { CONTEXT, NEWEST, TALKS } from './talks.js';
+import { CONTEXT } from '../tools/shared/talks.js';
+import { NEWEST, TALKS } from './talks.js';
 import './face-list.css';
 
 const FIRST = TALKS[0].id;

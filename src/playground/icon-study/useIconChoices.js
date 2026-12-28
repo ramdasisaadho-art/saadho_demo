@@ -2,7 +2,7 @@ import { useAddress, write } from '../tools/address.js';
 import { families, marks, shares } from '#studies/icons/marks.js';
 
 const keys = Object.keys(marks);
-export const columns = ['Site', ...families];
+export const columns = ['Fine pen', ...families];
 export const brush = columns.indexOf('Brush');
 export const brushSet = Object.fromEntries(keys.map((key) => [key, brush]));
 
@@ -15,7 +15,7 @@ export function useIconChoices() {
     return [key, columns[index] ? index : brush];
   }));
   const focused = keys.includes(params.get('icon')) ? params.get('icon') : 'forward';
-  const share = Object.hasOwn(shares, params.get('share')) ? params.get('share') : 'dots';
+  const share = Object.hasOwn(shares, params.get('share')) ? params.get('share') : 'bowl';
   const picks = (index, name) => keys.map((key) => !name || key === name ? index : chosen[key]).join('');
   return {
     chosen,

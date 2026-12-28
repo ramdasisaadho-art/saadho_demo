@@ -117,7 +117,7 @@
 }
 
 .card-beads__his:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 @keyframes card-beads-comes {

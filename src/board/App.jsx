@@ -9,15 +9,11 @@ import { Gallery } from './gallery/Gallery.jsx';
 import { keepKeyboard } from './keyboard.js';
 import { Still } from './Still.jsx';
 import { useCards } from './useCards.js';
-import '../playground/tools/playground.css';
+import '../playground/tools/words.css';
 import './app.css';
 
 keepKeyboard();
 
-/* TODO(component, mid): the board wears classes of the playground's pages: `playground__link` in this file, board/Column,
-   card/About and talk/Done, Say and Others, and for them the whole of playground/tools/playground.css is taken in. Once
-   those pages are removed, these links are plain blue ones. Give the board a Link of its own (board/Link.jsx + link.css)
-   before that, and drop the import. */
 /** The board, the gallery or one card, as the address says (address.js). Each has a folder of its own, and is given what it shows. */
 export default function App() {
   const place = placeOf(useOpening(useAddress()));

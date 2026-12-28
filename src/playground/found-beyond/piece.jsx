@@ -1,16 +1,15 @@
 import { useMemo, useState } from 'react';
-import { parse } from 'yaml';
-import talksWords from '/content/site/talks.yaml?raw';
 import { TalksContext } from '#components/talks/TalksContext.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { FindsRoom } from '#studies/talks/found/FindsRoom.jsx';
 import { FindsStage } from '#studies/talks/found/FindsStage.jsx';
+import { words as page } from '../tools/shared/words.js';
 import { FindsPaper } from './FindsPaper.jsx';
 import { FindsThread } from './FindsThread.jsx';
 import data from './finds.json';
 import './found-beyond.css';
 
-const { features, first: _, ...words } = parse(talksWords);
+const { features, first: _, ...words } = page;
 const countOf = Object.fromEntries(Object.values(data.answers).flatMap(({ subjects }) => subjects.map(({ key, count }) => [key, count])));
 const context = {
   words,

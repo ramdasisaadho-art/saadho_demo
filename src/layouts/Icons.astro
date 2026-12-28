@@ -1,0 +1,10 @@
+---
+import { IconSheet } from '#components/icons/IconSheet.jsx';
+---
+
+{/* The icons every page draws its own from, first in its body, and the hand that moves them (components/icons/iconSet.js) */}
+<IconSheet />
+<script>
+  import { followHand } from '#components/icons/iconHand.js';
+  followHand();
+</script>

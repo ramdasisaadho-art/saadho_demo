@@ -60,7 +60,7 @@ export function PageMap({ page, parts, part, piece, slot, lit, onPoint }) {
   const there = part && onSiteOf(piece, part);
   return (
     <div className="page-map" data-small={part ? '' : undefined} style={{ left: place.left, top: place.top, width: place.width }}>
-      <div className="page-map__view" ref={scroller} style={part ? { height: place.height } : undefined}>
+      <div className="page-map__view no-bar" ref={scroller} style={part ? { height: place.height } : undefined}>
         <div className="page-map__all" style={{ height: height * scale, transform: top ? `translateY(${-top * scale}px)` : undefined }}>
           <iframe key={`${address} ${part?.opens ?? ''}`} ref={frame} className="page-map__page" src={src ?? undefined} width={WIDE} height={height} style={{ transform: `scale(${scale})` }} title={`${PAGES[page].name}, the page`} inert tabIndex={-1} data-ready={Object.keys(spots).length ? '' : undefined} />
           {part ? spot && <span className="page-map__spot is-lit" style={styleOf(spot, scale)} /> : inOrder.map((one) => (

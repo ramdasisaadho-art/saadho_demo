@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import { go } from '../../playground/tools/address.js';
 import { NOT_PICKED } from '../../playground/tools/piece.js';
 import { usePieces } from '../../playground/tools/pieces.js';
@@ -25,24 +25,22 @@ export function Versions({ card, open, hrefOf, again }) {
   const pieces = usePieces();
   const groups = useMemo(() => groupsOf(card.versions, pieces), [card.versions, pieces]);
   const list = useRef(null);
-  const latest = useRef(null);
-  latest.current = { ids: groups.flatMap(([, all]) => all.map(({ id }) => id)), open: open.id, hrefOf };
-
+  const step = useEffectEvent((e) => {
+    const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!by || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.target.closest?.(TAKES_KEYS)) return;
+    const ids = groups.flatMap(([, all]) => all.map(({ id }) => id));
+    const next = ids[ids.indexOf(open.id) + by];
+    if (!next) return;
+    e.preventDefault();
+    go(hrefOf(next), { isStep: false });
+    const one = list.current.querySelector(`[data-id="${CSS.escape(next)}"]`);
+    if (list.current.contains(document.activeElement)) one.focus({ preventScroll: true });
+    one.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
   useEffect(() => {
-    const step = (e) => {
-      const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!by || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.target.closest?.(TAKES_KEYS)) return;
-      const { ids, open: now, hrefOf: to } = latest.current;
-      const next = ids[ids.indexOf(now) + by];
-      if (!next) return;
-      e.preventDefault();
-      go(to(next), { isStep: false });
-      const one = list.current.querySelector(`[data-id="${CSS.escape(next)}"]`);
-      if (list.current.contains(document.activeElement)) one.focus({ preventScroll: true });
-      one.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    };
-    window.addEventListener('keydown', step);
-    return () => window.removeEventListener('keydown', step);
+    const press = (e) => step(e);
+    window.addEventListener('keydown', press);
+    return () => window.removeEventListener('keydown', press);
   }, []);
   // In one row (versions.css) the one on show is brought to the middle; the page itself stays where it is
   const isFirst = useRef(true);
@@ -55,7 +53,7 @@ export function Versions({ card, open, hrefOf, again }) {
 
   if (card.versions.length < 2) return null;
   return (
-    <section className="versions" ref={list} aria-label="Its versions">
+    <section className="versions no-bar" ref={list} aria-label="Its versions">
       {groups.map(([name, all]) => (
         <div key={all[0].id} className="versions__group">
           {name && <h3 className="versions__of t-meta">{name}</h3>}

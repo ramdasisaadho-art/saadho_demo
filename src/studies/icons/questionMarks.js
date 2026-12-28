@@ -1,3 +1,6 @@
+import { dialogue } from '#components/icons/brushDrawings.js';
+import { artOf } from '#components/icons/strokes.js';
+
 // Tiny marks at the first line of a question. A second pigment follows the brush.
 export const bullets = {
   seed: {
@@ -40,8 +43,8 @@ export const invitations = {
   },
   dialogue: {
     title: 'Dialogue',
-    ink: 'M15 3C28.7 1.7 36.4 18.3 23 24Q16 27 12.4 25L3 29.7 5.8 21C-2 14 4.4 3 15 3ZM15 5.9C4.9 6.6 1.7 15.4 9.2 20L8 24.5 12.5 21.8C29.4 26.4 33.9 4.6 15 5.9Z',
-    gold: 'M13 12C10.5 10.2 17.1 6.1 20 10C22.5 13.9 16.3 14.1 16.2 16.3Q14.2 15 17.1 12.7Q19.6 10.4 15.4 10.7ZM14.3 18.4C14 16.5 17.2 16.1 17.4 18.2C17.6 20.7 14.1 20.5 14.3 18.4ZM4.7 8Q9.2 1 20.1 2Q8.5 3.4 4.7 8Z',
+    // The site's own
+    art: artOf(dialogue),
   },
   lotus: {
     title: 'Lotus',

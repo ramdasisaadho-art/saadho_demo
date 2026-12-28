@@ -37,7 +37,7 @@ function QuietSheet(given) {
       {pieces && (
         <div className="read-quiet">
           {line(at - 1, endOf, given.words.before)}
-          <GivesWay name={`${language} ${at}`} className="read-quiet__said t-heading" lang={language}>
+          <GivesWay name={`${language} ${at}`} className="read-quiet__said no-bar t-heading" lang={language}>
             <Sentence as="p" {...sentenceOf(reading, at)} />
           </GivesWay>
           {line(at + 1, beginningOf, given.words.next)}
