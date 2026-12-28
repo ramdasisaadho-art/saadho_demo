@@ -1,10 +1,12 @@
+import moon from '#assets/paintings/valley/moon.svg?raw';
+import stars from '#assets/paintings/valley/stars.svg?raw';
 import { cx } from '#lib/cx.js';
 import { useNightfall } from './useNightfall.js';
 import './valley-night.css';
 
-/** Their addresses by their names: day-sky, late-sky …, lamp-first …, moon, stars */
+/** Their addresses by their names: day-sky, late-sky …, lamp-first … */
 const PICTURES = Object.fromEntries(
-  Object.entries(import.meta.glob('/assets/paintings/valley/*.{avif,svg}', { query: '?url', import: 'default', eager: true })).map(([path, url]) => [path.match(/([\w-]+)\.\w+$/)[1], url]),
+  Object.entries(import.meta.glob('/assets/paintings/valley/*.avif', { query: '?url', import: 'default', eager: true })).map(([path, url]) => [path.match(/([\w-]+)\.\w+$/)[1], url]),
 );
 
 /**
@@ -27,13 +29,15 @@ export function ValleyNight({ className, ...evening }) {
   );
   const plane = (name) => (isWanted ? hours.planes[name] : ['day']).map((moment) => picture(`${moment}-${name}`, moment, layer(`${moment}-${name}`)));
   const byNight = (name, part) => picture(name, 'night', { className: `valley-night__${part} valley-night__by-night` });
+  // Not an <img>: once an SVG has come as a picture, Safari styles every sentence anew at the next change of the page, and that is the press on play
+  const drawn = (svg, part) => <div className={`valley-night__${part} valley-night__by-night`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
   return (
     <div className={cx('valley-night', isThere && 'is-there', isDark && 'is-dark', className)} ref={root}>
       {isWanted && hours.planes.sky.slice(1).map((moment) => <div key={moment} className={`valley-night__ground valley-night__ground--${moment}`} {...layer(`ground-${moment}`)} />)}
       <div className="valley-night__painting">
         <div className="valley-night__sky" {...layer('clouds')}>{plane('sky')}</div>
-        {isWanted && byNight('stars', 'stars')}
-        {isWanted && byNight('moon', 'moon')}
+        {isWanted && drawn(stars, 'stars')}
+        {isWanted && drawn(moon, 'moon')}
         <div className="valley-night__peaks">{plane('peaks')}</div>
         <div className="valley-night__land">{plane('land')}</div>
         {isWanted && (

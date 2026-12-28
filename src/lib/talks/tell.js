@@ -28,13 +28,12 @@ export function lengthInWords(seconds, { seconds: sec, minutes: min, hours: h })
 
 // The day is a date alone, told the same wherever the reader is
 const MONTH = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 /** "2026-12-08" → "Dec 2026". */
 export const monthOf = (published) => MONTH.format(new Date(published));
 
-/** "2026-12-08" → "8 Dec 2026". */
-export const dayOf = (published) => DAY.format(new Date(published));
+/** "2026-12-08" → "8 Dec 2026". Not by the browser's own British way: Chrome has "Sept" there and Safari "Sep", and the page is built once. */
+export const dayOf = (published) => `${new Date(published).getUTCDate()} ${monthOf(published)}`;
 
 // The names of months, short and whole
 const SHORT = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });

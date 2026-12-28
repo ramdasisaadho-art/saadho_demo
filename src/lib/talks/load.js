@@ -3,7 +3,7 @@
    what is said, piece by piece, for each search (said.js). Used while the site is built. */
 
 import { lengthToSeconds } from './length.js';
-import { readLine } from './transcript.js';
+import { readLine } from './saidLine.js';
 
 /** The talks people may see, newest first, from the collection `talks`. `drafts`: the ones still to be let in too. */
 export const inOrder = (entries, { drafts = false } = {}) => entries

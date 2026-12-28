@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { RING, SAIL, STROKES } from '#components/icons/playRing.js';
+import { useRef } from 'react';
 import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import { cx } from '#lib/cx.js';
-import { comesUp, ms, prefersReducedMotion, token } from '#lib/motion.js';
+import { ms, token } from '#lib/motion.js';
 import { useAway, useRingPlace, useRounds } from './usePlayRing.js';
 import './play-ring.css';
 
@@ -19,7 +18,7 @@ const RIPPLE = { opacity: [0.9, 0.5, 0], scale: ['1', 'calc(1 + 0.32 * var(--mot
  * Face:    the drawing, given playback mode and progress. Its buttonStyle may set the ground and corners.
  * Where it stands is the parent's to say, and its size and colours (play-ring.css).
  */
-export function PlayRing({ film, of, words, onPress, className, ref, Face: own = FineRing }) {
+export function PlayRing({ film, of, words, onPress, className, ref, Face: own }) {
   const Face = useIconDesign('reader') ?? own;
   const { isOn, isPlaying, isWaiting, isOver, second } = film;
   const mode = isOver ? 'stopped' : isPlaying ? 'playing' : isOn || second > 0 ? 'paused' : 'ready';
@@ -66,39 +65,5 @@ export function PlayRing({ film, of, words, onPress, className, ref, Face: own =
         <Face mode={mode} isLed={isLed} isRound={isRound} arrive={arrive} />
       </span>
     </button>
-  );
-}
-
-/* TODO(component, mid): every page gives OpenCircle as `Face`; this drawing is the default and is sent with each talk,
-   with its half of play-ring.css (line, thread, round, trail, bead, sign) and three drawings of
-   components/icons/playRing.js. Only studies/talk/ReadDusk.jsx, playground/play-ring and playground/reading (whose Hold
-   names no Face) show it. Move it to src/studies/talk with that CSS, make `Face` required, and name it in those. */
-/** The fine line and bead used by the older evening study. */
-function FineRing({ mode, arrive }) {
-  const isPlaying = mode === 'playing';
-  const sign = useRef(null);
-  // Reduced motion: the sign doesn't change its shape, it is another, and its light comes up
-  const was = useRef(isPlaying);
-  useEffect(() => {
-    if (was.current !== isPlaying && prefersReducedMotion()) comesUp(sign.current);
-    was.current = isPlaying;
-  }, [isPlaying]);
-
-  return (
-    <>
-      <svg className="play-ring__line" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
-        {RING.map((d) => <path key={d} d={d} pathLength="100" />)}
-        <g className="play-ring__thread">
-          {RING.map((d) => <path key={d} d={d} pathLength="100" />)}
-        </g>
-      </svg>
-      <span className="play-ring__round" onAnimationIteration={arrive} onAnimationEnd={arrive}>
-        <span className="play-ring__trail" />
-        <span className="play-ring__bead" />
-      </span>
-      <span className="play-ring__sign" ref={sign}>
-        {SAIL.map((sail, n) => <span key={sail} style={{ '--sail': sail, '--stroke': STROKES[n] }} />)}
-      </span>
-    </>
   );
 }

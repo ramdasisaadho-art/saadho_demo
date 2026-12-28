@@ -138,21 +138,3 @@
   min-height: var(--tap);
   margin-block: -4px -10px;
 }
-
-/* ---------- Its subjects ---------- */
-.found-parts__subjects {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-}
-
-.found-parts__subjects a {
-  position: relative;
-  color: var(--clay-600);
-}
-
-.found-parts__subjects a::after {
-  content: '';
-  position: absolute;
-  inset: -11px -8px;
-}
