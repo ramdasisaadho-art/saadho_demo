@@ -35,6 +35,12 @@ export const afterTransitions = (el, only) => settle(el, CSSTransition, only);
 /** Once the CSS keyframe animations now running on (and in) `el` are done. */
 export const afterAnimations = (el, only) => settle(el, CSSAnimation, only);
 
+/** Once the page one came from has melted into this one (layouts/page-fade.css), or its picture has come over (wayOver.js); at once where nothing does. */
+export const pageHasCome = () =>
+  document.activeViewTransition?.finished.catch(() => {}) ??
+  // (A browser that doesn't say it has one)
+  afterAnimations(document.documentElement, ({ effect }) => effect.pseudoElement?.startsWith('::view-transition'));
+
 /**
  * Does something once that is over, unless one has left before: what it returns is the effect's own cleanup.
  *
