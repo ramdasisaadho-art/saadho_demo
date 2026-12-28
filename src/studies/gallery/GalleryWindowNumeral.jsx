@@ -75,7 +75,7 @@ export function GalleryWindowNumeral({ id, eyebrow, title, intro, photos }) {
       <div
         ref={opening}
         className="gallery-window-numeral__opening"
-        data-arrived={head.still ? 'still' : undefined}
+        data-arrived={head.mark}
         // How many lines the title rises in, so the line under it waits for the last
         style={{ '--lines': lines?.length ?? 1 }}
       >

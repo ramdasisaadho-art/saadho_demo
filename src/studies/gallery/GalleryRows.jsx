@@ -32,7 +32,7 @@ import './gallery-rows.css';
  */
 export function GalleryRows({ id, eyebrow, title, titleEm, intro, photos }) {
   const lamps = useRef([]);
-  const { reached, from, still } = useArrivals(lamps);
+  const { reached, from, mark } = useArrivals(lamps);
   return (
     <Section id={id} surface="night" column={false} className="gallery-rows">
       <SectionHead className="gallery-rows__head" id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={intro} />
@@ -43,7 +43,7 @@ export function GalleryRows({ id, eyebrow, title, titleEm, intro, photos }) {
             ref={(el) => (lamps.current[i] = el)}
             className={cx('gallery-rows__lamp', i < reached && 'is-lit')}
             style={{ '--ar': shapeOf(photo), '--i': i }}
-            data-arrived={still[i] ? 'still' : undefined}
+            data-arrived={mark(i)}
           >
             <figure className="gallery-rows__figure">
               <Photo className="gallery-rows__photo" photo={photo} />

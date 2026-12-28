@@ -40,7 +40,7 @@ export function ClosingFacing({ text, note, cta, after, quote }) {
         <div
           ref={ref}
           className={cx('closing-facing__spread', !answered && 'closing-facing__spread--alone', met.arrived && 'is-met')}
-          data-arrived={met.still ? 'still' : undefined}
+          data-arrived={met.mark}
         >
           <div className="closing-facing__said">
             {quote ? (

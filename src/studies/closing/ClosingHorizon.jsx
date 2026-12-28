@@ -27,7 +27,7 @@ export function ClosingHorizon({ text, note, cta, after, quote }) {
   return (
     <section className="closing-horizon">
       <div className="container closing-horizon__frame">
-        <div ref={ref} className="closing-horizon__spread" data-arrived={painted.still ? 'still' : undefined}>
+        <div ref={ref} className="closing-horizon__spread" data-arrived={painted.mark}>
           <Ornament className="closing-horizon__stroke" name="rule-l" stretch drawn={painted.arrived} />
           <div className="closing-horizon__say">
             <p className="closing-horizon__text t-title">{text}</p>

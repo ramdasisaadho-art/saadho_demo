@@ -47,7 +47,7 @@ export function RelatedPrint({ id, eyebrow, title, titleEm, lede, body, note, pa
             {photo && (
               // The caption already names the page, so the photograph would only repeat it in the
               // link's name: here it is decorative
-              <div ref={printRef} className="related-print__print" data-arrived={printed.still ? 'still' : undefined}>
+              <div ref={printRef} className="related-print__print" data-arrived={printed.mark}>
                 <BloomPhoto className="related-print__photo" photo={photo} shown={printed.arrived} decorative fetchPriority="low" />
               </div>
             )}

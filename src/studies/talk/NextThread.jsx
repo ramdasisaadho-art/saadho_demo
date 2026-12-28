@@ -118,7 +118,7 @@ export function NextThread({ talk, tags, threads, next, fullTalk, words, base, l
     <section
       ref={root}
       className={cx('next-thread', `next-thread--${look}`, isHydrated && !arrival.arrived && 'is-waiting', isLetGo && 'is-let-go')}
-      data-arrived={arrival.still ? 'still' : undefined}
+      data-arrived={arrival.mark}
       aria-labelledby="next"
       data-next
     >

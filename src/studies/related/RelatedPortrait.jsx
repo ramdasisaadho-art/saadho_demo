@@ -37,7 +37,7 @@ export function RelatedPortrait({ id, eyebrow, title, titleEm, lede, body, note,
           ref={photoRef}
           className="related-portrait__frame"
           style={{ '--pos-across': photo.position, '--pos-upright': photo.positionNarrow ?? photo.position }}
-          data-arrived={shown.still ? 'still' : undefined}
+          data-arrived={shown.mark}
         >
           {/* BloomPhoto sets its framing inline, so it reads the one related-portrait.css picked
               for this shape */}

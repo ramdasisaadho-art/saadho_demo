@@ -92,7 +92,7 @@ export function GalleryWindowLegend({ id, eyebrow, title, intro, photos }) {
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-window-legend">
-      <div ref={opening} className="gallery-window-legend__opening" data-arrived={head.still ? 'still' : undefined}>
+      <div ref={opening} className="gallery-window-legend__opening" data-arrived={head.mark}>
         <SectionHead
           className="gallery-window-legend__head"
           id={id}

@@ -58,7 +58,7 @@ export function RelatedMeasure({ id, eyebrow, title, titleEm, lede, body, note, 
                 <span
                   ref={figureRef}
                   className={cx('related-measure__figure t-display', inked.arrived && 'is-inked')}
-                  data-arrived={inked.still ? 'still' : undefined}
+                  data-arrived={inked.mark}
                 >
                   {figure}
                 </span>{' '}

@@ -71,7 +71,7 @@ export function GalleryWindowMala({ id, eyebrow, title, intro, photos }) {
 
   return (
     <Section id={id} surface="night" column={false} className="gallery-window-mala">
-      <div ref={head} className={cx('gallery-window-mala__head', written.arrived && 'is-lit')} data-arrived={written.still ? 'still' : undefined}>
+      <div ref={head} className={cx('gallery-window-mala__head', written.arrived && 'is-lit')} data-arrived={written.mark}>
         <SectionHead
           className="gallery-window-mala__heading"
           id={id}

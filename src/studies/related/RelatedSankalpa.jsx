@@ -28,7 +28,7 @@ export function RelatedSankalpa({ id, eyebrow, title, titleEm, lede, body, note,
     <Section id={id} column={false} className="related-sankalpa">
       <div className="related-sankalpa__passage">
         <SectionHead id={id} eyebrow={eyebrow} title={title} titleEm={titleEm} intro={lede} align="center" className="related-sankalpa__head" />
-        <div ref={markRef} className="related-sankalpa__mark" aria-hidden="true" data-arrived={painted.still ? 'still' : undefined}>
+        <div ref={markRef} className="related-sankalpa__mark" aria-hidden="true" data-arrived={painted.mark}>
           <Ornament className="related-sankalpa__tripundra" name="tripundra" drawn={painted.arrived} />
         </div>
         {note && <p className="related-sankalpa__resolve t-statement-m">{note}</p>}

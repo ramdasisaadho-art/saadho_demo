@@ -56,7 +56,7 @@ export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta
             {i < last && (
               <span
                 className={cx('process-sentence__arrow', i + 1 < walk.reached && 'is-drawn')}
-                data-arrived={walk.still[i + 1] ? 'still' : undefined}
+                data-arrived={walk.mark(i + 1)}
                 aria-hidden="true"
               >
                 <ArrowIcon className="process-sentence__icon" />

@@ -47,7 +47,7 @@ export function ProcessRows({ id, eyebrow, title, titleEm, intro, steps, cta, no
                 ref={(el) => (items.current[i] = el)}
                 className={cx('process-rows__step', s.icon && 'process-rows__step--icon')}
                 style={{ '--i': i }}
-                data-arrived={walk.still[i] ? 'still' : undefined}
+                data-arrived={walk.mark(i)}
               >
                 {i > 0 && <Ornament className="process-rows__rule" name="rule-l" stretch drawn={reached} />}
                 <div className="process-rows__name">

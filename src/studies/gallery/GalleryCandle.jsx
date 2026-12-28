@@ -50,8 +50,7 @@ export function GalleryCandle({ id, eyebrow, title, titleEm, intro, photos }) {
   const count = photos.length;
   const many = count > 1;
   const { at, go, step, near, moved, stageProps } = useCandle(count, rail, frames);
-  const { arrived, still } = useArrival(stage);
-  const arrival = still ? 'still' : undefined;
+  const { arrived, mark: arrival } = useArrival(stage);
   const captioned = photos.some((photo) => photo.caption);
 
   return (
