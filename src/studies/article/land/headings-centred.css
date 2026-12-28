@@ -1,0 +1,26 @@
+/* The names of an article's parts in the middle, with a wide rest before each: data-article-headings="centred" */
+[data-article-headings='centred'] .article-text > :is(h2, h3) {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+[data-article-headings='centred'] .article-text > * + h2 {
+  margin-top: var(--land-rest);
+}
+
+[data-article-headings='centred'] .article-text > * + h3 {
+  margin-top: 64px;
+}
+
+[data-article-headings='centred'] .article-text > h2 + h3 {
+  margin-top: 44px;
+}
+
+[data-article-headings='centred'] .article-text > h2 + :not(h3) {
+  margin-top: 28px;
+}
+
+[data-article-headings='centred'] .article-text > h3 + * {
+  margin-top: 16px;
+}

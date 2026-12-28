@@ -24,6 +24,7 @@ import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { QuoteBetween } from './article/QuoteBetween.jsx';
+import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
@@ -308,6 +309,8 @@ export const STUDIES = {
       between: { Quote: QuoteBetween },
       // As a small book has it: no larger than the text, set in from both edges, in clay. The one an article opens with stands small, at the right
       'set-in': { Quote: QuoteSetIn },
+      // Large, in clay, in the middle, with a wide rest round it; a short stroke of the brush closes it
+      clay: { Quote: QuoteClay },
     },
     // What is leant on in the running text: { Bold }
     bold: {
@@ -319,6 +322,13 @@ export const STUDIES = {
     head: {
       // The title large at the text's own edge; under it the subject, the day and the minutes, with Save and Share at the end of that line; then the photo
       left: {},
+      // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
+      land: {},
+    },
+    // How the page ends: article/land/end-land.css
+    end: {
+      // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
+      land: {},
     },
     // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {
@@ -326,6 +336,8 @@ export const STUDIES = {
       'run-in': {},
       // As the chapters of a small book: a number, a little white and the name, in the middle, with much white over them. A single heading has no number
       numbered: {},
+      // All of them in the middle, with a wide rest before each: article/land/headings-centred.css
+      centred: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {

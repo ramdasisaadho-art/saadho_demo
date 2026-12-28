@@ -1,0 +1,4 @@
+/* The wide rests of "Land and sky": round a quotation, over a part's name, and where the article ends */
+:root {
+  --land-rest: clamp(72px, 48px + 4.3vw, 104px);
+}

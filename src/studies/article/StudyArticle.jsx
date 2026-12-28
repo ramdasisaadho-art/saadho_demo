@@ -16,6 +16,17 @@ export default function StudyArticle(props) {
       if (name !== OWN[part]) document.documentElement.setAttribute(`data-article-${part}`, name);
     }
   }, [choices]);
+  // As wide as the page, the photo is fetched for that
+  const isWide = chosen(choices, 'head', DESIGNS.head, OWN.head) === 'land';
+  useEffect(() => {
+    const photo = document.querySelector('#photo > .photo');
+    if (!isWide || !photo) return undefined;
+    const own = photo.sizes;
+    photo.sizes = 'max(100vw, 110svh)';
+    return () => {
+      photo.sizes = own;
+    };
+  }, [isWide]);
   return (
     <>
       <StartPart />
