@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'react';
+import { arrives } from '#components/arrive/arrives.js';
 import { Film } from '#components/talks/Film.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { TalkOnward } from '#components/talks/TalkWords.jsx';
@@ -17,9 +19,10 @@ import './face-card.css';
 export function FaceCard({ design, face, sign, isUp = false, foot, soon, children }) {
   const { words } = useTalksContext();
   const { talk, card, box, isCut, isOpen, isTurning, film, turn } = face;
+  useLayoutEffect(() => arrives(card.current), [card]);
   return (
     <article
-      className={cx('face', `card-${design}`, 'arrive', isOpen && 'is-open')}
+      className={cx('face', `card-${design}`, isOpen && 'is-open')}
       ref={card}
       data-talk={talk.id}
       data-next
@@ -33,9 +36,9 @@ export function FaceCard({ design, face, sign, isUp = false, foot, soon, childre
         turn();
       }}
     >
-      <div className="face__in">
+      <div className="face__in" data-rises>
         <span className="face__sheet" />
-        <div className="face__film" data-becomes-film inert={isOpen && !isUp}>
+        <div className="face__film" data-becomes-film style={{ '--tint': talk.tint }} inert={isOpen && !isUp}>
           <div className="face__box" ref={box}>
             <Film {...film} soon={soon}>
               {sign}

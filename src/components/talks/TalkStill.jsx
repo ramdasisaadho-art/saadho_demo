@@ -1,3 +1,4 @@
+import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
 import { cx } from '#lib/cx.js';
 import './talk-still.css';
 
@@ -15,10 +16,15 @@ export const stillOf = ({ id }) => `/talks/stills/${id}.avif`;
 export function TalkStill({ talk, square = false, done, soon = false, className, children }) {
   const wide = stillOf(talk);
   return (
-    <span data-nav="picture" className={cx('talk-still', square && 'talk-still--square', className)} style={done ? { '--done': `${done}%` } : undefined}>
+    <span
+      data-nav="picture"
+      data-lights
+      className={cx('talk-still', square && 'talk-still--square', className)}
+      style={{ '--tint': talk.tint, '--done': done ? `${done}%` : undefined }}
+    >
       <picture>
         {square && <source media="(min-width: 1024px)" srcSet={wide} />}
-        <img src={square ? `/talks/stills/${talk.id}-square.avif` : wide} alt="" loading={soon ? undefined : 'lazy'} decoding="async" />
+        <img ref={soon ? undefined : litWhenLoaded} src={square ? `/talks/stills/${talk.id}-square.avif` : wide} alt="" loading={soon ? undefined : 'lazy'} decoding="async" />
       </picture>
       {children}
     </span>

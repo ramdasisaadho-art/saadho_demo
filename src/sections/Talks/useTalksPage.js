@@ -71,7 +71,13 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
   const large = !narrowed && !oneColumn && !Cards.allAlike;
   const part = partOf(total, { at, step, lead: large ? 1 : Find.keepsCell && !compact ? -1 : 0, newer, older: more });
   const listed = (on ?? built.talks).slice(part.first, part.end);
-  const times = useMemo(() => (jumps && on?.length > SHORT_LIST ? timesOf(on) : []), [jumps, on]);
+  // Nobody has asked for another list than the page was built with
+  const isBuilts = viewOf(choice) === viewOf({ ...NOTHING, ...subjectOf(topics, builtOn) });
+  const times = useMemo(() => {
+    if (!jumps || total <= SHORT_LIST) return [];
+    if (on) return timesOf(on);
+    return isBuilts && !from ? built.times : [];
+  }, [jumps, total, on, isBuilts, from, built]);
   const texts = useTexts(built, Cards.needsTexts && listed);
 
   useEffect(() => {
@@ -232,8 +238,8 @@ export function useTalksPage({ base, title, subject: builtOn, topics, tags, firs
     list: {
       // Which list it is: another view is another list, more of the same is not
       view: viewOf(choice),
-      // Nobody has asked for the talks it was built with, and the others haven't come
-      isAwaited: !talks && viewOf(choice) !== viewOf({ ...NOTHING, ...subjectOf(topics, builtOn) }),
+      // Other talks were asked for, and they haven't come
+      isAwaited: !talks && !isBuilts,
       asked,
       talks: listed.map((talk) => texts.get(talk.id) ?? talk),
       all: on ?? listed,

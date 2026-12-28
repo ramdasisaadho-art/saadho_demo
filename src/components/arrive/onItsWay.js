@@ -15,6 +15,9 @@ export function onItsWay(animation) {
   animation.onfinish = animation.oncancel = () => moving.delete(animation);
 }
 
+/** One goes faster: what is on its way keeps up. rate: how many times faster than it would come at ease */
+export const hurry = (rate) => moving.forEach((animation) => animation.playbackRate < rate && animation.updatePlaybackRate(rate));
+
 /** Whatever is on its way is there, at once, and what comes in the next moment does so without a movement. */
 export function beStill() {
   stilledAt = performance.now();

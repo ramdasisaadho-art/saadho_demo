@@ -6,6 +6,7 @@ import { checkFirst } from '#lib/talks/check.js';
 import { countChoices, passes } from '#lib/talks/filters.js';
 import { listedTalks } from '#lib/talks/listed.js';
 import { textForSearch } from '#lib/talks/load.js';
+import { timesOf } from '#lib/talks/times.js';
 
 /** How many talks the page is built with: the newest large, and twelve. The rest are fetched. */
 const FIRST = 13;
@@ -90,6 +91,8 @@ export const talks = {
         total: on.length,
         all: all.length,
         counts: countChoices(all, topics, tags, chosen),
+        // Its years stand over it from the first: coming later, the name of the newest would push the talks down
+        times: timesOf(on),
       },
       // Without script there is no "Show more talks": the rest of a subject's as plain links
       rest: page.subject ? on.slice(FIRST).map(({ id, title }) => ({ id, title })) : [],

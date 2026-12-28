@@ -1,5 +1,5 @@
 import { ms, token } from '#lib/motion.js';
-import { beStill, isStill, onItsWay } from './onItsWay.js';
+import { beStill, hurry, isStill, onItsWay } from './onItsWay.js';
 import './arrive.css';
 
 /*
@@ -80,6 +80,7 @@ function noticed(entries) {
   const now = performance.now();
   const pace = Math.max(QUICKEST, Math.min(1, (now - cameAt) / AT_EASE_MS));
   cameAt = now;
+  if (pace < 1) hurry(1 / pace);
   // Found far into the screen, or over it, they weren't scrolled to
   const leapt = isStill() || reached.some(({ at }) => at.top < window.innerHeight * (1 - A_LEAP));
   reached
