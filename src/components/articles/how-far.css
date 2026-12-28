@@ -40,7 +40,8 @@
   .how-far__thread::before {
     content: '';
     position: absolute;
-    inset: 0 5px 0 0;
+    /* (its drawing begins a 120th of its width in) */
+    inset: 0 calc(4px - 100% / 120) 0 0;
     background: var(--clay-stroke) 0 50% / 100% 5px no-repeat;
     scale: -1 1;
   }

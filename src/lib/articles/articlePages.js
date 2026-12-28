@@ -24,9 +24,15 @@ function nextOf(articles, files) {
   };
 }
 
+/** Whether a text is signed, as a letter is: its last paragraph is a few words that are no sentence ("Om Tat Sat, Sri Anish"). */
+function isSigned(text) {
+  const last = text.trim().split(/\n\s*\n/).at(-1);
+  return last.length <= 60 && !/^[#<>*\d-]|[.!?।>]$/.test(last);
+}
+
 /**
  * The page of each article that has a text, at the name of its file in content/articles, as a route's getStaticPaths takes them.
- * props: { page: what SiteLayout is given, entry: its file, for its text, article, next: as listed.js gives them, words }
+ * props: { page: what SiteLayout is given, entry: its file, for its text, article, next: as listed.js gives them, signed, words }
  */
 export async function articlePages() {
   const entries = new Map((await getCollection('articles')).map((entry) => [entry.id, entry]));
@@ -43,6 +49,7 @@ export async function articlePages() {
       entry: entries.get(article.slug),
       article,
       next: next(article.slug),
+      signed: isSigned(entries.get(article.slug).body),
       words,
     },
   }));

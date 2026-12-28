@@ -4,6 +4,8 @@
   /* It is read for many minutes: a little more air between its lines than on a page */
   --type-body-lh: 1.62;
   --type-hindi-lh: 1.8;
+  /* The writer leans on whole paragraphs: at the full weight they would shout */
+  --type-strong-weight: 500;
   max-width: var(--measure);
   margin-inline: auto;
   color: var(--ink-2);
@@ -18,11 +20,6 @@
 .article-text :is(strong, em) {
   color: var(--ink);
   font-style: normal;
-}
-
-/* Beside its light letters a strong one is dark sooner */
-.article-text:lang(hi) {
-  --type-strong-weight: 500;
 }
 
 /* ---------- The line it opens with ---------- */
@@ -130,6 +127,19 @@
 
 .article-text hr {
   margin-block: 2.6em;
+}
+
+/* ---------- Its last words, as a letter is signed ---------- */
+.article-text[data-signed] > p:last-child {
+  margin-top: var(--section-item-gap);
+  color: var(--clay-600);
+  text-align: center;
+  font: var(--type-highlight-weight) var(--type-highlight-size) / var(--type-highlight-lh) var(--font-serif);
+}
+
+.article-text[data-signed]:lang(hi) > p:last-child {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-lh);
 }
 
 /* ---------- A sentence set large (Quote) ---------- */
