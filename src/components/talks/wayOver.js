@@ -62,14 +62,31 @@ const stays = (el, at = el) => {
   const { left, top, width, height } = at.getBoundingClientRect();
   return el.contains(document.elementFromPoint(left + width / 2, top + height / 2));
 };
-/** Gives the picture its name for the way, or with none takes the video's own away. The header and the phone's bar are to stay over it. */
-const name = (picture) => {
+/** Chrome has a picture of a page only from its top down to the largest its graphics can hold, and nothing at all of what is further down. */
+const HOLDS = 8192;
+const isDeep = () => (window.scrollY + window.innerHeight) * window.devicePixelRatio > HOLDS;
+/** What is on the screen of this, in pieces small enough: a card, a year's name. */
+const seenIn = (el) =>
+  [...el.children].flatMap((one) => {
+    const { top, bottom, height } = one.getBoundingClientRect();
+    if (height && (bottom <= 0 || top >= window.innerHeight)) return [];
+    return height && height < 3 * window.innerHeight ? [one] : seenIn(one);
+  });
+/** Gives the picture its name for the way, or with none takes the video's own away. The header and the phone's bar are to stay over it.
+    Far down a long page that is left, each piece in sight has a name of its own (way-over.css). */
+const name = (picture, isFarDown = false) => {
   const at = picture?.getBoundingClientRect();
   const [nav, bar] = ['.nav', '.tabbar'].map((one) => document.querySelector(one));
   root().dataset.wayOver = [
-    at?.top < px('--nav-h') && stays(nav, nav.querySelector('.nav__logo')) && 'header',
-    bar && at?.bottom > bar.getBoundingClientRect().top && stays(bar) && 'bar',
+    (isFarDown || at?.top < px('--nav-h')) && stays(nav, nav.querySelector('.nav__logo')) && 'header',
+    bar && (isFarDown || at?.bottom > bar.getBoundingClientRect().top) && stays(bar) && 'bar',
+    isFarDown && 'page',
   ].filter(Boolean).join(' ');
+  if (isFarDown)
+    seenIn(document.querySelector('main')).forEach((piece, i) => {
+      piece.dataset.goesWithPage = '';
+      piece.style.viewTransitionName = `page-${i}`;
+    });
   if (!picture) return;
   picture.dataset.goesOver = '';
   // (at-end.css. Not asked for there by :has(), which has a whole list styled again)
@@ -79,6 +96,10 @@ const unname = () => {
   delete root().dataset.wayOver;
   delete root().dataset.filmComes;
   delete pressed?.picture?.dataset.goesOver;
+  for (const piece of document.querySelectorAll('[data-goes-with-page]')) {
+    delete piece.dataset.goesWithPage;
+    piece.style.viewTransitionName = '';
+  }
   document.querySelector('[data-lets-go]')?.removeAttribute('data-lets-go');
 };
 
@@ -93,7 +114,7 @@ function leave({ viewTransition: over, activation }) {
   const isStep = activation.navigationType === 'traverse';
   const to = isStep ? null : pathOf(activation.entry.url);
   if (!isStep && pressed?.to === to) {
-    if (pressed.picture && isInSight(pressed.picture)) return name(pressed.picture);
+    if (pressed.picture && isInSight(pressed.picture)) return name(pressed.picture, isDeep());
   } else if (!film || (!isStep && folderOf(to) !== folderOf(window.location.pathname))) return over.skipTransition();
   // With no picture to go over, the one video melts into the other where it stands, if it is in sight
   if (film && !isInSight(film)) name(null);

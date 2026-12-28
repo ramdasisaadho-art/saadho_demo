@@ -4,6 +4,16 @@
   view-transition-name: film;
 }
 
+/* Far down a long list Chrome has no picture of the page that goes (HOLDS, wayOver.js), but it has one of each piece with a name
+   of its own. Of the page itself there is only the paper then; its grain, which multiplies with all under it, would make even that white */
+[data-goes-with-page] {
+  view-transition-class: page;
+}
+
+:root[data-way-over~='page'] body {
+  isolation: isolate;
+}
+
 :root[data-way-over] .talk-page__screen {
   view-transition-name: none;
 }
@@ -92,6 +102,7 @@
 
 /* The one page goes as the other comes, quickly in the middle of the way, so their words are not read through each other */
 ::view-transition-old(root),
+::view-transition-old(.page),
 ::view-transition-new(root) {
   animation-duration: var(--dur);
   animation-delay: calc((var(--dur-unfold) - var(--dur)) / 2);
