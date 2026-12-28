@@ -1,0 +1,38 @@
+/* A very large painted quotation mark (GreatMark.jsx) */
+.great-mark {
+  --unit: calc(var(--sign) / 100);
+  --ink-thin: color-mix(in srgb, var(--paper) 45%, transparent);
+  --ink-gold-light: 0.5;
+  position: absolute;
+  z-index: -1;
+  width: calc(var(--w) * var(--unit));
+  height: calc(var(--h) * var(--unit));
+  pointer-events: none;
+}
+
+.great-mark--closing {
+  rotate: 180deg;
+}
+
+.great-mark > .great-mark__touch {
+  --ink-takes: var(--sign-takes, 900ms);
+  --ink-at: calc(var(--sign-at, 0ms) + var(--nth) * 320ms);
+  top: 0;
+  left: calc(var(--x) * var(--unit));
+  width: calc(var(--wide) * var(--unit));
+}
+
+.great-mark__touch > .ink__paint {
+  width: 100%;
+  overflow: visible;
+}
+
+.great-mark__foot,
+.great-mark__tip {
+  stop-color: currentColor;
+  stop-opacity: var(--mark-body, 0.5);
+}
+
+.great-mark__tip {
+  stop-opacity: var(--mark-tail, 0.36);
+}

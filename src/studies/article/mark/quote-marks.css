@@ -1,0 +1,96 @@
+/* Quotations over a very large, pale mark (QuoteMarks.jsx) */
+.quote-marks {
+  --says-at: 420ms;
+  /* How far it is from the text's edge to the window's */
+  --free: calc((100vw - 100% + var(--aside, 0px)) / 2);
+}
+
+.quote-marks > .great-mark {
+  top: 0;
+  left: 0;
+  color: var(--clay-300);
+}
+
+/* ---------- One single drop ---------- */
+.quote-marks--one {
+  --sign: clamp(128px, 84px + 10vw, 184px);
+  padding: calc(var(--sign) * 0.8) 0 calc(var(--sign) * 0.12) calc(var(--sign) * 0.42);
+}
+
+.quote-marks--one > .great-mark {
+  --sign-takes: 1.2s;
+  left: calc(var(--sign) * -0.1);
+}
+
+/* ---------- In the margin ----------
+   As far out as there is room, and its feet a little way under the words */
+.quote-marks--edge {
+  --sign: clamp(84px, 52px + 7vw, 124px);
+  padding-top: calc(var(--sign) * 0.62);
+}
+
+.quote-marks--edge > .great-mark {
+  --mark-body: 0.44;
+  --mark-tail: 0.44;
+  left: max(var(--sign) * -1.52, 14px - var(--free));
+}
+
+/* ---------- It opens and it closes ---------- */
+.quote-marks--both {
+  --sign: clamp(76px, 48px + 6.4vw, 116px);
+  padding: calc(var(--sign) * 0.74) calc(var(--sign) * 0.3) calc(var(--sign) * 0.62) calc(var(--sign) * 0.5);
+}
+
+.quote-marks--both > .great-mark {
+  left: calc(var(--sign) * -0.12);
+}
+
+/* At the end of the longest line, half beyond it and half below the last, and never over the window's edge */
+.quote-marks--both > .great-mark--closing {
+  --sign-at: 700ms;
+  top: auto;
+  bottom: 0;
+  left: min(var(--sign) * -0.5 + var(--says, 100%), 100% + (100vw - 100% - var(--aside, 0px)) / 2 - var(--sign) * 1.98 - 14px);
+}
+
+/* ---------- In gold ---------- */
+.quote-marks--gold {
+  --sign: clamp(100px, 62px + 9vw, 160px);
+  padding: calc(var(--sign) * 0.72) 0 0 calc(var(--sign) * 0.46);
+}
+
+.quote-marks--gold > .great-mark {
+  --mark-body: 0.42;
+  --mark-tail: 0.46;
+  --sign-takes: 1.2s;
+  left: calc(var(--sign) * -0.06);
+  color: var(--pigment-gold);
+}
+
+/* ---------- In white, under all of it ---------- */
+.quote-marks--white {
+  --sign: clamp(168px, 30vw, 290px);
+  box-sizing: border-box;
+  justify-content: center;
+  min-height: calc(var(--sign) * 1.36);
+  padding: calc(var(--sign) * 0.3) 0 calc(var(--sign) * 0.12) calc(var(--sign) * 0.16);
+}
+
+.quote-marks--white > .great-mark {
+  --mark-body: 1;
+  --mark-tail: 0.85;
+  --sign-takes: 1.3s;
+  left: calc(var(--sign) * -0.08);
+  color: color-mix(in srgb, var(--surface), white 60%);
+}
+
+/* ---------- In one turn ---------- */
+.quote-marks--turn {
+  --sign: clamp(96px, 58px + 8vw, 148px);
+  padding: calc(var(--sign) * 0.82) 0 0 calc(var(--sign) * 0.46);
+}
+
+.quote-marks--turn > .great-mark {
+  --sign-takes: 1.8s;
+  left: calc(var(--sign) * -0.12);
+}
