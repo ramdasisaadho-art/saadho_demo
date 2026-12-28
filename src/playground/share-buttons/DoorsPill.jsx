@@ -1,6 +1,7 @@
 import { BrandIcon } from '#components/icons/BrandIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { Faces } from './Faces.jsx';
+import '../tools/shared/brand-colours.css';
 import './doors-pill.css';
 
 /** Two pills, sign and word together in their middle. look: clay (rust, flat) | paper (white, rust signs) | green (white, WhatsApp's own) */
