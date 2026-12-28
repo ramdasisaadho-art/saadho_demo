@@ -1,0 +1,42 @@
+/* A quotation in clay, large and alone (QuoteClay.jsx) */
+.quote-clay {
+  --quotation-side: center;
+  --quote-w: 760px;
+  --type-statement-l-size: clamp(1.5rem, 1.5rem + 8 * var(--type-grow), 2rem);
+  --type-statement-l-lh: 1.44;
+  text-align: center;
+}
+
+.quote-clay--long {
+  --quote-w: 660px;
+  --type-statement-l-size: clamp(1.3125rem, 1.3125rem + 4 * var(--type-grow), 1.5625rem);
+  --type-statement-l-lh: 1.52;
+}
+
+.quote-clay:lang(hi) {
+  --type-statement-l-lh: 1.65;
+}
+
+.quote-clay > .quotation__says {
+  margin-top: 0;
+  color: var(--clay-600);
+}
+
+.quote-clay__by {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.quote-clay > .quotation__line {
+  margin-top: 40px;
+}
+
+/* In an article's text it is wider than that, where there is room */
+.article-text .quote-clay {
+  width: min(var(--quote-w), 100vw - 2 * var(--gutter));
+  margin-left: calc(50% - min(var(--quote-w), 100vw - 2 * var(--gutter)) / 2);
+}
+
+.article-text > .study-article__part:has(.quote-clay) {
+  margin-block: var(--land-rest);
+}

@@ -18,12 +18,24 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
+import { BetweenDry } from './article/BetweenDry.jsx';
+import { BetweenPair } from './article/BetweenPair.jsx';
+import { BetweenRound } from './article/BetweenRound.jsx';
+import { BetweenWash } from './article/BetweenWash.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { QuoteBetween } from './article/QuoteBetween.jsx';
+import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
+import { QuoteSetIn } from './article/QuoteSetIn.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
+import { StartCalm } from './article/start/StartCalm.jsx';
+import { StartCapitals } from './article/start/StartCapitals.jsx';
+import { StartFlower } from './article/start/StartFlower.jsx';
+import { StartLetter } from './article/start/StartLetter.jsx';
+import { StartMargin } from './article/start/StartMargin.jsx';
+import { StartPainted } from './article/start/StartPainted.jsx';
 import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
 import { BetweenMoon } from './article/signs/BetweenMoon.jsx';
 import { BetweenMountains } from './article/signs/BetweenMountains.jsx';
@@ -272,6 +284,21 @@ export const STUDIES = {
   },
   // An article's text (article/ArticlePart.jsx says what each is given)
   article: {
+    // How the first paragraph begins: { Start } (article/start/StartPart.jsx)
+    start: {
+      // A large letter in clay, three lines high, set into the text. In Hindi it hangs from the text’s own upper line
+      letter: { Start: StartLetter },
+      // The large letter stands in the margin, and the text keeps its edge. In a narrow window the paragraph steps aside for it
+      margin: { Start: StartMargin },
+      // The first letter painted with the brush of our icons, in clay with a little gold
+      painted: { Start: StartPainted },
+      // The first words in small spaced capitals; in Hindi, which has none, in red ink
+      capitals: { Start: StartCapitals },
+      // It begins large, and each word is a little calmer than the one before, until it is the text
+      calm: { Start: StartCalm },
+      // A small painted flower before the first word, as Indian manuscripts have
+      flower: { Start: StartFlower },
+    },
     // A sentence set apart from the text: { Quote }
     quote: {
       // A very large quotation mark in dry brush, pale; the first words lie on its foot
@@ -284,6 +311,10 @@ export const STUDIES = {
       night: { Quote: QuoteNight },
       // Two strokes: one opens it from the left, the other closes it from the right
       between: { Quote: QuoteBetween },
+      // As a small book has it: no larger than the text, set in from both edges, in clay. The one an article opens with stands small, at the right
+      'set-in': { Quote: QuoteSetIn },
+      // Large, in clay, in the middle, with a wide rest round it; a short stroke of the brush closes it
+      clay: { Quote: QuoteClay },
     },
     // What is leant on in the running text: { Bold }
     bold: {
@@ -295,11 +326,22 @@ export const STUDIES = {
     head: {
       // The title large at the text's own edge; under it the subject, the day and the minutes, with Save and Share at the end of that line; then the photo
       left: {},
+      // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
+      land: {},
     },
-    // The smallest names in the text: article/headings-run-in.css
+    // How the page ends: article/land/end-land.css
+    end: {
+      // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
+      land: {},
+    },
+    // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {
-      // The first words of their paragraph, in clay. Over a list a name keeps its line
+      // The first words of their paragraph, in clay. Over a list a name keeps its line. Where an article has two kinds of headings, only the smaller ones change
       'run-in': {},
+      // As the chapters of a small book: a number, a little white and the name, in the middle, with much white over them. A single heading has no number
+      numbered: {},
+      // All of them in the middle, with a wide rest before each: article/land/headings-centred.css
+      centred: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {
@@ -313,6 +355,14 @@ export const STUDIES = {
       beads: { Between: BetweenBeads },
       // A flame between two strokes before a part, and the flame alone before a smaller one
       lamp: { Between: BetweenLamp },
+      // A stroke of clay with little ink: full where the brush is set down, then its hairs part and it leaves the paper
+      dry: { Between: BetweenDry },
+      // An open round in dark ink, made in one breath
+      round: { Between: BetweenRound },
+      // One wet stroke: clay that ran into ochre, darker at its edge where it dried, and hardly more than water at the end
+      wash: { Between: BetweenWash },
+      // Two strokes: a short, heavy one in dark ink, and under it a long, light one in gold
+      two: { Between: BetweenPair },
       // A leaf of the bilva, which is laid before Shiva: three leaflets, each one touch of the brush
       bilva: { Between: BetweenBilva },
       // The young moon in one stroke of ochre, and a breath of cloud under it
@@ -322,10 +372,12 @@ export const STUDIES = {
       // A wave in two strokes of dark ink: one rises and turns over, a drier one runs on under it
       wave: { Between: BetweenWave },
     },
-    // The text's letters: article/letters-serif.css
+    // The text's letters: article/letters-serif.css, letters-book.css
     letters: {
       // The titles' serif, a little larger, with more room between shorter lines of some 60 letters
       serif: {},
+      // As a small book is set: the serif, larger still, in lines of some 55 letters. No gap between paragraphs, but the first line of each set in
+      book: {},
     },
   },
   flow: {

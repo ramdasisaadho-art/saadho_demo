@@ -2,16 +2,12 @@ import { useRef } from 'react';
 import { ArticleNext } from '#components/articles/ArticleNext.jsx';
 import { ArticleTools } from '#components/articles/ArticleTools.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
-import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
 import { useInView } from '#lib/hooks.js';
+import { Land, Place } from '#studies/article/land/Place.jsx';
+import { QuoteClay } from '#studies/article/land/QuoteClay.jsx';
 import { Words } from '../../given/Words.jsx';
-import { Land, Place } from './Place.jsx';
 import './sky.css';
-
-/** A quotation of more letters than this is read, not seen at once: it is set a step smaller. */
-const LONG = 170;
-const lettersOf = (html) => html.replace(/<[^>]*>|\p{M}/gu, '').length;
 
 function List({ items, isNumbered, start = 1 }) {
   const Tag = isNumbered ? 'ol' : 'ul';
@@ -32,13 +28,7 @@ const DRAWN = {
   paragraph: ({ html, isStrong }) => <Words className={cx('sky__paragraph', isStrong && 'sky__paragraph--name')} html={html} />,
   heading: ({ html, id }) => <Words as="h2" id={id} className="sky__heading" html={html} />,
   'small-heading': ({ html, id }) => <Words as="h3" id={id} className="sky__heading sky__heading--small" html={html} />,
-  quotation: ({ html, name, opens }) => (
-    <figure className={cx('sky__quotation', lettersOf(html) > LONG && 'sky__quotation--long', opens && 'sky__quotation--opens')}>
-      <Words as="blockquote" className="sky__says" html={html} />
-      {name && <figcaption className="sky__by t-meta">{name}</figcaption>}
-      {opens && <Ornament name="rule-s" className="sky__stroke" />}
-    </figure>
-  ),
+  quotation: ({ html, name }) => <QuoteClay name={name} className="sky__quotation"><Words as="div" html={html} /></QuoteClay>,
   verse: ({ html }) => <Words as="blockquote" className="sky__verse" html={html} />,
   list: List,
   photo: ({ photo, caption }) => (
@@ -89,7 +79,7 @@ export default function Sky({ title, lang, photo, facts, blocks, site }) {
       <div className="sky__text" lang={lang}>
         {text.map(({ kind, ...block }, i) => {
           const Block = DRAWN[kind];
-          return <Block key={i} {...block} opens={i === 0} />;
+          return <Block key={i} {...block} />;
         })}
       </div>
       <End signature={signature} photo={photo} lang={lang} />

@@ -4,6 +4,11 @@ import { Quotation } from '#components/Quotation.jsx';
 export const article = {
   name: 'Article',
   parts: {
+    // How the first paragraph begins: { Start }
+    start: {
+      // As every other paragraph
+      plain: { Start: () => null },
+    },
     // A sentence set apart from the text: { Quote }
     quote: {
       // A small drawn quotation mark, the words, and a short stroke of the brush under them
@@ -18,6 +23,11 @@ export const article = {
     head: {
       // All on the page's axis: the subject, the title, the day, the photo; Save and Share at the top
       centred: {},
+    },
+    // How the page ends: its blessing, who gives it, Save and Share. In its sheet too
+    end: {
+      // On the text's two edges: the blessing and the name at one, Save and Share at the other
+      edges: {},
     },
     // How the smallest names an article has stand to their words. In its sheet too
     headings: {
@@ -41,7 +51,7 @@ export const article = {
 export const OWN = Object.fromEntries(Object.entries(article.parts).map(([part, designs]) => [part, Object.keys(designs)[0]]));
 
 /** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. */
-export const LOOKS = ['head', 'headings', 'between', 'letters'];
+export const LOOKS = ['head', 'end', 'headings', 'between', 'letters'];
 
 /** For the head of the page: what the address asks for is there before anything is drawn, so that the photo that comes over finds its place. */
 export const LOOKS_FIRST = `{
