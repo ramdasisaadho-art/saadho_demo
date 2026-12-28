@@ -1,0 +1,307 @@
+/* Land and sky (Sky.jsx): a narrow path of text with wide rests */
+.sky {
+  --sky-text: 400 clamp(1.125rem, 1.07rem + 0.16vw, 1.1875rem) / 1.68 var(--font-sans);
+  --sky-title: 400 clamp(1.875rem, 1.3rem + 1.65vw, 2.625rem) / 1.22 var(--font-serif);
+  --sky-part: 400 clamp(1.625rem, 1.27rem + 1.03vw, 2rem) / 1.26 var(--font-serif);
+  --sky-thing: 400 clamp(1.3125rem, 1.19rem + 0.36vw, 1.4375rem) / 1.36 var(--font-serif);
+  --sky-says: 400 clamp(1.5rem, 1.01rem + 1.42vw, 2rem) / 1.44 var(--font-serif);
+  --sky-says-long: 400 clamp(1.3125rem, 1.07rem + 0.71vw, 1.5625rem) / 1.52 var(--font-serif);
+  --sky-rest: clamp(72px, 48px + 4.3vw, 104px);
+  --sky-path: 540px;
+  padding-bottom: var(--section-y-half);
+  /* The photo's own air lies on the paper under it, and is gone where one has read a little */
+  background: linear-gradient(color-mix(in srgb, var(--sky-tint, var(--paper)) 12%, var(--paper)) 46svh, var(--paper) calc(74svh + 620px));
+}
+
+.sky--bare {
+  padding-top: calc(var(--nav-h) + var(--section-y));
+}
+
+/* ---------- Its name, on the paper ---------- */
+.sky__head {
+  max-width: 840px;
+  margin-inline: auto;
+  padding: 8px var(--gutter) 0;
+  text-align: center;
+}
+
+.sky__title {
+  color: var(--ink);
+  font: var(--sky-title);
+  letter-spacing: var(--type-title-track);
+  text-wrap: balance;
+}
+
+.sky__facts,
+.sky__from {
+  color: var(--ink-2);
+}
+
+.sky__facts {
+  margin-top: var(--section-title-gap);
+}
+
+.sky__facts a {
+  color: var(--clay-600);
+}
+
+/* ---------- The path ---------- */
+.sky__text {
+  padding: var(--sky-rest) var(--gutter) 0;
+  color: var(--ink-read);
+  font: var(--sky-text);
+  overflow-wrap: break-word;
+}
+
+.sky__text > * {
+  max-width: var(--sky-path);
+  margin: 26px auto 0;
+}
+
+.sky__text > :first-child {
+  margin-top: 0;
+}
+
+.sky__text :is(strong, em) {
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 560;
+}
+
+.sky__paragraph--name {
+  margin-top: 40px;
+}
+
+/* ---------- Names ---------- */
+.sky .sky__heading {
+  max-width: 640px;
+  margin-top: var(--sky-rest);
+  color: var(--ink);
+  font: var(--sky-part);
+  letter-spacing: var(--type-title-track);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sky .sky__heading--small {
+  max-width: 520px;
+  margin-top: 64px;
+  font: var(--sky-thing);
+}
+
+.sky__heading + * {
+  margin-top: 28px;
+}
+
+.sky__heading--small + * {
+  margin-top: 16px;
+}
+
+.sky .sky__heading + .sky__heading--small {
+  margin-top: 44px;
+}
+
+/* ---------- The wide rests ---------- */
+.sky .sky__quotation,
+.sky .sky__verse {
+  max-width: 760px;
+  margin-block: var(--sky-rest);
+  text-align: center;
+}
+
+.sky .sky__quotation--opens {
+  margin-top: 0;
+}
+
+.sky__says {
+  margin: 0;
+  color: var(--clay-600);
+  font: var(--sky-says);
+  text-wrap: balance;
+}
+
+.sky__quotation--long {
+  --sky-says: var(--sky-says-long);
+}
+
+.sky .sky__quotation--long {
+  max-width: 660px;
+}
+
+.sky__says p {
+  text-wrap: inherit;
+}
+
+.sky__says p + p {
+  margin-top: 0.6em;
+}
+
+.sky__by {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.sky__stroke {
+  margin-inline: auto;
+  color: var(--clay-500);
+}
+
+.sky__quotation .sky__stroke {
+  margin-top: 40px;
+}
+
+.sky .sky__pause {
+  margin-block: var(--sky-rest);
+}
+
+.sky .sky__verse {
+  color: var(--ink);
+  font: var(--sky-says-long);
+}
+
+.sky__verse p {
+  text-wrap: balance;
+}
+
+.sky__verse p + p {
+  margin-top: 0.7em;
+}
+
+.sky__verse > p:first-child:has(+ p) > strong:only-child {
+  color: var(--clay-600);
+}
+
+/* What follows a rest keeps the rest's room */
+.sky .sky__quotation + .sky__heading,
+.sky .sky__picture + .sky__heading {
+  margin-top: var(--sky-rest);
+}
+
+/* ---------- Lists ---------- */
+.sky__list {
+  padding: 0;
+  list-style: none;
+}
+
+.sky__item {
+  display: grid;
+  grid-template-columns: 1.5em 1fr;
+}
+
+.sky__item + .sky__item {
+  margin-top: 14px;
+}
+
+.sky__item p + p {
+  margin-top: 0.5em;
+}
+
+.sky__dot {
+  width: 8px;
+  margin-top: calc((1lh - 8px) / 2);
+  color: var(--clay-500);
+}
+
+.sky__figure {
+  color: var(--clay-600);
+  font-family: var(--font-serif);
+}
+
+/* ---------- A photo ---------- */
+.sky .sky__picture {
+  max-width: 980px;
+  margin-block: var(--sky-rest);
+}
+
+.sky__picture figcaption {
+  margin-top: 8px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* ---------- The end: the last words in the sky, and the land under them ---------- */
+.sky__end {
+  margin-top: calc(var(--sky-rest) * 1.35);
+}
+
+.sky__signed {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 20px;
+  padding-inline: var(--gutter);
+  color: var(--clay-700);
+  font: var(--sky-part);
+  text-align: center;
+}
+
+.sky__name {
+  color: var(--ink-2);
+  font: var(--sky-thing);
+}
+
+.sky__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ---------- Hindi ---------- */
+.sky :lang(hi) {
+  --font-serif: var(--font-devanagari);
+  --font-sans: var(--font-devanagari);
+}
+
+.sky :is(.sky__title, .sky__text, .sky__signed):lang(hi) {
+  --sky-text: 400 clamp(1.1875rem, 1.12rem + 0.2vw, 1.25rem) / 1.82 var(--font-devanagari);
+  --sky-title: 400 clamp(1.875rem, 1.3rem + 1.65vw, 2.625rem) / 1.42 var(--font-devanagari);
+  --sky-part: 400 clamp(1.625rem, 1.27rem + 1.03vw, 2rem) / 1.5 var(--font-devanagari);
+  --sky-thing: 400 clamp(1.3125rem, 1.19rem + 0.36vw, 1.4375rem) / 1.5 var(--font-devanagari);
+  --sky-says: 400 clamp(1.5rem, 1.01rem + 1.42vw, 2rem) / 1.62 var(--font-devanagari);
+  --sky-says-long: 400 clamp(1.3125rem, 1.07rem + 0.71vw, 1.5625rem) / 1.7 var(--font-devanagari);
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+  letter-spacing: 0;
+}
+
+.sky__heading:lang(hi) {
+  letter-spacing: 0;
+}
+
+.sky__text:lang(hi) strong {
+  font-variation-settings: 'wght' var(--type-read-strong-weight);
+}
+
+/* ---------- It comes ----------
+   The place clears out of the mist, by its light alone; then the name */
+@media (prefers-reduced-motion: no-preference) {
+  .sky > .place > .place__view {
+    animation: comes-lit var(--dur-settle) var(--ease-tone) backwards;
+  }
+
+  .sky__head,
+  .sky__text {
+    animation: comes-softly var(--dur-bloom) var(--ease-calm) var(--sky-at, 0.45s) backwards;
+  }
+
+  .sky__text {
+    --sky-at: 0.7s;
+  }
+
+  .sky__signed > *,
+  .sky__end > .place {
+    opacity: 0;
+    transition: opacity var(--dur-settle) var(--ease-tone) var(--sky-at, 0s);
+  }
+
+  .sky__name {
+    --sky-at: 0.4s;
+  }
+
+  .sky__end > .place {
+    --sky-at: 0.7s;
+  }
+
+  .sky__end.is-here > .place,
+  .sky__end.is-here > .sky__signed > * {
+    opacity: 1;
+  }
+}
