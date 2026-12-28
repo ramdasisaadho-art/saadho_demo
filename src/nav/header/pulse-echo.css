@@ -13,10 +13,6 @@
   pointer-events: none;
   --rip: 0px;
   --rip-trail: 0px;
-  -webkit-mask:
-    radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--echo-edge)), transparent var(--rip)),
-    radial-gradient(circle at var(--px) var(--py), transparent calc(var(--rip-trail) - var(--echo-edge)), #000 var(--rip-trail));
-  -webkit-mask-composite: source-in;
   mask:
     radial-gradient(circle at var(--px) var(--py), #000 calc(var(--rip) - var(--echo-edge)), transparent var(--rip)),
     radial-gradient(circle at var(--px) var(--py), transparent calc(var(--rip-trail) - var(--echo-edge)), #000 var(--rip-trail));

@@ -81,32 +81,23 @@
    arrives, a soft edge sweeping across it, every one at once, so one that comes in later is
    already painted as it does.
    Reduced motion: the sweep's play ends at once (base.css), so it simply stands painted */
-/* TODO(style, low): 57 lines in 27 stylesheets write `-webkit-mask-image` or `-webkit-mask-size/position` by hand beside the standard one (eight here; also
-   sections/parts/{section,deck,night-painting}.css, sections/Flow/flow-scenes.css, sections/Mantra/invocation.css, forms/*, components/{bloom-photo,button,icons/brand-sign}.css,
-   nav/{header/{nav-word,pulse-echo,section-panel},menu/{menu,menu-pulse},tabbar/tray-ink}.css and the studies). The build adds it itself for the targets in astro.config.mjs: in the built CSS `.search-menu__room`, written with `mask-image` alone,
-   has both. Delete the hand-written ones (leave `-webkit-mask-composite` until the built file is checked): ~50 lines less, as AGENTS.md 3 says of backdrop-filter. */
 .list-carousel__icon {
   display: block;
   width: var(--carousel-icon);
   height: calc(var(--carousel-icon) * 5 / 6);
   object-fit: contain;
-  -webkit-mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
   mask-image: linear-gradient(100deg, #000 40%, transparent 60%);
-  -webkit-mask-size: 300% 100%;
   mask-size: 300% 100%;
-  -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
 }
 
 .list-carousel__row.is-seen .list-carousel__icon {
-  -webkit-mask-position: 0 0;
   mask-position: 0 0;
   animation: carousel-paint var(--carousel-paint) var(--ease-calm) both;
 }
 
 @keyframes carousel-paint {
   from {
-    -webkit-mask-position: 100% 0;
     mask-position: 100% 0;
   }
 }
@@ -149,9 +140,6 @@
   --mist-fade: var(--carousel-icon);
 }
 
-/* TODO(perf, mid): the mist is moved by animating `mask-position` of a three-layer mask on a row-wide element (see `carousel-mist-drift` below) with the row's scroll as timeline:
-   mask-position is not run by the compositor, so the element is painted again on every scrolled step of the row, at a few hundred by 1,000px. Draw the wisps (mist.webp) on a
-   child that is as wide as the reach and move that with `translate`, keep only the two static fades as the mask of the parent: the same look, and the move costs no paint. */
 .list-carousel__mist {
   --mist-wisps: url('../../../assets/paintings/mist.webp') 38% 50% / calc(var(--carousel-icon) * 4.5) auto repeat-x;
   --mist-ends: linear-gradient(90deg, transparent, #000 var(--mist-fade), #000 calc(100% - var(--mist-fade)), transparent);
@@ -163,8 +151,6 @@
   top: calc(var(--carousel-icon) * (5 / 6 * 0.56 - 0.725));
   height: calc(var(--carousel-icon) * 1.45);
   background: linear-gradient(var(--mist-cool), var(--mist-warm) 62%, var(--mist-cool));
-  -webkit-mask: var(--mist-wisps), var(--mist-ends), var(--mist-rise);
-  -webkit-mask-composite: source-in;
   mask: var(--mist-wisps), var(--mist-ends), var(--mist-rise);
   mask-composite: intersect;
   opacity: var(--mist-strength);
@@ -182,7 +168,6 @@
 /* The wisps slide back across the still cloud; its fades stay where they are */
 @keyframes carousel-mist-drift {
   to {
-    -webkit-mask-position: calc(38% - var(--mist-reach) * var(--mist-parallax) * var(--motion)) 50%, 0 0, 0 0;
     mask-position: calc(38% - var(--mist-reach) * var(--mist-parallax) * var(--motion)) 50%, 0 0, 0 0;
   }
 }

@@ -5,9 +5,6 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { Lamplight } from '#sections/parts/Lamplight.jsx';
 import './closing-mark.css';
 
-/* TODO(component, low): the flame in a lamp's light over the last step (sections/Steps/StepsVerses.jsx,
-   `steps-verses__lamp` without a painting) is this again, Lamplight with an Ornament in it. Let this take `lit` from
-   outside, move it to sections/parts (as LampMark), and use it there. */
 /**
  * A closing call's brush marker, set over its words: the flame, the one the page keeps for a
  * lamp, is put down in gold as the close comes into view, and a lamp's light comes up around

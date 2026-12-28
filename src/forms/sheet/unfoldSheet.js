@@ -1,4 +1,5 @@
 import { STACKED } from '#lib/breakpoints.js';
+import { holdPage } from '#lib/holdPage.js';
 import { afterAnimations, afterTransitions, prefersReducedMotion as still } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
 import { seenRoom } from '#lib/seenRoom.js';
@@ -21,6 +22,8 @@ const without = (el, some) => {
 // How far a drag has to go, or how fast (px/ms), to mean "close"
 const PULL_FAR = 96;
 const PULL_FAST = 0.55;
+// …and after how long without a move (ms) a finger that lets go has not flicked, but rested
+const RESTED = 100;
 
 /* ------------------------------------------------------------------ the paper's outline */
 
@@ -68,6 +71,18 @@ function unfolding(a, b, pace, bow) {
 }
 
 /* ------------------------------------------------------------------ the panel */
+
+/** Holds the page still under the sheet. Where its scroll bar had a place of its own, the header and the bottom bar, which stand on
+    the screen, keep that place free too (--page-bar), so that nothing moves sideways. Returns what lets it go. */
+function holdUnder() {
+  const letGo = holdPage();
+  const root = document.documentElement;
+  root.style.setProperty('--page-bar', document.body.style.paddingRight || '0px');
+  return () => {
+    letGo();
+    root.style.removeProperty('--page-bar');
+  };
+}
 
 /**
  * parts: the sheet's elements (UnfoldSheet.jsx).
@@ -139,6 +154,7 @@ export class UnfoldMotion {
     this.listeners.abort();
     this.growth.disconnect();
     if (this.dialog.open) this.dialog.close();
+    this.letGo?.();
     this.cancelDeparture();
     this.settle();
     this.lift.getAnimations().forEach((animation) => animation.cancel());
@@ -356,6 +372,8 @@ export class UnfoldMotion {
     this.dialog.classList.toggle('hp--centred', !column);
     button.classList.remove('hp-landed');
     const byKeys = button.matches(':focus-visible');
+    // Before anything is measured: the page's scroll bar goes
+    this.letGo = holdUnder();
     this.dialog.showModal();
     this.sheet = null;
     this.place();
@@ -474,6 +492,8 @@ export class UnfoldMotion {
   closed() {
     // Dismiss the finished sheet before clearing the effects that hold its last frame.
     if (this.dialog.open) this.dialog.close();
+    this.letGo();
+    this.letGo = null;
     this.cancelDeparture();
     this.settle();
     const { button } = this.anchor;
@@ -636,13 +656,12 @@ export class UnfoldMotion {
       this.lastT = e.timeStamp;
       lift.style.transform = `translateY(${this.pulled}px)`;
     });
-    /* TODO(code, mid): `speed` is that of the last move, however long ago: a finger that pulls the sheet down a little, rests and lets go still closes it, as if it had flicked.
-       studies/trays/useTrayRiseDrag.js has it right (STILL: after 100 ms without a move there is no flick). Do the same here: compare e.timeStamp with lastT. */
     const letGo = (e) => {
       if (start?.id !== e.pointerId) return;
       start = null;
+      const speed = e.timeStamp - this.lastT < RESTED ? this.speed : 0;
       this.lastY = this.lastT = undefined;
-      if (e.type === 'pointerup' && (this.pulled > PULL_FAR || (this.pulled > 12 && this.speed > PULL_FAST))) return this.close();
+      if (e.type === 'pointerup' && (this.pulled > PULL_FAR || (this.pulled > 12 && speed > PULL_FAST))) return this.close();
       const pace = this.pace('nudge');
       lift.animate([{ transform: `translateY(${this.pulled}px)` }, { transform: 'none' }], {
         duration: still() ? 0 : pace.ms,
