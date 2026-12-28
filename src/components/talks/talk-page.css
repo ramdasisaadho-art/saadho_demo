@@ -98,6 +98,8 @@
   margin-inline: calc(var(--film-bleed) * -1);
   /* Where it stays */
   scroll-margin-top: calc(var(--nav-h) + var(--film-gap));
+  /* Safari holds the page by what is under the film: as the film begins to stay, the page would jump by its height */
+  overflow-anchor: none;
 }
 
 .talk-page__screen {

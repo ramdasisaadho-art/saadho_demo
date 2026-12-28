@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePlaying } from '#components/talks/usePlaying.js';
 import { afterTransitions, onceDone } from '#lib/motion.js';
 import { beginsWith } from '#lib/talks/tell.js';
-import { useIsCut } from './useIsCut.js';
-import { whenSized } from './whenSized.js';
+import { useIsCut } from '#components/talks/useIsCut.js';
+import { whenSized } from '#components/talks/whenSized.js';
 
 /**
  * A talk's card of two faces, whichever way its closed one is drawn (FaceCard.jsx): its film, which is held while

@@ -21,3 +21,13 @@
   scale: calc(1 / var(--drawn));
   transform-origin: 0 0;
 }
+
+/* The next talk's picture goes over to its page (../wayOver.js), and its place is left empty: what it lay on would stay behind there as a
+   dark patch */
+.film[data-lets-go] {
+  visibility: hidden;
+}
+
+.at-end [data-goes-over] {
+  visibility: visible;
+}

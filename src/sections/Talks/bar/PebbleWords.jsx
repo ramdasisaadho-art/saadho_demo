@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
-import { Turns } from './Turns.jsx';
+import { Turns } from '#components/Turns.jsx';
 import './pebble-words.css';
 
 /**

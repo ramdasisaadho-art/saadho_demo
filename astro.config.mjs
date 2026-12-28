@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import { satteri } from '@astrojs/markdown-satteri';
+import { FACES } from './src/styles/faces.js';
 import { taskServer } from './src/tasks/server/answer.js';
 
 /**
@@ -64,6 +65,7 @@ export default defineConfig({
   },
   server: { port: 5170 },
   devToolbar: { enabled: false },
+  fonts: FACES,
   // The words are shown as they are written: no quotes or dashes changed on the way
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   integrations: [react(), mdx(), studies()],

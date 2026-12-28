@@ -22,7 +22,8 @@ const linkOf = ({ count, on, link }) => (count || on ? link : { 'aria-disabled':
  * What is on show says so (data-first), for a sheet that is opened by the keyboard.
  */
 export function SubjectList({ everything, saved, topics, tagNames = false, tagLinks = false, tags = false, small = false, rows = false, className }) {
-  const name = cx('subject-list__name', small || rows ? 't-highlight' : 't-heading');
+  // As rows no larger than the films' own titles, which are what the page is for
+  const name = cx('subject-list__name', rows ? 't-statement-s' : small ? 't-highlight' : 't-heading');
   return (
     <ul className={cx('subject-list', small && 'subject-list--small', rows && 'subject-list--rows', className)} onKeyDown={rows ? moveByArrows : undefined}>
       {[everything, saved].filter(Boolean).map((row) => (

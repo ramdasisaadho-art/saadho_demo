@@ -1,18 +1,17 @@
-/* The way from one talk's page to another's (wayOver.js). Only they have this rule, and both pages need it, so nowhere else on the site
-   does a page change so, but from what a video's end shows, which says it as it is pressed (next/letBecomeFilm.js).
-   Reduced motion: the page simply changes. */
-@media (prefers-reduced-motion: no-preference) {
-  /* TODO(motion, high): decided: from a card of /talks to its talk's page, the way most people go, the picture that was pressed becomes the film, as it does between two
-     talks. Now the page is cut hard there. Give /talks this rule as well (import it where the list is, not only with the talks' pages), `data-next` on a card and `data-becomes-film` on its
-     picture (wayOver.js; the open row's film has it already), and `watchTheWayOver` on the list. A list of 200 cards may make it slow: try it on the built site. Check from the middle of the
-     list, from what was found, and Back. */
-  @view-transition {
-    navigation: auto;
-  }
-}
-
+/* The way to a talk's page and back (wayOver.js). Whether a page changes so, the page says itself; this is what it looks like. A page has
+   it whichever way one goes: the one that is left names what goes over, the one that comes says how. Reduced motion: the page simply changes. */
 .talk-page__screen {
   view-transition-name: film;
+}
+
+/* Far down a long list Chrome has no picture of the page that goes (HOLDS, wayOver.js), but it has one of each piece with a name
+   of its own. Of the page itself there is only the paper then; its grain, which multiplies with all under it, would make even that white */
+[data-goes-with-page] {
+  view-transition-class: page;
+}
+
+:root[data-way-over~='page'] body {
+  isolation: isolate;
 }
 
 :root[data-way-over] .talk-page__screen {
@@ -23,13 +22,50 @@
   view-transition-name: film;
 }
 
+/* A picture half under the header, or under the phone's bottom bar, stays under it as it sets out, or until it is back */
+:root[data-way-over~='header'] .nav {
+  view-transition-name: header;
+}
+
+:root[data-way-over~='bar'] .tabbar {
+  view-transition-name: bar;
+}
+
+/* It goes, or comes, with the page it is on. Carried by the browser its glass has nothing to blur, so that is made here */
+::view-transition-group(header),
+::view-transition-group(bar) {
+  z-index: 2;
+  backdrop-filter: var(--glass-milky-filter);
+  animation: way-light var(--dur) var(--ease-tone) calc((var(--dur-unfold) - var(--dur)) / 2) reverse both;
+}
+
+:root[data-film-comes='back']::view-transition-group(header),
+:root[data-film-comes='back']::view-transition-group(bar) {
+  animation-direction: normal;
+}
+
+::view-transition-image-pair(header),
+::view-transition-image-pair(bar),
+::view-transition-old(header),
+::view-transition-new(header),
+::view-transition-old(bar),
+::view-transition-new(bar) {
+  animation: none;
+}
+
+/* The signs on the picture go with the page that is left; those of the page that comes are there once it has come to rest, by their light
+   (film.css). Both at once would be seen double */
+:root[data-film-comes] :is(.talk-page__screen, [data-goes-over]) {
+  --sign-light: 0;
+}
+
 ::view-transition-group(film) {
   z-index: 1;
   animation-duration: var(--dur-unfold);
   animation-timing-function: var(--ease-unfold);
 }
 
-/* One picture throughout: the pressed one stays whole, and the film with its sign comes over it. Each fills the place,
+/* One picture throughout: the pressed one stays whole, and the film comes over it. Each fills the place,
    however it was cut (both of a browser's own would melt into each other, and be too bright between) */
 ::view-transition-old(film),
 ::view-transition-new(film) {
@@ -48,7 +84,7 @@
 ::view-transition-new(film) {
   animation:
     film-corners var(--dur-unfold) var(--ease-unfold) both,
-    film-comes var(--dur-unfold) var(--ease-tone) both;
+    way-light var(--dur-unfold) var(--ease-tone) both;
 }
 
 /* Where the film is cut its corners are soft too; at the end it has its own */
@@ -58,7 +94,7 @@
   }
 }
 
-@keyframes film-comes {
+@keyframes way-light {
   from {
     opacity: 0;
   }
@@ -66,6 +102,7 @@
 
 /* The one page goes as the other comes, quickly in the middle of the way, so their words are not read through each other */
 ::view-transition-old(root),
+::view-transition-old(.page),
 ::view-transition-new(root) {
   animation-duration: var(--dur);
   animation-delay: calc((var(--dur-unfold) - var(--dur)) / 2);

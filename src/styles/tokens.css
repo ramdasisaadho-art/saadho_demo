@@ -53,12 +53,12 @@
      And beside a role: strong (a small word you act on, a field's name), hindi (a passage in
      Devanagari). */
 
-  /* The faces. Changing typeface: --font-serif with its axes here, and the roles' weights
-     below. Hindi words among English ones (a talk's title) are in the serif made for them, last
+  /* The faces (--face-…: styles/faces.js: Literata, Newsreader, Plus Jakarta Sans, Noto Serif Devanagari).
+     Changing typeface: there, --font-serif with its axes here, and the roles' weights below. Hindi words among English ones (a talk's title) are in the serif made for them, last
      before the generic one, so it is asked only for the letters the others lack. */
-  --font-serif: 'Literata', 'Iowan Old Style', Georgia, 'Noto Serif Devanagari', serif;
+  --font-serif: var(--face-serif), 'Iowan Old Style', Georgia, var(--face-devanagari), serif;
   /* Italics: always Newsreader's, wherever the page sets one (the closing's accent line) */
-  --font-italic: 'Newsreader', var(--font-serif);
+  --font-italic: var(--face-italic), var(--font-serif);
   /* The serif's own variation axes, so changing typeface is one edit (with --font-serif).
      Literata has weight and optical size only, so `normal`; optical size stays automatic
      (font-optical-sizing in base.css). */
@@ -66,12 +66,12 @@
   /* The hero title's own axes: a separate token, because a font with axes would join them
      with commas, and a comma-joined var() breaks on `normal`. */
   --serif-axes-display: normal;
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--face-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   /* Sacred lines in Devanagari (a mantra, an invocation): the serif has none, so a serif made
      for it, whose light weight sits with the serif's lightest. The browser
-     fetches its files (about 65KB a weight) only where such a line shows. It leads the
+     fetches its file (127KB) only where such a line shows. It leads the
      stack: after the serif, the generic `serif` would answer first with a system face */
-  --font-devanagari: 'Noto Serif Devanagari', var(--font-serif);
+  --font-devanagari: var(--face-devanagari), var(--font-serif);
 
   /* The scale. Small steps sit a major second apart (×1.125, rounded to whole pixels)
      around the 17px body: close steps, because a quiet page tells things apart by voice
@@ -212,6 +212,17 @@
   /* A name or a question in Hindi, set in a role of the page's: a line or two at that role's own size. Its letters reach higher and
      lower than the serif's, so it takes this line height, on `:lang(hi)`. There is no third, but the reading sheet's own (flow-sheet.css) */
   --type-hindi-line-lh: 1.5;
+
+  /* A mantra's own letters, bold: as a section's title, larger than one in English; and one syllable of it in a round of its own */
+  --type-mantra-size: calc(var(--type-title-size) * 1.6);
+  --type-mantra-lh: 1.05;
+  --type-mantra-weight: 700;
+  --type-syllable-size: 1.125rem;                                                     /* 18 */
+  /* A word in Devanagari beside one in the serif: as much larger as makes the two one size to the eye */
+  --type-hindi-beside: 1.15em;
+
+  /* A code's digit, one to a box: as large as the highlight, a touch firmer, so that one figure holds its box */
+  --type-digit-weight: 500;
 
   /* The sans at its strong weight: a small word you act on, a field's name (.t-strong) */
   --type-strong-weight: 600;
@@ -402,10 +413,8 @@
   --tone-sheet-open: 340ms;
   --tone-sheet-fold: 520ms;
   --tone-sheet-fold-delay: 300ms;
-  /* The phone menu's ripple, spreading from the button pressed and draining back into
-     it (menu.css). The header times itself by it too (ripple.js reads --ripple-open). */
+  /* The phone menu's ripple, spreading from the button pressed (menu.css). The header times itself by it too (ripple.js reads --ripple-open). */
   --ripple-open: 740ms cubic-bezier(0.62, 0, 0.2, 1);
-  --ripple-drain: 520ms cubic-bezier(0.6, 0, 0.75, 0.2) 100ms;
 }
 
 /* Reduced motion: nothing travels (see --motion); keyframe plays end at once (base.css).

@@ -1,11 +1,11 @@
-{/* TODO(perf, mid): nothing is drawn until a stylesheet has come from another server, and the letters from a third: two more connections
-    before the first words. 134 to 287 KB of fonts a page, Literata's roman 108 and italic 88, for every weight from 200 to 900 and every
-    optical size. Serve the files from here, with the @font-face rules in our own CSS, only the weights tokens.css names, and preload the
-    roman. Astro's own `fonts` setting does this as the site builds. See that no line breaks otherwise than before. */}
-{/* The site's faces (--font-serif and the others: styles/tokens.css, Type) */}
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Plus+Jakarta+Sans:wght@400..700&family=Noto+Serif+Devanagari:wght@300;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
-/>
+---
+import { Font } from 'astro:assets';
+
+/** The site's faces (styles/faces.js). The two that every page begins with are asked for at once, before the CSS that names them. */
+const LATIN = { style: 'normal', subset: 'latin' };
+---
+
+<Font cssVariable="--face-serif" preload={[{ weight: 400, ...LATIN }]} />
+<Font cssVariable="--face-sans" preload={[LATIN]} />
+<Font cssVariable="--face-italic" />
+<Font cssVariable="--face-devanagari" />
