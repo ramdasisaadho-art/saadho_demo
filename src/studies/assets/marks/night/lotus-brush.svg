@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="petal" x1=".3" y1="0" x2=".58" y2="1">
+      <stop stop-color="#ffefbe"/><stop offset=".55" stop-color="#ffc361"/><stop offset="1" stop-color="#ed721d"/>
+    </linearGradient>
+  </defs>
+  <!-- A drop above the open flower. The cuts between the petals stay open at coin size. -->
+  <path fill="#ffb445" d="M51 4C51 9 61 14 56 21Q50 27 44 21C39 15 47 11 51 4Z"/>
+  <path fill="url(#petal)" d="M50 28Q69 46 50 66Q33 49 50 28ZM44 66Q23 61 15 30L20 33L18 30Q31 33 37 43Q36 54 44 66ZM56 66Q64 53 63 43Q68 35 86 29L81 36L85 33Q78 60 56 66Z"/>
+  <path fill="#f39731" d="M6 55Q20 53 44 72Q20 73 6 55ZM57 72Q76 56 95 54Q80 73 57 72Z"/>
+  <path fill="#fff1c8" d="M21 36Q23 46 33 57Q22 49 21 36ZM64 58L79 37Q74 51 64 58Z"/>
+  <path fill="#bb4822" d="M51 41L52 55L49 61Z"/>
+  <path fill="url(#petal)" d="M17 76C33 76 43 82 50 82C58 82 69 74 84 77Q74 79 63 85L67 84Q51 95 36 85Z"/>
+</svg>

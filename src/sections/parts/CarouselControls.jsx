@@ -1,5 +1,6 @@
 import { cx } from '#lib/cx.js';
 import { StepButton } from '#components/StepButton.jsx';
+import { useIconDesign } from '#components/icons/iconDesign.jsx';
 import './carousel-controls.css';
 
 /**
@@ -13,26 +14,33 @@ import './carousel-controls.css';
  * onStep:  (dir) => void, dir -1 or 1
  * onGo:    (i) => void
  * atStart, atEnd: whether a step back, or on, has nowhere to go
+ * Dot, single: optional drawing in each button and single arrows at the ends
  * pending: not yet known whether the row needs them: their room is kept and nothing shows, so
  *          they never push the page down when they come
  */
-export function CarouselControls({ labels, isOn, onStep, onGo, atStart, atEnd, pending = false, className }) {
+export function CarouselControls({ labels, isOn, onStep, onGo, atStart, atEnd, pending = false, className, Dot: CustomDot, single }) {
+  const Dot = useIconDesign('carousel') ?? CustomDot;
   return (
     <div className={cx('carousel-controls', pending && 'is-pending', className)} aria-hidden={pending || undefined}>
-      <StepButton dir={-1} label="Previous" onClick={() => onStep(-1)} disabled={atStart} />
+      <StepButton dir={-1} label="Previous" onClick={() => onStep(-1)} disabled={atStart} single={single} />
       <div className="carousel-controls__dots">
-        {labels.map((label, i) => (
-          <button
-            key={i}
-            type="button"
-            className={cx('carousel-controls__dot', isOn(i) && 'is-on')}
-            aria-current={isOn(i) ? 'true' : undefined}
-            aria-label={label}
-            onClick={() => onGo(i)}
-          />
-        ))}
+        {labels.map((label, i) => {
+          const active = isOn(i);
+          return (
+            <button
+              key={i}
+              type="button"
+              className={cx('carousel-controls__dot', active && 'is-on')}
+              aria-current={active ? 'true' : undefined}
+              aria-label={label}
+              onClick={() => onGo(i)}
+            >
+              {Dot && <Dot active={active} />}
+            </button>
+          );
+        })}
       </div>
-      <StepButton dir={1} label="Next" onClick={() => onStep(1)} disabled={atEnd} />
+      <StepButton dir={1} label="Next" onClick={() => onStep(1)} disabled={atEnd} single={single} />
     </div>
   );
 }

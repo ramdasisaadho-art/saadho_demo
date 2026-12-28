@@ -21,6 +21,7 @@ import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
 import { ClosingTiles } from './closing/ClosingTiles.jsx';
 import { ClosingWord } from './closing/ClosingWord.jsx';
+import { GalleryBead } from './gallery/GalleryBead.jsx';
 import { GalleryCandle } from './gallery/GalleryCandle.jsx';
 import { GalleryGlow } from './gallery/GalleryGlow.jsx';
 import { GalleryIndex } from './gallery/GalleryIndex.jsx';
@@ -35,6 +36,7 @@ import { GalleryWindowLater } from './gallery/GalleryWindowLater.jsx';
 import { GalleryWindowLegend } from './gallery/GalleryWindowLegend.jsx';
 import { GalleryWindowMala } from './gallery/GalleryWindowMala.jsx';
 import { GalleryWindowNumeral } from './gallery/GalleryWindowNumeral.jsx';
+import { GROWTH, STAMPS } from './night/marks.js';
 import { ProcessLedger } from './process/ProcessLedger.jsx';
 import { ProcessPath } from './process/ProcessPath.jsx';
 import { ProcessRows } from './process/ProcessRows.jsx';
@@ -289,6 +291,9 @@ export const STUDIES = {
     'chant-bindu-gold': [VerseChant, { mark: 'tripundra-bindu-gold' }],
   },
   related: {
+    // A hand-drawn asterisk next to the label, in ink or pressed into clay
+    brush: [RelatedSheet, { tagMark: 'brush-star' }],
+    clay: [RelatedSheet, { tagMark: 'print-star' }],
     // A path to the page; one centred passage under the tripundra (sankalpa); the photograph on
     // the paper without a card (print); the page by its name's figure, large (measure); a card on
     // the sand with the page a lighter row (notice)
@@ -305,6 +310,10 @@ export const STUDIES = {
     layered: [RelatedLayered],
   },
   process: {
+    // A seed opening into a lotus along the line
+    brush: [ProcessLine, { ground: true, markers: GROWTH }],
+    // Four clay prints for intent, review, confirmation and participation
+    clay: [ProcessLine, { ground: true, markers: STAMPS }],
     // Entries in a ledger; a way winding up to a lamp on the summit
     ledger: [ProcessLedger],
     path: [ProcessPath],
@@ -327,6 +336,8 @@ export const STUDIES = {
     sentence: [ProcessSentence],
   },
   gallery: {
+    // A short painted stroke under the chosen photograph, between single brush arrows
+    brush: [GalleryCards, { surface: 'paper', pager: { Dot: GalleryBead, single: true } }],
     // A strip of film on the night; a ring the page's scroll turns; the cards on the night
     strip: [GalleryStrip],
     ring: [GalleryRing],

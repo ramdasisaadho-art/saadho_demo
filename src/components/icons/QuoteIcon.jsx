@@ -1,9 +1,11 @@
+import { withIconDesign } from './iconDesign.jsx';
+
 /**
  * An opening quotation mark in the round form: two balls, each with a tail curling up and to the
  * right, filled in the colour of the text round it. Decorative: the words it opens say it. The
  * parent sizes it (width; the height follows).
  */
-export function QuoteIcon({ className }) {
+export const QuoteIcon = withIconDesign(function QuoteIcon({ className }) {
   return (
     <svg className={className} viewBox="0 0 32 24" fill="currentColor" aria-hidden="true" focusable="false">
       {/* The mark is drawn twice (no id to share: the icon stands many times on a page) */}
@@ -17,4 +19,4 @@ export function QuoteIcon({ className }) {
       </g>
     </svg>
   );
-}
+}, () => 'quotation');

@@ -1,0 +1,30 @@
+.share-stamp {
+  /* BrandIcon mixes the envelope fold and the letter with the ground underneath. */
+  --surface: var(--clay-700);
+  display: grid;
+  place-items: center;
+  width: var(--sign, 48px);
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  color: var(--paper-painted);
+  transition: transform var(--dur-release) var(--ease), color var(--dur) var(--ease-tone);
+}
+
+.share-stamp__paint,
+.share-stamp__sign {
+  grid-area: 1 / 1;
+}
+
+.share-stamp__paint {
+  width: 100%;
+}
+
+[data-greets]:is(:hover, :focus-visible) .share-stamp {
+  color: var(--paper-dawn);
+  transform: rotate(calc(3deg * var(--motion)));
+}
+
+[data-greets]:active .share-stamp {
+  transform: scale(calc(1 - .06 * var(--motion)));
+  transition-duration: var(--dur-press);
+}

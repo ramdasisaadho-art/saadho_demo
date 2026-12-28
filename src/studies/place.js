@@ -44,8 +44,15 @@ export function findPlace() {
   } catch {
     // None left
   }
-  if (!place || window.location.hash) return;
+  // On a study the section may not exist yet when the browser looks for the fragment.
+  // An explicit link wins over a saved place. Finished pages have their own anchors at load.
+  const anchor = window.location.hash.slice(1);
+  if (anchor ? !onStudyPage() : !place) return;
   const go = () => {
+    if (anchor) {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     const part = parts()[place.at];
     if (!part) return;
     const { top, height } = part.getBoundingClientRect();

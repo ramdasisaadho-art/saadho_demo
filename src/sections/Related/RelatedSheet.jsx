@@ -1,5 +1,6 @@
 import { island } from '#lib/island.jsx';
 import { BloomPhoto } from '#components/BloomPhoto.jsx';
+import { Ornament } from '#components/icons/Ornament.jsx';
 import { MoreLink } from '#components/MoreLink.jsx';
 import { Lines } from '#sections/parts/Lines.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -17,7 +18,7 @@ import './related-sheet.css';
  * the brush arrow (MoreLink). Under each other on a phone, the photograph first; side by side with
  * room (a container query). Without a photograph the sheet is its words.
  */
-export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
+export function RelatedSheet({ id, eyebrow, title, lede, body, note, page, tagMark }) {
   return (
     <Section id={id} column={false} className="related-sheet">
       <SectionHead id={id} eyebrow={eyebrow} title={title} titleSize="small" align="center" mark={<TitleMark className="related-sheet__stroke" name="rule-m" />} />
@@ -31,7 +32,7 @@ export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
           <div className="related-sheet__words">
             {note && (
               <p className="related-sheet__tag t-label">
-                <span className="related-sheet__tag-dot" aria-hidden="true" />
+                {tagMark ? <Ornament name={tagMark} /> : <span className="related-sheet__tag-dot" aria-hidden="true" />}
                 {note}
               </p>
             )}

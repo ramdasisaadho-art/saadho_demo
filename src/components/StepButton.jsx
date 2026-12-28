@@ -11,12 +11,13 @@ import './step-button.css';
  * as a button truly disabled under their focus would.
  *
  * dir:      -1 (back: the arrow turned round) | 1 (on)
+ * single:   a single brush arrow instead of the two chevrons
  * label:    what it does, for screen readers ('Previous')
  * disabled: the row's end, where it has nowhere to go
  * Anything else (a handler, a data attribute) goes on the button: a gallery hangs the hint of
  * which photo the arrow would bring on its hover and focus.
  */
-export function StepButton({ dir, label, disabled = false, onClick, className, ...rest }) {
+export function StepButton({ dir, label, disabled = false, single = false, onClick, className, ...rest }) {
   return (
     <button
       type="button"
@@ -26,7 +27,7 @@ export function StepButton({ dir, label, disabled = false, onClick, className, .
       aria-disabled={disabled || undefined}
       aria-label={label}
     >
-      <ArrowIcon step />
+      <ArrowIcon step={!single} />
     </button>
   );
 }

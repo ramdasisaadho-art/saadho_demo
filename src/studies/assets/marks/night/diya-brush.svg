@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="clay" x2=".35" y2="1">
+      <stop stop-color="#ffb649"/><stop offset=".48" stop-color="#e86726"/><stop offset="1" stop-color="#9d3922"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".1" y1=".1" x2=".8" y2=".8">
+      <stop stop-color="#fff0bb"/><stop offset=".51" stop-color="#ffbf55"/><stop offset="1" stop-color="#ec771b"/>
+    </linearGradient>
+  </defs>
+  <!-- The tall, cupped flame. A little of the painting shows through by the wick. -->
+  <path fill="url(#light)" d="M62 7C63 20 45 28 45 43Q44 53 56 57C49 46 61 39 62 30Q78 49 62 58C79 55 81 39 72 26L74 32Q67 22 62 7Z"/>
+  <path fill="#fff1c5" d="M61 37C62 43 70 47 62 54Q57 57 56 51C55 47 60 44 61 37ZM47 34Q49 27 60 16L53 26Z"/>
+  <path fill="#e88421" d="M40 52Q36 51 31 45L37 47ZM78 51L87 43Q86 49 78 51ZM38 34L34 31L35 35Z"/>
+  <!-- A dark clay belly beneath a single sweep of brass. -->
+  <path fill="url(#clay)" d="M11 61Q63 77 109 59C100 69 98 83 80 91L85 87Q58 102 35 89L41 90Q27 86 18 71L22 75Z"/>
+  <path fill="#862d20" d="M21 65Q59 74 101 63Q66 88 21 65Z"/>
+  <path fill="url(#light)" d="M7 57L18 60L14 58Q59 70 108 57L104 59L114 56Q95 73 57 72L68 71Q30 73 7 57ZM23 73Q53 93 91 77L82 82Q59 93 35 82L42 84Z"/>
+  <path fill="#fff0ba" d="M13 60Q42 69 84 63Q49 72 13 60ZM83 93L90 87L99 76Q94 87 83 93Z"/>
+  <path fill="#f6a639" d="M26 105Q55 92 94 103L83 102L87 104L48 103L54 102ZM45 109L75 107L64 110Z"/>
+</svg>

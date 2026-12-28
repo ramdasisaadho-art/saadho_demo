@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrandSign } from '#components/icons/BrandSign.jsx';
+import { withIconDesign } from '#components/icons/iconDesign.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { afterAnimations, onceDone } from '#lib/motion.js';
@@ -24,6 +25,7 @@ const PLACES = {
 /* What most people here send with, and the link itself, stand first (ShareDoors); the rest are a row of signs */
 const FIRST = 'whatsapp';
 const REST = Object.keys(PLACES).filter((name) => name !== FIRST);
+const ShareSign = withIconDesign(BrandSign, () => 'shareSign');
 /**
  * Where to share a talk, or a line of it, where there is no share sheet of the phone's own. The button opens into it:
  * its sign and its word go to the left and head the paper, the brush's line is drawn behind them, and where they
@@ -88,7 +90,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
               {REST.map((name) => (
                 <li key={name}>
                   <a className="share-panel__place" {...to(name)}>
-                    <BrandSign name={name} ground="disc" />
+                    <ShareSign name={name} ground="disc" />
                     <span className="t-meta">{words.sharing[name]}</span>
                   </a>
                 </li>
