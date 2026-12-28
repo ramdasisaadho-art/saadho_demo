@@ -1,10 +1,12 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { followers } from '#lib/followers.js';
+import { asksOf, choicesOf, setAsked } from './readySets.js';
 
 /*
   What a study page tries, as its address says it, so a link to a choice shows that choice:
     ?<kind>=<design>        every section of that kind in another design (?faq=ask; designs.js)
     ?<kind>.<id>=<design>   only the section with that id, where a page has two of a kind
+    ?set=<name>             several choices kept together, by one name; one written beside it wins (readySets.js)
     ?theme= ?marks= …       the rest of what can be tried, all in choiceGroups.js
 
   Each section of a study page is an island of its own, and so are the page's controls, so what
@@ -13,10 +15,10 @@ import { followers } from '#lib/followers.js';
 
 const { follow, tell } = followers('popstate');
 
-/** The address's choices, as they change. */
+/** The address's choices, as they change, with those of the ready look it asks for. */
 export function useChoices() {
   const search = useSyncExternalStore(follow, () => window.location.search);
-  return useMemo(() => new URLSearchParams(search), [search]);
+  return useMemo(() => choicesOf({ pathname: window.location.pathname, search }), [search]);
 }
 
 /** Writes the address anew (no new step for the browser's back button). */
@@ -37,9 +39,12 @@ const make = (changes) => {
 };
 window.addEventListener('popstate', () => make(made));
 
-/** Makes a choice in a group (choiceGroups.js). One that needs no saying leaves the address. */
-export const choose = (group, name) =>
-  make({ [group.key]: name === group.unsaid ? null : name });
+/** Makes a choice in a group (choiceGroups.js). One that needs no saying leaves the address: beside a ready look, what that asks for. */
+export function choose(group, name) {
+  if (group.changes) return make(group.changes(name));
+  const unsaid = asksOf(setAsked(window.location))[group.key] ?? group.unsaid;
+  return make({ [group.key]: name === unsaid ? null : name });
+}
 
 /** Takes every choice in these groups back: the page's own looks. */
 export const takeBack = (groups) => make(Object.fromEntries(groups.flatMap((g) => g.keys).map((key) => [key, null])));

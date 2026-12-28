@@ -1,4 +1,5 @@
 import { Quotation } from '#components/Quotation.jsx';
+import { asksOf, setsAt } from '../readySets.js';
 
 /** The parts of an article's page that can be exchanged, each with what the page has. What a design of one is given: ArticlePart.jsx. */
 export const article = {
@@ -53,11 +54,14 @@ export const OWN = Object.fromEntries(Object.entries(article.parts).map(([part, 
 /** The parts whose designs are told by the page's sheets: `data-article-head="left"` on <html>, or on whatever is round the page, asks for one. The page's own says nothing. */
 export const LOOKS = ['head', 'end', 'headings', 'between', 'letters'];
 
+const SETS = Object.fromEntries(setsAt('/articles/any').map((set) => [set.name, asksOf(set)]));
+
 /** For the head of the page: what the address asks for is there before anything is drawn, so that the photo that comes over finds its place. */
 export const LOOKS_FIRST = `{
   const asked = new URLSearchParams(location.search);
+  const set = ${JSON.stringify(SETS)}[asked.get('set')];
   for (const [part, own] of ${JSON.stringify(LOOKS.map((part) => [part, OWN[part]]))}) {
-    const name = asked.get(part);
+    const name = asked.get(part) ?? set?.[part];
     if (name && name !== own) document.documentElement.setAttribute('data-article-' + part, name);
   }
 }`;
