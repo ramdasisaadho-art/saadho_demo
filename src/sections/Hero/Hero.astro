@@ -1,14 +1,17 @@
 ---
+import { fontData } from 'astro:assets';
 import { readSection } from '#lib/readSection.js';
+import Opening from './Opening.astro';
 import ProgramHero from './ProgramHero.jsx';
 import { hero } from './hero.js';
-import opening from './opening.js?raw';
 
 const { design, content, props } = await readSection(Astro, hero);
 const Study = Astro.locals.study;
+// The centred title is set firmer (page-hero.css): its letters are asked for with the page, for the opening begins with them
+const letters = design === 'centred' && fontData['--face-serif'].find(({ weight, style, subset }) => weight === '600' && style === 'normal' && subset === 'latin');
 ---
 
 <div class="page-part">
-  {Study ? <Study kind={hero} design={design} content={content} /> : <ProgramHero client:load {...props} />}
-  {!Study && <script is:inline set:html={opening} />}
+  {letters && <link rel="preload" href={letters.src[0].url} as="font" type="font/woff2" crossorigin />}
+  {Study ? <Study kind={hero} design={design} content={content} /> : <Opening><ProgramHero client:load {...props} /></Opening>}
 </div>

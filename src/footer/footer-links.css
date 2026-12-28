@@ -6,6 +6,8 @@
 }
 
 .footer-links__top {
+  /* Over the painting also while that comes up (footer-scene.css) */
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 48px;

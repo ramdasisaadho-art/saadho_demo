@@ -121,6 +121,11 @@
     visibility 0s;
 }
 
+/* On a page just opened there is no menu to wait for */
+.tabbar.is-shown.is-greeting {
+  transition-delay: 0s;
+}
+
 /* A page's own part has the whole screen (useNavGives.js): it goes far enough for the coin over it too */
 :root[data-nav-gives~='foot'] .tabbar.is-shown:not(.is-tray-open) {
   transform: translateY(140%);

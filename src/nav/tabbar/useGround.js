@@ -38,13 +38,13 @@ export function groundUnder(drawings, words, now) {
 
 /**
  * What the bottom bar stands over: 'light' (the paper), 'dark' (a dark section) or 'picture' (a
- * picture that fills half the ground beneath it or more).
+ * picture that fills half the ground beneath it or more); null until it has looked.
  * bar: a ref to the bar, whose first place says where its drawings and its words are
  */
 export function useGround(bar) {
-  const [ground, setGround] = useState('light');
+  const [ground, setGround] = useState(null);
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return setGround('light');
     let now = 'light';
     let letGo = 0;
     const turn = (to) => {

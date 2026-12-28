@@ -22,7 +22,7 @@ const LAYERS = [
 /**
  * The painting at the page's foot, the ashram's valley. It is a drawing of thousands of strokes, sent as pictures of it, in two layers
  * (assets/paintings/pictures.mjs says why); the browser fetches them as the footer nears, at the latest as its script begins
- * (NEAR), for Safari waits until they are almost in sight. It is seen once both are there.
+ * (NEAR), for Safari waits until they are almost in sight. It comes up by its light once both are there.
  * Decorative: it says nothing the footer's words don't.
  */
 export function FooterScene({ className }) {

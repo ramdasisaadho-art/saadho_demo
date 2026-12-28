@@ -18,6 +18,7 @@ import './bloom-photo.css';
  *          or a menu level nobody has opened cost nothing; once asked for it stays, so
  *          showing it again is instant. The parent asks a little ahead of showing it
  *          (when you first reach for the header, or open the phone menu).
+ * Its arrival begins once its picture is there, never on an empty place.
  * The parent places and feathers it (className) and may set its pace (see the CSS).
  * It is printed on the page's paper; on another, the parent names it (--photo-paper).
  */
@@ -26,6 +27,7 @@ export function BloomPhoto({ photo, sizes, shown, inView = false, load = true, d
   const seen = useInView(ref, 0.35);
   const [loaded, setLoaded] = useState(load);
   if (load && !loaded) setLoaded(true);
+  const [isThere, setThere] = useState(false);
   const img = {
     sizes: photo.srcSet && sizes,
     srcSet: loaded ? photo.srcSet : undefined,
@@ -37,12 +39,19 @@ export function BloomPhoto({ photo, sizes, shown, inView = false, load = true, d
   return (
     <div
       ref={inView ? ref : undefined}
-      className={cx('bloom-photo', (inView ? seen : shown) && 'is-shown', className)}
+      className={cx('bloom-photo', (inView ? seen : shown) && isThere && 'is-shown', className)}
       style={{ '--pos': photo.position, '--focus': photo.focus }}
       aria-hidden={decorative || undefined}
     >
       <img className="bloom-photo__img bloom-photo__img--mono" alt="" {...img} />
-      <img className="bloom-photo__img bloom-photo__img--color" alt={decorative ? '' : photo.alt} {...img} />
+      <img
+        // It may have come before the script did
+        ref={(image) => image?.complete && image.naturalWidth > 0 && setThere(true)}
+        className="bloom-photo__img bloom-photo__img--color"
+        alt={decorative ? '' : photo.alt}
+        onLoad={() => setThere(true)}
+        {...img}
+      />
     </div>
   );
 }

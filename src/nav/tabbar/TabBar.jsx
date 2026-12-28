@@ -35,7 +35,7 @@ import { useTabTray } from './useTabTray.js';
 export function TabBar({
   active,
   activeHref,
-  shown,
+  shown: asked,
   live,
   menuOpen,
   onToggleMenu,
@@ -47,6 +47,8 @@ export function TabBar({
 
   const bar = useRef(null);
   const ground = useGround(bar);
+  // Not before it knows what it stands over, so it rises in its own colour and doesn't change under one's eyes
+  const shown = asked && ground !== null;
 
   // The coin swells into place once, as the bar first shows on this page
   const [greeting, setGreeting] = useState('waiting');
@@ -64,7 +66,7 @@ export function TabBar({
   const cls = cx(
     'tabbar',
     shown && 'is-shown',
-    ground !== 'light' && !joined && 'tabbar--dark',
+    ground !== null && ground !== 'light' && !joined && 'tabbar--dark',
     ground === 'picture' && !joined && 'tabbar--deep',
     greeting === 'playing' && 'is-greeting',
     trays.openKey !== null && 'is-tray-open',

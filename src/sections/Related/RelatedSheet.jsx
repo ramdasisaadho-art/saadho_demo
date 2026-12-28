@@ -24,7 +24,7 @@ export function RelatedSheet({ id, eyebrow, title, lede, body, note, page }) {
       <div className="related-sheet__frame">
         <div className="related-sheet__sheet">
           {page.photo && (
-            <div className="related-sheet__plate">
+            <div className="related-sheet__plate" style={{ '--tint': page.photo.tint }}>
               <BloomPhoto className="related-sheet__photo" photo={page.photo} sizes="(min-width: 48rem) 38rem, 92vw" decorative inView />
             </div>
           )}

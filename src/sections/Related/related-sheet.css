@@ -25,14 +25,14 @@
   color: var(--section-ink);
 }
 
-/* The photograph on a plate of the sheet's own paper (BloomPhoto sizes itself by its parent) */
+/* The photograph on a plate of its own calm colour, there until it is (BloomPhoto sizes itself by its parent) */
 .related-sheet__plate {
   position: relative;
   flex: none;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--r-md);
-  background: var(--paper-sheet);
+  background: var(--tint, var(--paper-sheet));
   box-shadow: var(--shadow-md);
 }
 
