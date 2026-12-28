@@ -1,0 +1,78 @@
+/* The dry brush behind words (BrushMarks.jsx). What it stands in keeps it: the marks lie behind the words, and over the page's ground */
+:where(:has(> .brush-marks)) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Words in a line (BrushedWords.jsx): the brush says it, and their letters are as those round them. The text they are in keeps the marks,
+   so that a stroke goes behind the words beside it too */
+.brushed-words {
+  isolation: auto;
+  font-weight: var(--type-body-weight);
+}
+
+:where(.article-text):has(.brushed-words) {
+  isolation: isolate;
+}
+
+.brushed-words:lang(hi) {
+  font-weight: var(--type-hindi-weight);
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+.brush-marks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.brush-marks__stroke {
+  --brush-paint: color-mix(in srgb, var(--pigment-gold) 40%, transparent);
+  --brush-gold: color-mix(in srgb, var(--pigment-gold) 55%, transparent);
+  position: absolute;
+  overflow: visible;
+  /* (the page's reset holds pictures to 100%) */
+  max-width: none;
+  /* Uncovered by a soft edge that goes along with the brush, as the site's line under a word is (icons/brush-line.css) */
+  mask: linear-gradient(90deg, #000 42%, transparent 58%) calc(100% * var(--motion)) 0 / 250% 100% no-repeat;
+  opacity: 0;
+  /* Taken back at once, to be laid again */
+  transition: opacity var(--dur) var(--ease-tone), mask-position 0s linear var(--dur);
+}
+
+.brush-marks__stroke.is-laid {
+  mask-position: 0 0;
+  opacity: 1;
+  transition:
+    mask-position 1100ms var(--ease-calm) calc(var(--brush-line) * 420ms),
+    opacity var(--dur) var(--ease-tone) calc(var(--brush-line) * 420ms);
+}
+
+.brush-marks__paint {
+  fill: var(--brush-paint);
+}
+
+.brush-marks__gold {
+  fill: var(--brush-gold);
+}
+
+/* Pale clay, with the gold of the icons where it went twice */
+.brush-marks__stroke--clay {
+  --brush-paint: color-mix(in srgb, var(--clay-300) 42%, transparent);
+  --brush-gold: color-mix(in srgb, var(--pigment-gold) 85%, transparent);
+}
+
+.brush-marks__stroke--dip {
+  --brush-paint: color-mix(in srgb, var(--pigment-gold) 54%, transparent);
+}
+
+.brush-marks__stroke--title {
+  --brush-paint: color-mix(in srgb, var(--pigment-gold) 58%, transparent);
+}
+
+/* A line under words is as dark as a line has to be */
+.brush-marks__stroke--line {
+  --brush-paint: color-mix(in srgb, var(--clay-500) 78%, transparent);
+  --brush-gold: var(--pigment-gold);
+}

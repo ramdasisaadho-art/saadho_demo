@@ -1,0 +1,7 @@
+---
+import { BoldPart } from './ArticlePart.jsx';
+
+/** Words in bold on an article's study page: the text's own <strong>, and in it the design that is asked for. */
+---
+
+<strong data-part="bold"><BoldPart client:only="react"><slot /><Fragment slot="fallback"><slot /></Fragment></BoldPart></strong>

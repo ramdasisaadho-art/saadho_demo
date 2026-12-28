@@ -1,0 +1,4 @@
+/* A paragraph with bold words (BoldWords.jsx), in the room it has on its page */
+.bold-words {
+  padding: 40px var(--gutter);
+}

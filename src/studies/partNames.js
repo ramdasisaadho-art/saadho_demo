@@ -68,4 +68,10 @@ export const PARTS = {
       next: { name: 'After the talk' },
     },
   },
+  article: {
+    'The text': {
+      quote: { name: 'Quotations' },
+      bold: { name: 'Bold words' },
+    },
+  },
 };

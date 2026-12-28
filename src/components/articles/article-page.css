@@ -1,4 +1,4 @@
-/* An article's own page (pages/articles/[slug].astro) */
+/* An article's own page (ArticlePage.astro) */
 .article-page {
   timeline-scope: --how-far;
   padding-top: calc(var(--nav-h) + 4px);

@@ -1,0 +1,296 @@
+/* A page marked by hand (Marked.jsx): a printed page in ink alone, and one brush of ochre, whose marks are the short way through it */
+.marked {
+  --marked-text: 632px;
+  /* How far the opening photo goes beyond the text's edge, where it stands beside the title */
+  --marked-beyond: 0px;
+  /* Letters: a book's, and open lines, so that each mark lies by itself */
+  --type-body-size: 1.1875rem;
+  --type-body-lh: 1.72;
+  --type-title-size: clamp(2.0625rem, 2.0625rem + 16 * var(--type-grow), 2.875rem);
+  --type-title-lh: 1.24;
+  --type-title-s-size: clamp(1.75rem, 1.75rem + 7 * var(--type-grow), 2.125rem);
+  --type-title-s-lh: 1.25;
+  --type-heading-size: clamp(1.4375rem, 1.4375rem + 2 * var(--type-grow), 1.5625rem);
+  --type-statement-l-size: clamp(1.5625rem, 1.5625rem + 7 * var(--type-grow), 1.9375rem);
+  --type-statement-l-lh: 1.62;
+  --type-hindi-lh: 1.9;
+  --measure: var(--marked-text);
+  padding-top: calc(var(--nav-h) + 4px);
+  padding-bottom: var(--section-y-half);
+}
+
+.marked__page {
+  max-width: var(--marked-text);
+  margin-inline: auto;
+}
+
+.marked :is(figure, blockquote) {
+  margin: 0;
+}
+
+.marked__touch {
+  /* (it may stand outside its list, where there is no width to share) */
+  max-width: none;
+  overflow: visible;
+  fill: color-mix(in srgb, var(--pigment-gold) 78%, transparent);
+}
+
+/* ---------- Over it all ---------- */
+.marked__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marked__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.marked__back .icon-arrow {
+  width: 16px;
+  scale: -1 1;
+}
+
+.marked__head {
+  margin-top: 36px;
+}
+
+.marked__title {
+  color: var(--ink);
+}
+
+.marked__title:lang(hi) {
+  line-height: 1.6;
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+  text-wrap: pretty;
+}
+
+.marked__facts {
+  margin-top: 22px;
+  color: var(--ink-2);
+}
+
+.marked__facts > * + *::before {
+  content: '· ';
+  margin-left: 0.3em;
+}
+
+.marked__photo {
+  height: auto;
+  border-radius: 8px;
+}
+
+/* An upright one is let in no higher than it is wide */
+.marked__opening {
+  aspect-ratio: max(var(--shape), 1);
+  margin-top: 36px;
+}
+
+/* ---------- The text ---------- */
+.marked__text {
+  margin-top: 52px;
+  color: var(--ink-read);
+  font-family: var(--font-serif);
+  overflow-wrap: break-word;
+}
+
+.marked__text > * + * {
+  margin-top: 1.25em;
+}
+
+/* No sturdier than the rest: the brush says it */
+.marked__text strong {
+  color: var(--ink);
+  font-weight: inherit;
+}
+
+.marked__text em {
+  font-style: normal;
+}
+
+.marked__part,
+.marked__name {
+  color: var(--ink);
+}
+
+.marked__text > .marked__part {
+  margin-top: 80px;
+}
+
+.marked__text > .marked__name {
+  margin-top: 60px;
+}
+
+.marked__text > .marked__part + *,
+.marked__text > .marked__name + * {
+  margin-top: 14px;
+}
+
+.marked__text > .marked__part + .marked__name {
+  margin-top: 36px;
+}
+
+/* ---------- The same mark, grown large ---------- */
+.marked__quotation {
+  color: var(--ink);
+}
+
+.marked__quotation p {
+  text-wrap: balance;
+}
+
+.marked__quotation p + p {
+  margin-top: 0.4em;
+}
+
+.marked :is(.marked__quotation, .marked__picture) figcaption {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+.marked__text > :is(.marked__quotation, .marked__picture),
+.marked__text > :is(.marked__quotation, .marked__picture) + * {
+  margin-top: 60px;
+}
+
+.marked__text > :first-child {
+  margin-top: 0;
+}
+
+/* ---------- A verse: marked beside it, as a longer passage is ---------- */
+.marked__verse {
+  position: relative;
+  padding-left: 30px;
+  color: var(--ink);
+}
+
+.marked__text > .marked__verse,
+.marked__text > .marked__verse + * {
+  margin-top: 40px;
+}
+
+.marked__verse p + p {
+  margin-top: 0.7em;
+}
+
+.marked__beside {
+  position: absolute;
+  inset: 0.3em auto 0.3em 0;
+  width: 7px;
+  container-type: size;
+}
+
+.marked__beside > .marked__touch {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 100cqh;
+  max-width: none;
+  height: 7px;
+  transform-origin: 0 0;
+  rotate: 90deg;
+}
+
+/* ---------- Lists ---------- */
+.marked__list > li {
+  position: relative;
+  padding-left: 42px;
+}
+
+.marked__list > li + li {
+  margin-top: 0.85em;
+}
+
+.marked__sign {
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  height: 1lh;
+  color: var(--ink);
+}
+
+.marked__sign > * {
+  grid-area: 1 / 1;
+}
+
+.marked__sign:has(.marked__number) > .marked__touch {
+  opacity: 0.6;
+}
+
+.marked__pause {
+  display: block;
+}
+
+.marked__text > .marked__pause,
+.marked__text > .marked__pause + * {
+  margin-top: 52px;
+}
+
+/* ---------- The end ---------- */
+.marked__close {
+  color: var(--ink);
+}
+
+.marked__text > .marked__close {
+  margin-top: 88px;
+}
+
+.marked__foot {
+  margin-top: 28px;
+}
+
+/* ---------- Hindi ---------- */
+.marked__text:lang(hi) {
+  --type-title-s-lh: var(--type-hindi-line-lh);
+  --type-heading-size: 1.625rem;
+  --type-heading-lh: var(--type-hindi-line-lh);
+  --type-statement-l-lh: 1.8;
+  --serif-axes: 'wght' var(--type-read-hindi-weight);
+  font-family: var(--font-devanagari);
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+/* ---------- Room beside the text ---------- */
+@media (min-width: 860px) {
+  .marked {
+    --marked-beyond: min(168px, (100vw - var(--marked-text)) / 2 - var(--gutter));
+    --type-body-size: 1.25rem;
+  }
+
+  .marked__head {
+    margin-top: 52px;
+  }
+
+  /* An upright photo stands beside the title, and goes beyond the text's edge */
+  .marked__head--beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 44px;
+    align-items: end;
+    margin-right: calc(-1 * var(--marked-beyond));
+  }
+
+  .marked__head--beside .marked__opening {
+    aspect-ratio: var(--shape);
+    margin-top: 0;
+  }
+
+  .marked__text {
+    margin-top: 76px;
+  }
+
+  /* All text has one edge: the touches stand before it */
+  .marked__list > li {
+    padding-left: 0;
+  }
+
+  .marked__sign {
+    right: calc(100% + 16px);
+    left: auto;
+  }
+}
