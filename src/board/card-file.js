@@ -5,11 +5,12 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { imageMetadata } from 'astro/assets/utils';
-import { ARCHIVE, Refused, tasksIn } from '../tasks/server/files.js';
+import { ARCHIVE, tasksIn } from '../tasks/server/files.js';
 import { tasksFolder } from '../tasks/server/folder.js';
 import { inYaml, isName, newFile, now, STATES, withEntry, withLine, withListed, withState, withWords } from '../tasks/server/form.js';
 import { partsKnown } from '../tasks/server/parts.js';
 import { waitingIn } from '../tasks/server/waiting.js';
+import { Refused } from '../tasks/server/writing.js';
 
 /*
   The command with which agents write the board's cards, tasks/<card>.md in the main copy, from any of its worktrees. It changes the

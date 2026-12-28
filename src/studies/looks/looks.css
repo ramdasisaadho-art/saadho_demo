@@ -1,0 +1,48 @@
+/* The panel's ready looks, opened (Looks.jsx): what the owner's own have besides every choice's look (study-panel.css) */
+.looks {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.looks__save {
+  margin-bottom: 6px;
+  background: var(--tool-lit);
+  color: var(--ochre);
+}
+
+/* A look's two words stand on the line of its name, over the field that takes the whole of it */
+.looks__one {
+  position: relative;
+}
+
+.looks__one .study-panel__name {
+  padding-right: 8.5rem;
+}
+
+.looks__ways {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  display: flex;
+  color: var(--on-dark-2);
+}
+
+.looks__way {
+  padding-inline: 7px;
+}
+
+.looks__one[data-on] .looks__ways {
+  color: var(--bark);
+}
+
+.looks__gone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: var(--aside);
+}
+
+.looks__undo {
+  color: var(--ochre);
+}

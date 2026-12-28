@@ -1,0 +1,34 @@
+/* A small field for a look's name, in the studies' panel (NameField.jsx) */
+.name-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding-block: 2px;
+}
+
+.name-field__field {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--step);
+  padding-inline: var(--aside);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-sm);
+  background: var(--tool-lit);
+  color: inherit;
+}
+
+.name-field__field::placeholder {
+  color: var(--on-dark-2);
+  opacity: 1;
+}
+
+.name-field__press {
+  color: var(--ochre);
+}
+
+.name-field__wrong {
+  flex-basis: 100%;
+  padding: 2px var(--aside) 4px;
+  color: var(--ochre-soft);
+}

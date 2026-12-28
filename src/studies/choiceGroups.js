@@ -13,12 +13,11 @@ import { TRAYS } from './trays/trays.js';
   Everything a study page lets you choose, as groups of choices: what the panel (StudyPanel) lists
   and what the page is drawn by. A group:
     label     what is chosen ('Design', 'Time zone')
-    options   [{ name, label, note, preview?, set?, about? }]: the name in the address and how it is listed; set: an icon set, which shows itself
-              (icons/sets.js); about: what is said of it, whether it is on show or not
-    current   the name on show, or nothing where it is none of them (setRow.js);  own: the page's own
+    options   [{ name, label, note, preview?, set? }]: the name in the address and how it is listed; set: an icon set, which shows itself (icons/sets.js)
+    current   the name on show, or nothing where it is none of them (looks/setRow.js);  own: the page's own
     keys      where the address may say it, the narrowest first
     key       where a choice is written;  unsaid: the name on show without it there
-    changes   (name) => { key: name | null }: what a choice writes, where that is more than its own key (setRow.js)
+    changes   (name) => { key: name | null }: what a choice writes, where that is more than its own key (looks/setRow.js)
     part      of a section of several parts, the one it is for
 */
 

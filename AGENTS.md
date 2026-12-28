@@ -152,7 +152,9 @@ While you work (`make dev`) four words stand low in a corner of every page, `Stu
 - **The address says what is chosen**, so a link shows it: `?faq=ask`, `?theme=valley`. Where a page has two
   sections of a kind, `?faq.<id>=ask` is one of them. `src/studies/choiceGroups.js` lists what there is.
 - **Ready looks,** the panel's first line where a page has them: several choices kept together under one name, `?set=ink` for short; a choice written beside it wins.
-  To keep a combination, add its name, a sentence and its choices, as the address has them, to its kind of page in `src/studies/readySets.js`.
+  To keep a combination, add its name, a sentence and its choices, as the address has them, to its kind of page in `src/studies/looks/readySets.js`.
+  The owner keeps their own with “Save this look”, on any page that has a study: they lie in `tasks/looks.json`, for you to read, and are asked for by their names just so.
+  Never write there by hand while a server runs; to try it, work on a copy of the folder (`TASKS_DIR`).
 - **A section of several parts** (the talks: how one is found, how each stands in the list) has a line for each, and
   `?card=opens`. Its `<kind>.js` gives its designs by part (`parts`), as `STUDIES` does. The element that is a part says so,
   `data-part="card"`: that is all the page's own code knows of the panel. A new part has its name in `parts.js` too.

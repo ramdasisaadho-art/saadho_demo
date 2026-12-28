@@ -1,10 +1,11 @@
-import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync } from 'node:fs';
 import { extname, join, parse } from 'node:path';
 import { imageMetadata } from 'astro/assets/utils';
 import { markdownToMdast } from 'satteri';
 import { MOST_PICTURE, NO_PICTURE, TOO_LARGE } from '../pictureRules.js';
 import { isPart, isTime, lastEntry, mustHaveHead, newFile, now, readForm, readLoosely, stateOf, STATES, Unreadable, withEntry, withLine, withListed, withoutLastEntry, withState, YOU } from './form.js';
 import { treeOf } from './tree.js';
+import { isFile, Refused, writingIn } from './writing.js';
 
 /*
   The tasks on the disk: tasks/<name>.md, those put away in tasks/archive/, their pictures in tasks/pictures/, and pictures of ideas in
@@ -14,13 +15,6 @@ import { treeOf } from './tree.js';
 */
 
 export const ARCHIVE = 'archive';
-/** Hidden, so it is never taken for a task: a file is written here first, then takes its place in one step. Each server has its own, since
-    those of several worktrees write in one folder. */
-const HALF_WRITTEN = `.being-written-${process.pid}`;
-/** There while somebody writes, whichever server or command it is, so that two never write at once. */
-const WRITES = '.somebody-writes';
-/** Nobody writes for so long (ms): whoever left it there is gone. */
-const GONE = 5000;
 const PLAIN_NAME = /^[\p{L}\p{N}_-]+$/u;
 const PLAIN_PICTURE = /^[\p{L}\p{N}_-][\p{L}\p{M}\p{N}._ -]*$/u;
 const PICTURES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif' };
@@ -35,19 +29,11 @@ const MOST_DOTS = 80e6;
 const MOST_WORDS = 8000;
 const MOST_TITLE = 160;
 
-/** A change that isn't made, and why, in words for the board. */
-export class Refused extends Error {
-  constructor(why, status = 400) {
-    super(why);
-    this.status = status;
-  }
-}
-
-const isFile = (path) => lstatSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
-
 /** isKnown(part): whether the site has such a part (parts.js) */
 export function tasksIn(folder, { isKnown = isPart } = {}) {
   const archive = join(folder, ARCHIVE);
+  const writing = writingIn(folder);
+  const { write } = writing;
   const sizes = new Map();
 
   const filesIn = (dir) => (existsSync(dir) ? readdirSync(dir) : [])
@@ -103,63 +89,23 @@ export function tasksIn(folder, { isKnown = isPart } = {}) {
   /** How many wait to be reviewed. */
   const waits = async () => (await all()).tasks.filter(({ state, isArchived, wrong }) => state === 'review' && !isArchived && !wrong).length;
 
-  /**
-   * Does what is to be done to the files while nobody else does: another server, or the command. Whoever writes by hand doesn't know of
-   * it, so each file is still looked at again before it is changed (rewrite).
-   */
+  /** Nobody else writes meanwhile (writing.js). A file with a mistake in it is left as it is. */
   function alone(what) {
-    mkdirSync(folder, { recursive: true });
-    const sign = join(folder, WRITES);
-    for (;;) {
+    return writing.alone(() => {
       try {
-        closeSync(openSync(sign, 'wx'));
-        break;
+        return what();
       } catch (error) {
-        if (error.code !== 'EEXIST') throw error;
-        const since = statSync(sign, { throwIfNoEntry: false })?.mtimeMs;
-        if (since && Date.now() - since > GONE) removed(sign);
-        // A moment, and nothing else is done in it: a change takes a few of them
-        else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3);
+        if (error instanceof Unreadable) throw new Refused(`Its file has a mistake in it, so nothing can be written there. ${error.message}`, 409);
+        throw error;
       }
-    }
-    try {
-      return what();
-    } catch (error) {
-      if (error instanceof Unreadable) throw new Refused(`Its file has a mistake in it, so nothing can be written there. ${error.message}`, 409);
-      throw error;
-    } finally {
-      removed(join(folder, HALF_WRITTEN));
-      removed(sign);
-    }
+    });
   }
 
-  /** Only ever something of its own that isn't needed any more. */
-  function removed(path) {
-    if (isFile(path)) unlinkSync(path);
-  }
-
-  /** A file is whole from the first moment it is there. */
-  function write(path, what) {
-    const half = join(folder, HALF_WRITTEN);
-    writeFileSync(half, what);
-    renameSync(half, path);
-  }
-
-  /** Changes a file as it is at this moment. Where someone else writes it in the same moment, theirs is read and changed. */
-  function rewrite(path, how) {
-    for (;;) {
-      const before = readFileSync(path, 'utf8');
-      mustHaveHead(before);
-      const after = how(before);
-      if (after === before) return;
-      const half = join(folder, HALF_WRITTEN);
-      writeFileSync(half, after);
-      if (readFileSync(path, 'utf8') === before) {
-        renameSync(half, path);
-        return;
-      }
-    }
-  }
+  /** Changes a task's file as it is at this moment. */
+  const rewrite = (path, how) => writing.rewrite(path, (source) => {
+    mustHaveHead(source);
+    return how(source);
+  });
 
   function freeName(name) {
     const taken = new Set(places().map((one) => one.name));

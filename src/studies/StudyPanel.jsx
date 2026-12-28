@@ -3,7 +3,8 @@ import { cx } from '#lib/cx.js';
 import { bringIntoSight, useIsThere } from './onPage.js';
 import { PartOutline } from './PartOutline.jsx';
 import { usePiecesOf } from './piecesOf.js';
-import { SetSample } from './icons/SetSample.jsx';
+import { BackToAll } from './BackToAll.jsx';
+import { Choice } from './Choice.jsx';
 import { choose } from './study.js';
 import { wordsOf } from './wordsOf.js';
 import './study-panel.css';
@@ -15,13 +16,12 @@ const SHOWS = 1400;
 
 const labelOf = ({ options, current }) => options.find((o) => o.name === current)?.label ?? 'a mix of your own';
 const isChanged = ({ current, own }) => current !== undefined && current !== own;
-const partialWords = ' It draws only these: the rest stays as on the site.';
 
 /**
  * Everything that can be changed on a page, one line for each: what it is, and what is chosen. Going over a
  * line, or the keyboard on it, draws a line round its part of the page. A press opens it: its designs, in place
  * of the list, and the part in sight. The arrow keys go from line to line, and from design to design.
- * groups:       [{ title?, rows }] (parts.js, setRow.js)
+ * groups:       [{ title?, rows }] (parts.js, looks/setRow.js); a row with `opens` is opened by that component
  * at, onAt:     the key of the line that is opened, or null for the list
  * children:     what stands at the list's foot
  */
@@ -33,11 +33,12 @@ export function StudyPanel({ id, groups, at, onAt, onClose, children }) {
   const shown = rows.find((row) => row.group.key === pointed);
   const under = useUnderPointer(rows, !open);
   const back = useRef(null);
+  const Opened = open?.opens ?? Designs;
 
   // The keyboard goes along: into what is opened, and back to its line
   useEffect(() => {
     const find = (what) => panel.current.querySelector(what);
-    const to = open ? (find(':checked') ?? find('input')) : back.current && find(`[data-key="${CSS.escape(back.current)}"]`);
+    const to = open ? (find(':checked') ?? find('[data-begins]') ?? find('input')) : back.current && find(`[data-key="${CSS.escape(back.current)}"]`);
     to?.focus({ preventScroll: true });
     if (open) back.current = open.group.key;
   }, [open?.group.key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -58,7 +59,7 @@ export function StudyPanel({ id, groups, at, onAt, onClose, children }) {
   return (
     <div className="study-panel tool__glass" id={id} ref={panel} role="group" aria-label="What can be changed on this page" {...{ onKeyDown, onPointerDown }}>
       {open ? (
-        <Designs key={open.group.key} row={open} onBack={() => onAt(null)} />
+        <Opened key={open.group.key} row={open} onBack={() => onAt(null)} />
       ) : (
         <>
           <div className="study-panel__scrolls" onPointerLeave={() => point(null)} onBlur={() => point(null)} onKeyDown={alongLines}>
@@ -160,10 +161,7 @@ function Designs({ row, onBack }) {
   return (
     <>
       <div className="study-panel__head" onPointerEnter={() => outline(true)} onPointerLeave={() => outline(false)}>
-        <button type="button" className="tool__press study-panel__back t-meta" onClick={onBack} aria-label={`${name}. Back to everything`}>
-          <span className="tool__chevron tool__chevron--back tool__quiet" aria-hidden="true" />
-          <span id={id}>{name}</span>
-        </button>
+        <BackToAll id={id} name={name} onBack={onBack} />
         {about && <p className="study-panel__about t-meta tool__quiet">{about}</p>}
       </div>
       {isPart && !isThere && (
@@ -175,16 +173,9 @@ function Designs({ row, onBack }) {
       <div className="study-panel__scrolls" role="radiogroup" aria-labelledby={id} ref={scroller} data-pictures={group.options.some((o) => o.preview) || undefined}>
         {group.options.map((o) => {
           const isOn = o.name === group.current;
-          const words = o.about ?? (isOn && (o.set ? o.set.about + (o.set.isPartial ? partialWords : '') : wordsOf(path, o.name)));
+          const words = isOn && (o.set ? `${o.set.about}${o.set.isPartial ? ' It draws only these: the rest stays as on the site.' : ''}` : wordsOf(path, o.name));
           return (
-            <label key={o.name} className="tool__press study-panel__choice t-meta">
-              <input type="radio" className="study-panel__radio" name={id} checked={isOn} onChange={() => choose(group, o.name)} />
-              {o.preview && <img className="study-panel__picture" src={o.preview} alt="" width="28" height="28" />}
-              <span className="study-panel__name">{o.label}</span>
-              {o.note && <span className="study-panel__note">{o.note}</span>}
-              {o.set && <SetSample set={o.set} />}
-              {words && <span className={cx('study-panel__words', !isOn && 'tool__quiet')}>{words}</span>}
-            </label>
+            <Choice key={o.name} option={o} among={id} isOn={isOn} words={words} onChoose={() => choose(group, o.name)} />
           );
         })}
       </div>

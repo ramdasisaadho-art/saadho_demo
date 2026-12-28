@@ -7,7 +7,7 @@ import { keepChoices } from './keepChoices.js';
 import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
 import { panelRows } from './parts.js';
 import { findPlace, markPlace, otherAddress } from './place.js';
-import { setRow, tellMistakes } from './setRow.js';
+import { setRow, tellMistakes } from './looks/setRow.js';
 import { showPart } from './showPart.js';
 import { takeBack, useChoices, useSections } from './study.js';
 import { StudyPanel } from './StudyPanel.jsx';
@@ -71,8 +71,7 @@ export default function Study({ page, pages }) {
 
   const groups = useMemo(() => {
     const panel = panelRows(choices, sections, looks);
-    const ready = setRow(panel, sections, page);
-    return ready ? [{ rows: [ready] }, ...panel] : panel;
+    return panel.length ? [{ rows: [setRow(panel, choices, sections, page)] }, ...panel] : panel;
   }, [choices, sections]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!offersStudies()) return null;
   const all = groups.flatMap((g) => g.rows.map((row) => row.group));
