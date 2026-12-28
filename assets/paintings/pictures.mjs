@@ -32,17 +32,18 @@ const HALF = { left: 0.71 * 1800, width: 1800 };
 /**
  * from: the drawing; size: its own; widths: of the pictures
  * quality: as low as it can be with no difference to be seen from close by; lossless: a WebP that keeps everything
+ * ground: the colour of a drawing's own paper, where it has one all over: without a layer for what shines through, it is unpacked faster
  * as: another name; change: what is taken of the drawing; part: only so much of its width
  */
 const PICTURES = [
-  { from: 'linga-halo.svg', size: [1612, 976], widths: [640, 1280], quality: 86 },
+  { from: 'linga-halo.svg', ground: '#fdedd0', size: [1612, 976], widths: [640, 1280], quality: 86 },
   { from: 'footer-painting.svg', size: PAINTING, widths: [1440, 2880, 3600], quality: 62, change: underGrain },
   { from: 'footer-painting.svg', as: 'footer-painting-half', size: PAINTING, widths: [1440, 1800], quality: 62, change: underGrain, part: HALF },
   { from: 'footer-painting.svg', as: 'footer-grain', size: PAINTING, widths: [1440, 2880, 3360], lossless: true, change: grainAndOver },
   { from: 'footer-painting.svg', as: 'footer-grain-half', size: PAINTING, widths: [1440, 1680], lossless: true, change: grainAndOver, part: HALF },
 ];
 
-async function make({ from, as = from.replace(/\.\w+$/, ''), size: [width, height], widths, quality, change = (svg) => svg, part = { left: 0, width }, lossless }) {
+async function make({ from, ground, as = from.replace(/\.\w+$/, ''), size: [width, height], widths, quality, change = (svg) => svg, part = { left: 0, width }, lossless }) {
   const drawing = Buffer.from(change(readFileSync(join(here, from), 'utf8')));
   // Drawn twice as large, then made smaller: finer edges. The grain at its size, so that every tile is the same
   const fine = lossless ? 1 : 2;
@@ -53,6 +54,7 @@ async function make({ from, as = from.replace(/\.\w+$/, ''), size: [width, heigh
       .png()
       .toBuffer();
     const picture = sharp(large).resize(w, Math.round(height * scale), { fit: 'fill' });
+    if (ground) picture.flatten({ background: ground });
     const name = `${as}-${w}.${lossless ? 'webp' : 'avif'}`;
     const { size } = await (lossless ? picture.webp({ lossless, effort: 6 }) : picture.avif({ quality, effort: 6, tune: 'iq' })).toFile(join(here, name));
     console.log(name, `${(size / 1024).toFixed(0)} KB`);

@@ -10,6 +10,7 @@ import grain1440 from '#assets/paintings/footer-grain-1440.webp?url';
 import grain2880 from '#assets/paintings/footer-grain-2880.webp?url';
 import grain3360 from '#assets/paintings/footer-grain-3360.webp?url';
 import { cx } from '#lib/cx.js';
+import { useHydrated } from '#lib/hooks.js';
 import './footer-scene.css';
 
 /** From the bottom: the painting, then the grain of its paper with the darkest strokes. half: what a phone sees of it, round the hall */
@@ -20,11 +21,13 @@ const LAYERS = [
 
 /**
  * The painting at the page's foot, the ashram's valley. It is a drawing of thousands of strokes, sent as pictures of it, in two layers
- * (assets/paintings/pictures.mjs says why); the browser fetches them as the footer nears. It is seen once both are there.
+ * (assets/paintings/pictures.mjs says why); the browser fetches them as the footer nears, at the latest as its script begins
+ * (NEAR), for Safari waits until they are almost in sight. It is seen once both are there.
  * Decorative: it says nothing the footer's words don't.
  */
 export function FooterScene({ className }) {
   const ref = useRef(null);
+  const isNear = useHydrated();
   const isComing = useComing(ref);
   return (
     <div ref={ref} className={cx('footer-scene', isComing && 'is-coming', className)} aria-hidden="true">
@@ -32,7 +35,17 @@ export function FooterScene({ className }) {
         <picture key={src} className="footer-scene__layer">
           {/* 720px is as far as the half reaches at the painting's lowest height, 420px */}
           <source media="(max-width: 720px)" srcSet={half} sizes="720px" width="1800" height="1049" />
-          <img className="footer-scene__picture" loading="lazy" src={src} srcSet={whole} sizes="max(1440px, 100vw)" width="3600" height="1049" alt="" decoding="async" />
+          <img
+            className="footer-scene__picture"
+            loading={isNear ? 'eager' : 'lazy'}
+            src={src}
+            srcSet={whole}
+            sizes="max(1440px, 100vw)"
+            width="3600"
+            height="1049"
+            alt=""
+            decoding="async"
+          />
         </picture>
       ))}
     </div>
