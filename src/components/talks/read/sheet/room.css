@@ -16,10 +16,11 @@
   /* The field that finds has the row, but for the ring at its left edge */
   --ring-w: 48px;
   --field-w: calc(var(--row-w) - var(--ring-w) - 22px);
-  /* All that moves as it opens goes together. What stands in its way goes first, and comes back last */
-  --opens: var(--dur-fold) var(--ease-calm);
+  /* All that moves as it opens is one movement; what stands in its way answers within it (The row gives way, below) */
+  --opens-for: var(--dur-slow);
+  --opens: var(--opens-for) var(--ease-calm);
   --gives-way: opacity var(--dur-quick) var(--ease-tone), visibility 0s var(--dur-quick);
-  --comes-back: opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur)), visibility 0s;
+  --comes-back: opacity var(--dur) var(--ease-tone) calc(var(--opens-for) - var(--dur)), visibility 0s;
   --land: clamp(21dvh, 13vw, 26dvh);
   /* At the film's sides: room for the way out */
   --aside: 62px;
@@ -91,18 +92,6 @@
 
 :is(.reading-sky__share, .reading-sky__for-words .word-button, .reading-sky__arrow, .reading-sky__leave) {
   color: color-mix(in srgb, var(--lit) calc(100% * var(--reading-sky-near)), var(--quiet));
-}
-
-.reading-sky__share {
-  transition: --reading-sky-near var(--dur) var(--ease-tone);
-}
-
-:is(.reading-sky__arrow, .reading-sky__for-words .reading__other) {
-  transition: --reading-sky-near var(--dur) var(--ease-tone), var(--comes-back);
-}
-
-.reading-sky__for-film {
-  transition: var(--comes-back);
 }
 
 .reading-sky__row {
@@ -186,7 +175,7 @@
   --disc: transparent;
   transition:
     --reading-sky-speaks var(--dur-bloom) var(--ease-tone),
-    translate var(--opens);
+    scale var(--answers);
 }
 
 .reading-sky[data-phase='plays'] .reading__hold {
@@ -297,7 +286,7 @@
 
 .is-finding .reading-sky__field :is(.find-in__press, .find-in__count) {
   opacity: 1;
-  transition: opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur));
+  transition: opacity var(--dur) var(--ease-tone) calc(var(--opens-for) - var(--dur));
 
   /* The way from one to the next comes with the first answer */
   @starting-style {
@@ -312,7 +301,7 @@
     opacity: 0;
     transition:
       clip-path var(--opens),
-      opacity var(--dur) var(--ease-tone) calc(var(--dur-fold) - var(--dur));
+      opacity var(--dur) var(--ease-tone) calc(var(--opens-for) - var(--dur));
   }
 
   .is-finding .reading-sky__field > .find-in {
@@ -334,11 +323,7 @@
   translate: calc(100% - 18px - var(--field-w)) 0;
 }
 
-.is-finding .reading__hold {
-  translate: calc((var(--ring-w) - var(--row-w)) / 2) 0;
-}
-
-.is-finding :is(.reading-sky__for-film, .reading-sky__arrow, .reading-sky__find .word-button__words, .reading-sky__for-words .reading__other) {
+.is-finding .reading-sky__find .word-button__words {
   opacity: 0;
   visibility: hidden;
   transition: var(--gives-way);
@@ -353,6 +338,119 @@
   right: auto;
   width: 36px;
   pointer-events: auto;
+}
+
+/* ---------- The row gives way ----------
+   As in a stream: the field's front goes from right to left, and each thing answers as it comes near, drawn together as its light goes. The other
+   language is pushed along. The arrows slip in behind the ring, which goes ahead of the front to the left edge, gathers up the time and the sharing
+   there, and swells a little as it does. Closing is the same backwards: the ring lets them out again, and they come to rest one after the other.
+     --at     when a thing answers, as a part of the whole movement;  --takes: how much of it that takes */
+:is(.reading-sky__for-words .reading__other, .reading-sky__arrow, .reading-sky__time, .reading-sky__share, .reading-sky__for-film, .reading-sky__hold, .reading-sky .reading__hold) {
+  --waits: calc((1 - var(--at) - var(--takes)) * var(--opens-for));
+  --goes: calc(var(--takes) * var(--opens-for));
+  --hides: var(--waits);
+  --answers: var(--goes) var(--ease-calm) var(--waits);
+}
+
+.is-finding :is(.reading__other, .reading-sky__arrow, .reading-sky__time, .reading-sky__share, .reading-sky__for-film, .reading-sky__hold, .reading__hold) {
+  --waits: calc(var(--at) * var(--opens-for));
+  --hides: calc(var(--waits) + var(--goes));
+}
+
+:is(.reading-sky__for-words .reading__other, .reading-sky__arrow, .reading-sky__time, .reading-sky__share) {
+  transition:
+    --reading-sky-near var(--dur) var(--ease-tone),
+    opacity var(--goes) var(--ease-fold) var(--waits),
+    translate var(--answers),
+    scale var(--answers),
+    visibility 0s var(--hides);
+}
+
+.is-finding :is(.reading__other, .reading-sky__arrow, .reading-sky__time, .reading-sky__share) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reading-sky__for-words .reading__other {
+  --at: 0;
+  --takes: 0.32;
+}
+
+.is-finding .reading__other {
+  translate: calc(var(--pushed, -44px) * var(--motion)) 0;
+  scale: calc(1 - 0.22 * var(--motion));
+}
+
+.reading-sky__arrow {
+  --at: 0.12;
+  --takes: 0.32;
+  --in: -30px;
+}
+
+.reading-sky__arrow--before {
+  --at: 0.2;
+  --in: 30px;
+}
+
+.is-finding .reading-sky__arrow {
+  translate: calc(var(--in) * var(--motion)) 0;
+  scale: calc(1 - 0.45 * var(--motion));
+}
+
+/* The ring carries the arrows, and nearly touches the front all the way */
+.reading-sky__hold {
+  --at: 0.14;
+  --takes: 0.86;
+  transition:
+    translate var(--answers),
+    scale calc(0.26 * var(--opens-for)) var(--ease-tone) calc(0.2 * var(--opens-for));
+}
+
+.is-finding .reading-sky__hold {
+  translate: calc((var(--ring-w) - var(--row-w)) / 2) 0;
+  scale: var(--swells);
+  transition-delay: var(--waits), calc(0.54 * var(--opens-for));
+}
+
+/* What swells is the ring with all it holds; it settles by growing as much smaller in it, a moment later */
+.reading-sky__row {
+  --swells: calc(1 + 0.07 * var(--motion));
+}
+
+.reading-sky .reading__hold {
+  --at: 0.72;
+  --takes: 0.28;
+  z-index: 1;
+}
+
+.is-finding .reading__hold {
+  scale: calc(1 / var(--swells));
+}
+
+/* The ring comes, and pushes the time a little; then both are drawn in to where it will stand */
+.reading-sky__time {
+  --at: 0.3;
+  --takes: 0.42;
+}
+
+.is-finding .reading-sky__time {
+  translate: calc(-14px * var(--motion)) -1px;
+}
+
+.reading-sky__share {
+  --at: 0.46;
+  --takes: 0.36;
+}
+
+.reading-sky__for-film {
+  --at: 0.34;
+  --takes: 0.44;
+  transform-origin: calc(var(--ring-w) / 2) 50%;
+  transition: scale var(--answers);
+}
+
+.is-finding .reading-sky__for-film {
+  scale: calc(1 - 0.5 * var(--motion));
 }
 
 /* Reduced motion: nothing goes over. What has another place comes up there by its light, and so does the field */
@@ -373,13 +471,24 @@
     transition: opacity var(--dur-fold) var(--ease-tone);
   }
 
-  .reading-sky :is(.reading__hold, .reading-sky__find) {
+  .reading-sky :is(.reading-sky__hold, .reading-sky__find) {
     animation: reading-sky-returns var(--dur-fold) var(--ease-tone);
     animation-duration: var(--dur-fold) !important;
   }
 
-  .reading-sky.is-finding :is(.reading__hold, .reading-sky__find) {
+  .reading-sky.is-finding :is(.reading-sky__hold, .reading-sky__find) {
     animation-name: reading-sky-parts;
+  }
+
+  /* All that gives way goes at once, before the field is there, and comes back once it has gone */
+  .reading-sky :is(.reading__other, .reading-sky__time, .reading-sky__share) {
+    --at: 0;
+    --takes: 0.32;
+  }
+
+  /* The arrows are gone, and there again, where the ring is */
+  .reading-sky :is(.reading-sky__hold, .reading-sky__arrow) {
+    transition: none;
   }
 }
 

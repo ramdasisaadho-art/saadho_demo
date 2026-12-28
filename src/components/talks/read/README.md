@@ -131,8 +131,8 @@ foot, the words, and the footer's valley, which nothing lies on.
     the right. The words' is the head of their column, on the line of the way out; the field that finds opens in its place, out of the
     magnifier, and the other language gives way to it.
   - Where they run under the film the row lies right over them and holds both: sharing and the time at the left, the language and the
-    magnifier at the right. The field opens in the row, out of the magnifier, which goes along to the left as its sign; the ring glides to
-    the left edge, and all else gives way until it closes. The words under it stay as they are.
+    magnifier at the right. The field opens in the row, out of the magnifier, which goes along to the left as its sign; the ring goes
+    ahead of it to the left edge with the arrows behind it, and gathers up the time and the sharing there; closing, it lets them out again. The words under it stay as they are.
   - Else the ring is exactly in the middle and doesn't move: the sides are as wide as each other, and what changes its length (a language's name,
     the time) grows into the room between them. The row goes by its own width, not the window's: under 600px its signs stand without their
     words; under 440px the time has no end, and beside sharing and another language it isn't told.

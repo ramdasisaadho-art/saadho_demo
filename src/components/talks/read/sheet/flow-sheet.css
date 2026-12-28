@@ -225,21 +225,33 @@
     clip-path: inset(-8px 100% -12px -8px);
   }
 
-  .reading-sky--flow .reading-sky__field .find-in__words,
-  .reading-sky--flow.is-finding .reading__hold {
+  .reading-sky--flow .reading-sky__field .find-in__words {
     translate: none;
+  }
+
+  .reading-sky--flow .reading__other {
+    --pushed: 26px;
   }
 
   .reading-sky--flow.is-finding .reading-sky__find {
     translate: -1.5px 0;
   }
 
-  .reading-sky--flow.is-finding :is(.reading-sky__for-film, .reading-sky__arrow) {
+  .reading-sky--flow.is-finding :is(.reading-sky__share, .reading-sky__time, .reading-sky__arrow) {
     opacity: 1;
     visibility: visible;
   }
 
-  .reading-sky--flow :is(.reading__hold, .reading-sky__find) {
+  .reading-sky--flow.is-finding :is(.reading-sky__arrow, .reading-sky__hold, .reading__hold) {
+    translate: none;
+    scale: none;
+  }
+
+  .reading-sky--flow.is-finding .reading-sky__time {
+    translate: 0 -1px;
+  }
+
+  .reading-sky--flow :is(.reading-sky__hold, .reading-sky__find) {
     animation: none;
   }
 }

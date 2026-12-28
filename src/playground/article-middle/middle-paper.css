@@ -1,0 +1,93 @@
+/* A sheet rises over the card (MiddlePaper.jsx). --head: how much of it is seen while it waits */
+.middle-paper {
+  --head: 54px;
+  --arrow: 180deg;
+  --points-at: 280ms;
+  overflow: hidden;
+  padding-bottom: calc(var(--head) + 18px);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.middle-paper .middle__day {
+  padding-top: 18px;
+}
+
+/* It is gone once the sheet lies over it: else a hair of it shows round the sheet */
+.middle-paper__photo {
+  clip-path: inset(0);
+}
+
+.is-open > .middle-paper__photo {
+  clip-path: inset(0 0 100%);
+  transition: clip-path 0s var(--dur-unfold);
+}
+
+.middle-paper__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--paper-2);
+  translate: 0 calc(100% - var(--head));
+  transition: translate var(--turns);
+}
+
+.is-open > .middle-paper__sheet {
+  translate: none;
+}
+
+.middle-paper__sign {
+  flex: none;
+  height: var(--head);
+}
+
+.middle-paper__sign:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--r-lg);
+}
+
+.middle-paper .middle__points {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: calc(var(--pad) + 6px);
+}
+
+/* What it is about, for whoever opens several */
+.middle-paper__title {
+  padding: 4px calc(var(--pad) + 1px) 0;
+  color: var(--clay-600);
+  text-wrap: balance;
+}
+
+.middle-paper__line {
+  margin: 16px auto 14px;
+  color: var(--clay-300);
+}
+
+.middle-paper__on {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 12px 22px;
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .middle-paper:hover {
+    box-shadow: var(--shadow-card-lift);
+  }
+}
+
+/* Reduced motion: the sheet is over the card at once, and the points come by light */
+@media (prefers-reduced-motion: reduce) {
+  .middle-paper__photo,
+  .middle-paper__sheet {
+    transition: none;
+  }
+}
