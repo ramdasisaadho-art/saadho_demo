@@ -397,10 +397,6 @@
   --ease-calm: cubic-bezier(0.37, 0.1, 0.22, 1);
   /* Springing back after a press, a touch past, and settling: only for small drawn things */
   --ease-spring: cubic-bezier(0.3, 1.7, 0.5, 1);
-  /* Older names of these, until nobody reads them (they differed by less than is seen) */
-  --ease-bloom: var(--ease-calm);
-  --ease-settle: var(--ease);
-  --ease-icon: var(--ease);
   /* A press sinking in, where it is written with its curve; where the change has one already, `transition-duration: var(--dur-press)` */
   --press: var(--dur-press) ease-out;
   /* Pairs, so a sheet and everything that moves "with the sheet" stay in step */
