@@ -121,10 +121,15 @@
   text-shadow: 0 0 10px color-mix(in srgb, var(--pigment-ember) 28%, transparent);
 }
 
-/* Rising with the bar on a page, it swells into place once the bar has risen most of the way */
+/* Rising with the bar on a page, it swells into place once the bar has risen most of the way (and not where the bar was there
+   before: tabbar.css) */
+.tabbar.is-greeting {
+  --coin-greet: coin-greet var(--dur-slow) var(--ease) var(--dur-fold) both;
+}
+
 .tabbar.is-greeting .tabbar__item--coin::before,
 .tabbar.is-greeting .tabbar__item--coin > .tabbar__name::before {
-  animation: coin-greet var(--dur-slow) var(--ease) var(--dur-fold) both;
+  animation: var(--coin-greet);
 }
 
 @keyframes coin-greet {

@@ -12,9 +12,11 @@ async function install() {
   document.body.append(svg);
 }
 
+/** Fetches them, once for a page. Returns when they are there (or can't be had). */
 export function loadTabBrushes() {
   loading ??= install().catch((error) => {
     loading = undefined;
     console.error(error);
   });
+  return loading;
 }

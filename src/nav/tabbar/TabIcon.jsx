@@ -17,7 +17,7 @@ const brushes = {
 /** Each stroke moves as one, even while its paints change with the glass.
  * The coin keeps its apricot on every ground. */
 export const TabIcon = memo(function TabIcon({ ref, name, coin }) {
-  useEffect(loadTabBrushes, []);
+  useEffect(() => void loadTabBrushes(), []);
   const [file, transform, strokes] = brushes[name];
   const menu = name === 'menu';
   const paint = (tone, i) => `#${tone}-${file}-${i}`;
