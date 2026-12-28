@@ -1,0 +1,24 @@
+/* The round sign at the header's right end (NavCircle.jsx). How it answers hover, a press and its card opening is the
+   Avatar's own (avatar.css, pressable), the same as in the phone menu. Here it adds the header's light: Donate's pace and
+   its frosted glass over a photo (pair-pill.css). (Donate pours; this soaks: the two open differently.) */
+.avatar.nav__circle {
+  --size: var(--nav-circle);
+}
+
+/* A finger's room round it */
+.nav__circle::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--nav-circle) - var(--tap)) / 2);
+  border-radius: 50%;
+}
+
+.nav--light .nav__circle .avatar-figure {
+  filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent));
+}
+
+/* …where hover and the open card firm its edge in cream rather than clay */
+.nav--light .nav__circle:is(:hover, .is-open) {
+  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
+  color: var(--on-dark);
+}

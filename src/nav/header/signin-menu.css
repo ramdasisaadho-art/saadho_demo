@@ -21,9 +21,18 @@
 /* Sign in speaks like the section links (NavWord, nav-word.css); it fills with clay in step
    with its card */
 .nav__signin {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, auto);
+  align-items: center;
+  height: 40px;
+}
+
+.nav__signin > .nav__word {
   --word-pad: 4px;
   --word-bloom: var(--dur-bloom) var(--ease-unfold) 80ms;
-  height: 40px;
+  /* Geometry, not type: the word's line is as high as what is pressed */
+  line-height: 40px;
 }
 
 .nav__drop-lede {
@@ -48,6 +57,10 @@
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__signin {
   height: 48px;
   max-width: 100%;
+}
+
+:root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__word {
+  line-height: 48px;
   overflow: clip;
   /* Room for its glow over a photo */
   overflow-clip-margin: 12px;
@@ -56,9 +69,43 @@
 
 :root[data-nav-layout='compact'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__word-bloom {
   display: block;
-  /* Geometry, not type: the clay copy's line is the word's 48px tap height, so it lies
-     exactly over the word */
-  line-height: 48px;
   overflow: clip;
   text-overflow: ellipsis;
+}
+
+/* ---------- The round sign in its place, beside what a page has put in the header's line (useNavGives, 'word') ----------
+   It waits at the header's right edge, where your own circle would stand, and the two change by light: the word goes
+   more quickly than the sign comes up out of its place. Turned midway each goes back from where it is */
+.nav__signin > .nav__circle {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  scale: calc(1 - 0.2 * var(--motion));
+  transition:
+    color var(--tone-t),
+    border-color var(--tone-t),
+    background-color var(--tone-t),
+    backdrop-filter var(--tone-t),
+    transform var(--dur-release) var(--ease),
+    opacity var(--dur-quick) var(--ease-tone),
+    scale var(--dur-draw) var(--ease-calm);
+}
+
+:root[data-nav-gives~='word'] .nav__signin > .nav__circle {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--tone), var(--tone), var(--tone), var(--tone), var(--dur-release), var(--dur-draw), var(--dur-slow);
+}
+
+:root[data-nav-gives~='word'] .nav__item--signin .nav__signin > .nav__word {
+  opacity: 0;
+}
+
+/* …and only the sign is there to be pressed */
+:root[data-nav-gives~='word'] .nav__inner:not([data-measuring]) > .nav__item--signin .nav__signin {
+  width: var(--nav-circle);
+  height: var(--nav-circle);
+  border-radius: 50%;
+  grid-template-columns: max-content;
+  justify-content: end;
 }

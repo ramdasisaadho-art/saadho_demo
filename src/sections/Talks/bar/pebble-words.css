@@ -128,7 +128,12 @@
 
 :is([data-signs='2'], [data-signs='3'], [data-signs='4']) {
   & .pebble__word {
-    padding-inline: 6px;
+    padding-inline: 5px;
+  }
+
+  /* The sign's room for a finger lies over the end of the word before it */
+  & .pebble__one[data-kind='ways'] .pebble__said:not([data-chosen]) {
+    margin-left: -6px;
   }
 
   & .pebble__word > .pen-icon {
@@ -181,6 +186,10 @@
 }
 
 :is([data-signs='3'], [data-signs='4']) {
+  & .pebble__word {
+    padding-inline: 4px;
+  }
+
   & .pebble__every {
     position: absolute;
     opacity: 0;

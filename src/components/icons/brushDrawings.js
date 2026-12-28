@@ -41,7 +41,9 @@ export const chevron = {
       stroke('M2 13L12 21 8 19ZM21 21L30 12 28.5 15.2Z', { fill: GOLD, light: 0.78 }),
   ),
   move(hand) {
-    hand.move('fold', ['rotate(0deg)', 'rotate(180deg)', 'rotate(180deg)', 'rotate(0deg)'], 1.52, { curve: hand.tone, about: 'middle' });
+    // Beside a word that opens, which way it points says whether that is open: there it only leans on, the way it points
+    if (hand.opens) hand.pulse('fold', pose(0, 3.2), 0.6);
+    else hand.move('fold', ['rotate(0deg)', 'rotate(180deg)', 'rotate(180deg)', 'rotate(0deg)'], 1.52, { curve: hand.tone, about: 'middle' });
   },
 };
 

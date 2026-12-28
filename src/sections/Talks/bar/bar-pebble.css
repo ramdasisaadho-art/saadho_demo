@@ -140,7 +140,7 @@
     visibility 0s var(--dur);
 }
 
-/* It comes as the head has left, and as Sign in is nearly gone from its place on a phone */
+/* It comes as the head has left, and as Sign in has turned into its sign on a phone */
 .pebble.is-here > .pebble__paper {
   opacity: 1;
   visibility: visible;
@@ -267,17 +267,32 @@
 
 /* Words, and no × after them, keep clear of its round end */
 .pebble:is([data-signs='3'], [data-signs='4']) .pebble__line {
-  padding-right: 4px;
+  padding-right: 6px;
 }
 
 .pebble:is([data-signs='2'], [data-signs='3'], [data-signs='4']) .pebble__search {
   margin-right: -8px;
 }
 
+.pebble:is([data-signs='3'], [data-signs='4']) .pebble__search {
+  margin-right: -10px;
+}
+
 /* The keyboard's ring keeps inside the paper */
 .pebble__line :focus-visible {
   outline-offset: -5px;
   border-radius: var(--r-pill);
+}
+
+/* …and clear of the letters, where a word has little room beside it: its own, and those next to a sign */
+.pebble:is([data-signs='3'], [data-signs='4']) {
+  & .pebble__word:focus-visible:not([data-kind='ways'] .pebble__said:not([data-chosen]) *) {
+    outline-offset: -2px;
+  }
+
+  & .pebble__search:focus-visible {
+    outline-offset: -7px;
+  }
 }
 
 .pebble__search {
@@ -444,7 +459,7 @@
   }
 }
 
-/* ---------- A phone: it stands at the header's end, in the place of Sign in ---------- */
+/* ---------- A phone: it stands at the header's end, beside the one round sign there ---------- */
 @media (max-width: 599px) {
   .pebble {
     --high: 44px;
