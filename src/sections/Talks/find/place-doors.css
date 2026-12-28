@@ -1,6 +1,19 @@
 /* The five places, each a door (PlaceDoors.jsx): in the middle while none is open, then at the left, with what is in the open one
    beside them, or under it where there is no room at the side. How they lie depends on the room they are given; useUnfolds
    moves them from the one to the other */
+/* Where they are seen while they are on their way (useUnfolds, --by-frame) */
+@property --unfolds-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --unfolds-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 .place-doors {
   /* A name with its few words under it */
   --row: 62px;
@@ -14,6 +27,10 @@
 
 .place-doors__one {
   position: relative;
+}
+
+.place-doors :is([data-glides], [data-shifts]) {
+  transform: translate(var(--unfolds-x), var(--unfolds-y));
 }
 
 .place-doors__door {
@@ -168,6 +185,9 @@
     flex-direction: column;
     height: 100%;
     padding-bottom: 0;
+    /* It waits until the names are clear of it, or what stood here has gone: so its light is quicker */
+    --comes: var(--dur) var(--ease-tone);
+    --comes-wait: 140ms;
   }
 
   .place-doors__room > .place-topics::before {

@@ -75,7 +75,7 @@ something. `src/components/talks/talk-list.css` names them; `FindCorner` uses th
     stand in the middle; as one opens the names glide to the left, at their own heights, and its topics with their subjects come beside them, on the place's own
     line. Under 620px of room they unfold under it. Its home gives it the width of the second shape from the first, `PLACES_WIDE.open` less its own room at the
     sides (`placesWide.js`), stands still, and shows the middle of it, `PLACES_WIDE.closed` wide, while none is open: only its two sides move, at the pace `--opens`.
-    So the names go one straight way, and nothing on it has to be told of the home. On any ground (`--door-name`, `--door-hint`, `--door-on`). The search's own glass (`SearchMenu`) and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
+    So the names go one straight way, and nothing on it has to be told of the home. Where the home is drawn anew for each frame (a clip, a height) it says `--by-frame: 1`, and the names go in one step with it (`useUnfolds`). On any ground (`--door-name`, `--door-hint`, `--door-on`). The search's own glass (`SearchMenu`) and the pebble's paper (`../bar/PebbleSubjects.jsx`) are made of it.
   - `PlaceTopics` is what is in one place: a line to each topic (`--line-name`, `--line-word`, `--line-on`, and `--after`, the room under them); under 440px a
     topic is one more step, and `subjects.all` before its subjects leads to all of its talks.
   - `useOpenPlace` says which of it is there to be seen, and `useUnfolds` moves it: what stands under what opens glides down, a line comes once there is room for it, and

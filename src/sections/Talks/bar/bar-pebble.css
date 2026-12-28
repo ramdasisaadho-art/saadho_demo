@@ -406,14 +406,13 @@
   --pen: 15px;
   position: absolute;
   top: calc((var(--high) - var(--tap)) / 2);
-  right: calc(var(--pad) - 14px);
+  right: calc(var(--pad) - 14px + var(--in, 0px));
   display: grid;
   place-items: center;
   width: var(--tap);
   height: var(--tap);
   color: var(--ink-2);
   opacity: 0;
-  translate: calc(-1 * var(--in, 0px)) 0;
   transition: opacity var(--dur-go) var(--ease-tone);
 }
 
@@ -421,12 +420,12 @@
   --goes-along: 0s;
   opacity: 1;
   transition:
-    translate var(--goes-along),
+    right var(--goes-along),
     opacity var(--dur-draw) var(--ease-tone) 240ms,
     color var(--dur) var(--ease-tone);
 }
 
-/* The paper gets wider or narrower: this keeps to its corner */
+/* The paper gets wider or narrower: this keeps to its corner, drawn frame by frame as that is */
 [data-widens] .pebble__close {
   --goes-along: var(--pace);
 }
@@ -472,7 +471,8 @@
     --pace: 0s linear var(--dur-quick);
   }
 
-  .pebble.is-open {
+  .pebble.is-open,
+  .pebble.is-open[data-widens] {
     --pace: 0s;
   }
 

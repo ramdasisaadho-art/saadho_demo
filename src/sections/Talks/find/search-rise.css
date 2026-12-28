@@ -76,6 +76,8 @@
   --lights: var(--dur-quick) var(--ease-tone);
   /* …and how the places in it do (PlaceDoors) */
   --opens: var(--unfold);
+  /* The glass gets higher by its height, for what unfolds under a place */
+  --by-frame: 1;
   --round: calc(var(--field-h) / 2);
   --dark: 70%;
   position: relative;
@@ -115,8 +117,13 @@
   --pace: var(--unfold);
 }
 
-/* With room at the side the places go a long way as it gets wider for one, and back: as slowly as in the bar's pebble */
+/* With room at the side the places go a long way as it gets wider for one, and back: as slowly as in the bar's pebble. Its ends
+   are moved by an animation then, and so are the places */
 @container (min-width: 620px) {
+  .search-rise {
+    --by-frame: 0;
+  }
+
   .search-rise.widens {
     --pace: var(--widen);
     --moves: var(--pace);
