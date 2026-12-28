@@ -84,10 +84,10 @@ export function iconGroups(choices, sections) {
   }
   keys.push('social');
   return Object.fromEntries(keys.map((key) => {
-    const { name, options } = ICONS[key];
-    const labels = { site: 'Current', ...Object.fromEntries(Object.entries(options).map(([id, [label]]) => [id, label])) };
+    const { name, options, own: [own, itsName] = ['site', 'Current'] } = ICONS[key];
+    const labels = { [own]: itsName, ...Object.fromEntries(Object.entries(options).map(([id, [label]]) => [id, label])) };
     const keys = key === 'reader' ? [key, 'read'] : [key];
-    return [key, group(choices, { label: name, keys, names: Object.keys(labels), labels, own: 'site' })];
+    return [key, group(choices, { label: name, keys, names: Object.keys(labels), labels, own })];
   }));
 }
 
