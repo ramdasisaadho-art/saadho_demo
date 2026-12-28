@@ -1,14 +1,15 @@
 /* What an article says (pages/articles/[slug].astro): one column, in the page's own body. It is Markdown, whose parts have no class: each
    takes its role's tokens here (styles/README.md) */
 .article-text {
-  /* It is read for many minutes: a little more air between its lines than on a page */
-  --type-body-lh: 1.62;
-  --type-hindi-lh: 1.8;
-  /* The writer leans on whole paragraphs: at the full weight they would shout */
-  --type-strong-weight: 500;
+  /* The roles as they are for long reading (tokens.css, Type) */
+  --type-body-size: var(--type-read-size);
+  --type-body-lh: var(--type-read-lh);
+  --type-hindi-lh: var(--type-read-hindi-lh);
+  --type-highlight-size: var(--type-read-highlight-size);
+  --type-strong-weight: var(--type-read-strong-weight);
   max-width: var(--measure);
   margin-inline: auto;
-  color: var(--ink-2);
+  color: var(--ink-read);
   overflow-wrap: break-word;
 }
 
@@ -20,6 +21,15 @@
 .article-text :is(strong, em) {
   color: var(--ink);
   font-style: normal;
+}
+
+/* The Hindi face is fetched as two weights (styles/faces.js) out of one file that has them all: those between are asked for by its axis */
+.article-text:lang(hi) > :is(p, ul, ol, h2, h3) {
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+.article-text:lang(hi) strong {
+  font-variation-settings: 'wght' var(--type-read-strong-weight);
 }
 
 /* ---------- The line it opens with ---------- */
@@ -34,7 +44,7 @@
 }
 
 .article-text h2 {
-  --type-heading-size: var(--type-heading-l-size);
+  --type-heading-size: var(--type-read-heading-size);
   --type-heading-lh: var(--type-heading-l-lh);
 }
 
@@ -51,7 +61,7 @@
 }
 
 .article-text > :is(h2, h3) + * {
-  margin-top: var(--section-text-gap);
+  margin-top: var(--section-title-gap);
 }
 
 /* ---------- Lists ---------- */
@@ -152,6 +162,12 @@
 
 .article-text:lang(hi) .article-text__quote {
   --type-statement-l-lh: var(--type-hindi-line-lh);
+  /* A name in Hindi has no capitals to be small in, and its letters hang from one line, which spacing would break: it is set as a passage is */
+  --font-sans: var(--font-devanagari);
+  --type-author-size: var(--type-body-size);
+  --type-author-weight: var(--type-hindi-weight);
+  --type-author-lh: var(--type-hindi-line-lh);
+  --type-author-track: 0;
 }
 
 /* ---------- A photo and what it shows ---------- */

@@ -8,6 +8,6 @@ const photo = await photoNamed(name);
 ---
 
 <figure class="article-text__photo" style={{ '--own': `${photo.width}px`, '--shape': photo.width / photo.height }}>
-  <Photo photo={photo} sizes={`min(100vw, 640px, ${photo.width}px)`} />
+  <Photo photo={photo} sizes={`min(100vw, 680px, ${photo.width}px)`} />
   {caption && <figcaption class="t-meta">{caption}</figcaption>}
 </figure>
