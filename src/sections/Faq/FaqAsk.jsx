@@ -2,6 +2,7 @@ import { useId, useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { Button } from '#components/Button.jsx';
+import { Turns } from '#components/Turns.jsx';
 import { Chip } from '#components/Chip.jsx';
 import { RichText } from '#components/RichText.jsx';
 import { Section } from '#sections/parts/Section.jsx';
@@ -44,12 +45,8 @@ export function FaqAsk({ id, eyebrow, title, items, showAll, hideAll, surface = 
       <SectionHead className="faq-ask__head" id={id} eyebrow={eyebrow} title={title} />
       {several && showAll && hideAll && (
         <div className="faq-ask__all">
-          {/* Its words change where they stand, from the head's edge, rather than swap
-              faces centred in the longer one's room */}
           <Button variant="text" size="sm" className="faq-ask__toggle" onClick={toggleAll}>
-            <span key={willBeAll ? 'hide' : 'show'} className="arrive">
-              {willBeAll ? hideAll : showAll}
-            </span>
+            <Turns is={willBeAll ? 'hide' : 'show'}>{willBeAll ? hideAll : showAll}</Turns>
           </Button>
         </div>
       )}

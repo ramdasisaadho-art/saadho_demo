@@ -83,12 +83,8 @@ button.said-line__at ~ .said-line__words {
 }
 
 /* Hindi's letters reach higher and lower */
-.said-lines:lang(hi) .said-line__words {
-  line-height: 1.75;
-}
-
-.said-lines:lang(hi) .said-line__at {
-  line-height: 1.75;
+.said-lines:lang(hi) :is(.said-line__words, .said-line__at) {
+  line-height: var(--type-hindi-lh);
 }
 
 @media (hover: hover) {

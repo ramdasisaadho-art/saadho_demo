@@ -18,7 +18,11 @@ const SILENCE = 5;
 const PASSAGE = 280;
 const LONGEST = 460;
 
-const ENDS = /[.?!।॥…]+["”’)\]]*(?=\s|$)/g;
+const END = `[.?!।॥…]+["'”’)\\]]*`;
+const ENDS = new RegExp(`${END}(?=\\s|$)`, 'g');
+const AT_END = new RegExp(`${END}$`);
+/** Whether these words end where a sentence does. */
+export const endsSentence = (words) => AT_END.test(words);
 /** A full stop that ends no sentence: Mr. Dr. J. */
 const NO_END = /(?:^|\s)(?:mr|mrs|ms|dr|st|sri|vs|no|[a-z])\.$/i;
 /** Words a new breath is often taken before. */
@@ -78,7 +82,7 @@ export function piecesOf(lines, length) {
 function inPassages(pieces) {
   let letters = LONGEST;
   return pieces.map(({ isNew, ...piece }, n) => {
-    const isEnd = n > 0 && /[.?!।॥…]["”’)\]]*$/.test(pieces[n - 1].text);
+    const isEnd = n > 0 && endsSentence(pieces[n - 1].text);
     const opens = isNew || letters >= LONGEST || (isEnd && letters >= PASSAGE);
     letters = (opens ? 0 : letters) + piece.text.length;
     return { ...piece, opens };

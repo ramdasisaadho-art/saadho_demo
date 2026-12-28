@@ -1,10 +1,13 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { Turns } from '#components/Turns.jsx';
 import { cx } from '#lib/cx.js';
+import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { unfold } from '#lib/unfold.js';
 import { TalkQuestion } from './TalkWords.jsx';
+import { useIsCut } from './useIsCut.js';
 import './asked-in-talk.css';
 
 /**
@@ -16,43 +19,36 @@ export function AskedInTalk({ questions, words }) {
   const id = useId();
   const root = useRef(null);
   const list = useRef(null);
+  const button = useRef(null);
   const [isOpen, setOpen] = useState(false);
-  const isCut = useIsCut(list, isOpen);
+  const { says, isCut } = useIsCut(questions[0], { guess: false, held: isOpen });
   const more = questions.length - 1;
-  const turn = () => unfold(list.current, () => flushSync(() => setOpen(!isOpen)), { top: () => parseFloat(getComputedStyle(root.current).scrollMarginTop) + list.current.offsetTop - root.current.offsetTop });
+  const change = () => {
+    const was = button.current.offsetWidth;
+    flushSync(() => setOpen(!isOpen));
+    // Its arrow stands after the words, and these are longer now, or shorter
+    const by = (was - button.current.offsetWidth) * token('--motion');
+    button.current.lastElementChild.animate({ translate: [`${by}px`, '0'] }, { duration: ms('--dur-unfold'), easing: token('--ease-unfold') });
+  };
+  const turn = () => unfold(list.current, change, { top: () => parseFloat(getComputedStyle(root.current).scrollMarginTop) + list.current.offsetTop - root.current.offsetTop });
   return (
     <section className={cx('asked-in-talk', isOpen && 'is-open')} aria-labelledby={`${id}-name`} ref={root}>
       <h2 className="asked-in-talk__name t-label" id={`${id}-name`} data-yields>{words.asked}</h2>
       <ul className="asked-in-talk__list" id={`${id}-list`} ref={list}>
         {questions.map((question, i) => (
           <li key={question} className={cx(i > 0 && 'asked-in-talk__other')} data-yields>
-            <TalkQuestion question={question} named />
+            <TalkQuestion question={question} named ref={i === 0 ? says : undefined} />
           </li>
         ))}
       </ul>
       {(more > 0 || isCut) && (
-        <button type="button" className="asked-in-talk__turn t-meta" aria-expanded={isOpen} aria-controls={`${id}-list`} onClick={turn} data-yields>
-          <span className="t-strong">{isOpen ? words.askedLess : more === 0 ? words.askedWhole : more === 1 ? words.askedOne : say(words.askedMore, { n: more })}</span>
+        <button type="button" className="asked-in-talk__turn t-meta" ref={button} aria-expanded={isOpen} aria-controls={`${id}-list`} onClick={turn} data-yields>
+          <span className="t-strong">
+            <Turns is={isOpen ? 'less' : 'more'}>{isOpen ? words.askedLess : more === 0 ? words.askedWhole : more === 1 ? words.askedOne : say(words.askedMore, { n: more })}</Turns>
+          </span>
           <PenIcon name="down" />
         </button>
       )}
     </section>
   );
-}
-
-/* TODO(code, mid): a second useIsCut beside sections/Talks/card/useIsCut.js, without what that has learnt: it doesn't look again once the site's letters are there, which may
-   make more lines of the same box, and then the button for the rest is missing. Move that one to components/talks, let it be held while all is open, and use it here. */
-/** Whether the first question is longer than there is room for, in this width; as it was, while all of it is open. */
-function useIsCut(list, isOpen) {
-  const [isCut, setCut] = useState(false);
-  useLayoutEffect(() => {
-    if (isOpen) return;
-    const words = list.current.querySelector('.cut');
-    const look = () => !list.current.hasAttribute('data-folds') && setCut(words.scrollHeight > words.clientHeight + 1);
-    look();
-    const seen = new ResizeObserver(look);
-    seen.observe(words);
-    return () => seen.disconnect();
-  }, [list, isOpen]);
-  return isCut;
 }

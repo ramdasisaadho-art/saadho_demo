@@ -7,12 +7,12 @@
 }
 
 .asked-in-talk__name {
-  margin-bottom: 14px;
+  margin-bottom: var(--section-eyebrow-gap);
   color: var(--clay-600);
 }
 
 .asked-in-talk__other {
-  margin-top: 16px;
+  margin-top: var(--section-text-gap);
 }
 
 .asked-in-talk:not(.is-open) .asked-in-talk__list:not([data-folds]) > .asked-in-talk__other {

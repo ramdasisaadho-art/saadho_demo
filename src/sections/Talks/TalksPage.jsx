@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { PhoneWords } from '#components/talks/PhoneWords.jsx';
 import { SubjectList } from '#components/talks/SubjectList.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
+import { watchTheWayOver } from '#components/talks/wayOver.js';
 import { BarContext, TalksContext, useTalksContext } from '#components/talks/TalksContext.js';
 import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
@@ -72,6 +73,7 @@ export function TalksPage({
   // What is found is in sight: at once, or in a head that keeps the list, from its first answer on
   const finds = keeps ? turn.finds : Boolean(found);
   const keepFilm = useFindsPlace({ finds, fromBar, view: chosen.view, asked: answer?.asked, place, films: cards });
+  useEffect(watchTheWayOver, []);
   useEffect(() => {
     keep.current = keepFilm;
   });
