@@ -1,0 +1,30 @@
+/* The smallest names an article has, as the first words of their paragraph: data-article-headings="run-in". The name and the paragraph after
+   it are both drawn inline, and so make one; the text itself is as it was. Over anything but a paragraph a name keeps its line */
+[data-article-headings='run-in'] .article-text > h3,
+[data-article-headings='run-in'] .article-text:not(:has(> h3)) > h2 {
+  --type-heading-size: 1em;
+  --type-heading-lh: inherit;
+  /* The colour alone tells it from the text */
+  --type-heading-weight: inherit;
+  --type-heading-track: 0;
+  color: var(--clay-600);
+  font-family: inherit;
+}
+
+[data-article-headings='run-in'] .article-text > h3:has(+ p),
+[data-article-headings='run-in'] .article-text:not(:has(> h3)) > h2:has(+ p) {
+  display: inline;
+  margin-right: 0.15em;
+}
+
+[data-article-headings='run-in'] .article-text > h3 + p,
+[data-article-headings='run-in'] .article-text:not(:has(> h3)) > h2 + p {
+  display: inline;
+}
+
+/* What is inline has no room over it: the place between the parts, a block in it, keeps that, and parts one paragraph from the next */
+[data-article-headings='run-in'] .article-text > * + h3:has(+ p) > .article-between,
+[data-article-headings='run-in'] .article-text:not(:has(> h3)) > * + h2:has(+ p) > .article-between {
+  display: block;
+  margin-top: 1.9em;
+}
