@@ -6,7 +6,6 @@ export default {
   tab: 'The whole page',
   names: {
     now: 'As it is on the site',
-    plain: 'Only the words',
     book: 'A small book',
     sky: 'Land and sky',
     margin: 'Names in the margin',
@@ -17,7 +16,6 @@ export default {
   },
   notes: {
     now: 'The page one reads on today, to compare the others with. Scroll through it as on the site; under “More about it” are four other articles, two of them in Hindi.',
-    plain: 'Nothing but the text in one column: a trial of the place itself. It goes when the real styles come.',
     book: 'A thin book lying on sand: short lines, no gaps between paragraphs, and a number with white round it before each chapter. Look at how quiet a long article becomes, and at the foot of the page, where it is signed as an old foreword is.',
     sky: 'One stands in the place first: the photo is as wide as the page, and the words come out of its mist. The path of text is narrow, with large quotations to rest at. Scroll to the end, where the same land comes up once more, pale and low.',
     margin: 'A quiet study book. The name of each lesson stands at the left, beside its text, so the two never run together. Scroll slowly: a name stays beside its lesson for as long as you read it. Quotations begin in the margin, and the last words are set as the last lesson. In a narrow window the names stand over their text.',
