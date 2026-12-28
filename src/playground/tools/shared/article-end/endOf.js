@@ -1,4 +1,5 @@
 import { fetched } from '#lib/fetched.js';
+import { signatureOf } from './signatureOf.js';
 
 /** So many of a text's last paragraphs stand over its end. */
 const LAST = 3;
@@ -17,13 +18,11 @@ async function read(slug) {
   const [pages, got] = await Promise.all([fetched('/playground/article-pages.json'), fetch(`/articles/${slug}`)]);
   if (!got.ok) throw new Error(`/articles/${slug}: ${got.status}`);
   const page = new DOMParser().parseFromString(await got.text(), 'text/html');
-  const said = (part) => page.querySelector(`.article-end__${part}`)?.textContent.trim() || undefined;
-  const [blessing, name] = [said('blessing'), said('name')];
   const { article: { title, href, lang }, words, theme, marks, look } = pages[slug];
   return {
     lang,
     lastHtml: [...page.querySelector('.article-text').children].slice(-LAST).map((el) => alive(el.outerHTML)).join(''),
-    signed: blessing || name ? { blessing, name } : undefined,
+    signed: signatureOf(page),
     tools: { article: { slug, title, href }, words: { talk: words.talk, sharing: words.sharing } },
     theme,
     marks,

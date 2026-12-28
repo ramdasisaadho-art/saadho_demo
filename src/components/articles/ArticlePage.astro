@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import ArticleEnd from './ArticleEnd.jsx';
+import ArticleEnd from './ArticleEnd.astro';
 import { ArticleHead } from './ArticleHead.jsx';
 import ArticleLink from './ArticleLink.astro';
 import ArticleNext from './ArticleNext.jsx';
@@ -34,11 +34,11 @@ import { NEAR } from '#lib/near.js';
  * The page of an article, whole: its head, its photo, its text, and how it ends.
  * page, entry, article, next, words: as lib/articles/articlePages.js gives them
  * How each part of it looks is said in content/site/articles.yaml (look/parts.js).
- * tags:   what draws a tag of its text in another way than the site does, by the tag's name: { Quote: … }
+ * tags:   what draws a tag of its text in another way than the site does, by the tag's name: { Quote: … };  End: its end
  * base:   the address of the list it is one of
  * slot:   what stands beside the page;  "head": what it needs in its head besides;  "after-end": what stands right after its end
  */
-const { page, entry, article, next, words, tags, base = '/articles' } = Astro.props;
+const { page, entry, article, next, words, tags: { End = ArticleEnd, ...tags } = {}, base = '/articles' } = Astro.props;
 const { slug, title, href, lang, picture } = article;
 const { Content, headings, remarkPluginFrontmatter: { signed } } = await render(entry);
 const parts = partsOf(headings);
@@ -69,7 +69,7 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
           <Content components={{ Start: ArticleStart, Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, strong: ArticleBold, h2: ArticleName, h3: ArticleSmallName, ...tags }} />
         </div>
         {look.start === 'letter' && <script is:inline set:html={fitLetter} />}
-        <ArticleEnd client:visible={NEAR} {...tools} signed={signed} lang={lang} />
+        <End {...tools} signed={signed} lang={lang} />
         <slot name="after-end" />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />
       </article>

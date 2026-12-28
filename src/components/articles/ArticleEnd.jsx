@@ -19,9 +19,9 @@ export function ArticleEnd({ article, words, signed, lang }) {
     // (t-body: the measure is so many of the body's letters)
     <div className="article-end t-body" data-part="end" data-share-in>
       <div ref={close} className={cx('article-end__signed', isHere && 'is-here')} lang={lang}>
-        {signed && <p className="article-end__blessing t-statement-l">{signed.blessing}</p>}
+        {signed && <p className="article-end__blessing t-statement-l" data-said="blessing">{signed.blessing}</p>}
         <Ornament name="rule-s" drawn={isHere} className="article-end__line" />
-        {signed?.name && <p className="article-end__name t-author">{signed.name}</p>}
+        {signed?.name && <p className="article-end__name t-author" data-said="name">{signed.name}</p>}
       </div>
       <div className="article-end__tools">
         <ArticleTools article={article} words={words} />

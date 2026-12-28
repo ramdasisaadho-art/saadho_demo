@@ -1,8 +1,11 @@
 /* One ring of light from the last word (RingEnd.jsx) */
 .ring-end {
-  --comes: 1.6s;
+  /* All of it in under two seconds: whoever scrolls on has seen it */
+  --comes: 0.5s;
   --from: 0 0;
-  --tools-at: 3.4s;
+  --tools-at: 0.5s;
+  /* The line the last of its words stand on: Save and Share are on that, whatever the room for a finger */
+  --last-line: calc(var(--type-title-size) * var(--type-title-lh));
   display: flex;
   flex-wrap: wrap;
   align-items: end;
@@ -11,7 +14,7 @@
   margin-top: var(--section-y);
 }
 
-.ring-end__blessing {
+.ring-end__last {
   position: relative;
   width: fit-content;
   color: var(--clay-700);
@@ -22,9 +25,22 @@
   color: var(--ink);
 }
 
-/* On the name's line, whatever the room for a finger */
-.ring-end:has(.ring-end__name) > .ending__tools {
-  margin-bottom: calc((var(--type-heading-size) * var(--type-heading-lh) - var(--tap)) / 2);
+.ring-end:has(.ring-end__name) {
+  --last-line: calc(var(--type-heading-size) * var(--type-heading-lh));
+}
+
+.ring-end > .ending__tools {
+  margin-bottom: calc((var(--last-line) - var(--tap)) / 2);
+}
+
+.ring-end__last--stroke {
+  color: var(--clay-500);
+}
+
+.ring-end__last--stroke > .ending__says {
+  display: flex;
+  align-items: center;
+  height: var(--last-line);
 }
 
 /* Seen from the side, as one sees water: light on the ring, and warm at its two edges */
@@ -47,7 +63,7 @@
 }
 
 .ring-end.is-here:not(.is-still) .ring-end__ring {
-  animation: ring-end-goes 4.8s var(--ease-calm) 1.2s;
+  animation: ring-end-goes 1.5s var(--ease) 80ms;
 }
 
 @keyframes ring-end-goes {
@@ -56,11 +72,11 @@
     scale: 0.04;
   }
 
-  12% {
+  8% {
     opacity: 1;
   }
 
-  45% {
+  50% {
     opacity: 0.9;
   }
 

@@ -1,0 +1,7 @@
+---
+import { EndPart } from './ArticlePart.jsx';
+
+/** How an article ends on its study page, in place of the page's own (articles/ArticleEnd.astro), in the design that is asked for. What it is given: articles/ArticleEnd.jsx */
+---
+
+<EndPart client:only="react" {...Astro.props} />

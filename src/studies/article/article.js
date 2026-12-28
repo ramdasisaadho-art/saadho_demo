@@ -1,6 +1,7 @@
 import { Quotation } from '#components/Quotation.jsx';
 import { BetweenDry } from '#components/articles/look/BetweenDry.jsx';
 import { BoldBrushed } from '#components/articles/look/BoldBrushed.jsx';
+import { ENDS } from '#components/articles/look/ends.js';
 import { PARTS, PLAIN, SHEETED, designsOf } from '#components/articles/look/parts.js';
 import { QUOTES } from '#components/articles/look/QuoteStroke.jsx';
 import { asksOf, setsAt } from '../looks/readySets.js';
@@ -15,6 +16,7 @@ const DRAWN = {
   quote: { sign: { Quote: Quotation }, ...Object.fromEntries(Object.entries(QUOTES).map(([name, Quote]) => [name, { Quote }])) },
   bold: { heavier: { Bold: asIs }, 'brush-stroke': { Bold: BoldBrushed } },
   underline: { none: { Underline: asIs } },
+  end: Object.fromEntries(Object.entries(ENDS).map(([name, End]) => [name, { End }])),
   between: { room: { Between: nothing }, dry: { Between: BetweenDry } },
 };
 

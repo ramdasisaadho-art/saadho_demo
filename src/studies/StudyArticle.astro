@@ -11,6 +11,7 @@ import StudyPartName from './article/StudyPartName.astro';
 import StudySmallName from './article/StudySmallName.astro';
 import { LOOKS_AT } from './looks/readySets.js';
 import { looksFirst } from './article/article.js';
+import StudyEnd from './article/StudyEnd.astro';
 import StudyLeantOn from './article/underline/StudyLeantOn.astro';
 import StudyLink from './article/underline/StudyLink.astro';
 import './article/headings-run-in.css';
@@ -24,14 +25,13 @@ import './article/letters-airy.css';
 import './article/margin/head-margin.css';
 import './article/margin/end-margin.css';
 import './article/marked/head-marked.css';
-import LetterEnd from './article/letter/LetterEnd.astro';
 import { focusOf } from './article/land/focus.js';
 import { Land } from './article/land/Place.jsx';
 
 /**
  * An article's own page with the designs of its parts to choose between, at /study/articles/ and the article's name: the finished page
- * itself, in whose text a quotation, words in bold and what is between two parts are drawn as the address asks for (article/ArticlePart.jsx),
- * and whose head, end, headings and letters are as its sheets say for it (SHEETED, components/articles/look/parts.js).
+ * itself, in whose text a quotation, words in bold and what is between two parts are drawn as the address asks for (article/ArticlePart.jsx), as its
+ * end is, and whose head, headings and letters are as its sheets say for it (SHEETED, components/articles/look/parts.js).
  */
 export const getStaticPaths = articlePages;
 
@@ -49,14 +49,13 @@ const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
   {...props}
   page={{ ...page, title: `Study: ${page.title}` }}
   next={next.map((one) => ({ ...one, href: `/study${one.href}` }))}
-  tags={{ Quote: StudyQuote, Start: StartLetter, strong: StudyBold, h2: StudyPartName, h3: StudySmallName, em: StudyLeantOn, a: StudyLink }}
+  tags={{ Quote: StudyQuote, Start: StartLetter, strong: StudyBold, h2: StudyPartName, h3: StudySmallName, em: StudyLeantOn, a: StudyLink, End: StudyEnd }}
   base="/study/articles"
 >
   <script slot="head" is:inline src={LOOKS_AT} />
   <script slot="head" is:inline set:html={looksFirst(await articleLook())} />
   {place && <style slot="head" is:inline set:html={`:root{${place}}`} />}
   {picture?.width < picture?.height && <script slot="head" is:inline set:html={UPRIGHT} />}
-  <LetterEnd slot="after-end" {...props} marks={marks} />
   {picture && <div slot="after-end" class="article-land"><Land photo={picture} /></div>}
   <StudyArticle client:only="react" page={{ theme, marks }} pages={pages} />
 </ArticlePage>

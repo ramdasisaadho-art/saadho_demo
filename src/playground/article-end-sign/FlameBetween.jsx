@@ -1,6 +1,6 @@
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { cx } from '#lib/cx.js';
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './flame-between.css';
 
 /** A small flame in gold leaf, the site's own, between the blessing and the name; over the blessing, where there is no name. */

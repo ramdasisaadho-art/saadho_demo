@@ -1,0 +1,12 @@
+---
+import { NEAR } from '#lib/near.js';
+import ArticleEnd from './ArticleEnd.jsx';
+import { articleLook } from './look/articleLook.js';
+import RingEnd from './look/RingEnd.jsx';
+
+/** How an article ends, in the design the articles' look names. What it is given: ArticleEnd.jsx */
+const { end } = await articleLook();
+---
+
+{/* (The ring is awake from the start: only so can it tell a page scrolled fast, which is to see it, from one that has leapt here, lib/hooks.js) */}
+{end === 'ring' ? <RingEnd client:idle {...Astro.props} /> : <ArticleEnd client:visible={NEAR} {...Astro.props} />}

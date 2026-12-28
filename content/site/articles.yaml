@@ -13,6 +13,7 @@ look:
   headings: margin
   between: dry
   letters: serif
+  end: ring
 
 # Shorter names, where a few subjects stand in one line
 short:

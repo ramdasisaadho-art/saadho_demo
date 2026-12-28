@@ -1,4 +1,4 @@
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import './alone-pair.css';
 
 /** In the middle, after a long rest: the blessing, small, and a breath later the name, the larger of the two. */

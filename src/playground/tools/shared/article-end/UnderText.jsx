@@ -15,7 +15,7 @@ import './under-text.css';
 
 /**
  * An article's end under its last lines, in the look the articles have now (content/site/articles.yaml) and as wide as on its page.
- * End: a component, given { article, words, signed, lang, isHere } (components/articles/ArticleEnd.jsx);  isHere: false: one has not come to it yet
+ * End: a component, given { article, words, signed, lang, isHere } (components/articles/ArticleEnd.jsx), and as design the name of the page's own;  isHere: false: one has not come to it yet
  */
 export const UnderText = ({ slug, ...how }) => (
   <Suspense>
@@ -34,7 +34,7 @@ function Page({ End, slug, isHere }) {
       <div {...attributesOf(look)}>
         <div className="under-text article-page container">
           <div className={cx('article-text t-body', lang === 'hi' && 't-hindi')} lang={lang} dangerouslySetInnerHTML={{ __html: lastHtml }} />
-          <End {...tools} signed={signed} lang={lang} isHere={isHere} />
+          <End {...tools} signed={signed} lang={lang} design={look.end} isHere={isHere} />
         </div>
       </div>
     </MarkSetContext.Provider>

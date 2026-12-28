@@ -62,6 +62,8 @@ export const look = {
     end: {
       // On the text's two edges: the blessing and the name at one, Save and Share at the other
       edges: {},
+      // The blessing with the name under it, and one ring of light that goes out from the last word as one gets there, as on still water. Then there are only the words
+      ring: {},
     },
     // How the smallest names an article has stand to their words
     headings: {

@@ -1,5 +1,5 @@
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
-import { wordsOf } from '../tools/shared/article-end/wordsOf.js';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
+import { wordsOf } from '#studies/article/light/wordsOf.js';
 import './down-steps.css';
 
 /** From one step to the next, ms. */

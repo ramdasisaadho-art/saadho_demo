@@ -11,6 +11,7 @@
     { kind: 'stroke' }                        a pause between two parts
     { kind: 'signature', blessing, name }     the last words;  either may be missing, and some articles have none. Text, not markup
 */
+import { signatureOf } from '../../tools/shared/article-end/signatureOf.js';
 
 /** Takes out of a text what the page's own look draws in it, and the places it is drawn in: what is left is the words as they are written. text: the .article-text */
 export function onlyWords(text) {
@@ -59,13 +60,6 @@ const KINDS = {
   DIV: (el) => quotationOf(el),
   FIGURE: photoOf,
 };
-
-/** { blessing, name }, or nothing: the last words are not in the text, but at the page's end (components/articles/ArticleEnd.jsx). */
-export function signatureOf(page) {
-  const said = (part) => page.querySelector(`.article-end__${part}`)?.textContent.trim() || undefined;
-  const [blessing, name] = [said('blessing'), said('name')];
-  return blessing || name ? { blessing, name } : undefined;
-}
 
 /** page: the finished page, as a document, whose text is only words (onlyWords) */
 export function blocksOf(page) {

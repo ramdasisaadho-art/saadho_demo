@@ -1,10 +1,12 @@
+import { ArticleEnd } from '#components/articles/ArticleEnd.jsx';
 import { BetweenPlace } from '#components/articles/look/BetweenPlace.jsx';
+import { MarkSetContext } from '#components/icons/markSets.js';
 import { chosen, useChoices } from '../study.js';
 import { DesignGuard } from '../DesignGuard.jsx';
 import { STUDIES } from '../designs.js';
 import { OWN, article } from './article.js';
 
-/** A part's designs by name, the page's own first, then the site's others, each what draws it: { Quote }, { Bold }, { Underline }, { Start } or { Between }, or nothing where the sheets do (SHEETED). */
+/** A part's designs by name, the page's own first, then the site's others, each what draws it: { Quote }, { Bold }, { Underline }, { Start }, { Between } or { End }, or nothing where the sheets do (SHEETED). */
 const designsOf = (part) => {
   const all = { ...article.parts[part], ...STUDIES.article[part] };
   return { [OWN[part]]: all[OWN[part]], ...all };
@@ -41,6 +43,18 @@ export function BetweenPart({ isSmall }) {
     <DesignGuard key={design} name={design}>
       <BetweenPlace Between={Between} isSmall={isSmall} />
     </DesignGuard>
+  );
+}
+
+/** How the article ends (?end=…). A design is given what articles/ArticleEnd.jsx is; one that is only a sheet is that end, set in another way. */
+export function EndPart({ marks, ...given }) {
+  const [design, { End = ArticleEnd }] = useDesign('end');
+  return (
+    <MarkSetContext.Provider value={marks}>
+      <DesignGuard key={design} name={design}>
+        <End {...given} />
+      </DesignGuard>
+    </MarkSetContext.Provider>
   );
 }
 

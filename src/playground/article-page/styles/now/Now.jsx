@@ -1,4 +1,3 @@
-import { ArticleEnd } from '#components/articles/ArticleEnd.jsx';
 import { ArticleHead } from '#components/articles/ArticleHead.jsx';
 import { ArticleNext } from '#components/articles/ArticleNext.jsx';
 import { ArticleParts } from '#components/articles/ArticleParts.jsx';
@@ -12,6 +11,7 @@ import '#components/articles/look/letters-serif.css';
 import '#components/articles/look/margin.css';
 import '#components/articles/look/headings-margin.css';
 import '#components/articles/look/start-letter.css';
+import { ENDS } from '#components/articles/look/ends.js';
 import { attributesOf } from '#components/articles/look/parts.js';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 // (its text is markup, and brings no component)
@@ -22,6 +22,7 @@ const alive = (html) => html.replaceAll('client="visible"', 'client="only"');
 
 /** The page as it is on the site, out of its own components, in the order of components/articles/ArticlePage.astro. Its text is the finished page's own. */
 export default function Now({ lang, parts, site: { base, article, next, words, tools, signed, look, textHtml } }) {
+  const End = ENDS[look.end];
   return (
     <div {...attributesOf(look)}>
       <article className="article-page container">
@@ -35,7 +36,7 @@ export default function Now({ lang, parts, site: { base, article, next, words, t
         </div>
         {parts && <ArticleParts parts={parts} name={words.article.parts[lang]} lang={lang} />}
         <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: alive(textHtml) }} />
-        <ArticleEnd {...tools} signed={signed} lang={lang} />
+        <End {...tools} signed={signed} lang={lang} />
         <ArticleNext articles={next} words={{ article: words.article, card: words.card }} base={base} />
       </article>
     </div>

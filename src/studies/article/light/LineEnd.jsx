@@ -1,4 +1,4 @@
-import { Light, LitEnding } from './LitEnding.jsx';
+import { Light, LitEnding } from '#components/articles/look/LitEnding.jsx';
 import './line-end.css';
 
 /** One movement of the pen: it writes the blessing, goes on from its last letter in a fine gold line that thins away, and ends in the name. A light goes with its tip. */

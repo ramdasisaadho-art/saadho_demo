@@ -1,4 +1,4 @@
-import { Ending, Says } from '../tools/shared/article-end/Ending.jsx';
+import { Ending, Says } from '#components/articles/look/Ending.jsx';
 import { Painting } from '../tools/shared/article-end/Painting.jsx';
 import { fullStop } from './signs.js';
 import './full-stop.css';
