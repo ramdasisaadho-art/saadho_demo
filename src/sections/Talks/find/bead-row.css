@@ -47,7 +47,7 @@
 .bead-row__one,
 .bead-row__beads::before,
 .bead-row__beads::after {
-  animation: var(--opens, none) var(--dur-slow) var(--ease-calm) calc(var(--tags-at, 0s) + var(--i, 0) * var(--tag-step, 0s)) backwards;
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) calc(var(--tags-at, 0s) + var(--i, 0) * var(--tag-step, 0s)) backwards;
 }
 
 .bead-row__beads::after {

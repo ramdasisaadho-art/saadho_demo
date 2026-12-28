@@ -123,8 +123,8 @@
   transition: opacity var(--dur-slow) var(--ease-tone);
 }
 
-/* Until the whole of it is there, where the page doesn't open with it (dawn.js) */
-:root[data-dawns='waits'] .find-daybreak__dawn img {
+/* Until the whole of it is there, where the page doesn't open with it (components/arrive/pageComes.js) */
+:root[data-page-comes='picture'] .find-daybreak__dawn img {
   opacity: 0;
   transition: none;
 }
@@ -153,15 +153,13 @@
 }
 
 /* ---------- The page opens ----------
-   A small sunrise, once, as one comes to the page (data-dawns, dawn.js). The title comes into focus as a hero's does, then the search,
+   A small sunrise, once, as one comes to the page (components/arrive/pageComes.js). The title comes into focus as a hero's does, then the search,
    the ways to subjects one by one, the count's line, the year and the first videos; all can be read by about 1.3s, and pressed from
    the first moment. Behind them the light comes up over the hills, and the painting out of it, more slowly.
    What moves here is never what the scroll or a search moves: the name within the title, the search within its dock, each bead in its
    row. And here it is `transform`, there `translate`.
-   Each part of the list says itself that it arrives so (`animation: var(--opens, none) …`; --opens-lit: by light alone), and at which of these times */
-:root[data-dawns~='opens'] .find-daybreak {
-  --opens: comes-softly;
-  --opens-lit: find-daybreak-light;
+   Each part of the list says itself that it arrives so (`animation: var(--arrives, none) …`, styles/motion.css), and at which of these times */
+:root[data-page-comes~='parts'] .find-daybreak {
   --search-at: 0.14s;
   --tags-at: 0.28s;
   --tag-step: 0.06s;
@@ -171,16 +169,16 @@
   --dawns: 2.8s;
 }
 
-:root[data-dawns~='opens'] .find-daybreak__name {
-  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) backwards;
+.find-daybreak__name {
+  animation: var(--arrives-focus, none) var(--dur-bloom) var(--ease-calm) backwards;
 }
 
 .find-daybreak__search {
-  animation: var(--opens, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
 }
 
 /* The first light, along the hills. The painting comes over it */
-:root[data-dawns~='opens'] .find-daybreak__dawn::before {
+:root[data-page-comes~='parts'] .find-daybreak__dawn::before {
   content: '';
   position: absolute;
   top: calc(var(--sun) - 0.4 * var(--tall));
@@ -191,13 +189,10 @@
   animation: find-daybreak-light-comes var(--dur-settle) var(--ease-tone) both;
 }
 
-:root[data-dawns~='opens'] .find-daybreak__dawn img {
+:root[data-page-comes~='parts'] .find-daybreak__dawn img {
   transform-origin: 49.5% 64%;
   animation: find-daybreak-rises var(--dawns) var(--ease-tone) backwards;
-}
-
-:root[data-dawns~='waits'] .find-daybreak__dawn img {
-  animation-play-state: paused;
+  animation-play-state: var(--arrives-picture, running);
 }
 
 @keyframes find-daybreak-light-comes {
@@ -383,13 +378,7 @@
 
 /* …and from far away it comes out of nothing but light */
 .goes-up[data-thrown]:not(.is-up) .find-daybreak__dock {
-  animation: find-daybreak-light var(--dur) var(--ease-tone);
-}
-
-@keyframes find-daybreak-light {
-  from {
-    opacity: 0;
-  }
+  animation: comes-lit var(--dur) var(--ease-tone);
 }
 
 /* Gone up into the bar, it keeps its room; it lies over the bar still, and all of it lets the hand through to that */

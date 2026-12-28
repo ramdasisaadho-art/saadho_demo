@@ -42,7 +42,7 @@
 
 /* As the page opens (find-daybreak.css): those that may be on the first screen, the newest first */
 .more-years__year:first-of-type .cards-details > :nth-child(-n + 4) {
-  animation: var(--opens, none) var(--dur-slow) var(--ease-calm) var(--films-at, 0s) backwards;
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--films-at, 0s) backwards;
 }
 
 .more-years__year:first-of-type .cards-details > :nth-child(n + 2) {
