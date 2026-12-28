@@ -350,19 +350,10 @@
   transform: scaleX(-1);
 }
 
-.next-thread__beside:focus-visible {
-  --lean: 1;
-}
-
 @media (hover: hover) {
   .next-thread__beside:hover {
-    --lean: 1;
     color: var(--clay-600);
   }
-}
-
-.next-thread__beside:active {
-  --push: 1;
 }
 
 .next-thread__beside[aria-disabled] {

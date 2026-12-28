@@ -111,10 +111,9 @@
 }
 
 /* Hovered, or its link focused, the card lifts by its shadow (a change of light, not a
-   movement), the arrow leans on and the clay deepens; pressed, the arrow pushes on */
+   movement), the clay deepens */
 @media (hover: hover) {
   .related-diptych__card:hover {
-    --lean: 1;
     box-shadow: var(--shadow-card-lift);
   }
 
@@ -124,16 +123,11 @@
 }
 
 .related-diptych__card:has(.related-diptych__link:focus-visible) {
-  --lean: 1;
   box-shadow: var(--shadow-card-lift);
 }
 
 .related-diptych__link:focus-visible {
   color: var(--clay-700);
-}
-
-.related-diptych__card:active {
-  --push: 1;
 }
 
 /* The paragraphs, a quiet word under the card */

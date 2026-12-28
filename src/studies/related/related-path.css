@@ -86,7 +86,6 @@
    further off the page by its shadow (a change of light, not a movement) */
 @media (hover: hover) {
   .related-path__card:hover {
-    --lean: 1;
     box-shadow: var(--shadow-card-lift);
   }
 
@@ -96,16 +95,11 @@
 }
 
 .related-path__card:focus-visible {
-  --lean: 1;
   border-radius: var(--r-lg);
 }
 
 .related-path__card:focus-visible .related-path__link {
   color: var(--clay-700);
-}
-
-.related-path__card:active {
-  --push: 1;
 }
 
 /* ---------- Side by side, with room ----------

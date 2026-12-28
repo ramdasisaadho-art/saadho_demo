@@ -88,27 +88,16 @@
   vertical-align: middle;
 }
 
-/* Hovered or focused, the arrow leans on and the clay deepens; pressed, it pushes on */
+/* Hovered or focused, the clay deepens (the arrow moves by itself, components/icons/iconHand.js) */
 @media (hover: hover) {
-  .related-portrait__page:hover {
-    --lean: 1;
-  }
 
   .related-portrait__page:hover .related-portrait__link {
     color: var(--clay-700);
   }
 }
 
-.related-portrait__page:focus-visible {
-  --lean: 1;
-}
-
 .related-portrait__page:focus-visible .related-portrait__link {
   color: var(--clay-700);
-}
-
-.related-portrait__page:active {
-  --push: 1;
 }
 
 /* ---------- Side by side: a laptop (SECTION_SPLIT, lib/breakpoints.js) ----------

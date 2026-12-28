@@ -285,13 +285,11 @@
 
 /* The title is the same way as the button: pointed at, or reached with Tab, it has it answer */
 .card-words:has(.card-words__title a:focus-visible) .talk-open {
-  --lean: 1;
   --clay-outline: var(--clay-600);
 }
 
 @media (hover: hover) {
   .card-words:has(.card-words__title a:hover) .talk-open {
-    --lean: 1;
     --clay-outline: var(--clay-600);
   }
 }
@@ -400,7 +398,6 @@
 .card-words__fold {
   display: var(--stand-in, none);
 }
-
 
 /* By light, one after another, once the mist has made their place; and gone together */
 .card-words :is(.card-words__kept, .card-words__asked, .card-words__questions > li, .card-words__end) {

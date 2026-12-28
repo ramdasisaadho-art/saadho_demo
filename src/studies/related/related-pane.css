@@ -109,11 +109,10 @@
 }
 
 /* Hovered or focused, the photograph is drawn a little nearer, slowly (a movement, so only with
-   motion), the pane brightens, the card lifts by its shadow, the arrow leans on and the clay
-   deepens; pressed, the arrow pushes on */
+   motion), the pane brightens, the card lifts by its shadow, the clay
+   deepens */
 @media (hover: hover) {
   .related-pane__card:hover {
-    --lean: 1;
     box-shadow: var(--shadow-card-lift);
   }
 
@@ -131,7 +130,6 @@
 }
 
 .related-pane__card:focus-visible {
-  --lean: 1;
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card-lift);
 }
@@ -146,10 +144,6 @@
 
 .related-pane__card:focus-visible .related-pane__link {
   color: var(--clay-700);
-}
-
-.related-pane__card:active {
-  --push: 1;
 }
 
 /* ---------- Side by side, with room ----------

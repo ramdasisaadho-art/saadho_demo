@@ -90,9 +90,6 @@
     transition-delay: 0s;
   }
 
-  .next-onward__one:hover {
-    --lean: 1;
-  }
 }
 
 .next-onward__one:active .next-onward__film {

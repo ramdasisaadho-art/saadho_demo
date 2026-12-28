@@ -95,11 +95,10 @@
   vertical-align: middle;
 }
 
-/* Hovered or focused, a faint wash of the clay comes up under it, the arrow leans on and the
-   clay deepens; pressed, the arrow pushes on */
+/* Hovered or focused, a faint wash of the clay comes up under it, the
+   clay deepens */
 @media (hover: hover) {
   .related-layered__page:hover {
-    --lean: 1;
     background-color: var(--clay-tint);
   }
 
@@ -109,17 +108,12 @@
 }
 
 .related-layered__page:focus-visible {
-  --lean: 1;
   border-radius: var(--r-md);
   background-color: var(--clay-tint);
 }
 
 .related-layered__page:focus-visible .related-layered__link {
   color: var(--clay-700);
-}
-
-.related-layered__page:active {
-  --push: 1;
 }
 
 /* ---------- With room ----------

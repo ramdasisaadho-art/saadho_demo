@@ -207,16 +207,10 @@
   transform: scaleX(-1);
 }
 
-/* Hovered or focused, a way comes into the ink and its arrow leans on (brush-icons.css); a
-   press steps it a little further */
+/* Hovered or focused, a way comes into the ink */
 .gallery-window-later__way:hover,
 .gallery-window-later__way:focus-visible {
-  --lean: 1;
   color: var(--section-ink);
-}
-
-.gallery-window-later__way:active {
-  --push: 1;
 }
 
 /* Its arrow and word, which give way to the sign-off at the row's end */
@@ -230,8 +224,6 @@
 /* At the row's end the way goes nowhere: its arrow and word soften away (they keep their room,
    so the caption keeps still) and a brush sign-off is painted on in their place */
 .gallery-window-later__way[aria-disabled='true'] {
-  --lean: 0;
-  --push: 0;
   cursor: default;
 }
 
