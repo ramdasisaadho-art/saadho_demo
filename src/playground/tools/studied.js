@@ -1,6 +1,5 @@
 import designs from '#studies/designs.js?raw';
 import { PARTS, SECTIONS } from '#studies/partNames.js';
-import { PIECES } from './pieces.js';
 import { PAGES } from './places.js';
 
 /*
