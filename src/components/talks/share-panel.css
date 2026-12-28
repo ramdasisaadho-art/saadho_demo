@@ -232,7 +232,7 @@
 }
 
 .share-panel__said:lang(hi) {
-  line-height: 1.65;
+  line-height: var(--type-hindi-lh);
 }
 
 /* ---------- The first two and the other places: over one another, or in one row where the paper is wide ---------- */
@@ -365,7 +365,7 @@
 .share-panel:not(.is-open) :is(.share-panel__said, .share-panel__rest li, .share-panel__begin) {
   opacity: 0;
   translate: 0 calc(12px * var(--motion));
-  transition: opacity 130ms var(--ease-tone), translate 0s 130ms;
+  transition: opacity var(--dur-go) var(--ease-tone), translate 0s var(--dur-go);
 }
 
 /* ---------- Near, and pressed (the small signs' light and movement: icons/brand-sign.css, brand-icon.css) ---------- */

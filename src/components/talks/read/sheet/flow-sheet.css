@@ -21,6 +21,7 @@
 }
 
 .flow-sheet {
+  /* It is read for many minutes: a little more air between its lines than on a page */
   --type-highlight-lh: 1.48;
   --between: 0.5em;
   --apart: 1.15em;

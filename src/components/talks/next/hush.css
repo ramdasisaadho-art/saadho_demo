@@ -105,7 +105,7 @@
 }
 
 .hush__title:lang(hi) {
-  line-height: 1.4;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .hush__length {

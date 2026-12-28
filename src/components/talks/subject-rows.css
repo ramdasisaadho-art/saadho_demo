@@ -10,9 +10,6 @@
   /* As quiet as can still be read (4.5:1) */
   --quiet: color-mix(in srgb, var(--ink-2) 40%, var(--ink-3));
   --subject-words: var(--quiet);
-  /* No larger than the films' own titles, which are what the page is for */
-  --type-highlight-size: var(--type-statement-s-size);
-  --type-highlight-lh: var(--type-statement-s-lh);
 }
 
 .subject-list--rows .subject-list__item {
