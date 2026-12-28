@@ -7,8 +7,10 @@ tags: [fear-depression, health]
 opening: We are witnessing a severe wave of pandemic, especially in India. Media is spreading more dread than just a genuine news update.
 line: Cultivate the feeling of love, compassion & friendliness towards all beings
 # Drafts: the writer has not seen these yet
-summary: Fear, the article says, disrupts key hormones and weakens our immunity; it offers seven ways to strengthen it.
+summary: Fear spreads through the news we consume and what we talk about. The article offers seven ways to stay mindful and connected.
 short:
-  question: How can we stop fear from weakening our body’s defences?
-  begins: "Let us strengthen our body’s Immunity to deal with any virus. This is the most ancient & advanced system of defense & healing, that millions of years of evolution has gifted us. Trust your body’s amazing healing capacity and do the following:"
+  things:
+    - How fear spreads through our talk and our news
+    - Why we cannot only blame the media
+    - What helps us stay calm and connected
 picture: article-fear
