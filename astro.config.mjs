@@ -5,6 +5,24 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { taskServer } from './src/tasks/server/answer.js';
 
 /**
+ * React in the browser as visitors get it, while you work: LIGHT=1, which `make dev` sets (AGENTS.md, 11). React's development
+ * build keeps a stack for every element it makes and times every component: on a long page a movement jerks as it never will on
+ * the finished one. What it costs: a saved component loads the page anew, since only the development build can swap it in
+ * its place, and React says less of what is wrong.
+ */
+const lightReact = () => ({
+  name: 'saadho-light-react',
+  // After React's own plugin, which asks for the development build
+  enforce: 'post',
+  config: () => ({
+    oxc: { jsx: { development: false, refresh: false } },
+    environments: { client: { optimizeDeps: { rolldownOptions: { transform: { define: { 'process.env.NODE_ENV': '"production"' } } } } } },
+    // A place of its own: both ways can run at once, and going from one to the other prepares nothing again
+    cacheDir: 'node_modules/.vite-light',
+  }),
+});
+
+/**
  * The study pages (/study/…), where other designs are tried over a page's own, and the button on
  * each page that leads to its own; the playground (/playground/…), where a component stands by
  * itself; the task board (/tasks), which reads and writes the files in tasks/; and the one board that
@@ -25,7 +43,7 @@ const studies = () => ({
       injectRoute({ pattern: '/tasks', entrypoint: './src/tasks/TasksPage.astro' });
       // Asked for by its address as it comes: a new card has its page at once
       injectRoute({ pattern: '/board/[...path]', entrypoint: './src/board/BoardPage.astro', prerender: false });
-      updateConfig({ vite: { plugins: [taskServer()] } });
+      updateConfig({ vite: { plugins: [taskServer(), process.env.LIGHT && lightReact()] } });
       injectScript('page', "import '/src/studies/finishedPage.js';");
     },
   },
