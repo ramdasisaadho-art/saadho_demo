@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLeave } from '#lib/hooks.js';
-import { isPlainClick } from '#lib/links.js';
 import { Still } from '../ListOrFound.jsx';
-import { byPlace } from './inPlaces.js';
+import { placesWith, pressed } from './inPlaces.js';
 import { linkWithin } from './linkWithin.js';
 import { PlaceDoors } from './PlaceDoors.jsx';
 import { useFoldsAsOneGoes } from './useFoldsAsOneGoes.js';
@@ -26,24 +25,14 @@ export function SearchMenu({ bar, every, carry, words, index, search, choose }) 
   useLeave(bar, isOpen, () => close());
   useFoldsAsOneGoes(isOpen, close, hidden);
   useKeyboardAlong(bar, room, every);
-  /* TODO(code, mid): a subject whose link also closes what it stands in is made here, in bar/PebbleSubjects.jsx (with the same long line that goes over places, topics and
-     tags) and in SubjectSheet.jsx. Put pressed(subject, act) and placesWith(index, places, change) beside byPlace in inPlaces.js; each keeps only what it does at the press. */
-  const closing = (subject) => {
+  const places = placesWith(index, words.places, (subject) => {
     const link = linkWithin(subject, { q: search.q, choose });
-    return {
-      ...subject,
-      link: {
-        ...link,
-        onClick: (e) => {
-          if (!isPlainClick(e)) return;
-          carry(e.currentTarget.firstElementChild, bar.current);
-          link.onClick(e);
-          close(e);
-        },
-      },
-    };
-  };
-  const places = byPlace(index, words.places).map((one) => ({ ...one, topics: one.topics.map((topic) => ({ ...closing(topic), tags: topic.tags.map(closing) })) }));
+    return pressed({ ...subject, link }, (e) => {
+      carry(e.currentTarget.firstElementChild, bar.current);
+      link.onClick(e);
+      close(e);
+    });
+  });
   return (
     <div className="search-menu" inert={!isOpen}>
       <div className="search-menu__room no-bar" data-scrolls ref={room}>

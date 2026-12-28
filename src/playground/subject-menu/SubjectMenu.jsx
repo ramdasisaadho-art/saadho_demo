@@ -1,9 +1,10 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
 import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
+import { chosenIn, useSaysOne } from '#sections/Talks/find/useOpenPlace.js';
 import { useUnfolds } from '#sections/Talks/find/useUnfolds.js';
 import './subject-menu.css';
 
@@ -14,8 +15,7 @@ const RESTS = 90;
 
 /* TODO(component, mid): the site took one of these ways and it lives on as sections/Talks/find/PlaceDoors.jsx and
    PlaceTopics.jsx; the others here are still drawn by this copy (topics, subjects, one by one; some 50 equal lines of
-   CSS). Export the topic and the subject from PlaceTopics.jsx and draw all ways with them, each way a class;
-   useOpenPlace.js is there for what useOneByOne does. */
+   CSS). Export the topic and the subject from PlaceTopics.jsx and draw all ways with them, each way a class. */
 /**
  * The five places, each a line that unfolds to its topics and their subjects; one is open at a time. What each way of
  * laying them out has of its own is one stylesheet (menu-<way>.css); the rest is here and in subject-menu.css.
@@ -29,7 +29,7 @@ const RESTS = 90;
 export function SubjectMenu({ way, places, open, show, label, steps, all }) {
   const whole = useRef(null);
   const id = useId();
-  const oneByOne = useOneByOne(whole);
+  const oneByOne = useSaysOne(whole, '.subject-menu__all', '--one-by-one');
   const [topic, setTopic] = useState(() => chosenIn(places, open));
   // The one before is there until it has gone by light
   const [now, setNow] = useState(open);
@@ -82,31 +82,6 @@ export function SubjectMenu({ way, places, open, show, label, steps, all }) {
       </ul>
     </div>
   );
-}
-
-/** The topic with what is chosen in it, of a place. */
-const chosenIn = (places, name) => places.find((place) => place.name === name)?.topics.find(({ on, tags }) => on || tags.some((tag) => tag.on))?.key ?? null;
-
-/** Whether there is so little room that a place shows its topics alone: the CSS says it of what it lies in (--one-by-one). */
-function useOneByOne(whole) {
-  const [is, set] = useState(false);
-  useLayoutEffect(() => {
-    const all = whole.current.firstElementChild;
-    const ask = () => set(getComputedStyle(all).getPropertyValue('--one-by-one').trim() === '1');
-    ask();
-    // It changes the menu's height, so not while that is being seen
-    let frame = 0;
-    const seen = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(ask);
-    });
-    seen.observe(whole.current);
-    return () => {
-      cancelAnimationFrame(frame);
-      seen.disconnect();
-    };
-  }, [whole]);
-  return is;
 }
 
 /** isStep: its subjects are there only while it isShown: by a press (press), or as one is near it (near, rest). */

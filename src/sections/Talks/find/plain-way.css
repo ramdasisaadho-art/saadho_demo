@@ -41,23 +41,6 @@
   color: var(--clay-600);
 }
 
-/* The brush's line, as under the subjects (word-line.css). It is drawn, and goes, by useStroke.
-   Reduced motion: it comes and goes by light */
-.plain-way__one::after {
-  content: '';
-  position: absolute;
-  inset: auto calc(var(--word-gap) / 2) calc(50% - var(--type-body-s-size) * var(--type-body-s-lh) / 2 - 2px);
-  height: 5px;
-  background: var(--clay-stroke) 0 100% / 100% 100% no-repeat;
-  opacity: 0;
-  transform-origin: 0 50%;
-  transition: opacity calc(var(--dur-draw) * (1 - var(--motion))) var(--ease-tone);
-}
-
-.is-on > .plain-way__one::after {
-  opacity: 1;
-}
-
 /* Taken off by another press: said by a small × in the room after the word */
 .plain-way__off {
   --pen: 9px;

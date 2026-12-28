@@ -18,48 +18,44 @@
   }
 }
 
+/* What changes as the search is used is said of the head alone, never of the root: that holds the whole list too, and every
+   card in it would be looked at again */
 /* On the way back the title comes last */
-.search-rise-root:not(.is-held, .is-finding, .is-found) {
+.search-rise-root:not(.is-held, .is-finding, .is-found) > [data-part='find'] {
   --wait: var(--rise-wait);
 }
 
-.search-rise-root:is(.is-held, .is-finding, .is-found) {
+.search-rise-root:is(.is-held, .is-finding, .is-found) > [data-part='find'] {
   --lift: var(--up);
   --raised: var(--up);
   --sky: var(--unfold);
   --gives: var(--dur-quick) var(--ease-tone);
 }
 
-/* TODO(motion, high): fault: on /talks search for a word, then press the ×: the beads (Fear, Anger, Love …) fly up through the field, over the word in it and the magnifier, stay half behind its upper edge
-   for about 200 ms, and come down through it again. The beads go by the same --lift as the sky (`.find-daybreak__tags` in find-daybreak.css), and here that is made larger by --clear, which is
-   meant for the sky alone. Where the tags stay (`.keeps-tags`) let them go by --raised, without --clear. Check at 1130 and 556px, at a tenth of the speed: no bead crosses the field. */
-/* While what is found goes, the sky stays as far up as it was: then all comes down as one */
-.search-rise-root.is-found:not(.is-answered) {
+/* While what is found goes, the sky stays as far up as it was: then all comes down as one. Where the tags stay it went no
+   further up than they did */
+.search-rise-root.is-found:not(.is-answered, .keeps-tags) > [data-part='find'] {
   --lift: calc(var(--up) + var(--clear) * var(--motion));
 }
 
-/* TODO(perf, mid): this root holds the whole list, and each :has() on it, on :root (staying-bar.css, bar/bar-pebble.css, find-daybreak.css) and
-   on #page has the browser look at every card again as a class changes. Without these 19 rules, with 204 cards, touching the search
-   takes 87 ms of style instead of 126, its first letter 62 instead of 115. The components know these states: let them set a class or a data- on the
-   root (is-used, has-menu, data-arrived), as they do is-held and is-found. Rules on a card or a control by itself may stay. */
-.search-rise-root:not(.is-held, .is-finding, .is-found, .is-within):has(.search-rise.is-used) {
+.search-rise-root:not(.is-held, .is-finding, .is-found, .is-within) > [data-part='find']:has(.search-rise.is-used) {
   --sky: var(--fold);
 }
 
-.search-rise-root:has(.search-rise[data-arrived='still']) {
+.search-rise-root > [data-part='find']:has(.search-rise[data-arrived='still']) {
   --sky: 0s;
   --gives: 0s;
 }
 
 /* From the title's place it comes down as the menu opens in it */
-.search-rise-root:has(.search-rise.is-used.has-menu) {
+.search-rise-root > [data-part='find']:has(.search-rise.is-used.has-menu) {
   --sky: var(--unfold);
 }
 
 /* ---------- The pill ----------
    All in it is laid out for its open width; the glass for the widest it ever is, with a place open in its menu (SearchMenu.jsx).
    How far its ends stand in from there is --ends, whatever it is just now */
-.find-daybreak__search:has(> .search-rise) {
+.search-rise-root .find-daybreak__search {
   container-type: inline-size;
 }
 
@@ -137,9 +133,6 @@
   width: var(--most);
   height: var(--field-h);
   transform-origin: 50% calc(var(--field-h) / 2);
-  /* TODO(motion, mid): fault: with reduced motion "Every subject" on /talks opens as a dark, empty box in one frame, and its words come about 250 ms later. Travel is rightly off, but light should still
-     change (AGENTS.md 6): let the part of the glass that is new come by light (--dur, --ease-tone) and the words with it, without their wait, and go so too; the forms' sheet and the header's
-     cards (nav/header/drop-card.css, at its foot) do it so. Check with reduced motion, open, fold and twice quickly. */
   transition: height var(--pace);
 }
 
@@ -487,7 +480,7 @@
   transition: opacity var(--dur-slow) var(--ease-tone) var(--rise-wait);
 }
 
-.search-rise-root:has(.search-rise[data-arrived='still']) .search-rise-more {
+[data-part='find']:has(.search-rise[data-arrived='still']) .search-rise-more {
   transition: none;
 }
 
@@ -505,9 +498,46 @@
   padding-inline: calc(var(--between) / 2);
 }
 
-/* Reduced motion: the glass has its new shape at once */
+/* Reduced motion: the pill stays, and the glass with the menu in it, which has its shape at once, comes over it by light and
+   goes so; only then does it get smaller */
 @media (prefers-reduced-motion: reduce) {
   .search-rise-root .search-rise {
+    --pace: 0s linear var(--dur);
+  }
+
+  .search-rise-root .search-rise.has-menu {
     --pace: 0s;
+  }
+
+  .has-menu > .search-rise__glass {
+    height: var(--field-h);
+  }
+
+  .search-rise__glass > span::before {
+    transition: background-color var(--dur) var(--ease-tone), border-color var(--dur) var(--ease-tone);
+  }
+
+  .search-rise__glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: var(--ends);
+    left: var(--ends);
+    height: calc(var(--field-h) + var(--menu-h, 0px));
+    border: 1px solid color-mix(in srgb, var(--cream-light) 40%, transparent);
+    border-radius: var(--round);
+    background: var(--night);
+    opacity: 0;
+    /* Unseen it still lies over the head and the list: a press there is theirs */
+    pointer-events: none;
+    transition:
+      opacity var(--dur) var(--ease-tone),
+      left var(--pace),
+      right var(--pace);
+  }
+
+  .has-menu > .search-rise__glass::after {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
