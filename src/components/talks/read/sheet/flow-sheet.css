@@ -15,11 +15,6 @@
   --head-room: calc(clamp(8px, var(--rest) * 100cqh - var(--line-over), 28px) - 4px);
 }
 
-/* The word that is looked for lies under the field, with the line before it */
-.reading-sky--flow.is-finding {
-  --rest: 0.5;
-}
-
 .flow-sheet {
   /* It is read for many minutes: a little more air between its lines than on a page */
   --type-highlight-lh: 1.48;
@@ -55,28 +50,13 @@
   visibility: hidden;
 }
 
-.reading-sky--flow .reading-sky__find {
-  transition: opacity var(--dur-slow) var(--ease-tone);
-}
-
 /* ---------- Under the film ---------- */
-@media (max-width: 599px), (max-width: 1099px) and (min-height: 620px) {
-  .reading-sky--flow {
-    /* The row leaves so much at its foot */
-    --field-at: -10px;
-  }
-}
-
 /* A low phone, or a narrow window: one line over the lit one is all there is room for */
 @media (max-width: 599px) and (max-height: 779px) {
   .reading-sky--flow {
     --rest: 0.27;
     --holds: 0.8;
     --gone: 96%;
-  }
-
-  .reading-sky--flow.is-finding {
-    --rest: 0.54;
   }
 }
 
@@ -165,7 +145,11 @@
   .reading-sky--flow {
     --head-at: calc(max(14px, env(safe-area-inset-top, 0px)) - var(--top));
     --head-foot: calc(var(--head-at) + 46px);
-    --field-at: calc(var(--head-at) - 1px);
+  }
+
+  /* The word that is looked for lies under the field, with the line before it */
+  .reading-sky--flow.is-finding {
+    --rest: 0.5;
   }
 
   .reading-sky--flow .reading-sky__for-words {
@@ -179,7 +163,7 @@
     pointer-events: none;
   }
 
-  .reading-sky--flow .reading-sky__for-words > * {
+  .reading-sky--flow:not(.is-finding) .reading-sky__for-words > * {
     pointer-events: auto;
   }
 
@@ -221,40 +205,42 @@
     content: none;
   }
 
-  .reading-sky--flow .reading-sky__room--flows,
-  .reading-sky--flow.is-finding .reading-sky__room--flows {
+  .reading-sky--flow .reading-sky__room--flows {
     --fades: max(var(--over-film, 0px), var(--head-foot) + 22px);
     --head-room: calc(var(--fades) - 6px);
     mask-image: linear-gradient(transparent var(--head-foot), #000 var(--fades), #000 var(--goes), transparent var(--gone));
   }
 
+  /* The magnifier stays where it was pressed, and the field comes out of it to the right; the row keeps all it has */
   .reading-sky--flow .reading-sky__field {
-    --pen: 17px;
+    grid-area: words;
+    align-self: start;
+    justify-self: start;
     /* Its own × keeps away from the way out */
     width: min(100% - 40px, 420px);
-    margin-inline: 0;
-    clip-path: inset(-8px -8px -12px);
-    transition:
-      opacity var(--dur-slow) var(--ease-tone),
-      clip-path var(--dur-draw) var(--ease-calm);
-
-    @starting-style {
-      clip-path: inset(-8px calc(100% * var(--motion)) -12px -8px);
-    }
+    margin: calc(var(--head-at) - 1px) 0 0;
   }
 
-  /* The magnifier stays where it was pressed, and is the field's; what stood beside it gives the field its place */
-  .reading-sky--flow:not(.is-at-rest) .reading-sky__field {
-    --find-sign: 0;
+  .reading-sky--flow:not(.is-finding) .reading-sky__field > .find-in {
+    clip-path: inset(-8px 100% -12px -8px);
   }
 
-  .reading-sky--flow.is-finding .reading-sky__find .word-button__words {
-    position: absolute;
-    clip-path: inset(50%);
+  .reading-sky--flow .reading-sky__field .find-in__words,
+  .reading-sky--flow.is-finding .reading__hold {
+    translate: none;
   }
 
-  .reading-sky--flow.is-finding .reading__other {
-    visibility: hidden;
+  .reading-sky--flow.is-finding .reading-sky__find {
+    translate: -1.5px 0;
+  }
+
+  .reading-sky--flow.is-finding :is(.reading-sky__for-film, .reading-sky__arrow) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .reading-sky--flow :is(.reading__hold, .reading-sky__find) {
+    animation: none;
   }
 }
 

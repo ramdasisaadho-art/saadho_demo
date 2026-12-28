@@ -11,10 +11,6 @@
   }
 }
 
-.reading-sky--sections.is-finding {
-  --rest: 0.42;
-}
-
 .read-sections {
   grid-area: over;
   width: var(--film-w);

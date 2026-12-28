@@ -1,5 +1,6 @@
 /* Finding a word in what is said in a talk (FindIn.jsx): a field as wide as the head it stands in. Around it may be set
-     --find-sign   0: its magnifier isn't seen, for what opened the field stays there and is it */
+     --find-sign   0: its magnifier isn't seen, for what opened the field stays there and is it
+     --find-press  how wide each of its buttons is */
 .find-in {
   flex: 1;
   min-width: 0;
@@ -60,7 +61,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 38px;
+  width: var(--find-press, 38px);
   height: var(--tap);
 }
 
