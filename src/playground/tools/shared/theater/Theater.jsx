@@ -5,6 +5,7 @@ import { OpenCircle } from '#components/talks/OpenCircle.jsx';
 import { PlayRing } from '#components/talks/PlayRing.jsx';
 import { Said } from '#components/talks/read/sheet/Said.jsx';
 import { useHandAtRest } from '#components/talks/read/sheet/useHandAtRest.js';
+import { useInk } from '#components/talks/read/sheet/useInk.js';
 import { LEAVES_MS } from '#components/talks/read/sheet/useRoomLight.js';
 import { useWordsAlong } from '#components/talks/read/sheet/useWordsAlong.js';
 import { useSaying } from '#components/talks/read/useSaying.js';
@@ -58,7 +59,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
   const goesOn = isOpen ? film.isPlaying : isEvening && opens !== 'light';
   if (goesOn !== isEvening) setEvening(goesOn);
   if (goesOn && !hasSetOut) setHasSetOut(true);
-  const [sky, setSky] = useState(() => lightAt(begins));
+  const [sky, onLight] = useInk(sheet, { begins: lightAt(begins) });
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -87,7 +88,7 @@ export function Theater({ talk, film, pieces, lift, sheet, place, opens = 'light
       data-sky={sky}
       style={from && { '--from': `inset(${from.top}px ${from.right}px ${from.bottom}px ${from.left}px round ${from.round})` }}
     >
-      <ValleyNight isNight={isEvening} isSoon lasts={isOpen ? undefined : LEAVES_MS} onLight={setSky} {...(!hasSetOut && { at: begins })} />
+      <ValleyNight isNight={isEvening} isSoon lasts={isOpen ? undefined : LEAVES_MS} onLight={onLight} {...(!hasSetOut && { at: begins })} />
       <div className="reading-sky__all">
         <div className="reading-sky__film" ref={place} />
         <div className="reading-sky__row reading__hand">

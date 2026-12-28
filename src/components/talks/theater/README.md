@@ -28,7 +28,7 @@ and the video's picture follow it.
 | `opens` | by day: the video's own picture goes to its place, the painting and the words come up | it is there |
 | `still` | by day, complete and at rest: our ring asks for a press | a press |
 | `comes` | the same, and the ring says that the video is on its way. If that is quick, nobody sees this one | it plays; or the browser doesn't let it, or it takes too long: `still` again |
-| `plays` | the picture melts into the video and his words go along; once it has melted, night falls | a pause, or its end |
+| `plays` | the picture melts into the video and his words go along; two seconds after it has melted, night falls | a pause, or its end |
 | `paused`, `over` | the day comes back | a press |
 | `leaves` | the video goes home, and the page comes back; `shut`: it is there | |
 

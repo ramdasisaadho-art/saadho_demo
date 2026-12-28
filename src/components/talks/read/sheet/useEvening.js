@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { flushSync } from 'react-dom';
 import { holdPage, putAway } from '#lib/holdPage.js';
 import { laidIn } from '#lib/laidIn.js';
-import { afterTransitions, comesUp, ms, prefersReducedMotion, px, token } from '#lib/motion.js';
+import { afterTransitions, comesUp, drawn, ms, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { seenRoom } from '#lib/seenRoom.js';
 import { fitPlayer } from '../../fitPlayer.js';
 import { isOpenAt, leads, THEATER } from '../../phases.js';
@@ -174,9 +174,6 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
 
   return { is, isOpen, fall, leave };
 }
-
-/** Once the browser has drawn what was changed just now. */
-const drawn = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 
 const itself = (el) => (motion) => motion.effect.target === el && !motion.effect.pseudoElement;
 /** What moves is the film's place, or how far it or the sheet has come up; and not the light one reads by, which turns on the sheet too. */
