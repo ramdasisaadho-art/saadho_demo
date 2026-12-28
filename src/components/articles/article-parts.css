@@ -2,7 +2,8 @@
 .article-parts {
   /* From the bead to its name */
   --in: 20px;
-  /* As wide as the text, whose letters (t-body, t-hindi) it has for that */
+  /* As wide as the text, whose letters it has for that (article-text.css) */
+  --type-body-size: var(--type-read-size);
   max-width: var(--measure);
   margin: var(--section-item-gap) auto 0;
 }
