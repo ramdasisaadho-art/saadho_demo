@@ -140,7 +140,8 @@ from `images.yaml`; decoration has none.
 ### 8. Studies
 
 A page's look is what its MDX says. Other designs are tried on its study page, `/study/<its address>`.
-A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`).
+A talk's own page has one too, `/study/talks/<slug>` (`src/components/talks/read/README.md`, `next/README.md`), and an article's,
+`/study/articles/<slug>`: its quotations and its bold words (`src/studies/article/ArticlePart.jsx`).
 While you work (`make dev`) four words stand low in a corner of every page, `Studies`, `Playground`, `Board` and `Tasks`: the ways there. The number of what waits for the owner stands at `Board`. The heads of `/playground`, `/board` and `/tasks` lead to one another by the same three words (`src/studies/toolWays.js`, `playground/tools/ToolLinks.jsx`).
 
 - **The panel:** Studies opens it: one line for everything that can be changed on this page, in the page's order and in
@@ -225,6 +226,8 @@ the owner says what they think of them.
   pictures in the midst of that way, where they differ in how they move. `node src/board/stills.js <name>` takes the board’s small pictures anew.
 - **Each version stands in a window of its own**, as wide as the real one and made small: `vw` and media queries are the page's,
   and a mistake in one shows there and nowhere else.
+- **A whole page is read at full size:** a piece with `wide: 'page'` and `screen: true`, and no `shows`, has “Full page” beside the screens, `?room=full`: it lies over the whole
+  window, and a small bar (or the arrow keys) goes from version to version in the same state, at the same place of the page. Esc closes it.
 - **The address says what is on show** (`src/playground/tools/look.js`), for a link or a screenshot:
   `/playground/button?version=text&state=pressed&on=night`, `?room=phone` (`tablet`, `laptop`, `all`, or a width: `560`),
   `?way=near.pressed&speed=0.1`, stopped in the middle, `&speed=0&at=0.4`; `?tools=0` is the piece alone. Speed reaches CSS and `el.animate()`; what a script draws by the clock, and

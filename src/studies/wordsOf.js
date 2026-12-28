@@ -1,4 +1,5 @@
 import talk from '#components/talks/talk.js?raw';
+import article from './article/article.js?raw';
 import talks from '#sections/Talks/talks.js?raw';
 import designs from './designs.js?raw';
 
@@ -35,7 +36,7 @@ function readComments(text) {
 }
 
 const STUDIED = readComments(designs.slice(designs.indexOf('export const STUDIES')));
-const PICKED = { talks: readComments(talks), talk: readComments(talk) };
+const PICKED = { talks: readComments(talks), talk: readComments(talk), article: readComments(article) };
 
 /** What is said of a design. path: [kind], or [kind, part] */
 export function wordsOf(path = [], name) {

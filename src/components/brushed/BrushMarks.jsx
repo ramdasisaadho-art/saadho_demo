@@ -15,7 +15,7 @@ const KINDS = {
   half: { from: -0.36, to: 0.22, before: 0.18, after: 0.6, low: 0.04 },
   clay: { from: -0.86, to: 0.3, before: 0.22, after: 0.7 },
   dip: { from: -0.86, to: 0.3, before: 0.22, after: 0.7, dry: [0, 0.95], dries: true },
-  line: { from: 0.13, to: 0.33, before: 0.06, after: 0.3, dry: [0, 0.2], low: 0.14 },
+  line: { from: 0.14, to: 0.31, before: 0.08, after: 0.4, dry: [0.05, 0.5], low: 0.1 },
   large: { from: -0.88, to: 0.32, before: 0.24, after: 0.8 },
   title: { from: -0.24, to: 0.16, before: 0.1, after: 0.5, low: 0.04 },
   last: { from: -0.88, to: 0.32, before: 0.24, after: 0.8, runsOut: true },
@@ -52,13 +52,17 @@ function linesOf(el, style) {
   return lines;
 }
 
+/** A number of its own for every sentence, so that each has strokes of its own, and the same ones each time. */
+const seedOf = (words) => [...words].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)) % 65521, 7);
+
 /** The strokes of one mark, a line each, as they lie in the layer (`at`, its box). */
-function strokesOf(el, kind, seed, at) {
+function strokesOf(el, kind, at) {
   const style = getComputedStyle(el);
   const size = parseFloat(style.fontSize);
   const { from, to, before, after, dry, dries, low = 0, runsOut } = KINDS[kind];
   const down = el.closest(':lang(hi)') ? low : 0;
   const lines = linesOf(el, style);
+  const seed = seedOf(el.textContent);
   return lines.map(({ left, right, foot }, i) => {
     const isLast = i === lines.length - 1;
     const x = left - at.left - size * before;
@@ -107,7 +111,10 @@ export function BrushMarks({ kind = 'full', marks, laid }) {
     const found = marks ? [...ground.querySelectorAll(marks)] : [ground];
     const draw = () => {
       const at = layer.current?.getBoundingClientRect();
-      if (at) setDrawn(found.map((el, i) => ({ kind: el.dataset.brush ?? kind, strokes: strokesOf(el, el.dataset.brush ?? kind, i, at) })));
+      if (at) setDrawn(found.map((el) => {
+        const how = el.dataset.brush ?? kind;
+        return { how, strokes: strokesOf(el, how, at) };
+      }));
     };
     // (again when its height changes too: a photo has come, the letters are there)
     const watch = new ResizeObserver(draw);
@@ -131,7 +138,7 @@ export function BrushMarks({ kind = 'full', marks, laid }) {
 
   return (
     <div ref={layer} className="brush-marks" aria-hidden="true">
-      {drawn.map(({ kind: how, strokes }, i) =>
+      {drawn.map(({ how, strokes }, i) =>
         strokes.map(({ x, y, width, height, paint, gold }, line) => (
           <svg
             key={`${i}.${line}`}

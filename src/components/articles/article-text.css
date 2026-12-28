@@ -1,4 +1,4 @@
-/* What an article says (pages/articles/[slug].astro): one column, in the page's own body. It is Markdown, whose parts have no class: each
+/* What an article says (ArticlePage.astro): one column, in the page's own body. It is Markdown, whose parts have no class: each
    takes its role's tokens here (styles/README.md) */
 .article-text {
   /* The roles as they are for long reading (tokens.css, Type) */

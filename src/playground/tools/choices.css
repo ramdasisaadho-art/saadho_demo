@@ -60,6 +60,31 @@
   stroke-width: 1.2;
 }
 
+/* The way to the full page (ScreenChoice.jsx): beside the dish, and the first thing one sees there */
+.full-way {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--step);
+  padding-inline: 14px 16px;
+  border-radius: var(--r-pill);
+  background: var(--clay-600);
+  color: var(--on-dark);
+  transition: background-color var(--dur-quick) var(--ease-tone);
+}
+
+.full-way:hover {
+  background: var(--clay-700);
+}
+
+.full-way__sign {
+  width: 13px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}
+
 .pills__radio {
   position: absolute;
   inset: 0;

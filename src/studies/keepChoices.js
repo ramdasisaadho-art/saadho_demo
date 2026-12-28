@@ -3,15 +3,17 @@ import { onStudyPage } from './place.js';
 
 /*
   What goes along as one follows a link from a study page.
-    From talk to talk: all that is chosen, so that a design can be tried by going on. What the address says of the one talk (a moment,
+    From talk to talk, and from article to article: all that is chosen, so that a design can be tried by going on. What the address says of the one talk (a moment,
     what was searched for) stays behind.
     To any other page that has a study: the icon set, for it is one across the site. With the site's own set, links are as they are.
 */
 
-const TALK = /^\/study\/talks\/[^/]+$/;
+/** Lists whose items have a study each. */
+const ITEM = /^\/study\/(talks|articles)\/[^/]+$/;
+const listOf = (path) => ITEM.exec(path)?.[1];
 const OF_THE_TALK = ['t', 'q', 'play'];
 
-/** Where a link leads with what is to go along, or nothing where it leads as it says.  pages: the addresses that have a study, besides the talks' own */
+/** Where a link leads with what is to go along, or nothing where it leads as it says.  pages: the addresses that have a study, besides the talks' and the articles' own */
 function onward(link, pages) {
   const url = new URL(link.href);
   const here = window.location;
@@ -21,11 +23,12 @@ function onward(link, pages) {
 
   const set = setNamed(chosen.get('icons')).name;
   const path = url.pathname.replace(/^\/study(?=\/)/, '').replace(/(.)\/$/, '$1');
-  if (set !== OWN_SET && (pages.includes(path) || path.startsWith('/talks/'))) {
+  if (set !== OWN_SET && (pages.includes(path) || /^\/(talks|articles)\//.test(path))) {
     url.pathname = `/study${path}`;
     add('icons', set);
   }
-  if (TALK.test(url.pathname) && here.pathname.startsWith('/study/talks')) {
+  const list = listOf(url.pathname);
+  if (list && here.pathname.startsWith(`/study/${list}`)) {
     for (const [key, value] of chosen) if (!OF_THE_TALK.includes(key)) add(key, value);
   }
   return url.href === link.href ? undefined : url.href;
