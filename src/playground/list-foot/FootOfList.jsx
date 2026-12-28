@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
-import paintingUrl from '#assets/paintings/footer-painting.svg?url';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { TalksContext } from '#components/talks/TalksContext.js';
+import { FooterScene } from '#footer/FooterScene.jsx';
 import '#footer/painted-footer.css';
 import { ms } from '#lib/motion.js';
 import { say, timeInWords } from '#lib/talks/tell.js';
@@ -59,7 +59,7 @@ export function FootOfList({ Foot, comes = false, isComing = false, of, from, sh
           </p>
         </div>
         <div className="painted-footer foot-of-list__footer" aria-hidden="true">
-          <img className="painted-footer__scene" src={paintingUrl} width="3600" height="1049" alt="" />
+          <FooterScene />
         </div>
       </div>
     </TalksContext.Provider>
