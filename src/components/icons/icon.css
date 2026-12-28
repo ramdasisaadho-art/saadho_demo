@@ -1,0 +1,65 @@
+/* An icon (Icon.jsx). What it is drawn with, and how it moves: iconSet.js.
+   The ground an icon lies on may give it another gold or clay: --icon-gold, --icon-clay */
+.icon {
+  display: block;
+  flex: none;
+  overflow: visible;
+  fill: currentcolor;
+  fill-rule: evenodd;
+}
+
+/* The sheet all icons are drawn from (IconSheet.jsx). Not display: none, or its paints would be gone too */
+.icon-sheet {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* How full what is kept is painted (brushDrawings.js, ribbon): 0 or 1, on the icon or round it */
+@property --icon-filled { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+/* While it moves its strokes stand here themselves (moveIcon.js) */
+.icon[data-moving] > use {
+  display: none;
+}
+
+.icon [data-stroke] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- How large each kind is where nobody says otherwise ---------- */
+
+/* The small signs of the tools (PenIcon) */
+.pen-icon {
+  width: var(--pen, 20px);
+  height: var(--pen, 20px);
+}
+
+/* An arrow, beside a word; and beside a small one */
+.icon-arrow {
+  width: 18px;
+  height: 12px;
+}
+
+.icon-arrow--sm {
+  width: 15px;
+  height: 10px;
+}
+
+/* A door has more room round it than its words need */
+.icon-signout {
+  width: 21px;
+  height: 21px;
+  margin: -3px -2px -3px -3px;
+}
+
+/* Beside the first line of a question; over the invitation to ask one */
+.icon-question {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-invitation {
+  width: 36px;
+  height: 36px;
+}

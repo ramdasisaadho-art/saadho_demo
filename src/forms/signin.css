@@ -113,8 +113,8 @@
   justify-content: space-between;
 }
 
-/* .t-meta .t-strong. It answers as the site's quiet links do (more-link.css): the brush arrow
-   leans on and the clay deepens; a press steps the arrow further */
+/* .t-meta .t-strong. It answers as the site's quiet links do (more-link.css): the arrow's
+   strokes move and the clay deepens */
 .signin__link {
   display: inline-flex;
   align-items: center;
@@ -131,16 +131,11 @@
 
 @media (hover: hover) {
   .signin__link:hover {
-    --lean: 1;
     color: var(--clay-700);
   }
 }
 
-.signin__link:active {
-  --push: 1;
-}
-
-/* ---------- Signed in: a thin clay circle and check draw themselves ---------- */
+/* ---------- Signed in: a thin clay circle draws itself, and the brush ticks it off ---------- */
 
 .signin--done {
   flex-direction: row;
@@ -152,30 +147,41 @@
 }
 
 .signin__check {
+  --pen: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
   width: 40px;
   height: 40px;
-  flex: none;
-  fill: none;
-  stroke: var(--clay-600);
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--clay-600);
 }
 
-.signin__check circle {
+.signin__check > * {
+  grid-area: 1 / 1;
+}
+
+.signin__circle {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
   stroke-width: 1;
   stroke-dasharray: 1 1.1;
   stroke-dashoffset: 1.02;
   opacity: 0.55;
-  transform: rotate(-90deg);
-  transform-origin: center;
+  rotate: -90deg;
   animation: signin-draw var(--dur-bloom) var(--ease-unfold) 80ms forwards;
 }
 
-.signin__check path {
-  stroke-width: 1.5;
-  stroke-dasharray: 1 1.1;
-  stroke-dashoffset: 1.02;
-  animation: signin-draw var(--dur-slow) var(--ease-unfold) 520ms forwards;
+/* The way the brush goes */
+.signin__check > .pen-icon {
+  clip-path: inset(-20% 100% -20% -20%);
+  animation: signin-tick var(--dur-slow) var(--ease-unfold) 520ms forwards;
+}
+
+@keyframes signin-tick {
+  to {
+    clip-path: inset(-20%);
+  }
 }
 
 @keyframes signin-draw {
@@ -193,9 +199,10 @@
   .signin--enter > *,
   .signin__swap,
   .signin__hint,
-  .signin__check circle,
-  .signin__check path {
+  .signin__circle,
+  .signin__check > .pen-icon {
     animation: none;
     stroke-dashoffset: 0;
+    clip-path: none;
   }
 }

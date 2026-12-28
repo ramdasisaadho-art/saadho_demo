@@ -30,11 +30,7 @@
 
 @media (hover: hover) {
   .door-button:hover {
-    --lean: 1;
     color: var(--clay-700);
   }
 }
 
-.door-button:active {
-  --push: 1;
-}

@@ -1,6 +1,5 @@
 import { cx } from '#lib/cx.js';
 import { BrandIcon } from './BrandIcon.jsx';
-import { withIconDesign } from './iconDesign.jsx';
 import './brand-sign.css';
 
 /**
@@ -9,9 +8,9 @@ import './brand-sign.css';
  * name:   BrandIcon's
  * ground: ring, a thin line on the bare paper (the footer) | disc, gold (the share menu). Lit, both look alike
  */
-export const BrandSign = withIconDesign(({ name, ground = 'ring', className }) => (
+export const BrandSign = ({ name, ground = 'ring', className }) => (
   <span className={cx('brand-sign', `brand-sign--${ground}`, className)}>
     <span className="brand-sign__drop" />
     <BrandIcon name={name} />
   </span>
-), ({ ground = 'ring', name }) => ground === 'ring' ? `social-${name}` : null);
+);

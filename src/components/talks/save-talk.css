@@ -1,12 +1,11 @@
-/* Save, on a talk's page (SaveTalk.jsx): filled once it is */
+/* Save, on a talk's page (SaveTalk.jsx): painted full once it is (--icon-filled: icons/icon.css) */
 .save-talk .pen-icon {
-  fill: transparent;
   transition:
-    fill var(--dur-slow) var(--ease-tone),
+    --icon-filled var(--dur-slow) var(--ease-tone),
     translate var(--dur-release) var(--ease),
     scale var(--dur-release) var(--ease);
 }
 
 .save-talk[aria-pressed='true'] .pen-icon {
-  fill: currentColor;
+  --icon-filled: 1;
 }

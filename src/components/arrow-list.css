@@ -1,8 +1,7 @@
 /* Rows of pages in the light serif voice (.t-statement-s, or -xs when small: ArrowList.jsx),
    as designed in saadho-animations/header, at the site's own pace.
    Hovering a row, in one movement: the other rows step back; yours leans in a little and
-   turns clay as its arrow is drawn on, the shaft reaching out and the head landing as the
-   colour arrives. Leaving, it all lets go together. Pressing sinks the words and deepens
+   turns clay as its arrow comes up beside it, the shaft reaching out (iconSet.js, forward). Leaving, it all lets go together. Pressing sinks the words and deepens
    them, and the arrow steps on. */
 
 .arrow-list a {
@@ -28,25 +27,11 @@
 
 .arrow-list .icon-arrow {
   color: var(--clay-600);
-}
-
-.arrow-list .icon-arrow .a-shaft {
-  transform: scaleX(0.001);
-  /* Out of sight once drawn back (a shaft pressed to a sliver still leaves a speck of clay) */
   opacity: 0;
-  transition:
-    transform var(--dur-release) var(--ease-calm),
-    scale var(--dur-release) var(--ease),
-    opacity 0s linear var(--dur-release);
-}
-
-.arrow-list .icon-arrow .a-head {
-  opacity: 0;
-  transform: translateX(calc(-4px * var(--motion)));
+  translate: calc(-4px * var(--motion)) 0;
   transition:
     opacity var(--dur-quick) var(--ease-tone),
-    transform var(--dur-release) var(--ease-calm),
-    translate var(--dur-release) var(--ease);
+    translate var(--dur-release) var(--ease-calm);
 }
 
 /* The other rows step back… */
@@ -54,7 +39,7 @@
   color: var(--ink-3);
 }
 
-/* …yours turns clay and leans in, and its arrow is drawn on */
+/* …yours turns clay and leans in, and its arrow comes */
 .arrow-list a:is(:hover, :focus-visible) {
   color: var(--clay-600);
 }
@@ -66,21 +51,12 @@
     scale var(--dur-release) var(--ease);
 }
 
-.arrow-list a:is(:hover, :focus-visible) .a-shaft {
-  transform: none;
+.arrow-list a:is(:hover, :focus-visible) .icon-arrow {
   opacity: 1;
+  translate: none;
   transition:
-    transform var(--dur-draw) var(--ease-calm),
-    scale var(--dur-release) var(--ease);
-}
-
-.arrow-list a:is(:hover, :focus-visible) .a-head {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-release) var(--ease-tone) var(--dur-quick),
-    transform var(--dur-draw) var(--ease-calm) var(--dur-quick),
-    translate var(--dur-release) var(--ease);
+    opacity var(--dur-release) var(--ease-tone),
+    translate var(--dur-draw) var(--ease-calm);
 }
 
 /* The page you're on: in clay, with a brush dot hung in the margin before it (so its words
@@ -117,19 +93,9 @@
     scale var(--press);
 }
 
-.arrow-list a:active .a-shaft {
-  scale: calc(1 + 0.18 * var(--motion)) 1;
-  transition:
-    transform var(--dur-draw) var(--ease-calm),
-    scale var(--press);
-}
-
-.arrow-list a:active .a-head {
+.arrow-list a:active .icon-arrow {
   translate: calc(2.5px * var(--motion)) 0;
-  transition:
-    opacity var(--dur-release) var(--ease-tone) var(--dur-quick),
-    transform var(--dur-draw) var(--ease-calm) var(--dur-quick),
-    translate var(--press);
+  transition: translate var(--press);
 }
 
 /* Hairlines between rows, like the lists on the page. A line rather than a border, so a
@@ -155,23 +121,4 @@
 .arrow-list--sm a {
   gap: 12px;
   min-height: 42px;
-}
-
-/* Reduced motion: nothing leans or steps (--motion); the arrow fades in whole beside the
-   row instead of being drawn */
-@media (prefers-reduced-motion: reduce) {
-  .arrow-list .icon-arrow {
-    opacity: 0;
-    transition: opacity var(--dur) var(--ease-tone);
-  }
-  .arrow-list a:is(:hover, :focus-visible) .icon-arrow {
-    opacity: 1;
-  }
-  .arrow-list .icon-arrow .a-shaft,
-  .arrow-list a:is(:hover, :focus-visible) .a-shaft {
-    transform: none;
-  }
-  .arrow-list .icon-arrow .a-head {
-    opacity: 1;
-  }
 }

@@ -68,7 +68,7 @@
 }
 
 /* The section's own page, over its pages: its name in small capitals, quiet, with the arrow
-   that says where it leads; clay as you reach for it, the arrow leaning on */
+   that says where it leads; clay as you reach for it, the arrow's strokes moving */
 .tab-tray__head {
   display: flex;
   align-items: center;
@@ -83,12 +83,10 @@
 }
 
 .tab-tray__head:is(:hover, :focus-visible) {
-  --lean: 1;
   color: var(--clay-600);
 }
 
 .tab-tray__head:active {
-  --push: 1;
   color: var(--clay-700);
 }
 

@@ -104,6 +104,8 @@ Imports use `#sections/…`, `#components/…`, `#lib/…`, `#assets/…` (packa
   hairline or a generic icon set where a brush version exists. A design names the marker (`flame`,
   `bead`); the page's `marks` say how it is drawn. The one exception is another brand's mark (WhatsApp, Facebook),
   which keeps its own true shape: `components/icons/BrandIcon.jsx`.
+- Which drawing stands for which icon, on every page, is one list: `components/icons/iconSet.js`. A component asks by what it is for
+  (`<PenIcon name="search" />`), and never draws a sign of its own; to change an icon, or the whole set, change that list.
 - Stateful behaviour lives in named hooks, documented at the top.
 - `block__element`, `block--variant`, `is-*` and `data-*` for state. Flat selectors. Join with `cx()`.
 

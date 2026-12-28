@@ -197,6 +197,11 @@
   --inks-turn: var(--dur-quick) var(--ease-tone);
 }
 
+/* The clay in an icon, too dark for the dark */
+:where([data-sky='violet'], [data-sky='night']) {
+  --icon-clay: var(--clay-lit);
+}
+
 /* Reduced motion: there is only day and night, and so each time the one gives way to the other */
 @media (prefers-reduced-motion: reduce) {
   :where([data-sky]) {
