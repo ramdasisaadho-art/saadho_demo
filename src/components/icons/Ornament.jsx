@@ -20,7 +20,7 @@ const ornamentOf = (svg) => {
 // The brush's ornaments, and the client's gold-leaf marks beside them, by name
 const DRAWINGS = { ...ORNAMENTS, ...GOLD_MARKS };
 
-/** Adds drawings, { name: its SVG as markup }: the studies'. */
+/** Adds drawings, { name: its SVG as markup }: those one section alone has (growth.js), and the studies'. */
 export function addDrawings(marks) {
   for (const [name, svg] of Object.entries(marks)) DRAWINGS[name] = ornamentOf(svg);
 }
