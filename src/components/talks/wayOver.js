@@ -54,6 +54,7 @@ const isInSight = (el) => {
   return bottom > px('--nav-h') && top < window.innerHeight;
 };
 
+const isTalksOwn = () => Boolean(document.querySelector('.talk-page'));
 const root = () => document.documentElement;
 /** This stays on the screen, and nothing covers it, as a theater does. */
 const stays = (el, at = el) => {
@@ -101,8 +102,13 @@ function leave({ viewTransition: over, activation }) {
 /** Come back to as it was left, its picture is where it was: the video goes back into it. */
 function comeBack({ viewTransition: over }) {
   unname();
-  if (!over || !pressed) return wake();
+  if (!over) return wake();
   hush(over);
+  if (!pressed) {
+    // Built anew for someone who comes back, the list is not yet as it was. (A talk's page has its own word on that: COMES)
+    if (!isTalksOwn()) over.skipTransition();
+    return;
+  }
   over.finished.then(wake, wake);
   const { from } = window.navigation?.activation ?? {};
   if (!from?.url || pathOf(from.url) !== pressed.to || !pressed.picture?.isConnected || !isInSight(pressed.picture)) {
@@ -116,7 +122,7 @@ function comeBack({ viewTransition: over }) {
 
 /** Watches this page being left for a talk's, and come back to; returns how to stop. For an effect. */
 export function watchTheWayOver() {
-  if (!isAgreed && !document.querySelector('.talk-page')) agree(AGREES);
+  if (!isAgreed && !isTalksOwn()) agree(AGREES);
   isAgreed = true;
   document.addEventListener('click', press);
   window.addEventListener('pageswap', leave);
