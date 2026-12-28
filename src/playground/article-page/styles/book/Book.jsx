@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import '#components/articles/article-text.css';
 import { ArticleNext } from '#components/articles/ArticleNext.jsx';
 import { ArticleTools } from '#components/articles/ArticleTools.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -6,39 +7,27 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
 import { useInView } from '#lib/hooks.js';
+import { QuoteSetIn } from '#studies/article/QuoteSetIn.jsx';
+import '#studies/article/between.css';
+import '#studies/article/headings-numbered.css';
+import '#studies/article/letters-book.css';
 import { Words } from '../../given/Words.jsx';
 import './book.css';
 
-/** The headings that are this book's chapters: those of the first kind of which there are several. A lone one is only a name. */
-const chaptersOf = (blocks) => ['heading', 'small-heading'].find((kind) => blocks.filter((block) => block.kind === kind).length > 1);
+/** The place that is kept over a name: its number stands in it (studies/article/headings-numbered.css). */
+const PLACE = '<span class="article-between" aria-hidden="true"></span>';
 
-function List({ items, isNumbered, start = 1 }) {
-  const Tag = isNumbered ? 'ol' : 'ul';
-  return (
-    <Tag className={cx('book__list', isNumbered && 'book__list--numbered')} style={{ counterReset: `book-item ${start - 1}` }}>
-      {items.map((html, i) => (
-        <li key={i} className="book__item">
-          {!isNumbered && <Ornament name="dot" className="book__dot" />}
-          <Words as="div" html={html} />
-        </li>
-      ))}
-    </Tag>
-  );
-}
-
-/** How each kind of block is drawn (given/blocksOf.js). opens: it is the first. */
+/** How each kind of block is drawn (given/blocksOf.js): as the article's own page has it, so that the studies' sheets set it. */
 const DRAWN = {
-  paragraph: ({ html, isStrong }) => <Words className={cx('book__paragraph', isStrong && 'book__paragraph--name')} html={html} />,
-  heading: ({ html, id, isChapter }) => <Words as="h2" id={id} className={cx('book__heading', isChapter ? 'book__chapter' : 'book__part')} html={html} />,
-  'small-heading': ({ html, id, isChapter }) => <Words as="h3" id={id} className={cx('book__heading', isChapter ? 'book__chapter' : 'book__thing')} html={html} />,
-  quotation: ({ html, name, opens }) => (
-    <figure className={cx('book__quotation', opens && 'book__quotation--opens')}>
-      <Words as="blockquote" className="book__says" html={html} />
-      {name && <figcaption className="book__by">{name}</figcaption>}
-    </figure>
-  ),
-  verse: ({ html }) => <Words as="blockquote" className="book__verse" html={html} />,
-  list: List,
+  paragraph: ({ html, isStrong }) => <Words className={isStrong ? 'book__name-over' : undefined} html={html} />,
+  heading: ({ html, id }) => <Words as="h2" id={id} html={PLACE + html} />,
+  'small-heading': ({ html, id }) => <Words as="h3" id={id} html={PLACE + html} />,
+  quotation: ({ html, name }) => <QuoteSetIn name={name} className="article-text__quote"><Words as="div" html={html} /></QuoteSetIn>,
+  verse: ({ html }) => <Words as="blockquote" html={html} />,
+  list: ({ items, isNumbered, start }) => {
+    const Tag = isNumbered ? 'ol' : 'ul';
+    return <Tag start={isNumbered ? start : undefined}>{items.map((html, i) => <Words key={i} as="li" html={html} />)}</Tag>;
+  },
   photo: ({ photo, caption }) => (
     <figure className="book__picture">
       <span className="book__plate" style={{ '--book-shape': photo.width / photo.height }}><Photo photo={photo} sizes="min(80vw, 500px)" /></span>
@@ -60,13 +49,12 @@ function Signed({ blessing, name, lang }) {
   );
 }
 
-/** A small book: a pale sheet on sand, short lines, no gaps between paragraphs, and numbered chapters with white round them. */
+/** A small book: a pale sheet on sand. Its text is set by three studies of the article's page, whose choices it makes here: letters, headings and quotations (#studies/article). */
 export default function Book({ title, lang, photo, facts, blocks, parts, site }) {
-  const chapters = chaptersOf(blocks);
   const signature = blocks.find(({ kind }) => kind === 'signature');
   const text = blocks.filter(({ kind }) => kind !== 'signature');
   return (
-    <article className="book">
+    <article className="book" data-article-letters="book" data-article-headings="numbered">
       <div className="book__over" data-share-in>
         <a className="book__back t-meta" href={site.base}><ArrowIcon /> {site.words.article.back}</a>
         <ArticleTools {...site.tools} />
@@ -93,10 +81,10 @@ export default function Book({ title, lang, photo, facts, blocks, parts, site })
             </ol>
           </nav>
         )}
-        <div className="book__text" lang={lang}>
+        <div className={cx('book__text article-text t-body', lang === 'hi' && 't-hindi')} lang={lang}>
           {text.map(({ kind, ...block }, i) => {
             const Block = DRAWN[kind];
-            return <Block key={i} {...block} opens={i === 0} isChapter={kind === chapters} />;
+            return <Block key={i} {...block} />;
           })}
         </div>
         {signature && <Signed {...signature} lang={lang} />}

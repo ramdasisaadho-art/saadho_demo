@@ -1,0 +1,49 @@
+/* A quotation in the text's own size, set in (QuoteSetIn.jsx), in the red ink of old books */
+.quote-set-in {
+  margin-inline: 0;
+  padding-inline: var(--quote-sides, clamp(20px, 7vw, 40px));
+}
+
+.quote-set-in__says {
+  margin: 0;
+  color: var(--clay-700);
+}
+
+.quote-set-in__says p + p {
+  margin-top: 0.6em;
+}
+
+.quote-set-in__by {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+}
+
+/* (As sturdy as the Hindi round it: articles/article-text.css) */
+.quote-set-in:lang(hi) {
+  font-variation-settings: 'wght' var(--type-read-hindi-weight);
+}
+
+/* ---------- Its place in the text ----------
+   Of the text itself, or in the box an article's study has round each (study-article.css) */
+.article-text > .quote-set-in.article-text__quote,
+.article-text > .study-article__part:has(.quote-set-in) {
+  margin-block: 1.7em;
+}
+
+.article-text > .quote-set-in.article-text__quote:last-child,
+.article-text > .study-article__part:last-child:has(.quote-set-in) {
+  margin-bottom: 0;
+}
+
+/* Before the first word: as a motto stands */
+.article-text > .quote-set-in.article-text__quote:first-child,
+.article-text > .study-article__part:first-child:has(.quote-set-in) {
+  --quote-sides: 0px;
+  margin: 0 0 clamp(48px, 40px + 1.6vw, 60px) clamp(0px, 100% - 320px, 30%);
+}
+
+.article-text > :first-child .quote-set-in__says,
+.article-text > .quote-set-in:first-child > .quote-set-in__says {
+  font-size: 1.0625rem;
+}

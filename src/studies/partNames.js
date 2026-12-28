@@ -74,7 +74,7 @@ export const PARTS = {
     },
     'The text': {
       letters: { name: 'Letters' },
-      headings: { name: 'Small headings', about: 'Where an article has two kinds of headings, only the smaller ones change.' },
+      headings: { name: 'Small headings' },
       between: { name: 'Between the parts', about: 'After a quotation or a photo there is none: that is a pause already.' },
       start: { name: 'First paragraph' },
       quote: { name: 'Quotations' },
