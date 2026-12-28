@@ -1,0 +1,39 @@
+/* A quotation on one white stroke that isn't straight (QuoteStroke.jsx, ink/brushWays.js). The brush is as broad as the words need, and where it rises
+   or bends there is more room round them (quote-stroke.css) */
+.quote-stroke:is(.quote-stroke--down, .quote-stroke--rising, .quote-stroke--bow) {
+  --stroke-takes: 2.4s;
+  --says-at: 1.35s;
+  --in: max(0px, var(--before) + 4px - (100vw - 100% + var(--aside, 0px)) / 2);
+}
+
+.quote-stroke--down {
+  --stroke-goes: 180deg;
+  --over: 72px;
+  --under: 190px;
+  --before: calc(34px + var(--says, 100%) * 0.09);
+  --beyond: var(--before);
+}
+
+/* In shorter lines, so that the stroke is longer than it is broad */
+.quote-stroke--down > .painted__says {
+  max-width: 13em;
+}
+
+.quote-stroke--down > .quote-stroke__paint > .big-stroke__paint {
+  mask-size: 100% 300%;
+}
+
+.quote-stroke--rising {
+  --stroke-goes: 80deg;
+  /* (less steep under many lines, as in brushWays.js: --tall is how high the words are, as a share of their width) */
+  --rise: min(0.25, 0.09 / var(--tall, 0.36));
+  --over: calc(60px + var(--says, 100%) * var(--rise));
+  --under: calc(56px + var(--says, 100%) * var(--rise));
+  --before: clamp(44px, 10vw - 10px, 84px);
+}
+
+.quote-stroke--bow {
+  --over: calc(56px + var(--says, 100%) * 0.08);
+  --under: calc(56px + var(--says, 100%) * 0.12);
+  --before: clamp(44px, 10vw - 10px, 84px);
+}

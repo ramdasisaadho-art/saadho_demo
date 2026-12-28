@@ -1,12 +1,17 @@
-/* A quotation on one white stroke of a very large brush (QuoteStroke.jsx) */
+/* A quotation on one white stroke of a very large brush (QuoteStroke.jsx). From the words to the edge of the paint's box it is
+     --over, --under   above and below
+     --before          where the brush is set down
+     --beyond          where it runs dry (shorter after a few words: --end) */
 .quote-stroke {
+  --over: 60px;
+  --under: 54px;
   --before: clamp(20px, 8vw - 20px, 72px);
-  /* Where it runs dry, right of the words: the words leave it room, where the page has none beside its text (less, where that has a margin at its left: margin/margin.css) */
   --beyond: clamp(60px, 18vw, 210px);
   --says-at: 1.2s;
-  /* How far the words stand in from the text's edge, if they have to */
+  /* The words leave it room, where the page has none beside its text (less at the right, where that has a margin at its left: margin/margin.css).
+     --in: how far they stand in from the text's edge */
   --in: 0px;
-  padding: 60px max(0px, var(--beyond) + 8px - (100vw - 100% - var(--aside, 0px)) / 2) 54px var(--in);
+  padding: var(--over) max(0px, var(--beyond) + 8px - (100vw - 100% - var(--aside, 0px)) / 2) var(--under) var(--in);
 }
 
 .quote-stroke--flying {
@@ -15,40 +20,45 @@
 
 /* The arm's swing needs room over the words and under them */
 .quote-stroke--slanting {
-  padding-block: 84px 78px;
+  --over: 84px;
+  --under: 78px;
 }
 
-/* Where the page has little beside its text, the words step in, so that the round beginning is not under them */
+/* A solid one has its round beginning before the words, never under them */
 .quote-stroke--solid {
-  --in: max(0px, 42px - var(--before));
+  --before: clamp(44px, 8vw - 20px, 72px);
+  --in: max(0px, var(--before) + 4px - (100vw - 100% + var(--aside, 0px)) / 2);
 }
 
-/* It runs dry at the left, before the words */
+/* From right to left: it runs dry before the words */
 .quote-stroke--left {
-  --beyond: clamp(56px, 17vw, 200px);
+  --stroke-goes: 277deg;
+  --stroke-hidden: 0 0;
+  --stroke-seen: 100% 0;
+  --before: clamp(36px, 8vw - 20px, 72px);
+  --beyond: clamp(56px, 30vw - 72px, 240px);
   --in: max(0px, var(--beyond) + 8px - (100vw - 100% + var(--aside, 0px)) / 2);
   padding-right: max(0px, var(--before) + 8px - (100vw - 100% - var(--aside, 0px)) / 2);
 }
 
-/* As wide as the words are, and shorter after a few of them */
+/* As wide as the words are */
 .quote-stroke > .quote-stroke__paint {
   --end: min(var(--beyond), 60px + var(--says, 100%) * 0.4);
   inset-block: 0;
   left: calc(var(--in) - var(--before));
   width: calc(var(--before) + var(--says, 100% - var(--in)) + var(--end));
+  padding: var(--over) var(--end) var(--under) var(--before);
 }
 
 .quote-stroke--left > .quote-stroke__paint {
   left: calc(var(--in) - var(--end));
+  padding-inline: var(--end) var(--before);
 }
 
+/* The mark stands half on the paint's upper edge, over the first words */
 .quote-stroke > .quote-stroke__sign {
   position: absolute;
-  top: -12px;
+  top: calc(var(--over) - 72px);
   left: calc(var(--in) - 10px);
   margin: 0;
-}
-
-.quote-stroke--slanting > .quote-stroke__sign {
-  top: 12px;
 }

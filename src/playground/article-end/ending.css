@@ -1,0 +1,77 @@
+/* What every end here has (Ending.jsx). Each sets --tools-at, when Save and Share come, and may set --from, the way its words come */
+.ending {
+  /* The letters of the article's text, whose width it keeps (article-text.css) */
+  --type-body-size: var(--type-read-size);
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* Quieter than the words, and as clear as elsewhere once one is near them */
+.ending__tools {
+  --tools-rest: 0.76;
+}
+
+.ending__tools:is(:hover, :focus-within) {
+  --tools-rest: 1;
+}
+
+/* Devanagari hangs from its line, and has marks over and under it */
+.ending :lang(hi) {
+  --type-title-lh: var(--type-hindi-line-lh);
+  --type-title-track: 0;
+  --type-display-lh: var(--type-hindi-line-lh);
+  --type-display-track: 0;
+  --type-heading-lh: var(--type-hindi-line-lh);
+  --type-statement-l-lh: var(--type-hindi-line-lh);
+  --serif-axes: 'wght' var(--type-read-hindi-weight);
+}
+
+/* ---------- It comes ---------- */
+.ending__says {
+  display: block;
+  opacity: 0;
+  translate: var(--from, 0 calc(8px * var(--motion)));
+}
+
+.ending__tools {
+  opacity: 0;
+}
+
+.ending.is-here .ending__says {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--comes, 1.4s) var(--ease-tone) var(--at),
+    translate var(--comes, 1.4s) var(--ease-calm) var(--at);
+}
+
+.ending.is-here .ending__tools {
+  opacity: var(--tools-rest);
+  transition: opacity var(--dur-settle) var(--ease-tone) var(--tools-at);
+}
+
+/* (Near them it changes at once) */
+.ending.is-here .ending__tools:is(:hover, :focus-within) {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .ending .ending__says,
+  .ending.is-here .ending__says {
+    opacity: 1;
+    transition: none;
+  }
+
+  .ending .ending__tools {
+    opacity: var(--tools-rest);
+  }
+}
+
+/* Without script nothing says when, and it is there */
+@media (scripting: none) {
+  .ending .ending__says {
+    opacity: 1;
+    translate: none;
+  }
+}

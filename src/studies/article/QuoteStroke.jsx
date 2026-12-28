@@ -4,20 +4,25 @@ import { BigStroke, nthOf } from './ink/BigStroke.jsx';
 import { BrushSign } from './ink/BrushSign.jsx';
 import { Painted } from './ink/Painted.jsx';
 import './quote-stroke.css';
+import './quote-ways.css';
 
 /** How the brush is held (ink/bigBrush.js). */
 const FULL = { full: 0.9, lifts: 0.25 };
 const FLYING = { full: 0.56, wet: 0.6, lifts: 0.4 };
 const SLANTING = { full: 0.82, wet: 0.85, rises: 0.17, bends: 0.08, lifts: 0.35 };
-const SOLID = { ...FULL, full: 1, solid: true };
-/* A right hand that draws to the left leans the other way, and sinks a little */
-const SOLID_LEFT = { full: 1, lifts: 0.32, solid: true, leans: -1, rises: -0.04, bends: 0.03, seed: 64 };
+/* The solid ones: even under all the words */
+const SOLID = { full: 0.95, lifts: 0.25, solid: true };
+/* A right hand that draws to the left leans the other way, and sinks a little. (Every line begins where it runs dry: it is full until there) */
+const LEFT = { ...SOLID, full: 1.01, way: { back: true }, lifts: 0.3, leans: -1, rises: -0.04, bends: 0.03, seed: 64 };
+const DOWN = { way: { down: true, bow: 0.02 }, lifts: 0.12, solid: true };
+const RISING = { way: { rises: 0.22 }, lifts: 0.2, solid: true };
+const BOW = { way: { bow: 0.075, rises: 0.03 }, lifts: 0.2, solid: true };
 
 /**
  * The words on one white stroke of a very large brush, and a mark in clay where they begin, half on the paint.
- * look: what it is called in quote-stroke.css, if it has something of its own there;  brush, way: BigStroke's
+ * look: what it is called in quote-stroke.css and quote-ways.css, if it has something of its own there;  brush: BigStroke's
  */
-function Stroke({ look, brush, way = 'right', className, ...props }) {
+function Stroke({ look, brush, className, ...props }) {
   return (
     <Painted
       {...props}
@@ -25,7 +30,7 @@ function Stroke({ look, brush, way = 'right', className, ...props }) {
       size="t-statement-l"
       strokes={(isHere) => (
         <>
-          <BigStroke brush={brush} way={way} className="quote-stroke__paint" />
+          <BigStroke brush={brush} className="quote-stroke__paint" />
           <BrushSign drawn={isHere} waits={850} isSolid={brush.solid} className="quote-stroke__sign" />
         </>
       )}
@@ -37,16 +42,33 @@ function Stroke({ look, brush, way = 'right', className, ...props }) {
 export const QuoteSolid = (props) => <Stroke {...props} look="solid" brush={SOLID} />;
 
 /** The same brush, drawn from right to left: it is set down behind the last words, and leaves the paper before the first. */
-export const QuoteSolidLeft = (props) => <Stroke {...props} look="left" way="left" brush={SOLID_LEFT} />;
+export const QuoteSolidLeft = (props) => <Stroke {...props} look="left" brush={LEFT} />;
+
+/** A very broad brush pulled down the page: set down round over the words, dry under them. */
+export const QuoteDown = (props) => <Stroke {...props} look="down" brush={DOWN} />;
+
+/** From the lower left up to the right, as steeply as a hand goes up. */
+export const QuoteRising = (props) => <Stroke {...props} look="rising" brush={RISING} />;
+
+/** One wide, calm bow, as the arm swings from the shoulder. */
+export const QuoteBow = (props) => <Stroke {...props} look="bow" brush={BOW} />;
+
+/** One design after the other, down the quotations of a page. */
+function inTurn(designs) {
+  return function QuoteInTurn(props) {
+    const place = useRef(null);
+    const [nth, setNth] = useState(0);
+    useLayoutEffect(() => setNth(nthOf(place.current.firstChild)), []);
+    const Quote = designs[nth % designs.length];
+    return <div ref={place}><Quote {...props} /></div>;
+  };
+}
+
+/** To the right, in a bow, to the left, rising: no two that follow one another go the same way. */
+export const QuoteEveryWay = inTurn([QuoteSolid, QuoteBow, QuoteSolidLeft, QuoteRising]);
 
 /** One to the right, the next to the left, as a hand goes there and back down the page. */
-export function QuoteSolidAlternating(props) {
-  const place = useRef(null);
-  const [isBack, setBack] = useState(false);
-  useLayoutEffect(() => setBack(nthOf(place.current.firstChild) % 2 === 1), []);
-  const Quote = isBack ? QuoteSolidLeft : QuoteSolid;
-  return <div ref={place}><Quote {...props} /></div>;
-}
+export const QuoteSolidAlternating = inTurn([QuoteSolid, QuoteSolidLeft]);
 
 /** The brush is full, and runs dry only behind the words. */
 export const QuoteFull = (props) => <Stroke {...props} brush={FULL} />;
