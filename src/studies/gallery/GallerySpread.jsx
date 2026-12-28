@@ -35,7 +35,7 @@ import './gallery-spread.css';
 export function GallerySpread({ id, eyebrow, title, titleEm, intro, photos }) {
   const rows = useMemo(() => spreadRows(photos), [photos]);
   const items = useRef([]);
-  const { reached, from, still } = useArrivals(items);
+  const { reached, from, mark } = useArrivals(items);
   return (
     <Section id={id} surface="paper" column={false} className="gallery-spread">
       <div className="gallery-spread__frame">
@@ -57,7 +57,7 @@ export function GallerySpread({ id, eyebrow, title, titleEm, intro, photos }) {
                       i < reached && 'is-lit',
                     )}
                     style={{ '--i': i, '--row': r + 1, '--col': col, '--span': span, '--beside': beside, '--cover': span + (beside ?? 0), '--ratio': ratio }}
-                    data-arrived={still[i] ? 'still' : undefined}
+                    data-arrived={mark(i)}
                   >
                     <figure className="gallery-spread__figure">
                       <Photo className="gallery-spread__print" photo={photo} />

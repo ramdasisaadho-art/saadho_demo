@@ -30,7 +30,7 @@
   height: 24px;
   padding: 4px 9px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--shade) 62%, transparent);
+  background: var(--frost-dark);
   color: var(--cream-light);
   font-variant-numeric: tabular-nums;
   pointer-events: none;

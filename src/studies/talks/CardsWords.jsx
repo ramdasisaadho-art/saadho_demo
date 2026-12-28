@@ -67,10 +67,8 @@ export function CardsWords({ talks, lead, cell }) {
 }
 CardsWords.needsTexts = true;
 
-/* TODO(component, mid): the title with its month and “in Hindi”, and the “Details” button, are still/StillName.jsx and
-   still/StillTurn.jsx written by hand; playground/card-turns/Turning.jsx does the same, and its CSS shares 34 lines with
-   them. Use the two components in both, so that there is one title line and one “Details” among the cards that are tried.
-   */
+/* The title with its month, and “Details”, are written here and not taken from still/StillName and still/StillTurn:
+   they differ in their line (3px under the title, a 40px button), and the studies are meant to be tried apart. */
 function CardWords({ talk, large, soon, open, onTurn, placed, folds }) {
   const { words } = useTalksContext();
   const id = useId();

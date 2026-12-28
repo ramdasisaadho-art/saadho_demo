@@ -38,7 +38,7 @@ export function VersePrayer({ id, eyebrow, title, titleEm, lines, name, backdrop
     ref: (el) => (items.current[i] = el),
     className: cx(className, i < reached && 'is-reached'),
     style: { '--i': i, '--from': walk.from },
-    'data-arrived': walk.still[i] ? 'still' : undefined,
+    'data-arrived': walk.mark(i),
   });
   return (
     <Section id={id} surface="dawn" column={false} foot={backdrop} className="verse-prayer">

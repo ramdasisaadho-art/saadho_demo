@@ -1,0 +1,30 @@
+/* The words that open a Related study (RelatedWords.jsx). A study's own rule for the same part comes after these. */
+
+/* The head runs on into the line under it, so the words read as one passage */
+.related-words__head {
+  margin-bottom: 0;
+}
+
+/* The line that stands out: the clay capitals of a label, on a line of its own */
+.related-words__note {
+  margin-top: var(--section-item-gap);
+  color: var(--section-accent);
+}
+
+.related-words__body {
+  margin-top: var(--section-text-gap);
+  color: var(--section-ink);
+}
+
+.related-words__body > * + * {
+  margin-top: var(--section-para-gap);
+}
+
+/* How the lines break is the one thing that differs; a study that breaks them otherwise says so */
+:where(.related-words__note) {
+  text-wrap: balance;
+}
+
+:where(.related-words__body) {
+  text-wrap: pretty;
+}

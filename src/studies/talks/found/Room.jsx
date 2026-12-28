@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { Film } from '#components/talks/Film.jsx';
 import { TalkStill } from '#components/talks/TalkStill.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { ms, prefersReducedMotion, token } from '#lib/motion.js';
@@ -58,12 +59,9 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, sho
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The page's address changes under it, by Back or by a subject that is pressed here: then the room goes with it
-  const gone = useRef(closed);
+  const goes = useEffectEvent(closed);
   useEffect(() => {
-    gone.current = closed;
-  });
-  useEffect(() => {
-    const go = () => gone.current();
+    const go = () => goes();
     window.addEventListener('popstate', go);
     return () => window.removeEventListener('popstate', go);
   }, []);
@@ -159,7 +157,7 @@ export function Room({ answer: { list, asked, total }, talk, first, stillOf, sho
 function InRoom({ hit, talk, asked, plays, from, before }) {
   const finds = useFinds(hit, talk, asked);
   const { film, ...found } = useFoundFilm(talk, finds, { isRead: true });
-  const isApart = useMediaQuery('(min-width: 700px)') && hasFinds(finds);
+  const isApart = !useMediaQuery(ONE_COLUMN) && hasFinds(finds);
   const place = useRef(null);
   // In the press itself, as Safari asks of a film with sound
   useLayoutEffect(() => {

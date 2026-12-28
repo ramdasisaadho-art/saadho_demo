@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ONE_COLUMN } from '#lib/breakpoints.js';
 import { useMediaQuery } from '#lib/hooks.js';
 
-/** Where they stand one under the other (next-light.css). */
-const STACKED = '(max-width: 699px)';
 /** A line across the middle of the screen: what is on it has the light, one at a time. */
 const MIDDLE = '-49.9% 0px -49.9% 0px';
 
@@ -15,7 +14,7 @@ const MIDDLE = '-49.9% 0px -49.9% 0px';
 export function useLit(row, rest) {
   const [touched, setTouched] = useState(null);
   const [passed, setPassed] = useState(null);
-  const isStacked = useMediaQuery(STACKED);
+  const isStacked = useMediaQuery(ONE_COLUMN);
   useEffect(() => {
     if (!isStacked) return;
     const all = [...row.current.children];

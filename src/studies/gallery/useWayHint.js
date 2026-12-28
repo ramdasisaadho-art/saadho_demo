@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
 
 /**
- * Which way the later window gallery's controls are pointing the reader (GalleryWindowLater),
- * for the stage's `hint` (WindowStage): Earlier (-1) or Later (1) while it is under a mouse,
+ * Which way a window gallery's controls are pointing the reader (GalleryWindowLater, GalleryWindowLegend),
+ * for the stage's `hint` (WindowStage): back (-1) or on (1) while one is under a mouse,
  * or else while it has the keyboard's focus; none at a way's end, where it goes nowhere. A tap,
  * or a click's own focus, is neither, so touch and a mouse's press leave no hint behind.
  *

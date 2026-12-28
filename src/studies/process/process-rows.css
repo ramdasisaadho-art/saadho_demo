@@ -1,5 +1,3 @@
-/* TODO(style, mid): 41 declarations equal studies/process/process-ledger.css (the rule's `left`/`width`/`height`/`translate`, the centred `__note` with `max-width: var(--measure)`
-   which process-sentence.css has too). Put them in `studies/process/process-shared.css` and keep in each study only its own look. */
 /* Process as quiet rows (ProcessRows.jsx): the steps' words on the sand, a stroke of the brush
    between one step and the next only, the flame before the outcome's label. Each step's name
    over its words on a phone; beside them with room, the names in one column down the page
@@ -67,21 +65,6 @@
   padding-bottom: 0;
 }
 
-/* The stroke over a row after the first, across it and a little past, ruled as it is reached */
-.process-rows__rule {
-  --delay: var(--wait);
-  --ornament-paint: var(--rule-pass);
-  position: absolute;
-  top: 0;
-  left: calc(-1 * var(--rule-over));
-  width: calc(100% + 2 * var(--rule-over));
-  /* The page's reset holds images to their box; a stretched stroke is as wide as the row */
-  max-width: none;
-  height: var(--rule-h);
-  translate: 0 -50%;
-  color: var(--rule-ink);
-}
-
 .process-rows__name {
   grid-area: name;
 }
@@ -128,14 +111,6 @@
   height: var(--icon-h);
   margin-bottom: var(--section-text-gap);
   mix-blend-mode: multiply;
-}
-
-.process-rows__note {
-  max-width: var(--measure);
-  margin: var(--section-item-gap) auto 0;
-  color: var(--section-ink-2);
-  text-align: center;
-  text-wrap: balance;
 }
 
 /* ---------- With room: the name beside the words ----------

@@ -47,24 +47,10 @@
   max-width: var(--measure);
 }
 
-/* The head runs on into the line under it, so the words read as one passage */
-.related-portrait__head {
-  margin-bottom: 0;
-}
-
-/* The line that stands out: the clay capitals of a label, on a line of its own */
-.related-portrait__note {
-  margin-top: var(--section-item-gap);
-  color: var(--section-accent);
-}
-
+/* The lines break as they fall: RelatedWords sets the line that stands out balanced and the paragraphs pretty */
+.related-portrait__note,
 .related-portrait__body {
-  margin-top: var(--section-text-gap);
-  color: var(--section-ink);
-}
-
-.related-portrait__body > * + * {
-  margin-top: var(--section-para-gap);
+  text-wrap: wrap;
 }
 
 /* ---------- The page it points to ----------

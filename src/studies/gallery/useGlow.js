@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { afterTransitions } from '#lib/motion.js';
+import { afterTransitions, onceDone } from '#lib/motion.js';
 
 /**
  * The washes of light a glow gallery's night holds (GalleryGlow): one of the photo the row
@@ -29,13 +29,7 @@ export function useGlow(rest) {
   const gone = passing ? washes[0].key : null;
   useEffect(() => {
     if (gone == null) return;
-    let live = true;
-    afterTransitions(leaving.current, (t) => t.transitionProperty === 'opacity').then(
-      () => live && setWashes((ws) => ws.filter((w) => w.key !== gone)),
-    );
-    return () => {
-      live = false;
-    };
+    return onceDone(afterTransitions(leaving.current, (t) => t.transitionProperty === 'opacity'), () => setWashes((ws) => ws.filter((w) => w.key !== gone)));
   }, [gone]);
 
   return { washes, leaving };

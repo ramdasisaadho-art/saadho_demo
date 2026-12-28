@@ -117,3 +117,19 @@
     display: inline;
   }
 }
+
+/* The years' panel, under the strip's row */
+.staying-bar .years-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 12px;
+  left: 12px;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+@media (max-width: 379px) {
+  .staying-bar .more-years__here .pen-icon {
+    display: none;
+  }
+}

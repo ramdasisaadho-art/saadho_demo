@@ -6,15 +6,13 @@ import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { useWalk } from '#sections/Steps/useWalk.js';
 import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
+import { StepWords } from './StepWords.jsx';
+import './process-shared.css';
 import './process-ledger.css';
 
 /** A step's number as a fine book sets its chapters', two figures to a place: 01, 02 */
 const numeralOf = (i) => String(i + 1).padStart(2, '0');
 
-/* TODO(component, low): a step's words with the figure in them (`(s.text || s.figure) && …`) are written in this,
-   ProcessRows, ProcessPath and ProcessSentence as in sections/Process/ProcessLine.jsx. Make StepWords.jsx in
-   sections/Process for all five. These four also draw `note` by hand after <SectionCta>, which takes it (`<SectionCta
-   cta={cta} note={note} />`). */
 /**
  * Process as a ledger, as a fine book's contents or a reservation page at Aman or Aesop sets
  * its steps: calm rows on the sand between strokes of the brush laid across the page, each
@@ -45,7 +43,7 @@ export function ProcessLedger({ id, eyebrow, title, titleEm, intro, steps, cta, 
                 className={cx('process-ledger__row', i === last && 'process-ledger__row--outcome', read && 'is-read')}
                 style={{ '--i': i }}
               >
-                <Ornament className="process-ledger__rule" name="rule-l" stretch drawn={read} />
+                <Ornament className="process-rule" name="rule-l" stretch drawn={read} />
                 <div className="process-ledger__figure" aria-hidden="true">
                   {s.icon ? (
                     <img className="process-ledger__icon" src={s.icon} alt="" decoding="async" />
@@ -57,21 +55,16 @@ export function ProcessLedger({ id, eyebrow, title, titleEm, intro, steps, cta, 
                   {s.label && <p className="process-ledger__label t-label">{s.label}</p>}
                   <h3 className="process-ledger__title t-heading">{s.title}</h3>
                 </div>
-                {(s.text || s.figure) && (
-                  <div className="process-ledger__text">
-                    {s.text && <p className="t-body">{s.text}</p>}
-                    {s.figure && <Figure figure={s.figure} />}
-                  </div>
-                )}
+                <StepWords step={s} Figure={Figure} className="process-ledger__text" />
               </li>
             );
           })}
         </ol>
         {/* The ledger's foot, ruled once the outcome over it is reached */}
-        <Ornament className="process-ledger__rule process-ledger__rule--foot" name="rule-l" stretch drawn={reached > last} />
+        <Ornament className="process-rule process-ledger__rule--foot" name="rule-l" stretch drawn={reached > last} />
       </div>
       {cta && <SectionCta cta={cta} />}
-      {note && <p className="process-ledger__note t-body-s">{note}</p>}
+      {note && <p className="process-note t-body-s">{note}</p>}
     </Section>
   );
 }

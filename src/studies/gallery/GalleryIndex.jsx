@@ -97,8 +97,8 @@ export function GalleryIndex({ id, eyebrow, title, titleEm, intro, photos }) {
     arriving.current[0] = el;
   }, []);
   const buttons = useRef([]);
-  const { reached, still: unseen } = useArrivals(arriving);
-  const arrival = { arrived: reached > 0, still: Boolean(unseen[0]) };
+  const { reached, still: unseen, mark } = useArrivals(arriving);
+  const arrival = { arrived: reached > 0, still: Boolean(unseen[0]), mark: mark(0) };
   const pages = useMemo(() => pagesOf(photos.length), [photos.length]);
   const { chosen, phase, choose, pointing, onKeyDown } = useIndexLight(photos.length, pages, arrival, stage, buttons);
   const { page, turn, turned, swipe } = useIndexPages(pages, chosen, choose);
@@ -191,7 +191,7 @@ export function GalleryIndex({ id, eyebrow, title, titleEm, intro, photos }) {
                               the dot put down as the section arrives (at once, unseen), its
                               colour changing with the light ever after */}
                           <span className={cx('gallery-index__mark', voice)} aria-hidden="true">
-                            <span className="gallery-index__dot" data-arrived={arrival.still ? 'still' : undefined}>
+                            <span className="gallery-index__dot" data-arrived={arrival.mark}>
                               <Ornament name="dot" drawn={!dark} />
                             </span>
                           </span>
