@@ -1,0 +1,74 @@
+/* A small flame, the blessing on its one side and the name on its other (FlameBetween.jsx) */
+.flame-between {
+  --tools-at: 2.5s;
+  margin-top: calc(var(--section-head-gap) * 1.5);
+}
+
+.flame-between__line {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.flame-between__line--both {
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.flame-between__line--both > .flame-between__blessing {
+  justify-self: end;
+  text-align: right;
+}
+
+.flame-between__line--both > .flame-between__name {
+  justify-self: start;
+}
+
+.flame-between__blessing {
+  color: var(--clay-700);
+}
+
+.flame-between__name {
+  color: var(--ink);
+}
+
+.flame-between__flame {
+  width: 34px;
+}
+
+/* It rises from its foot */
+.flame-between__sign {
+  opacity: 0;
+  clip-path: inset(100% -10px 0);
+}
+
+.flame-between.is-here .flame-between__sign {
+  opacity: 1;
+  clip-path: inset(-10px);
+  transition:
+    opacity 0.9s var(--ease-tone) 150ms,
+    clip-path 1.5s var(--ease-calm) 150ms;
+}
+
+.flame-between > .ending__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-head-gap);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .flame-between .flame-between__sign {
+    opacity: 1;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* Without script nothing says when, and it is there */
+@media (scripting: none) {
+  .flame-between__sign {
+    opacity: 1;
+    clip-path: none;
+  }
+}

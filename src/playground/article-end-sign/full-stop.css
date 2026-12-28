@@ -1,0 +1,48 @@
+/* One round touch, and the last words under it (FullStop.jsx) */
+@property --full-stop-spread {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -40%;
+}
+
+.full-stop {
+  --tools-at: 2.4s;
+  margin-top: calc(var(--section-head-gap) * 1.5);
+  text-align: center;
+}
+
+.full-stop__sign {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 22px;
+  /* It is pressed out from where the tip came down */
+  mask: radial-gradient(circle at 32% 30%, #000 var(--full-stop-spread), transparent calc(var(--full-stop-spread) + 40%));
+}
+
+.full-stop.is-here .full-stop__sign.is-painted {
+  --full-stop-spread: 100%;
+  transition: --full-stop-spread 1.1s var(--ease-calm) 150ms;
+}
+
+.full-stop__blessing {
+  color: var(--clay-700);
+}
+
+.full-stop__name {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.full-stop > .ending__tools {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--section-head-gap);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .full-stop__sign {
+    mask: none;
+  }
+}

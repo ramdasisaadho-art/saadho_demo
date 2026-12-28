@@ -1,0 +1,53 @@
+/* A small open circle, and the last words beside it (OpenTurn.jsx) */
+@property --open-turn-goes {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: -20deg;
+}
+
+.open-turn {
+  --tools-at: 2.6s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--section-text-gap) var(--section-flow-gap);
+  margin-top: calc(var(--section-head-gap) * 1.25);
+}
+
+.open-turn__signed {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.open-turn__sign {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  /* Its ink begins at the text's edge, not its box */
+  margin-left: -3px;
+  /* Round from where it was set down (SETS_OUT, signs.js, and a little before, for its round beginning; a conic gradient begins at twelve o'clock) */
+  mask: conic-gradient(from calc(90deg + 0.29 * 360deg), #000 var(--open-turn-goes), transparent calc(var(--open-turn-goes) + 20deg));
+}
+
+.open-turn.is-here .open-turn__sign.is-painted {
+  --open-turn-goes: 360deg;
+  transition: --open-turn-goes 1.9s var(--ease-calm) 150ms;
+}
+
+.open-turn__blessing {
+  color: var(--clay-700);
+}
+
+.open-turn__name {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .open-turn__sign {
+    mask: none;
+  }
+}

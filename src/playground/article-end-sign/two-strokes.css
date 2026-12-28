@@ -1,0 +1,53 @@
+/* The last words on one line, and two upright strokes after them (TwoStrokes.jsx) */
+.two-strokes {
+  --tools-at: 2.9s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--section-text-gap) var(--section-flow-gap);
+  margin-top: calc(var(--section-head-gap) * 1.25);
+}
+
+.two-strokes__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5em;
+}
+
+.two-strokes__blessing {
+  color: var(--clay-700);
+}
+
+.two-strokes__name {
+  color: var(--ink);
+}
+
+.two-strokes__sign {
+  display: flex;
+  margin-left: 6px;
+}
+
+.two-strokes__stroke {
+  width: 11px;
+  height: 42px;
+  clip-path: inset(0 0 100%);
+}
+
+/* From above down, one after the other */
+.two-strokes.is-here .two-strokes__stroke.is-painted {
+  clip-path: inset(0);
+  transition: clip-path 620ms var(--ease-calm) 1.4s;
+}
+
+.two-strokes.is-here .two-strokes__stroke.is-painted + .two-strokes__stroke {
+  transition-delay: 2.05s;
+}
+
+/* Reduced motion: they are there */
+@media (prefers-reduced-motion: reduce) {
+  .two-strokes .two-strokes__stroke {
+    clip-path: none;
+  }
+}
