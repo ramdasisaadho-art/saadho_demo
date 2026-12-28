@@ -1,6 +1,6 @@
 import { arrives } from '#components/arrive/arrives.js';
 import { IsLarge } from './card/BlogCard.jsx';
-import { CardSheet } from './card/CardSheet.jsx';
+import { CardBand } from './card/CardBand.jsx';
 import './articles-grid.css';
 
 /**
@@ -10,7 +10,7 @@ import './articles-grid.css';
  * isFirst: they begin the list; else they go on with it, and none is large
  * Card:    how one stands in it (card/BlogCard.jsx says what it is given). The page's card is the one named here
  */
-export function ArticlesGrid({ articles, words, isFirst = true, Card = CardSheet }) {
+export function ArticlesGrid({ articles, words, isFirst = true, Card = CardBand }) {
   const [large, others] = isFirst ? [articles[0], articles.slice(1)] : [null, articles];
   return (
     <div className="articles-grid">

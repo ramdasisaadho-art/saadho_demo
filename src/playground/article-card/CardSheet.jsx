@@ -1,4 +1,4 @@
-import { BlogCard, CardArrow, CardDay, CardPhoto, CardSubject, CardText, CardTitle } from './BlogCard.jsx';
+import { BlogCard, CardArrow, CardDay, CardPhoto, CardSubject, CardText, CardTitle } from '#sections/Articles/card/BlogCard.jsx';
 import './card-sheet.css';
 
 /** On a sheet of our lighter paper: photo, subject, title, one thought of it, and a foot under a line of the brush. */

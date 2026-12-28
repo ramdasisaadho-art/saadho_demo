@@ -1,4 +1,4 @@
-import { MiddleBand } from './MiddleBand.jsx';
+import { CardBand } from '#sections/Articles/card/CardBand.jsx';
 import { MiddleBeads } from './MiddleBeads.jsx';
 import { MiddleCards } from './MiddleCards.jsx';
 import { MiddleGrows } from './MiddleGrows.jsx';
@@ -24,6 +24,7 @@ export default {
     grows: 'Press the round sign on the lower edge: it draws the card down, and the points come out under the summary. The neighbours stay as they are; what is below moves down.',
     wide: 'A second page comes out from behind the card, over its neighbour; the last card in a row opens to the left. Nothing on the card itself moves. On a phone the page comes out below.',
   },
+  uses: { band: '/articles' },
   plays: ['closed', 'open'],
   on: ['paper'],
   wide: true,
@@ -36,7 +37,7 @@ export default {
   ways: [['closed', 'open'], ['open', 'closed']],
   versions: {
     beads: on(MiddleBeads),
-    band: on(MiddleBand),
+    band: on(CardBand),
     paper: on(MiddlePaper),
     grows: on(MiddleGrows),
     wide: on(MiddleWide, { oneAtATime: true }),

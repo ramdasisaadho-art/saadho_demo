@@ -8,6 +8,6 @@ export const articlesPage = strictObject("The articles' page", {
   language: words('The language', 'name all en hi'),
   count: words('How many there are', 'all some one someOn oneOn everything'),
   none: words('When nothing is found', 'words chosen hint'),
-  card: words('A card', 'minutes readOn'),
+  card: words('A card', 'minutes inShort close'),
   foot: words('The foot of the list', 'more shown coming began allOf came'),
 });

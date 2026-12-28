@@ -2,7 +2,7 @@ import { CardBeside } from './CardBeside.jsx';
 import { CardLikeVideo } from './CardLikeVideo.jsx';
 import { CardMiddle } from './CardMiddle.jsx';
 import { CardSand } from './CardSand.jsx';
-import { CardSheet } from '#sections/Articles/card/CardSheet.jsx';
+import { CardSheet } from './CardSheet.jsx';
 import { CardTall } from './CardTall.jsx';
 import { CardTinted } from './CardTinted.jsx';
 import { CardTitleFirst } from './CardTitleFirst.jsx';
@@ -33,7 +33,7 @@ export default {
     first: 'One reads first and sees the photo after. The photos stand on one line at the foot, however long the titles are, and a round arrow on each says that it opens.',
     tinted: 'The paper of each card takes its colour from its photo: sand from the lamplight, green from the garden. The colour grows deeper as the pointer comes.',
   },
-  uses: { sheet: '/articles' },
+  uses: {},
   plays: ['still to come', 'as it is'],
   on: ['paper'],
   wide: true,
