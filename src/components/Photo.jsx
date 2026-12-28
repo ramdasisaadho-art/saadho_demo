@@ -5,8 +5,9 @@ import './photo.css';
  * A photo, or a labelled placeholder that says which photo belongs here.
  * `photo` is a photo as photoNamed gives it (lib/images.js): its size (`width`,
  * `height`), when it has one, goes on the <img>, so the browser keeps its shape while it loads.
+ * eager: fetched with the page. fetchPriority: 'high' for the one a page is seen by.
  */
-export function Photo({ photo, className, style, eager = false }) {
+export function Photo({ photo, className, style, eager = false, fetchPriority }) {
   if (photo?.src) {
     return (
       <img
@@ -17,6 +18,7 @@ export function Photo({ photo, className, style, eager = false }) {
         height={photo.height}
         style={{ objectPosition: photo.position, ...style }}
         loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={fetchPriority}
         decoding="async"
       />
     );

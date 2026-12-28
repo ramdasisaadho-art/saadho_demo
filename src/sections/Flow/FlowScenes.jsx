@@ -129,7 +129,7 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
                 )}
                 {/* Its painting, lit as it comes into view. Fetched with the page, after what matters
                     first: small, and never late, however fast the reader comes back up to it */}
-                {m.backdrop && <NightPainting className="flow-scenes__scene" backdrop={m.backdrop} fetchPriority="low" />}
+                {m.backdrop && <NightPainting className="flow-scenes__scene" backdrop={m.backdrop} eager fetchPriority="low" />}
                 {m.photos.length > 0 && <Photos photos={m.photos} arrived={i < reached} mark={walk.mark(i)} />}
               </li>
             );
