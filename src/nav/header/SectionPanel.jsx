@@ -36,7 +36,7 @@ export function SectionPanel({ section, current, open, loadPhoto, onHeight, onNa
   }, [open, onHeight]);
   return (
     <div ref={box} className="nav__panel">
-      {photo && <BloomPhoto photo={photo} shown={open} load={loadPhoto || open} className="nav__panel-media" fetchPriority="low" />}
+      {photo && <BloomPhoto photo={photo} sizes="max(62vw, 48rem)" shown={open} load={loadPhoto || open} className="nav__panel-media" fetchPriority="low" />}
       <div className="container nav__panel-inner">
         <ArrowList
           groups={groups}
