@@ -1,0 +1,20 @@
+/* What comes after a page's words, as rows that open (NextRows.jsx). The page says how wide its words are, --words-w, and what room lies
+   between its parts, --part-space */
+.next-rows {
+  container-type: inline-size;
+  /* On the words' edge */
+  width: var(--words-w);
+  margin: var(--part-space) auto 0;
+}
+
+.next-rows__name {
+  margin-bottom: var(--section-title-gap);
+  color: var(--clay-600);
+}
+
+/* Easy to meet with a finger */
+.next-rows__onward {
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: 4px;
+}

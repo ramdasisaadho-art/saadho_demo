@@ -3,7 +3,7 @@
   --pen: 26px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: var(--short-side, center);
 }
 
 .short-question > .pen-icon {

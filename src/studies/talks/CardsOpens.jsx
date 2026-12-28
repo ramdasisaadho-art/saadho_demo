@@ -2,8 +2,8 @@ import { useMemo, useRef } from 'react';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { withFace } from '#lib/talks/faces.js';
 import { useColumns } from './useColumns.js';
-import { OpeningRow } from '#components/talks/rows/OpeningRow.jsx';
-import { useOpenTalks } from '#components/talks/rows/useOpenTalks.js';
+import { TalkOpening } from '#components/talks/rows/TalkOpening.jsx';
+import { useOpenRows } from '#components/rows/useOpenRows.js';
 import './cards-opens.css';
 
 /**
@@ -16,13 +16,13 @@ export function CardsOpens({ items: given, cell }) {
   const list = useRef(null);
   // The page's list comes without it: picked, each talk brings its own from the build
   const talks = useMemo(() => given.map(withFace), [given]);
-  const { open, turn } = useOpenTalks(talks);
+  const { open, turn } = useOpenRows(talks);
   useColumns(list);
   return (
     <div className="cards-opens">
       <TalkList className="cards-opens__list" ref={list} cell={cell}>
         {talks.map((talk, i) => (
-          <OpeningRow key={talk.id} talk={talk} open={open.has(talk.id)} soon={i < 2} onTurn={turn} />
+          <TalkOpening key={talk.id} talk={talk} open={open.has(talk.id)} soon={i < 2} onTurn={turn} />
         ))}
       </TalkList>
     </div>

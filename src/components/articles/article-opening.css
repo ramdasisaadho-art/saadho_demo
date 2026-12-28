@@ -1,0 +1,12 @@
+/* An article as a row that opens (ArticleOpening.jsx) */
+.article-opening__photo {
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+
+/* What it says in short lies on the row's edge, as all in it does */
+.article-opening__short {
+  --short-side: start;
+  max-width: var(--measure);
+  margin-block: 12px;
+}

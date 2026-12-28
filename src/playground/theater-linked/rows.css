@@ -1,4 +1,4 @@
-/* The linked talks as they stand on a talk's page (Rows.jsx; there: next-opens.css, talk-page.css) */
+/* The linked talks as they stand on a talk's page (Rows.jsx; there: rows/next-rows.css, talk-page.css) */
 .linked {
   --words-w: min(100%, 720px);
   --part-space: 32px;

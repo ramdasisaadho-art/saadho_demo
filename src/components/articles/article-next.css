@@ -1,18 +1,6 @@
 /* What comes after an article (ArticleNext.jsx) */
 .article-next {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: var(--section-y) var(--section-y-half);
-}
-
-.article-next__name {
-  margin-bottom: var(--section-head-gap);
-  text-align: center;
-}
-
-.article-next__all {
-  justify-self: center;
-  align-items: center;
-  min-height: var(--tap);
-  margin-top: var(--section-head-gap);
+  --words-w: min(100%, var(--measure));
+  --part-space: var(--section-y);
+  padding-bottom: var(--section-y-half);
 }

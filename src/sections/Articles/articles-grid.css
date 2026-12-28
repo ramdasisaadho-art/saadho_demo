@@ -37,12 +37,8 @@
 }
 
 @media (min-width: 700px) and (max-width: 999.98px) {
-  .articles-grid__others:not([data-even]) > :last-child:nth-child(odd) {
+  .articles-grid__others > :last-child:nth-child(odd) {
     grid-column: 2 / span 2;
-  }
-
-  .articles-grid__others[data-even] > :nth-child(3) {
-    display: none;
   }
 }
 
@@ -51,12 +47,12 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .articles-grid__others[data-columns='2']:not([data-even]) > :last-child:nth-child(odd),
-  .articles-grid__others[data-columns='3']:not([data-even]) > :nth-last-child(2):nth-child(3n + 1) {
+  .articles-grid__others[data-columns='2'] > :last-child:nth-child(odd),
+  .articles-grid__others[data-columns='3'] > :nth-last-child(2):nth-child(3n + 1) {
     grid-column: 2 / span 2;
   }
 
-  .articles-grid__others[data-columns='3']:not([data-even]) > :last-child:nth-child(3n + 1) {
+  .articles-grid__others[data-columns='3'] > :last-child:nth-child(3n + 1) {
     grid-column: 3 / span 2;
   }
 }

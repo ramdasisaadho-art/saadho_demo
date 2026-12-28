@@ -1,5 +1,6 @@
 /* What an open card says (ShortText.jsx): its parts come one after the other, and the way in last (way-in.css). They go together.
-     --i          a part's place in the order;  --first, --between: when the first comes after the press, and how long after it each next */
+     --i          a part's place in the order;  --first, --between: when the first comes after the press, and how long after it each next
+     --short-side the side it stands on, if not in the middle (start) */
 .short {
   --first: 220ms;
   --between: 130ms;

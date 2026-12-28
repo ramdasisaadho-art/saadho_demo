@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { settle } from '#components/talks/rows/settle.js';
+import { settle } from '#components/rows/settle.js';
 
 /**
  * One find of a list is open at a time, and its card makes room for it where it stands (settle.js, which says how a

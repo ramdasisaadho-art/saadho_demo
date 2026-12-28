@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { beforeStepIn, theaterNow } from '../theater/step.js';
+import { beforeStepIn, theaterNow } from '#components/talks/theater/step.js';
 
 /**
- * Which talks are open: { open: a Set of their ids, turn(id) }. Kept with the page's step in the browser's
- * history as it is left, so coming back from a talk finds them open, at the height the reader's place
+ * Which rows of a list are open (OpeningRow.jsx), or cards: { open: a Set of their ids, turn(id) }. Kept with the page's step in the browser's
+ * history as it is left, so coming back from one's page finds them open, at the height the reader's place
  * was measured by (lib/keptPlace.js); a visit begins with none.
- * talks: those of this list; there may be others beside it (a year's each), which say their own
+ * rows: those of this list, each with its `id`; there may be others beside it (a year's each), which say their own
  */
-export function useOpenTalks(talks) {
+export function useOpenRows(rows) {
   const [open, setOpen] = useState(() => new Set());
 
   useLayoutEffect(() => {
@@ -22,7 +22,7 @@ export function useOpenTalks(talks) {
       // The step of a theater over this page is its talk's
       if (theaterNow()) return;
       const { opened = [], ...state } = window.history.state ?? {};
-      const own = new Set(talks.map(({ id }) => id));
+      const own = new Set(rows.map(({ id }) => id));
       window.history.replaceState({ ...state, opened: [...opened.filter((id) => !own.has(id)), ...[...open].filter((id) => own.has(id))] }, '');
     };
     window.addEventListener('pagehide', leave);
@@ -31,7 +31,7 @@ export function useOpenTalks(talks) {
       window.removeEventListener('pagehide', leave);
       stop();
     };
-  }, [open, talks]);
+  }, [open, rows]);
 
   const turn = useCallback((id) => {
     setOpen((was) => {

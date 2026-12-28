@@ -6,7 +6,7 @@ import { usePlaying } from '../usePlaying.js';
 import './row-way.css';
 
 /**
- * How a talk is watched in its row (OpeningRow, `useWay`): where it stands, or in the theater. It begins on the open row, and one comes back to that
+ * How a talk is watched in its row (TalkOpening, `useWay`): where it stands, or in the theater. It begins on the open row, and one comes back to that
  * one: gone forward to again with the row folded, it opens first.
  */
 export function useRowWay({ talk, isOpen, open, box }) {

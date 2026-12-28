@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { arrives } from '#components/arrive/arrives.js';
-import { OpeningRow } from '../rows/OpeningRow.jsx';
-import { useOpenTalks } from '../rows/useOpenTalks.js';
+import { NextRows } from '#components/rows/NextRows.jsx';
+import { useOpenRows } from '#components/rows/useOpenRows.js';
+import { TalkOpening } from '../rows/TalkOpening.jsx';
 import { FullTalk } from './FullTalk.jsx';
 import './next-opens.css';
 
@@ -9,16 +9,10 @@ import './next-opens.css';
     stand. Given: README.md */
 export function NextOpens({ next, fullTalk, words }) {
   const talks = useMemo(() => next.map(({ talk }) => talk), [next]);
-  const { open, turn } = useOpenTalks(talks);
+  const { open, turn } = useOpenRows(talks);
   return (
-    <section className="next-opens" aria-labelledby="next">
-      <h2 className="next-opens__name t-label" id="next" ref={arrives} data-yields>{words.talk.next}</h2>
-      <div className="next-opens__list">
-        {next.map(({ talk, href }) => <OpeningRow key={talk.id} talk={talk} href={href} open={open.has(talk.id)} onTurn={turn} clears data-next />)}
-      </div>
-      <div ref={arrives}>
-        <FullTalk className="next-opens__full" fullTalk={fullTalk} words={words} />
-      </div>
-    </section>
+    <NextRows className="next-opens" name={words.talk.next} foot={<FullTalk className="next-rows__onward" fullTalk={fullTalk} words={words} />}>
+      {next.map(({ talk, href }) => <TalkOpening key={talk.id} talk={talk} href={href} open={open.has(talk.id)} onTurn={turn} clears data-next />)}
+    </NextRows>
   );
 }

@@ -3,6 +3,7 @@ import { TalksContext } from '#components/talks/TalksContext.js';
 import { CONTEXT, words } from '../tools/shared/talks.js';
 import { TALKS } from './talks.js';
 import { WayRow } from './WayRow.jsx';
+import '#components/rows/next-rows.css';
 import '#components/talks/next/next-opens.css';
 import './rows.css';
 
@@ -33,9 +34,9 @@ export function Rows({ version, whose = 'first', where = 'rest', isOpen = false,
   return (
     <TalksContext.Provider value={CONTEXT}>
       <div className={`container linked linked--${version.name}`}>
-        <section className="next-opens">
-          <h2 className="next-opens__name t-label">{words.talk.next}</h2>
-          <div className="next-opens__list" ref={list}>
+        <section className="next-rows next-opens">
+          <h2 className="next-rows__name t-label">{words.talk.next}</h2>
+          <div ref={list}>
             {TALKS.map((talk, n) => (
               <WayRow key={talk.id} talk={talk} version={version} want={WHOSE[n] === whose ? { where, isOpen, at, isHeld } : REST} onGo={n === 0 ? (to, opens) => go(stateOf(to, opens)) : undefined} />
             ))}
