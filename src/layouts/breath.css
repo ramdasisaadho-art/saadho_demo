@@ -24,8 +24,8 @@
   animation: comes-lit var(--dur-draw) var(--ease-tone) var(--breath-in) backwards;
 }
 
-/* A page that breathes itself has an opening (styles/motion.css), and it waits for its turn */
-:root[data-change='breath'][data-breathes] {
+/* A page that breathes itself has an opening (styles/motion.css), and it waits for its turn; but not as one comes back to it */
+:root[data-change='breath'][data-breathes]:not([data-breathes='whole']) {
   --arrives: comes-softly;
   --arrives-focus: comes-into-focus;
   --arrives-after: var(--breath-in);
