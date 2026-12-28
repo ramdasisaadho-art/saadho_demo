@@ -1,0 +1,37 @@
+/* A white stroke in a shape of its own (ShapedStroke.jsx). The parent gives it its place, its size and, as its padding, what it goes beyond the
+   words; and may set
+     --goes          which way the brush went, an angle as a gradient has it
+     --stroke-takes  how long it is on its way */
+.shaped-stroke {
+  position: absolute;
+  z-index: -1;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.shaped-stroke__paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* A soft edge goes along with the brush */
+  mask: linear-gradient(var(--goes, 97deg), #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
+  transition: mask-position var(--stroke-takes, 1.5s) var(--ease-calm);
+}
+
+.is-here > .shaped-stroke.is-painted > .shaped-stroke__paint {
+  mask-position: 0 0;
+}
+
+/* On paint a name is a little darker than on the page */
+.shaped-stroke ~ .painted__by {
+  color: var(--ink-2);
+}
+
+/* Reduced motion: it is there */
+@media (prefers-reduced-motion: reduce) {
+  .shaped-stroke__paint {
+    mask: none;
+    transition: none;
+  }
+}
