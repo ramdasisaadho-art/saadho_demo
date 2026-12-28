@@ -104,15 +104,6 @@ export class UnfoldMotion {
     this.listeners = new AbortController();
 
     this.listen(this.air, 'click', () => this.close());
-    // A closing sheet can still cover its launch point. The dialog receives the press
-    // because the launcher behind it is inert until the sheet has returned.
-    this.listen(this.dialog, 'click', (e) => {
-      if (this.state !== 'closing') return;
-      e.preventDefault();
-      e.stopPropagation();
-      const { x, y, w, h } = this.origin;
-      if (e.detail && e.clientX >= x && e.clientX <= x + w && e.clientY >= y && e.clientY <= y + h) this.open();
-    }, { capture: true });
     this.listen(this.dialog, 'keydown', (e) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
@@ -123,14 +114,16 @@ export class UnfoldMotion {
       e.preventDefault();
       this.close();
     });
+    // Closed by the browser itself, and not by leave()
     this.listen(this.dialog, 'close', () => {
-      if (this.state !== 'closed' && !this.dialog.open) this.closed();
+      if ((this.state === 'opening' || this.state === 'open') && !this.dialog.open) this.closed();
     });
 
     const refit = () => this.refit();
     this.listen(window, 'resize', refit);
     this.listen(window.visualViewport, 'resize', refit);
     this.listen(window.visualViewport, 'scroll', refit);
+    this.listen(window, 'scroll', () => this.state === 'closing' && this.follow(), { passive: true });
     this.listen(this.scroll, 'scroll', () => this.set({ scrolled: this.scroll.scrollTop }), { passive: true });
     // What is on it grew or shrank by itself, not through change()
     this.growth = new ResizeObserver(() => {
@@ -153,8 +146,7 @@ export class UnfoldMotion {
   destroy() {
     this.listeners.abort();
     this.growth.disconnect();
-    if (this.dialog.open) this.dialog.close();
-    this.letGo?.();
+    this.putBack();
     this.cancelDeparture();
     this.settle();
     this.lift.getAnimations().forEach((animation) => animation.cancel());
@@ -364,32 +356,109 @@ export class UnfoldMotion {
     return { ...r, r: this.isBare() ? 4 : r.h / 2 };
   }
 
-  open(anchor) {
-    if (this.state === 'closing') return this.turn('opening');
-    if (this.state !== 'closed' || !anchor) return;
-    this.anchor = anchor;
-    const { button, column, touch } = anchor;
-    this.dialog.classList.toggle('hp--centred', !column);
-    button.classList.remove('hp-landed');
-    const byKeys = button.matches(':focus-visible');
+  /** Over the page, which is held still and out of reach. */
+  cover() {
     // Before anything is measured: the page's scroll bar goes
     this.letGo = holdUnder();
     this.dialog.showModal();
-    this.sheet = null;
-    this.place();
-    this.showChosen();
+  }
 
+  /**
+   * One has closed it: the page is there again at once, and the keyboard back on the button, while the sheet only
+   * goes on being seen. A modal dialog blocks the page for as long as it is open, so from here on it is a popover:
+   * still over everything, but in nobody's way. `is-leaving` keeps it drawn from the one to the other, so that what
+   * moves on it moves on.
+   */
+  leave() {
+    const { dialog, scroll } = this;
+    const { button } = this.anchor;
+    const { scrollTop } = scroll;
+    // Still unseen, for the paper is on its way to it, but there to be pressed
+    if ('hpFrom' in button.dataset) button.dataset.hpFrom = 'leaving';
+    dialog.classList.add('is-leaving');
+    dialog.close();
+    dialog.inert = true;
+    dialog.popover = 'manual';
+    dialog.showPopover();
+    scroll.scrollTop = scrollTop;
+    this.letGo();
+    this.letGo = null;
+    button.focus({ preventScroll: true });
+  }
+
+  /** …and back over the page, if it is opened again before it has gone. */
+  comeBack(anchor) {
+    const { dialog, scroll } = this;
+    const { scrollTop } = scroll;
+    const { button } = this.anchor;
+    if (anchor && anchor.button !== button) {
+      // From another button: it is that one it goes back to
+      delete button.dataset.hpFrom;
+      this.anchor = anchor;
+    } else if ('hpFrom' in button.dataset) button.dataset.hpFrom = '';
+    const byKeys = this.anchor.button.matches(':focus-visible');
+    dialog.popover = null;
+    dialog.inert = false;
+    this.cover();
+    dialog.classList.remove('is-leaving');
+    scroll.scrollTop = scrollTop;
+    this.focusFirst(byKeys);
+  }
+
+  /** Neither seen nor in the way, however it was open. */
+  putBack() {
+    const { dialog } = this;
+    if (dialog.open) dialog.close();
+    dialog.popover = null;
+    dialog.inert = false;
+    dialog.classList.remove('is-leaving');
+    this.letGo?.();
+    this.letGo = null;
+  }
+
+  /** The page can be scrolled while the paper folds: it goes along with the button it folds into.
+      glides: it turned round, so it goes there softly, and to its own place when it opens. */
+  follow(glides) {
+    const { lift, home } = this;
+    const now = rectOf(this.anchor.button);
+    const isGoing = this.state === 'closing' && now.w;
+    const to = isGoing ? `${now.x - home.x}px ${now.y - home.y}px` : '0px 0px';
+    const from = glides && getComputedStyle(lift).translate;
+    lift.style.translate = to;
+    if (!glides || (from === 'none' && !isGoing)) return;
+    const { ms, css } = this.pace('nudge');
+    lift.animate({ translate: [from, to] }, { duration: still() ? 0 : ms, easing: css });
+  }
+
+  focusFirst(byKeys) {
     // On touch the close control has focus until the visitor taps a field.
     const first = [...this.dialog.querySelectorAll('[data-first]')].find((el) => el.offsetParent && getComputedStyle(el).visibility === 'visible');
     // (a field is ringed however it was reached; a link and a box to tick only after a keyboard)
-    if (first && !touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true, ...(!byKeys && first.matches('a, [type="checkbox"]') && { focusVisible: false }) });
+    if (first && !this.anchor.touch && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true, ...(!byKeys && first.matches('a, [type="checkbox"]') && { focusVisible: false }) });
     else if (!byKeys) {
       // The dialog gave it the focus itself, and Safari rings it even after a mouse: given anew, without
       this.closeButton.blur();
       this.closeButton.focus({ preventScroll: true, focusVisible: false });
     }
+  }
+
+  open(anchor) {
+    if (this.state === 'closing') return this.turn('opening', anchor);
+    if (this.state !== 'closed' || !anchor) return;
+    this.anchor = anchor;
+    const { button, column } = anchor;
+    this.dialog.classList.toggle('hp--centred', !column);
+    button.classList.remove('hp-landed');
+    const byKeys = button.matches(':focus-visible');
+    this.cover();
+    this.sheet = null;
+    this.place();
+    this.showChosen();
+
+    this.focusFirst(byKeys);
     this.dialog.getBoundingClientRect(); // get the mist's closed style before transitioning
     this.setState('opening');
+    this.home = this.origin; // the shape the paper comes from, or goes to
 
     if (still()) {
       const { ms, css } = this.pace('fade-in');
@@ -400,7 +469,7 @@ export class UnfoldMotion {
     const at = this.pace('rise-at').ms;
     this.moving(true);
     const parts = [
-      ...this.paper(this.origin, this.sheet, pace),
+      ...this.paper(this.home, this.sheet, pace),
       { el: this.shadow, frames: [{ opacity: 0 }, { opacity: 1 }], ms: pace.ms * 0.6, ease: 'ease-in' },
       ...this.travellers(pace, 0, false),
       ...this.rising(this.lines, at),
@@ -416,9 +485,9 @@ export class UnfoldMotion {
     if (this.state === 'opening') return this.turn('closing');
     if (this.state !== 'open') return;
     this.cancelDeparture();
+    this.leave();
     this.setState('closing');
-    const focused = this.dialog.ownerDocument.activeElement;
-    if (focused?.matches('input, textarea, select')) this.closeButton.focus({ preventScroll: true });
+    this.home = this.origin;
 
     if (still()) {
       this.clear();
@@ -433,7 +502,7 @@ export class UnfoldMotion {
     const at = 70;
     const parts = [
       ...this.fading(this.lines),
-      ...this.paper(from, this.origin, pace, at),
+      ...this.paper(from, this.home, pace, at),
       { el: this.shadow, frames: [{ opacity: 1 }, { opacity: 0 }], at: at + pace.ms * 0.45, ms: pace.ms * 0.5, ease: 'ease-out' },
       ...this.travellers(pace, at, true),
       ...this.words(pace, at, true),
@@ -477,8 +546,11 @@ export class UnfoldMotion {
   }
 
   /** Changed your mind halfway: the same movement, played back. */
-  turn(state) {
+  turn(state, anchor) {
+    if (state === 'closing') this.leave();
+    else this.comeBack(anchor);
     this.setState(state);
+    this.follow(true);
     this.playing.forEach((a) => a.reverse());
     this.then(state === 'opening' ? this.opened : this.closed);
   }
@@ -491,14 +563,13 @@ export class UnfoldMotion {
 
   closed() {
     // Dismiss the finished sheet before clearing the effects that hold its last frame.
-    if (this.dialog.open) this.dialog.close();
-    this.letGo();
-    this.letGo = null;
+    this.putBack();
     this.cancelDeparture();
     this.settle();
     const { button } = this.anchor;
     delete button.dataset.hpFrom;
-    button.focus({ preventScroll: true });
+    // (leave() has given the keyboard back already, and one may have gone on since)
+    if (this.state !== 'closing') button.focus({ preventScroll: true });
     if (!still()) {
       button.classList.add('hp-landed');
       afterAnimations(button, (a) => a.animationName.startsWith('unfold-land')).then(() => {
@@ -514,6 +585,7 @@ export class UnfoldMotion {
     this.moving(false);
     this.pulled = 0;
     this.lift.style.transform = '';
+    this.lift.style.translate = '';
   }
 
   cancelDeparture() {

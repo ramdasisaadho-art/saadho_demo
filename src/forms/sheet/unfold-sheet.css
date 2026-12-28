@@ -45,6 +45,11 @@
   overscroll-behavior: contain;
 }
 
+/* On its way back to its button, no longer a dialog and not yet gone (leave() in the script) */
+.hp.is-leaving {
+  display: block;
+}
+
 .hp::backdrop {
   background: none;
 }
@@ -372,6 +377,13 @@
 
 [data-hp-from] {
   visibility: hidden;
+}
+
+/* …and while the sheet folds back: unseen, its ring too, yet there to be pressed and to hold the keyboard. By a mask, which
+   no button's own transition slows */
+[data-hp-from='leaving'] {
+  visibility: visible;
+  mask: linear-gradient(transparent, transparent);
 }
 
 .hp-landed.btn--primary {
