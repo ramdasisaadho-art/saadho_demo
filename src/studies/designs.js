@@ -18,7 +18,7 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
-import { BetweenDry } from './article/BetweenDry.jsx';
+import { BetweenDry, BetweenDryAlternating } from './article/BetweenDry.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
@@ -375,6 +375,8 @@ export const STUDIES = {
       lamp: { Between: BetweenLamp },
       // A stroke of clay with little ink: full where the brush is set down, then its hairs part and it leaves the paper
       dry: { Between: BetweenDry },
+      // The same stroke, but every second one goes the other way, from right to left
+      'dry-alternating': { Between: BetweenDryAlternating },
       // An open round in dark ink, made in one breath
       round: { Between: BetweenRound },
       // One wet stroke: clay that ran into ochre, darker at its edge where it dried, and hardly more than water at the end
