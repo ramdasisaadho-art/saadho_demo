@@ -14,6 +14,11 @@
   --brand: 27px;
 }
 
+.social-icons__stamp {
+  width: 40px;
+  height: 40px;
+}
+
 /* Tried, and not chosen: each brand in its own colour when it is near */
 .social-icons-brands .brand-sign:has([data-mark='youtube']) { --near-ink: var(--brand-youtube); }
 .social-icons-brands .brand-sign:has([data-mark='instagram']) { --near-ink: var(--brand-instagram); }
@@ -31,10 +36,10 @@
   stroke-linejoin: round;
 }
 
-.envelope-line .brand-icon__lid {
+.envelope-line .lamp-icon__lid {
   fill: none;
 }
 
-.envelope-tone .brand-icon__lid {
+.envelope-tone .lamp-icon__lid {
   fill: color-mix(in srgb, currentColor 62%, var(--surface));
 }

@@ -54,7 +54,7 @@
 
 /* The brush, once round it, from below on the left. Reduced motion: the ring is there at once, and comes by light */
 .brand-sign::after {
-  --drawn: calc(clamp(0, max(var(--brand-near), var(--brand-seen), (1 - var(--brand-go)) * var(--brand-go) * 1000) * 1.7, 1) * var(--motion) + 1 - var(--motion));
+  --drawn: calc(clamp(0, max(var(--brand-near), (1 - var(--brand-go)) * var(--brand-go) * 1000) * 1.7, 1) * var(--motion) + 1 - var(--motion));
   --brush: color-mix(in srgb, var(--near-ink) calc(var(--brand-lit) * 100%), var(--ring-rest, transparent));
   background: conic-gradient(from 215deg, var(--brush) calc(var(--drawn) * 370deg), var(--ring-rest, transparent) calc(var(--drawn) * 370deg + 8deg));
   -webkit-mask: var(--ring);

@@ -55,7 +55,6 @@ export default {
     ...networksBy(
       { path: small, full: small, point: (x, y, name) => point(x, y, name, 1.3) },
       (sign) => RING + `<g transform="translate(7.2 7.2) scale(.55)">${sign}</g>`,
-      brush.networks,
     ),
 
     choice: answer(

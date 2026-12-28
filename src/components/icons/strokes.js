@@ -27,6 +27,16 @@ export const group = (name, body, light) => `<g${said({ 'data-stroke': name, opa
 export const trace = (d, { width = 1.7, name = 'trace', color = GOLD } = {}) =>
   `<path data-stroke="${name}" d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`;
 
+/**
+ * A sign that is written again (hand.write, moveIcon.js): it is seen through a mask, over a trace of itself the strokes of a hand while they go. Only while it moves.
+ * name: unlike any other's;  brush: how broad the hand's brush is;  strokes: how it would write the sign, one after another. They only have to go over it.
+ */
+export const written = (sign, name, { brush, strokes }) => {
+  const id = `written-${name}`;
+  const hand = strokes.map((d) => `<path data-stroke="written" d="${d}" pathLength="1" fill="none" stroke="#fff" stroke-width="${brush}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1.001"/>`);
+  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-2" y="-2" width="36" height="36"><path data-stroke="whole" fill="#fff" d="M-2-2H34V34H-2Z"/>${hand.join('')}</mask><g mask="url(#${id})">${sign}</g>`;
+};
+
 /** How far a mark is put down between two moments of its way, 0 to 1 (--icon-drawn, icon.css). */
 const between = (from, to) => `clamp(0,(var(--icon-drawn) - ${from})/${(to - from).toFixed(2)},1)`;
 

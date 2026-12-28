@@ -1,0 +1,176 @@
+/* What each mark does by itself on its lamp (LampSign.jsx): one small movement as one comes near, and another as it is sent. By the clock of
+   brand-icon.css: a part is moved by a sum with its numbers, 0 at rest and at the end alike. Reduced motion: every distance and turn is
+   multiplied by --motion.
+     --lamp-there  how much of its near pose it holds (none, while it is away)
+     --lamp-away   of what flies off: 0 to 1 as it goes, then -1 to 0 as it comes back as new;  --lamp-shown  how much of it is seen
+     --lamp-u      a part's own share of --brand-near (from --from, for --for);  --lamp-e  the same, softly begun and ended */
+@property --lamp-there { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --lamp-away { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --lamp-shown { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --lamp-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --lamp-e { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.lamp-icon {
+  overflow: visible;
+  --lamp-there: calc(var(--brand-lit) * (1 - clamp(0, min(var(--brand-go) * 5, (1 - var(--brand-go)) * 5), 1)));
+  --out: clamp(0, (var(--brand-go) - 0.2) / 0.36, 1);
+  --in: clamp(0, (var(--brand-go) - 0.58) / 0.42, 1);
+  /* Which of the two it is on */
+  --is-new: clamp(0, (var(--brand-go) - 0.57) * 1000, 1);
+  --lamp-away: calc((var(--out) * var(--out) * (1 - var(--is-new)) - (1 - var(--in)) * (1 - var(--in)) * var(--is-new)) * var(--motion));
+  --lamp-shown: calc(1 - var(--motion) * (clamp(0, (var(--out) - 0.45) * 2, 1) * (1 - var(--is-new)) + (1 - clamp(0, var(--in) * 2, 1)) * var(--is-new)));
+}
+
+.lamp-icon * {
+  transform-box: fill-box;
+  transform-origin: center;
+  --from: 0;
+  --for: 0.7;
+  --lamp-u: clamp(0, (var(--brand-near) - var(--from)) / var(--for), 1);
+  --lamp-e: calc(var(--lamp-u) * var(--lamp-u) * (3 - 2 * var(--lamp-u)));
+  /* Of what is held, and of what is only passed through */
+  --held: calc(var(--lamp-e) * var(--lamp-there) * var(--motion));
+  --once: calc(sin(var(--lamp-u) * 180deg) * var(--lamp-there) * var(--motion));
+  --going: calc(sin(var(--brand-go) * 180deg) * var(--motion));
+}
+
+/* WhatsApp. It rings: three swings, each smaller. Sent, it is picked up */
+.lamp-icon[data-mark='whatsapp'] > :nth-child(2) {
+  --for: 0.95;
+  transform: rotate(calc(
+      sin(var(--lamp-u) * 1080deg) * (1 - var(--lamp-u)) * -17deg * var(--lamp-there) * var(--motion) - var(--going) * 24deg
+    )) scale(calc(1 + var(--held) * 0.05 + var(--going) * 0.12));
+}
+
+/* Facebook. A letter bows as letters do, into its own italic, with its foot where it was */
+.lamp-icon[data-mark='facebook'] > * {
+  --for: 0.95;
+  transform-origin: 40% 100%;
+  transform: skewX(calc(var(--once) * -10deg - var(--going) * 15deg)) scaleY(calc(1 - var(--once) * 0.03 - var(--going) * 0.06));
+}
+
+/* X. The thin stroke draws breath behind the broad one, and is drawn out again */
+.lamp-icon[data-mark='x'] > :nth-child(n + 2) {
+  --short: calc(var(--once) * 0.36 + clamp(0, sin(var(--brand-go) * 180deg) * 1.4, 1) * 0.5 * var(--motion));
+  transform-origin: 0 100%;
+  transform: scale(calc(1 - var(--short)));
+}
+
+.lamp-icon[data-mark='x'] > :nth-child(3) {
+  transform-origin: 100% 0;
+}
+
+/* Telegram. It draws back a little and leans into the wind; sent, it flies, and glides in from below */
+.lamp-icon[data-mark='telegram'] > * {
+  --lean: calc(var(--held) - sin(clamp(0, var(--lamp-u) * 2, 1) * 180deg) * 0.35 * var(--lamp-there) * var(--motion));
+  opacity: var(--lamp-shown);
+  transform: translate(calc(var(--lean) * 0.8px + var(--lamp-away) * 11px), calc(var(--lean) * -0.8px - var(--lamp-away) * 10px))
+    rotate(calc(var(--lean) * -9deg - var(--lamp-away) * 6deg));
+}
+
+/* YouTube. Its triangle leans on; sent, it plays: out at the right of the screen, and in again from the left */
+.lamp-icon .lamp-icon__play {
+  transform: translateX(calc(var(--held) * 0.9px + var(--lamp-away) * 13px)) scale(calc(1 + var(--held) * 0.2));
+}
+
+/* LinkedIn. Its dot is the sun: down behind the i, and up over it; sent, over the whole word, down behind the n, and up anew */
+.lamp-icon[data-mark='linkedin'] > circle {
+  --for: 0.95;
+  --day: clamp(0, var(--brand-go) / 0.55, 1);
+  --dawn: clamp(0, (var(--brand-go) - 0.6) / 0.4, 1);
+  --night: calc((1 - var(--dawn)) * clamp(0, (var(--brand-go) - 0.57) * 1000, 1) * var(--motion));
+  --across: calc(var(--day) * (1 - clamp(0, (var(--brand-go) - 0.57) * 1000, 1)) * var(--motion));
+  --set: sin(clamp(0, var(--lamp-u) * 1.8, 1) * 180deg);
+  transform: translate(
+      calc(var(--across) * 10.6px),
+      calc(
+        (var(--set) * 4.4px - var(--lamp-e) * 0.7px) * var(--lamp-there) * var(--motion) + var(--night) * 4.6px -
+          sin(var(--across) * 180deg) * 4.6px + var(--across) * var(--across) * 5.6px
+      )
+    )
+    scale(calc(1 - (var(--set) * var(--lamp-there) * var(--motion) + var(--night) + var(--across) * var(--across)) * 0.3));
+}
+
+/* Instagram. The lens closes like an iris and opens wide, and its small light blinks; sent, the picture is taken */
+.lamp-icon[data-mark='instagram'] circle {
+  --for: 0.85;
+  transform: scale(calc(1 + var(--held) * 0.12 - sin(clamp(0, var(--lamp-u) * 1.5, 1) * 180deg) * 0.36 * var(--lamp-there) * var(--motion) - var(--going) * 0.5));
+}
+
+.lamp-icon[data-mark='instagram'] circle:last-child {
+  --from: 0.4;
+  --for: 0.5;
+  opacity: calc(1 - var(--once) * 0.85);
+  transform: scale(calc(1 + var(--going) * 0.45));
+}
+
+/* The envelope. One number, --open, turns the lid over the upper edge, on which it stays (flat at 0.57), and the letter
+   only comes once the lid is past it, and is in again before it comes back: one envelope at every moment. Sent, it shuts
+   first and then leaves whole */
+.lamp-icon .lamp-icon__envelope {
+  --for: 0.85;
+  --open: calc(var(--lamp-e) * var(--lamp-there) * var(--motion));
+  --tone: color-mix(in srgb, currentColor 42%, var(--surface));
+  opacity: var(--lamp-shown);
+  transform: translate(calc(var(--lamp-away) * 14px), calc(var(--open) * 2.6px - var(--lamp-away) * 11px)) rotate(calc(var(--lamp-away) * -8deg));
+}
+
+.lamp-icon__inside {
+  fill: var(--tone);
+}
+
+/* Turned over, its inside is seen, as light as the back's */
+.lamp-icon .lamp-icon__lid {
+  fill: color-mix(in srgb, currentColor calc(100% - clamp(0, (var(--open) - 0.57) * 1000, 1) * 58%), var(--surface));
+  /* A hair below its edge, so that no light comes through the fold */
+  transform-origin: 50% 4%;
+  transform: scaleY(calc(1 - var(--open) * 1.76));
+}
+
+.lamp-icon .lamp-icon__letter {
+  transform: translateY(calc(clamp(0, (var(--open) - 0.58) / 0.42, 1) * -11.8px));
+}
+
+.lamp-icon__sheet {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.lamp-icon__line {
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* The link. Its two halves let go of each other a little; pressed, they take hold; done (data-done), they give way to a tick */
+.lamp-icon .lamp-icon__half {
+  --apart: calc((var(--held) * (1 - var(--brand-press)) * 1.1 - var(--going) * 0.4) * 1px);
+  transform: translate(var(--apart), calc(-1 * var(--apart)));
+  transition: opacity var(--dur-quick) var(--ease-tone) 100ms;
+}
+
+.lamp-icon .lamp-icon__half--low {
+  transform: translate(calc(-1 * var(--apart)), var(--apart));
+}
+
+.lamp-icon__tick {
+  stroke-dasharray: 20 40;
+  stroke-dashoffset: calc(20 * var(--motion));
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+[data-done] .lamp-icon__half {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+[data-done] .lamp-icon__tick {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset var(--dur-draw) var(--ease-calm) 120ms,
+    opacity 80ms var(--ease-tone) 120ms;
+}

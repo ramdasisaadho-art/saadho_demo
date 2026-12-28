@@ -58,7 +58,6 @@ export default {
     ...networksBy(
       { path: pen, full: pen, point: (x, y, name) => group(name, dot(x, y, 1.7)) },
       (sign) => RING + `<g transform="translate(7.2 7.2) scale(.55)">${sign}</g>`,
-      brush.networks,
     ),
 
     choice: answer(line('M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z', { width: 1.6 }), laid(`<path fill="currentColor" opacity=".16" d="M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z"/>`) + hair('M9.4 16.6Q12.8 19 14.6 23Q19.4 12.6 29 4.6', { width: 2.9, color: 'var(--clay-600)' })),

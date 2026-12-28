@@ -3,42 +3,23 @@
    Three moments, each a number that goes by itself once its link (data-greets) is come near, pressed and let go:
      --brand-near  0 to 1, once, as one comes near;   --brand-hold  1 while one is there. Leaving, --brand-near waits where it is while
              --brand-hold brings everything back to rest from there, so leaving halfway is as soft as leaving late
-     --brand-seen, --brand-seen-hold  the same two, for signs that greet by themselves as they come into sight (.greets-seen)
      --brand-press 1 while it is pressed;             --brand-sent  1, and back to 0 once it is let go (or with data-sent)
-   What a part does is a sum with these, at rest at 0 and at the end alike. No script counts anything.
-   Reduced motion: every distance and turn is multiplied by --motion. */
+   No script counts anything. Reduced motion: it isn't written, only lit. */
 @property --brand-near { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --brand-hold { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --brand-seen { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --brand-seen-hold { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --brand-press { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --brand-sent { syntax: '<number>'; inherits: true; initial-value: 0; }
-/* Worked out of those:
-     --brand-lit   how far its light is up;  --brand-there  how much of its near pose it holds (none, while it is away)
-     --brand-go    0 to 1 from the moment it is let go
-     --brand-away  of what flies off: 0 to 1 as it goes, then -1 to 0 as it comes back as new;  --brand-shown  how much of it is seen
-     --brand-u     a part's own share of --brand-near (from --from, for --for);  --brand-e  the same, softly begun and ended */
+/* Worked out of those: how far its light is up; from the moment it is let go, 0 to 1; how far the hand is that writes it */
 @property --brand-lit { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --brand-there { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --brand-go { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --brand-away { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --brand-shown { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --brand-u { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --brand-e { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --brand-hand { syntax: '<number>'; inherits: true; initial-value: 0; }
 
 :is(.brand-sign, .brand-icon:not(.brand-sign .brand-icon)) {
   --greet: 900ms;
   --leave: 800ms;
   --brand-go: calc(1 - var(--brand-sent));
   /* A finger was never near: its press lights it, for as long as it is on its way */
-  --brand-lit: max(var(--brand-hold), var(--brand-seen-hold), min(var(--brand-sent) * 2, 1) * clamp(0, var(--brand-go) * 1000, 1));
-  --brand-there: calc(var(--brand-lit) * (1 - clamp(0, min(var(--brand-go) * 5, (1 - var(--brand-go)) * 5), 1)));
-  --out: clamp(0, (var(--brand-go) - 0.2) / 0.36, 1);
-  --in: clamp(0, (var(--brand-go) - 0.58) / 0.42, 1);
-  /* Which of the two it is on */
-  --is-new: clamp(0, (var(--brand-go) - 0.57) * 1000, 1);
-  --brand-away: calc((var(--out) * var(--out) * (1 - var(--is-new)) - (1 - var(--in)) * (1 - var(--in)) * var(--is-new)) * var(--motion));
-  --brand-shown: calc(1 - var(--motion) * (clamp(0, (var(--out) - 0.45) * 2, 1) * (1 - var(--is-new)) + (1 - clamp(0, var(--in) * 2, 1)) * var(--is-new)));
+  --brand-lit: max(var(--brand-hold), min(var(--brand-sent) * 2, 1) * clamp(0, var(--brand-go) * 1000, 1));
   transition:
     --brand-near 0s var(--dur-fold),
     --brand-hold var(--dur-fold) var(--ease-tone),
@@ -51,7 +32,11 @@
   flex: none;
   width: var(--brand, 24px);
   height: var(--brand, 24px);
-  overflow: visible;
+}
+
+/* The back of the envelope, as light as what lies under it allows */
+.brand-icon__inside {
+  fill: color-mix(in srgb, currentColor 42%, var(--surface));
 }
 
 /* ---------- Near ---------- */
@@ -99,180 +84,21 @@
   to { --brand-sent: 0; }
 }
 
-/* ---------- Come into sight: each greets once, one after another (--i) ---------- */
-.greets-seen :is(.brand-sign, .brand-icon:not(.brand-sign .brand-icon)) {
-  animation: brand-seen 1200ms linear calc(200ms + var(--i, 0) * 160ms) backwards;
+/* ---------- Written again ---------- */
+/* The hand goes through all the strokes in half a second as one comes near, and once more as it is let go. While it is away from its beginning
+   and its end the mark itself is only a trace; that comes back with the light as one leaves, and at once under a press */
+.brand-icon {
+  --is-let-go: clamp(0, min(var(--brand-go), var(--brand-sent)) * 1000, 1);
+  --brand-hand: calc(clamp(0, var(--brand-near) * 1.7, 1) * (1 - var(--is-let-go)) + clamp(0, var(--brand-go) * 1.5, 1) * var(--is-let-go));
 }
 
-@keyframes brand-seen {
-  from { --brand-seen: 0; --brand-seen-hold: 0; }
-  15% { --brand-seen-hold: 1; }
-  70% { --brand-seen: 1; --brand-seen-hold: 1; animation-timing-function: ease-in-out; }
-  to { --brand-seen: 1; --brand-seen-hold: 0; }
+.brand-icon__trace {
+  --is-writing: clamp(0, min(var(--brand-hand) * 5, (1 - var(--brand-hand)) * 4), 1);
+  opacity: calc(1 - 0.74 * var(--is-writing) * var(--brand-lit) * (1 - var(--brand-press)) * var(--motion));
 }
 
-/* ---------- The parts ---------- */
-.brand-icon * {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.brand-icon__part {
-  --from: 0;
-  --for: 0.7;
-  --brand-u: clamp(0, (max(var(--brand-near), var(--brand-seen)) - var(--from)) / var(--for), 1);
-  --brand-e: calc(var(--brand-u) * var(--brand-u) * (3 - 2 * var(--brand-u)));
-  /* Of what is held, and of what is only passed through */
-  --held: calc(var(--brand-e) * var(--brand-there) * var(--motion));
-  --once: calc(sin(var(--brand-u) * 180deg) * var(--brand-there) * var(--motion));
-  --going: calc(sin(var(--brand-go) * 180deg) * var(--motion));
-}
-
-/* WhatsApp. It rings: three swings, each smaller. Sent, it is picked up */
-.brand-icon .brand-icon__handset {
-  --for: 0.95;
-  transform: rotate(calc(
-      sin(var(--brand-u) * 1080deg) * (1 - var(--brand-u)) * -17deg * var(--brand-there) * var(--motion) - var(--going) * 24deg
-    )) scale(calc(1 + var(--held) * 0.05 + var(--going) * 0.12));
-}
-
-/* Facebook. A letter bows as letters do, into its own italic, with its foot where it was */
-.brand-icon .brand-icon__f {
-  --for: 0.95;
-  transform-origin: 40% 100%;
-  transform: skewX(calc(var(--once) * -10deg - var(--going) * 15deg)) scaleY(calc(1 - var(--once) * 0.03 - var(--going) * 0.06));
-}
-
-/* X. The thin stroke draws breath behind the broad one, and is drawn out again */
-.brand-icon .brand-icon__arm {
-  --short: calc(var(--once) * 0.36 + clamp(0, sin(var(--brand-go) * 180deg) * 1.4, 1) * 0.5 * var(--motion));
-  transform-origin: 0 100%;
-  transform: scale(calc(1 - var(--short)));
-}
-
-.brand-icon .brand-icon__arm--low {
-  transform-origin: 100% 0;
-}
-
-/* Telegram. It draws back a little and leans into the wind; sent, it flies, and glides in from below */
-.brand-icon .brand-icon__plane {
-  --lean: calc(var(--held) - sin(clamp(0, var(--brand-u) * 2, 1) * 180deg) * 0.35 * var(--brand-there) * var(--motion));
-  opacity: var(--brand-shown);
-  transform: translate(calc(var(--lean) * 0.8px + var(--brand-away) * 11px), calc(var(--lean) * -0.8px - var(--brand-away) * 10px))
-    rotate(calc(var(--lean) * -9deg - var(--brand-away) * 6deg));
-}
-
-/* YouTube. Its triangle leans on; sent, it plays: out at the right of the screen, and in again from the left */
-.brand-icon .brand-icon__play {
-  transform: translateX(calc(var(--held) * 0.9px + var(--brand-away) * 13px)) scale(calc(1 + var(--held) * 0.2));
-}
-
-/* LinkedIn. Its dot is the sun: down behind the i, and up over it; sent, over the whole word, down behind the n, and up anew */
-.brand-icon .brand-icon__sun {
-  --for: 0.95;
-  --day: clamp(0, var(--brand-go) / 0.55, 1);
-  --dawn: clamp(0, (var(--brand-go) - 0.6) / 0.4, 1);
-  --night: calc((1 - var(--dawn)) * clamp(0, (var(--brand-go) - 0.57) * 1000, 1) * var(--motion));
-  --across: calc(var(--day) * (1 - clamp(0, (var(--brand-go) - 0.57) * 1000, 1)) * var(--motion));
-  --set: sin(clamp(0, var(--brand-u) * 1.8, 1) * 180deg);
-  transform: translate(
-      calc(var(--across) * 10.6px),
-      calc(
-        (var(--set) * 4.4px - var(--brand-e) * 0.7px) * var(--brand-there) * var(--motion) + var(--night) * 4.6px -
-          sin(var(--across) * 180deg) * 4.6px + var(--across) * var(--across) * 5.6px
-      )
-    )
-    scale(calc(1 - (var(--set) * var(--brand-there) * var(--motion) + var(--night) + var(--across) * var(--across)) * 0.3));
-}
-
-/* Instagram. The lens closes like an iris and opens wide, and its small light blinks; sent, the picture is taken */
-.brand-icon .brand-icon__lens {
-  --for: 0.85;
-  transform: scale(calc(1 + var(--held) * 0.12 - sin(clamp(0, var(--brand-u) * 1.5, 1) * 180deg) * 0.36 * var(--brand-there) * var(--motion) - var(--going) * 0.5));
-}
-
-.brand-icon .brand-icon__glint {
-  --from: 0.4;
-  --for: 0.5;
-  opacity: calc(1 - var(--once) * 0.85);
-  transform: scale(calc(1 + var(--going) * 0.45));
-}
-
-/* The envelope. One number, --open, turns the lid over the upper edge, on which it stays (flat at 0.57), and the letter
-   only comes once the lid is past it, and is in again before it comes back: one envelope at every moment. Sent, it shuts
-   first and then leaves whole */
-.brand-icon .brand-icon__envelope {
-  --for: 0.85;
-  --open: calc(var(--brand-e) * var(--brand-there) * var(--motion));
-  --tone: color-mix(in srgb, currentColor 42%, var(--surface));
-  opacity: var(--brand-shown);
-  transform: translate(calc(var(--brand-away) * 14px), calc(var(--open) * 2.6px - var(--brand-away) * 11px)) rotate(calc(var(--brand-away) * -8deg));
-}
-
-.brand-icon__inside {
-  fill: var(--tone);
-}
-
-/* Turned over, its inside is seen, as light as the back's */
-.brand-icon .brand-icon__lid {
-  fill: color-mix(in srgb, currentColor calc(100% - clamp(0, (var(--open) - 0.57) * 1000, 1) * 58%), var(--surface));
-  /* A hair below its edge, so that no light comes through the fold */
-  transform-origin: 50% 4%;
-  transform: scaleY(calc(1 - var(--open) * 1.76));
-}
-
-.brand-icon .brand-icon__letter {
-  transform: translateY(calc(clamp(0, (var(--open) - 0.58) / 0.42, 1) * -11.8px));
-}
-
-.brand-icon__sheet {
-  fill: var(--surface);
-  stroke: currentColor;
-  stroke-width: 0.9;
-  stroke-linejoin: round;
-}
-
-.brand-icon__line {
-  stroke: currentColor;
-  stroke-width: 0.9;
-  stroke-linecap: round;
-}
-
-/* The link. Its two halves let go of each other a little; pressed, they take hold; done (data-done), they give way to a tick */
-.brand-icon__pen {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.brand-icon .brand-icon__half {
-  --apart: calc((var(--held) * (1 - var(--brand-press)) * 1.1 - var(--going) * 0.4) * 1px);
-  transform: translate(var(--apart), calc(-1 * var(--apart)));
-  transition: opacity var(--dur-quick) var(--ease-tone) 100ms;
-}
-
-.brand-icon .brand-icon__half--low {
-  transform: translate(calc(-1 * var(--apart)), var(--apart));
-}
-
-.brand-icon__tick {
-  stroke-dasharray: 20 40;
-  stroke-dashoffset: calc(20 * var(--motion));
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-tone);
-}
-
-[data-done] .brand-icon__half {
-  opacity: 0;
-  transition-delay: 0s;
-}
-
-[data-done] .brand-icon__tick {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transition:
-    stroke-dashoffset var(--dur-draw) var(--ease-calm) 120ms,
-    opacity 80ms var(--ease-tone) 120ms;
+.brand-icon__stroke {
+  stroke-dasharray: 1 2;
+  /* A hair more than its length, or its first point would show before its turn */
+  stroke-dashoffset: calc(1.001 - clamp(0, var(--brand-hand) * var(--of) - var(--i), 1) * 1.001);
 }

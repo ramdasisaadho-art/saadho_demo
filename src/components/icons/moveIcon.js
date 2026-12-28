@@ -2,6 +2,9 @@ import { ms, prefersReducedMotion, token } from '#lib/motion.js';
 import { ICON_SET } from './iconSet.js';
 import { HOME, artOf } from './strokes.js';
 
+/** How long a hand takes to write a sign again, in beats: about half a second. */
+const WRITING = 0.45;
+
 /** Where a stroke moves about: its own middle, one of its sides, the middle of the whole icon, or a point of it. */
 const MIDDLE = { transformBox: 'view-box', transformOrigin: '16px 16px' };
 const about = (place) => (place === 'middle' ? MIDDLE : /px/.test(place) ? { ...MIDDLE, transformOrigin: place } : { transformOrigin: place });
@@ -11,6 +14,7 @@ const about = (place) => (place === 'middle' ? MIDDLE : /px/.test(place) ? { ...
  *   play(name, frames, for, { at, curve, about })   any keyframes, on the strokes of that name
  *   move(name, transforms, for, …)                  only where it is;   pulse(name, pose, for, at)   there and back
  *   fade(name, lights, for, at)                     only its light;     trace(name, for, at)         a line runs along it, and goes
+ *   write()                                         a sign is written again, stroke by stroke (written, strokes.js)
  *   tone                                            the curve of what comes and goes evenly
  *   isPressed                                       what it stands in is on (aria-pressed)
  *   opens                                           what it stands in opens something (aria-expanded): then only that turns it
@@ -48,6 +52,15 @@ function handOn(icon, strokes) {
         long,
         { at, curve: tone },
       ),
+    write: () => {
+      play('whole', [{ opacity: 1 }, { opacity: 0.28, offset: 0.16 }, { opacity: 0.28, offset: 0.8 }, { opacity: 1 }], WRITING, { curve: 'linear' });
+      const hands = [...strokes.querySelectorAll('[data-stroke="written"]')];
+      for (const [i, el] of hands.entries()) {
+        const [from, to] = [i / hands.length, (i + 1) / hands.length];
+        const frames = [{ strokeDashoffset: 1.001 }, { strokeDashoffset: 1.001, offset: from }, { strokeDashoffset: 0, offset: to }, { strokeDashoffset: 0 }];
+        moving.push(el.animate(frames, { duration: WRITING * beat }));
+      }
+    },
     done: () => Promise.allSettled(moving.map((one) => one.finished)),
   };
 }

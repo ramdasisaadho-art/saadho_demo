@@ -15,7 +15,7 @@ const row = (id) => (
       <svg key={key} width="40" height="40" viewBox="0 0 40 40" role="img" aria-label={label}>
         {grounds[id].path && <path d={grounds[id].path} fill="var(--surround)" />}
         {grounds[id].light && <path d={grounds[id].light} fill="var(--icon-gold)" />}
-        <g transform={id === 'ink' ? 'translate(5 5) scale(.94)' : 'translate(8 8) scale(.75)'} fill="currentColor" fillRule="evenodd" dangerouslySetInnerHTML={{ __html: networks[key].sign() }} />
+        <g transform={id === 'ink' ? 'translate(5 5) scale(.94)' : 'translate(8 8) scale(.75)'} fill="currentColor" fillRule="evenodd" dangerouslySetInnerHTML={{ __html: networks[key].sign }} />
       </svg>
     ))}
   </span>

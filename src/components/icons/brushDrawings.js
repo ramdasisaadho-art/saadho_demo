@@ -1,4 +1,4 @@
-import { CLAY, GOLD, HOME, PAPER, group, hair, laid, pose, stroke, trace } from './strokes.js';
+import { CLAY, GOLD, HOME, PAPER, group, hair, laid, pose, stroke, trace, written } from './strokes.js';
 
 /*
   The site's icons, drawn with the dry brush of the logo, a touch of gold where the brush went twice. What each is used for:
@@ -291,92 +291,81 @@ export const print = {
 
 const edge = (d) => stroke(d, { fill: GOLD, name: 'texture', light: 0.8 });
 
-/** The signs alone, each { sign(isMoving), move(hand) }, in the colour of what they lie on. */
+/** The signs alone, in the colour of what they lie on: { sign, brush, strokes }, the last two as a hand would write it (written, strokes.js). */
 export const networks = {
   youtube: {
-    sign: () =>
+    sign:
       stroke('M1.7 9.2Q3 5.8 9.3 6.2L6.6 6.7 24.8 5.7Q31 5.6 31 12.6L30.4 21.9Q29.6 26.8 18 25.5L20 26.1 5.5 25.7Q1.2 25.7 1.1 19.2Z') +
       edge('M3 14L3.7 8 17 7.3 6.2 9ZM19.3 24.8Q28.9 24 29.2 18Q30 25 19.3 24.8ZM9.4 5.5L25 5.3 20 4.9Z') +
       // In the clay of the print, or what else it lies on: it looks cut out
-      stroke('M13.1 10.8L13 21.3 22 16Z', { fill: 'var(--icon-cut, var(--clay-500))', name: 'triangle' }),
-    move: (hand) => hand.move('triangle', [HOME, pose(-0.8), pose(2, 0, 1.12), HOME], 1.14, { at: 0.05 }),
+      stroke('M13.1 10.8L13 21.3 22 16Z', { fill: 'var(--icon-cut, var(--clay-500))' }),
+    brush: 9,
+    strokes: ['M0 9.4H27V22.4H0', 'M4 16H24'],
   },
 
   instagram: {
-    sign: (isMoving) =>
+    sign:
       stroke('M10.3 2.7L22.2 2Q30.8 2.1 30.1 12.4L29.8 21.8Q29.6 29.8 20.7 30L9.5 29.7Q2.4 29.4 2 21L2.6 12.2 2 14Q1.1 3 10.3 2.7ZM10 5.6Q4.5 5.7 5.2 12.1L5 21Q5 27 11.3 26.9L21 27.1Q27 27 26.8 20.4L27 11.5Q27 4.7 21.4 5.2Z') +
-      stroke('M16 8.6C25.4 8 26 23 16.3 23.5C6.3 23.9 6.1 8.5 16 8.6ZM16 11.6C9.4 11.5 10.8 21.4 16.1 20.4C22.3 20.4 21.7 11.3 16 11.6Z', { name: 'lens' }) +
-      stroke('M21.4 8.9Q21.1 6.7 23.4 6.9Q25.7 7.2 25 9.7Q23.2 12.3 21.4 8.9Z', { fill: GOLD, name: 'flash' }) +
-      edge('M2.7 10Q3.1 2.3 13 3.5Q5.2 3.9 2.7 10ZM12 30L25 29 22 30.4Z') +
-      (isMoving ? trace('M11.5 15.7Q11.6 11.5 16 11.4', { width: 1.8, name: 'shine' }) : ''),
-    move: (hand) => {
-      hand.move('lens', [HOME, pose(0, 0, 0.68), pose(0, 0, 1.06), HOME], 1.05, { at: 0.06 });
-      hand.pulse('flash', pose(0, 0, 1.45), 0.63, 0.18);
-      hand.trace('shine', 0.71, 0.19);
-    },
+      stroke('M16 8.6C25.4 8 26 23 16.3 23.5C6.3 23.9 6.1 8.5 16 8.6ZM16 11.6C9.4 11.5 10.8 21.4 16.1 20.4C22.3 20.4 21.7 11.3 16 11.6Z') +
+      stroke('M21.4 8.9Q21.1 6.7 23.4 6.9Q25.7 7.2 25 9.7Q23.2 12.3 21.4 8.9Z', { fill: GOLD }) +
+      edge('M2.7 10Q3.1 2.3 13 3.5Q5.2 3.9 2.7 10ZM12 30L25 29 22 30.4Z'),
+    brush: 5.4,
+    strokes: ['M3.6 18V11Q3.6 3.8 11 3.8H21.4Q28.4 3.8 28.4 11V21Q28.4 28.4 21 28.4H11Q3.6 28.4 3.6 21V16', 'M16 10A6 6 0 1 1 15.9 10', 'M20 8.8H26.6'],
   },
 
   facebook: {
-    sign: (isMoving) =>
+    sign:
       stroke('M12 29.6L11.8 17.8 7.9 18 7.7 12.7 12 12.6C11 4 14.9 .8 24.1 2.7L23.4 7.5Q17 6 18 12.4L23.6 12.3 22.8 17.4 18 17.8 17.8 27 17.1 25.2 17.4 29.2Z') +
-      edge('M12.7 10Q12.7 2.2 22.4 3.7Q15.5 4 12.7 10ZM10.8 19L11.5 27 11 30ZM9 13.9L19.2 13.2 14 14.1Z') +
-      (isMoving ? trace('M14.7 28L14.7 13Q13.6 3.6 22 5', { width: 2.35 }) + trace('M9 15L22 14.7', { width: 1.8, name: 'cross' }) : ''),
-    move: (hand) => {
-      hand.move('sign', [HOME, pose(0, -0.3, 1.04, -6), pose(0, -1.3, 1.04, 1.5), HOME], 1.23);
-      hand.trace('trace', 0.87, 0.05);
-      hand.trace('cross', 0.57, 0.36);
-    },
+      edge('M12.7 10Q12.7 2.2 22.4 3.7Q15.5 4 12.7 10ZM10.8 19L11.5 27 11 30ZM9 13.9L19.2 13.2 14 14.1Z'),
+    brush: 7.6,
+    strokes: ['M25.4 5C17.4 3.4 14.6 6 14.6 13V31', 'M6 15.3H25'],
   },
 
   linkedin: {
-    sign: () =>
+    sign:
       stroke('M3.3 12.5L8.2 12 8.7 28.2 3.2 28.5 3.8 20.2 3 22Z') +
-      stroke('M11.9 12.3L17.1 12 17 14.5C20.2 9.8 28.8 10.6 29 18.4L28.9 28 24 28.5 23.6 19.5C23 15.1 17.8 15.2 17.4 19.8L17.2 28.2 11.9 28.1Z', { name: 'arch' }) +
-      group('dot', stroke('M2.4 6.4C2.4 1.6 9.7 2.7 9 6.4C8.9 11 2 10.4 2.4 6.4Z') + stroke('M3 6.4Q4.4 2.7 7.5 4.2Q4.9 4.2 3 6.4Z', { fill: GOLD })) +
+      stroke('M11.9 12.3L17.1 12 17 14.5C20.2 9.8 28.8 10.6 29 18.4L28.9 28 24 28.5 23.6 19.5C23 15.1 17.8 15.2 17.4 19.8L17.2 28.2 11.9 28.1Z') +
+      stroke('M2.4 6.4C2.4 1.6 9.7 2.7 9 6.4C8.9 11 2 10.4 2.4 6.4Z') +
+      stroke('M3 6.4Q4.4 2.7 7.5 4.2Q4.9 4.2 3 6.4Z', { fill: GOLD }) +
       stroke('M17 16Q22 10.1 26.8 14.5Q22.2 12.4 17 16ZM13 14L13.8 18 12.8 26Z', { fill: GOLD }),
-    move: (hand) => {
-      hand.move('dot', [HOME, pose(0, 1.1, 0.9), pose(0, -4, 1.12), pose(0, 0.25), HOME], 1.15, { at: 0.05 });
-      hand.move('arch', ['scaleY(1)', 'scaleY(.79)', 'scaleY(1.07)', 'scaleY(1)'], 1.08, { at: 0.14, about: 'bottom' });
-    },
+    brush: 7.6,
+    strokes: ['M5.8 1.5V30', 'M14.5 10.4V30', 'M14.6 20C15.4 10.6 26.4 10.6 26.4 20V30'],
   },
 
-  // The envelope opens, and lets its letter be seen
   email: {
-    sign: (isMoving) =>
-      group('flap', stroke('M1.9 6.4L18 6 14 6.6 30 6.2 16 16.8Z') + stroke('M4.8 7.2L25.4 7 10.4 8.7Z', { fill: GOLD })) +
-      (isMoving ? group('letter', stroke('M5 9L27 8V20H5Z', { fill: PAPER }) + stroke('M9 12L23 11.8 21 13 9 13.5ZM9 15H18V16.5H9Z', { fill: CLAY }), 0) : '') +
-      group('body', stroke('M1.5 9.6L15.8 20 26 13.3 24 15.4 30.2 9.3 29.7 25.6Q15 25 2 26Z') + stroke('M4.3 23.9L11 18.2 8.9 21.4ZM19.1 26.4L29.5 25 24 26.9Z', { fill: GOLD })),
-    move: (hand) => {
-      hand.move('flap', ['scaleY(1)', 'scaleY(-.55)', 'scaleY(-.55)', 'scaleY(1)'], 1.43, { at: 0.017, about: 'top' });
-      hand.move('letter', [HOME, pose(0, -5), pose(0, -5), HOME], 1.02, { at: 0.17 });
-      hand.fade('letter', [0, 1, 1, 0], 1.04, 0.17);
-      hand.pulse('body', pose(0, 1.1), 1.34);
-    },
+    sign:
+      stroke('M1.9 6.4L18 6 14 6.6 30 6.2 16 16.8Z') +
+      stroke('M4.8 7.2L25.4 7 10.4 8.7Z', { fill: GOLD }) +
+      stroke('M1.5 9.6L15.8 20 26 13.3 24 15.4 30.2 9.3 29.7 25.6Q15 25 2 26Z') +
+      stroke('M4.3 23.9L11 18.2 8.9 21.4ZM19.1 26.4L29.5 25 24 26.9Z', { fill: GOLD }),
+    brush: 9,
+    strokes: ['M4 7V22.4H28V7', 'M0 6.6 16 16 32 6.6'],
   },
 };
 
-const inPrint = ({ sign, move }) => ({
+/** At rest a print with its sign; as a hand comes near, the sign is written in it once more, and the light goes along the print's edge. */
+const inPrint = (name) => ({
   defs: CLAY_PRINT,
   // The print is drawn on a square of 40
-  art: (isMoving) =>
-    `<g transform="scale(.8)">${group(
-      'imprint',
+  art: (isMoving) => {
+    const { sign, ...hand } = networks[name];
+    return `<g transform="scale(.8)">${
       stroke(print.path, { fill: 'url(#icon-clay-print)' }) +
-        stroke(print.light, { fill: 'var(--paper-dawn)', name: 'glaze', light: 0.8 }) +
-        `<g transform="translate(8 8) scale(.75)" fill="${PAPER}">${group('sign', sign(isMoving))}</g>`,
-    )}</g>`,
+      stroke(print.light, { fill: 'var(--paper-dawn)', name: 'glaze', light: 0.8 }) +
+      `<g transform="translate(8 8) scale(.75)" fill="${PAPER}">${isMoving ? written(sign, name, hand) : sign}</g>`
+    }</g>`;
+  },
   move(hand) {
-    hand.move('imprint', [HOME, pose(0, 1, 0.943, 2), pose(0, -0.35, 1.01, -1.8), HOME], 1.19);
-    hand.fade('glaze', [0.8, 0.38, 1, 0.8], 1.09);
-    move(hand);
+    hand.fade('glaze', [0.8, 0.38, 1, 0.8], 0.9);
+    hand.write();
   },
 });
 
-export const youtubePrint = inPrint(networks.youtube);
-export const instagramPrint = inPrint(networks.instagram);
-export const facebookPrint = inPrint(networks.facebook);
-export const linkedinPrint = inPrint(networks.linkedin);
-export const emailPrint = inPrint(networks.email);
+export const youtubePrint = inPrint('youtube');
+export const instagramPrint = inPrint('instagram');
+export const facebookPrint = inPrint('facebook');
+export const linkedinPrint = inPrint('linkedin');
+export const emailPrint = inPrint('email');
 
 /* ---------- What is chosen among answers: empty, and once it is put down (.icon-choice, icon.css) ---------- */
 
