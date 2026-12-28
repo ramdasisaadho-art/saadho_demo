@@ -1,0 +1,4 @@
+/* The last lines of an article, and its end (UnderText.jsx) */
+.under-text {
+  padding-block: var(--section-item-gap) var(--section-y);
+}
