@@ -1,31 +1,26 @@
-import { BRUSH_ICONS } from '#components/icons/brushIcons.js';
-import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { artOf } from '#components/icons/strokes.js';
 import { box, drawing, isArrow, marks, shares } from '#studies/icons/marks.js';
+import { penDrawings, softArrow, softDoor } from '#studies/icons/penDrawings.js';
 import { brush } from './useIconChoices.js';
 
-/** Site is column zero. Every other column comes from the local brush drawings. */
-export function StudyMark({ name, column, share, reverse = false, size = `${marks[name].width}px` }) {
-  const original = BRUSH_ICONS[isArrow(name) ? 'arrow' : 'signOut'];
-  if (!column && !isArrow(name) && name !== 'exit') {
-    return (
-      <span style={{ '--pen': size, transform: reverse ? 'rotate(180deg)' : undefined }}>
-        <PenIcon name={name} />
-      </span>
-    );
-  }
+/** The first column: as they were before the brush. */
+const before = { ...penDrawings, forward: softArrow, step: softArrow, exit: softDoor };
 
+export function StudyMark({ name, column, share, reverse = false, size = `${marks[name].width}px` }) {
+  const turn = name === 'down' ? 'rotate(180deg)' : 'scaleX(-1)';
   const art = name === 'share' && column === brush && share
     ? shares[share].art
-    : column ? drawing(name, column - 1, reverse) : original.inner;
+    : column ? drawing(name, column - 1, reverse) : artOf(before[name]);
   return (
     <svg
-      viewBox={column ? box(name) : original.viewBox}
+      viewBox={box(name)}
       style={{
         width: size,
         height: isArrow(name) ? `calc(${size} * 0.6875)` : size,
-        transform: !column && reverse ? 'scaleX(-1)' : undefined,
+        transform: !column && reverse ? turn : undefined,
       }}
       fill="currentColor"
+      fillRule="evenodd"
       aria-hidden="true"
       focusable="false"
       dangerouslySetInnerHTML={{ __html: art }}
