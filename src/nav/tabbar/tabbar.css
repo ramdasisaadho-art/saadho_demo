@@ -126,6 +126,18 @@
   transition-delay: 0s;
 }
 
+/* Come to from another page that melts into this one (layouts/page-fade.css), it stays where it was on that: it is simply there, and
+   doesn't greet again. (Drawn by script, it is a moment later than the page: the other page's is still seen then) */
+:root:active-view-transition .tabbar.is-greeting,
+:root:active-view-transition .tabbar.is-greeting *,
+:root:active-view-transition .tabbar.is-greeting ::before,
+:root:active-view-transition .tabbar.is-greeting ::after,
+:root:active-view-transition .tabbar.is-greeting::before,
+:root:active-view-transition .tabbar.is-greeting::after {
+  transition: none;
+  animation: none;
+}
+
 /* A page's own part has the whole screen (useNavGives.js): it goes far enough for the coin over it too */
 :root[data-nav-gives~='foot'] .tabbar.is-shown:not(.is-tray-open) {
   transform: translateY(140%);
