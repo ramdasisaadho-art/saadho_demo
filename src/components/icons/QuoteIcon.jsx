@@ -19,4 +19,4 @@ export const QuoteIcon = withIconDesign(function QuoteIcon({ className }) {
       </g>
     </svg>
   );
-}, () => 'quotation');
+}, 'quotation');

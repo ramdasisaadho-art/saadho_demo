@@ -26,6 +26,7 @@ export const getStaticPaths = talkPages;
 
 const { page, said, content } = Astro.props;
 const { theme, marks } = page;
+const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
 // What a talk is read over in the designs `dusk` and `valley`: the evening of the talks' head, with its night, and the footer's day
 const { about, daybreak, thread } = (await getEntry('talksPage', 'talks')).data;
 const skies = { valley: { painting: await paintingNamed('valley-by-day') }, dusk: { painting: await paintingNamed(daybreak.painting), night: daybreak.night } };
@@ -78,5 +79,5 @@ const own = Object.fromEntries(Object.entries(talk.parts).map(([part, designs]) 
       </StudySection>
     </div>
   </main>
-  <Study client:only="react" page={{ theme, marks }} />
+  <Study client:only="react" page={{ theme, marks }} pages={pages} />
 </SiteLayout>

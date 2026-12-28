@@ -1,13 +1,15 @@
 import * as brush from '#components/icons/brushDrawings.js';
-import { CLAY, GOLD, PAPER, group, stroke } from '#components/icons/strokes.js';
+import { CLAY, GOLD, group, hair, laid, PAPER, stroke } from '#components/icons/strokes.js';
 import { StampCircle } from './circles.jsx';
-import { across, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { across, answer, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
 
 /** A cut shape, printed full; what is cut out of it is the ground. */
 const print = (d, name) => stroke(d, { name });
 /** Where the colour lay thicker: a little gold along an edge. */
 const edge = (d) => stroke(d, { fill: GOLD, name: 'texture', light: 0.85 });
 
+const BLOCK = stroke('M15.6 1C24.4 .6 31.2 7.2 31 15.8C30.8 24.6 24.6 31.2 16 31C7.2 30.8 .8 24.4 1 16C1.2 7.6 7.4 1.4 15.6 1Z', { fill: 'var(--clay-600)' }) + edge('M2.8 14Q4.4 4.4 14 2.6Q6.4 6 2.8 14Z');
 const RIBBON = 'M7 4.4Q7.2 2.6 9 2.6L23.2 2.8Q25 3 25 4.8L24.8 28.6Q24.4 30 23 29L16 23.2L8.8 29.2Q7.2 30 7 28.4Z';
 const HOOK = 'M10.7 11.5C10.9 5.5 21.1 5.4 21.2 11.3C21.2 14.6 17.8 14.6 17.7 17.5L14.2 17.5C14.2 13.3 17.5 13.5 17.5 11.4C17.4 8.9 14.4 8.9 14.2 11.6Z';
 const POINT = 'M16 18.9C18.7 18.9 18.7 22.8 16 22.8C13.3 22.8 13.3 18.9 16 18.9Z';
@@ -18,7 +20,6 @@ export default {
   name: 'stamp',
   title: 'Stamp',
   about: 'Full shapes, as a carved block prints them, with a little gold at an edge. The strongest: look whether they are too heavy beside thin letters.',
-  playButton: StampCircle,
   drawings: {
     forward: like(brush.arrow, group('head', print('M2.4 13.4L16 13.2L15.6 7.8Q15.8 6 17.6 6.8Q24.6 10.4 30.4 15Q31.4 16 30.4 17Q24.2 21.8 17.4 25.2Q15.6 26 15.6 24.2L16.2 18.8L2.4 18.9Q1.2 16 2.4 13.4Z') + edge('M17.6 8.6Q24.4 12 28.6 15.4Q23 12.8 17.6 10.6Z'))),
     step: like(brush.steps, group('front', print('M8.4 6.8Q9 5.6 10.6 5.8L15.2 6.2Q21.4 10.4 26.4 15.2Q27.2 16 26.4 16.9Q21.6 21.8 15.8 25.8L10.8 26.2Q9 26.2 8.8 25Q12.6 20.8 16.4 16Q12.4 11.2 8.4 6.8Z') + edge('M11.4 7.4L14.8 7.6Q20 11 24 14.8Q18.4 11.8 14 8.8Z'))),
@@ -51,8 +52,40 @@ export default {
         full: (d, name) => `<path data-stroke="${name}" d="${d}" fill="${PAPER}"/>`,
         point: (x, y, name) => group(name, dot(x, y, 2.6, PAPER)),
       },
-      (sign) => stroke('M15.6 1C24.4 .6 31.2 7.2 31 15.8C30.8 24.6 24.6 31.2 16 31C7.2 30.8 .8 24.4 1 16C1.2 7.6 7.4 1.4 15.6 1Z', { fill: 'var(--clay-600)' }) + edge('M2.8 14Q4.4 4.4 14 2.6Q6.4 6 2.8 14Z') + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
+      (sign) => BLOCK + `<g transform="translate(7.4 7.4) scale(.54)">${sign}</g>`,
       brush.networks,
     ),
+
+    // Hollow, and full once it is chosen
+    choice: answer(
+      line('M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z', { width: 2.7 }),
+      laid(stroke('M8.6 2.8Q16 2.2 23.6 2.7C27.8 3 29.2 4.4 29.4 8.6Q29.8 16 29.3 23.6C29 27.8 27.6 29.2 23.4 29.4Q16 29.8 8.4 29.3C4.2 29 2.8 27.6 2.6 23.4Q2.2 16 2.7 8.4C3 4.4 4.4 3 8.6 2.8Z', { fill: 'var(--clay-600)' }) + edge('M4.4 12.6C4.4 6.4 6 4.8 12.6 4.6Q6.6 6.4 4.4 12.6Z'), 1.14) +
+        hair('M9.4 16.4L14.2 21.4L22.8 10.6', { width: 4, color: PAPER, from: 0.3 }),
+    ),
+    either: answer(
+      line('M16.3 3.4C23.6 3.2 28.8 8.6 28.6 16C28.4 23.4 23.2 28.8 15.8 28.6C8.4 28.4 3.2 23.2 3.4 15.8C3.6 8.6 8.8 3.6 16.3 3.4Z', { width: 2.7 }),
+      laid(stroke('M16.4 2C24.4 1.8 30.2 7.8 30 16C29.8 24.2 24 30.2 15.8 30C7.6 29.8 1.8 24 2 15.8C2.2 7.8 8.2 2.2 16.4 2Z', { fill: 'var(--clay-600)' }) + edge('M3.8 14.4Q5 5.6 13.6 3.8Q7 7 3.8 14.4Z') + dot(16, 16, 4.6, PAPER), 1.14),
+    ),
+
+    playButton: StampCircle,
+    quotation: quotationOf(print('M11.8 1.7Q13.4 1.2 14 2.7Q14.4 3.9 13.2 4.6Q9.9 6.7 9.7 9.9Q14.6 10.8 14.4 16.2Q14 22.7 7.7 22.7Q1 22.3 1.1 14.5Q1.6 5.2 11.8 1.7Z') + edge('M2.8 13.6Q3.6 7.2 9.6 4.2Q5 8.4 2.8 13.6Z')),
+    // Full already, so what soaks into it is gold
+    profile: profileOf({
+      head: print('M14.2 3.4C17.8 3.3 20 6 19.9 9.2C19.8 12.6 17.4 14.8 13.9 14.7C10.4 14.6 8.1 12.2 8.2 8.9C8.3 5.8 10.6 3.5 14.2 3.4Z') + edge('M9.4 8.4Q10 5 13.4 4.4Q10.8 5.8 9.4 8.4Z'),
+      body: print('M3.4 23.4C4 18.4 8.4 16.4 14 16.4C19.6 16.4 24 18.4 24.6 23.4Q24.7 25 23.2 25.1Q14 25.6 4.8 25.1Q3.3 25 3.4 23.4Z') + edge('M4.8 22.6Q6.2 18.8 12 17.8Q7.6 19.4 4.8 22.6Z'),
+      face: 'M14 5.4C16.6 5.4 18 7.1 18 9.2C18 11.4 16.3 12.8 14 12.8C11.6 12.8 10.1 11.3 10.1 9.1C10.1 6.9 11.7 5.4 14 5.4Z',
+      chest: 'M5.8 23.3C6.8 19.8 10 18.4 14 18.4C18 18.4 21.2 19.8 22.2 23.3Q14 23.8 5.8 23.3Z',
+      ink: 'var(--pigment-gold)',
+    }),
+    shareSign: shareSignOf(BLOCK, { isFull: true }),
+    ...stepsOf('stamp', {
+      bead: '<path fill="var(--clay-600)" d="M4.1 .4C6.4 .3 7.8 2 7.7 4.1C7.6 6.3 6 7.7 3.8 7.6C1.6 7.5 .3 5.9 .4 3.8C.5 1.8 2 .5 4.1 .4Z"/><path fill="var(--pigment-gold)" d="M1.2 3.7Q1.5 1.8 3.6 1.2Q2 2.3 1.2 3.7Z"/>',
+      flame: '<path fill="var(--clay-600)" d="M5.1 .5Q5.6 .1 5.9 .8C6.4 4 9.4 5.8 9.3 9.3C9.2 12.2 7.4 13.8 4.9 13.7C2.4 13.6 .7 11.9 .8 9.2C.9 5.8 4.6 4.6 5.1 .5Z"/><path fill="var(--pigment-gold)" d="M5.2 6.8C5.4 8.4 6.9 9 6.8 10.6C6.7 11.8 6 12.5 4.9 12.4C3.8 12.3 3.1 11.6 3.2 10.4C3.3 8.9 4.9 8.4 5.2 6.8Z"/>',
+      thread: '<path d="M0 4Q60 3.4 120 3.9L119.7 6.1Q60 6.7 .4 6.1Z"/>',
+    }),
+    rowDot: rowDotOf({
+      ring: group(undefined, print('M16.2 5C23 4.8 27.2 9.6 27 16.2C26.8 23 22.4 27.2 15.8 27C9 26.8 4.8 22.4 5 15.8C5.2 9.2 9.4 5.2 16.2 5Z'), 0.5),
+      stroke: print('M6.4 1.6Q18 .8 29.6 1.6C34 2 35.6 4.6 35.4 8C35.2 11.6 33.8 14 29.6 14.4Q18 15.2 6.4 14.4C2 14 .4 11.4 .6 8C.8 4.4 2.2 2 6.4 1.6Z') + edge('M2.6 7.4Q3.2 3.4 8 3Q16 2.4 24 3Q12 3.6 7 4.4Q4 5 2.6 7.4Z'),
+    }),
   },
 };

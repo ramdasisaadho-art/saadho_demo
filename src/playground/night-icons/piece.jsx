@@ -3,7 +3,6 @@ import { GROWTH } from '#components/icons/growth.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
 import { CarouselControls } from '#sections/parts/CarouselControls.jsx';
-import { GalleryBead } from '#studies/gallery/GalleryBead.jsx';
 import { STAMPS } from '#studies/night/marks.js';
 import './night-icons.css';
 
@@ -41,8 +40,6 @@ function Marks({ state, go }) {
       ))}
       <div role="group" aria-label="One photo in view">
         <CarouselControls
-          single
-          Dot={GalleryBead}
           labels={photos}
           isOn={(i) => i === at}
           atStart={at === 0}
@@ -53,7 +50,6 @@ function Marks({ state, go }) {
       </div>
       <div className="night-icons__pair" role="group" aria-label="Two cards in view">
         <CarouselControls
-          Dot={GalleryBead}
           labels={photos}
           isOn={(i) => i === start || i === start + 1}
           atStart={start === 0}
@@ -81,8 +77,8 @@ export default {
   uses: {
     gold: '/programs/mahashivratri#why-this-night',
     marks: [
-      '/study/programs/mahashivratri?related=clay&process=clay&gallery=brush#registration',
-      '/study/programs/mahashivratri?related=brush&process=brush&gallery=brush#registration',
+      '/study/programs/mahashivratri?related=clay&process=clay#registration',
+      '/study/programs/mahashivratri?related=brush&process=brush#registration',
       '/study/programs/panchakshari?icons=bold#what-opens',
     ],
   },

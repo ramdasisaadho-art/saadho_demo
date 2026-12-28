@@ -24,6 +24,7 @@
 .set-sheet [data-on] {
   --icon-filled: 1;
   --icon-across: 1;
+  --icon-drawn: 1;
 }
 
 .set-sheet [data-lent] {
@@ -33,4 +34,8 @@
 .set-sheet__ring .play-ring {
   grid-row: span 2;
   --size: 64px;
+}
+
+.set-sheet__row {
+  display: flex;
 }

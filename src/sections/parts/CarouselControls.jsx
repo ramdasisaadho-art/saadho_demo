@@ -1,11 +1,11 @@
 import { cx } from '#lib/cx.js';
 import { StepButton } from '#components/StepButton.jsx';
-import { useIconDesign } from '#components/icons/iconDesign.jsx';
+import { RowDot } from '#components/icons/RowDot.jsx';
 import './carousel-controls.css';
 
 /**
- * What stands under a row that is leafed through: a ring for each thing in it, those on show
- * filled and drawn out, between the brush arrows back and on. A dot brings its own to the row. It
+ * What stands under a row that is leafed through: a ring for each thing in it, a short stroke
+ * for those on show, between the brush arrows back and on. A dot brings its own to the row. It
  * looks the same under every row, dots and arrows in the section's accent; a section whose row has
  * a colour of its own gives that as `color` on the className.
  *
@@ -14,15 +14,13 @@ import './carousel-controls.css';
  * onStep:  (dir) => void, dir -1 or 1
  * onGo:    (i) => void
  * atStart, atEnd: whether a step back, or on, has nowhere to go
- * Dot, single: optional drawing in each button and single arrows at the ends
  * pending: not yet known whether the row needs them: their room is kept and nothing shows, so
  *          they never push the page down when they come
  */
-export function CarouselControls({ labels, isOn, onStep, onGo, atStart, atEnd, pending = false, className, Dot: CustomDot, single }) {
-  const Dot = useIconDesign('carousel') ?? CustomDot;
+export function CarouselControls({ labels, isOn, onStep, onGo, atStart, atEnd, pending = false, className }) {
   return (
     <div className={cx('carousel-controls', pending && 'is-pending', className)} aria-hidden={pending || undefined}>
-      <StepButton dir={-1} label="Previous" onClick={() => onStep(-1)} disabled={atStart} single={single} />
+      <StepButton dir={-1} label="Previous" onClick={() => onStep(-1)} disabled={atStart} />
       <div className="carousel-controls__dots">
         {labels.map((label, i) => {
           const active = isOn(i);
@@ -30,17 +28,17 @@ export function CarouselControls({ labels, isOn, onStep, onGo, atStart, atEnd, p
             <button
               key={i}
               type="button"
-              className={cx('carousel-controls__dot', active && 'is-on')}
+              className="carousel-controls__dot"
               aria-current={active ? 'true' : undefined}
               aria-label={label}
               onClick={() => onGo(i)}
             >
-              {Dot && <Dot active={active} />}
+              <RowDot active={active} />
             </button>
           );
         })}
       </div>
-      <StepButton dir={1} label="Next" onClick={() => onStep(1)} disabled={atEnd} single={single} />
+      <StepButton dir={1} label="Next" onClick={() => onStep(1)} disabled={atEnd} />
     </div>
   );
 }

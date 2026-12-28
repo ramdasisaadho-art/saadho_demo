@@ -2,11 +2,9 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { parse } from 'yaml';
 import intent from '/content/forms/mahashivratri-intent.yaml?raw';
 import { beadInRing } from '#components/icons/brushDrawings.js';
-import { showIconDesigns } from '#components/icons/iconDesign.jsx';
-import { artOf } from '#components/icons/strokes.js';
 import { ChoiceList } from '#forms/ChoiceList.jsx';
 import { TwoWords } from '#forms/TwoWords.jsx';
-import { cx } from '#lib/cx.js';
+import { showIcons } from '#studies/icons/showIcons.js';
 import { petal, tickedFrame } from './drawings.js';
 
 const { completed, before } = parse(intent);
@@ -23,12 +21,10 @@ function useAnswer(said) {
 
 /** The form's list of answers, with another drawing for its mark; without one, the site's own. */
 function answersWith(drawing) {
-  const art = drawing && { __html: artOf(drawing) };
-  const Mark = ({ className }) => <svg className={cx('icon', className)} viewBox="0 0 32 32" aria-hidden="true" dangerouslySetInnerHTML={art} />;
-  const designs = drawing ? { choice: Mark } : {};
+  const drawings = drawing ? { choice: drawing } : {};
   return function Answers({ chosen: said = NOTHING, wrong }) {
     const [chosen, choose] = useAnswer(said);
-    useLayoutEffect(() => showIconDesigns(designs), []);
+    useLayoutEffect(() => showIcons({ drawings }), []);
     return <ChoiceList id="choice-mark" words={WORDS} chosen={chosen} error={wrong && !chosen.length && completed.missing} onChange={choose} />;
   };
 }

@@ -19,7 +19,7 @@ const RIPPLE = { opacity: [0.9, 0.5, 0], scale: ['1', 'calc(1 + 0.32 * var(--mot
  * Where it stands is the parent's to say, and its size and colours (play-ring.css).
  */
 export function PlayRing({ film, of, words, onPress, className, ref, Face: own }) {
-  const Face = useIconDesign('reader') ?? own;
+  const Face = useIconDesign('playButton') ?? own;
   const { isOn, isPlaying, isWaiting, isOver, second } = film;
   const mode = isOver ? 'stopped' : isPlaying ? 'playing' : isOn ? 'paused' : 'ready';
   const ring = useRef(null);

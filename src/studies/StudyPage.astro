@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { sitePages } from '#lib/pages.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import Talks from '#sections/Talks/Talks.astro';
@@ -17,6 +17,7 @@ export const getStaticPaths = sitePages;
 const { page, data, subject } = Astro.props;
 const { Content } = await render(page);
 const { theme, marks } = data;
+const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
 Astro.locals.page = { id: page.id, ...data, subject };
 Astro.locals.study = StudySection;
 ---
@@ -27,5 +28,5 @@ Astro.locals.study = StudySection;
   <main id="main">
     <Content components={{ ...TAGS, Talks }} />
   </main>
-  <Study client:only="react" page={{ theme, marks }} />
+  <Study client:only="react" page={{ theme, marks }} pages={pages} />
 </SiteLayout>

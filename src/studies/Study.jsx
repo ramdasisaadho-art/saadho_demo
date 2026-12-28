@@ -23,9 +23,10 @@ import './theme-studies.css';
  * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
  * be changed on the page, the way to this page in the playground, and to the board and the tasks. On the page itself there is nothing. Puts the theme
  * the address asks for on <html>, as a page's layout does, its icons on every icon's place, and its card in the bar.
- * page: { theme, marks }: the page's own look
+ * page:  { theme, marks }: the page's own look
+ * pages: the addresses that have a study, besides the talks' own: a chosen icon set goes along to them (keepChoices.js)
  */
-export default function Study({ page }) {
+export default function Study({ page, pages }) {
   const choices = useChoices();
   const sections = useSections();
   const isOpen = usePanelOpen();
@@ -47,7 +48,7 @@ export default function Study({ page }) {
   }, [theme]);
   useLayoutEffect(() => showTray(tray), [tray]);
   useLayoutEffect(() => showIcons(setNamed(icons)), [icons]);
-  useEffect(keepChoices, []);
+  useEffect(() => keepChoices(pages), [pages]);
   useKeysOrPointer(bar);
 
   useEffect(() => {

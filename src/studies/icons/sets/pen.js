@@ -1,13 +1,15 @@
 import * as brush from '#components/icons/brushDrawings.js';
-import { group } from '#components/icons/strokes.js';
+import { group, hair, laid } from '#components/icons/strokes.js';
 import { PenCircle } from './circles.jsx';
-import { across, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { across, answer, dot, like, line, networksBy, paint, playOf, slide, whenOn } from './hands.js';
+import { profileOf, quotationOf, rowDotOf, shareSignOf, stepsOf } from './signs.jsx';
 
 /** One thin line, never quite straight. */
 const pen = (d, name) => line(d, { width: 2.4, name });
 /** For what is drawn large: there the line is as thin as it is beside words. */
 const fine = (d, name) => line(d, { width: 1.35, name });
 
+const RING = fine('M16.2 1.2C24.5 1.1 30.9 7.7 30.8 16C30.7 24.3 24.2 30.9 15.9 30.8C7.6 30.6 1.1 24.2 1.2 15.9C1.4 7.7 7.9 1.4 16.2 1.2Z');
 const RIBBON = 'M8.8 4.5Q16 3.8 23.4 4.5Q23.8 16 23.2 27.7Q19.4 24.8 16 21.2Q12.8 25 9 27.8Q8.4 16 8.8 4.5Z';
 const TRACK = 'M9.2 8.4Q16 8 22.8 8.4C27.6 8.6 30.4 11.8 30.4 16C30.3 20.2 27.5 23.4 22.8 23.6Q16 24 9.2 23.6C4.4 23.3 1.7 20.2 1.6 16C1.6 11.8 4.5 8.6 9.2 8.4Z';
 
@@ -21,7 +23,6 @@ export default {
   name: 'pen',
   title: 'Pen',
   about: 'One thin, even line in the colour of the words. The quietest: look whether the smallest are still easy to see.',
-  playButton: PenCircle,
   drawings: {
     forward: like(brush.arrow, pen('M2.4 16.5Q14 15.5 28.6 16', 'shaft') + pen('M20.6 8.7Q24 12.8 29.2 16Q24.3 18.9 20.9 23.5', 'head')),
     step: like(brush.steps, pen('M12.4 6.9Q16.4 12.1 21.6 16.1Q16.6 20 12.6 25.3', 'front')),
@@ -56,8 +57,30 @@ export default {
 
     ...networksBy(
       { path: pen, full: pen, point: (x, y, name) => group(name, dot(x, y, 1.7)) },
-      (sign) => fine('M16.2 1.2C24.5 1.1 30.9 7.7 30.8 16C30.7 24.3 24.2 30.9 15.9 30.8C7.6 30.6 1.1 24.2 1.2 15.9C1.4 7.7 7.9 1.4 16.2 1.2Z') + `<g transform="translate(7.2 7.2) scale(.55)">${sign}</g>`,
+      (sign) => RING + `<g transform="translate(7.2 7.2) scale(.55)">${sign}</g>`,
       brush.networks,
     ),
+
+    choice: answer(line('M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z', { width: 1.6 }), laid(`<path fill="currentColor" opacity=".16" d="M9.4 4.6Q16 4 23 4.4C26.4 4.6 27.6 5.8 27.7 9.2Q28.1 16 27.6 23C27.4 26.4 26.2 27.6 22.8 27.7Q16 28.1 9 27.6C5.6 27.4 4.5 26.2 4.4 22.8Q4 16 4.4 9C4.6 5.8 5.8 4.8 9.4 4.6Z"/>`) + hair('M9.4 16.6Q12.8 19 14.6 23Q19.4 12.6 29 4.6', { width: 2.9, color: 'var(--clay-600)' })),
+    either: answer(line('M16.3 3.4C23.6 3.2 28.8 8.6 28.6 16C28.4 23.4 23.2 28.8 15.8 28.6C8.4 28.4 3.2 23.2 3.4 15.8C3.6 8.6 8.8 3.6 16.3 3.4Z', { width: 1.6 }), laid(dot(16, 16, 6.2, 'var(--clay-600)'), 1.3)),
+
+    playButton: PenCircle,
+    quotation: quotationOf(line('M12.8 2.4Q3 6 2.7 15.4C2.6 19.6 5 21.8 8 21.7C11.1 21.6 13.3 19.4 13.1 16.5C12.9 13.7 10.8 11.8 8.1 12Q8.5 6.6 12.8 2.4Z', { width: 1.5 })),
+    profile: profileOf({
+      head: line('M14.1 4.3C17.2 4.2 19.2 6.5 19.1 9.3C19 12.2 16.8 14.2 13.9 14.1C11 14 8.9 11.9 9 9.1C9.1 6.4 11.2 4.4 14.1 4.3Z', { width: 1.5 }),
+      body: line('M5 23.6C5.4 19.2 9.2 17.3 14 17.3C18.9 17.3 22.6 19.3 23 23.6', { width: 1.5 }),
+      face: 'M14 5.4C16.5 5.4 18 7.2 18 9.3C18 11.5 16.3 13 14 13C11.6 13 10.1 11.4 10.1 9.2C10.1 7 11.7 5.4 14 5.4Z',
+      chest: 'M6.2 23.6C6.8 20 10 18.4 14 18.4C18 18.4 21.2 20 21.8 23.6Z',
+    }),
+    shareSign: shareSignOf(RING),
+    ...stepsOf('pen', {
+      bead: line('M4.1 1.5C5.6 1.4 6.6 2.6 6.5 4C6.4 5.5 5.4 6.6 3.9 6.5C2.4 6.4 1.4 5.3 1.5 3.9C1.6 2.5 2.6 1.6 4.1 1.5Z', { width: 1.1 }),
+      flame: line('M5.4 1.2C5.6 4.6 8.5 6.2 8.4 9.4C8.3 11.7 6.9 13 4.9 12.9C2.9 12.8 1.6 11.4 1.7 9.3C1.8 6.2 4.8 5 5.4 1.2Z', { width: 1.1 }),
+      thread: '<path d="M1 4.6Q30 4 60 4.5Q92 5 119 4.4L119 5.3Q92 5.9 60 5.4Q30 5 1 5.5Z"/>',
+    }),
+    rowDot: rowDotOf({
+      ring: line('M16.3 4C23.2 3.8 28.2 9 28 16C27.8 23.1 22.8 28.2 15.8 28C8.8 27.8 3.9 22.8 4 15.8C4.1 8.9 9.2 4.2 16.3 4Z', { width: 3.8 }),
+      stroke: line('M3.4 8.4Q18 7.2 32.6 8', { width: 4.8 }),
+    }),
   },
 };

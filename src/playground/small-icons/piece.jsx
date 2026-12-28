@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { BrandSign } from '#components/icons/BrandSign.jsx';
 import { YouIcon } from '#components/icons/BrushIcons.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { StepBead, StepFlame, StepThread } from '#components/icons/StepMark.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
 import { ICON_SET } from '#components/icons/iconSet.js';
 import { artOf } from '#components/icons/strokes.js';
@@ -19,7 +19,7 @@ function SmallIcons() {
   return (
     <div className="small-icons">
       {['Current', 'Bold brush'].map((label, i) => {
-        const { shareSign: Sign = BrandSign, profile: Profile = YouIcon, quotation: Quote = QuoteIcon, trail: Mark = Ornament } = i ? boldSet : {};
+        const { shareSign: Sign = BrandSign, profile: Profile = YouIcon, quotation: Quote = QuoteIcon, stepBead: Bead = StepBead, stepThread: Thread = StepThread, stepFlame: Flame = StepFlame } = i ? boldSet : {};
         return (
           <section key={label} className="small-icons__set" aria-label={label}>
             <h2 className="small-icons__heading t-label">{label}</h2>
@@ -39,11 +39,11 @@ function SmallIcons() {
             <div className="small-icons__trail" aria-label="Registration steps" role="img">
               {[0, 1, 2].map((step) => (
                 <Fragment key={step}>
-                  <Mark name="dot" className="small-icons__stop" />
-                  <Mark name="rule-l" stretch className="small-icons__rule" />
+                  <Bead className="small-icons__stop" />
+                  <Thread stretch className="small-icons__rule" />
                 </Fragment>
               ))}
-              <Mark name="flame" className="small-icons__flame" />
+              <Flame className="small-icons__flame" />
             </div>
           </section>
         );

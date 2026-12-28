@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { StrokesAround } from '#components/StrokesAround.jsx';
-import { Ornament } from '#components/icons/Ornament.jsx';
+import { StepBead, StepFlame } from '#components/icons/StepMark.jsx';
 import { Section } from '#sections/parts/Section.jsx';
 import { SectionHead, headingId } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
@@ -57,7 +57,7 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, steps, cta, no
               >
                 {i > 0 && !night && (
                   <StrokesAround className="steps-verses__divider" drawn={read} aria-hidden="true">
-                    <Ornament className="steps-verses__dot" name="dot" drawn={read} />
+                    <StepBead className="steps-verses__dot" drawn={read} />
                   </StrokesAround>
                 )}
                 {night && painting ? (
@@ -69,7 +69,7 @@ export function StepsVerses({ id, eyebrow, title, titleEm, intro, steps, cta, no
                     <span className="steps-verses__glow">
                       <Lamplight lit={read} />
                     </span>
-                    <Ornament className="steps-verses__flame" name="flame" drawn={read} />
+                    <StepFlame className="steps-verses__flame" drawn={read} />
                   </div>
                 ) : (
                   <p className={cx('steps-verses__when t-label', read && 'is-read')}>{s.label}</p>

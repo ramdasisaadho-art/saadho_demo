@@ -25,7 +25,9 @@ const PLACES = {
 /* What most people here send with, and the link itself, stand first (ShareDoors); the rest are a row of signs */
 const FIRST = 'whatsapp';
 const REST = Object.keys(PLACES).filter((name) => name !== FIRST);
-const ShareSign = withIconDesign(BrandSign, () => 'shareSign');
+/** A place to share to: a brand's mark on its round ground. */
+const ShareSign = withIconDesign(BrandSign, 'shareSign');
+
 /**
  * Where to share a talk, or a line of it, where there is no share sheet of the phone's own. The button opens into it:
  * its sign and its word go to the left and head the paper, the brush's line is drawn behind them, and where they
