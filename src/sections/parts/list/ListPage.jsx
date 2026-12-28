@@ -9,7 +9,6 @@ import { Section } from '#sections/parts/Section.jsx';
 import { headingId } from '#sections/parts/SectionHead.jsx';
 import { BarPebble } from './bar/BarPebble.jsx';
 import { CloseTo } from './CloseTo.jsx';
-import { FiltersSheet } from './find/FiltersSheet.jsx';
 import { FindDaybreak } from './find/FindDaybreak.jsx';
 import { SearchRise } from './find/SearchRise.jsx';
 import { TagsBeads } from './find/TagsBeads.jsx';
@@ -52,7 +51,7 @@ function Lost({ onAnswer }) {
  * How it looks:
  * Find:  the head's design, given the list to stand where it likes. It may say of itself what it asks of
  *        the page around it (find/README.md)
- * Tags, Search, Filters: the parts of a head that is made of them (find/README.md, "Its parts")
+ * Tags, Search: the parts of a head that is made of them (find/README.md, "Its parts")
  * Cards: how the items stand in the list: { items, lead, cell }, `lead` when the first is the newest of
  *        all and stands large, `cell` something of the head's own to stand among them. It may say of itself that it needs the summaries and questions
  *        (Cards.needsTexts), how many are enough at a time on a phone (Cards.phoneStep), and that the
@@ -64,7 +63,7 @@ function Lost({ onAnswer }) {
  * What each of them draws says which it is (data-part), for the studies.
  */
 export function ListPage({
-  Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise, Filters = FiltersSheet,
+  Find = FindDaybreak, Tags = TagsBeads, Search = SearchRise,
   Cards, More = MoreRests, Bar = BarPebble, Finds, GoOn, ...content
 }) {
   const { context, head, list: chosen, found } = useListPage(content, { Find, Tags, Cards, More, Bar });
@@ -203,7 +202,7 @@ export function ListPage({
     <ListContext.Provider value={context}>
       <BarContext.Provider value={bar}>
         <div className="list-page" data-wide={Find.wide || undefined} data-stays={Tags.stays || undefined}>
-          <Find {...head} search={ofHead} parts={{ Tags, Search, Filters }} list={drawn}>
+          <Find {...head} search={ofHead} parts={{ Tags, Search }} list={drawn}>
             {drawn()}
           </Find>
           {!narrowed && !finds && (

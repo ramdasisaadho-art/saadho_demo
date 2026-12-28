@@ -94,8 +94,7 @@ goes. For a state of its own: `.read-below-page:has(.read-below.is-open)`.
 
 ## Reading on a sheet over the page
 
-The page's own way, and one that other designs can stand on: `?read=sky-times` in the studies, and those in the playground's
-`reading` and `reading-sky`. On the page is only the door, with the sentence being said. The sheet is
+The page's own way, and one that other designs can stand on: those in the playground's `reading` and `reading-sky`. On the page is only the door, with the sentence being said. The sheet is
 drawn, its painting and its code asked for, as a hand or the keyboard comes near the door (`Doored.jsx`), so someone who only
 watches carries none of it. A design decides what lies on the sheet: `doored(MySheet)` is a `Read`.
 
@@ -152,10 +151,11 @@ Space plays and pauses; Esc shuts the field, then the sheet.
 
 - `flow-sheet.css` has the two layouts: from 1100px the words are at the film's right, else under it.
 
-- **The times.** `hasTimes` on `FlowSheet` (or on `ReadSky`, which hands it on) puts them beside his words, small, in his words' own face: where
-  something new begins, and within what is long (`timesOf.js`). The page has it off; `?read=sky-times` in the studies shows it. Beside the film they
-  hang in the words' margin, and the sentence under the pointer and the one with the word one looks for have theirs too; under it, where the words
-  stand in the middle, each stands over its sentence, and there are more of them, for few lines are in sight. A press on one plays its sentence.
+- **The times** stand with his words, small and pale, in their own face: where something new begins, and within what is long (`timesOf.js`). Beside
+  the film they hang in the words' margin; under it, where the words stand in the middle, each stands over its sentence, and there are more of them,
+  for few lines are in sight. The sentence under the pointer and the one with the word one looks for have theirs too. And while one reads elsewhere
+  the sentence nearest the middle has its own (`data-tells`, `Said.jsx`), so one is always in sight: it comes and goes by its light, in room that is
+  there anyway. A press on one plays its sentence.
   They are hidden from a screen reader: the sentence's button says the time already.
 
 ### The evening

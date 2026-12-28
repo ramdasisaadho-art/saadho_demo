@@ -88,8 +88,9 @@
 /* Its time stands where the sentence begins, and out from there: the sentence itself isn't what it is placed by, so that whoever measures
    how far down its room a word in it lies (useWordsAlong) has the room's own number. It has the sentence's own letters, for its figures to
    stand on the same line as the first words, whatever their size. Around it may be set
-     --time-off   how far from the words it ends */
-@property --sentence-told {
+     --time-off   how far from the words it ends
+   A pointer is on it: --sentence-time */
+@property --sentence-time {
   syntax: '<number>';
   inherits: true;
   initial-value: 0;
@@ -102,8 +103,8 @@
   /* What one chooses and takes along is what he says */
   user-select: none;
   transition:
-    opacity var(--dur) var(--ease-tone),
-    --sentence-told var(--dur-bloom) var(--ease-tone);
+    opacity var(--dur-slow) var(--ease-tone),
+    --sentence-time var(--dur) var(--ease-tone);
 }
 
 .sentence__time::before {
@@ -112,25 +113,27 @@
 
 .sentence__figures {
   position: relative;
-  color: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-told)), var(--quiet));
+  color: color-mix(in srgb, var(--lit) calc(100% * var(--sentence-time)), var(--quiet));
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
-/* A finger has more room than is seen */
+/* A finger has more room than is seen, most of it over the sentence itself, a press on which does the same */
 .sentence__figures::after {
   content: '';
   position: absolute;
-  inset: -8px -12px;
-}
-
-.sentence__time.is-told {
-  --sentence-told: 0.35;
+  inset: -10px -16px -20px;
 }
 
 .sentence__time--near {
   opacity: 0;
   pointer-events: none;
+}
+
+/* One reads elsewhere, and it is the one nearest the middle (Said.jsx); or the word one looks for is in it */
+.sentence:is([data-tells], :has(mark.is-at)) .sentence__time {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Far from what is in sight (Said.jsx) it isn't there: each is three layers, seen or not, and the browser goes through all of them at every
@@ -145,7 +148,7 @@
   }
 
   .sentence__time:has(.sentence__figures:hover) {
-    --sentence-told: 1;
+    --sentence-time: 1;
   }
 }
 

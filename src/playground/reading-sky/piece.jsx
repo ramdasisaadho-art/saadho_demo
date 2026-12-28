@@ -5,11 +5,10 @@ import { ReadQuiet } from './ReadQuiet.jsx';
 import { ReadSections } from './ReadSections.jsx';
 import { ReadStill } from './ReadStill.jsx';
 import { ReadThread } from './ReadThread.jsx';
-import { ReadTimes } from './ReadTimes.jsx';
 
 /*
   Reading what is said while the film plays: the page's own way (flow: the film, and his words running by under it, or beside it on a wide
-  window), three ways to tell the time beside his words (times, still, thread), and three other ways to read that were tried with it, all in the
+  window, with small times), two other ways to tell the time beside his words (still, thread), and three other ways to read that were tried with it, all in the
   same room (components/talks/read/sheet/Room.jsx).
 
   Looked at (December 2026), and what is taken from each:
@@ -45,7 +44,6 @@ export default {
   tab: 'Film and words together',
   names: {
     flow: 'His words run by with the film',
-    times: 'With small times in the margin',
     still: 'With one time that stands still',
     thread: 'With a thread of half minutes',
     paragraph: 'A whole paragraph, still',
@@ -53,15 +51,14 @@ export default {
     quiet: 'One sentence, all of one size',
   },
   notes: {
-    flow: 'The film at the left and his words at the right. They rise as he speaks, and the light goes over the valley until it is night; pause, and the day comes back. The one the others are made from.',
-    times: 'Where a new thought begins its time stands beside it, small, like the number of a verse; a press on it plays from there. Look whether you notice the words first, and the time only when you want it.',
+    flow: 'The film at the left and his words at the right. They rise as he speaks, and the light goes over the valley until it is night; pause, and the day comes back. Where a new thought begins its time stands beside it, small, like the number of a verse; a press on it plays from there. Scroll the words, and the line you are at has its time too. The one the others are made from.',
     still: 'There is one time only. It stays where it is while the words go by, and always tells the line you are reading. Scroll the words and watch its figures.',
     thread: 'A thin thread runs along the words with a time every half a minute, so you see how long each thought takes. It is the most to look at of the three, and on a phone it leaves the words less room.',
     paragraph: 'A whole thought stands still under the film, and only the light goes along in it. Easy to read ahead in; it changes all at once when the thought is over.',
     sections: 'Over the words a line shows the parts of the talk, and the name of the one you are in. For finding one’s way in a long talk.',
     quiet: 'Only the sentence he says, with the one before and the one after, small and pale. The least to read.',
   },
-  uses: { flow: '/talks/the-mask-has-become-your-identity', times: '/study/talks/the-mask-has-become-your-identity?read=sky-times' },
+  uses: { flow: '/talks/the-mask-has-become-your-identity' },
   tile: { state: 'paused', width: 1130 },
   plays: ['on the page', 'playing'],
   on: ['paper'],
@@ -84,5 +81,5 @@ export default {
   ways: [['on the page', 'playing'], ['playing', 'on the page'], ['playing', 'the next sentence'], ['playing', 'paused'], ['paused', 'playing']],
   screen: true,
   wide: 'page',
-  versions: { flow: read(ReadSky), times: read(ReadTimes), still: read(ReadStill), thread: read(ReadThread), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
+  versions: { flow: read(ReadSky), still: read(ReadStill), thread: read(ReadThread), paragraph: read(ReadParagraph), sections: read(ReadSections), quiet: read(ReadQuiet) },
 };
