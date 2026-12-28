@@ -47,7 +47,7 @@
   fill: none;
   stroke: color-mix(in srgb, var(--on-dark) calc(100% * var(--night)), var(--clay-600));
   stroke-width: 3.2;
-  transition: stroke var(--dur-go) var(--ease-icon) var(--start);
+  transition: stroke var(--dur-go) var(--ease) var(--start);
 }
 
 /* The drop, then its two waves. `translate` and `transform` move each by the same way in opposite directions, so at

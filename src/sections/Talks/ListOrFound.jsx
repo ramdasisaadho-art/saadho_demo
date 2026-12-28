@@ -41,8 +41,6 @@ export function ListOrFound({ list, found, finds, fromBar, turns, listTurns, pla
   );
 }
 
-export { Still };
-
 /**
  * Whether what is typed has had an answer since something was typed at all: other letters keep the answer
  * before them in sight, an emptied field begins anew.

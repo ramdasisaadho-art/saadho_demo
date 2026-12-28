@@ -146,7 +146,7 @@
 }
 
 /*
-  Page themes. A page names its theme in its content (`theme`, lib/pageTheme.js), and the page
+  Page themes. A page names its theme in its content (`theme`), and the page
   puts that name on <html> as data-theme, so the header, the page and the footer all wear it.
   A theme changes the palette only (the paper, the night, the gold, the lines), so the roles
   above, built from it, follow. A page whose theme has no block here wears the palette above.

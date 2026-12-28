@@ -51,6 +51,8 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
     if (now.current === 'evening' || !sheet.current) return;
     const isNew = now.current === 'day';
     const box = film.current;
+    // Turned back while it was leaving: what is still held is given back first, or it would be taken for the page's own
+    if (!isNew) held.current.scroll();
     held.current = holdStill([sheet.current, box]);
     if (!become('evening')) return;
     if (prefersReducedMotion()) {

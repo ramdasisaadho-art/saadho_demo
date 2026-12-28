@@ -38,6 +38,11 @@ const { nav, footer } = await readNav(section);
     {draft && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <Fonts />
+    {/* A talk's page is left by a way over into the next (components/talks/wayOver.js). A page built anew for someone who comes back has
+        none, or not yet, and one that came too late for it neither: the browser drops it then, and says so by its promises. Nobody need hear of it */}
+    <script is:inline>
+      [document.activeViewTransition?.ready, document.activeViewTransition?.finished].forEach((promise) => promise?.catch(() => {}));
+    </script>
     <slot name="head" />
     {/* The navigation's layout, before the first paint (nav/useNavLayout.js takes it from here) */}
     <script is:inline define:vars={{ NAV_COMPACT }}>
