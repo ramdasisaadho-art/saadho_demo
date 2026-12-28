@@ -102,23 +102,5 @@ article:
     en: In this article
     hi: इस लेख में
 
-# At the end of each article: who Gurudev is, for someone who was sent it by a friend
-who:
-  # A photo by its name in assets/images.yaml, where his face is in it (across, then down), and how many times larger than the whole
-  # photo it is shown
-  photo: { name: glimpse-seekers, at: 47.5% 30%, near: 2.5 }
-  # The one way on from here
-  href: /satsang
-  # DRAFTS for Gurudev's team to approve, both languages. Made only of what the article about his way says
-  # (content/articles/sri-anish-a-journey-from-the-board-room-to-the-himalayas-and-back.mdx) and the page of Satsang
-  en:
-    says: Gurudev Sri Anish left the boardroom for the Himalayas, and after ten years of sadhana came back to share what he had learnt.
-    hint: Every Sunday, live and free
-    link: Satsang with Gurudev
-  hi:
-    says: गुरुदेव श्री अनीश कॉर्पोरेट जीवन छोड़कर हिमालय गए, और दस वर्षों की साधना के बाद अपने अनुभव सबसे बाँटने लौट आए।
-    hint: हर रविवार, लाइव और निःशुल्क
-    link: गुरुदेव के साथ सत्संग
-
 sharing:
   whole: Share this article

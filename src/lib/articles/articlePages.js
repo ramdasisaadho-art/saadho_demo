@@ -1,5 +1,4 @@
 import { getCollection, getEntry } from 'astro:content';
-import { photoNamed } from '#lib/images.js';
 import { nextTalks } from '#lib/talks/next.js';
 import { listedArticles } from './listed.js';
 
@@ -33,8 +32,7 @@ function isSigned(text) {
 
 /**
  * The page of each article that has a text, at the name of its file in content/articles, as a route's getStaticPaths takes them.
- * props: { page: what SiteLayout is given, entry: its file, for its text, article, next: as listed.js gives them, signed, words,
- *   who: { photo, at: [across, down], near, href, en, hi }: who Gurudev is, as content/site/articles.yaml says it }
+ * props: { page: what SiteLayout is given, entry: its file, for its text, article, next: as listed.js gives them, signed, words }
  */
 export async function articlePages() {
   const entries = new Map((await getCollection('articles')).map((entry) => [entry.id, entry]));
@@ -44,8 +42,6 @@ export async function articlePages() {
   const { card, talk, sharing } = (await getEntry('talksPage', 'talks')).data;
   const own = (await getEntry('articlesPage', 'articles')).data;
   const words = { article: own.article, card: own.card, language: { hi: card.hi }, talk: { save: talk.save, saved: talk.saved }, sharing: { ...sharing, ...own.sharing } };
-  const { photo: { name, at, near }, ...whoSays } = own.who;
-  const who = { photo: await photoNamed(name), at: at.split(' '), near, ...whoSays };
   return articles.filter(({ href }) => href).map((article) => ({
     params: { slug: article.slug },
     props: {
@@ -55,7 +51,6 @@ export async function articlePages() {
       next: next(article.slug),
       signed: isSigned(entries.get(article.slug).body),
       words,
-      who,
     },
   }));
 }
