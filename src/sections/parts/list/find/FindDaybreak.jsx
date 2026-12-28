@@ -151,7 +151,7 @@ export function FindDaybreak({ list, parts, ...given }) {
       <div className="find-daybreak__head page-entry" data-part="find" ref={head}>
         <div className="find-daybreak__sky">
           <div className="find-daybreak__dawn" style={{ '--tint': picture.tint }}>
-            <img src={picture.src} srcSet={picture.srcSet} sizes={picture.sizes} alt={picture.alt ?? ''} decoding="async" fetchPriority="high" />
+            <Picture {...picture} />
           </div>
           <div className="find-daybreak__night" data-nav="dark" />
         </div>
@@ -224,6 +224,19 @@ export function FindDaybreak({ list, parts, ...given }) {
 FindDaybreak.keepsList = true;
 FindDaybreak.takesTurns = true;
 FindDaybreak.takesBarSearch = true;
+
+/** The head's picture. One whose things stand at its two ends (`ends` in assets/images.yaml) lies there twice, each end at its side of the
+    window, and the one melts into the other between them */
+function Picture({ src, srcSet, sizes, alt = '', ends }) {
+  const image = { src, srcSet, sizes, decoding: 'async' };
+  if (!ends) return <img className="find-daybreak__picture" {...image} alt={alt} fetchPriority="high" />;
+  return (
+    <div className="find-daybreak__picture find-daybreak__picture--ends">
+      <img {...image} alt={alt} fetchPriority="high" />
+      <img {...image} alt="" />
+    </div>
+  );
+}
 
 /** The page's h1 is the name of what is on show (that of a place one has left is hidden with it). A
     long one is set smaller. said: what is read aloud in its place.

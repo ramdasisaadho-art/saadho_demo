@@ -12,6 +12,8 @@
 #   night         (a painting on the night) the dark it is painted in, when that isn't its page
 #                 theme's (--night-painted in src/styles/theme.css): the section deepens into it, so
 #                 the painting has no edge
+#   ends          (a list's painting) true: what it shows stands at its two ends. On a window narrower than it, each end
+#                 keeps to its side, and the middle is left out
 #   blank         (the closing's painting) its bare paper above and below, as shares of its height
 #
 # To add one: put the file in photos/ or paintings/ (articles/ for the library's articles), then give it a name here. The best and largest there is:
@@ -40,7 +42,7 @@ satsang-hero:
   position: '24% 22%'
   positionNarrow: '40% 30%'
 
-# The head of the articles
+# (The articles' head had it, before the painting lamp-and-book)
 books-by-lamplight:
   file: photos/books-by-lamplight.jpg
   alt: 'Framed photographs of Gurudev Sri Anish on a shelf, in the warm light of two lamps'
@@ -271,6 +273,14 @@ valley-at-dusk:
   focus: '49.5% 64%'
   width: 2172
   height: 724
+
+# The head of the articles: a lamp at its left, an open book at its right
+lamp-and-book:
+  file: paintings/lamp-and-book.webp
+  night: '#2d1627'
+  ends: true
+  width: 2160
+  height: 720
 
 # The footer's painting (footer-painting.svg) as a picture, transparent where its paper is bare: what a talk's words are read
 # over
