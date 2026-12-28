@@ -115,8 +115,12 @@ export function FindDaybreak({ list, parts, ...given }) {
       if (finding) search.close();
     },
   };
-  // The keyboard has left the field, with Enter or for a talk that was found
-  useEscape(finding && !every?.isOpen, at.close);
+  // The keyboard has left the field, with Enter or for a talk that was found. That goes, and the keyboard is back where it began
+  useEscape(finding && !every?.isOpen, () => {
+    const on = document.activeElement;
+    if (!search.fromBar && root.current.contains(on) && !head.current.contains(on)) field.current?.focus({ preventScroll: true });
+    at.close();
+  });
   const forSearch = tagsSay && one ? { one: null, hint: count === 1 ? words.search.withinOne : count ? say(words.search.withinThese, { n: count }) : undefined } : null;
   const { Bar, reading, way } = useBarContext();
   // Every subject opens in the search's glass and in a bar that has its own: then nothing opens the sheet, and it isn't drawn
