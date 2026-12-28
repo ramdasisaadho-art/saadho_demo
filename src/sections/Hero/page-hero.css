@@ -169,7 +169,7 @@
 }
 
 .hero__focus {
-  animation: hero-focus var(--dur-bloom) var(--ease-calm) both;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) both;
   animation-delay: calc(var(--words-at) + var(--i) * var(--word-step));
   animation-play-state: var(--arrive-play);
 }
@@ -202,7 +202,7 @@
 
 .hero__arrive {
   display: block;
-  animation: hero-arrive var(--dur-bloom) var(--ease-calm) var(--lede-at) both;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) var(--lede-at) both;
   animation-play-state: var(--arrive-play);
 }
 
@@ -223,7 +223,7 @@
 /* A flex box, so the button inside sits on no text line (no strut below it) */
 .hero__call {
   display: flex;
-  animation: hero-arrive var(--dur-bloom) var(--ease-calm) both;
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) both;
   animation-delay: calc(var(--calls-at) + var(--i) * var(--call-step));
   animation-play-state: var(--arrive-play);
 }
@@ -236,26 +236,6 @@
 /* Not complete yet (opening.js). Nearly always they are before it is their turn, and nobody sees this */
 :where([data-opening~='facts']) .hero__strip {
   opacity: 0;
-}
-
-/* A word comes into focus: out of a soft blur, rising a little. It is there from the first moment, faint in the dark,
-   so the page is never without its name */
-@keyframes hero-focus {
-  from {
-    opacity: 0.3;
-    filter: blur(8px);
-    transform: translateY(calc(0.16em * var(--motion)));
-  }
-  60% {
-    filter: blur(0);
-  }
-}
-
-@keyframes hero-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(calc(12px * var(--motion)));
-  }
 }
 
 /* ---------- Scrolling away ----------

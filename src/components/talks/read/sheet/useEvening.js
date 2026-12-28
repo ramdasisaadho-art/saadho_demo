@@ -4,13 +4,14 @@ import { holdPage, putAway } from '#lib/holdPage.js';
 import { laidIn } from '#lib/laidIn.js';
 import { afterTransitions, comesUp, ms, prefersReducedMotion, px, token } from '#lib/motion.js';
 import { seenRoom } from '#lib/seenRoom.js';
+import { fitPlayer } from '../../fitPlayer.js';
 import { isOpenAt, leads, THEATER } from '../../phases.js';
 import { takeFromTheater } from './fromTheater.js';
 
 /**
  * Evening over the page: a sheet of night with the talk's film lifted onto it, and the page back again. The film stays
  * where it is in the page's elements, and as large as it was laid out: it is moved and drawn smaller by a transform
- * alone, so its player is never loaded nor laid out again. Where it stays under the header (useStayingFilm.js) it is drawn
+ * alone, so its player is never loaded again, nor laid out again on the way. Where it stays under the header (useStayingFilm.js) it is drawn
  * smaller already, by its `scale`: this movement is within that. While it is over the page it has `data-lifted`.
  * Everything is a transition between two states, so a press halfway turns it from where it is. How long each takes is the
  * stylesheet's (reading-sheet.css), and it is there, or home, once the browser has nothing left to move.
@@ -35,7 +36,11 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
   }, [sheet]);
 
   /** Where the film goes. */
-  const measured = useCallback(() => lifts.to(film.current, place.current.getBoundingClientRect()), [place, film, lifts]);
+  const measured = useCallback(() => {
+    const room = place.current.getBoundingClientRect();
+    fitPlayer(film.current, room.width / film.current.offsetWidth);
+    return lifts.to(film.current, room);
+  }, [place, film, lifts]);
 
   const lift = useCallback(() => {
     lifts.up(film.current);
@@ -45,6 +50,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
   const putDown = useCallback(() => {
     aim.current = '';
     lifts.down(film.current);
+    fitPlayer(film.current);
   }, [film, lifts]);
 
   /** It is there once nothing carries it any more. Sent elsewhere on its way (the window has another size), it is waited for again. */
@@ -153,6 +159,7 @@ export function useEvening({ sheet, place, film, lifts = onThePage }) {
       }
       now.current = 'shut';
       lifts.down(box);
+      fitPlayer(box);
     };
   }, [film, lifts]);
 

@@ -78,3 +78,24 @@
     filter: blur(1.2px);
   }
 }
+
+/* How a page opens: a hero's words (page-hero.css) and the head of the talks (find-daybreak.css). A word comes into focus: out
+   of a soft blur, rising a little. It is there from the first moment, faint in the dark, so the page is never without its name */
+@keyframes comes-into-focus {
+  from {
+    opacity: 0.3;
+    filter: blur(8px);
+    transform: translateY(calc(0.16em * var(--motion)));
+  }
+  60% {
+    filter: blur(0);
+  }
+}
+
+/* …and what comes after it */
+@keyframes comes-softly {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--motion)));
+  }
+}

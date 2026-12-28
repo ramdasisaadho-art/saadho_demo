@@ -13,6 +13,8 @@ const write = () => {
  *   'all'     the header goes, and all of its line is free
  *   'middle'  its links and Donate go; the logo, Sign in and the ☰ stay, and presses between them go through
  *   'end'     Sign in, or one's own circle, goes
+ *   'word'    Sign in is a round sign meanwhile, as large as one's own circle (--nav-circle) and where that stands:
+ *             in the compact layout
  *   'logo'    the logo goes: with the two above, its whole line is free, and its pane stays
  *   'foot'    the bottom bar steps away, where the page has the whole screen (tabbar.css)
  *   'paper'   its glass turns to its sheets' paper: even under words that stay over photographs, and one with

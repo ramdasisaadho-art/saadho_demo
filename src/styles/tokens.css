@@ -358,6 +358,7 @@
 
   /* Layout */
   --container: 1200px;
+  --nav-circle: 40px;  /* the round sign at the header's right end: you, or on a phone the way to sign in */
   --nav-h: 84px;      /* the header bar; 64px on phones & tablets (below) */
   --tabbar-h: 52px;   /* the phone bottom bar, before the safe area */
   --pair-gap: 14px;   /* Donate and you, side by side (header, phone menu): close, so they read as a pair */

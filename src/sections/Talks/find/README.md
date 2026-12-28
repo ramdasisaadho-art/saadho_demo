@@ -216,6 +216,9 @@ design isn't listed there.
 - To stand in the header's line it asks for it, `useNavGives(held || finding ? 'all' : null)`: the header steps away, or with
   `'middle'` its links and Donate alone, `'end'` Sign in (`src/nav/useNavGives.js`, which has the others: `'foot'` is the bottom bar).
 - `is-held`, `is-finding`, `is-answered`, `is-turning` (all fades), `is-found` and `is-within` stand on the head's root, for a design's own rules (`.is-held .search-rise__panel`).
+- As one comes to the page the head arrives, once: the title, the search, the beads one by one, then the list, and behind them the dawn (`dawn.js`;
+  `find-daybreak.css`, "The page opens"). It moves the search's place by `transform` and `opacity`, never the design itself. Tags of another design are there at
+  once, unless they say `animation: var(--opens, none) …` as `bead-row.css` does. The studies and the playground leave it out.
 - The sky moves by itself: as something is chosen it follows the words in the mist, down or up (measured, so they may be as many
   lines as they like, and the sun always stands `--rise` over the first), and a little up while something is found. Night is behind the search, morning behind the tags:
   `--on-dark` over the one, `--ink` over the other.
@@ -303,3 +306,5 @@ Going down, the head turns into the pebble; going up, the pebble into the head.
 
 **The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
 `createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.
+On a phone the pebble shares the line: it asks for `'word'` as the field comes near, and “Sign in” turns into a round sign, where one's own
+circle stands. Open, it takes all of the line (`'end'`), and with no room for the least it can say, the logo's place too.

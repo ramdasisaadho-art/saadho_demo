@@ -3,30 +3,17 @@
    your pages, Sign out.
    ========================================================= */
 
-/* ---------- You: a quiet figure in a fine circle ----------
+/* ---------- You: a quiet figure in a fine circle (nav-circle.css) ----------
    The same brush figure for everyone (the bottom bar's You), so it reads at a glance as
-   "your space"; your photo (or initial) waits inside the card. How it answers hover, a
-   press and your card opening is the Avatar's own (avatar.css, pressable), the same as
-   in the phone menu. Here it adds the header's light: Donate's pace and its frosted glass
-   over a photo (pair-pill.css). (Donate pours; You soaks: the two open differently.) */
-
-.nav--light .nav__avatar .avatar-figure {
-  filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--shade) 40%, transparent));
-}
-
-/* …where hover and the open card firm its edge in cream rather than clay */
-.nav--light .nav__avatar:is(:hover, .is-open) {
-  border-color: color-mix(in srgb, var(--cream-light) 75%, transparent);
-  color: var(--on-dark);
-}
+   "your space"; your photo (or initial) waits inside the card. */
 
 /* Just signed in: once it has eased into place, it bows, a quiet greeting (the bow:
    avatar.css) */
-.nav__item--account.is-arriving:not(.is-open) .nav__avatar .i-head {
+.nav__item--account.is-arriving:not(.is-open) .nav__circle .i-head {
   animation: you-bow 1.2s var(--ease-calm) 700ms both;
 }
 
-.nav__item--account.is-arriving:not(.is-open) .nav__avatar .i-body {
+.nav__item--account.is-arriving:not(.is-open) .nav__circle .i-body {
   animation: you-settle 1.2s var(--ease-calm) 700ms both;
 }
 
@@ -36,7 +23,7 @@
 }
 
 /* After signing in, your circle settles in */
-.nav__item--account.is-arriving .nav__avatar {
+.nav__item--account.is-arriving .nav__circle {
   animation: nav-arrive 760ms var(--ease-unfold) 60ms both;
 }
 

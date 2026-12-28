@@ -3,6 +3,7 @@ import { useNavContent } from '#nav/navContent.js';
 import { SignInForm } from '#forms/SignInForm.jsx';
 import { SignInIntro } from '#forms/SignInIntro.jsx';
 import { DropCard } from './DropCard.jsx';
+import { NavCircle } from './NavCircle.jsx';
 import { NavEnd } from './NavEnd.jsx';
 import { NavWord } from './NavWord.jsx';
 import './signin-menu.css';
@@ -10,22 +11,26 @@ import './signin-menu.css';
 /**
  * "Sign in", until someone signs in: it speaks like the section links, and opens a small
  * card with the quick sign-in (number → one-time code) on hover or tap (signin-menu.css).
- * On phones it sits just left of ☰ and opens the same card on a tap.
+ * On phones it sits just left of ☰ and opens the same card on a tap. Beside what a page has put in the header's
+ * line there (the talks' pill), the word gives way to a round sign, in the place and size of your own circle
+ * (useNavGives, 'word').
  *
  * The card stays while someone types in it, and through the "You're signed in." moment
  * (it folds away by itself once read; SignInForm reports its step).
  * menus: useNavMenus(); swap: useAccountSwap() (signing in folds the card first).
  * away: the phone menu is open, whose own foot holds the way in (NavEnd).
+ * compact: the compact layout is showing.
  */
-export function SignInMenu({ menus, swap, onSignIn, away = false }) {
+export function SignInMenu({ menus, swap, onSignIn, away = false, compact }) {
   const { signIn } = useNavContent();
   const done = useRef(false);
   const open = menus.openKey === 'signin';
   return (
     <NavEnd name="signin" menus={menus} swap={swap} away={away} form holdOpen={() => done.current}>
-      <NavWord as="button" className="nav__signin" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
-        {signIn.label}
-      </NavWord>
+      <button type="button" className="nav__signin avatar-host" aria-controls="drop-signin" {...menus.triggerProps('signin')}>
+        <NavWord as="span">{signIn.label}</NavWord>
+        {compact && <NavCircle open={open} aria-hidden="true" />}
+      </button>
       <DropCard id="drop-signin" className="nav__drop--signin" inert={!open}>
         {/* The card's own name stays for assistive technology; the welcome is what is seen */}
         <p className="nav__drop-title visually-hidden">{signIn.label}</p>

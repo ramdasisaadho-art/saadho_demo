@@ -19,6 +19,11 @@
   --list-top: var(--time-head-gap);
 }
 
+/* As the page opens (find-daybreak.css); not while its years lie open over the talks */
+.more-years__year:first-of-type > .more-years__name:not(:has([aria-expanded='true'])) {
+  animation: var(--opens, none) var(--dur-slow) var(--ease-calm) var(--year-at, 0s) backwards;
+}
+
 /* Under the line that says how many there are in all, the first name stands a little apart: it belongs to its talks */
 .more-years__year:first-of-type .more-years__name {
   margin-top: 8px;

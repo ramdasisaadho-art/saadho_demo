@@ -114,8 +114,9 @@ export function BarPebble({ head, instead, away, now, change, takes }) {
   const hasNow = Object.keys(has).filter((one) => has[one]).join(' ');
   const [had, setHad] = useState(hasNow);
   if (!leaves && had !== hasNow) setHad(hasNow);
-  usePebbleShape(whole, { open, field, place, has: had, isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
-  useNavGives(isPhone && (on || takes?.near) ? 'end' : null);
+  const needsLogo = usePebbleShape(whole, { open, field, place, has: had, isDated: Boolean(month), head: takes?.isField ? head : null, fits: takes?.fits });
+  // Beside it on a phone there is one round sign, one's own or the one to sign in; opened, it takes all of the line
+  useNavGives(isPhone && (on || takes?.near) ? cx('word', open && 'end', needsLogo && 'logo') : null);
   useHeldPage(whole, Boolean(PAGES[open]) && isPhone);
 
   const wordOf = (kind) => whole.current.querySelector(`.pebble__line [data-opens="${kind}"]:not([data-goes] *)`);
