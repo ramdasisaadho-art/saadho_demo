@@ -3,7 +3,7 @@ import { day } from '../talks/day.js';
 import { keys, words } from '../talks/fields.js';
 import { strictObject } from '../talks/strictObject.js';
 
-/* An article: content/articles/<slug>.yaml. The topics and tags are keys of content/site/taxonomy.yaml, checked in
+/* An article: content/articles/<slug>.mdx (this is its front matter). The topics and tags are keys of content/site/taxonomy.yaml, checked in
    loaders.js; the picture is a name in assets/images.yaml, checked as it is read (listed.js). */
 
 const count = (text) => text.split(/\s+/).length;
@@ -44,8 +44,6 @@ export const article = strictObject('An article', {
   language: z.enum(['en', 'hi'], { error: 'is en (English) or hi (Hindi): the language it is written in' }),
   // The day it was first published
   published: day,
-  // How long it takes to read
-  minutes: z.number().int('is whole minutes, like 5').min(1, 'is at least 1'),
   topics: keys('topics', 1, 2),
   tags: keys('tags', 1, 3),
   // Its first sentences, or what it is about: one to three sentences

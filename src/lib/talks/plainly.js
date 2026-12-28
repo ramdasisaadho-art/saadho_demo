@@ -15,7 +15,7 @@ const WRITE = {
 // What a file can't be without, said where it is empty
 const NEEDS = {
   talks: 'A talk needs youtube, title, published, length, language, topics and tags (content/talks/README.md)',
-  articles: 'An article needs title, language, published, minutes, topics, tags and opening',
+  articles: 'An article needs title, language, published, topics, tags and opening',
 };
 const A = { string: 'text', number: 'a number', boolean: 'true or false', array: 'a list', object: 'a group of fields', null: 'nothing' };
 
@@ -65,13 +65,13 @@ function yamlProblem(file, reason) {
 }
 
 /** Astro's error, as the same kind of mistake the other checks make, or the error itself if it is of another kind. */
-export function plainly(error, folder) {
+export function plainly(error, folder, extension = '.yaml') {
   // Astro makes parts of its message bold with **
   const message = String(error?.message ?? '').replace(/\*\*/g, '');
   const whose = folder === 'articles' ? 'articles' : 'talks';
   const fit = /^\w+ → (\S+) data does not match collection schema\.\n([\s\S]*)$/.exec(message);
-  if (fit) return catching(() => stopFor(fitProblems(`content/${folder}/${fit[1]}.yaml`, fit[2], folder), whose));
-  const parse = /content\/([^\s]+?\.yaml) failed to parse: ([\s\S]*)$/.exec(message);
+  if (fit) return catching(() => stopFor(fitProblems(`content/${folder}/${fit[1]}${extension}`, fit[2], folder), whose));
+  const parse = /content\/([^\s]+?\.(?:yaml|mdx)) failed to parse: ([\s\S]*)$/.exec(message);
   if (parse) return catching(() => stopFor(yamlProblem(`content/${parse[1]}`, parse[2]), whose));
   return error;
 }

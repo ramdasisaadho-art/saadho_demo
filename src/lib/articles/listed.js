@@ -1,10 +1,11 @@
 import { getCollection, getEntry } from 'astro:content';
 import { photoNamed } from '#lib/images.js';
 import { dayOf } from '#lib/talks/tell.js';
+import { readingMinutes } from './minutes.js';
 
 /** Its picture by its name, or a stop that names the article's file. */
 const pictureOf = ({ id, data }) => photoNamed(data.picture).catch((e) => {
-  throw new Error(`content/articles/${id}.yaml, picture: ${e.message}`);
+  throw new Error(`content/articles/${id}.mdx, picture: ${e.message}`);
 });
 
 /** The first sentence of a few, with the quotation mark that closes it; Hindi ends one with । */
@@ -16,7 +17,7 @@ export async function listedArticles() {
   const nameOf = (key) => topics.find((topic) => topic.key === key).name;
   const entries = (await getCollection('articles')).sort((a, b) => b.data.published.localeCompare(a.data.published) || a.id.localeCompare(b.id));
   return Promise.all(entries.map(async (entry) => {
-    const { title, language, published, minutes, topics: keys, tags, opening, line = firstOf(opening), summary, short, from, picture } = entry.data;
+    const { title, language, published, topics: keys, tags, opening, line = firstOf(opening), summary, short, from, picture } = entry.data;
     return {
       slug: entry.id,
       // Where it is read: `/articles/${entry.id}`, once it has a page
@@ -25,7 +26,7 @@ export async function listedArticles() {
       lang: language,
       published,
       day: dayOf(published),
-      minutes,
+      minutes: readingMinutes(entry.body),
       topics: keys.map(nameOf),
       topicKeys: keys,
       tagKeys: tags,
