@@ -23,6 +23,10 @@ Where the card quotes what he says it tells when, "Theater 1:35", and nothing st
 back to it open, the film held in its corner. `CardLeaf` takes another hook in its place, `useWay`: the ways that weren't picked are in
 `src/playground/theater-found/`.
 
+**What it is found with** (`ready.js`): the search in what is written (`src/lib/talks/search.js`) and the one in what is said (`said.js`), with what
+they need. All of it is fetched and made in idle moments once a hand or the keyboard comes near the field (`makeReady`, called by the page's
+`wake`), so the first letters have their answer at once. Whoever never comes near it fetches none of it.
+
 **For any design:** the row of kinds, the note and "Show more" round the talks (`FoundList`); a hit made into plain things to tell
 (`useFinds`); the moments it is said at (`useSaid`); a text cut to its lines between two words (`useCutToFit`); an answer
 that keeps its finds as more of it comes (`useSteady`), and keys that leave a film that plays in its place (`useStillKeys`);
