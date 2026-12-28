@@ -1,0 +1,107 @@
+/* The head of the articles (ArticlesHero.jsx, which sets --night, the dark over its photograph). Its measures down to the search,
+   its title and the times it arrives at: sections/parts/list-head.css */
+.articles-hero {
+  /* The photograph's width; it is two thirds as high. Its faces stand between 12% and 26% of that height */
+  --wide: max(1000px, 100vw);
+  --high: calc(var(--wide) * 2 / 3);
+  /* How much of what a narrow window cuts off is cut on the left: the two nearest portraits stay in the middle */
+  --cut: 0.33;
+  /* The search, and the row of subjects under it with the room to the photographs */
+  --find: calc(var(--field-h) + 60px);
+  /* The faces' own room, then the shelf's, in which it becomes the paper */
+  --faces: calc(var(--high) * 0.15);
+  --melts: 90px;
+
+  position: relative;
+  overflow-x: clip;
+  padding-top: calc(var(--nav-h) + var(--lead));
+  padding-bottom: calc(var(--faces) + var(--melts));
+  text-align: center;
+}
+
+.articles-hero__top {
+  position: relative;
+}
+
+.articles-hero__intro {
+  max-width: var(--measure);
+  margin-top: 8px;
+  color: color-mix(in srgb, var(--on-dark) 84%, transparent);
+  text-wrap: balance;
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
+}
+
+.articles-hero__find {
+  position: relative;
+  min-height: var(--find);
+  margin-top: var(--gap);
+  color: var(--on-dark);
+}
+
+/* ---------- The shelf ---------- */
+.articles-hero__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  /* Eased at both ends, so no line is seen where it begins to go or is gone */
+  mask-image: linear-gradient(
+    to top,
+    transparent,
+    rgb(0 0 0 / 0.12) calc(var(--melts) * 0.25),
+    rgb(0 0 0 / 0.5) calc(var(--melts) * 0.6),
+    rgb(0 0 0 / 0.88) calc(var(--melts) * 0.95),
+    #000 calc(var(--melts) * 1.25)
+  );
+}
+
+/* Laid from the head's foot, so the faces keep their place under the subjects however many lines the title has.
+   The lamp, all white in the photograph, is given its own warm light by the veil */
+.articles-hero__photo,
+.articles-hero__scene::after {
+  position: absolute;
+  top: calc(100% - var(--melts) - var(--faces) - var(--high) * 0.12);
+  left: calc((100vw - var(--wide)) * var(--cut));
+  width: var(--wide);
+  max-width: none;
+  height: var(--high);
+}
+
+.articles-hero__scene::after {
+  content: '';
+  background: radial-gradient(
+    24% 30% at 21% 29%,
+    color-mix(in srgb, var(--pigment-gold) 14%, transparent),
+    color-mix(in srgb, var(--pigment-gold) 46%, transparent) 50%,
+    transparent
+  );
+  mix-blend-mode: multiply;
+}
+
+/* The dark the title is read on: it thins out over the curtain behind the photographs */
+.articles-hero__dark {
+  position: absolute;
+  inset: 0 0 calc(var(--melts) + var(--faces));
+  background:
+    /* A little of the lamplight in it, so it isn't a plain band. It ends above the foot, or that would be seen as a line */
+    radial-gradient(75% 38% at 32% 62%, color-mix(in srgb, var(--pigment-gold) 9%, transparent), color-mix(in srgb, var(--pigment-gold) 3%, transparent) 60%, transparent),
+    linear-gradient(
+      to top,
+      transparent,
+      color-mix(in srgb, var(--night) 16%, transparent) calc(var(--high) * 0.025),
+      color-mix(in srgb, var(--night) 48%, transparent) calc(var(--high) * 0.055),
+      color-mix(in srgb, var(--night) 82%, transparent) calc(var(--high) * 0.09),
+      var(--night) calc(var(--high) * 0.118)
+    );
+}
+
+/* Until the whole of it is there, and as the page opens (components/arrive/pageComes.js) */
+:root[data-page-comes='picture'] .articles-hero__photo {
+  opacity: 0;
+}
+
+:root[data-page-comes~='parts'] .articles-hero__photo {
+  transform-origin: 50% 20%;
+  animation: list-head-picture-comes var(--dawns) var(--ease-tone) backwards;
+  animation-play-state: var(--arrives-picture, running);
+}
