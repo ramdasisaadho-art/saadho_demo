@@ -32,6 +32,8 @@
 /* They go before the ones that are read come in their place */
 .is-open .card-leaf__shut {
   opacity: 0;
+  /* They lie over those still, and a press is for the ones one sees */
+  pointer-events: none;
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
