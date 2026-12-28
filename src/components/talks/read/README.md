@@ -113,16 +113,11 @@ watches carries none of it. A design decides what lies on the sheet: `doored(MyS
   the hand, a tap or a key. A pointer that is on something there stays on it meanwhile.
 - `useWordLight`: the light on the word being said.
 
-**The light.** Every colour on the sheet is one of those in `sheet/skies.css`, and has a tone for each of five lights: `day`, `late`, `rose`,
-`violet`, `night`. The sheet's `sky` says which it is; changed while it is open, all of them go over together, and between ink and cream in a
-third of a second, for halfway there nothing can be read. So what is drawn on it takes `--ground`, `--lit`, `--quiet`, `--read`, `--sign` and
-has no `transition: color` of its own, which would lag behind: how lit or how near a thing is, is a number, and that has the transition
-(`sentence.css`, `room.css`).
-
-What takes such a colour from the sheet is styled anew at every picture while it turns. A talk has up to a thousand sentences, so they don't:
-those in sight turn each by itself (`data-in-sight`, `sheet/Said.jsx`), and the rest are at once as they will be. What turns on the sheet has
-therefore to be named for the words too (`skies.css`, As they are used), or it reaches all of them again. And whatever stands beside each
-sentence, as its time does, is there only for those: seen or not, the browser goes through it at every picture.
+**The light.** Every colour on the sheet is one of those in `sheet/skies.css`, and has a tone for each of two lights: `day` and `night`. The sheet's
+`sky` says which it is. The colours don't turn from one into the other: all that is written would be drawn anew in every picture while night falls. It
+goes out, and comes back in the other light, by its opacity alone (`sheet/useInk.js`). So what is drawn on the sheet takes `--ground`, `--lit`, `--quiet`,
+`--read`, `--sign` and has no `transition: color` of its own: how lit or how near a thing is, is a number, and that has the transition (`sentence.css`,
+`room.css`).
 
 ### The room
 
@@ -173,15 +168,18 @@ comes at which hour, and `/playground/valley-night` shows it by itself.
   (`wayOf`). To make it quicker or slower change one number, `LASTS`: the way back and the words' lights go along.
 - Once it is dark enough (`DARK`) the lamp is lit and the moon and the stars come, by themselves and in their own time (`valley-night.css`): the
   last of it a second after the light has gone.
-- The words turn from ink to cream in a fifth of a second, just where both are read equally well; how much of it the quiet ones have goes on
-  slowly meanwhile (`sheet/skies.css`).
-- It sets out once the still has melted into the film, not at the press: refused, it would have to turn back. Only a pause and the end do that, from where it is: not a film
+- The words go out in ink halfway, where ink and cream are read equally well, and come back in cream (`TURNS`; `sheet/useInk.js`).
+- **All that moves is opacity and `translate`, on layers that are there already.** Before night falls each painting of the evening has been drawn once
+  in its place, at an opacity nobody sees (`drawnAhead`, `UNSEEN`), and it stays so until the theater is left. Hidden until its turn, it would
+  be drawn in the midst of the evening, and blink. Nothing else is done meanwhile: the browser's own bar gets its new colour once, with the words.
+- It sets out two seconds after the still has melted into the film (`WATCHED_MS`), when YouTube's player has become quiet, and once its pictures are
+  drawn. Only a pause and the end turn it back, from where it is: not a film
   that waits for more, an arrow, a sentence, the other language or the field that finds.
 - Opened while the film plays, the sheet comes by day, and the evening begins once it is there and the film can be seen. Left by night, one goes out into the day: the light comes up
   while the film goes home, his words go with the dark, and out of the rosy light comes the page (`--lingers`, `reading-sheet.css`; `LEAVES_MS`,
   `useRoomLight.js`). The room is never seen empty for more than a fifth of a second.
-- Its pictures, 310 KB besides the day's, are asked for once the sheet is open and the page has nothing else to do, or as the evening begins, but
-  always after the day's own; once it is shut they are let go. On a slow line the evening waits on its way for the next.
+- Its pictures, 310 KB besides the day's, are asked for once the film has come to its place, after the day's own; once the sheet is shut they are let go.
+  On a slow line night waits for all of them.
 - Reduced motion: from day through the blue hour into night in a second and a half, and nothing travels.
 - A design that is given an `hour`, from 0, the day, to 1, the night, stands at it (the playground's `reading-sky`, "by night").
 - **To paint it again:** `node assets/paintings/valley/paint/make.mjs`. It is painted from the footer's own painting, stroke by stroke. The

@@ -51,7 +51,7 @@ export const isOnWay = (theater) => ['laid', 'opens', 'leaves'].includes(theater
  *                  back until it is there: nobody hears a picture that is still flying
  *   still          by day: the ring invites a press
  *   comes          by day: the picture stays as it is, and the ring says that the film is on its way
- *   plays          the picture melts into the film and his words go along; once it has melted, night falls
+ *   plays          the picture melts into the film and his words go along; a little after it has melted, night falls
  *   paused, over   the day comes back
  *   leaves         the film goes home, and the page comes back;  shut: it is there
  */
