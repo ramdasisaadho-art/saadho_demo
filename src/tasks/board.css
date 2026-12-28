@@ -144,6 +144,11 @@
     padding-inline: 0;
   }
 
+  .tasks__head > .list__tools {
+    grid-column: 1 / -1;
+    padding-inline: 0;
+  }
+
   .tasks__head > .list__name {
     padding-inline: 0;
     align-self: start;

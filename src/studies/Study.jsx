@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { iconGroups, pageGroups } from './choiceGroups.js';
 import { useIconChoices } from './icons/iconChoices.jsx';
-import { playgroundOf } from '../playground/tools/places.js';
+import { cx } from '#lib/cx.js';
 import { keepChoices } from './keepChoices.js';
 import { offersStudies, openPanel, toSide, usePanelOpen, useSide } from './panelState.js';
 import { panelRows } from './parts.js';
@@ -10,6 +10,7 @@ import { showPart } from './showPart.js';
 import { takeBack, useChoices, useSections } from './study.js';
 import { StudyPanel } from './StudyPanel.jsx';
 import { NO_THEME } from './themes.js';
+import { toolWays, WAITS_AT } from './toolWays.js';
 import { useKeysOrPointer } from './useKeysOrPointer.js';
 import { showTray } from './trays/trays.js';
 import { showWaits } from '../tasks/waits.js';
@@ -19,7 +20,7 @@ import './theme-studies.css';
 
 /**
  * A study page's own controls, low in a corner: the Studies button, which opens the panel of all that can
- * be changed on the page, the way to this page in the playground, and to the task board. On the page itself there is nothing. Puts the theme
+ * be changed on the page, the way to this page in the playground, and to the board and the tasks. On the page itself there is nothing. Puts the theme
  * the address asks for on <html>, as a page's layout does, and its card in the bar.
  * page: { theme, marks }: the page's own look
  */
@@ -83,8 +84,9 @@ export default function Study({ page }) {
         <button type="button" ref={button} className="tool__press study-bar__studies t-meta" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} data-changed={isChanged || undefined} onClick={() => openPanel(!isOpen)}>
           Studies
         </button>
-        <a className="tool__press t-meta" href={playgroundOf(window.location.pathname)}>Playground</a>
-        <a className="tool__press study-bar__tasks t-meta" href="/tasks" ref={showWaits}>Tasks</a>
+        {toolWays(window.location.pathname).map(({ key, name, href }) => (
+          <a key={key} className={cx('tool__press t-meta', key === WAITS_AT && 'study-bar__waits')} href={href} ref={key === WAITS_AT ? showWaits : undefined}>{name}</a>
+        ))}
       </div>
     </div>
   );

@@ -1,0 +1,24 @@
+/* The way between the playground, the board and the tasks (ToolLinks.jsx): quiet words, as the heads' own */
+.tool-links__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.tool-links__one {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--ink-3);
+}
+
+.tool-links__one:hover,
+.tool-links__one[aria-current] {
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .tool-links__one {
+    min-height: var(--tap);
+  }
+}
