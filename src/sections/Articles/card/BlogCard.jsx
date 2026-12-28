@@ -13,6 +13,7 @@ import './blog-card.css';
     article  as lib/articles/listed.js has it;  words: `card` in content/site/articles.yaml
     soon     it is on screen as the page opens
   It may say how many stand in a row on a laptop (Card.columns, else three), and that it has no ground of its own (Card.isBare).
+  The photo of the one that is pressed grows into the article's page (data-next, data-becomes-film: components/talks/wayOver.js).
   How it comes into view is said on its parts, data-rises and data-lights (components/arrive/arrives.js).
 */
 
@@ -21,7 +22,7 @@ export const IsLarge = createContext(false);
 
 /** The card itself. Its arrow moves as a hand comes to any part of it (data-greets, icons/iconHand.js). */
 export const BlogCard = ({ className, children, ...rest }) => (
-  <article className={cx('blog-card', useContext(IsLarge) && 'blog-card--large', className)} data-greets="" {...rest}>
+  <article className={cx('blog-card', useContext(IsLarge) && 'blog-card--large', className)} data-greets="" data-next {...rest}>
     {children}
   </article>
 );
@@ -39,7 +40,7 @@ export function CardPhoto({ article: { picture }, shape, part = 1, soon, classNa
   const cut = picture && cutBy(picture, shape) * (isLarge ? 1 : part);
   const sizes = picture && (isLarge ? LARGE : PLACES).map(([from, width]) => `${from ? `(min-width: ${from}px) ` : ''}calc(${cut} * ${width})`).join(', ');
   return (
-    <div className={cx('blog-card__photo', className)} style={{ '--shape': shape, '--tint': picture?.tint }} {...rest}>
+    <div className={cx('blog-card__photo', className)} style={{ '--shape': shape, '--tint': picture?.tint }} data-becomes-film={picture && ''} {...rest}>
       {picture && <Photo photo={picture} sizes={sizes} eager={soon} />}
       {children}
     </div>

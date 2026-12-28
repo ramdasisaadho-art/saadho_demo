@@ -1,0 +1,13 @@
+---
+import { Photo } from '#components/Photo.jsx';
+import { photoNamed } from '#lib/images.js';
+
+/** <Photo name="…" caption="…" /> in an article: a photo by its name in assets/images.yaml, whole and never larger than it is. */
+const { name, caption } = Astro.props;
+const photo = await photoNamed(name);
+---
+
+<figure class="article-text__photo" style={{ '--own': `${photo.width}px`, '--shape': photo.width / photo.height }}>
+  <Photo photo={photo} sizes={`min(100vw, 640px, ${photo.width}px)`} />
+  {caption && <figcaption class="t-meta">{caption}</figcaption>}
+</figure>

@@ -30,6 +30,7 @@ sentence:
   on: Articles on
 
 subjects:
+  saved: Articles you saved
   language: Written in
   show: Show {n} articles
   showOne: Show 1 article
@@ -74,3 +75,14 @@ card:
   # What opens it to its few points, and shuts it again
   inShort: In short
   close: Close
+
+# The page an article is read on
+article:
+  back: All articles
+  # Under its title, where it stood in a paper before
+  from: First published in {paper}
+  # Over two or three others, at its end
+  next: Close to this article
+
+sharing:
+  whole: Share this article

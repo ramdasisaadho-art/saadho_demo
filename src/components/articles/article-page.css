@@ -1,0 +1,45 @@
+/* An article's own page (pages/articles/[slug].astro) */
+.article-page {
+  timeline-scope: --how-far;
+  padding-top: calc(var(--nav-h) + 4px);
+}
+
+/* The way back, and across from it what one can do with it */
+.article-page__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.article-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.article-page__back .icon-arrow {
+  width: 16px;
+  scale: -1 1;
+}
+
+.article-page__text {
+  view-timeline: --how-far;
+  margin-top: 56px;
+}
+
+@media (max-width: 559px) {
+  .article-page__text {
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .article-page {
+    padding-top: calc(var(--nav-h) + 24px);
+  }
+}

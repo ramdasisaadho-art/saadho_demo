@@ -46,7 +46,7 @@ export default function SharePanel({ talk, button, line, second, onEnd }) {
   const { isOpen, close, turn } = useSharePanel(panel, { button, isLine: Boolean(line), onEnd });
   const url = linkTo(talk, line ? line.at : fromHere && here);
   const text = wordsFor(talk, line);
-  const title = line ? words.sharing.line : words.sharing.talk;
+  const title = line ? words.sharing.line : words.sharing.whole;
   const isCopied = copying === 'copied';
 
   useEffect(() => {

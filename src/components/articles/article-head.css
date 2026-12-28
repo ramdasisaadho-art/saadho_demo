@@ -1,0 +1,102 @@
+/* An article's name and its photo (ArticleHead.jsx) */
+.article-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--section-item-gap);
+  text-align: center;
+}
+
+.article-head__subject {
+  color: var(--clay-600);
+}
+
+/* As easy to press as it is small */
+.article-head__subject a {
+  position: relative;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.article-head__subject a::after {
+  content: '';
+  position: absolute;
+  inset: calc((1lh - var(--tap)) / 2) -12px;
+}
+
+@media (hover: hover) {
+  .article-head__subject a:hover {
+    color: var(--clay-700);
+  }
+}
+
+.article-head__title {
+  max-width: 21em;
+  margin-top: var(--section-eyebrow-gap);
+}
+
+/* Balanced, a short question in Hindi would be parted before its last word */
+.article-head__title:lang(hi) {
+  line-height: var(--type-hindi-line-lh);
+  text-wrap: pretty;
+}
+
+@media (max-width: 699px) {
+  .article-head {
+    --type-title-s-size: var(--type-heading-l-size);
+    --type-title-s-lh: var(--type-heading-l-lh);
+  }
+}
+
+.article-head__day {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.article-head__from {
+  color: var(--ink-3);
+}
+
+/* ---------- Its photo ----------
+   All of it, as wide as it is itself at the most, and never so high that one doesn't see the whole of it */
+.article-head__photo {
+  --photo-w: min(100%, 880px, var(--own), 78svh * var(--shape));
+  overflow: hidden;
+  width: var(--photo-w);
+  aspect-ratio: var(--shape);
+  margin-top: 40px;
+  border-radius: var(--r-md);
+  background: var(--tint, var(--paper-3));
+}
+
+/* On a phone it goes to the screen's edges, as a talk's does */
+@media (max-width: 559px) {
+  .article-head {
+    padding-top: var(--section-text-gap);
+  }
+
+  .article-head__photo {
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(var(--gutter) * -1);
+    margin-top: var(--section-item-gap);
+    border-radius: 0;
+  }
+}
+
+/* ---------- The page opens ----------
+   As a talk's does (talk-page.css): one after another, and nothing where the pressed photo grows into this one */
+.article-head__title {
+  animation: var(--arrives-focus, none) var(--dur-bloom) var(--ease-calm) 0.06s backwards;
+}
+
+.article-head :is(.article-head__subject, .article-head__day, .article-head__from) {
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--head-at, 0s) backwards;
+}
+
+.article-head :is(.article-head__day, .article-head__from) {
+  --head-at: 0.2s;
+}
+
+.article-head__photo > .photo {
+  animation: var(--arrives-lit, none) var(--dur-bloom) var(--ease-calm) 0.28s backwards;
+  animation-play-state: var(--arrives-picture, running);
+}

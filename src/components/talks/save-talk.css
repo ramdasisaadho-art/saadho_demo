@@ -1,4 +1,4 @@
-/* Save, on a talk's page (SaveTalk.jsx): painted full once it is (--icon-filled: icons/icon.css) */
+/* Save, on a talk's page and an article's (SaveTalk.jsx): painted full once it is (--icon-filled: icons/icon.css) */
 .save-talk .pen-icon {
   transition:
     --icon-filled var(--dur-slow) var(--ease-tone),

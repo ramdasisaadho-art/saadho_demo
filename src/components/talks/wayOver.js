@@ -5,17 +5,17 @@ import { restUnseen, wake } from './restUnseen.js';
 import './way-over.css';
 
 /*
-  The way to a talk's page, from the list, from another talk, from what a video's end shows: the picture that was pressed becomes the
-  video on the page it leads to, and as one comes back from there it goes back into its place. The browser carries it between the
+  The way to a talk's page, from the list, from another talk, from what a video's end shows, and to an article's: the picture that was
+  pressed becomes the video, or the photo, on the page it leads to ([data-way-place]), and as one comes back from there it goes back into its place. The browser carries it between the
   two pages; here the picture is only given the name the video has (way-over.css). Where it isn't sure, the one page melts into the other
   as all pages do (layouts/page-fade.css): a page the browser hasn't kept is built anew, and may not have that picture yet. Where a
   browser can't, and with reduced motion, the page simply changes.
 
-  What holds a link to a talk and its picture has `data-next`; the picture is the one with `data-becomes-film` in it,
+  What holds a link to a talk or an article and its picture has `data-next`; the picture is the one with `data-becomes-film` in it,
   or the talk's still (TalkStill).
 */
 
-/** For the head of a talk's page. On the way there is nothing on the picture (data-film-comes, way-over.css); if none came over, the page
+/** For the head of the page it leads to. On the way there is nothing on the picture (data-film-comes, way-over.css); if none came over, the page
     comes as any other. Built anew for someone who comes back, the page may stand anywhere: its film comes with it. */
 export const COMES = `addEventListener('pagereveal', ({ viewTransition: over }) => {
   if (!over) return;
@@ -37,6 +37,9 @@ export function letGoOver(picture, to) {
   pressed = { picture, to };
 }
 
+/** The pages a picture goes over to. */
+const LEADS = /\/(talks|articles)\/[^/]+$/;
+
 const press = (e) => {
   const link = e.target.closest?.('a[href]');
   if (!link || link.origin !== window.location.origin || link.pathname === window.location.pathname || !isPlainClick(e)) return;
@@ -45,7 +48,7 @@ const press = (e) => {
   restUnseen(document.querySelectorAll('[data-next]'));
   const next = link.closest('[data-next]');
   // (A card has links to its subjects too)
-  if (next && /\/talks\/[^/]+$/.test(link.pathname)) letGoOver(next.querySelector('[data-becomes-film]') ?? next.querySelector('.talk-still'), link.pathname);
+  if (next && LEADS.test(link.pathname)) letGoOver(next.querySelector('[data-becomes-film]') ?? next.querySelector('.talk-still'), link.pathname);
 };
 
 /** Some of it can be seen under the header. */
@@ -88,12 +91,16 @@ const name = (picture, isFarDown = false) => {
     });
   if (!picture) return;
   picture.dataset.goesOver = '';
+  // A photo is framed by what it is of (way-over.css)
+  const photo = picture.querySelector('.photo');
+  if (photo) root().style.setProperty('--way-at', photo.style.objectPosition);
   // (at-end.css. Not asked for there by :has(), which has a whole list styled again)
   picture.closest('.at-end')?.closest('.film').setAttribute('data-lets-go', '');
 };
 const unname = () => {
   delete root().dataset.wayOver;
   delete root().dataset.filmComes;
+  root().style.removeProperty('--way-at');
   delete pressed?.picture?.dataset.goesOver;
   for (const piece of document.querySelectorAll('[data-goes-with-page]')) {
     delete piece.dataset.goesWithPage;
@@ -111,7 +118,7 @@ let isKept = false;
 function leave({ viewTransition: over, activation }) {
   isKept = true;
   if (!over) return;
-  const film = document.querySelector('.talk-page__film');
+  const film = document.querySelector('[data-way-place]');
   // Where to, the browser doesn't always say of a step back or forward: whether the video goes back into a picture, the page that comes knows
   const isStep = activation.navigationType === 'traverse';
   const to = isStep ? null : pathOf(activation.entry.url);

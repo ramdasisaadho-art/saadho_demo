@@ -11,6 +11,8 @@ const SENTENCE_END = /(?<=[.!?][”’"]?)\s+/;
  * Someone's words and their name (after a short line): a seeker's, or Gurudev's. Line
  * breaks in `quote` become paragraphs. It takes the text colour of where it's placed.
  *
+ * children: the words where they are markup already (an article's), instead of `quote`
+ * name:   left out where nobody is named
  * size:   's' | 'm' | 'l' (.t-statement-s / -m / -l) | 'highlight' (.t-highlight, the paragraph highlight)
  * align:  'start' | 'center' | 'end': centred, the name stands between two short lines; set to
  *         the end, words and name lie against the edge it faces (a voice across an axis)
@@ -23,13 +25,14 @@ const SENTENCE_END = /(?<=[.!?][”’"]?)\s+/;
  *         centred or set to the end, before it otherwise.
  * The parent may colour the name and its lines, and the stroke (quote.css).
  */
-export function Quote({ quote, name, accent, size = 's', align = 'start', marks = false, read = false, sign = 'lines', className, style }) {
-  const paras = quote.split('\n');
+export function Quote({ quote, name, accent, size = 's', align = 'start', marks = false, read = false, sign = 'lines', className, style, children }) {
+  const paras = quote?.split('\n') ?? [];
   const brush = sign === 'brush';
   const role = size === 'highlight' ? 't-highlight' : `t-statement-${size}`;
   return (
     <figure className={cx('quote', `quote--${size}`, align === 'center' && 'quote--center', align === 'end' && 'quote--end', marks && 'quote--marks', read && 'quote--read', brush && 'quote--brush', className)} style={style}>
-      <blockquote>
+      <blockquote className={children && role}>
+        {children}
         {paras.map((p, i) => {
           const text = marks ? `${i === 0 ? '“' : ''}${p}${i === paras.length - 1 ? '”' : ''}` : p;
           const sentences = read ? text.split(SENTENCE_END) : [text];
@@ -51,10 +54,12 @@ export function Quote({ quote, name, accent, size = 's', align = 'start', marks 
           );
         })}
       </blockquote>
-      <figcaption className="t-author">
-        {brush && <Ornament className="quote__rule" name={size === 'l' ? 'rule-m' : 'rule-s'} />}
-        {name}
-      </figcaption>
+      {(name || brush) && (
+        <figcaption className="t-author">
+          {brush && <Ornament className="quote__rule" name={size === 'l' ? 'rule-m' : 'rule-s'} />}
+          {name}
+        </figcaption>
+      )}
     </figure>
   );
 }

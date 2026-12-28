@@ -59,6 +59,7 @@
 }
 
 /* Lines set on an axis wrap evenly, or a lone word hangs off the middle */
+.quote--center blockquote,
 .quote--center blockquote p {
   text-wrap: balance;
 }

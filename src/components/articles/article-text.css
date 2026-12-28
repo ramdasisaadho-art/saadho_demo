@@ -1,0 +1,160 @@
+/* What an article says (pages/articles/[slug].astro): one column, in the page's own body. It is Markdown, whose parts have no class: each
+   takes its role's tokens here (styles/README.md) */
+.article-text {
+  /* It is read for many minutes: a little more air between its lines than on a page */
+  --type-body-lh: 1.62;
+  --type-hindi-lh: 1.8;
+  max-width: var(--measure);
+  margin-inline: auto;
+  color: var(--ink-2);
+  overflow-wrap: break-word;
+}
+
+.article-text > * + * {
+  margin-top: 1.15em;
+}
+
+.article-text strong {
+  color: var(--ink);
+}
+
+/* Beside its light letters a strong one is dark sooner */
+.article-text:lang(hi) {
+  --type-strong-weight: 500;
+}
+
+/* ---------- The line it opens with ---------- */
+.article-text > p:first-child {
+  color: var(--ink);
+}
+
+/* ---------- Its parts' names ---------- */
+.article-text h2,
+.article-text h3 {
+  color: var(--ink);
+}
+
+.article-text h2 {
+  --type-heading-size: var(--type-heading-l-size);
+  --type-heading-lh: var(--type-heading-l-lh);
+}
+
+.article-text:lang(hi) :is(h2, h3) {
+  --type-heading-lh: var(--type-hindi-line-lh);
+}
+
+.article-text > * + h2 {
+  margin-top: var(--section-head-gap);
+}
+
+.article-text > * + h3 {
+  margin-top: var(--section-item-gap);
+}
+
+.article-text > :is(h2, h3) + * {
+  margin-top: var(--section-text-gap);
+}
+
+/* ---------- Lists ---------- */
+.article-text :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.article-text ul {
+  list-style: disc;
+}
+
+.article-text ol {
+  list-style: decimal;
+}
+
+.article-text li {
+  padding-left: 0.35em;
+}
+
+.article-text li + li {
+  margin-top: 0.6em;
+}
+
+.article-text li::marker {
+  color: var(--clay-600);
+}
+
+/* ---------- A verse, or another's words ----------
+   On the page's axis, in the serif, between two strokes of the brush */
+.article-text > blockquote {
+  margin: 2.2em 0;
+  color: var(--ink);
+  text-align: center;
+  font: var(--type-highlight-weight) var(--type-highlight-size) / 1.6 var(--font-serif);
+}
+
+.article-text:lang(hi) > blockquote {
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-lh);
+}
+
+.article-text > blockquote p {
+  text-wrap: balance;
+}
+
+.article-text > blockquote p + p {
+  margin-top: 0.7em;
+}
+
+.article-text > blockquote::before,
+.article-text > blockquote::after,
+.article-text hr {
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-inline: auto;
+  border: 0;
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+.article-text > blockquote::before,
+.article-text > blockquote::after {
+  content: '';
+}
+
+.article-text > blockquote::before {
+  margin-bottom: 1.1em;
+}
+
+.article-text > blockquote::after {
+  margin-top: 1.1em;
+}
+
+.article-text hr {
+  margin-block: 2.6em;
+}
+
+/* ---------- A sentence set large (Quote) ---------- */
+.article-text .article-text__quote {
+  --quote-name: var(--clay-600);
+  margin-block: var(--section-head-gap);
+  color: var(--clay-700);
+  text-wrap: balance;
+}
+
+.article-text:lang(hi) .article-text__quote {
+  --type-statement-l-lh: var(--type-hindi-line-lh);
+}
+
+/* ---------- A photo and what it shows ---------- */
+.article-text__photo {
+  width: min(100%, var(--own), 72svh * var(--shape));
+  margin: var(--section-head-gap) auto;
+}
+
+.article-text__photo > .photo {
+  height: auto;
+  border-radius: var(--r-md);
+}
+
+.article-text__photo > figcaption {
+  margin-top: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
