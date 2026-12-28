@@ -76,6 +76,21 @@ export function useInView(ref, amount = 0.3) {
   return inView;
 }
 
+/**
+ * Whether the element in `ref` is on the screen or close to it, as long as `on`: for what moves without end. Out of
+ * sight it would cost as much on every frame of the page's scroll.
+ */
+export function useNear(ref, on = true) {
+  const [isNear, setNear] = useState(false);
+  useEffect(() => {
+    if (!on || !ref.current) return undefined;
+    const watch = new IntersectionObserver((seen) => setNear(seen.at(-1).isIntersecting), { rootMargin: '100px' });
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, [ref, on]);
+  return on && isNear;
+}
+
 // How far above the screen a focus region reaches: further than any page, so an item that
 // has scrolled off the top (however fast) still counts as passed
 const ABOVE_ANY_PAGE = 1000000;

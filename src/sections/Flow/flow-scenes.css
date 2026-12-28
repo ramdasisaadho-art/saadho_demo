@@ -218,6 +218,8 @@
   z-index: 1;
   display: grid;
   place-items: center;
+  /* A coin is taller than the line: over it by as much as under it */
+  align-content: center;
   height: var(--name-line);
   color: var(--ember);
 }
@@ -279,9 +281,68 @@
   --bar-icon-w: calc(var(--coin) * 0.8);
 }
 
-/* A square painting's corners are bare, so it nearly fills the ring */
+/* ---------- A small painting on the coin ----------
+   The coin is put down dark, then its painting is lit in it, and the coin with it: a little of its light lies on the
+   coin's floor. A square painting's corners are bare, so it nearly fills the ring. The coins keep a breath of night
+   between them and the words, and the culmination's is larger, with a dawn round it */
+.flow-scenes--painted {
+  --thread-col: 4.25rem;
+  --coin-last: 56px;
+}
+
 .flow-scenes__coin-painting {
-  width: 78%;
+  grid-area: 1 / 1;
+  width: 84%;
+  opacity: 0;
+}
+
+.flow-scenes--painted .flow-scenes__coin::before {
+  content: '';
+  grid-area: 1 / 1;
+  place-self: stretch;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--ember) 42%, transparent), color-mix(in srgb, var(--ember) 14%, transparent) 45%, transparent 82%);
+  opacity: 0;
+}
+
+.flow-scenes__coin.is-drawn > .flow-scenes__coin-painting,
+.flow-scenes--painted .flow-scenes__coin.is-drawn::before {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-calm) calc(var(--wait) + var(--dur-draw));
+}
+
+.flow-scenes--painted .flow-scenes__moment--culmination {
+  --coin: var(--coin-last);
+}
+
+/* The culmination's dawn: first light round the coin, wider than high, gone before anything ends it */
+.flow-scenes--painted .flow-scenes__moment--culmination .flow-scenes__mark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--coin) * 4);
+  aspect-ratio: 1.25;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--ember) 42%, transparent),
+    color-mix(in srgb, var(--ember) 26%, transparent) 28%,
+    color-mix(in srgb, var(--ember) 10%, transparent) 54%,
+    color-mix(in srgb, var(--ember) 2.5%, transparent) 78%,
+    transparent
+  );
+  opacity: 0;
+  scale: calc(1 - 0.5 * var(--motion));
+  pointer-events: none;
+}
+
+.flow-scenes--painted .flow-scenes__moment--culmination.is-reached .flow-scenes__mark::before {
+  --dawns: calc(var(--dur-settle) * 1.5) var(--ease-calm) calc(var(--wait) + var(--dur-bloom));
+  opacity: 1;
+  scale: 1;
+  transition: opacity var(--dawns), scale var(--dawns);
 }
 
 .flow-scenes__moment--culmination .flow-scenes__mark {
@@ -300,7 +361,7 @@
 }
 
 .flow-scenes--coin .flow-scenes__moment:has(+ .flow-scenes__moment--culmination) {
-  --next-stop: calc(var(--ember-reach) + var(--thread-clear));
+  --next-stop: calc(var(--coin-last, var(--coin)) / 2 - 4px + var(--thread-clear));
 }
 
 /* The culmination's words stand over the sunrise's glow, so they keep a halo of the night about

@@ -1,0 +1,111 @@
+/* A painted lamp that burns (BurningLamp.jsx).
+
+   One after another: the bowl, the flame, and with the flame its light on the ground. --flame-after says when the flame
+   catches, --flame-grows how it grows; whoever lets the light go further takes its time from them. The flame's life
+   follows the breath of the light round it (--lamp-breath, --lamp-play: parts/lamplight.css). */
+
+.burning-lamp {
+  --flame-after: var(--dur-slow);
+  --flame-grows: var(--dur-bloom) var(--ease-calm);
+  display: block;
+  position: relative;
+}
+
+.burning-lamp__bowl,
+.burning-lamp__flame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.burning-lamp__bowl {
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* All of the painting but its flame's box */
+.burning-lamp__bowl--apart {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    var(--left) var(--top),
+    var(--right) var(--top),
+    var(--right) var(--bottom),
+    var(--left) var(--bottom),
+    var(--left) var(--top)
+  );
+}
+
+.burning-lamp__flame {
+  clip-path: inset(var(--top) calc(100% - var(--right)) calc(100% - var(--bottom)) var(--left));
+  transform-origin: var(--wick) var(--bottom);
+  scale: calc(1 - 0.7 * var(--motion));
+}
+
+.burning-lamp.is-lit > :is(.burning-lamp__bowl, .burning-lamp__flame) {
+  opacity: 1;
+}
+
+.burning-lamp.is-lit > .burning-lamp__flame {
+  scale: 1;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--flame-after),
+    scale var(--flame-grows) var(--flame-after);
+  animation: flame-lives var(--lamp-breath, 7s) var(--ease-tone) infinite;
+  animation-play-state: var(--lamp-play, running);
+}
+
+/* Lower where the light is (lamp-breathe), and never quite upright. Starts and ends as it is painted */
+@keyframes flame-lives {
+  22% {
+    transform: skewX(1.6deg) scaleY(1.025);
+  }
+  50% {
+    transform: skewX(-0.8deg) scaleY(0.95);
+  }
+  74% {
+    transform: skewX(-2deg) scaleY(1.015);
+  }
+}
+
+/* Its light on the ground: flat, as the ground lies away from us, and added to what is painted there, so the stones
+   show through it. Between gold and ember: gold alone turns to olive on the violet, ember to rose */
+.burning-lamp__ground {
+  --fire: color-mix(in srgb, var(--pigment-gold), var(--pigment-ember) 30%);
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 84%;
+  width: 330%;
+  aspect-ratio: 3;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--fire) 58%, transparent),
+    color-mix(in srgb, var(--fire) 38%, transparent) 18%,
+    color-mix(in srgb, var(--fire) 18%, transparent) 42%,
+    color-mix(in srgb, var(--fire) 6%, transparent) 70%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.burning-lamp.is-lit > .burning-lamp__ground {
+  opacity: 1;
+  transition: opacity var(--dur-settle) var(--ease-calm) var(--flame-after);
+}
+
+/* Without script nobody lights it: it is lit */
+@media (scripting: none) {
+  .burning-lamp > * {
+    opacity: 1;
+    scale: 1;
+  }
+}

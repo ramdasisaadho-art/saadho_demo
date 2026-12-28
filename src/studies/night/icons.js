@@ -1,26 +1,26 @@
 import brass from '#studies/assets/marks/night/diya-brass.svg?url';
-import diyaBrush from '#studies/assets/marks/night/diya-brush.svg?url';
+import diyaClay from '#studies/assets/marks/night/diya-clay.svg?url';
 import hands from '#studies/assets/marks/night/diya-hands.svg?url';
 import hanging from '#studies/assets/marks/night/diya-hanging.svg?url';
 import floating from '#studies/assets/marks/night/diya-ripples.svg?url';
-import flameBrush from '#studies/assets/marks/night/flame-brush.svg?url';
 import dancing from '#studies/assets/marks/night/flame-dancing.svg?url';
+import seed from '#studies/assets/marks/night/flame-seed.svg?url';
 import sunrise from '#studies/assets/marks/night/flame-sunrise.svg?url';
 import trident from '#studies/assets/marks/night/flame-trident.svg?url';
 import wind from '#studies/assets/marks/night/flame-wind.svg?url';
-import lotusBrush from '#studies/assets/marks/night/lotus-brush.svg?url';
 import bud from '#studies/assets/marks/night/lotus-bud.svg?url';
 import moon from '#studies/assets/marks/night/lotus-moon.svg?url';
 import open from '#studies/assets/marks/night/lotus-open.svg?url';
+import lotusRipples from '#studies/assets/marks/night/lotus-ripples.svg?url';
 import rosette from '#studies/assets/marks/night/lotus-rosette.svg?url';
 import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 
 /* Paintings under study, added to the site's own (icons/paintedIcons.js) on the study pages only.
    One that is picked moves there, with its drawing. */
 Object.assign(PAINTED_ICONS, {
-  'diya-brush': diyaBrush,
-  'lotus-brush': lotusBrush,
-  'flame-brush': flameBrush,
+  'diya-clay': diyaClay,
+  'lotus-ripples': lotusRipples,
+  'flame-seed': seed,
   'diya-ripples': floating,
   'diya-hands': hands,
   'diya-brass': brass,
