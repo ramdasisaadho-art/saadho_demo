@@ -22,7 +22,7 @@ import { NEAR } from '#lib/near.js';
 /** A page for each article that has a text (content/articles). */
 export const getStaticPaths = articlePages;
 
-const { page, entry, article, next, signed, words, who } = Astro.props;
+const { page, entry, article, next, signed, words } = Astro.props;
 const { slug, title, href, lang, picture } = article;
 const { Content, headings } = await render(entry);
 const parts = partsOf(headings);
@@ -49,7 +49,7 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
         <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-signed={signed}>
           <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink }} />
         </div>
-        <ArticleEnd client:visible={NEAR} {...tools} who={who} lang={lang} />
+        <ArticleEnd client:visible={NEAR} {...tools} />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />
       </article>
     </div>
