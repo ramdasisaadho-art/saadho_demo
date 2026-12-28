@@ -29,7 +29,7 @@ function SmallIcons() {
             <div className="small-icons__row">
               {marks.map(([name, key, size]) => (
                 <div className="small-icons__mark t-meta" key={key}>
-                  <svg viewBox="0 0 32 32" width={size} height={size} fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artOf((i ? boldSet : ICON_SET)[key]) }} />
+                  <svg viewBox="0 0 32 32" width={size} height={size} fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: artOf((i && boldSet[key]) || ICON_SET[key]) }} />
                   {name}
                 </div>
               ))}
