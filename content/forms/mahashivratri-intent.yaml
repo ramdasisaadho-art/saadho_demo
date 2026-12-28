@@ -2,7 +2,7 @@
 # To put it on a page, as the page's own call (its front matter):  cta: { label: Submit the Form of Intent, form: mahashivratri-intent }
 #
 # The title, the byline, the note, the questions, their choices and `send` are the words of the form as it was.
-# Prototype: all else (marked DRAFT) is draft copy, pending editorial approval.
+# The small words between them (choose, continue, edit, once it is sent) were approved on 28 December 2026.
 
 # A form that is an application: the person's details, what they have practised, their intention
 kind: apply
@@ -27,9 +27,9 @@ completed:
     - Monsoon Sadhana
     - Swasthyam - Saadho Well-being Program
   none: None of the above
-  # DRAFT. When nothing is chosen
+  # When nothing is chosen
   missing: Please choose
-  # DRAFT. Once it is answered it stands as one line: the first of them, and how many more; or this, in place of `none`
+  # Once it is answered it stands as one line: the first of them, and how many more; or this, in place of `none`
   more: and {n} more
   noneYet: No Sadhanas yet
 
@@ -42,17 +42,17 @@ before:
 # The third part: a page to write on
 intention:
   question: Intention to Join MahaShivRatri with Gurudev?
-  # DRAFT. On the empty page, and when it is left empty
+  # On the empty page, and when it is left empty
   placeholder: In your own words
   missing: Please write your intention
 
-# DRAFT. On to the next part; back to one that is answered; what a screen reader says of where one is
+# On to the next part; back to one that is answered; what a screen reader says of where one is
 continue: Continue
 edit: Edit
 part: Part {n} of {all}
 send: Submit
 
-# DRAFT. Once it is sent
+# Once it is sent
 done:
   # The emblem painted at the head (sangha, bhakti, seva…: src/components/icons/emblems.js)
   emblem: isht
