@@ -7,6 +7,8 @@ import { SectionHead } from '#sections/parts/SectionHead.jsx';
 import { SectionCta } from '#sections/parts/SectionCta.jsx';
 import { useRowFits } from '#sections/Process/useRowFits.js';
 import { ProcessFigure } from '#sections/Process/ProcessFigure.jsx';
+import { StepWords } from './StepWords.jsx';
+import './process-shared.css';
 import './process-sentence.css';
 
 /**
@@ -46,12 +48,7 @@ export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta
             style={{ '--i': i }}
           >
             <h3 className="process-sentence__title t-statement-m">{s.title}</h3>
-            {(s.text || s.figure) && (
-              <div className="process-sentence__text">
-                {s.text && <p className="t-body-s">{s.text}</p>}
-                {s.figure && <Figure figure={s.figure} />}
-              </div>
-            )}
+            <StepWords step={s} Figure={Figure} className="process-sentence__text" voice="t-body-s" />
             {/* On to the next step, drawn as that step is reached */}
             {i < last && (
               <span
@@ -66,7 +63,7 @@ export function ProcessSentence({ id, eyebrow, title, titleEm, intro, steps, cta
         ))}
       </ol>
       {cta && <SectionCta cta={cta} />}
-      {note && <p className="process-sentence__note t-body-s">{note}</p>}
+      {note && <p className="process-note t-body-s">{note}</p>}
     </Section>
   );
 }

@@ -1,0 +1,26 @@
+/* What the Process studies set the same (a design that draws them imports this before its own sheet) */
+
+/* The stroke over a row, across it and a little past, ruled as the row is reached. The row sets
+   --wait, and the design its --rule-h (breadth), --rule-over (how far past), --rule-pass and --rule-ink */
+.process-rule {
+  --delay: var(--wait);
+  --ornament-paint: var(--rule-pass);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--rule-over));
+  width: calc(100% + 2 * var(--rule-over));
+  /* The page's reset holds images to their box; a stretched stroke is as wide as the row */
+  max-width: none;
+  height: var(--rule-h);
+  translate: 0 -50%;
+  color: var(--rule-ink);
+}
+
+/* The note under the call, centred */
+.process-note {
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+  color: var(--section-ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
