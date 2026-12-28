@@ -6,7 +6,7 @@
 
 /* Hindi's letters reach higher and lower; what that puts over and under them is taken back */
 .still-name__title a:lang(hi) {
-  line-height: 1.5;
+  line-height: var(--type-hindi-line-lh);
 }
 
 .still-name__title:has(a:lang(hi)) {
