@@ -65,12 +65,16 @@ export function useNavMenus(rootRef, { panelKeys, compact = false }) {
   const panelOpen = panelKeys.includes(openKey);
 
   // An item that came under a pointer at rest, as when a page gives the header its line back (useNavGives):
-  // it wasn't reached for, so it waits until the pointer moves
+  // it wasn't reached for, so it waits until the pointer moves. So does one the pointer was on before the header woke: nobody has told
+  // of its coming, and the first move there says so (entered: the item last come into)
   const resting = useRef(null);
+  const entered = useRef(null);
   const hoverOpen = (key) => (e) => {
     if (e.pointerType !== 'mouse' || compact) return;
     const [x, y] = [e.screenX, e.screenY];
-    if (e.type === 'pointerenter' && !e.movementX && !e.movementY) {
+    const isUntold = entered.current !== key;
+    entered.current = key;
+    if (e.type === 'pointerenter' ? !e.movementX && !e.movementY : isUntold) {
       resting.current = { x, y };
       return;
     }
