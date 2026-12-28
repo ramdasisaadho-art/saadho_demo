@@ -23,6 +23,8 @@ import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
+import { TitleMarks } from './article/marked/TitleMarks.jsx';
+import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
@@ -327,6 +329,13 @@ export const STUDIES = {
       // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
       // than the rest
       'brush-stroke': { Bold: BoldBrushed },
+      // The site’s brush line under the words, in clay; the letters are no thicker than the rest
+      'brush-line': { Bold: BoldLined },
+    },
+    // Words in slanted letters, and links: { Underline }
+    underline: {
+      // The site’s brush line, in clay: drawn once as one comes to the words, and there from the start under a link. The words stay upright
+      brush: { Underline: Underlined },
     },
     // How the page begins: article/head-left.css
     head: {
@@ -334,11 +343,15 @@ export const STUDIES = {
       left: {},
       // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
       land: {},
+      // The title low at the left, beside an upright photo, with a stroke of ochre under each of its lines. A wide photo stands under it: article/marked/head-marked.css
+      marked: { Over: TitleMarks },
     },
     // How the page ends: article/land/end-land.css
     end: {
       // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
       land: {},
+      // As a letter: the blessing at the left, the name large at the right in clay, and one long stroke of the brush drawn slowly under it: article/letter/
+      letter: {},
     },
     // The names in the text: article/headings-run-in.css, headings-numbered.css
     headings: {

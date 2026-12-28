@@ -10,6 +10,7 @@ import './brush-marks.css';
     before, after  how far it goes beyond the words at both ends
     dry            how much the paint has run out at its start and its end;  dries: over all the lines of a sentence, from one dip
     low            how much lower it lies under Devanagari, whose signs reach further down
+    isDrawn        it is the site's own line under a word (icons/BrushLine.jsx), which the sheet has, and not one of the dry brush
 */
 const KINDS = {
   full: { from: -0.86, to: 0.3, before: 0.22, after: 0.7 },
@@ -17,6 +18,7 @@ const KINDS = {
   clay: { from: -0.86, to: 0.3, before: 0.22, after: 0.7 },
   dip: { from: -0.86, to: 0.3, before: 0.22, after: 0.7, dry: [0, 0.95], dries: true },
   line: { from: 0.14, to: 0.31, before: 0.08, after: 0.4, dry: [0.05, 0.5], low: 0.1 },
+  under: { from: 0.2, to: 0.46, before: 0.02, after: 0.08, low: 0.1, isDrawn: true },
   large: { from: -0.88, to: 0.32, before: 0.24, after: 0.8 },
   title: { from: -0.24, to: 0.16, before: 0.1, after: 0.5, low: 0.04 },
   last: { from: -0.88, to: 0.32, before: 0.24, after: 0.8, runsOut: true },
@@ -51,15 +53,17 @@ const seedOf = (words) => [...words].reduce((sum, letter) => (sum * 31 + letter.
 function strokesOf(el, kind, at) {
   const style = getComputedStyle(el);
   const size = parseFloat(style.fontSize);
-  const { from, to, before, after, dry, dries, low = 0, runsOut } = KINDS[kind];
+  const { from, to, before, after, dry, dries, low = 0, runsOut, isDrawn } = KINDS[kind];
   const down = el.closest(':lang(hi)') ? low : 0;
   const lines = linesOf(el, style);
   const seed = seedOf(el.textContent);
   return lines.map(({ left, right, foot }, i) => {
     const isLast = i === lines.length - 1;
-    const x = left - at.left - size * before;
+    // (its drawing has a little air at both its ends, which is drawn out with it)
+    const air = isDrawn ? (right - left) / 118 : 0;
+    const x = left - at.left - size * before - air;
     const height = size * (to - from);
-    const words = right - left + size * (before + after);
+    const words = right - left + size * (before + after) + 2 * air;
     // The last words of all: the stroke goes on to the text's edge, and dries out on its way
     const width = runsOut && isLast ? Math.max(words, at.width - x) : words;
     const share = (n) => dry[0] + ((dry[1] - dry[0]) * n) / lines.length;
@@ -68,13 +72,13 @@ function strokesOf(el, kind, at) {
       y: foot - at.top + size * (from + down),
       width,
       height,
-      ...strokeOf({
+      ...(!isDrawn && strokeOf({
         width,
         height,
         seed: seed * 31 + i,
         dry: dries ? [share(i), share(i + 1)] : runsOut && isLast ? [0, 0.85] : dry,
         tail: runsOut && isLast ? Math.max(height, (width - words) * 0.9) : undefined,
-      }),
+      })),
     };
   });
 }
@@ -90,7 +94,7 @@ function boxAround(el) {
  * The brush's marks behind the words of the element it stands in, the last of all in it: behind all of them, or behind what `marks`, a
  * selector, finds there. A stroke for each line as it is broken now, laid from the left, softly, once one has come to it.
  * Around words in a line: BrushedWords.jsx.
- * kind:  full, half, clay, dip, line (above); one mark may say another by itself: data-brush="large"
+ * kind:  full, half, clay, dip, line, under (above); one mark may say another by itself: data-brush="large"
  * laid:  left out, it is laid as one comes to it; true / false says when
  */
 export function BrushMarks({ kind = 'full', marks, laid }) {
@@ -150,8 +154,8 @@ export function BrushMarks({ kind = 'full', marks, laid }) {
             height={height}
             viewBox={`0 0 ${width} ${height}`}
           >
-            <path className="brush-marks__paint" d={paint} />
-            <path className="brush-marks__gold" d={gold} />
+            {paint && <path className="brush-marks__paint" d={paint} />}
+            {gold && <path className="brush-marks__gold" d={gold} />}
           </svg>
         )),
       )}

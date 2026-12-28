@@ -1,0 +1,7 @@
+---
+import { UnderlinePart } from '../ArticlePart.jsx';
+
+/** What the Markdown has as *slanted*, on an article's study page: the text's own <em>, and in it the design that is asked for. */
+---
+
+<em data-part="underline"><UnderlinePart client:only="react"><slot /><Fragment slot="fallback"><slot /></Fragment></UnderlinePart></em>

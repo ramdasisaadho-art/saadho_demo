@@ -76,3 +76,8 @@
   --brush-paint: color-mix(in srgb, var(--clay-500) 78%, transparent);
   --brush-gold: var(--pigment-gold);
 }
+
+/* The site's own line under a word (icons/brush-line.css) */
+.brush-marks__stroke--under {
+  background: var(--clay-stroke) 0 0 / 100% 100% no-repeat;
+}

@@ -79,6 +79,7 @@ export const PARTS = {
       start: { name: 'First paragraph' },
       quote: { name: 'Quotations' },
       bold: { name: 'Bold words' },
+      underline: { name: 'Underline', about: 'Under words the text has in slanted letters, and under links. Many articles have none.' },
     },
     'After the text': {
       end: { name: 'How it ends', about: 'The blessing, the name, and what stands round them.' },
