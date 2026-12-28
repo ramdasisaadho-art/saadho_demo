@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { cx } from '#lib/cx.js';
 import { prefersReducedMotion } from '#lib/motion.js';
-import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
-import { useStroke } from '#sections/Talks/find/useStroke.js';
+import { arrowsAlong } from '#sections/parts/list/find/arrowsAlong.js';
+import { useStroke } from '#sections/parts/list/find/useStroke.js';
 import './place-words.css';
 
 /* They stand where they stand: there is nothing to measure (useStroke) */

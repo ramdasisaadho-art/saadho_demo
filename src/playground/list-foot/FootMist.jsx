@@ -3,9 +3,9 @@ import { Ornament } from '#components/icons/Ornament.jsx';
 import { ms, token } from '#lib/motion.js';
 import { say } from '#lib/talks/tell.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
-import { nameOf, nextOf, yearOf } from '#sections/Talks/more/rests/steps.js';
-import { TheEnd } from '#sections/Talks/more/rests/TheEnd.jsx';
-import { YearsRow } from '#sections/Talks/more/rests/YearsRow.jsx';
+import { nameOf, nextOf, yearOf } from '#sections/parts/list/more/rests/steps.js';
+import { TheEnd } from '#sections/parts/list/more/rests/TheEnd.jsx';
+import { YearsRow } from '#sections/parts/list/more/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
 import { rise } from './rise.js';
 import './foot-mist.css';
@@ -28,7 +28,7 @@ export function FootMist({ isComing, all, ...way }) {
           <p className="foot-mist__head">
             <span className="t-title">{next.time}</span>
             <span className="foot-mist__rule"><Ornament name="rule-l" stretch /></span>
-            <span className="t-meta foot-mist__count">{say(words.more.talks, { n: next.year.count })}</span>
+            <span className="t-meta foot-mist__count">{say(words.more.items, { n: next.year.count })}</span>
           </p>
         )}
         <CardsDetails talks={all.slice(end, end + 2)} />

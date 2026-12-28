@@ -7,7 +7,7 @@ import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
 import { CardsDetails } from '#sections/Talks/CardsDetails.jsx';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
+import { Ways } from '#sections/parts/list/find/Ways.jsx';
 import { useTexts } from '#sections/Talks/useTalksData.js';
 import { WrittenTitle } from '#studies/talks/WrittenTitle.jsx';
 import { PebbleHome } from './PebbleHome.jsx';
@@ -100,7 +100,7 @@ export function SubjectsPage({ Way, step = 'rest', picked = null, on }) {
             </>
           ) : pebble ? null : (
             <div className="subjects-page__top">
-              <WrittenTitle className="t-title subjects-page__title" title={words.heads.title} of={words.sentence.talksOn} name={chosen ? data.one(chosen).name : null} />
+              <WrittenTitle className="t-title subjects-page__title" title={words.heads.title} of={words.sentence.on} name={chosen ? data.one(chosen).name : null} />
               <div className="subjects-page__tools t-body-s">
                 {language}
                 <PenIcon name="search" className="subjects-page__search" />

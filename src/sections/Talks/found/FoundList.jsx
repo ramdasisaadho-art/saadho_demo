@@ -3,9 +3,9 @@ import { MoreLink } from '#components/MoreLink.jsx';
 import { TalkList } from '#components/talks/TalkList.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { KINDS } from '#lib/talks/places.js';
-import { Ways } from '../find/Ways.jsx';
-import { useListGrown } from '../more/useListGrown.js';
-import { FoundGroup } from './FoundGroup.jsx';
+import { Ways } from '#sections/parts/list/find/Ways.jsx';
+import { useListGrown } from '#sections/parts/list/more/useListGrown.js';
+import { FoundGroup } from '#sections/parts/list/found/FoundGroup.jsx';
 
 /** How many "Show more talks" adds. */
 const MORE = 12;
@@ -24,7 +24,7 @@ export function FoundList({ answer, most, showMore, choose, className, quotes, c
   const list = useRef(null);
   const { older: more } = useListGrown(list, answer.list.length);
   return (
-    <FoundGroup name={words.search.talks} count={kinds.length > 1 ? undefined : counts.all}>
+    <FoundGroup name={words.search.items} count={kinds.length > 1 ? undefined : counts.all}>
       {kinds.length > 1 && (
         <div className="found__kinds">
           <Ways

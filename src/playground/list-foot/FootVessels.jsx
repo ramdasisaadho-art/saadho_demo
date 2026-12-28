@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { Button } from '#components/Button.jsx';
 import { say } from '#lib/talks/tell.js';
-import { nextOf, stepTo } from '#sections/Talks/more/rests/steps.js';
-import { TheEnd } from '#sections/Talks/more/rests/TheEnd.jsx';
+import { nextOf, stepTo } from '#sections/parts/list/more/rests/steps.js';
+import { TheEnd } from '#sections/parts/list/more/rests/TheEnd.jsx';
 import { DownArrow } from './DownArrow.jsx';
 import { useWhenSeen } from './useWhenSeen.js';
 import './foot-vessels.css';
@@ -11,7 +11,7 @@ import './foot-vessels.css';
  * A vessel for each year, and the one that is being filled is large: it is the button that goes on, and says how far one has come in
  * it. As more has come the gold rises in it; near, one sees how much a press would bring. Once it is full it is small again,
  * and the next year's is large. A press on another year begins there.
- * What it is given: src/sections/Talks/more/README.md, useListHere.js
+ * What it is given: src/sections/parts/list/more/README.md, useListHere.js
  */
 export function FootVessels({ isComing, ...way }) {
   const { words, times, link, older, first, end, total } = way;
@@ -42,7 +42,7 @@ export function FootVessels({ isComing, ...way }) {
                   <button type="button" className="vessel__on arrive" onClick={() => older()} aria-busy={isComing || undefined}>
                     <span className="t-heading">{year.key}</span>
                     <span className="vessel__go t-label">{isComing ? words.foot.coming : words.foot.goOn} <DownArrow /></span>
-                    <span className="vessel__count t-meta">{n ? say(words.list.shown, { n, all: year.count }) : say(words.more.talks, { n: year.count })}</span>
+                    <span className="vessel__count t-meta">{n ? say(words.list.shown, { n, all: year.count }) : say(words.more.items, { n: year.count })}</span>
                   </button>
                 ) : (
                   <a className="vessel__year t-statement-s arrive" {...link(year.key)}>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
+import { BeadRow } from '#sections/parts/list/find/BeadRow.jsx';
 import { Afloat } from './Afloat.jsx';
 import { Daybreak } from './Daybreak.jsx';
 import { Diya } from './Diya.jsx';

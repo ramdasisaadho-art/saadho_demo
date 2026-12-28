@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
 import './search-line.css';
 
 /**
@@ -15,7 +15,7 @@ import './search-line.css';
  * subject:  what the search stays in, told in the field once the head no longer tells it
  * onOpen:   the press on the magnifier (useSeek);  ref: the input
  * stroke:   a ref to the line. Large, it is the head's to bring: it comes from under a word (useStroke)
- * words, search, choose: the head's own (src/sections/Talks/find/README.md)
+ * words, search, choose: the head's own (src/sections/parts/list/find/README.md)
  * It is as wide as what it stands in, and its way is measured by that.
  */
 export function SearchLine({ words, search, choose, subject, finding, large, onOpen, className, children, stroke, ref }) {

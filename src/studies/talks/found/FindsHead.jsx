@@ -1,7 +1,7 @@
 import { MoreLink } from '#components/MoreLink.jsx';
 import { useTalksContext } from '#components/talks/TalksContext.js';
 import { say } from '#lib/talks/tell.js';
-import { useListGrown } from '#sections/Talks/more/useListGrown.js';
+import { useListGrown } from '#sections/parts/list/more/useListGrown.js';
 import './finds-head.css';
 import '#sections/Talks/found/found-ink.css';
 

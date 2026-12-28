@@ -1,6 +1,6 @@
-import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
-import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
-import { quickWords } from '#sections/Talks/find/quickWords.js';
+import { EveryWord } from '#sections/parts/list/find/EveryWord.jsx';
+import { SubjectWords } from '#sections/parts/list/find/SubjectWords.jsx';
+import { quickWords } from '#sections/parts/list/find/quickWords.js';
 import './tags-words.css';
 
 /** How many of them stand there: one line on a laptop, two on a phone. */
@@ -9,7 +9,7 @@ const SAID = 6;
 /**
  * The way to subjects from the head: a few plain words in the mist, what people come with. Each leads
  * straight to its talks. On a phone "Every subject" stands with them, unless the search says it (everySaid).
- * What it is given: src/sections/Talks/find/README.md, "Its parts".
+ * What it is given: src/sections/parts/list/find/README.md, "Its parts".
  */
 export function TagsWords({ first, words, openAll, everySaid }) {
   const subjects = quickWords({ first: first.slice(0, SAID), words });

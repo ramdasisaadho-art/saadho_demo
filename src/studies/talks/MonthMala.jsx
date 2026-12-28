@@ -17,7 +17,7 @@ const placeOf = (month) => PLACES - Number(month.slice(5));
  * the one it rests on, a press on it, or Enter, goes there. A press on a year goes there at once.
  * here:  the month it rests on, "2021-03". Drawn anew (key) when that changes
  * shown: the first and the last month on show in the list, whose beads are warm
- * times, link, goTo: src/sections/Talks/more/README.md
+ * times, link, goTo: src/sections/parts/list/more/README.md
  */
 export function MonthMala({ times, link, goTo, here, shown }) {
   const { words } = useTalksContext();
@@ -28,7 +28,7 @@ export function MonthMala({ times, link, goTo, here, shown }) {
   const before = useRef(rests);
   const { key, count, along } = months[at];
   const name = timeInWords(key);
-  const talks = count === 1 ? words.list.one : say(words.more.talks, { n: count });
+  const talks = count === 1 ? words.list.one : say(words.more.items, { n: count });
 
   const move = (to) => setAt(Math.min(Math.max(to, 0), months.length - 1));
   const under = (e) => {

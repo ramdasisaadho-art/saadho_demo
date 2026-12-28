@@ -1,5 +1,5 @@
 import valley from '#assets/paintings/valley-at-dusk.webp?url';
-import { BeadRow } from '#sections/Talks/find/BeadRow.jsx';
+import { BeadRow } from '#sections/parts/list/find/BeadRow.jsx';
 import './daybreak.css';
 
 /** The sun comes up in it: the painting's own light wells up from the bead's foot and fills it, and as it passes the

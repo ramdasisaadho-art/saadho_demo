@@ -1,4 +1,4 @@
-import { BySelfSwitch } from '#sections/Talks/more/BySelfSwitch.jsx';
+import { BySelfSwitch } from '#sections/parts/list/more/BySelfSwitch.jsx';
 import { TrackSwitch } from './TrackSwitch.jsx';
 import { pageWords } from '../tools/shared/talkToRead.js';
 

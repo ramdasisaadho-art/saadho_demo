@@ -1,13 +1,13 @@
 import { useRef } from 'react';
-import { byPlace } from '#sections/Talks/find/inPlaces.js';
-import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
-import { PLACES_WIDE } from '#sections/Talks/find/placesWide.js';
+import { byPlace } from '#sections/parts/list/find/inPlaces.js';
+import { PlaceDoors } from '#sections/parts/list/find/PlaceDoors.jsx';
+import { PLACES_WIDE } from '#sections/parts/list/find/placesWide.js';
 import { PlaceLines } from '#studies/talks/PlaceLines.jsx';
 import { PlaceWords } from '#studies/talks/PlaceWords.jsx';
-import { carryWord } from '#sections/Talks/find/carryWord.js';
-import { SearchRise } from '#sections/Talks/find/SearchRise.jsx';
-import { TagsBeads } from '#sections/Talks/find/TagsBeads.jsx';
-import { useUntilFolded } from '#sections/Talks/find/useUntilFolded.js';
+import { carryWord } from '#sections/parts/list/find/carryWord.js';
+import { SearchRise } from '#sections/parts/list/find/SearchRise.jsx';
+import { TagsBeads } from '#sections/parts/list/find/TagsBeads.jsx';
+import { useUntilFolded } from '#sections/parts/list/find/useUntilFolded.js';
 import { useSubjects, words } from '../tools/shared/useSubjects.js';
 import './every-subject.css';
 

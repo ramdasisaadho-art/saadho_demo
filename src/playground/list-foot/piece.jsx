@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { FootRests } from '#sections/Talks/more/rests/FootRests.jsx';
-import { RestMarks } from '#sections/Talks/more/rests/RestMarks.jsx';
+import { FootRests } from '#sections/parts/list/more/rests/FootRests.jsx';
+import { RestMarks } from '#sections/parts/list/more/rests/RestMarks.jsx';
 import { FootMist } from './FootMist.jsx';
 import { FootMonths } from './FootMonths.jsx';
 import { FootOfList } from './FootOfList.jsx';

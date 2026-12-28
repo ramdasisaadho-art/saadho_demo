@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { FootRests } from '#sections/Talks/more/rests/FootRests.jsx';
-import { useListGrown } from '#sections/Talks/more/useListGrown.js';
+import { FootRests } from '#sections/parts/list/more/rests/FootRests.jsx';
+import { useListGrown } from '#sections/parts/list/more/useListGrown.js';
 import './articles-more.css';
 
 /** How many stand on show at first: the newest large and two rows of three. */
@@ -11,7 +11,7 @@ const STEP = 6;
 const noLink = () => ({});
 
 /**
- * The articles a few at a time, and under them the same foot as the talks' (Talks/more/rests/FootRests.jsx): the button, which of all
+ * The articles a few at a time, and under them the same foot as the talks' (parts/list/more/rests/FootRests.jsx): the button, which of all
  * are on show, and at the end a word that these are all. What comes, comes as it does there. Another list begins again at the first.
  * articles: the list, newest first
  * draw(items, { first }): draws them, in a grid or a column; `first` how many of the list stand before the first of them. Each is an <article>

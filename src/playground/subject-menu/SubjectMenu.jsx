@@ -3,9 +3,9 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { BrushLine } from '#components/icons/BrushLine.jsx';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { cx } from '#lib/cx.js';
-import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
-import { chosenIn, useSaysOne } from '#sections/Talks/find/useOpenPlace.js';
-import { useUnfolds } from '#sections/Talks/find/useUnfolds.js';
+import { arrowsAlong } from '#sections/parts/list/find/arrowsAlong.js';
+import { chosenIn, useSaysOne } from '#sections/parts/list/find/useOpenPlace.js';
+import { useUnfolds } from '#sections/parts/list/find/useUnfolds.js';
 import './subject-menu.css';
 
 const DOOR = '.subject-menu__door';
@@ -13,7 +13,7 @@ const DOOR = '.subject-menu__door';
 /** The hand has to rest on a topic this long before its subjects come, so that one may cross others on the way to them. */
 const RESTS = 90;
 
-/* TODO(component, mid): the site took one of these ways and it lives on as sections/Talks/find/PlaceDoors.jsx and
+/* TODO(component, mid): the site took one of these ways and it lives on as sections/parts/list/find/PlaceDoors.jsx and
    PlaceTopics.jsx; the others here are still drawn by this copy (topics, subjects, one by one; some 50 equal lines of
    CSS). Export the topic and the subject from PlaceTopics.jsx and draw all ways with them, each way a class. */
 /**

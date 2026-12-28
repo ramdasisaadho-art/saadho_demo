@@ -1,7 +1,7 @@
 import { useRef } from 'react';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
-import { SubjectWords } from '#sections/Talks/find/SubjectWords.jsx';
-import { useInSight } from '#sections/Talks/find/useInSight.js';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
+import { SubjectWords } from '#sections/parts/list/find/SubjectWords.jsx';
+import { useInSight } from '#sections/parts/list/find/useInSight.js';
 import './articles-find.css';
 
 /**

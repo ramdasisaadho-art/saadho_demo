@@ -5,8 +5,8 @@ import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { say } from '#lib/talks/tell.js';
 import { useFetched } from '#lib/useFetched.js';
-import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
+import { EveryWord } from '#sections/parts/list/find/EveryWord.jsx';
+import { Ways } from '#sections/parts/list/find/Ways.jsx';
 import './search-on-paper.css';
 
 // If it can't be fetched, the words say so

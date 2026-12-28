@@ -121,11 +121,11 @@
 
 /* Where the list has the page's whole width: the film over two of the three columns, its words in the third */
 @media (min-width: 1024px) {
-  .talks[data-wide] .card-lead {
+  .list-page[data-wide] .card-lead {
     margin-right: var(--lead-out, 0px);
   }
 
-  .talks[data-wide] .card-lead .face__in {
+  .list-page[data-wide] .card-lead .face__in {
     --between: 36px;
     --film-w: calc((200cqw - var(--between)) / 3);
   }

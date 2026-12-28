@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
-import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
-import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
-import { piecesOf } from '#sections/Talks/more/piecesOf.js';
-import { useReading } from '#sections/Talks/bar/useReading.js';
+import { MoreFoot } from '#sections/parts/list/more/MoreFoot.jsx';
+import { NewerItems } from '#sections/parts/list/more/NewerItems.jsx';
+import { piecesOf } from '#sections/parts/list/more/piecesOf.js';
+import { useReading } from '#sections/parts/list/bar/useReading.js';
 import './more-thread.css';
 
 /**
@@ -12,7 +12,7 @@ import './more-thread.css';
  * where one is, between this year and the next, and goes down with the reading. A press on a year goes
  * to its first talk, and one on the thread between, to the month that lies there: a mouse is told which.
  * The list gives the thread a lane of its own, so it lies over nothing.
- * What it is given: src/sections/Talks/more/README.md
+ * What it is given: src/sections/parts/list/more/README.md
  */
 export function MoreThread({ draw, ...way }) {
   const { words, talks, first, times, began, link, goTo } = way;
@@ -25,7 +25,7 @@ export function MoreThread({ draw, ...way }) {
   return (
     <div className="more-thread">
       <div className="more-thread__list" ref={list}>
-        <NewerTalks {...way} />
+        <NewerItems {...way} />
         {piecesOf(talks, began).map(({ key, time, talks: own }) => (
           <section key={key} aria-label={time ? timeInWords(time) : undefined}>
             {draw(own)}

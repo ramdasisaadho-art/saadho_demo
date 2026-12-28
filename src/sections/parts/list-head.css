@@ -1,4 +1,4 @@
-/* What the head of a page that is a list has on every such page: the talks' (Talks/find/FindDaybreak.jsx) and the articles'
+/* What the head of a page that is a list has on every such page: the talks' (parts/list/find/FindDaybreak.jsx) and the articles'
    (Articles/ArticlesHero.jsx). The title in the dark, the search under it, a picture that comes up behind them and melts into the
    page. The picture, and how it lies, is each head's own. `list-head` stands on the head's root; a class of its own wins over these */
 :where(.list-head) {

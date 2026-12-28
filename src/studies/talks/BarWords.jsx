@@ -5,7 +5,7 @@ import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { Turns } from '#components/Turns.jsx';
-import { useMonth } from '#sections/Talks/bar/useReading.js';
+import { useMonth } from '#sections/parts/list/bar/useReading.js';
 import './bar-words.css';
 
 /**

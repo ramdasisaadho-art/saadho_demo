@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useStep, write } from '#sections/Talks/useStep.js';
+import { useStep, write } from '#sections/parts/list/useStep.js';
 import { isPlainClick } from '#lib/links.js';
 import { NOTHING, addressOf } from '#lib/talks/address.js';
 import { countChoices, passes } from '#lib/talks/filters.js';

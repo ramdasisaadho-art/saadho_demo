@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { prefersReducedMotion } from '#lib/motion.js';
 import { paceOf } from '#lib/pace.js';
-import { byPlace } from '#sections/Talks/find/inPlaces.js';
-import { PlaceDoors } from '#sections/Talks/find/PlaceDoors.jsx';
-import { PLACES_WIDE } from '#sections/Talks/find/placesWide.js';
+import { byPlace } from '#sections/parts/list/find/inPlaces.js';
+import { PlaceDoors } from '#sections/parts/list/find/PlaceDoors.jsx';
+import { PLACES_WIDE } from '#sections/parts/list/find/placesWide.js';
 import { SubjectMenu } from './SubjectMenu.jsx';
 import './menu-on-paper.css';
 import './menu-brush.css';

@@ -5,7 +5,7 @@ import '#sections/parts/list-head.css';
 import './articles-hero.css';
 
 /**
- * The head of the articles, built as the talks' is (Talks/find/FindDaybreak.jsx): the title and the search in the dark, and
+ * The head of the articles, built as the talks' is (parts/list/find/FindDaybreak.jsx): the title and the search in the dark, and
  * under them, where the sun rises there, a shelf by lamplight with Gurudev's photographs, whose foot becomes the page's paper.
  * The shelf begins under the row of subjects, however wide the window, so no words lie over a face.
  *

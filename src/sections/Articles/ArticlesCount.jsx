@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { say } from '#lib/talks/tell.js';
-import { Ways } from '#sections/Talks/find/Ways.jsx';
+import { Ways } from '#sections/parts/list/find/Ways.jsx';
 import './articles-count.css';
 
 /**

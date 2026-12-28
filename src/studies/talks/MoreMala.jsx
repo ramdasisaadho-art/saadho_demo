@@ -1,15 +1,15 @@
 import { timeInWords } from '#lib/talks/tell.js';
-import { MoreFoot } from '#sections/Talks/more/MoreFoot.jsx';
+import { MoreFoot } from '#sections/parts/list/more/MoreFoot.jsx';
 import { MonthMala } from './MonthMala.jsx';
-import { NewerTalks } from '#sections/Talks/more/NewerTalks.jsx';
-import { piecesOf } from '#sections/Talks/more/piecesOf.js';
+import { NewerItems } from '#sections/parts/list/more/NewerItems.jsx';
+import { piecesOf } from '#sections/parts/list/more/piecesOf.js';
 import './more-mala.css';
 
 /**
  * The talks' whole time as a mala, a bead for each month: at the list's head, resting where the list
  * begins, and at its foot, resting where it has come to. A finger draws a light along it, and a press on
  * the month that is lit goes there; so does one on a year. Nothing stays on the screen while one reads.
- * What it is given: src/sections/Talks/more/README.md
+ * What it is given: src/sections/parts/list/more/README.md
  */
 export function MoreMala({ draw, ...way }) {
   const { talks, times, began } = way;
@@ -19,7 +19,7 @@ export function MoreMala({ draw, ...way }) {
   return (
     <div className="more-mala">
       {mala(shown[0])}
-      <NewerTalks {...way} />
+      <NewerItems {...way} />
       {piecesOf(talks, began).map(({ key, time, talks: own }) => (
         <section key={key} aria-label={time ? timeInWords(time) : undefined}>
           {draw(own)}
