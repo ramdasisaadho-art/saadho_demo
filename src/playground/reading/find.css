@@ -1,0 +1,6 @@
+/* The field that finds, among what is pressed (Find.jsx) */
+.reading-find {
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+}

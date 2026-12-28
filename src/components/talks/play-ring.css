@@ -5,8 +5,6 @@
   /* A breath, in and out; and one, once in a while, before there is a voice to breathe with */
   --breath: 9s;
   --invites: 14s;
-  /* The bead's way round while the film is waited for, with its rest at the end */
-  --round: 3600ms;
   /* How softly the light comes to stillness */
   --stills: 1800ms;
   --runs: running;
@@ -148,147 +146,6 @@
   }
 }
 
-/* ---------- The ring, and the thread the bead leaves ---------- */
-.play-ring__line {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 0.95;
-  stroke-linecap: round;
-}
-
-.play-ring__line > path {
-  opacity: 0.75;
-  /* Open at its top */
-  stroke-dasharray: 91 100;
-  stroke-dashoffset: -4.5;
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    stroke-dasharray var(--dur-bloom) var(--ease-calm),
-    stroke-dashoffset var(--dur-bloom) var(--ease-calm);
-}
-
-.play-ring.is-begun .play-ring__line > path {
-  stroke-dasharray: 100 100;
-  stroke-dashoffset: 0;
-}
-
-.play-ring__thread {
-  stroke: var(--light);
-}
-
-.play-ring__thread path {
-  stroke-dasharray: 100 100;
-  stroke-dashoffset: calc(100px * (1 - var(--at)));
-}
-
-.play-ring__bead {
-  rotate: calc(var(--at) * 1turn);
-}
-
-.play-ring__bead::after {
-  content: '';
-  position: absolute;
-  top: calc(100% / 60);
-  left: 50%;
-  width: 7.5%;
-  height: 7.5%;
-  border-radius: 50%;
-  background: var(--light);
-  translate: -50% -50%;
-  transition: scale var(--dur-slow) var(--ease-tone);
-}
-
-/* To another place in the talk it goes along the ring */
-.play-ring.is-led :is(.play-ring__thread path, .play-ring__bead) {
-  transition:
-    stroke-dashoffset calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold),
-    rotate calc(var(--dur-bloom) * var(--motion)) var(--ease-unfold);
-}
-
-/* ---------- The film is waited for ----------
-   The bead goes round once, with a tail of light, and rests where it was */
-.play-ring.is-round .play-ring__round {
-  animation: play-ring-round var(--round) infinite var(--runs);
-}
-
-.play-ring__bead::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(transparent 210deg, var(--light) 345deg);
-  mask-image: radial-gradient(closest-side, transparent calc(94.5% - 0.8px), #000 calc(94.5% - 0.2px), #000 97%, transparent calc(97% + 0.6px));
-  opacity: 0;
-}
-
-.play-ring.is-round .play-ring__bead::before {
-  animation: play-ring-trail var(--round) infinite var(--runs);
-}
-
-@keyframes play-ring-round {
-  0% {
-    rotate: 0turn;
-    animation-timing-function: var(--ease-tone);
-  }
-  80%,
-  100% {
-    rotate: 1turn;
-  }
-}
-
-@keyframes play-ring-trail {
-  0%,
-  8%,
-  72%,
-  100% {
-    opacity: 0;
-  }
-  34%,
-  50% {
-    opacity: 1;
-  }
-}
-
-/* ---------- The sign ----------
-   The sail parts into the two strokes, and they come together again; pressed halfway, they turn round there */
-.play-ring__sign {
-  inset: 29%;
-  border-radius: 0;
-  transition:
-    opacity var(--dur-slow) var(--ease-tone),
-    scale var(--dur-slow) var(--ease);
-}
-
-.play-ring__sign > span {
-  border-radius: 0;
-  background: var(--drawn);
-  clip-path: var(--sail);
-  transition: clip-path calc(var(--dur-unfold) * var(--motion)) var(--ease-unfold);
-}
-
-.play-ring.is-playing .play-ring__sign > span {
-  clip-path: var(--stroke);
-}
-
-/* The one a moment after the other */
-.play-ring__sign > span:last-child {
-  transition-delay: 50ms;
-}
-
-/* He hasn't begun to speak yet */
-.play-ring.is-waiting:not(.is-playing) .play-ring__sign {
-  opacity: 0.64;
-  transition-delay: 300ms;
-}
-
-/* ---------- While he speaks ---------- */
-.play-ring.is-playing .play-ring__line > path {
-  opacity: 0.86;
-}
-
 /* ---------- Near, and pressed ---------- */
 .play-ring__ripple {
   border: 1px solid var(--lamp);
@@ -303,14 +160,6 @@
 
   .play-ring:hover .play-ring__light {
     transition-duration: var(--dur-slow);
-  }
-
-  .play-ring:hover .play-ring__line > path {
-    opacity: 1;
-  }
-
-  .play-ring:hover .play-ring__bead::after {
-    scale: calc(1 + 0.3 * var(--motion));
   }
 }
 
@@ -327,8 +176,7 @@
   transition-duration: var(--dur-press);
 }
 
-/* Reduced motion: the bead is put at its new place and waits where it is, the sign is another at once and comes up in
-   its light (PlayRing.jsx), a press is a light that fades on the ring. The breath is a light that is held */
+/* Reduced motion: a press is a light that fades on the ring. The breath is a light that is held */
 @media (prefers-reduced-motion: reduce) {
   :is(.play-ring__breath, .play-ring__invite)::before {
     opacity: 0.45;

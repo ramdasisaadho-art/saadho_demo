@@ -3,21 +3,28 @@
   --invitation: calc(6 * var(--dur-settle));
   --rest: calc(4 * var(--dur-settle));
   --voice: calc(3 * var(--dur-settle));
+  fill: var(--drawn);
+  pointer-events: none;
+}
+
+/* The layers, each as large as the ring. What is drawn on one may go a little beyond it */
+.open-circle,
+.open-circle :is(span, svg) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  pointer-events: none;
-}
-
-.open-circle :is(g, path) {
-  transform-origin: 50px 50px;
 }
 
 /* A matrix makes a seek take the shorter arc, including the step from the end back to zero.
-   Reduced motion: progress still tells the time, but changes place at once. */
-.open-circle__place {
+   Reduced motion: progress still tells the time, but changes place at once.
+   It is drawn twice as large as it is seen: what the browser turns without drawing it anew loses its finest strokes otherwise. */
+.open-circle .open-circle__place {
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  scale: 0.5;
   --angle: calc(var(--at) * 1turn);
   --x: cos(var(--angle));
   --y: sin(var(--angle));
@@ -38,10 +45,10 @@
   transform: rotate(calc(23deg * var(--motion)));
 }
 
-.open-circle .open-circle__bead,
+.open-circle__bead,
 .open-circle__pool,
 .open-circle__wait {
-  transform-origin: 78px 17px;
+  transform-origin: 78% 17%;
 }
 
 .open-circle__pool,
@@ -65,7 +72,7 @@
 
 @keyframes open-circle-invite {
   0%, 48%, 100% { transform: none; }
-  22% { transform: translateX(calc(2.8px * var(--motion))) scale(calc(1 + .065 * var(--motion))); }
+  22% { transform: translateX(calc(2.8% * var(--motion))) scale(calc(1 + .065 * var(--motion))); }
 }
 
 /* Paused, only the light around the bead breathes. A longer wait sends a second, quicker wave. */
@@ -112,15 +119,15 @@
   transform: none;
 }
 
-.open-circle__pause path {
+.open-circle__voice {
   animation: open-circle-voice var(--voice) var(--ease-tone) infinite paused;
 }
 
-.open-circle__pause path + path {
+.open-circle__voice + .open-circle__voice {
   animation-delay: calc(-.5 * var(--voice));
 }
 
-.open-circle[data-mode='playing'] .open-circle__pause path {
+.open-circle[data-mode='playing'] .open-circle__voice {
   animation-play-state: var(--runs);
 }
 

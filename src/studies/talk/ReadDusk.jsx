@@ -9,6 +9,7 @@ import { afterTransitions, ms, prefersReducedMotion, token } from '#lib/motion.j
 import { langOf, say, timeOf } from '#lib/talks/tell.js';
 import { WordButton } from '#components/talks/read/sheet/WordButton.jsx';
 import { DuskWords } from './DuskWords.jsx';
+import { FineRing } from './FineRing.jsx';
 import { Passing } from '#components/talks/read/Passing.jsx';
 import { marksIn, pieceAt, piecesOf } from '#components/talks/read/piecesOf.js';
 import { useEvening } from '#components/talks/read/sheet/useEvening.js';
@@ -184,7 +185,7 @@ export function ReadDusk({ isDay = false, words, text, film, find, share, page, 
             <p className="read-dusk__time t-meta">{say(words.at, { n: timeOf(film.second ?? 0), all: timeOf(talk.seconds) })}</p>
           </div>
           <div className="read-dusk__place" ref={place} />
-          <PlayRing ref={hold} className="read-dusk__hold" film={film} of={talk.seconds} words={words} onPress={goOn} />
+          <PlayRing ref={hold} Face={FineRing} className="read-dusk__hold" film={film} of={talk.seconds} words={words} onPress={goOn} />
           <div className="read-dusk__tools">
             {find.isOpen ? (
               <FindIn words={words} find={{ ...find, close: stopFinding }} line />

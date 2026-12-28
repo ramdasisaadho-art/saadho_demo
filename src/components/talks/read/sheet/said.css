@@ -4,7 +4,8 @@
 .said {
   position: relative;
   padding: var(--head-room, 0px) 0 var(--foot-room, 0px);
-  transition: --sentence-full var(--dur-bloom) var(--ease-tone);
+  /* Not the sheet's, which turns (skies.css) */
+  color: var(--read);
 }
 
 .said.is-full {
