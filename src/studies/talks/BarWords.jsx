@@ -5,7 +5,7 @@ import { PHONE } from '#lib/breakpoints.js';
 import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { Turns } from '#components/Turns.jsx';
-import { useMonth } from '#sections/Talks/bar/useReading.js';
+import { useMonth } from '#sections/parts/list/bar/useReading.js';
 import './bar-words.css';
 
 /**
@@ -65,7 +65,7 @@ export function BarWords({ now, change, onChange, className }) {
 }
 
 /** The year of the talk one looks at, where the way through the list doesn't say it. */
-function Told({ within, talks }) {
-  const year = useMonth({ within, talks })?.slice(0, 4);
+function Told({ within, items }) {
+  const year = useMonth({ within, items })?.slice(0, 4);
   return year && <span className="bar-words__told t-heading"><Turns is={year}>{year}</Turns></span>;
 }

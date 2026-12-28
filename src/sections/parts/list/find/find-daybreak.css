@@ -1,0 +1,545 @@
+/* The head of the talks as one sky from night to morning (FindDaybreak.jsx, which sets --night, and --valley, its picture).
+   What a page may set of its colours and of where its picture stands: ../look.css.
+   Its measures give way to a class of any of its parts (README.md, "Its parts"): so :where. Those a list's head has on every
+   page (--lead, --gap, --field-h, --title-h, --search), its title and the times it arrives at are in sections/parts/list-head.css */
+:where(.find-daybreak) {
+  /* The head's distances, three kinds of them. What belongs together is near: the title and the search
+     (--gap), the count's line and its films (--list-top). Another thing begins well apart: the title under
+     the header (--lead), the line under the words in the mist (--pause). And once it is open: the valley
+     between the night and the mist (--open) */
+  --open: 96px;
+  --pause: 24px;
+  --list-top: 12px;
+  /* How high the sun stands over the words in the mist */
+  --rise: 52px;
+  /* The picture's height */
+  --tall: 350px;
+  /* How much lower than the words ask the night comes as a place opens */
+  --deeper: 0px;
+  /* How much of the night lies behind the title and the search */
+  --dusk: 45%;
+  /* Where the mist begins to rise before the picture, and where it is half the page's paper */
+  --mist: calc(var(--sun) + 10px);
+  --melts: var(--words);
+  /* How far the sky goes on under the words in the mist, fading into the page */
+  --under: 40px;
+
+  /* How far under the field what is found begins; under tags that stay, how far under them */
+  --found: 34px;
+  --near: 6px;
+  /* How much of the valley is free then: what is found comes up through it, and through the room of a title that
+     has gone (--risen, of a search that rises) */
+  --free: 0px;
+  --risen: 0px;
+  /* How far up the sky, and the tags with it, stand; and how far more the sky goes once there is an answer */
+  --lift: 0px;
+  --clear: calc(var(--open) * 0.33);
+  /* How much light the count's line and the films keep, for a search that lies over them */
+  --films: 1;
+  /* How far down the sky alone stands */
+  --sink: 0px;
+  --raised: 0px;
+  /* How it goes there */
+  --sky: var(--dur-settle) var(--ease-unfold);
+  /* With what light the title and the tags give way to a search and come back, how long they wait before it, and
+     how the list and what is found come */
+  --gives: var(--dur) var(--ease-tone);
+  --wait: 0s;
+  --comes: var(--dur-slow);
+
+  /* From the head's top to the words in the mist */
+  --words: calc(var(--search) + var(--field-h) + var(--open));
+  --sun: calc(var(--words) - var(--rise));
+}
+
+.find-daybreak {
+  padding-bottom: var(--section-y);
+}
+
+.find-daybreak__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  padding-bottom: var(--under);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* ---------- The sky ---------- */
+.find-daybreak__sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+}
+
+/* The painting and the mist before it: they move as one */
+.find-daybreak__dawn {
+  position: absolute;
+  inset: 0 0 -400px;
+  /* What goes on over the painting, and under it; behind it, until it comes up, a dusk in its own colour */
+  background: linear-gradient(var(--night) calc(var(--sun) - min(0.4, var(--picture-y)) * var(--tall)), var(--tint, var(--paper-3)) var(--sun), var(--paper) calc(var(--sun) + 0.34 * var(--tall)));
+  translate: 0 calc((var(--fall, 0px) + var(--sink)) * var(--motion) - var(--lift));
+  transition: translate var(--sky);
+}
+
+.is-within .find-daybreak__dawn {
+  /* Until it is measured (useNightfall), as far as it comes on most screens */
+  --fall: calc(var(--down, 24px) + var(--deeper));
+}
+
+.is-answered .find-daybreak__dawn {
+  --fall: calc(-1 * var(--clear));
+}
+
+/* The paper comes up under the field with the answer */
+.find-daybreak__sky::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--search) + var(--field-h) - 16px) 0 -400px;
+  background: linear-gradient(transparent, var(--paper) 90px);
+  opacity: 0;
+  translate: 0 calc(-1 * var(--lift));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone),
+    translate var(--sky);
+}
+
+.is-answered .find-daybreak__sky::after {
+  opacity: 1;
+}
+
+.find-daybreak__dawn img {
+  position: absolute;
+  top: calc(var(--sun) - var(--picture-y) * var(--tall));
+  left: 50%;
+  width: calc(var(--picture-wide) * var(--tall));
+  max-width: none;
+  height: var(--tall);
+  translate: calc(-1 * var(--picture-x)) 0;
+  mask-image: linear-gradient(transparent, #000 40px);
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+/* Until the whole of it is there, where the page doesn't open with it (components/arrive/pageComes.js) */
+:root[data-page-comes='picture'] .find-daybreak__dawn img {
+  opacity: 0;
+  transition: none;
+}
+
+.find-daybreak__dawn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* The foot of the search */
+  --dimmed: calc(var(--words) - var(--open));
+  background:
+    /* It thins as slowly as it began, so no line is seen where it ends */
+    linear-gradient(
+      color-mix(in srgb, var(--night) var(--dusk), transparent) calc(var(--dimmed) - 110px),
+      color-mix(in srgb, var(--night) calc(var(--dusk) * 0.86), transparent) calc(var(--dimmed) - 60px),
+      color-mix(in srgb, var(--night) calc(var(--dusk) * 0.4), transparent) calc(var(--dimmed) - 5px),
+      color-mix(in srgb, var(--night) calc(var(--dusk) * 0.1), transparent) calc(var(--dimmed) + 30px),
+      transparent calc(var(--dimmed) + 60px)
+    ),
+    linear-gradient(
+      transparent var(--mist),
+      color-mix(in srgb, var(--paper) 50%, transparent) var(--melts),
+      color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--melts) + 40px),
+      var(--paper) calc(var(--melts) + 0.1 * var(--tall))
+    ),
+    var(--look-glow);
+}
+
+/* ---------- The page opens ----------
+   A small sunrise, once, as one comes to the page (components/arrive/pageComes.js). The title comes into focus as a hero's does, then the search,
+   the ways to subjects one by one, the count's line, the year and the first videos; all can be read by about 1.3s, and pressed from
+   the first moment. Behind them the light comes up over the hills, and the painting out of it, more slowly.
+   What moves here is never what the scroll or a search moves: the name within the title, the search within its dock, each bead in its
+   row. And here it is `transform`, there `translate`.
+   Each part of the list says itself that it arrives so (`animation: var(--arrives, none) …`, styles/motion.css), and at which of these times */
+:root[data-page-comes~='parts'] .find-daybreak {
+  --count-at: 0.54s;
+  --year-at: 0.62s;
+  --films-at: 0.7s;
+}
+
+.find-daybreak__search {
+  animation: var(--arrives, none) var(--dur-slow) var(--ease-calm) var(--search-at, 0s) backwards;
+}
+
+/* The first light, along the hills. The painting comes over it */
+:root[data-page-comes~='parts'] .find-daybreak__dawn::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--sun) - 0.4 * var(--tall));
+  left: calc(50% - 1.2 * var(--tall));
+  width: calc(2.4 * var(--tall));
+  height: calc(0.8 * var(--tall));
+  background: radial-gradient(closest-side, var(--cream-light), color-mix(in srgb, var(--pigment-gold) 60%, transparent) 25%, color-mix(in srgb, var(--pigment-ember) 30%, transparent) 55%, transparent);
+  animation: find-daybreak-light-comes var(--dur-settle) var(--ease-tone) both;
+}
+
+:root[data-page-comes~='parts'] .find-daybreak__dawn img {
+  transform-origin: var(--picture-x) calc(100% * var(--picture-y));
+  animation: list-head-picture-comes var(--dawns) var(--ease-tone) backwards;
+  animation-play-state: var(--arrives-picture, running);
+}
+
+@keyframes find-daybreak-light-comes {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.12 * var(--tall) * var(--motion))) scale(0.4);
+  }
+}
+
+/* As far as the header stands over the night, which deepens as one goes in */
+.find-daybreak__night {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--sun) - 20px);
+  background: linear-gradient(var(--night) 40%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease-tone);
+}
+
+.is-within .find-daybreak__night {
+  opacity: 0.7;
+}
+
+/* ---------- The whole, and an open place ----------
+   They lie in one place: the words of the one go, then those of the other come, so they never
+   stand through each other. The whole keeps its room */
+.find-daybreak__whole,
+.find-daybreak__room {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--nav-h) + var(--lead));
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-quick),
+    /* At once, so the focus can go to it */
+    visibility 0s;
+}
+
+/* The words of the whole stay where they are, however many lines a place has: the sky is placed by them */
+.find-daybreak__whole {
+  align-self: start;
+}
+
+/* Those of a place stand at its foot, as near the line under them as ever */
+.find-daybreak__room {
+  justify-content: space-between;
+}
+
+.is-within .find-daybreak__whole,
+.find-daybreak:not(.is-within) .find-daybreak__room {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease-tone),
+    visibility 0s var(--dur);
+}
+
+.find-daybreak:not(.is-within) .find-daybreak__room {
+  position: absolute;
+  inset: 0 0 var(--under);
+}
+
+/* What the search lays out while it is used lies over the films too */
+:is(.is-held, .is-finding) .find-daybreak__whole {
+  z-index: var(--z-page-bar);
+}
+
+@starting-style {
+  .is-within .find-daybreak__room {
+    opacity: 0;
+  }
+}
+
+/* The title and what is in the mist give way to a search that asks for their room (Search.over) */
+.find-daybreak__title,
+.find-daybreak__tags {
+  transition:
+    opacity var(--gives) var(--wait),
+    translate var(--sky);
+}
+
+.find-daybreak__whole .find-daybreak__title {
+  translate: 0 calc(-1 * var(--lift) * var(--motion));
+}
+
+[data-over~='title'] .find-daybreak__whole .find-daybreak__title,
+[data-over~='tags'] .find-daybreak__tags,
+.is-turning .find-daybreak__tags {
+  opacity: 0;
+}
+
+.is-turning .find-daybreak__tags {
+  transition-duration: var(--dur-quick);
+}
+
+.find-daybreak__search {
+  position: relative;
+  /* Over the tags, for what it lays out */
+  z-index: 1;
+  width: 100%;
+  min-height: var(--field-h);
+}
+
+/* The search's own row. Where its field goes up into the bar (`goes-up`), it stays there once it has come to the bar's
+   place, over the header, until the bar takes it (useGoesUp); --raised is how far over its row the field stands */
+.find-daybreak__dock {
+  position: relative;
+  z-index: 1;
+  color: var(--look-ink);
+}
+
+.find-daybreak__dock :focus-visible {
+  outline-color: currentcolor;
+}
+
+.goes-up > .find-daybreak__head {
+  /* How far the page is scrolled as the field comes to the bar's place */
+  --stands: calc(var(--search) - var(--bar-mid) + var(--field-h) / 2 - var(--raised));
+}
+
+.goes-up .find-daybreak__dock {
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+/* Every subject is open in the search's glass: it lies over the head and the films, and a press on those only folds it */
+.is-choosing .find-daybreak__dock {
+  z-index: var(--z-page-bar);
+}
+
+.is-choosing :is(.find-daybreak__tags, .find-daybreak__list) * {
+  pointer-events: none;
+}
+
+/* Reduced motion, or a browser that can't draw it together: it goes under the header, and the bar comes by light */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goes-up .find-daybreak__dock {
+      position: sticky;
+      z-index: var(--z-header-line);
+      top: calc(var(--bar-mid) - var(--field-h) / 2 + var(--raised));
+      transition: z-index var(--z-header-line-t);
+    }
+  }
+}
+
+.find-daybreak__mark {
+  height: 1px;
+  margin-top: calc(var(--gap) - 1px);
+}
+
+/* …and from far away it comes out of nothing but light */
+.goes-up[data-thrown]:not(.is-up) .find-daybreak__dock {
+  animation: comes-lit var(--dur) var(--ease-tone);
+}
+
+/* Gone up into the bar, it keeps its room; it lies over the bar still, and all of it lets the hand through to that */
+.goes-up.is-up .find-daybreak__dock {
+  opacity: 0;
+
+  &,
+  & * {
+    pointer-events: none;
+  }
+}
+
+.find-daybreak__tags {
+  padding-top: var(--open);
+  translate: 0 calc(-1 * var(--lift));
+}
+
+@starting-style {
+  .find-daybreak__tags--back {
+    opacity: 0;
+  }
+}
+
+/* What is found stands on the paper right under the field. The sky keeps its length, all paper at its
+   foot, so it isn't seen to be cut */
+.is-found .find-daybreak__sky {
+  bottom: auto;
+  height: calc(var(--words) + 0.1 * var(--tall) + 90px);
+}
+
+.is-found .find-daybreak__whole {
+  pointer-events: none;
+}
+
+.is-found .find-daybreak__search > * {
+  pointer-events: auto;
+}
+
+/* Where the tags say what is chosen they stay while something is found, so one sees what is searched in, and can
+   go on from one to another; and with them the sky, and the place where the films stood */
+.keeps-tags.is-answered .find-daybreak__dawn {
+  --fall: 0px;
+}
+
+/* …though what is found stands right under the tags, and the paper comes up to it */
+.keeps-tags .find-daybreak__sky::after {
+  top: calc(var(--search) + var(--field-h) + 14px);
+  background: linear-gradient(transparent, var(--paper) 62px);
+}
+
+.keeps-tags.is-turning .find-daybreak__tags {
+  opacity: 1;
+}
+
+/* …and the header stands over the night no further down than to the field */
+.keeps-tags.is-found .find-daybreak__night {
+  height: calc(var(--search) + var(--field-h) - var(--risen));
+}
+
+.keeps-tags.is-found .find-daybreak__sky {
+  bottom: 0;
+  height: auto;
+}
+
+.keeps-tags.is-found .find-daybreak__tags > * {
+  pointer-events: auto;
+}
+
+.keeps-tags.is-found .find-daybreak__list {
+  margin-top: calc(var(--near) - var(--under) - var(--free) - var(--risen));
+}
+
+/* ---------- An open place ---------- */
+.find-daybreak__room .list-top-bar {
+  justify-self: stretch;
+}
+
+.find-daybreak__inside {
+  padding-top: var(--open);
+}
+
+.find-daybreak__inside .subject-words {
+  justify-content: center;
+}
+
+/* ---------- The list ---------- */
+.find-daybreak__list {
+  position: relative;
+  opacity: var(--films);
+  transition: opacity var(--dur) var(--ease-tone);
+  /* The sky's last, faint part lies in the room between, and under the line where it reaches further */
+  margin-top: calc(var(--pause) - var(--under));
+}
+
+/* Nor the count's line and the films, where a search has the page's room */
+[data-over~='list']:not(.is-found) .find-daybreak__list {
+  --list-light: 0;
+  --comes: var(--dur-quick);
+}
+
+.is-found .find-daybreak__list {
+  margin-top: calc(var(--found) - var(--under));
+}
+
+/* Found from the bar, it begins under the header: there is paper behind that, and none of the night or of the tags */
+.is-from-bar.is-found {
+  --found: calc(34px + var(--nav-h));
+  --near: calc(var(--nav-h) + 40px);
+}
+
+.find-daybreak__spelled {
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 600px) {
+  :where(.find-daybreak) {
+    --near: 20px;
+    --open: 112px;
+    --pause: 36px;
+    --rise: 58px;
+    --tall: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :where(.find-daybreak) {
+    --open: 124px;
+    --pause: 44px;
+    --rise: 64px;
+    /* As wide as the screen on both sides of its sun */
+    --tall: max(480px, 34.5vw);
+    --deeper: 18px;
+  }
+
+  /* The way back, the name and the search in one line: the name where the title stood */
+  .find-daybreak__room .find-daybreak__top {
+    align-items: center;
+  }
+
+  .find-daybreak__room .find-daybreak__top > * {
+    grid-area: 1 / 1;
+  }
+}
+
+/* A low window: the same steps, each shorter, so the first film is seen */
+@media (min-width: 1024px) and (max-height: 760px) {
+  :where(.find-daybreak) {
+    --open: 96px;
+    --pause: 32px;
+    --rise: 54px;
+    --tall: 34.5vw;
+  }
+}
+
+/* The painting is larger there, and its light reaches higher */
+@media (min-width: 1500px) {
+  :where(.find-daybreak) {
+    --open: 148px;
+    --rise: 76px;
+    --dusk: 70%;
+  }
+}
+
+/* ---------- Without script ----------
+   Each place with its subjects under it, in the mist and on the paper below it */
+@media (scripting: none) {
+  .find-daybreak__search,
+  .find-daybreak__tags {
+    display: none;
+  }
+
+  .find-daybreak__spelled {
+    display: grid;
+    gap: 18px;
+    /* The search's room, and the sky */
+    padding-top: calc(var(--gap) + var(--field-h) + var(--open));
+  }
+
+  .find-daybreak__spelled h2 {
+    color: var(--clay-600);
+  }
+
+  .find-daybreak__spelled .subject-words {
+    justify-content: center;
+  }
+}
+
+@media (scripting: none) and (min-width: 1024px) {
+  .find-daybreak__spelled {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion: the sky stands where a search lifts it at once, for the room that opens there is needed;
+   the words come and go by light */
+@media (prefers-reduced-motion: reduce) {
+  .find-daybreak,
+  .find-daybreak__head {
+    --sky: 0s !important;
+  }
+}

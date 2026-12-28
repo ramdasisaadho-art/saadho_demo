@@ -1,5 +1,5 @@
 import { BrushLine } from '#components/icons/BrushLine.jsx';
-import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
+import { EveryWord } from '#sections/parts/list/find/EveryWord.jsx';
 import './tags-places.css';
 
 /**

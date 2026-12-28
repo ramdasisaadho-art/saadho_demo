@@ -1,10 +1,10 @@
 ---
 import ContentPage from '#layouts/ContentPage.astro';
-import { sitePages } from '#lib/pages.js';
+import { LISTS, sitePages } from '#lib/pages.js';
 import { TAGS } from '#sections/tags.js';
 
-/** Every page in content/pages at the address of its file, but the talks', which have a route of their own (talks/[...on].astro). */
-export const getStaticPaths = async () => (await sitePages()).filter(({ props }) => props.page.id !== 'talks');
+/** Every page in content/pages at the address of its file, but those that are a list, which have a route of their own (talks/[...on].astro, articles/[...on].astro). */
+export const getStaticPaths = async () => (await sitePages()).filter(({ props }) => !(props.page.id in LISTS));
 ---
 
 <ContentPage {...Astro.props} tags={TAGS} />

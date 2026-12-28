@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
-import { EveryWord } from '#sections/Talks/find/EveryWord.jsx';
-import { SearchField } from '#sections/Talks/find/SearchField.jsx';
+import { EveryWord } from '#sections/parts/list/find/EveryWord.jsx';
+import { SearchField } from '#sections/parts/list/find/SearchField.jsx';
 import { cx } from '#lib/cx.js';
 import { useHydrated } from '#lib/hooks.js';
 import { useNavGives } from '#nav/useNavGives.js';
-import { arrowsAlong } from '#sections/Talks/find/arrowsAlong.js';
+import { arrowsAlong } from '#sections/parts/list/find/arrowsAlong.js';
 import { useLookUp } from './useLookUp.js';
 import './search-sky.css';
 
@@ -14,7 +14,7 @@ import './search-sky.css';
  * drawn with the brush in gold, and words come up under it one after another. With an answer the valley
  * sinks out of sight, and what is found stands on the night (Search.onNight).
  * It is one painting all the while: only its place changes, so there is nothing to lay over one another.
- * What it is given: src/sections/Talks/find/README.md, "Its parts".
+ * What it is given: src/sections/parts/list/find/README.md, "Its parts".
  */
 export function SearchSky({ words, search, choose, one, first, field, finding, held, hold, begin, close, openAll }) {
   const whole = useRef(null);

@@ -2,9 +2,9 @@ import { useMemo, useRef, useState } from 'react';
 import { Button } from '#components/Button.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { say, timeInWords } from '#lib/talks/tell.js';
-import { nameOf, nextOf, yearOf } from '#sections/Talks/more/rests/steps.js';
-import { TheEnd } from '#sections/Talks/more/rests/TheEnd.jsx';
-import { YearsRow } from '#sections/Talks/more/rests/YearsRow.jsx';
+import { nameOf, nextOf, yearOf } from '#sections/parts/list/more/rests/steps.js';
+import { TheEnd } from '#sections/parts/list/more/rests/TheEnd.jsx';
+import { YearsRow } from '#sections/parts/list/more/rests/YearsRow.jsx';
 import { DownArrow } from './DownArrow.jsx';
 import { alongOf, monthsOf, streamOf } from './stream.js';
 import { useWhenSeen } from './useWhenSeen.js';
@@ -15,7 +15,7 @@ import './foot-stream.css';
  * stands where one has come to: both go on as more has come. A press on the stream goes to the month that lies there, which
  * is told before one lets go; a year's name under it goes to the year. Over it the button that simply goes on.
  * By the keyboard it is a slider: the arrows go by months, Page Up and Down by years, Enter goes there.
- * What it is given: src/sections/Talks/more/README.md, useListHere.js
+ * What it is given: src/sections/parts/list/more/README.md, useListHere.js
  */
 export function FootStream({ isComing, ...way }) {
   const { words, times, link, goTo, older, first, end, total } = way;
@@ -53,7 +53,7 @@ function Stream({ words, times, goTo, from, to, here }) {
   const rests = months.findLastIndex(({ at }) => at <= here);
   const [looked, look] = useState(null);
   const month = months[looked ?? rests];
-  const told = (m) => `${timeInWords(m.key)} · ${m.count === 1 ? words.list.one : say(words.more.talks, { n: m.count })}`;
+  const told = (m) => `${timeInWords(m.key)} · ${m.count === 1 ? words.list.one : say(words.more.items, { n: m.count })}`;
   const under = (e) => {
     const { left, width } = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - left) / width;

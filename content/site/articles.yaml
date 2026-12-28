@@ -1,36 +1,71 @@
-# The small words of the articles' page (src/sections/Articles/ArticlesPage.jsx).
+# The small words of the articles' page (src/sections/Articles/articles.js). It is made as the talks' page is, and says what that says
+# (talks.yaml, where each word is explained), but for what is said here of articles.
 # Drafts, until they are approved. What stands in {curly brackets} is filled in by the page.
 # The subjects' own names are in taxonomy.yaml: the page offers those that have an article.
 
-search:
-  # Read aloud
-  label: Search the articles
-  placeholder: Search in English or हिन्दी
-  stop: Stop searching
+# Shorter names, where a few subjects stand in one line
+short:
+  guru-discipleship: Guru
+  meditation-sadhana: Meditation
+  shiva-shakti: Shiva
+  purpose-fulfilment: Purpose
+  suffering-loss: Suffering
+  self-identity: Self
+  awakening-liberation: Awakening
+  karma-dharma-death: Karma
+  surrender-devotion: Devotion
+  family-relationships: Family
+  work-daily-life: Work
+  body-habits-wellbeing: Body
+  conscious-leadership: Leadership
 
-# Read aloud, over the subjects
-subjects: Subjects
+titleOn: Articles on {subject}
+descriptionOn: The written teachings of Gurudev Sri Anish on {subject}. {n} to read, in Hindi and English.
 
-language:
-  name: Language
-  all: All
-  en: English
-  hi: हिन्दी
+heads:
+  title: Articles
+  all: All articles
 
-count:
-  all: "{n} articles, newest first"
-  some: "{n} articles"
+sentence:
+  on: Articles on
+
+subjects:
+  language: Written in
+  show: Show {n} articles
+  showOne: Show 1 article
+
+list:
+  count: "{n} articles, newest first"
   one: 1 article
-  # With a subject chosen
-  someOn: "{n} articles on {subject}"
+  countOn: "{n} articles on {subject}"
   oneOn: 1 article on {subject}
-  everything: Show everything
+  none: No article is all of this yet
+  more: Show more articles
 
-# When nothing is found: with words searched for, and without
-none:
-  words: Nothing yet on “{words}”
-  chosen: No article is all of this yet
-  hint: Try one word, in English or Hindi, or see all that is written.
+more:
+  newer: Show newer articles
+  items: "{n} articles"
+
+foot:
+  # Read aloud, as they came by themselves
+  came: "{n} more articles, down to {time}"
+
+search:
+  label: Search the articles
+  withinThese: Search in these {n} articles
+  withinOne: Search in this one article
+  leave: Search every article instead
+  items: Articles
+  everywhere: Search every article
+  elsewhere: There are {n} articles elsewhere.
+  elsewhereOne: There is one article elsewhere.
+
+# Where an article was found, read aloud
+found:
+  kinds:
+    title: Title
+    subject: Subject
+    description: Its own words
 
 # On each card
 card:
@@ -39,15 +74,3 @@ card:
   # What opens it to its few points, and shuts it again
   inShort: In short
   close: Close
-
-# Under the list
-foot:
-  more: Show more articles
-  shown: "{n} of {all}"
-  # In the button's place, while more are on their way
-  coming: More are coming
-  # At the end: the first there was; how many there are of what is chosen
-  began: Here it began, in {time}
-  allOf: These are all {n}
-  # Read aloud, as more have come
-  came: "{n} more articles"

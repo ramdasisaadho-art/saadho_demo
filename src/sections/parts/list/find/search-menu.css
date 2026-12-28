@@ -1,0 +1,71 @@
+/* What stands in the search's glass as it has grown (SearchMenu.jsx). Its shape, and its pace, are the glass's (search-rise.css).
+   Reduced motion: the glass and what is in it come and go by light, together */
+.search-menu {
+  /* From the glass's edge to the words: where the magnifier stands */
+  --pad: 24px;
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--beyond));
+  width: var(--most);
+  height: 0;
+  pointer-events: auto;
+  /* The glass's own ends cut it off, should a line be longer; on a height in %, Safari goes wrong */
+  clip-path: inset(0 var(--ends) 0 var(--ends) round 0 0 var(--round) var(--round));
+  transition:
+    height var(--pace),
+    clip-path var(--pace);
+}
+
+.has-menu > .search-menu {
+  height: var(--menu-h, 0px);
+}
+
+.search-menu__room {
+  max-height: var(--menu-room);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* There is more */
+  mask-image: linear-gradient(transparent, #000 12px calc(100% - 30px), transparent);
+}
+
+/* As it gets lower (useUnfolds) the glass alone cuts off what is in it */
+.search-menu__room[data-moves] {
+  overflow: visible;
+  mask-image: none;
+}
+
+.search-menu__places {
+  --door-name: var(--look-lit);
+  --door-hint: var(--on-dark-2);
+  --door-on: var(--look-gold);
+  --line-name: var(--look-lit);
+  --line-word: var(--look-ink);
+  --line-on: var(--look-gold);
+  --clay-stroke: var(--light-stroke);
+  --after: 14px;
+  padding: 4px var(--pad) 18px;
+}
+
+/* They come from the top down, each as the glass has come to it, and go from the foot up before it leaves them */
+.search-menu .place-doors__one {
+  opacity: 0;
+  transition: opacity 110ms var(--ease-tone) calc((4 - var(--nth)) * 10ms);
+}
+
+.has-menu > .search-menu .place-doors__one {
+  opacity: 1;
+  transition: opacity var(--dur-draw) var(--ease-tone) calc(200ms + 50ms * var(--nth));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-menu .place-doors__one,
+  .has-menu > .search-menu .place-doors__one {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}
+
+@starting-style {
+  .has-menu > .search-menu .place-doors__one {
+    opacity: 0;
+  }
+}

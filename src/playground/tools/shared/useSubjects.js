@@ -14,7 +14,7 @@ const PLACES = words.places.map(({ name, subjects }) => ({ key: name, name, subj
 const NONE = [];
 
 /**
- * The real subjects and the real talks, as the talks page works them out (useTalksPage), without an address.
+ * The real subjects and the real talks, as the talks page works them out (useListPage), without an address.
  * chosen: a subject's key, or null;  narrow: { language, length }
  * Returns
  *   talks    those on show, newest first;  every: all of them

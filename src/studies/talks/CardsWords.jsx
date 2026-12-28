@@ -43,9 +43,9 @@ const FIRST = 3;
  *
  * Where the film stands over its words (a phone, three columns) it stays under the header while they are
  * read, and goes with the end of its card. CSS alone keeps it there (--stay).
- * talks, lead, cell: as every list of cards takes them (TalksPage)
+ * items (the talks), lead, cell: as every list of cards takes them (ListPage)
  */
-export function CardsWords({ talks, lead, cell }) {
+export function CardsWords({ items: talks, lead, cell }) {
   const list = useRef(null);
   const { open, turn } = useOpenTalks(talks);
   const { flow, inTheWay } = useColumns(list);

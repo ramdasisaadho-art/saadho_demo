@@ -6,10 +6,10 @@ import './pebble-field.css';
 
 /* TODO(component, low): `uses` says that `middle` is on the site, but what is seen is the drawing it was chosen by, not
    BarPebble and PebbleField. So the playground and the board show an old state as the real one (AGENTS.md 9, 5). Take
-   `middle` from sections/Talks/bar. The same is so of `places` in playground/subjects/piece.jsx. */
+   `middle` from sections/parts/list/bar. The same is so of `places` in playground/subjects/piece.jsx. */
 /**
  * The pebble in the header and its search, drawn three ways. `middle` is the one the pebble has: it lives in
- * src/sections/Talks/bar (BarPebble, PebbleField), where the magnifier stands first at rest too; this is the drawing it was chosen by.
+ * src/sections/parts/list/bar (BarPebble, PebbleField), where the magnifier stands first at rest too; this is the drawing it was chosen by.
  */
 const drawn = (way) => ({ go, isOpen, asked = '' }) => {
   const field = useRef(null);
