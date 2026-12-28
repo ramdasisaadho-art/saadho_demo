@@ -1,52 +1,59 @@
 /*
   Ready looks: several choices kept together under one name. They are the first line of a page's panel (setRow.js), and the address asks for one
-  by its name alone, /study/articles/<slug>?set=ink. What it doesn't name is the page's own; a choice written beside it wins (?set=ink&between=round).
+  by its name alone, /study/articles/<slug>?set=ink. A choice written beside it wins (?set=ink&between=round).
 
   The owner keeps their own from the panel (Looks.jsx): those lie in tasks/looks.json, and are found here with the others.
 
   To add one, put it to its kind of page:
     name    one short word, for the address
     title   what one sees, for the panel;  about: a sentence that tells it from the others
-    asks    its choices, as the address has them
+    asks    its choices, as the address has them: every part of the page, also where it is as the page's own is today. The page's own may
+            change, and a look keeps its look
   '/articles/' is every article, '/articles' only their list (kindOf).
 */
 const READY_SETS = {
   '/articles/': [
     {
+      name: 'before',
+      title: 'The page before',
+      about: 'All in the middle and in the site’s own letters, with nothing drawn between the parts: as the articles were at first.',
+      asks: 'start=plain&quote=sign&bold=heavier&underline=none&head=centred&end=edges&headings=line&between=room&letters=sans',
+    },
+    {
       name: 'lessons',
       title: 'Lessons at the side',
       about: 'The title and the letters of a book. Each small heading stands in the margin, beside its words, and a dry stroke of the brush between the parts.',
-      asks: 'start=letter&head=left&headings=margin&between=dry&letters=serif&bold=brush-stroke',
+      asks: 'start=letter&quote=sign&bold=brush-stroke&underline=none&head=left&end=edges&headings=margin&between=dry&letters=serif',
     },
     {
       name: 'clay',
       title: 'Headings in clay',
       about: 'A small heading is the first words of its paragraph. One short stroke between the parts.',
-      asks: 'start=letter&head=left&headings=run-in&between=stroke&letters=serif&bold=brush-stroke',
+      asks: 'start=letter&quote=sign&bold=brush-stroke&underline=none&head=left&end=edges&headings=run-in&between=stroke&letters=serif',
     },
     {
       name: 'ink',
       title: 'Dry brush',
       about: 'The same letters, but each heading has its own line, and a dry stroke of the brush stands between the parts.',
-      asks: 'start=letter&head=left&between=dry&letters=serif&bold=brush-stroke',
+      asks: 'start=letter&quote=sign&bold=brush-stroke&underline=none&head=left&end=edges&headings=line&between=dry&letters=serif',
     },
     {
       name: 'land',
       title: 'Land and sky',
       about: 'The photo as wide as the page, headings in the middle, large quotations in clay, and the place once more at the end.',
-      asks: 'head=land&end=land&quote=clay&headings=centred',
+      asks: 'start=plain&quote=clay&bold=heavier&underline=none&head=land&end=land&headings=centred&between=room&letters=sans',
     },
     {
       name: 'book',
       title: 'A small book',
       about: 'Numbered chapters, the first line of each paragraph set in, and quiet quotations.',
-      asks: 'letters=book&headings=numbered&quote=set-in&start=letter',
+      asks: 'start=letter&quote=set-in&bold=heavier&underline=none&head=centred&end=edges&headings=numbered&between=room&letters=book',
     },
     {
       name: 'margin',
       title: 'Names in the margin',
       about: 'Each heading stands at the left, beside its words, and stays there while one reads them. Quotations begin there too.',
-      asks: 'head=margin&letters=airy&headings=margin&between=margin&quote=margin&end=margin',
+      asks: 'start=plain&quote=margin&bold=heavier&underline=none&head=margin&end=margin&headings=margin&between=margin&letters=airy',
     },
   ],
 };

@@ -6,11 +6,23 @@ import ArticleLink from './ArticleLink.astro';
 import ArticleNext from './ArticleNext.jsx';
 import ArticleParts from './ArticleParts.jsx';
 import ArticlePhoto from './ArticlePhoto.astro';
+import ArticleBold from './ArticleBold.astro';
+import ArticleName from './ArticleName.astro';
 import ArticleQuote from './ArticleQuote.astro';
+import ArticleSmallName from './ArticleSmallName.astro';
+import ArticleStart from './ArticleStart.astro';
 import ArticleTools from './ArticleTools.jsx';
 import { HowFar } from './HowFar.jsx';
+import { articleLook } from './look/articleLook.js';
+import fitLetter from './look/fitLetter.js?raw';
+import { attributesOf } from './look/parts.js';
 import './article-page.css';
 import './article-text.css';
+import './look/head-left.css';
+import './look/between.css';
+import './look/letters-serif.css';
+import './look/margin.css';
+import './look/headings-margin.css';
 import pageComes from '#components/arrive/pageComes.js?raw';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { COMES } from '#components/talks/wayOver.js';
@@ -21,6 +33,7 @@ import { NEAR } from '#lib/near.js';
 /**
  * The page of an article, whole: its head, its photo, its text, and how it ends.
  * page, entry, article, next, words: as lib/articles/articlePages.js gives them
+ * How each part of it looks is said in content/site/articles.yaml (look/parts.js).
  * tags:   what draws a tag of its text in another way than the site does, by the tag's name: { Quote: … }
  * base:   the address of the list it is one of
  * slot:   what stands beside the page;  "head": what it needs in its head besides;  "after-end": what stands right after its end
@@ -29,10 +42,11 @@ const { page, entry, article, next, words, tags, base = '/articles' } = Astro.pr
 const { slug, title, href, lang, picture } = article;
 const { Content, headings, remarkPluginFrontmatter: { signed } } = await render(entry);
 const parts = partsOf(headings);
+const look = await articleLook();
 const tools = { article: { slug, title, href }, words: { talk: words.talk, sharing: words.sharing }, marks: page.marks };
 ---
 
-<SiteLayout page={page} address="/articles" foot="light" change="breath">
+<SiteLayout page={page} address="/articles" foot="light" change="breath" look={attributesOf(look)}>
   {/* The page isn't shown before its photo is there, for the one on the page before may become it (components/talks/wayOver.js) */}
   {picture && <link slot="head" rel="expect" href="#photo" blocking="render" />}
   {picture?.position && <style slot="head" is:inline set:html={`:root { --way-at: ${picture.position}; }`} />}
@@ -52,8 +66,9 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
         </div>
         {parts && <ArticleParts client:visible={NEAR} parts={parts} name={words.article.parts[lang]} lang={lang} />}
         <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-part="letters">
-          <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, ...tags }} />
+          <Content components={{ Start: ArticleStart, Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, strong: ArticleBold, h2: ArticleName, h3: ArticleSmallName, ...tags }} />
         </div>
+        {look.start === 'letter' && <script is:inline set:html={fitLetter} />}
         <ArticleEnd client:visible={NEAR} {...tools} signed={signed} lang={lang} />
         <slot name="after-end" />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />

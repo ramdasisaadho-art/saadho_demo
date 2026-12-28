@@ -1,4 +1,4 @@
-import { Painted } from './ink/Painted.jsx';
+import { Painted } from '#components/articles/ink/Painted.jsx';
 import { ShapedSign } from './ink/ShapedSign.jsx';
 import { ShapedStroke } from './ink/ShapedStroke.jsx';
 import { drop, leaf, waist } from './ink/shapes.js';

@@ -1,11 +1,11 @@
 import talk from '#components/talks/talk.js?raw';
-import article from './article/article.js?raw';
+import article from '#components/articles/look/parts.js?raw';
 import talks from '#sections/Talks/talks.js?raw';
 import designs from './designs.js?raw';
 
 /*
   What is said of a design: the comment over its line in designs.js, or in its section's own list
-  (src/sections/Talks/talks.js), so that it is written once and is always there. One that is over
+  (src/sections/Talks/talks.js, src/components/articles/look/parts.js), so that it is written once and is always there. One that is over
   several lines is about all of them together, and is said of none.
 */
 

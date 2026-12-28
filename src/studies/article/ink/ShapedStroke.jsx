@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
 import { token } from '#lib/motion.js';
 import { brushed } from './brushed.js';
-import { colourOf, mixed } from './colour.js';
-import { turnsOf } from './turns.js';
+import { colourOf, mixed } from '#components/articles/ink/colour.js';
+import { turnsOf } from '#components/articles/ink/turns.js';
 import './shaped-stroke.css';
 
 /** The stroke as a picture, worked out in small portions; null if it was no longer wanted. */

@@ -1,9 +1,12 @@
-import { FirstLetter, letterOf } from './Drawn.jsx';
-import './start-letter.css';
+import { useLayoutEffect } from 'react';
+import { takeLetter, useTaken } from './opening.js';
 
-const serif = letterOf('--font-serif', 400);
-const hindi = letterOf('--font-devanagari', 300);
-const formOf = (letter, lang) => (lang === 'hi' ? hindi : serif)(letter, lang);
-
-/** The first letter three lines high, in the serif and in clay, set into the text. In Hindi it hangs from the text's own upper line, which goes on out of it. */
-export const StartLetter = (props) => <FirstLetter {...props} className="start-letter" formOf={formOf} lines={3} gap={props.lang === 'hi' ? 0.34 : 0.5} />;
+/** The large first letter the page is built with (components/articles/look/StartLetter.astro), put back where it was. */
+export function StartLetter({ paragraph, built }) {
+  useTaken(paragraph, 'start-built', takeLetter);
+  useLayoutEffect(() => {
+    if (built) paragraph.prepend(built);
+    return () => built?.remove();
+  }, [paragraph, built]);
+  return null;
+}

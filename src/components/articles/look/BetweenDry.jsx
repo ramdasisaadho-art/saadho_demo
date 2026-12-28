@@ -1,7 +1,10 @@
-import { InkMark } from './ink/InkMark.jsx';
-import { handOf, ramp, strokeOf } from './ink/pigment.js';
+import { island } from '#lib/island.jsx';
+import { InkMark } from '../ink/InkMark.jsx';
+import { handOf, ramp, strokeOf } from '../ink/pigment.js';
+import { BetweenPlace } from './BetweenPlace.jsx';
 
-function dry(seed) {
+/** The mark itself, which `nth` gives a hand of its own (ink/InkMark.jsx). */
+export function dry(seed) {
   const hand = handOf(seed);
   const [long, broad, tilt, bend] = [hand(122, 152), hand(8, 10.5), hand(-3, 0.6), hand(-2.6, 2.2)];
   const runsOut = hand(0.3, 0.44);
@@ -19,12 +22,7 @@ function dry(seed) {
 /** One stroke of a brush with little ink on it: full where it is set down, then its hairs spread and part, and it leaves the paper. */
 export const BetweenDry = ({ drawn, nth }) => <InkMark paint={dry} nth={nth} drawn={drawn} />;
 
-/** Every second one from right to left. */
-function alternating(nth) {
-  const mark = dry(nth);
-  if (nth % 2 === 1) return mark;
-  return { ...mark, layers: mark.layers.map(({ at, ...layer }) => ({ ...layer, at: (x, y) => at(-x, y) })) };
-}
+/** In its place on an article's page (ArticleBetween.astro). */
+const DryPlace = () => <BetweenPlace Between={BetweenDry} />;
 
-/** The same stroke, once from left to right and once from right to left, as a hand goes there and back. */
-export const BetweenDryAlternating = ({ drawn, nth }) => <InkMark paint={alternating} nth={nth} drawn={drawn} />;
+export default island(DryPlace);

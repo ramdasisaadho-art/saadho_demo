@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
-import { BigStroke, nthOf } from './ink/BigStroke.jsx';
-import { BrushSign } from './ink/BrushSign.jsx';
-import { Painted } from './ink/Painted.jsx';
+import { island } from '#lib/island.jsx';
+import { BigStroke, nthOf } from '../ink/BigStroke.jsx';
+import { BrushSign } from '../ink/BrushSign.jsx';
+import { Painted } from '../ink/Painted.jsx';
 import './quote-stroke.css';
 import './quote-ways.css';
 
@@ -53,11 +54,11 @@ export const QuoteRising = (props) => <Stroke {...props} look="rising" brush={RI
 /** One wide, calm bow, as the arm swings from the shoulder. */
 export const QuoteBow = (props) => <Stroke {...props} look="bow" brush={BOW} />;
 
-/** One design after the other, down the quotations of a page. */
+/** One design after the other, down the quotations of a page. nth: which of them it is, from 0, where that is known as the page is built */
 function inTurn(designs) {
-  return function QuoteInTurn(props) {
+  return function QuoteInTurn({ nth: own = 0, ...props }) {
     const place = useRef(null);
-    const [nth, setNth] = useState(0);
+    const [nth, setNth] = useState(own);
     useLayoutEffect(() => setNth(nthOf(place.current.firstChild)), []);
     const Quote = designs[nth % designs.length];
     return <div ref={place}><Quote {...props} /></div>;
@@ -78,3 +79,25 @@ export const QuoteFlying = (props) => <Stroke {...props} look="flying" brush={FL
 
 /** The arm swings: it rises to the right, in a slight bend. */
 export const QuoteSlanting = (props) => <Stroke {...props} look="slanting" brush={SLANTING} />;
+
+/** All of them, by the names an article's look has for them (parts.js). */
+export const QUOTES = {
+  'every-way': QuoteEveryWay,
+  solid: QuoteSolid,
+  'solid-left': QuoteSolidLeft,
+  'solid-alternating': QuoteSolidAlternating,
+  full: QuoteFull,
+  flying: QuoteFlying,
+  slanting: QuoteSlanting,
+  down: QuoteDown,
+  rising: QuoteRising,
+  bow: QuoteBow,
+};
+
+/** One of them on an article's page (ArticleQuote.astro). design: its name */
+function QuoteStroke({ design, ...props }) {
+  const Quote = QUOTES[design];
+  return <Quote {...props} />;
+}
+
+export default island(QuoteStroke);

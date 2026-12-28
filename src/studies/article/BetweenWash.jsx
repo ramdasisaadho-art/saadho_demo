@@ -1,5 +1,5 @@
-import { InkMark } from './ink/InkMark.jsx';
-import { handOf, noiseOf, ramp, wetOf } from './ink/pigment.js';
+import { InkMark } from '#components/articles/ink/InkMark.jsx';
+import { handOf, noiseOf, ramp, wetOf } from '#components/articles/ink/pigment.js';
 
 function wash(seed) {
   const hand = handOf(seed + 130);

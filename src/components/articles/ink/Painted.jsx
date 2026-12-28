@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
-import { useInView } from '#lib/hooks.js';
+import { useHydrated, useInView } from '#lib/hooks.js';
 import { letterBoxes } from '#lib/letterBoxes.js';
 import '#components/quotation.css';
 import './painted.css';
@@ -25,16 +25,30 @@ function useSaysWidth(figure) {
 }
 
 /**
+ * Whether its words simply stand there: in the built page, before script and without it. Once script is there they wait for the ink, unless they
+ * are on the screen already, where nobody may see them go.
+ */
+function useSaid(figure) {
+  const isHydrated = useHydrated();
+  const [isSaid, setSaid] = useState(!isHydrated);
+  useLayoutEffect(() => {
+    if (isSaid && figure.current.getBoundingClientRect().top > window.innerHeight) setSaid(false);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return isSaid;
+}
+
+/**
  * A quotation with strokes of ink round it or under it: what the designs of ?quote= have in common. Its words are set as every quotation's
  * (components/quotation.css) and come up by light as the ink does, once one arrives there.
- * strokes: the ink (Ink.jsx), or (isHere) => ink that has to know when one has come;  size: the role of its words;  the rest: as a design is given it (../ArticlePart.jsx)
+ * strokes: the ink (Ink.jsx), or (isHere) => ink that has to know when one has come;  size: the role of its words;  the rest: as a design is given it (ArticleQuote.astro)
  */
 export function Painted({ name, strokes, size = 't-statement-m', className, children }) {
   const figure = useRef(null);
   const isHere = useInView(figure);
+  const isSaid = useSaid(figure);
   useSaysWidth(figure);
   return (
-    <figure ref={figure} className={cx('quotation painted', isHere && 'is-here', className)}>
+    <figure ref={figure} className={cx('quotation painted', isSaid && 'painted--said', isHere && 'is-here', className)}>
       {typeof strokes === 'function' ? strokes(isHere) : strokes}
       <blockquote className={cx('quotation__says painted__says', size)}>{children}</blockquote>
       {name && <figcaption className="quotation__by painted__by t-label">{name}</figcaption>}

@@ -1,0 +1,95 @@
+/* A large first letter (StartLetter.astro), exact: it stands on one of the paragraph's lines and reaches as high as the first line's capitals; in
+   Hindi it hangs from the line the first line hangs from.
+     --high   how many lines it is high: 3, or less in a short paragraph (fitLetter.js)
+     --rise   how high a capital is, in parts of its size; in Hindi, the line letters hang from
+     --left, --right   how far its ink is from its own two edges (letterEdges.js) */
+.start-letter {
+  --rise: 0.73;
+  --lines: var(--type-body-lh);
+  --gap: 0.5em;
+  --size: calc(((var(--high, 3) - 1) * var(--lines) + var(--rise)) / var(--rise));
+  float: left;
+  position: relative;
+  height: calc(var(--high, 3) * 1lh);
+  margin-right: var(--gap);
+  color: var(--clay-600);
+  font-family: var(--font-serif);
+  font-variation-settings: normal;
+  font-weight: 400;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.start-letter--hindi {
+  --rise: 0.6225;
+  --lines: var(--type-hindi-lh);
+  --gap: 0.34em;
+  font-family: var(--font-devanagari);
+  font-weight: 300;
+}
+
+/* It is let down from the first line to the one it stands on. (Not by `top`: as large as it is, it would push its line down first) */
+.start-letter__glyph {
+  vertical-align: calc((1 - var(--high, 3)) * var(--lines) * 1em / var(--size));
+  margin-inline: calc(var(--left) * -1em) calc(var(--right) * -1em);
+  font-size: calc(var(--size) * 1em);
+  line-height: 0;
+}
+
+/* A sign under it needs the next line's room too, where it is as large as that */
+.start-letter[data-tail] {
+  height: calc((var(--high, 3) + max(0, var(--high, 3) - 2)) * 1lh);
+}
+
+/* In Hindi the line it hangs from goes on into the word's own */
+.start-letter--leads {
+  margin-right: 0;
+}
+
+.start-letter--leads::after {
+  content: '';
+  display: inline-block;
+  width: calc(var(--gap) + 5px);
+  height: 0.058em;
+  margin-inline: -4px -1px;
+  background: currentColor;
+  vertical-align: calc((var(--rise) - 0.058) * 1em);
+}
+
+/* A quotation mark the paragraph opens with: small, outside the letter's upper corner, so that the letter keeps the text's edge */
+.start-letter__mark {
+  position: relative;
+  top: 0.21em;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1.09em;
+  margin-right: 0.09em;
+  font-family: var(--font-serif);
+  font-size: 1.5em;
+  line-height: 0;
+  text-align: end;
+}
+
+/* It stays in the text, for all but the eye */
+.article-text > p:has(> .start-letter) .article-start__plain {
+  font-size: 0;
+}
+
+/* Never less high than the letter in it */
+.article-text > p:has(> .start-letter) {
+  display: flow-root;
+}
+
+/* Of a single line: the letter stands on it, and rises over it */
+.article-text > p[data-rises]:has(> .start-letter) {
+  padding-top: 1lh;
+}
+
+.article-text > p[data-rises] > .start-letter {
+  height: 1lh;
+}
+
+.article-text > p[data-rises] > .start-letter > .start-letter__glyph {
+  vertical-align: baseline;
+}

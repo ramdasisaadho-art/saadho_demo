@@ -18,25 +18,22 @@ import { TalkPage } from '#components/talks/TalkPage.jsx';
 import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
-import { BetweenDry, BetweenDryAlternating } from './article/BetweenDry.jsx';
+import { BetweenDryAlternating } from './article/BetweenAlternating.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
 import { BetweenWash } from './article/BetweenWash.jsx';
-import { BoldBrushed } from './article/BoldBrushed.jsx';
 import { TitleMarks } from './article/marked/TitleMarks.jsx';
 import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
 import { QuoteSetIn } from './article/QuoteSetIn.jsx';
-import { QuoteBow, QuoteDown, QuoteEveryWay, QuoteFlying, QuoteFull, QuoteRising, QuoteSlanting, QuoteSolid, QuoteSolidAlternating, QuoteSolidLeft } from './article/QuoteStroke.jsx';
 import { QuoteDrop, QuoteLeaf, QuoteWaist } from './article/QuoteShape.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
 import { StartCalm } from './article/start/StartCalm.jsx';
 import { StartCapitals } from './article/start/StartCapitals.jsx';
 import { StartFlower } from './article/start/StartFlower.jsx';
-import { StartLetter } from './article/start/StartLetter.jsx';
 import { StartMargin } from './article/start/StartMargin.jsx';
 import { StartPainted } from './article/start/StartPainted.jsx';
 import { BetweenBilva } from './article/signs/BetweenBilva.jsx';
@@ -291,8 +288,6 @@ export const STUDIES = {
   article: {
     // How the first paragraph begins: { Start } (article/start/StartPart.jsx)
     start: {
-      // A large letter in clay, three lines high, set into the text. In Hindi it hangs from the text’s own upper line
-      letter: { Start: StartLetter },
       // The large letter stands in the margin, and the text keeps its edge. In a narrow window the paragraph steps aside for it
       margin: { Start: StartMargin },
       // The first letter painted with the brush of our icons, in clay with a little gold
@@ -306,26 +301,6 @@ export const STUDIES = {
     },
     // A sentence set apart from the text: { Quote }
     quote: {
-      // Each quotation of an article on a white stroke that goes another way: to the right, in a bow, to the left, rising, and so on
-      'every-way': { Quote: QuoteEveryWay },
-      // One white stroke of a very large calligraphy brush, solid and even under all the words. It leaves the paper behind them, in long and short streaks
-      solid: { Quote: QuoteSolid },
-      // The same brush drawn from right to left: it is set down round behind the words, and runs dry before the first of them
-      'solid-left': { Quote: QuoteSolidLeft },
-      // One quotation to the right, the next to the left, and so on down the article
-      'solid-alternating': { Quote: QuoteSolidAlternating },
-      // One white stroke of a very large calligraphy brush under the words, full and wet: it runs dry only behind them. A clay mark at its beginning
-      full: { Quote: QuoteFull },
-      // The same brush with less on it: from the middle on the paper shows between its hairs, in long fine streaks
-      flying: { Quote: QuoteFlying },
-      // The same brush as the arm swings: the stroke rises to the right, in a slight bend
-      slanting: { Quote: QuoteSlanting },
-      // The same brush pulled down the page: set down round over the words, and dry under them, in long upright streaks
-      down: { Quote: QuoteDown },
-      // The same brush going up steeply, from the lower left to the upper right: one sees at once where it went
-      rising: { Quote: QuoteRising },
-      // The same brush in one wide, calm bow over the words, as the arm swings from the shoulder
-      bow: { Quote: QuoteBow },
       // One solid white stroke, as the character for “one” is written: heavy at both ends, slender between them
       waist: { Quote: QuoteWaist },
       // One solid white stroke that begins as thin as the brush’s tip, swells under the words and leaves in a sharp, lifted point
@@ -349,9 +324,6 @@ export const STUDIES = {
     },
     // What is leant on in the running text: { Bold }
     bold: {
-      // A pale stroke of ochre behind the words, line by line, with the dry brush our icons are drawn with; the letters are no thicker
-      // than the rest
-      'brush-stroke': { Bold: BoldBrushed },
       // The site’s brush line under the words, in clay; the letters are no thicker than the rest
       'brush-line': { Bold: BoldLined },
     },
@@ -360,10 +332,8 @@ export const STUDIES = {
       // The site’s brush line, in clay: drawn once as one comes to the words, and there from the start under a link. The words stay upright
       brush: { Underline: Underlined },
     },
-    // How the page begins: article/head-left.css
+    // How the page begins, in the page's sheets
     head: {
-      // The title large at the text's own edge; under it the subject, the day and the minutes, with Save and Share at the end of that line; then the photo
-      left: {},
       // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
       land: {},
       // The title at the text’s edge; its subject and its day in the margin beside it: article/margin/head-margin.css
@@ -388,8 +358,6 @@ export const STUDIES = {
       numbered: {},
       // All of them in the middle, with a wide rest before each: article/land/headings-centred.css
       centred: {},
-      // In the margin, in clay, each beside its own words for as long as one reads them; in a narrow window over them: article/margin/headings-margin.css
-      margin: {},
     },
     // Between two parts of the text: { Between }, given { drawn, nth, isSmall } (article/Between.jsx)
     between: {
@@ -403,9 +371,7 @@ export const STUDIES = {
       beads: { Between: BetweenBeads },
       // A flame between two strokes before a part, and the flame alone before a smaller one
       lamp: { Between: BetweenLamp },
-      // A stroke of clay with little ink: full where the brush is set down, then its hairs part and it leaves the paper
-      dry: { Between: BetweenDry },
-      // The same stroke, but every second one goes the other way, from right to left
+      // The site’s dry stroke, but every second one goes the other way, from right to left
       'dry-alternating': { Between: BetweenDryAlternating },
       // An open round in dark ink, made in one breath
       round: { Between: BetweenRound },
@@ -424,10 +390,8 @@ export const STUDIES = {
       // A long, thin stroke in the margin, beside the name of a large part. An article with one kind of headings has none where those stand in the margin
       margin: { Between: BetweenMargin },
     },
-    // The text's letters: article/letters-serif.css, letters-book.css
+    // The text's letters: article/letters-book.css, letters-airy.css
     letters: {
-      // The titles' serif, a little larger, with more room between shorter lines of some 60 letters
-      serif: {},
       // As a small book is set: the serif, larger still, in lines of some 55 letters. No gap between paragraphs, but the first line of each set in
       book: {},
       // The site’s sans, a little smaller, in shorter lines with more light between them; what stands before a line of a list is outside the text’s edge: article/letters-airy.css

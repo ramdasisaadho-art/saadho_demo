@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import '#components/articles/article-text.css';
+import '#components/articles/look/between.css';
 import { ArticleNext } from '#components/articles/ArticleNext.jsx';
 import { ArticleTools } from '#components/articles/ArticleTools.jsx';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
@@ -8,7 +9,6 @@ import { Photo } from '#components/Photo.jsx';
 import { cx } from '#lib/cx.js';
 import { useInView } from '#lib/hooks.js';
 import { QuoteSetIn } from '#studies/article/QuoteSetIn.jsx';
-import '#studies/article/between.css';
 import '#studies/article/headings-numbered.css';
 import '#studies/article/letters-book.css';
 import { Words } from '../../given/Words.jsx';
@@ -22,7 +22,11 @@ const DRAWN = {
   paragraph: ({ html, isStrong }) => <Words className={isStrong ? 'book__name-over' : undefined} html={html} />,
   heading: ({ html, id }) => <Words as="h2" id={id} html={PLACE + html} />,
   'small-heading': ({ html, id }) => <Words as="h3" id={id} html={PLACE + html} />,
-  quotation: ({ html, name }) => <QuoteSetIn name={name} className="article-text__quote"><Words as="div" html={html} /></QuoteSetIn>,
+  quotation: ({ html, name }) => (
+    <div className="article-text__apart">
+      <QuoteSetIn name={name} className="article-text__quote"><Words as="div" html={html} /></QuoteSetIn>
+    </div>
+  ),
   verse: ({ html }) => <Words as="blockquote" html={html} />,
   list: ({ items, isNumbered, start }) => {
     const Tag = isNumbered ? 'ol' : 'ul';

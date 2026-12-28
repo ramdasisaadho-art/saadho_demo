@@ -1,14 +1,14 @@
 ---
-import ArticleQuote from '#components/articles/ArticleQuote.astro';
+import { Quotation } from '#components/Quotation.jsx';
 import { QuotePart } from './ArticlePart.jsx';
 
-/** <Quote> on an article's study page, in place of the page's own (articles/ArticleQuote.astro), which stands there until script comes. */
+/** <Quote> on an article's study page, in place of the page's own (articles/ArticleQuote.astro). The plain one stands there until script comes. */
 const { name } = Astro.props;
 ---
 
-<div class="study-article__part" data-part="quote">
+<div class="article-text__apart" data-part="quote">
   <QuotePart client:only="react" name={name}>
     <slot />
-    <ArticleQuote slot="fallback" name={name}><slot /></ArticleQuote>
+    <Quotation slot="fallback" name={name} className="article-text__quote"><slot /></Quotation>
   </QuotePart>
 </div>

@@ -1,8 +1,8 @@
 ---
+import ArticleName from '#components/articles/ArticleName.astro';
 import Between from './StudyBetween.astro';
 
-/** A part's name on an article's study page, and in it, over the words, what stands between it and the part before. */
-const { id } = Astro.props;
+/** A part's name on an article's study page: the page's own (articles/ArticleName.astro), with what is asked for between it and the part before. */
 ---
 
-<h2 id={id} data-part="headings"><Between /><span class="article-name"><slot /></span></h2>
+<ArticleName {...Astro.props}><Between slot="between" /><slot /></ArticleName>

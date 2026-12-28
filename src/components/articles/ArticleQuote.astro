@@ -1,11 +1,19 @@
 ---
 import { Quotation } from '#components/Quotation.jsx';
+import { NEAR } from '#lib/near.js';
+import { articleLook } from './look/articleLook.js';
+import QuoteStroke from './look/QuoteStroke.jsx';
 
 /**
- * <Quote>…</Quote> in an article: a sentence set apart, as its card shows one.
- * name: whose words they are, where they aren't Gurudev's own
+ * <Quote>…</Quote> in an article: a sentence set apart, in the design the articles' look names.
+ * name: whose words they are, where they aren't Gurudev's own;  nth: which of the article's it is, from 0 (lib/articles/places.js)
  */
-const { name } = Astro.props;
+const { name, nth } = Astro.props;
+const { quote } = await articleLook();
 ---
 
-<Quotation name={name} className="article-text__quote"><slot /></Quotation>
+<div class="article-text__apart" data-part="quote">
+  {quote === 'sign'
+    ? <Quotation name={name} className="article-text__quote"><slot /></Quotation>
+    : <QuoteStroke client:visible={NEAR} design={quote} nth={Number(nth)} name={name} className="article-text__quote"><slot /></QuoteStroke>}
+</div>
