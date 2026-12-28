@@ -92,6 +92,7 @@
 
   /* Text */
   --ink: #2a2019;
+  --ink-read: color-mix(in srgb, var(--ink) 50%, var(--ink-2));  /* what is read for many minutes: an article's text */
   --ink-2: #5c4b40;
   --ink-3: #87756a;
   --on-dark: #f6ede1;

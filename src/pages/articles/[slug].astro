@@ -4,6 +4,7 @@ import ArticleEnd from '#components/articles/ArticleEnd.jsx';
 import { ArticleHead } from '#components/articles/ArticleHead.jsx';
 import ArticleLink from '#components/articles/ArticleLink.astro';
 import ArticleNext from '#components/articles/ArticleNext.jsx';
+import ArticleParts from '#components/articles/ArticleParts.jsx';
 import ArticlePhoto from '#components/articles/ArticlePhoto.astro';
 import ArticleQuote from '#components/articles/ArticleQuote.astro';
 import ArticleTools from '#components/articles/ArticleTools.jsx';
@@ -15,14 +16,16 @@ import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { COMES } from '#components/talks/wayOver.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
 import { articlePages } from '#lib/articles/articlePages.js';
+import { partsOf } from '#lib/articles/partsOf.js';
 import { NEAR } from '#lib/near.js';
 
 /** A page for each article that has a text (content/articles). */
 export const getStaticPaths = articlePages;
 
-const { page, entry, article, next, signed, words } = Astro.props;
+const { page, entry, article, next, signed, words, who } = Astro.props;
 const { slug, title, href, lang, picture } = article;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const parts = partsOf(headings);
 const base = '/articles';
 const tools = { article: { slug, title, href }, words: { talk: words.talk, sharing: words.sharing }, marks: page.marks };
 ---
@@ -42,10 +45,11 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
           <ArticleTools client:load {...tools} />
         </div>
         <ArticleHead article={article} words={words} base={base} />
+        {parts && <ArticleParts client:visible={NEAR} parts={parts} name={words.article.parts[lang]} lang={lang} />}
         <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-signed={signed}>
           <Content components={{ Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink }} />
         </div>
-        <ArticleEnd client:visible={NEAR} {...tools} />
+        <ArticleEnd client:visible={NEAR} {...tools} who={who} lang={lang} />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />
       </article>
     </div>

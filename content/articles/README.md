@@ -56,6 +56,15 @@ Write it as you would in any text editor. Between lines, leave an empty line.
       A rose flower is not trying to ‘become’ a jasmine flower.
       </Quote>
 
+  Where they are someone else's words, say whose, and the name stands under them in small letters:
+
+      <Quote name="Swami Vivekananda">
+      “I am proud to belong to a religion which has taught the world both tolerance and universal acceptance.”
+      </Quote>
+
+  The name is in the article's own language, in straight quotes. Gurudev's own words have no name. If you aren't sure whose they
+  are, leave it out.
+
 * `<Photo name="article-ocean" caption="The sea at Gokarna" />` puts a picture here, in the
   middle of the text. The name is one in `assets/images.yaml`; the caption is optional. The article's own picture
   (`picture`) is at its head already, so it is not put again.

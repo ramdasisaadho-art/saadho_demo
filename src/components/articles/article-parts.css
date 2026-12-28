@@ -1,0 +1,85 @@
+/* The names of an article's parts, over its text (ArticleParts.jsx) */
+.article-parts {
+  /* From the bead to its name */
+  --in: 20px;
+  /* As wide as the text, whose letters it has for that (article-text.css) */
+  --type-body-size: var(--type-read-size);
+  max-width: var(--measure);
+  margin: var(--section-item-gap) auto 0;
+}
+
+.article-parts__turn {
+  --pen: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+.article-parts__turn .pen-icon {
+  transition: rotate var(--unfold);
+}
+
+.is-open > .article-parts__turn .pen-icon {
+  rotate: 180deg;
+}
+
+.article-parts__list {
+  padding-block: 10px 12px;
+}
+
+.article-parts:not(.is-open) > :not([data-folds]) > .article-parts__list {
+  display: none;
+}
+
+.article-parts__part {
+  position: relative;
+  display: block;
+  padding: 7px 0 7px var(--in);
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease);
+}
+
+/* In the middle of the name's first line */
+.article-parts__bead {
+  position: absolute;
+  top: calc(7px + 0.5lh - var(--bead-up, 0px));
+  left: 1px;
+  width: 6px;
+  color: var(--clay-600);
+  translate: 0 -50%;
+}
+
+/* Hindi letters hang from their line, and their middle is higher */
+.article-parts:lang(hi) {
+  --bead-up: 0.18em;
+}
+
+.article-parts__part:active {
+  color: var(--clay-700);
+  transition-duration: var(--dur-press);
+}
+
+@media (hover: hover) {
+  .article-parts__turn:hover,
+  .article-parts__part:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* Without script all of them are there, and the line is only their name */
+@media (scripting: none) {
+  .article-parts:not(.is-open) > :not([data-folds]) > .article-parts__list {
+    display: block;
+  }
+
+  .article-parts__turn {
+    pointer-events: none;
+  }
+
+  .article-parts__turn .pen-icon {
+    display: none;
+  }
+}

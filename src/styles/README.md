@@ -24,6 +24,10 @@ Hindi: a passage is `t-hindi` beside its role, with a line height of `--type-hin
 role and takes `--type-hindi-line-lh` (1.5), on `:lang(hi)`. There is no third, but the reading
 sheet's own, which is read for many minutes. A colour is never part of a role.
 
+**One exception to the measure: an article's text** (`components/articles/article-text.css`). It is read for many minutes, so it is a step larger
+(19 → 20) and darker (`--ink-read`), its headings and verses with it: the `--type-read-*` tokens. In Hindi, large already, it is sturdier
+instead. For long reading only: an article's head and foot, and every other page, keep the roles above.
+
 ## What lies between what
 
 | Between | Token | px |
