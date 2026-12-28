@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { PHONE } from '#lib/breakpoints.js';
 import { px } from '#lib/motion.js';
 import { PLACES_WIDE } from '../find/placesWide.js';
@@ -10,10 +10,10 @@ const WIDE = { years: 640, subjects: PLACES_WIDE.open, ways: 480, search: 460 };
 const LEAST = { years: 540, subjects: 600, ways: 480 };
 /** …and before anything is open on it, where it has such a shape: a page that is in it says `data-small`. */
 const SMALL = { subjects: PLACES_WIDE.closed };
-/** The room between the logo and the paper. */
+/** The room between the logo and the paper; on a phone, between it and what is at either side of it. */
 const CLEAR = 16;
 const PHONE_CLEAR = 8;
-/** From the window's edge to the pebble's on a phone, where it stands at the header's end. */
+/** From the window's edge to an open one's on a phone, where it goes over the header's end as well. */
 const PHONE_END = 14;
 /** The field: its magnifier and the room after it, the words' room to the ×, and the ×. */
 const FIELD = { sign: 32, after: 4, stop: 46 };
@@ -31,7 +31,7 @@ const MOST = 720;
 /* The three shapes. Each is given what was measured (`at`), and says what the CSS is to have: `pebble`, `words` (where each
    stands) and what is to be remembered of it (`kept`). */
 
-const leftOf = (at, w) => (at.isPhone ? at.width - PHONE_END - w : (at.width - w) / 2);
+const leftOf = (at, w, end = at.end) => (at.isPhone ? at.width - end - w : (at.width - w) / 2);
 const slim = (at, l, w) => ({ l, t: at.t, h: at.h, right: at.width - l - w, r: at.h / 2, 'stop-x': l + w - FIELD.stop });
 const sign = (l) => ({ x: l + SIGN_IN - SIGN, 'field-x': l + SIGN_IN });
 
@@ -44,8 +44,9 @@ function atRest(at) {
 /** The words stay where they stood, and go by light. */
 function withField(at, field) {
   const { words } = atRest(at);
-  const w = field === 'says' ? at.says : at.most;
-  const l = leftOf(at, w);
+  const isOpen = field === 'open';
+  const w = isOpen ? at.most : at.says;
+  const l = leftOf(at, w, isOpen ? PHONE_END : at.end);
   return { pebble: { ...slim(at, l, w), ...sign(l), 'field-w': w - SIGN_IN - FIELD.stop }, words, kept: { field } };
 }
 
@@ -149,10 +150,12 @@ const put = (el, values) => Object.entries(values).forEach(([name, px]) => el.st
  *        --bar-off, how far its middle is from the window's;  --bar-word, how far from its middle the subject begins;
  *        data-bar-signs, as above
  * fits:  a ref, with a head: here it is given what says whether this has the field's width just now, or is on its way there
+ * Returns whether it needs the logo's place too: on a phone, where not even the least it can say has room beside that.
  */
 export function usePebbleShape(whole, { open, field, place, has, head, fits, isDated }) {
   const kept = useRef(null);
   const line = useRef(null);
+  const [needsLogo, setNeedsLogo] = useState(false);
   useLayoutEffect(() => {
     if (!place) return;
     const root = whole.current;
@@ -172,17 +175,20 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
       const t = root.querySelector('.pebble__line').offsetTop;
       const inLine = t + h < px('--nav-h');
       const logo = root.ownerDocument.querySelector('.nav__logo').getBoundingClientRect().right;
-      const free = isPhone ? width - PHONE_END - logo - PHONE_CLEAR : width - 2 * ((inLine ? logo : 0) + CLEAR);
-      const most = Math.min(WIDE.search, free);
-      const says = Math.min(SIGN_IN + FIELD.sign + written.offsetWidth + FIELD.after + FIELD.stop, most);
-      return { row, had, width, isPhone, h, t, inLine, free, most, says, signs: row.saying(Math.min(free, MOST), row.kinds()) };
+      // On a phone it stands beside the round sign at the header's end (useNavGives, 'word')
+      const end = width - root.ownerDocument.querySelector('.nav__end').getBoundingClientRect().right + px('--nav-circle') + PHONE_CLEAR;
+      const beside = width - logo - PHONE_CLEAR;
+      const free = isPhone ? beside - end : width - 2 * ((inLine ? logo : 0) + CLEAR);
+      const most = Math.min(WIDE.search, isPhone ? beside - PHONE_END : free);
+      const says = Math.min(SIGN_IN + FIELD.sign + written.offsetWidth + FIELD.after + FIELD.stop, most, free);
+      return { row, had, width, isPhone, h, t, inLine, end, free, most, says, signs: row.saying(Math.min(free, MOST), row.kinds()) };
     };
     /** …and what the head's field is to become: this, with the subject alone, which then has all the room it needs. */
     const tellHead = (at, alone) => {
       const w = field ? at.says : row.placed(alone, ['subjects']).w;
       const word = row.placed(alone, []).from[0] + row.wordAt('subjects', alone);
       head.current.style.setProperty('--bar-high', at.h);
-      put(head.current, { 'bar-w': w, 'bar-off': at.isPhone ? at.width / 2 - PHONE_END - w / 2 : 0, 'bar-word': word - w / 2 });
+      put(head.current, { 'bar-w': w, 'bar-off': at.isPhone ? at.width / 2 - at.end - w / 2 : 0, 'bar-word': word - w / 2 });
       head.current.dataset.barSigns = alone;
       fits.current = () => Math.abs(root.querySelector('.pebble__edge').offsetWidth - w) < SAME;
     };
@@ -194,6 +200,7 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
         tellHead(at, alone);
         if (has === 'subjects') at.signs = alone;
       }
+      setNeedsLogo(at.isPhone && row.placed(LAST, row.kinds()).w > at.free);
       root.toggleAttribute('data-rests', !open && !field && !kept.current);
       const shape = field ? withField(at, field) : open ? opened(at, { open, was: kept.current, page, shade }) : atRest(at);
       kept.current = shape.kept;
@@ -235,4 +242,5 @@ export function usePebbleShape(whole, { open, field, place, has, head, fits, isD
       window.visualViewport.removeEventListener('resize', soon);
     };
   }, [whole, open, field, place, has, head, fits, isDated]);
+  return needsLogo;
 }

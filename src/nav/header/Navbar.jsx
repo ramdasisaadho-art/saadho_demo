@@ -166,7 +166,7 @@ export function Navbar({
         {user ? (
           <AccountMenu user={user} menus={menus} swap={swap} onSignOut={onSignOut} away={menuOpen} />
         ) : (
-          <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} away={menuOpen} />
+          <SignInMenu menus={menus} swap={swap} onSignIn={onSignIn} away={menuOpen} compact={compact} />
         )}
         <MenuButton
           open={menuOpen}

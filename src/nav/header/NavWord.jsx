@@ -6,7 +6,7 @@ import './nav-word.css';
  * voice, quiet at rest and brighter under the pointer, with a fine line of ink drawn under it,
  * and filled with clay from its centre as what it opens unfolds (nav-word.css).
  *
- * as: the element ('a' for a link, 'button' for "Sign in"); children: the word, as text.
+ * as: the element ('a' for a link; 'span' inside "Sign in"'s button, SignInMenu); children: the word, as text.
  * It stands in a .nav__item, whose is-open says what it opens is open. Everything else goes on
  * the element.
  */

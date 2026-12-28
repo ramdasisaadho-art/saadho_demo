@@ -13,6 +13,7 @@ const about = (place) => (place === 'middle' ? MIDDLE : /px/.test(place) ? { ...
  *   fade(name, lights, for, at)                     only its light;     trace(name, for, at)         a line runs along it, and goes
  *   tone                                            the curve of what comes and goes evenly
  *   isPressed                                       what it stands in is on (aria-pressed)
+ *   opens                                           what it stands in opens something (aria-expanded): then only that turns it
  */
 function handOn(icon, strokes) {
   const beat = ms('--dur-settle');
@@ -28,6 +29,7 @@ function handOn(icon, strokes) {
   return {
     tone,
     isPressed: Boolean(icon.closest('[aria-pressed="true"]')),
+    opens: Boolean(icon.closest('[aria-expanded]')),
     play,
     move,
     pulse: (name, pose, long, at) => move(name, [HOME, pose, HOME], long, { at }),

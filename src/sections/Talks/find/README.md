@@ -303,3 +303,5 @@ Going down, the head turns into the pebble; going up, the pebble into the head.
 
 **The header's part** (`src/nav/useNavGives.js`): `useNavGives('middle end paper')` asks for room and an even ground, and
 `createPortal(…, useNavPlace())` puts the words there. It ends as the design asks for nothing; no other page is touched.
+On a phone the pebble shares the line: it asks for `'word'` as the field comes near, and “Sign in” turns into a round sign, where one's own
+circle stands. Open, it takes all of the line (`'end'`), and with no room for the least it can say, the logo's place too.
