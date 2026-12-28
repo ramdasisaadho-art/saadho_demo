@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { arrivesHere } from '#components/arrive/arrives.js';
-import { THREE_ARTICLES } from './threeArticles.js';
+import { THREE_ARTICLES } from '../tools/shared/threeArticles.js';
 import './three-cards.css';
 
 const WORDS = { minutes: 'min', readOn: 'Read on' };

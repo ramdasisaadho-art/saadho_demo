@@ -1,0 +1,61 @@
+/* Three things on a thread (ShortThread.jsx). --bead-at: the middle of a bead, from the top of its words */
+.short-thread {
+  --bead: 11px;
+  text-align: start;
+}
+
+.short-thread__name {
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.short-thread__name:lang(hi) {
+  letter-spacing: normal;
+}
+
+.short-thread__list {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: fit-content;
+  margin: 14px auto 0;
+}
+
+.short-thread__thing {
+  position: relative;
+  padding-left: calc(var(--bead) + 16px);
+  color: var(--ink-2);
+}
+
+.short-thread__thing > p {
+  text-wrap: pretty;
+}
+
+.short-thread__thing > .t-highlight {
+  --type-highlight-lh: 1.35;
+  color: var(--ink);
+}
+
+.short-thread__bead {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: var(--bead);
+  height: var(--bead);
+  color: var(--clay-600);
+}
+
+/* It runs on past the last bead, towards the way in */
+.short-thread__run {
+  position: absolute;
+  inset: 12px auto -6px calc((var(--bead) - 5px) / 2);
+  width: 5px;
+  container-type: size;
+  color: var(--clay-300);
+  --delay: 320ms;
+  --ornament-paint: 900ms;
+}
+
+.is-open:has(> .short-thread) {
+  --read-at: 1000ms;
+}

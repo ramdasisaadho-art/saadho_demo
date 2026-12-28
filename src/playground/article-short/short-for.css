@@ -1,0 +1,82 @@
+/* On a sheet of sand (ShortFor.jsx), which lies under the card's foot too: the way in stands on it */
+.short-for {
+  --first: 380ms;
+  padding-top: 22px;
+  text-align: start;
+}
+
+.short-for::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--pad)) -400px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--paper-2);
+  opacity: 0;
+  translate: 0 calc(60px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate var(--turns);
+}
+
+.is-open > .short-for::before {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--dur-fold) var(--ease-tone) var(--dur-go),
+    translate var(--turns);
+}
+
+.short-for > .t-highlight {
+  --type-highlight-lh: 1.35;
+  text-wrap: pretty;
+}
+
+.short-for__rows {
+  --pen: 22px;
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+.short-for__rows > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+}
+
+.short-for__rows .pen-icon {
+  color: var(--clay-600);
+}
+
+/* The foot lies on the sheet; what isn't the sign lets the hand through to the way under it */
+.card-band:has(> .short-for) > .card-band__foot {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card-band:has(> .short-for) .middle__sign {
+  pointer-events: auto;
+}
+
+.is-open:has(> .short-for) {
+  --read-at: 900ms;
+}
+
+/* Laid wide the sheet is the whole side of the card */
+@media (min-width: 700px) {
+  .blog-card--large > .short-for {
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .blog-card--large > .short-for::before {
+    inset-inline: 0;
+    border-radius: 0;
+  }
+}

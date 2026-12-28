@@ -1,11 +1,11 @@
 import { CardBand } from '#sections/Articles/card/CardBand.jsx';
 import { MiddleBeads } from './MiddleBeads.jsx';
-import { MiddleCards } from './MiddleCards.jsx';
+import { OpeningCards } from '../tools/shared/OpeningCards.jsx';
 import { MiddleGrows } from './MiddleGrows.jsx';
 import { MiddlePaper } from './MiddlePaper.jsx';
 import { MiddleWide } from './MiddleWide.jsx';
 
-const on = (Card, how) => ({ isOpen, go }) => <MiddleCards Card={Card} isOpen={isOpen} go={go} {...how} />;
+const on = (Card, how) => ({ isOpen, go }) => <OpeningCards Card={Card} isOpen={isOpen} go={go} {...how} />;
 
 export default {
   part: ['articles/card'],
