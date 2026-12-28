@@ -3,6 +3,7 @@ import { island } from '#lib/island.jsx';
 import { cx } from '#lib/cx.js';
 import { coverSizes, cutBy } from '#lib/coverSizes.js';
 import { useArrivals, useReducedMotion } from '#lib/hooks.js';
+import { litWhenLoaded } from '#components/arrive/litWhenLoaded.js';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { BarIcon } from '#components/icons/BarIcon.jsx';
 import { PaintedIcon } from '#components/icons/PaintedIcon.jsx';
@@ -166,7 +167,7 @@ function Dawn({ backdrop, sunrise }) {
         ...(backdrop.width && { '--dawn-shape': backdrop.height / backdrop.width }),
       }}
     >
-      <img className="flow-scenes__daybreak" {...sizing} src={backdrop.src} alt="" fetchPriority="low" decoding="async" />
+      <img ref={litWhenLoaded} className="flow-scenes__daybreak" {...sizing} src={backdrop.src} alt="" fetchPriority="low" decoding="async" />
       {sunrise && (
         <>
           <span className="flow-scenes__night" />
@@ -195,7 +196,7 @@ const sizesOf = (photo, count, k) => {
 
 /** A moment's photographs, small, in one frame under its words or across from them: one,
     two side by side, or three with the first across the top. They come up with their moment, or
-    are there at once when it was reached unseen. */
+    are there at once when it was reached unseen; one still on its way then, once it is there. */
 function Photos({ photos, arrived, mark }) {
   return (
     <div
@@ -205,6 +206,7 @@ function Photos({ photos, arrived, mark }) {
       {photos.map((p, k) => (
         <img
           key={k}
+          ref={litWhenLoaded}
           sizes={p.srcSet && sizesOf(p, photos.length, k)}
           srcSet={p.srcSet}
           src={p.src}
