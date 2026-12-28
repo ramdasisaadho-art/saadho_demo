@@ -1,0 +1,65 @@
+/* The end of the letter (LetterClose.jsx). Its letters are the letter's own (letter.css) */
+.letter-close {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--letter-line) * 3);
+  font-family: var(--letter-face);
+}
+
+.letter-close__blessing {
+  color: var(--ink);
+  font-size: calc(var(--letter-size) * 1.36);
+  line-height: 1.5;
+}
+
+/* Under the day at the head, at the column's right edge */
+.letter-close__signed {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  margin-top: calc(var(--letter-line) * 1.1);
+  color: var(--clay-600);
+}
+
+.letter-close__name {
+  padding-right: 0.5em;
+  font-size: calc(var(--letter-size) * 2.2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.letter-close__stroke {
+  --delay: 1.3s;
+  width: calc(var(--letter-size) * 15);
+  margin-top: 0.3em;
+  color: var(--clay-500);
+}
+
+/* Devanagari hangs from its line and is wider: a little smaller, with room for its marks */
+.letter-close:lang(hi) .letter-close__name {
+  font-size: calc(var(--letter-size) * 1.8);
+  line-height: var(--type-hindi-line-lh);
+  letter-spacing: 0;
+}
+
+/* ---------- It comes ---------- */
+.letter-close > .letter-close__blessing,
+.letter-close__name {
+  opacity: 0;
+}
+
+.letter-close.is-here :is(.letter-close__blessing, .letter-close__name) {
+  opacity: 1;
+  transition: opacity 1.4s var(--ease-tone) var(--at, 0.1s);
+}
+
+.letter-close__name {
+  --at: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-close :is(.letter-close__blessing, .letter-close__name) {
+    opacity: 1;
+  }
+}
