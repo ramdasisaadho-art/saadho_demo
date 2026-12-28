@@ -26,6 +26,10 @@
   --icon-across: 1;
 }
 
+.set-sheet [data-lent] {
+  opacity: 0.32;
+}
+
 .set-sheet__ring .play-ring {
   grid-row: span 2;
   --size: 64px;

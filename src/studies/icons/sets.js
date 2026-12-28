@@ -1,5 +1,6 @@
 import { ICON_SET } from '#components/icons/iconSet.js';
 import { OpenCircle } from '#components/talks/OpenCircle.jsx';
+import { boldSet } from './boldSet.js';
 import bead from './sets/bead.js';
 import pen from './sets/pen.js';
 import reed from './sets/reed.js';
@@ -15,7 +16,7 @@ import stamp from './sets/stamp.js';
   drawings    a drawing (components/icons/strokes.js) for every name in the site's own list, components/icons/iconSet.js. It may also have what is a component
               on the site, by the names in PARTS below: a component of its own, put there by withIconDesign and useIconDesign (components/icons/iconDesign.jsx)
   playButton  the theater's play button in that hand, a Face of components/talks/PlayRing.jsx
-  isPartial   it means to draw only some of them. What it hasn't stays the site's own, and the panel says which are its own
+  isPartial   it means to draw only some of them. What it hasn't stays the site's own: the panel shows those it has, and says so
 
   A new set:  a file in sets/ or beside this one, its import, and a line in SETS below, in the order they are listed.
               While a set that should be whole lacks something, the panel and the browser's console say what.
@@ -32,17 +33,25 @@ const brush = {
   playButton: OpenCircle,
 };
 
-/** What a set may draw besides the site's list: components, by the name the site asks for them, and what they are called in the panel. */
-const PARTS = {
-  shareSign: 'signs in Share',
-  quotation: 'quotation mark',
-  profile: 'account',
-  trail: 'line of the steps',
-  carousel: 'dots under photographs',
+/** What a set may draw besides the site's list: components, by the name the site asks for them, and what they are called.
+ * props: what one is given where it is shown by itself. */
+export const PARTS = {
+  shareSign: { title: 'signs in Share', props: { name: 'facebook' } },
+  quotation: { title: 'quotation marks' },
+  profile: { title: 'account' },
+  trail: { title: 'line of steps', props: { name: 'flame' } },
+  carousel: { title: 'gallery dots', props: { active: true } },
 };
 
 export const SETS = [
   brush,
+  {
+    name: 'bold',
+    title: 'Bold brush and clay',
+    about: 'The site’s brush, fuller where a sign is small. Look at the question marks and Share.',
+    drawings: boldSet,
+    isPartial: true,
+  },
   pen,
   reed,
   bead,
@@ -54,9 +63,6 @@ export const setNamed = (name) => SETS.find((set) => set.name === name) ?? brush
 
 /** What a set that should be whole has yet to draw. */
 export const missingIn = ({ drawings, playButton, isPartial }) => isPartial ? [] : [...Object.keys(brush.drawings).filter((name) => !drawings[name]?.art), ...(playButton ? [] : ['play button'])];
-
-/** What a partial set draws itself, in words. */
-export const ownOf = ({ drawings, playButton }) => [...Object.keys(drawings).map((name) => PARTS[name] ?? name), ...(playButton ? ['play button'] : [])];
 
 /** The drawing behind a name of the site's list: the set's, or the site's where it has none. */
 export const drawingOf = ({ drawings }, name) => (drawings[name]?.art ? drawings[name] : brush.drawings[name]);

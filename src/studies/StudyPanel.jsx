@@ -173,7 +173,7 @@ function Designs({ row, onBack }) {
       <div className="study-panel__scrolls" role="radiogroup" aria-labelledby={id} ref={scroller} data-pictures={group.options.some((o) => o.preview) || undefined}>
         {group.options.map((o) => {
           const isOn = o.name === group.current;
-          const words = isOn && (o.set ? o.set.about : wordsOf(path, o.name));
+          const words = isOn && (o.set ? `${o.set.about}${o.set.isPartial ? ' It draws only these: the rest stays as on the site.' : ''}` : wordsOf(path, o.name));
           return (
             <label key={o.name} className="tool__press study-panel__choice t-meta">
               <input type="radio" className="study-panel__radio" name={id} checked={isOn} onChange={() => choose(group, o.name)} />

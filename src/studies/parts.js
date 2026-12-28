@@ -8,7 +8,7 @@ import { PARTS, SECTIONS } from './partNames.js';
 
 /** The whole page's. `at`: where it is seen, if that is one place */
 const WHOLE = {
-  icons: { name: 'Icons', about: 'Each set is drawn by one hand. Choose one, and every icon on the page changes with it.' },
+  icons: { name: 'Icons', about: 'Each set is drawn by one hand. Choose one, and the page’s icons change together.' },
   theme: { name: 'Colours' },
   marks: { name: 'Flame and bead' },
   tray: { name: 'Card over the bottom bar', at: '.tabbar', about: 'On a narrow screen: press Programs, or another of the bar’s.' },

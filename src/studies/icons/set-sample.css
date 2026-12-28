@@ -12,11 +12,7 @@
   --icon-clay: var(--clay-600);
 }
 
-.set-sample__part,
 .set-sample__lacks {
   flex-basis: 100%;
-}
-
-.set-sample__lacks {
   color: var(--ochre);
 }
