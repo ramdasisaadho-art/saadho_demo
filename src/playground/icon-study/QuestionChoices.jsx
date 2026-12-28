@@ -2,11 +2,10 @@ import { parse } from 'yaml';
 import file from '/content/talks/the-mask-has-become-your-identity.yaml?raw';
 import { pageWords } from '../tools/shared/talkToRead.js';
 import { QuestionMark } from './QuestionMark.jsx';
-import { StudyMark } from './StudyMark.jsx';
-import { flame } from '#studies/icons/penDrawings.js';
+import { PenIcon } from '#components/icons/PenIcon.jsx';
+import { flame } from './before.js';
 import { bullets, invitations } from '#studies/icons/questionMarks.js';
 import { useDrawing } from './useDrawing.js';
-import { brush } from './useIconChoices.js';
 import './question-choices.css';
 
 const { questions } = parse(file);
@@ -43,7 +42,7 @@ export function QuestionChoices() {
               </li>
             ))}
           </ul>
-          <div className="question-choices__less t-meta">{words.askedLess} <StudyMark name="down" column={brush} reverse /></div>
+          <div className="question-choices__less t-meta">{words.askedLess} <PenIcon name="down" /></div>
         </div>
       </section>
       <section>

@@ -1,0 +1,32 @@
+/* Whole sets under each other (SetSheet.jsx) */
+.set-sheet {
+  padding-block: 18px;
+}
+
+.set-sheet + .set-sheet {
+  border-top: 1px solid var(--line);
+}
+
+.set-sheet > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 18px 8px;
+  margin-top: 12px;
+}
+
+.set-sheet li {
+  display: grid;
+  grid-template-rows: 52px 44px auto;
+  place-items: center;
+  text-align: center;
+}
+
+.set-sheet [data-on] {
+  --icon-filled: 1;
+  --icon-across: 1;
+}
+
+.set-sheet__ring .play-ring {
+  grid-row: span 2;
+  --size: 64px;
+}

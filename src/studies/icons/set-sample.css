@@ -1,0 +1,22 @@
+/* A set's own icons under its name in the panel (SetSample.jsx) */
+.set-sample {
+  --icon-clay: var(--clay-lit);
+  display: flex;
+  flex-basis: 100%;
+  justify-content: space-between;
+  padding-block: 5px 7px;
+}
+
+/* The one that is chosen stands on a light ground (study-panel.css) */
+:checked ~ .set-sample {
+  --icon-clay: var(--clay-600);
+}
+
+.set-sample__part,
+.set-sample__lacks {
+  flex-basis: 100%;
+}
+
+.set-sample__lacks {
+  color: var(--ochre);
+}

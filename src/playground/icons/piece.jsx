@@ -13,7 +13,7 @@ import { PAINTED_ICONS } from '#components/icons/paintedIcons.js';
 import { ICON_SET } from '#components/icons/iconSet.js';
 import { PenIcon } from '#components/icons/PenIcon.jsx';
 import { QuoteIcon } from '#components/icons/QuoteIcon.jsx';
-import { MORE } from '#studies/icons/showIcons.js';
+import { MORE } from '#studies/icons/more.js';
 import './icons.css';
 
 const BRUSH = { you: YouIcon, lines: LinesIcon, quote: QuoteIcon };

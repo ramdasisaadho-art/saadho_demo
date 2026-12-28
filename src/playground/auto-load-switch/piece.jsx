@@ -1,5 +1,5 @@
 import { BySelfSwitch } from '#sections/Talks/more/BySelfSwitch.jsx';
-import { TrackSwitch } from '#studies/icons/TrackSwitch.jsx';
+import { TrackSwitch } from './TrackSwitch.jsx';
 import { pageWords } from '../tools/shared/talkToRead.js';
 
 const turn = (go) => (next) => go(next ? 'on' : 'off');
@@ -13,7 +13,7 @@ export default {
     brush: 'A wash of clay fills the brush outline and the bead catches a little gold.',
     track: 'As it was before: the round bead slides to the right when automatic loading is on.',
   },
-  uses: { brush: '/talks', track: '/study/talks?autoload=track' },
+  uses: { brush: '/talks' },
   on: ['paper'],
   plays: ['off', 'on'],
   states: { off: {}, on: { isOn: true }, focused: { as: 'focus-visible' }, pressed: { as: 'active' } },

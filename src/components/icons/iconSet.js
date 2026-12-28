@@ -5,11 +5,11 @@ import * as brush from './brushDrawings.js';
 
   To change one:      write another drawing's name behind it. Its look and its movement come with it, everywhere.
   To change them all: give the lines other drawings, from another file of drawings.
-  A new drawing:      strokes.js says how one is written down. brushDrawings.js has the site's; those that are only being
-                      tried are in src/studies/icons/, and one that is picked moves over here.
+  A new drawing:      strokes.js says how one is written down. brushDrawings.js has the site's; whole sets that are only being
+                      tried are in src/studies/icons/sets/, and one that is picked moves over here (sets.js there says how).
 
   A component asks for what an icon is for, never for a drawing: <PenIcon name="search" />, <ArrowIcon />, <QuestionMark />.
-  A study page (?icons=…) puts other drawings behind the same names, so what is tried there is what a line here would do.
+  A study page (?icons=…) puts another set's drawings behind the same names, so what is tried there is what a line here would do.
 
   Not in this list, for they are no icons one changes: the logo, the ornaments and emblems (Ornament.jsx, Emblem.jsx), other companies' own signs where
   one shares (BrandIcon.jsx), the ring that plays in the theater (PlayRing.jsx), and the menu's and the bar's drawings, which change shape (nav/).

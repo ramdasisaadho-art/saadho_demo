@@ -41,7 +41,7 @@ word's the same way (`sheet/useWordLight.js`).
   or which holds them deeper, each with `data-line="{number}"` (in passages, in paragraphs); `begins`: go to the
   line the film begins at as they first come; `pace`: how long a way to a line takes, in ms, else as the browser does it.
 - `PlayRing` (`../PlayRing.jsx`) handles play, pause and replay. The reader passes `PlayFace` through `Hold`, defaulting to `OpenCircle`.
-  The play button has its own icon study (`?reader=clay-seal`). The earlier `?read=clay-seal` link also works.
+  In a study it is drawn by the hand of the icon set that is chosen (`?icons=reed`, `src/studies/icons/sets.js`): `OpenCircle` with other strokes, `drawn`.
   The opening and its gold bead follow the talk together. The bead rests there on pause, and the strokes meet briefly
   in a square when the talk ends. The button's size and colours are in `play-ring.css`, the drawing's motion in `open-circle.css`.
   The first drawing of it, a fine line with a bead, is the study `dusk`'s (`src/studies/talk/FineRing.jsx`).

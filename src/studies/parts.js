@@ -1,5 +1,4 @@
 import { sectionGroups } from './choiceGroups.js';
-import { ICONS } from './icons/iconChoices.jsx';
 import { isInSight } from './onPage.js';
 import { PARTS, SECTIONS } from './partNames.js';
 
@@ -9,6 +8,7 @@ import { PARTS, SECTIONS } from './partNames.js';
 
 /** The whole page's. `at`: where it is seen, if that is one place */
 const WHOLE = {
+  icons: { name: 'Icons', about: 'Each set is drawn by one hand. Choose one, and every icon on the page changes with it.' },
   theme: { name: 'Colours' },
   marks: { name: 'Flame and bead' },
   tray: { name: 'Card over the bottom bar', at: '.tabbar', about: 'On a narrow screen: press Programs, or another of the bar’s.' },
@@ -19,12 +19,7 @@ const isSeen = (el) => el.getClientRects().length > 0 && !el.closest('[inert]');
 
 /** Where a part is: the element of the page that says so (data-part); of several, one that is in sight. */
 function partAt(name) {
-  return visiblePart(`[data-part="${name}"]`);
-}
-
-function visiblePart(selector) {
-  if (!selector) return null;
-  const all = [...document.querySelectorAll(selector)].filter(isSeen);
+  const all = [...document.querySelectorAll(`[data-part="${name}"]`)].filter(isSeen);
   return all.find(isInSight) ?? all[0] ?? null;
 }
 
@@ -60,7 +55,7 @@ function rowsOfSection(section, groups, isTwin) {
  * { name, short?: under the line it belongs to, about?, group: what there is to choose (choiceGroups.js), path: where its designs are kept
  * (designs.js), at: () => its element on the page or null, show?, goes? }. What has only one choice isn't there.
  */
-export function panelRows(choices, sections, looks, icons) {
+export function panelRows(choices, sections, looks) {
   const inOrder = sections.toSorted((a, b) => (a.part.compareDocumentPosition(b.part) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
   const own = { title: 'This page', rows: [] };
   const titled = [];
@@ -70,11 +65,7 @@ export function panelRows(choices, sections, looks, icons) {
     else titled.push(...rowsOfParts(section, groups));
   }
   const whole = Object.entries(WHOLE).map(([key, { at, ...said }]) => ({ ...said, group: looks[key], at: () => at && [...document.querySelectorAll(at)].find(isSeen) }));
-  const drawings = Object.entries(icons).map(([key, group]) => {
-    const { name, about, at } = ICONS[key];
-    return { name, about, group, isIcon: true, at: () => visiblePart(at) };
-  });
-  return [own, ...titled, { title: 'Icons', rows: drawings }, { title: 'The whole page', rows: whole }]
+  return [own, ...titled, { title: 'The whole page', rows: whole }]
     .map(({ title, rows }) => ({ title, rows: rows.filter(({ group }) => group && isChoice(group)) }))
     .filter(({ rows }) => rows.length);
 }
