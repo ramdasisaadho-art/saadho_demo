@@ -1,0 +1,22 @@
+/* A painted quotation mark (Sign.jsx) */
+.painted-sign {
+  position: absolute;
+  width: calc(var(--sign) * 1.98);
+  height: calc(var(--sign) * 1.36);
+  color: var(--clay-600);
+  pointer-events: none;
+}
+
+.painted-sign > .painted-sign__touch {
+  --ink-takes: var(--sign-takes, 700ms);
+  --ink-at: var(--sign-at, 0ms);
+  top: 0;
+  left: 0;
+  width: var(--sign);
+  height: 100%;
+}
+
+.painted-sign > .painted-sign__touch + .painted-sign__touch {
+  --ink-at: calc(var(--sign-at, 0ms) + 320ms);
+  left: calc(var(--sign) * 0.98);
+}

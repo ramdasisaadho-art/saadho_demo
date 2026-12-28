@@ -5,7 +5,7 @@
   isolation: isolate;
 }
 
-.painted > .ink {
+.painted > :is(.ink, .paint, .painted-sign) {
   z-index: -1;
 }
 
@@ -15,6 +15,11 @@
 
 .painted > .painted__by {
   margin-top: 18px;
+}
+
+/* On paint its name is a little darker than on the page */
+.painted > .paint ~ .painted__by {
+  color: var(--ink-2);
 }
 
 .painted > :is(.painted__says, .painted__by) {

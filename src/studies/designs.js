@@ -19,11 +19,13 @@ import { VerseChant } from '#sections/Verse/VerseChant.jsx';
 import { VoicesCarousel } from '#sections/Voices/VoicesCarousel.jsx';
 import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouches } from './article/Between.jsx';
 import { BoldBrushed } from './article/BoldBrushed.jsx';
-import { QuoteBetween } from './article/QuoteBetween.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteNight } from './article/QuoteNight.jsx';
+import { QuoteRound } from './article/QuoteRound.jsx';
+import { QuoteSweep } from './article/QuoteSweep.jsx';
 import { QuoteUpright } from './article/QuoteUpright.jsx';
 import { QuoteWash } from './article/QuoteWash.jsx';
+import { QuoteWhitewash } from './article/QuoteWhitewash.jsx';
 import { ClosingCard } from './closing/ClosingCard.jsx';
 import { ClosingFacing } from './closing/ClosingFacing.jsx';
 import { ClosingHorizon } from './closing/ClosingHorizon.jsx';
@@ -278,8 +280,12 @@ export const STUDIES = {
       wash: { Quote: QuoteWash },
       // One dark sweep of a very broad brush, with the words in the colour of the paper on it
       night: { Quote: QuoteNight },
-      // Two strokes: one opens it from the left, the other closes it from the right
-      between: { Quote: QuoteBetween },
+      // Thick white paint: one broad sweep, there and back, under the whole quotation; a clay mark at its beginning, half on the paint
+      'white-sweep': { Quote: QuoteSweep },
+      // White paint again, as a wall is whitewashed: stroke beside stroke, from above down, with the mark over the words
+      whitewash: { Quote: QuoteWhitewash },
+      // White paint in one round sweep, like a pebble, only as wide as the words
+      'white-round': { Quote: QuoteRound },
     },
     // What is leant on in the running text: { Bold }
     bold: {

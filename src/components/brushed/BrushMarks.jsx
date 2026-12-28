@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '#lib/cx.js';
+import { letterBoxes } from '#lib/letterBoxes.js';
 import { strokeOf } from './brush.js';
 import './brush-marks.css';
 
@@ -33,17 +34,8 @@ function baselineOf({ fontWeight, fontSize, fontFamily }) {
 /** The lines an element's words take: [{ left, right, foot }], foot being where the letters stand. */
 function linesOf(el, style) {
   const baseline = baselineOf(style);
-  // (its letters alone: the boxes of its paragraphs are as wide as the column)
-  const letters = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  const boxes = [];
-  while (letters.nextNode()) {
-    const range = document.createRange();
-    range.selectNodeContents(letters.currentNode);
-    boxes.push(...range.getClientRects());
-  }
   const lines = [];
-  for (const { left, right, top, height, width } of boxes) {
-    if (!width) continue;
+  for (const { left, right, top, height } of letterBoxes(el)) {
     const foot = top + height * baseline;
     const line = lines.find((one) => Math.abs(one.foot - foot) < height / 2);
     if (line) Object.assign(line, { left: Math.min(line.left, left), right: Math.max(line.right, right) });
