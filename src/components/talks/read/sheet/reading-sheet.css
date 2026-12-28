@@ -20,26 +20,20 @@
   /* Over the header and the bottom bar; the film lies one above it */
   z-index: calc(var(--z-tabbar) + 1);
   overflow: hidden;
-  /* Not --ground, which turns: this one lies under the valley, which has grounds of its own, and the sheet would be drawn anew for it all the while */
-  background: var(--sky-ground);
+  background: var(--ground);
   color: var(--read);
   visibility: hidden;
   opacity: 0;
   touch-action: none;
   /* Paper over paper: the page's words go first, then these come, and the same way back */
   transition:
-    var(--light-turns),
     opacity calc(var(--dawns) - var(--dur-quick)) var(--ease-tone) calc(var(--dur-quick) + var(--lingers)),
     visibility 0s calc(var(--dawns) + var(--lingers));
 }
 
 /* Who leaves by night goes out into the day: the light comes up (useRoomLight.js), and as it is rosy the page comes through it. So long the
    sheet waits; and his words go as slowly as the dark does (room.css), or the room would stand empty meanwhile */
-.reading[data-sky='rose'] {
-  --lingers: calc(0.1 * var(--dur-bloom));
-}
-
-.reading:is([data-sky='violet'], [data-sky='night']) {
+.reading[data-sky='night'] {
   --lingers: calc(0.2 * var(--dur-bloom));
 }
 
@@ -56,10 +50,11 @@
   inset: 0;
   z-index: -1;
   background-image: var(--paper-grain);
+  will-change: opacity;
   transition: opacity calc(2 * var(--dur-bloom)) var(--ease-tone);
 }
 
-.reading:is([data-sky='violet'], [data-sky='night'])::before {
+.reading[data-sky='night']::before {
   opacity: 0;
 }
 
@@ -73,9 +68,7 @@
 .reading.is-open {
   visibility: visible;
   opacity: 1;
-  transition:
-    var(--light-turns),
-    opacity var(--dur-fold) var(--ease-tone);
+  transition: opacity var(--dur-fold) var(--ease-tone);
 }
 
 .reading :focus-visible {
@@ -86,6 +79,7 @@
    It comes last, once the film has found its place, goes first, and goes to rest while one only listens */
 .reading__hand {
   opacity: 0;
+  will-change: opacity;
   transition: opacity var(--dur-quick) var(--ease-tone);
 }
 
@@ -119,8 +113,8 @@
   --size: 52px;
   --ring: var(--sign);
   --mark: var(--lit);
-  --glow: var(--reading-lamp);
-  --pigment-gold: var(--reading-gold);
+  --glow: var(--sky-lamp);
+  --pigment-gold: var(--sky-gold);
   --disc: color-mix(in srgb, var(--ground) 72%, transparent);
   flex: none;
 }
