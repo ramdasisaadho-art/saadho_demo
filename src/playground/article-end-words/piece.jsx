@@ -5,7 +5,7 @@ import { OneLine } from './OneLine.jsx';
 import { SignedLetter } from './SignedLetter.jsx';
 import { UnderText } from '../tools/shared/article-end/UnderText.jsx';
 
-const under = (End) => ({ slug, isHere, state, on, go }) => <UnderText End={End} slug={slug} isHere={isHere} />;
+const under = (End) => ({ slug, isHere }) => <UnderText End={End} slug={slug} isHere={isHere} />;
 
 export default {
   part: ['articles/end'],
