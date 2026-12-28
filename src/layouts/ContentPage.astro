@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import { checkTags } from '#lib/pageTags.js';
+import SiteLayout from './SiteLayout.astro';
+
+/**
+ * A page of content/pages, as its route draws it.
+ * page, data, subject: what sitePages gives (lib/pages.js)
+ * tags: the sections it may have, by their tags. A page is sent the CSS of all of them, whichever it has
+ */
+const { page, data, subject, tags } = Astro.props;
+// As it is written now, while you work: the build has checked it already (content.config.js)
+if (import.meta.env.DEV) await checkTags(page);
+const { Content } = await render(page);
+// For its sections (lib/readSection.js)
+Astro.locals.page = { id: page.id, ...data, subject };
+---
+
+<SiteLayout page={data} address={`/${page.id}`}>
+  <main id="main">
+    <Content components={tags} />
+  </main>
+</SiteLayout>

@@ -15,7 +15,7 @@ content/          what the site says
   forms/          the forms' words (YAML)
 assets/           every image the pages use, named in images.yaml
 src/
-  pages/          the routes: [...slug].astro draws every page in content/pages
+  pages/          the routes: [...slug].astro draws every page in content/pages, talks/[...on].astro the talks'
   layouts/        SiteLayout.astro: the head, the page's look on <html>, navigation, footer
   sections/       one folder per MDX tag: Faq/Faq.astro (the tag), faq.js (what it may hold),
                   FaqAsk.jsx + faq-ask.css (its design). parts/ is what sections share

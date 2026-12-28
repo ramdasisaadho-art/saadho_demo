@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { sitePages } from '#lib/pages.js';
 import SiteLayout from '#layouts/SiteLayout.astro';
+import Talks from '#sections/Talks/Talks.astro';
 import { TAGS } from '#sections/tags.js';
 import Study from './Study.jsx';
 import StudySection from './StudySection.astro';
@@ -22,7 +23,7 @@ Astro.locals.study = StudySection;
 
 <SiteLayout page={{ ...data, title: `Study: ${data.title}`, draft: true }} address={`/${page.id}`}>
   <main id="main">
-    <Content components={TAGS} />
+    <Content components={{ ...TAGS, Talks }} />
   </main>
   <Study client:only="react" page={{ theme, marks }} />
 </SiteLayout>
