@@ -1,0 +1,8 @@
+---
+import Between from './StudyBetween.astro';
+
+/** A part's name on an article's study page, and in it, over the words, what stands between it and the part before. */
+const { id } = Astro.props;
+---
+
+<h2 id={id} data-part="headings"><Between /><slot /></h2>
