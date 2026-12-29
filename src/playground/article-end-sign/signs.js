@@ -1,4 +1,4 @@
-import { clamp, noiseOf, ramp } from '#components/articles/ink/pigment.js';
+import { clamp, noiseOf, ramp } from '#components/ink/pigment.js';
 
 /* The small signs that close an article, each one touch or one movement of a brush full of ink (Painting.jsx). Sizes are those of the box, px. */
 

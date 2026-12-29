@@ -6,7 +6,7 @@ import { BoldLined } from '#components/articles/look/BoldLined.jsx';
 import { ENDS } from '#components/articles/look/ends.js';
 import { PARTS, PLAIN, SHEETED, designsOf } from '#components/articles/look/parts.js';
 import { QuoteMarkEdge } from '#components/articles/look/QuoteMarkEdge.jsx';
-import { QuoteSaffron } from '#components/articles/look/QuotePainting.jsx';
+import { QuoteSaffron } from '#components/QuotePainting.jsx';
 import { QUOTES } from '#components/articles/look/QuoteStroke.jsx';
 import { asksOf, setsAt } from '../looks/readySets.js';
 import { StartFolio, StartLetter } from './start/StartLetter.jsx';

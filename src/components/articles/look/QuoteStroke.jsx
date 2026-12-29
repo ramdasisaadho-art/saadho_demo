@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { BrushSign } from '#components/ink/BrushSign.jsx';
+import { Painted } from '#components/ink/Painted.jsx';
 import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
 import { BigStroke, nthOf } from '../ink/BigStroke.jsx';
-import { BrushSign } from '../ink/BrushSign.jsx';
-import { Painted } from '../ink/Painted.jsx';
 import './quote-stroke.css';
 import './quote-ways.css';
 

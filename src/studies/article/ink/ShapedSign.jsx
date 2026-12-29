@@ -1,5 +1,5 @@
 import { brushed, lineOf } from './brushed.js';
-import { InkMark } from '#components/articles/ink/InkMark.jsx';
+import { InkMark } from '#components/ink/InkMark.jsx';
 
 /** The way one touch goes, from its foot to where it is lifted, in shares of its width and height. */
 const TOUCHES = {

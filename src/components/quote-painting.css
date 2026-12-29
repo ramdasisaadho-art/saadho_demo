@@ -1,17 +1,19 @@
-/* A quotation on watercolour (QuotePainting.jsx) */
+/* A quotation on watercolour (QuotePainting.jsx). Its place may set:
+     --quote-bleed  how far the paint goes beyond the quotation's own box
+     --quote-out    how far that box goes beyond the column, or stays within it: a margin-inline */
 
 /* Let the picture reach into a wide margin, keeping room for headings
    that have already taken one side. Give the words the whole phone. */
 .quote-painting {
   --quotation-side: center;
   --says-at: var(--dur-quick);
-  --bleed: clamp(12px, 9vw - 34px, 84px);
+  --bleed: var(--quote-bleed, clamp(12px, 9vw - 34px, 84px));
   text-align: center;
 }
 
 /* (over a quotation's own, whichever sheet comes first) */
 .quotation.quote-painting {
-  margin-inline: clamp(-56px, calc((100% - 100vw + var(--aside, 0px)) / 2 + var(--gutter)), 0px);
+  margin-inline: var(--quote-out, clamp(-56px, calc((100% - 100vw + var(--aside, 0px)) / 2 + var(--gutter)), 0px));
 }
 
 .quote-painting > .quote-painting__mark {

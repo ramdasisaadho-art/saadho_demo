@@ -1,6 +1,6 @@
+import { InkMark } from '#components/ink/InkMark.jsx';
+import { handOf, noiseOf, ramp, wetOf } from '#components/ink/pigment.js';
 import { island } from '#lib/island.jsx';
-import { InkMark } from '../ink/InkMark.jsx';
-import { handOf, noiseOf, ramp, wetOf } from '../ink/pigment.js';
 import { BetweenPlace } from './BetweenPlace.jsx';
 
 function wash(seed) {

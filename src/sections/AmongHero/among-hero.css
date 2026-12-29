@@ -99,11 +99,11 @@
   border-radius: var(--r-md);
 }
 
+/* The paint goes from the photograph's edge to that of the words beside it: one breadth with what is over it */
 .among-hero-why__last {
-  max-width: 17em;
-  margin: var(--section-y) auto 0;
-  color: var(--clay-600);
-  text-align: center;
+  --quote-bleed: clamp(40px, 6vw, 84px);
+  --quote-out: calc(0.7 * var(--quote-bleed)) var(--quote-bleed);
+  margin-top: var(--section-item-gap);
 }
 
 /* ---------- Two columns, where three would be too narrow for a face ---------- */
@@ -165,9 +165,10 @@
     margin-top: var(--section-title-gap);
   }
 
+  /* As in an article: over the whole of the phone */
   .among-hero-why__last {
-    margin-top: var(--section-item-gap);
-    text-align: left;
+    --quote-bleed: initial;
+    --quote-out: initial;
   }
 }
 

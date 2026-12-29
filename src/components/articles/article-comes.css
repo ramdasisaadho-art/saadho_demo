@@ -1,7 +1,7 @@
 /*
   How an article's text is painted as one scrolls down to it (ArticlePage.astro; components/arrive/arrives.js): a little ahead of the reader. The
   running text stays still. What waits says data-below, and script alone says so. The quotations, the strokes between the parts and behind bold
-  words have their own (ink/painted.css, look/BetweenPlace.jsx, brushed/).
+  words have their own (components/ink/painted.css, look/BetweenPlace.jsx, brushed/).
 */
 
 /* A part's name comes just after the stroke over it, from a little lower */

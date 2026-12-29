@@ -1,4 +1,4 @@
-import { InkMark } from '#components/articles/ink/InkMark.jsx';
+import { InkMark } from '#components/ink/InkMark.jsx';
 import { dry } from '#components/articles/look/BetweenDry.jsx';
 
 /** Every second one from right to left. */
