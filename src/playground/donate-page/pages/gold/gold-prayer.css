@@ -1,0 +1,59 @@
+/* The prayer (GoldPrayer.jsx) */
+.dana-gold-prayer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 50vw, 860px);
+  padding: var(--section-y) max(var(--gutter), (100vw - var(--container)) / 2);
+}
+
+/* It comes out of the paper towards the right */
+.dana-gold-prayer__photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 74%;
+  mask: linear-gradient(90deg, transparent, #000 46%);
+}
+
+.dana-gold-prayer__photo .photo {
+  display: block;
+}
+
+.dana-gold-prayer__words {
+  position: relative;
+  max-width: min(400px, 36vw);
+}
+
+.dana-gold-prayer__words h2 {
+  text-wrap: balance;
+}
+
+.dana-gold-prayer__text {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.dana-gold-prayer__button {
+  margin-top: var(--section-item-gap);
+}
+
+@media (max-width: 760px) {
+  .dana-gold-prayer {
+    display: block;
+    min-height: 0;
+    padding: 0 var(--gutter) calc(var(--section-y) + 40px);
+  }
+
+  .dana-gold-prayer__photo {
+    position: static;
+    width: auto;
+    height: 100vw;
+    margin-inline: calc(-1 * var(--gutter));
+    mask: linear-gradient(0deg, transparent, #000 34%);
+  }
+
+  .dana-gold-prayer__words {
+    max-width: none;
+  }
+}

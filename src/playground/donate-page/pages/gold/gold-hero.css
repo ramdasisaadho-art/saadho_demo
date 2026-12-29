@@ -1,0 +1,276 @@
+/* The first screen, over the photograph (GoldHero.jsx) */
+.dana-gold-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(100svh, 620px);
+  padding: calc(var(--nav-h) + 24px) var(--dana-gold-side) 26px;
+}
+
+/* At its foot the light goes down, so that the small photographs and their names stand clear of the gold. Browns, multiplied: a plain dark would
+   turn the gold to olive */
+.dana-gold-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 72% 0 -16svh;
+  mix-blend-mode: multiply;
+  background: linear-gradient(
+    white,
+    color-mix(in srgb, var(--pigment-umber) 70%, white) 24%,
+    color-mix(in srgb, var(--pigment-umber) 62%, black) 42%,
+    color-mix(in srgb, var(--pigment-umber) 62%, black) 60%,
+    color-mix(in srgb, var(--pigment-umber) 60%, white) 82%,
+    white
+  );
+}
+
+.dana-gold-hero__title span {
+  display: block;
+}
+
+.dana-gold-hero__slides {
+  display: grid;
+  max-width: 500px;
+  margin-top: 22px;
+}
+
+/* All in one place, so that nothing under them moves */
+.dana-gold-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(8px * var(--motion));
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    translate 0s linear var(--dur-quick),
+    visibility 0s linear var(--dur-quick);
+}
+
+.dana-gold-slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-tone) var(--dur-go),
+    translate var(--dur-slow) var(--ease) var(--dur-go),
+    visibility 0s linear var(--dur-go);
+}
+
+.dana-gold-slide__title {
+  color: var(--ochre);
+  text-wrap: balance;
+}
+
+.dana-gold-slide__line {
+  margin-top: var(--line-gap);
+  color: color-mix(in srgb, var(--on-dark) 86%, transparent);
+  text-wrap: pretty;
+}
+
+.dana-gold-slide__facts {
+  margin-top: 10px;
+  text-wrap: balance;
+}
+
+.dana-gold-slide__buttons {
+  margin-top: var(--section-flow-gap);
+}
+
+.dana-gold-hero__foot {
+  margin-top: 6px;
+}
+
+.dana-gold-hero__more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 26px;
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+}
+
+/* (its colours are clay, for paper) */
+.dana-gold-hero__swipe {
+  --clay-600: var(--on-dark);
+  --clay-700: var(--cream-light);
+}
+
+/* What one can give to, on the hairline the program pages' facts stand on: the chosen one is lit, and a line of gold lies over it */
+.dana-gold-hero__strip {
+  --dana-gold-gap: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--dana-gold-n), minmax(0, 1fr));
+  gap: var(--dana-gold-gap);
+  padding-top: 16px;
+}
+
+.dana-gold-hero__strip::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--ochre) 34%, transparent);
+}
+
+.dana-gold-hero__line {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: calc((100% - var(--dana-gold-gap) * (var(--dana-gold-n) - 1)) / var(--dana-gold-n));
+  height: 2px;
+  background: var(--ochre);
+  transform: translateX(calc(var(--dana-gold-on) * (100% + var(--dana-gold-gap))));
+  transition: transform var(--unfold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dana-gold-hero__line {
+    transition: none;
+  }
+}
+
+.dana-gold-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 60px;
+  border-radius: 4px;
+  text-align: left;
+  color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.dana-gold-pick:focus-visible {
+  outline-offset: 5px;
+}
+
+.dana-gold-pick__photo {
+  flex: none;
+  width: 88px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: transform var(--dur-release) var(--ease);
+}
+
+.dana-gold-pick:active .dana-gold-pick__photo {
+  transform: scale(calc(1 - 0.04 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.dana-gold-pick .photo {
+  display: block;
+  filter: brightness(0.66) saturate(0.75);
+  transition: filter var(--dur-slow) var(--ease-tone);
+}
+
+.dana-gold-pick__name {
+  text-wrap: balance;
+}
+
+.dana-gold-pick[aria-current] {
+  color: var(--on-dark);
+}
+
+.dana-gold-pick[aria-current] .photo {
+  filter: none;
+}
+
+@media (hover: hover) {
+  .dana-gold-pick:hover {
+    color: var(--on-dark);
+  }
+
+  .dana-gold-pick:hover .photo {
+    filter: none;
+  }
+}
+
+/* No room for the names beside their photographs */
+@media (max-width: 1040px) {
+  .dana-gold-pick {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* A phone: the hand above, the words under it, the small photographs in a row without their names (they are read out) */
+@media (max-width: 760px) {
+  .dana-gold-hero {
+    min-height: max(100svh, 600px);
+    padding-bottom: 14px;
+  }
+
+  .dana-gold-hero::before {
+    inset: 12% 0 -34svh;
+    background: linear-gradient(
+      white,
+      color-mix(in srgb, var(--pigment-umber) 86%, white) 20%,
+      color-mix(in srgb, var(--pigment-umber) 52%, black) 42%,
+      color-mix(in srgb, var(--pigment-umber) 36%, black) 64%,
+      color-mix(in srgb, var(--pigment-umber) 70%, white) 84%,
+      white
+    );
+  }
+
+  .dana-gold-hero__slides {
+    margin-top: 14px;
+  }
+
+  .dana-gold-slide__line {
+    margin-top: 6px;
+  }
+
+  .dana-gold-slide__facts {
+    margin-top: 6px;
+  }
+
+  .dana-gold-slide__buttons {
+    margin-top: 16px;
+  }
+
+  .dana-gold-hero__foot {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 14px;
+  }
+
+  .dana-gold-hero__more {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+
+  /* Beside "Know more", at the finger's side */
+  .dana-gold-hero__swipe {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 2px);
+  }
+
+  .dana-gold-hero__strip {
+    --dana-gold-gap: 10px;
+    padding-top: 12px;
+  }
+
+  .dana-gold-pick {
+    min-height: var(--tap);
+  }
+
+  .dana-gold-pick__photo {
+    width: 100%;
+    height: 52px;
+  }
+
+  .dana-gold-pick__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
