@@ -1,0 +1,36 @@
+/* Cold to warm: what is the page's own */
+
+/* The dark the photographs lie in goes from cold to warm as they do: the page's, and that of the part about the one who gives (warm-power.css) */
+@property --warm-ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --warm-back {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.warm {
+  /* A winter's, and the one that is left when it is warm */
+  --warm-cold: color-mix(in oklab, var(--bark-2), var(--on-dark-2) 5%);
+  --warm-lit: color-mix(in oklab, var(--shade), var(--pigment-umber) 20%);
+  /* Its going up to the sky, at the thank-you */
+  --warm-whole: 4.6s;
+  --warm-ground: var(--warm-cold);
+  overflow-x: clip;
+}
+
+.warm[data-given] {
+  --warm-ground: var(--warm-lit);
+  transition: --warm-ground var(--warm-whole) var(--ease-tone) 900ms;
+}
+
+/* The phone's bar stands over the page's foot (DanaBar) */
+@media (max-width: 1023px) {
+  .warm {
+    padding-bottom: 84px;
+  }
+}

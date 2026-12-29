@@ -1,0 +1,150 @@
+/* Winter Seva (MealWinter.jsx) */
+.meal-winter.program-section {
+  padding-top: var(--section-y-half);
+}
+
+/* After the streams the night comes up out of the dark they end in */
+:where(.page-part):has(.meal-streams) + :where(.page-part) .meal-winter.program-section {
+  --meet: 110px;
+  margin-top: calc(-1 * var(--meet));
+  padding-top: 0;
+}
+
+:where(.page-part):has(.meal-streams) + :where(.page-part) .meal-winter__night {
+  mask-image: linear-gradient(transparent, #000 var(--meet));
+}
+
+.meal-winter__night {
+  position: relative;
+  height: clamp(540px, 94svh, 680px);
+  overflow: hidden;
+  background: var(--night-painted);
+  color: var(--on-dark);
+}
+
+.meal-winter__night > .photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* The sky a little deeper, where the words are */
+.meal-winter__night::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 58%;
+  background: linear-gradient(color-mix(in srgb, var(--shade) 52%, transparent) 50%, transparent);
+}
+
+.meal-winter__sky {
+  position: absolute;
+  z-index: 1;
+  inset: calc(44px + 0.5 * var(--meet, 0px)) 0 auto;
+}
+
+.meal-winter__pill {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.meal-winter__title {
+  max-width: 11em;
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+  text-wrap: balance;
+}
+
+.meal-winter__low {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.meal-winter__words {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+
+.meal-winter__facts {
+  color: var(--ink);
+}
+
+.meal-winter .warm-buttons {
+  margin-top: 22px;
+}
+
+/* (here "Know More" has room on a phone as well) */
+.meal-winter .warm-buttons__more {
+  display: inline-flex;
+}
+
+.meal-winter__text {
+  margin-top: 22px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.meal-winter__card {
+  margin: 0;
+}
+
+.meal-winter__photo {
+  overflow: hidden;
+  aspect-ratio: 0.72;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+/* A yellow mark in the corner of the photograph stays outside */
+.meal-winter__card:nth-child(2) .photo {
+  scale: 1.05;
+  transform-origin: 100% 0;
+}
+
+.meal-winter__name {
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  /* A little into the page's margins */
+  .meal-winter__photo {
+    margin-inline: -12px 0;
+  }
+
+  .meal-winter__card:last-child > .meal-winter__photo {
+    margin-inline: 0 -12px;
+  }
+}
+
+@media (min-width: 861px) {
+  .meal-winter__night {
+    --down: 51%;
+    height: clamp(600px, 58vw, 900px);
+  }
+
+  .meal-winter__sky {
+    inset-block: calc(clamp(56px, 6vw, 96px) + 0.5 * var(--meet, 0px)) auto;
+  }
+
+  /* The photographs as wide as their shapes ask, so both are one height */
+  .meal-winter__low {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.75fr) minmax(0, 1.05fr);
+    gap: clamp(20px, 2.4vw, 36px);
+    align-items: start;
+    margin-top: var(--section-y-half);
+  }
+
+  .meal-winter__words {
+    grid-column: auto;
+    margin: 0;
+    padding-right: 12px;
+  }
+
+  .meal-winter__photo {
+    aspect-ratio: 0.75;
+  }
+
+  .meal-winter__card:last-child > .meal-winter__photo {
+    aspect-ratio: 1.05;
+  }
+}

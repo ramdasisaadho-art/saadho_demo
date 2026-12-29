@@ -1,0 +1,48 @@
+/* What for, and how much (WarmOffering.jsx) */
+.warm-offering__tabs {
+  --tabs-gap: var(--form-row-gap);
+  --type-label-track: var(--type-label-track-tight);
+}
+
+.warm-offering__tabs > .tabs__list {
+  width: 100%;
+}
+
+/* (the longer of the two in two lines, not in three) */
+.warm-offering__tabs .tabs__tab {
+  padding-inline: 8px;
+}
+
+.warm-offering {
+  display: grid;
+  gap: var(--form-row-gap);
+}
+
+.warm-offering__rupee {
+  flex: none;
+  margin-right: 8px;
+  color: var(--ink-2);
+}
+
+.warm-offering__says,
+.warm-offering__note {
+  color: var(--ink-3);
+}
+
+/* Right under what it is about */
+.warm-offering__says {
+  margin-top: calc(var(--line-gap) - var(--form-row-gap));
+}
+
+.warm-offering__note {
+  margin-top: 10px;
+}
+
+.warm-offering__fault {
+  color: var(--clay-500);
+}
+
+.warm-offering__label {
+  margin-bottom: var(--line-gap);
+  color: var(--ink-2);
+}

@@ -1,0 +1,237 @@
+/* The first screen (WarmFirst.jsx) */
+.warm-first {
+  position: relative;
+  height: clamp(600px, 100svh, 920px);
+  background: var(--warm-ground);
+  color: var(--on-dark);
+  touch-action: pan-y pinch-zoom;
+}
+
+/* ---------- Where each photograph lies ----------
+   A phone: both faces and the hands over the words, 580 px of the file across the screen */
+.warm-first [data-key='winter'] {
+  --wide: max(104cqw, min(160.3cqw, 112cqh));
+  --left: calc(50cqw - 0.3785 * var(--wide));
+  --top: calc(-0.07 * var(--wide));
+  --fade-bottom: 0.3;
+}
+
+.warm-first [data-key='annadanam'] {
+  --wide: 130cqw;
+  --fade-bottom: 0.3;
+}
+
+.warm-first [data-key='ashram'] {
+  --wide: max(236cqw, 100cqh);
+  --left: calc(50cqw - 0.565 * var(--wide));
+  --top: calc(-0.05 * var(--wide));
+  --fade-bottom: 0.2;
+}
+
+.warm-first [data-key='monthly'] {
+  --wide: 112cqw;
+  --left: -6cqw;
+  --top: calc(-0.24 * var(--wide));
+  --fade-bottom: 0.16;
+}
+
+@media (min-width: 861px) {
+  .warm-first [data-key] {
+    --fade-left: 0.3;
+  }
+
+  .warm-first [data-key='winter'] {
+    --wide: max(116cqh, 58cqw);
+    --left: calc(43cqw - 0.04 * var(--wide));
+    --top: calc(-0.085 * var(--wide));
+  }
+
+  .warm-first [data-key='annadanam'] {
+    --wide: 61cqw;
+    --left: 39cqw;
+  }
+
+  .warm-first [data-key='ashram'] {
+    --wide: max(80cqw, 150cqh);
+    --left: calc(72cqw - 0.565 * var(--wide));
+    --top: 0px;
+  }
+
+  .warm-first [data-key='monthly'] {
+    --wide: 60cqw;
+    --left: 40cqw;
+    --top: calc(-0.36 * var(--wide));
+  }
+}
+
+/* ---------- The dark the words stand on ---------- */
+.warm-first__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(color-mix(in srgb, var(--warm-ground) 46%, transparent), transparent 18%),
+    linear-gradient(to top, var(--warm-ground) 14%, color-mix(in srgb, var(--warm-ground) 88%, transparent) 32%, color-mix(in srgb, var(--warm-ground) 46%, transparent) 43%, transparent 56%);
+  pointer-events: none;
+}
+
+@media (min-width: 861px) {
+  .warm-first__shade {
+    background:
+      linear-gradient(color-mix(in srgb, var(--warm-ground) 50%, transparent), transparent 20%),
+      linear-gradient(to right, color-mix(in srgb, var(--warm-ground) 72%, transparent) 26%, transparent 56%),
+      linear-gradient(to top, var(--warm-ground), transparent 26%);
+  }
+}
+
+/* ---------- The words ---------- */
+.warm-first__in {
+  position: absolute;
+  inset: auto 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 4px);
+}
+
+.warm-first__name {
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+}
+
+/* (it breaks after "Dāna:" and nowhere else) */
+.warm-first__name-rest {
+  display: inline-block;
+}
+
+.warm-first__slides {
+  position: relative;
+  margin-top: 6px;
+}
+
+/* They lie over one another: the words of one go before the next come */
+.warm-first__slide {
+  position: absolute;
+  inset: auto 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.warm-first__slide.is-on {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.warm-first__title {
+  color: var(--ochre);
+}
+
+.warm-first__line {
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+  text-wrap: pretty;
+}
+
+.warm-first .warm-buttons {
+  margin-top: 16px;
+}
+
+.warm-first .warm-buttons__more > span,
+.warm-first .swipe-button,
+.warm-first .swipe-button > span {
+  color: var(--on-dark);
+}
+
+.warm-first__note {
+  margin-top: 12px;
+  color: var(--on-dark-2);
+}
+
+.warm-first__turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--on-dark-2);
+}
+
+.warm-first__turn .carousel-controls__dots {
+  margin-left: -7px;
+}
+
+.warm-first__turn .row-dot.is-active {
+  color: var(--ochre);
+}
+
+@media (max-width: 860px) {
+  .warm-first {
+    height: clamp(560px, 100svh, 780px);
+  }
+
+  .warm-first__wide {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .warm-first__in {
+    inset: auto 0 clamp(36px, 7svh, 72px);
+  }
+
+  .warm-first__name {
+    /* (as large as it can be with the photograph beside it) */
+    --type-display-size: clamp(2.5rem, 4.4vw, 4.5rem);
+    max-width: 46vw;
+    font: var(--type-display-weight) var(--type-display-size) / var(--type-display-lh) var(--font-serif);
+    letter-spacing: var(--type-display-track);
+  }
+
+  .warm-first__slides {
+    max-width: min(25em, 38vw);
+    margin-top: 22px;
+  }
+
+  .warm-first__line {
+    margin-top: 8px;
+    font: var(--font-body);
+  }
+
+  .warm-first__facts {
+    margin-top: 12px;
+    color: var(--on-dark-2);
+  }
+
+  .warm-first .warm-buttons {
+    margin-top: 24px;
+  }
+
+  .warm-first__turn {
+    justify-content: flex-start;
+    gap: 22px;
+    margin-top: 14px;
+  }
+}
+
+/* Without script all that one can give to stands there, one under another */
+@media (scripting: none) {
+  .warm-first {
+    height: auto;
+    min-height: 100svh;
+    padding-top: 62svh;
+  }
+
+  .warm-first__in {
+    position: relative;
+    inset: auto;
+  }
+
+  .warm-first__slide {
+    position: static;
+    margin-top: 28px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .warm-first__turn {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+/* The first screen (warm/WarmFirst.jsx): where the picture of Winter Seva lies. The others are in warm-opening.css */
+.warm-first [data-key='packet'] {
+  --wide: 128cqw;
+  --left: calc(-0.02 * var(--wide));
+  --top: calc(-0.1 * var(--wide));
+  --fade-bottom: 0.34;
+}
+
+@media (min-width: 861px) {
+  .warm-first [data-key='packet'] {
+    --wide: max(64cqw, 112cqh);
+    --left: 41cqw;
+    --top: calc(-0.05 * var(--wide));
+    --fade-left: 0.12;
+    --fade-bottom: 0.26;
+  }
+}
+
+/* On the narrowest phones the name takes two lines: the pictures lie a little higher, and the paper begins sooner */
+@media (max-width: 374px) {
+  .warm-first [data-key='food'] {
+    --top: calc(-0.17 * var(--wide));
+  }
+
+  .warm-first--paper .warm-first__shade {
+    background: linear-gradient(to top, var(--warm-ground) 53%, color-mix(in srgb, var(--warm-ground) 80%, transparent) 58%, transparent 66%);
+  }
+}

@@ -1,0 +1,82 @@
+/*
+  A photograph in cold light that warmth goes through (WarmPicture.jsx). Where each photograph lies is said by whoever shows it, for its key:
+  --wide (its width), --left, --top. How softly it ends, in parts of itself: --fade-left, --fade-right, --fade-top, --fade-bottom.
+*/
+.warm-picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.warm-picture__photo {
+  position: absolute;
+  left: var(--left, 0);
+  top: var(--top, 0);
+  width: var(--wide, 100%);
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  mask-image:
+    linear-gradient(to right, transparent, #000 calc(var(--fade-left, 0) * 100%), #000 calc(100% - var(--fade-right, 0) * 100%), transparent),
+    linear-gradient(transparent, #000 calc(var(--fade-top, 0) * 100%), #000 calc(100% - var(--fade-bottom, 0) * 100%), transparent);
+  mask-composite: intersect;
+}
+
+.warm-picture__photo.is-on {
+  opacity: 1;
+}
+
+.warm-picture__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* The first picture it draws is the one that lies there; with reduced motion it is the warm one, and comes by its light */
+[data-state='drawn'] > .warm-picture__canvas {
+  opacity: 1;
+}
+
+[data-state='drawn'] > .warm-picture__photo {
+  opacity: 0;
+  transition: opacity 0s linear var(--dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-picture__canvas {
+    transition: opacity var(--dur-settle) var(--ease-tone);
+  }
+
+  [data-state='drawn'] > .warm-picture__photo {
+    transition: opacity 0s linear var(--dur-settle);
+  }
+}
+
+[data-state='plain'] > .warm-picture__photo {
+  transition: opacity var(--dur-bloom) var(--ease-tone);
+}
+
+/* ---------- One that has no cold picture of its own (pictures.js) stands there pale by a filter, until it is drawn ---------- */
+[data-state]:not([data-state='plain']) > .warm-picture__photo.is-plain-cold {
+  filter: grayscale(0.86) brightness(0.92) contrast(0.86);
+}
+
+[data-paper] {
+  background: var(--paper);
+}
+
+[data-paper][data-state]:not([data-state='plain']) > .warm-picture__photo {
+  filter: grayscale(1) contrast(0.72) brightness(1.35);
+  mix-blend-mode: multiply;
+}
+
+:is([data-paper], :has(> .is-plain-cold)) > .warm-picture__canvas {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+:is([data-paper], :has(> .is-plain-cold))[data-state='drawn'] > .warm-picture__photo {
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur);
+}

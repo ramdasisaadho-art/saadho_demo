@@ -1,0 +1,17 @@
+.warm-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 26px;
+}
+
+.warm-buttons__more {
+  min-height: var(--tap);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .warm-buttons__more {
+    display: none;
+  }
+}

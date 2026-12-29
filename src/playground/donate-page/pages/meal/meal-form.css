@@ -1,0 +1,147 @@
+/*
+  The giving on paper (warm/WarmForm.jsx, onPaper): the picture of what one gives to waits pale over the form, or beside it, and at the thank-you it fills
+  with colour. Here is where each picture lies in the sheet, and what on it is dark instead of light.
+*/
+#warm-form:has(.warm-form__picture--paper) {
+  --hp-signs: var(--ink-2);
+}
+
+#warm-form:has(.warm-form__picture--paper) .hp__close {
+  background: color-mix(in srgb, var(--paper-sheet) 72%, transparent);
+}
+
+.warm-form__picture.warm-form__picture--paper,
+.warm-form__picture--paper .warm-picture {
+  background: var(--paper-sheet);
+}
+
+/* ---------- On a phone, across the top ---------- */
+[data-place='band'] [data-key='food'] {
+  --wide: 104cqw;
+  --left: -2cqw;
+  --top: calc(-0.29 * var(--wide));
+  --fade-bottom: 0;
+}
+
+/* The folded hands, and no face over an amount */
+[data-place='band'] [data-key='hands'] {
+  --wide: 200cqw;
+  --left: calc(50cqw - 0.3 * var(--wide));
+  --top: calc(-0.36 * var(--wide));
+}
+
+[data-place='band'] [data-key='circle'] {
+  --wide: 104cqw;
+  --left: -2cqw;
+  --top: calc(-0.4 * var(--wide));
+}
+
+/* The hand that gives and those that take */
+[data-place='band'] [data-key='packet'] {
+  --wide: 150cqw;
+  --left: calc(50cqw - 0.6 * var(--wide));
+  --top: calc(-0.44 * var(--wide));
+}
+
+/* ---------- Beside the form: again the hands, and no face next to an amount ---------- */
+[data-place='beside'] [data-key='food'] {
+  --wide: calc(1.5 * var(--pane));
+  --left: calc(-0.12 * var(--pane));
+}
+
+[data-place='beside'] [data-key='hands'] {
+  --wide: calc(4.2 * var(--pane));
+  --left: calc(0.5 * var(--pane) - 0.3 * var(--wide));
+  --top: calc(-0.33 * var(--wide));
+}
+
+[data-place='beside'] [data-key='circle'] {
+  --wide: calc(1.9 * var(--pane));
+  --left: calc(0.5 * var(--pane) - 0.42 * var(--wide));
+  --top: calc(-0.4 * var(--wide));
+}
+
+[data-place='beside'] [data-key='packet'] {
+  --wide: calc(2.2 * var(--pane));
+  --left: calc(0.5 * var(--pane) - 0.62 * var(--wide));
+  --top: calc(-0.31 * var(--wide));
+}
+
+/* ---------- Over the whole sheet at the thank-you: all of the picture. On a phone… ---------- */
+[data-place='whole'] [data-key='food'] {
+  --wide: calc(1.08 * var(--pane));
+  --left: calc(-0.02 * var(--pane));
+  --top: calc(-0.06 * var(--wide));
+}
+
+[data-place='whole'] [data-key='hands'] {
+  --wide: calc(2.36 * var(--pane));
+  --left: calc(0.5 * var(--pane) - 0.308 * var(--wide));
+  --top: calc(-0.15 * var(--wide));
+  --fade-bottom: 0.4;
+}
+
+[data-place='whole'] [data-key='circle'] {
+  --wide: calc(1.14 * var(--pane));
+  --left: calc(-0.07 * var(--pane));
+}
+
+[data-place='whole'] [data-key='packet'] {
+  --wide: calc(1.16 * var(--pane));
+  --left: calc(-0.06 * var(--pane));
+  --top: calc(-0.08 * var(--wide));
+}
+
+/* …and on a laptop, at the right of the words */
+[data-place='wide'] :is([data-key='food'], [data-key='circle'], [data-key='packet'], [data-key='hands']) {
+  --wide: max(62cqw, 100cqh);
+  --left: calc(100cqw - var(--wide));
+  --top: 0px;
+  --fade-left: 0.24;
+  --fade-bottom: 0.22;
+}
+
+[data-place='wide'] [data-key='circle'] {
+  --top: calc(-0.03 * var(--wide));
+}
+
+[data-place='wide'] [data-key='packet'] {
+  --wide: 80cqw;
+  --left: 35cqw;
+  --top: calc(-0.08 * var(--wide));
+  --fade-left: 0.1;
+}
+
+[data-place='wide'] [data-key='hands'] {
+  --wide: max(96cqw, 130cqh);
+  --left: calc(70cqw - 0.29 * var(--wide));
+  --top: calc(-0.12 * var(--wide));
+}
+
+/* ---------- The paper the thanks stand on ---------- */
+.warm-form__picture--paper .warm-form__shade {
+  background: linear-gradient(to top, var(--paper-sheet) 40%, color-mix(in srgb, var(--paper-sheet) 78%, transparent) 47%, transparent 58%);
+}
+
+.warm-form__picture--paper[data-place='wide'] .warm-form__shade {
+  background: linear-gradient(to right, var(--paper-sheet) 34%, transparent 52%);
+}
+
+
+#warm-form:has(.warm-form__picture--paper) .warm-form__thanks {
+  color: var(--ink-2);
+}
+
+#warm-form:has(.warm-form__picture--paper) .warm-form__title {
+  color: var(--ink);
+}
+
+#warm-form:has(.warm-form__picture--paper) .warm-form__cause {
+  color: var(--clay-600);
+}
+
+@media (min-width: 861px) {
+  #warm-form:has(.warm-form__picture--paper) :is(.warm-form__title, .warm-form__text) {
+    max-width: 38%;
+  }
+}
