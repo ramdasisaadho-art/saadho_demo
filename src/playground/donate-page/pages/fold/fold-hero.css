@@ -1,0 +1,205 @@
+/* The first screen (FoldHero.jsx) */
+.fold-hero {
+  padding: var(--nav-h) 0 var(--section-y-half);
+  overflow-x: clip;
+}
+
+.fold-hero__in {
+  display: grid;
+  grid-template:
+    'row' auto
+    'ways' auto
+    'letter' auto
+    'words' auto
+    'note' auto / minmax(0, 1fr);
+}
+
+/* ---------- The photographs ---------- */
+
+.fold-hero__row {
+  grid-area: row;
+  display: flex;
+  height: clamp(208px, 58vw, 340px);
+  margin-inline: calc(var(--gutter) * -1);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.fold-hero__row:focus-visible {
+  outline-offset: -4px;
+  border-radius: 0;
+}
+
+.fold-hero__slide {
+  position: relative;
+  flex: none;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.fold-hero__photo {
+  height: 100%;
+}
+
+/* A phone: the name lies on its photograph, in a soft shade */
+.fold-hero__on {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 72px var(--gutter) 14px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--shade) 34%, transparent) 45%, color-mix(in srgb, var(--shade) 66%, transparent));
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+  text-wrap: balance;
+}
+
+/* ---------- Swipe, and a dot for each ---------- */
+
+.fold-hero__ways {
+  grid-area: ways;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+
+.fold-hero__dots {
+  display: flex;
+  margin-right: -9px;
+}
+
+.fold-hero__dot {
+  display: grid;
+  place-items: center;
+  height: var(--tap);
+  padding-inline: 5px;
+}
+
+.fold-hero__dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+  transition:
+    width var(--dur-release) var(--ease),
+    background-color var(--dur) var(--ease-tone);
+}
+
+.fold-hero__dot[aria-current]::before {
+  width: 24px;
+  background: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .fold-hero__dot:not([aria-current]):hover::before {
+    background: var(--clay-300);
+  }
+}
+
+.fold-hero .fold-letter {
+  grid-area: letter;
+}
+
+/* ---------- The words of each ---------- */
+
+/* All in one place, one of them seen: the page keeps its height from slide to slide */
+.fold-hero__words {
+  grid-area: words;
+  display: grid;
+  margin-top: var(--section-item-gap);
+}
+
+.fold-hero__said {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.fold-hero__said.is-on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-go);
+}
+
+.fold-hero__line {
+  color: var(--ink-2);
+}
+
+.fold-hero__facts {
+  margin-top: var(--section-text-gap);
+}
+
+.fold-hero__more {
+  margin-top: var(--line-gap);
+}
+
+.fold-hero__note {
+  grid-area: note;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-3);
+}
+
+@media (max-width: 899px) {
+  /* It is on the photograph; a screen reader has it here */
+  .fold-hero__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 900px) {
+  .fold-hero__in {
+    --fold-over: 76px;
+    --fold-gap: 44px;
+    grid-template:
+      'letter row' auto
+      'letter ways' auto
+      'letter words' 1fr
+      'letter note' auto / 384px minmax(0, 1fr);
+    column-gap: var(--fold-gap);
+  }
+
+  .fold-hero .fold-letter {
+    align-self: start;
+    z-index: 1;
+    margin-top: 20px;
+  }
+
+  /* From under the letter to the screen's edge */
+  .fold-hero__row {
+    height: clamp(320px, 31vw, 420px);
+    margin-left: calc(-1 * (var(--fold-gap) + var(--fold-over)));
+    margin-right: calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2));
+  }
+
+  .fold-hero__on {
+    display: none;
+  }
+
+  .fold-hero__ways {
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .fold-hero__words {
+    margin-top: 6px;
+  }
+
+  .fold-hero__title {
+    margin-bottom: var(--section-text-gap);
+    text-wrap: balance;
+  }
+
+  .fold-hero__note {
+    margin-top: var(--section-text-gap);
+  }
+}

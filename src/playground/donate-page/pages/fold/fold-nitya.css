@@ -1,0 +1,43 @@
+/* Every month (FoldNitya.jsx) */
+.program-section.fold-nitya {
+  isolation: isolate;
+  overflow: clip;
+  background: var(--night-painted);
+}
+
+.fold-nitya__photo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 440px;
+  background: none;
+  mask-image: linear-gradient(#000 50%, transparent);
+}
+
+.fold-nitya__words {
+  margin-top: 250px;
+}
+
+.fold-nitya__head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.fold-nitya__text {
+  margin-block: var(--section-flow-gap) var(--cta-gap-above);
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 900px) {
+  /* Over the right two thirds, melting into the dark towards the words and at its foot */
+  .fold-nitya__photo {
+    inset: 0 0 0 34%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 46%), linear-gradient(#000 72%, transparent);
+    mask-composite: intersect;
+  }
+
+  .fold-nitya__words {
+    max-width: 460px;
+    margin-top: 0;
+  }
+}

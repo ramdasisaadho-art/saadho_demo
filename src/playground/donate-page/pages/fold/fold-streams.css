@@ -1,0 +1,78 @@
+/* The two streams (FoldStreams.jsx): the section's own colours are the page's */
+.fold-streams {
+  --section-ink: var(--ink);
+  --section-ink-2: var(--ink-2);
+  --section-accent: var(--clay-600);
+  padding-bottom: var(--section-y);
+  scroll-margin-top: var(--nav-h);
+}
+
+.fold-streams__photo {
+  height: clamp(300px, 44vw, 560px);
+}
+
+.fold-streams__card {
+  margin: -70px -8px 0;
+}
+
+.fold-streams__head {
+  padding: 36px 24px 32px;
+}
+
+.fold-streams__title {
+  margin-bottom: 0;
+}
+
+.fold-streams__stream {
+  padding: 30px 24px 36px;
+}
+
+.fold-streams__name {
+  color: var(--clay-600);
+}
+
+.fold-streams__items {
+  display: grid;
+  gap: var(--section-flow-gap);
+  margin-top: var(--section-flow-gap);
+}
+
+.fold-streams__text {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 900px) {
+  .fold-streams__card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 960px;
+    margin: -170px auto 0;
+  }
+
+  .fold-streams__head {
+    grid-column: 1 / -1;
+    padding: 52px 64px 40px;
+  }
+
+  .fold-streams__stream {
+    padding: 8px 52px 60px;
+  }
+
+  /* One crease, between the two streams. It begins under the head: no word lies on it */
+  .fold-streams__card .fold-panel__paper {
+    background: var(--paper-sheet);
+  }
+
+  .fold-streams__stream .fold-panel__paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent max(40%, 100% - 110px), color-mix(in srgb, var(--pigment-umber) 9%, transparent));
+    mask-image: linear-gradient(transparent, #000 120px);
+  }
+
+  .fold-streams__stream:last-child .fold-panel__paper::before {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.85), transparent 28px);
+  }
+}

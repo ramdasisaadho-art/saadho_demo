@@ -1,0 +1,16 @@
+/* The five emblems over the gallery's title (FoldFires.jsx), lit one after another */
+.fold-fires__five {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3.4vw, 34px);
+}
+
+.fold-fires__emblem {
+  width: clamp(46px, 13vw, 62px);
+  color: var(--ink);
+}
+
+.fold-fires__emblem--1 { --delay: 120ms; }
+.fold-fires__emblem--2 { --delay: 240ms; }
+.fold-fires__emblem--3 { --delay: 360ms; }
+.fold-fires__emblem--4 { --delay: 480ms; }

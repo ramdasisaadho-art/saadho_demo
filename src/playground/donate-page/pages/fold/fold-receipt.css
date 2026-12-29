@@ -1,0 +1,32 @@
+/* The receipt (FoldReceipt.jsx) */
+.fold-receipt {
+  position: relative;
+}
+
+.fold-receipt__fault,
+.fold-receipt__why.is-fault {
+  color: var(--clay-500);
+}
+
+.fold-receipt__asked {
+  margin-top: 12px;
+}
+
+.fold-receipt__why {
+  margin-top: 8px;
+  color: var(--ink-3);
+}
+
+/* It grows with what is written on it */
+.fold-receipt__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 96px;
+  padding: 8px 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}

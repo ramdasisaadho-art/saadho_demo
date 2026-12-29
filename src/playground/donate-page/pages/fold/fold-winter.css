@@ -1,0 +1,89 @@
+/* The campaign (FoldWinter.jsx) */
+.fold-winter {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.fold-winter__pill {
+  width: fit-content;
+  margin-bottom: var(--section-title-gap);
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--ochre-soft);
+  color: var(--clay-700);
+}
+
+.fold-winter__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+.fold-winter__calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: var(--cta-gap-above);
+}
+
+.fold-winter__picture {
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.fold-winter__photo {
+  height: clamp(280px, 66vw, 430px);
+}
+
+/* Two slips of paper on the foot of the photograph */
+.fold-winter__slips {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: -38px var(--gutter) 0;
+}
+
+.fold-winter__slip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+  min-height: 76px;
+  padding: 10px 14px;
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-card-lift);
+  text-align: center;
+}
+
+.fold-winter__drawing {
+  flex: none;
+  width: 42px;
+  color: var(--clay-600);
+}
+
+@media (max-width: 460px) {
+  .fold-winter__slip {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 900px) {
+  .fold-winter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 60px;
+  }
+
+  .fold-winter__picture {
+    margin-inline: 0;
+  }
+
+  .fold-winter__photo {
+    border-radius: var(--r-md);
+  }
+
+  .fold-winter__slips {
+    margin-inline: 28px;
+  }
+}

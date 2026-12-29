@@ -1,0 +1,14 @@
+/* The prayer (FoldPrayer.jsx) */
+.fold-prayer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fold-prayer__letter {
+  margin-bottom: var(--section-head-gap);
+}
+
+.fold-prayer__head {
+  margin-bottom: var(--cta-gap-above);
+}
