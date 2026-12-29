@@ -1,7 +1,12 @@
 import { useEffect, useId, useRef } from 'react';
 import { Button } from '#components/Button.jsx';
 import { PersonFields } from '#forms/fields/PersonFields.jsx';
+import { DanaBar } from '../../given/DanaBar.jsx';
+import { Facts } from '../../given/Facts.jsx';
 import { rupees } from '../../given/giving.js';
+import { SwipeButton } from '../../given/SwipeButton.jsx';
+import { WinterCap } from '../../given/WinterCap.jsx';
+import { WinterSocks } from '../../given/WinterSocks.jsx';
 import { useGift } from '../../given/useGift.js';
 import './plain.css';
 
@@ -11,26 +16,35 @@ export default function Plain({ words, giving }) {
   const gift = useGift(giving);
   const id = useId();
   const formRef = useRef(null);
+  const first = useRef(null);
+  const lastOne = useRef(null);
+  const slideAt = useRef(0);
+  // "Swipe →" brings the next slide; the bare page has them all, one under another, so it goes to it
+  const swipe = () => {
+    slideAt.current = (slideAt.current + 1) % hero.slides.length;
+    document.getElementById(`${id}-slide-${slideAt.current}`)?.scrollIntoView({ behavior: 'instant', block: 'center' });
+  };
   const press = (button) => {
     gift.start(button.gift);
     formRef.current?.scrollIntoView({ behavior: 'instant' });
   };
-  const buttons = (list) => list.map((button) => <GiftButton key={button.label} button={button} onGift={press} />);
+  // `ref` goes to the first button of the list
+  const buttons = (list, ref) => list.map((button, i) => <GiftButton key={button.label} button={button} onGift={press} buttonRef={i === 0 ? ref : undefined} />);
 
   return (
     <main className="donate-plain container">
       <section className="donate-plain__part">
-        <p className="t-label">{hero.hint}</p>
+        <SwipeButton label={hero.hint} onClick={swipe} />
         <ul className="donate-plain__list">
-          {hero.slides.map((slide) => (
-            <li key={slide.key}>
+          {hero.slides.map((slide, at) => (
+            <li key={slide.key} id={`${id}-slide-${at}`}>
               <h2 className="t-title">{slide.title}</h2>
               <p className="t-lede">{slide.line}</p>
               {slide.lineOr && <p className="t-lede">{slide.lineOr}</p>}
               {slide.last && <p className="t-body">{slide.last}</p>}
-              {slide.facts && <Facts facts={slide.facts} />}
+              {slide.facts && <Facts facts={slide.facts} className="t-body-s" />}
               <p>
-                {buttons(slide.buttons)}
+                {buttons(slide.buttons, at === 0 ? first : undefined)}
               </p>
             </li>
           ))}
@@ -81,11 +95,14 @@ export default function Plain({ words, giving }) {
           <h2 className="t-title">{winter.heading}</h2>
           <p className="t-body">{winter.text}</p>
           <ul className="donate-plain__list">
-            {winter.cards.map((card) => (
-              <li key={card} className="t-heading-s">{card}</li>
+            {winter.cards.map((card, i) => (
+              <li key={card} className="t-heading-s donate-plain__card">
+                {i === 0 ? <WinterCap className="donate-plain__drawing" /> : <WinterSocks className="donate-plain__drawing" />}
+                {card}
+              </li>
             ))}
           </ul>
-          <Facts facts={winter.facts} />
+          <Facts facts={winter.facts} className="t-body-s" />
           <p>
             {buttons(winter.buttons)}
           </p>
@@ -108,7 +125,7 @@ export default function Plain({ words, giving }) {
       <section className="donate-plain__part">
         <h2 className="t-title">{prayer.heading}</h2>
         <p className="t-body">{prayer.text}</p>
-        {buttons([prayer.button])}
+        {buttons([prayer.button], lastOne)}
       </section>
 
       <section className="donate-plain__part">
@@ -125,16 +142,16 @@ export default function Plain({ words, giving }) {
         <h2 className="t-title">{form.heading}</h2>
         {gift.isDone ? <Thanks gift={gift} form={form} /> : <BareForm gift={gift} form={form} id={id} />}
       </section>
+
+      <DanaBar bar={bar} onGift={press} after={first} last={lastOne} />
     </main>
   );
 }
 
 /** A button of the page's words: it opens the giving, or leads away. */
-function GiftButton({ button, onGift }) {
-  return button.gift ? <Button onClick={() => onGift(button)}>{button.label}</Button> : <Button href={button.to}>{button.label}</Button>;
+function GiftButton({ button, onGift, buttonRef }) {
+  return button.gift ? <Button ref={buttonRef} onClick={() => onGift(button)}>{button.label}</Button> : <Button href={button.to}>{button.label}</Button>;
 }
-
-const Facts = ({ facts }) => <p className="t-body-s">{facts.join(' · ')}</p>;
 
 const Quoted = ({ quote }) => (
   <p className="t-body">
