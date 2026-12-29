@@ -1,0 +1,62 @@
+/* How seva transforms you (RiverTransforms.jsx) */
+.seva-river-transforms__sides {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.seva-river-transforms__list {
+  display: grid;
+  gap: calc(var(--section-item-gap) * 1.25) clamp(32px, 4vw, 48px);
+}
+
+.seva-river-transforms__drop {
+  height: 14px;
+  width: auto;
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-river-transforms__text {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.seva-river-transforms__talk {
+  max-width: 34rem;
+}
+
+.seva-river-transforms__video {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.seva-river-transforms__watch {
+  margin: var(--section-title-gap) 0 var(--line-gap);
+  color: var(--clay-600);
+}
+
+.seva-river-transforms__link {
+  transition: color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .seva-river-transforms__link:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (min-width: 540px) {
+  .seva-river-transforms__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .seva-river-transforms__sides {
+    grid-template-columns: 7fr 4fr;
+    align-items: end;
+    gap: clamp(48px, 6vw, 80px);
+  }
+}

@@ -1,0 +1,64 @@
+/* How the roles are narrowed (RiverFilter.jsx). The paper that grows out of the word is sections/parts/list/find/quiet-ways.css */
+.seva-river-filter {
+  /* (stroked-word.css) */
+  --word-gap: 24px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.seva-river-filter--line {
+  justify-content: center;
+}
+
+.seva-river-filter__words {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-inline: calc(var(--word-gap) / -2);
+}
+
+.seva-river-filter__word {
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: calc(var(--word-gap) / 2);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.seva-river-filter__count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-on > .seva-river-filter__word,
+.seva-river-filter__one.is-on {
+  color: var(--clay-600);
+}
+
+.seva-river-filter__paper {
+  gap: 0;
+}
+
+.seva-river-filter__one {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: var(--tap);
+  padding-block: 9px;
+  color: var(--ink-2);
+  text-align: left;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+@media (hover: hover) {
+  .seva-river-filter__word:hover,
+  .seva-river-filter__one:hover {
+    color: var(--clay-600);
+  }
+}

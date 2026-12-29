@@ -1,0 +1,68 @@
+/* Tan, man, dhan (RiverWays.jsx) */
+.seva-river-ways__sides {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.seva-river-ways__plate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.seva-river-ways__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.seva-river-ways__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.seva-river-ways__way {
+  display: grid;
+  /* The names are as wide as their letters are large */
+  grid-template-columns: calc(var(--type-title-size) * 2.9) 1fr;
+  align-items: baseline;
+  padding-block: var(--section-flow-gap);
+  border-top: 1px solid var(--line);
+}
+
+.seva-river-ways__name {
+  color: var(--clay-600);
+}
+
+.seva-river-ways__text {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.seva-river-ways__link {
+  min-height: var(--tap);
+  align-items: center;
+  margin-bottom: calc(-1 * var(--line-gap));
+}
+
+.seva-river-ways__call {
+  display: flex;
+  margin-top: var(--line-gap);
+}
+
+@media (min-width: 640px) {
+  .seva-river-ways__plate {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 900px) {
+  .seva-river-ways__sides {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(48px, 6vw, 80px);
+  }
+
+  .seva-river-ways__plate {
+    aspect-ratio: auto;
+  }
+}

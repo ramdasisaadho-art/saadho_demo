@@ -1,0 +1,61 @@
+/* The first screen of "The river" (RiverHero.jsx) */
+.seva-river-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  /* On a phone the words lie at the foot, over the bottom bar, and the spring over them */
+  padding-block: calc(var(--nav-h) + 40svh) calc(var(--tabbar-h) + var(--section-item-gap));
+}
+
+.seva-river-hero__words {
+  --clear: 74%;
+  --clear-out: -16% -24% -18%;
+  max-width: 34rem;
+}
+
+.seva-river-hero__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-river-hero__name {
+  max-width: 7.2em;
+}
+
+.seva-river-hero__line {
+  max-width: 24em;
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+.seva-river-hero__call {
+  display: flex;
+  margin-top: var(--cta-gap-above);
+}
+
+.seva-river-hero__wash {
+  --at: 60% 40%;
+  --fades: linear-gradient(#000 52%, rgb(0 0 0 / 0.86) 62%, rgb(0 0 0 / 0.45) 78%, rgb(0 0 0 / 0.1) 92%, transparent);
+  top: -6%;
+  right: -34%;
+  width: 190%;
+  height: 84%;
+}
+
+@media (min-width: 800px) {
+  .seva-river-hero {
+    align-items: center;
+    padding-block: calc(var(--nav-h) + 24px) var(--section-y-half);
+  }
+
+  .seva-river-hero__wash {
+    --at: 50% 50%;
+    --fades: linear-gradient(#000 66%, rgb(0 0 0 / 0.86) 73%, rgb(0 0 0 / 0.45) 84%, rgb(0 0 0 / 0.1) 95%, transparent);
+    top: 0;
+    right: auto;
+    left: -3%;
+    width: 122%;
+    height: 118%;
+  }
+}

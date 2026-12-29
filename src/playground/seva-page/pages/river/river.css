@@ -1,0 +1,32 @@
+/* The page "The river" (River.jsx): one sheet of the page's own paper, with nothing on it that has an edge of its own. The three
+   watercolours lie at the bottom of this sheet, under all words, whichever section they are painted in. */
+.seva-river {
+  position: relative;
+  isolation: isolate;
+  /* The paintings run out over the page's edges */
+  overflow-x: clip;
+}
+
+/* Where the paint would be in the way of words, it gives way: the paper comes through round them, with no edge.
+   --clear: how much of it, at the most */
+.seva-river-clear {
+  position: relative;
+  isolation: isolate;
+}
+
+.seva-river-clear::before {
+  --there: color-mix(in srgb, var(--paper) var(--clear, 80%), transparent);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--clear-out, -22% -20%);
+  background: radial-gradient(
+    closest-side,
+    var(--there) 34%,
+    color-mix(in srgb, var(--there) 78%, transparent) 52%,
+    color-mix(in srgb, var(--there) 38%, transparent) 72%,
+    color-mix(in srgb, var(--there) 10%, transparent) 90%,
+    transparent
+  );
+  pointer-events: none;
+}
