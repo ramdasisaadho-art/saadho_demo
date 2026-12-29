@@ -1,0 +1,19 @@
+/* What one weighs a role by (BetweenFacts.jsx) */
+.seva-between-facts {
+  color: var(--ink-2);
+}
+
+.seva-between-tag {
+  width: fit-content;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.seva-between-tag--stipend {
+  border-color: transparent;
+  background: var(--ochre-soft);
+  color: var(--ink);
+}

@@ -1,0 +1,267 @@
+/* How seva transforms you: six names with a photograph in each (BetweenNames.jsx) */
+.seva-between-names__list {
+  /* The names in both their states: large, and so that "Come closer" has room beside its photograph */
+  --type-display-size: min(2.5rem + 32 * var(--type-grow), 5.1vw, 4.4rem);
+  --wide: clamp(280px, 30vw, 380px);
+}
+
+.seva-between-name + .seva-between-name {
+  margin-top: 18px;
+}
+
+.seva-between-name__line {
+  color: var(--ink);
+  text-align: center;
+  text-wrap: initial;
+}
+
+.seva-between-name__press {
+  max-width: 100%;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+
+.seva-between-name__first,
+.seva-between-name__second {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* The words lie over every photograph on its way */
+.seva-between-name__word {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.seva-between-name__photo {
+  --shape: 1.6226;
+  display: inline-block;
+  width: 1.72em;
+  height: 1.06em;
+  margin-inline: 0.02em;
+  border-radius: var(--r-sm);
+  vertical-align: middle;
+}
+
+.seva-between-name__text {
+  display: none;
+  color: var(--ink-2);
+}
+
+.is-open > .seva-between-name__text {
+  display: block;
+}
+
+@media (hover: hover) {
+  .seva-between-name:not(.is-open) .seva-between-name__press:hover .seva-between-name__word {
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- Open, on a wide screen: the photograph in the middle, the name's halves at its two sides, the second one lower ---------- */
+@media (min-width: 1000px) {
+  .seva-between-name.is-open:not(.seva-between-name--film) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--wide) minmax(0, 1fr);
+    /* The second half stands with its foot at 46% of the photograph */
+    grid-template-rows: calc(var(--wide) * 1.25 * 0.46) minmax(calc(var(--wide) * 1.25 * 0.54), auto);
+    column-gap: 32px;
+    margin-block: 28px 44px;
+  }
+
+  .is-open:not(.seva-between-name--film) > .seva-between-name__line,
+  .is-open:not(.seva-between-name--film) .seva-between-name__press {
+    display: grid;
+    grid-area: 1 / 1 / 3 / 4;
+    grid-template: subgrid / subgrid;
+    text-align: left;
+  }
+
+  .is-open:not(.seva-between-name--film) .seva-between-name__first {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+  }
+
+  .is-open:not(.seva-between-name--film) .seva-between-name__photo {
+    --shape: 0.8;
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: start;
+    width: auto;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    border-radius: var(--r-md);
+  }
+
+  .is-open:not(.seva-between-name--film) .seva-between-name__second {
+    grid-area: 1 / 3;
+    align-self: end;
+  }
+
+  .is-open > .seva-between-name__text {
+    position: relative;
+    grid-area: 2 / 3;
+    align-self: start;
+    padding-top: 18px;
+  }
+}
+
+/* ---------- …and on a narrow one: one under another ---------- */
+@media (max-width: 999px) {
+  .seva-between-names__list {
+    --type-display-size: clamp(1.9rem, 8.7vw, 3.4rem);
+    --type-display-lh: 1.22;
+  }
+
+  .seva-between-name__line {
+    text-align: left;
+  }
+
+  .seva-between-name.is-open:not(.seva-between-name--film) {
+    margin-block: 24px 36px;
+  }
+
+  .is-open:not(.seva-between-name--film) .seva-between-name__press {
+    display: grid;
+    row-gap: 10px;
+    width: 100%;
+  }
+
+  .is-open:not(.seva-between-name--film) .seva-between-name__photo {
+    --shape: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    border-radius: var(--r-md);
+  }
+
+  .is-open:not(.seva-between-name--film) .seva-between-name__second {
+    justify-self: end;
+  }
+
+  .is-open > .seva-between-name__text {
+    padding-top: 12px;
+  }
+}
+
+/* ---------- The video: its line is smaller; open, its halves stand over the film and under it ---------- */
+.seva-between-name--film {
+  margin-top: 56px;
+}
+
+.seva-between-name + .seva-between-name--film {
+  margin-top: 56px;
+}
+
+.seva-between-name__watch {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+  text-align: center;
+}
+
+.seva-between-name--film .seva-between-name__photo {
+  --shape: 1.7778;
+  width: 2.9em;
+  height: calc(2.9em / var(--shape));
+}
+
+.seva-between-name__sign {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--shade) 26%, transparent);
+  color: var(--cream-light);
+}
+
+.seva-between-name__sign > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.seva-between-name__photo[data-moves] > .seva-between-name__sign,
+.is-open .seva-between-name__sign {
+  visibility: hidden;
+}
+
+.seva-between-name__film {
+  display: none;
+}
+
+.seva-between-name--film.is-open {
+  display: grid;
+  grid-template: auto auto auto auto / minmax(0, 1fr);
+  row-gap: 0;
+  width: min(100%, 47rem);
+  margin-inline: auto;
+}
+
+.seva-between-name--film.is-open > .seva-between-name__line {
+  display: grid;
+  grid-area: 2 / 1 / 5 / 2;
+  grid-template-rows: subgrid;
+}
+
+.seva-between-name--film.is-open .seva-between-name__press {
+  display: grid;
+  grid-area: 1 / 1 / 4 / 2;
+  grid-template-rows: subgrid;
+  text-align: left;
+}
+
+.seva-between-name--film.is-open .seva-between-name__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 16px 0;
+  border-radius: var(--r-md);
+}
+
+.seva-between-name--film.is-open .seva-between-name__second {
+  justify-self: end;
+}
+
+.seva-between-name--film.is-open > .seva-between-name__film {
+  position: relative;
+  z-index: 1;
+  display: block;
+  grid-area: 3 / 1;
+  align-self: center;
+  overflow: clip;
+  border-radius: var(--r-md);
+}
+
+@media (max-width: 999px) {
+  .seva-between-name__watch {
+    text-align: left;
+  }
+}
+
+@media (max-width: 999px) {
+  .seva-between-names__head {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  /* The photograph is as high as a line has room for */
+  .seva-between-name--film {
+    --type-title-lh: 1.35;
+  }
+
+  .seva-between-name--film .seva-between-name__photo {
+    width: 2.1em;
+    height: calc(2.1em / var(--shape));
+  }
+}
+
+/* Without script all are read as they stand */
+@media (scripting: none) {
+  .seva-between-name__text {
+    display: block;
+    max-width: var(--measure);
+    margin: 12px auto 32px;
+  }
+}

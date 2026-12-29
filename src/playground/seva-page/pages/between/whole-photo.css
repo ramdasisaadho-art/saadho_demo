@@ -1,0 +1,33 @@
+/* A photograph whose frame has two shapes (WholePhoto.jsx) */
+.seva-between-photo {
+  --x: var(--near-x);
+  --y: var(--near-y);
+  --by: var(--near-by);
+  position: relative;
+  overflow: clip;
+  background: var(--paper-3);
+}
+
+.is-open .seva-between-photo {
+  --x: var(--open-x);
+  --y: var(--open-y);
+  --by: 1;
+}
+
+/* As object-fit: cover lays it, but whole: it reaches out of its frame, which cuts it */
+.seva-between-photo__whole {
+  --w: calc(100% * max(1, var(--photo) / var(--shape)) * var(--by));
+  --h: calc(100% * max(1, var(--shape) / var(--photo)) * var(--by));
+  position: absolute;
+  top: calc((100% - var(--h)) * var(--y));
+  left: calc((100% - var(--w)) * var(--x));
+  width: var(--w);
+  max-width: none;
+  height: var(--h);
+}
+
+/* On its way it is cut by itself */
+.seva-between-photo[data-moves] {
+  overflow: visible;
+  background: none;
+}

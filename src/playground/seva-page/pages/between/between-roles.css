@@ -1,0 +1,48 @@
+/* The open roles (BetweenRoles.jsx) */
+.seva-between-roles__head {
+  margin-bottom: 20px;
+}
+
+.seva-between-roles__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.seva-between-roles__title {
+  text-wrap: initial;
+}
+
+.seva-between-roles__title > * {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.seva-between-roles__photo {
+  width: 2.3em;
+  height: 1.24em;
+  margin: 0 0.04em 0.06em;
+  overflow: clip;
+  border-radius: var(--r-sm);
+}
+
+.seva-between-roles__intro {
+  max-width: 44rem;
+  margin: var(--section-title-gap) 0 var(--section-flow-gap);
+  color: var(--ink-2);
+}
+
+.seva-between-roles__foot {
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (max-width: 999px) {
+  .seva-between-roles__title {
+    --type-display-size: clamp(2.1rem, 8.2vw, 3.4rem);
+    --type-display-lh: 1.24;
+  }
+
+  .seva-between-roles__photo {
+    width: 1.85em;
+    height: 1.06em;
+  }
+}
