@@ -1,0 +1,62 @@
+/* The inner power of Dāna (WalkDana.jsx) */
+.dana-walk-dana {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.dana-walk-dana__photo {
+  aspect-ratio: 4 / 5;
+}
+
+.dana-walk-dana .dana-walk-dana__verse {
+  margin-bottom: var(--section-item-gap);
+  color: var(--clay-600);
+  font-family: var(--font-devanagari);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.dana-walk-dana__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.dana-walk-dana__intro {
+  margin-top: var(--section-item-gap);
+  color: var(--ink-2);
+}
+
+.dana-walk-dana__gifts {
+  display: grid;
+  gap: 30px;
+  margin-top: var(--section-item-gap);
+}
+
+.dana-walk-dana__gifts .dana-walk-dana__text {
+  margin-top: var(--line-gap);
+  text-wrap: pretty;
+}
+
+.dana-walk-dana__hindi {
+  margin-left: 0.3em;
+  color: var(--clay-600);
+  font-family: var(--font-devanagari);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .dana-walk-dana {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 72px;
+  }
+
+  /* As tall as the words, whose height is the row's */
+  .dana-walk-dana__photo {
+    aspect-ratio: auto;
+    height: 0;
+    min-height: 100%;
+  }
+
+  .dana-walk-dana__words {
+    max-width: 600px;
+    padding-block: 8px;
+  }
+}

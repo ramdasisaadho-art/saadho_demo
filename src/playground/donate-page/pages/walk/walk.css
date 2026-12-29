@@ -1,0 +1,9 @@
+/* What the sections of the page share (Walk.jsx) */
+.dana-walk {
+  overflow-x: clip;
+}
+
+/* The stroke under a section's title, in gold */
+.dana-walk .dana-walk-gold {
+  color: var(--ochre);
+}
