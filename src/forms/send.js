@@ -45,6 +45,8 @@ const SENDS = {
   join: pretend({ inviteUrl: PREVIEW_INVITE }),
   ask: pretend(),
   'mahashivratri-intent': pretend(),
+  // The Seva page's application, for any of its roles (playground/seva-page/given/apply.js)
+  'seva-apply': pretend(),
 };
 
 /** Whether it is said here where a form goes (formNamed asks, as the site builds). */
