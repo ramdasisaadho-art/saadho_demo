@@ -131,6 +131,12 @@
 
 /* ---------- On a phone ---------- */
 @media (width <= 700px) {
+  /* Ochre is lost on her red and orange clothes: the cream of the title, over a soft shade, leaves her face clear */
+  .among-hero-first__eyebrow {
+    color: var(--cream-light);
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--shade) 70%, transparent);
+  }
+
   .among-hero-first__words {
     background:
       linear-gradient(to top, color-mix(in srgb, var(--shade) 88%, transparent), color-mix(in srgb, var(--shade) 58%, transparent) 34%, transparent 62%),
