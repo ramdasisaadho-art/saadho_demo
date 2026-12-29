@@ -1,0 +1,7 @@
+/* The buttons of a slide or a section (OpenButtons.jsx) */
+.dana-open-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+}

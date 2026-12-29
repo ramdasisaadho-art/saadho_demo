@@ -1,0 +1,55 @@
+/* Winter Seva (OpenWinter.jsx) */
+.dana-open-winter {
+  display: grid;
+  gap: var(--section-flow-gap);
+}
+
+.dana-open-winter > :first-child {
+  margin-inline: calc(8px - var(--gutter));
+}
+
+.dana-open-winter__photo {
+  height: clamp(380px, 108vw, 560px);
+}
+
+.dana-open-winter__facts {
+  margin-block: var(--section-text-gap) var(--section-flow-gap);
+  color: var(--ink-2);
+}
+
+/* …and, opened, the caps and the socks */
+.dana-open-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dana-open-cards figure {
+  margin: 0;
+}
+
+.dana-open-cards .photo {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: var(--r-sm);
+}
+
+.dana-open-cards figcaption {
+  margin-top: 6px;
+}
+
+@media (min-width: 861px) {
+  .dana-open-winter {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 72px);
+  }
+
+  .dana-open-winter > :first-child {
+    margin-inline: calc(14px - var(--gutter)) 0;
+  }
+
+  .dana-open-winter__photo {
+    height: clamp(460px, 48vw, 640px);
+  }
+}

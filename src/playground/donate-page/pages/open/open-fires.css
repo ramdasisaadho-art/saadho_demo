@@ -1,0 +1,73 @@
+/* The five fires (OpenFires.jsx) */
+.dana-open-fires {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 6px;
+  margin-inline: calc(8px - var(--gutter));
+}
+
+.dana-open-fires figure {
+  margin: 0;
+}
+
+.dana-open-fires figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.dana-open-fires__photo {
+  overflow: hidden;
+  height: clamp(150px, 42vw, 240px);
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+figure:first-child > .dana-open-fires__photo {
+  height: clamp(230px, 64vw, 380px);
+}
+
+.dana-open-fires figcaption {
+  padding: 6px 6px 0;
+  color: var(--ink);
+}
+
+.dana-open-fires__head {
+  grid-column: 1 / -1;
+  margin: 14px calc(var(--gutter) - 8px) 0;
+}
+
+/* A laptop: the wide one at the left, the small ones beside it, and the words under them across the page */
+@media (min-width: 861px) {
+  .dana-open-fires {
+    --high: clamp(170px, 19vw, 240px);
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 18px 10px;
+    margin-inline: calc(14px - var(--gutter));
+  }
+
+  .dana-open-fires figure:first-child {
+    grid-area: 1 / 1 / 3 / 2;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+
+  figure > .dana-open-fires__photo {
+    height: var(--high);
+  }
+
+  figure:first-child > .dana-open-fires__photo {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .dana-open-fires__head {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+    align-items: start;
+    margin: 30px calc(var(--gutter) - 14px) 0;
+  }
+
+  .dana-open-fires__head > p {
+    margin-top: 8px;
+  }
+}

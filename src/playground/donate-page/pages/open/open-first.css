@@ -1,0 +1,84 @@
+/* The first screen (OpenFirst.jsx). On a phone all of it stands in the window, over the bar at its foot */
+.dana-open-first {
+  --beside: 8px;
+  --between: 6px;
+  /* What the name, the bar and the room round them take of the window */
+  --taken: calc(var(--nav-h) + 134px + var(--tabbar-room, 0px));
+  padding: var(--nav-h) var(--beside) 0;
+}
+
+.dana-open-first__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 0 14px calc(var(--gutter) - var(--beside));
+}
+
+.dana-open-first__head > h1 {
+  white-space: nowrap;
+}
+
+.dana-open-first__give {
+  display: none;
+}
+
+.dana-open-first__photos {
+  display: grid;
+  grid-template: 1.36fr 1.1fr 1fr / repeat(2, minmax(0, 1fr));
+  gap: var(--between);
+  height: clamp(430px, 100svh - var(--taken), 640px);
+}
+
+.dana-open-first__photo:first-child,
+.dana-open-first__photo--monthly,
+.dana-open-first__photos[data-count='3'] > .dana-open-first__photo {
+  grid-column: 1 / -1;
+}
+
+.dana-open-first__note {
+  padding: 18px calc(var(--gutter) - var(--beside)) 0;
+  color: var(--ink-2);
+}
+
+.dana-open-facts {
+  display: grid;
+  gap: 4px;
+}
+
+.dana-open-facts__last {
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .dana-open-first {
+    --beside: 14px;
+    --between: 10px;
+  }
+
+  .dana-open-first__head {
+    padding: 10px calc(var(--gutter) - var(--beside)) 22px;
+  }
+
+  .dana-open-first__photos {
+    grid-template: 1fr 1fr / 1.5fr 1fr 1fr;
+    height: clamp(480px, 100svh - var(--nav-h) - 128px, 860px);
+  }
+
+  .dana-open-first__photo:first-child,
+  .dana-open-first__photos[data-count='3'] > .dana-open-first__photo:first-child {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .dana-open-first__photo--monthly,
+  .dana-open-first__photos[data-count='3'] > .dana-open-first__photo {
+    grid-column: 2 / 4;
+  }
+}
+
+/* Where the phone's bar isn't, one gives from here */
+@media (min-width: 1024px) {
+  .dana-open-first__give {
+    display: inline-flex;
+  }
+}

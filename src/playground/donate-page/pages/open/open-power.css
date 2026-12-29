@@ -1,0 +1,225 @@
+/* The inner power of Dāna (OpenPower.jsx) */
+.dana-open-power {
+  /* The photograph's height, how far the slip of paper lies over its foot, and where the paper ends when it has risen */
+  --high: 610px;
+  --lap: 58px;
+  --band: 292px;
+  --here: var(--at);
+  position: relative;
+  margin-top: var(--section-y-half);
+  padding-bottom: 8px;
+}
+
+.dana-open-power__scene {
+  position: relative;
+  overflow: hidden;
+  height: var(--high);
+  background: var(--bark);
+}
+
+/* (`translate` alone moves it: his head stays under the header, his hands over the paper) */
+.dana-open-power__photo {
+  transition: translate var(--unfold);
+}
+
+.dana-open-power[data-open] .dana-open-power__photo {
+  translate: 0 calc(-56px * var(--motion));
+}
+
+.dana-open-power__words {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 150px var(--gutter) calc(var(--lap) + 26px);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bark) 94%, transparent) 20%,
+    color-mix(in srgb, var(--bark) 74%, transparent) 58%,
+    color-mix(in srgb, var(--bark) 22%, transparent) 80%,
+    transparent
+  );
+  color: var(--on-dark);
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.dana-open-power[data-open] .dana-open-power__words {
+  opacity: 0;
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+.dana-open-power__sanskrit,
+.dana-open-power__eyebrow {
+  color: var(--ochre);
+}
+
+.dana-open-power__eyebrow {
+  margin-block: 2px var(--section-eyebrow-gap);
+}
+
+.dana-open-power__quote {
+  margin-top: var(--section-text-gap);
+}
+
+/* ---------- The paper ---------- */
+.dana-open-power__sheet {
+  position: relative;
+  margin: calc(-1 * var(--lap)) 8px 0;
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-card-lift);
+}
+
+.dana-open-power__sheet[data-open] {
+  margin-top: calc(var(--band) - var(--high));
+}
+
+.dana-open-power__head {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 18px 76px 20px 20px;
+  border-radius: var(--r-lg);
+  text-align: left;
+}
+
+.dana-open-power__head:focus-visible {
+  border-radius: var(--r-lg);
+}
+
+.dana-open-power__first {
+  color: var(--ink-2);
+}
+
+.dana-open-power__second {
+  color: var(--clay-600);
+  text-wrap: balance;
+}
+
+/* A plus, which turns into the × */
+.dana-open-power__sign {
+  --pen: 18px;
+  position: absolute;
+  right: 18px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  background: var(--clay-600);
+  color: var(--on-clay);
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    color var(--dur-slow) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.dana-open-power__sign > .pen-icon {
+  rotate: 45deg;
+  transition: rotate var(--unfold);
+}
+
+.dana-open-power__head:active > .dana-open-power__sign {
+  transform: scale(calc(1 - 0.06 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.dana-open-power__head[aria-expanded='true'] > .dana-open-power__sign {
+  background: var(--clay-50);
+  color: var(--clay-600);
+}
+
+.dana-open-power__head[aria-expanded='true'] > .dana-open-power__sign > .pen-icon {
+  rotate: 0deg;
+}
+
+.dana-open-power__gifts {
+  display: grid;
+  gap: 22px;
+  padding: 6px 20px 30px;
+}
+
+.dana-open-power__gifts p {
+  margin-top: 4px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.dana-open-power__hindi {
+  color: var(--clay-600);
+  white-space: nowrap;
+}
+
+@media (width < 861px) and (scripting: enabled) {
+  .dana-open-power__sheet:not([data-open], [data-folds]) > .dana-open-power__gifts {
+    display: none;
+  }
+
+  .dana-open-power__sheet[data-open] > .dana-open-power__gifts > li {
+    animation: comes-lit var(--dur-slow) var(--ease-tone) calc(var(--dur-draw) + var(--i) * 110ms) backwards;
+  }
+
+  .dana-open-power__sheet[data-folds] > .dana-open-power__gifts {
+    opacity: 0;
+    transition: opacity var(--dur-draw) var(--ease-tone);
+  }
+}
+
+@media (width > 700px) and (width < 861px) {
+  .dana-open-power__sheet {
+    margin-inline: auto;
+    max-width: 640px;
+  }
+}
+
+/* ---------- A laptop: he at the left, the paper beside him, open ---------- */
+@media (min-width: 861px) {
+  .dana-open-power {
+    --here: var(--at-wide);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--section-y);
+    padding: 0;
+  }
+
+  .dana-open-power__scene {
+    height: auto;
+    min-height: min(100svh, 860px);
+  }
+
+  .dana-open-power__photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .dana-open-power__words {
+    padding: 180px var(--gutter) 48px max(var(--gutter), (100vw - var(--container)) / 2);
+  }
+
+  .dana-open-power__sheet {
+    display: grid;
+    align-content: center;
+    gap: 30px;
+    max-width: 640px;
+    margin: 0;
+    padding: 56px var(--gutter) 56px clamp(40px, 5vw, 80px);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .dana-open-power__head,
+  .dana-open-power__gifts {
+    padding: 0;
+  }
+
+  .dana-open-power__gifts {
+    gap: 26px;
+  }
+}
+
+@media (scripting: none) {
+  .dana-open-power__sign {
+    display: none;
+  }
+}

@@ -1,0 +1,115 @@
+/* An opened photograph and its words (OpenStory.jsx) */
+.dana-open-story__row {
+  position: relative;
+  display: flex;
+  height: min(43svh, 92vw);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.dana-open-story__frame {
+  flex: 0 0 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* On its way the photograph is in the flight, over its place here (fly.js) */
+.dana-open-layer__card[data-flies] .dana-open-story__row {
+  visibility: hidden;
+}
+
+.dana-open-story__side {
+  position: relative;
+  padding: 18px var(--page-pad) 8px;
+}
+
+/* All of them lie in one place, so that what is under them stays where it is */
+.dana-open-story__stack {
+  display: grid;
+}
+
+.dana-open-story__words {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s var(--dur-quick);
+}
+
+.dana-open-story__words.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+}
+
+.dana-open-story__name {
+  width: fit-content;
+  outline: none;
+  text-wrap: balance;
+  transform-origin: 0 0;
+}
+
+.dana-open-story__body {
+  display: grid;
+  gap: var(--section-text-gap);
+  margin-top: 12px;
+}
+
+.dana-open-story__body > p {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.dana-open-story__body > .dana-open-buttons {
+  margin-top: 6px;
+}
+
+.dana-open-story__next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+/* A laptop: the photograph at the left, as high as the sheet, its words beside it */
+@media (min-width: 861px) and (min-height: 521px) {
+  .dana-open-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .dana-open-story__row {
+    height: 100%;
+  }
+
+  .dana-open-story__side {
+    display: grid;
+    align-content: center;
+    overflow-y: auto;
+    padding-block: 64px 84px;
+  }
+
+  .dana-open-story__body {
+    gap: var(--section-title-gap);
+    margin-top: var(--section-text-gap);
+  }
+
+  .dana-open-story__next {
+    position: absolute;
+    inset: auto var(--page-pad) 24px;
+    margin: 0;
+  }
+}
+
+/* A phone on its side */
+@media (max-height: 520px) {
+  .dana-open-story__row {
+    height: 72svh;
+  }
+}

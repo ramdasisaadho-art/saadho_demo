@@ -1,0 +1,48 @@
+/* A few short answers (OpenPick.jsx) */
+.dana-open-pick__label {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.dana-open-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dana-open-pick__one {
+  min-height: var(--tap);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    box-shadow var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.dana-open-pick--large > .dana-open-pick__one {
+  min-height: 72px;
+}
+
+@media (hover: hover) {
+  .dana-open-pick__one:hover {
+    box-shadow: inset 0 0 0 1px var(--ochre);
+  }
+}
+
+.dana-open-pick__one:active {
+  transform: scale(calc(1 - 0.02 * var(--motion)));
+  transition: transform var(--press);
+}
+
+.dana-open-pick__one:focus-visible {
+  border-radius: var(--r-sm);
+}
+
+.dana-open-pick__one[aria-pressed='true'] {
+  background: var(--ochre-soft);
+  box-shadow: inset 0 0 0 1px var(--ochre);
+}

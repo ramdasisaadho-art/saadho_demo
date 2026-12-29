@@ -1,0 +1,93 @@
+/* The giving (OpenGiving.jsx) */
+.dana-open-giving {
+  /* What the site's fields and questions ask of the form they stand in (forms/sheet/unfold-sheet.css) */
+  --form-row-gap: var(--section-title-gap);
+  --form-part-gap: var(--section-flow-gap);
+  padding: 34px var(--page-pad) 48px;
+  outline: none;
+}
+
+.dana-open-giving__of {
+  /* (clear of the ×) */
+  margin: -8px var(--tap) 22px 0;
+  color: var(--clay-600);
+  outline: none;
+}
+
+.dana-open-giving__form {
+  display: grid;
+  gap: 52px;
+}
+
+.dana-open-giving__part {
+  min-width: 0;
+}
+
+.dana-open-giving__tabs {
+  --tabs-gap: var(--section-flow-gap);
+  --tabs-place: 0;
+  margin-top: var(--section-title-gap);
+}
+
+.dana-open-giving__rows {
+  display: grid;
+  gap: var(--section-flow-gap);
+}
+
+.dana-open-giving__rupee {
+  margin-right: 10px;
+  color: var(--ink-2);
+}
+
+.dana-open-giving__long {
+  padding-top: var(--section-flow-gap);
+}
+
+.dana-open-giving__person {
+  margin-top: var(--section-title-gap);
+}
+
+.dana-open-giving__says {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.dana-open-giving__says[data-wrong] {
+  color: var(--clay-500);
+}
+
+.dana-open-giving__last {
+  display: grid;
+  margin-top: 36px;
+}
+
+.dana-open-giving__pause {
+  color: var(--ink);
+}
+
+.dana-open-giving__line {
+  padding-top: 6px;
+  color: var(--clay-600);
+}
+
+.dana-open-giving__last > .btn {
+  margin-top: 18px;
+}
+
+.dana-open-giving__note {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px) and (min-height: 521px) {
+  .dana-open-giving {
+    min-height: 100%;
+    padding-block: 52px 44px;
+  }
+
+  .dana-open-giving__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+  }
+}

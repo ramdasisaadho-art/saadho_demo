@@ -1,0 +1,40 @@
+/* The little extra grain (OpenGrain.jsx) */
+.dana-open-grain {
+  --here: var(--at);
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.dana-open-grain__photo {
+  /* As high as the words beside it, whatever its own shape */
+  height: 0;
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.dana-open-grain__text {
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+@media (min-width: 861px) {
+  .dana-open-grain {
+    --here: var(--at-wide);
+    grid-template-columns: 280px minmax(0, 27rem);
+    justify-content: center;
+    gap: clamp(48px, 6vw, 88px);
+  }
+
+  .dana-open-grain__photo {
+    height: 280px;
+    min-height: 0;
+  }
+
+  .dana-open-grain__text {
+    font: var(--font-statement-m);
+  }
+}
