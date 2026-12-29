@@ -1,0 +1,147 @@
+/* What lies on a role's sheet (RoleSheet.jsx). The sheet itself is forms/sheet */
+
+/* So large a sheet, and not only words come out of its card: its lines come up while it still opens and are there as it folds, so that it is
+   never seen blank. Its edges bow less */
+dialog[id^='field-role'] {
+  --hp-bow: 0.5;
+  --hp-rise-at: 330ms;
+  --hp-leave: 280ms var(--ease-tone);
+}
+
+/* Its head: the card's own two lines, set as they are there, for they come from there */
+.field-role__department,
+.field-role__title {
+  display: block;
+}
+
+.field-role__department {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.field-role__facts {
+  margin-top: 4px;
+}
+
+/* On the sheet its time comes first, as it is read on from the title */
+.field-role__facts .field-facts__tag {
+  order: 1;
+  margin: 6px 0 0;
+}
+
+.field-role {
+  display: grid;
+  gap: var(--section-item-gap);
+}
+
+.field-role__what {
+  display: grid;
+  align-content: start;
+  gap: var(--section-flow-gap);
+}
+
+.field-role__intro {
+  color: var(--ink);
+}
+
+.field-role__name {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.field-role__count {
+  margin-left: 4px;
+  color: var(--ink-3);
+}
+
+/* A round bullet is type: it stands in the middle of the first line */
+.field-role__points {
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.field-role__points > li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.field-role__points > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(0.5lh - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clay-600);
+}
+
+/* What one needs lies on sand: found at a glance, whatever is read */
+.field-role__needs {
+  align-self: start;
+  margin-inline: -8px;
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  outline-offset: -3px;
+}
+
+.field-role__needs:focus-visible {
+  border-radius: var(--r-md);
+}
+
+.field-role__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.field-role__down {
+  flex: none;
+}
+
+.field-role__apply {
+  display: grid;
+  flex: 0 1 11rem;
+}
+
+/* The sheet lies across the page: two columns, and Apply under what is asked for */
+@media (min-width: 861px) {
+  /* (It goes through the heading, and is room over it) */
+  .field-role__department {
+    margin-top: 12px;
+  }
+
+  .field-role__facts {
+    --facts-way: row;
+    align-items: center;
+  }
+
+  .field-role__facts .field-facts__tag {
+    margin: 0;
+  }
+
+  .field-role,
+  .field-role__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+
+  .field-role__needs {
+    align-self: stretch;
+    margin-inline: 0;
+    padding: var(--section-flow-gap);
+  }
+
+  .field-role__foot > .field-role__down {
+    display: none;
+  }
+
+  .field-role__apply {
+    grid-column: 2;
+  }
+}

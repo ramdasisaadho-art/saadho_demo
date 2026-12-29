@@ -1,0 +1,91 @@
+/* The stroke under the title, in the lamp's gold */
+.field-transforms__stroke {
+  color: var(--ochre);
+}
+
+.field-transforms__points {
+  display: grid;
+  gap: 40px clamp(32px, 5vw, 64px);
+}
+
+.field-transforms__point {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.field-transforms__emblem {
+  width: 52px;
+  height: 52px;
+  color: var(--section-accent);
+}
+
+@media (min-width: 700px) {
+  .field-transforms__points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* With room for three, the emblem stands over its words */
+@media (min-width: 900px) {
+  .field-transforms__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--section-head-gap);
+  }
+
+  .field-transforms__point {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--icon-gap-below);
+  }
+
+  .field-transforms__emblem {
+    width: 60px;
+    height: 60px;
+    /* A drawing has air round it: its ink stands on the words' edge */
+    margin-left: -6px;
+  }
+}
+
+/* ---------- The talk, on a sheet as a page that is pointed to (sections/Related) ---------- */
+.field-transforms__sheet {
+  --sheet-pad: clamp(12px, 2vw, 16px);
+  display: grid;
+  gap: var(--section-title-gap);
+  max-width: 50rem;
+  margin: var(--section-head-gap) auto 0;
+  padding: var(--sheet-pad);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-card);
+}
+
+.field-transforms__film {
+  min-width: 0;
+}
+
+.field-transforms__about {
+  padding: 0 calc(var(--sheet-pad) / 2) var(--sheet-pad);
+}
+
+.field-transforms__talk {
+  transition: color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .field-transforms__talk:hover {
+    color: var(--section-accent);
+  }
+}
+
+@media (min-width: 700px) {
+  .field-transforms__sheet {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 40px);
+  }
+
+  .field-transforms__about {
+    padding: 0 var(--sheet-pad) 0 0;
+  }
+}

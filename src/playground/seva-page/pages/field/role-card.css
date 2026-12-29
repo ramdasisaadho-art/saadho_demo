@@ -1,0 +1,114 @@
+/* An open role's card (RoleCard.jsx): the same paper as the sheet it grows into (forms/sheet) */
+.field-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-pad);
+  /* The room of the button's words, which lie over the card's foot */
+  padding-bottom: calc(var(--card-pad) + var(--section-flow-gap) + 1.5rem);
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--dur-draw) var(--ease-tone),
+    box-shadow var(--dur-draw) var(--ease-tone),
+    scale var(--dur-release) var(--ease);
+}
+
+.field-card__department {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.field-card__title {
+  color: var(--section-ink);
+}
+
+.field-card__line {
+  margin-top: 10px;
+  color: var(--section-ink-2);
+}
+
+.field-card__facts {
+  margin-top: var(--section-text-gap);
+  padding-top: var(--section-text-gap);
+  border-top: 1px solid var(--line);
+  text-wrap: balance;
+}
+
+/* ---------- The button, all over it ---------- */
+.field-card__open {
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  padding: var(--card-pad);
+  border-radius: var(--r-lg);
+  text-align: start;
+}
+
+.field-card__open:focus-visible {
+  border-radius: var(--r-lg);
+}
+
+@media (hover: hover) {
+  .field-card:has(> .field-card__open:hover) {
+    box-shadow: var(--shadow-card-lift);
+  }
+}
+
+.field-card:has(> .field-card__open:active) {
+  scale: calc(1 - 0.012 * var(--motion));
+  transition: scale var(--press);
+}
+
+/* ---------- While its sheet is open ----------
+   The sheet has taken the paper and the title along (data-hp-from, forms/sheet): what stays in the list is the place they lay in, a trace of paper.
+   As the sheet sets out for it again the paper lies there already; once it is home, the title is where it was, and the rest comes back by light */
+.field-card__rest,
+.field-card__more {
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.field-card:has(> [data-hp-from]) :is(.field-card__rest, .field-card__more) {
+  opacity: 0;
+  transition: opacity var(--dur-go) var(--ease-tone);
+}
+
+.field-card:has(> [data-hp-from]) :is(.field-card__department, .field-card__title) {
+  visibility: hidden;
+}
+
+.field-card:has(> [data-hp-from='']) {
+  background-color: color-mix(in srgb, var(--paper-sheet) 30%, transparent);
+  box-shadow: 0 0 0 1px var(--edge-soft);
+}
+
+.field-card__open[data-hp-from] {
+  visibility: visible;
+  mask: none;
+}
+
+/* ---------- The only one ---------- */
+@media (min-width: 700px) {
+  .field-card--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: clamp(32px, 6vw, 72px);
+    padding: var(--section-item-gap);
+    padding-bottom: calc(var(--section-item-gap) + var(--section-flow-gap) + 1.5rem);
+  }
+
+  .field-card--wide .field-card__facts {
+    align-content: center;
+    justify-content: center;
+    /* Down to the button's words, beside all that is said */
+    margin: 0 0 calc(-1 * var(--section-flow-gap) - 1.5rem);
+    padding: 8px 0 8px clamp(32px, 6vw, 72px);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .field-card--wide .field-card__open {
+    padding: var(--section-item-gap);
+  }
+}

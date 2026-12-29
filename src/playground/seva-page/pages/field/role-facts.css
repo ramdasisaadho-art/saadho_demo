@@ -1,0 +1,25 @@
+/* Under each other; whoever has the width sets them in a line (--facts-way: row) */
+.field-facts {
+  display: flex;
+  flex-flow: var(--facts-way, column) wrap;
+  align-items: flex-start;
+  gap: 4px 20px;
+  color: var(--ink-2);
+}
+
+.field-facts__time {
+  color: var(--ink);
+}
+
+.field-facts__tag {
+  margin-bottom: 6px;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+}
+
+.field-facts__tag[data-stipend] {
+  border-color: transparent;
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
