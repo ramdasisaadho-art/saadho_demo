@@ -125,6 +125,17 @@
   outline: none;
 }
 
+/* What lies on the paper from edge to edge (the `ground` of UnfoldSheet.jsx), under the head, the scroll and the foot, which stand over it */
+.hp__ground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hp__ground ~ :is(.hp__scroll, .hp__foot) {
+  position: relative;
+}
+
 .hp__head {
   position: relative;
   z-index: var(--hp-z-controls);
