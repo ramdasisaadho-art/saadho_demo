@@ -1,0 +1,103 @@
+/* Seva is sadhana (AmongSadhana.jsx) */
+.among-sadhana {
+  --over: clamp(110px, 17vw, 190px);
+  /* The room its sheet's shadow falls into is part of the breath before the next (among-ways.css) */
+  padding-bottom: 60px;
+}
+
+.among-sadhana__scene {
+  height: min(56vw, 700px);
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.among-sadhana__photo {
+  --frame: 50% 36%;
+  width: 112%;
+  max-width: none;
+  /* It goes on by a tenth of the window from the first to the last */
+  transform: translateX(calc(-10.7% * var(--gone) * var(--motion)));
+  transition: transform 1.4s var(--ease-calm);
+}
+
+.among-sadhana__sheet {
+  position: relative;
+  max-width: 45rem;
+  margin-top: calc(-1 * var(--over));
+  padding: 40px 48px 24px;
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+}
+
+.among-sadhana__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+/* All stand in one place, so the sheet keeps its height */
+.among-sadhana__steps {
+  display: grid;
+  margin-top: var(--section-title-gap);
+}
+
+.among-sadhana__step {
+  grid-area: 1 / 1;
+  color: var(--ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.among-sadhana__step.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-go);
+}
+
+.among-sadhana__ways {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 0 -13px;
+  color: var(--clay-600);
+}
+
+.among-sadhana__at {
+  min-width: 2.4em;
+  color: var(--ink-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 700px) {
+  .among-sadhana__scene {
+    height: min(118vw, 74svh);
+  }
+
+  .among-sadhana__photo {
+    --frame: 44% 40%;
+  }
+
+  .among-sadhana__sheet {
+    padding: 28px 22px 14px;
+  }
+}
+
+@media (scripting: none) {
+  .among-sadhana__steps {
+    display: block;
+  }
+
+  .among-sadhana__step {
+    margin-top: var(--section-para-gap);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .among-sadhana__ways {
+    display: none;
+  }
+}
