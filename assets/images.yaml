@@ -115,8 +115,8 @@ glimpse-offering:
   file: photos/glimpses/offering.jpg
   alt: 'A hand letting an offering fall like golden dust onto the Shivalinga and its silver serpent, lit in the dark'
   position: '60% 50%'
-  width: 1067
-  height: 1600
+  width: 1707
+  height: 2560
 
 glimpse-garlanded:
   file: photos/glimpses/garlanded.jpg
@@ -391,6 +391,40 @@ seva-river:
 
 seva-sea:
   file: paintings/seva-sea.webp
+
+# ---------- The Donate page's pictures (playground/donate-page) ----------
+
+# The hall's eight-sided roof, from above
+ashram-hall:
+  file: photos/ashram-hall.jpg
+  alt: 'The many-sided slate roof of the ashram’s hall among trees, seen from above, fields and hills behind'
+  position: '60% 40%'
+
+garden-satsang:
+  file: photos/garden-satsang.jpg
+  alt: 'Gurudev smiling, seated in a wooden chair under trees in the garden, seekers close by'
+  position: '60% 40%'
+
+pouring:
+  file: photos/pouring.jpg
+  alt: 'Gurudev bending to pour at the abhishekam in warm golden light, a copper kalash beside him'
+  position: '40% 40%'
+
+# The left of seva-moment-8551: its right edge has a small child, far behind
+seva-walkers:
+  file: photos/seva/seva-walkers.jpg
+  alt: 'Four volunteers in “Saadho Seva” jackets walking along a dry path towards a camp of tents'
+  position: '50% 55%'
+
+# A square of seva-winter-drive, for a round window: its lower left corner has a little of a child's hair, which the circle cuts off
+seva-shawl-round:
+  file: photos/seva/seva-shawl-round.jpg
+  alt: 'A young person laying a grey shawl round the shoulders of an old woman'
+  position: '50% 50%'
+
+# The first sky of the page: a painting, peach and gold, wide (2172 × 724 px)
+dawn-clouds:
+  file: paintings/dawn-clouds.webp
 
 # ---------- Icons brushed in gold ----------
 
