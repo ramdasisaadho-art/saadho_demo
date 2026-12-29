@@ -5,6 +5,9 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    line: 'One calm line',
+    places: 'The photographs make room',
+    gold: 'The gold falls',
     fold: 'The folded letter',
     sankalp: 'One sentence',
     doors: 'Four doors',
@@ -13,6 +16,9 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    line: 'The page opens with one large photograph from edge to edge, as the program pages do. On its foot lies one calm line: what for, how much, and Donate. The whole offering happens in that line, and at the end the photograph becomes a smile. Watch the line when you press Donate, and the photograph at the thanks.',
+    places: 'Four photographs stand together, large and small, one for each way of giving. Choose one and they change places, so that it becomes the large one. Press Donate and they move aside, to make room for your offering. Watch how they change places, and where they go when the offering opens.',
+    gold: 'A hand opens, and golden dust falls as you scroll. Where it lands, the four gifts of giving come to light. It falls only there; further down the page lives by large photographs. Watch the gold as you scroll, and the gifts where it lands.',
     fold: 'The form is a sheet of paper lying beside the photographs, folded in three like a letter: what it is for, how much, and your offering. When you have given, it folds itself and is sealed. Watch the letter open, and how it folds and is sealed at the end.',
     sankalp: 'Giving is one sentence you complete: “I offer ₹2,500 for Saadho Winter Seva.” What is underlined can be changed, and the page around it is as quiet as a letter. Watch how the sentence is written out at the thank-you.',
     doors: 'Four doors stand side by side, one for each thing you can give to. The one you touch opens wide, and when you give, its picture stays beside you until the thank-you. Watch a door open as another closes.',

@@ -1,0 +1,44 @@
+/* The departments over the roles (PassingFilter.jsx) */
+.passing-filter {
+  /* (stroked-word.css) */
+  --word-gap: 26px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(var(--word-gap) / -2);
+}
+
+.passing-filter__word {
+  position: relative;
+  min-height: var(--tap);
+  padding-inline: calc(var(--word-gap) / 2);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.passing-filter__word:focus-visible {
+  outline-offset: -4px;
+}
+
+.passing-filter__count {
+  margin-left: 2px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-on > .passing-filter__word {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .passing-filter__word:hover {
+    color: var(--clay-600);
+  }
+}
+
+@media (scripting: none) {
+  .passing-filter {
+    display: none;
+  }
+}

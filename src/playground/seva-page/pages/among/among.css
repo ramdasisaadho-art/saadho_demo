@@ -1,0 +1,4 @@
+.among {
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + var(--section-y)) var(--gutter) var(--section-y);
+}

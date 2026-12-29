@@ -1,0 +1,86 @@
+/* A photograph whose words stay on the screen (PassingWindow.jsx).
+   The words are sticky, in a way that reaches a whole screen over the window and under it, so they stand still for as long as anything of the
+   window is in sight; the window cuts them to itself. (Fixed words would do the same, but a transform on anything they are in would carry them
+   off, the page's search could not find them, and Safari draws them in a layer of its own) */
+.passing-window {
+  --passing-mist: 84px;
+  position: relative;
+  clip-path: inset(0);
+  background: var(--bark);
+  view-timeline: --passing-window block;
+  /* (the page's scroll-padding would have it begin early) */
+  view-timeline-inset: 0px;
+}
+
+.passing-window__photo {
+  position: absolute;
+  top: -6%;
+  left: 0;
+  width: calc(100% * var(--grow));
+  max-width: none;
+  height: 112%;
+  object-position: var(--at);
+}
+
+.passing-window__way {
+  position: absolute;
+  inset: -100lvh 0;
+  pointer-events: none;
+}
+
+.passing-window__screen {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+}
+
+/* The words come and go at the photograph's edges as if through mist: no letter is cut in two */
+.passing-window__mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 8px, #000 var(--passing-mist), #000 calc(100% - var(--passing-mist)), transparent calc(100% - 8px));
+}
+
+/* It goes by a little slower than its window: it lies further away than the words */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .passing-window__photo {
+      animation: passing-far linear both;
+      animation-timeline: --passing-window;
+    }
+  }
+}
+
+@keyframes passing-far {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+@media (width <= 820px) {
+  .passing-window__photo {
+    width: 100%;
+    object-position: var(--at-narrow);
+  }
+}
+
+/* Reduced motion: the words lie on their photograph and go with it */
+@media (prefers-reduced-motion: reduce) {
+  .passing-window__way {
+    inset: 0;
+  }
+
+  .passing-window__screen {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .passing-window__mist {
+    mask-image: none;
+  }
+}

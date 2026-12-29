@@ -1,0 +1,130 @@
+/* The first screen (PassingHero.jsx) */
+.passing-hero {
+  --passing-hero-top: 19svh;
+}
+
+.passing-hero__night {
+  z-index: 1;
+  height: 100svh;
+  background: var(--night-painted);
+  pointer-events: none;
+}
+
+/* The words' own dark stands with them */
+.passing-hero__night .passing-window__shade {
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--night-painted) 72%, transparent),
+      color-mix(in srgb, var(--night-painted) 46%, transparent) 38%,
+      transparent 66%
+    ),
+    linear-gradient(color-mix(in srgb, var(--night-painted) 55%, transparent), transparent 46%);
+}
+
+/* Here the photograph's edge itself turns the words: no mist */
+.passing-hero__night .passing-window__mist {
+  mask-image: none;
+}
+
+.passing-hero__words {
+  display: grid;
+  justify-items: start;
+  width: min(34rem, 100vw - 2 * var(--passing-edge));
+  margin-left: var(--passing-edge);
+}
+
+.passing-hero__title {
+  max-width: 6.6em;
+  margin-top: var(--section-eyebrow-gap);
+}
+
+.passing-hero__line {
+  max-width: 27rem;
+  margin-top: var(--section-title-gap);
+}
+
+.passing-hero__button {
+  margin-top: var(--cta-gap-above);
+}
+
+/* On the photograph */
+.passing-hero__night .passing-hero__words {
+  position: absolute;
+  top: var(--passing-hero-top);
+  color: var(--on-dark);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) var(--dur-quick) backwards;
+}
+
+.passing-hero__night .passing-hero__eyebrow {
+  color: var(--ochre);
+}
+
+.passing-hero__night .passing-hero__title {
+  color: var(--cream-light);
+}
+
+.passing-hero__night .passing-hero__button {
+  pointer-events: auto;
+}
+
+/* On the paper under it. They stay until the photograph is gone, and then go with their paper */
+.passing-hero__paper {
+  height: calc(164svh + var(--section-y));
+  padding-bottom: var(--section-y);
+  margin-top: -100svh;
+}
+
+.passing-hero__paper .passing-hero__words {
+  position: sticky;
+  top: var(--passing-hero-top);
+  color: var(--ink-2);
+}
+
+.passing-hero__paper .passing-hero__eyebrow {
+  color: var(--clay-600);
+}
+
+.passing-hero__paper .passing-hero__title {
+  color: var(--ink);
+}
+
+/* The keyboard is on the button beneath: the one that is seen says so */
+.passing-hero:has(.passing-hero__paper .passing-hero__button:focus-visible) .passing-hero__night .passing-hero__button {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+}
+
+@media (width <= 820px) {
+  .passing-hero {
+    --passing-hero-top: max(14svh, var(--nav-h) + 24px);
+  }
+
+  /* The night is higher than the photograph has it: so all our volunteers walk below the words */
+  .passing-hero__night .passing-window__photo {
+    top: 27%;
+    height: 76%;
+    object-position: 46% 26%;
+    mask-image: linear-gradient(transparent, #000 32%);
+  }
+
+  .passing-hero__night .passing-window__shade {
+    background: linear-gradient(
+      color-mix(in srgb, var(--night-painted) 82%, transparent),
+      color-mix(in srgb, var(--night-painted) 64%, transparent) 46svh,
+      transparent 64svh
+    );
+  }
+}
+
+/* Reduced motion: one layer. The page's own words lie on the photograph and go with it */
+@media (prefers-reduced-motion: reduce) {
+  .passing-hero__paper {
+    height: calc(100svh + var(--section-y));
+    padding-bottom: 0;
+  }
+
+  .passing-hero__paper .passing-hero__words {
+    position: relative;
+  }
+}

@@ -120,7 +120,7 @@ number: not in code, not in words, not in a picture.
 - The rules of the site hold: words in `given/`, type by role classes, tokens, `.page-part`, motion by tokens and `--motion`, keyboard and `aria-*` (AGENTS.md, 1 to 7).
 - Class names begin with the design's name. Only its own CSS is loaded where it is shown, but all of them are with `version=all`.
 - The gallery of the five fires is of seekers' moments: use what `assets/images.yaml` has (the Seva page's pictures too, `seva-field` and the rest of its README's table).
-- **Photographs with the faces of children are not for this page** until the owner has said so, and none of them may be copied or named here. Mind the crops of the pictures below.
+- **Photographs with the faces of children may be used** (the owner said so on 2026-12-29), for the joy of receiving, never beside an amount as if it were its price. Every face stays whole: mind the crops.
 
 ## The pictures
 

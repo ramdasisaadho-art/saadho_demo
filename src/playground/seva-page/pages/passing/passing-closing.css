@@ -1,0 +1,77 @@
+/* The last words (PassingClosing.jsx), and the paper before the footer's painting */
+.passing-closing {
+  position: relative;
+  height: max(84svh, 34rem);
+  margin-bottom: 150px;
+  overflow: hidden;
+  background: var(--bark);
+}
+
+/* Set aside to the left: the child stands clear of the words */
+.passing-closing__photo {
+  position: absolute;
+  inset: 0 auto 0 -18%;
+  width: 118%;
+  max-width: none;
+  object-position: 100% 14%;
+}
+
+.passing-closing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--bark) 90%, transparent) 12%,
+    color-mix(in srgb, var(--bark) 80%, transparent) 40%,
+    transparent 64%
+  );
+}
+
+.passing-closing__words {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: var(--passing-edge);
+  display: grid;
+  justify-items: start;
+  gap: var(--section-title-gap);
+  width: min(27rem, 40vw);
+  color: var(--on-dark);
+  translate: 0 -50%;
+}
+
+.passing-closing__heading {
+  color: var(--cream-light);
+}
+
+.passing-closing__line {
+  margin-bottom: 12px;
+}
+
+@media (width <= 820px) {
+  .passing-closing {
+    height: max(88svh, 36rem);
+  }
+
+  .passing-closing__photo {
+    inset: 0;
+    width: 100%;
+    height: calc(100% - 15rem);
+    object-position: 34% 40%;
+  }
+
+  .passing-closing::after {
+    background: linear-gradient(to top, var(--bark) 17rem, color-mix(in srgb, var(--bark) 76%, transparent) 21.5rem, transparent 27rem);
+  }
+
+  .passing-closing__words {
+    top: auto;
+    right: var(--passing-edge);
+    bottom: calc(var(--tabbar-h) + 28px);
+    left: var(--passing-edge);
+    width: auto;
+    max-width: 30rem;
+    translate: none;
+  }
+}

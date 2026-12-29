@@ -1,0 +1,75 @@
+/* Tan, man, dhan (PassingWays.jsx) */
+.passing-ways__one {
+  --passing-ways-pad: var(--gutter);
+}
+
+.passing-ways__plate {
+  position: relative;
+  height: clamp(310px, 88vw, 560px);
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.passing-ways__photo {
+  object-position: var(--at-narrow);
+}
+
+/* Under the name the photograph is a little darker */
+.passing-ways__plate::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bark) 42%, transparent) 50%, color-mix(in srgb, var(--bark) 76%, transparent));
+}
+
+.passing-ways__name {
+  --type-display-size: clamp(3.4rem, 3.4rem + 44 * var(--type-grow), 6.1rem);
+  position: absolute;
+  z-index: 1;
+  bottom: 14px;
+  left: var(--passing-ways-pad);
+  color: var(--cream-light);
+}
+
+.passing-ways__words {
+  max-width: calc(26rem + 2 * var(--passing-ways-pad));
+  padding: var(--section-flow-gap) var(--passing-ways-pad) var(--section-head-gap);
+}
+
+.passing-ways__gloss {
+  color: var(--clay-600);
+  text-wrap: balance;
+}
+
+.passing-ways__text {
+  margin-top: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.passing-ways__link {
+  min-height: var(--tap);
+  margin-top: var(--line-gap);
+}
+
+@media (width > 820px) {
+  .passing-ways__all {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .passing-ways__one {
+    --passing-ways-pad: clamp(28px, 3.54vw, 56px);
+  }
+
+  .passing-ways__plate {
+    height: clamp(430px, 38vw, 640px);
+  }
+
+  .passing-ways__photo {
+    object-position: var(--at);
+  }
+
+  .passing-ways__words {
+    padding-bottom: var(--section-item-gap);
+  }
+}
