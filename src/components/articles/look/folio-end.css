@@ -1,3 +1,4 @@
+/* How an article ends: a lotus printed in clay, the last words beside it, and a stroke of the brush that leads to Save and Share (FolioEnd.jsx) */
 .colophon {
   --tools-at: var(--dur-quick);
   display: grid;
@@ -76,27 +77,4 @@
     grid-area: 2 / 1;
     margin-top: var(--line-gap);
   }
-}
-
-/* The light fades into the paper before reaching the edges of the page. */
-.colophon--petal {
-  justify-items: center;
-  row-gap: var(--section-flow-gap);
-  text-align: center;
-}
-
-.colophon--petal .colophon__sign {
-  flex-direction: column;
-}
-
-.colophon--petal .colophon__lotus {
-  --bar-icon-w: 60px;
-  --sunlight: color-mix(in srgb, var(--pigment-gold) 21%, transparent);
-  color: var(--clay-500);
-  border-image: radial-gradient(ellipse closest-side, var(--sunlight), transparent) fill 0 / 0 / 44px min(30vw, 150px);
-}
-
-.colophon__sun {
-  width: 10px;
-  color: var(--pigment-gold);
 }

@@ -19,10 +19,13 @@ import { attributesOf } from './look/parts.js';
 import './article-page.css';
 import './article-text.css';
 import './look/head-left.css';
+import './look/head-folio.css';
 import './look/between.css';
 import './look/letters-serif.css';
 import './look/margin.css';
 import './look/headings-margin.css';
+import './look/quoted-terms.css';
+import { Bullets, Numbers } from './look/Lists.jsx';
 import pageComes from '#components/arrive/pageComes.js?raw';
 import { ArrowIcon } from '#components/icons/BrushIcons.jsx';
 import { COMES } from '#components/talks/wayOver.js';
@@ -66,9 +69,9 @@ const tools = { article: { slug, title, href }, words: { talk: words.talk, shari
         </div>
         {parts && <ArticleParts client:visible={NEAR} parts={parts} name={words.article.parts[lang]} lang={lang} />}
         <div class:list={['article-page__text', 'article-text', 't-body', lang === 'hi' && 't-hindi']} lang={lang} data-part="letters">
-          <Content components={{ Start: ArticleStart, Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, strong: ArticleBold, h2: ArticleName, h3: ArticleSmallName, ...tags }} />
+          <Content components={{ Start: ArticleStart, Quote: ArticleQuote, Photo: ArticlePhoto, a: ArticleLink, strong: ArticleBold, h2: ArticleName, h3: ArticleSmallName, ul: Bullets, ol: Numbers, ...tags }} />
         </div>
-        {look.start === 'letter' && <script is:inline set:html={fitLetter} />}
+        {look.start !== 'plain' && <script is:inline set:html={fitLetter} />}
         <End {...tools} signed={signed} lang={lang} />
         <slot name="after-end" />
         <ArticleNext client:visible={NEAR} articles={next} words={{ article: words.article, card: words.card }} base={base} marks={page.marks} />

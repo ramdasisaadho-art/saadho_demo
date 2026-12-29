@@ -55,6 +55,11 @@
   margin-top: var(--section-title-gap);
 }
 
+/* (In Hindi signs reach up over the first line, those of its large letter the furthest) */
+.article-page:has(.article-parts) .article-page__text:lang(hi) {
+  margin-top: var(--section-item-gap);
+}
+
 @media (min-width: 1024px) {
   .article-page {
     padding-top: calc(var(--nav-h) + 24px);

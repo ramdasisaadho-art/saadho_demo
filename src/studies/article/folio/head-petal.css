@@ -1,0 +1,25 @@
+/* What it shares with Folio’s head is with the one the site has: components/articles/look/head-folio.css */
+
+/* Petal. The same hand as the navigation lotus, above the subject. The low
+   arch leaves the top of a portrait intact and its foot returns to the paper. */
+[data-article-head='petal'] .article-head__subject::before {
+  content: '';
+  display: block;
+  width: 36px;
+  aspect-ratio: 340 / 266;
+  margin: 0 auto var(--section-eyebrow-gap);
+  background: linear-gradient(var(--pigment-gold), var(--clay-500) 74%, var(--clay-700));
+  mask: url('../../../../assets/icons/tabbar/lotus.svg') center / contain no-repeat;
+}
+
+[data-article-head='petal'] .article-head__title {
+  max-width: 19em;
+  margin-top: var(--section-text-gap);
+}
+
+[data-article-head='petal'] .article-head__photo {
+  width: var(--photo-w);
+  margin: var(--section-item-gap) 0 calc(-1 * var(--section-flow-gap));
+  border-radius: 50% 50% 0 0 / 7% 7% 0 0;
+  mask-image: linear-gradient(var(--ink) 66%, color-mix(in srgb, var(--ink) 88%, transparent) 76%, transparent 99%);
+}

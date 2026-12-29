@@ -1,4 +1,4 @@
-import { dialogue, dialogueSmall } from '#components/icons/brushDrawings.js';
+import { dialogue, dialogueSmall, leaf } from '#components/icons/brushDrawings.js';
 import { artOf } from '#components/icons/strokes.js';
 
 // Tiny marks at the first line of a question. A second pigment follows the brush.
@@ -25,8 +25,8 @@ export const bullets = {
   },
   leaf: {
     title: 'Leaf',
-    ink: 'M3 29Q6.2 25.5 7 21C3 7 17 8 28 2C27 19 19 26 10 23L22 10Q14 15 3 29Z',
-    gold: 'M4 21Q1 9 19 7Q6 12 4 21ZM13 25Q23 21 27 9Q25 22 13 25Z',
+    // The site's own
+    ...leaf,
   },
   voice: {
     title: 'Speech',

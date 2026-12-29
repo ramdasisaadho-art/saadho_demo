@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import { satteri } from '@astrojs/markdown-satteri';
 import { places } from './src/lib/articles/places.js';
+import { terms } from './src/lib/articles/terms.js';
 import { typeset } from './src/lib/articles/typeset.js';
 import { FACES } from './src/styles/faces.js';
 import { taskServer } from './src/tasks/server/answer.js';
@@ -76,7 +77,7 @@ export default defineConfig({
   // How the pictures are made in the sizes they are seen at (src/lib/images.js says which)
   image: { service: { entrypoint: './src/lib/imageService.js' } },
   // The words are shown as they are written: nothing is changed on the way but an article's quotation marks
-  markdown: { processor: satteri({ features: { smartPunctuation: false }, hastPlugins: [typeset, places] }) },
+  markdown: { processor: satteri({ features: { smartPunctuation: false }, hastPlugins: [typeset, places, terms] }) },
   integrations: [react(), mdx(), studies()],
   vite: {
     build: {

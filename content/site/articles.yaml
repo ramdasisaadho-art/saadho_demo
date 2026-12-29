@@ -6,14 +6,17 @@
 # How the page an article is read on looks, part by part. What isn't named here is plain. To try others, and to see what each is:
 # /study/articles/<an article> while you work. The names there are: src/components/articles/look/parts.js
 look:
-  start: letter
-  quote: solid-alternating
-  bold: brush-stroke
-  head: left
-  headings: margin
-  between: dry
+  head: folio
   letters: serif
-  end: ring
+  start: folio
+  headings: line
+  between: wash
+  quote: saffron
+  terms: honey
+  bold: brush-line
+  bullets: folio
+  numbers: folio
+  end: folio
 
 # Shorter names, where a few subjects stand in one line
 short:

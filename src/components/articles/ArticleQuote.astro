@@ -3,6 +3,7 @@ import { Quotation } from '#components/Quotation.jsx';
 import { NEAR } from '#lib/near.js';
 import { articleLook } from './look/articleLook.js';
 import QuoteMarkEdge from './look/QuoteMarkEdge.jsx';
+import QuoteSaffron from './look/QuotePainting.jsx';
 import QuoteStroke from './look/QuoteStroke.jsx';
 
 /**
@@ -16,5 +17,6 @@ const { quote } = await articleLook();
 <div class="article-text__apart" data-part="quote">
   {quote === 'sign' && <Quotation name={name} className="article-text__quote"><slot /></Quotation>}
   {quote === 'mark-edge' && <QuoteMarkEdge client:visible={NEAR} name={name} className="article-text__quote"><slot /></QuoteMarkEdge>}
-  {!['sign', 'mark-edge'].includes(quote) && <QuoteStroke client:visible={NEAR} design={quote} nth={Number(nth)} name={name} className="article-text__quote"><slot /></QuoteStroke>}
+  {quote === 'saffron' && <QuoteSaffron client:visible={NEAR} name={name} className="article-text__quote"><slot /></QuoteSaffron>}
+  {!['sign', 'mark-edge', 'saffron'].includes(quote) && <QuoteStroke client:visible={NEAR} design={quote} nth={Number(nth)} name={name} className="article-text__quote"><slot /></QuoteStroke>}
 </div>

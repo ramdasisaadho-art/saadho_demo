@@ -1,0 +1,6 @@
+.start-petal .article-start__words {
+  color: var(--clay-700);
+  box-decoration-break: clone;
+  background: linear-gradient(95deg, var(--ochre-soft), color-mix(in srgb, var(--pigment-gold) 25%, transparent), transparent)
+    left 92% / 100% .32em no-repeat;
+}

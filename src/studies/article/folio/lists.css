@@ -1,98 +1,9 @@
-/* The marker stays beside the first line. A second line always returns to
-   the text's edge, including where the list contains whole paragraphs. */
-[data-article-bullets] .article-text ul[data-part='bullets'],
-[data-article-numbers] .article-text ol[data-part='numbers'] {
-  list-style: none;
-  padding: 0;
-  margin-block: 1.25em;
-}
-
-[data-article-bullets] .article-text ul[data-part='bullets'] > li,
-[data-article-numbers] .article-text ol[data-part='numbers'] > li {
-  position: relative;
-  padding-inline-start: var(--marker-space);
-  text-wrap: pretty;
-  break-inside: avoid;
-}
-
-/* A leaf cut through with a vein of paper. */
-[data-article-bullets='folio'] .article-text ul {
-  --bullet: var(--leaf);
-  --glint: var(--leaf-gold);
-}
+/* What every list has is with the ones the site has: components/articles/look/lists.css */
 
 /* An open ring of clay holds a drop of gold. */
 [data-article-bullets='petal'] .article-text ul {
   --bullet: var(--seed);
   --glint: var(--seed-gold);
-}
-
-[data-article-bullets] .article-text ul[data-part='bullets'] {
-  --marker-space: 1.6em;
-}
-
-[data-article-bullets] .article-text ul[data-part='bullets'] > li::before,
-[data-article-bullets] .article-text ul[data-part='bullets'] > li::after {
-  content: '';
-  position: absolute;
-  inset: calc((1lh - .94em) / 2) auto auto 0;
-  width: .94em;
-  height: .94em;
-  background: linear-gradient(145deg, var(--clay-500), var(--clay-700));
-  mask: var(--bullet) center / contain no-repeat;
-}
-
-[data-article-bullets] .article-text ul[data-part='bullets'] > li::after {
-  background: var(--ochre);
-  mask-image: var(--glint);
-}
-
-[data-article-bullets] .article-text ul[data-part='bullets'] > li + li {
-  margin-block-start: .78em;
-}
-
-[data-article-numbers] .article-text ol[data-part='numbers'] {
-  --marker-space: 2.35em;
-  --figure-style: decimal;
-  --row-gap: .65em;
-}
-
-[data-article-numbers] .article-text ol[data-part='numbers'] > li::before {
-  content: counter(list-item, var(--figure-style));
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 1.72em;
-  text-align: center;
-  color: var(--clay-600);
-  font-family: var(--font-serif);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-/* The numbered strokes make two columns only where the words fit.
-   Long entries take the whole line, even among short ones. */
-[data-article-numbers='folio'] .article-text ol[data-part='numbers'] {
-  --figure-style: decimal-leading-zero;
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: var(--row-gap);
-}
-
-[data-article-numbers='folio'] .article-text ol[data-part='numbers'] > li {
-  flex: 1 0 max-content;
-  min-width: min(100%, max(11em, 44%));
-  max-width: 100%;
-  margin: 0;
-  padding-inline-end: .5em;
-}
-
-[data-article-numbers='folio'] .article-text ol > li::after {
-  content: '';
-  position: absolute;
-  inset: calc(.5lh + .42em) auto auto .13em;
-  width: 1.46em;
-  height: .3em;
-  background: linear-gradient(100deg, var(--ochre), var(--pigment-gold));
-  mask: url('../../../../assets/icons/tabbar/stroke.svg') center / contain no-repeat;
 }
 
 /* A numeral printed on a slightly irregular clay impression. */
@@ -116,8 +27,4 @@
 
 [data-article-numbers='petal'] .article-text ol[data-part='numbers'] > li + li {
   margin-block-start: var(--row-gap);
-}
-
-[data-article-numbers] .article-text:lang(hi) ol[data-part='numbers'] {
-  --figure-style: devanagari;
 }

@@ -1,16 +1,19 @@
 /* A large first letter (StartLetter.astro), exact: it stands on one of the paragraph's lines and reaches as high as the first line's capitals; in
    Hindi it hangs from the line the first line hangs from.
-     --high   how many lines it is high: 3, or less in a short paragraph (fitLetter.js)
+     --most   how many lines it is high: 3, or 2 (start-letter--folio)
+     --high   how many there are beside it, in a short paragraph (fitLetter.js)
      --rise   how high a capital is, in parts of its size; in Hindi, the line letters hang from
      --left, --right   how far its ink is from its own two edges (letterEdges.js) */
 .start-letter {
+  --most: 3;
+  --lines-high: min(var(--high, 3), var(--most));
   --rise: 0.73;
   --lines: var(--type-body-lh);
   --gap: 0.5em;
-  --size: calc(((var(--high, 3) - 1) * var(--lines) + var(--rise)) / var(--rise));
+  --size: calc(((var(--lines-high) - 1) * var(--lines) + var(--rise)) / var(--rise));
   float: left;
   position: relative;
-  height: calc(var(--high, 3) * 1lh);
+  height: calc(var(--lines-high) * 1lh);
   margin-right: var(--gap);
   color: var(--clay-600);
   font-family: var(--font-serif);
@@ -31,7 +34,7 @@
 
 /* It is let down from the first line to the one it stands on. (Not by `top`: as large as it is, it would push its line down first) */
 .start-letter__glyph {
-  vertical-align: calc((1 - var(--high, 3)) * var(--lines) * 1em / var(--size));
+  vertical-align: calc((1 - var(--lines-high)) * var(--lines) * 1em / var(--size));
   margin-inline: calc(var(--left) * -1em) calc(var(--right) * -1em);
   font-size: calc(var(--size) * 1em);
   line-height: 0;
@@ -39,7 +42,7 @@
 
 /* A sign under it needs the next line's room too, where it is as large as that */
 .start-letter[data-tail] {
-  height: calc((var(--high, 3) + max(0, var(--high, 3) - 2)) * 1lh);
+  height: calc((var(--lines-high) + max(0, var(--lines-high) - 2)) * 1lh);
 }
 
 /* In Hindi the line it hangs from goes on into the word's own */
@@ -55,6 +58,28 @@
   margin-inline: -4px -1px;
   background: currentColor;
   vertical-align: calc((var(--rise) - 0.058) * 1em);
+}
+
+/* ---------- Two lines high ----------
+   Close to its word, with a stroke of gold just under its foot. (In Hindi the line it hangs from is mark enough) */
+.start-letter--folio {
+  --most: 2;
+  --gap: 0.45em;
+}
+
+.start-letter--folio.start-letter--hindi {
+  --gap: 0.25em;
+}
+
+.start-letter--folio:not(.start-letter--hindi)::after {
+  content: '';
+  position: absolute;
+  bottom: 0.12em;
+  left: -0.05em;
+  width: calc(100% + 0.2em);
+  height: 0.22em;
+  background: linear-gradient(100deg, var(--ochre), var(--pigment-gold));
+  mask: url('../../../../assets/icons/tabbar/stroke.svg') center / 100% 100% no-repeat;
 }
 
 /* A quotation mark the paragraph opens with: small, outside the letter's upper corner, so that the letter keeps the text's edge */
