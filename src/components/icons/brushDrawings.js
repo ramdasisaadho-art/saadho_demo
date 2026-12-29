@@ -381,6 +381,12 @@ export const tickHairs = (color, light, from = 0) =>
   hair('M9 15.4Q12.4 17.6 14 20.8Q19.6 11.4 29.6 4', { width: 1.6, color, from }) +
   hair('M16.2 21.8Q19.8 15.6 24.6 11.4', { width: 0.9, color: light, from: from + 0.25 });
 
+/** A small leaf cut through by its vein: what stands before each line of an article's list (articles/look/Lists.jsx). In two pigments, a path each. */
+export const leaf = {
+  ink: 'M3 29Q6.2 25.5 7 21C3 7 17 8 28 2C27 19 19 26 10 23L22 10Q14 15 3 29Z',
+  gold: 'M4 21Q1 9 19 7Q6 12 4 21ZM13 25Q23 21 27 9Q25 22 13 25Z',
+};
+
 /** The frame filled by a print in clay, and the tick left bare in it. */
 export const tickInPrint = {
   art:

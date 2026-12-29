@@ -21,13 +21,12 @@ import { BetweenBeads, BetweenHorizon, BetweenLamp, BetweenStroke, BetweenTouche
 import { BetweenDryAlternating } from './article/BetweenAlternating.jsx';
 import { BetweenPair } from './article/BetweenPair.jsx';
 import { BetweenRound } from './article/BetweenRound.jsx';
-import { BetweenWash } from './article/BetweenWash.jsx';
-import { FolioEnd, PetalEnd } from './article/folio/FolioEnd.jsx';
+import { PetalEnd } from './article/folio/FolioEnd.jsx';
 import { QuoteFolio, QuotePetal } from './article/folio/QuoteFolio.jsx';
-import { StartFolio, StartPetal } from './article/folio/StartFolio.jsx';
-import { QuoteMist, QuoteSaffron, QuoteIndigo } from './article/paint/QuotePainting.jsx';
+import { StartPetal } from './article/folio/StartFolio.jsx';
+import { QuoteMist, QuoteIndigo } from './article/paint/QuotePainting.jsx';
 import { TitleMarks } from './article/marked/TitleMarks.jsx';
-import { BoldLined, Underlined } from './article/underline/Underlined.jsx';
+import { Underlined } from './article/underline/Underlined.jsx';
 import { QuoteClay } from './article/land/QuoteClay.jsx';
 import { QuoteMark } from './article/QuoteMark.jsx';
 import { QuoteMarkBoth, QuoteMarkGold, QuoteMarkOne, QuoteMarkTurn, QuoteMarkWhite } from './article/mark/QuoteMarks.jsx';
@@ -312,8 +311,6 @@ export const STUDIES = {
   article: {
     // How the first paragraph begins: { Start } (article/start/StartPart.jsx)
     start: {
-      // A clay capital two lines high with a touch of gold at its foot
-      folio: { Start: StartFolio },
       // The first few words in clay over a faint wash of gold
       petal: { Start: StartPetal },
       // The large letter stands in the margin, and the text keeps its edge. In a narrow window the paragraph steps aside for it
@@ -335,8 +332,6 @@ export const STUDIES = {
       petal: { Quote: QuotePetal },
       // A sun in watercolour rises over the mountains below the words
       mist: { Quote: QuoteMist },
-      // An ochre stroke drawn from left to right, with the clay quotation marks in the margin
-      saffron: { Quote: QuoteSaffron },
       // The words in cream on indigo, with touches of gold at the edges of the brush
       indigo: { Quote: QuoteIndigo },
       // One solid white stroke, as the character for “one” is written: heavy at both ends, slender between them
@@ -373,15 +368,8 @@ export const STUDIES = {
     terms: {
       // Clay letters between two ochre marks
       clay: {},
-      // A little saffron under the word, as if still wet
-      honey: {},
       // The word in deep violet between clay marks
       violet: {},
-    },
-    // What is leant on in the running text: { Bold }
-    bold: {
-      // The site’s brush line under the words, in clay; the letters are no thicker than the rest
-      'brush-line': { Bold: BoldLined },
     },
     // Words in slanted letters, and links: { Underline }
     underline: {
@@ -390,8 +378,6 @@ export const STUDIES = {
     },
     // How the page begins, in the page's sheets
     head: {
-      // The title and photograph side by side where there is room, with a brush of gold before the subject
-      folio: {},
       // The title centred over a photograph that melts into the paper
       petal: {},
       // One stands in the place first: the photo as wide as the page, its foot gone into the paper, and the title under it: article/land/head-land.css
@@ -403,8 +389,6 @@ export const STUDIES = {
     },
     // How the page ends: article/land/end-land.css
     end: {
-      // The last words of a letter beside a lotus pressed into clay
-      folio: { End: FolioEnd },
       // The blessing under a lotus in a pool of light
       petal: { End: PetalEnd },
       // The place it began in once more, pale and low, under the blessing and the name. After a portrait there is an empty horizon at dusk
@@ -445,8 +429,6 @@ export const STUDIES = {
       'dry-alternating': { Between: BetweenDryAlternating },
       // An open round in dark ink, made in one breath
       round: { Between: BetweenRound },
-      // One wet stroke: clay that ran into ochre, darker at its edge where it dried, and hardly more than water at the end
-      wash: { Between: BetweenWash },
       // Two strokes: a short, heavy one in dark ink, and under it a long, light one in gold
       two: { Between: BetweenPair },
       // A leaf of the bilva, which is laid before Shiva: three leaflets, each one touch of the brush
@@ -461,14 +443,10 @@ export const STUDIES = {
       margin: { Between: BetweenMargin },
     },
     bullets: {
-      // A small leaf in two colours, with a vein of paper
-      folio: {},
       // A drop of ochre in an open circle of clay
       petal: {},
     },
     numbers: {
-      // Figures underlined in gold. Short names share a line where they fit
-      folio: {},
       // Each figure in cream on a small clay print
       petal: {},
     },

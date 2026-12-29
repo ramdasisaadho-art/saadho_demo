@@ -6,4 +6,4 @@ import StartLetter from './look/StartLetter.astro';
 const { start } = await articleLook();
 ---
 
-{start === 'letter' && <StartLetter {...Astro.props} />}
+{start !== 'plain' && <StartLetter {...Astro.props} isFolio={start === 'folio'} />}

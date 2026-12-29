@@ -1,21 +1,7 @@
-/* The two marks belong to the sentence. A colour change costs no space,
-   even when a pair of quoted words falls across two lines. */
-[data-article-terms] .quoted-term {
-  color: var(--term-mark, var(--pigment-umber));
-}
-
-[data-article-terms] .quoted-term > span {
-  color: var(--term-ink, var(--clay-600));
-}
+/* What all of them have is with the one the site has: components/articles/look/quoted-terms.css */
 
 [data-article-terms='clay'] .quoted-term {
   --term-mark: var(--ochre);
-}
-
-[data-article-terms='honey'] .quoted-term > span {
-  background: radial-gradient(ellipse 68% 52% at 46% 52%, color-mix(in srgb, var(--pigment-gold) 45%, transparent), transparent)
-    center 92% / 100% .55em no-repeat;
-  box-decoration-break: clone;
 }
 
 [data-article-terms='violet'] .quoted-term {

@@ -1,38 +1,33 @@
 import { Quotation } from '#components/Quotation.jsx';
 import { BetweenDry } from '#components/articles/look/BetweenDry.jsx';
+import { BetweenWash } from '#components/articles/look/BetweenWash.jsx';
 import { BoldBrushed } from '#components/articles/look/BoldBrushed.jsx';
+import { BoldLined } from '#components/articles/look/BoldLined.jsx';
 import { ENDS } from '#components/articles/look/ends.js';
-import { PARTS, PLAIN as SITE_PLAIN, SHEETED as SITE_SHEETS, designsOf } from '#components/articles/look/parts.js';
+import { PARTS, PLAIN, SHEETED, designsOf } from '#components/articles/look/parts.js';
 import { QuoteMarkEdge } from '#components/articles/look/QuoteMarkEdge.jsx';
+import { QuoteSaffron } from '#components/articles/look/QuotePainting.jsx';
 import { QUOTES } from '#components/articles/look/QuoteStroke.jsx';
 import { asksOf, setsAt } from '../looks/readySets.js';
-import { StartLetter } from './start/StartLetter.jsx';
+import { StartFolio, StartLetter } from './start/StartLetter.jsx';
 
 const asIs = ({ children }) => children;
 const nothing = () => null;
 
 /** What draws each of the site's own designs, where a sheet doesn't. What one is given: ArticlePart.jsx */
 const DRAWN = {
-  start: { plain: { Start: nothing }, letter: { Start: StartLetter } },
-  quote: { sign: { Quote: Quotation }, 'mark-edge': { Quote: QuoteMarkEdge }, ...Object.fromEntries(Object.entries(QUOTES).map(([name, Quote]) => [name, { Quote }])) },
-  bold: { heavier: { Bold: asIs }, 'brush-stroke': { Bold: BoldBrushed } },
+  start: { plain: { Start: nothing }, letter: { Start: StartLetter }, folio: { Start: StartFolio } },
+  quote: { sign: { Quote: Quotation }, 'mark-edge': { Quote: QuoteMarkEdge }, saffron: { Quote: QuoteSaffron }, ...Object.fromEntries(Object.entries(QUOTES).map(([name, Quote]) => [name, { Quote }])) },
+  bold: { heavier: { Bold: asIs }, 'brush-stroke': { Bold: BoldBrushed }, 'brush-line': { Bold: BoldLined } },
   underline: { none: { Underline: asIs } },
   end: Object.fromEntries(Object.entries(ENDS).map(([name, End]) => [name, { End }])),
-  between: { room: { Between: nothing }, dry: { Between: BetweenDry } },
+  between: { room: { Between: nothing }, dry: { Between: BetweenDry }, wash: { Between: BetweenWash } },
 };
 
-// In the page's own design the text sets the look of these smaller parts.
-const inlineParts = { terms: 'plain', bullets: 'plain', numbers: 'plain' };
-export const PLAIN = { ...SITE_PLAIN, ...inlineParts };
-export const SHEETED = [...SITE_SHEETS, ...Object.keys(inlineParts)];
-
-/** The parts of an article that can be exchanged, including those only in the study. */
+/** The parts of an article that can be exchanged, each with the site's designs of it. */
 export const article = {
   name: 'Article',
-  parts: {
-    ...Object.fromEntries(PARTS.map((part) => [part, Object.fromEntries(designsOf(part).map((name) => [name, DRAWN[part]?.[name] ?? {}]))])),
-    ...Object.fromEntries(Object.entries(inlineParts).map(([part, name]) => [part, { [name]: {} }])),
-  },
+  parts: Object.fromEntries(PARTS.map((part) => [part, Object.fromEntries(designsOf(part).map((name) => [name, DRAWN[part]?.[name] ?? {}]))])),
 };
 
 /** Each part's own design, by name: what content/site/articles.yaml says, which the page tells in its head (looksFirst). */

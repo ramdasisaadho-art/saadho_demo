@@ -1,5 +1,5 @@
 /*
-  How high an article's large first letter is (StartLetter.astro): three lines, or as many as there are beside it, for no sheet can count them. A few
+  How high an article's large first letter is (StartLetter.astro): three lines, or two (start-letter.css, --most), or as many as there are beside it, for no sheet can count them. A few
   lines of script in the page itself, right after the text (ArticlePage.astro), so that it is right before it is seen, and again whenever the
   paragraph is another width or its letters are others.
 */
@@ -23,7 +23,10 @@
       paragraph.toggleAttribute('data-rises', !letter.matches('.start-letter--hindi') && linesIn() < 2);
     };
     fit();
-    new ResizeObserver(fit).observe(paragraph);
+    const watch = new ResizeObserver(fit);
+    watch.observe(paragraph);
+    // (another design of it, in the studies)
+    watch.observe(paragraph.querySelector(':scope > .start-letter'));
     document.fonts.ready.then(fit);
   }
 }

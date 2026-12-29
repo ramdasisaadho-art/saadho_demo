@@ -2,9 +2,15 @@
 import { NEAR } from '#lib/near.js';
 import { articleLook } from './look/articleLook.js';
 import BetweenDry from './look/BetweenDry.jsx';
+import BetweenWash from './look/BetweenWash.jsx';
 
 /** The place between two parts of an article's text (look/between.css), and in it what the articles' look names. It stands inside the name it is over, so that the text's own rooms hold. */
 const { between } = await articleLook();
 ---
 
-{between === 'dry' && <span class="article-between" data-part="between" aria-hidden="true"><BetweenDry client:visible={NEAR} /></span>}
+{between !== 'room' && (
+  <span class="article-between" data-part="between" aria-hidden="true">
+    {between === 'dry' && <BetweenDry client:visible={NEAR} />}
+    {between === 'wash' && <BetweenWash client:visible={NEAR} />}
+  </span>
+)}

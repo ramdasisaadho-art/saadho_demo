@@ -1,0 +1,17 @@
+/* A short phrase in single quotation marks (lib/articles/terms.js): data-article-terms names the design, and without it it is as the rest */
+
+/* The two marks belong to the sentence. A colour change costs no space,
+   even when a pair of quoted words falls across two lines. */
+[data-article-terms] .quoted-term {
+  color: var(--term-mark, var(--pigment-umber));
+}
+
+[data-article-terms] .quoted-term > span {
+  color: var(--term-ink, var(--clay-600));
+}
+
+[data-article-terms='honey'] .quoted-term > span {
+  background: radial-gradient(ellipse 68% 52% at 46% 52%, color-mix(in srgb, var(--pigment-gold) 45%, transparent), transparent)
+    center 92% / 100% .55em no-repeat;
+  box-decoration-break: clone;
+}

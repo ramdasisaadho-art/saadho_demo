@@ -3,14 +3,14 @@ import './start-letter.css';
 import { edgesOf } from './letterEdges.js';
 
 /**
- * The first letter of an article three lines high, in the serif and in clay, set into the text. In Hindi it hangs from the text's own upper line,
+ * The first letter of an article three lines high, or two with a stroke of gold under it, in the serif and in clay, set into the text. In Hindi it hangs from the text's own upper line,
  * which goes on out of it. All of it is in the sheet, so that it is there with the page; in a paragraph of fewer lines it is less high (fitLetter.js).
- * letter;  before: a quotation mark the paragraph opens with;  alone: it is a word by itself. As lib/articles/firstOf.js has them.
+ * isFolio: the one of two lines;  letter;  before: a quotation mark the paragraph opens with;  alone: it is a word by itself. As lib/articles/firstOf.js has them.
  * The letter stays in the text, for all but the eye: this is drawn before it.
  */
-const { letter, before, alone } = Astro.props;
+const { isFolio, letter, before, alone } = Astro.props;
 const isHindi = /[\u0900-\u097f]/.test(letter);
 const { left, right, hasTail } = edgesOf(letter);
 ---
 
-<span class:list={['start-letter', isHindi && 'start-letter--hindi', isHindi && !alone && 'start-letter--leads']} style={{ '--left': left, '--right': right }} data-tail={hasTail || undefined} aria-hidden="true">{before && <span class="start-letter__mark">{before}</span>}<span class="start-letter__glyph">{letter}</span></span>
+<span class:list={['start-letter', isFolio && 'start-letter--folio', isHindi && 'start-letter--hindi', isHindi && !alone && 'start-letter--leads']} style={{ '--left': left, '--right': right }} data-tail={hasTail || undefined} aria-hidden="true">{before && <span class="start-letter__mark">{before}</span>}<span class="start-letter__glyph">{letter}</span></span>

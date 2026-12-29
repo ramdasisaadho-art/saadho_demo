@@ -1,0 +1,4 @@
+/* Bold words with a line under them (BoldLined.jsx). What a question is called stands between two strokes already (articles/article-text.css) */
+.article-text > blockquote > p:first-child:has(+ p) > strong:only-child .brush-marks__stroke--under {
+  display: none;
+}

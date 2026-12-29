@@ -2,9 +2,10 @@
 import { NEAR } from '#lib/near.js';
 import { articleLook } from './look/articleLook.js';
 import BoldBrushed from './look/BoldBrushed.jsx';
+import BoldLined from './look/BoldLined.jsx';
 
 /** Words in bold in an article's text, in the design the articles' look names. */
 const { bold } = await articleLook();
 ---
 
-<strong data-part="bold">{bold === 'brush-stroke' ? <BoldBrushed client:visible={NEAR}><slot /></BoldBrushed> : <slot />}</strong>
+<strong data-part="bold">{bold === 'brush-stroke' ? <BoldBrushed client:visible={NEAR}><slot /></BoldBrushed> : bold === 'brush-line' ? <BoldLined client:visible={NEAR}><slot /></BoldLined> : <slot />}</strong>

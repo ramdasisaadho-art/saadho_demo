@@ -14,7 +14,7 @@ import { looksFirst } from './article/article.js';
 import StudyEnd from './article/StudyEnd.astro';
 import StudyLeantOn from './article/underline/StudyLeantOn.astro';
 import StudyLink from './article/underline/StudyLink.astro';
-import { Bullets, Numbers } from './article/folio/Lists.jsx';
+import { Bullets } from './article/folio/Bullets.jsx';
 import './article/headings-run-in.css';
 import './article/headings-numbered.css';
 import './article/letters-book.css';
@@ -51,7 +51,7 @@ const pages = (await getCollection('pages')).map(({ id }) => `/${id}`);
   {...props}
   page={{ ...page, title: `Study: ${page.title}` }}
   next={next.map((one) => ({ ...one, href: `/study${one.href}` }))}
-  tags={{ Quote: StudyQuote, Start: StartLetter, strong: StudyBold, h2: StudyPartName, h3: StudySmallName, em: StudyLeantOn, a: StudyLink, ul: Bullets, ol: Numbers, End: StudyEnd }}
+  tags={{ Quote: StudyQuote, Start: StartLetter, strong: StudyBold, h2: StudyPartName, h3: StudySmallName, em: StudyLeantOn, a: StudyLink, ul: Bullets, End: StudyEnd }}
   base="/study/articles"
 >
   <script slot="head" is:inline src={LOOKS_AT} />

@@ -1,5 +1,7 @@
-import { InkMark } from '#components/articles/ink/InkMark.jsx';
-import { handOf, noiseOf, ramp, wetOf } from '#components/articles/ink/pigment.js';
+import { island } from '#lib/island.jsx';
+import { InkMark } from '../ink/InkMark.jsx';
+import { handOf, noiseOf, ramp, wetOf } from '../ink/pigment.js';
+import { BetweenPlace } from './BetweenPlace.jsx';
 
 function wash(seed) {
   const hand = handOf(seed + 130);
@@ -31,3 +33,8 @@ function wash(seed) {
 
 /** One wet stroke: clay that ran into ochre, dried darker at its edge, and was hardly more than water at the end. */
 export const BetweenWash = ({ drawn, nth }) => <InkMark paint={wash} nth={nth} drawn={drawn} />;
+
+/** In its place on an article's page (ArticleBetween.astro). */
+const WashPlace = () => <BetweenPlace Between={BetweenWash} />;
+
+export default island(WashPlace);
