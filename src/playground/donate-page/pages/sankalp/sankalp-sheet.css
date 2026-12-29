@@ -1,0 +1,71 @@
+/* The letter's sheet (SankalpSheet.jsx) */
+@media (min-width: 861px) {
+  #sankalp-form {
+    --hp-width: 940px;
+  }
+}
+
+#sankalp-form {
+  --write-at: var(--hp-rise-at);
+}
+
+/* Smaller than on the page, for here a letter follows it */
+.sankalp-sheet__offer {
+  --sentence-fit: min(var(--type-title-size), 8.3cqi);
+}
+
+.sankalp-sheet__foot {
+  display: grid;
+  gap: var(--line-gap);
+}
+
+.sankalp-sheet__note {
+  color: var(--ink-3);
+}
+
+@media (min-width: 861px) {
+  .sankalp-sheet__foot {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 32px;
+    row-gap: 2px;
+  }
+
+  .sankalp-sheet__button {
+    grid-row: 1 / 3;
+    min-width: 15em;
+  }
+}
+
+/* The tabs begin under the close button, as there is no title beside it */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .sankalp-sheet__offer {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  /* The pause stands over the button, the note at the letter's end */
+  .sankalp-sheet__pause {
+    order: -1;
+  }
+
+  .sankalp-sheet__note {
+    margin-top: var(--form-part-gap);
+  }
+}
+
+/* The sentence alone, over the letter: it is written already */
+.sankalp-sheet__said {
+  --write-at: 0ms;
+  --write-gap: 0ms;
+  --write-for: 0ms;
+  container-type: inline-size;
+}
+
+.sankalp-sheet__sentence {
+  font-family: var(--font-serif);
+  font-size: min(var(--type-title-size), 8.3cqi);
+  letter-spacing: var(--type-title-track);
+  line-height: 1.32;
+}

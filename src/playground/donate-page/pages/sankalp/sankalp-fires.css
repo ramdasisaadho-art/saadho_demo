@@ -1,0 +1,76 @@
+/* The five fires (SankalpFires.jsx) */
+.sankalp-fires {
+  padding-top: 0;
+}
+
+.sankalp-fires__head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.sankalp-fires__text {
+  max-width: 35em;
+  color: var(--section-ink-2);
+  /* The emblems are taller than the words: their lines keep apart evenly */
+  line-height: 1.75;
+}
+
+.sankalp-fires__fire {
+  color: var(--section-ink);
+  white-space: nowrap;
+}
+
+.sankalp-fires__emblem {
+  display: inline-block;
+  width: 1.75em;
+  height: 1.75em;
+  margin-inline: 0.1em 0.22em;
+  vertical-align: -0.52em;
+  color: var(--clay-600);
+}
+
+.sankalp-fires__moments {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(170px, 25.6vw, 320px);
+  gap: 14px;
+  margin-top: var(--section-head-gap);
+}
+
+.sankalp-fires__photo {
+  height: 100%;
+}
+
+.sankalp-fires__moments > :nth-child(1),
+.sankalp-fires__moments > :nth-child(6) {
+  grid-column: span 5;
+}
+
+.sankalp-fires__moments > :nth-child(2),
+.sankalp-fires__moments > :nth-child(5) {
+  grid-column: span 3;
+}
+
+.sankalp-fires__moments > :nth-child(3),
+.sankalp-fires__moments > :nth-child(4) {
+  grid-column: span 4;
+}
+
+@media (max-width: 899px) {
+  .sankalp-fires__moments {
+    grid-template-rows: auto repeat(2, clamp(170px, 34vw, 320px)) auto;
+    gap: 10px;
+  }
+
+  .sankalp-fires__moments > :is(:nth-child(1), :nth-child(6)) {
+    grid-column: span 12;
+    aspect-ratio: 2;
+  }
+
+  .sankalp-fires__moments > :is(:nth-child(2), :nth-child(5)) {
+    grid-column: span 5;
+  }
+
+  .sankalp-fires__moments > :is(:nth-child(3), :nth-child(4)) {
+    grid-column: span 7;
+  }
+}

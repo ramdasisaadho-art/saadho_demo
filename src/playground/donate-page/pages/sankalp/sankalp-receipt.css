@@ -1,0 +1,38 @@
+/* The receipt (SankalpReceipt.jsx) */
+.sankalp-receipt__question {
+  position: relative;
+}
+
+.sankalp-receipt__error {
+  color: var(--clay-500);
+}
+
+/* Here the reason stays, and what is missing stands beside it, on a phone under it (part of the stopgap in sankalp-letter.css) */
+.sankalp-receipt .sankalp-letter .hp-field__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 20px;
+}
+
+.sankalp-receipt .sankalp-letter .hp-field.is-wrong label {
+  opacity: 1;
+}
+
+/* The two answers need more room than the phone's sheet leaves them */
+@media (max-width: 599px) {
+  .sankalp-receipt__question {
+    margin-inline-end: calc(-1 * var(--hp-pad));
+  }
+}
+
+/* On a phone the words of these two are long: the line lies under them, as wide as the sheet */
+@media (max-width: 599px) {
+  .sankalp-receipt .sankalp-letter__phrase {
+    flex-wrap: wrap;
+  }
+
+  .sankalp-receipt .sankalp-letter__field {
+    flex-basis: 90%;
+  }
+}

@@ -1,0 +1,40 @@
+/* The thanks (SankalpThanks.jsx) */
+.sankalp-thanks {
+  /* What was chosen is there; only the last words are written: eleven of them, and the flame, in 1.8 s */
+  --write-at: 420ms;
+  --write-gap: 84ms;
+  --write-for: 480ms;
+  --flame-at: 1640ms;
+  container-type: inline-size;
+  padding-block: var(--section-title-gap);
+}
+
+.sankalp-thanks__sentence {
+  font-family: var(--font-serif);
+  font-size: min(var(--type-title-size), 8.3cqi);
+  font-weight: var(--type-title-weight);
+  line-height: 1.32;
+  letter-spacing: var(--type-title-track);
+}
+
+/* …what was chosen stands there already */
+.sankalp-thanks__sentence .sankalp-word__name {
+  --write-at: 0ms;
+  --write-gap: 0ms;
+  --write-for: 0ms;
+}
+
+.sankalp-thanks__title {
+  margin-top: var(--section-item-gap);
+  outline: none;
+}
+
+.sankalp-thanks__text {
+  margin-top: var(--section-text-gap);
+  text-wrap: balance;
+  color: var(--ink-2);
+}
+
+.sankalp-thanks__again {
+  margin-top: var(--section-flow-gap);
+}

@@ -1,0 +1,19 @@
+:where(.sankalp-photo) {
+  --here: var(--at);
+  --here-near: var(--near-by);
+  display: block;
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.sankalp-photo__img {
+  transform: scale(var(--here-near));
+  transform-origin: var(--here);
+}
+
+@media (max-width: 899px) {
+  :where(.sankalp-photo) {
+    --here: var(--low-at);
+    --here-near: var(--low-near-by);
+  }
+}

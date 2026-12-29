@@ -1,0 +1,63 @@
+/* Two sacred streams (SankalpStreams.jsx) */
+.sankalp-streams__photo {
+  height: clamp(260px, 38vw, 480px);
+}
+
+/* The plate is the pause before it */
+.sankalp-streams {
+  padding-top: var(--section-head-gap);
+}
+
+.sankalp-streams__intro {
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.sankalp-streams__group {
+  position: relative;
+  margin-top: var(--section-head-gap);
+  padding-top: 30px;
+}
+
+.sankalp-streams__group + .sankalp-streams__group {
+  margin-top: 40px;
+}
+
+.sankalp-streams__line {
+  top: 0;
+  color: var(--line-strong);
+}
+
+.sankalp-streams__items {
+  display: grid;
+  gap: var(--section-flow-gap) 48px;
+  margin-top: var(--section-title-gap);
+}
+
+.sankalp-streams__text {
+  margin-top: 4px;
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 900px) {
+  .sankalp-streams__group {
+    display: grid;
+    grid-template-columns: var(--sankalp-axis) minmax(0, 1fr);
+  }
+
+  .sankalp-streams__name {
+    padding-inline-end: 40px;
+  }
+
+  .sankalp-streams__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 899px) {
+  .sankalp-streams__plate {
+    padding-inline: 0;
+  }
+}

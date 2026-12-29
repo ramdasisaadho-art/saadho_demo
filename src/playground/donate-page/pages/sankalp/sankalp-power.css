@@ -1,0 +1,60 @@
+/* The inner power of Dāna (SankalpPower.jsx) */
+.sankalp-power__quote {
+  margin-top: var(--section-flow-gap);
+}
+
+.sankalp-power__intro {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+.sankalp-power__rows {
+  margin-top: var(--section-head-gap);
+}
+
+.sankalp-power__row {
+  position: relative;
+  padding-block: 30px;
+}
+
+.sankalp-power__row:last-child {
+  padding-bottom: 0;
+}
+
+.sankalp-power__line {
+  top: 0;
+  color: var(--line-strong);
+}
+
+.sankalp-power__hindi {
+  color: var(--clay-500);
+}
+
+.sankalp-power__hindi:lang(hi) {
+  font-family: var(--font-devanagari);
+  font-weight: var(--type-hindi-weight);
+  letter-spacing: 0;
+  line-height: var(--type-hindi-line-lh);
+}
+
+.sankalp-power__text {
+  margin-top: var(--line-gap);
+  color: var(--section-ink-2);
+}
+
+@media (min-width: 900px) {
+  .sankalp-power__row {
+    display: grid;
+    grid-template-columns: var(--sankalp-axis) minmax(0, 0.62fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .sankalp-power__name {
+    padding-inline-end: 40px;
+  }
+
+  .sankalp-power__text {
+    margin-top: 0;
+  }
+}

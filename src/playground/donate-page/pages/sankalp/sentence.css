@@ -1,0 +1,95 @@
+/* The gift as a sentence (Sentence.jsx). Ink; what can be changed in it is clay */
+.sankalp-sentence {
+  color: var(--ink);
+}
+
+/* What is offered, for what, for how long: a line each, and as many more as it needs */
+.sankalp-sentence__clause {
+  display: block;
+}
+
+.sankalp-sentence__sum,
+.sankalp-sentence__whole,
+.sankalp-word__end {
+  white-space: nowrap;
+}
+
+.sankalp-sentence__wish {
+  display: block;
+  text-wrap: balance;
+  color: var(--ink-2);
+}
+
+.sankalp-word__name {
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+/* Where an amount will stand, there is its line */
+.sankalp-word__name--sum {
+  --near: 1;
+  --line-h: 0.13em;
+  --line-at: -0.06em;
+  position: relative;
+  display: inline-block;
+  min-width: 2.5em;
+}
+
+/* …and nothing in it but the line */
+.sankalp-word__name--sum::before {
+  content: '\200b';
+}
+
+/* A finger's height, though the lines lie close */
+.sankalp-word--press {
+  padding-block: 0.2em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sankalp-word__sign {
+  --pen: clamp(12px, 0.34em, 17px);
+  display: inline-block;
+  margin-inline-start: 0.24em;
+  vertical-align: 0.06em;
+  color: var(--clay-500);
+  transition:
+    rotate var(--dur-release) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.sankalp-word.is-open .sankalp-word__sign {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .sankalp-word--press:hover :is(.sankalp-word__name, .sankalp-word__sign) {
+    color: var(--clay-500);
+  }
+}
+
+.sankalp-word--press:active .sankalp-word__name {
+  opacity: 0.7;
+}
+
+/* The full stop, lit once the last word is there */
+.sankalp-sentence__flame {
+  display: inline-block;
+  width: 0.44em;
+  height: auto;
+  margin-inline-start: 0.16em;
+  vertical-align: -0.02em;
+  transform-origin: 50% 100%;
+  animation: sankalp-flame var(--dur-bloom) var(--ease) var(--flame-at, 0ms) backwards;
+}
+
+@keyframes sankalp-flame {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12, 1.2);
+  }
+}

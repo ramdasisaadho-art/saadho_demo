@@ -1,0 +1,45 @@
+/* The tabs, the sentence and its choices (SankalpOffer.jsx) */
+.sankalp-offer {
+  --tabs-place: 0;
+  --tabs-gap: var(--section-title-gap);
+  container-type: inline-size;
+}
+
+/* The longer tab in two lines, not three */
+@media (max-width: 479px) {
+  .sankalp-offer {
+    --type-label-track: 0.01em;
+  }
+}
+
+/* Held to its column, so that "for Saadho Winter Seva." stays on one line on a phone as well */
+.sankalp-offer__words {
+  font-family: var(--font-serif);
+  font-size: min(var(--type-display-size), var(--sentence-fit, 8.3cqi));
+  font-weight: var(--type-display-weight);
+  line-height: 1.32;
+  letter-spacing: var(--type-title-track);
+}
+
+.sankalp-offer__choices {
+  margin-top: var(--section-title-gap);
+}
+
+@media (min-width: 900px) {
+  .sankalp-offer__choices {
+    margin-top: 28px;
+  }
+}
+
+.sankalp-offer__error {
+  color: var(--clay-500);
+}
+
+.sankalp-offer__error:not(:empty) {
+  margin-top: var(--line-gap);
+}
+
+.sankalp-offer__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}

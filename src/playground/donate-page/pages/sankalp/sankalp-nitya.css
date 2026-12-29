@@ -1,0 +1,32 @@
+/* Nitya Dāna (SankalpNitya.jsx) */
+.sankalp-nitya__quote {
+  margin-top: var(--section-flow-gap);
+}
+
+.sankalp-nitya__text {
+  margin-top: var(--section-item-gap);
+  color: var(--section-ink-2);
+}
+
+.sankalp-nitya__sentence {
+  margin-top: 40px;
+}
+
+.sankalp-nitya__plate {
+  height: 420px;
+}
+
+@media (min-width: 900px) {
+  .sankalp-nitya__plate {
+    width: clamp(240px, 27vw, 320px);
+    height: 540px;
+    margin-inline-start: clamp(40px, 6vw, 80px);
+  }
+}
+
+@media (max-width: 899px) {
+  .sankalp-nitya__plate {
+    margin-top: var(--section-head-gap);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}

@@ -1,0 +1,13 @@
+/* The prayer (SankalpPrayer.jsx) */
+.sankalp-prayer {
+  padding-top: 0;
+}
+
+.sankalp-prayer__text {
+  margin-top: var(--section-title-gap);
+  color: var(--section-ink-2);
+}
+
+.sankalp-prayer__sentence {
+  margin-top: 40px;
+}

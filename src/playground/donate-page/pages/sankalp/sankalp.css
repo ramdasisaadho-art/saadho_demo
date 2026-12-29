@@ -1,0 +1,9 @@
+/* The page of one sentence (Sankalp.jsx) */
+.sankalp {
+  overflow-x: clip;
+}
+
+/* The sentence further down the page. Its lines stand further apart, for the brush's line lies between them */
+.sankalp__sentence {
+  line-height: 1.42;
+}

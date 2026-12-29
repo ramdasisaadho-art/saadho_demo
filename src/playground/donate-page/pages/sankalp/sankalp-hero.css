@@ -1,0 +1,181 @@
+/* The first screen (SankalpHero.jsx) */
+.sankalp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sankalp-hero__verse {
+  color: var(--clay-500);
+  font-family: var(--font-devanagari);
+  font-weight: var(--type-hindi-weight);
+  line-height: var(--type-hindi-line-lh);
+}
+
+.sankalp-hero__title {
+  color: var(--ink);
+}
+
+.sankalp-hero__offer {
+  margin-top: var(--section-text-gap);
+}
+
+.sankalp-hero__call {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: var(--section-title-gap);
+}
+
+.sankalp-hero__button {
+  flex: none;
+}
+
+.sankalp-hero__note {
+  max-width: 13em;
+  color: var(--ink-2);
+}
+
+/* ---------- The plate ---------- */
+
+.sankalp-hero__plate {
+  min-width: 0;
+}
+
+.sankalp-hero__row {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.sankalp-hero__slide {
+  flex: none;
+  width: 100%;
+  height: var(--plate-h);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.sankalp-hero__slide > * {
+  height: 100%;
+}
+
+.sankalp-hero__leaf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+}
+
+.sankalp-hero__dots {
+  display: flex;
+  margin-inline-end: -7px;
+  color: var(--clay-600);
+}
+
+.sankalp-hero__dot {
+  width: 28px;
+  height: var(--tap);
+  position: relative;
+}
+
+/* What the plate shows, in words: all in one place, so the page keeps its height */
+.sankalp-hero__captions {
+  display: grid;
+  align-content: start;
+}
+
+.sankalp-hero__caption {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--line-gap);
+  color: var(--ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.sankalp-hero__caption.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-go);
+}
+
+.sankalp-hero__caption h2 {
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .sankalp-hero {
+    --plate-h: clamp(300px, 100svh - 380px, 424px);
+    grid-template-columns: minmax(0, 1fr) 35.4%;
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(36px, 5vw, 64px);
+    padding-top: calc(var(--nav-h) + 28px);
+  }
+
+  .sankalp-hero__words {
+    grid-row: 1 / 3;
+  }
+
+  .sankalp-hero__offer {
+    margin-top: clamp(24px, 5svh, 44px);
+  }
+
+  .sankalp-hero__call {
+    margin-top: var(--section-flow-gap);
+  }
+}
+
+@media (max-width: 899px) {
+  .sankalp-hero {
+    /* (never lower than the two faces of the first photograph need) */
+    --plate-h: max(39vw, min(100svh - 560px, 232px));
+    padding-top: var(--nav-h);
+  }
+
+  /* From edge to edge, over the words */
+  .sankalp-hero__plate {
+    order: -1;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .sankalp-hero__leaf {
+    padding-inline: var(--gutter);
+  }
+
+  .sankalp-hero__captions {
+    margin-top: var(--section-head-gap);
+  }
+}
+
+@media (max-width: 479px) {
+  .sankalp-hero__call {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: var(--line-gap);
+  }
+
+  .sankalp-hero__note {
+    max-width: none;
+  }
+}
+
+/* So low that the button would be under the site's bar */
+@media (max-width: 479px) and (max-height: 720px) {
+  .sankalp-hero__verse {
+    display: none;
+  }
+
+  .sankalp-hero {
+    --section-title-gap: 12px;
+  }
+
+  .sankalp-hero__offer {
+    margin-top: 10px;
+  }
+}
