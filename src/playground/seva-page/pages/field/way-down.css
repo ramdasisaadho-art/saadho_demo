@@ -1,0 +1,21 @@
+.field-down {
+  --pen: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  color: var(--clay-600);
+}
+
+.field-down__count {
+  color: var(--ink-3);
+}
+
+.field-down__sign {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.field-down.is-below .field-down__sign {
+  opacity: 1;
+}

@@ -1,0 +1,84 @@
+/* The garden lies over the band's own dark and under its words */
+.field-sadhana {
+  --garden-h: 100vw;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: calc(var(--garden-h) - 24px);
+}
+
+.field-sadhana__garden {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--garden-h);
+  object-fit: cover;
+  object-position: 26% 20%;
+  /* The day's green, a little later in the day */
+  filter: saturate(0.86) brightness(0.92) sepia(0.12);
+  /* Eased at both ends, so that nowhere one sees where it begins to go or where it is gone */
+  mask-image: linear-gradient(#000 48%, rgb(0 0 0 / 0.88) 58%, rgb(0 0 0 / 0.5) 74%, rgb(0 0 0 / 0.14) 90%, transparent);
+}
+
+.field-sadhana__words {
+  position: relative;
+  max-width: var(--measure);
+  /* The lamp: wide and low, only just there */
+  --lamp-reach: 44rem;
+  --lamp-shape: 1.25;
+  --lamp-glow: 15%;
+  --lamp-glow-mid: 6%;
+}
+
+.field-sadhana__words > .lamplight {
+  width: 150%;
+}
+
+.field-sadhana__head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.field-sadhana__text {
+  color: var(--section-ink-2);
+}
+
+.field-sadhana__said {
+  color: var(--section-accent);
+}
+
+@media (min-width: 700px) {
+  .field-sadhana {
+    --garden-h: 66vw;
+  }
+
+  .field-sadhana__garden {
+    object-position: 26% 30%;
+  }
+
+  .field-sadhana__words {
+    margin-inline: auto;
+  }
+}
+
+/* Beside each other */
+@media (min-width: 1000px) {
+  .field-sadhana {
+    display: grid;
+    align-items: center;
+    min-height: 760px;
+    padding-top: var(--section-y);
+  }
+
+  .field-sadhana__garden {
+    inset: 0 auto 0 0;
+    width: 64%;
+    height: 100%;
+    object-position: 17% 30%;
+    mask-image: linear-gradient(90deg, #000 47%, rgb(0 0 0 / 0.92) 57%, rgb(0 0 0 / 0.72) 67%, rgb(0 0 0 / 0.42) 77%, rgb(0 0 0 / 0.18) 86%, rgb(0 0 0 / 0.05) 94%, transparent);
+  }
+
+  .field-sadhana__words {
+    width: 45%;
+    margin-inline: auto 0;
+  }
+}

@@ -1,0 +1,6 @@
+/* The dark of this page's hero and of its garden: a warm evening brown, where the theme's own (dusk) is the slate of far mountains. The green
+   of the photographs dissolves into it as into earth. The words on it are warm too */
+.field-dark {
+  --bark: color-mix(in oklab, var(--ink), var(--pigment-umber) 9%);
+  --on-dark-2: color-mix(in srgb, var(--on-dark) 80%, var(--bark));
+}

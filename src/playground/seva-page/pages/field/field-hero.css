@@ -1,0 +1,35 @@
+/* What the page's opening needs and PageHero can't be asked for yet. STOPGAP, both: on the site they would be two settings of PageHero's
+   content (`eyebrow`, and a photo that keeps its width when narrow), and this file goes */
+
+/* The label over the title. It comes with the title's first word */
+.field-hero .hero__copy::before {
+  content: var(--field-eyebrow);
+  display: block;
+  margin-bottom: var(--section-eyebrow-gap);
+  font: var(--font-label);
+  letter-spacing: var(--type-label-track);
+  text-transform: uppercase;
+  color: var(--ochre);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) both;
+  animation-play-state: var(--arrive-play);
+}
+
+/* Held upright, the screen is so much taller than the photograph that filling it would leave two of the three outside. So the photograph is only as
+   tall as shows all three, and its wheat dissolves into the dark the words stand on */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 600px) {
+  .field-hero .hero__media {
+    bottom: auto;
+    height: min(100%, 128vw);
+  }
+
+  .field-hero .hero__img {
+    mask-image: linear-gradient(#000 46%, rgb(0 0 0 / 0.86) 58%, rgb(0 0 0 / 0.5) 74%, rgb(0 0 0 / 0.16) 89%, transparent);
+  }
+
+  /* The words' own dark is there already: only the header's is wanted, and a little under the words where the wheat still shows */
+  .field-hero .hero__shade {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--dark) 50%, transparent), transparent 16%),
+      linear-gradient(0deg, var(--dark) 12%, color-mix(in srgb, var(--dark) 70%, transparent) 40%, transparent 62%);
+  }
+}

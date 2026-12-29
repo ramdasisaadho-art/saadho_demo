@@ -1,0 +1,39 @@
+.field-why {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--section-head-gap);
+}
+
+.field-why__plate {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+}
+
+.field-why__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.field-why__head {
+  margin-bottom: var(--section-flow-gap);
+}
+
+.field-why__last {
+  color: var(--section-accent);
+}
+
+/* The turn of the text has more air over it than one paragraph from the next */
+.field-why .field-why__last {
+  margin-top: var(--section-flow-gap);
+}
+
+@media (min-width: 800px) {
+  .field-why {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    align-items: center;
+    gap: clamp(40px, 6vw, 80px);
+  }
+}
