@@ -64,6 +64,7 @@ export const PAGES = {
     isAt: /^\/(seva|playground\/seva-page)/,
     parts: {
       page: { name: 'The whole page', about: 'Volunteering: why seva, how it transforms, and the open roles with their form.', at: '#main' },
+      sadhana: { name: '“Before you begin”', about: 'Seva is sadhana, not a task: what to know before one serves, and its photograph.', at: '#sadhana' },
     },
   },
   donate: {
