@@ -1,0 +1,29 @@
+/* The prayer (DoorsPrayer.jsx) */
+.doors-prayer .doors-columns {
+  align-items: center;
+}
+
+.doors-prayer__door {
+  height: 460px;
+  margin-right: 40px;
+}
+
+.doors-prayer__words {
+  padding-left: 32px;
+}
+
+.doors-prayer__head {
+  margin-bottom: var(--cta-gap-above);
+}
+
+@media (width < 860px) {
+  .doors-prayer__door {
+    height: clamp(320px, 66vw, 460px);
+    margin-right: 0;
+  }
+
+  .doors-prayer__words {
+    margin-top: var(--section-item-gap);
+    padding-left: 0;
+  }
+}

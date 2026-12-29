@@ -1,0 +1,90 @@
+/* The door that stays open (DoorsNitya.jsx) */
+.doors-nitya {
+  background: var(--night-painted);
+  overflow: clip;
+}
+
+:where(.page-part) .doors-nitya.program-section--night {
+  box-shadow: 0 -1px 0 var(--night-painted);
+}
+
+.doors-nitya .doors-columns {
+  align-items: center;
+}
+
+.doors-nitya__place {
+  position: relative;
+  isolation: isolate;
+}
+
+.doors-nitya__door {
+  height: 560px;
+  margin-right: 40px;
+}
+
+/* The light on the floor: a slanted shape, softened by the box round it (blurred itself, its edges would stay sharp). It comes as one comes to it */
+.doors-nitya__light {
+  position: absolute;
+  z-index: -1;
+  left: -4%;
+  top: calc(100% - 34px);
+  width: 128%;
+  height: 210px;
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-tone);
+}
+
+.doors-nitya__light > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--pigment-gold) 58%, transparent), color-mix(in srgb, var(--pigment-gold) 20%, transparent) 55%, transparent);
+  clip-path: polygon(4% 0, 71% 0, 96% 100%, 22% 100%);
+}
+
+.doors-nitya__place[data-lit] .doors-nitya__light {
+  opacity: 0.85;
+}
+
+.doors-nitya__place[data-arrived] .doors-nitya__light {
+  transition: none;
+}
+
+@media (scripting: none) {
+  .doors-nitya__light {
+    opacity: 0.85;
+  }
+}
+
+.doors-nitya__words {
+  position: relative;
+  padding-left: 32px;
+}
+
+.doors-nitya__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.doors-nitya__text {
+  margin-block: var(--section-item-gap);
+  color: var(--section-ink-2);
+  text-wrap: pretty;
+}
+
+@media (width < 860px) {
+  .doors-nitya__door {
+    height: clamp(420px, 80vw, 560px);
+    margin-right: 0;
+  }
+
+  .doors-nitya__light {
+    left: 0;
+    width: 116%;
+    height: 180px;
+  }
+
+  .doors-nitya__words {
+    margin-top: var(--section-head-gap);
+    padding-left: 0;
+  }
+}
