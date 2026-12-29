@@ -98,7 +98,7 @@
 }
 
 .burning-lamp.is-lit > .burning-lamp__ground {
-  opacity: 1;
+  opacity: var(--diya-scale, 1);
   transition: opacity var(--dur-settle) var(--ease-calm) var(--flame-after);
 }
 

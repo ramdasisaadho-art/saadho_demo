@@ -12,11 +12,29 @@
   '/articles/' is every article, '/articles' only their list (kindOf).
 */
 // Keep the night and its paintings still while comparing the three drawings.
-const nightWith = (hand) =>
-  `theme=nightfall&marks=leaf-gold&icons=brush&tray=ink&hero=centred&prose=shrine&diya=${hand}&flow=scenes-photos&lotus=${hand}&flame=${hand}&daybreak=wide&verse=chant-waves-gold&related=sheet&process=line-misty&price=named&gallery=cards-paper&faq=ask-dark&closing=linga`;
+const nightWith = (hand, size = 'full', frame = 'ring') =>
+  `theme=nightfall&marks=leaf-gold&icons=brush&tray=ink&hero=centred&prose=shrine&diya=${hand}&diya-size=${size}&flow=scenes-photos&lotus=${hand}&flame=${hand}&marker-size=${size}&frame=${frame}&daybreak=wide&verse=chant-waves-gold&related=sheet&process=line-misty&price=named&gallery=cards-paper&faq=ask-dark&closing=linga`;
 
 const READY_SETS = {
   '/programs/mahashivratri': [
+    {
+      name: 'bare',
+      title: 'Ink brush · bare',
+      about: 'A small diya above the words. The thread pauses for each lotus and the last flame, with no circles around them.',
+      asks: nightWith('ink', 'small', 'bare'),
+    },
+    {
+      name: 'quiet',
+      title: 'Ink brush · small circles',
+      about: 'The same brushwork at a smaller size, with a softer light around the lamp and the circles.',
+      asks: nightWith('ink', 'small'),
+    },
+    {
+      name: 'tiny',
+      title: 'Ink brush · tiny',
+      about: 'A hint of light above the words and a bare lotus about the height of a capital letter.',
+      asks: nightWith('ink', 'tiny', 'bare'),
+    },
     {
       name: 'ink',
       title: 'Ink brush',

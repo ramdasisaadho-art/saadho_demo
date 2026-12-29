@@ -2,7 +2,7 @@ import { isZone } from '#lib/viewerZone.js';
 import { SITE_TRAY } from '#nav/tabbar/trayDesign.js';
 import { MARK_SET_NAMES } from './marks.js';
 import { OWN_SET, SETS } from './icons/sets.js';
-import { drawingsFor, placesOf } from './night/icons.js';
+import { drawingOptions, drawingsFor, placesOf } from './night/icons.js';
 import { DAYBREAKS, SHRINES, isShrine } from './paintings.js';
 import { PRICES, hasFigure } from './process/prices.js';
 import { chosen } from './study.js';
@@ -86,12 +86,14 @@ export function sectionGroups(choices, section, page, sections) {
     return Object.entries(designs).map(([part, names]) => ({ part, ...group(choices, { label: 'Design', keys: [part], names, own: design[part] }) }));
   }
   const mine = `${kind}.${id}`;
+  const places = placesOf(kind, content);
   const alone = sections.filter((s) => s.kind === kind).length < 2 && !choices.has(mine);
   return [
     group(choices, { label: 'Design', keys: [mine, kind], key: alone || !id ? kind : mine, names: designs, own: design }),
     isShrine(content) && page.shrine,
     // The small drawings on the night: the section's content says which are its own
-    ...placesOf(kind, content).map((place) => group(choices, { label: DRAWN[place], keys: [place], ...drawingsFor(place, content) })),
+    ...places.map((place) => group(choices, { label: DRAWN[place], keys: [place], ...drawingsFor(place, content) })),
+    ...(places.length ? drawingOptions(kind).map((option) => group(choices, option)) : []),
     kind === 'flow' && content.backdrop && page.daybreak,
     kind === 'process' && hasFigure(content) && page.price,
     kind === 'schedule' && page.tz,

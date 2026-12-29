@@ -3,12 +3,14 @@
    The light is the shared Lamplight (parts/lamplight.css), which a parent tunes with --lamp-*
    on this root: here it sits a little above the middle of the words (--lamp-at). The diya
    is tuned here too: its size, ink, flame and room (--diya, --diya-ink, --diya-gold,
-   --diya-rise above it, --diya-gap below); --diya-burning is the size of one that burns. */
+   --diya-rise above it, --diya-gap below). --diya-burning is the size of one that burns.
+   --diya-scale shrinks the lamp and the pool of light together. */
 
 .lamp-voice {
   --lamp-at: 46%;
   /* The diya: small, the size of a few letters, so the words stay first */
   --diya: var(--icon-diya);
+  --lamp-size: calc(var(--diya) * var(--diya-scale, 1));
   --diya-ink: var(--section-ink-2);
   --diya-gold: var(--ochre);
   /* It rises a little into the room above the voice, which is air a flame wants over it
@@ -20,8 +22,8 @@
 }
 
 .lamp-voice__diya {
-  width: var(--diya);
-  height: var(--diya);
+  width: var(--lamp-size);
+  height: var(--lamp-size);
   margin: var(--diya-rise) auto var(--diya-gap);
   color: var(--diya-ink);
   --emblem-gold: var(--diya-gold);
@@ -35,22 +37,22 @@
 /* ---------- A lamp that burns (BurningLamp) ----------
    One light: brightest at the flame, a faint glow round it, and from there, thinner and thinner, down over the words. It is
    added to what lies behind (Lamplight's `add`), so the voice doesn't isolate. The light and the lamp belong together, so
-   it is tuned here, over what a parent says of the other (hence the two classes): a parent says only --diya-burning */
+   it is tuned here, over what a parent says of the other (hence the two classes). */
 .lamp-voice.lamp-voice--burns {
   --diya: var(--diya-burning, 80px);
   --diya-rise: 0px;
   /* The middle of the flame, in the painting (geometry) */
-  --lamp-at: calc(var(--diya) * 0.32);
-  --lamp-reach: 44rem;
+  --lamp-at: calc(var(--lamp-size) * 0.32);
+  --lamp-reach: calc(min(100%, 44rem) * var(--diya-scale, 1));
   --lamp-shape: 1;
   --lamp-falloff: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--pigment-gold) 40%, transparent),
-    color-mix(in srgb, var(--pigment-gold) 25%, transparent) 8%,
-    color-mix(in srgb, var(--ochre) 16%, transparent) 20%,
-    color-mix(in srgb, var(--ochre) 11%, transparent) 38%,
-    color-mix(in srgb, var(--ochre) 6%, transparent) 64%,
-    color-mix(in srgb, var(--ochre) 2%, transparent) 84%,
+    color-mix(in srgb, var(--pigment-gold) calc(40% * var(--diya-scale, 1)), transparent),
+    color-mix(in srgb, var(--pigment-gold) calc(25% * var(--diya-scale, 1)), transparent) 8%,
+    color-mix(in srgb, var(--ochre) calc(16% * var(--diya-scale, 1)), transparent) 20%,
+    color-mix(in srgb, var(--ochre) calc(11% * var(--diya-scale, 1)), transparent) 38%,
+    color-mix(in srgb, var(--ochre) calc(6% * var(--diya-scale, 1)), transparent) 64%,
+    color-mix(in srgb, var(--ochre) calc(2% * var(--diya-scale, 1)), transparent) 84%,
     transparent
   );
   /* It spreads from the flame once that has caught, and the words come into it */

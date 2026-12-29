@@ -58,11 +58,26 @@ export function drawingsFor(place, content) {
   };
 }
 
+// Size and frame stay independent of the hand so the same details can be compared.
+const SCALES = { full: 1, small: 0.72, tiny: 0.56 };
+const sizeKey = (kind) => kind === 'prose' ? 'diya-size' : 'marker-size';
+
+export function drawingOptions(kind) {
+  const size = { label: kind === 'prose' ? 'Diya size' : 'Marker size', keys: [sizeKey(kind)], names: Object.keys(SCALES), own: 'full' };
+  if (kind === 'prose') return [size];
+  return [size, { label: 'Frame', keys: ['frame'], names: ['ring', 'bare'], own: 'ring', labels: { ring: 'Circle', bare: 'No circle' } }];
+}
+
 /** A section's content with the drawings chosen in place of its own. groups: its menu's (choiceGroups.js) */
 export function redrawn(kind, content, groups) {
-  const changed = placesOf(kind, content)
+  const places = placesOf(kind, content);
+  if (!places.length) return content;
+  const changed = places
     .map((place) => [PLACES[place], groups.find((g) => g.key === place)])
     .filter(([, group]) => group.current !== group.own)
     .map(([{ says, names }, group]) => [says, names[group.current]]);
+  const scale = groups.find((g) => g.key === sizeKey(kind));
+  if (scale && scale.current !== scale.own) changed.push(['iconScale', SCALES[scale.current]]);
+  if (groups.some((g) => g.key === 'frame' && g.current === 'bare')) changed.push(['noRing', true]);
   return changed.length ? { ...content, ...Object.fromEntries(changed) } : content;
 }

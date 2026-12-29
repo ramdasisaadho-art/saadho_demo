@@ -57,10 +57,10 @@ import './flow-scenes.css';
  * section's `icon` (a drawing of the bottom bar's, icons/BarIcon, or a small painting,
  * icons/PaintedIcon) marks every moment in the ember's place, on a coin, and `lastIcon` (a small
  * painting) the culmination in the flame's; a small painting is lit once its coin is there, and the culmination's
- * has a dawn round it. `layout` is a design's prop, not the content's.
+ * has a dawn round it. The design sets the layout, how large the marks are and whether they stand alone.
  * Reduced motion: everything shown and lit, nothing travels.
  */
-export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false }) {
+export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments, backdrop, sunrise = false, layout = 'alternate', startLeft = false, iconScale, noRing }) {
   const items = useRef([]);
   const marks = useRef([]);
   const reducedMotion = useReducedMotion();
@@ -74,7 +74,20 @@ export function FlowScenes({ id, eyebrow, title, intro, icon, lastIcon, moments,
   let painted = 0;
   const onLeft = moments.map((m) => Boolean(m.backdrop || m.photos.length) && painted++ % 2 === (startLeft ? 0 : 1));
   return (
-    <Section id={id} surface="night" column={false} runsOn={Boolean(backdrop)} className={cx('flow-scenes', icon && 'flow-scenes--coin', icon in PAINTED_ICONS && 'flow-scenes--painted', moments.some((m) => m.photos.length) && 'flow-scenes--photos')}>
+    <Section
+      id={id}
+      surface="night"
+      column={false}
+      runsOn={Boolean(backdrop)}
+      className={cx(
+        'flow-scenes',
+        icon && 'flow-scenes--coin',
+        icon in PAINTED_ICONS && 'flow-scenes--painted',
+        icon && noRing && 'flow-scenes--bare',
+        moments.some((m) => m.photos.length) && 'flow-scenes--photos',
+      )}
+      style={{ '--coin-scale': iconScale }}
+    >
       <SectionHead id={id} eyebrow={eyebrow} title={title} intro={intro} align="center" wide />
       <div className="flow-scenes__frame">
         <ol className={cx('flow-scenes__moments', layout === 'alternate' && 'flow-scenes__moments--alternate')}>

@@ -16,14 +16,14 @@ import './prose-shrine.css';
  * his words burns (LampVoice), the painting fades into the dark before the flame.
  * Without a backdrop it is the letter alone. `wide`: our words run on his wider measure.
  */
-export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop }) {
+export function ProseShrine({ id, eyebrow, title, titleEm, titleSize, body, wide, quote, emblem, backdrop, iconScale }) {
   return (
     <Section
       id={id}
       surface="night"
       column={false}
       className={cx('prose-shrine', wide && 'prose-shrine--wide', backdrop && 'prose-shrine--painted')}
-      style={backdrop?.night && { '--night-painted': backdrop.night }}
+      style={{ '--night-painted': backdrop?.night, '--diya-scale': iconScale }}
     >
       <SectionHead
         className="prose-shrine__head"
