@@ -1,0 +1,23 @@
+/* A photograph in its frame (WalkFrame.jsx), dim as by a lamp not yet lit until one reaches it */
+:where(.dana-walk-frame) {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.dana-walk-frame .photo {
+  display: block;
+  filter: var(--photo-unlit);
+  transition: filter var(--dur-bloom) var(--ease-tone);
+}
+
+.dana-walk-frame.is-lit .photo {
+  filter: none;
+}
+
+@media (scripting: none) {
+  .dana-walk-frame .photo {
+    filter: none;
+  }
+}

@@ -1,0 +1,34 @@
+/* The two streams (WalkStreams.jsx) */
+.dana-walk-streams {
+  display: grid;
+  gap: var(--section-head-gap) 56px;
+}
+
+.dana-walk-stream__photo {
+  aspect-ratio: 3 / 2;
+}
+
+.dana-walk-stream__name {
+  margin-top: var(--section-flow-gap);
+}
+
+.dana-walk-stream__items {
+  display: grid;
+  gap: var(--section-title-gap);
+  margin-top: var(--section-title-gap);
+}
+
+.dana-walk-stream__items .dana-walk-stream__text {
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+
+@media (min-width: 800px) {
+  .dana-walk-streams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dana-walk-stream:nth-child(2) {
+    margin-top: 72px;
+  }
+}

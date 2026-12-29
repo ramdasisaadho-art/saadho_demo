@@ -1,0 +1,116 @@
+/* What the offering is for, as small photographs (WalkCauses.jsx) */
+.dana-walk-causes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dana-walk-causes__label {
+  margin-bottom: 10px;
+  padding: 0;
+  color: var(--ink-2);
+}
+
+.dana-walk-causes__all {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dana-walk-cause {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.dana-walk-cause:has(:checked) {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .dana-walk-cause:hover {
+    color: var(--clay-600);
+  }
+}
+
+.dana-walk-cause__input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* The photograph's place keeps its size while the photograph itself is still on its way here */
+.dana-walk-cause__place {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-sm);
+  box-shadow:
+    0 0 0 2px var(--paper-sheet),
+    0 0 0 4px transparent;
+  transition: box-shadow var(--dur) var(--ease-tone);
+}
+
+.dana-walk-cause:has(:checked) .dana-walk-cause__place {
+  z-index: 1;
+  box-shadow:
+    0 0 0 2px var(--paper-sheet),
+    0 0 0 4px var(--clay-600);
+}
+
+.dana-walk-cause:has(:focus-visible) .dana-walk-cause__place {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+}
+
+.dana-walk-cause__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+.dana-walk-cause__photo .photo {
+  display: block;
+}
+
+.dana-walk-causes__note {
+  margin-top: 10px;
+  color: var(--ink-3);
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
+/* On a phone two and two, each name beside its photograph */
+@media (max-width: 600px) {
+  .dana-walk-causes__all {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .dana-walk-cause {
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dana-walk-cause__name {
+    line-height: var(--type-heading-lh);
+  }
+
+  .dana-walk-cause__place {
+    aspect-ratio: 1;
+  }
+}

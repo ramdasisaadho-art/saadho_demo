@@ -1,0 +1,91 @@
+/* The large photograph on the sheet (WalkStage.jsx) */
+.dana-walk-stage__ground {
+  position: absolute;
+  inset: 0;
+}
+
+/* A wide window: as tall as the paper, at its left */
+.dana-walk-stage {
+  position: absolute;
+  /* (the photographs lie over one another in here, and never over the cross) */
+  isolation: isolate;
+  top: var(--dana-walk-edge);
+  left: var(--dana-walk-edge);
+  width: var(--dana-walk-photo);
+  /* (--hp-h is the paper's height, which the sheet's script writes) */
+  height: calc(var(--hp-h) - 2 * var(--dana-walk-edge));
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+/* Once the paper lies still, the photograph grows with it at its own pace */
+.dana-walk-stage[data-glides] {
+  transition: height var(--hp-glide);
+}
+
+/* The next comes up over the last, which goes only when it is covered */
+.dana-walk-stage__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0s linear var(--dur-bloom);
+}
+
+.dana-walk-stage__photo.is-shown {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.dana-walk-stage__photo .photo {
+  display: block;
+}
+
+.dana-walk-stage__chip {
+  display: none;
+}
+
+/* A narrow window: none at rest (on its way it is where the script says: WalkForm, standSmall), unless there is room… */
+@media (max-width: 860px) {
+  .dana-walk-stage:not([data-small]) {
+    display: none;
+  }
+
+  .dana-walk-stage[data-small] {
+    border-radius: var(--r-sm);
+  }
+}
+
+/* …for a band over the form, from edge to edge */
+@media (max-width: 860px) and (min-height: 740px) {
+  .dana-walk-stage:not([data-small]) {
+    display: block;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--hp-over);
+    border-radius: 0;
+  }
+
+  .dana-walk-stage__chip {
+    display: block;
+    position: absolute;
+    top: 18px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paper-sheet) 88%, transparent);
+  }
+
+  .dana-walk-stage__chip--grip {
+    top: 5px;
+    left: calc(50% - 24px);
+    right: auto;
+    width: 48px;
+    height: 12px;
+    border-radius: var(--r-pill);
+  }
+}

@@ -1,0 +1,142 @@
+/* The row of photographs the page opens with (WalkHero.jsx) */
+.dana-walk-hero {
+  --section-accent: var(--clay-600);
+  /* What stands on the first screen besides the photograph: the header, the words, the foot */
+  --slide-rest: 468px;
+  --slide-photo: clamp(236px, 100svh - var(--slide-rest), 520px);
+  padding-top: calc(var(--nav-h) + 8px);
+  overflow-x: clip;
+}
+
+.dana-walk-hero__row {
+  --deck-gap: 24px;
+  position: relative;
+  /* (room for the keyboard's ring, which the row would cut) */
+  padding-block: 6px;
+  /* The page opens: the photographs by their light, then what is under them */
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) backwards;
+}
+
+/* The row has the keyboard: the ring is round the photograph in front */
+.dana-walk-hero__row:focus-visible {
+  outline: none;
+}
+
+.dana-walk-hero__row:focus-visible > .is-front > .dana-walk-slide__frame {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.dana-walk-slide {
+  flex: none;
+  width: min(690px, 100vw - 2 * var(--gutter) - 20px);
+  scroll-snap-align: start;
+}
+
+.dana-walk-slide:not(.is-front) {
+  cursor: pointer;
+}
+
+.dana-walk-slide__frame {
+  height: var(--slide-photo);
+  opacity: 0.62;
+  transition: opacity var(--dur-slow) var(--ease-tone);
+}
+
+.is-front > .dana-walk-slide__frame {
+  opacity: 1;
+}
+
+.dana-walk-slide__words {
+  margin-top: 22px;
+  opacity: 0;
+  transition: opacity var(--dur-draw) var(--ease-tone);
+}
+
+.is-front > .dana-walk-slide__words {
+  opacity: 1;
+  transition-duration: var(--dur-slow);
+}
+
+.dana-walk-slide__title {
+  text-wrap: balance;
+}
+
+.dana-walk-slide__line {
+  max-width: 33em;
+  margin-top: 12px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.dana-walk-slide__facts {
+  margin-top: 12px;
+}
+
+.dana-walk-slide__buttons {
+  margin-top: var(--section-title-gap);
+}
+
+.dana-walk-hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  margin-top: var(--section-title-gap);
+  animation: comes-softly var(--dur-slow) var(--ease-calm) 420ms backwards;
+}
+
+.dana-walk-hero__note {
+  margin-right: auto;
+  color: var(--ink-3);
+}
+
+.dana-walk-hero__foot > .dana-walk-hero__controls {
+  margin-top: 0;
+}
+
+/* Narrow: the dots at the left, "Swipe" at the right, the note under them */
+@media (max-width: 699px) {
+  .dana-walk-hero {
+    --slide-rest: 478px;
+    --slide-photo: clamp(180px, 100svh - var(--slide-rest), 56vw);
+  }
+
+  .dana-walk-hero__row {
+    --deck-gap: 16px;
+  }
+
+  .dana-walk-slide__words {
+    margin-top: 16px;
+  }
+
+  .dana-walk-slide__line,
+  .dana-walk-slide__facts {
+    margin-top: 8px;
+  }
+
+  .dana-walk-slide__buttons {
+    margin-top: var(--section-text-gap);
+  }
+
+  .dana-walk-hero__foot {
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  .dana-walk-hero__foot > .dana-walk-hero__controls {
+    order: -1;
+    margin-left: -12px;
+  }
+
+  .dana-walk-hero__note {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  .dana-walk-hero {
+    --slide-photo: clamp(128px, 100svh - var(--slide-rest), 58vw);
+  }
+}

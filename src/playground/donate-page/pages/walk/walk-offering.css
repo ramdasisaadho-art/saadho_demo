@@ -1,0 +1,29 @@
+/* The form's first step (WalkOffering.jsx) */
+.dana-walk-offering__tabs {
+  --tabs-gap: var(--form-part-gap);
+}
+
+.dana-walk-offering__part {
+  margin-top: var(--form-part-gap);
+}
+
+.dana-walk-offering__own {
+  margin-top: var(--section-text-gap);
+}
+
+.dana-walk-offering__rupee {
+  flex: none;
+  margin-right: 8px;
+  color: var(--ink-2);
+}
+
+.dana-walk-offering__fault {
+  margin-top: var(--line-gap);
+  color: var(--clay-500);
+  animation: comes-lit var(--dur) var(--ease-tone) backwards;
+}
+
+.dana-walk-offering__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}

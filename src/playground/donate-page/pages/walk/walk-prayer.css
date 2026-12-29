@@ -1,0 +1,23 @@
+/* The prayer (WalkPrayer.jsx) */
+.dana-walk-prayer {
+  padding-bottom: var(--section-y);
+  scroll-margin-top: var(--nav-h);
+}
+
+.dana-walk-prayer__photo {
+  height: clamp(300px, 52vw, 640px);
+  border-radius: 0;
+}
+
+.dana-walk-prayer__words {
+  max-width: var(--measure);
+  margin: var(--section-head-gap) auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.dana-walk-prayer__text {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}

@@ -1,0 +1,77 @@
+/* The form's second step (WalkAbout.jsx) */
+.dana-walk-about__line {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.dana-walk-about__gift {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The site's own fields; with room, those that belong together stand side by side */
+.dana-walk-about__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--form-row-gap) 24px;
+  margin-top: var(--form-part-gap);
+}
+
+/* (a label that needs two lines leaves the writing lines level) */
+.dana-walk-about__fields:not(.dana-walk-about__receipt) {
+  align-items: end;
+}
+
+/* The room its last word keeps for the finger may reach into the paper's margin */
+.dana-walk-about__asked {
+  margin-right: -14px;
+}
+
+.dana-walk-about__name {
+  grid-column: 1 / -1;
+}
+
+.dana-walk-about__receipt {
+  margin-top: var(--section-text-gap);
+}
+
+/* It grows with what is written, on the same line */
+.dana-walk-about__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 6lh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.dana-walk-about__reason {
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+.dana-walk-about__wrong {
+  display: block;
+}
+
+.dana-walk-about__wrong,
+.dana-walk-about__fault {
+  color: var(--clay-500);
+}
+
+@media (max-width: 860px) {
+  .dana-walk-about__fields {
+    column-gap: 20px;
+  }
+
+  .dana-walk-about__email,
+  .dana-walk-about__phone,
+  .dana-walk-about__receipt > * {
+    grid-column: 1 / -1;
+  }
+}

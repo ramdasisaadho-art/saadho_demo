@@ -1,0 +1,52 @@
+/* A few short answers in a row (WalkChoices.jsx) */
+.dana-walk-choices__label {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.dana-walk-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
+.dana-walk-choices__one {
+  min-height: var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease-tone),
+    border-color var(--dur) var(--ease-tone),
+    color var(--dur) var(--ease-tone),
+    transform var(--dur-release) var(--ease);
+}
+
+.dana-walk-choices--large > .dana-walk-choices__one {
+  min-height: 54px;
+}
+
+@media (hover: hover) {
+  .dana-walk-choices__one:hover {
+    border-color: var(--clay-500);
+  }
+}
+
+.dana-walk-choices__one:active {
+  transform: scale(calc(1 - 0.03 * var(--motion)));
+  transition-duration: var(--dur-press);
+}
+
+.dana-walk-choices__one[aria-pressed='true'] {
+  border-color: var(--clay-600);
+  background: color-mix(in srgb, var(--clay-600) 10%, transparent);
+  color: var(--clay-600);
+}
+
+@media (max-width: 440px) {
+  .dana-walk-choices {
+    gap: 8px;
+  }
+}

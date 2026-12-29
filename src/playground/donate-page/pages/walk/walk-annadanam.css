@@ -1,0 +1,21 @@
+/* Annadanam (WalkAnnadanam.jsx) */
+.dana-walk-annadanam {
+  display: grid;
+  align-items: center;
+  gap: var(--section-item-gap) 64px;
+  margin-top: var(--section-y);
+}
+
+.dana-walk-annadanam__photo {
+  aspect-ratio: 6 / 5;
+}
+
+.dana-walk-annadanam__text {
+  text-wrap: pretty;
+}
+
+@media (min-width: 800px) {
+  .dana-walk-annadanam {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,8 @@
+/* Nitya Dāna (WalkNitya.jsx) */
+.dana-walk-nitya__text {
+  max-width: 34em;
+  margin: var(--section-item-gap) auto 0;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: pretty;
+}

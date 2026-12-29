@@ -44,11 +44,17 @@ and, imported from `given/`: `useGift` (below), `rupees(n)` (`11000` → `₹11,
 | `Facts` | the line of facts, the dot always at the end of the fact before it, a range of dates never broken: `<Facts facts={slide.facts} className="t-body-s" />`; `whole` keeps each fact whole |
 | `WinterCap`, `WinterSocks` | the two drawings for "Woollen caps" and "Woollen socks", in the colour of the text with a little gold: `<WinterCap className="…" />`. Drafts. There is no usable photograph of either |
 
-**The sheet and the person's fields.** The form opens on the site's `UnfoldSheet`; give the first field `data-first`. Two small props were added there (nothing changes for the other forms):
-`ground` is what lies on the paper from edge to edge under the head, the body and the foot (the creases of `fold`, the photograph of `doors`): `<UnfoldSheet ground={<Creases />} …>`; and
-what the sheet opens out of may be larger than a button (a letter, a door): `open({ button: element })`, the element naming its own corner in px, `data-hp-corner="16"`, with `tabIndex={-1}`, handing the
-focus on to its button when `onStateChange('closing')`. What goes along from it to the sheet is `travel`, as the Seva page's `RoleSheet.jsx` has it. The sheet's width is set on its `id`, from 861 up only:
-`@media (min-width: 861px) { #fold-form { --hp-width: 1050px; } }`. `PersonControl` (`src/forms/fields`) is one of the person's details by its key, which `PersonFields` itself uses:
+**The sheet and the person's fields.** The form opens on the site's `UnfoldSheet` (give the first field `data-first`; set its width on its `id`, from 861 up only:
+`@media (min-width: 861px) { #fold-form { --hp-width: 1050px; } }`). It has three additions, each optional, and nothing changes for the forms that are without them:
+- `ground={…}`: what lies on the paper from edge to edge, under the title, body and foot (the creases of `fold`, the photograph of `doors` and `walk`). It is as tall as the sheet may get, so when
+  the sheet grows, more of it is seen and nothing on it moves. Three values on the sheet's `id` go with it: `--hp-beside` (the room the others leave for it at the left: `392px`), `--hp-over` (the same
+  at the top, for a phone: `176px`) and `--hp-signs` (the colour of the × and the grip where they lie on it). On a phone it can be pulled down by like the head. Words at a photograph's foot stand in a box
+  `height: var(--hp-h)` high, with `data-stay`, and go along as the sheet grows.
+- `paper={false}`: the paper and its shadow go by light, and what lies on it stays (`fold`, at the very end, so that only the sealed letter is left).
+- `open({ button, from, corner })`: the paper comes out of something larger than the button (`from`: a letter, an open door) and goes back into it, beginning with `corner` (px) instead of as a pill. The focus
+  still goes back to `button`. What stands on both goes along by `travel`, as the Seva page's `RoleSheet.jsx` has it.
+
+**One detail of the person.** `PersonControl` (`src/forms/fields`) is one of the person's details by its key, which `PersonFields` itself uses:
 `<PersonControl id={id} field="email" content={words.form.person} {...gift.details} />` sets one where a design likes, with `--form-row-gap` set outside the site's sheet.
 
 **The campaign.** Winter Seva runs for one season. In the state `no-winter` (`?state=no-winter`) `words` has no `winter` section and no slide for it, and

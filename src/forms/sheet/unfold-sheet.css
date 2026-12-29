@@ -113,6 +113,22 @@
   background: var(--paper-sheet);
 }
 
+/* Its paper and its shadow gone by light (`paper={false}`) */
+.hp__window,
+.hp__shadow {
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    box-shadow var(--dur-slow) var(--ease-tone);
+}
+
+.hp--no-paper .hp__window {
+  background-color: transparent;
+}
+
+.hp--no-paper .hp__shadow {
+  box-shadow: none;
+}
+
 .hp__card {
   position: absolute;
   left: var(--hp-x);
@@ -122,18 +138,22 @@
   display: flex;
   flex-direction: column;
   margin: 0;
+  /* The room its title, body and foot leave for what lies there (`ground`) */
+  padding: var(--hp-over, 0px) 0 0 var(--hp-beside, 0px);
   outline: none;
 }
 
-/* What lies on the paper from edge to edge (the `ground` of UnfoldSheet.jsx), under the head, the scroll and the foot, which stand over it */
+/* What lies on the paper from edge to edge. It is as tall as the sheet may get: when the sheet's height changes, more or
+   less of it is seen, and nothing on it moves */
 .hp__ground {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
+  inset: 0 0 auto;
+  height: var(--hp-max-h);
 }
 
-.hp__ground ~ :is(.hp__scroll, .hp__foot) {
-  position: relative;
+/* The grip and the close button stay at the sheet's own edge, over it */
+.hp__ground ~ .hp__head {
+  position: static;
 }
 
 .hp__head {
@@ -203,7 +223,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--ink-2);
+  color: var(--hp-signs, var(--ink-2));
   transition:
     background-color var(--dur) var(--ease),
     color var(--dur) var(--ease);
@@ -215,7 +235,7 @@
 
 @media (hover: hover) {
   .hp__close:hover {
-    color: var(--ink);
+    color: var(--hp-signs, var(--ink));
     background: color-mix(in srgb, var(--ink) 5%, transparent);
   }
 }
@@ -301,6 +321,10 @@
     touch-action: none;
   }
 
+  .hp__ground {
+    touch-action: none;
+  }
+
   .hp__grip {
     display: block;
     position: absolute;
@@ -310,7 +334,7 @@
     height: 4px;
     margin-left: -18px;
     border-radius: 4px;
-    background: var(--line-strong);
+    background: var(--hp-signs, var(--line-strong));
   }
 
   .hp__close {
