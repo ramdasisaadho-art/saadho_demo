@@ -1,0 +1,364 @@
+/* A role of the list (PassingRole.jsx). Open, or on its way back into its line (data-folds: turnRole.js), it is laid out as a photograph and a
+   paper; only its colours turn at once */
+.passing-role {
+  position: relative;
+  flex: none;
+  scroll-margin-top: var(--nav-h);
+}
+
+/* ---------- A line ---------- */
+.passing-role__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: center;
+  padding: 20px var(--passing-edge);
+}
+
+.passing-role__title {
+  grid-area: 1 / 1 / 2 / -1;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.passing-role__press {
+  display: block;
+  text-align: start;
+  letter-spacing: inherit;
+}
+
+/* All of the line is its button's */
+button.passing-role__press::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+button.passing-role__press:focus-visible {
+  outline: none;
+}
+
+button.passing-role__press:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: -8px;
+  border-radius: var(--r-md);
+}
+
+/* The name's box is its letters': it is measured, and glides */
+.passing-role__name {
+  display: inline-block;
+  max-width: 100%;
+  transform-origin: 0 0;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+.passing-role__about {
+  color: var(--ink-3);
+}
+
+.passing-role__facts {
+  display: grid;
+  grid-column: 1;
+  color: var(--ink-2);
+}
+
+.passing-role__tag {
+  justify-self: end;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.passing-role__tag--stipend {
+  border-color: transparent;
+  background: var(--ochre-soft);
+  color: var(--ink);
+}
+
+.passing-role__sign {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  align-self: start;
+  margin-top: calc((var(--type-heading-l-size) * var(--type-heading-l-lh) - 12px) / 2);
+  color: var(--clay-600);
+}
+
+.passing-role__plate,
+.passing-role__paper {
+  display: none;
+}
+
+@media (hover: hover) {
+  .passing-role:not([data-open], [data-folds]) .passing-role__press:hover .passing-role__name {
+    color: var(--clay-600);
+    transition-duration: var(--dur);
+  }
+}
+
+@media (width <= 820px) {
+  .passing-role:not([data-open], [data-folds]) .passing-role__about {
+    display: none;
+  }
+
+  .passing-role:not([data-open], [data-folds]) .passing-role__title {
+    padding-right: 40px;
+  }
+}
+
+@media (width > 820px) {
+  .passing-role:not([data-open], [data-folds]) .passing-role__line {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) 8.5rem 18px;
+    column-gap: clamp(24px, 4vw, 56px);
+  }
+
+  .passing-role:not([data-open], [data-folds]) .passing-role__title {
+    grid-area: 1 / 1;
+  }
+
+  .passing-role:not([data-open], [data-folds]) :is(.passing-role__facts, .passing-role__tag, .passing-role__sign) {
+    grid-row: 1;
+    grid-column: auto;
+  }
+
+  .passing-role:not([data-open], [data-folds]) .passing-role__facts {
+    grid-column: 2;
+  }
+
+  .passing-role:not([data-open], [data-folds]) .passing-role__tag {
+    grid-column: 3;
+  }
+
+  .passing-role:not([data-open], [data-folds]) .passing-role__sign {
+    grid-column: 4;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+/* ---------- Open ---------- */
+.passing-role:is([data-open], [data-folds]) {
+  .passing-role__pane {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .passing-role__plate {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    overflow: hidden;
+    background: var(--bark);
+  }
+
+  .passing-role__plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .passing-role__photo {
+    object-position: var(--at);
+  }
+
+  .passing-role__paper {
+    display: block;
+  }
+
+  .passing-role__about {
+    display: none;
+  }
+
+  /* The name of what is open is a title */
+  .passing-role__title {
+    --type-heading-l-size: var(--type-title-size);
+    --type-heading-l-lh: var(--type-title-lh);
+    padding-right: 40px;
+    text-wrap: balance;
+  }
+
+  .passing-role__line {
+    align-content: start;
+    gap: 12px 20px;
+  }
+
+  .passing-role__facts,
+  .passing-role__tag {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .passing-role__sign {
+    margin-top: 6px;
+    --pen: 24px;
+  }
+}
+
+.passing-role--long:is([data-open], [data-folds]) .passing-role__title {
+  --type-heading-l-size: var(--type-title-s-size);
+  --type-heading-l-lh: var(--type-title-s-lh);
+}
+
+.passing-role[data-open] {
+  .passing-role__name,
+  .passing-role__sign {
+    color: var(--cream-light);
+  }
+
+  .passing-role__facts {
+    color: var(--on-dark);
+  }
+
+  .passing-role__tag:not(.passing-role__tag--stipend) {
+    border-color: var(--frost-edge);
+    color: var(--on-dark);
+  }
+}
+
+.passing-role--ashram {
+  --at: 46% 50%;
+}
+
+.passing-role--city {
+  --at: 42% 40%;
+}
+
+.passing-role--home {
+  --at: 40% 60%;
+}
+
+/* On its paper */
+.passing-role__paper {
+  background: var(--paper-sheet);
+  padding: var(--section-item-gap) var(--passing-edge) var(--section-head-gap);
+}
+
+.passing-role__intro {
+  max-width: 24em;
+  color: var(--ink);
+}
+
+.passing-role__part {
+  margin: var(--section-item-gap) 0 var(--section-text-gap);
+}
+
+.passing-role__points {
+  display: grid;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.passing-role__points > li {
+  position: relative;
+  max-width: 32em;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.passing-role__dot {
+  position: absolute;
+  top: calc(0.5lh - 3px);
+  left: 1px;
+  width: 6px;
+  color: var(--clay-600);
+}
+
+.passing-role__apply {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: calc(var(--section-item-gap) * 1.25);
+}
+
+.passing-role__close {
+  min-height: var(--tap);
+  padding-inline: 8px;
+  color: var(--clay-600);
+}
+
+/* The photograph is a band, melting into slate at its foot, where the words are: never on a face */
+@media (width < 1000px) {
+  .passing-role:is([data-open], [data-folds]) {
+    .passing-role__line {
+      padding-block: 190px var(--section-flow-gap);
+    }
+
+    /* (in the photograph's corner, on a dark of its own) */
+    .passing-role__sign {
+      position: absolute;
+      top: 16px;
+      right: calc(var(--passing-edge) - 10px);
+      display: grid;
+      place-items: center;
+      width: var(--tap);
+      height: var(--tap);
+      margin: 0;
+      border-radius: 50%;
+      background: var(--frost-dark);
+    }
+
+    .passing-role__photo {
+      height: 230px;
+    }
+
+    .passing-role__plate::after {
+      background: linear-gradient(transparent 90px, color-mix(in srgb, var(--bark) 70%, transparent) 170px, var(--bark) 228px);
+    }
+  }
+}
+
+/* The left half is the photograph, which stays with the name on it while the role goes by at the right */
+@media (width >= 1000px) {
+  .passing-role:is([data-open], [data-folds]) {
+    .passing-role__whole {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .passing-role__pane {
+      position: sticky;
+      top: 0;
+      height: min(100%, 100svh);
+    }
+
+    .passing-role__line {
+      position: sticky;
+      top: calc(var(--nav-h) - 8px);
+      padding: 52px var(--gutter) 20px var(--passing-edge);
+    }
+
+    .passing-role__photo {
+      height: calc(100% * var(--closer, 1));
+    }
+
+    .passing-role__plate::after {
+      background: linear-gradient(
+        color-mix(in srgb, var(--bark) 84%, transparent),
+        color-mix(in srgb, var(--bark) 72%, transparent) 30%,
+        color-mix(in srgb, var(--bark) 12%, transparent) 58%
+      );
+    }
+
+    .passing-role__paper {
+      padding: 56px var(--passing-edge) var(--section-head-gap) clamp(40px, 5vw, 72px);
+    }
+
+    .passing-role__close {
+      display: none;
+    }
+  }
+
+  /* Gurudev, larger: so his face is lower than the words */
+  .passing-role--city {
+    --closer: 1.6;
+  }
+}
+
+/* Without script every role is open to read */
+@media (scripting: none) {
+  .passing-role__paper {
+    display: block;
+  }
+}

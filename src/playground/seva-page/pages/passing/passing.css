@@ -1,4 +1,7 @@
+/* The words stay: large photographs go by from edge to edge, and between them short parts on paper */
 .passing {
-  min-height: 100svh;
-  padding: calc(var(--nav-h) + var(--section-y)) var(--gutter) var(--section-y);
+  /* From the window's edge to the page's column */
+  --passing-edge: max(var(--gutter), (100vw - var(--container)) / 2);
+  /* What reaches the window's edge is measured by 100vw, and a scrollbar that takes room has it not matter */
+  overflow-x: clip;
 }

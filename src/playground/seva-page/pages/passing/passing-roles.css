@@ -1,0 +1,17 @@
+/* The open roles (PassingRoles.jsx) */
+.passing-roles__head {
+  max-width: 44rem;
+  margin-bottom: var(--section-item-gap);
+}
+
+/* From edge to edge of the window: a role that opens takes all of it */
+.passing-roles__list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--section-flow-gap);
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.passing-roles__list[data-turns] {
+  opacity: 0;
+}
