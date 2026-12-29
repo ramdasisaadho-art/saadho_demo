@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '#lib/motion.js';
-import { inkOf, laid, lettersOf } from './pictures.js';
+import { coverOf, inkOf, laid, lettersOf } from './pictures.js';
 import { spread } from './spread.js';
 import { water } from './water.js';
 
 // Of the scene, or of the window where that is lower: so much is in sight before anything begins
-const MOST = 0.78;
+const MOST = 0.68;
+// …and then the letters stand so long, to be read, in ms. (Nearly half a second longer to the eye: the water is very pale at first)
+const RESTS = 1300;
 // Points to a px, at most, and in all: a phone has them drawn in a few ms
 const SHARP = 2;
 const POINTS = 3200000;
@@ -22,7 +24,7 @@ function openOf(scene) {
 }
 
 /** All that is worked out before it runs. Gives what draws it, or null where the browser can't. */
-function make({ scene, img, letters, canvas, from }) {
+function make({ scene, img, letters, canvas, faces }) {
   const room = scene.getBoundingClientRect();
   const sharp = Math.min(SHARP, window.devicePixelRatio, Math.sqrt(POINTS / (room.width * room.height)));
   const ink = lettersOf(letters, room, sharp);
@@ -30,24 +32,24 @@ function make({ scene, img, letters, canvas, from }) {
   canvas.height = ink.height;
   const place = Math.max(2, Math.sqrt((room.width * room.height) / PLACES));
   const [w, h] = [Math.round(room.width / place), Math.round(room.height / place)];
-  const at = spread({ ink: inkOf(ink, w, h), w, h, em: parseFloat(getComputedStyle(letters).fontSize) / place, from });
+  const lies = coverOf(img, room);
+  const pools = faces.map(({ at: [x, y], reach: [rx, ry], when }) => ({ x: (lies.x + x * lies.w) / place, y: (lies.y + y * lies.h) / place, rx: (rx * lies.w) / place, ry: (ry * lies.h) / place, when }));
+  const at = spread({ ink: inkOf(ink, w, h), w, h, em: parseFloat(getComputedStyle(letters).fontSize) / place, pools });
   return water(canvas, { width: room.width, height: room.height, photo: laid(img, room, sharp), letters: ink, reached: { at, w, h } });
 }
 
 /**
- * The letters open once, a while after most of the scene is in sight; how long they rest and how long the water runs is the sheet's. One who has flown past
- * finds it open. Until the photograph is there, or if it never comes, the sentence stands in plain ink.
- * from: where the water starts, [x, y] of the scene, 0 to 1
+ * The letters open once, a while after most of the scene is in sight; how long the water runs is the sheet's. One who has flown past finds it open. Until the photograph is there, or if it never comes, the sentence stands in plain ink.
+ * faces: where the water comes first, and all at once: spread()'s pools, at and reach as shares of the photograph. A list that stays the same one
  * Gives the refs scene, photo (what the <img> lies in), letters and canvas;  is: 'rest', 'opens', 'open';  hasWater: false, and the sheet lets one melt into the other
  */
-export function useOpening(from) {
+export function useOpening(faces) {
   const [scene, photo, letters, canvas] = [useRef(null), useRef(null), useRef(null), useRef(null)];
   const [is, setIs] = useState('rest');
   // null: not made yet
   const [hasWater, setHasWater] = useState(null);
   const isOpen = is === 'open';
   const isReady = hasWater !== null;
-  const [x, y] = from;
   // Once it is open it stays so
   const turns = (to) => setIs((was) => (was === 'open' ? was : to));
 
@@ -59,13 +61,16 @@ export function useOpening(from) {
       return undefined;
     }
     const el = scene.current;
+    // (by a timer, and not by the transition's own delay: nothing moves yet, so the playground, which ends what moves as it opens a window, leaves it be)
+    let rests = 0;
     const watcher = new IntersectionObserver(
       (told) => {
         // (several at once on a busy machine: the last is how it is now)
         const { intersectionRect: seen, boundingClientRect: all, rootBounds } = told.at(-1);
+        const isSeen = isReady && seen.height >= MOST * Math.min(all.height, rootBounds?.height ?? window.innerHeight);
         if (all.bottom < 0) setIs('open');
-        else if (openOf(el) > 0) return;
-        else turns(isReady && seen.height >= MOST * Math.min(all.height, rootBounds?.height ?? window.innerHeight) ? 'opens' : 'rest');
+        else if (!isSeen) rests = clearTimeout(rests);
+        else rests ||= setTimeout(turns, RESTS, 'opens');
       },
       { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     );
@@ -73,6 +78,7 @@ export function useOpening(from) {
     watcher.observe(el);
     el.addEventListener('transitionend', ends);
     return () => {
+      clearTimeout(rests);
       watcher.disconnect();
       el.removeEventListener('transitionend', ends);
     };
@@ -102,7 +108,7 @@ export function useOpening(from) {
       }
       if (mine !== made) return;
       try {
-        drawing = make({ scene: el, img, letters: letters.current, canvas: canvas.current, from: [x, y] });
+        drawing = make({ scene: el, img, letters: letters.current, canvas: canvas.current, faces });
       } catch {
         // (a chip that won't take it)
       }
@@ -131,7 +137,7 @@ export function useOpening(from) {
       drawing?.end();
       watchers.forEach((one) => one.disconnect());
     };
-  }, [isOpen, x, y]);
+  }, [isOpen, faces]);
 
   return { scene, photo, letters, canvas, is, hasWater };
 }

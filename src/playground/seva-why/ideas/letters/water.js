@@ -13,7 +13,7 @@ void main() {
 
 const POINT = `#version 300 es
 precision highp float;
-uniform sampler2D photo, letters, reached;
+uniform sampler2D photo, letters, reached; // (reached: when, and how softly)
 uniform vec2 size;     // of the whole, in px of the page
 uniform float now;     // 0: only the letters; 1: everywhere
 uniform float seconds;
@@ -24,9 +24,11 @@ out vec4 colour;
 const float LIGHTEST = 0.135;
 
 void main() {
-  float when = texture(reached, uv).r;
+  vec2 comes = texture(reached, uv).rg;
+  float when = comes.r;
+  float softly = comes.g;
   float since = now * 1.24 - 0.04 - when;
-  float isOpen = smoothstep(-0.036, 0.03, since);
+  float isOpen = smoothstep(-0.036, mix(0.03, 0.17, softly), since);
   float isLetter = texture(letters, uv).a;
   // The water's edge, and how far behind it all lies still
   float still = smoothstep(0.0, 0.2, since);
@@ -37,7 +39,7 @@ void main() {
   // What lies under the edge of water is seen a little beside where it is
   vec2 step_ = 3.0 / size;
   vec2 slope = vec2(texture(reached, uv + vec2(step_.x, 0.0)).r - texture(reached, uv - vec2(step_.x, 0.0)).r, texture(reached, uv + vec2(0.0, step_.y)).r - texture(reached, uv - vec2(0.0, step_.y)).r);
-  float rim = isOpen * (1.0 - smoothstep(0.0, 0.07, since));
+  float rim = isOpen * (1.0 - smoothstep(0.0, 0.07, since)) * (1.0 - softly);
   vec2 seen = p + sway * 1.6 * stirred + slope * 55.0 * rim;
   vec3 c = texture(photo, clamp(seen / size, 0.0, 1.0)).rgb;
 
@@ -45,7 +47,8 @@ void main() {
   vec3 full = pow(max(vec3(0.0), mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 1.4)) * vec3(1.06, 1.0, 0.9), vec3(2.2));
   float light = dot(full, vec3(0.2126, 0.7152, 0.0722)) + 0.0001;
   vec3 deep = pow(full * LIGHTEST * (1.0 - exp(-light * 1.5 / LIGHTEST)) / light, vec3(1.0 / 2.2));
-  c = mix(c, deep, stirred);
+  // (what comes softly is pale at first, and not dark: only its letters are)
+  c = mix(c, deep, stirred * mix(1.0, isLetter, softly));
 
   float a = max(isLetter, isOpen);
   colour = vec4(c * a, a);
@@ -91,7 +94,7 @@ export function water(canvas, { width, height, photo, letters, reached }) {
   const pictures = [
     picture(gl, program, 'photo', 0, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo)),
     picture(gl, program, 'letters', 1, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, letters)),
-    picture(gl, program, 'reached', 2, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, reached.w, reached.h, 0, gl.RED, gl.FLOAT, reached.at)),
+    picture(gl, program, 'reached', 2, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, reached.w, reached.h, 0, gl.RG, gl.FLOAT, reached.at)),
   ];
   gl.uniform2f(gl.getUniformLocation(program, 'size'), width, height);
   const [now, seconds] = ['now', 'seconds'].map((name) => gl.getUniformLocation(program, name));

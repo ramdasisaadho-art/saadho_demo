@@ -5,9 +5,8 @@
 }
 
 .letters {
-  /* The letters: as large as the window lets the sentence be. How long they stand to be read, and how long the water runs */
+  /* The letters: as large as the window lets the sentence be. How long the water runs */
   --letters-size: min(10.1vw, 18.5svh);
-  --letters-rest: 1.6s;
   --letters-runs: 3.2s;
   padding-top: var(--section-head-gap);
 }
@@ -104,30 +103,30 @@
 
   .letters__scene[data-is='opens'] {
     --letters-open: 1;
-    transition: --letters-open var(--letters-runs) ease-in-out var(--letters-rest);
+    transition: --letters-open var(--letters-runs) ease-in-out;
 
     & > .letters__small {
       opacity: 1;
-      transition: opacity var(--dur-settle) var(--ease-tone) calc(var(--letters-rest) + 0.8 * var(--letters-runs));
+      transition: opacity var(--dur-settle) var(--ease-tone) calc(0.8 * var(--letters-runs));
     }
   }
 
   /* The photograph itself lies there just before the drawing of it goes */
   .letters__scene[data-is='opens'][data-water] > .letters__photo {
     opacity: 1;
-    transition: opacity 0s calc(var(--letters-rest) + 0.97 * var(--letters-runs));
+    transition: opacity 0s calc(0.97 * var(--letters-runs));
   }
 
   /* Where the water can't be drawn, one melts into the other */
   .letters__scene[data-is='opens']:not([data-water]) {
     & > .letters__photo {
       opacity: 1;
-      transition: opacity var(--dur-settle) var(--ease-tone) var(--letters-rest);
+      transition: opacity var(--dur-settle) var(--ease-tone);
     }
 
     & > .letters__large {
       opacity: 0;
-      transition: opacity var(--dur-settle) var(--ease-tone) var(--letters-rest);
+      transition: opacity var(--dur-settle) var(--ease-tone);
     }
   }
 }

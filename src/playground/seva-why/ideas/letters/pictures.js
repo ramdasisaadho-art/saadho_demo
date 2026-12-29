@@ -26,15 +26,22 @@ export function lettersOf(el, room, sharp) {
   return canvas;
 }
 
-/** A photograph as `object-fit: cover` lays it. */
+/** Where all of a photograph lies as `object-fit: cover` lays it in the room: { x, y, w, h }, in px. */
+export function coverOf(img, room) {
+  const grows = Math.max(room.width / img.naturalWidth, room.height / img.naturalHeight);
+  const [w, h] = [img.naturalWidth * grows, img.naturalHeight * grows];
+  const [x, y] = getComputedStyle(img).objectPosition.split(' ').map((share) => parseFloat(share) / 100);
+  return { x: (room.width - w) * x, y: (room.height - h) * y, w, h };
+}
+
+/** The photograph as it lies there. */
 export function laid(img, room, sharp) {
   const canvas = blank(room.width * sharp, room.height * sharp);
   const pen = canvas.getContext('2d');
-  const grows = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
-  const [w, h] = [img.naturalWidth * grows, img.naturalHeight * grows];
-  const [x, y] = getComputedStyle(img).objectPosition.split(' ').map((share) => parseFloat(share) / 100);
+  const { x, y, w, h } = coverOf(img, room);
+  pen.scale(canvas.width / room.width, canvas.height / room.height);
   pen.imageSmoothingQuality = 'high';
-  pen.drawImage(img, (canvas.width - w) * x, (canvas.height - h) * y, w, h);
+  pen.drawImage(img, x, y, w, h);
   return canvas;
 }
 

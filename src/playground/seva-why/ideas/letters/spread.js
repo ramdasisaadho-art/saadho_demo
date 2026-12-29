@@ -1,9 +1,11 @@
 /*
   When the water comes to each place: worked out once, before it runs, so that drawing it is only asking "is it here yet?" (water.js).
 
-  It starts at one place in the sentence and goes on from there. A letter it has come to lets it out on all sides, into paper that takes it here more quickly and
-  there more slowly, as real paper does; so no two edges are alike, and nothing of the lines the letters stood in is seen in it. It runs down more easily than
-  sideways: letters under each other find each other as soon as those side by side, or each line would become a bar of its own.
+  It starts as a round pool, which lies over a face, and runs out from there. A letter it has come to lets it out on all sides, into paper that takes it here more
+  quickly and there more slowly, as real paper does; so no two edges are alike, and nothing of the lines the letters stood in is seen in it. It runs down more
+  easily than sideways: letters under each other find each other as soon as those side by side, or each line would become a bar of its own.
+
+  No face is ever cut by an edge for long: it has a pool of its own, comes all at once out of the paper, pale at first, and no arm runs over it before.
 */
 
 // Sideways, against down
@@ -19,6 +21,9 @@ const EVEN = 0.8;
 const HOLE = 0.035;
 // So near the edge of the whole, in letters' sizes, the water is drawn to it: no strip of paper is left beside the lines
 const EDGE = 0.75;
+// How long a pool takes from its middle to its rim, and when, after the first, the letters begin to let the water out
+const POOL = 0.04;
+const RUNS = 0.05;
 
 /** A number for a place that is always the same one: 0 to 1. */
 const grain = (x, y, seed) => {
@@ -119,24 +124,35 @@ function paced(at) {
   });
 }
 
+/** How far a place is from the middle of a pool: 1 at its rim. */
+const inPool = (pool, x, y) => Math.hypot((x - pool.x) / pool.rx, (y - pool.y) / pool.ry);
+/** 1 up to `near`, 0 from `far` on. */
+const upTo = (r, near, far) => 1 - soft(Math.min(1, Math.max(0, (r - near) / (far - near))));
+
 /**
- * ink:  the places that are in a letter, ink[y * w + x]
- * em:   how large the letters are, in places;  from: where it starts, [x, y] of the whole, 0 to 1
- * Gives back when each place is reached: 0 the first, 1 the last.
+ * ink:    the places that are in a letter, ink[y * w + x]
+ * em:     how large the letters are, in places
+ * pools:  the first is where it starts; [{ x, y, rx, ry, when }], in places: their middle, how far they reach, and when they come (0: at once)
+ * Gives two numbers for each place, one after the other: when it is reached, 0 the first and 1 the last, and how softly it comes, 1 in a pool.
  */
-export function spread({ ink, w, h, em, from }) {
+export function spread({ ink, w, h, em, pools }) {
   const at = new Float32Array(w * h);
   const away = new Float32Array(w * h);
   const slow = new Float32Array(w * h);
+  const [start] = pools;
   for (let i = 0; i < away.length; i += 1) away[i] = ink[i] ? 0 : Infinity;
   reach(away, slow.fill(1 / em), w, h, 1);
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
       const i = y * w + x;
       const [u, v] = [x / em, y / em];
-      const bend = cloud(u * 0.55, v * 0.55, 1) - 0.5;
-      const far = Math.hypot(x / w - from[0], y / h - from[1]) + bend * 0.32;
-      at[i] = ink[i] ? Math.max(0, far) * THROUGH : Infinity;
+      const r = inPool(start, x, y);
+      if (r < 1) at[i] = POOL * r * r;
+      else {
+        const bend = cloud(u * 0.55, v * 0.55, 1) - 0.5;
+        const far = Math.hypot((x - start.x) / w, (y - start.y) / h) * (1 - 1 / r) + bend * 0.32;
+        at[i] = ink[i] ? RUNS + Math.max(0, far) * THROUGH : Infinity;
+      }
       const paper = cloud(u * 1.1, v * 0.9, 2) * 0.72 + cloud(u * 2.6, v * 2.1, 3) * 0.28;
       // (once it is out it goes faster and faster: the wide margins aren't waited for)
       const edge = Math.min(1, Math.min(x, y, w - 1 - x, h - 1 - y) / (em * EDGE));
@@ -145,6 +161,16 @@ export function spread({ ink, w, h, em, from }) {
   }
   reach(at, slow, w, h, SIDEWAYS);
   closeHoles(at, w, h);
+  const softly = new Float32Array(w * h);
+  for (const pool of pools) {
+    for (let i = 0; i < at.length; i += 1) {
+      const r = inPool(pool, i % w, Math.floor(i / w));
+      const holds = upTo(r, 0.85, 1.4);
+      at[i] = at[i] * (1 - holds) + (pool.when + POOL * r * r) * holds;
+      softly[i] = Math.max(softly[i], upTo(r, 0.9, 1.7));
+    }
+  }
   soften(at, w, h, Math.max(1, Math.round(em / 14)));
-  return paced(at);
+  const when = paced(at);
+  return Float32Array.from({ length: 2 * w * h }, (_, i) => (i % 2 ? softly : when)[i >> 1]);
 }
