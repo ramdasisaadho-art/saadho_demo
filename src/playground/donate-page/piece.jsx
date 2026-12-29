@@ -5,6 +5,9 @@ export default {
   part: ['donate/page'],
   tab: 'The whole page',
   names: {
+    grain: 'A word that gives itself away',
+    warm: 'Cold to warm',
+    vessel: 'The bowl that never empties',
     both: 'Two who smile',
     cards: 'Cards you swipe',
     open: 'Photographs that open',
@@ -19,6 +22,9 @@ export default {
     plain: 'Everything, bare',
   },
   notes: {
+    grain: 'Golden rice falls onto red cloth and lies there as दान. A few grains always leave the word, and new ones come. Go through it with a finger; then give, and watch what the rice does with your name. Only the opening, the inner power and the giving are here.',
+    warm: 'Two people sit in blue winter light. Warmth spreads from the hand that lays the shawl. Touch the picture with a finger, and scroll down to see the warmth come back to the one who gives. Only the opening, the inner power and the giving are here.',
+    vessel: 'One glowing bowl in the night. Its light goes out, and wherever it arrives somebody was sitting in the dark. Touch the dark places, then give. Only the opening, the inner power and the giving are here.',
     both: 'A young woman lays a shawl round an old woman, and both smile. Further down you see the same photograph again, close to the one who gives, beside the four gifts of giving. You give with one large figure, as when you pay by phone. Look at it on a phone first.',
     cards: 'Four large cards, one for each thing you can give to. On a phone you move them with a finger; on a laptop all four stand side by side. The card you choose becomes the form. Watch it grow, and swipe the wide photograph under “Dāna transforms the one who gives”.',
     open: 'Large photographs with only their names. Press one and it opens to its words, and from there you give, on one page without steps. Press the slip of paper on Gurudev’s photograph too, and watch it rise.',
