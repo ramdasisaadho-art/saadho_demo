@@ -20,6 +20,8 @@ const ID = 'dana-walk-form';
 const FORM = `${ID}-fields`;
 const TITLE = `${ID}-title`;
 const DONE = `${ID}-done`;
+// The longest a press waits for the photograph, in ms
+const READY = 120;
 
 /**
  * The giving, on the site's sheet of paper (forms/sheet). The photograph one was looking at leaves its frame and grows into the sheet, as the
@@ -42,7 +44,7 @@ export function WalkForm({ words, giving, ref, onActiveChange }) {
   const faces = { opener: useRef(null), next: useRef(null), send: useRef(null) };
   // Whether the photograph had a place on the sheet as it closed
   const hadPlace = useRef(true);
-  // What it was opened from: { label, pressed, cause, photo?, frame? }
+  // What it was opened from: { label, hasArrow, pressed, cause, photo?, frame? }
   const [from, setFrom] = useState({});
   // The sheet's: closed, opening, open, closing
   const [state, setState] = useState('closed');
@@ -60,13 +62,16 @@ export function WalkForm({ words, giving, ref, onActiveChange }) {
   const band = !isDone && (view === 'details' || gift.tab === 'monthly') ? 'low' : 'high';
 
   useImperativeHandle(ref, () => ({
-    offer(button, e, picture) {
+    async offer(button, e, picture) {
       const pressed = e.currentTarget;
+      const touch = e.nativeEvent.pointerType === 'touch';
       flushSync(() => {
-        setFrom({ label: button.label, pressed, cause: button.gift.cause, ...picture });
+        setFrom({ label: button.label, hasArrow: Boolean(pressed.querySelector('svg')), pressed, cause: button.gift.cause, ...picture });
         gift.start(button.gift);
       });
-      sheet.current.open({ button: pressed, ...(picture && { from: picture.frame, corner: 16 }), touch: e.nativeEvent.pointerType === 'touch' });
+      // The photograph is ready to be drawn before it leaves its frame, or its place would be bare for a moment
+      if (picture) await Promise.race([stage.current.querySelector('.is-shown img').decode().catch(() => {}), new Promise((done) => setTimeout(done, READY))]);
+      sheet.current.open({ button: pressed, ...(picture && { from: picture.frame, corner: 16 }), touch });
     },
   }));
 
@@ -163,7 +168,7 @@ export function WalkForm({ words, giving, ref, onActiveChange }) {
                 busy={gift.isSending}
                 sending={words.sending}
                 faces={{
-                  opener: { label: from.label, icon: <ArrowIcon />, ref: faces.opener },
+                  opener: { label: from.label, icon: from.hasArrow && <ArrowIcon />, ref: faces.opener },
                   next: { label: words.continue, icon: <ArrowIcon />, ref: faces.next },
                   send: { label: words.button, icon: <ArrowIcon />, ref: faces.send },
                 }}

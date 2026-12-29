@@ -4,8 +4,8 @@ import { cx } from '#lib/cx.js';
 import { useInView } from '#lib/hooks.js';
 import './walk-frame.css';
 
-/** How a photograph is cut that may only be seen from its top on (photos.js, `tall`). */
-export const cutOf = ({ tall }) => (tall ? { height: `${tall * 100}%` } : undefined);
+/** How a photograph is laid of which only a part is seen (photos.js, `tall` and `wide`). */
+export const cutOf = ({ tall = 1, wide = 1 }) => ({ width: `${wide * 100}%`, maxWidth: 'none', height: `${tall * 100}%` });
 
 /**
  * A photograph in its frame. It comes into its light as one reaches it, once. The parent gives the frame its shape (className).

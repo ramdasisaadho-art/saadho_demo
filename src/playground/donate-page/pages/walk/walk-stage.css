@@ -7,6 +7,8 @@
 /* A wide window: as tall as the paper, at its left */
 .dana-walk-stage {
   position: absolute;
+  /* (the photographs lie over one another in here, and never over the cross) */
+  isolation: isolate;
   top: var(--dana-walk-edge);
   left: var(--dana-walk-edge);
   width: var(--dana-walk-photo);

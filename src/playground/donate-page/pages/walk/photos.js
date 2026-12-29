@@ -9,17 +9,19 @@ const FILES = import.meta.glob(['/assets/photos/*.jpg', '/assets/photos/{seva,fl
  * lib/images.js), in several widths; the playground draws in the browser, and has the one file.
  * position: how it is cut (object-position). Across counts where it stands upright, down where it lies: so one says both, and a photograph
  *           that grows from a low frame into the high one of the form never jumps
- * tall:     only the top of it may be seen: it is laid this many times as high as its frame, and the frame cuts off the rest
+ * tall:     only the top of it is seen: it is laid this many times as high as its frame, and the frame cuts off the rest
+ * wide:     the same across: only its left is seen
  */
-const photo = (name, position, { tall } = {}) => {
+const photo = (name, position, { tall, wide } = {}) => {
   const { file, alt } = ABOUT[name];
-  return { name, src: FILES[`/assets/${file}`], alt, position, tall };
+  return { name, src: FILES[`/assets/${file}`], alt, position, tall, wide };
 };
 
 export const PHOTOS = {
   // What one can give to: the slides, and the form
   grass: photo('seva-beyond-cities', '58% 70%'),
-  meal: photo('seva-meal', '82% 24%'),
+  // (without the one close by at its right, so that a low band still holds whole faces)
+  meal: photo('seva-meal', '70% 41%', { wide: 1.32 }),
   hall: photo('ashram-hall', '60% 55%'),
   tree: photo('seva-tree', '54% 45%'),
   dust: photo('glimpse-offering', '60% 42%'),

@@ -18,6 +18,16 @@
   margin-top: var(--form-part-gap);
 }
 
+/* (a label that needs two lines leaves the writing lines level) */
+.dana-walk-about__fields:not(.dana-walk-about__receipt) {
+  align-items: end;
+}
+
+/* The room its last word keeps for the finger may reach into the paper's margin */
+.dana-walk-about__asked {
+  margin-right: -14px;
+}
+
 .dana-walk-about__name {
   grid-column: 1 / -1;
 }

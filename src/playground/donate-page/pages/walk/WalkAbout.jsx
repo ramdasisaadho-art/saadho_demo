@@ -52,8 +52,10 @@ function Receipt({ id, words, gift, turn, sheet }) {
     </p>
   );
   return (
-    <div ref={box}>
-      <TwoWords id={`${id}-asked`} words={words} value={receipt.wants} onChange={choose} />
+    <div>
+      <div ref={box} className="dana-walk-about__asked">
+        <TwoWords id={`${id}-asked`} words={{ ...words, yes: words.yes.replaceAll(' ', '\u00a0') }} value={receipt.wants} onChange={choose} />
+      </div>
       {errors.receipt && <p className="dana-walk-about__fault t-meta" role="alert">{words.missing}</p>}
       {receipt.needsDetails && (
         <div ref={details} className="dana-walk-about__fields dana-walk-about__receipt">
