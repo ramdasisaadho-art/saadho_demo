@@ -1,0 +1,204 @@
+/* The page's opening (DoorsOpen.jsx). On a laptop all of it is in 760; the doors take what a higher screen has more */
+.doors-open {
+  padding-block: calc(var(--nav-h) + 20px) var(--section-y-half);
+}
+
+.doors-open__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 20px;
+}
+
+.doors-open__sanskrit {
+  font: var(--type-hindi-weight) var(--type-highlight-size) / var(--type-hindi-line-lh) var(--font-devanagari);
+  color: var(--clay-600);
+}
+
+.doors-open__doors {
+  --doors-high: clamp(340px, 100svh - 356px, 460px);
+}
+
+/* What is said stands under the doors in two halves: the words, and what one can press */
+.doors-open__under {
+  display: grid;
+  grid-template-columns: 52.2% minmax(0, 1fr);
+  margin-top: 20px;
+}
+
+.doors-open__said {
+  grid-column: 1 / -1;
+  display: grid;
+}
+
+.doors-open__one {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 52.2% auto 1fr;
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s linear var(--dur-go);
+}
+
+.doors-open__one.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur) var(--ease-tone) var(--dur-go);
+}
+
+.doors-open__words {
+  padding-right: 32px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.doors-open__facts {
+  margin-top: var(--line-gap);
+  color: var(--ink);
+}
+
+.doors-open__give {
+  padding-left: 12px;
+}
+
+.doors-open__more {
+  padding: 4px 0 0 28px;
+}
+
+.doors-open__along {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doors-open__note {
+  align-self: center;
+  padding-left: 12px;
+  color: var(--ink-3);
+}
+
+/* A dot for each door; the open one's is long, as its door is wide */
+.doors-open__dots {
+  display: flex;
+}
+
+.doors-open__dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: var(--tap);
+}
+
+.doors-open__dot::before {
+  content: '';
+  width: 20px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--clay-600);
+  opacity: 0.32;
+  clip-path: inset(0 6.5px round var(--r-pill));
+  transition:
+    clip-path var(--dur-slow) var(--ease),
+    opacity var(--dur-slow) var(--ease-tone);
+}
+
+.doors-open__dot[aria-current]::before {
+  clip-path: inset(0 round var(--r-pill));
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .doors-open__dot:not([aria-current]):hover::before {
+    opacity: 0.6;
+  }
+}
+
+.doors-open__dot:focus-visible {
+  outline-offset: -8px;
+  border-radius: var(--r-pill);
+}
+
+/* ---------- A row to swipe ----------
+   The button stands right under the doors, in one place for all of them, and in the first screen of a phone. */
+@media (width < 960px) {
+  .doors-open {
+    padding-top: calc(var(--nav-h) + 10px);
+  }
+
+  .doors-open__head {
+    margin-bottom: 12px;
+  }
+
+  .doors-open__sanskrit {
+    font-size: var(--type-body-size);
+  }
+
+  .doors-open__doors {
+    --doors-high: clamp(262px, 100svh - 396px, 400px);
+  }
+
+  .doors-open__under {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+  }
+
+  .doors-open__along {
+    order: -1;
+    justify-content: space-between;
+  }
+
+  .doors-open__one {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .doors-open__give {
+    order: -1;
+    padding: 6px 0 0;
+  }
+
+  .doors-open__words {
+    margin-top: 16px;
+    padding: 0;
+  }
+
+  .doors-open__more {
+    padding: var(--section-title-gap) 0 0;
+  }
+
+  .doors-open__note {
+    align-self: flex-start;
+    margin-top: var(--section-title-gap);
+    padding: 0;
+  }
+
+  .doors-open__dots {
+    margin-right: -2px;
+  }
+}
+
+@media (width >= 600px) and (width < 960px) {
+  .doors-open__one {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+  }
+
+  .doors-open__words {
+    order: 1;
+    grid-column: 1 / -1;
+    max-width: var(--measure);
+  }
+
+  .doors-open__more {
+    padding: 10px 0 0 28px;
+  }
+}

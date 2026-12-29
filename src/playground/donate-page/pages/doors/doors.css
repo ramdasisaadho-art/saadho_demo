@@ -1,0 +1,31 @@
+/* Four doors: what its sections share */
+.doors {
+  /* What a name stands on, at a photograph's foot */
+  --doors-shade: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--shade) 80%, transparent),
+    color-mix(in srgb, var(--shade) 62%, transparent) 14%,
+    color-mix(in srgb, var(--shade) 30%, transparent) 32%,
+    transparent 56%
+  );
+  /* …and the arch's own shade over it, so that a white sky ends somewhere */
+  --doors-under-arch: linear-gradient(to bottom, color-mix(in srgb, var(--shade) 26%, transparent), transparent 34%);
+  overflow-x: clip;
+}
+
+/* The page's four columns: every section begins and ends on them */
+.doors-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.doors-columns > * {
+  grid-column: span 2;
+}
+
+@media (width < 860px) {
+  .doors-columns {
+    display: block;
+  }
+}

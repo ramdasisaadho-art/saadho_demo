@@ -1,0 +1,36 @@
+/* A photograph in its frame (DoorPhoto.jsx). Nearer is larger, out of the point it is framed on */
+.doors-photo {
+  position: absolute;
+  left: calc((1 - var(--doors-near)) * var(--doors-across) * 100%);
+  top: calc((1 - var(--doors-near)) * var(--doors-down) * 100%);
+  display: block;
+  width: calc(var(--doors-near) * 100%);
+  height: calc(var(--doors-near) * 100%);
+}
+
+/* Every photograph of the page stands under this one low arch */
+.doors-door {
+  --doors-rise: 58px;
+  --doors-foot: 14px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50% 50% var(--doors-foot) var(--doors-foot) / var(--doors-rise) var(--doors-rise) var(--doors-foot) var(--doors-foot);
+  background: var(--tint, var(--paper-3));
+  isolation: isolate;
+}
+
+@media (width < 600px) {
+  .doors-door {
+    --doors-rise: 48px;
+  }
+}
+
+/* The name, light, on a soft shade that grows towards the foot */
+.doors-door__name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 96px 24px 20px;
+  background: var(--doors-shade);
+  color: var(--cream-light);
+  text-shadow: var(--glow-on-photo);
+}
