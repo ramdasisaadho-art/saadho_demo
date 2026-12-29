@@ -136,7 +136,7 @@
 @media (max-width: 860px) {
   .line-hero {
     /* So that the card's button is in sight over the site's bottom bar on a screen 664 px high */
-    --hero-photo: clamp(320px, 100svh - 268px, 560px);
+    --hero-photo: clamp(320px, 100svh - 302px, 560px);
     min-height: 0;
   }
 
@@ -165,12 +165,16 @@
     padding-bottom: 18px;
   }
 
+  /* A role smaller, so that a long one keeps to two lines, under the faces and beside the hands */
   .line-hero__title {
-    max-width: 8.8em;
+    max-width: 9em;
+    font: var(--font-title);
+    letter-spacing: var(--type-title-track);
   }
 
   .line-hero__line {
-    margin-top: 10px;
+    margin-top: 8px;
+    font: var(--font-body-s);
   }
 
   .line-hero__wide {

@@ -47,13 +47,13 @@
   background: none;
 }
 
-/* (its edges, which the blur would thin out, lie outside) */
+/* (so much that no face is one beside an amount, and one still knows the photograph. Its edges, which the blur would thin out, lie outside) */
 .line-scene__soft > .line-scene__blur {
   position: absolute;
-  inset: -80px;
-  filter: blur(30px) brightness(0.8) saturate(0.9);
+  inset: -40px;
+  filter: blur(14px) brightness(0.8) saturate(0.9);
 }
 
 .line-scene[data-light] .line-scene__blur {
-  filter: blur(30px);
+  filter: blur(14px);
 }

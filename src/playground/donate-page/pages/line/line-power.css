@@ -8,6 +8,7 @@
 }
 
 .line-power__hands {
+  border-radius: 0 var(--r-md) var(--r-md) 0;
   height: min(82svh, 660px);
 }
 
@@ -62,6 +63,7 @@
   --high: 40svh;
   isolation: isolate;
   align-self: end;
+  border-radius: var(--r-md);
   height: clamp(var(--least, 250px), var(--high), 760px);
 }
 
@@ -171,6 +173,7 @@
   }
 
   .line-power__hands {
+    border-radius: 0;
     height: min(108vw, 76svh);
   }
 

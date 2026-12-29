@@ -43,6 +43,11 @@
     height: calc(100% * var(--tall, 1));
     object-position: var(--at-narrow);
   }
+
+  .line-dissolve__one--hangs > .photo {
+    top: 0;
+    bottom: auto;
+  }
 }
 
 /* Reduced motion: light still changes, a little sooner */

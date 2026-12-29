@@ -34,7 +34,7 @@ export function LineDissolve({ photo, eager, className, ...rest }) {
   return (
     <div className={cx('line-dissolve', className)} {...rest}>
       {all.map(({ id, photo: one }) => (
-        <div key={id} ref={id === last.id ? top : undefined} className={cx('line-dissolve__one', id > 0 && 'line-dissolve__one--comes', one.beside && 'line-dissolve__one--beside', one.whole && 'line-dissolve__one--whole')} style={{ '--at': one.at, '--at-narrow': one.narrow, '--tall': one.tall, '--beside': one.beside }} aria-hidden={id !== last.id || undefined}>
+        <div key={id} ref={id === last.id ? top : undefined} className={cx('line-dissolve__one', id > 0 && 'line-dissolve__one--comes', one.beside && 'line-dissolve__one--beside', one.whole && 'line-dissolve__one--whole', one.hangs && 'line-dissolve__one--hangs')} style={{ '--at': one.at, '--at-narrow': one.narrow, '--tall': one.tall, '--beside': one.beside }} aria-hidden={id !== last.id || undefined}>
           <Photo photo={one} eager={eager || id > 0} style={{ objectPosition: null }} />
         </div>
       ))}
