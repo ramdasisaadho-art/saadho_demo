@@ -1,4 +1,4 @@
-import { Painted } from '#components/articles/ink/Painted.jsx';
+import { Painted } from '#components/ink/Painted.jsx';
 import { Sign } from './ink/Sign.jsx';
 import './quote-mark.css';
 

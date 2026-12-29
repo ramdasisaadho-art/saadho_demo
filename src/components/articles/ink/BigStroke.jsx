@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { colourOf, mixed } from '#components/ink/colour.js';
+import { turnsOf } from '#components/ink/turns.js';
 import { cx } from '#lib/cx.js';
 import { token } from '#lib/motion.js';
 import { strokeOn } from './brushWays.js';
-import { colourOf, mixed } from './colour.js';
-import { turnsOf } from './turns.js';
 import './big-stroke.css';
 /** The stroke (at: what bigStroke() gives, bigBrush.js) as a picture, worked out in small portions; null if it was no longer wanted. */
 async function pictureOf(at, { width, height }, fine, signal) {

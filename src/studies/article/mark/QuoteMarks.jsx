@@ -1,5 +1,5 @@
 import { GreatMark } from '#components/articles/ink/GreatMark.jsx';
-import { Painted } from '#components/articles/ink/Painted.jsx';
+import { Painted } from '#components/ink/Painted.jsx';
 import { FULL, LARGE, SLENDER, SWUNG, TURNED } from './touches.js';
 import './quote-marks.css';
 

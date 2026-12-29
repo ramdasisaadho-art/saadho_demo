@@ -1,6 +1,6 @@
+import { Painted } from '#components/ink/Painted.jsx';
 import { island } from '#lib/island.jsx';
 import { GreatMark } from '../ink/GreatMark.jsx';
-import { Painted } from '../ink/Painted.jsx';
 import { between, painted } from '../ink/touch.js';
 import './quote-mark-edge.css';
 

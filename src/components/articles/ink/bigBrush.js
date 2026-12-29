@@ -1,4 +1,4 @@
-import { clamp, noiseOf, ramp } from './pigment.js';
+import { clamp, noiseOf, ramp } from '#components/ink/pigment.js';
 
 /*
   One stroke of a very large, soft brush, from left to right, grain by grain (pigment.js). It is set down round and full, its edges swell and

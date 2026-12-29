@@ -1,5 +1,5 @@
 import { Ink } from '#components/ink/Ink.jsx';
-import { Painted } from '#components/articles/ink/Painted.jsx';
+import { Painted } from '#components/ink/Painted.jsx';
 import './quote-night.css';
 
 export const sweep = (width, height) => ({

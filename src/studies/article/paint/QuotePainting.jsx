@@ -1,5 +1,5 @@
-import { BrushSign } from '#components/articles/ink/BrushSign.jsx';
-import { QuotePainting, drying } from '#components/articles/look/QuotePainting.jsx';
+import { BrushSign } from '#components/ink/BrushSign.jsx';
+import { QuotePainting, drying } from '#components/QuotePainting.jsx';
 import { Ornament } from '#components/icons/Ornament.jsx';
 import { Ink } from '#components/ink/Ink.jsx';
 import { sweep } from '../QuoteNight.jsx';

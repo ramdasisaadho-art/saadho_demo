@@ -1,9 +1,9 @@
+import { InkMark } from '#components/ink/InkMark.jsx';
+import { handOf, ramp, strokeOf } from '#components/ink/pigment.js';
 import { island } from '#lib/island.jsx';
-import { InkMark } from '../ink/InkMark.jsx';
-import { handOf, ramp, strokeOf } from '../ink/pigment.js';
 import { BetweenPlace } from './BetweenPlace.jsx';
 
-/** The mark itself, which `nth` gives a hand of its own (ink/InkMark.jsx). */
+/** The mark itself, which `nth` gives a hand of its own (components/ink/InkMark.jsx). */
 export function dry(seed) {
   const hand = handOf(seed);
   const [long, broad, tilt, bend] = [hand(122, 152), hand(8, 10.5), hand(-3, 0.6), hand(-2.6, 2.2)];

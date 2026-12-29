@@ -1,5 +1,5 @@
-import { InkMark } from '#components/articles/ink/InkMark.jsx';
-import { handOf, ramp, strokeOf } from '#components/articles/ink/pigment.js';
+import { InkMark } from '#components/ink/InkMark.jsx';
+import { handOf, ramp, strokeOf } from '#components/ink/pigment.js';
 
 function pair(seed) {
   const hand = handOf(seed + 170);

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Ink } from '#components/ink/Ink.jsx';
-import { Painted } from '#components/articles/ink/Painted.jsx';
+import { Painted } from '#components/ink/Painted.jsx';
 import './quote-wash.css';
 
 /** How broad the brush is, about, px, and how much of it goes over the pass before. */

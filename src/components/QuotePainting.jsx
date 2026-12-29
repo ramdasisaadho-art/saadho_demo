@@ -1,13 +1,16 @@
+import { BrushSign } from '#components/ink/BrushSign.jsx';
 import { Ink } from '#components/ink/Ink.jsx';
+import { Painted } from '#components/ink/Painted.jsx';
 import { cx } from '#lib/cx.js';
 import { island } from '#lib/island.jsx';
-import { BrushSign } from '../ink/BrushSign.jsx';
-import { Painted } from '../ink/Painted.jsx';
 import './quote-painting.css';
 
-/** A quotation on watercolour: the same words, credit and measure, whatever is painted. look: its name in the sheet;  strokes: Painted's */
-export function QuotePainting({ className, look, strokes, ...props }) {
-  return <Painted {...props} className={cx('quote-painting', `quote-painting--${look}`, className)} size="t-statement-l" strokes={strokes} />;
+/**
+ * A quotation on watercolour, in an article or a section: the same words, credit and measure, whatever is painted.
+ * look: its name in the sheet;  strokes, name, size: Painted's
+ */
+export function QuotePainting({ className, look, size = 't-statement-l', ...props }) {
+  return <Painted {...props} className={cx('quote-painting', `quote-painting--${look}`, className)} size={size} />;
 }
 
 /** One pass of a broad brush that dries on its way (ink/brush.js). */
