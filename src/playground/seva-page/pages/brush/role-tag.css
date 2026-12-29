@@ -1,0 +1,14 @@
+.seva-brush-tag {
+  flex: none;
+  padding: 1px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.seva-brush-tag--stipend {
+  border-color: transparent;
+  background: var(--ochre-soft);
+  color: var(--ink);
+}

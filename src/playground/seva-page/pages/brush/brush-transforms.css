@@ -1,0 +1,68 @@
+/* How seva transforms you (BrushTransforms.jsx): head, video, the six; from 900 in two sides, of which the left one stays in sight */
+.seva-brush-transforms {
+  display: grid;
+  gap: var(--section-head-gap);
+}
+
+.seva-brush-transforms__head {
+  margin-bottom: var(--section-item-gap);
+}
+
+.seva-brush-transforms__video {
+  max-width: 36rem;
+}
+
+.seva-brush-transforms__way {
+  margin-top: var(--section-text-gap);
+}
+
+.seva-brush-transforms__items {
+  padding: 0;
+  list-style: none;
+}
+
+.seva-brush-transforms__item {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: start;
+  padding-block: calc(var(--section-item-gap) * 0.9);
+  border-top: 1px solid var(--section-line);
+}
+
+.seva-brush-transforms__item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.seva-brush-transforms__item:last-child {
+  padding-bottom: 0;
+}
+
+/* The words stay close under their names here: six in one column */
+.seva-brush-transforms__item .section-item__words {
+  max-width: var(--measure);
+  margin-top: var(--line-gap);
+  text-wrap: pretty;
+}
+
+.seva-brush-transforms__emblem {
+  width: 52px;
+  height: 52px;
+  /* Its drawing has air round it */
+  margin: -6px 0 0 -6px;
+  color: var(--section-accent);
+}
+
+@media (width >= 900px) {
+  .seva-brush-transforms {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(48px, 7vw, 96px);
+    align-items: start;
+  }
+
+  .seva-brush-transforms__side {
+    position: sticky;
+    top: 120px;
+  }
+}

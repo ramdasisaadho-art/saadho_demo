@@ -1,0 +1,97 @@
+/* A role in the list (RoleCard.jsx): quiet on the sand; the one on the leaf lies on the leaf's own paper, with an edge of clay */
+.seva-brush-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  height: 100%;
+  padding: 20px 22px 12px;
+  border-radius: var(--r-md);
+  background-color: color-mix(in srgb, var(--paper-sheet) 34%, transparent);
+  color: var(--ink-2);
+  transition:
+    background-color var(--dur-slow) var(--ease-tone),
+    border-color var(--dur-slow) var(--ease-tone);
+}
+
+.seva-brush-card__title {
+  color: var(--ink);
+  text-align: start;
+  text-wrap: balance;
+  transition: color var(--dur-slow) var(--ease-tone);
+}
+
+/* All of the card is its title's to press */
+.seva-brush-card__title::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: var(--r-md);
+}
+
+.seva-brush-card__title:focus-visible {
+  outline: none;
+}
+
+.seva-brush-card__title:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.seva-brush-card__line {
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+
+.seva-brush-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 14px;
+}
+
+.seva-brush-card__more {
+  align-items: center;
+  min-height: var(--tap);
+  margin-top: 2px;
+}
+
+@media (hover: hover) {
+  .seva-brush-card:hover {
+    background-color: color-mix(in srgb, var(--paper-sheet) 65%, transparent);
+  }
+
+  .seva-brush-card:hover .seva-brush-card__title {
+    color: var(--clay-700);
+  }
+}
+
+.seva-brush-card:active {
+  background-color: color-mix(in srgb, var(--paper-sheet) 85%, transparent);
+  transition-duration: var(--dur-press);
+}
+
+/* On a phone nothing is on show beside the list: only once one has come back from a role is its card marked */
+@media (width >= 1000px) {
+  .seva-brush-card.is-on {
+    border-color: var(--clay-outline);
+    background-color: var(--paper-sheet);
+  }
+
+  .seva-brush-card.is-on .seva-brush-card__title {
+    color: var(--clay-600);
+  }
+}
+
+@media (width < 1000px) {
+  [data-been] .seva-brush-card.is-on {
+    border-color: var(--clay-outline);
+    background-color: var(--paper-sheet);
+  }
+
+  [data-been] .seva-brush-card.is-on .seva-brush-card__title {
+    color: var(--clay-600);
+  }
+}
