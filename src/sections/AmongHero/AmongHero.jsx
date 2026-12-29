@@ -2,7 +2,7 @@ import { arrives } from '#components/arrive/arrives.js';
 import { Photo } from '#components/Photo.jsx';
 import { coverSizes } from '#lib/coverSizes.js';
 import { island } from '#lib/island.jsx';
-import { Call } from '#sections/parts/Call.jsx';
+import { FirstWords } from './FirstWords.jsx';
 import { useStepsBack } from './useStepsBack.js';
 import './among-hero.css';
 
@@ -13,11 +13,12 @@ const PLACES = ['a', 'b', 'c', 'd'];
  * A page's opening, and what it says next. One photograph fills the window; as one scrolls one steps back from it, and it is one of many on a wall. All of the
  * wall is there from the first, beyond the window's edges: the photograph and the wall go as one, so nothing is ever half empty.
  * title, eyebrow, lede, cta: the first screen's, over `photo`, which has its position, and positionNarrow for two columns
+ * Words: what draws them there (FirstWords.jsx says what it is given)
  * zoom:  how much wider than a wide window the photograph lies there: 1.18;  keeps: the point of the window kept in sight as it is cut to its place
  * why:   what the wall says, { title, text: [on the wall, beside the wide photograph, the last line] }
  * wall:  the four beside it, from the left's upper one;  wide: the one under them
  */
-export function AmongHero({ title, eyebrow, lede, cta, photo, zoom, keeps, why, wall, wide }) {
+export function AmongHero({ title, eyebrow, lede, cta, photo, zoom, keeps, why, wall, wide, Words = FirstWords }) {
   const { stage, place } = useStepsBack(keeps);
   const [one, two, last] = why.text;
   return (
@@ -33,14 +34,7 @@ export function AmongHero({ title, eyebrow, lede, cta, photo, zoom, keeps, why, 
               eager
               fetchPriority="high"
             />
-            <div className="among-hero-first__words">
-              <div className="container">
-                {eyebrow && <p className="among-hero-first__eyebrow t-label">{eyebrow}</p>}
-                <h1 className="among-hero-first__title t-display" id="among-title">{title}</h1>
-                <p className="among-hero-first__line t-lede">{lede}</p>
-                {cta && <Call cta={cta} />}
-              </div>
-            </div>
+            <Words className="among-hero-first__words" titleId="among-title" title={title} eyebrow={eyebrow} lede={lede} cta={cta} />
           </section>
           <div className="among-hero-wall">
             <div className="among-hero-wall__place" ref={place}>

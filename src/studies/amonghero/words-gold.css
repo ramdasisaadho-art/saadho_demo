@@ -1,0 +1,64 @@
+/* The first screen's words as a programme's page has them (WordsGold.jsx). They arrive as those do (Hero/page-hero.css), a little sooner */
+.words-gold {
+  display: grid;
+  align-content: end;
+  /* As high as a programme's words, which have its facts under them */
+  padding-bottom: max(17svh, 40px);
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--shade) 66%, transparent), color-mix(in srgb, var(--shade) 42%, transparent) 30%, transparent 54%),
+    linear-gradient(to top, color-mix(in srgb, var(--shade) 46%, transparent), transparent 46%),
+    linear-gradient(color-mix(in srgb, var(--shade) 40%, transparent), transparent 22%);
+}
+
+.words-gold__title {
+  max-width: 6.4em;
+}
+
+.words-gold__word {
+  display: inline-block;
+  animation: comes-into-focus var(--dur-bloom) var(--ease-calm) calc(var(--i) * 0.1s) both;
+}
+
+.words-gold__first {
+  max-width: 14em;
+  text-wrap: balance;
+  margin-top: 12px;
+  color: var(--pigment-gold);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.25s both;
+}
+
+.words-gold__rest {
+  max-width: 18em;
+  margin-top: var(--section-text-gap);
+  color: color-mix(in srgb, var(--on-dark) 86%, transparent);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.4s both;
+}
+
+.words-gold__call {
+  margin-top: var(--cta-gap-above);
+  animation: comes-softly var(--dur-bloom) var(--ease-calm) 0.5s both;
+}
+
+/* ---------- Where the photograph has her in the middle: under her face, close together ---------- */
+@media (width < 1000px) {
+  .words-gold {
+    padding-bottom: max(40px, var(--tabbar-room-top, 0px) + 18px);
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--shade) 92%, transparent), color-mix(in srgb, var(--shade) 72%, transparent) 38%, transparent 60%),
+      linear-gradient(color-mix(in srgb, var(--shade) 40%, transparent), transparent 18%);
+  }
+
+  .words-gold__first {
+    margin-top: var(--line-gap);
+  }
+
+  .words-gold__rest {
+    --type-body-l-size: var(--type-body-size);
+    max-width: 22em;
+    margin-top: var(--line-gap);
+  }
+
+  .words-gold__call {
+    margin-top: 18px;
+  }
+}
