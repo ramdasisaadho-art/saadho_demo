@@ -1,0 +1,90 @@
+/* Tan, man, dhan (AmongWays.jsx) */
+.among-ways-part.program-section {
+  padding-top: calc(var(--section-y) - 60px);
+}
+
+.among-ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.among-ways__way {
+  display: contents;
+}
+
+.among-ways__photo {
+  grid-row: 1;
+  aspect-ratio: 1.14;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.among-ways__words {
+  grid-row: 2;
+  padding: 18px 26px;
+}
+
+/* The second the other way round: its words over its photograph */
+.among-ways__way:nth-child(2) > .among-ways__photo {
+  grid-row: 2;
+}
+
+.among-ways__way:nth-child(2) > .among-ways__words {
+  grid-row: 1;
+  align-self: end;
+}
+
+.among-ways__way:nth-child(1) > * { grid-column: 1; }
+.among-ways__way:nth-child(2) > * { grid-column: 2; }
+.among-ways__way:nth-child(3) > * { grid-column: 3; }
+
+.among-ways__gloss {
+  margin-top: 2px;
+  color: var(--clay-600);
+  text-wrap: balance;
+}
+
+.among-ways__text {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.among-ways__words > .more-link {
+  margin-top: var(--section-text-gap);
+}
+
+.among-ways__on {
+  margin-top: var(--section-head-gap);
+  text-align: center;
+}
+
+@media (width <= 700px) {
+  .among-ways__head {
+    text-align: left;
+  }
+
+  .among-ways {
+    display: block;
+  }
+
+  .among-ways__way {
+    display: block;
+  }
+
+  .among-ways__way + .among-ways__way {
+    margin-top: var(--section-head-gap);
+  }
+
+  .among-ways__photo {
+    aspect-ratio: 1.4;
+  }
+
+  .among-ways__words {
+    padding: 14px 0 0;
+  }
+
+  .among-ways__on {
+    text-align: left;
+  }
+}
