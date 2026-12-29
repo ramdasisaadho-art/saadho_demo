@@ -100,6 +100,8 @@ function createPicture() {
       const now = performance.now();
       goings[name] = { from: level(name, now), to, at: now + after, ms, by: swell ? swells : spreads };
     },
+    /** As before any warmth came. */
+    cool() { GOINGS.forEach((name) => { goings[name] = null; }); },
     /** Told of the loaded photograph, it can be touched. */
     canBeTouched(image) { this.field ??= createField(image); },
     touch(...where) { this.field?.touch(...where); },

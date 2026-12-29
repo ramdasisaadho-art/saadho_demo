@@ -1,0 +1,5 @@
+/* Hands that serve: what is the page's own (Meal.jsx) */
+.meal {
+  /* The dark that words stand on, low in a photograph */
+  --meal-dark: color-mix(in oklab, var(--shade), var(--pigment-umber) 16%);
+}

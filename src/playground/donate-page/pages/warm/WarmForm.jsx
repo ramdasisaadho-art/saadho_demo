@@ -7,6 +7,7 @@ import { PanelAction } from '#forms/PanelAction.jsx';
 import { UnfoldSheet } from '#forms/sheet/UnfoldSheet.jsx';
 import { rectOf } from '#forms/sheet/unfoldSheet.js';
 import { STACKED } from '#lib/breakpoints.js';
+import { cx } from '#lib/cx.js';
 import { useMediaQuery } from '#lib/hooks.js';
 import { prefersReducedMotion } from '#lib/motion.js';
 import { rupees } from '../../given/giving.js';
@@ -23,6 +24,8 @@ const DONE = `${ID}-done`;
 
 /** At the thank-you: first to the one who gives, and then to all there is, the sky last. */
 const TO_THE_GIVER = { ms: 2600, after: 500 };
+/** …and until then, on paper. */
+const WAITS = { ms: 3200, after: 700, to: 0.4 };
 const TO_ALL = { ms: 4800, after: 1500, swell: true };
 
 /** What was chosen, in a line: "₹2,500 · Saadho Winter Seva". */
@@ -33,10 +36,11 @@ const giftLine = ({ amount, cause, monthly, months }, words) =>
  * The giving, on the site's sheet of paper. On a phone the photograph lies across its top, and stays there in sight while one writes; on a laptop it stands
  * beside the form. It is as warm as one left it, and no amount changes it. When one has given it opens over the whole sheet, and the cold goes out of it.
  *
- * show: the photograph's key;  warmth: createWarmth's, the page's;  onGiven(): the offering is made
+ * onPaper: the photograph is a wash on paper. It waits there pale, with colour only where the hands are, until one has given
+ * show: the photograph's key, or (summary) => the key for what one gives to, out of `keys`;  warmth: createWarmth's, the page's;  onGiven(): the offering is made
  * ref:  { offer(button, event) }: opens it with what the button of the page's words says (`gift`)
  */
-export function WarmForm({ words, giving, show, warmth, ref, onOpenChange, onGiven }) {
+export function WarmForm({ words, giving, show: showFor, keys, warmth, onPaper = false, ref, onOpenChange, onGiven }) {
   const gift = useGift(giving);
   const isStacked = useMediaQuery(STACKED);
   const sheet = useRef(null);
@@ -46,6 +50,9 @@ export function WarmForm({ words, giving, show, warmth, ref, onOpenChange, onGiv
   const picture = useRef(null);
   const faces = { opener: useRef(null), next: useRef(null), send: useRef(null) };
   const [from, setFrom] = useState({});
+  const show = typeof showFor === 'function' ? showFor(gift.summary) : showFor;
+  // How often it was opened: each time the photograph waits anew
+  const [opened, setOpened] = useState(0);
   // What is on the sheet: useGift's step or 'done'. It follows the giving, once what was there has gone
   const [view, setView] = useState('gift');
   const next = gift.isDone ? 'done' : gift.step;
@@ -58,6 +65,7 @@ export function WarmForm({ words, giving, show, warmth, ref, onOpenChange, onGiv
       flushSync(() => {
         setFrom({ label: button.label, hasArrow: Boolean(e.currentTarget.querySelector('svg.icon-arrow')) });
         gift.start(button.gift);
+        setOpened((n) => n + 1);
       });
       sheet.current.open({ button: e.currentTarget, touch: e.nativeEvent?.pointerType === 'touch' || matchMedia('(pointer: coarse)').matches });
     },
@@ -68,12 +76,21 @@ export function WarmForm({ words, giving, show, warmth, ref, onOpenChange, onGiv
   function allWarm() {
     const warm = warmth.of(show);
     const isStill = prefersReducedMotion();
-    if (!warm.has('first')) warm.go('first', isStill ? {} : TO_THE_GIVER);
+    if (onPaper || !warm.has('first')) warm.go('first', isStill ? {} : TO_THE_GIVER);
     warm.go('back', isStill ? {} : TO_THE_GIVER);
     warm.go('whole', isStill ? {} : TO_ALL);
     picture.current?.wake();
     onGiven();
   }
+
+  // On paper it waits, with colour only round the hands
+  useLayoutEffect(() => {
+    if (!onPaper || !opened || isDone) return;
+    const warm = warmth.of(show);
+    warm.cool();
+    warm.go('first', prefersReducedMotion() ? { to: WAITS.to } : WAITS);
+    picture.current?.wake();
+  }, [onPaper, opened, isDone, show, warmth]);
 
   useLayoutEffect(() => {
     if (view === next) return;
@@ -120,9 +137,9 @@ export function WarmForm({ words, giving, show, warmth, ref, onOpenChange, onGiv
       formId={FORM}
       wide
       ground={
-        <div className="warm-form__picture" data-place={isDone ? (isStacked ? 'whole' : 'wide') : isStacked ? 'band' : 'beside'}>
+        <div className={cx('warm-form__picture', onPaper && 'warm-form__picture--paper')} data-place={isDone ? (isStacked ? 'whole' : 'wide') : isStacked ? 'band' : 'beside'}>
           <div className="warm-form__scene">
-            <WarmPicture ref={picture} show={show} warmth={warmth} mist={0.55} eager alt={isDone} />
+            <WarmPicture ref={picture} show={show} keys={keys} warmth={warmth} mist={onPaper ? 0 : 0.55} eager alt={isDone} onPaper={onPaper} />
             <div className="warm-form__shade" />
           </div>
         </div>

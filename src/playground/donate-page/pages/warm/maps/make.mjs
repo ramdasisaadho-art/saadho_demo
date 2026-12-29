@@ -90,15 +90,38 @@ const PHOTOS = {
     first: { from: [[320, 330, 30], [620, 330, 26]], speed: { hands: 1.2, other: 1.2, ladle: 1.6, leaf: 1.1, pots: 0.95, far: 0.8, else: 0.4 }, reach: 0.86 },
     whole: ['hands', 'other', 'leaf', 'pots'],
   },
-  // The circle round the fire: out of the fire along the arms, into every face
+  // The circle round the fire: out of the fire along the arms, into every face; the room last
   circle: {
     file: 'assets/photos/sangha/fire-circle.jpg',
     outlines: {
-      people: [[96, 77], [179, 51], [230, 103], [307, 205], [397, 64], [473, 64], [525, 83], [601, 83], [678, 26], [742, 77], [768, 167], [819, 135], [877, 160], [921, 211], [1011, 211], [1062, 307], [1081, 435], [1171, 448], [1171, 1037], [1152, 1165], [64, 1165], [32, 909], [89, 717], [134, 576], [198, 423], [192, 307], [96, 282]],
-      fire: [[525, 461], [614, 352], [672, 365], [685, 487], [697, 563], [537, 570]],
+      people: [[0, 120], [70, 95], [150, 100], [200, 110], [290, 95], [340, 45], [400, 60], [440, 170], [510, 165], [570, 200], [620, 235], [710, 250], [740, 370], [760, 470], [847, 480], [847, 959], [0, 959], [0, 700], [0, 560], [150, 480], [150, 420], [0, 440]],
+      fire: [[205, 490], [262, 400], [325, 380], [350, 440], [365, 580], [235, 595]],
     },
-    first: { from: ['fire'], speed: { fire: 1.3, people: 1, else: 0.12 }, far: 'people' },
+    first: { from: ['fire'], speed: { fire: 1.3, people: 1, else: 0.3 }, reach: 0.8 },
     whole: ['people', 'fire'],
+  },
+  // Winter: out of the hand that gives, over the packet, into the boy's hands and up to his smile
+  packet: {
+    file: 'assets/photos/seva/winter-packet.jpg',
+    outlines: {
+      giver: [[560, 0], [1184, 0], [1184, 700], [840, 620], [820, 500], [560, 520], [440, 520], [520, 330], [590, 200]],
+      boy: [[40, 1067], [40, 640], [110, 540], [220, 470], [190, 390], [170, 240], [240, 150], [360, 150], [450, 230], [450, 380], [400, 500], [540, 600], [440, 660], [480, 780], [600, 840], [690, 900], [660, 1067]],
+      packet: [[410, 640], [560, 590], [680, 470], [760, 480], [820, 660], [800, 790], [690, 880], [540, 850], [420, 740]],
+      hand: [[690, 530], [860, 510], [880, 620], [760, 640], [700, 600]],
+      bag: [[840, 620], [1184, 440], [1184, 1067], [740, 1067], [800, 850]],
+    },
+    first: { from: ['hand'], speed: { hand: 1.3, packet: 1.1, boy: 1, giver: 0.7, bag: 0.6, else: 0.3 }, reach: 0.72 },
+    whole: ['giver', 'boy', 'packet', 'hand', 'bag'],
+  },
+  // The prayer: out of the folded hands, over the beard to the closed eyes, the shawl, and the garden last
+  prayer: {
+    file: 'assets/photos/receiving.jpg',
+    outlines: {
+      gurudev: [[625, 1067], [625, 940], [760, 830], [880, 700], [815, 430], [850, 160], [930, 50], [1100, 20], [1230, 90], [1330, 230], [1430, 480], [1440, 560], [1520, 760], [1540, 1067]],
+      hands: [[625, 590], [640, 470], [760, 445], [850, 560], [890, 700], [880, 850], [760, 860], [700, 740]],
+    },
+    first: { from: ['hands'], speed: { hands: 1.2, gurudev: 1, else: 0.42 }, reach: 0.62 },
+    whole: ['gurudev', 'hands'],
   },
   // Caps by the road: out of the hands, to the two children and the one who gives, then the road
   caps: {
@@ -195,7 +218,9 @@ function march(speed, seeds, w, h) {
   return time;
 }
 
-for (const [name, { file, outlines = {}, first, back, whole }] of Object.entries(PHOTOS)) {
+// (`node … make.mjs circle packet`: only those)
+const asked = process.argv.slice(2);
+for (const [name, { file, outlines = {}, first, back, whole }] of Object.entries(PHOTOS).filter(([one]) => !asked.length || asked.includes(one))) {
   const { width, height } = await sharp(file).metadata();
   const [w, h] = [WIDE, Math.round((WIDE * height) / width)];
   const px = width / w;

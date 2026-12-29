@@ -1,0 +1,313 @@
+/* "Dāna transforms the one who gives" (MealPower.jsx) */
+
+/* How far a photograph has come over the one before it (useDissolve.js) */
+@property --meal-come {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.meal-power {
+  --stage-h: clamp(520px, 86svh, 640px);
+}
+
+.meal-power__verse {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+/* The Hindi stands small beside the English, never alone */
+.meal-power__hindi {
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+/* ---------- The photographs ---------- */
+.meal-power__stage {
+  position: relative;
+  height: var(--stage-h);
+  margin-inline: calc(-1 * var(--gutter));
+  overflow: hidden;
+  background: var(--meal-dark);
+  color: var(--on-dark);
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+
+.meal-power__photos {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  container-type: size;
+}
+
+.meal-power__photo {
+  --edge: 46%;
+  --there: calc(var(--meal-come) * (100% + var(--edge)));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--meal-dark);
+  mask-image: linear-gradient(to left, #000 calc(var(--there) - var(--edge)), transparent var(--there));
+}
+
+.meal-power__photo[data-side='left'] {
+  mask-image: linear-gradient(to right, #000 calc(var(--there) - var(--edge)), transparent var(--there));
+}
+
+/* Where each lies: a phone. The whole height of it, and as much of its width as there is */
+.meal-power__photo > .photo {
+  position: absolute;
+  left: calc(50% - var(--mid) * var(--wide));
+  top: var(--top, 0px);
+  width: var(--wide);
+  max-width: none;
+  height: auto;
+}
+
+[data-key='sangha-eyes-closed'] {
+  --wide: max(204cqw, 132cqh);
+  --mid: 0.385;
+}
+
+[data-key='sangha-greeting'] {
+  --wide: 171cqw;
+  --mid: 0.508;
+}
+
+[data-key='sangha-tilak'] {
+  --wide: 104cqw;
+  --mid: 0.5;
+  --top: -7cqw;
+}
+
+[data-key='sangha-embrace'] {
+  --wide: 200cqw;
+  --mid: 0.47;
+}
+
+/* The dark the words stand on */
+.meal-power__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--meal-dark) 24%, color-mix(in srgb, var(--meal-dark) 84%, transparent) 38%, color-mix(in srgb, var(--meal-dark) 40%, transparent) 50%, transparent 62%);
+}
+
+/* ---------- What each says ---------- */
+.meal-power__told {
+  position: absolute;
+  inset: auto var(--gutter) 62px;
+  display: grid;
+  align-items: end;
+}
+
+.meal-power__one {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.meal-power__one.is-on {
+  opacity: calc(1 - var(--meal-drawn, 0));
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) 260ms;
+}
+
+/* (a finger draws it: at once) */
+[style*='--meal-drawn'] .meal-power__one.is-on {
+  transition: none;
+}
+
+.meal-power__title {
+  color: var(--cream-light);
+  text-wrap: balance;
+}
+
+.meal-power__one .meal-power__hindi {
+  color: var(--ochre);
+}
+
+.meal-power__text {
+  margin-top: 10px;
+  color: color-mix(in srgb, var(--on-dark) 90%, transparent);
+  text-wrap: pretty;
+}
+
+.meal-power__controls {
+  position: absolute;
+  inset: auto 14px 10px;
+  justify-content: flex-start;
+  margin: 0;
+  color: var(--ochre);
+}
+
+.meal-power__quote {
+  max-width: 24em;
+  margin: var(--section-head-gap) auto 0;
+}
+
+@media (max-width: 860px) {
+  .meal-power__names {
+    display: none;
+  }
+
+  .meal-power__head {
+    margin-bottom: 32px;
+  }
+}
+
+/* ---------- A laptop: the names beside the photograph, and what the chosen one says under them ---------- */
+@media (min-width: 861px) {
+  .meal-power {
+    --stage-h: clamp(560px, 78svh, 760px);
+  }
+
+  .meal-power__in {
+    --bleed: max(var(--gutter), (100vw - var(--container)) / 2);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(36px, 5vw, 80px);
+  }
+
+  .meal-power__head {
+    margin-bottom: 0;
+  }
+
+  .meal-power__stage {
+    grid-area: 1 / 2 / 4 / 3;
+    margin: 0 calc(-1 * var(--bleed)) 0 0;
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+  }
+
+  .meal-power__photo {
+    --edge: 38%;
+  }
+
+  [data-key^='sangha-'] {
+    --wide: max(122cqw, 152cqh);
+  }
+
+  [data-key='sangha-eyes-closed'] {
+    --mid: 0.43;
+  }
+
+  [data-key='sangha-greeting'] {
+    --mid: 0.54;
+  }
+
+  [data-key='sangha-tilak'] {
+    --wide: 100cqw;
+    --top: -20cqw;
+  }
+
+  [data-key='sangha-embrace'] {
+    --mid: 0.52;
+  }
+
+  .meal-power__photo::after {
+    background: linear-gradient(to top, color-mix(in srgb, var(--meal-dark) 92%, transparent), color-mix(in srgb, var(--meal-dark) 70%, transparent) 22%, transparent 50%);
+  }
+
+  .meal-power__names {
+    display: grid;
+    justify-items: start;
+    align-self: end;
+    grid-area: 2 / 1 / 4 / 2;
+    margin: var(--section-item-gap) -6px 10px;
+  }
+
+  .meal-power__name {
+    min-height: 54px;
+    padding: 6px;
+    color: var(--ink-2);
+    text-align: left;
+    transition: color var(--dur-slow) var(--ease-tone);
+  }
+
+  /* The brush's line under the one on show */
+  .meal-power__name > span:first-child {
+    display: inline-block;
+    padding-bottom: 7px;
+    background: var(--clay-stroke) 0 100% / 0% 6px no-repeat;
+    transition: background-size var(--dur-bloom) var(--ease-calm);
+  }
+
+  .meal-power__name[aria-selected='true'] {
+    color: var(--clay-600);
+  }
+
+  .meal-power__name[aria-selected='true'] > span:first-child {
+    background-size: 100% 6px;
+  }
+
+  .meal-power__name .meal-power__hindi {
+    margin-left: 4px;
+  }
+
+  .meal-power__told {
+    inset: auto 40px 34px;
+  }
+
+  /* (its name is the one that is lit beside it) */
+  .meal-power__title,
+  .meal-power__controls {
+    display: none;
+  }
+
+  .meal-power__text {
+    max-width: 32em;
+    margin: 0;
+    color: var(--cream-light);
+    font: var(--font-body);
+  }
+}
+
+@media (min-width: 861px) and (hover: hover) {
+  .meal-power__name:hover {
+    color: var(--clay-600);
+  }
+}
+
+/* Without script they stand under one another */
+@media (scripting: none) {
+  .meal-power__names,
+  .meal-power__controls {
+    display: none;
+  }
+
+  .meal-power__stage {
+    height: auto;
+    padding-top: calc(var(--stage-h) * 0.7);
+  }
+
+  .meal-power__told {
+    position: relative;
+    inset: auto;
+    gap: 28px;
+    padding: 0 var(--gutter) 32px;
+  }
+
+  .meal-power__one {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .meal-power__title {
+    display: block;
+  }
+}
+
+/* Reduced motion: one comes over the other by its light alone (useDissolve.js) */
+@media (prefers-reduced-motion: reduce) {
+  .meal-power__name > span:first-child {
+    transition: none;
+  }
+}

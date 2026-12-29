@@ -8,10 +8,12 @@ import food from './maps/food.webp?url';
 import gift from './maps/gift.webp?url';
 import hands from './maps/hands.webp?url';
 import monthly from './maps/monthly.webp?url';
+import packet from './maps/packet.webp?url';
+import prayer from './maps/prayer.webp?url';
 import winter from './maps/winter.webp?url';
 
 const ABOUT = parse(told);
-const FILES = import.meta.glob(['/assets/photos/{ashram-hall,folded-hands-close}.jpg', '/assets/photos/sangha/{food-seva,fire-circle}.jpg', '/assets/photos/seva/{hero-winter-drive-1,winter-cold,seva-meal,seva-meal-cold,moment-wa0056,moment-8509,kit-caps}.jpg'], { eager: true, import: 'default' });
+const FILES = import.meta.glob(['/assets/photos/{ashram-hall,folded-hands-close,receiving}.jpg', '/assets/photos/sangha/{food-seva,fire-circle}.jpg', '/assets/photos/seva/{hero-winter-drive-1,winter-cold,seva-meal,seva-meal-cold,moment-wa0056,moment-8509,kit-caps,winter-packet}.jpg'], { eager: true, import: 'default' });
 
 /** A photograph by its name in assets/images.yaml. On the site a section's `read` hands it over (photoNamed, lib/images.js), in several widths; the playground has the one file. */
 function photo(name) {
@@ -34,10 +36,12 @@ export const PICTURES = {
   monthly: { photo: photo('seva-moment-wa0056'), map: monthly, breaths: [], level: 0.96 },
   // The other openings (warm-food, warm-circle, warm-gift, warm-caps, warm-hands).
   food: { photo: photo('food-seva'), map: food, breaths: [], level: 1, goes: { first: { ms: 6000, after: 600 }, whole: { ms: 3800, after: 4000, swell: true } } },
-  // (what lies outside the circle stays a pale wash)
-  circle: { photo: photo('fire-circle'), map: circle, breaths: [], level: 1, goes: { first: { ms: 5800, after: 500 } } },
+  circle: { photo: photo('fire-circle'), map: circle, breaths: [], level: 1, goes: { first: { ms: 5800, after: 500 }, whole: { ms: 4200, after: 4400, swell: true } } },
   // Beyond the girl it grows only a little warmer
   gift: { photo: photo('seva-moment-8509'), map: gift, breaths: [], level: 0.97, goes: { first: { ms: 5200, after: 500 }, whole: { ms: 5600, after: 2600, swell: true, to: 0.85 } } },
   caps: { photo: photo('seva-kit-caps'), map: caps, breaths: [], level: 1, goes: { first: { ms: 6200, after: 600 }, whole: { ms: 3800, after: 4200, swell: true } } },
   hands: { photo: photo('folded-hands-close'), map: hands, breaths: [], level: 1, goes: { first: { ms: 6400, after: 600 }, whole: { ms: 3800, after: 4200, swell: true } } },
+  // The whole page `meal`: the packet that is given, and the prayer at its end
+  packet: { photo: photo('winter-packet'), map: packet, breaths: [], level: 1, goes: { first: { ms: 5800, after: 500 }, whole: { ms: 3800, after: 4000, swell: true } } },
+  prayer: { photo: photo('receiving'), map: prayer, breaths: [], level: 1, goes: { first: { ms: 6000, after: 400 }, whole: { ms: 4200, after: 3800, swell: true } } },
 };

@@ -547,7 +547,45 @@ food-seva:
   file: photos/sangha/food-seva.jpg
   alt: 'Two hands serve dal onto a leaf plate of rice, on a white cloth laid on the ground'
 
-# 1171 × 1165 px, a cut (`warm-circle`; the altar at its left edge is painted over)
+# 848 × 960 px, a plain cut (`warm-circle`, `meal`): what stands at the left of the original is outside it
 fire-circle:
   file: photos/sangha/fire-circle.jpg
   alt: 'People seated in a close circle reach into a fire together, seen from above'
+
+# ---------- The Donate page, `meal`: moments of the sangha ----------
+
+# 1549 × 1033 px
+sangha-eyes-closed:
+  file: photos/sangha/eyes-closed.jpg
+  alt: 'A woman in a blue shawl sits on brick steps among ferns, her eyes closed'
+  position: '37% 40%'
+
+# 2000 × 1334 px
+sangha-greeting:
+  file: photos/sangha/greeting.jpg
+  alt: 'Two people greet each other with folded hands in the ashram’s courtyard, others smiling behind them'
+  position: '50% 40%'
+
+# Upright, 1334 × 2000 px
+sangha-tilak:
+  file: photos/sangha/tilak.jpg
+  alt: 'A man bows his head as a woman puts a tilak on his forehead, a plate of marigolds in her other hand'
+  position: '50% 40%'
+
+# 2000 × 1334 px
+sangha-embrace:
+  file: photos/sangha/embrace.jpg
+  alt: 'Three people in one embrace, smiling, under the trees'
+  position: '45% 40%'
+
+# Upright, 689 × 1033 px
+sangha-elder-greeting:
+  file: photos/sangha/elder-greeting.jpg
+  alt: 'An old woman with folded hands smiles up at a man who holds her arm, the ashram’s slate roof behind them'
+  position: '50% 40%'
+
+# Upright, 1500 × 2000 px
+seva-night-walk:
+  file: photos/sangha/night-walk.jpg
+  alt: 'Volunteers walk along the river steps at night, folded blankets in their arms'
+  position: '50% 60%'

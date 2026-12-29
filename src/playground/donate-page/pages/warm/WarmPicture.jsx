@@ -9,6 +9,8 @@ import './warm-picture.css';
 const SHARPEST = 1.5;
 /** From one photograph to the next. */
 const TURNS_MS = 1100;
+/** The next one is fetched only when this one has come. */
+const AHEAD_AFTER_MS = 1600;
 /** At rest the air is drawn at half the pace: it is slow. */
 const REST_MS = 30;
 /** One breath and the pause after it; and how much of it one sees. */
@@ -43,13 +45,14 @@ function breathsOf(breaths, now, warm) {
  *
  * show:     the photograph's key (pictures.js); another one comes over it by its light
  * keys:     all that may come: each has its <img>, which says by CSS where it lies (.warm-picture__photo[data-key])
+ * ahead:    the one after it is fetched as well, once this one is there
  * warmth:   the page's (createWarmth)
  * mist:     how much drifts in the air, 0 to 1
  * onReady(key)   it is drawn for the first time, in sight: the moment for its warmth to begin
  * onPaper:  it is no winter but a pale wash on the paper it lies on, and colour comes into it
  * ref:      { place(x, y): where a point of the screen is in the photograph on show, [across, down, a CSS px in parts of it] }
  */
-export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = false, className, onReady, ref, alt = true, onPaper = false }) {
+export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = false, ahead = false, className, onReady, ref, alt = true, onPaper = false }) {
   const canvas = useRef(null);
   const photos = useRef({});
   const wake = useRef(() => {});
@@ -94,6 +97,7 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
     };
 
     async function bring(key) {
+      if (painter.has(key)) return;
       const { photo, map } = PICTURES[key];
       try {
         const [image, way] = await Promise.all([loaded(photo.src), loaded(map)]);
@@ -122,6 +126,7 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
       if (isNew) {
         layers = [...layers.filter((layer) => layer.key !== key).slice(-1), { key, at: time }];
         shown = key;
+        if (ahead) setTimeout(() => !isGone && painter && bring(keys[(keys.indexOf(key) + 1) % keys.length]), AHEAD_AFTER_MS);
       }
       const busy = layers.length > 1 || layers.some((layer) => warmth.of(layer.key).isGoing(time) || warmth.of(layer.key).field?.isWarm);
       if (!isStill && !busy && !isNew && time - last < REST_MS) return ask();
@@ -184,8 +189,6 @@ export function WarmPicture({ show, keys = [show], warmth, mist = 0.8, eager = f
         painter = warmPainter(el);
         if (!painter) return fail();
         bring(now.current.show);
-        // The others are there by the time one asks for them
-        setTimeout(() => !isGone && painter && keys.forEach(bring), 1600);
       }
       ask();
     }, { rootMargin: '120px 0px' });

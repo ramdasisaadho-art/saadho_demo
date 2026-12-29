@@ -61,7 +61,7 @@ export function WarmFirst({ words, name, slide, onSlide, warmth, onGift, buttonR
 
   return (
     <section className={cx('warm-first', onPaper && 'warm-first--paper')} data-nav={onPaper ? undefined : 'dark'} aria-labelledby="warm-name" ref={area}>
-      <WarmPicture ref={picture} show={slide.key} keys={slides.map(({ key }) => key)} warmth={warmth} onReady={begin} onPaper={onPaper} mist={onPaper ? 0 : undefined} eager />
+      <WarmPicture ref={picture} show={slide.key} keys={slides.map(({ key }) => key)} warmth={warmth} onReady={begin} onPaper={onPaper} mist={onPaper ? 0 : undefined} eager ahead />
       <div className="warm-first__shade" />
       <div className="container warm-first__in">
         <h1 className="warm-first__name t-title" id="warm-name" ref={title}>{before} <span className="warm-first__name-rest">{after}</span></h1>

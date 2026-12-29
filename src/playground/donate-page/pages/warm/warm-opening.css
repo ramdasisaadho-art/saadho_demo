@@ -20,10 +20,10 @@
 }
 
 .warm-first [data-key='circle'] {
-  --wide: 113cqw;
-  --left: -12cqw;
-  --fade-left: 0.14;
-  --fade-top: 0.08;
+  --wide: 112cqw;
+  --left: -6cqw;
+  --top: calc(-0.07 * var(--wide));
+  --fade-left: 0.1;
   --fade-bottom: 0.34;
 }
 
@@ -37,9 +37,10 @@
 }
 
 .warm-first [data-key='hands'] {
-  --wide: 250cqw;
-  --left: calc(-0.085 * var(--wide));
-  --top: calc(-0.095 * var(--wide));
+  --wide: 228cqw;
+  /* (from here on, so that no part of the sign behind him is seen) */
+  --left: calc(-0.108 * var(--wide));
+  --top: calc(-0.115 * var(--wide));
   --fade-bottom: 0.4;
 }
 
@@ -61,10 +62,10 @@
   }
 
   .warm-first [data-key='circle'] {
-    --wide: max(64cqw, 104cqh);
-    --left: 36cqw;
-    --top: calc(-0.02 * var(--wide));
-    --fade-left: 0.18;
+    --wide: max(58cqw, 94cqh);
+    --left: 42cqw;
+    --top: calc(-0.08 * var(--wide));
+    --fade-left: 0.14;
     --fade-bottom: 0.3;
   }
 
@@ -93,7 +94,7 @@
 }
 
 .warm-first--paper .warm-first__shade {
-  background: linear-gradient(to top, var(--warm-ground) 30%, color-mix(in srgb, var(--warm-ground) 78%, transparent) 39%, transparent 50%);
+  background: linear-gradient(to top, var(--warm-ground) 42%, color-mix(in srgb, var(--warm-ground) 80%, transparent) 48%, transparent 58%);
 }
 
 .warm-first--paper :is(.warm-first__name, .warm-first__title) {
@@ -104,7 +105,7 @@
   color: var(--ink);
 }
 
-.warm-first--paper .warm-first__title {
+.warm-first--paper :is(.warm-first__title, .swipe-button, .swipe-button > span) {
   color: var(--clay-600);
 }
 
