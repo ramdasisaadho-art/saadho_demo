@@ -1,0 +1,52 @@
+/* What opens in its place (BothFold.jsx): first the room, then the words in it */
+.both-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-unfold);
+}
+
+.both-fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold),
+    opacity var(--dur-slow) var(--ease-tone) 240ms,
+    visibility 0s;
+}
+
+.both-fold__in {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
+.both-fold:not([data-open]) > .both-fold__in {
+  overflow-clip-margin: 0px;
+}
+
+/* The sheet glides to fit by itself (UnfoldMotion.change) */
+.hp .both-fold,
+.hp .both-fold[data-open] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .both-fold,
+  .both-fold[data-open] {
+    transition: opacity var(--dur) var(--ease-tone);
+  }
+}
+
+@media (scripting: none) {
+  .both-fold {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}

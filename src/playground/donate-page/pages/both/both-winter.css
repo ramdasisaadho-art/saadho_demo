@@ -1,0 +1,93 @@
+/* Winter Seva (BothWinter.jsx) */
+.both-winter__scene {
+  --given: 50% 24%;
+  height: min(66vw, 800px);
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+/* A wide window sees the right part of it: the child at its left is cut by the photograph itself */
+@media (min-width: 861px) {
+  .both-winter__scene > .photo {
+    width: 124%;
+    max-width: none;
+    margin-left: -24%;
+  }
+}
+
+.both-winter__sheet {
+  position: relative;
+  max-width: 34rem;
+  margin: -76px 0 0 auto;
+  padding: 38px 44px 26px;
+  border-radius: var(--r-lg);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-md);
+}
+
+.both-winter__pill {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.both-winter__sheet > .t-title {
+  text-wrap: balance;
+}
+
+.both-winter__facts {
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+.both-winter__sheet > .both-buttons {
+  margin-top: 22px;
+}
+
+.both-winter__under {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(44px, 6.5vw, 96px);
+  margin-top: 56px;
+}
+
+.both-winter__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.both-winter__card {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+}
+
+.both-winter__name {
+  margin-top: 10px;
+}
+
+.both-winter__told {
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .both-winter__scene {
+    --given: 37% 40%;
+    height: min(112vw, 480px);
+  }
+
+  .both-winter__sheet {
+    margin: -56px -12px 0;
+    padding: 28px 22px 16px;
+  }
+
+  .both-winter__under {
+    display: block;
+    margin-top: 36px;
+  }
+
+  .both-winter__told {
+    margin-top: 26px;
+  }
+}

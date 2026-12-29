@@ -1,0 +1,169 @@
+/* Two sacred streams (BothStreams.jsx) */
+.both-streams__head {
+  max-width: 40rem;
+}
+
+/* The photographs themselves keep their size: only their windows grow wider or narrower */
+.both-streams__pair {
+  --gap: 10px;
+  --share: 64%;
+  --wide: 64cqw;
+  container-type: inline-size;
+}
+
+.both-streams__pair {
+  display: flex;
+  gap: var(--gap);
+  height: clamp(250px, 36vw, 460px);
+}
+
+.both-stream {
+  position: relative;
+  flex: 0 0 calc(100% - var(--share) - var(--gap));
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+  isolation: isolate;
+  transition: flex-basis var(--dur-bloom) var(--ease-unfold);
+}
+
+.both-stream.is-on {
+  flex-basis: var(--share);
+}
+
+.both-stream__photo {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--wide);
+  translate: -50% 0;
+}
+
+.both-stream__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--shade) 82%, transparent), transparent 58%);
+}
+
+.both-stream__button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  color: var(--cream-light);
+  text-align: start;
+}
+
+.both-stream__button > span {
+  max-width: 11em;
+  text-wrap: balance;
+}
+
+.both-stream__button:focus-visible {
+  outline-offset: -5px;
+  border-radius: var(--r-md);
+}
+
+.both-stream__sign {
+  display: inline-block;
+  color: var(--ochre);
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.is-on .both-stream__sign {
+  opacity: 0;
+}
+
+/* Both lie in one place, so nothing under them moves */
+.both-streams__told {
+  display: grid;
+  margin-top: 26px;
+}
+
+.both-streams__items {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-quick) var(--ease-tone),
+    visibility 0s linear var(--dur-quick);
+}
+
+.both-streams__items.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-tone) 260ms;
+}
+
+.both-streams__text {
+  margin-top: 3px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .both-stream__button {
+    padding: 24px 26px;
+  }
+
+  .both-streams__told {
+    margin-top: 32px;
+  }
+
+  .both-streams__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px;
+  }
+
+  .both-streams__text {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .both-streams__head {
+    margin-bottom: 28px;
+  }
+
+  .both-streams__pair {
+    --share: 61%;
+    --wide: 61cqw;
+  }
+
+  /* The arrow has a line of its own, which the open one's name sinks into */
+  .both-stream__button {
+    padding: 14px 12px;
+  }
+
+  .both-stream__button > span {
+    transition: translate var(--dur-bloom) var(--ease-unfold);
+  }
+
+  .is-on > .both-stream__button > span {
+    translate: 0 20px;
+  }
+
+  .both-stream__sign {
+    display: block;
+    height: 20px;
+  }
+}
+
+/* Reduced motion: the windows change at once, and the words by light */
+@media (prefers-reduced-motion: reduce) {
+  .both-stream,
+  .both-stream__button > span {
+    transition: none;
+  }
+}
+
+@media (scripting: none) {
+  .both-streams__items {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}

@@ -1,0 +1,121 @@
+/* The giving on the site's sheet (BothForm.jsx) */
+@media (min-width: 861px) {
+  #both-form {
+    --hp-width: 520px;
+    --hp-pad: 40px;
+  }
+}
+
+.both-form__body {
+  outline: none;
+}
+
+.both-form__tabs {
+  --tabs-gap: 22px;
+  /* (so that the longer one takes two lines on a phone) */
+  --type-label-track: 0.04em;
+}
+
+.both-form__tabs > .tabs__list {
+  width: 100%;
+}
+
+.both-form__gift {
+  display: grid;
+  gap: 18px;
+}
+
+/* What it goes to is named, so it reads in the serif */
+.both-form__gift select {
+  font: var(--font-statement-xs);
+}
+
+.both-form__asks {
+  color: var(--ink-2);
+}
+
+.both-form__note {
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.both-form__gift > .both-form__note {
+  margin-top: -8px;
+}
+
+.both-form__length > .both-form__note {
+  margin-top: 8px;
+}
+
+.both-form__note--last {
+  margin-top: var(--form-part-gap);
+}
+
+.both-form__told {
+  margin-bottom: var(--form-part-gap);
+  color: var(--ink);
+}
+
+.both-form__given {
+  flex: 1;
+  min-width: 0;
+}
+
+.both-form__foot {
+  display: grid;
+}
+
+.both-form__failure {
+  margin-bottom: var(--line-gap);
+  color: var(--clay-500);
+}
+
+/* ---------- The thanks: both of them again, over the words ---------- */
+.both-form__two {
+  --two: 50% 22%;
+  height: calc(var(--both-photo) + 26px);
+  opacity: 0;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+#both-form {
+  --both-photo: clamp(230px, 100svh - 400px, 430px);
+}
+
+.both-form__two[data-on] {
+  opacity: 1;
+  transition: opacity var(--dur-bloom) var(--ease-tone) var(--dur-quick);
+}
+
+#both-form:has(.both-form__two[data-on]) {
+  --hp-over: var(--both-photo);
+  --hp-signs: var(--cream-light);
+}
+
+#both-form:has(.both-form__two[data-on]) .hp__head {
+  padding: 0;
+}
+
+.both-form__thanks {
+  text-align: center;
+}
+
+.both-form__title {
+  outline: none;
+  text-wrap: balance;
+}
+
+.both-form__text {
+  margin-top: 12px;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.both-form__cause {
+  margin-top: 18px;
+  color: var(--ink-3);
+}
+
+.both-form__again {
+  text-align: center;
+}

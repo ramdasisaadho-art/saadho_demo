@@ -1,0 +1,11 @@
+/* Two who smile: what is the page's own */
+.both {
+  overflow-x: clip;
+}
+
+/* The phone's bar stands over the page's foot (DanaBar) */
+@media (max-width: 1023px) {
+  .both {
+    padding-bottom: 84px;
+  }
+}

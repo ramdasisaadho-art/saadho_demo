@@ -1,0 +1,30 @@
+/* Let your offering become a prayer (BothPrayer.jsx) */
+.both-prayer {
+  padding-bottom: var(--section-y);
+}
+
+.both-prayer__scene {
+  height: clamp(330px, 56vw, 760px);
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 5%, #000 58%, transparent);
+}
+
+.both-prayer__words {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: -20px;
+  text-align: center;
+}
+
+.both-prayer__title {
+  max-width: 11em;
+  text-wrap: balance;
+}
+
+.both-prayer__text {
+  max-width: 32em;
+  margin-block: var(--section-title-gap) var(--section-item-gap);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}

@@ -1,0 +1,30 @@
+/* Who one is (BothAbout.jsx) */
+.both-about__receipt {
+  display: grid;
+  gap: var(--form-row-gap);
+  padding-top: var(--form-row-gap);
+}
+
+.both-about__says {
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+.both-about__wrong {
+  display: block;
+  color: var(--clay-500);
+}
+
+/* It grows with what is written, on the same line */
+.both-about__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 4lh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}

@@ -1,0 +1,11 @@
+.both-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 26px;
+}
+
+.both-buttons__more {
+  min-height: var(--tap);
+  align-items: center;
+}

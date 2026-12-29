@@ -1,0 +1,281 @@
+/* The page's opening (BothFirst.jsx) */
+.both-first {
+  --ground: var(--night-painted);
+  /* Where the words begin; the page's name stands there, and stays while the others go by under it */
+  --words: max(calc(var(--nav-h) + 28px), calc((100% - 420px) * 0.56));
+  --foot: 34px;
+  position: relative;
+  height: clamp(600px, 100svh, 900px);
+  background: var(--ground);
+  color: var(--on-dark);
+}
+
+/* ---------- Wide: one over another, and by light ---------- */
+.both-first__row {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.both-first__slide {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    visibility 0s linear var(--dur-bloom);
+}
+
+.both-first__slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--dur-bloom) var(--ease-tone),
+    visibility 0s;
+}
+
+/* The words go before the next come */
+.both-first__words {
+  position: absolute;
+  inset: var(--words) 0 auto;
+  padding-top: 40px;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.is-on > .both-first__words {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) 240ms;
+}
+
+.both-first__scene {
+  --two: 50% 34%;
+  --meal: 100% 50%;
+  position: absolute;
+  inset: 0 0 0 44%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 26%);
+}
+
+.both-first__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--ground) 62%, transparent), transparent 22%), linear-gradient(to top, color-mix(in srgb, var(--ground) 40%, transparent), transparent 30%);
+}
+
+/* The page's one larger movement: the first photograph comes to rest */
+.both-first__slide:first-child .photo {
+  animation: both-rests 1.9s var(--ease-calm) backwards;
+}
+
+@keyframes both-rests {
+  from {
+    transform: scale(calc(1 + 0.04 * var(--motion)));
+  }
+}
+
+.both-first__name {
+  position: absolute;
+  inset: var(--words) 0 auto;
+  color: var(--ochre);
+  pointer-events: none;
+}
+
+.both-first__title {
+  max-width: min(7.6em, 42vw);
+  color: var(--cream-light);
+  text-wrap: balance;
+}
+
+.both-first__line {
+  max-width: min(27em, 40vw);
+  margin-top: 16px;
+  color: color-mix(in srgb, var(--on-dark) 88%, transparent);
+}
+
+.both-first__facts {
+  max-width: min(27em, 40vw);
+  margin-top: 14px;
+}
+
+.both-first__last {
+  margin-top: 4px;
+  color: var(--on-dark-2);
+}
+
+.both-first .both-buttons {
+  margin-top: 26px;
+}
+
+.both-first .both-buttons__more > span {
+  color: var(--cream-light);
+}
+
+.both-first__turn {
+  position: absolute;
+  inset: auto 0 var(--foot);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--on-dark-2);
+}
+
+.both-first__turn .carousel-controls__dots {
+  margin-left: -7px;
+}
+
+.both-first__turn .row-dot.is-active {
+  color: var(--ochre);
+}
+
+.both-first .swipe-button,
+.both-first .swipe-button > span {
+  color: var(--on-dark);
+}
+
+/* ---------- Under it, on the paper ---------- */
+.both-more {
+  padding-top: 20px;
+}
+
+.both-more__of {
+  display: none;
+}
+
+.both-more__note {
+  color: var(--ink-3);
+}
+
+/* ---------- A phone: the photograph over the words, and the finger moves them as one ---------- */
+@media (max-width: 860px) {
+  .both-first {
+    /* (the site's bottom bar stands over its foot) */
+    --foot: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 2px);
+    --words: calc(100% - var(--foot) - 250px);
+    height: clamp(560px, 100svh, 740px);
+  }
+
+  .both-first__row {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .both-first__slide {
+    flex: 0 0 100%;
+    height: 100%;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .both-first__words {
+    padding-top: 28px;
+    opacity: 1;
+    transition: none;
+  }
+
+  /* So high that both faces lie over the words */
+  .both-first__scene {
+    --two: 42% 40%;
+    --meal: 0% 50%;
+    inset: 0 0 auto;
+    height: min(calc(100% - 112px), 150vw);
+    mask-image: linear-gradient(#000 48%, rgb(0 0 0 / 0.42) 68%, transparent 94%);
+  }
+
+  .both-first__title {
+    max-width: none;
+    font: var(--font-title);
+    letter-spacing: var(--type-title-track);
+  }
+
+  .both-first__line {
+    max-width: none;
+    margin-top: 6px;
+    font: var(--font-body-s);
+  }
+
+  .both-first .both-buttons {
+    margin-top: 16px;
+  }
+
+  .both-first__wide,
+  .both-first .both-buttons__more {
+    display: none;
+  }
+
+  .both-first__turn {
+    justify-content: space-between;
+  }
+
+  .both-more {
+    padding-top: 26px;
+  }
+
+  .both-more__of {
+    display: grid;
+    margin-bottom: 6px;
+  }
+
+  .both-more__one {
+    grid-area: 1 / 1;
+    color: var(--ink-2);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-quick) var(--ease-tone),
+      visibility 0s linear var(--dur-quick);
+  }
+
+  .both-more__one.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur-slow) var(--ease-tone) var(--dur-quick);
+  }
+
+  .both-more__one > .facts {
+    color: var(--ink);
+  }
+
+  .both-more__one > * + p {
+    margin-top: 4px;
+  }
+
+  .both-more__link {
+    min-height: var(--tap);
+    align-items: center;
+  }
+}
+
+/* Without script a phone still has the row; a wide window has them one under another */
+@media (scripting: none) and (min-width: 861px) {
+  .both-first {
+    height: auto;
+  }
+
+  .both-first__row {
+    position: relative;
+  }
+
+  .both-first__slide {
+    grid-area: auto;
+    height: 640px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .both-first__words {
+    opacity: 1;
+  }
+
+  .both-first__turn {
+    display: none;
+  }
+}

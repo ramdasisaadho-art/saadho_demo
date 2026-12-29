@@ -1,0 +1,89 @@
+/* The inner power of Dāna (BothPower.jsx) */
+.both-power__sanskrit {
+  color: var(--clay-600);
+}
+
+.both-power__eyebrow {
+  margin: 10px 0 var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.both-power__head > .t-title {
+  max-width: 11em;
+  text-wrap: balance;
+}
+
+/* A part of the photograph, so many of its own px across: its file is small, and nearer than this it would be blurred on a phone. The other one's
+   face is out of it: no face is cut */
+.both-power__giver {
+  --part: 526;
+  --from-x: 334;
+  --from-y: 142;
+  --part-h: 612;
+  position: relative;
+  aspect-ratio: var(--part) / var(--part-h);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+}
+
+.both-power__giver > .photo {
+  position: absolute;
+  top: calc(-100% * var(--from-y) / var(--part-h));
+  left: calc(-100% * var(--from-x) / var(--part));
+  width: calc(100% * 930 / var(--part));
+  max-width: none;
+  height: auto;
+}
+
+.both-power__quote {
+  color: var(--clay-600);
+}
+
+.both-power__tradition {
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .both-power__in {
+    display: grid;
+    /* (the last row takes what a pressed line opens, so that nothing at the left moves) */
+    grid-template: auto auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(44px, 6.5vw, 96px);
+  }
+
+  .both-power__giver {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+  }
+
+  .both-power__quote {
+    grid-area: 3 / 1;
+    align-self: start;
+    margin-top: 24px;
+  }
+
+  .both-power__inside {
+    grid-area: 2 / 2 / 4 / 3;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 860px) {
+  .both-power.program-section {
+    padding-top: 64px;
+  }
+
+  .both-power__giver {
+    max-width: 520px;
+    margin-top: 26px;
+  }
+
+  .both-power__quote {
+    margin-top: 26px;
+  }
+
+  .both-power__inside {
+    margin-top: 34px;
+  }
+}
