@@ -1,0 +1,84 @@
+/* The letter's lines (SankalpLetter.jsx, SankalpReceipt.jsx). Each phrase is a row: its words, its line, its stop */
+.sankalp-letter {
+  --letter-line: 42px;
+  display: grid;
+  gap: var(--form-row-gap);
+  margin-top: var(--form-part-gap);
+}
+
+.sankalp-letter__line {
+  display: grid;
+  gap: var(--form-row-gap) 12px;
+}
+
+.sankalp-letter__phrase {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.sankalp-letter__words,
+.sankalp-letter__stop {
+  flex: none;
+  line-height: var(--letter-line);
+}
+
+.sankalp-letter__words {
+  margin-inline-end: 12px;
+}
+
+.sankalp-letter__stop {
+  margin-inline: 3px 10px;
+}
+
+.sankalp-letter__stop:last-child {
+  margin-inline-end: 0;
+}
+
+.sankalp-letter__field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .sankalp-letter__words {
+    margin-inline-end: 9px;
+  }
+
+  .sankalp-letter__stop {
+    margin-inline: 2px 7px;
+  }
+}
+
+@media (min-width: 861px) {
+  .sankalp-letter__line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sankalp-letter__line:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* STOPGAP: a field in a letter has its name under its line, and what is missing in the place of the name. InkField has them over it. If this design
+   is picked, that becomes a prop of InkField (`under`), and these four rules go to ink-field.css */
+.sankalp-letter .hp-field {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.sankalp-letter .hp-field__top {
+  display: grid;
+  margin-top: 6px;
+}
+
+.sankalp-letter :is(.hp-field__top > label, .hp-field__messages) {
+  grid-area: 1 / 1;
+  font-weight: var(--type-meta-weight);
+  text-align: start;
+  transition: opacity var(--dur) var(--ease-tone);
+}
+
+.sankalp-letter .hp-field.is-wrong label {
+  opacity: 0;
+}

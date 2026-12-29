@@ -1,0 +1,36 @@
+/* Words written with the brush (Written.jsx). The parent may set:
+     --write-at    how long the first one waits
+     --write-gap   from one word to the next
+     --write-for   how long one takes */
+.sankalp-written {
+  display: inline-block;
+  /* What hangs over a letter's box is inside the mask too */
+  margin: -0.2em -0.08em;
+  padding: 0.2em 0.08em;
+  mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat;
+  animation: sankalp-write var(--write-for, var(--dur-bloom)) var(--ease-calm) calc(var(--write-at, 0ms) + var(--nth) * var(--write-gap, 160ms)) backwards;
+}
+
+@keyframes sankalp-write {
+  from {
+    color: var(--ink-gold);
+    mask-position: 100% 0;
+  }
+  55% {
+    color: var(--ink-gold);
+  }
+}
+
+/* Reduced motion: they come by light, in no order */
+@media (prefers-reduced-motion: reduce) {
+  .sankalp-written {
+    mask: none;
+    transition: opacity var(--dur-slow) var(--ease-tone);
+  }
+
+  @starting-style {
+    .sankalp-written {
+      opacity: 0;
+    }
+  }
+}

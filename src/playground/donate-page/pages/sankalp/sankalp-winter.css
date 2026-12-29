@@ -1,0 +1,76 @@
+/* Winter Seva (SankalpWinter.jsx) */
+.sankalp-winter__plate {
+  height: 370px;
+}
+
+.sankalp-winter__head {
+  margin-bottom: var(--section-title-gap);
+}
+
+.sankalp-winter__text,
+.sankalp-winter__facts {
+  color: var(--section-ink-2);
+}
+
+.sankalp-winter__facts {
+  margin-top: var(--section-title-gap);
+}
+
+.sankalp-winter__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Paper, as a leaf of the same book */
+.sankalp-winter__card {
+  display: grid;
+  justify-items: center;
+  gap: var(--section-text-gap);
+  padding: 26px 12px 22px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.sankalp-winter__drawing {
+  width: 84px;
+  color: var(--clay-600);
+}
+
+@media (min-width: 900px) {
+  .sankalp-winter__sides {
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(40px, 6vw, 80px);
+    row-gap: 14px;
+  }
+
+  .sankalp-winter__plate {
+    height: 434px;
+  }
+
+  .sankalp-winter__words {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+}
+
+/* The plate begins the band, from edge to edge */
+@media (max-width: 899px) {
+  .sankalp-winter {
+    padding-top: 0;
+  }
+
+  .sankalp-winter__plate {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .sankalp-winter__words {
+    margin-top: var(--section-head-gap);
+  }
+
+  .sankalp-winter__cards {
+    margin-top: var(--section-head-gap);
+  }
+}

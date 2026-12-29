@@ -1,0 +1,37 @@
+/* A part of the page (SankalpPart.jsx) */
+.sankalp-part {
+  /* How wide the margin is, the way over to the words with it: every part stands on this axis */
+  --sankalp-axis: clamp(200px, 23.8%, 280px);
+}
+
+.sankalp-part__label {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--section-accent);
+}
+
+.sankalp-part__head {
+  margin-bottom: 0;
+}
+
+@media (min-width: 900px) {
+  .sankalp-part__lines {
+    display: grid;
+    grid-template-columns: var(--sankalp-axis) minmax(0, 1fr) auto;
+  }
+
+  .sankalp-part__label {
+    grid-column: 1;
+    /* On the line of the title */
+    margin-block: 1.1em 0;
+    padding-inline-end: 40px;
+  }
+
+  .sankalp-part__words {
+    grid-column: 2;
+    max-width: 39em;
+  }
+
+  .sankalp-part__beside {
+    grid-column: 3;
+  }
+}

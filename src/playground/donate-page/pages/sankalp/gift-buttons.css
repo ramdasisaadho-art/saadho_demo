@@ -1,0 +1,8 @@
+/* A part's buttons (GiftButtons.jsx) */
+.sankalp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: var(--cta-gap-above);
+}

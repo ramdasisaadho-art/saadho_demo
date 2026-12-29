@@ -1,0 +1,39 @@
+/* The amount in the sentence (AmountField.jsx) */
+.sankalp-amount {
+  --near: 1;
+  --line-h: 0.13em;
+  --line-at: -0.06em;
+  position: relative;
+  display: inline-block;
+  min-width: 2.5em;
+  color: var(--clay-600);
+}
+
+.sankalp-amount__figures::before {
+  content: '\200b';
+}
+
+.sankalp-amount__field {
+  position: absolute;
+  inset: -0.2em 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: transparent;
+  caret-color: var(--clay-500);
+  outline: none;
+}
+
+.sankalp-amount__field::selection {
+  color: transparent;
+  background: color-mix(in srgb, var(--pigment-gold) 34%, transparent);
+}
+
+/* The line is what says that one writes here: it is stronger while one does */
+.sankalp-amount:focus-within {
+  --line-h: 0.2em;
+}

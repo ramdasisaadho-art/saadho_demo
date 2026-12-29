@@ -1,0 +1,65 @@
+/* The choices under the sentence (Choices.jsx): one set over the other in one place */
+.sankalp-choices {
+  --chip-pad: 8px 16px;
+  display: grid;
+}
+
+.sankalp-choices__set {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 4px 20px;
+  opacity: 0;
+  visibility: hidden;
+  /* The one that goes has gone before the other comes */
+  transition:
+    opacity var(--dur-go) var(--ease-tone),
+    visibility 0s var(--dur-go);
+}
+
+.sankalp-choices__set.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-draw) var(--ease-tone) var(--dur-go);
+}
+
+.sankalp-choices__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sankalp-choices__own {
+  min-height: var(--tap);
+  color: var(--clay-600);
+  transition: color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .sankalp-choices__own:hover {
+    color: var(--clay-700);
+  }
+}
+
+/* The four amounts keep one row on the narrowest phone */
+@media (max-width: 420px) {
+  .sankalp-choices {
+    --chip-pad: 8px 9px;
+  }
+
+  .sankalp-choices__row {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 374px) {
+  .sankalp-choices {
+    --chip-pad: 8px 6px;
+  }
+
+  .sankalp-choices__row {
+    gap: 4px;
+  }
+}
