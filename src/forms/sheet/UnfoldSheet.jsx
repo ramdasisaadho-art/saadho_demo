@@ -15,8 +15,10 @@ import './unfold-sheet.css';
  * wide:     it lies across the page, in its middle under the header, and not on its button: for a sheet that
  *           holds columns. On a narrow screen it stands at the foot as every other.
  *           'column': as wide as the page's own column, and no mist: the page stays as it is around it
- * ground:   what lies on the paper from edge to edge, under all that is put on it (creases, a photograph): drawn behind the head, `position: absolute;
- *           inset: 0`, `aria-hidden`, with no clicks of its own
+ * ground:   what lies on the paper from edge to edge, under its title, body and foot: a photograph as tall as the sheet, creases.
+ *           The others leave it room beside them (--hp-beside) or, across the top, over them (--hp-over); --hp-signs is the
+ *           colour of the close button and the grip where they lie on it. Set on the sheet's id
+ * paper:    false, and the paper and its shadow go by light; what lies on it stays
  * busy, error: the form is on its way, or couldn't be sent
  * controllerRef: given the sheet's controls (UnfoldMotion): open(anchor), close(), change(edit)…
  * The rest is its motion:
@@ -27,21 +29,21 @@ import './unfold-sheet.css';
  *                   given another width, before its height is measured
  */
 export function UnfoldSheet({
-  id, labelledBy, heading, when, closeLabel, formId, list, wide, ground, busy, error, onSubmit, footer, children, controllerRef, ...motion
+  id, labelledBy, heading, when, closeLabel, formId, list, wide, ground, paper = true, busy, error, onSubmit, footer, children, controllerRef, ...motion
 }) {
   const parts = useMemo(() => Object.fromEntries(
-    ['dialog', 'air', 'lift', 'shadow', 'window', 'card', 'head', 'closeButton', 'scroll', 'bodyContent', 'foot']
+    ['dialog', 'air', 'lift', 'shadow', 'window', 'card', 'ground', 'head', 'closeButton', 'scroll', 'bodyContent', 'foot']
       .map((key) => [key, createRef()]),
   ), []);
   useUnfoldSheet(parts, controllerRef, { ...motion, wide });
   return (
-    <dialog className={cx('hp', list && 'hp--list')} data-wide={wide || undefined} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
+    <dialog className={cx('hp', list && 'hp--list', !paper && 'hp--no-paper')} data-wide={wide || undefined} id={id} ref={parts.dialog} aria-labelledby={labelledBy}>
       <div className="hp__air" ref={parts.air} aria-hidden="true" />
       <div className="hp__lift" ref={parts.lift}>
         <div className="hp__shadow" ref={parts.shadow} />
         <div className="hp__window" ref={parts.window}>
           <div className="hp__card" ref={parts.card}>
-            {ground && <div className="hp__ground" aria-hidden="true">{ground}</div>}
+            {ground && <div className="hp__ground" ref={parts.ground}>{ground}</div>}
             <div className="hp__head" ref={parts.head}>
               <span className="hp__grip" aria-hidden="true" />
               <button
