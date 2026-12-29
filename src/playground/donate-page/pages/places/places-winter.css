@@ -1,0 +1,72 @@
+/* Winter Seva (PlacesWinter.jsx) */
+.places-winter__all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  gap: var(--section-head-gap) 5vw;
+}
+
+.places-winter__photo {
+  /* Out of the window's edge */
+  margin: 0 0 0 calc(50% - 50vw);
+  margin-left: calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2));
+  height: clamp(420px, 68svh, 620px);
+  overflow: hidden;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--paper-3);
+}
+
+.places-winter__words {
+  align-self: center;
+}
+
+.places-winter .section-head {
+  margin-bottom: var(--section-text-gap);
+}
+
+.places-winter__facts {
+  margin-bottom: var(--cta-gap-above);
+}
+
+.places-winter__two {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  justify-self: end;
+  align-items: start;
+  gap: clamp(12px, 1.4vw, 20px);
+  width: 100%;
+  max-width: 470px;
+}
+
+.places-winter__two .photo {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-sm);
+}
+
+.places-winter__two p {
+  margin-top: 10px;
+}
+
+.places-winter__text {
+  align-self: start;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .places-winter__all {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-item-gap);
+  }
+
+  .places-winter__photo {
+    height: clamp(330px, 92vw, 560px);
+    margin-right: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+
+  .places-winter__two {
+    justify-self: start;
+    margin-top: var(--line-gap);
+  }
+}

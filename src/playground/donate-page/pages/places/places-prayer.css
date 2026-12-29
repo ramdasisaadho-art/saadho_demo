@@ -1,0 +1,17 @@
+/* The end of the page (PlacesPrayer.jsx) */
+.places-prayer__photo {
+  width: min(360px, 78%);
+  aspect-ratio: 3 / 2;
+  margin: 0 auto var(--section-item-gap);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+.places-prayer .section-head {
+  margin-bottom: var(--cta-gap-above);
+}
+
+.places-prayer .places-buttons {
+  justify-content: center;
+}

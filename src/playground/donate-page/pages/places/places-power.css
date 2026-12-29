@@ -1,0 +1,53 @@
+/* The words over the wall (PlacesPower.jsx) */
+.places-power {
+  padding-bottom: var(--section-head-gap);
+}
+
+.places-power__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--section-item-gap) 6vw;
+}
+
+.places-power .section-head {
+  margin-bottom: 0;
+}
+
+.places-power .section-head__title {
+  max-width: 11em;
+}
+
+.places-power__sanskrit {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--clay-600);
+}
+
+.places-power__say {
+  --quote-name: var(--ink-3);
+}
+
+.places-power__intro {
+  margin-top: var(--section-flow-gap);
+  color: var(--ink-2);
+}
+
+/* A phone: closer together, so that the wall comes into sight under the words */
+@media (max-width: 860px) {
+  .places-power {
+    padding-block: var(--section-item-gap) var(--section-title-gap);
+  }
+
+  .places-power__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-title-gap);
+  }
+
+  .places-power__sanskrit {
+    margin-bottom: 6px;
+  }
+
+  .places-power__intro {
+    margin-top: var(--section-text-gap);
+  }
+}

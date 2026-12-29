@@ -1,0 +1,340 @@
+/* The first screen (PlacesHero.jsx): the page's name and the words at the left, the photographs at the right; on a phone one under another */
+.places-hero {
+  --places-edge: max(var(--gutter), (100vw - var(--container)) / 2);
+  --places-gap: clamp(10px, 1.1vw, 16px);
+  display: grid;
+  grid-template:
+    'name stage' auto
+    'words stage' 1fr
+    'foot stage' auto / calc(50.5vw - var(--places-edge)) minmax(0, 1fr);
+  height: 100svh;
+  min-height: 660px;
+  max-height: 1000px;
+  padding: calc(var(--nav-h) + 12px) 0 32px var(--places-edge);
+}
+
+.places-hero__name {
+  grid-area: name;
+  font: var(--type-display-weight) var(--type-display-size) / var(--type-display-lh) var(--font-serif);
+  letter-spacing: var(--type-display-track);
+  font-variation-settings: var(--serif-axes-display);
+}
+
+.places-hero__name span {
+  display: block;
+}
+
+/* ---------- The photographs ---------- */
+
+.places-hero__stage {
+  grid-area: stage;
+  position: relative;
+  /* (they lie over one another in here, and never over the header) */
+  isolation: isolate;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / 17vw 12vw minmax(0, 1fr);
+  gap: var(--places-gap);
+  touch-action: pan-y;
+}
+
+.places-hero[data-count='3'] .places-hero__stage {
+  grid-template-columns: 24vw minmax(0, 1fr);
+}
+
+/* A place: as wide and as high as the photograph that stands in it */
+.places-hero__place {
+  display: block;
+  border-radius: var(--r-sm);
+}
+
+.places-hero__place--a {
+  grid-area: 1 / 1 / 2 / -1;
+  margin-right: var(--places-edge);
+}
+
+.places-hero__small {
+  grid-row: 2;
+  display: grid;
+  align-content: start;
+  gap: var(--line-gap);
+  text-align: left;
+  cursor: pointer;
+}
+
+.places-hero__small--b {
+  grid-column: 1;
+}
+
+.places-hero__small--c {
+  grid-column: 2;
+}
+
+.places-hero__small--d {
+  grid-column: 3;
+}
+
+.places-hero__small--b .places-hero__place {
+  aspect-ratio: 1.43;
+}
+
+.places-hero__small--c .places-hero__place {
+  aspect-ratio: 1.38;
+}
+
+.places-hero__small--d .places-hero__place {
+  aspect-ratio: 1.36;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.places-hero[data-count='3'] .places-hero__small--d {
+  grid-column: 2;
+}
+
+.places-hero[data-count='3'] .places-hero__small .places-hero__place {
+  aspect-ratio: auto;
+  height: 13vw;
+}
+
+.places-hero__small:focus-visible {
+  outline: none;
+}
+
+.places-hero__small:focus-visible .places-hero__place {
+  position: relative;
+  z-index: 9;
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Until script lays them (flight.js), each stands in its place by itself */
+.places-hero__photo {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper-3);
+  border-radius: var(--r-sm);
+  pointer-events: none;
+}
+
+.places-hero__photo--a {
+  grid-area: 1 / 1 / 2 / -1;
+}
+
+.places-hero__photo--b {
+  grid-area: 2 / 1;
+}
+
+.places-hero__photo--c {
+  grid-area: 2 / 2;
+}
+
+.places-hero__photo--d {
+  grid-area: 2 / 3;
+}
+
+.places-hero[data-count='3'] .places-hero__photo--d {
+  grid-column: 2;
+}
+
+.places-hero__stage[data-laid] .places-hero__photo.places-hero__photo.places-hero__photo {
+  grid-area: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  transform-origin: 0 0;
+}
+
+.places-hero__captions {
+  display: grid;
+  min-height: 2lh;
+  color: var(--ink-2);
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.places-hero__caption {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .places-hero__small:hover .places-hero__captions {
+    color: var(--clay-600);
+  }
+}
+
+/* ---------- The words ---------- */
+
+.places-hero__words {
+  grid-area: words;
+  align-self: end;
+  display: grid;
+  max-width: 480px;
+}
+
+.places-hero__slide {
+  grid-area: 1 / 1;
+  align-self: end;
+  display: grid;
+  gap: var(--section-text-gap);
+}
+
+/* What was said goes first, and what comes waits until its photograph is nearly there */
+.places-hero__slide,
+.places-hero__caption {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.places-hero__slide.is-shown,
+.places-hero__caption.is-shown {
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease-tone) 420ms;
+}
+
+.places-hero__title {
+  color: var(--clay-600);
+}
+
+.places-hero__about {
+  display: grid;
+  gap: var(--line-gap);
+  color: var(--ink-2);
+}
+
+.places-hero__facts {
+  color: var(--ink);
+}
+
+.places-hero__slide .places-buttons {
+  margin-top: 6px;
+}
+
+.places-hero__foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 480px;
+  margin-top: 20px;
+}
+
+.places-hero__note {
+  color: var(--ink-3);
+}
+
+/* ---------- One under another ---------- */
+
+@media (max-width: 860px) {
+  .places-hero {
+    grid-template: 'name' auto 'stage' auto 'words' auto 'foot' auto / minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: calc(var(--nav-h) + 10px) 0 0 var(--gutter);
+  }
+
+  .places-hero__name {
+    font: var(--type-heading-l-weight) var(--type-heading-l-size) / var(--type-heading-l-lh) var(--font-serif);
+    letter-spacing: var(--type-heading-l-track);
+  }
+
+  .places-hero__name span {
+    display: inline;
+  }
+
+  .places-hero__stage {
+    grid-template: clamp(212px, 57vw, 420px) auto / 33vw 24vw minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .places-hero[data-count='3'] .places-hero__stage {
+    grid-template-columns: 46vw minmax(0, 1fr);
+  }
+
+  .places-hero__place--a {
+    margin-right: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .places-hero__small {
+    gap: 6px;
+  }
+
+  .places-hero__small .places-hero__place.places-hero__place {
+    aspect-ratio: auto;
+    height: 18vw;
+  }
+
+  .places-hero__small--c .places-hero__place.places-hero__place {
+    height: 15.5vw;
+  }
+
+  .places-hero__captions {
+    display: none;
+  }
+
+  /* The button stands under the name, so that it is in sight whatever is said, and always in the same place */
+  .places-hero__words {
+    max-width: none;
+    margin-top: 20px;
+    padding-right: var(--gutter);
+  }
+
+  .places-hero__slide {
+    align-self: start;
+    gap: 12px;
+  }
+
+  .places-hero__about {
+    order: 1;
+    margin-top: 6px;
+  }
+
+  .places-hero__slide .places-buttons {
+    margin-top: 0;
+  }
+
+  /* "Swipe" goes up beside the title, where it is seen; the note stays last */
+  .places-hero__title {
+    min-height: var(--tap);
+    padding-right: 76px;
+    align-content: center;
+    font: var(--type-heading-l-weight) var(--type-heading-l-size) / var(--type-heading-l-lh) var(--font-serif);
+  }
+
+  .places-hero__foot {
+    display: contents;
+  }
+
+  .places-hero__foot .swipe-button {
+    grid-row: words;
+    grid-column: 1;
+    place-self: start end;
+    margin: 20px var(--gutter) 0 0;
+  }
+
+  .places-hero__note {
+    grid-area: foot;
+    margin-top: 12px;
+  }
+}
+
+/* The name keeps clear of the photograph */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .places-hero {
+    grid-template-columns: calc(max(55vw, 512px) - var(--places-edge)) minmax(0, 1fr);
+  }
+
+  .places-hero__stage {
+    grid-template-columns: 15vw 11vw minmax(0, 1fr);
+  }
+}

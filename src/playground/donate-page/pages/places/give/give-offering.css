@@ -1,0 +1,157 @@
+/* The first step of the giving (GiveOffering.jsx) */
+.give-causes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.give-causes__label {
+  margin-bottom: 10px;
+  padding: 0;
+  color: var(--ink-2);
+}
+
+.give-causes__all {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.give-cause {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-tone);
+}
+
+.give-cause:has(:checked) {
+  color: var(--clay-600);
+}
+
+@media (hover: hover) {
+  .give-cause:hover {
+    color: var(--clay-600);
+  }
+}
+
+.give-cause__input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.give-cause__photo {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+}
+
+/* The chosen one lies in a fine ring of clay */
+.give-cause::before {
+  content: '';
+  grid-area: 1 / 1;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-sm);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color var(--dur) var(--ease-tone);
+}
+
+.give-cause:has(:checked)::before {
+  outline-color: var(--clay-600);
+}
+
+.give-cause:has(:focus-visible)::before {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+}
+
+.give-cause__photo {
+  grid-area: 1 / 1;
+}
+
+.give-cause__name {
+  line-height: var(--type-heading-lh);
+  text-wrap: balance;
+}
+
+.give-causes__note {
+  margin-top: 10px;
+  color: var(--ink-3);
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
+.give-offering__tabs {
+  --tabs-gap: var(--section-title-gap);
+  --tabs-place: 0;
+  margin-top: var(--form-part-gap);
+}
+
+.give-offering__tabs .tabs__list {
+  width: 100%;
+}
+
+.give-offering__own {
+  margin-top: var(--section-text-gap);
+}
+
+.give-offering__rupee {
+  flex: none;
+  margin-right: 8px;
+  color: var(--ink-2);
+}
+
+.give-offering__fault {
+  margin-top: var(--line-gap);
+  color: var(--clay-500);
+  animation: comes-lit var(--dur) var(--ease-tone) backwards;
+}
+
+.give-offering__length {
+  margin-top: var(--section-title-gap);
+  animation: comes-lit var(--dur-slow) var(--ease-tone) backwards;
+}
+
+.give-offering__note {
+  margin-top: var(--line-gap);
+  color: var(--ink-3);
+}
+
+@media (min-width: 861px) and (max-height: 820px) {
+  .give-cause__photo,
+  .give-cause::before {
+    aspect-ratio: 1.8;
+  }
+}
+
+@media (max-width: 860px) {
+  .give-causes__all {
+    gap: 8px;
+  }
+
+  .give-cause__photo,
+  .give-cause::before {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Four names in a row still have to fit: they step down to the label's size (as the fields' messages do) */
+@media (max-width: 440px) {
+  .give-cause__name {
+    font-size: var(--type-label-size);
+  }
+
+  .give-offering__tabs .tabs__tab {
+    padding-inline: 10px;
+    letter-spacing: 0.06em;
+  }
+}

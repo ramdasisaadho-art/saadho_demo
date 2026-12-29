@@ -1,0 +1,85 @@
+/* The second step of the giving (GiveAbout.jsx) */
+.give-about__line {
+  margin-bottom: var(--form-part-gap);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.give-about__gift {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The words' own room for a finger ends at the paper's column */
+.places-give .two-words__row {
+  flex-wrap: wrap;
+}
+
+.give-about__opens {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--fold);
+}
+
+.give-about__opens[data-open] {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--unfold);
+}
+
+.give-about__opens > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.give-about__receipt {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--form-row-gap) 24px;
+  padding-block: var(--section-text-gap) 2px;
+  animation: comes-lit var(--dur-slow) var(--ease-tone) 160ms backwards;
+}
+
+/* It grows with what is written, on the same line */
+.give-about__address {
+  width: 100%;
+  min-height: 42px;
+  max-height: 6lh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.give-about__reason {
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+.give-about__wrong,
+.give-about__failure {
+  display: block;
+  color: var(--clay-500);
+}
+
+.give-about__failure {
+  margin-top: var(--line-gap);
+}
+
+.give-about__pause {
+  margin-top: var(--form-part-gap);
+}
+
+@media (max-width: 600px) {
+  .give-about__receipt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .give-about__opens.give-about__opens {
+    transition: none;
+  }
+}

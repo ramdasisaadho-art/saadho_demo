@@ -1,0 +1,210 @@
+/* The wall of the four gifts (PlacesWall.jsx) */
+.places-wall {
+  --places-seam: 4px;
+  position: relative;
+  /* The window, and two of them to scroll through while it stays */
+  height: 300svh;
+  background: var(--night-deep);
+  color: var(--cream-light);
+}
+
+.places-wall__stage {
+  position: sticky;
+  top: 0;
+  /* (above the bars of a phone) */
+  height: calc(100svh - var(--places-bars, 0px));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Where one is in it: each gift has half a window of the way, and the first begins as the wall comes to its place */
+.places-wall__band {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  top: calc(var(--i) * 50svh);
+  height: 50svh;
+  pointer-events: none;
+}
+
+.places-wall__band:first-child {
+  top: -22svh;
+  height: 72svh;
+}
+
+/* ---------- Four panes, and the lines between them ----------
+   Each gift stays in its own corner. What changes are the lines: the one down the middle (--col), and the one across each half */
+.places-wall__panes,
+.places-wall__words {
+  --col: 50%;
+  --left: 54%;
+  --right: 46%;
+  position: absolute;
+  inset: 0;
+}
+
+.places-wall :is([data-open='0'], [data-open='3']) {
+  --col: 64%;
+}
+
+.places-wall :is([data-open='1'], [data-open='2']) {
+  --col: 36%;
+}
+
+.places-wall [data-open='0'] {
+  --left: 70%;
+  --right: 45%;
+}
+
+.places-wall [data-open='1'] {
+  --left: 56%;
+  --right: 70%;
+}
+
+.places-wall [data-open='2'] {
+  --left: 44%;
+  --right: 30%;
+}
+
+.places-wall [data-open='3'] {
+  --left: 30%;
+  --right: 55%;
+}
+
+.places-wall__pane {
+  position: absolute;
+  inset: 0;
+}
+
+/* Round the wall as one reads round a room: above left, above right, below right, below left */
+.places-wall__pane:nth-of-type(1),
+.places-wall__pane:nth-of-type(4) {
+  right: calc(100% - var(--col) + var(--places-seam) / 2);
+}
+
+.places-wall__pane:nth-of-type(2),
+.places-wall__pane:nth-of-type(3) {
+  left: calc(var(--col) + var(--places-seam) / 2);
+}
+
+.places-wall__pane:nth-of-type(1) {
+  bottom: calc(100% - var(--left) + var(--places-seam) / 2);
+}
+
+.places-wall__pane:nth-of-type(4) {
+  top: calc(var(--left) + var(--places-seam) / 2);
+}
+
+.places-wall__pane:nth-of-type(2) {
+  bottom: calc(100% - var(--right) + var(--places-seam) / 2);
+}
+
+.places-wall__pane:nth-of-type(3) {
+  top: calc(var(--right) + var(--places-seam) / 2);
+}
+
+.places-wall__photo {
+  margin: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  /* Those that make room stand a little in the dark */
+  filter: brightness(0.62) saturate(0.8);
+  transition: filter var(--dur-bloom) var(--ease-tone);
+}
+
+/* Once script has laid them (flight.js) */
+.places-wall__stage[data-laid] .places-wall__photo.places-wall__photo {
+  inset: 0 auto auto 0;
+  overflow: visible;
+}
+
+.places-wall__photo.is-open {
+  filter: none;
+}
+
+/* ---------- The words ---------- */
+
+.places-wall__words {
+  transition: opacity var(--dur-slow) var(--ease-tone) 260ms;
+}
+
+.places-wall__words[data-hush] {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-tone);
+}
+
+.places-wall__gift {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: clamp(16px, 2.6vw, 40px);
+  background: linear-gradient(transparent 40%, color-mix(in srgb, var(--shade) 62%, transparent));
+}
+
+.places-wall__gift.is-open {
+  background: linear-gradient(transparent 34%, color-mix(in srgb, var(--shade) 78%, transparent) 82%);
+}
+
+.places-wall__hindi {
+  color: var(--ochre);
+  font-family: var(--font-devanagari);
+  font-weight: var(--type-hindi-weight);
+}
+
+.places-wall__title {
+  text-align: left;
+  text-shadow: var(--glow-on-photo);
+}
+
+.places-wall__title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.places-wall__title:focus-visible {
+  outline: none;
+}
+
+.places-wall__title:focus-visible::after {
+  outline: 2px solid var(--ochre);
+  outline-offset: -8px;
+}
+
+.places-wall__text {
+  max-width: 30em;
+  margin-top: var(--line-gap);
+}
+
+/* While one speaks the others only say their name */
+.places-wall__gift.is-small .places-wall__hindi,
+.places-wall__gift:not(.is-open) .places-wall__text {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .places-wall {
+    --places-bars: calc(68px + max(0px, var(--tabbar-room, 0px) - var(--tabbar-reach, 0px)));
+  }
+}
+
+@media (max-width: 860px) {
+  .places-wall__text {
+    font: var(--font-body-s);
+  }
+}
+
+/* Without script: all four alike, and each says its words */
+@media (scripting: none) {
+  .places-wall {
+    height: auto;
+  }
+
+  .places-wall__gift .places-wall__text.places-wall__text {
+    position: static;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,79 @@
+/* The thanks (GiveThanks.jsx): the photographs from edge to edge, and the words among them */
+.give-thanks {
+  --places-gap: clamp(8px, 0.8vw, 12px);
+  display: grid;
+  grid-template:
+    'a c d' minmax(0, 0.42fr)
+    'a words words' minmax(0, 0.24fr)
+    'b words words' minmax(0, 0.34fr) / minmax(0, 1fr) minmax(0, 0.5fr) minmax(0, 0.5fr);
+  gap: var(--places-gap);
+  height: 100dvh;
+  min-height: 600px;
+  padding: var(--places-gap);
+}
+
+.give-thanks[data-count='3'] {
+  grid-template-areas: 'a c c' 'a words words' 'b words words';
+}
+
+.give-thanks__photo {
+  border-radius: var(--r-sm);
+}
+
+.give-thanks__photo--a {
+  grid-area: a;
+}
+
+.give-thanks__photo--b {
+  grid-area: b;
+}
+
+.give-thanks__photo--c {
+  grid-area: c;
+}
+
+.give-thanks__photo--d {
+  grid-area: d;
+}
+
+.give-thanks__words {
+  grid-area: words;
+  align-self: center;
+  max-width: 30rem;
+  padding: 0 clamp(20px, 3.6vw, 60px);
+  animation: comes-lit var(--dur-bloom) var(--ease-tone) 620ms backwards;
+}
+
+.give-thanks__title {
+  outline: none;
+}
+
+.give-thanks__text {
+  margin-top: var(--section-text-gap);
+  color: var(--ink-2);
+}
+
+.give-thanks__given {
+  margin: var(--section-text-gap) 0;
+  color: var(--clay-600);
+}
+
+@media (max-width: 860px) {
+  .give-thanks {
+    grid-template-areas: 'a a a' 'b c d' 'words words words';
+    grid-template-rows: min(44svh, 84vw) 25vw auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: auto;
+    min-height: 0;
+  }
+
+  .give-thanks[data-count='3'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'a a' 'b c' 'words words';
+  }
+
+  .give-thanks__words {
+    max-width: none;
+    padding: var(--section-title-gap) calc(var(--gutter) - var(--places-gap)) 32px;
+  }
+}
