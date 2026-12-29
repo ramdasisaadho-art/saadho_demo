@@ -1,12 +1,12 @@
 """
-Makes still-alone.webp and still-inside.webp, the two pictures that lie on `sadhana-still` (Inside.jsx), at its own size and place.
+Makes the pictures that lie on `sadhana-still` (Inside.jsx), at its own size and place: still-alone.webp, still-ember.webp and still-lit.webp.
 
     python3 -m venv v && v/bin/pip install numpy pillow opencv-python-headless pymatting && v/bin/python make.py       (from anywhere; about half a minute)
 
 still-alone    the one who sits, without the garden. Their shape (assets/marks/seva-sadhana/still.webp) says where hair may be; how much of each point is hair is found
                there from the photograph itself (closed-form matting), and the garden's colour is taken out of the finest hairs.
-still-inside   the serving, `sadhana-serving`, as light in their dark hair and in the shawl, as when a film is exposed twice: the hand, the ladle and the leaf. Not the pots, nor the foot.
-               The face, and the neck, stay free of it. Where there is none of it, the picture is empty.
+still-ember    a warm light in them, small, at the heart; still-lit, the same light grown, over the shawl and up into the hair. Only the light is in these pictures, the
+               rest is empty. The face and the neck stay free of it.
 """
 from pathlib import Path
 
@@ -19,12 +19,13 @@ HERE = Path(__file__).resolve().parent
 ASSETS = next(p for p in HERE.parents if (p / 'package.json').exists()) / 'assets'
 LIGHT = np.array([0.3, 0.59, 0.11], np.float32)
 
-# Where the serving lies: its leaf's middle on this point of the photograph, so large, and turned by so many degrees, so that the hand comes down through the hair
-AT, SIZE, TURN = (500, 852), 0.75, 14
-LEAF = (430, 710)
+# Where the light begins, and its colours, from the darkest to the brightest
+HEART = (590, 770)
+GOLD_AT = [0, 0.28, 0.6, 0.85, 1]
+GOLD = np.array([[0.05, 0.02, 0.02], [0.42, 0.18, 0.08], [0.86, 0.50, 0.21], [1, 0.77, 0.43], [1, 0.92, 0.70]])
 
 load = lambda name: np.asarray(Image.open(ASSETS / name).convert('RGB')).astype(np.float32) / 255
-still, serving = load('photos/seva/sadhana-still.jpg'), load('photos/seva/sadhana-serving.jpg')
+still = load('photos/seva/sadhana-still.jpg')
 shape = (np.asarray(Image.open(ASSETS / 'marks/seva-sadhana/still.webp').convert('RGBA'))[..., 3] > 127).astype(np.uint8)
 H, W = shape.shape
 
@@ -75,36 +76,25 @@ def alone():
     return a.astype(np.float32), estimate_foreground_ml(still.astype(np.float64), a).astype(np.float32)
 
 
-def within(a, colours):
-    """The one who sits with the serving in them, and how much of the serving is at each point."""
-    lit, vivid = serving @ LIGHT, serving.max(-1) - serving.min(-1)
-    food = area([[290, 690], [330, 640], [450, 620], [530, 660], [610, 720], [600, 790], [540, 800], [380, 780], [300, 730]], 6)
-    spoon = area([[575, 800], [575, 745], [720, 725], [725, 785], [640, 820]], 7)
-    pots = area([[590, 460], [640, 400], [790, 395], [850, 250], [1040, 160], [1140, 460], [1140, 640], [1000, 720], [980, 840], [800, 870], [700, 800], [590, 640]], 36)
-    mat = area([[0, 0], [640, 0], [640, 130], [560, 250], [500, 300], [420, 400], [330, 480], [280, 560], [200, 620], [180, 760], [0, 1033]], 14)
-    cloth = cv2.GaussianBlur(rise(lit, 0.45, 0.66) * (1 - rise(vivid, 0.13, 0.26)) * (1 - food), (0, 0), 1.6)
-    # The sleeve goes before it begins
-    down = np.mgrid[0:H, 0:W][0].astype(np.float32)
-    seen = oval(505, 560, 255, 360, 80, 24) * (1 - pots) * (1 - 0.85 * mat) * (1 - 0.9 * spoon) * rise(down, 140, 290)
-    # A lamp's light: the white cloth is honey
-    warm = (serving * 0.8 + lit[..., None] * 0.2) * np.array([1.05, 0.84, 0.64], np.float32) * 1.1
-    honey = lit[..., None] * np.array([1, 0.74, 0.42], np.float32) * 1.25 * 0.6
-    warm = np.clip(warm * (1 - cloth[..., None]) + honey * cloth[..., None], 0, 1) ** 1.08
+def glow(at, wide, high, soft):
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    return np.exp(-(np.hypot((x - at[0]) / wide, (y - at[1]) / high) ** soft))
 
-    lay = cv2.getRotationMatrix2D(LEAF, TURN, SIZE)
-    lay[:, 2] += np.array(AT) - LEAF
-    warm, seen, cloth = (cv2.warpAffine(x, lay, (W, H), flags=cv2.INTER_AREA) for x in (warm, seen, cloth))
 
-    dark = cv2.GaussianBlur(1 - rise(colours @ LIGHT, 0.10, 0.30), (0, 0), 14)
-    warm = warm * (1 - 0.7 * cloth * dark)[..., None]  # the hair stays hair: only the hand is bright in it
+def lit(a, colours, reach, core):
+    """
+    The one who sits, as if a lamp stood in them: reach is how far its light goes, core where it is brightest (0 to 1 each). Light and dark of the
+    cloth stay, so its weave and its pattern are seen in the light; its blue doesn't, for blue in a yellow light is green. Gives the colours, and how much is lit.
+    """
+    lights = colours @ LIGHT
+    # The shoulder is not to be brighter than the heart only because its wool is
+    even = np.clip(cv2.GaussianBlur(lights, (0, 0), 0.6) * (0.30 / (cv2.GaussianBlur(lights, (0, 0), 60) + 0.12)) ** 0.4, 0, 1)
+    tone = np.clip((0.2 + even * 1.5) * (0.3 + 0.8 * reach) + core * 0.46 * (0.5 + even), 0, 1)
+    gold = np.dstack([np.interp(tone, GOLD_AT, GOLD[:, i]) for i in range(3)]).astype(np.float32)
     face = np.clip(oval(752, 395, 112, 185, 34) * 1.15, 0, 1)
-    neck = 0.9 * area([[680, 480], [840, 500], [780, 690], [700, 700]], 22)
+    neck = 0.95 * area([[660, 470], [840, 500], [790, 690], [725, 730], [680, 700]], 20)
     edge = rise(cv2.GaussianBlur(cv2.erode((a > 0.98).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 9), 0.45, 1)
-    much = np.clip(seen * (1 - face) * (1 - neck) * edge * (0.85 + 0.05 * dark), 0, 1)[..., None]
-    # The shawl's pattern is a little quieter under it
-    quiet = (colours @ LIGHT)[..., None] * np.array([0.95, 0.80, 0.72], np.float32)
-    under = (colours * (1 - 0.45 * much) + quiet * 0.45 * much) * (1 - 0.4 * much)
-    return 1 - (1 - under) * (1 - warm * much), much[..., 0]
+    return gold, rise(reach + core * 0.5, 0.02, 0.75) * (1 - face) * (1 - neck) * edge
 
 
 def save(name, colours, a):
@@ -113,8 +103,8 @@ def save(name, colours, a):
 
 
 a, colours = alone()
-both, much = within(a, colours)
-save('still-inside.webp', both, rise(much, 0, 0.22))
+save('still-ember.webp', *lit(a, colours, 0.75 * glow(HEART, 145, 140, 1.5), 0.85 * glow(HEART, 80, 80, 1.5)))
+save('still-lit.webp', *lit(a, colours, 0.9 * glow((570, 705), 335, 380, 2.3), 1.15 * glow(HEART, 150, 140, 1.4)))
 # The squares a jpeg leaves are evened out in the faintest of the edge
 firm = rise(a, 0.35, 0.7)
 save('still-alone.webp', colours, a * firm + cv2.GaussianBlur(a, (0, 0), 2) * (1 - firm))
