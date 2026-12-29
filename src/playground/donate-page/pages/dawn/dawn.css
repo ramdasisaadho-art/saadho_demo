@@ -1,0 +1,22 @@
+/* What a round of light is edged with, on the page and in the room of light */
+.dawn,
+.dawn-room {
+  --dawn-ring: color-mix(in srgb, var(--ochre) 34%, transparent);
+}
+
+/* One morning down one paper: the rose of the first light, the site's paper from the second screen on, a little brighter towards the prayer, and at its
+   foot the footer's own paper again. No section has a ground of its own but the winter's haze (dawn-winter.css). */
+.dawn {
+  /* The winter's pale cool white. To be a colour of theme.css, if this page is chosen */
+  --dawn-haze: #f3f0ea;
+  /* Two sections meet on the same paper, so each keeps less than the whole room */
+  --section-y: calc(var(--section-y-half) * 1.6);
+  background: linear-gradient(
+    var(--paper-dawn) 420px,
+    var(--paper) 1100px,
+    var(--paper) 45%,
+    color-mix(in srgb, var(--surface) 55%, var(--paper)) 82%,
+    var(--paper)
+  );
+  overflow-x: clip;
+}
