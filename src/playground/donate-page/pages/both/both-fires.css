@@ -1,0 +1,63 @@
+/* The five fires (BothFires.jsx) */
+.both-fires.program-section {
+  padding-top: 0;
+}
+
+.both-fires__five {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 8px;
+}
+
+.both-fire:first-child {
+  grid-column: 1 / -1;
+}
+
+.both-fire__photo {
+  overflow: hidden;
+  aspect-ratio: 0.86;
+  border-radius: var(--r-sm);
+}
+
+.both-fire:first-child > .both-fire__photo {
+  aspect-ratio: 1.5;
+  border-radius: var(--r-md);
+}
+
+.both-fire__name {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.both-fires__phrase {
+  display: inline-block;
+  text-wrap: balance;
+}
+
+.both-fires__text {
+  margin-top: var(--section-title-gap);
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .both-fires__in {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 84px);
+  }
+
+  .both-fires__five {
+    gap: 16px 12px;
+  }
+
+  .both-fire__photo {
+    aspect-ratio: 1.1;
+  }
+}
+
+@media (max-width: 860px) {
+  .both-fires__title {
+    margin-top: 32px;
+  }
+}

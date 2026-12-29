@@ -1,0 +1,96 @@
+/* One large figure (BothFigure.jsx) */
+.both-figure {
+  display: grid;
+  justify-items: center;
+}
+
+.both-figure__label {
+  color: var(--ink-2);
+}
+
+.both-figure__line {
+  /* As one knows it from paying by phone: larger than any other word on the sheet */
+  --type-display-size: 3.75rem;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-width: 190px;
+  max-width: 100%;
+  padding: 2px 12px 6px;
+  color: var(--ink);
+}
+
+.both-figure__line[data-long] {
+  --type-display-size: 2.75rem;
+}
+
+.both-figure__rupee {
+  margin-top: 0.36em;
+  color: var(--ink-3);
+  font: var(--font-heading);
+}
+
+/* As wide as what is written in it */
+.both-figure__field {
+  position: relative;
+}
+
+.both-figure__size {
+  display: block;
+  visibility: hidden;
+  padding-right: 3px;
+  white-space: pre;
+}
+
+.both-figure__field > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--clay-600);
+  outline: none;
+  appearance: none;
+}
+
+
+.both-figure__field > input::placeholder {
+  color: var(--line-strong);
+  opacity: 1;
+}
+
+.both-figure__line[data-empty] > .both-figure__rupee {
+  color: var(--line-strong);
+}
+
+.both-figure__line[data-wrong] .l-base {
+  stroke: var(--clay-500);
+  opacity: 0.9;
+}
+
+/* Its room is there before there is anything to say */
+.both-figure__says {
+  min-height: 1lh;
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+.both-figure__says[data-wrong] {
+  color: var(--clay-500);
+}
+
+.both-figure > .both-pick {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.both-figure__own {
+  min-height: var(--tap);
+  padding-inline: 14px;
+  color: var(--clay-600);
+}

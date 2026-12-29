@@ -1,0 +1,85 @@
+/* Nitya Dāna (BothNitya.jsx) */
+.both-nitya__scene {
+  position: relative;
+  height: clamp(660px, 66vw, 840px);
+  overflow: hidden;
+  background: var(--night-painted);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+
+/* The photograph begins under the words, in the same night */
+.both-nitya__scene > .photo {
+  position: absolute;
+  inset: 15% 0 0;
+  height: 85%;
+  mask-image: linear-gradient(transparent, #000 26%);
+}
+
+.both-nitya__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 45%;
+  background: linear-gradient(color-mix(in srgb, var(--shade) 46%, transparent) 50%, transparent);
+}
+
+.both-nitya__sky {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  padding: 44px var(--gutter) 0 max(var(--gutter), 50vw - var(--container) / 2);
+  color: var(--on-dark);
+}
+
+.both-nitya__sky > .t-title {
+  max-width: 9em;
+  color: var(--cream-light);
+  text-wrap: balance;
+}
+
+.both-nitya__eyebrow {
+  margin-bottom: var(--section-eyebrow-gap);
+  color: var(--ochre);
+}
+
+.both-nitya__quote {
+  max-width: 24em;
+  margin-top: 18px;
+}
+
+.both-nitya__text {
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .both-nitya__in {
+    display: grid;
+    grid-template-columns: 56vw minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .both-nitya__words {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 28px;
+    padding: 0 max(var(--gutter), 50vw - var(--container) / 2) 0 clamp(40px, 5vw, 80px);
+  }
+}
+
+@media (max-width: 860px) {
+  .both-nitya__scene {
+    height: 650px;
+    border-radius: 0;
+  }
+
+  .both-nitya__sky {
+    padding: 34px var(--gutter) 0;
+  }
+
+  .both-nitya__words {
+    padding: 26px var(--gutter) 0;
+  }
+
+  .both-nitya__text {
+    margin-top: 22px;
+  }
+}
